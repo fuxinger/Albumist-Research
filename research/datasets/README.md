@@ -36,3 +36,7 @@ As of 949a94e4c06fe113c1219af5bf8db7e254e60b23: 33 actual files / 8,785,513 byte
 
 ## Update relation-fusion-03
 74 actual media files / 14,580,613 bytes: 19 natural photos, 53 ABO JPEGs, two video encodings. Ten new g014/g015 images, 958,394 bytes, source and destination SHA256/length/blob verified, actual neural inference completed. Individual rights pending; not natural personal album ground truth. See ../BX311-315/relation-fusion-03/REPORT.md.
+
+
+## Update overlap-seeded-01
+82 actual media files / 17,219,307 bytes: 27 natural photos, 53 ABO JPEGs, two encodings of one video. Eight new natural photos (2,638,694 bytes), all source and destination SHA256/length/blob verified, actual pretrained inference completed on all 27 natural photos. Individual rights pending; source/title labels are illustrative overlapping album tasks, not human owner intent. See ../BX316-320/overlap-seeded-01/REPORT.md.
