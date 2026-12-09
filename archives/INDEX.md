@@ -51,3 +51,6 @@ Historischer Quellen-Pin: `6b3646546a98bddc542591f2c8f9427b814389b4` (1220 Datei
 - BX295: Albumist_FORSCHUNGSDELTA_BX245-Z1_BX295.zip — SHA256 `351cc24b80f23c453c5b072d51af93bf5e971018318f3af3cb4e236638a68c08`, 3953120 Bytes, 11/11 Manifestpositionen.
 - BX300: Albumist_FORSCHUNGSDELTA_BX245-Z1_BX300.zip — SHA256 `235a2d7a9e07d763f1c21184f90d7ecadbaf2da0b8efd7a255f8d7322c976814`, 3963836 Bytes, 11/11.
 - BX305: Albumist_FORSCHUNGSDELTA_BX245-Z1_BX305.zip — SHA256 `0ef8acf08a5c0dd85a7b80d875a3cb1a84a300516a0bf09aff0ae7f412394449`, 3977549 Bytes, 12/12. Alle zwölf Deltas 192/192 Manifestpositionen erneut geprüft; Vorgänger byteidentisch eingebettet. Rohdaten, PREREG, Code, Logs, Prüfer und Wiederaufnahmeprotokoll extern; kompakte Berichte in Git. Originalmaster BX245 weiter fehlend, BX145 Konflikt offen. Keine vollständige Masterkette.
+
+## BX310 — Teilcheckpoint
+- Albumist_FORSCHUNGSDELTA_BX245-Z1_BX310.zip — SHA256 `7a16f1a494c0665c52f78f151515f5187974025527be67550d7403f364c61580`, 3997290 Bytes, 11/11 Manifestpositionen, BX305 byteidentisch enthalten. 12 Vorgängerdeltas 192/192 erneut geprüft. Original BX245 fehlt, BX145 Konflikt offen.
