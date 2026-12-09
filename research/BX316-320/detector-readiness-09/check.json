@@ -1,0 +1,20 @@
+{
+  "smokeBlob": "fc06a9b084aa59a2b2ccfe74873125e30ef6b9de",
+  "protocolBlob": "8bebc71e263df8009112dce473605baafd2fe34e",
+  "modelBlob": "28b6bdee3548170bb999ffcc7248b40d76f6b6b8",
+  "anchorSHA256": "26fcc719d70038fcdb6968b7480f6a583e9cbc0e1842c216fd94f4f059df0496",
+  "verifyCommit": "72b797b61fec765754950b04e5d6d0905da79931",
+  "verifierCorrection": "Initial check incorrectly mutated candidate list while counting; corrected copy for NMS queue; original neural outputs unchanged.",
+  "rawBoxes": 7668,
+  "rawClassValues": 174447,
+  "foregroundRankValues": 172530,
+  "anchorValues": 7668,
+  "traceRecords": 110,
+  "postprocessingReplay": "pass",
+  "candidates": 5,
+  "detections": 1,
+  "classes": {
+    "17": 5
+  },
+  "scope": "Independent stored output reconstruction; no independent neural inference or official TFLite parity."
+}
