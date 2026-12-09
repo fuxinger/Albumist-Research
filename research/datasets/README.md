@@ -40,3 +40,7 @@ As of 949a94e4c06fe113c1219af5bf8db7e254e60b23: 33 actual files / 8,785,513 byte
 
 ## Update overlap-seeded-01
 82 actual media files / 17,219,307 bytes: 27 natural photos, 53 ABO JPEGs, two encodings of one video. Eight new natural photos (2,638,694 bytes), all source and destination SHA256/length/blob verified, actual pretrained inference completed on all 27 natural photos. Individual rights pending; source/title labels are illustrative overlapping album tasks, not human owner intent. See ../BX316-320/overlap-seeded-01/REPORT.md.
+
+
+## Update class-evidence-02
+90 actual media files /19,569,643 bytes: 35 natural photos, 53 catalogue photos, two video encodings. Eight new natural photos /2,350,336 bytes, 8/8 source and destination hash/length/blob verification; all 35 natural photographs actually reinferred with pinned MobileNet reference. Individual rights pending; title-based task labels are illustrative only. See ../BX316-320/class-evidence-02/REPORT.md.

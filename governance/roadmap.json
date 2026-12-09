@@ -268,9 +268,10 @@
       "phase": "Albumintelligenz",
       "topic": "Albumzugehörigkeit und Gruppierung",
       "status": "planned",
-      "work_started": "overlap-seeded-01: seeded natural-photo multi-membership diagnostic, 27 decoded/inferred photos including eight new files; all calibrated methods fail to retrieve correct challenge memberships. Structural single-winner ceiling demonstrated on explicit task labels. No package checkpoint or selection.",
+      "work_started": "overlap-seeded-01: seeded natural-photo multi-membership diagnostic, 27 decoded/inferred photos including eight new files; all calibrated methods fail to retrieve correct challenge memberships. Structural single-winner ceiling demonstrated on explicit task labels. No package checkpoint or selection.; class-evidence-02: eight additional natural photos, 35 actual inferences, 27 exact prior records, classifier rank and album-specific calibration; hierarchical diagnostic 6/10 TP and 2/22 FP; no selection.",
       "evidence": [
-        "research/BX316-320/overlap-seeded-01/REPORT.md"
+        "research/BX316-320/overlap-seeded-01/REPORT.md",
+        "research/BX316-320/class-evidence-02/REPORT.md"
       ],
       "open": [
         "Independent human multi-label natural album ground truth, diverse support sets, modern semantic models and actual comparative implementations",
