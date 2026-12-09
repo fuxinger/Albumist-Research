@@ -1,0 +1,495 @@
+{
+  "date": "2026-12-09",
+  "pins": [
+    {
+      "path": "research/BX316-320/multiview-21/audit.js",
+      "blob": "2d04ec5521511c53d8c7937b76f9094b0c27f681"
+    },
+    {
+      "path": "research/BX316-320/multiview-21/results.json",
+      "blob": "fc5a76da343f47b962c7e4e5ead32261e866166e"
+    },
+    {
+      "path": "research/BX316-320/multiview-21/features-0.json",
+      "blob": "f141f7faf042e25eba2ab4bfd63c08806b8c1445"
+    },
+    {
+      "path": "research/BX316-320/multiview-21/features-1.json",
+      "blob": "b90f24e35cc654239635cd13209a46b913e97af3"
+    },
+    {
+      "path": "research/BX316-320/multiview-21/features-2.json",
+      "blob": "564365cd35798067b006b094452a99ddf36bda24"
+    }
+  ],
+  "counts": {
+    "pairCount": 36,
+    "matchRows": 8637,
+    "similarityResiduals": 8614,
+    "projectiveResiduals": 8500,
+    "hammingChecks": 4244,
+    "inverseChecks": 114
+  },
+  "totals": {
+    "support": {
+      "positive": 2,
+      "negative": 0,
+      "unknown": 0
+    },
+    "strict": {
+      "positive": 6,
+      "negative": 0,
+      "unknown": 0
+    },
+    "union": {
+      "positive": 6,
+      "negative": 0,
+      "unknown": 0
+    },
+    "and": {
+      "positive": 6,
+      "negative": 0,
+      "unknown": 0
+    },
+    "naiveUnion": {
+      "positive": 8,
+      "negative": 3,
+      "unknown": 0
+    }
+  },
+  "pairs": [
+    {
+      "i": 0,
+      "j": 1,
+      "truth": "positive",
+      "adjacent": true,
+      "delta": 27.03370816660778,
+      "support": false,
+      "strict": true,
+      "union": true,
+      "and": true,
+      "naiveUnion": true
+    },
+    {
+      "i": 0,
+      "j": 2,
+      "truth": "positive",
+      "adjacent": false,
+      "delta": 152.08903532032738,
+      "support": false,
+      "strict": false,
+      "union": false,
+      "and": false,
+      "naiveUnion": false
+    },
+    {
+      "i": 0,
+      "j": 3,
+      "truth": "negative",
+      "adjacent": false,
+      "delta": 156.1528233479893,
+      "support": false,
+      "strict": false,
+      "union": false,
+      "and": false,
+      "naiveUnion": false
+    },
+    {
+      "i": 0,
+      "j": 4,
+      "truth": "negative",
+      "adjacent": false,
+      "delta": 129.8494273842021,
+      "support": false,
+      "strict": false,
+      "union": false,
+      "and": false,
+      "naiveUnion": false
+    },
+    {
+      "i": 0,
+      "j": 5,
+      "truth": "negative",
+      "adjacent": false,
+      "delta": 187.87520048309713,
+      "support": false,
+      "strict": false,
+      "union": false,
+      "and": false,
+      "naiveUnion": false
+    },
+    {
+      "i": 0,
+      "j": 6,
+      "truth": "negative",
+      "adjacent": false,
+      "delta": 99.08678021702131,
+      "support": false,
+      "strict": false,
+      "union": false,
+      "and": false,
+      "naiveUnion": true
+    },
+    {
+      "i": 0,
+      "j": 7,
+      "truth": "negative",
+      "adjacent": false,
+      "delta": 171.24578010996836,
+      "support": false,
+      "strict": false,
+      "union": false,
+      "and": false,
+      "naiveUnion": false
+    },
+    {
+      "i": 0,
+      "j": 8,
+      "truth": "negative",
+      "adjacent": false,
+      "delta": 148.04261702347347,
+      "support": false,
+      "strict": false,
+      "union": false,
+      "and": false,
+      "naiveUnion": false
+    },
+    {
+      "i": 1,
+      "j": 2,
+      "truth": "positive",
+      "adjacent": true,
+      "delta": 25.158882779738132,
+      "support": false,
+      "strict": true,
+      "union": true,
+      "and": true,
+      "naiveUnion": true
+    },
+    {
+      "i": 1,
+      "j": 3,
+      "truth": "negative",
+      "adjacent": false,
+      "delta": 155.25090982570455,
+      "support": false,
+      "strict": false,
+      "union": false,
+      "and": false,
+      "naiveUnion": false
+    },
+    {
+      "i": 1,
+      "j": 4,
+      "truth": "negative",
+      "adjacent": false,
+      "delta": 125.40260688014935,
+      "support": false,
+      "strict": false,
+      "union": false,
+      "and": false,
+      "naiveUnion": false
+    },
+    {
+      "i": 1,
+      "j": 5,
+      "truth": "negative",
+      "adjacent": false,
+      "delta": 116.55832230900538,
+      "support": false,
+      "strict": false,
+      "union": false,
+      "and": false,
+      "naiveUnion": true
+    },
+    {
+      "i": 1,
+      "j": 6,
+      "truth": "negative",
+      "adjacent": false,
+      "delta": null,
+      "support": false,
+      "strict": false,
+      "union": false,
+      "and": false,
+      "naiveUnion": true
+    },
+    {
+      "i": 1,
+      "j": 7,
+      "truth": "negative",
+      "adjacent": false,
+      "delta": 94.95137121986275,
+      "support": false,
+      "strict": false,
+      "union": false,
+      "and": false,
+      "naiveUnion": false
+    },
+    {
+      "i": 1,
+      "j": 8,
+      "truth": "negative",
+      "adjacent": false,
+      "delta": 123.55760797972489,
+      "support": false,
+      "strict": false,
+      "union": false,
+      "and": false,
+      "naiveUnion": false
+    },
+    {
+      "i": 2,
+      "j": 3,
+      "truth": "negative",
+      "adjacent": false,
+      "delta": 112.20821183676674,
+      "support": false,
+      "strict": false,
+      "union": false,
+      "and": false,
+      "naiveUnion": false
+    },
+    {
+      "i": 2,
+      "j": 4,
+      "truth": "negative",
+      "adjacent": false,
+      "delta": 63.758537946523795,
+      "support": false,
+      "strict": false,
+      "union": false,
+      "and": false,
+      "naiveUnion": false
+    },
+    {
+      "i": 2,
+      "j": 5,
+      "truth": "negative",
+      "adjacent": false,
+      "delta": 217.9036145886822,
+      "support": false,
+      "strict": false,
+      "union": false,
+      "and": false,
+      "naiveUnion": false
+    },
+    {
+      "i": 2,
+      "j": 6,
+      "truth": "negative",
+      "adjacent": false,
+      "delta": 218.8064472039621,
+      "support": false,
+      "strict": false,
+      "union": false,
+      "and": false,
+      "naiveUnion": false
+    },
+    {
+      "i": 2,
+      "j": 7,
+      "truth": "negative",
+      "adjacent": false,
+      "delta": 160.8940079736184,
+      "support": false,
+      "strict": false,
+      "union": false,
+      "and": false,
+      "naiveUnion": false
+    },
+    {
+      "i": 2,
+      "j": 8,
+      "truth": "negative",
+      "adjacent": false,
+      "delta": 64.4784393766662,
+      "support": false,
+      "strict": false,
+      "union": false,
+      "and": false,
+      "naiveUnion": false
+    },
+    {
+      "i": 3,
+      "j": 4,
+      "truth": "positive",
+      "adjacent": true,
+      "delta": 2.2648654413049476,
+      "support": true,
+      "strict": true,
+      "union": true,
+      "and": true,
+      "naiveUnion": true
+    },
+    {
+      "i": 3,
+      "j": 5,
+      "truth": "positive",
+      "adjacent": false,
+      "delta": 8.815914004707007,
+      "support": false,
+      "strict": true,
+      "union": true,
+      "and": true,
+      "naiveUnion": true
+    },
+    {
+      "i": 3,
+      "j": 6,
+      "truth": "unknown",
+      "adjacent": false,
+      "delta": 83.39657048351879,
+      "support": false,
+      "strict": false,
+      "union": false,
+      "and": false,
+      "naiveUnion": false
+    },
+    {
+      "i": 3,
+      "j": 7,
+      "truth": "unknown",
+      "adjacent": false,
+      "delta": 72.34603384631328,
+      "support": false,
+      "strict": false,
+      "union": false,
+      "and": false,
+      "naiveUnion": false
+    },
+    {
+      "i": 3,
+      "j": 8,
+      "truth": "unknown",
+      "adjacent": false,
+      "delta": 173.65724413298986,
+      "support": false,
+      "strict": false,
+      "union": false,
+      "and": false,
+      "naiveUnion": false
+    },
+    {
+      "i": 4,
+      "j": 5,
+      "truth": "positive",
+      "adjacent": true,
+      "delta": 7.015750198836287,
+      "support": true,
+      "strict": true,
+      "union": true,
+      "and": true,
+      "naiveUnion": true
+    },
+    {
+      "i": 4,
+      "j": 6,
+      "truth": "unknown",
+      "adjacent": false,
+      "delta": 226.94911318014113,
+      "support": false,
+      "strict": false,
+      "union": false,
+      "and": false,
+      "naiveUnion": false
+    },
+    {
+      "i": 4,
+      "j": 7,
+      "truth": "unknown",
+      "adjacent": false,
+      "delta": 141.49583382265362,
+      "support": false,
+      "strict": false,
+      "union": false,
+      "and": false,
+      "naiveUnion": false
+    },
+    {
+      "i": 4,
+      "j": 8,
+      "truth": "unknown",
+      "adjacent": false,
+      "delta": 161.81551259508515,
+      "support": false,
+      "strict": false,
+      "union": false,
+      "and": false,
+      "naiveUnion": false
+    },
+    {
+      "i": 5,
+      "j": 6,
+      "truth": "unknown",
+      "adjacent": false,
+      "delta": 137.2072434791631,
+      "support": false,
+      "strict": false,
+      "union": false,
+      "and": false,
+      "naiveUnion": false
+    },
+    {
+      "i": 5,
+      "j": 7,
+      "truth": "unknown",
+      "adjacent": false,
+      "delta": 166.0399375291605,
+      "support": false,
+      "strict": false,
+      "union": false,
+      "and": false,
+      "naiveUnion": false
+    },
+    {
+      "i": 5,
+      "j": 8,
+      "truth": "unknown",
+      "adjacent": false,
+      "delta": 97.7989111087681,
+      "support": false,
+      "strict": false,
+      "union": false,
+      "and": false,
+      "naiveUnion": false
+    },
+    {
+      "i": 6,
+      "j": 7,
+      "truth": "positive",
+      "adjacent": true,
+      "delta": 215.12154917734466,
+      "support": false,
+      "strict": true,
+      "union": true,
+      "and": true,
+      "naiveUnion": true
+    },
+    {
+      "i": 6,
+      "j": 8,
+      "truth": "positive",
+      "adjacent": false,
+      "delta": 95.28386137608761,
+      "support": false,
+      "strict": false,
+      "union": false,
+      "and": false,
+      "naiveUnion": true
+    },
+    {
+      "i": 7,
+      "j": 8,
+      "truth": "positive",
+      "adjacent": true,
+      "delta": 67.80792330863737,
+      "support": false,
+      "strict": false,
+      "union": false,
+      "and": false,
+      "naiveUnion": true
+    }
+  ],
+  "scope": "Independent saved-row arithmetic check; retrospective fusion, no fresh inference or calibration."
+}
