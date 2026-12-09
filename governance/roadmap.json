@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "as_of": "2026-12-09",
-  "last_checkpoint": 225,
+  "last_checkpoint": 230,
   "plan_type": "minimum_provisional",
   "packages": [
     {
@@ -10,7 +10,12 @@
       "end": 230,
       "phase": "Fotointelligenz",
       "topic": "Internationale Spitzenmodelle, GitHub, Primärliteratur, Benchmarks",
-      "status": "planned"
+      "status": "checkpoint_partial",
+      "open": [
+        "Exact model and data rights/artifact verification",
+        "Actual Vision, SigLIP2, DINOv2/v3, PE, SSCD inference where permitted",
+        "Independent holdout data and commercial product comparison"
+      ]
     },
     {
       "id": "BX231–235",
@@ -26,7 +31,7 @@
       "end": 240,
       "phase": "Fotointelligenz",
       "topic": "Bildähnlichkeit, Duplikate, Serien und Ereigniszusammenhänge",
-      "status": "planned"
+      "status": "planned_with_preliminary_probe_BX229"
     },
     {
       "id": "BX241–245",

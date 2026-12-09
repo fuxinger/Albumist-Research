@@ -91,3 +91,6 @@
 | BX486–490 | Integration und abschließende Claude-Übergabe |
 
 Wettbewerb, Design, Sicherheit, Datenschutz, wissenschaftliche Validierung, Innovation und Performance sind Querschnittsaufgaben. Kein Forschungsbereich ist durch die Paketnummer formal abgeschlossen. Offene Fundamentaufgaben und Originalmandate bleiben aktiv. Staffelübergaben nach fachlicher Reife und bestehender Owner-Freigabe.
+
+## Aktueller Teilcheckpoint BX230
+BX226–230: Recherche, Benchmarkvertrag und Copy-Retrieval-Pilot archiviert; Modellvergleich und Rechteprüfung offen. BX231–235 steht aus; BX236–240 hat einen vorgezogenen Teilversuch BX229, keine Abnahme. Die 53 Pakete bleiben eine vorläufige Mindestplanung.
