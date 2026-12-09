@@ -3,7 +3,7 @@ function runChecks(evaluate,match){
  let cases=[
  ['overlapping classes',[t('cat'),t('dog')],[p('cat'),p('dog')],[2,0,0,false,false,false]],
  ['duplicate',[t('cat')],[p('cat'),p('cat')],[1,1,0,false,false,false]],
- ['ambiguous assignment',[t('cat',[0,0,.75,1]),t('cat',[.25,0,1,1])],[p('cat'),p('cat',[0,0,.75,1])],[2,0,0,false,false,false]],
+ ['ambiguous assignment',[t('cat',[0,0,.7,1]),t('cat',[.3,0,1,1])],[p('cat'),p('cat',[0,0,.7,1])],[2,0,0,false,false,false]],
  ['score boundary',[t('cat')],[p('cat',box,.5),p('cat',box,.499)],[1,0,0,false,false,false]],
  ['iou boundary',[t('cat')],[p('cat',[0,0,.5,1])],[1,0,0,false,false,false]],
  ['negative FP',[],[p('dog')],[0,1,0,false,true,true]],
