@@ -1,0 +1,251 @@
+{
+  "base_checkpoint": 255,
+  "block_count": 14,
+  "planned_packages": 47,
+  "work_points": 235,
+  "partial_packages": [
+    {
+      "id": "BX226–230",
+      "open": [
+        "Exact model and data rights/artifact verification",
+        "Actual Vision, SigLIP2, DINOv2/v3, PE, SSCD inference where permitted",
+        "Independent holdout data and commercial product comparison"
+      ]
+    },
+    {
+      "id": "BX231–235",
+      "open": [
+        "Actual pretrained visual and multimodal inference",
+        "Independent natural photo data and rights",
+        "Fair commercial and native comparisons",
+        "Open-world calibration and provenance validation"
+      ]
+    },
+    {
+      "id": "BX236–240",
+      "open": [
+        "Natural image exposure/burst/instance benchmarks with rights",
+        "Real DINOv2 and other model comparisons, not only smoke",
+        "Native and commercial baselines",
+        "Real event clustering and cost-sensitive calibration"
+      ]
+    },
+    {
+      "id": "BX241–245",
+      "open": [
+        "Actual permitted neural IQA/IAA weights and independent natural photo benchmarks",
+        "Native Apple Vision quality comparisons, output size and region evaluation",
+        "Blind human aesthetic and editorial role judgments, personal relevance separated",
+        "Calibration and rights verification; no universal score selected"
+      ]
+    },
+    {
+      "id": "BX246–250",
+      "open": [
+        "Real independent user and trip preference judgments, user burden and consent",
+        "Actual native, commercial and stronger permitted personal-ranking comparisons",
+        "Preference drift and calibration on realistic dependent events, explicit control and reversible correction",
+        "Privacy and scope validation; no model selection"
+      ]
+    },
+    {
+      "id": "BX251–255",
+      "open": [
+        "Natural video and human-annotated moment retrieval, permitted neural and commercial comparisons",
+        "Native presentation time including edit lists, nonzero PTS, HDR, Live Photo, slow motion, iCloud, energy",
+        "Camera versus subject motion, blur, occlusion, realistic camera shake, semantic importance and cut boundaries",
+        "No automatic trimming or product decision"
+      ]
+    }
+  ],
+  "qualification": "Scheduling overlay only; original roadmap and status unchanged. No limit, time promise or acceptance.",
+  "blocks": [
+    {
+      "id": 1,
+      "start": 256,
+      "end": 270,
+      "topic": "OCR, Modellkombination und Fotointelligenz",
+      "packages": [
+        "BX256–260",
+        "BX261–265",
+        "BX266–270"
+      ],
+      "reuse": "Gemeinsamer Medienkorpus, OCR-/Embedding-/Qualitäts- und Video-Features, Revisionen, Lizenzmanifest, kontrollierte Ablationen; einmalige zulässige Extraktion je festem Modell/Datensatz.",
+      "gates": "BX226–255 offene Modell-, Naturdaten-, native, kommerzielle und menschliche Nachweise mitführen; DINOv2 Smoke nicht als Qualitätsbenchmark zählen. BX266–270 separate Gegenprüfung."
+    },
+    {
+      "id": 2,
+      "start": 271,
+      "end": 290,
+      "topic": "Reiseerkennung, GPS-Rekonstruktion und Bewegung",
+      "packages": [
+        "BX271–275",
+        "BX276–280",
+        "BX281–285",
+        "BX286–290"
+      ],
+      "reuse": "Einheitlicher Reise-/Trajektorienkorpus mit getrennten Quellfamilien, zeitlichen und räumlichen Störungen; Vergleich von Original, zulässigen externen Baselines und eigenen probabilistischen/hierarchischen Methoden.",
+      "gates": "Historische Reise- und Clusteringtests prüfen; GPS-Ausfall nicht als Nähe interpretieren. Keine Optimierung an Holdouts."
+    },
+    {
+      "id": 3,
+      "start": 291,
+      "end": 305,
+      "topic": "Ortsverständnis, Reiseidentität und Hybridverfahren",
+      "packages": [
+        "BX291–295",
+        "BX296–300",
+        "BX301–305"
+      ],
+      "reuse": "Gemeinsamer Orts-/Reisegraph, Kapitel- und Identitätsfälle, wiederkehrende Reisen und inkrementelle Änderungen; Ablation der Hybridverfahren.",
+      "gates": "Block 2 Ergebnisse als Kandidaten, nicht als automatische Wahrheit; unabhängige Gegenexperimente BX301–305."
+    },
+    {
+      "id": 4,
+      "start": 306,
+      "end": 325,
+      "topic": "Albumerkennung, Gruppierung und Kuratierung",
+      "packages": [
+        "BX306–310",
+        "BX311–315",
+        "BX316–320",
+        "BX321–325"
+      ],
+      "reuse": "Gemeinsame Testbibliotheken mit unabhängigen Album-/Ereignis-/Motivlabels; Retrieval, Mitgliedschaft, Vielfalt und vollständige Abdeckung getrennt bewerten.",
+      "gates": "Block 1 und 2/3 Feature-/Ereignisevidenz nutzbar, Fehlerpropagation explizit prüfen. Keine zirkulären Labels aus eigenen Albumvorschlägen."
+    },
+    {
+      "id": 5,
+      "start": 326,
+      "end": 345,
+      "topic": "Persönliche Albumintelligenz und Hierarchien",
+      "packages": [
+        "BX326–330",
+        "BX331–335",
+        "BX336–340",
+        "BX341–345"
+      ],
+      "reuse": "Lokale Präferenz-/Korrektur- und Änderungsfälle, Hierarchien, Relevanz und reversible Ergänzung.",
+      "gates": "Offene reale Nutzerprüfung BX246–250 gemeinsam planen. Eigene Feedback-Bias-/Drift-Gegenbeispiele erhalten, separate personenbezogene Freigaben beachten; BX341–345 unabhängige Integration."
+    },
+    {
+      "id": 6,
+      "start": 346,
+      "end": 370,
+      "topic": "Gemeinsame Intelligenzarchitektur und Suche",
+      "packages": [
+        "BX346–350",
+        "BX351–355",
+        "BX356–360",
+        "BX361–365",
+        "BX366–370"
+      ],
+      "reuse": "Gemeinsames Evidenzschema, wiederverwendbare Feature- und Retrievalschnittstellen, Anfragekorpus, Ranking und Ressourcenmessung.",
+      "gates": "Semantische Behauptungen nicht aus bloßen Ähnlichkeiten ableiten. Originalsuche und Claude U7A03 beibehalten als Referenz; native Performance und Datenschutz gesondert messen."
+    },
+    {
+      "id": 7,
+      "start": 371,
+      "end": 385,
+      "topic": "Filmreferenzen, Dramaturgie und Medienauswahl",
+      "packages": [
+        "BX371–375",
+        "BX376–380",
+        "BX381–385"
+      ],
+      "reuse": "Gemeinsame lizenzgeprüfte Referenzreisen, Szenen-/Rollenannotation, Storyboards und Auswahlverfahren.",
+      "gates": "Filmreferenzen tatsächlich beurteilen; offene Video-/Ästhetik-/Nutzerstudien gezielt mitführen. Nicht aus Filmvorlieben Tatsachenbehauptungen machen."
+    },
+    {
+      "id": 8,
+      "start": 386,
+      "end": 400,
+      "topic": "Schnitt, Kameraführung und Kartenanimation",
+      "packages": [
+        "BX386–390",
+        "BX391–395",
+        "BX396–400"
+      ],
+      "reuse": "Gemeinsame Schnitt-/Bewegungs-/Karten-Timeline, Bildausschnitt- und Ereignisgrenzen, renderbare Prototypen und visuelle Gegenprüfung.",
+      "gates": "Vorherige BX245-Z1 Motivschutz- und BX255 PTS-Ergebnisse nutzen; geografische Evidenz aus Block 3; separate Abnahme von Schnitt, Bildführung und Karte."
+    },
+    {
+      "id": 9,
+      "start": 401,
+      "end": 415,
+      "topic": "Musik, Geschichten und Filmvarianten",
+      "packages": [
+        "BX401–405",
+        "BX406–410",
+        "BX411–415"
+      ],
+      "reuse": "Gemeinsame Timeline, Story-Fakten, autorisierte Musik-/Rhythmusreferenzen, Varianten und Blindvergleiche.",
+      "gates": "Keine Musik- oder Audiofunktion für Scope 1.0 aus Forschung ableiten; Rechte und Evidenzbindung unabhängig prüfen."
+    },
+    {
+      "id": 10,
+      "start": 416,
+      "end": 425,
+      "topic": "Rendering, HDR, Export und Filmvergleich",
+      "packages": [
+        "BX416–420",
+        "BX421–425"
+      ],
+      "reuse": "Gemeinsame Render-/Export-Fixtures, native Format- und Qualitätsprüfungen, fertige Filmvarianten und kommerzieller Vergleich.",
+      "gates": "Native Geräte-/Codec-/HDR-Tests nicht als Linux-Tests ausgeben; unabhängiger Spitzenproduktvergleich."
+    },
+    {
+      "id": 11,
+      "start": 426,
+      "end": 440,
+      "topic": "Designreferenzen, Informationsarchitektur und Designsystem",
+      "packages": [
+        "BX426–430",
+        "BX431–435",
+        "BX436–440"
+      ],
+      "reuse": "Gemeinsame UI-Referenzanalyse, Aufgaben-/Nutzerflussmodelle, Prototypen und visuelle Konsistenz.",
+      "gates": "Designanforderungen früh als Querschnitt berücksichtigen, keine ungeprüfte Produktänderung."
+    },
+    {
+      "id": 12,
+      "start": 441,
+      "end": 460,
+      "topic": "Interaktion, Emotion, Zugänglichkeit und Designintegration",
+      "packages": [
+        "BX441–445",
+        "BX446–450",
+        "BX451–455",
+        "BX456–460"
+      ],
+      "reuse": "Gemeinsame klickbare Prototypen und Nutzeraufgaben, Motion, Accessibility und Lokalisierung.",
+      "gates": "Barrierefreiheit von Beginn an als Querschnitt, nicht erst am Ende. Tatsächliche Nutzertests und BX456–460 unabhängige Gesamtprüfung."
+    },
+    {
+      "id": 13,
+      "start": 461,
+      "end": 475,
+      "topic": "Positionierung, Innovation und Wirtschaftlichkeit",
+      "packages": [
+        "BX461–465",
+        "BX466–470",
+        "BX471–475"
+      ],
+      "reuse": "Gemeinsames Wettbewerbsregister, differenzierende Fähigkeiten und Kosten-/Nutzenannahmen.",
+      "gates": "Wettbewerbsinformationen in früheren Blöcken laufend sammeln; Markt-/Preisannahmen datieren und verifizieren, keine finanzielle oder Produktfreigabe."
+    },
+    {
+      "id": 14,
+      "start": 476,
+      "end": 490,
+      "topic": "Performance, unabhängige Gesamtprüfung und Übergabe",
+      "packages": [
+        "BX476–480",
+        "BX481–485",
+        "BX486–490"
+      ],
+      "reuse": "Übergreifende Architektur-, Ressourcen- und Risikoregister; unabhängige Resttests und konsolidierte Übergabe.",
+      "gates": "BX481–485 fachlich unabhängige Prüfung, nicht nur Rechenkontrolle. Frühere offene Originalmandate und Claude U2 behalten; reife Ergebnisse früher übergeben. Keine abschließende Freigabe aus Paketnummern."
+    }
+  ]
+}

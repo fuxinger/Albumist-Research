@@ -109,3 +109,6 @@ BX245-Z1 zusätzliche Motivschutz-/Crop-Gegenprobe; früheres BX245 unverändert
 
 ## Teilcheckpoint BX255
 Tatsächliche FFmpeg-/OpenCV-Versuche zu variabler Videobildrate, PTS-Auswahl und Bewegungsbewertung; negative periodische Gegenprobe. Keine natürliche/semantische/neuronale/nativ-kommerzielle Abnahme. BX256–260 OCR/Text folgt, offene frühere Gates bleiben aktiv. Neues Delta enthält BX250-Delta byteidentisch; Original BX245-Master weiterhin benötigt.
+
+## Ausführungsplanung (Bündelung)
+Die 47 geplanten Pakete ab BX256 werden in 14 zusammenhängenden Forschungsblöcken organisiert; die sechs Teilcheckpoints bleiben offen für ausstehende Nachweise. Siehe [gebündelte Forschungsplanung](BUNDLES.md). Keine Änderung der Originalpakete, Status oder Sicherungsintervalle.
