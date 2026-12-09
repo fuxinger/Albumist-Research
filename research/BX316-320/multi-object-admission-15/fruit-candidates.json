@@ -1,0 +1,146 @@
+{
+  "date": "2026-12-09",
+  "base": "b173e9baf12af81201e77d1944eb0c87a631b99a",
+  "scope": "Source and annotation screening only; not admitted images, not a model experiment. Selected first two multi-row label files in alphabetical first-page listing; no predictions seen. Both same dataset family; diagnostic only, never split across development/holdout. No assertion of training independence.",
+  "source": {
+    "author": "Johnatan Valencia (johnatanvq)",
+    "dataset": "https://huggingface.co/datasets/johnatanvq/fruits-dataset",
+    "revision": "7d00aa4b6417858053e53d95f5685cc414c2b9ba",
+    "filesRevisionDisplayed": "6e8e98e",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "authorProject": "https://github.com/Johnatanvq/fruits_detection_model/blob/ee3f8a0e5e4816bba002538b5b457091472fd840/README.md",
+    "annotationFormat": "YOLO normalized cxcywh, Label Studio",
+    "metadata": "160 author-reported captured photos; 626 MB listing; 475 viewer rows are annotation/text records, not photo count. Image-specific source pages show advertised SHA256; actual bytes not obtained."
+  },
+  "mapping": [
+    47,
+    51,
+    49
+  ],
+  "classes": [
+    "apple",
+    "carrot",
+    "orange"
+  ],
+  "fixtures": [
+    {
+      "stem": "015011cc-fruit_109",
+      "expectedImageSHA256": "965105ec05542aca76370bf68700c3e288dea330174003213e7ea8eeb6d1cd1f",
+      "reportedSize": "4.52 MB",
+      "raw": "1 0.5927534059210959 0.3671479559972024 0.1693182656482123 0.2082054812617877\n2 0.6895326397983047 0.5315031840106861 0.11884054141207001 0.16244869526355724\n0 0.5814276935137954 0.5381609174231256 0.1063572912637427 0.16111714858106627\n1 0.386938656202866 0.5221823572332687 0.08588476102048703 0.2849509900524711\n0 0.18708721896798025 0.6838749458181446 0.13624468876886622 0.1665951316328239",
+      "annotations": [
+        {
+          "classId": 51,
+          "label": "carrot",
+          "box": [
+            0.5080942730969897,
+            0.26304521536630854,
+            0.6774125387452021,
+            0.47125069662809627
+          ]
+        },
+        {
+          "classId": 49,
+          "label": "orange",
+          "box": [
+            0.6301123690922696,
+            0.4502788363789075,
+            0.7489529105043398,
+            0.6127275316424647
+          ]
+        },
+        {
+          "classId": 47,
+          "label": "apple",
+          "box": [
+            0.5282490478819241,
+            0.4576023431325924,
+            0.6346063391456668,
+            0.6187194917136587
+          ]
+        },
+        {
+          "classId": 51,
+          "label": "carrot",
+          "box": [
+            0.3439962756926225,
+            0.3797068622070331,
+            0.4298810367131095,
+            0.6646578522595042
+          ]
+        },
+        {
+          "classId": 47,
+          "label": "apple",
+          "box": [
+            0.11896487458354714,
+            0.6005773800017327,
+            0.25520956335241335,
+            0.7671725116345565
+          ]
+        }
+      ],
+      "classes": [
+        "apple",
+        "carrot",
+        "orange"
+      ]
+    },
+    {
+      "stem": "0202fe83-fruit_62",
+      "expectedImageSHA256": "4bb6bdc5b9e566d75ef05b6f685d6d1b3f872aad9e57159e28c4c6f14e77705a",
+      "reportedSize": "4.22 MB",
+      "raw": "0 0.6976354039854907 0.6191734280826909 0.14630369173838803 0.19906622903198057\n0 0.36258497000440243 0.7120488091862414 0.16827421199944198 0.22636293602298876\n2 0.36388322801982925 0.24843754301092097 0.16697595398401752 0.22409930666276037",
+      "annotations": [
+        {
+          "classId": 47,
+          "label": "apple",
+          "box": [
+            0.6244835581162967,
+            0.5196403135667007,
+            0.7707872498546847,
+            0.7187065425986812
+          ]
+        },
+        {
+          "classId": 47,
+          "label": "apple",
+          "box": [
+            0.27844786400468147,
+            0.5988673411747469,
+            0.4467220760041234,
+            0.8252302771977358
+          ]
+        },
+        {
+          "classId": 49,
+          "label": "orange",
+          "box": [
+            0.2803952510278205,
+            0.1363878896795408,
+            0.447371205011838,
+            0.36048719634230114
+          ]
+        }
+      ],
+      "classes": [
+        "apple",
+        "orange"
+      ]
+    }
+  ],
+  "checks": {
+    "actualAnnotationRows": 8,
+    "roundTripTolerance": 1e-12,
+    "malformedRejected": 6,
+    "distinctClassesPerFixture": [
+      3,
+      2
+    ],
+    "actualImagesDownloaded": 0,
+    "newInferences": 0
+  },
+  "reproduceParser": "function parse(raw){return raw.trim().split(/\\r?\\n/).map(row=>{let p=row.trim().split(/\\s+/).map(Number);if(p.length!==5||!p.every(Number.isFinite)||!Number.isInteger(p[0])||p[0]<0||p[0]>2)throw Error(\"row\");const [c,x,y,w,h]=p;const box=[x-w/2,y-h/2,x+w/2,y+h/2];if(w<=0||h<=0||box.some(v=>v<0||v>1))throw Error(\"bounds\");if(Math.max(Math.abs((box[0]+box[2])/2-x),Math.abs((box[1]+box[3])/2-y),Math.abs(box[2]-box[0]-w),Math.abs(box[3]-box[1]-h))>1e-12)throw Error(\"roundtrip\");return {classId:mapping[c],label:classes[c],box}})}",
+  "admissionGates": "Obtain pinned image bytes and verify advertised SHA256, actual dimensions, JPEG decoding, EXIF orientation/privacy, visible object/annotation correctness and creator/rights provenance; retain attribution and derivative disclosure; freeze preprocessing and matching before inference. No unannotated other-class FP claim (labels limited to 3 classes), no holdout or quality claims; explicit unknown/non-target reporting and independent complete annotations needed. Local DNS unavailable for huggingface.co; no paid or CI run. No user/private data accessed."
+}
