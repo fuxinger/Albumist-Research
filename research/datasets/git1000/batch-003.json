@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-09",
+  "source": {
+    "repo": "imazen/imazen-26-originals",
+    "ref": "9c940538a94bcd6fa61ce89e8bd403f4c3d375ef",
+    "manifestBlob": "e62272a2f95ff2097f4f7bbdd192ff6e311a6ffb"
+  },
+  "selection": "Three smallest original JPEGs from public-domain own nature/food/interior training categories; keep author family together. Source license declarations not final item-level audit.",
+  "verified": 3,
+  "failed": 0,
+  "bytes": 2363582,
+  "results": [
+    {
+      "status": "verified_bytes",
+      "id": "11600",
+      "path": "11600-lilith-food/11600_food_steamed-dumplings-basket_university-city-san-diego-california_note9_iso64-f2p4_20190516-185153_4032x3024.jpg",
+      "blob": "693782530475c26a28704ab64d9ae317e0c21b25",
+      "sha256": "5af274623a88afc058262c18c43316dccd7e7f4bfe3ac133d23bbe5de342f5e8",
+      "bytes": 516596,
+      "dimensions": [
+        4032,
+        3024
+      ],
+      "license": "PD-own",
+      "source": "lilith",
+      "bucket": "train",
+      "provenance": "\"{\"\"corpus\"\":\"\"imazen-26\"\",\"\"id\"\":\"\"11600\"\",\"\"split\"\":\"\"train\"\",\"\"category\"\":\"\"food\"\",\"\"source\"\":\"\"lilith\"\",\"\"license\"\":\"\"PD-own\"\",\"\"original_sha256\"\":\"\"5af274623a88afc058262c18c43316dccd7e7f4bfe3ac133d23bbe5de342f5e8\"\"}\""
+    },
+    {
+      "status": "verified_bytes",
+      "id": "11442",
+      "path": "11400-lilith-nature/11442_nature_airplane-wing-aurora_s23u_iso800-f1p7_20231204-222129_4000x3000.jpg",
+      "blob": "70488a1a7fd4611a71f86a0fa1ae9c23c9052af2",
+      "sha256": "e47773efee7b70aca8fccc96f5fc0d8c6fb003bd7e1c23bf11c5e096d5f3a400",
+      "bytes": 805772,
+      "dimensions": [
+        4000,
+        3000
+      ],
+      "license": "PD-own",
+      "source": "lilith",
+      "bucket": "train",
+      "provenance": "\"{\"\"corpus\"\":\"\"imazen-26\"\",\"\"id\"\":\"\"11442\"\",\"\"split\"\":\"\"train\"\",\"\"category\"\":\"\"nature\"\",\"\"source\"\":\"\"lilith\"\",\"\"license\"\":\"\"PD-own\"\",\"\"original_sha256\"\":\"\"e47773efee7b70aca8fccc96f5fc0d8c6fb003bd7e1c23bf11c5e096d5f3a400\"\"}\""
+    },
+    {
+      "status": "verified_bytes",
+      "id": "11606",
+      "path": "11600-lilith-food/11606_food_fried-calamari-salad_hanalei-hawaii_s21u_iso32-f1p8_20221001-155420_3462x2150.jpg",
+      "blob": "1217ca6c8e15ed68c87e9a3267b36900edcfe4d5",
+      "sha256": "297a01b4c3a06ef93caeafe2bd60b87da0510865fbe70b81709cb5dd64c529d4",
+      "bytes": 1041214,
+      "dimensions": [
+        3462,
+        2150
+      ],
+      "license": "PD-own",
+      "source": "lilith",
+      "bucket": "train",
+      "provenance": "\"{\"\"corpus\"\":\"\"imazen-26\"\",\"\"id\"\":\"\"11606\"\",\"\"split\"\":\"\"train\"\",\"\"category\"\":\"\"food\"\",\"\"source\"\":\"\"lilith\"\",\"\"license\"\":\"\"PD-own\"\",\"\"original_sha256\"\":\"\"297a01b4c3a06ef93caeafe2bd60b87da0510865fbe70b81709cb5dd64c529d4\"\"}\""
+    }
+  ],
+  "limits": "Source Git original bytes read, hash, size, blob and SOF dimensions verified. No full decode or visual rights/privacy audit. Not holdout, no inference. No binary duplication or metadata values beyond pinned source descriptors in research repo."
+}
