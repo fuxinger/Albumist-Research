@@ -1,0 +1,70 @@
+{
+  "groups": [
+    "g002",
+    "g003",
+    "g004"
+  ],
+  "rows": [
+    {
+      "product": "B08442GL86@amazon.in",
+      "group": "g002",
+      "sha256": "1ac6b043cf50a557e87fbfa54ddd7d182d85bced93e7ac779f25bdc05dfe6779"
+    },
+    {
+      "product": "B08442GL86@amazon.in",
+      "group": "g002",
+      "sha256": "6a6dfb56f5528b8c37fda70e16ef5338bd4b50aa18f0af668b6493d0864ef0b0"
+    },
+    {
+      "product": "B08442CV8F@amazon.in",
+      "group": "g002",
+      "sha256": "500dfe8b13c00df7246e9f8f34eb09b98c94f76584df8b71322e7c2394d789a8"
+    },
+    {
+      "product": "B08442CV8F@amazon.in",
+      "group": "g002",
+      "sha256": "81fd712f0b3e1479e174b67f305fc22957f59974461dac12bde6cfee411206a5"
+    },
+    {
+      "product": "B07PKDV74F@amazon.fr",
+      "group": "g003",
+      "sha256": "a41a8e6c03871d0e7855cb92b2ae7eaadf61b14e2b464bbaae814b13738fcc12"
+    },
+    {
+      "product": "B07PKDV74F@amazon.fr",
+      "group": "g003",
+      "sha256": "5cd8c81c395361a34018f76051ba647f5519439f1bd5d47bf05c9d4a75e6254e"
+    },
+    {
+      "product": "B07PKDXR26@amazon.fr",
+      "group": "g003",
+      "sha256": "e4ab4aed9bd8506f436f6cbd744abe1b8c11b4d585d0681c55dd9210964725a5"
+    },
+    {
+      "product": "B07PKDXR26@amazon.fr",
+      "group": "g003",
+      "sha256": "210be29a113a42578b87b1f9023139d2a631e31d719a4e056f83916d766ef016"
+    },
+    {
+      "product": "B082PN16H9@amazon.com",
+      "group": "g004",
+      "sha256": "d9288ae10d2e06c2f43de93aa682201b341c061188dbd20d98395516db28639b"
+    },
+    {
+      "product": "B082PN16H9@amazon.com",
+      "group": "g004",
+      "sha256": "33f7cf05740fee304cf91c0ddec0ac2c0e3614d382b6f879e9ef13ced07746e5"
+    },
+    {
+      "product": "B082PMWV2S@amazon.com",
+      "group": "g004",
+      "sha256": "102fc61560710c6b5eb4ca6842d729fb53544e5a90717e5dc381f1f81ae1c674"
+    },
+    {
+      "product": "B082PMWV2S@amazon.com",
+      "group": "g004",
+      "sha256": "b0df2400054babae7a71d7e7e27030d4b3ea6ddd31100aa34f7dc0ab082f9f17"
+    }
+  ],
+  "purpose": "New natural catalog-photo retrieval. Same product listing ID is positive proxy; other listing IDs negative proxy. Unknown physical-instance/duplicate status. First image gallery, second image query per listing. Fixed threshold .20 inherited from preregistered copy pilot, not optimized for listing retrieval. Compare aHash/dHash/DCT/D4; no tuning on these groups. Distinct products with same upstream group are hard negatives. No population/generalization claims."
+}
