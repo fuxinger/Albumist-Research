@@ -1,11 +1,11 @@
 {
   "date": "2026-12-09",
   "scope": "Owner target 1000 real verified media; progress only",
-  "anchor": "c4d83c85eb21a8465539c06d33bd73c4ba9cbc19",
+  "anchor": "9447a568c7d1b02f19c42dfc76c336624b0d9741",
   "priorCommittedCount": 90,
-  "newVerified": 44,
-  "uniqueAcrossCommittedAndNew": 134,
-  "verifiedBytes": 15306042,
+  "newVerified": 50,
+  "uniqueAcrossCommittedAndNew": 140,
+  "verifiedBytes": 17222415,
   "newBatches": [
     "research/datasets/git1000/batch-001.json",
     "research/datasets/git1000/batch-002.json",
@@ -22,7 +22,8 @@
     "research/BX316-320/multiview-21/features-0.json",
     "research/BX316-320/multiview-21/features-1.json",
     "research/BX316-320/multiview-21/features-2.json",
-    "research/BX316-320/multiview-21/results.json"
+    "research/BX316-320/multiview-21/results.json",
+    "research/BX316-320/stereo-22/manifest.json"
   ],
   "candidateSources": [
     {
@@ -70,10 +71,9 @@
   ],
   "next": "Prioritize actual bulk Git archive access where possible, otherwise bounded resumable batches; build verified dataset with genuine diversity, family/rights screening and annotated independent multi-object scenes; run real comparisons rather than repetitive preparatory tests.",
   "latest": {
-    "scope": "Nine actual new multi-view Petra/Arches photos, source-declared CC BY 3.0/4.0, pinned Git blobs and sizes verified, SHA256 computed, strict JPEG decode, nine actual XFeat CNN forwards and nine ORB extractions. Cross-dedup across 125 prior inventory hashes passed; prior external 76 separately pending. No population or human ground truth claim.",
-    "images": 9,
-    "newInferences": 9,
-    "sourceEvidence": "6c445e45532279de43a5609b1c1cd07e74a543af",
-    "checkEvidence": "c4d83c85eb21a8465539c06d33bd73c4ba9cbc19"
+    "scope": "Six actual locally packaged real photos source-pinned to scikit-image v0.26.0; decoded and tested using OpenCV SIFT, ORB, AKAZE; 7/7 image/annotation source blob and size match; six new unique hashes across prior 134. Not a new Git download; 44 Git-acquired plus 6 locally available, 90 prior committed. No new independent population claim.",
+    "images": 6,
+    "newInferences": 0,
+    "sourceEvidence": "9447a568c7d1b02f19c42dfc76c336624b0d9741"
   }
 }

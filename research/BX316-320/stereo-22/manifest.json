@@ -1,0 +1,111 @@
+{
+  "source": "scikit-image/scikit-image",
+  "ref": "ee0a7a3ebd9ac8c2602f40e55bc015a3c8a81ae8",
+  "acquisition": "actual bytes from installed scikit-image 0.26.0, local SHA256, Git blob SHA1 and sizes all match pinned upstream tree; no mirror; no new Git download counted",
+  "rightsSources": [
+    "https://vision.middlebury.edu/stereo/data/",
+    "https://scikit-image.org/docs/stable/api/skimage.data.html"
+  ],
+  "media": [
+    {
+      "path": "src/skimage/data/motorcycle_left.png",
+      "sha256": "db18e9c4157617403c3537a6ba355dfeafe9a7eabb6b9b94cb33f6525dd49179",
+      "bytes": 644701,
+      "gitBlob": "e3436ec206822b9c086d459839c0f70ba5c01893",
+      "shape": [
+        500,
+        741
+      ],
+      "rights": "Middlebury permission; Scharstein et al. GCPR 2014",
+      "family": "motorcycle",
+      "split": "inspected frozen diagnostic",
+      "decoded": true
+    },
+    {
+      "path": "src/skimage/data/motorcycle_right.png",
+      "sha256": "5fc913ae870e42a4b662314bc904d1786bcad8e2f0b9b67dba5a229406357797",
+      "bytes": 640373,
+      "gitBlob": "f21595e36711c091579b444198e2805a80991b91",
+      "shape": [
+        500,
+        741
+      ],
+      "rights": "Middlebury permission; Scharstein et al. GCPR 2014",
+      "family": "motorcycle",
+      "split": "inspected frozen diagnostic",
+      "decoded": true
+    },
+    {
+      "path": "src/skimage/data/brick.png",
+      "sha256": "7966caf324f6ba843118d98f7a07746d22f6a343430add0233eca5f6eaaa8fcf",
+      "bytes": 106634,
+      "gitBlob": "79941ecd6605663c653e03c85b4ca7e59b3c4412",
+      "shape": [
+        512,
+        512
+      ],
+      "rights": "CC0; CC0Textures",
+      "family": "brick",
+      "split": "inspected frozen diagnostic",
+      "decoded": true
+    },
+    {
+      "path": "src/skimage/data/grass.png",
+      "sha256": "b6b6022426b38936c43a4ac09635cd78af074e90f42ffa8227ac8b7452d39f89",
+      "bytes": 217893,
+      "gitBlob": "ad94f989fb34add3e83a98f2232971106a69afda",
+      "shape": [
+        512,
+        512
+      ],
+      "rights": "CC0; DeviantArt per skimage",
+      "family": "grass",
+      "split": "inspected frozen diagnostic",
+      "decoded": true
+    },
+    {
+      "path": "src/skimage/data/gravel.png",
+      "sha256": "c48615b451bf1e606fbd72c0aa9f8cc0f068ab7111ef7d93bb9b0f2586440c12",
+      "bytes": 194247,
+      "gitBlob": "bfc8579aea31cb7728fcd3fcfdfb6a9da9759bec",
+      "shape": [
+        512,
+        512
+      ],
+      "rights": "CC0; CC0Textures",
+      "family": "gravel",
+      "split": "inspected frozen diagnostic",
+      "decoded": true
+    },
+    {
+      "path": "src/skimage/data/rocket.jpg",
+      "sha256": "c2dd0de7c538df8d111e479619b129464d0269d0ae5fd18ca91d33a7fdfea95c",
+      "bytes": 112525,
+      "gitBlob": "32bdd33960c60d012fc71b5fd80a7ccc24d3b906",
+      "shape": [
+        427,
+        640
+      ],
+      "rights": "Public domain; SpaceX",
+      "family": "rocket",
+      "split": "inspected frozen diagnostic",
+      "decoded": true
+    }
+  ],
+  "annotation": {
+    "path": "src/skimage/data/motorcycle_disp.npz",
+    "sha256": "2e49c8cebff3fa20359a0cc6880c82e1c03bbb106da81a177218281bc2f113d7",
+    "gitBlob": "53839175afeb6688a2b0d94897a374aebbbadaac",
+    "bytes": 1146173,
+    "finite": 343274,
+    "median": 38.733314514160156,
+    "countsAsMedia": false
+  },
+  "dedup": {
+    "prior": 134,
+    "added": 6,
+    "total": 140,
+    "scope": "all previous registry manifests, protocols and progress-linked feature/result files at 73ad8d649ce262c87cc5c208296f5f60b809171e; no exact SHA256 match; earlier 76 separate, near-duplicates not ruled out"
+  },
+  "bytes": 1916373
+}
