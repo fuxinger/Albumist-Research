@@ -1,0 +1,21 @@
+{
+  "results_blob": "b84ddc2ac6a782ccb60b40872a73c87a445cc784",
+  "verify_blob": "3664830d452bce1bd6978907603c9d6ee8816678",
+  "checks": {
+    "images": 20,
+    "windows": 500,
+    "geometry": 88,
+    "uniqueRankCells": 132,
+    "decisionCells": 528,
+    "transitions": 336,
+    "summaries": 16,
+    "logitValues": 66066,
+    "scope": "alternate stored-output checks, not independent inference or original COCO re-download"
+  },
+  "exactEvaluationReplay": true,
+  "sourceSelectionRecheck": {
+    "sourceBlob": "e54a8d46d6f6ce559d87cbfea1c2c60ee02c5f66",
+    "selected": 20,
+    "annotations": 110
+  }
+}
