@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-09",
+  "scope": "Actual complete XFeat CNN feature extraction topology, all ONNX-exported pretrained initializers consumed; small research input 160x128 (upstream architecture supports multiples of 32), not byte-exact execution of fixed VGA export or official sparse matcher. No private data. Not a modern semantic album classifier.",
+  "source": {
+    "repo": "gudoshnikovn/libphash-site-corpus",
+    "ref": "8969aa7af09b3e400395669ae35d3936fb446a90",
+    "manifestBlob": "566218a8818f764e583f4affc53f23ec454709f7"
+  },
+  "items": [
+    {
+      "file": "Armure combat à pied Claude de Vaudrey Vienne 1.jpg",
+      "subject": "architecture",
+      "license": "CC0",
+      "author": "Giovanni Marco Meravigli et atelier, Damiano Missaglia, actifs à Milan vers 1482.",
+      "sha256": "87d4a72dc66399ab167eb8bd40abb993593f33b2dff46adfd4399cfa5a5f0e3f",
+      "width": "960",
+      "height": "1420",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Armure_combat_%C3%A0_pied_Claude_de_Vaudrey_Vienne_1.jpg/960px-Armure_combat_%C3%A0_pied_Claude_de_Vaudrey_Vienne_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Armure_combat_%C3%A0_pied_Claude_de_Vaudrey_Vienne_1.jpg",
+      "path": "photos/87d4a72dc66399ab167eb8bd40abb993593f33b2dff46adfd4399cfa5a5f0e3f.jpg",
+      "blob": "c19b9cebc857999159d7e9d68638511fc74491b1",
+      "bytes": 128029
+    },
+    {
+      "file": "20180512 B-1B Lancer Dyess AFB Air Show 2018 1.jpg",
+      "subject": "transport",
+      "license": "CC0",
+      "author": "Balon Greyjoy",
+      "sha256": "0059ccdd6c9530549efabc95f13c9e87bacdb5bbc3781febe7099caa36f29041",
+      "width": "1280",
+      "height": "614",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/20180512_B-1B_Lancer_Dyess_AFB_Air_Show_2018_1.jpg/1280px-20180512_B-1B_Lancer_Dyess_AFB_Air_Show_2018_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:20180512_B-1B_Lancer_Dyess_AFB_Air_Show_2018_1.jpg",
+      "path": "photos/0059ccdd6c9530549efabc95f13c9e87bacdb5bbc3781febe7099caa36f29041.jpg",
+      "blob": "7c0d673d7210c9c24beaa9d76e790da6cf3cd784",
+      "bytes": 94717
+    },
+    {
+      "file": "Bee on whitehorn.JPG",
+      "subject": "nature",
+      "license": "CC0",
+      "author": "Lesekreis",
+      "sha256": "2dfdc4235fd83383031b6a95aa4002dd2aee2097a750b28fe705e5cc86baa234",
+      "width": "1280",
+      "height": "923",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Bee_on_whitehorn.JPG/1280px-Bee_on_whitehorn.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Bee_on_whitehorn.JPG",
+      "path": "photos/2dfdc4235fd83383031b6a95aa4002dd2aee2097a750b28fe705e5cc86baa234.jpg",
+      "blob": "5e15238697630f4625c5e2b5060742aa9076085e",
+      "bytes": 187117
+    }
+  ],
+  "selection": "Smallest eligible unused CC0/PD declared JPEG per architecture, transport, nature, deterministic before inference; landscapes not available in remaining eligible JPEGs. Titles not used in predictor; item rights/privacy review open. Three photos, transformed versions not new media.",
+  "model": {
+    "officialRepo": "verlab/accelerated_features",
+    "officialRef": "e92685f57f8318b18725c5c8c0bd28c7fe188d9a",
+    "architectureBlob": "57539fd35f881348b6bf9887738c7b56a6cbea4f",
+    "officialLicense": "Apache-2.0 repository; exported weight provenance/rights pending",
+    "repo": "Rehan000/XFeat_SLAM",
+    "ref": "71660c7312313b04ac4525c7c18c2f57f3649ec7",
+    "path": "models/xfeat_vga.onnx",
+    "blob": "c9a5af461145bb56210b331c9ef16cf122491bf6",
+    "sha256": "6753d291c2e27ef25f5aeba0c0146a42bfe661a879c1c0a9ad9395521a4a802b",
+    "bytes": 2779533
+  },
+  "test": "For each image run original and translated (+8,+8 pixels) plus affine brightness gain/offset; compare normalized coarse grid descriptors, mutual nearest neighbors, known translation residual <=1 cell, geometry-consistent match votes and cross-photo negatives. Also use classical normalized raw 8x8 patches on same grid, identical matching. Full dense feature/keypoint/reliability tensors, hash and finite/shape checks; no threshold fitting or quality claims. Independent layer and matching controls; no native performance or exact upstream sparse parity. No model redistribution or extra costs."
+}
