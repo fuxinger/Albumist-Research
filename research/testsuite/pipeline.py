@@ -1,0 +1,131 @@
+#!/usr/bin/env python3
+"""One offline entry point for registered Albumist research tests; not release approval."""
+import argparse, fcntl, hashlib, json, os, shutil, signal, subprocess, sys, time
+from pathlib import Path
+
+STAGES = {
+    'archive-replay': ('archive', 'Check stored results of 21 historical groups'),
+    'archive-fresh': ('archive', 'Reexecute all 21 historical groups'),
+    'archive-compare': ('archive', 'Compare 86 regenerated outputs with frozen baseline'),
+    'media-integrity': ('media', 'Verify actual committed media bytes and manifests'),
+    'photo-replay': ('media', 'Independent replay of copy and listing scores'),
+    'crop-replay': ('media', 'Independent replay of both crop challenges'),
+    'photo-fresh': ('media', 'Decode original JPEGs and repeat copy and listing experiments'),
+    'crop-fresh': ('media', 'Decode 37 JPEGs and repeat crop experiments'),
+    'localfeatures': ('media', 'Rerun SIFT/ORB/DCT on 10 pinned packaged images'),
+    'importer': ('tools', 'Offline staging controls; no download'),
+}
+PROFILES = {
+    'all': list(STAGES),
+    'replay': ['archive-replay', 'media-integrity', 'photo-replay', 'crop-replay', 'localfeatures', 'importer'],
+    'git': ['media-integrity', 'photo-replay', 'crop-replay', 'photo-fresh', 'crop-fresh', 'localfeatures', 'importer'],
+}
+# Historical bytes, not a claim that these algorithms meet quality targets.
+LOCAL_RESULT_SHA256 = 'e7e09ffe2a5dc6fecabe525fc94ef53c6b0d5ad7c1829c89557379c90f096057'
+
+
+def main():
+    if not __debug__ or os.environ.get('PYTHONOPTIMIZE'):
+        raise RuntimeError('Run with assertions enabled')
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[2])
+    p.add_argument('--out', type=Path)
+    p.add_argument('--profile', choices=PROFILES, default='all')
+    p.add_argument('--only', nargs='+', choices=STAGES)
+    p.add_argument('--list', action='store_true')
+    p.add_argument('--prepared', type=Path)
+    p.add_argument('--resume', type=Path)
+    p.add_argument('--delta', type=Path)
+    p.add_argument('--source', type=Path)
+    p.add_argument('--pin', type=Path)
+    p.add_argument('--decoder', type=Path)
+    p.add_argument('--jobs', type=int, choices=[1,2,3,4], default=3)
+    p.add_argument('--timeout', type=int, default=1800, help='Outer timeout per stage in seconds')
+    a = p.parse_args()
+    if a.list:
+        print(json.dumps({'profiles':PROFILES, 'stages':STAGES}, indent=2)); return 0
+    if not a.out or a.timeout <= 0: p.error('--out and positive --timeout required')
+    selected = set(a.only or PROFILES[a.profile])
+    if 'archive-compare' in selected: selected.add('archive-fresh')
+    root = a.root.resolve(); out = a.out.resolve(); out.mkdir(parents=True, exist_ok=False)
+    suite = root/'research/testsuite'; ds = root/'research/datasets'; ex = ds/'experiments'
+    py = sys.executable; node = shutil.which('node')
+    env = dict(os.environ, OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='1', MKL_NUM_THREADS='1', PYTHONHASHSEED='0')
+    env.pop('PYTHONOPTIMIZE', None)
+    records = []; by = {}
+    def record(name,status,reason='',**extra):
+        r = dict(id=name, status=status, reason=reason, **extra); records.append(r); by[name]=r
+        print(name,status,reason,flush=True)
+        (out/'pipeline.json').write_text(json.dumps({'scope':'Registered execution/regression only; not scientific acceptance', 'profile':a.profile, 'stages':records,'omitted':[s for s in STAGES if s not in selected]},indent=2)+'\n')
+        return status=='PASS'
+    def execute(name,commands,needs=(),cwd=root,post=None):
+        missing=[str(x) for x in needs if x is None or not Path(x).exists()]
+        if missing:return record(name,'BLOCKED','Missing prerequisites: '+', '.join(missing))
+        start=time.monotonic(); codes=[]; log=out/(name+'.log')
+        with log.open('w') as f:
+            for cmd in commands:
+                cmd=list(map(str,cmd)); f.write(json.dumps(cmd)+'\n');f.flush()
+                try:
+                    proc=subprocess.Popen(cmd,cwd=cwd,env=env,stdout=f,stderr=subprocess.STDOUT,start_new_session=True)
+                    try:code=proc.wait(timeout=a.timeout)
+                    except subprocess.TimeoutExpired:
+                        os.killpg(proc.pid,signal.SIGKILL);proc.wait();code=124
+                except OSError as exc:f.write(str(exc)+'\n');code=127
+                codes.append(code)
+                if code:break
+            if not any(codes) and post:
+                try:post()
+                except Exception as exc:f.write('Postcondition: '+str(exc)+'\n');codes.append(1)
+        status='PASS' if not any(codes) else 'BLOCKED' if codes[-1] in (124,127) else 'FAIL'
+        return record(name,status,'' if status=='PASS' else 'See log',returncodes=codes,seconds=round(time.monotonic()-start,3),log=log.name)
+    def path(x):return x.resolve() if x else None
+    prepared=path(a.prepared); source=path(a.source); pin=path(a.pin); resume=path(a.resume); delta=path(a.delta); decoder=path(a.decoder)
+    archive=any(s.startswith('archive-') for s in selected)
+    # Legacy scripts use fixed temporary paths. Prevent concurrent pipeline invocations by this OS user.
+    lock=Path('/tmp')/f'albumist-research-pipeline-{os.getuid()}.lock'
+    with lock.open('a') as lf:
+        try:fcntl.flock(lf,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        except BlockingIOError:
+            record('pipeline-lock','BLOCKED','Another pipeline holds the lock');return 1
+        if archive and prepared is None:
+            candidate=out/'prepared'
+            if execute('prepare',[[py,suite/'prepare.py','--resume',resume,'--delta',delta,'--out',candidate]],[resume,delta,suite/'prepare.py']):prepared=candidate
+        if 'archive-fresh' in selected and (source is None or pin is None):
+            src=out/'source'
+            if execute('restore-source',[[py,suite/'restore_source.py','--resume',resume,'--prepared',prepared,'--out',src]],[resume,prepared,suite/'restore_source.py']):
+                source=src/'albumist-ios-6b3646546a98bddc542591f2c8f9427b814389b4';pin=src/'PIN_VERIFIKATION.json'
+        def archive_cmd(mode):
+            cmd=[py,suite/'suite.py','--prepared',prepared,'--out',out/mode,'--mode',mode,'--jobs',a.jobs]
+            if mode=='fresh':cmd+=['--source',source,'--pin',pin]
+            return cmd
+        for name in STAGES:
+            if name not in selected:continue
+            if name=='archive-replay':execute(name,[archive_cmd('replay')],[suite/'suite.py',prepared])
+            elif name=='archive-fresh':execute(name,[archive_cmd('fresh')],[suite/'suite.py',prepared,source,pin])
+            elif name=='archive-compare':
+                if by['archive-fresh']['status']!='PASS':record(name,'BLOCKED','Fresh archive run did not pass');continue
+                execute(name,[[py,suite/'compare.py','--prepared',prepared,'--fresh',out/'fresh','--out',out/'comparison.json']],[suite/'compare.py',prepared,out/'fresh/run.json'])
+            elif name=='media-integrity':
+                execute(name,[[py,ds/'verify.py',root]],[ds/'verify.py',ds/'libphash-cc0/manifest.json',ds/'abo/manifest.json',ds/'mdn-video/manifest.json'])
+            elif name=='photo-replay':
+                code="const fs=require('node:fs');const v=require(process.argv[1]);console.log(JSON.stringify(v(JSON.parse(fs.readFileSync(process.argv[2])),JSON.parse(fs.readFileSync(process.argv[3]))),null,2))"
+                v=ex/'verify-results.cjs';c=ex/'copy-pilot-01/results.json';l=ex/'listing-pilot-01/results.json'
+                execute(name,[[node,'-e',code,v,c,l]],[node,v,c,l])
+            elif name=='crop-replay':
+                q=ex/'crop-pilot-02/reproduce.cjs';execute(name,[[node,q]],[node,q])
+            elif name in ('photo-fresh','crop-fresh'):
+                q=ex/('reproduce.cjs' if name=='photo-fresh' else 'crop-pilot-02/reproduce.cjs')
+                if 'media-integrity' in by and by['media-integrity']['status']!='PASS':record(name,'BLOCKED','Media integrity did not pass');continue
+                execute(name,[[node,q]+(['--fresh'] if name=='crop-fresh' else [])+[decoder]],[node,q,decoder])
+            elif name=='localfeatures':
+                loc=suite/'localfeatures';w=out/'localfeatures';w.mkdir()
+                if not all((loc/f).is_file() for f in ('run.py','check.py')):record(name,'BLOCKED','Missing local-feature scripts');continue
+                for f in ('run.py','check.py'):shutil.copy2(loc/f,w/f)
+                def local_check():
+                    if hashlib.sha256((w/'results.json').read_bytes()).hexdigest()!=LOCAL_RESULT_SHA256:raise ValueError('Fresh local-feature result differs from pinned baseline; inspect, do not overwrite')
+                execute(name,[[py,w/'run.py'],[py,w/'check.py']],cwd=w,post=local_check)
+            elif name=='importer':
+                execute(name,[[py,ds/'scale10k/test_stage.py']],[ds/'scale10k/test_stage.py',ds/'scale10k/stage_gld.py'])
+    return int(any(r['status']!='PASS' for r in records))
+
+if __name__=='__main__':sys.exit(main())
