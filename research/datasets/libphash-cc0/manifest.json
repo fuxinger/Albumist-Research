@@ -3,7 +3,7 @@
   "source_commit": "8969aa7af09b3e400395669ae35d3936fb446a90",
   "source_manifest_blob": "566218a8818f764e583f4affc53f23ec454709f7",
   "acquisition_date": "2026-12-09",
-  "selection": "First available manifest entries in selected categories; convenience pilot, no independent holdout or representative sample. No biometric evaluation. Rights declarations from pinned upstream, item-level audit pending.; subsequent six route/place-series candidates selected by author/title, family-level separation, not travel truth; preregistered natural overlapping album challenge, bird batch; preregistered natural overlapping album challenge, winter/scenery batch",
+  "selection": "First available manifest entries in selected categories; convenience pilot, no independent holdout or representative sample. No biometric evaluation. Rights declarations from pinned upstream, item-level audit pending.; subsequent six route/place-series candidates selected by author/title, family-level separation, not travel truth; preregistered natural overlapping album challenge, bird batch; preregistered natural overlapping album challenge, winter/scenery batch; class-evidence-02 preregistered new wildlife images",
   "files": [
     {
       "path": "research/datasets/libphash-cc0/photos/a239d203476d1c0534bdabe0d28a525bc381ed9a7d7f5e737bc2b13cba4fd0ec.jpg",
@@ -389,6 +389,66 @@
       "height": 853,
       "split": "overlap_seeded_challenge",
       "rights_review": "upstream CC0 declaration; individual rights pending"
+    },
+    {
+      "path": "research/datasets/libphash-cc0/photos/4c85becc379bf0d7dfdcbe7a4c3205db04fc0a66940a70943a4074b5f42feba5.jpg",
+      "sha": "4288aea90d1a185ebd9325c5b3aff1fbe1947b4a",
+      "sha256": "4c85becc379bf0d7dfdcbe7a4c3205db04fc0a66940a70943a4074b5f42feba5",
+      "bytes": 298639,
+      "subject": "animals",
+      "license": "CC0",
+      "author": "Bgag",
+      "source": "https://commons.wikimedia.org/wiki/File:Eurasian_eagle-owl,_Almaty_02.jpg",
+      "file": "Eurasian eagle-owl, Almaty 02.jpg",
+      "width": 1280,
+      "height": 853,
+      "split": "class_evidence_new",
+      "rights_review": "upstream CC0; individual rights pending"
+    },
+    {
+      "path": "research/datasets/libphash-cc0/photos/1ede537f89e1ca09446cf30904729e2d87227299900adf3902892121d1b3ab21.jpg",
+      "sha": "18a7e0342799aed84353c2936e6ffd77ebff1567",
+      "sha256": "1ede537f89e1ca09446cf30904729e2d87227299900adf3902892121d1b3ab21",
+      "bytes": 150764,
+      "subject": "animals",
+      "license": "CC0",
+      "author": "Hobbyfotowiki",
+      "source": "https://commons.wikimedia.org/wiki/File:Rosaflamingo_(juvenil).jpg",
+      "file": "Rosaflamingo (juvenil).jpg",
+      "width": 960,
+      "height": 1444,
+      "split": "class_evidence_new",
+      "rights_review": "upstream CC0; individual rights pending"
+    },
+    {
+      "path": "research/datasets/libphash-cc0/photos/e1685ef47c8f02d00f414e6344630742f99b4ea106b0805a8328e984ea3a548e.jpg",
+      "sha": "9d011284146a5c531e5476ae98d53048c679af10",
+      "sha256": "e1685ef47c8f02d00f414e6344630742f99b4ea106b0805a8328e984ea3a548e",
+      "bytes": 201926,
+      "subject": "animals",
+      "license": "CC0",
+      "author": "Romzig",
+      "source": "https://commons.wikimedia.org/wiki/File:Rotfuchs_(Mai_2025)_1.jpg",
+      "file": "Rotfuchs (Mai 2025) 1.jpg",
+      "width": 1280,
+      "height": 853,
+      "split": "class_evidence_new",
+      "rights_review": "upstream CC0; individual rights pending"
+    },
+    {
+      "path": "research/datasets/libphash-cc0/photos/842c40559da9e9ba6c980f0181e04f01e541d8f3a608ced903cc525bf9dbf7a6.jpg",
+      "sha": "4a359b197ec945bb0d260544bb6c5f5fe3422d7c",
+      "sha256": "842c40559da9e9ba6c980f0181e04f01e541d8f3a608ced903cc525bf9dbf7a6",
+      "bytes": 212125,
+      "subject": "animals",
+      "license": "CC0",
+      "author": "Nosferattus",
+      "source": "https://commons.wikimedia.org/wiki/File:Male_Phidippus_putnami_01_cropped.jpg",
+      "file": "Male Phidippus putnami 01 cropped.jpg",
+      "width": 1280,
+      "height": 960,
+      "split": "class_evidence_new",
+      "rights_review": "upstream CC0; individual rights pending"
     }
   ],
   "failures": []
