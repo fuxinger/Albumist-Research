@@ -1,0 +1,2 @@
+# Natural photo pilot
+Pinned upstream CC0/public-domain declarations; item-level audit remains open. Actual JPEG bytes, source SHA-256 independently recomputed and Git blob identity checked before upload. Full upstream index is a candidate list, not local availability. Convenience pilot; coarse upstream subjects, not album/trip/identity/intent truth. Preserve source and family IDs through transformations. No biometric evaluation. No product repo change or CI.
