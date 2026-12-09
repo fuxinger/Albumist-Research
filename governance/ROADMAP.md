@@ -115,3 +115,6 @@ Die 47 geplanten Pakete ab BX256 werden in 14 zusammenhängenden Forschungsblöc
 
 ## Teilcheckpoint BX270 (Block 1)
 BX256–270 OCR/Rollenbindung, Orientierungskorrektur, typisierte Evidenzfusion und Herkunfts-/Revisionsgegenprobe ausgeführt und gesichert. Kein abgeschlossener neuronaler/nativer/natürlicher/kommerzieller Vergleich oder Gesamtarchitekturfreigabe. 9 Teilcheckpoints, 44 weitere geplante Pakete. Block 2 BX271–290 folgt; offene BX226–270 Nachweise bleiben verbindlich. Bündelung und Originalmandate unverändert.
+
+## Teilcheckpoint BX290 (Block 2)
+BX271–290: historische Quelle verifiziert, echte originale GPS-Teilfunktionen, probabilistische Zustandsanalyse, Interpolation und Aufenthalts-Gegenprobe. Vollständiger Originaldetektor-Build, natürliche Daten, visuelle und native/kommerzielle Vergleiche bleiben offen. 13 Teilcheckpoints, 40 geplante Pakete. Block 3 BX291–305 folgt; Originalmandate und offene Nachweise unverändert bindend.

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "as_of": "2026-12-09",
-  "last_checkpoint": 270,
+  "last_checkpoint": 290,
   "plan_type": "minimum_provisional",
   "packages": [
     {
@@ -132,7 +132,11 @@
       "end": 275,
       "phase": "Reiseintelligenz",
       "topic": "Internationale Verfahren und Referenzalgorithmen",
-      "status": "planned"
+      "status": "checkpoint_partial",
+      "open": [
+        "Fresh complete historical TripDetector build and fair original comparison (failed Linux build signal 9); only original per-asset GPS functions executed",
+        "Actual external stay-point/sequence implementations and commercial apps, permitted real datasets, source and data rights"
+      ]
     },
     {
       "id": "BX276–280",
@@ -140,7 +144,11 @@
       "end": 280,
       "phase": "Reiseintelligenz",
       "topic": "Probabilistische, adaptive, hierarchische Reiseerkennung",
-      "status": "planned"
+      "status": "checkpoint_partial",
+      "open": [
+        "Joint trip boundary/identity segmentation, multi-home, timezone and imported media cases; short-visit and shared bias countertests",
+        "Independent natural photo-library validation, actual HMM/HSMM or stronger baseline comparisons, calibrated uncertainty and review burden"
+      ]
     },
     {
       "id": "BX281–285",
@@ -148,7 +156,11 @@
       "end": 285,
       "phase": "Reiseintelligenz",
       "topic": "Fehlende GPS-Daten, Metadatenfehler und multimodale Rekonstruktion",
-      "status": "planned"
+      "status": "checkpoint_partial",
+      "open": [
+        "Real sparse photo/GPS recovery, timestamp errors and visual evidence, actual geodesic and map-matching comparators",
+        "Validated error bounds and safe display, no hidden route as fact; 1km diagnostic gate rejected all"
+      ]
     },
     {
       "id": "BX286–290",
@@ -156,7 +168,11 @@
       "end": 290,
       "phase": "Reiseintelligenz",
       "topic": "Aufenthalte, Zwischenstopps, Bewegungsmuster und Verläufe",
-      "status": "planned"
+      "status": "checkpoint_partial",
+      "open": [
+        "Real stay-point and movement benchmarks, robust uncertainty and native performance; actual MovingPandas and competing methods",
+        "Continuous stop versus observed place, real GPS and visual cues, independent natural and commercial comparison"
+      ]
     },
     {
       "id": "BX291–295",

@@ -109,3 +109,6 @@ Abgrenzung und Nachweise: BX481–485 fachlich unabhängige Prüfung, nicht nur 
 
 ## Fortschritt BX270
 Block 1 hat drei Teilcheckpoints, keine wissenschaftliche Gesamtfreigabe. Alle offenen Nachweise BX226–270 im aktuellen roadmap.json/STATUS.md aktiv. Die ursprüngliche Bündelzuordnung bleibt unverändert, da sie einen Planungsstand BX255 darstellt; 13 nachfolgende Blöcke und 44 geplante Pakete verbleiben. Nächster unabhängig ausführbarer Block 2 BX271–290. Die sechs vor Block 1 offenen und drei neuen Teilcheckpoints werden nicht als abgeschlossen gezählt.
+
+## Fortschritt BX290
+Block 2 hat vier Teilcheckpoints, keine vollständige Reiseerkennungsabnahme. Neue offene Nachweise und Blocker in roadmap.json/STATUS.md. 12 nachfolgende Blöcke, 40 geplante Pakete. Block 3 BX291–305 nächster unabhängiger Schwerpunkt; keine doppelte Anrechnung früherer Vergleichstests.

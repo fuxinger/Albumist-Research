@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "libraries": [
+    156,
+    128,
+    576
+  ],
+  "swift_observations": 9360,
+  "state_decisions": 37440,
+  "route_points": 12240,
+  "route_method_decisions": 36720,
+  "stop_method_decisions": 2304,
+  "hmm_exhaustive_short_prefixes": 12,
+  "original_raw_accepted": {
+    "test": {
+      "all": {
+        "accepted": 2771,
+        "wrong": 144
+      },
+      "bias": {
+        "accepted": 491,
+        "wrong": 94
+      },
+      "quick": {
+        "accepted": 494,
+        "wrong": 3
+      },
+      "missing": {
+        "accepted": 324,
+        "wrong": 0
+      },
+      "boundary": {
+        "accepted": 484,
+        "wrong": 47
+      }
+    },
+    "stress": {
+      "all": {
+        "accepted": 2266,
+        "wrong": 146
+      },
+      "bias": {
+        "accepted": 409,
+        "wrong": 88
+      },
+      "quick": {
+        "accepted": 410,
+        "wrong": 5
+      },
+      "missing": {
+        "accepted": 264,
+        "wrong": 0
+      },
+      "boundary": {
+        "accepted": 392,
+        "wrong": 52
+      }
+    }
+  },
+  "source_hashes": {
+    "BX280": "a5666956d41d338fcaf00861a82f9a63a3167ba5fd7abc105599452540be1dad",
+    "BX285": "9c5d88e097e19573848279edc038204f2bb4cdb0b3d20784682c2f240ade9065",
+    "BX290": "11d5bcd092c50b05c681a4894af2678fd934b6bd113af0ed9f3db52d84cbc980"
+  },
+  "scope": "Recalculated stored outputs and HMM enumeration; not independent external data or original full detector."
+}
