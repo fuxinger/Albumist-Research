@@ -1,0 +1,13 @@
+{
+  "source_commit": "21f6549fdeb795f19351420a90f9643a25d17b62",
+  "images": 35,
+  "logit_range_values": 35035,
+  "embedding_range_values": 17920,
+  "cells": 140,
+  "seed_cosines": 884,
+  "class_ranks": 140,
+  "calibration_rows": 155,
+  "query_decisions": 64,
+  "summary_records": 8,
+  "scope": "Independent stored tensor and score replay, not independent official-model inference or user-intent truth"
+}
