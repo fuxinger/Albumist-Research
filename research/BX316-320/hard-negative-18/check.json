@@ -1,0 +1,143 @@
+{
+  "scope": "Independent recursive enumeration from saved scores, recount and rank-sum AUC; not independent predictor features or neural rerun.",
+  "firstBlob": "85161b649b9967a2b3f8e13c3e9f13208f80e87e",
+  "secondBlob": "ed2790f971e6878349f1b213f17cf56526980af8",
+  "scoreChecks": 103680,
+  "decisions": 51840,
+  "episodeArmChecks": 17280,
+  "auc": {
+    "small": 0.7475,
+    "half": 0.7958333333333333,
+    "mean": 0.7836666666666666,
+    "visual": 0.6516666666666666,
+    "dct": 0.6475833333333333
+  },
+  "checks": {
+    "small": {
+      "jaccard": {
+        "correct": 0,
+        "wrong": 0,
+        "miss": 1440
+      },
+      "weighted": {
+        "correct": 0,
+        "wrong": 0,
+        "miss": 1440
+      },
+      "visual": {
+        "correct": 1244,
+        "wrong": 196,
+        "miss": 196
+      },
+      "mobile": {
+        "correct": 1263,
+        "wrong": 177,
+        "miss": 177
+      },
+      "equal_fusion": {
+        "correct": 1184,
+        "wrong": 156,
+        "miss": 256
+      },
+      "learned_classical": {
+        "correct": 1223,
+        "wrong": 172,
+        "miss": 217
+      },
+      "learned_neural": {
+        "correct": 1263,
+        "wrong": 177,
+        "miss": 177
+      },
+      "hybrid": {
+        "correct": 1251,
+        "wrong": 189,
+        "miss": 189
+      }
+    },
+    "half": {
+      "jaccard": {
+        "correct": 0,
+        "wrong": 0,
+        "miss": 1440
+      },
+      "weighted": {
+        "correct": 0,
+        "wrong": 0,
+        "miss": 1440
+      },
+      "visual": {
+        "correct": 1244,
+        "wrong": 196,
+        "miss": 196
+      },
+      "mobile": {
+        "correct": 1262,
+        "wrong": 178,
+        "miss": 178
+      },
+      "equal_fusion": {
+        "correct": 1194,
+        "wrong": 154,
+        "miss": 246
+      },
+      "learned_classical": {
+        "correct": 1223,
+        "wrong": 172,
+        "miss": 217
+      },
+      "learned_neural": {
+        "correct": 1262,
+        "wrong": 178,
+        "miss": 178
+      },
+      "hybrid": {
+        "correct": 1254,
+        "wrong": 186,
+        "miss": 186
+      }
+    },
+    "mean": {
+      "jaccard": {
+        "correct": 0,
+        "wrong": 0,
+        "miss": 1440
+      },
+      "weighted": {
+        "correct": 0,
+        "wrong": 0,
+        "miss": 1440
+      },
+      "visual": {
+        "correct": 1244,
+        "wrong": 196,
+        "miss": 196
+      },
+      "mobile": {
+        "correct": 1263,
+        "wrong": 177,
+        "miss": 177
+      },
+      "equal_fusion": {
+        "correct": 1195,
+        "wrong": 154,
+        "miss": 245
+      },
+      "learned_classical": {
+        "correct": 1223,
+        "wrong": 172,
+        "miss": 217
+      },
+      "learned_neural": {
+        "correct": 1263,
+        "wrong": 177,
+        "miss": 177
+      },
+      "hybrid": {
+        "correct": 1252,
+        "wrong": 188,
+        "miss": 188
+      }
+    }
+  }
+}
