@@ -1,0 +1,21 @@
+{
+  "result_blob": "e65d151054a6d843e2340cd3d71e4fc7bb59c62a",
+  "verify_blob": "68e280f37a16ecc5f4003b42db5c17d40d67ce5a",
+  "source_blobs": [
+    "8215c91f1aa0c320027a5be0135186523578e99d",
+    "c1526f44d3346bc68302c31c8ed8dedb94974540",
+    "9204dc3c539e13351a49f96d61d13c4650983146",
+    "e4c90fff00921ad868531afccc0d13245cf486d0",
+    "2c9a9c7e72e52a44e8ea9a202d08fbe3a69ed549",
+    "62ee6ddb38c120fc7c1d068fbd971d51a13046b0"
+  ],
+  "check": {
+    "variant": "oracle",
+    "paired": 6,
+    "rankCells": 24,
+    "decisionCells": 96,
+    "transitions": 48,
+    "summaries": 8,
+    "logitValues": 12012
+  }
+}
