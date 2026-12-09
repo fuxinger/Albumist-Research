@@ -60,3 +60,7 @@ Historischer Quellen-Pin: `6b3646546a98bddc542591f2c8f9427b814389b4` (1220 Datei
 
 ## BX310-Z2 — ergänzende Vorschauauswahlforschung
 - Albumist_FORSCHUNGSDELTA_BX245-Z1_BX310-Z2.zip — SHA256 `c4d59bfb93fe1824a2699f6cecaef0aa1d95fe44667ca37b588be7ebd66badb2`, 8230883 Bytes, 18/18 neue Manifestpositionen, 14 Vorgängerstufen 221/221 erneut geprüft, insgesamt 239. BX310-Z1 byteidentisch eingebettet. Keine neue Paketnummer oder vollständige Masterkette.
+
+
+## BX310-Z3 – 2026-12-09
+- `Albumist_FORSCHUNGSDELTA_BX245-Z1_BX310-Z3.zip` — SHA256 `46e7bcc20bf71c925e30210cc3f3d9a3831d7bf30123f4b8e0a539a592b49080`, 8269479 Bytes. 18 neue und 239 Vorgänger-Manifestpositionen verifiziert, 16 verschachtelte Ebenen. BX310-Z2 byteidentisch. BX245-Original fehlt weiterhin, BX145-Außenhashabweichung offen.
