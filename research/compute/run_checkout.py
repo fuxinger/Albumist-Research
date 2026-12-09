@@ -27,7 +27,7 @@ def main():
     p.add_argument('--checkout', type=Path, required=True)
     p.add_argument('--expected-head', required=True)
     p.add_argument('--out', type=Path, required=True)
-    for key in ('source', 'pin', 'decoder', 'model', 'model-half'):
+    for key in ('source', 'pin', 'decoder', 'model', 'model-half', 'prepared', 'resume', 'delta'):
         p.add_argument('--' + key, type=Path)
     p.add_argument('--jobs', type=int, choices=range(1, 5), default=3)
     p.add_argument('--timeout', type=int, default=1800)
@@ -51,7 +51,7 @@ def main():
         p.error('invalid complete stage registry')
     out.mkdir(parents=True, exist_ok=False)
     cmd = base + ['--profile', 'all', '--out', str(out / 'run'), '--jobs', str(a.jobs), '--timeout', str(a.timeout)]
-    for key in ('source', 'pin', 'decoder', 'model', 'model-half'):
+    for key in ('source', 'pin', 'decoder', 'model', 'model-half', 'prepared', 'resume', 'delta'):
         v = getattr(a, key.replace('-', '_'))
         if v is not None:
             cmd += ['--' + key, str(v.resolve())]
@@ -60,27 +60,33 @@ def main():
         rc = subprocess.run(cmd, cwd=root, env=env, stdout=log, stderr=subprocess.STDOUT).returncode
     report = out / 'run/pipeline.json'
     errors, records = [], []
+    expected_aux = set()
+    if any(x.startswith('archive-') for x in expected) and a.prepared is None:
+        expected_aux.add('prepare')
+    if 'archive-fresh' in expected and (a.source is None or a.pin is None):
+        expected_aux.add('restore-source')
     try:
         data = json.loads(report.read_text())
         records = data['stages']
         ids = [r['id'] for r in records]
-        if data['profile'] != 'all' or data['omitted'] or len(ids) != len(set(ids)) or set(ids) != set(expected):
+        if data['profile'] != 'all' or data['omitted'] or len(ids) != len(set(ids)) or set(ids) != set(expected) | expected_aux:
             errors.append('incomplete or inconsistent stage coverage')
         if any(r['status'] not in ('PASS', 'FAIL', 'BLOCKED') for r in records):
             errors.append('invalid status')
     except (OSError, ValueError, KeyError, TypeError) as e:
         errors.append('unreadable report: ' + type(e).__name__)
         records = []
-    counts = {k: sum(r.get('status') == k for r in records) for k in ('PASS', 'FAIL', 'BLOCKED')}
+    counts = {k: sum(r.get('status') == k and r.get('id') in expected for r in records) for k in ('PASS', 'FAIL', 'BLOCKED')}
+    auxiliary = {r['id']: r.get('status') for r in records if r.get('id') in expected_aux}
     if git(root, 'rev-parse', 'HEAD') != a.expected_head or git(root, 'status', '--porcelain', '--untracked-files=all'):
         errors.append('checkout changed during execution')
-    if bool(rc) != bool(counts['FAIL'] or counts['BLOCKED']):
+    if bool(rc) != any(r.get('status') != 'PASS' for r in records):
         errors.append('return code/status disagreement')
     files = sorted(x for x in out.rglob('*') if x.is_file() and not x.is_symlink())
     manifest = {str(x.relative_to(out)): {'sha256': digest(x), 'bytes': x.stat().st_size} for x in files}
     m = out / 'manifest.json'
     m.write_text(json.dumps(manifest, sort_keys=True, indent=2) + '\n')
-    summary = {'head': a.expected_head, 'expected': len(expected), 'counts': counts, 'returncode': rc,
+    summary = {'head': a.expected_head, 'expected': len(expected), 'counts': counts, 'auxiliary': auxiliary, 'returncode': rc,
                'nonpass': [r.get('id') for r in records if r.get('status') != 'PASS'], 'errors': errors,
                'manifest_sha256': digest(m), 'files': len(manifest),
                'pass': not errors and rc == 0 and counts['PASS'] == len(expected),
