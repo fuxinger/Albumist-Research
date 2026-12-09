@@ -6,12 +6,12 @@
   "materializedBytes": 2240568,
   "readbackVerified": 13,
   "overlapWithPreviouslyAcquiredExternal": 3,
-  "additionalUniqueAcrossPrior140": 10,
-  "trackedUniqueAllSources": 150,
+  "additionalUniqueAcrossPrior140": 22,
+  "trackedUniqueAllSources": 162,
   "priorPhysicalMedia": 90,
-  "physicalMediaTotal": 103,
+  "physicalMediaTotal": 115,
   "priorPhysicalPhotos": 88,
-  "physicalPhotosTotal": 101,
+  "physicalPhotosTotal": 113,
   "external76": "not cross-deduplicated",
   "batches": [
     "batch-001.json",
@@ -19,8 +19,22 @@
     "batch-003.json"
   ],
   "readbackHead": "7c890e25da36d13fa994e4a6d6abf2f4f258a5cc",
-  "limits": "13/13 source-declared CC0, readback blob/SHA256/size and strict decode verified; visual privacy/rights/family review and scientific test admission pending; 3 exact overlap prior external XFeat19; 76 historic external separate. No new model inference, paid action, or actual bulk run.",
-  "next": "Use large rights-screened existing datasets preferentially; manual free public-runner bulk workflow still not dispatched. Flickr8k release verified but download 404 through Git connector; noncommercial/redistribution gate unresolved.",
+  "limits": "13 prior source-declared CC0 and 12 source-declared CC BY-SA 3.0 grouped RGB originals; all 25 readback and strict decode verified. Prior 3 external overlap retained. 12 new SHA256 distinct; no prior physical blob overlap; conservative scan all 17 git1000 listed evidence paths returned no hash overlap; historical external76 separate. Rights, privacy, near-duplicate/family, scientific admission remain separate. Only 6 new leaf identities and controlled setting. No new neural model inference or full integrated run.",
+  "next": "Acquire diverse bulk datasets, especially THINGSplus CC0 and separately licensed real scenes; offline grouped PlantVillage importer implemented/tested controls, not bulk executed. 1975 more dedicated verified photos required; no authorized full source checkout or cost-cleared dispatch. Actual ALIKED T16/N16 source bytes fetched; LightGlue weights/runtime and original/semantic comparisons still open.",
   "strictDecodeVerified": 13,
-  "decoderBlob": "1982481806e5fe29bd38cb008297f35731ade20b"
+  "decoderBlob": "1982481806e5fe29bd38cb008297f35731ade20b",
+  "materializedNewDirectoryScope": "13 prior CC0 photos at git2000/photos only; grouped corpus separate nested directory",
+  "plantVillageMaterialized": 12,
+  "plantVillageBytes": 179265,
+  "plantVillageLeafGroups": 6,
+  "plantVillageReadbackVerified": 12,
+  "combinedMaterialized": 25,
+  "combinedMaterializedBytes": 2419833,
+  "combinedStrictDecodeVerified": 25,
+  "combinedReadbackHead": "6551357ac7917711b17a39cef35fdb3e1b9c2ee7",
+  "targetStatus": "BLOCKED",
+  "plantVillageBatches": [
+    "plantvillage/batch-scab.json",
+    "plantvillage/batch-healthy.json"
+  ]
 }

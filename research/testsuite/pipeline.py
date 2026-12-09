@@ -35,14 +35,15 @@ STAGES = {
     'geometry-multiview-replay': ('media', 'Audit saved multiview geometry and fusion evidence, corruption controls'),
     'stereo22-fresh': ('media', 'Reexecute pinned real stereo SIFT/ORB/AKAZE and verify raw evidence'),
     'corpus2000-integrity': ('media', 'Verify and strictly decode every materialized public photo'),
-    'corpus2000-target': ('media', 'Check minimum 2000 physical verified photos, not scientific admission'),
+    'plantvillage-verify': ('media', 'Verify grouped original RGB corpus, provenance, and frozen pixel-pair replay'),
+    'corpus2000-target': ('media', 'Check minimum 2000 physical verified photos across CC0 and grouped corpora, not scientific admission'),
     'importer': ('tools', 'Offline staging controls; no download'),
 }
 PROFILES = {
     'all': list(STAGES),
-    'corpus': ['corpus2000-integrity', 'corpus2000-target'],
+    'corpus': ['corpus2000-integrity', 'plantvillage-verify', 'corpus2000-target'],
     'replay': ['archive-replay', 'media-integrity', 'photo-replay', 'crop-replay', 'localfeatures', 'typed-affinity-replay', 'mobilenet-replay', 'relation-fusion-replay', 'overlap-seeded-replay', 'class-evidence-replay', 'capacity-replay', 'external-tiny-replay', 'bird-resolution-replay', 'auto-crop-replay', 'coco-multilabel-replay', 'full-capacity-replay', 'geometry-orb-xfeat-replay', 'geometry-multiview-replay', 'importer'],
-    'git': ['media-integrity', 'photo-replay', 'crop-replay', 'photo-fresh', 'crop-fresh', 'localfeatures', 'stereo-copy', 'typed-affinity-replay', 'typed-affinity-fresh', 'mobilenet-replay', 'mobilenet-fresh', 'relation-fusion-replay', 'relation-fusion-fresh', 'overlap-seeded-replay', 'overlap-seeded-fresh', 'class-evidence-replay', 'class-evidence-fresh', 'capacity-replay', 'capacity-fresh', 'stereo22-fresh', 'corpus2000-integrity', 'corpus2000-target', 'external-tiny-replay', 'bird-resolution-replay', 'auto-crop-replay', 'coco-multilabel-replay', 'full-capacity-replay', 'geometry-orb-xfeat-replay', 'geometry-multiview-replay', 'importer'],
+    'git': ['media-integrity', 'photo-replay', 'crop-replay', 'photo-fresh', 'crop-fresh', 'localfeatures', 'stereo-copy', 'typed-affinity-replay', 'typed-affinity-fresh', 'mobilenet-replay', 'mobilenet-fresh', 'relation-fusion-replay', 'relation-fusion-fresh', 'overlap-seeded-replay', 'overlap-seeded-fresh', 'class-evidence-replay', 'class-evidence-fresh', 'capacity-replay', 'capacity-fresh', 'stereo22-fresh', 'corpus2000-integrity', 'plantvillage-verify', 'corpus2000-target', 'external-tiny-replay', 'bird-resolution-replay', 'auto-crop-replay', 'coco-multilabel-replay', 'full-capacity-replay', 'geometry-orb-xfeat-replay', 'geometry-multiview-replay', 'importer'],
 }
 # Historical bytes, not a claim that these algorithms meet quality targets.
 LOCAL_RESULT_SHA256 = 'e7e09ffe2a5dc6fecabe525fc94ef53c6b0d5ad7c1829c89557379c90f096057'
@@ -74,7 +75,7 @@ def main():
     selected = set(a.only or PROFILES[a.profile])
     if 'archive-compare' in selected: selected.add('archive-fresh')
     if 'stereo-copy' in selected: selected.add('localfeatures')
-    if 'corpus2000-target' in selected: selected.add('corpus2000-integrity')
+    if 'corpus2000-target' in selected: selected.update(('corpus2000-integrity','plantvillage-verify'))
     root = a.root.resolve(); out = a.out.resolve(); out.mkdir(parents=True, exist_ok=False)
     suite = root/'research/testsuite'; ds = root/'research/datasets'; ex = ds/'experiments'
     py = sys.executable; node = shutil.which('node')
@@ -205,9 +206,12 @@ def main():
             elif name=='corpus2000-integrity':
                 q=suite/'corpus2000_verify.cjs'
                 execute(name,[[node,q,decoder,out/'corpus2000.json']],[node,q,decoder,ds/'git2000/photos'])
+            elif name=='plantvillage-verify':
+                q=suite/'plantvillage_verify.cjs'
+                execute(name,[[node,q,decoder,out/'plantvillage.json']],[node,q,decoder,ds/'git2000/plantvillage/identity_pilot.cjs',ds/'git2000/plantvillage/identity-evidence.json'])
             elif name=='corpus2000-target':
-                if by.get('corpus2000-integrity',{}).get('status')!='PASS':record(name,'BLOCKED','Corpus integrity did not pass');continue
-                n=json.loads((out/'corpus2000.json').read_text())['count']
+                if any(by.get(s,{}).get('status')!='PASS' for s in ('corpus2000-integrity','plantvillage-verify')):record(name,'BLOCKED','Corpus integrity did not pass');continue
+                n=sum(json.loads((out/f).read_text())['count'] for f in ('corpus2000.json','plantvillage.json'))
                 record(name,'PASS' if n>=2000 else 'BLOCKED',f'{n}/2000 actual verified photos; not scientific admission',count=n,target=2000)
             elif name=='importer':
                 execute(name,[[py,ds/'scale10k/test_stage.py']],[ds/'scale10k/test_stage.py',ds/'scale10k/stage_gld.py'])
