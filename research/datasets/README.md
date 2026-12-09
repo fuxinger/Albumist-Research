@@ -32,3 +32,7 @@ As of 949a94e4c06fe113c1219af5bf8db7e254e60b23: 33 actual files / 8,785,513 byte
 
 ## Update MobileNet pilot 02
 64 actual media files / 13,622,219 bytes: 19 natural photos (6,118,947 bytes), 43 ABO JPEGs (5,820,839 bytes), two video encodings (1,682,433 bytes). Ten additional pinned ABO views g012/g013, 1,085,875 bytes, destination SHA256/length/blob verified, all decoded and inferred with actual pinned MobileNet model. 62 photos decoded across studies, not independent albums. Individual rights pending. Model externally pinned, no redistribution. See ../BX311-315/mobilenet-pilot-02/REPORT.md. Original 675 reference records still not all acquired.
+
+
+## Update relation-fusion-03
+74 actual media files / 14,580,613 bytes: 19 natural photos, 53 ABO JPEGs, two video encodings. Ten new g014/g015 images, 958,394 bytes, source and destination SHA256/length/blob verified, actual neural inference completed. Individual rights pending; not natural personal album ground truth. See ../BX311-315/relation-fusion-03/REPORT.md.

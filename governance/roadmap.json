@@ -248,10 +248,11 @@
       "phase": "Albumintelligenz",
       "topic": "Automatische semantische und multimodale Albumerkennung",
       "status": "planned",
-      "work_started": "typed-affinity-01: real catalogue relation and corrupted-context diagnostic, 31 decoded photographs, 15 newly acquired views, separate typed evidence output. No package checkpoint; actual semantic models, user intent and natural album validation remain pending.; mobilenet-pilot-02 actual pretrained quantized ImageNet MobileNet inference on 41 photographs, 10 newly acquired family views; low recall, no selection.",
+      "work_started": "typed-affinity-01: real catalogue relation and corrupted-context diagnostic, 31 decoded photographs, 15 newly acquired views, separate typed evidence output. No package checkpoint; actual semantic models, user intent and natural album validation remain pending.; mobilenet-pilot-02 actual pretrained quantized ImageNet MobileNet inference on 41 photographs, 10 newly acquired family views; low recall, no selection.; relation-fusion-03: 10 additional real photos, 51-image gallery, group-chaining counterexample and verified complete-link tradeoff; no selection.",
       "evidence": [
         "research/BX311-315/typed-affinity-01/REPORT.md",
-        "research/BX311-315/mobilenet-pilot-02/REPORT.md"
+        "research/BX311-315/mobilenet-pilot-02/REPORT.md",
+        "research/BX311-315/relation-fusion-03/REPORT.md"
       ],
       "open": [
         "Rights-cleared natural personal album/event benchmark and user-intent annotations; actual semantic/vision-language models, exact original and optimized OSS/commercial comparisons",

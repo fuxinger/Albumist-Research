@@ -18,12 +18,14 @@ STAGES = {
     'typed-affinity-fresh': ('media', 'Decode and reexecute 31-photo typed-affinity study'),
     'mobilenet-replay': ('media', 'Verify pinned neural embedding comparisons and rankings'),
     'mobilenet-fresh': ('media', 'Reexecute actual MobileNet reference inference on 41 photographs'),
+    'relation-fusion-replay': ('media', 'Verify relation-specific fusion and graph closure regression'),
+    'relation-fusion-fresh': ('media', 'Redo 10 new neural photo inferences and fusion study'),
     'importer': ('tools', 'Offline staging controls; no download'),
 }
 PROFILES = {
     'all': list(STAGES),
-    'replay': ['archive-replay', 'media-integrity', 'photo-replay', 'crop-replay', 'localfeatures', 'typed-affinity-replay', 'mobilenet-replay', 'importer'],
-    'git': ['media-integrity', 'photo-replay', 'crop-replay', 'photo-fresh', 'crop-fresh', 'localfeatures', 'stereo-copy', 'typed-affinity-replay', 'typed-affinity-fresh', 'mobilenet-replay', 'mobilenet-fresh', 'importer'],
+    'replay': ['archive-replay', 'media-integrity', 'photo-replay', 'crop-replay', 'localfeatures', 'typed-affinity-replay', 'mobilenet-replay', 'relation-fusion-replay', 'importer'],
+    'git': ['media-integrity', 'photo-replay', 'crop-replay', 'photo-fresh', 'crop-fresh', 'localfeatures', 'stereo-copy', 'typed-affinity-replay', 'typed-affinity-fresh', 'mobilenet-replay', 'mobilenet-fresh', 'relation-fusion-replay', 'relation-fusion-fresh', 'importer'],
 }
 # Historical bytes, not a claim that these algorithms meet quality targets.
 LOCAL_RESULT_SHA256 = 'e7e09ffe2a5dc6fecabe525fc94ef53c6b0d5ad7c1829c89557379c90f096057'
@@ -143,6 +145,10 @@ def main():
                 q=root/'research/BX311-315/mobilenet-pilot-02/reproduce.cjs'
                 if name=='mobilenet-fresh' and 'media-integrity' in by and by['media-integrity']['status']!='PASS':record(name,'BLOCKED','Media integrity did not pass');continue
                 execute(name,[[node,q]+(['--fresh',decoder,model] if name=='mobilenet-fresh' else [])],[node,q]+([decoder,model] if name=='mobilenet-fresh' else []))
+            elif name in ('relation-fusion-replay','relation-fusion-fresh'):
+                q=root/'research/BX311-315/relation-fusion-03/reproduce.cjs'
+                if name=='relation-fusion-fresh' and 'media-integrity' in by and by['media-integrity']['status']!='PASS':record(name,'BLOCKED','Media integrity did not pass');continue
+                execute(name,[[node,q]+(['--fresh',decoder,model] if name=='relation-fusion-fresh' else [])],[node,q]+([decoder,model] if name=='relation-fusion-fresh' else []))
             elif name=='importer':
                 execute(name,[[py,ds/'scale10k/test_stage.py']],[ds/'scale10k/test_stage.py',ds/'scale10k/stage_gld.py'])
     return int(any(r['status']!='PASS' for r in records))
