@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "as_of": "2026-12-09",
-  "last_checkpoint": 290,
+  "last_checkpoint": 305,
   "plan_type": "minimum_provisional",
   "packages": [
     {
@@ -184,7 +184,12 @@
       "end": 295,
       "phase": "Reiseintelligenz",
       "topic": "Semantisches Ortsverständnis und Kapitelbildung",
-      "status": "planned"
+      "status": "checkpoint_partial",
+      "open": [
+        "Independent natural place/episode annotations, actual permitted model comparison and original reference on same inputs",
+        "Source correlation and shared bias; gate1 stress failure, gate2 very low coverage; chapter cue/hybrid no benefit",
+        "Native, commercial, UX and human review; no product selection"
+      ]
     },
     {
       "id": "BX296–300",
@@ -192,7 +197,12 @@
       "end": 300,
       "phase": "Reiseintelligenz",
       "topic": "Reiseidentität, wiederkehrende Reisen und Änderungen",
-      "status": "planned"
+      "status": "checkpoint_partial",
+      "open": [
+        "Actual original revision engine, complex lineage and recurring trips with symmetric corruption and independent natural data",
+        "Gate canonical corruption, ambiguous overlapping histories, stale authority; Jaccard result confounded",
+        "Native rights/scope/recovery and user review; no selection"
+      ]
     },
     {
       "id": "BX301–305",
@@ -200,7 +210,12 @@
       "end": 305,
       "phase": "Reiseintelligenz",
       "topic": "Hybridverfahren, Optimierung und unabhängige Gegenexperimente",
-      "status": "planned"
+      "status": "checkpoint_partial",
+      "open": [
+        "Independent natural holdouts, actual original detector and strong temporal/multimodal baselines, real commercial and native tests",
+        "No candidate meets stress target; twins nonidentifiable; need actual evidence/provenance and review UX",
+        "Actual model inference remains prioritized; no product or algorithm selection"
+      ]
     },
     {
       "id": "BX306–310",
