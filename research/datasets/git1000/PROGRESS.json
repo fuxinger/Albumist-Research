@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-09",
+  "scope": "Owner target 1000 real verified media; progress only",
+  "anchor": "faf9ec6af16643086f19cd69ec734526b2cf4080",
+  "priorCommittedCount": 90,
+  "newVerified": 12,
+  "uniqueAcrossCommittedAndNew": 102,
+  "verifiedBytes": 4648701,
+  "newBatches": [
+    "research/datasets/git1000/batch-001.json",
+    "research/datasets/git1000/batch-002.json",
+    "research/datasets/git1000/batch-003.json"
+  ],
+  "candidateSources": [
+    {
+      "repo": "gudoshnikovn/libphash-site-corpus",
+      "ref": "8969aa7af09b3e400395669ae35d3936fb446a90",
+      "treeFiles": 675,
+      "photos": 200,
+      "catalogue": 475
+    },
+    {
+      "repo": "imazen/imazen-26-originals",
+      "branches": [
+        {
+          "branch": "train",
+          "ref": "9c940538a94bcd6fa61ce89e8bd403f4c3d375ef",
+          "originalPhotoCandidates": 155
+        },
+        {
+          "branch": "validate",
+          "ref": "091ae5a37537bfd25ea79a7dda6de8149696ce28",
+          "originalPhotoCandidates": 96
+        },
+        {
+          "branch": "test",
+          "ref": "2f31cc7f54642964bcbf81e9836e77e3bc8e7f8a",
+          "originalPhotoCandidates": 63
+        }
+      ],
+      "license": "PD-own, item-level checks required",
+      "keepFamiliesTogether": true
+    },
+    {
+      "repo": "gianni-rosato/gb82-image-set",
+      "ref": "502f9f94cb73d1ad5c89ce06fe6b100d0a27df8f",
+      "documentedDistinctImages": 25,
+      "photographicUpperBound": 21,
+      "excludeHumanPortraits": 2,
+      "license": "CC0; alternative encodings not independent images"
+    }
+  ],
+  "limits": [
+    "Only actual fetched bytes count, not tree inventory. 76 previous external benchmark photos tracked separately until combined deduplication.",
+    "No final rights, privacy, annotation, decode, family-split or quality admission implied.",
+    "Initial 16-image attempt exceeded tool-call budget; committed small batches succeeded. Direct local DNS remains unavailable, Git connector works. No background transfer."
+  ],
+  "next": "Prioritize actual bulk Git archive access where possible, otherwise bounded resumable batches; build verified dataset with genuine diversity, family/rights screening and annotated independent multi-object scenes; run real comparisons rather than repetitive preparatory tests."
+}
