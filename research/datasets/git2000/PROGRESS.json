@@ -6,12 +6,12 @@
   "materializedBytes": 2240568,
   "readbackVerified": 13,
   "overlapWithPreviouslyAcquiredExternal": 3,
-  "additionalUniqueAcrossPrior140": 38,
-  "trackedUniqueAllSources": 178,
+  "additionalUniqueAcrossPrior140": 42,
+  "trackedUniqueAllSources": 182,
   "priorPhysicalMedia": 90,
-  "physicalMediaTotal": 131,
+  "physicalMediaTotal": 135,
   "priorPhysicalPhotos": 88,
-  "physicalPhotosTotal": 129,
+  "physicalPhotosTotal": 133,
   "external76": "not cross-deduplicated",
   "batches": [
     "batch-001.json",
@@ -19,7 +19,7 @@
     "batch-003.json"
   ],
   "readbackHead": "7c890e25da36d13fa994e4a6d6abf2f4f258a5cc",
-  "limits": "13 prior CC0 and 28 CC BY-SA 3.0 grouped RGB originals; 41/41 verified. New identity-hybrid-25 adds 16 original photos, 8 leaf identities, 324844 bytes; no exact SHA256/blob overlap against 17 listed git1000 manifests, 5 older target manifests, and 115 prior physical media. Historical external76 separately unresolved; rights, near-duplicate/family, scientific admission separate. See research/BX316-320/identity-hybrid-25/REPORT.md. No modern neural inference or full integrated run.",
+  "limits": "13 prior CC0 and 28 CC BY-SA 3.0 grouped RGB originals; 41/41 verified. New identity-hybrid-25 adds 16 original photos, 8 leaf identities, 324844 bytes; no exact SHA256/blob overlap against 17 listed git1000 manifests, 5 older target manifests, and 115 prior physical media. Historical external76 separately unresolved; rights, near-duplicate/family, scientific admission separate. See research/BX316-320/identity-hybrid-25/REPORT.md. No modern neural inference or full integrated run. Four additional external natural photos independently stored/read back in commons-routing26, separate from 41 integrated target photos. See architecture-routing-26/REPORT.md.",
   "next": "1959 further verified dedicated real photos, prioritize diverse natural annotated bulk source/direct authorized checkout. Existing offline importer tested on fixtures; no new bulk execution or cost-cleared dispatch. ALIKED N16+LightGlue, semantic, original and conditional hybrid comparisons on independent data remain mandatory.",
   "strictDecodeVerified": 13,
   "decoderBlob": "1982481806e5fe29bd38cb008297f35731ade20b",
@@ -40,5 +40,14 @@
     "plantvillage/batch-hybrid25-grape-b.json",
     "plantvillage/batch-hybrid25-tomato-a.json",
     "plantvillage/batch-hybrid25-tomato-b.json"
-  ]
+  ],
+  "separateCommonsRouting26": {
+    "photos": 4,
+    "bytes": 337870,
+    "strictReadback": 4,
+    "manifest": "research/datasets/commons-routing26/manifest.json",
+    "readback": "fccd085679b944a9f6b2ebe1952701e120c93e0f",
+    "integratedTargetCount": 0,
+    "scope": "Rights-attributed resized external natural photos; not yet admitted to integrated target verifier."
+  }
 }
