@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-09",
+  "source": "Shiaoming/ALIKED",
+  "ref": "683d7c65197395c0b3f01ebe76e1084a27e73a65",
+  "path": "models/aliked-t16.pth",
+  "blob": "97822f50c8458b5a92a678f6d9ad747c5c1989c7",
+  "bytes": 794859,
+  "sha256": "56782336919db220144a884e710e2b6af13b3b8f8da15b915a239078ab471085",
+  "zip": {
+    "entries": 78,
+    "tensorStorages": 76,
+    "centralDirectoryBytes": 4983
+  },
+  "scope": "actual official checkpoint bytes fetched and SHA256 computed inside connector; no model unpickling, tensor validation, local transfer, inference, or redistribution",
+  "license": "BSD-3-Clause source repository; checkpoint usage terms to verify before product admission",
+  "localRuntime": "PyTorch and OpenCV installed; no LightGlue/kornia/onnxruntime/transformers and no cached torch/HF weights",
+  "localTransfer": "container.download refused URL; web open binary unavailable"
+}
