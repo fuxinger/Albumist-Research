@@ -1,15 +1,20 @@
 {
   "date": "2026-12-09",
   "scope": "Owner target 1000 real verified media; progress only",
-  "anchor": "faf9ec6af16643086f19cd69ec734526b2cf4080",
+  "anchor": "065d18c53b84f1d90aa84867cc8110d27551b50d",
   "priorCommittedCount": 90,
-  "newVerified": 12,
-  "uniqueAcrossCommittedAndNew": 102,
-  "verifiedBytes": 4648701,
+  "newVerified": 32,
+  "uniqueAcrossCommittedAndNew": 122,
+  "verifiedBytes": 7758524,
   "newBatches": [
     "research/datasets/git1000/batch-001.json",
     "research/datasets/git1000/batch-002.json",
-    "research/datasets/git1000/batch-003.json"
+    "research/datasets/git1000/batch-003.json",
+    "research/BX316-320/hard-negative-18/protocol.json",
+    "research/BX316-320/hard-negative-18/features-0.json",
+    "research/BX316-320/hard-negative-18/features-1.json",
+    "research/BX316-320/hard-negative-18/features-2.json",
+    "research/BX316-320/hard-negative-18/features-3.json"
   ],
   "candidateSources": [
     {
@@ -55,5 +60,13 @@
     "No final rights, privacy, annotation, decode, family-split or quality admission implied.",
     "Initial 16-image attempt exceeded tool-call budget; committed small batches succeeded. Direct local DNS remains unavailable, Git connector works. No background transfer."
   ],
-  "next": "Prioritize actual bulk Git archive access where possible, otherwise bounded resumable batches; build verified dataset with genuine diversity, family/rights screening and annotated independent multi-object scenes; run real comparisons rather than repetitive preparatory tests."
+  "next": "Prioritize actual bulk Git archive access where possible, otherwise bounded resumable batches; build verified dataset with genuine diversity, family/rights screening and annotated independent multi-object scenes; run real comparisons rather than repetitive preparatory tests.",
+  "latest": {
+    "scope": "20 new real CC BY 4.0 source-declared footwear photographs fetched and hash/size/blob verified, all strictly decoded and actual model inference twice; not mirrored; individual rights and natural-event relevance pending",
+    "images": 20,
+    "newInferences": 40,
+    "sourceEvidence": "2d3be91e2af8a7a3cfdd59703d9b2a7177ee070b",
+    "secondModelEvidence": "80ebf0289c39bbd10bda5fb2025560dc6afc5ea1",
+    "independentAssignmentCheck": "065d18c53b84f1d90aa84867cc8110d27551b50d"
+  }
 }
