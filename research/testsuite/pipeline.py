@@ -34,12 +34,15 @@ STAGES = {
     'geometry-orb-xfeat-replay': ('media', 'Audit saved ORB/XFeat match and fusion evidence, corruption controls'),
     'geometry-multiview-replay': ('media', 'Audit saved multiview geometry and fusion evidence, corruption controls'),
     'stereo22-fresh': ('media', 'Reexecute pinned real stereo SIFT/ORB/AKAZE and verify raw evidence'),
+    'corpus2000-integrity': ('media', 'Verify and strictly decode every materialized public photo'),
+    'corpus2000-target': ('media', 'Check minimum 2000 physical verified photos, not scientific admission'),
     'importer': ('tools', 'Offline staging controls; no download'),
 }
 PROFILES = {
     'all': list(STAGES),
+    'corpus': ['corpus2000-integrity', 'corpus2000-target'],
     'replay': ['archive-replay', 'media-integrity', 'photo-replay', 'crop-replay', 'localfeatures', 'typed-affinity-replay', 'mobilenet-replay', 'relation-fusion-replay', 'overlap-seeded-replay', 'class-evidence-replay', 'capacity-replay', 'external-tiny-replay', 'bird-resolution-replay', 'auto-crop-replay', 'coco-multilabel-replay', 'full-capacity-replay', 'geometry-orb-xfeat-replay', 'geometry-multiview-replay', 'importer'],
-    'git': ['media-integrity', 'photo-replay', 'crop-replay', 'photo-fresh', 'crop-fresh', 'localfeatures', 'stereo-copy', 'typed-affinity-replay', 'typed-affinity-fresh', 'mobilenet-replay', 'mobilenet-fresh', 'relation-fusion-replay', 'relation-fusion-fresh', 'overlap-seeded-replay', 'overlap-seeded-fresh', 'class-evidence-replay', 'class-evidence-fresh', 'capacity-replay', 'capacity-fresh', 'stereo22-fresh', 'external-tiny-replay', 'bird-resolution-replay', 'auto-crop-replay', 'coco-multilabel-replay', 'full-capacity-replay', 'geometry-orb-xfeat-replay', 'geometry-multiview-replay', 'importer'],
+    'git': ['media-integrity', 'photo-replay', 'crop-replay', 'photo-fresh', 'crop-fresh', 'localfeatures', 'stereo-copy', 'typed-affinity-replay', 'typed-affinity-fresh', 'mobilenet-replay', 'mobilenet-fresh', 'relation-fusion-replay', 'relation-fusion-fresh', 'overlap-seeded-replay', 'overlap-seeded-fresh', 'class-evidence-replay', 'class-evidence-fresh', 'capacity-replay', 'capacity-fresh', 'stereo22-fresh', 'corpus2000-integrity', 'corpus2000-target', 'external-tiny-replay', 'bird-resolution-replay', 'auto-crop-replay', 'coco-multilabel-replay', 'full-capacity-replay', 'geometry-orb-xfeat-replay', 'geometry-multiview-replay', 'importer'],
 }
 # Historical bytes, not a claim that these algorithms meet quality targets.
 LOCAL_RESULT_SHA256 = 'e7e09ffe2a5dc6fecabe525fc94ef53c6b0d5ad7c1829c89557379c90f096057'
@@ -71,6 +74,7 @@ def main():
     selected = set(a.only or PROFILES[a.profile])
     if 'archive-compare' in selected: selected.add('archive-fresh')
     if 'stereo-copy' in selected: selected.add('localfeatures')
+    if 'corpus2000-target' in selected: selected.add('corpus2000-integrity')
     root = a.root.resolve(); out = a.out.resolve(); out.mkdir(parents=True, exist_ok=False)
     suite = root/'research/testsuite'; ds = root/'research/datasets'; ex = ds/'experiments'
     py = sys.executable; node = shutil.which('node')
@@ -198,6 +202,13 @@ def main():
             elif name=='stereo22-fresh':
                 q=suite/'stereo22_verify.py'; study=root/'research/BX316-320/stereo-22/study.py'
                 execute(name,[[py,q,'--study',study,'--out',out/'stereo22-fresh']],[q,study])
+            elif name=='corpus2000-integrity':
+                q=suite/'corpus2000_verify.cjs'
+                execute(name,[[node,q,decoder,out/'corpus2000.json']],[node,q,decoder,ds/'git2000/photos'])
+            elif name=='corpus2000-target':
+                if by.get('corpus2000-integrity',{}).get('status')!='PASS':record(name,'BLOCKED','Corpus integrity did not pass');continue
+                n=json.loads((out/'corpus2000.json').read_text())['count']
+                record(name,'PASS' if n>=2000 else 'BLOCKED',f'{n}/2000 actual verified photos; not scientific admission',count=n,target=2000)
             elif name=='importer':
                 execute(name,[[py,ds/'scale10k/test_stage.py']],[ds/'scale10k/test_stage.py',ds/'scale10k/stage_gld.py'])
     return int(any(r['status']!='PASS' for r in records))

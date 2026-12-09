@@ -2,22 +2,25 @@
   "date": "2026-12-09",
   "target": 2000,
   "scope": "Owner requires actual photo bytes in Git; target is 2000 in git2000 alone, not links",
-  "materializedNewDirectory": 9,
-  "materializedBytes": 1381613,
-  "readbackVerified": 9,
+  "materializedNewDirectory": 13,
+  "materializedBytes": 2240568,
+  "readbackVerified": 13,
   "overlapWithPreviouslyAcquiredExternal": 3,
-  "additionalUniqueAcrossPrior140": 6,
-  "trackedUniqueAllSources": 146,
+  "additionalUniqueAcrossPrior140": 10,
+  "trackedUniqueAllSources": 150,
   "priorPhysicalMedia": 90,
-  "physicalMediaTotal": 99,
+  "physicalMediaTotal": 103,
   "priorPhysicalPhotos": 88,
-  "physicalPhotosTotal": 97,
+  "physicalPhotosTotal": 101,
   "external76": "not cross-deduplicated",
   "batches": [
     "batch-001.json",
-    "batch-002.json"
+    "batch-002.json",
+    "batch-003.json"
   ],
-  "readbackHead": "1559205d67fb5cc33ba7f9e5745a8ae5cc8d50e9",
-  "limits": "source-declared CC0, JPEG SOI and SHA256 verified, full decode and item-level visual privacy/rights/family review pending. No new inference counted. No paid CI or actual bulk run.",
-  "next": "Manual bulk acquisition to 2000 photos in git2000, verify and audit before experimental admission."
+  "readbackHead": "7c890e25da36d13fa994e4a6d6abf2f4f258a5cc",
+  "limits": "13/13 source-declared CC0, readback blob/SHA256/size and strict decode verified; visual privacy/rights/family review and scientific test admission pending; 3 exact overlap prior external XFeat19; 76 historic external separate. No new model inference, paid action, or actual bulk run.",
+  "next": "Use large rights-screened existing datasets preferentially; manual free public-runner bulk workflow still not dispatched. Flickr8k release verified but download 404 through Git connector; noncommercial/redistribution gate unresolved.",
+  "strictDecodeVerified": 13,
+  "decoderBlob": "1982481806e5fe29bd38cb008297f35731ade20b"
 }

@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-09",
+  "anchor": "7c890e25da36d13fa994e4a6d6abf2f4f258a5cc",
+  "scope": "Actual Git readback of all 13 binary photos and strict jpeg-js decoding using same core functions committed in corpus2000_verify.cjs; Node checkout wrapper and full central pipeline not executed.",
+  "codeBlob": "c6be8d96eeee10225bd061f21c191262bb262da6",
+  "decoderBlob": "1982481806e5fe29bd38cb008297f35731ade20b",
+  "count": 13,
+  "bytes": 2240568,
+  "decoded": 13,
+  "negativeControls": 2,
+  "dimensions": [
+    [
+      1280,
+      614
+    ],
+    [
+      1280,
+      646
+    ],
+    [
+      960,
+      1420
+    ],
+    [
+      1280,
+      850
+    ],
+    [
+      960,
+      1091
+    ],
+    [
+      1280,
+      506
+    ],
+    [
+      1280,
+      960
+    ],
+    [
+      1280,
+      923
+    ],
+    [
+      960,
+      1440
+    ],
+    [
+      1280,
+      853
+    ],
+    [
+      1280,
+      470
+    ],
+    [
+      1280,
+      1280
+    ],
+    [
+      1280,
+      875
+    ]
+  ],
+  "target": 2000,
+  "targetStatus": "BLOCKED: only 13 physical verified photos in this directory"
+}
