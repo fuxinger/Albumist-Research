@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-09",
+  "base": "d09b33683837df49a0b25949a4b7856a28c4ba25",
+  "hypothesis": "Class-aware maximum-cardinality one-to-one matching avoids order-dependent false misses in overlapping-object evaluations; not a neural quality test.",
+  "scope": "Fixed operating-point evaluation for future local detector/hybrid arms, with exhaustive human labels only. Coordinates normalized xyxy, positive area, within image. Class IDs nonempty exact strings from a supplied shared vocabulary; scores [0,1]. All predictions/truth validated even below threshold. Score >=0.5, IoU >=0.5, no NMS or calibration inside evaluator. Thresholds diagnostic, not chosen from observed cases. No AP claim. Empty prediction = abstention, not automatically correct; negative image false positives separate. No synthetic inference or private data.",
+  "tests": [
+    "two classes overlap",
+    "same-class duplicate",
+    "ambiguous assignment where greedy fails",
+    "score threshold inclusion",
+    "IoU threshold inclusion",
+    "negative false positive",
+    "negative abstention",
+    "positive abstention",
+    "wrong class",
+    "malformed input rejection",
+    "permutation invariance",
+    "independent exhaustive matching of all 3x3 bipartite graphs (512)"
+  ],
+  "success": "All declared cases pass, brute-force cardinality equal for all 512 graphs; malformed records fail closed. No modern model run unless pinned weights and runtime available."
+}
