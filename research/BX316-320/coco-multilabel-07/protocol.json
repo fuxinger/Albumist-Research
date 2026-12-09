@@ -1,0 +1,2086 @@
+{
+  "date": "2026-12-09",
+  "source": {
+    "repo": "lizhogn/tiny_coco_dataset",
+    "ref": "68523ddd6c27f9ba5d2f0caf7f6fe95cc2c99311",
+    "path": "tiny_coco/annotations/instances_val2017.json",
+    "blob": "e54a8d46d6f6ce559d87cbfea1c2c60ee02c5f66"
+  },
+  "selection": "All 20 mirror val2017 instance records with license ID 4/5 (CC BY/CC BY-SA), long edge >=500, short edge >=320, ascending COCO ID; no replacement, no inference-based exclusion. Metadata rights screen only, no individual Flickr rights confirmation; no source image redistribution. 50-image convenience mirror, not representative; training overlap and source-family independence unverified. Empty annotation records retained but excluded from negative metrics. No claim of high-resolution personal albums.",
+  "hypothesis": "Fixed half MobileNet full vs equal-size center vs frozen gradient crop: compare bird/animal membership and false accepts with COCO instance annotation proxy, no recalibration. Additional oracle largest annotated animal bbox by bbox area, ties smallest annotation ID, diagnostic only on positive images; compare center/auto coverage of every annotated animal box, not only largest. COCO animal categories 16..25, bird=16; negatives mean no annotated target in nonempty annotation records, not verified absence. ImageNet animal vocabulary broader than COCO, retain false accepts as proxies. Report per-image multi-object label counts, paired transitions, exact sets and abstentions, failures, no selection.",
+  "model": "Coral half 0.5/160 and decoder and localize.js exact pins from auto-crop-06; capacity-03 frozen class-pooled and class-album cutoffs, closure separately.",
+  "licenses": [
+    {
+      "url": "http:\\/\\/creativecommons.org\\/licenses\\/by\\/2.0\\/",
+      "id": 4,
+      "name": "Attribution License"
+    },
+    {
+      "url": "http:\\/\\/creativecommons.org\\/licenses\\/by-sa\\/2.0\\/",
+      "id": 5,
+      "name": "Attribution-ShareAlike License"
+    }
+  ],
+  "categories": [
+    {
+      "supercategory": "person",
+      "id": 1,
+      "name": "person"
+    },
+    {
+      "supercategory": "vehicle",
+      "id": 2,
+      "name": "bicycle"
+    },
+    {
+      "supercategory": "vehicle",
+      "id": 3,
+      "name": "car"
+    },
+    {
+      "supercategory": "vehicle",
+      "id": 4,
+      "name": "motorcycle"
+    },
+    {
+      "supercategory": "vehicle",
+      "id": 5,
+      "name": "airplane"
+    },
+    {
+      "supercategory": "vehicle",
+      "id": 6,
+      "name": "bus"
+    },
+    {
+      "supercategory": "vehicle",
+      "id": 7,
+      "name": "train"
+    },
+    {
+      "supercategory": "vehicle",
+      "id": 8,
+      "name": "truck"
+    },
+    {
+      "supercategory": "vehicle",
+      "id": 9,
+      "name": "boat"
+    },
+    {
+      "supercategory": "outdoor",
+      "id": 10,
+      "name": "traffic light"
+    },
+    {
+      "supercategory": "outdoor",
+      "id": 11,
+      "name": "fire hydrant"
+    },
+    {
+      "supercategory": "outdoor",
+      "id": 13,
+      "name": "stop sign"
+    },
+    {
+      "supercategory": "outdoor",
+      "id": 14,
+      "name": "parking meter"
+    },
+    {
+      "supercategory": "outdoor",
+      "id": 15,
+      "name": "bench"
+    },
+    {
+      "supercategory": "animal",
+      "id": 16,
+      "name": "bird"
+    },
+    {
+      "supercategory": "animal",
+      "id": 17,
+      "name": "cat"
+    },
+    {
+      "supercategory": "animal",
+      "id": 18,
+      "name": "dog"
+    },
+    {
+      "supercategory": "animal",
+      "id": 19,
+      "name": "horse"
+    },
+    {
+      "supercategory": "animal",
+      "id": 20,
+      "name": "sheep"
+    },
+    {
+      "supercategory": "animal",
+      "id": 21,
+      "name": "cow"
+    },
+    {
+      "supercategory": "animal",
+      "id": 22,
+      "name": "elephant"
+    },
+    {
+      "supercategory": "animal",
+      "id": 23,
+      "name": "bear"
+    },
+    {
+      "supercategory": "animal",
+      "id": 24,
+      "name": "zebra"
+    },
+    {
+      "supercategory": "animal",
+      "id": 25,
+      "name": "giraffe"
+    },
+    {
+      "supercategory": "accessory",
+      "id": 27,
+      "name": "backpack"
+    },
+    {
+      "supercategory": "accessory",
+      "id": 28,
+      "name": "umbrella"
+    },
+    {
+      "supercategory": "accessory",
+      "id": 31,
+      "name": "handbag"
+    },
+    {
+      "supercategory": "accessory",
+      "id": 32,
+      "name": "tie"
+    },
+    {
+      "supercategory": "accessory",
+      "id": 33,
+      "name": "suitcase"
+    },
+    {
+      "supercategory": "sports",
+      "id": 34,
+      "name": "frisbee"
+    },
+    {
+      "supercategory": "sports",
+      "id": 35,
+      "name": "skis"
+    },
+    {
+      "supercategory": "sports",
+      "id": 36,
+      "name": "snowboard"
+    },
+    {
+      "supercategory": "sports",
+      "id": 37,
+      "name": "sports ball"
+    },
+    {
+      "supercategory": "sports",
+      "id": 38,
+      "name": "kite"
+    },
+    {
+      "supercategory": "sports",
+      "id": 39,
+      "name": "baseball bat"
+    },
+    {
+      "supercategory": "sports",
+      "id": 40,
+      "name": "baseball glove"
+    },
+    {
+      "supercategory": "sports",
+      "id": 41,
+      "name": "skateboard"
+    },
+    {
+      "supercategory": "sports",
+      "id": 42,
+      "name": "surfboard"
+    },
+    {
+      "supercategory": "sports",
+      "id": 43,
+      "name": "tennis racket"
+    },
+    {
+      "supercategory": "kitchen",
+      "id": 44,
+      "name": "bottle"
+    },
+    {
+      "supercategory": "kitchen",
+      "id": 46,
+      "name": "wine glass"
+    },
+    {
+      "supercategory": "kitchen",
+      "id": 47,
+      "name": "cup"
+    },
+    {
+      "supercategory": "kitchen",
+      "id": 48,
+      "name": "fork"
+    },
+    {
+      "supercategory": "kitchen",
+      "id": 49,
+      "name": "knife"
+    },
+    {
+      "supercategory": "kitchen",
+      "id": 50,
+      "name": "spoon"
+    },
+    {
+      "supercategory": "kitchen",
+      "id": 51,
+      "name": "bowl"
+    },
+    {
+      "supercategory": "food",
+      "id": 52,
+      "name": "banana"
+    },
+    {
+      "supercategory": "food",
+      "id": 53,
+      "name": "apple"
+    },
+    {
+      "supercategory": "food",
+      "id": 54,
+      "name": "sandwich"
+    },
+    {
+      "supercategory": "food",
+      "id": 55,
+      "name": "orange"
+    },
+    {
+      "supercategory": "food",
+      "id": 56,
+      "name": "broccoli"
+    },
+    {
+      "supercategory": "food",
+      "id": 57,
+      "name": "carrot"
+    },
+    {
+      "supercategory": "food",
+      "id": 58,
+      "name": "hot dog"
+    },
+    {
+      "supercategory": "food",
+      "id": 59,
+      "name": "pizza"
+    },
+    {
+      "supercategory": "food",
+      "id": 60,
+      "name": "donut"
+    },
+    {
+      "supercategory": "food",
+      "id": 61,
+      "name": "cake"
+    },
+    {
+      "supercategory": "furniture",
+      "id": 62,
+      "name": "chair"
+    },
+    {
+      "supercategory": "furniture",
+      "id": 63,
+      "name": "couch"
+    },
+    {
+      "supercategory": "furniture",
+      "id": 64,
+      "name": "potted plant"
+    },
+    {
+      "supercategory": "furniture",
+      "id": 65,
+      "name": "bed"
+    },
+    {
+      "supercategory": "furniture",
+      "id": 67,
+      "name": "dining table"
+    },
+    {
+      "supercategory": "furniture",
+      "id": 70,
+      "name": "toilet"
+    },
+    {
+      "supercategory": "electronic",
+      "id": 72,
+      "name": "tv"
+    },
+    {
+      "supercategory": "electronic",
+      "id": 73,
+      "name": "laptop"
+    },
+    {
+      "supercategory": "electronic",
+      "id": 74,
+      "name": "mouse"
+    },
+    {
+      "supercategory": "electronic",
+      "id": 75,
+      "name": "remote"
+    },
+    {
+      "supercategory": "electronic",
+      "id": 76,
+      "name": "keyboard"
+    },
+    {
+      "supercategory": "electronic",
+      "id": 77,
+      "name": "cell phone"
+    },
+    {
+      "supercategory": "appliance",
+      "id": 78,
+      "name": "microwave"
+    },
+    {
+      "supercategory": "appliance",
+      "id": 79,
+      "name": "oven"
+    },
+    {
+      "supercategory": "appliance",
+      "id": 80,
+      "name": "toaster"
+    },
+    {
+      "supercategory": "appliance",
+      "id": 81,
+      "name": "sink"
+    },
+    {
+      "supercategory": "appliance",
+      "id": 82,
+      "name": "refrigerator"
+    },
+    {
+      "supercategory": "indoor",
+      "id": 84,
+      "name": "book"
+    },
+    {
+      "supercategory": "indoor",
+      "id": 85,
+      "name": "clock"
+    },
+    {
+      "supercategory": "indoor",
+      "id": 86,
+      "name": "vase"
+    },
+    {
+      "supercategory": "indoor",
+      "id": 87,
+      "name": "scissors"
+    },
+    {
+      "supercategory": "indoor",
+      "id": 88,
+      "name": "teddy bear"
+    },
+    {
+      "supercategory": "indoor",
+      "id": 89,
+      "name": "hair drier"
+    },
+    {
+      "supercategory": "indoor",
+      "id": 90,
+      "name": "toothbrush"
+    }
+  ],
+  "selected": [
+    {
+      "license": 4,
+      "file_name": "000000006818.jpg",
+      "coco_url": "http://images.cocodataset.org/val2017/000000006818.jpg",
+      "height": 640,
+      "width": 427,
+      "date_captured": "2013-11-15 01:52:52",
+      "flickr_url": "http://farm3.staticflickr.com/2318/2068039201_b967c69504_z.jpg",
+      "id": 6818,
+      "annotations": [
+        {
+          "id": 1094825,
+          "category_id": 70,
+          "bbox": [
+            186.97,
+            471.83,
+            100.67,
+            56.09
+          ],
+          "iscrowd": 0,
+          "area": 3762.6392999999994
+        }
+      ],
+      "labels": [
+        70
+      ],
+      "flickrId": "2068039201"
+    },
+    {
+      "license": 5,
+      "file_name": "000000041888.jpg",
+      "coco_url": "http://images.cocodataset.org/val2017/000000041888.jpg",
+      "height": 480,
+      "width": 640,
+      "date_captured": "2013-11-17 05:17:27",
+      "flickr_url": "http://farm3.staticflickr.com/2838/9552386421_f1ccb033d6_z.jpg",
+      "id": 41888,
+      "annotations": [
+        {
+          "id": 36154,
+          "category_id": 16,
+          "bbox": [
+            195.96,
+            206.85,
+            132.62,
+            99.95
+          ],
+          "iscrowd": 0,
+          "area": 6255.884749999998
+        },
+        {
+          "id": 42626,
+          "category_id": 16,
+          "bbox": [
+            290.93,
+            238.92,
+            97.99,
+            108.74
+          ],
+          "iscrowd": 0,
+          "area": 4611.160100000001
+        },
+        {
+          "id": 42791,
+          "category_id": 16,
+          "bbox": [
+            373.68,
+            252.9,
+            161.03,
+            117.68
+          ],
+          "iscrowd": 0,
+          "area": 9503.442899999998
+        }
+      ],
+      "labels": [
+        16
+      ],
+      "flickrId": "9552386421"
+    },
+    {
+      "license": 4,
+      "file_name": "000000058636.jpg",
+      "coco_url": "http://images.cocodataset.org/val2017/000000058636.jpg",
+      "height": 640,
+      "width": 634,
+      "date_captured": "2013-11-17 04:21:31",
+      "flickr_url": "http://farm3.staticflickr.com/2753/5744540082_707eaf8887_z.jpg",
+      "id": 58636,
+      "annotations": [],
+      "labels": [],
+      "flickrId": "5744540082"
+    },
+    {
+      "license": 4,
+      "file_name": "000000122745.jpg",
+      "coco_url": "http://images.cocodataset.org/val2017/000000122745.jpg",
+      "height": 640,
+      "width": 480,
+      "date_captured": "2013-11-17 09:58:05",
+      "flickr_url": "http://farm2.staticflickr.com/1028/1143164889_bf35e363ed_z.jpg",
+      "id": 122745,
+      "annotations": [
+        {
+          "id": 271021,
+          "category_id": 13,
+          "bbox": [
+            216.24,
+            110.29,
+            140.77,
+            142.23
+          ],
+          "iscrowd": 0,
+          "area": 15461.419750000003
+        }
+      ],
+      "labels": [
+        13
+      ],
+      "flickrId": "1143164889"
+    },
+    {
+      "license": 4,
+      "file_name": "000000226111.jpg",
+      "coco_url": "http://images.cocodataset.org/val2017/000000226111.jpg",
+      "height": 640,
+      "width": 480,
+      "date_captured": "2013-11-17 01:19:58",
+      "flickr_url": "http://farm4.staticflickr.com/3348/3333755023_1a0381e95f_z.jpg",
+      "id": 226111,
+      "annotations": [],
+      "labels": [],
+      "flickrId": "3333755023"
+    },
+    {
+      "license": 4,
+      "file_name": "000000252219.jpg",
+      "coco_url": "http://images.cocodataset.org/val2017/000000252219.jpg",
+      "height": 428,
+      "width": 640,
+      "date_captured": "2013-11-14 22:32:02",
+      "flickr_url": "http://farm4.staticflickr.com/3446/3232237447_13d84bd0a1_z.jpg",
+      "id": 252219,
+      "annotations": [
+        {
+          "id": 481918,
+          "category_id": 1,
+          "bbox": [
+            326.28,
+            174.56,
+            71.24,
+            197.25
+          ],
+          "iscrowd": 0,
+          "area": 8511.156799999999
+        },
+        {
+          "id": 489768,
+          "category_id": 1,
+          "bbox": [
+            9.79,
+            167.06,
+            121.94,
+            226.45
+          ],
+          "iscrowd": 0,
+          "area": 8349.28485
+        },
+        {
+          "id": 495624,
+          "category_id": 1,
+          "bbox": [
+            510.44,
+            171.27,
+            123.66,
+            215.76
+          ],
+          "iscrowd": 0,
+          "area": 11337.31575
+        },
+        {
+          "id": 1424143,
+          "category_id": 28,
+          "bbox": [
+            560.73,
+            90.25,
+            79.27,
+            67.32
+          ],
+          "iscrowd": 0,
+          "area": 2938.8652499999985
+        },
+        {
+          "id": 1437313,
+          "category_id": 31,
+          "bbox": [
+            46.01,
+            211.11,
+            33.55,
+            51.85
+          ],
+          "iscrowd": 0,
+          "area": 617.411
+        },
+        {
+          "id": 1507017,
+          "category_id": 47,
+          "bbox": [
+            345.13,
+            226.41,
+            11.06,
+            22.14
+          ],
+          "iscrowd": 0,
+          "area": 139.5358
+        },
+        {
+          "id": 1804847,
+          "category_id": 10,
+          "bbox": [
+            337.06,
+            44.11,
+            61.36,
+            57.17
+          ],
+          "iscrowd": 0,
+          "area": 3189.404700000001
+        }
+      ],
+      "labels": [
+        1,
+        10,
+        28,
+        31,
+        47
+      ],
+      "flickrId": "3232237447"
+    },
+    {
+      "license": 5,
+      "file_name": "000000286994.jpg",
+      "coco_url": "http://images.cocodataset.org/val2017/000000286994.jpg",
+      "height": 480,
+      "width": 640,
+      "date_captured": "2013-11-18 03:47:59",
+      "flickr_url": "http://farm3.staticflickr.com/2879/9593058971_c198b320ee_z.jpg",
+      "id": 286994,
+      "annotations": [
+        {
+          "id": 1409124,
+          "category_id": 22,
+          "bbox": [
+            329.78,
+            312.75,
+            110.28,
+            72.17
+          ],
+          "iscrowd": 0,
+          "area": 4390.475350000002
+        },
+        {
+          "id": 1410161,
+          "category_id": 22,
+          "bbox": [
+            297.46,
+            232.78,
+            33.04,
+            21.1
+          ],
+          "iscrowd": 0,
+          "area": 443.60955000000047
+        },
+        {
+          "id": 1410254,
+          "category_id": 22,
+          "bbox": [
+            488.59,
+            224.05,
+            48.33,
+            23.54
+          ],
+          "iscrowd": 0,
+          "area": 906.9489999999996
+        },
+        {
+          "id": 1410580,
+          "category_id": 22,
+          "bbox": [
+            114.78,
+            218.42,
+            52.11,
+            31.93
+          ],
+          "iscrowd": 0,
+          "area": 1045.1964499999997
+        },
+        {
+          "id": 1410628,
+          "category_id": 22,
+          "bbox": [
+            251.81,
+            241.68,
+            20.21,
+            12.44
+          ],
+          "iscrowd": 0,
+          "area": 168.91499999999985
+        },
+        {
+          "id": 1410655,
+          "category_id": 22,
+          "bbox": [
+            271.26,
+            240.04,
+            24.07,
+            13.36
+          ],
+          "iscrowd": 0,
+          "area": 205.71000000000004
+        },
+        {
+          "id": 1410706,
+          "category_id": 22,
+          "bbox": [
+            363.2,
+            240.13,
+            25.18,
+            10.43
+          ],
+          "iscrowd": 0,
+          "area": 173.89280000000002
+        },
+        {
+          "id": 1410756,
+          "category_id": 22,
+          "bbox": [
+            51.55,
+            224.59,
+            35.41,
+            16.79
+          ],
+          "iscrowd": 0,
+          "area": 415.29369999999994
+        },
+        {
+          "id": 1410832,
+          "category_id": 22,
+          "bbox": [
+            0,
+            217.09,
+            26.22,
+            20.47
+          ],
+          "iscrowd": 0,
+          "area": 412.8215500000001
+        }
+      ],
+      "labels": [
+        22
+      ],
+      "flickrId": "9593058971"
+    },
+    {
+      "license": 4,
+      "file_name": "000000297343.jpg",
+      "coco_url": "http://images.cocodataset.org/val2017/000000297343.jpg",
+      "height": 432,
+      "width": 640,
+      "date_captured": "2013-11-17 09:20:59",
+      "flickr_url": "http://farm5.staticflickr.com/4045/4693556483_48778c7494_z.jpg",
+      "id": 297343,
+      "annotations": [
+        {
+          "id": 270208,
+          "category_id": 13,
+          "bbox": [
+            59.27,
+            154.72,
+            189.88,
+            191.88
+          ],
+          "iscrowd": 0,
+          "area": 25608.533699999996
+        }
+      ],
+      "labels": [
+        13
+      ],
+      "flickrId": "4693556483"
+    },
+    {
+      "license": 4,
+      "file_name": "000000303818.jpg",
+      "coco_url": "http://images.cocodataset.org/val2017/000000303818.jpg",
+      "height": 640,
+      "width": 480,
+      "date_captured": "2013-11-16 15:51:16",
+      "flickr_url": "http://farm8.staticflickr.com/7296/9604033757_c21f78484e_z.jpg",
+      "id": 303818,
+      "annotations": [
+        {
+          "id": 365995,
+          "category_id": 6,
+          "bbox": [
+            312.83,
+            66.01,
+            167.17,
+            245.38
+          ],
+          "iscrowd": 0,
+          "area": 30754.692199999998
+        },
+        {
+          "id": 1164526,
+          "category_id": 27,
+          "bbox": [
+            162.47,
+            199.25,
+            11.74,
+            18.66
+          ],
+          "iscrowd": 0,
+          "area": 118.37520000000008
+        },
+        {
+          "id": 1191953,
+          "category_id": 3,
+          "bbox": [
+            4.5,
+            198.23,
+            129.81,
+            77.88
+          ],
+          "iscrowd": 0,
+          "area": 7643.177950000002
+        },
+        {
+          "id": 1211643,
+          "category_id": 1,
+          "bbox": [
+            240.27,
+            195.14,
+            15.08,
+            63.27
+          ],
+          "iscrowd": 0,
+          "area": 644.5283499999998
+        },
+        {
+          "id": 1214293,
+          "category_id": 1,
+          "bbox": [
+            189.77,
+            196.22,
+            25.89,
+            70.3
+          ],
+          "iscrowd": 0,
+          "area": 837.7470999999999
+        },
+        {
+          "id": 1221928,
+          "category_id": 1,
+          "bbox": [
+            173.39,
+            190.83,
+            22.85,
+            59.21
+          ],
+          "iscrowd": 0,
+          "area": 662.1294999999991
+        },
+        {
+          "id": 1280494,
+          "category_id": 1,
+          "bbox": [
+            181.94,
+            180.76,
+            16.15,
+            62.99
+          ],
+          "iscrowd": 0,
+          "area": 348.41555000000034
+        },
+        {
+          "id": 1289859,
+          "category_id": 1,
+          "bbox": [
+            154.81,
+            190.75,
+            23.1,
+            64.26
+          ],
+          "iscrowd": 0,
+          "area": 961.1408999999996
+        },
+        {
+          "id": 1304335,
+          "category_id": 1,
+          "bbox": [
+            311.09,
+            200.6,
+            27.55,
+            76.42
+          ],
+          "iscrowd": 0,
+          "area": 1020.9337499999993
+        },
+        {
+          "id": 1312560,
+          "category_id": 1,
+          "bbox": [
+            268.01,
+            205.38,
+            5.97,
+            24.96
+          ],
+          "iscrowd": 0,
+          "area": 84.80479999999977
+        },
+        {
+          "id": 1317123,
+          "category_id": 1,
+          "bbox": [
+            197.88,
+            186.4,
+            30.36,
+            71.63
+          ],
+          "iscrowd": 0,
+          "area": 756.2594999999999
+        },
+        {
+          "id": 1322494,
+          "category_id": 1,
+          "bbox": [
+            36.68,
+            180.68,
+            15.61,
+            19.02
+          ],
+          "iscrowd": 0,
+          "area": 182.20559999999983
+        },
+        {
+          "id": 1324987,
+          "category_id": 1,
+          "bbox": [
+            11.78,
+            184.89,
+            14.13,
+            32.36
+          ],
+          "iscrowd": 0,
+          "area": 283.83725000000004
+        },
+        {
+          "id": 1340949,
+          "category_id": 3,
+          "bbox": [
+            110.7,
+            169.77,
+            12.12,
+            5.83
+          ],
+          "iscrowd": 0,
+          "area": 52.25514999999996
+        },
+        {
+          "id": 1430563,
+          "category_id": 31,
+          "bbox": [
+            211.17,
+            223.86,
+            15.86,
+            23.51
+          ],
+          "iscrowd": 0,
+          "area": 268.9328
+        },
+        {
+          "id": 1746715,
+          "category_id": 1,
+          "bbox": [
+            290.03,
+            201.46,
+            20.99,
+            75.59
+          ],
+          "iscrowd": 0,
+          "area": 955.2012999999995
+        },
+        {
+          "id": 2079016,
+          "category_id": 31,
+          "bbox": [
+            188.32,
+            218.64,
+            7.82,
+            15.76
+          ],
+          "iscrowd": 0,
+          "area": 67.45350000000005
+        },
+        {
+          "id": 2164900,
+          "category_id": 1,
+          "bbox": [
+            251.5,
+            201.08,
+            29.7,
+            70.49
+          ],
+          "iscrowd": 0,
+          "area": 950.3730999999995
+        }
+      ],
+      "labels": [
+        1,
+        3,
+        6,
+        27,
+        31
+      ],
+      "flickrId": "9604033757"
+    },
+    {
+      "license": 5,
+      "file_name": "000000329323.jpg",
+      "coco_url": "http://images.cocodataset.org/val2017/000000329323.jpg",
+      "height": 640,
+      "width": 425,
+      "date_captured": "2013-11-18 03:20:36",
+      "flickr_url": "http://farm7.staticflickr.com/6183/6100180267_cecedd78ba_z.jpg",
+      "id": 329323,
+      "annotations": [
+        {
+          "id": 424492,
+          "category_id": 1,
+          "bbox": [
+            41.91,
+            272.44,
+            180.11,
+            231.88
+          ],
+          "iscrowd": 0,
+          "area": 22816.838399999997
+        },
+        {
+          "id": 443106,
+          "category_id": 1,
+          "bbox": [
+            95.81,
+            44.3,
+            154.78,
+            235.57
+          ],
+          "iscrowd": 0,
+          "area": 22388.95195
+        },
+        {
+          "id": 516177,
+          "category_id": 1,
+          "bbox": [
+            48.6,
+            47.64,
+            48.02,
+            288.71
+          ],
+          "iscrowd": 0,
+          "area": 6948.6149
+        },
+        {
+          "id": 539087,
+          "category_id": 1,
+          "bbox": [
+            346.81,
+            85,
+            78.19,
+            205.87
+          ],
+          "iscrowd": 0,
+          "area": 11349.874500000002
+        },
+        {
+          "id": 539460,
+          "category_id": 1,
+          "bbox": [
+            300.85,
+            37.43,
+            56.49,
+            113.91
+          ],
+          "iscrowd": 0,
+          "area": 3556.3279999999995
+        },
+        {
+          "id": 541531,
+          "category_id": 1,
+          "bbox": [
+            240.45,
+            54.94,
+            89.66,
+            90.92
+          ],
+          "iscrowd": 0,
+          "area": 2855.4216500000007
+        },
+        {
+          "id": 545183,
+          "category_id": 1,
+          "bbox": [
+            1.44,
+            129.73,
+            108.11,
+            510.27
+          ],
+          "iscrowd": 0,
+          "area": 31131.09605
+        },
+        {
+          "id": 550067,
+          "category_id": 1,
+          "bbox": [
+            71.89,
+            11.7,
+            90.49,
+            251.93
+          ],
+          "iscrowd": 0,
+          "area": 8447.231049999999
+        },
+        {
+          "id": 1209924,
+          "category_id": 1,
+          "bbox": [
+            121.49,
+            441.66,
+            274.01,
+            197.28
+          ],
+          "iscrowd": 0,
+          "area": 22335.77975
+        },
+        {
+          "id": 1710651,
+          "category_id": 1,
+          "bbox": [
+            10.05,
+            43.51,
+            65.39,
+            201.97
+          ],
+          "iscrowd": 0,
+          "area": 5084.706100000004
+        },
+        {
+          "id": 1738632,
+          "category_id": 1,
+          "bbox": [
+            400.7,
+            79.86,
+            24.3,
+            69.73
+          ],
+          "iscrowd": 0,
+          "area": 937.3669500000003
+        },
+        {
+          "id": 2152457,
+          "category_id": 1,
+          "bbox": [
+            225.8,
+            96.34,
+            84.4,
+            145.45
+          ],
+          "iscrowd": 0,
+          "area": 5847.834900000002
+        },
+        {
+          "id": 2158740,
+          "category_id": 1,
+          "bbox": [
+            281.78,
+            140.62,
+            82.8,
+            127.77
+          ],
+          "iscrowd": 0,
+          "area": 6173.003549999999
+        },
+        {
+          "id": 900100329323,
+          "category_id": 1,
+          "bbox": [
+            0,
+            18,
+            424,
+            341
+          ],
+          "iscrowd": 1,
+          "area": 44673
+        }
+      ],
+      "labels": [
+        1
+      ],
+      "flickrId": "6100180267"
+    },
+    {
+      "license": 4,
+      "file_name": "000000331352.jpg",
+      "coco_url": "http://images.cocodataset.org/val2017/000000331352.jpg",
+      "height": 500,
+      "width": 351,
+      "date_captured": "2013-11-15 13:55:22",
+      "flickr_url": "http://farm1.staticflickr.com/53/136223761_7764eb56fa_z.jpg",
+      "id": 331352,
+      "annotations": [
+        {
+          "id": 1096069,
+          "category_id": 70,
+          "bbox": [
+            28.03,
+            252.91,
+            293.72,
+            239.92
+          ],
+          "iscrowd": 0,
+          "area": 49063.26905000001
+        },
+        {
+          "id": 1982048,
+          "category_id": 81,
+          "bbox": [
+            53.25,
+            61.04,
+            248.05,
+            84.41
+          ],
+          "iscrowd": 0,
+          "area": 17235.82735
+        }
+      ],
+      "labels": [
+        70,
+        81
+      ],
+      "flickrId": "136223761"
+    },
+    {
+      "license": 4,
+      "file_name": "000000397133.jpg",
+      "coco_url": "http://images.cocodataset.org/val2017/000000397133.jpg",
+      "height": 427,
+      "width": 640,
+      "date_captured": "2013-11-14 17:02:52",
+      "flickr_url": "http://farm7.staticflickr.com/6116/6255196340_da26cf2c9e_z.jpg",
+      "id": 397133,
+      "annotations": [
+        {
+          "id": 82445,
+          "category_id": 44,
+          "bbox": [
+            217.62,
+            240.54,
+            38.99,
+            57.75
+          ],
+          "iscrowd": 0,
+          "area": 1481.3806499999994
+        },
+        {
+          "id": 119568,
+          "category_id": 67,
+          "bbox": [
+            1,
+            240.24,
+            346.63,
+            186.76
+          ],
+          "iscrowd": 0,
+          "area": 54085.6217
+        },
+        {
+          "id": 200887,
+          "category_id": 1,
+          "bbox": [
+            388.66,
+            69.92,
+            109.41,
+            277.62
+          ],
+          "iscrowd": 0,
+          "area": 17376.918849999995
+        },
+        {
+          "id": 693231,
+          "category_id": 49,
+          "bbox": [
+            135.57,
+            249.43,
+            22.32,
+            28.79
+          ],
+          "iscrowd": 0,
+          "area": 123.19339999999974
+        },
+        {
+          "id": 713388,
+          "category_id": 51,
+          "bbox": [
+            31.28,
+            344,
+            68.12,
+            40.83
+          ],
+          "iscrowd": 0,
+          "area": 2136.46615
+        },
+        {
+          "id": 716434,
+          "category_id": 51,
+          "bbox": [
+            59.63,
+            287.36,
+            76.07,
+            41.3
+          ],
+          "iscrowd": 0,
+          "area": 2016.1509000000015
+        },
+        {
+          "id": 1125079,
+          "category_id": 79,
+          "bbox": [
+            1.36,
+            164.33,
+            192.56,
+            98.37
+          ],
+          "iscrowd": 0,
+          "area": 10058.87035
+        },
+        {
+          "id": 1218137,
+          "category_id": 1,
+          "bbox": [
+            0,
+            262.81,
+            62.16,
+            36.77
+          ],
+          "iscrowd": 0,
+          "area": 1037.7818999999995
+        },
+        {
+          "id": 1878837,
+          "category_id": 47,
+          "bbox": [
+            119.4,
+            272.51,
+            24.82,
+            34.25
+          ],
+          "iscrowd": 0,
+          "area": 415.37435000000005
+        },
+        {
+          "id": 1883614,
+          "category_id": 47,
+          "bbox": [
+            141.47,
+            267.91,
+            32.19,
+            35.86
+          ],
+          "iscrowd": 0,
+          "area": 943.1977499999996
+        },
+        {
+          "id": 1902250,
+          "category_id": 51,
+          "bbox": [
+            155.97,
+            168.95,
+            26.03,
+            17.13
+          ],
+          "iscrowd": 0,
+          "area": 351.9638500000004
+        },
+        {
+          "id": 1902971,
+          "category_id": 51,
+          "bbox": [
+            157.2,
+            114.15,
+            17.86,
+            15.82
+          ],
+          "iscrowd": 0,
+          "area": 217.57500000000013
+        },
+        {
+          "id": 1914453,
+          "category_id": 56,
+          "bbox": [
+            98.75,
+            304.78,
+            10.78,
+            5.57
+          ],
+          "iscrowd": 0,
+          "area": 31.567450000000104
+        },
+        {
+          "id": 2105658,
+          "category_id": 50,
+          "bbox": [
+            166.03,
+            256.36,
+            8.82,
+            18.58
+          ],
+          "iscrowd": 0,
+          "area": 99.21719999999999
+        },
+        {
+          "id": 2114911,
+          "category_id": 56,
+          "bbox": [
+            86.41,
+            293.97,
+            23.96,
+            11.18
+          ],
+          "iscrowd": 0,
+          "area": 136.74489999999983
+        },
+        {
+          "id": 2114949,
+          "category_id": 56,
+          "bbox": [
+            70.14,
+            296.16,
+            9.28,
+            4.58
+          ],
+          "iscrowd": 0,
+          "area": 23.09860000000019
+        },
+        {
+          "id": 2139366,
+          "category_id": 79,
+          "bbox": [
+            0,
+            210.9,
+            191.36,
+            98.98
+          ],
+          "iscrowd": 0,
+          "area": 7249.863299999998
+        },
+        {
+          "id": 2188144,
+          "category_id": 57,
+          "bbox": [
+            96.69,
+            297.09,
+            7.84,
+            4.86
+          ],
+          "iscrowd": 0,
+          "area": 25.567200000000124
+        },
+        {
+          "id": 2196309,
+          "category_id": 81,
+          "bbox": [
+            497.25,
+            203.4,
+            122.01,
+            28.61
+          ],
+          "iscrowd": 0,
+          "area": 2287.9704499999984
+        }
+      ],
+      "labels": [
+        1,
+        44,
+        47,
+        49,
+        50,
+        51,
+        56,
+        57,
+        67,
+        79,
+        81
+      ],
+      "flickrId": "6255196340"
+    },
+    {
+      "license": 4,
+      "file_name": "000000403385.jpg",
+      "coco_url": "http://images.cocodataset.org/val2017/000000403385.jpg",
+      "height": 511,
+      "width": 640,
+      "date_captured": "2013-11-15 00:09:17",
+      "flickr_url": "http://farm4.staticflickr.com/3526/3768289025_b29315b582_z.jpg",
+      "id": 403385,
+      "annotations": [
+        {
+          "id": 1096418,
+          "category_id": 70,
+          "bbox": [
+            411.1,
+            237.7,
+            93.01,
+            242.3
+          ],
+          "iscrowd": 0,
+          "area": 16555.1475
+        },
+        {
+          "id": 1131709,
+          "category_id": 81,
+          "bbox": [
+            9.21,
+            313.62,
+            142.71,
+            78.26
+          ],
+          "iscrowd": 0,
+          "area": 7561.95035
+        }
+      ],
+      "labels": [
+        70,
+        81
+      ],
+      "flickrId": "3768289025"
+    },
+    {
+      "license": 4,
+      "file_name": "000000418281.jpg",
+      "coco_url": "http://images.cocodataset.org/val2017/000000418281.jpg",
+      "height": 427,
+      "width": 640,
+      "date_captured": "2013-11-17 20:06:02",
+      "flickr_url": "http://farm3.staticflickr.com/2826/10096943865_4342e11627_z.jpg",
+      "id": 418281,
+      "annotations": [
+        {
+          "id": 72652,
+          "category_id": 21,
+          "bbox": [
+            105.84,
+            250.01,
+            177.29,
+            134.78
+          ],
+          "iscrowd": 0,
+          "area": 11242.82575
+        },
+        {
+          "id": 278182,
+          "category_id": 21,
+          "bbox": [
+            325.46,
+            309.99,
+            69.77,
+            42.87
+          ],
+          "iscrowd": 0,
+          "area": 2132.670300000002
+        }
+      ],
+      "labels": [
+        21
+      ],
+      "flickrId": "10096943865"
+    },
+    {
+      "license": 4,
+      "file_name": "000000456496.jpg",
+      "coco_url": "http://images.cocodataset.org/val2017/000000456496.jpg",
+      "height": 426,
+      "width": 640,
+      "date_captured": "2013-11-17 03:50:41",
+      "flickr_url": "http://farm4.staticflickr.com/3810/10095484263_8ff0024f65_z.jpg",
+      "id": 456496,
+      "annotations": [
+        {
+          "id": 37550,
+          "category_id": 16,
+          "bbox": [
+            403.82,
+            332.04,
+            34.73,
+            66.56
+          ],
+          "iscrowd": 0,
+          "area": 1474.2136500000006
+        },
+        {
+          "id": 40774,
+          "category_id": 16,
+          "bbox": [
+            128.68,
+            289.09,
+            52.21,
+            54.95
+          ],
+          "iscrowd": 0,
+          "area": 1245.0494499999998
+        },
+        {
+          "id": 42082,
+          "category_id": 16,
+          "bbox": [
+            17.84,
+            291.74,
+            76.01,
+            45.99
+          ],
+          "iscrowd": 0,
+          "area": 1539.8438500000004
+        },
+        {
+          "id": 191529,
+          "category_id": 1,
+          "bbox": [
+            149.34,
+            67.81,
+            141.68,
+            238.37
+          ],
+          "iscrowd": 0,
+          "area": 19326.48965
+        },
+        {
+          "id": 1431731,
+          "category_id": 31,
+          "bbox": [
+            266.58,
+            179.14,
+            38.38,
+            52.66
+          ],
+          "iscrowd": 0,
+          "area": 1303.0684500000002
+        }
+      ],
+      "labels": [
+        1,
+        16,
+        31
+      ],
+      "flickrId": "10095484263"
+    },
+    {
+      "license": 4,
+      "file_name": "000000458054.jpg",
+      "coco_url": "http://images.cocodataset.org/val2017/000000458054.jpg",
+      "height": 426,
+      "width": 640,
+      "date_captured": "2013-11-15 13:13:31",
+      "flickr_url": "http://farm9.staticflickr.com/8010/7579121084_7f1d01cd39_z.jpg",
+      "id": 458054,
+      "annotations": [
+        {
+          "id": 1093382,
+          "category_id": 70,
+          "bbox": [
+            33.27,
+            0,
+            303.17,
+            426
+          ],
+          "iscrowd": 0,
+          "area": 46990.2912
+        },
+        {
+          "id": 1094138,
+          "category_id": 70,
+          "bbox": [
+            228.8,
+            172.38,
+            195.29,
+            180.93
+          ],
+          "iscrowd": 0,
+          "area": 24038.682499999995
+        },
+        {
+          "id": 1094206,
+          "category_id": 70,
+          "bbox": [
+            236.35,
+            11.53,
+            268.75,
+            379.3
+          ],
+          "iscrowd": 0,
+          "area": 28197.469249999987
+        },
+        {
+          "id": 1095322,
+          "category_id": 70,
+          "bbox": [
+            346.72,
+            73.55,
+            193.9,
+            239.74
+          ],
+          "iscrowd": 0,
+          "area": 13459.071
+        },
+        {
+          "id": 1623847,
+          "category_id": 70,
+          "bbox": [
+            448.38,
+            41.46,
+            138.27,
+            165.25
+          ],
+          "iscrowd": 0,
+          "area": 7161.323000000001
+        },
+        {
+          "id": 1624061,
+          "category_id": 70,
+          "bbox": [
+            399.88,
+            28.4,
+            150.53,
+            212.71
+          ],
+          "iscrowd": 0,
+          "area": 5298.39135
+        },
+        {
+          "id": 1624223,
+          "category_id": 70,
+          "bbox": [
+            539.94,
+            78.89,
+            100.06,
+            151.04
+          ],
+          "iscrowd": 0,
+          "area": 7676.304449999996
+        },
+        {
+          "id": 1967478,
+          "category_id": 70,
+          "bbox": [
+            0,
+            0,
+            201.7,
+            426
+          ],
+          "iscrowd": 0,
+          "area": 47570.85075
+        },
+        {
+          "id": 1967986,
+          "category_id": 70,
+          "bbox": [
+            504.25,
+            135.9,
+            52.6,
+            34.26
+          ],
+          "iscrowd": 0,
+          "area": 666.426249999999
+        },
+        {
+          "id": 1968032,
+          "category_id": 70,
+          "bbox": [
+            428.64,
+            129.32,
+            134.7,
+            103.95
+          ],
+          "iscrowd": 0,
+          "area": 4439.078549999999
+        }
+      ],
+      "labels": [
+        70
+      ],
+      "flickrId": "7579121084"
+    },
+    {
+      "license": 4,
+      "file_name": "000000500663.jpg",
+      "coco_url": "http://images.cocodataset.org/val2017/000000500663.jpg",
+      "height": 480,
+      "width": 640,
+      "date_captured": "2013-11-17 18:01:17",
+      "flickr_url": "http://farm3.staticflickr.com/2452/4046745441_5a2f435499_z.jpg",
+      "id": 500663,
+      "annotations": [
+        {
+          "id": 72296,
+          "category_id": 21,
+          "bbox": [
+            288.39,
+            353.81,
+            38.18,
+            24
+          ],
+          "iscrowd": 0,
+          "area": 505.7744000000001
+        },
+        {
+          "id": 72459,
+          "category_id": 21,
+          "bbox": [
+            397.93,
+            340.94,
+            19.33,
+            11.23
+          ],
+          "iscrowd": 0,
+          "area": 127.60500000000002
+        },
+        {
+          "id": 2069511,
+          "category_id": 21,
+          "bbox": [
+            442.07,
+            323.73,
+            9.05,
+            6.15
+          ],
+          "iscrowd": 0,
+          "area": 34.790650000000056
+        }
+      ],
+      "labels": [
+        21
+      ],
+      "flickrId": "4046745441"
+    },
+    {
+      "license": 5,
+      "file_name": "000000511321.jpg",
+      "coco_url": "http://images.cocodataset.org/val2017/000000511321.jpg",
+      "height": 640,
+      "width": 427,
+      "date_captured": "2013-11-18 04:00:03",
+      "flickr_url": "http://farm4.staticflickr.com/3668/9987909545_5c30c1ce40_z.jpg",
+      "id": 511321,
+      "annotations": [
+        {
+          "id": 177075,
+          "category_id": 9,
+          "bbox": [
+            48.18,
+            405.68,
+            237.57,
+            149.04
+          ],
+          "iscrowd": 0,
+          "area": 20193.14109999999
+        },
+        {
+          "id": 179766,
+          "category_id": 9,
+          "bbox": [
+            26.3,
+            310.94,
+            197.83,
+            48.39
+          ],
+          "iscrowd": 0,
+          "area": 5716.600699999996
+        },
+        {
+          "id": 181324,
+          "category_id": 9,
+          "bbox": [
+            210.1,
+            288.91,
+            105.96,
+            18.88
+          ],
+          "iscrowd": 0,
+          "area": 1307.04435
+        },
+        {
+          "id": 1375951,
+          "category_id": 9,
+          "bbox": [
+            284.73,
+            278.29,
+            15.31,
+            4.57
+          ],
+          "iscrowd": 0,
+          "area": 56.283300000000075
+        }
+      ],
+      "labels": [
+        9
+      ],
+      "flickrId": "9987909545"
+    },
+    {
+      "license": 5,
+      "file_name": "000000555705.jpg",
+      "coco_url": "http://images.cocodataset.org/val2017/000000555705.jpg",
+      "height": 371,
+      "width": 640,
+      "date_captured": "2013-11-17 16:54:19",
+      "flickr_url": "http://farm6.staticflickr.com/5266/5808419943_81314ba194_z.jpg",
+      "id": 555705,
+      "annotations": [
+        {
+          "id": 49029,
+          "category_id": 17,
+          "bbox": [
+            320.74,
+            20.5,
+            319.26,
+            289.62
+          ],
+          "iscrowd": 0,
+          "area": 47463.749550000015
+        },
+        {
+          "id": 49839,
+          "category_id": 17,
+          "bbox": [
+            0,
+            51.88,
+            331.74,
+            253.21
+          ],
+          "iscrowd": 0,
+          "area": 51727.259399999995
+        }
+      ],
+      "labels": [
+        17
+      ],
+      "flickrId": "5808419943"
+    },
+    {
+      "license": 4,
+      "file_name": "000000565778.jpg",
+      "coco_url": "http://images.cocodataset.org/val2017/000000565778.jpg",
+      "height": 400,
+      "width": 640,
+      "date_captured": "2013-11-17 08:58:44",
+      "flickr_url": "http://farm6.staticflickr.com/5523/9117236902_bea84134a9_z.jpg",
+      "id": 565778,
+      "annotations": [
+        {
+          "id": 174719,
+          "category_id": 7,
+          "bbox": [
+            159.1,
+            132.13,
+            345.17,
+            215.74
+          ],
+          "iscrowd": 0,
+          "area": 53228.20139999999
+        },
+        {
+          "id": 221923,
+          "category_id": 1,
+          "bbox": [
+            422.46,
+            191.41,
+            16.18,
+            77.81
+          ],
+          "iscrowd": 0,
+          "area": 769.0682500000013
+        },
+        {
+          "id": 224745,
+          "category_id": 1,
+          "bbox": [
+            405.77,
+            188.34,
+            21.03,
+            82.19
+          ],
+          "iscrowd": 0,
+          "area": 1071.1892500000001
+        },
+        {
+          "id": 1216847,
+          "category_id": 1,
+          "bbox": [
+            395.74,
+            228.37,
+            10.1,
+            27.97
+          ],
+          "iscrowd": 0,
+          "area": 175.85350000000003
+        },
+        {
+          "id": 1386148,
+          "category_id": 10,
+          "bbox": [
+            183.69,
+            324.95,
+            11.12,
+            10.19
+          ],
+          "iscrowd": 0,
+          "area": 98.95539999999988
+        },
+        {
+          "id": 1386930,
+          "category_id": 10,
+          "bbox": [
+            183.94,
+            305.38,
+            9.58,
+            18.22
+          ],
+          "iscrowd": 0,
+          "area": 138.0786500000002
+        },
+        {
+          "id": 2006174,
+          "category_id": 1,
+          "bbox": [
+            265.16,
+            232.53,
+            6.74,
+            15.67
+          ],
+          "iscrowd": 0,
+          "area": 62.9668499999998
+        }
+      ],
+      "labels": [
+        1,
+        7,
+        10
+      ],
+      "flickrId": "9117236902"
+    }
+  ]
+}
