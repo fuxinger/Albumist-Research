@@ -1,0 +1,16 @@
+{
+  "scope": "New actual ORB reference on the already-inspected three XFeat19 real-image rotation/scale fixtures; retrospective, no new images or new neural forwards. Same grayscale, fixed affine transform, matching/geometry residual 8 px. jsfeat upstream FAST and ORB descriptor code, custom fixed multiscale wrapper (1/.8/.64, threshold15, border20, cap106 per scale, intensity centroid orientation, Gaussian 5 sigma1.2); compare Hamming mutual nearest, optional fixed bidirectional ratio .8, same max320 feature budget but sparse and dense locations differ. Report count/precision/recall proxy, correct consensus, distinct-image negative consensus; no optimization or winner selection. No SIFT/OpenCV ORB equivalence claim. XFeat saved evidence used unchanged. No additional costs, no product changes, rights gates open.",
+  "reference": {
+    "repo": "inspirit/jsfeat",
+    "ref": "4c7b336bbeeb26e6cd4cdf3c7d414abe273846f3",
+    "path": "build/jsfeat.js",
+    "blob": "f9cc93bcac4521994fd0e0970b3b3f66f02d3ab5",
+    "license": "MIT, LICENSE d3a024dbff7b8ba01a5192219fa8c675760f7985"
+  },
+  "source": {
+    "ref": "89a5cf727cfb483ae9ea863a95d781fe5a933867",
+    "path": "research/BX316-320/xfeat-local-19/",
+    "geometryBlob": "e9ee017830b6bea05d9b7c49aedec244934be03c"
+  },
+  "tests": "Verify input and transformed SHA256 equal saved XFeat records; bit-distance checks; descriptor length/range/coordinates and deterministic first image repeated extraction; independent recount residuals and compare stored XFeat summary. Six ordered negatives, three positive pairs."
+}
