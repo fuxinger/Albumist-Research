@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-09",
+  "start": "28f24fe80951a9017bd9efe0743c047a89f033e9",
+  "scope": "Historical compact SSD MobileNetV2 reference; not modern state of art, not quality benchmark or holdout. No tuning on COCO/CUB/proxies. Real model weights fetched; independent official runtime unavailable locally. Test approximate raw graph and separately implemented class-agnostic NMS, not official custom operator parity.",
+  "source": {
+    "repo": "google-coral/test_data",
+    "ref": "104342d2d3480b3e66203073dac24f4e2dbb4c41",
+    "path": "ssd_mobilenet_v2_coco_quant_postprocess.tflite",
+    "blob": "28b6bdee3548170bb999ffcc7248b40d76f6b6b8",
+    "sha256": "42fb3d70ffb7bb37dd518f730f7be784b831c2078f30c497d0019cc2e987fa26",
+    "bytes": 6220797
+  },
+  "smoke": {
+    "path": "cat.bmp",
+    "blob": "dd884c03a0fdfc254e8c47a965e6bcca867f1f75",
+    "sha256": "34f235786382686111728287fd26d4c24dd8c25de8233469d6eeb301888ce0a9",
+    "bytes": 523914,
+    "width": 512,
+    "height": 341
+  },
+  "preprocessing": "Strict uncompressed 24-bit BMP, RGB, bilinear resize 300x300 stretch, uint8 raw pixels. Approximate tensor-real rounding, not bit-exact TFLite. Fail closed on unexpected shapes, types, quantization, unsupported operators. Decode box y/x using scale10, h/w scale5; maximum foreground class per anchor, class-agnostic NMS IoU .6, score>=.5, top20. Not claiming official NMS equivalence.",
+  "success": "At least one finite cat (COCO category 17, classifier score index 17 including background) detection with score >=.5 and positive box on public upstream smoke image, all 110 pre-custom operators executed, 1917 boxes and 91 scores per anchor. Failure retained. Official reference model and upstream rights separate, no model/image redistribution. No individual rights clearance or native iPhone claim.",
+  "comparison": "Official local runtime and stronger modern models blocked by missing weights/runtime bridge; Torchvision installed but download DNS unavailable. No new independent photos or benchmark inferences counted. If actual inference cannot finish, save readiness/blocked state instead of assuming."
+}
