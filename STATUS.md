@@ -15,3 +15,5 @@ Bei Wiederaufnahme: STATUS, ROADMAP, METHODIK und Archivregister lesen; benötig
 Ergänzende Git-Evidenzablage BX230: research/BX226-230/evidence/ enthält das byteidentische Original-Prüfmanifest und drei Original-Logs/Prüfnachweise sowie kompakte Eingabe-Fingerabdrücke und Modellparameter. Kein neuer BX-Checkpoint; vollständige Paarwerte bleiben im Masterarchiv. Keine CI oder externe Berechnung.
 
 Owner-Klarstellung 2026-12-09: Das CI-Verbot betrifft nur das produktive Albumist-Repository. Forschungs-Testläufe im privaten Forschungsrepository erlaubt; keine zusätzlichen Kosten ohne Freigabe. Historische Ausführungsnachweise bleiben unverändert. Noch kein Workflow angelegt oder gestartet; Kostenkontingent und Kostenstopp nicht verifiziert. Siehe governance/RESEARCH_COMPUTE.md.
+
+Forschungs-Compute: manueller DINOv2-/SigLIP2-Smoke-Test vorbereitet. Kein Lauf gestartet, kein neuer BX-Checkpoint. Kontingent/Kostenstopp und echte Ausführung ausstehend. Siehe research/compute/README.md.

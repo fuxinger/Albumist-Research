@@ -11,3 +11,5 @@ Kosten: Standardrunner in privaten Repos nutzen das enthaltene Compute-Kontingen
 Quellen (abgerufen 2026-12-09): https://docs.github.com/en/billing/concepts/product-billing/github-actions ; https://docs.github.com/en/actions/concepts/billing-and-usage ; https://docs.github.com/en/actions/reference/runners/github-hosted-runners .
 
 Status: reine Richtlinienkorrektur; noch kein Workflow oder Lauf angelegt, kein neuer BX-Checkpoint.
+
+Nachtrag: manueller Pilot in research/compute/ und .github/workflows/research-model-smoke.yml; Standard-Linux-CPU, 20 Minuten Job-Limit, genau ein Modell, keine automatischen Trigger. Kostenbestätigung vor Start erforderlich; Bestätigungsfeld kein technischer Kostenstopp. Keine Modellabnahme.
