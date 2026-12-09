@@ -1,0 +1,56 @@
+{
+  "scope": "Independent recount of saved predictions and validation selection; not independent inference or fresh predictor run.",
+  "resultBlob": "dca801a30b498e38307fc8fcf1967c032f859411",
+  "replayBlob": "4c2b81bb76099cb59687269c0fa415db4d00d370",
+  "episodeArmChecks": 5760,
+  "decisionChecks": 17280,
+  "validationGridRows": 840,
+  "counts": {
+    "jaccard": {
+      "correct": 0,
+      "wrong": 0,
+      "miss": 1440
+    },
+    "weighted": {
+      "correct": 0,
+      "wrong": 0,
+      "miss": 1440
+    },
+    "visual": {
+      "correct": 1434,
+      "wrong": 3,
+      "miss": 6
+    },
+    "mobile": {
+      "correct": 1437,
+      "wrong": 3,
+      "miss": 3
+    },
+    "equal_fusion": {
+      "correct": 1417,
+      "wrong": 6,
+      "miss": 23
+    },
+    "learned_classical": {
+      "correct": 1431,
+      "wrong": 3,
+      "miss": 9
+    },
+    "learned_neural": {
+      "correct": 1437,
+      "wrong": 3,
+      "miss": 3
+    },
+    "hybrid": {
+      "correct": 1439,
+      "wrong": 1,
+      "miss": 1
+    }
+  },
+  "pairedWrongEpisodeComparison": {
+    "hybridBetter": 3,
+    "mobileBetter": 1,
+    "tied": 716
+  },
+  "limitations": "Only four previously inspected test families; repeated episodes dependent, no statistical generalization, no original TripIdentity comparison. One error difference in combined stress is unchanged vs MobileNet; global assignment used in all arms."
+}
