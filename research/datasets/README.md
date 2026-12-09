@@ -20,3 +20,7 @@ Actual data manifests are */manifest.json. Complete pinned 200+475 upstream TSV 
 - Direct DNS requests to GitHub/raw/HF/Wikimedia/Google storage failed in local execution environment. GitHub connector binary retrieval succeeded; no runner, paid service or product-repo change. No automatic background work. Full 675 refs accessible via pinned upstream, not materialized locally. Model weights still unresolved.
 
 For a checked-out research repository: python research/datasets/verify.py . No automatic download or CI trigger. Media decodes and scientific benchmarks are separate tasks.
+
+
+## Update: natural-pixel experiments and 12 additional ABO files
+As of 949a94e4c06fe113c1219af5bf8db7e254e60b23: 33 actual files / 8,785,513 bytes (13 Wikimedia-derived photos, 18 ABO photos, 2 MDN video encodings). 12 newly acquired ABO JPEGs read back and independently checked against SHA256/length/blob. 25 actual decoded natural JPEGs in two experiments, results and reproducibility notes in experiments/REPORT.md. Prior table describes original 21-file baseline, not current counts. 675 upstream candidate image refs include actual images. The additional 12 are now inspected locked groups, not future untouched holdouts. No new model, native, video decode or commercial tests. Rights gates remain.
