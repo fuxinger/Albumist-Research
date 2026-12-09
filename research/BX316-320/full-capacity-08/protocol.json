@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-09",
+  "baseline": "ec0f2c9a687e8824fb40662a419de50ba04cd7a5",
+  "hypothesis": "A stronger historical pretrained model may improve frozen class-rank evidence; compare identical previously inspected 20 COCO val images in full, center, and largest animal oracle arms against stored half-model outputs. Retrospective; no untouched holdout, no training or threshold optimization; larger input and width confounded. Primary pooled rank 1 cutoff, secondary exact transferred half-model album-specific cutoffs and hierarchy (not recalibrated). No gradient crop further tuning. Same 18 scored photos and two unscored empty annotations; oracle on six animal-positive photos only, compare matched full/center subset. Report per-image rank, membership, paired transitions, TP/FP, abstention, exact sets, raw logits and failures. Same decoder and image SHA256s; no source redistribution. Test arithmetic alternate reference on pinned Coral parrot smoke first; no official TFLite parity. Model archive license Apache-2.0 as prior repo declaration, model-specific rights still open. No selection or native claim.",
+  "model": {
+    "repo": "google-coral/test_data",
+    "ref": "104342d2d3480b3e66203073dac24f4e2dbb4c41",
+    "path": "mobilenet_v1_1.0_224_quant.tflite",
+    "blob": "ed3753826e390f0ddec8c36a8125d0dc97fd43ef",
+    "sha256": "2d0ebfa2e75ae93c709e9ecc27570c9c0e49b7780733a840f82589fc1272fc3d",
+    "bytes": 4304686
+  },
+  "source": "coco-multilabel-07 protocol and batch pins",
+  "smoke": "parrot.jpg pinned at same Coral commit; integer accumulation vs alternate real operands; compare every computed activation exactly; top class sanity.",
+  "arms": [
+    "full",
+    "center",
+    "oracle"
+  ],
+  "modelComparison": "0.5/160 vs 1.0/224, identical crop rectangles and inputs prior to resize; no automatic detector in this experiment."
+}
