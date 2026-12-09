@@ -10,7 +10,7 @@ def main():
     if not __debug__ or os.environ.get('PYTHONOPTIMIZE'):raise RuntimeError('assertions required')
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--out',type=Path,required=True)
-    p.add_argument('--source',type=Path);p.add_argument('--pin',type=Path);p.add_argument('--decoder',type=Path);p.add_argument('--model',type=Path)
+    p.add_argument('--source',type=Path);p.add_argument('--pin',type=Path);p.add_argument('--decoder',type=Path);p.add_argument('--model',type=Path);p.add_argument('--model-half',type=Path)
     p.add_argument('--history-groups',nargs='+',choices=[t['id'] for t in plan('fresh')]);p.add_argument('--media-stages',nargs='+',choices=PROFILES['git'])
     a=p.parse_args();out=a.out.resolve();out.mkdir(parents=True,exist_ok=False)
     history=[sys.executable,str(ROOT/'git_fresh.py'),'--out',str(out/'history')]
@@ -19,6 +19,7 @@ def main():
         if getattr(a,k):history+=['--'+k,str(getattr(a,k).resolve())]
     if a.decoder:media+=['--decoder',str(a.decoder.resolve())]
     if a.model:media+=['--model',str(a.model.resolve())]
+    if a.model_half:media+=['--model-half',str(a.model_half.resolve())]
     if a.history_groups:history+=['--only',*a.history_groups]
     if a.media_stages:media+=['--only',*a.media_stages]
     stages=[]

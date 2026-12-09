@@ -24,12 +24,14 @@ STAGES = {
     'overlap-seeded-fresh': ('media', 'Reexecute 27 natural photo neural inferences and overlap test'),
     'class-evidence-replay': ('media', 'Verify natural album class ranks and hierarchical membership decisions'),
     'class-evidence-fresh': ('media', 'Redo 35 natural-photo neural inferences with full class outputs'),
+    'capacity-replay': ('media', 'Verify paired larger-model natural-photo comparison'),
+    'capacity-fresh': ('media', 'Redo 35 natural-photo larger-model inferences'),
     'importer': ('tools', 'Offline staging controls; no download'),
 }
 PROFILES = {
     'all': list(STAGES),
-    'replay': ['archive-replay', 'media-integrity', 'photo-replay', 'crop-replay', 'localfeatures', 'typed-affinity-replay', 'mobilenet-replay', 'relation-fusion-replay', 'overlap-seeded-replay', 'class-evidence-replay', 'importer'],
-    'git': ['media-integrity', 'photo-replay', 'crop-replay', 'photo-fresh', 'crop-fresh', 'localfeatures', 'stereo-copy', 'typed-affinity-replay', 'typed-affinity-fresh', 'mobilenet-replay', 'mobilenet-fresh', 'relation-fusion-replay', 'relation-fusion-fresh', 'overlap-seeded-replay', 'overlap-seeded-fresh', 'class-evidence-replay', 'class-evidence-fresh', 'importer'],
+    'replay': ['archive-replay', 'media-integrity', 'photo-replay', 'crop-replay', 'localfeatures', 'typed-affinity-replay', 'mobilenet-replay', 'relation-fusion-replay', 'overlap-seeded-replay', 'class-evidence-replay', 'capacity-replay', 'importer'],
+    'git': ['media-integrity', 'photo-replay', 'crop-replay', 'photo-fresh', 'crop-fresh', 'localfeatures', 'stereo-copy', 'typed-affinity-replay', 'typed-affinity-fresh', 'mobilenet-replay', 'mobilenet-fresh', 'relation-fusion-replay', 'relation-fusion-fresh', 'overlap-seeded-replay', 'overlap-seeded-fresh', 'class-evidence-replay', 'class-evidence-fresh', 'capacity-replay', 'capacity-fresh', 'importer'],
 }
 # Historical bytes, not a claim that these algorithms meet quality targets.
 LOCAL_RESULT_SHA256 = 'e7e09ffe2a5dc6fecabe525fc94ef53c6b0d5ad7c1829c89557379c90f096057'
@@ -51,6 +53,7 @@ def main():
     p.add_argument('--pin', type=Path)
     p.add_argument('--decoder', type=Path)
     p.add_argument('--model', type=Path, help='Exact externally supplied pinned MobileNet TFLite checkpoint')
+    p.add_argument('--model-half', type=Path, help='Pinned MobileNetV1 0.5/160 checkpoint')
     p.add_argument('--jobs', type=int, choices=[1,2,3,4], default=3)
     p.add_argument('--timeout', type=int, default=1800, help='Outer timeout per stage in seconds')
     a = p.parse_args()
@@ -92,7 +95,7 @@ def main():
         status='PASS' if not any(codes) else 'BLOCKED' if codes[-1] in (124,127) else 'FAIL'
         return record(name,status,'' if status=='PASS' else 'See log',returncodes=codes,seconds=round(time.monotonic()-start,3),log=log.name)
     def path(x):return x.resolve() if x else None
-    prepared=path(a.prepared); source=path(a.source); pin=path(a.pin); resume=path(a.resume); delta=path(a.delta); decoder=path(a.decoder); model=path(a.model)
+    prepared=path(a.prepared); source=path(a.source); pin=path(a.pin); resume=path(a.resume); delta=path(a.delta); decoder=path(a.decoder); model=path(a.model); model_half=path(a.model_half)
     archive=any(s.startswith('archive-') for s in selected)
     # Legacy scripts use fixed temporary paths. Prevent concurrent pipeline invocations by this OS user.
     lock=Path('/tmp')/f'albumist-research-pipeline-{os.getuid()}.lock'
@@ -161,6 +164,10 @@ def main():
                 q=root/'research/BX316-320/class-evidence-02/reproduce.cjs'
                 if name=='class-evidence-fresh' and 'media-integrity' in by and by['media-integrity']['status']!='PASS':record(name,'BLOCKED','Media integrity did not pass');continue
                 execute(name,[[node,q]+(['--fresh',decoder,model] if name=='class-evidence-fresh' else [])],[node,q]+([decoder,model] if name=='class-evidence-fresh' else []))
+            elif name in ('capacity-replay','capacity-fresh'):
+                q=root/'research/BX316-320/capacity-03/reproduce.cjs'
+                if name=='capacity-fresh' and 'media-integrity' in by and by['media-integrity']['status']!='PASS':record(name,'BLOCKED','Media integrity did not pass');continue
+                execute(name,[[node,q]+(['--fresh',decoder,model_half] if name=='capacity-fresh' else [])],[node,q]+([decoder,model_half] if name=='capacity-fresh' else []))
             elif name=='importer':
                 execute(name,[[py,ds/'scale10k/test_stage.py']],[ds/'scale10k/test_stage.py',ds/'scale10k/stage_gld.py'])
     return int(any(r['status']!='PASS' for r in records))
