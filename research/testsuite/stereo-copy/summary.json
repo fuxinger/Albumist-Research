@@ -1,0 +1,765 @@
+{
+  "source_files": [
+    {
+      "id": "brick",
+      "source": "brick.png",
+      "package": "skimage",
+      "sha256": "7966caf324f6ba843118d98f7a07746d22f6a343430add0233eca5f6eaaa8fcf",
+      "bytes": 106634,
+      "shape": [
+        512,
+        512
+      ],
+      "split": "dev",
+      "rights": "CC0"
+    },
+    {
+      "id": "coffee",
+      "source": "coffee.png",
+      "package": "skimage",
+      "sha256": "cc02f8ca188b167c775a7101b5d767d1e71792cf762c33d6fa15a4599b5a8de7",
+      "bytes": 466706,
+      "shape": [
+        400,
+        600
+      ],
+      "split": "dev",
+      "rights": "CC0 Rachel Michetti"
+    },
+    {
+      "id": "rocket",
+      "source": "rocket.jpg",
+      "package": "skimage",
+      "sha256": "c2dd0de7c538df8d111e479619b129464d0269d0ae5fd18ca91d33a7fdfea95c",
+      "bytes": 112525,
+      "shape": [
+        427,
+        640
+      ],
+      "split": "dev",
+      "rights": "public domain per skimage docs, SpaceX"
+    },
+    {
+      "id": "china",
+      "source": "china.jpg",
+      "package": "sklearn",
+      "sha256": "8378025ad2519d649d02e32bd98990db4ab572357d9f09841c2fbfbb4fefad29",
+      "bytes": 196653,
+      "shape": [
+        427,
+        640
+      ],
+      "split": "dev",
+      "rights": "CC BY 2.0 per sklearn README, danielbuechele"
+    },
+    {
+      "id": "coins",
+      "source": "coins.png",
+      "package": "skimage",
+      "sha256": "f8d773fc9cfa6f4d8e5942dc34d0a0788fcaed2a4fefbbed0aef5398d7ef4cba",
+      "bytes": 75825,
+      "shape": [
+        303,
+        384
+      ],
+      "split": "dev",
+      "rights": "no known restrictions per skimage docs, Brooklyn Museum"
+    },
+    {
+      "id": "grass",
+      "source": "grass.png",
+      "package": "skimage",
+      "sha256": "b6b6022426b38936c43a4ac09635cd78af074e90f42ffa8227ac8b7452d39f89",
+      "bytes": 217893,
+      "shape": [
+        512,
+        512
+      ],
+      "split": "challenge",
+      "rights": "CC0"
+    },
+    {
+      "id": "gravel",
+      "source": "gravel.png",
+      "package": "skimage",
+      "sha256": "c48615b451bf1e606fbd72c0aa9f8cc0f068ab7111ef7d93bb9b0f2586440c12",
+      "bytes": 194247,
+      "shape": [
+        512,
+        512
+      ],
+      "split": "challenge",
+      "rights": "CC0"
+    },
+    {
+      "id": "chelsea",
+      "source": "chelsea.png",
+      "package": "skimage",
+      "sha256": "596aa1e7cb875eb79f437e310381d26b338a81c2da23439704a73c4651e8c4bb",
+      "bytes": 240512,
+      "shape": [
+        300,
+        451
+      ],
+      "split": "challenge",
+      "rights": "CC0 Stefan van der Walt"
+    },
+    {
+      "id": "flower",
+      "source": "flower.jpg",
+      "package": "sklearn",
+      "sha256": "a77f6ec41e353afdf8bdff2ea981b2955535d8d83294f8cfa49cf4e423dd5638",
+      "bytes": 142987,
+      "shape": [
+        427,
+        640
+      ],
+      "split": "challenge",
+      "rights": "CC BY 2.0 per sklearn README; attribution inconsistent, see README"
+    },
+    {
+      "id": "text",
+      "source": "text.png",
+      "package": "skimage",
+      "sha256": "bd84aa3a6e3c9887850d45d606c96b2e59433fbef50338570b63c319e668e6d1",
+      "bytes": 42704,
+      "shape": [
+        172,
+        448
+      ],
+      "split": "challenge",
+      "rights": "public domain per skimage docs"
+    },
+    {
+      "id": "left",
+      "source": "motorcycle_left.png",
+      "package": "skimage",
+      "sha256": "db18e9c4157617403c3537a6ba355dfeafe9a7eabb6b9b94cb33f6525dd49179",
+      "bytes": 644701,
+      "shape": [
+        500,
+        741
+      ],
+      "split": "stereo",
+      "rights": "Middlebury 2014 via installed skimage; no redistribution or commercial clearance assumed"
+    },
+    {
+      "id": "right",
+      "source": "motorcycle_right.png",
+      "package": "skimage",
+      "sha256": "5fc913ae870e42a4b662314bc904d1786bcad8e2f0b9b67dba5a229406357797",
+      "bytes": 640373,
+      "shape": [
+        500,
+        741
+      ],
+      "split": "stereo",
+      "rights": "Middlebury 2014 via installed skimage; no redistribution or commercial clearance assumed"
+    }
+  ],
+  "disparity_sha256": "2e49c8cebff3fa20359a0cc6880c82e1c03bbb106da81a177218281bc2f113d7",
+  "versions": {
+    "opencv-python": "4.13.0.92",
+    "numpy": "2.3.5",
+    "scikit-image": "0.26.0",
+    "scikit-learn": "1.8.0"
+  },
+  "part_sha256": {
+    "dev": "87f78bb153c6fb735545444494019182cbac1a2c77b7570d8a223b597fac0efb",
+    "challenge": "b1c2cadc08d5f5d38c3a9c86df40c7c1983eb2dd238cf341aceadb270c7c3456",
+    "stereo": "1d8c0cba5fdcc4251375be0116bc16722737eeb8236f6f03db4882f32376dd1b"
+  },
+  "pair_records": 891,
+  "query_groups": 108,
+  "original_score_contracts": 1350,
+  "fit": {
+    "sift": [
+      {
+        "gate": 0.9,
+        "queries": 45,
+        "pos": 39,
+        "neg": 180,
+        "fp": 0,
+        "top1": 45,
+        "other_view_n": 0,
+        "other_view_fp": 0
+      },
+      {
+        "gate": 0.8,
+        "queries": 45,
+        "pos": 43,
+        "neg": 180,
+        "fp": 0,
+        "top1": 45,
+        "other_view_n": 0,
+        "other_view_fp": 0
+      },
+      {
+        "gate": 0.65,
+        "queries": 45,
+        "pos": 45,
+        "neg": 180,
+        "fp": 0,
+        "top1": 45,
+        "other_view_n": 0,
+        "other_view_fp": 0
+      },
+      {
+        "gate": 0.5,
+        "queries": 45,
+        "pos": 45,
+        "neg": 180,
+        "fp": 0,
+        "top1": 45,
+        "other_view_n": 0,
+        "other_view_fp": 0
+      }
+    ],
+    "orb": [
+      {
+        "gate": 0.9,
+        "queries": 45,
+        "pos": 26,
+        "neg": 180,
+        "fp": 0,
+        "top1": 41,
+        "other_view_n": 0,
+        "other_view_fp": 0
+      },
+      {
+        "gate": 0.8,
+        "queries": 45,
+        "pos": 31,
+        "neg": 180,
+        "fp": 0,
+        "top1": 41,
+        "other_view_n": 0,
+        "other_view_fp": 0
+      },
+      {
+        "gate": 0.65,
+        "queries": 45,
+        "pos": 36,
+        "neg": 180,
+        "fp": 0,
+        "top1": 41,
+        "other_view_n": 0,
+        "other_view_fp": 0
+      },
+      {
+        "gate": 0.5,
+        "queries": 45,
+        "pos": 37,
+        "neg": 180,
+        "fp": 0,
+        "top1": 41,
+        "other_view_n": 0,
+        "other_view_fp": 0
+      }
+    ]
+  },
+  "summary": {
+    "sift": {
+      "threshold": 6,
+      "gate": 0.65,
+      "dev": {
+        "original": {
+          "queries": 45,
+          "pos": 45,
+          "neg": 180,
+          "fp": 0,
+          "top1": 45,
+          "other_view_n": 0,
+          "other_view_fp": 0
+        },
+        "gated": {
+          "queries": 45,
+          "pos": 45,
+          "neg": 180,
+          "fp": 0,
+          "top1": 45,
+          "other_view_n": 0,
+          "other_view_fp": 0
+        }
+      },
+      "challenge": {
+        "original": {
+          "queries": 45,
+          "pos": 45,
+          "neg": 405,
+          "fp": 0,
+          "top1": 45,
+          "other_view_n": 0,
+          "other_view_fp": 0
+        },
+        "gated": {
+          "queries": 45,
+          "pos": 44,
+          "neg": 405,
+          "fp": 0,
+          "top1": 45,
+          "other_view_n": 0,
+          "other_view_fp": 0
+        }
+      },
+      "stereo": {
+        "original": {
+          "queries": 18,
+          "pos": 18,
+          "neg": 198,
+          "fp": 18,
+          "top1": 18,
+          "other_view_n": 18,
+          "other_view_fp": 18
+        },
+        "gated": {
+          "queries": 18,
+          "pos": 18,
+          "neg": 198,
+          "fp": 0,
+          "top1": 18,
+          "other_view_n": 18,
+          "other_view_fp": 0
+        }
+      },
+      "stereo_variants": {
+        "crop76": {
+          "original": {
+            "queries": 2,
+            "pos": 2,
+            "neg": 22,
+            "fp": 2,
+            "top1": 2,
+            "other_view_n": 2,
+            "other_view_fp": 2
+          },
+          "gated": {
+            "queries": 2,
+            "pos": 2,
+            "neg": 22,
+            "fp": 0,
+            "top1": 2,
+            "other_view_n": 2,
+            "other_view_fp": 0
+          }
+        },
+        "exposure": {
+          "original": {
+            "queries": 2,
+            "pos": 2,
+            "neg": 22,
+            "fp": 2,
+            "top1": 2,
+            "other_view_n": 2,
+            "other_view_fp": 2
+          },
+          "gated": {
+            "queries": 2,
+            "pos": 2,
+            "neg": 22,
+            "fp": 0,
+            "top1": 2,
+            "other_view_n": 2,
+            "other_view_fp": 0
+          }
+        },
+        "identity": {
+          "original": {
+            "queries": 2,
+            "pos": 2,
+            "neg": 22,
+            "fp": 2,
+            "top1": 2,
+            "other_view_n": 2,
+            "other_view_fp": 2
+          },
+          "gated": {
+            "queries": 2,
+            "pos": 2,
+            "neg": 22,
+            "fp": 0,
+            "top1": 2,
+            "other_view_n": 2,
+            "other_view_fp": 0
+          }
+        },
+        "mirror": {
+          "original": {
+            "queries": 2,
+            "pos": 2,
+            "neg": 22,
+            "fp": 2,
+            "top1": 2,
+            "other_view_n": 2,
+            "other_view_fp": 2
+          },
+          "gated": {
+            "queries": 2,
+            "pos": 2,
+            "neg": 22,
+            "fp": 0,
+            "top1": 2,
+            "other_view_n": 2,
+            "other_view_fp": 0
+          }
+        },
+        "off46": {
+          "original": {
+            "queries": 2,
+            "pos": 2,
+            "neg": 22,
+            "fp": 2,
+            "top1": 2,
+            "other_view_n": 2,
+            "other_view_fp": 2
+          },
+          "gated": {
+            "queries": 2,
+            "pos": 2,
+            "neg": 22,
+            "fp": 0,
+            "top1": 2,
+            "other_view_n": 2,
+            "other_view_fp": 0
+          }
+        },
+        "off46jpeg": {
+          "original": {
+            "queries": 2,
+            "pos": 2,
+            "neg": 22,
+            "fp": 2,
+            "top1": 2,
+            "other_view_n": 2,
+            "other_view_fp": 2
+          },
+          "gated": {
+            "queries": 2,
+            "pos": 2,
+            "neg": 22,
+            "fp": 0,
+            "top1": 2,
+            "other_view_n": 2,
+            "other_view_fp": 0
+          }
+        },
+        "off62": {
+          "original": {
+            "queries": 2,
+            "pos": 2,
+            "neg": 22,
+            "fp": 2,
+            "top1": 2,
+            "other_view_n": 2,
+            "other_view_fp": 2
+          },
+          "gated": {
+            "queries": 2,
+            "pos": 2,
+            "neg": 22,
+            "fp": 0,
+            "top1": 2,
+            "other_view_n": 2,
+            "other_view_fp": 0
+          }
+        },
+        "perspective": {
+          "original": {
+            "queries": 2,
+            "pos": 2,
+            "neg": 22,
+            "fp": 2,
+            "top1": 2,
+            "other_view_n": 2,
+            "other_view_fp": 2
+          },
+          "gated": {
+            "queries": 2,
+            "pos": 2,
+            "neg": 22,
+            "fp": 0,
+            "top1": 2,
+            "other_view_n": 2,
+            "other_view_fp": 0
+          }
+        },
+        "rot90": {
+          "original": {
+            "queries": 2,
+            "pos": 2,
+            "neg": 22,
+            "fp": 2,
+            "top1": 2,
+            "other_view_n": 2,
+            "other_view_fp": 2
+          },
+          "gated": {
+            "queries": 2,
+            "pos": 2,
+            "neg": 22,
+            "fp": 0,
+            "top1": 2,
+            "other_view_n": 2,
+            "other_view_fp": 0
+          }
+        }
+      },
+      "measured_left_to_right": {
+        "valid": 128,
+        "within3px": 124,
+        "median_px": 0.3094141185283661
+      }
+    },
+    "orb": {
+      "threshold": 8,
+      "gate": 0.5,
+      "dev": {
+        "original": {
+          "queries": 45,
+          "pos": 40,
+          "neg": 180,
+          "fp": 0,
+          "top1": 41,
+          "other_view_n": 0,
+          "other_view_fp": 0
+        },
+        "gated": {
+          "queries": 45,
+          "pos": 37,
+          "neg": 180,
+          "fp": 0,
+          "top1": 41,
+          "other_view_n": 0,
+          "other_view_fp": 0
+        }
+      },
+      "challenge": {
+        "original": {
+          "queries": 45,
+          "pos": 42,
+          "neg": 405,
+          "fp": 0,
+          "top1": 42,
+          "other_view_n": 0,
+          "other_view_fp": 0
+        },
+        "gated": {
+          "queries": 45,
+          "pos": 39,
+          "neg": 405,
+          "fp": 0,
+          "top1": 42,
+          "other_view_n": 0,
+          "other_view_fp": 0
+        }
+      },
+      "stereo": {
+        "original": {
+          "queries": 18,
+          "pos": 18,
+          "neg": 198,
+          "fp": 17,
+          "top1": 18,
+          "other_view_n": 18,
+          "other_view_fp": 17
+        },
+        "gated": {
+          "queries": 18,
+          "pos": 17,
+          "neg": 198,
+          "fp": 0,
+          "top1": 18,
+          "other_view_n": 18,
+          "other_view_fp": 0
+        }
+      },
+      "stereo_variants": {
+        "crop76": {
+          "original": {
+            "queries": 2,
+            "pos": 2,
+            "neg": 22,
+            "fp": 2,
+            "top1": 2,
+            "other_view_n": 2,
+            "other_view_fp": 2
+          },
+          "gated": {
+            "queries": 2,
+            "pos": 2,
+            "neg": 22,
+            "fp": 0,
+            "top1": 2,
+            "other_view_n": 2,
+            "other_view_fp": 0
+          }
+        },
+        "exposure": {
+          "original": {
+            "queries": 2,
+            "pos": 2,
+            "neg": 22,
+            "fp": 2,
+            "top1": 2,
+            "other_view_n": 2,
+            "other_view_fp": 2
+          },
+          "gated": {
+            "queries": 2,
+            "pos": 2,
+            "neg": 22,
+            "fp": 0,
+            "top1": 2,
+            "other_view_n": 2,
+            "other_view_fp": 0
+          }
+        },
+        "identity": {
+          "original": {
+            "queries": 2,
+            "pos": 2,
+            "neg": 22,
+            "fp": 2,
+            "top1": 2,
+            "other_view_n": 2,
+            "other_view_fp": 2
+          },
+          "gated": {
+            "queries": 2,
+            "pos": 2,
+            "neg": 22,
+            "fp": 0,
+            "top1": 2,
+            "other_view_n": 2,
+            "other_view_fp": 0
+          }
+        },
+        "mirror": {
+          "original": {
+            "queries": 2,
+            "pos": 2,
+            "neg": 22,
+            "fp": 2,
+            "top1": 2,
+            "other_view_n": 2,
+            "other_view_fp": 2
+          },
+          "gated": {
+            "queries": 2,
+            "pos": 2,
+            "neg": 22,
+            "fp": 0,
+            "top1": 2,
+            "other_view_n": 2,
+            "other_view_fp": 0
+          }
+        },
+        "off46": {
+          "original": {
+            "queries": 2,
+            "pos": 2,
+            "neg": 22,
+            "fp": 1,
+            "top1": 2,
+            "other_view_n": 2,
+            "other_view_fp": 1
+          },
+          "gated": {
+            "queries": 2,
+            "pos": 2,
+            "neg": 22,
+            "fp": 0,
+            "top1": 2,
+            "other_view_n": 2,
+            "other_view_fp": 0
+          }
+        },
+        "off46jpeg": {
+          "original": {
+            "queries": 2,
+            "pos": 2,
+            "neg": 22,
+            "fp": 2,
+            "top1": 2,
+            "other_view_n": 2,
+            "other_view_fp": 2
+          },
+          "gated": {
+            "queries": 2,
+            "pos": 1,
+            "neg": 22,
+            "fp": 0,
+            "top1": 2,
+            "other_view_n": 2,
+            "other_view_fp": 0
+          }
+        },
+        "off62": {
+          "original": {
+            "queries": 2,
+            "pos": 2,
+            "neg": 22,
+            "fp": 2,
+            "top1": 2,
+            "other_view_n": 2,
+            "other_view_fp": 2
+          },
+          "gated": {
+            "queries": 2,
+            "pos": 2,
+            "neg": 22,
+            "fp": 0,
+            "top1": 2,
+            "other_view_n": 2,
+            "other_view_fp": 0
+          }
+        },
+        "perspective": {
+          "original": {
+            "queries": 2,
+            "pos": 2,
+            "neg": 22,
+            "fp": 2,
+            "top1": 2,
+            "other_view_n": 2,
+            "other_view_fp": 2
+          },
+          "gated": {
+            "queries": 2,
+            "pos": 2,
+            "neg": 22,
+            "fp": 0,
+            "top1": 2,
+            "other_view_n": 2,
+            "other_view_fp": 0
+          }
+        },
+        "rot90": {
+          "original": {
+            "queries": 2,
+            "pos": 2,
+            "neg": 22,
+            "fp": 2,
+            "top1": 2,
+            "other_view_n": 2,
+            "other_view_fp": 2
+          },
+          "gated": {
+            "queries": 2,
+            "pos": 2,
+            "neg": 22,
+            "fp": 0,
+            "top1": 2,
+            "other_view_n": 2,
+            "other_view_fp": 0
+          }
+        }
+      },
+      "measured_left_to_right": {
+        "valid": 117,
+        "within3px": 104,
+        "median_px": 0.796600341796875
+      }
+    }
+  }
+}
