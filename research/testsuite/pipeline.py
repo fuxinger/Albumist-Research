@@ -33,12 +33,13 @@ STAGES = {
     'full-capacity-replay': ('media', 'Verify full-width MobileNet paired comparison and numeric evidence'),
     'geometry-orb-xfeat-replay': ('media', 'Audit saved ORB/XFeat match and fusion evidence, corruption controls'),
     'geometry-multiview-replay': ('media', 'Audit saved multiview geometry and fusion evidence, corruption controls'),
+    'stereo22-fresh': ('media', 'Reexecute pinned real stereo SIFT/ORB/AKAZE and verify raw evidence'),
     'importer': ('tools', 'Offline staging controls; no download'),
 }
 PROFILES = {
     'all': list(STAGES),
     'replay': ['archive-replay', 'media-integrity', 'photo-replay', 'crop-replay', 'localfeatures', 'typed-affinity-replay', 'mobilenet-replay', 'relation-fusion-replay', 'overlap-seeded-replay', 'class-evidence-replay', 'capacity-replay', 'external-tiny-replay', 'bird-resolution-replay', 'auto-crop-replay', 'coco-multilabel-replay', 'full-capacity-replay', 'geometry-orb-xfeat-replay', 'geometry-multiview-replay', 'importer'],
-    'git': ['media-integrity', 'photo-replay', 'crop-replay', 'photo-fresh', 'crop-fresh', 'localfeatures', 'stereo-copy', 'typed-affinity-replay', 'typed-affinity-fresh', 'mobilenet-replay', 'mobilenet-fresh', 'relation-fusion-replay', 'relation-fusion-fresh', 'overlap-seeded-replay', 'overlap-seeded-fresh', 'class-evidence-replay', 'class-evidence-fresh', 'capacity-replay', 'capacity-fresh', 'external-tiny-replay', 'bird-resolution-replay', 'auto-crop-replay', 'coco-multilabel-replay', 'full-capacity-replay', 'geometry-orb-xfeat-replay', 'geometry-multiview-replay', 'importer'],
+    'git': ['media-integrity', 'photo-replay', 'crop-replay', 'photo-fresh', 'crop-fresh', 'localfeatures', 'stereo-copy', 'typed-affinity-replay', 'typed-affinity-fresh', 'mobilenet-replay', 'mobilenet-fresh', 'relation-fusion-replay', 'relation-fusion-fresh', 'overlap-seeded-replay', 'overlap-seeded-fresh', 'class-evidence-replay', 'class-evidence-fresh', 'capacity-replay', 'capacity-fresh', 'stereo22-fresh', 'external-tiny-replay', 'bird-resolution-replay', 'auto-crop-replay', 'coco-multilabel-replay', 'full-capacity-replay', 'geometry-orb-xfeat-replay', 'geometry-multiview-replay', 'importer'],
 }
 # Historical bytes, not a claim that these algorithms meet quality targets.
 LOCAL_RESULT_SHA256 = 'e7e09ffe2a5dc6fecabe525fc94ef53c6b0d5ad7c1829c89557379c90f096057'
@@ -194,6 +195,9 @@ def main():
                 q=suite/'late_geometry_replay.cjs'
                 mode='orb-xfeat' if name=='geometry-orb-xfeat-replay' else 'multiview'
                 execute(name,[[node,q,mode]],[node,q])
+            elif name=='stereo22-fresh':
+                q=suite/'stereo22_verify.py'; study=root/'research/BX316-320/stereo-22/study.py'
+                execute(name,[[py,q,'--study',study,'--out',out/'stereo22-fresh']],[q,study])
             elif name=='importer':
                 execute(name,[[py,ds/'scale10k/test_stage.py']],[ds/'scale10k/test_stage.py',ds/'scale10k/stage_gld.py'])
     return int(any(r['status']!='PASS' for r in records))

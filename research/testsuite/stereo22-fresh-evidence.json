@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-09",
+  "scope": "actual isolated local CPU execution of byte-identical committed wrapper; pipeline dispatch not yet executed",
+  "command": "python /mnt/data/stereo22_verify.py --study /mnt/data/stereo22/study.py --out /mnt/data/stereo22_pipeline_run",
+  "wrapperBlob": "ff2119364d0693d9281bfcf56215c25363d597b7",
+  "studyBlob": "40bd6c4d8b2dda4c7f0046031a8583699b8d7823",
+  "versions": {
+    "opencv": "4.13.0",
+    "scikit_image": "0.26.0",
+    "numpy": "2.3.5"
+  },
+  "match_sets": 270,
+  "geometry_evaluations": 540,
+  "raw_rows": 20938,
+  "positive_configs": 18,
+  "negative_configs": 252,
+  "false_accept_H": 0,
+  "false_accept_F": 1,
+  "raw_sha256": "f222e5d34209c202b5fc2ef5d1790bb4f0cfd6422e9e182c0f1ca8d508efa3a2",
+  "negative_controls": 2,
+  "source_pins": 7
+}
