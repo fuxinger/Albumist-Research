@@ -1,0 +1,808 @@
+{
+  "scope": "Retrospective fixed one/two exclusive observed-token corroboration gates after observed transfer failure; no threshold optimization, no independently verified ID authenticity, no claim of production policy approval or holdout performance.",
+  "codeBlob": "0f9d2c76c27a55b4655d99a6be7c4ad11806e6b1",
+  "sourceBlobs": [
+    "85161b649b9967a2b3f8e13c3e9f13208f80e87e",
+    "ed2790f971e6878349f1b213f17cf56526980af8"
+  ],
+  "results": {
+    "small": {
+      "mobile": {
+        "1": {
+          "all": {
+            "correct": 610,
+            "wrong": 0,
+            "withheldCorrect": 653,
+            "withheldWrong": 177,
+            "missedTruth": 830,
+            "error": 0,
+            "recall": 0.4236111111111111
+          },
+          "clean": {
+            "correct": 237,
+            "wrong": 0,
+            "withheldCorrect": 0,
+            "withheldWrong": 3,
+            "missedTruth": 3,
+            "error": 0,
+            "recall": 0.9875
+          },
+          "partial": {
+            "correct": 176,
+            "wrong": 0,
+            "withheldCorrect": 63,
+            "withheldWrong": 1,
+            "missedTruth": 64,
+            "error": 0,
+            "recall": 0.7333333333333333
+          },
+          "changed_ids": {
+            "correct": 102,
+            "wrong": 0,
+            "withheldCorrect": 136,
+            "withheldWrong": 2,
+            "missedTruth": 138,
+            "error": 0,
+            "recall": 0.425
+          },
+          "alias": {
+            "correct": 68,
+            "wrong": 0,
+            "withheldCorrect": 167,
+            "withheldWrong": 5,
+            "missedTruth": 172,
+            "error": 0,
+            "recall": 0.2833333333333333
+          },
+          "combined": {
+            "correct": 27,
+            "wrong": 0,
+            "withheldCorrect": 211,
+            "withheldWrong": 2,
+            "missedTruth": 213,
+            "error": 0,
+            "recall": 0.1125
+          },
+          "disjoint_views": {
+            "correct": 0,
+            "wrong": 0,
+            "withheldCorrect": 76,
+            "withheldWrong": 164,
+            "missedTruth": 240,
+            "error": null,
+            "recall": 0
+          }
+        },
+        "2": {
+          "all": {
+            "correct": 239,
+            "wrong": 0,
+            "withheldCorrect": 1024,
+            "withheldWrong": 177,
+            "missedTruth": 1201,
+            "error": 0,
+            "recall": 0.16597222222222222
+          },
+          "clean": {
+            "correct": 179,
+            "wrong": 0,
+            "withheldCorrect": 58,
+            "withheldWrong": 3,
+            "missedTruth": 61,
+            "error": 0,
+            "recall": 0.7458333333333333
+          },
+          "partial": {
+            "correct": 35,
+            "wrong": 0,
+            "withheldCorrect": 204,
+            "withheldWrong": 1,
+            "missedTruth": 205,
+            "error": 0,
+            "recall": 0.14583333333333334
+          },
+          "changed_ids": {
+            "correct": 18,
+            "wrong": 0,
+            "withheldCorrect": 220,
+            "withheldWrong": 2,
+            "missedTruth": 222,
+            "error": 0,
+            "recall": 0.075
+          },
+          "alias": {
+            "correct": 7,
+            "wrong": 0,
+            "withheldCorrect": 228,
+            "withheldWrong": 5,
+            "missedTruth": 233,
+            "error": 0,
+            "recall": 0.029166666666666667
+          },
+          "combined": {
+            "correct": 0,
+            "wrong": 0,
+            "withheldCorrect": 238,
+            "withheldWrong": 2,
+            "missedTruth": 240,
+            "error": null,
+            "recall": 0
+          },
+          "disjoint_views": {
+            "correct": 0,
+            "wrong": 0,
+            "withheldCorrect": 76,
+            "withheldWrong": 164,
+            "missedTruth": 240,
+            "error": null,
+            "recall": 0
+          }
+        }
+      },
+      "hybrid": {
+        "1": {
+          "all": {
+            "correct": 614,
+            "wrong": 6,
+            "withheldCorrect": 637,
+            "withheldWrong": 183,
+            "missedTruth": 826,
+            "error": 0.00967741935483871,
+            "recall": 0.4263888888888889
+          },
+          "clean": {
+            "correct": 240,
+            "wrong": 0,
+            "withheldCorrect": 0,
+            "withheldWrong": 0,
+            "missedTruth": 0,
+            "error": 0,
+            "recall": 1
+          },
+          "partial": {
+            "correct": 176,
+            "wrong": 0,
+            "withheldCorrect": 62,
+            "withheldWrong": 2,
+            "missedTruth": 64,
+            "error": 0,
+            "recall": 0.7333333333333333
+          },
+          "changed_ids": {
+            "correct": 103,
+            "wrong": 0,
+            "withheldCorrect": 137,
+            "withheldWrong": 0,
+            "missedTruth": 137,
+            "error": 0,
+            "recall": 0.42916666666666664
+          },
+          "alias": {
+            "correct": 68,
+            "wrong": 3,
+            "withheldCorrect": 165,
+            "withheldWrong": 4,
+            "missedTruth": 172,
+            "error": 0.04225352112676056,
+            "recall": 0.2833333333333333
+          },
+          "combined": {
+            "correct": 27,
+            "wrong": 3,
+            "withheldCorrect": 206,
+            "withheldWrong": 4,
+            "missedTruth": 213,
+            "error": 0.1,
+            "recall": 0.1125
+          },
+          "disjoint_views": {
+            "correct": 0,
+            "wrong": 0,
+            "withheldCorrect": 67,
+            "withheldWrong": 173,
+            "missedTruth": 240,
+            "error": null,
+            "recall": 0
+          }
+        },
+        "2": {
+          "all": {
+            "correct": 239,
+            "wrong": 0,
+            "withheldCorrect": 1012,
+            "withheldWrong": 189,
+            "missedTruth": 1201,
+            "error": 0,
+            "recall": 0.16597222222222222
+          },
+          "clean": {
+            "correct": 179,
+            "wrong": 0,
+            "withheldCorrect": 61,
+            "withheldWrong": 0,
+            "missedTruth": 61,
+            "error": 0,
+            "recall": 0.7458333333333333
+          },
+          "partial": {
+            "correct": 35,
+            "wrong": 0,
+            "withheldCorrect": 203,
+            "withheldWrong": 2,
+            "missedTruth": 205,
+            "error": 0,
+            "recall": 0.14583333333333334
+          },
+          "changed_ids": {
+            "correct": 18,
+            "wrong": 0,
+            "withheldCorrect": 222,
+            "withheldWrong": 0,
+            "missedTruth": 222,
+            "error": 0,
+            "recall": 0.075
+          },
+          "alias": {
+            "correct": 7,
+            "wrong": 0,
+            "withheldCorrect": 226,
+            "withheldWrong": 7,
+            "missedTruth": 233,
+            "error": 0,
+            "recall": 0.029166666666666667
+          },
+          "combined": {
+            "correct": 0,
+            "wrong": 0,
+            "withheldCorrect": 233,
+            "withheldWrong": 7,
+            "missedTruth": 240,
+            "error": null,
+            "recall": 0
+          },
+          "disjoint_views": {
+            "correct": 0,
+            "wrong": 0,
+            "withheldCorrect": 67,
+            "withheldWrong": 173,
+            "missedTruth": 240,
+            "error": null,
+            "recall": 0
+          }
+        }
+      }
+    },
+    "half": {
+      "mobile": {
+        "1": {
+          "all": {
+            "correct": 610,
+            "wrong": 0,
+            "withheldCorrect": 652,
+            "withheldWrong": 178,
+            "missedTruth": 830,
+            "error": 0,
+            "recall": 0.4236111111111111
+          },
+          "clean": {
+            "correct": 237,
+            "wrong": 0,
+            "withheldCorrect": 0,
+            "withheldWrong": 3,
+            "missedTruth": 3,
+            "error": 0,
+            "recall": 0.9875
+          },
+          "partial": {
+            "correct": 176,
+            "wrong": 0,
+            "withheldCorrect": 62,
+            "withheldWrong": 2,
+            "missedTruth": 64,
+            "error": 0,
+            "recall": 0.7333333333333333
+          },
+          "changed_ids": {
+            "correct": 102,
+            "wrong": 0,
+            "withheldCorrect": 136,
+            "withheldWrong": 2,
+            "missedTruth": 138,
+            "error": 0,
+            "recall": 0.425
+          },
+          "alias": {
+            "correct": 68,
+            "wrong": 0,
+            "withheldCorrect": 168,
+            "withheldWrong": 4,
+            "missedTruth": 172,
+            "error": 0,
+            "recall": 0.2833333333333333
+          },
+          "combined": {
+            "correct": 27,
+            "wrong": 0,
+            "withheldCorrect": 210,
+            "withheldWrong": 3,
+            "missedTruth": 213,
+            "error": 0,
+            "recall": 0.1125
+          },
+          "disjoint_views": {
+            "correct": 0,
+            "wrong": 0,
+            "withheldCorrect": 76,
+            "withheldWrong": 164,
+            "missedTruth": 240,
+            "error": null,
+            "recall": 0
+          }
+        },
+        "2": {
+          "all": {
+            "correct": 239,
+            "wrong": 0,
+            "withheldCorrect": 1023,
+            "withheldWrong": 178,
+            "missedTruth": 1201,
+            "error": 0,
+            "recall": 0.16597222222222222
+          },
+          "clean": {
+            "correct": 179,
+            "wrong": 0,
+            "withheldCorrect": 58,
+            "withheldWrong": 3,
+            "missedTruth": 61,
+            "error": 0,
+            "recall": 0.7458333333333333
+          },
+          "partial": {
+            "correct": 35,
+            "wrong": 0,
+            "withheldCorrect": 203,
+            "withheldWrong": 2,
+            "missedTruth": 205,
+            "error": 0,
+            "recall": 0.14583333333333334
+          },
+          "changed_ids": {
+            "correct": 18,
+            "wrong": 0,
+            "withheldCorrect": 220,
+            "withheldWrong": 2,
+            "missedTruth": 222,
+            "error": 0,
+            "recall": 0.075
+          },
+          "alias": {
+            "correct": 7,
+            "wrong": 0,
+            "withheldCorrect": 229,
+            "withheldWrong": 4,
+            "missedTruth": 233,
+            "error": 0,
+            "recall": 0.029166666666666667
+          },
+          "combined": {
+            "correct": 0,
+            "wrong": 0,
+            "withheldCorrect": 237,
+            "withheldWrong": 3,
+            "missedTruth": 240,
+            "error": null,
+            "recall": 0
+          },
+          "disjoint_views": {
+            "correct": 0,
+            "wrong": 0,
+            "withheldCorrect": 76,
+            "withheldWrong": 164,
+            "missedTruth": 240,
+            "error": null,
+            "recall": 0
+          }
+        }
+      },
+      "hybrid": {
+        "1": {
+          "all": {
+            "correct": 614,
+            "wrong": 4,
+            "withheldCorrect": 640,
+            "withheldWrong": 182,
+            "missedTruth": 826,
+            "error": 0.006472491909385114,
+            "recall": 0.4263888888888889
+          },
+          "clean": {
+            "correct": 240,
+            "wrong": 0,
+            "withheldCorrect": 0,
+            "withheldWrong": 0,
+            "missedTruth": 0,
+            "error": 0,
+            "recall": 1
+          },
+          "partial": {
+            "correct": 176,
+            "wrong": 0,
+            "withheldCorrect": 63,
+            "withheldWrong": 1,
+            "missedTruth": 64,
+            "error": 0,
+            "recall": 0.7333333333333333
+          },
+          "changed_ids": {
+            "correct": 103,
+            "wrong": 0,
+            "withheldCorrect": 136,
+            "withheldWrong": 1,
+            "missedTruth": 137,
+            "error": 0,
+            "recall": 0.42916666666666664
+          },
+          "alias": {
+            "correct": 68,
+            "wrong": 1,
+            "withheldCorrect": 168,
+            "withheldWrong": 3,
+            "missedTruth": 172,
+            "error": 0.014492753623188406,
+            "recall": 0.2833333333333333
+          },
+          "combined": {
+            "correct": 27,
+            "wrong": 3,
+            "withheldCorrect": 206,
+            "withheldWrong": 4,
+            "missedTruth": 213,
+            "error": 0.1,
+            "recall": 0.1125
+          },
+          "disjoint_views": {
+            "correct": 0,
+            "wrong": 0,
+            "withheldCorrect": 67,
+            "withheldWrong": 173,
+            "missedTruth": 240,
+            "error": null,
+            "recall": 0
+          }
+        },
+        "2": {
+          "all": {
+            "correct": 239,
+            "wrong": 0,
+            "withheldCorrect": 1015,
+            "withheldWrong": 186,
+            "missedTruth": 1201,
+            "error": 0,
+            "recall": 0.16597222222222222
+          },
+          "clean": {
+            "correct": 179,
+            "wrong": 0,
+            "withheldCorrect": 61,
+            "withheldWrong": 0,
+            "missedTruth": 61,
+            "error": 0,
+            "recall": 0.7458333333333333
+          },
+          "partial": {
+            "correct": 35,
+            "wrong": 0,
+            "withheldCorrect": 204,
+            "withheldWrong": 1,
+            "missedTruth": 205,
+            "error": 0,
+            "recall": 0.14583333333333334
+          },
+          "changed_ids": {
+            "correct": 18,
+            "wrong": 0,
+            "withheldCorrect": 221,
+            "withheldWrong": 1,
+            "missedTruth": 222,
+            "error": 0,
+            "recall": 0.075
+          },
+          "alias": {
+            "correct": 7,
+            "wrong": 0,
+            "withheldCorrect": 229,
+            "withheldWrong": 4,
+            "missedTruth": 233,
+            "error": 0,
+            "recall": 0.029166666666666667
+          },
+          "combined": {
+            "correct": 0,
+            "wrong": 0,
+            "withheldCorrect": 233,
+            "withheldWrong": 7,
+            "missedTruth": 240,
+            "error": null,
+            "recall": 0
+          },
+          "disjoint_views": {
+            "correct": 0,
+            "wrong": 0,
+            "withheldCorrect": 67,
+            "withheldWrong": 173,
+            "missedTruth": 240,
+            "error": null,
+            "recall": 0
+          }
+        }
+      }
+    },
+    "mean": {
+      "mobile": {
+        "1": {
+          "all": {
+            "correct": 610,
+            "wrong": 0,
+            "withheldCorrect": 653,
+            "withheldWrong": 177,
+            "missedTruth": 830,
+            "error": 0,
+            "recall": 0.4236111111111111
+          },
+          "clean": {
+            "correct": 237,
+            "wrong": 0,
+            "withheldCorrect": 0,
+            "withheldWrong": 3,
+            "missedTruth": 3,
+            "error": 0,
+            "recall": 0.9875
+          },
+          "partial": {
+            "correct": 176,
+            "wrong": 0,
+            "withheldCorrect": 63,
+            "withheldWrong": 1,
+            "missedTruth": 64,
+            "error": 0,
+            "recall": 0.7333333333333333
+          },
+          "changed_ids": {
+            "correct": 102,
+            "wrong": 0,
+            "withheldCorrect": 136,
+            "withheldWrong": 2,
+            "missedTruth": 138,
+            "error": 0,
+            "recall": 0.425
+          },
+          "alias": {
+            "correct": 68,
+            "wrong": 0,
+            "withheldCorrect": 168,
+            "withheldWrong": 4,
+            "missedTruth": 172,
+            "error": 0,
+            "recall": 0.2833333333333333
+          },
+          "combined": {
+            "correct": 27,
+            "wrong": 0,
+            "withheldCorrect": 210,
+            "withheldWrong": 3,
+            "missedTruth": 213,
+            "error": 0,
+            "recall": 0.1125
+          },
+          "disjoint_views": {
+            "correct": 0,
+            "wrong": 0,
+            "withheldCorrect": 76,
+            "withheldWrong": 164,
+            "missedTruth": 240,
+            "error": null,
+            "recall": 0
+          }
+        },
+        "2": {
+          "all": {
+            "correct": 239,
+            "wrong": 0,
+            "withheldCorrect": 1024,
+            "withheldWrong": 177,
+            "missedTruth": 1201,
+            "error": 0,
+            "recall": 0.16597222222222222
+          },
+          "clean": {
+            "correct": 179,
+            "wrong": 0,
+            "withheldCorrect": 58,
+            "withheldWrong": 3,
+            "missedTruth": 61,
+            "error": 0,
+            "recall": 0.7458333333333333
+          },
+          "partial": {
+            "correct": 35,
+            "wrong": 0,
+            "withheldCorrect": 204,
+            "withheldWrong": 1,
+            "missedTruth": 205,
+            "error": 0,
+            "recall": 0.14583333333333334
+          },
+          "changed_ids": {
+            "correct": 18,
+            "wrong": 0,
+            "withheldCorrect": 220,
+            "withheldWrong": 2,
+            "missedTruth": 222,
+            "error": 0,
+            "recall": 0.075
+          },
+          "alias": {
+            "correct": 7,
+            "wrong": 0,
+            "withheldCorrect": 229,
+            "withheldWrong": 4,
+            "missedTruth": 233,
+            "error": 0,
+            "recall": 0.029166666666666667
+          },
+          "combined": {
+            "correct": 0,
+            "wrong": 0,
+            "withheldCorrect": 237,
+            "withheldWrong": 3,
+            "missedTruth": 240,
+            "error": null,
+            "recall": 0
+          },
+          "disjoint_views": {
+            "correct": 0,
+            "wrong": 0,
+            "withheldCorrect": 76,
+            "withheldWrong": 164,
+            "missedTruth": 240,
+            "error": null,
+            "recall": 0
+          }
+        }
+      },
+      "hybrid": {
+        "1": {
+          "all": {
+            "correct": 614,
+            "wrong": 6,
+            "withheldCorrect": 638,
+            "withheldWrong": 182,
+            "missedTruth": 826,
+            "error": 0.00967741935483871,
+            "recall": 0.4263888888888889
+          },
+          "clean": {
+            "correct": 240,
+            "wrong": 0,
+            "withheldCorrect": 0,
+            "withheldWrong": 0,
+            "missedTruth": 0,
+            "error": 0,
+            "recall": 1
+          },
+          "partial": {
+            "correct": 176,
+            "wrong": 0,
+            "withheldCorrect": 63,
+            "withheldWrong": 1,
+            "missedTruth": 64,
+            "error": 0,
+            "recall": 0.7333333333333333
+          },
+          "changed_ids": {
+            "correct": 103,
+            "wrong": 0,
+            "withheldCorrect": 136,
+            "withheldWrong": 1,
+            "missedTruth": 137,
+            "error": 0,
+            "recall": 0.42916666666666664
+          },
+          "alias": {
+            "correct": 68,
+            "wrong": 3,
+            "withheldCorrect": 166,
+            "withheldWrong": 3,
+            "missedTruth": 172,
+            "error": 0.04225352112676056,
+            "recall": 0.2833333333333333
+          },
+          "combined": {
+            "correct": 27,
+            "wrong": 3,
+            "withheldCorrect": 206,
+            "withheldWrong": 4,
+            "missedTruth": 213,
+            "error": 0.1,
+            "recall": 0.1125
+          },
+          "disjoint_views": {
+            "correct": 0,
+            "wrong": 0,
+            "withheldCorrect": 67,
+            "withheldWrong": 173,
+            "missedTruth": 240,
+            "error": null,
+            "recall": 0
+          }
+        },
+        "2": {
+          "all": {
+            "correct": 239,
+            "wrong": 0,
+            "withheldCorrect": 1013,
+            "withheldWrong": 188,
+            "missedTruth": 1201,
+            "error": 0,
+            "recall": 0.16597222222222222
+          },
+          "clean": {
+            "correct": 179,
+            "wrong": 0,
+            "withheldCorrect": 61,
+            "withheldWrong": 0,
+            "missedTruth": 61,
+            "error": 0,
+            "recall": 0.7458333333333333
+          },
+          "partial": {
+            "correct": 35,
+            "wrong": 0,
+            "withheldCorrect": 204,
+            "withheldWrong": 1,
+            "missedTruth": 205,
+            "error": 0,
+            "recall": 0.14583333333333334
+          },
+          "changed_ids": {
+            "correct": 18,
+            "wrong": 0,
+            "withheldCorrect": 221,
+            "withheldWrong": 1,
+            "missedTruth": 222,
+            "error": 0,
+            "recall": 0.075
+          },
+          "alias": {
+            "correct": 7,
+            "wrong": 0,
+            "withheldCorrect": 227,
+            "withheldWrong": 6,
+            "missedTruth": 233,
+            "error": 0,
+            "recall": 0.029166666666666667
+          },
+          "combined": {
+            "correct": 0,
+            "wrong": 0,
+            "withheldCorrect": 233,
+            "withheldWrong": 7,
+            "missedTruth": 240,
+            "error": null,
+            "recall": 0
+          },
+          "disjoint_views": {
+            "correct": 0,
+            "wrong": 0,
+            "withheldCorrect": 67,
+            "withheldWrong": 173,
+            "missedTruth": 240,
+            "error": null,
+            "recall": 0
+          }
+        }
+      }
+    }
+  }
+}
