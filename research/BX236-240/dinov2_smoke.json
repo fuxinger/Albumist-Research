@@ -1,0 +1,77 @@
+{
+  "status": "smoke_pass_only",
+  "model_id": "facebook/dinov2-small",
+  "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+  "source_commit": "9cfc1461d4cf65969aa75d74fcbd5b244df3d6b8",
+  "run_id": "48200040747",
+  "input_kind": "three generated synthetic geometric shapes, not a benchmark",
+  "input_rgb_sha256": [
+    "d7b1e7b73f443f8f02849fdf16393f7f7536e94a376eb2c60c878f7d57fda58d",
+    "7636f27b95ec640993befffff0b7a8e1ce33ce7105ceaf1baaf524ea3e3b9a65",
+    "3bbc042fb5fc88d7203a1f14a2aef3da6f4d2cd53b8f47e0dbb1d5fc774e0ecd"
+  ],
+  "file_manifest": {
+    "README.md": {
+      "sha256": "4c20dca454a8e5c670e8de5c7e6040f512aeca5438516f7623eedc4e3b00599c",
+      "bytes": 3033,
+      "upstream_lfs_sha256": null
+    },
+    "config.json": {
+      "sha256": "1809f83e3bdb1609a501a610ad4a742f4fd8ae44d72ca4aa0df52d1f2ac8628d",
+      "bytes": 547,
+      "upstream_lfs_sha256": null
+    },
+    "preprocessor_config.json": {
+      "sha256": "14e780d86fa1861f8751f868d7f45425b5feb55c38ca26f152ca5097ab30f828",
+      "bytes": 436,
+      "upstream_lfs_sha256": null
+    },
+    "model.safetensors": {
+      "sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+      "bytes": 88249960,
+      "upstream_lfs_sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1"
+    }
+  },
+  "versions": {
+    "python": "3.12.3",
+    "torch": "2.8.0+cpu",
+    "transformers": "4.57.1",
+    "pillow": "11.3.0"
+  },
+  "machine": "x86_64",
+  "cpu_count": 2,
+  "torch_threads": 2,
+  "download_and_verify_seconds": 1.3501259669999968,
+  "load_seconds": 0.19958047599999418,
+  "preprocess_seconds": 0.009588921000002415,
+  "three_forward_seconds": [
+    0.3973873199999929,
+    0.39653214700000206,
+    0.3933228199999945
+  ],
+  "peak_process_rss_kib_linux": 458648,
+  "feature_shape": [
+    3,
+    384
+  ],
+  "cosine_similarity": [
+    [
+      1.0,
+      0.7243198156356812,
+      0.9967189431190491
+    ],
+    [
+      0.7243198156356812,
+      1.0,
+      0.7265655398368835
+    ],
+    [
+      0.9967189431190491,
+      0.7265655398368835,
+      0.9999998807907104
+    ]
+  ],
+  "labels": null,
+  "text_image_logits": null,
+  "qualification": "No model comparison, real image quality, iPhone performance or rights/product release conclusion."
+}

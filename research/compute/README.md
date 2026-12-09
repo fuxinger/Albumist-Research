@@ -15,6 +15,8 @@ Sources:
 - https://docs.github.com/en/billing/how-tos/set-up-budgets
 - https://docs.github.com/en/billing/concepts/product-billing/github-actions
 
-First run 48198050173 failed at license gate before model download/inference. Corrected pin not yet executed. No model acceptance.
+First run 48198050173 failed at license gate before model download/inference. Corrected pin executed successfully in run 48200040747. Three generated shape images, actual DINOv2 forward; no model quality acceptance.
 
 Correction source: https://huggingface.co/facebook/dinov2-small/commit/ed25f3a31f01632728cabb09d1542f84ab7b0056 ; https://huggingface.co/facebook/dinov2-small/blame/main/model.safetensors .
+
+Successful run: https://github.com/fuxinger/Albumist-Research/actions/runs/48200040747. Evidence: ../BX236-240/dinov2_smoke.json. No SigLIP2 run yet.

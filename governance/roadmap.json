@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "as_of": "2026-12-09",
-  "last_checkpoint": 235,
+  "last_checkpoint": 240,
   "plan_type": "minimum_provisional",
   "packages": [
     {
@@ -37,7 +37,13 @@
       "end": 240,
       "phase": "Fotointelligenz",
       "topic": "Bildähnlichkeit, Duplikate, Serien und Ereigniszusammenhänge",
-      "status": "planned_with_preliminary_probe_BX229"
+      "status": "checkpoint_partial",
+      "open": [
+        "Natural image exposure/burst/instance benchmarks with rights",
+        "Real DINOv2 and other model comparisons, not only smoke",
+        "Native and commercial baselines",
+        "Real event clustering and cost-sensitive calibration"
+      ]
     },
     {
       "id": "BX241–245",

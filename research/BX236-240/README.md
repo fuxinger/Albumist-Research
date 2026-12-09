@@ -1,0 +1,4 @@
+# BX236–240 Teilcheckpoint
+[Originalbericht](REPORT.md), [erste Vorregistrierung](PREREG.md), [zweite Vorregistrierung](ITERATION2.md), [Versuch 1](probe.py), [Versuch 2](iteration2.py), [unabhängige Gegenprüfung](verify_both.py), [DINOv2 Runner-Ergebnis](dinov2_smoke.json), [kompakte Metriken](summary.md).
+Sechs Originaldateien (Bericht, beide Vorregistrierungen und drei Skripte) per Blob-ID byteidentisch zu lokalem Archiv geprüft. Rohdaten und Logs in Masterarchiv BX240. Runner-JSON aus Originaljoblog extrahiert, Zeitstempel entfernt, keine numerischen Werte verändert.
+Reproduktion: Python/NumPy 2.3.5/SciPy 1.17.0, python probe.py results.json; python iteration2.py iteration2.json; python verify_both.py results.json iteration2.json verify_both.json. Keine echte Event-/Burst-Modellabnahme. Keine weiteren Runner ausgelöst.

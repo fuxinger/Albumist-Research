@@ -97,3 +97,6 @@ BX226–230: Recherche, Benchmarkvertrag und Copy-Retrieval-Pilot archiviert; Mo
 
 ## Teilcheckpoint BX235
 BX231–235 semantische Evidenz, synthetischer Pixeltest und Verdeckungsgegenprobe archiviert; natürliche Daten, tatsächliche neuronale Modelle und kommerzieller/native Vergleich offen. BX236–240 folgt, ohne vorherige offene Punkte als erledigt zu behandeln.
+
+## Teilcheckpoint BX240
+Zwei simulierte Gruppierungsiterationen, DINOv2 Smoke erfolgreich. BX226–240 natürliche, neuronale und native Vergleichsgates bleiben offen. BX241–245 kann unabhängig fortgesetzt werden.

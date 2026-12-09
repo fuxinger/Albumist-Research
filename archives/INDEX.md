@@ -14,3 +14,6 @@ Historischer Quellen-Pin: `6b3646546a98bddc542591f2c8f9427b814389b4` (1220 Datei
 
 ## BX235 – 2026-12-09
 - Albumist_MASTERARCHIV_CP41-100_BX235.zip — SHA256 c830354072a3bac0c941a91577cbacfd680b7978dcb26123f9094728047e2b79, 224387709 Bytes, 13/13 Manifestpositionen korrekt, BX230 byteidentisch enthalten. Vollständige 960 Aussagezeilen, 12 Stressfälle, Protokolle und Originalprüfer im Archiv. Keine neuronale Abnahme.
+
+## BX240 – 2026-12-09
+- Albumist_MASTERARCHIV_CP41-100_BX240.zip — SHA256 `9425c898918bc75ffdad23bb173760043ef6a7b94f5bcfec0d4cbc41bdcd7615`, 224469331 Bytes, 21/21 Manifestpositionen korrekt, BX235 byteidentisch enthalten. Vollständige synthetische Rohresultate, zwei Vorregistrierungen, Code, Logs, unabhängiger Prüfer. DINOv2 Runner-Messungen im Bericht, maschinenlesbares Original-JSON aus GitHub-Log zusätzlich im Forschungsrepository. Historischer BX145-Konflikt offen.
