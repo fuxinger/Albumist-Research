@@ -1,0 +1,87 @@
+{
+  "initial_groups": 21,
+  "initial_pass": 20,
+  "initial_fail": [
+    "BX271-290"
+  ],
+  "corrected_rerun_pass": [
+    "BX271-290"
+  ],
+  "combined_groups_pass": 21,
+  "locked_outputs_verified": 86,
+  "volatile_fields": {
+    "timing": 15361,
+    "dependent_hash": 1,
+    "video_container_hash": 48,
+    "swift_output_serialization_hash": 1
+  },
+  "controls": [
+    "nonvolatile mutation detected",
+    "dependent hash mismatch rejected",
+    "missing source classified unavailable"
+  ],
+  "code_files": 106,
+  "source_files": 1220,
+  "support_files": 10,
+  "no_archive_extraction": true,
+  "original_source_external": true,
+  "portable_smoke": {
+    "scope": "Registered fresh regression and Git media checks; not research acceptance",
+    "stages": [
+      {
+        "name": "history",
+        "returncode": 0,
+        "counts": {
+          "PASS": 1,
+          "FAIL": 0,
+          "BLOCKED": 0
+        },
+        "omitted": [
+          "BX226-230",
+          "BX231-235",
+          "BX236-240",
+          "BX241-245-supplement",
+          "BX246-250",
+          "BX251-255",
+          "BX256-270",
+          "BX271-290",
+          "BX295",
+          "BX300",
+          "BX305",
+          "BX310-Z1",
+          "BX310-Z2",
+          "BX310-Z3",
+          "BX310-Z4",
+          "BX310-Z5",
+          "BX310-Z6",
+          "BX310-Z7",
+          "BX310-Z8",
+          "BX310-Z9"
+        ],
+        "report": "history/run.json"
+      },
+      {
+        "name": "media",
+        "returncode": 0,
+        "counts": {
+          "PASS": 1,
+          "FAIL": 0,
+          "BLOCKED": 0
+        },
+        "omitted": [
+          "archive-replay",
+          "archive-fresh",
+          "archive-compare",
+          "media-integrity",
+          "photo-replay",
+          "crop-replay",
+          "photo-fresh",
+          "crop-fresh",
+          "localfeatures"
+        ],
+        "report": "media/pipeline.json"
+      }
+    ]
+  },
+  "limits": "Separate runs; not one green full portable all run. Original source and installed package dependencies required; full raw baseline not in Git."
+}
