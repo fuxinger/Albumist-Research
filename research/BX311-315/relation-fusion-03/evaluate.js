@@ -8,10 +8,10 @@ function evaluate(data,fns,prior){
  const count=(rr,k,pred)=>{let tp=0,fp=0,tn=0,fn=0;for(let r of rr){let p=pred(r),t=r.truth[k];if(p&&t)tp++;else if(p)fp++;else if(t)fn++;else tn++}return {tp,fp,tn,fn}};
  const dev=rows.filter(r=>r.j<16),fit={},thresholds={},weights={};
  const grid=(k,fn)=>Array.from({length:20},(_,i)=>(i+1)/20).map(t=>({t,...count(dev,k,r=>fn(r)>=t)}));
- const choose=cand=>cand.filter(x=>x.fp*20<=x.fp+x.tn).sort((x,y)=>y.tp-x.tp||y.t-x.t)[0]??{t:1.01,...count(dev,"L",()=>false)};
- for(let a of arms.slice(0,4)){fit[a]={};thresholds[a]={};for(let k of types){let c=grid(k,r=>r.scores[a]);fit[a][k]=c;thresholds[a][k]=choose(c).t;if(a!=="mean"&&thresholds[a][k]!==prior.thresholds[a][k])throw Error("threshold regression")}}
+ const choose=(cand,k)=>cand.filter(x=>x.fp*20<=x.fp+x.tn).sort((x,y)=>y.tp-x.tp||y.t-x.t)[0]??{t:1.01,...count(dev,k,()=>false)};
+ for(let a of arms.slice(0,4)){fit[a]={};thresholds[a]={};for(let k of types){let c=grid(k,r=>r.scores[a]);fit[a][k]=c;thresholds[a][k]=choose(c,k).t;if(a!=="mean"&&thresholds[a][k]!==prior.thresholds[a][k])throw Error("threshold regression")}}
  fit.typed={};thresholds.typed={};
- for(let k of types){let candidates=[0,.25,.5,.75,1].map(w=>{let c=grid(k,r=>w*r.scores.mobile+(1-w)*r.scores.visual);let best=choose(c);return {w,grid:c,best}});let z=candidates.slice().sort((a,b)=>b.best.tp-a.best.tp||a.best.fp-b.best.fp||Math.abs(a.w-.5)-Math.abs(b.w-.5)||a.w-b.w)[0];fit.typed[k]=candidates;weights[k]=z.w;thresholds.typed[k]=z.best.t}
+ for(let k of types){let candidates=[0,.25,.5,.75,1].map(w=>{let c=grid(k,r=>w*r.scores.mobile+(1-w)*r.scores.visual);let best=choose(c,k);return {w,grid:c,best}});let z=candidates.slice().sort((a,b)=>b.best.tp-a.best.tp||a.best.fp-b.best.fp||Math.abs(a.w-.5)-Math.abs(b.w-.5)||a.w-b.w)[0];fit.typed[k]=candidates;weights[k]=z.w;thresholds.typed[k]=z.best.t}
  for(let r of rows)for(let k of types)r.scores["typed"+k]=weights[k]*r.scores.mobile+(1-weights[k])*r.scores.visual;
  const score=(r,a,k)=>r.scores[a==="typed"?"typed"+(k==="V"?"G":k):a];
  const summary={},ranking={};
