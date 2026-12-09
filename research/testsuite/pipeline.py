@@ -29,12 +29,13 @@ STAGES = {
     'external-tiny-replay': ('media', 'Verify frozen external low-resolution model comparison'),
     'bird-resolution-replay': ('media', 'Verify frozen CUB paired resolution and oracle crop diagnostic'),
     'auto-crop-replay': ('media', 'Verify actual automatic crop localization and multilabel diagnostic'),
+    'coco-multilabel-replay': ('media', 'Verify independent-source COCO multi-object crop and membership diagnostic'),
     'importer': ('tools', 'Offline staging controls; no download'),
 }
 PROFILES = {
     'all': list(STAGES),
-    'replay': ['archive-replay', 'media-integrity', 'photo-replay', 'crop-replay', 'localfeatures', 'typed-affinity-replay', 'mobilenet-replay', 'relation-fusion-replay', 'overlap-seeded-replay', 'class-evidence-replay', 'capacity-replay', 'external-tiny-replay', 'bird-resolution-replay', 'auto-crop-replay', 'importer'],
-    'git': ['media-integrity', 'photo-replay', 'crop-replay', 'photo-fresh', 'crop-fresh', 'localfeatures', 'stereo-copy', 'typed-affinity-replay', 'typed-affinity-fresh', 'mobilenet-replay', 'mobilenet-fresh', 'relation-fusion-replay', 'relation-fusion-fresh', 'overlap-seeded-replay', 'overlap-seeded-fresh', 'class-evidence-replay', 'class-evidence-fresh', 'capacity-replay', 'capacity-fresh', 'external-tiny-replay', 'bird-resolution-replay', 'auto-crop-replay', 'importer'],
+    'replay': ['archive-replay', 'media-integrity', 'photo-replay', 'crop-replay', 'localfeatures', 'typed-affinity-replay', 'mobilenet-replay', 'relation-fusion-replay', 'overlap-seeded-replay', 'class-evidence-replay', 'capacity-replay', 'external-tiny-replay', 'bird-resolution-replay', 'auto-crop-replay', 'coco-multilabel-replay', 'importer'],
+    'git': ['media-integrity', 'photo-replay', 'crop-replay', 'photo-fresh', 'crop-fresh', 'localfeatures', 'stereo-copy', 'typed-affinity-replay', 'typed-affinity-fresh', 'mobilenet-replay', 'mobilenet-fresh', 'relation-fusion-replay', 'relation-fusion-fresh', 'overlap-seeded-replay', 'overlap-seeded-fresh', 'class-evidence-replay', 'class-evidence-fresh', 'capacity-replay', 'capacity-fresh', 'external-tiny-replay', 'bird-resolution-replay', 'auto-crop-replay', 'coco-multilabel-replay', 'importer'],
 }
 # Historical bytes, not a claim that these algorithms meet quality targets.
 LOCAL_RESULT_SHA256 = 'e7e09ffe2a5dc6fecabe525fc94ef53c6b0d5ad7c1829c89557379c90f096057'
@@ -179,6 +180,9 @@ def main():
                 execute(name,[[node,q]],[node,q])
             elif name=='auto-crop-replay':
                 q=root/'research/BX316-320/auto-crop-06/reproduce.cjs'
+                execute(name,[[node,q]],[node,q])
+            elif name=='coco-multilabel-replay':
+                q=root/'research/BX316-320/coco-multilabel-07/reproduce.cjs'
                 execute(name,[[node,q]],[node,q])
             elif name=='importer':
                 execute(name,[[py,ds/'scale10k/test_stage.py']],[ds/'scale10k/test_stage.py',ds/'scale10k/stage_gld.py'])
