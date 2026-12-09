@@ -1,0 +1,3 @@
+# BX251–255 — partial checkpoint
+[Report](REPORT.md), [timestamp protocol](PREREG.md), [motion protocol](MOTION_PREREG.md), [timestamp probe](probe.py), [motion probe](motion.py), [independent check](verify.py), [results](summary.md).
+Six original files verified byte-identical via Git blob IDs. Complete raw results/logs in external extended delta BX255. Reproduce Python NumPy 2.3.5, OpenCV 4.13.0, FFmpeg/ffprobe 7.1.5: python probe.py results.json; python motion.py motion.json; python verify.py results.json motion.json verify.json. Generated videos, no neural inference or human semantics. No new runner, no product code changes.

@@ -106,3 +106,6 @@ Lokale technische Qualitätsmessung und Gegenprüfung (Rolle, Ausgabegröße, St
 
 ## Teilcheckpoint BX250 und Zusatz BX245-Z1
 BX245-Z1 zusätzliche Motivschutz-/Crop-Gegenprobe; früheres BX245 unverändert. BX246–250 simulierte Expositions-/Feedback-Bias- und Präferenzdrift-Versuche; reale Nutzer, neuronale Modelle, native/kommerzielle Referenzen und formale Abnahme offen. BX251–255 Videoverständnis nächster unabhängiger Schwerpunkt. Archivdelta separat, Original BX245 lokal fehlt; keine künstliche Vollständigkeit.
+
+## Teilcheckpoint BX255
+Tatsächliche FFmpeg-/OpenCV-Versuche zu variabler Videobildrate, PTS-Auswahl und Bewegungsbewertung; negative periodische Gegenprobe. Keine natürliche/semantische/neuronale/nativ-kommerzielle Abnahme. BX256–260 OCR/Text folgt, offene frühere Gates bleiben aktiv. Neues Delta enthält BX250-Delta byteidentisch; Original BX245-Master weiterhin benötigt.

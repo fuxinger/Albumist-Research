@@ -23,3 +23,6 @@ Historischer Quellen-Pin: `6b3646546a98bddc542591f2c8f9427b814389b4` (1220 Datei
 
 ## BX245-Z1 / BX250 — separates Forschungsdelta
 - `Albumist_FORSCHUNGSDELTA_BX245-Z1_BX250.zip` — SHA256 `99baed528053677ceec86e2d007360f4ffbbc943fd8add5e1eb94701df7c8de3`, 1092880 Bytes, 35/35 Manifestpositionen geprüft. Enthält komplette neue Rohdaten, Protokolle, Testprogramme, Berichte und Prüfroutine. Vorgänger BX245 ist Git-seitig bestätigt (271483762b91ebb928b7c2054848e5c5fb5c761c), zugehöriges Original-Masterarchiv SHA256 `ee2c050b32082d401cbe48064cd00ec8df8fcda7803bad8224a9ebea38e65b4d` lokal nicht verfügbar. BX240 erneut geprüft; kein neuer kumulativer Master behauptet. Vor späterer Konsolidierung BX245 unverändert beschaffen und mit Delta verknüpfen. Historischer BX145-Konflikt offen.
+
+## BX255 – separates erweitertes Forschungsdelta
+- `Albumist_FORSCHUNGSDELTA_BX245-Z1_BX255.zip` — SHA256 `a0c1c34447d54afe265be0b439c339547895babab86d947b2b69d02f20e975f8`, 1183450 Bytes, 19/19 Manifestprüfungen. Enthält BX250-Delta (35/35 erneut verifiziert) byteidentisch und neue Rohdaten, Vorregistrierungen, Code und Prüfungen. Original BX245-Master bleibt lokal fehlend; keine geschlossene kumulative Masterkette behauptet. Historischer BX145-Konflikt offen.

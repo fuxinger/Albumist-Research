@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "as_of": "2026-12-09",
-  "last_checkpoint": 250,
+  "last_checkpoint": 255,
   "plan_type": "minimum_provisional",
   "packages": [
     {
@@ -79,7 +79,13 @@
       "end": 255,
       "phase": "Fotointelligenz",
       "topic": "Videoverständnis und Sequenzauswahl",
-      "status": "planned"
+      "status": "checkpoint_partial",
+      "open": [
+        "Natural video and human-annotated moment retrieval, permitted neural and commercial comparisons",
+        "Native presentation time including edit lists, nonzero PTS, HDR, Live Photo, slow motion, iCloud, energy",
+        "Camera versus subject motion, blur, occlusion, realistic camera shake, semantic importance and cut boundaries",
+        "No automatic trimming or product decision"
+      ]
     },
     {
       "id": "BX256–260",
