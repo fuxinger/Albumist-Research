@@ -1,0 +1,46 @@
+{
+  "executionCommit": "bb3f1ade4f91f548eff6c0c3e525f021bdb112c4",
+  "protocolBlob": "5944711e6ba525926d961ff1e40d5220f9daed38",
+  "codeBlob": "aec4ff799f60bf1a758457da121cab0f21121375",
+  "helperBlob": "99f15dcfd68cc293420e9570121d2df83d0cdc80",
+  "decoderBlob": "a2a9a7dfa9ed347f0119e5f499f1d831de61a06a",
+  "operators": 309,
+  "ops": {
+    "Conv": 110,
+    "LeakyRelu": 71,
+    "MaxPool": 1,
+    "Concat": 33,
+    "Reshape": 36,
+    "Transpose": 17,
+    "Slice": 26,
+    "Resize": 2,
+    "Add": 5,
+    "Split": 4,
+    "Sigmoid": 4
+  },
+  "initializers": 260,
+  "outputs": 614400,
+  "maxAbsDifference": 0,
+  "min": -0.35872870683670044,
+  "high": 0.4629667401313782,
+  "inputSHA256": "580ad5bb2eceda137baa1c4ee97d3ef3f2d5845b3be78c3ea1ada21bd1d24c64",
+  "activationSHA256": "ed6411fd679e0ecce533ac3f25f2358bdb7ee67954b31d7cce550688578bb7a8",
+  "negativeControl": true,
+  "fullInferences": 0,
+  "yolo11n": {
+    "repo": "nihui/ncnn-assets",
+    "ref": "45681cf121a3b12caab69c94f8b0ca336024e054",
+    "weights": {
+      "path": "models/yolo11n.ncnn.bin",
+      "blob": "7e967f82e9d69c7a6794b5bf7c63cfe766f741f9",
+      "bytes": 5249340,
+      "sha256": "2e1b06fa4210739a71d0bf3132e2f6560e46281e8e071292f2857b3bda726285"
+    },
+    "params": {
+      "path": "models/yolo11n.ncnn.param",
+      "blob": "515736714f1094ffac4b4562994ccd3f0d762bd2",
+      "bytes": 21413,
+      "sha256": "3e928cc8b0718835af46d04c01266705c8a430159d0e48739549a873e7294ec1"
+    }
+  }
+}
