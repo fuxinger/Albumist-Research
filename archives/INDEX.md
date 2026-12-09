@@ -67,3 +67,6 @@ Historischer Quellen-Pin: `6b3646546a98bddc542591f2c8f9427b814389b4` (1220 Datei
 
 ## BX310-Z4 — Rasterabhängigkeit und Gegenexperiment
 - Albumist_FORSCHUNGSDELTA_BX245-Z1_BX310-Z4.zip — SHA256 `2a223d5bf850677d1a12586f6f2fd0a1f07e452cbee9510f2d4e6ec8c3e21778`, 9703766 Bytes, 28/28 neue, 257/257 Vorgängerpositionen (16 Stufen), insgesamt 285. Z3 byteidentisch eingebettet. BX245 fehlt, BX145 Konflikt offen.
+
+## BX310-Z5 — AlbumMatcher-Überlappungsprüfung
+- Albumist_FORSCHUNGSDELTA_BX245-Z1_BX310-Z5.zip — SHA256 `9f17184085ad01eff11236734b1a210b04a9ef75cf7bbd083b87785fe438dc61`, 9957507 Bytes, 21/21 neue, 285/285 Vorgänger (17 Stufen), gesamt 306. Z4 byteidentisch enthalten; BX245-Lücke und BX145-Konflikt offen.
