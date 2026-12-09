@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-09",
+  "source": "Shiaoming/ALIKED",
+  "ref": "683d7c65197395c0b3f01ebe76e1084a27e73a65",
+  "path": "models/aliked-n16.pth",
+  "blob": "9449ca16f784aff7fa4c88ea0925b41f6411eef0",
+  "bytes": 2738091,
+  "sha256": "5be8704840ed662d9d8c561bf7279c222092674e7eb05fd0feab94899e9d82f2",
+  "zip": {
+    "entries": 78,
+    "tensorStorages": 76,
+    "centralDirectoryBytes": 4983
+  },
+  "scope": "actual official N16 checkpoint bytes retrieved and hash verified; archive metadata only, no unpickling or inference. N16 descriptor dimensionality is compatible with official LightGlue ALIKED matcher; T16 is not.",
+  "lightglue": {
+    "source": "cvg/LightGlue",
+    "ref": "5a650c444718caffc2669dc0094cde908f42dd73",
+    "asset": "aliked_lightglue.pth",
+    "release": "v0.1_arxiv",
+    "assetId": 131252166,
+    "bytes": 47632827,
+    "digest": null,
+    "actualBytesRetrieved": false
+  }
+}
