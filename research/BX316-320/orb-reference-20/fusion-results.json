@@ -1,0 +1,739 @@
+{
+  "date": "2026-12-09",
+  "sources": [
+    {
+      "path": "research/BX316-320/orb-reference-20/audit-fuse.js",
+      "blob": "c1fc155f03dbd55df718ad79e653665275af95a0"
+    },
+    {
+      "path": "research/BX316-320/orb-reference-20/results.json",
+      "blob": "1b1716f52ccc97db24bcafc8218448105f2ee264"
+    },
+    {
+      "path": "research/BX316-320/xfeat-local-19/geometry-results.json",
+      "blob": "83fca2ea12485f6b496f9cb4daa6f296929e0a15"
+    }
+  ],
+  "checks": 1959,
+  "distanceChecks": 1189,
+  "pairs": [
+    {
+      "i": 0,
+      "j": 0,
+      "pos": true,
+      "arms": {
+        "mnn": {
+          "orb": {
+            "inliers": 158,
+            "cells": 11,
+            "correct": 158,
+            "actual": 158,
+            "wrong": 0,
+            "accept": true,
+            "probeError": 0.31138104288899293,
+            "m": [
+              0.8777777777777778,
+              0.1832970225127088,
+              25.418280184259615,
+              -9.75925925925926
+            ]
+          },
+          "xfeat": {
+            "inliers": 136,
+            "cells": 14,
+            "correct": 66,
+            "actual": 99,
+            "wrong": 70,
+            "accept": true,
+            "probeError": 16.050716893445976,
+            "m": [
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "agreement": 15.975168801704804,
+          "accept": false
+        },
+        "ratio": {
+          "orb": {
+            "inliers": 81,
+            "cells": 10,
+            "correct": 81,
+            "actual": 81,
+            "wrong": 0,
+            "accept": true,
+            "probeError": 0.3742913045455411,
+            "m": [
+              0.88480073001295,
+              0.18970281790396196,
+              25.31518159493008,
+              -10.704658037313266
+            ]
+          },
+          "xfeat": {
+            "inliers": 136,
+            "cells": 14,
+            "correct": 66,
+            "actual": 99,
+            "wrong": 70,
+            "accept": true,
+            "probeError": 16.050716893445976,
+            "m": [
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "agreement": 16.1404255763491,
+          "accept": false
+        }
+      }
+    },
+    {
+      "i": 0,
+      "j": 1,
+      "pos": false,
+      "arms": {
+        "mnn": {
+          "orb": {
+            "inliers": 7,
+            "cells": 2,
+            "correct": null,
+            "actual": null,
+            "wrong": null,
+            "accept": false,
+            "probeError": null,
+            "m": [
+              0.6807700891656927,
+              -0.21004242762176903,
+              26.374180472009357,
+              39.19387947386344
+            ]
+          },
+          "xfeat": {
+            "inliers": 18,
+            "cells": 4,
+            "correct": null,
+            "actual": null,
+            "wrong": null,
+            "accept": true,
+            "probeError": null,
+            "m": [
+              1,
+              0,
+              -8,
+              0
+            ]
+          },
+          "agreement": 41.7693126423997,
+          "accept": false
+        },
+        "ratio": {
+          "orb": {
+            "inliers": 0,
+            "cells": 0,
+            "correct": null,
+            "actual": null,
+            "wrong": null,
+            "accept": false,
+            "probeError": null,
+            "m": null
+          },
+          "xfeat": {
+            "inliers": 18,
+            "cells": 4,
+            "correct": null,
+            "actual": null,
+            "wrong": null,
+            "accept": true,
+            "probeError": null,
+            "m": [
+              1,
+              0,
+              -8,
+              0
+            ]
+          },
+          "agreement": null,
+          "accept": false
+        }
+      }
+    },
+    {
+      "i": 0,
+      "j": 2,
+      "pos": false,
+      "arms": {
+        "mnn": {
+          "orb": {
+            "inliers": 10,
+            "cells": 5,
+            "correct": null,
+            "actual": null,
+            "wrong": null,
+            "accept": false,
+            "probeError": null,
+            "m": [
+              0.9053285569970613,
+              0.4141337876672428,
+              9.280859009546763,
+              -34.33901891857424
+            ]
+          },
+          "xfeat": {
+            "inliers": 7,
+            "cells": 5,
+            "correct": null,
+            "actual": null,
+            "wrong": null,
+            "accept": false,
+            "probeError": null,
+            "m": [
+              1.1216216216216217,
+              0.22972972972972974,
+              -0.8108108108108194,
+              -68.36486486486487
+            ]
+          },
+          "agreement": 53.829119984790395,
+          "accept": false
+        },
+        "ratio": {
+          "orb": {
+            "inliers": 0,
+            "cells": 0,
+            "correct": null,
+            "actual": null,
+            "wrong": null,
+            "accept": false,
+            "probeError": null,
+            "m": null
+          },
+          "xfeat": {
+            "inliers": 7,
+            "cells": 5,
+            "correct": null,
+            "actual": null,
+            "wrong": null,
+            "accept": false,
+            "probeError": null,
+            "m": [
+              1.1216216216216217,
+              0.22972972972972974,
+              -0.8108108108108194,
+              -68.36486486486487
+            ]
+          },
+          "agreement": null,
+          "accept": false
+        }
+      }
+    },
+    {
+      "i": 1,
+      "j": 0,
+      "pos": false,
+      "arms": {
+        "mnn": {
+          "orb": {
+            "inliers": 6,
+            "cells": 4,
+            "correct": null,
+            "actual": null,
+            "wrong": null,
+            "accept": false,
+            "probeError": null,
+            "m": [
+              0.6487556074606304,
+              0.05239700697657127,
+              29.44542423827348,
+              -4.166081537778268
+            ]
+          },
+          "xfeat": {
+            "inliers": 17,
+            "cells": 4,
+            "correct": null,
+            "actual": null,
+            "wrong": null,
+            "accept": true,
+            "probeError": null,
+            "m": [
+              0.9931506849315068,
+              -0.3150684931506849,
+              -5.07876712328768,
+              49.12671232876713
+            ]
+          },
+          "agreement": 73.11407762486488,
+          "accept": false
+        },
+        "ratio": {
+          "orb": {
+            "inliers": 0,
+            "cells": 0,
+            "correct": null,
+            "actual": null,
+            "wrong": null,
+            "accept": false,
+            "probeError": null,
+            "m": null
+          },
+          "xfeat": {
+            "inliers": 17,
+            "cells": 4,
+            "correct": null,
+            "actual": null,
+            "wrong": null,
+            "accept": true,
+            "probeError": null,
+            "m": [
+              0.9931506849315068,
+              -0.3150684931506849,
+              -5.07876712328768,
+              49.12671232876713
+            ]
+          },
+          "agreement": null,
+          "accept": false
+        }
+      }
+    },
+    {
+      "i": 1,
+      "j": 1,
+      "pos": true,
+      "arms": {
+        "mnn": {
+          "orb": {
+            "inliers": 143,
+            "cells": 8,
+            "correct": 143,
+            "actual": 143,
+            "wrong": 0,
+            "accept": true,
+            "probeError": 0.1106547087076123,
+            "m": [
+              0.8819313206815235,
+              0.1867042264460574,
+              25.239651852431756,
+              -10.377578260660101
+            ]
+          },
+          "xfeat": {
+            "inliers": 109,
+            "cells": 14,
+            "correct": 89,
+            "actual": 92,
+            "wrong": 20,
+            "accept": true,
+            "probeError": 6.814667722424932,
+            "m": [
+              0.9357798165137615,
+              0.11926605504587157,
+              18.03669724770642,
+              -6.211009174311933
+            ]
+          },
+          "agreement": 6.789729010867064,
+          "accept": true
+        },
+        "ratio": {
+          "orb": {
+            "inliers": 73,
+            "cells": 8,
+            "correct": 73,
+            "actual": 73,
+            "wrong": 0,
+            "accept": true,
+            "probeError": 0.31186124953409755,
+            "m": [
+              0.8794178794178794,
+              0.18503118503118504,
+              25.199584199584205,
+              -10.197505197505198
+            ]
+          },
+          "xfeat": {
+            "inliers": 109,
+            "cells": 14,
+            "correct": 89,
+            "actual": 92,
+            "wrong": 20,
+            "accept": true,
+            "probeError": 6.814667722424932,
+            "m": [
+              0.9357798165137615,
+              0.11926605504587157,
+              18.03669724770642,
+              -6.211009174311933
+            ]
+          },
+          "agreement": 6.910970933335367,
+          "accept": true
+        }
+      }
+    },
+    {
+      "i": 1,
+      "j": 2,
+      "pos": false,
+      "arms": {
+        "mnn": {
+          "orb": {
+            "inliers": 6,
+            "cells": 4,
+            "correct": null,
+            "actual": null,
+            "wrong": null,
+            "accept": false,
+            "probeError": null,
+            "m": [
+              1.2124394842816875,
+              -0.26993128109715053,
+              -5.1521632466384695,
+              8.374767788113914
+            ]
+          },
+          "xfeat": {
+            "inliers": 5,
+            "cells": 2,
+            "correct": null,
+            "actual": null,
+            "wrong": null,
+            "accept": false,
+            "probeError": null,
+            "m": [
+              0.7692307692307693,
+              -0.15384615384615385,
+              70.42307692307692,
+              0.1153846153846132
+            ]
+          },
+          "agreement": 65.66780223671812,
+          "accept": false
+        },
+        "ratio": {
+          "orb": {
+            "inliers": 0,
+            "cells": 0,
+            "correct": null,
+            "actual": null,
+            "wrong": null,
+            "accept": false,
+            "probeError": null,
+            "m": null
+          },
+          "xfeat": {
+            "inliers": 5,
+            "cells": 2,
+            "correct": null,
+            "actual": null,
+            "wrong": null,
+            "accept": false,
+            "probeError": null,
+            "m": [
+              0.7692307692307693,
+              -0.15384615384615385,
+              70.42307692307692,
+              0.1153846153846132
+            ]
+          },
+          "agreement": null,
+          "accept": false
+        }
+      }
+    },
+    {
+      "i": 2,
+      "j": 0,
+      "pos": false,
+      "arms": {
+        "mnn": {
+          "orb": {
+            "inliers": 8,
+            "cells": 5,
+            "correct": null,
+            "actual": null,
+            "wrong": null,
+            "accept": false,
+            "probeError": null,
+            "m": [
+              0.6142720488730113,
+              -0.28180745437766713,
+              50.33651550868552,
+              45.99376439870917
+            ]
+          },
+          "xfeat": {
+            "inliers": 7,
+            "cells": 4,
+            "correct": null,
+            "actual": null,
+            "wrong": null,
+            "accept": false,
+            "probeError": null,
+            "m": [
+              0.6,
+              0.3,
+              60.050000000000004,
+              29.150000000000002
+            ]
+          },
+          "agreement": 70.37577488749946,
+          "accept": false
+        },
+        "ratio": {
+          "orb": {
+            "inliers": 0,
+            "cells": 0,
+            "correct": null,
+            "actual": null,
+            "wrong": null,
+            "accept": false,
+            "probeError": null,
+            "m": null
+          },
+          "xfeat": {
+            "inliers": 7,
+            "cells": 4,
+            "correct": null,
+            "actual": null,
+            "wrong": null,
+            "accept": false,
+            "probeError": null,
+            "m": [
+              0.6,
+              0.3,
+              60.050000000000004,
+              29.150000000000002
+            ]
+          },
+          "agreement": null,
+          "accept": false
+        }
+      }
+    },
+    {
+      "i": 2,
+      "j": 1,
+      "pos": false,
+      "arms": {
+        "mnn": {
+          "orb": {
+            "inliers": 6,
+            "cells": 5,
+            "correct": null,
+            "actual": null,
+            "wrong": null,
+            "accept": false,
+            "probeError": null,
+            "m": [
+              0.9723274537406389,
+              -0.31343346160379293,
+              -59.96509729167523,
+              23.8071819996955
+            ]
+          },
+          "xfeat": {
+            "inliers": 10,
+            "cells": 3,
+            "correct": null,
+            "actual": null,
+            "wrong": null,
+            "accept": false,
+            "probeError": null,
+            "m": [
+              0.7777777777777778,
+              0.1111111111111111,
+              -21.944444444444443,
+              22.61111111111111
+            ]
+          },
+          "agreement": 43.53731657106797,
+          "accept": false
+        },
+        "ratio": {
+          "orb": {
+            "inliers": 0,
+            "cells": 0,
+            "correct": null,
+            "actual": null,
+            "wrong": null,
+            "accept": false,
+            "probeError": null,
+            "m": null
+          },
+          "xfeat": {
+            "inliers": 10,
+            "cells": 3,
+            "correct": null,
+            "actual": null,
+            "wrong": null,
+            "accept": false,
+            "probeError": null,
+            "m": [
+              0.7777777777777778,
+              0.1111111111111111,
+              -21.944444444444443,
+              22.61111111111111
+            ]
+          },
+          "agreement": null,
+          "accept": false
+        }
+      }
+    },
+    {
+      "i": 2,
+      "j": 2,
+      "pos": true,
+      "arms": {
+        "mnn": {
+          "orb": {
+            "inliers": 172,
+            "cells": 15,
+            "correct": 172,
+            "actual": 172,
+            "wrong": 0,
+            "accept": true,
+            "probeError": 0.24436506375451375,
+            "m": [
+              0.8827323515050742,
+              0.18331752165960663,
+              24.94472848808477,
+              -10.129139979101858
+            ]
+          },
+          "xfeat": {
+            "inliers": 206,
+            "cells": 16,
+            "correct": 197,
+            "actual": 198,
+            "wrong": 9,
+            "accept": true,
+            "probeError": 3.0342313842294186,
+            "m": [
+              0.92,
+              0.16,
+              20.999999999999996,
+              -10.200000000000003
+            ]
+          },
+          "agreement": 2.855231197510471,
+          "accept": true
+        },
+        "ratio": {
+          "orb": {
+            "inliers": 113,
+            "cells": 14,
+            "correct": 113,
+            "actual": 113,
+            "wrong": 0,
+            "accept": true,
+            "probeError": 0.3122297781925093,
+            "m": [
+              0.8799880838750801,
+              0.18301459805278894,
+              25.217694498555996,
+              -10.010122283439824
+            ]
+          },
+          "xfeat": {
+            "inliers": 206,
+            "cells": 16,
+            "correct": 197,
+            "actual": 198,
+            "wrong": 9,
+            "accept": true,
+            "probeError": 3.0342313842294186,
+            "m": [
+              0.92,
+              0.16,
+              20.999999999999996,
+              -10.200000000000003
+            ]
+          },
+          "agreement": 2.931356246460732,
+          "accept": true
+        }
+      }
+    }
+  ],
+  "summaries": {
+    "mnn": {
+      "orbAccept": [
+        3,
+        0
+      ],
+      "xfeatAccept": [
+        3,
+        2
+      ],
+      "hybridAccept": [
+        2,
+        0
+      ],
+      "probeError": [
+        [
+          0.31138104288899293,
+          16.050716893445976,
+          15.975168801704804
+        ],
+        [
+          0.1106547087076123,
+          6.814667722424932,
+          6.789729010867064
+        ],
+        [
+          0.24436506375451375,
+          3.0342313842294186,
+          2.855231197510471
+        ]
+      ],
+      "acceptedCorrect": [
+        315,
+        286
+      ]
+    },
+    "ratio": {
+      "orbAccept": [
+        3,
+        0
+      ],
+      "xfeatAccept": [
+        3,
+        2
+      ],
+      "hybridAccept": [
+        2,
+        0
+      ],
+      "probeError": [
+        [
+          0.3742913045455411,
+          16.050716893445976,
+          16.1404255763491
+        ],
+        [
+          0.31186124953409755,
+          6.814667722424932,
+          6.910970933335367
+        ],
+        [
+          0.3122297781925093,
+          3.0342313842294186,
+          2.931356246460732
+        ]
+      ],
+      "acceptedCorrect": [
+        186,
+        286
+      ]
+    }
+  },
+  "limits": "Retrospective three images and six dependent negatives; independent arithmetic recount only, no independent ORB/XFeat engine, no new inference or threshold calibration."
+}
