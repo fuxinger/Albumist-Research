@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-09",
+  "anchor": "d73d9c3c3fd019ad222b52e654cc0568130abbfa",
+  "scope": "actual independent stored-evidence verification, not fresh model runtime or ground-truth correspondence",
+  "pairs": 36,
+  "rows": 3324,
+  "residuals": 6621,
+  "cosine": 3324,
+  "reciprocity": 3324,
+  "totals": {
+    "mnn": {
+      "similarity": {
+        "positive": 9,
+        "negative": 6,
+        "unknown": 6
+      },
+      "projective": {
+        "positive": 7,
+        "negative": 2,
+        "unknown": 0
+      }
+    },
+    "cos82": {
+      "similarity": {
+        "positive": 8,
+        "negative": 1,
+        "unknown": 0
+      },
+      "projective": {
+        "positive": 7,
+        "negative": 0,
+        "unknown": 0
+      }
+    }
+  },
+  "negativeControls": 2
+}
