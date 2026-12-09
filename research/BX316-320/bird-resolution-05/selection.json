@@ -1,0 +1,188 @@
+{
+  "repo": "tzler/birds",
+  "revision": "037aaf4f9d20a461397ef939d2bcca606c99e251",
+  "annotation_blobs": {
+    "images": "7a385adf4fe6843a918ba9d895a0c9c419849f92",
+    "train_test_split": "b24b2ec463f565398e09187ec749419c36602d88",
+    "bounding_boxes": "7314cb8ef3a23522c1f77947fdd3ce8bfe8359e0",
+    "classes": "4af81f28d4393251ef4926ddc390759e1d80f06f"
+  },
+  "selected": [
+    {
+      "id": 1,
+      "class": 1,
+      "path": "images/001.Black_footed_Albatross/Black_Footed_Albatross_0046_18.jpg",
+      "box": [
+        60,
+        27,
+        325,
+        304
+      ]
+    },
+    {
+      "id": 239,
+      "class": 5,
+      "path": "images/005.Crested_Auklet/Crested_Auklet_0006_1813.jpg",
+      "box": [
+        204,
+        60,
+        152,
+        281
+      ]
+    },
+    {
+      "id": 783,
+      "class": 15,
+      "path": "images/015.Lazuli_Bunting/Lazuli_Bunting_0047_14863.jpg",
+      "box": [
+        139,
+        123,
+        190,
+        249
+      ]
+    },
+    {
+      "id": 1643,
+      "class": 30,
+      "path": "images/030.Fish_Crow/Fish_Crow_0080_25861.jpg",
+      "box": [
+        156,
+        99,
+        209,
+        145
+      ]
+    },
+    {
+      "id": 2531,
+      "class": 45,
+      "path": "images/045.Northern_Fulmar/Northern_Fulmar_0033_43794.jpg",
+      "box": [
+        139,
+        81,
+        353,
+        224
+      ]
+    },
+    {
+      "id": 3428,
+      "class": 60,
+      "path": "images/060.Glaucous_winged_Gull/Glaucous_Winged_Gull_0136_45059.jpg",
+      "box": [
+        28,
+        83,
+        335,
+        277
+      ]
+    },
+    {
+      "id": 4317,
+      "class": 75,
+      "path": "images/075.Green_Jay/Green_Jay_0041_65548.jpg",
+      "box": [
+        50,
+        10,
+        203,
+        167
+      ]
+    },
+    {
+      "id": 5207,
+      "class": 90,
+      "path": "images/090.Red_breasted_Merganser/Red_Breasted_Merganser_0031_79372.jpg",
+      "box": [
+        156,
+        81,
+        292,
+        161
+      ]
+    },
+    {
+      "id": 6098,
+      "class": 105,
+      "path": "images/105.Whip_poor_Will/Whip_Poor_Will_0042_796419.jpg",
+      "box": [
+        12,
+        98,
+        483,
+        185
+      ]
+    },
+    {
+      "id": 6970,
+      "class": 120,
+      "path": "images/120.Fox_Sparrow/Fox_Sparrow_0065_114945.jpg",
+      "box": [
+        59,
+        80,
+        440,
+        361
+      ]
+    },
+    {
+      "id": 7874,
+      "class": 135,
+      "path": "images/135.Bank_Swallow/Bank_Swallow_0013_129563.jpg",
+      "box": [
+        164,
+        68,
+        134,
+        194
+      ]
+    },
+    {
+      "id": 8763,
+      "class": 150,
+      "path": "images/150.Sage_Thrasher/Sage_Thrasher_0097_155564.jpg",
+      "box": [
+        164,
+        60,
+        299,
+        312
+      ]
+    },
+    {
+      "id": 9652,
+      "class": 165,
+      "path": "images/165.Chestnut_sided_Warbler/Chestnut_Sided_Warbler_0038_164354.jpg",
+      "box": [
+        185,
+        105,
+        223,
+        166
+      ]
+    },
+    {
+      "id": 10543,
+      "class": 180,
+      "path": "images/180.Wilson_Warbler/Wilson_Warbler_0007_175618.jpg",
+      "box": [
+        141,
+        106,
+        183,
+        125
+      ]
+    },
+    {
+      "id": 11430,
+      "class": 195,
+      "path": "images/195.Carolina_Wren/Carolina_Wren_0130_186369.jpg",
+      "box": [
+        91,
+        92,
+        215,
+        115
+      ]
+    },
+    {
+      "id": 11729,
+      "class": 200,
+      "path": "images/200.Common_Yellowthroat/Common_Yellowthroat_0020_190720.jpg",
+      "box": [
+        129,
+        58,
+        244,
+        399
+      ]
+    }
+  ]
+}
