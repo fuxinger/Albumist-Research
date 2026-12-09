@@ -17,11 +17,13 @@ def normalized(rel,p):
     data=json.loads(p.read_text());counts=collections.Counter()
     def walk(x,keys=()):
         category=classify(rel,keys)
+        if rel.as_posix()=='linked-travel/BX280/results.json' and keys==('swift_output_sha256',):category='swift_output_serialization_hash'
         if category!='unexpected':
             if category=='timing':
                 if type(x) not in (int,float) or x<0:raise ValueError('invalid timing')
             elif not isinstance(x,str) or not re.fullmatch('[0-9a-f]{64}',x):raise ValueError('invalid volatile hash')
             if category=='dependent_hash' and x!=filehash(p.parent/'results.json'):raise ValueError('dependent hash mismatch')
+            if category=='swift_output_serialization_hash' and x!=filehash(p.parent/'swift_output.json'):raise ValueError('Swift output hash mismatch')
             counts[category]+=1
             return {'__volatile_category__':category,'type':type(x).__name__}
         if isinstance(x,dict):return {k:walk(v,keys+(k,)) for k,v in x.items()}
@@ -34,7 +36,7 @@ def make_lock(prepared,out):
     for p in sorted(prepared.rglob('*')):
         if p.is_file() and p.name in ('annotations.json','source_hashes.txt','caller_source_hashes.txt'):
             b=p.read_bytes();support.append({'path':p.relative_to(prepared).as_posix(),'sha256':sha(b),'base64':base64.b64encode(b).decode()})
-    lock={'scope':'Frozen archived baseline, not quality acceptance. Volatile field paths follow compare.py; dependent hashes checked, not ignored without validation.', 'source':'T2 verified registered archive export', 'support':support,'outputs':[{'path':r.as_posix(),**normalized(r,baseline(prepared,r))} for r in expected_files()]}
+    lock={'scope':'Frozen archived baseline, not quality acceptance. Volatile field paths follow compare.py plus verified BX280 Swift serialization hash; dependent hashes checked against actual bytes, and Swift output JSON independently locked.', 'source':'T2 verified registered archive export', 'support':support,'outputs':[{'path':r.as_posix(),**normalized(r,baseline(prepared,r))} for r in expected_files()]}
     out.write_text(json.dumps(lock,indent=2)+'\n');return lock
 
 def stage_code(destination,lock):

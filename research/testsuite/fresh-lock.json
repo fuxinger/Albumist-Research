@@ -1,5 +1,5 @@
 {
-  "scope": "Frozen archived baseline, not quality acceptance. Volatile field paths follow compare.py; dependent hashes checked, not ignored without validation.",
+  "scope": "Frozen archived baseline, not quality acceptance. Volatile field paths follow compare.py plus verified BX280 Swift serialization hash; dependent hashes checked against actual bytes, and Swift output JSON independently locked.",
   "source": "T2 verified registered archive export",
   "support": [
     {
@@ -148,8 +148,10 @@
     },
     {
       "path": "linked-travel/BX280/results.json",
-      "sha256": "b85c014075a2541bbeb5c94f28f09022f139db0e6d9cb1c9d0bbe67bd8955e82",
-      "volatile": {}
+      "sha256": "e8fe607aca277c3f72dc9515ebcfce2218fc63b2dd1e40d7a44f6c2f77b15bf3",
+      "volatile": {
+        "swift_output_serialization_hash": 1
+      }
     },
     {
       "path": "linked-travel/BX280/swift_input.json",
