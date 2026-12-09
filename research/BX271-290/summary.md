@@ -1,26 +1,23 @@
-# Compact measurements (derived; raw results and negative findings in deltas)
-Historical pin 6b3646546a98bddc542591f2c8f9427b814389b4: all 1220 files verified. New full Core build failed signal 9. Only original AssetSnapshot.usableLocation and GeoMath.distance executed, 9360 points; no full TripDetector comparison.
-## BX280 — Home radius evidence, 156 generated libraries x 60 assets
-| Method | Test Brier | Stress Brier | Test accepted / wrong | Stress accepted / wrong |
-|---|---:|---:|---:|---:|
-| Original point predicate (raw coverage) | .09757 | .13319 |2771/144|2266/146|
-| Nearest time | .10389 | .13667 |0/0*|0/0*|
-| Logistic | .09461 | .12884 |2709/122|2219/126|
-| Own HMM | .06936 | .09112 |3120/137|2953/185|
-* Discrete scores failed development 5% conditional error gate; both point and nearest reject all at calibrated gate. Raw original point shown to avoid misleading comparison. Test/stress each 3600 observations, synthetic. HMM stress 6.26% conditional error; quick regime 41/497 errors vs logistic 3/405; systematic bias 107/532. Not overall trip membership, no winner selected.
-## BX285 — 128 generated paths, 12240 withheld points
-| Method | Test macro MAE km | Stress macro MAE km |
+# Compact derived measurements
+156 generated libraries x60 observations; 128 paths, 12240 withheld points; 576 stay windows. 76464 stored method decisions (37440+36720+2304), 12 HMM short-prefix exhaustive comparisons. 1220 historic source file hashes matched; 9360 actual original Swift GPS outputs. Full Core build killed signal 9, no fresh full-detector comparison.
+| Home-radius arm | Test Brier | Stress Brier |
+|---|---:|---:|
+| Original per-point |.09757|.13319|
+| Nearest |.10389|.13667|
+| Logistic |.09461|.12884|
+| HMM |.06936|.09112|
+Stress accepted/wrong: raw point 2266/146, logistic 2219/126, HMM 2953/185; HMM 6.26% conditional error exceeds dev cap 5%. Point/nearest tuned gate rejects all, not original product behavior. HMM worse quick regime than logistic. 
+| Reconstruction | Normal MAE km | Stress MAE km |
 |---|---:|---:|
 | Nearest |1.078116|6.215197|
 | Linear |.147339|3.321032|
 | PCHIP |.094937|3.572898|
-Assumption-bound radius valid for all 4128 normal hidden points, violated in 59/5359 stress points. 1km bound rejects all because sample gap >=1min and maximum speed assumption alone gives 1.5km. No practical route confidence proven.
-## BX290 — stop diagnostic (216 test and 216 stress windows)
-| Method | Test TP/FP/TN/FN/unknown | Stress TP/FP/TN/FN/unknown |
-|---|---|---|
-| Endpoint |72/72/72/0/0|70/71/73/2/0|
-| Diameter |72/24/120/0/0|45/24/120/27/0|
-| DBSCAN |72/84/60/0/0|53/47/97/19/0|
-| Bounded |4/0/120/0/92|0/0/120/21/75|
-No strong recall from bounded rule; assumptions fail in stress. Fixed windows, not full episode segmentation or actual human stay.
-Independent arithmetic and consistency checks PASS 76464 method decisions, 12 exhaustive HMM short prefixes, 860 generated cases (not independent real samples). Full hashes in BX290/verify.json. No native, real, neural or commercial validation. No extra runner.
+Bound 4128/4128 normal points inside, stress 5300/5359 inside, 59 violations; all 1km gate predictions abstain.
+| Stay test | TP | FP | TN | FN | Unknown |
+|---|---:|---:|---:|---:|---:|
+| Endpoint |72|72|72|0|0|
+| Diameter |72|24|120|0|0|
+| DBSCAN |72|84|60|0|0|
+| Bounded |4|0|120|0|92|
+Stress bounded 0/0/120/21/75, assumption violations. No universal winner, no actual trip membership or real-data validation.
+Raw SHA256: BX280/results.json a5666956d41d338fcaf00861a82f9a63a3167ba5fd7abc105599452540be1dad; BX285/results.json 9c5d88e097e19573848279edc038204f2bb4cdb0b3d20784682c2f240ade9065; BX290/results.json 11d5bcd092c50b05c681a4894af2678fd934b6bd113af0ed9f3db52d84cbc980.

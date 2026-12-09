@@ -37,3 +37,9 @@ Historischer Quellen-Pin: `6b3646546a98bddc542591f2c8f9427b814389b4` (1220 Datei
 - `Albumist_FORSCHUNGSDELTA_BX245-Z1_BX280.zip` — SHA256 `bc470fb3372b89eb36cec48458685cea9aff3af4305aa9d01bc6cc2408525846`, 1941570 Bytes, 13/13 Manifestpositionen.
 - `Albumist_FORSCHUNGSDELTA_BX245-Z1_BX285.zip` — SHA256 `103e0a682ce8ef297566f74deba490deca53688c12aab9f02f8fe7b5f47b59ee`, 3107481 Bytes, 11/11 Manifestpositionen.
 - `Albumist_FORSCHUNGSDELTA_BX245-Z1_BX290.zip` — SHA256 `f2b7d9110cca109e7b42076225a44450ce8284aecc5040fd2f5451c76a2ed9d3`, 3924577 Bytes, 14/14 Manifestpositionen. Vorgänger je byteidentisch eingebettet; neues Delta enthält alle Deltas seit BX245-Z1. Rohdaten, Prüfprotokolle, Code, fehlgeschlagene Builds erhalten. BX240/BX270 erneut geprüft, Original BX245 fehlt lokal, historischer BX145-Konflikt offen.
+
+## BX275–290 — erweiterte Forschungsdeltas
+- BX275: `Albumist_FORSCHUNGSDELTA_BX245-Z1_BX275.zip` SHA256 `c681e02964dfdce7b82f5dc152b6b0177bdfa8f3fdccb300e61f7ec6058e5b23`, 1320579 Bytes, 15/15 Manifestpositionen.
+- BX280: `Albumist_FORSCHUNGSDELTA_BX245-Z1_BX280.zip` SHA256 `bc470fb3372b89eb36cec48458685cea9aff3af4305aa9d01bc6cc2408525846`, 1941570 Bytes, 13/13.
+- BX285: `Albumist_FORSCHUNGSDELTA_BX245-Z1_BX285.zip` SHA256 `103e0a682ce8ef297566f74deba490deca53688c12aab9f02f8fe7b5f47b59ee`, 3107481 Bytes, 11/11.
+- BX290: `Albumist_FORSCHUNGSDELTA_BX245-Z1_BX290.zip` SHA256 `f2b7d9110cca109e7b42076225a44450ce8284aecc5040fd2f5451c76a2ed9d3`, 3924577 Bytes, 14/14. Alle neun Delta-Manifeste von BX250 bis BX290 erneut geprüft (158 Positionen); BX240 21/21 erneut geprüft. Vorgänger byteidentisch eingebettet. Kein Ersatz für fehlenden BX245 Originalmaster. Historischer BX145 Konflikt bleibt offen.

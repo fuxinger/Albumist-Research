@@ -28,3 +28,6 @@ Git ist die versionierte Arbeitsablage ab BX226, nicht Ersatz für die vollstän
 - [BX256–270: OCR, Evidenzfusion und Gegenprüfung](research/BX256-270/README.md)
 
 - [BX271–290: Reiseintelligenz, GPS und Aufenthalte](research/BX271-290/README.md)
+
+- [BX271–290: Reiseerkennung, GPS-Rekonstruktion und Aufenthalte](research/BX271-290/README.md)
+- [Wiederaufnahme nach Chatwechsel](governance/RESUME_BX290.md)

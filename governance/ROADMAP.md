@@ -118,3 +118,6 @@ BX256–270 OCR/Rollenbindung, Orientierungskorrektur, typisierte Evidenzfusion 
 
 ## Teilcheckpoint BX290 (Block 2)
 BX271–290: historische Quelle verifiziert, echte originale GPS-Teilfunktionen, probabilistische Zustandsanalyse, Interpolation und Aufenthalts-Gegenprobe. Vollständiger Originaldetektor-Build, natürliche Daten, visuelle und native/kommerzielle Vergleiche bleiben offen. 13 Teilcheckpoints, 40 geplante Pakete. Block 3 BX291–305 folgt; Originalmandate und offene Nachweise unverändert bindend.
+
+## Teilcheckpoint BX290 (Block 2)
+BX271–290 probabilistische Standortbewertung, fehlende Koordinaten und Aufenthaltsdiagnostik. Original-GPS-Teilfunktionen tatsächlich ausgeführt, kompletter frischer Original-Build blockiert. Keine wissenschaftliche Gesamtfreigabe. 13 Teilcheckpoints, 40 weitere geplante Pakete. Block 3 BX291–305 folgt; alle früheren offenen Nachweise und Originalmandate erhalten.
