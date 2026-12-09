@@ -13,12 +13,13 @@ STAGES = {
     'photo-fresh': ('media', 'Decode original JPEGs and repeat copy and listing experiments'),
     'crop-fresh': ('media', 'Decode 37 JPEGs and repeat crop experiments'),
     'localfeatures': ('media', 'Rerun SIFT/ORB/DCT on 10 pinned packaged images'),
+    'stereo-copy': ('media', 'Reexecute natural stereo hard-negative copy regression'),
     'importer': ('tools', 'Offline staging controls; no download'),
 }
 PROFILES = {
     'all': list(STAGES),
     'replay': ['archive-replay', 'media-integrity', 'photo-replay', 'crop-replay', 'localfeatures', 'importer'],
-    'git': ['media-integrity', 'photo-replay', 'crop-replay', 'photo-fresh', 'crop-fresh', 'localfeatures', 'importer'],
+    'git': ['media-integrity', 'photo-replay', 'crop-replay', 'photo-fresh', 'crop-fresh', 'localfeatures', 'stereo-copy', 'importer'],
 }
 # Historical bytes, not a claim that these algorithms meet quality targets.
 LOCAL_RESULT_SHA256 = 'e7e09ffe2a5dc6fecabe525fc94ef53c6b0d5ad7c1829c89557379c90f096057'
@@ -47,6 +48,7 @@ def main():
     if not a.out or a.timeout <= 0: p.error('--out and positive --timeout required')
     selected = set(a.only or PROFILES[a.profile])
     if 'archive-compare' in selected: selected.add('archive-fresh')
+    if 'stereo-copy' in selected: selected.add('localfeatures')
     root = a.root.resolve(); out = a.out.resolve(); out.mkdir(parents=True, exist_ok=False)
     suite = root/'research/testsuite'; ds = root/'research/datasets'; ex = ds/'experiments'
     py = sys.executable; node = shutil.which('node')
@@ -124,6 +126,10 @@ def main():
                 def local_check():
                     if hashlib.sha256((w/'results.json').read_bytes()).hexdigest()!=LOCAL_RESULT_SHA256:raise ValueError('Fresh local-feature result differs from pinned baseline; inspect, do not overwrite')
                 execute(name,[[py,w/'run.py'],[py,w/'check.py']],cwd=w,post=local_check)
+            elif name=='stereo-copy':
+                if by.get('localfeatures',{}).get('status')!='PASS':record(name,'BLOCKED','Local-feature baseline did not pass');continue
+                loc=suite/'stereo-copy';prior=out/'localfeatures/results.json'
+                execute(name,[[py,loc/'run_all.py','--prior',prior,'--out',out/'stereo-copy']],[loc/'run_all.py',loc/'run.py',loc/'evaluate.py',prior])
             elif name=='importer':
                 execute(name,[[py,ds/'scale10k/test_stage.py']],[ds/'scale10k/test_stage.py',ds/'scale10k/stage_gld.py'])
     return int(any(r['status']!='PASS' for r in records))

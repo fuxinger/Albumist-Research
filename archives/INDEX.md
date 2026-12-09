@@ -90,3 +90,7 @@ Historischer Quellen-Pin: `6b3646546a98bddc542591f2c8f9427b814389b4` (1220 Datei
 
 ## BX310-T2 — Git-Testmigration
 - `Albumist_TESTS_T2.bundle` — 13.068.009 Bytes, SHA256 `34240e61a8f3de31965f767bbcaba0cf4ebf033c1a059f1cecde700819ccd517`, Root-Commit `e66078beca7ae2ccfe727a7178da4d858d41f4c5`. 411 Dateien, darunter 399 verifizierte historische Testdateien (26 Verzeichnisse/106 Programme), T2 lokale Rohdaten und Nachweise. Git bundle verify und lokaler Cherry-Pick tatsächlich bestanden. Kein Originalproduktquellcode. Noch NICHT remote importiert. Pipelinecode separat in Git. BX245-Lücke/BX145-Abweichung offen.
+
+
+## BX310-T4 — natürliche Stereo-Gegenprobe
+- `Albumist_T4_STEREO_TESTDELTA.zip` — 45.117 Bytes, SHA256 `378d9d81f2e31a685e8847f8d76b5d368747f4107b012e8414c8dd2d8e223cba`, 31/31 neue Manifestpositionen. Ergänzungsdelta, T1/T2 per Hash referenziert, nicht eingebettet. Tatsächlich als Binärdatei in Git unter research/testsuite/stereo-copy/evidence/T4_STEREO_TESTDELTA.zip gespeichert, Blob 4553d32c2076505b6a18f5d7361e6f2864dc40b8 bestätigt. Keine ursprünglichen Mediendateien oder Originalproduktquelle darin.
