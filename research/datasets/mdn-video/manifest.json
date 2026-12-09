@@ -1,0 +1,29 @@
+{
+  "source_repository": "mdn/interactive-examples",
+  "source_commit": "d219a246408cff9a4b15a766acb3d8746cde341d",
+  "acquisition_date": "2026-12-09",
+  "selection": "Two encodings of the same source scene; one family, not independent footage. Upstream CC0 directory designation; creator/item-level review pending. Magic bytes checked, media decoding not performed.",
+  "files": [
+    {
+      "path": "research/datasets/mdn-video/flower.mp4",
+      "sha": "bd91051dc5b10dc351ea06e5430dd335fb1ffb14",
+      "sha256": "0cd83d944a6ca7822b4a8306cecc60a36e859b041f6702c6a1ad9ead78924451",
+      "bytes": 1128375,
+      "source": "https://github.com/mdn/interactive-examples/blob/d219a246408cff9a4b15a766acb3d8746cde341d/live-examples/media/cc0-videos/flower.mp4",
+      "license": "CC0 as indicated by pinned upstream directory",
+      "family": "flower",
+      "format": "mp4"
+    },
+    {
+      "path": "research/datasets/mdn-video/flower.webm",
+      "sha": "5b8edf7d8384c057dfb13627073288cebfb54d74",
+      "sha256": "c6f8a348953395598a9a73b9bab1676436410797bce9f398f4be1531d6e76dda",
+      "bytes": 554058,
+      "source": "https://github.com/mdn/interactive-examples/blob/d219a246408cff9a4b15a766acb3d8746cde341d/live-examples/media/cc0-videos/flower.webm",
+      "license": "CC0 as indicated by pinned upstream directory",
+      "family": "flower",
+      "format": "webm"
+    }
+  ],
+  "failures": []
+}
