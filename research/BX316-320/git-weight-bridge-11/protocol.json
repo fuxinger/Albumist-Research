@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-09",
+  "scope": "Real ONNX weight acquisition and first-operator arithmetic diagnostic only, not a detector inference or quality benchmark. Historical public cat.bmp fixture, no private input, no redistribution.",
+  "model": {
+    "repo": "xlite-dev/nanodet-toolkit",
+    "ref": "706e71a7b52dcaa635c0e575b09452f91c46375b",
+    "path": "examples/hub/onnx/cv/nanodet-plus-m_320.onnx",
+    "blob": "24a9b1873ac86fd1bbc8b9f5f063a6e6df2200ae",
+    "bytes": 4793614,
+    "sha256": "ab66d1f46be863d0a2f6eb8230fa062b4803a5e3a50afc3442e6677d9d04c998"
+  },
+  "fixture": {
+    "repo": "google-coral/test_data",
+    "ref": "104342d2d3480b3e66203073dac24f4e2dbb4c41",
+    "path": "cat.bmp",
+    "sha256": "34f235786382686111728287fd26d4c24dd8c25de8233469d6eeb301888ce0a9"
+  },
+  "preprocessing": "Diagnostic stretch 320x320 nearest pixel center, BGR normalized with toolkit mean and scale; not claimed official transform parity.",
+  "success": "All 24*160*160 first-convolution outputs finite, agreement with separate scatter accumulation path <= 1e-5 max absolute after float32 cast; source SHA256 matches; no detector inference count. Negative control altered coefficient changes at least one output."
+}
