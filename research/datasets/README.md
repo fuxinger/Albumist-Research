@@ -1,0 +1,22 @@
+# Research corpus registry — 2026-12-09
+
+This is a new data-acquisition supplement at BX310-Z9, not a numbered checkpoint or quality acceptance. Media bytes actually committed: 21 files / 6,855,174 bytes. All 21 fetched back at 7aa8c67365fe5a9beebdf3ba0bac67326396d6b7 and SHA-256, size and Git blob SHA compared with manifests; 21/21 pass. Source SHA-256 verified for photographs/ABO; video hashes computed on acquisition. No decoding, model inference or actual quality benchmark yet. SHA implementation self-tested with abc known vector. Python verify.py passed three local controls (good bytes, mutated bytes, missing file), not run over whole checkout in this DNS-blocked runtime; connector read-back test is actual verification. Earlier first batch exceeded tool call limit, no branch update occurred; smaller batches succeeded.
+
+| Corpus | Actual files | Bytes | Candidate refs | Ground truth / limitations |
+|---|---:|---:|---:|---|
+| libphash-cc0 | 13 | 4517458 | 200 | Coarse subject labels, upstream CC0/public domain declarations; convenience pilot; not album/trip/user intent truth |
+| abo | 6 | 655283 | 475 | 3 listings, 2 images each; two listings share group g001, third group unknown; listing ID is a proxy not physical instance truth. CC BY 4.0 current official source; credits retained |
+| mdn-video | 2 | 1682433 | 2 | Two encodings of one natural scene; same family; upstream CC0 directory designation; original creator review open |
+
+Actual data manifests are */manifest.json. Complete pinned 200+475 upstream TSV indices are separate candidates, NOT locally materialized. Source mirror commit 8969aa7af09b3e400395669ae35d3936fb446a90, https://github.com/gudoshnikovn/libphash-site-corpus/tree/8969aa7af09b3e400395669ae35d3936fb446a90. Both full sets are already in that public Git repo and can be fetched by fixed commit when network is available. No need to duplicate enormous public binary archives in private Git or enable paid LFS. Verify every candidate against upstream manifest SHA256 and preserve per-item credits/rights. Source selection and item-level rights audit pending; no private or biometric data. All pilot files assigned development only, no claimed independent holdout. Dedup and family-level split (product groups, photographers/sources and events, same video scene) before any evaluation; unknown group is not a confirmed negative group. Actual benchmarks must not infer user intent or trip truth from subject/category labels.
+
+## Additional candidates, not acquired
+- GB82 https://github.com/gianni-rosato/gb82-image-set — CC0 repository; compression/quality, source-family and item provenance checks still needed.
+- Shotstack https://github.com/shotstack/test-media — CC0 repository; device/orientation/resolution tests, item rights and actual media bytes still open.
+- Google Landmarks v2 test set https://github.com/cvdfoundation/google-landmark — source docs say CC0/public domain test images; large, not downloaded, individual review needed. Training rights differ.
+- imazen-26 https://github.com/imazen/imazen-26 — mixed natural photos, documents and generated images; per-file PD/CC0 vs Unsplash and split/provenance distinction required; not acquired.
+- NOAA MarineCadastre AIS https://github.com/NOAA-OCM/ocm-marinecadastre-ais-vessel-traffic — CC0 declaration, natural vessel trajectories not human travel/photo ground truth; not acquired.
+- AlbumBench/PEC retain noncommercial rights gate; no use or mirroring until cleared. Actual independent natural photo albums, burst series, human travel traces and annotated videos remain priority.
+- Direct DNS requests to GitHub/raw/HF/Wikimedia/Google storage failed in local execution environment. GitHub connector binary retrieval succeeded; no runner, paid service or product-repo change. No automatic background work. Full 675 refs accessible via pinned upstream, not materialized locally. Model weights still unresolved.
+
+For a checked-out research repository: python research/datasets/verify.py . No automatic download or CI trigger. Media decodes and scientific benchmarks are separate tasks.
