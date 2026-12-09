@@ -118,3 +118,6 @@ Block 2: vier Teilcheckpoints, keine Gesamtfreigabe. Block 3 BX291–305 als nä
 
 ## Fortschritt BX305
 Block 3 mit drei Teilcheckpoints bearbeitet, keine wissenschaftliche Gesamtfreigabe. 16 Teilcheckpoints, 37 geplante Pakete/185 Punkte, 11 weitere Blöcke. Block 4 BX306–325 nächster unabhängig ausführbarer Schwerpunkt. Originalroadmap und offene Nachweise einschließlich Block 3 (roadmap.json) behalten; keine künstliche Obergrenze.
+
+## Fortschritt BX310
+Block 4 begonnen, BX306–310 Teilcheckpoint, nächste BX311–315. 17/53 Teilcheckpoints, 36 weitere geplante Pakete. Alle alten Gates offen; kein Abschluss von Block 4. Originale und U2 unverändert.
