@@ -5,3 +5,5 @@ Zusätzliche Ablage am 2026-12-09, kein neuer Forschungspunkt und keine neue Mod
 - Vollständige 840 Paarwert-Zeilen, Kreuzprüfungsdetails und weitere Logs bleiben im externen Masterarchiv. Keine Modellgewichte oder Bilddaten im Repo.
 - Für die Wiederaufnahme können diese Daten zusammen mit probe.py, crosscheck.py und decisions.csv benutzt werden; nicht als neues unabhängiges Testset behandeln.
 Keine CI-Workflows oder Rechenjobs eingerichtet. GitHub-Speicherung löst die Modellgewichts-/Laufzeitblockade nicht; hierfür wären gesondert genehmigte Ausführungsumgebungen bzw. bereitgestellte zulässige Modellartefakte nötig.
+
+Nachtrag 2026-12-09: Forschungs-Testläufe im separaten Repo sind laut Owner erlaubt; das CI-Verbot gilt für das produktive Albumist-Repo. Kosten- und Artefaktrechte bleiben zu prüfen. Historischer Ausführungsstand unverändert.

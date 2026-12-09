@@ -13,3 +13,5 @@ Aktuelle Teilübergabe: BX215 U2; Claudes bestehende Owner-Regeln gelten. Die R�
 Bei Wiederaufnahme: STATUS, ROADMAP, METHODIK und Archivregister lesen; benötigte Originalquellen exakt prüfen; aktuelle Git-Revision und Forschungsstand abgleichen. Nicht aus einer fehlenden Datei auf abgeschlossene Arbeit schließen. Keine Hintergrundarbeit oder Annahme dauerhaft verfügbarer lokaler Dateien.
 
 Ergänzende Git-Evidenzablage BX230: research/BX226-230/evidence/ enthält das byteidentische Original-Prüfmanifest und drei Original-Logs/Prüfnachweise sowie kompakte Eingabe-Fingerabdrücke und Modellparameter. Kein neuer BX-Checkpoint; vollständige Paarwerte bleiben im Masterarchiv. Keine CI oder externe Berechnung.
+
+Owner-Klarstellung 2026-12-09: Das CI-Verbot betrifft nur das produktive Albumist-Repository. Forschungs-Testläufe im privaten Forschungsrepository erlaubt; keine zusätzlichen Kosten ohne Freigabe. Historische Ausführungsnachweise bleiben unverändert. Noch kein Workflow angelegt oder gestartet; Kostenkontingent und Kostenstopp nicht verifiziert. Siehe governance/RESEARCH_COMPUTE.md.
