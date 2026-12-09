@@ -64,3 +64,6 @@ Historischer Quellen-Pin: `6b3646546a98bddc542591f2c8f9427b814389b4` (1220 Datei
 
 ## BX310-Z3 – 2026-12-09
 - `Albumist_FORSCHUNGSDELTA_BX245-Z1_BX310-Z3.zip` — SHA256 `46e7bcc20bf71c925e30210cc3f3d9a3831d7bf30123f4b8e0a539a592b49080`, 8269479 Bytes. 18 neue und 239 Vorgänger-Manifestpositionen verifiziert, 16 verschachtelte Ebenen. BX310-Z2 byteidentisch. BX245-Original fehlt weiterhin, BX145-Außenhashabweichung offen.
+
+## BX310-Z4 — Rasterabhängigkeit und Gegenexperiment
+- Albumist_FORSCHUNGSDELTA_BX245-Z1_BX310-Z4.zip — SHA256 `2a223d5bf850677d1a12586f6f2fd0a1f07e452cbee9510f2d4e6ec8c3e21778`, 9703766 Bytes, 28/28 neue, 257/257 Vorgängerpositionen (16 Stufen), insgesamt 285. Z3 byteidentisch eingebettet. BX245 fehlt, BX145 Konflikt offen.
