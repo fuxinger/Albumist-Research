@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-09",
+  "base": "20729998689c605f1c739aab1c62770f2d44b107",
+  "source": "../git-weight-bridge-11/protocol.json",
+  "hypothesis": "Pinned NanoDet-Plus-M graph can be executed end-to-end with a bounded reference CPU implementation of its 11 ONNX operator types. Raw output only; official runtime and postprocessing parity separate.",
+  "input": "Reuse exact diagnostic cat.bmp preprocessing to compare Conv_0 activation hash to prior evidence. No new independent media, no benchmark count, no tuning.",
+  "criteria": [
+    "All 309 nodes execute, exact output shape [1,2125,112], all finite; 80 score channels within [0,1]",
+    "First Conv input and output hashes equal previous evidence",
+    "Independent hand-calculated operator tests cover grouped convolution, maxpool, concat, reshape, transpose, slice, resize, add, split, sigmoid, leakyrelu; malformed/unsupported inputs fail closed",
+    "Record raw output hash and per-node shapes, no claim of official parity or detection correctness"
+  ],
+  "notes": "Reference execution only, no product/device performance or full scientific gate. No redistribution of source weights."
+}
