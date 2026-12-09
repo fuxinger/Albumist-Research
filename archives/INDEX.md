@@ -86,3 +86,7 @@ Historischer Quellen-Pin: `6b3646546a98bddc542591f2c8f9427b814389b4` (1220 Datei
 
 ## BX310-T1 — Forschungs-Testsuite
 - `Albumist_TESTSUITE_BX310_T1.zip` — 24.330.034 Bytes, SHA256 `5639deb3104547500c5ad845bd2f82aefbc6f9f64e69ed63c2bff2e37c5384b3`, 144/144 Manifestpositionen. Z9 byteidentisch eingebettet. Enthält Runner, Prüfprotokolle, neu erzeugte Ergebnisdateien, Vergleich und Inventur; kein Originalquellcode. Lokale Datei, nicht als ZIP in Git hochgeladen. Historische BX245-Lücke/BX145-Abweichung unverändert.
+
+
+## BX310-T2 — Git-Testmigration
+- `Albumist_TESTS_T2.bundle` — 13.068.009 Bytes, SHA256 `34240e61a8f3de31965f767bbcaba0cf4ebf033c1a059f1cecde700819ccd517`, Root-Commit `e66078beca7ae2ccfe727a7178da4d858d41f4c5`. 411 Dateien, darunter 399 verifizierte historische Testdateien (26 Verzeichnisse/106 Programme), T2 lokale Rohdaten und Nachweise. Git bundle verify und lokaler Cherry-Pick tatsächlich bestanden. Kein Originalproduktquellcode. Noch NICHT remote importiert. Pipelinecode separat in Git. BX245-Lücke/BX145-Abweichung offen.

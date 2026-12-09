@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-09",
+  "scope": "Registered tests only, not complete research/quality closure",
+  "pipeline_blob": "16b45bd801f2373a101f40602318d58930705fa4",
+  "export_blob": "853dccb55fcf573796dbdd0e1047867062d0c484",
+  "local_all": {
+    "passed": [
+      "archive-replay",
+      "archive-fresh",
+      "archive-compare",
+      "localfeatures",
+      "importer"
+    ],
+    "blocked": [
+      "media-integrity",
+      "photo-replay",
+      "crop-replay",
+      "photo-fresh",
+      "crop-fresh"
+    ],
+    "exit": 1,
+    "reason": "Local snapshot does not contain Git media checkout",
+    "historical_groups_replay": 21,
+    "historical_groups_fresh": 21,
+    "regenerated_outputs": 86,
+    "exact_json": 68,
+    "volatile_fields": {
+      "timing": 15361,
+      "dependent_hash": 1,
+      "video_container_hash": 48
+    },
+    "unexpected_differences": 0
+  },
+  "connector_equivalent": {
+    "media_files": 39,
+    "bytes": 10387002,
+    "all_verified": true,
+    "earlier_pairs": 4876,
+    "crop_distances": 37960,
+    "crop_aggregates": 224,
+    "fresh_crop_exact_files": 37,
+    "fresh_earlier_exact_files": 25,
+    "earlier_rows_exact": 388,
+    "crop_rows_exact": 370,
+    "source_commit": "2458011e13ecdb60ea719125aeec4d4d42ac5112",
+    "whole_checkout_wrapper_executed": false
+  },
+  "localfeatures": {
+    "files": 10,
+    "query_groups": 90,
+    "pairs": 675,
+    "result_sha256": "e7e09ffe2a5dc6fecabe525fc94ef53c6b0d5ad7c1829c89557379c90f096057",
+    "byte_identical": true
+  },
+  "pipeline_controls": {
+    "passed": 5,
+    "fixture_only": true
+  },
+  "export": {
+    "directories": 26,
+    "files": 399,
+    "program_files": 106,
+    "bytes": 96377244,
+    "manifest_sha256": "e24c5f051f1f0764730e0482d7163572e4bb1d95d9ed5ccc61d91a9a958cf7a4",
+    "replay_groups": 21,
+    "remote_imported": false,
+    "bundle": "Albumist_TESTS_T2.bundle",
+    "bundle_bytes": 13068009,
+    "bundle_sha256": "34240e61a8f3de31965f767bbcaba0cf4ebf033c1a059f1cecde700819ccd517",
+    "bundle_root": "e66078beca7ae2ccfe727a7178da4d858d41f4c5",
+    "bundle_files": 411,
+    "local_cherry_pick_verified": true
+  },
+  "ci": {
+    "template_only": true,
+    "executed": false,
+    "paid_services": false
+  }
+}

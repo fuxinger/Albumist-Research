@@ -1,0 +1,48 @@
+# INACTIVE TEMPLATE. Move to .github/workflows only after approving a trusted
+# self-hosted research runner and confirming environment/storage. Never run on PRs.
+name: Albumist research checks (manual)
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: 'Registered test profile'
+        type: choice
+        required: true
+        default: replay
+        options: [replay, all, git]
+permissions:
+  contents: read
+concurrency:
+  group: albumist-research-manual
+  cancel-in-progress: false
+jobs:
+  research-checks:
+    if: github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, albumist-research]
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Execute selected registered pipeline
+        shell: bash
+        env:
+          PROFILE: ${{ inputs.profile }}
+        run: |
+          set -euo pipefail
+          args=(--profile "$PROFILE" --out "$RUNNER_TEMP/albumist-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}")
+          if [[ "$PROFILE" != git ]]; then
+            if [[ -d research/testsuite/registered ]]; then
+              python research/testsuite/export_registered.py --out research/testsuite/registered --verify-only
+              args+=(--prepared research/testsuite/registered)
+            else
+              args+=(--resume "${ALBUMIST_RESUME:?configure pinned resume archive}" --delta "${ALBUMIST_DELTA:?configure pinned delta archive}")
+            fi
+          fi
+          if [[ "$PROFILE" == all ]]; then
+            args+=(--source "${ALBUMIST_SOURCE:?configure pinned historic source}" --pin "${ALBUMIST_PIN:?configure source pin}")
+          fi
+          if [[ "$PROFILE" != replay ]]; then
+            args+=(--decoder "${ALBUMIST_JPEG_DECODER:?configure exact decoder}")
+          fi
+          python research/testsuite/pipeline.py "${args[@]}"
