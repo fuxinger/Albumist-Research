@@ -14,12 +14,14 @@ STAGES = {
     'crop-fresh': ('media', 'Decode 37 JPEGs and repeat crop experiments'),
     'localfeatures': ('media', 'Rerun SIFT/ORB/DCT on 10 pinned packaged images'),
     'stereo-copy': ('media', 'Reexecute natural stereo hard-negative copy regression'),
+    'typed-affinity-replay': ('media', 'Verify multigranular affinity and corrupted-context results'),
+    'typed-affinity-fresh': ('media', 'Decode and reexecute 31-photo typed-affinity study'),
     'importer': ('tools', 'Offline staging controls; no download'),
 }
 PROFILES = {
     'all': list(STAGES),
-    'replay': ['archive-replay', 'media-integrity', 'photo-replay', 'crop-replay', 'localfeatures', 'importer'],
-    'git': ['media-integrity', 'photo-replay', 'crop-replay', 'photo-fresh', 'crop-fresh', 'localfeatures', 'stereo-copy', 'importer'],
+    'replay': ['archive-replay', 'media-integrity', 'photo-replay', 'crop-replay', 'localfeatures', 'typed-affinity-replay', 'importer'],
+    'git': ['media-integrity', 'photo-replay', 'crop-replay', 'photo-fresh', 'crop-fresh', 'localfeatures', 'stereo-copy', 'typed-affinity-replay', 'typed-affinity-fresh', 'importer'],
 }
 # Historical bytes, not a claim that these algorithms meet quality targets.
 LOCAL_RESULT_SHA256 = 'e7e09ffe2a5dc6fecabe525fc94ef53c6b0d5ad7c1829c89557379c90f096057'
@@ -130,6 +132,10 @@ def main():
                 if by.get('localfeatures',{}).get('status')!='PASS':record(name,'BLOCKED','Local-feature baseline did not pass');continue
                 loc=suite/'stereo-copy';prior=out/'localfeatures/results.json'
                 execute(name,[[py,loc/'run_all.py','--prior',prior,'--out',out/'stereo-copy']],[loc/'run_all.py',loc/'run.py',loc/'evaluate.py',prior])
+            elif name in ('typed-affinity-replay','typed-affinity-fresh'):
+                q=root/'research/BX311-315/typed-affinity-01/reproduce.cjs'
+                if name=='typed-affinity-fresh' and 'media-integrity' in by and by['media-integrity']['status']!='PASS':record(name,'BLOCKED','Media integrity did not pass');continue
+                execute(name,[[node,q]+(['--fresh',decoder] if name=='typed-affinity-fresh' else [])],[node,q]+([decoder] if name=='typed-affinity-fresh' else []))
             elif name=='importer':
                 execute(name,[[py,ds/'scale10k/test_stage.py']],[ds/'scale10k/test_stage.py',ds/'scale10k/stage_gld.py'])
     return int(any(r['status']!='PASS' for r in records))

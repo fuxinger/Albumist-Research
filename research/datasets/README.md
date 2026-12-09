@@ -24,3 +24,7 @@ For a checked-out research repository: python research/datasets/verify.py . No a
 
 ## Update: natural-pixel experiments and 12 additional ABO files
 As of 949a94e4c06fe113c1219af5bf8db7e254e60b23: 33 actual files / 8,785,513 bytes (13 Wikimedia-derived photos, 18 ABO photos, 2 MDN video encodings). 12 newly acquired ABO JPEGs read back and independently checked against SHA256/length/blob. 25 actual decoded natural JPEGs in two experiments, results and reproducibility notes in experiments/REPORT.md. Prior table describes original 21-file baseline, not current counts. 675 upstream candidate image refs include actual images. The additional 12 are now inspected locked groups, not future untouched holdouts. No new model, native, video decode or commercial tests. Rights gates remain.
+
+
+## Update BX311–315 typed-affinity
+54 actual media files / 12,536,344 bytes: 19 natural photos (6,118,947 bytes), 33 ABO JPEGs (4,734,964 bytes), two encodings of one video (1,682,433 bytes). Fifteen additional pinned ABO views from g005/g010/g011, 2,149,342 bytes, 15/15 destination SHA256/length/blob readback, all strictly decoded. Original upstream indices still 675 reference records, not all acquired; 52 actual photo files have been decoded across completed experiments, not independent albums. Individual rights pending. See ../BX311-315/typed-affinity-01/REPORT.md. Catalogue relation labels only, not personal album ground truth. No new video acquisition or neural weights.
