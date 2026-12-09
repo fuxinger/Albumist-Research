@@ -3,7 +3,7 @@
   "source_commit": "8969aa7af09b3e400395669ae35d3936fb446a90",
   "source_manifest_blob": "566218a8818f764e583f4affc53f23ec454709f7",
   "acquisition_date": "2026-12-09",
-  "selection": "First per selected subject; pilot convenience sample, not independent holdout or representative. Rights declarations from pinned upstream, item-level review pending. No biometric evaluation.",
+  "selection": "First available manifest entries in selected categories; convenience pilot, no independent holdout or representative sample. No biometric evaluation. Rights declarations from pinned upstream, item-level audit pending.",
   "files": [
     {
       "path": "research/datasets/libphash-cc0/photos/a239d203476d1c0534bdabe0d28a525bc381ed9a7d7f5e737bc2b13cba4fd0ec.jpg",
@@ -82,6 +82,97 @@
       "file": "Sign at Hands Off rally in Olympia, WA (2025) - 0630 (cropped).jpg",
       "width": 960,
       "height": 977
+    },
+    {
+      "path": "research/datasets/libphash-cc0/photos/ae2554163ec4e5da8f9b5e95ff7bbb68621cd6203cdfc4f107dc3a9e07a9083c.jpg",
+      "sha": "a7b70e552fcf7ac7c318b7e7f7bdd34a384423d1",
+      "sha256": "ae2554163ec4e5da8f9b5e95ff7bbb68621cd6203cdfc4f107dc3a9e07a9083c",
+      "bytes": 235853,
+      "subject": "transport",
+      "license": "CC0",
+      "author": "TTTNIS",
+      "source": "https://commons.wikimedia.org/wiki/File:Aisin_AW_AWRHM50.jpg",
+      "file": "Aisin AW AWRHM50.jpg",
+      "width": 1280,
+      "height": 606
+    },
+    {
+      "path": "research/datasets/libphash-cc0/photos/8cb956d415ace65b7e2823408336af9d54f886c3bb251a4c99e91f845b66a362.jpg",
+      "sha": "89caf06bbc99f0ca87b7b89dce6c7b6b181b3880",
+      "sha256": "8cb956d415ace65b7e2823408336af9d54f886c3bb251a4c99e91f845b66a362",
+      "bytes": 227642,
+      "subject": "objects",
+      "license": "CC0",
+      "author": "George Miquilena",
+      "source": "https://commons.wikimedia.org/wiki/File:Reyzamuromerida.jpg",
+      "file": "Reyzamuromerida.jpg",
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "path": "research/datasets/libphash-cc0/photos/9c3e9296b466327c77d686e79480e0f3ab0ca031117a8b99ac7bd67e3a24e353.jpg",
+      "sha": "d2bf2588f90d33506d9a1569e4fb5d65050eac7e",
+      "sha256": "9c3e9296b466327c77d686e79480e0f3ab0ca031117a8b99ac7bd67e3a24e353",
+      "bytes": 301889,
+      "subject": "arts",
+      "license": "Public domain",
+      "author": "unknown",
+      "source": "https://commons.wikimedia.org/wiki/File:MANNapoli_9112_Sacrifice_Iphigenia_painting.jpg",
+      "file": "MANNapoli 9112 Sacrifice Iphigenia painting.jpg",
+      "width": 960,
+      "height": 1004
+    },
+    {
+      "path": "research/datasets/libphash-cc0/photos/742f8019ece68050f3ad49939bd7f056c76ac608af190672da07536caa7d20b7.jpg",
+      "sha": "bac46914fa6b85e269670fe1f63f73c52d15abbc",
+      "sha256": "742f8019ece68050f3ad49939bd7f056c76ac608af190672da07536caa7d20b7",
+      "bytes": 692356,
+      "subject": "other",
+      "license": "CC0",
+      "author": "Charles Le Brun",
+      "source": "https://commons.wikimedia.org/wiki/File:Angle_salon_de_la_paix_Versailles.jpg",
+      "file": "Angle salon de la paix Versailles.jpg",
+      "width": 960,
+      "height": 1519
+    },
+    {
+      "path": "research/datasets/libphash-cc0/photos/5772ec41e68545c1f7686463cd47a636d35aa308e3293eb3e0f208daa48fa7be.jpg",
+      "sha": "8f499c130c3368cf2e1633a095067fce4213b640",
+      "sha256": "5772ec41e68545c1f7686463cd47a636d35aa308e3293eb3e0f208daa48fa7be",
+      "bytes": 354748,
+      "subject": "landscapes",
+      "license": "CC0",
+      "author": "Bgag",
+      "source": "https://commons.wikimedia.org/wiki/File:Tian_Shan_in_Kyrgyzstan_02.jpg",
+      "file": "Tian Shan in Kyrgyzstan 02.jpg",
+      "width": 1280,
+      "height": 810
+    },
+    {
+      "path": "research/datasets/libphash-cc0/photos/5b9d18b33c2f004bcd2a82378f0d4ab8d020fce1b3432d5289d6c92e992697c5.jpg",
+      "sha": "f236d004c5946a8fefc6aee0df97233d01c5ce84",
+      "sha256": "5b9d18b33c2f004bcd2a82378f0d4ab8d020fce1b3432d5289d6c92e992697c5",
+      "bytes": 360153,
+      "subject": "architecture",
+      "license": "CC0",
+      "author": "Kuli",
+      "source": "https://commons.wikimedia.org/wiki/File:Berlin_Schering_Office.jpg",
+      "file": "Berlin Schering Office.jpg",
+      "width": 1280,
+      "height": 853
+    },
+    {
+      "path": "research/datasets/libphash-cc0/photos/c5dfbb4adb8b78f3f43572353487d0d0a59140bdd6e0adcf107459db0ecc1fae.jpg",
+      "sha": "d9ff7411aa8b77fcdebc8909b54d5c43a51ca25b",
+      "sha256": "c5dfbb4adb8b78f3f43572353487d0d0a59140bdd6e0adcf107459db0ecc1fae",
+      "bytes": 229894,
+      "subject": "animals",
+      "license": "CC0",
+      "author": "Estormiz",
+      "source": "https://commons.wikimedia.org/wiki/File:Perisoreus_infaustus_Kittil%C3%A4_20180418_01.jpg",
+      "file": "Perisoreus infaustus Kittilä 20180418 01.jpg",
+      "width": 960,
+      "height": 1242
     }
   ],
   "failures": []
