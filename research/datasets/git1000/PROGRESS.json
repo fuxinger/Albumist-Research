@@ -1,11 +1,11 @@
 {
   "date": "2026-12-09",
   "scope": "Owner target 1000 real verified media; progress only",
-  "anchor": "065d18c53b84f1d90aa84867cc8110d27551b50d",
+  "anchor": "1be6a912e6877e76c16aab8b5a113e6f0e705d0a",
   "priorCommittedCount": 90,
-  "newVerified": 32,
-  "uniqueAcrossCommittedAndNew": 122,
-  "verifiedBytes": 7758524,
+  "newVerified": 35,
+  "uniqueAcrossCommittedAndNew": 125,
+  "verifiedBytes": 8168387,
   "newBatches": [
     "research/datasets/git1000/batch-001.json",
     "research/datasets/git1000/batch-002.json",
@@ -14,7 +14,10 @@
     "research/BX316-320/hard-negative-18/features-0.json",
     "research/BX316-320/hard-negative-18/features-1.json",
     "research/BX316-320/hard-negative-18/features-2.json",
-    "research/BX316-320/hard-negative-18/features-3.json"
+    "research/BX316-320/hard-negative-18/features-3.json",
+    "research/BX316-320/xfeat-local-19/protocol.json",
+    "research/BX316-320/xfeat-local-19/results.json",
+    "research/BX316-320/xfeat-local-19/geometry-results.json"
   ],
   "candidateSources": [
     {
@@ -62,11 +65,11 @@
   ],
   "next": "Prioritize actual bulk Git archive access where possible, otherwise bounded resumable batches; build verified dataset with genuine diversity, family/rights screening and annotated independent multi-object scenes; run real comparisons rather than repetitive preparatory tests.",
   "latest": {
-    "scope": "20 new real CC BY 4.0 source-declared footwear photographs fetched and hash/size/blob verified, all strictly decoded and actual model inference twice; not mirrored; individual rights and natural-event relevance pending",
-    "images": 20,
-    "newInferences": 40,
-    "sourceEvidence": "2d3be91e2af8a7a3cfdd59703d9b2a7177ee070b",
-    "secondModelEvidence": "80ebf0289c39bbd10bda5fb2025560dc6afc5ea1",
-    "independentAssignmentCheck": "065d18c53b84f1d90aa84867cc8110d27551b50d"
+    "scope": "Three new actual Git photographs, 12 actual XFeat CNN forward passes including repeated originals and controlled variants, not independent real viewpoint pairs. All three source hash/size/blob checked and decoded. Excluded prior natural manifests and earlier two natural acquisition batches before selection; other prior categories have separate source provenance, cross-corpus exact dedup still pending.",
+    "images": 3,
+    "newInferences": 12,
+    "sourceEvidence": "16f6213878ad3223cbbc12d87263cb797b2e8624",
+    "geometryEvidence": "f1d7cea3693cbb23a959b869074c37bad7a49a48",
+    "checkEvidence": "1be6a912e6877e76c16aab8b5a113e6f0e705d0a"
   }
 }
