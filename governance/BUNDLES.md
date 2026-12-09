@@ -115,3 +115,6 @@ Block 2 hat vier Teilcheckpoints, keine vollständige Reiseerkennungsabnahme. Ne
 
 ## Fortschritt BX290
 Block 2: vier Teilcheckpoints, keine Gesamtfreigabe. Block 3 BX291–305 als nächster unabhängig bearbeitbarer Block; 12 nachfolgende Blöcke, 40 geplante Pakete. 13 Teilcheckpoints mit offenen Nachweisen gemäß aktueller roadmap.json/STATUS.md. Ursprüngliche Bündelzuordnung unverändert.
+
+## Fortschritt BX305
+Block 3 mit drei Teilcheckpoints bearbeitet, keine wissenschaftliche Gesamtfreigabe. 16 Teilcheckpoints, 37 geplante Pakete/185 Punkte, 11 weitere Blöcke. Block 4 BX306–325 nächster unabhängig ausführbarer Schwerpunkt. Originalroadmap und offene Nachweise einschließlich Block 3 (roadmap.json) behalten; keine künstliche Obergrenze.
