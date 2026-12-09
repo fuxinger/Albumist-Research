@@ -3,7 +3,7 @@
   "source_commit": "8969aa7af09b3e400395669ae35d3936fb446a90",
   "source_manifest_blob": "566218a8818f764e583f4affc53f23ec454709f7",
   "acquisition_date": "2026-12-09",
-  "selection": "First available manifest entries in selected categories; convenience pilot, no independent holdout or representative sample. No biometric evaluation. Rights declarations from pinned upstream, item-level audit pending.; subsequent six route/place-series candidates selected by author/title, family-level separation, not travel truth",
+  "selection": "First available manifest entries in selected categories; convenience pilot, no independent holdout or representative sample. No biometric evaluation. Rights declarations from pinned upstream, item-level audit pending.; subsequent six route/place-series candidates selected by author/title, family-level separation, not travel truth; preregistered natural overlapping album challenge, bird batch",
   "files": [
     {
       "path": "research/datasets/libphash-cc0/photos/a239d203476d1c0534bdabe0d28a525bc381ed9a7d7f5e737bc2b13cba4fd0ec.jpg",
@@ -269,6 +269,66 @@
       "family": "scuol-2023-09-15-title-family",
       "rights_review": "upstream CC0 declaration; individual Commons page inaccessible; research pilot only",
       "family_basis": "filename and upstream author, not verified same trip/chronology"
+    },
+    {
+      "path": "research/datasets/libphash-cc0/photos/17759e58e1a8517e9611233a9f01b1243429e46662bf87f5e608d476a9bb626b.jpg",
+      "sha": "5afc64e121fa77be2174eec518722f4ff4d69464",
+      "sha256": "17759e58e1a8517e9611233a9f01b1243429e46662bf87f5e608d476a9bb626b",
+      "bytes": 202227,
+      "subject": "animals",
+      "license": "CC0",
+      "author": "BastiS23",
+      "source": "https://commons.wikimedia.org/wiki/File:Weiblicher_G%C3%A4nses%C3%A4ger_mit_K%C3%BCken.jpg",
+      "file": "Weiblicher Gänsesäger mit Küken.jpg",
+      "width": 1280,
+      "height": 853,
+      "split": "overlap_seeded_challenge",
+      "rights_review": "upstream CC0 declaration; individual rights pending"
+    },
+    {
+      "path": "research/datasets/libphash-cc0/photos/5befc926e1a3ee56ca043604e0e6d98d2b165c4d1297fc73a91d11b5353ac545.jpg",
+      "sha": "11d11304b1a57ab926f5c3cbf34073a49652b4ab",
+      "sha256": "5befc926e1a3ee56ca043604e0e6d98d2b165c4d1297fc73a91d11b5353ac545",
+      "bytes": 85173,
+      "subject": "animals",
+      "license": "CC0",
+      "author": "Estormiz",
+      "source": "https://commons.wikimedia.org/wiki/File:Cygnus_cygnus_Oulu_20170417_02.jpg",
+      "file": "Cygnus cygnus Oulu 20170417 02.jpg",
+      "width": 960,
+      "height": 1254,
+      "split": "overlap_seeded_challenge",
+      "rights_review": "upstream CC0 declaration; individual rights pending"
+    },
+    {
+      "path": "research/datasets/libphash-cc0/photos/c6e0ac5388a773eee5d888974b4bb056035f8b8f0b26026a72acc7ea742cf066.jpg",
+      "sha": "621673bf62478684ed14cca9679a2e6351e60619",
+      "sha256": "c6e0ac5388a773eee5d888974b4bb056035f8b8f0b26026a72acc7ea742cf066",
+      "bytes": 489084,
+      "subject": "animals",
+      "license": "CC0",
+      "author": "Peulle",
+      "source": "https://commons.wikimedia.org/wiki/File:Mute_swan_foraging_grass_(4).jpg",
+      "file": "Mute swan foraging grass (4).jpg",
+      "width": 1280,
+      "height": 848,
+      "split": "overlap_seeded_challenge",
+      "rights_review": "upstream CC0 declaration; individual rights pending"
+    },
+    {
+      "path": "research/datasets/libphash-cc0/photos/f168647229d29f39510d25a28f499a7bc11ab25a2cb44a3ee8eab101a0349a27.jpg",
+      "sha": "ac0b9a357273ecc0e0621b374fc2bb0bb546d167",
+      "sha256": "f168647229d29f39510d25a28f499a7bc11ab25a2cb44a3ee8eab101a0349a27",
+      "bytes": 254190,
+      "subject": "nature",
+      "license": "CC0",
+      "author": "Peulle",
+      "source": "https://commons.wikimedia.org/wiki/File:Mute_swan_drinking_(4).jpg",
+      "file": "Mute swan drinking (4).jpg",
+      "width": 1280,
+      "height": 848,
+      "split": "overlap_seeded_challenge",
+      "rights_review": "upstream CC0 declaration; individual rights pending"
     }
   ],
   "failures": []
