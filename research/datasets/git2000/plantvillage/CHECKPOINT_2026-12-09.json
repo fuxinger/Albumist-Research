@@ -1,0 +1,129 @@
+{
+  "date": "2026-12-09",
+  "scope": "Supplemental cumulative checkpoint, not a numbered BX acceptance",
+  "sessionStart": "770807c5cbfe83c2ce2f58a5bd8df503333a5cc0",
+  "verifiedAnchor": "9ccef29561a0dc0c4d3ec1a4cdaf36b3ab97799e",
+  "methodikBlob": "1ac587f1be5c039f7a4fc168605082fc80237c59",
+  "workpoints": [
+    "grouped original acquisition and exact source readback",
+    "fixed actual pixel identity comparison",
+    "independent rank-sum and physical/hash overlap audit",
+    "strict decoded regression and central integration",
+    "official model weight acquisitions and bounded bulk importer implementation"
+  ],
+  "counts": {
+    "registeredStages": 34,
+    "physicalPhotos": 113,
+    "physicalMedia": 115,
+    "dedicatedVerifiedPhotos": 25,
+    "trackedUnique": 162,
+    "newPhotos": 12,
+    "newLeafGroups": 6,
+    "newPairComparisons": 66,
+    "neuralForwards": 0
+  },
+  "artifacts": [
+    {
+      "path": "research/datasets/git2000/plantvillage/PROTOCOL.md",
+      "blob": "0db1973cee5791c1d4a5778955d1c9a2e381ba49",
+      "sha256": "00731516550c343a0778ffb847d562f992e575eabfb8282510f3fc3b62b81574",
+      "bytes": 1931
+    },
+    {
+      "path": "research/datasets/git2000/plantvillage/batch-scab.json",
+      "blob": "088e14c7e47d061d0363993e6fe2ad6eff5c1028",
+      "sha256": "ae1062d614b77eecc5d04e94058ca16d1f340971a0ee57599b20a69094d3ad49",
+      "bytes": 3366
+    },
+    {
+      "path": "research/datasets/git2000/plantvillage/batch-healthy.json",
+      "blob": "bec7a281e126deda5e544552acbb032f2bec76f0",
+      "sha256": "408e855569fb69a1b11625945d88571cf91e95183283319b2b577db1b7cbc351",
+      "bytes": 3247
+    },
+    {
+      "path": "research/datasets/git2000/plantvillage/identity_pilot.cjs",
+      "blob": "f8417a7300aeba9fafa24a60cdf344a31a9d77fc",
+      "sha256": "76a1f8a4de0ad4f0d3278b94dd17fdedc8566075581236bcdc48b23c64aa7e53",
+      "bytes": 2469
+    },
+    {
+      "path": "research/datasets/git2000/plantvillage/identity-evidence.json",
+      "blob": "73ba3eea61eeb3ba1ef15d924f1e4e334dfc7770",
+      "sha256": "a748e8e9353ecd038155a64e4fb01612304c6675bafc1f19c3f1cea8a34d7499",
+      "bytes": 19167
+    },
+    {
+      "path": "research/datasets/git2000/plantvillage/identity-audit.json",
+      "blob": "e753aa6018cba94c91e7404400caa8da110c5f68",
+      "sha256": "70661dbbcb7ba3b079d7840f2bc0d743c9c0f3095e81a0027f81fcd9d424b6be",
+      "bytes": 499
+    },
+    {
+      "path": "research/datasets/git2000/plantvillage/acquire_from_git.py",
+      "blob": "8484d67b513f4577aacab03af10c72483972fcfd",
+      "sha256": "27f04405460240dddb6b1846af4e0542e6a82df87ee5711f4006ca41d72ed2bd",
+      "bytes": 9006
+    },
+    {
+      "path": "research/datasets/git2000/plantvillage/REPORT.md",
+      "blob": "61f504affb3660e8c44d4b4a64c7ba9cb803b048",
+      "sha256": "d353f139d9177f673b07bf19de139453d85a210a112978b2292d67a7bd3748c3",
+      "bytes": 3916
+    },
+    {
+      "path": "research/BX316-320/aliked-lightglue-24/WEIGHT_ACQUISITION.json",
+      "blob": "714d8da912f6e9b8b0403afb7527d5ef50fb07d8",
+      "sha256": "feb9ae4125523ee830982c5a20126e9853932d93383e274d156e952d2a76a293",
+      "bytes": 888
+    },
+    {
+      "path": "research/BX316-320/aliked-lightglue-24/N16_WEIGHT_ACQUISITION.json",
+      "blob": "bfe064d52dea7183fbfac90af54f9f3b066cb347",
+      "sha256": "ae7bca75a143b58e9aed66a575bdb7f3b3139508fb01874f1aa4618ed0bc196e",
+      "bytes": 900
+    },
+    {
+      "path": "research/BX316-320/aliked-lightglue-24/REPORT.md",
+      "blob": "13803c6e3233492483f9baea96f75a327168422d",
+      "sha256": "39b204f03fb4e35f163e8d1ae4b188b6946102946bc7efc4454d450468a75afc",
+      "bytes": 1751
+    },
+    {
+      "path": "research/testsuite/plantvillage_verify.cjs",
+      "blob": "14f2db3ee50c2cb9ac9e60ab62d39e1d15759211",
+      "sha256": "11acb902cc2d5c0c5382737e4c11de0498f6153f85b169d7a671784f847a550d",
+      "bytes": 5664
+    },
+    {
+      "path": "research/testsuite/plantvillage-evidence.json",
+      "blob": "d0d3e823823cb610944db1af8ee0a2a169d1de2b",
+      "sha256": "c6f329c507e38b3682e1d3eb92e734a2f5263aa417449e6a388686225fa089e6",
+      "bytes": 540
+    },
+    {
+      "path": "research/testsuite/pipeline.py",
+      "blob": "6cc834d17ce9f791ec45191bb4afaa13c4dc84c6",
+      "sha256": "15c5d0ca834fe5ec0111ddec215c27b6f02c26bb2059441ef9cefec36497d9a4",
+      "bytes": 18725
+    },
+    {
+      "path": "research/datasets/git2000/PROGRESS.json",
+      "blob": "68b14d9021c846a343d970f282b1c75ba7f5ba2b",
+      "sha256": "a1228598f7bc7f5631805b1b812da14f40bb195fa4a40978c6a3aec6cbc65c5d",
+      "bytes": 2272
+    },
+    {
+      "path": "governance/RESUME_CURRENT.md",
+      "blob": "50363140efff07b66af733b9338c3889c04726ee",
+      "sha256": "26a8ceea998c686aebb30387ef5cb1ebad2b6e1d2f69568b9c9d35f9cf393e3e",
+      "bytes": 6135
+    }
+  ],
+  "photoSHA256ManifestPaths": [
+    "research/datasets/git2000/plantvillage/batch-scab.json",
+    "research/datasets/git2000/plantvillage/batch-healthy.json"
+  ],
+  "targetStatus": "BLOCKED 25/2000; 1975 additional dedicated verified photos",
+  "open": "bulk actual transfer, full integrated run, original/native/commercial/modern semantic/ALIKED/LightGlue and independent quality gains; historical 76 cross-dedup; no new costs, CI, product writes"
+}
