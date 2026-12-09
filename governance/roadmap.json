@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "as_of": "2026-12-09",
-  "last_checkpoint": 255,
+  "last_checkpoint": 270,
   "plan_type": "minimum_provisional",
   "packages": [
     {
@@ -93,7 +93,12 @@
       "end": 260,
       "phase": "Fotointelligenz",
       "topic": "Mehrsprachige OCR und Textverständnis",
-      "status": "planned"
+      "status": "checkpoint_partial",
+      "open": [
+        "Natural multilingual photographs of documents, unknown languages/vocabulary, perspective, privacy and sensitive-field evaluation",
+        "Actual native Apple Vision and permitted neural layout-model comparisons, fair real-data splits",
+        "Role binding and deskew tests are synthetic; no product selection"
+      ]
     },
     {
       "id": "BX261–265",
@@ -101,7 +106,12 @@
       "end": 265,
       "phase": "Fotointelligenz",
       "topic": "Modellkombinationen, multimodale Analyse und lokale iPhone-Verarbeitung",
-      "status": "planned"
+      "status": "checkpoint_partial",
+      "open": [
+        "Actual permitted neural model and natural multimodal/GPS comparison, not only DINOv2 smoke",
+        "Reliability calibration, dependence estimation, rights and native performance/energy",
+        "Typed evidence graph and user authority validation"
+      ]
     },
     {
       "id": "BX266–270",
@@ -109,7 +119,12 @@
       "end": 270,
       "phase": "Fotointelligenz",
       "topic": "Unabhängige Gegenprüfung und Gesamtarchitektur",
-      "status": "planned"
+      "status": "checkpoint_partial",
+      "open": [
+        "Independent natural holdout, actual model/native/commercial and human comparisons",
+        "Revision and cache-invalidation lifecycle, source reliability, privacy and cross-layer integration",
+        "No complete architecture or product acceptance; prior BX226–265 open gates retained"
+      ]
     },
     {
       "id": "BX271–275",

@@ -112,3 +112,6 @@ Tatsächliche FFmpeg-/OpenCV-Versuche zu variabler Videobildrate, PTS-Auswahl un
 
 ## Ausführungsplanung (Bündelung)
 Die 47 geplanten Pakete ab BX256 werden in 14 zusammenhängenden Forschungsblöcken organisiert; die sechs Teilcheckpoints bleiben offen für ausstehende Nachweise. Siehe [gebündelte Forschungsplanung](BUNDLES.md). Keine Änderung der Originalpakete, Status oder Sicherungsintervalle.
+
+## Teilcheckpoint BX270 (Block 1)
+BX256–270 OCR/Rollenbindung, Orientierungskorrektur, typisierte Evidenzfusion und Herkunfts-/Revisionsgegenprobe ausgeführt und gesichert. Kein abgeschlossener neuronaler/nativer/natürlicher/kommerzieller Vergleich oder Gesamtarchitekturfreigabe. 9 Teilcheckpoints, 44 weitere geplante Pakete. Block 2 BX271–290 folgt; offene BX226–270 Nachweise bleiben verbindlich. Bündelung und Originalmandate unverändert.

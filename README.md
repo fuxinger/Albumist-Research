@@ -1,6 +1,6 @@
 # Albumist Research
 
-Privates, vom produktiven App-Repository getrenntes Forschungsrepository. Forschungsstand: BX255 (Teilcheckpoint, keine Modellabnahme); aktive vertiefte Fotointelligenz. Initialisiert am 2026-12-09.
+Privates, vom produktiven App-Repository getrenntes Forschungsrepository. Forschungsstand: BX270 (Teilcheckpoint, keine Modellabnahme); aktive vertiefte Fotointelligenz. Initialisiert am 2026-12-09.
 
 Ziel: wissenschaftlich belastbare, international herausragende Foto-, Reise- und Albumintelligenz sowie ein außergewöhnlicher Reisefilm. Apple Design Award als Qualitätsmaßstab, nicht als zugesicherte Auszeichnung.
 
@@ -24,3 +24,5 @@ Git ist die versionierte Arbeitsablage ab BX226, nicht Ersatz für die vollstän
 - [BX246–250: Persönliche Relevanz](research/BX246-250/README.md)
 
 - [BX251–255: Videozeitachsen und Bewegung](research/BX251-255/README.md)
+
+- [BX256–270: OCR, Evidenzfusion und Gegenprüfung](research/BX256-270/README.md)
