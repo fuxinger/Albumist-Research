@@ -15,3 +15,5 @@ python probe.py results_repro.json
 python crosscheck.py results_repro.json crosscheck_repro.json
 ```
 Lokale Eingabebild-Hashes vor Vergleich mit dem archivierten Manifest abgleichen. Laufzeit nicht als iPhone-Messung interpretieren. Die drei reproduzierbaren Arbeitsdateien (Code/Code/CSV) sind per Git-Blob-ID byteidentisch gegen die lokalen Originale geprüft. Die erste, an JSON-Serialisierung gescheiterte Ausführung bleibt im Master archiviert.
+
+Ergänzung: [Kompakte Evidenzablage](evidence/README.md) mit Original-Prüfmanifest, Eingabe-Fingerabdrücken und Modellparametern. Keine neue Ausführung oder Abnahme.

@@ -11,3 +11,5 @@ Nächste Forschung: BX231–235 semantisches Bildverständnis, BX236–240 Insta
 Aktuelle Teilübergabe: BX215 U2; Claudes bestehende Owner-Regeln gelten. Die Rückmeldung darf umfassend sein; keine künstlichen Agenten-, Ressourcen- oder Budgetvorgaben. ChatGPT führt unabhängige wissenschaftliche Gegenprüfung risikobasiert durch. Neue Produktimplementierung nur nach geltenden Freigaberegeln.
 
 Bei Wiederaufnahme: STATUS, ROADMAP, METHODIK und Archivregister lesen; benötigte Originalquellen exakt prüfen; aktuelle Git-Revision und Forschungsstand abgleichen. Nicht aus einer fehlenden Datei auf abgeschlossene Arbeit schließen. Keine Hintergrundarbeit oder Annahme dauerhaft verfügbarer lokaler Dateien.
+
+Ergänzende Git-Evidenzablage BX230: research/BX226-230/evidence/ enthält das byteidentische Original-Prüfmanifest und drei Original-Logs/Prüfnachweise sowie kompakte Eingabe-Fingerabdrücke und Modellparameter. Kein neuer BX-Checkpoint; vollständige Paarwerte bleiben im Masterarchiv. Keine CI oder externe Berechnung.
