@@ -1,0 +1,48 @@
+{
+  "scope": "Independent saved-match injectivity, coordinates, known-transform residual and consensus recount; original input and feature hash identical across two actual forward runs on all three images. Not independent runtime or full exhaustive optimum replay.",
+  "sources": [
+    "cfd42e6f5c301705f170ec88bb3d93b6e753b54b",
+    "83fca2ea12485f6b496f9cb4daa6f296929e0a15",
+    "08f79fff5f71a607453b4523fdcfe6f312482ec7"
+  ],
+  "checks": 3705,
+  "scoreRows": 1894,
+  "geometryRows": 1811,
+  "transformChecks": 30,
+  "sums": {
+    "translation": {
+      "learned": {
+        "positiveMatches": 762,
+        "positiveTrue": 556,
+        "positiveConsensusTrue": 0,
+        "negativeMaxConsensus": 14
+      },
+      "classical": {
+        "positiveMatches": 712,
+        "positiveTrue": 707,
+        "positiveConsensusTrue": 0,
+        "negativeMaxConsensus": 2
+      }
+    },
+    "geometry": {
+      "learned": {
+        "positiveMatches": 559,
+        "positiveTrue": 389,
+        "positiveConsensusTrue": 352,
+        "negativeMaxConsensus": 18
+      },
+      "classical": {
+        "positiveMatches": 190,
+        "positiveTrue": 35,
+        "positiveConsensusTrue": 33,
+        "negativeMaxConsensus": 4
+      },
+      "hybrid": {
+        "positiveMatches": 373,
+        "positiveTrue": 168,
+        "positiveConsensusTrue": 139,
+        "negativeMaxConsensus": 7
+      }
+    }
+  }
+}
