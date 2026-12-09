@@ -1,0 +1,118 @@
+{
+  "date": "2026-12-09",
+  "base": "fd8eff3bd5b687bc96451628c6c9c5224fe238ac",
+  "source": {
+    "repo": "scikit-image/skimage-demos",
+    "ref": "277264c12c28c6cc513e09b664502b9c872b4906",
+    "licensePath": "pano/data/LICENSE.txt",
+    "licenseBlob": "5182426afa1a3f8e1752427bf91fcbe3d943b9ac",
+    "licenseText": "The Petra dataset (c) 2014 by Francois Malan\n\nThe Petra dataset is licensed under a\nCreative Commons Attribution 3.0 Unported License.\n\nYou should have received a copy of the license along with this\nwork.  If not, see <http://creativecommons.org/licenses/by/3.0/>.\n\n\nAll files with the prefix \"JDW_\" are (c) 2014 by Joshua D. Warner.\n\nThey were taken, handheld, with a Nikon D7000 digital camera in \nArches National Park, Utah, USA. \n\nThese Arches photos are licensed under a\nCreative Commons Attribution 4.0 International (CC BY 4.0) License.\n\nYou should have received a copy of the license along with this\nwork.  If not, see <http://creativecommons.org/licenses/by/4.0/>\n",
+    "publication": "https://doi.org/10.7717/peerj.453"
+  },
+  "items": [
+    {
+      "path": "pano/data/DFM_4209.jpg",
+      "blob": "3b8f61a66b6cff3bdb0f63373f280ec59f96a99a",
+      "bytes": 1934564,
+      "site": "Petra",
+      "sequence": "DFM",
+      "author": "Francois Malan",
+      "license": "CC BY 3.0"
+    },
+    {
+      "path": "pano/data/DFM_4210.jpg",
+      "blob": "f90db8f094dd7217a4582882dd1fde2afc17d0a9",
+      "bytes": 1727796,
+      "site": "Petra",
+      "sequence": "DFM",
+      "author": "Francois Malan",
+      "license": "CC BY 3.0"
+    },
+    {
+      "path": "pano/data/DFM_4211.jpg",
+      "blob": "21063396d6831410a67832808b48462b1a069261",
+      "bytes": 1431008,
+      "site": "Petra",
+      "sequence": "DFM",
+      "author": "Francois Malan",
+      "license": "CC BY 3.0"
+    },
+    {
+      "path": "pano/data/JDW_0302-Edit.jpg",
+      "blob": "0ebea953bfd72b5add43f140cf1988e0532da82e",
+      "bytes": 326312,
+      "site": "Arches",
+      "sequence": "JDW03",
+      "author": "Joshua D. Warner",
+      "license": "CC BY 4.0"
+    },
+    {
+      "path": "pano/data/JDW_0303-Edit.jpg",
+      "blob": "b85c8c1c4859896fcdcd057d09f3020911f89719",
+      "bytes": 339716,
+      "site": "Arches",
+      "sequence": "JDW03",
+      "author": "Joshua D. Warner",
+      "license": "CC BY 4.0"
+    },
+    {
+      "path": "pano/data/JDW_0304-Edit.jpg",
+      "blob": "9bda4649196fb86bce01eb8a0a2c4c09adf10f61",
+      "bytes": 331201,
+      "site": "Arches",
+      "sequence": "JDW03",
+      "author": "Joshua D. Warner",
+      "license": "CC BY 4.0"
+    },
+    {
+      "path": "pano/data/JDW_9518.jpg",
+      "blob": "2f658ce726035b43fda2fcf97d51c5976ad55aa3",
+      "bytes": 328402,
+      "site": "Arches",
+      "sequence": "JDW95",
+      "author": "Joshua D. Warner",
+      "license": "CC BY 4.0"
+    },
+    {
+      "path": "pano/data/JDW_9519.jpg",
+      "blob": "078dbfd432f6ad9fa0b629f04093731c02e64c70",
+      "bytes": 357887,
+      "site": "Arches",
+      "sequence": "JDW95",
+      "author": "Joshua D. Warner",
+      "license": "CC BY 4.0"
+    },
+    {
+      "path": "pano/data/JDW_9520.jpg",
+      "blob": "159ebae6501f4086c9014f2971d3aef3608513e6",
+      "bytes": 360769,
+      "site": "Arches",
+      "sequence": "JDW95",
+      "author": "Joshua D. Warner",
+      "license": "CC BY 4.0"
+    }
+  ],
+  "design": "All 9 JPEGs in published panorama demonstration data, deterministic source order; 3 filename sequences of 3; same sequence = proxy positive for shared scene, not exact correspondence or guaranteed all-pair overlap; adjacent filenames primary, endpoints secondary. Cross-site Petra vs Arches = negative; cross-Arches sequences excluded from truth (unknown overlap). No geometry correspondence truth, no real trip membership or human-level metric. New to this study, no tuning. Compare prior ORB multiscale MNN/ratio, XFeat dense MNN and raw patch, fixed previous similarity consensus gate >=12 inliers/4 cells; add fixed projective RANSAC diagnostic for perspective (separate). Report count accepted/missed, negatives, unknown cross-sequence, coverage, no generalization from 2 sites. Prior 160x128 anisotropic resize for comparability, not native resolution. All actual Git bytes hashed, no new private data or redistribution. Source licenses explicit; visual privacy/item rights still open. No official XFeat sparse parity or original comparison.",
+  "pins": {
+    "model": {
+      "repo": "Rehan000/XFeat_SLAM",
+      "ref": "71660c7312313b04ac4525c7c18c2f57f3649ec7",
+      "path": "models/xfeat_vga.onnx",
+      "blob": "c9a5af461145bb56210b331c9ef16cf122491bf6",
+      "sha256": "6753d291c2e27ef25f5aeba0c0146a42bfe661a879c1c0a9ad9395521a4a802b"
+    },
+    "cv": {
+      "repo": "inspirit/jsfeat",
+      "ref": "4c7b336bbeeb26e6cd4cdf3c7d414abe273846f3",
+      "path": "build/jsfeat.js",
+      "blob": "f9cc93bcac4521994fd0e0970b3b3f66f02d3ab5"
+    },
+    "decoder": {
+      "repo": "jpeg-js/jpeg-js",
+      "ref": "v0.4.4",
+      "path": "lib/decoder.js",
+      "blob": "1982481806e5fe29bd38cb008297f35731ade20b"
+    }
+  },
+  "tests": "Strict decode, pinned blob/size, compute SHA256 (not independently published SHA), all 77 tensors and finite heads, stable hashes, descriptor shapes, Hamming and similarity matching checks; independent result recount; no optimization on new images."
+}
