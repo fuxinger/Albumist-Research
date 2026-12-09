@@ -43,3 +43,6 @@ Historischer Quellen-Pin: `6b3646546a98bddc542591f2c8f9427b814389b4` (1220 Datei
 - BX280: `Albumist_FORSCHUNGSDELTA_BX245-Z1_BX280.zip` SHA256 `bc470fb3372b89eb36cec48458685cea9aff3af4305aa9d01bc6cc2408525846`, 1941570 Bytes, 13/13.
 - BX285: `Albumist_FORSCHUNGSDELTA_BX245-Z1_BX285.zip` SHA256 `103e0a682ce8ef297566f74deba490deca53688c12aab9f02f8fe7b5f47b59ee`, 3107481 Bytes, 11/11.
 - BX290: `Albumist_FORSCHUNGSDELTA_BX245-Z1_BX290.zip` SHA256 `f2b7d9110cca109e7b42076225a44450ce8284aecc5040fd2f5451c76a2ed9d3`, 3924577 Bytes, 14/14. Alle neun Delta-Manifeste von BX250 bis BX290 erneut geprüft (158 Positionen); BX240 21/21 erneut geprüft. Vorgänger byteidentisch eingebettet. Kein Ersatz für fehlenden BX245 Originalmaster. Historischer BX145 Konflikt bleibt offen.
+
+## Wiederaufnahmepaket BX290
+- Albumist_WIEDERAUFNAHME_BX290.zip — SHA256 `50a21ebc36f749701f5a24a4327a4e06dfaca21ca59e373e6f1934c155c2e269` lokal erneut bestätigt. Enthält BX240-Master, BX290-Delta, Startakte, Prüfroutine, Prüfbefund und Manifest. ZIP bleibt separat; keine vollständige Masterkette wegen BX245-Lücke. Anweisungsdatei byteidentisch in governance/Albumist_NEUER_CHAT_BX290.md (10851 Bytes, Git-Blob ac301162f0d731b40cfdc5f1884c9e652a3d9c75).

@@ -31,3 +31,6 @@ Git ist die versionierte Arbeitsablage ab BX226, nicht Ersatz für die vollstän
 
 - [BX271–290: Reiseerkennung, GPS-Rekonstruktion und Aufenthalte](research/BX271-290/README.md)
 - [Wiederaufnahme nach Chatwechsel](governance/RESUME_BX290.md)
+
+- [Ausführliche Wiederaufnahmeakte (Originaldatei)](governance/Albumist_NEUER_CHAT_BX290.md)
+- [Gesprächsentscheidungen und Kontinuität](governance/CHAT_KONTINUITAET_BX290.md)
