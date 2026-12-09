@@ -1,0 +1,710 @@
+{
+  "date": "2026-12-09",
+  "anchor": "facb4af2f009dd9e8ac251ec2989a18e9269beb5",
+  "codeBlob": "f8417a7300aeba9fafa24a60cdf344a31a9d77fc",
+  "decoderBlob": "1982481806e5fe29bd38cb008297f35731ade20b",
+  "environment": "connector JavaScript isolate, strict jpeg-js decode, actual Git binary readback; exact source equality independently verified in two six-photo batches; no native, CI or neural execution",
+  "readback": [
+    {
+      "path": "research/datasets/git2000/plantvillage/photos/Apple___Apple_scab/1f98b949-4df2-45cf-8572-3b4a753be21a___FREC_Scab 2907.JPG",
+      "sourcePath": "raw/color/Apple___Apple_scab/1f98b949-4df2-45cf-8572-3b4a753be21a___FREC_Scab 2907.JPG",
+      "sourceBlob": "a5fe6f8df64e69e115e75a84089035c4f026e854",
+      "sha256": "e123dadc638bc31a352befc08e0f2583473b82f3c792ee03a71bbf0135893cce",
+      "bytes": 9244,
+      "leaf": "Apple___Apple_scab:1",
+      "class": "Apple___Apple_scab",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "research/datasets/git2000/plantvillage/photos/Apple___Apple_scab/69a10285-eacb-4c83-b410-18e62bf33ef9___FREC_Scab 2908.JPG",
+      "sourcePath": "raw/color/Apple___Apple_scab/69a10285-eacb-4c83-b410-18e62bf33ef9___FREC_Scab 2908.JPG",
+      "sourceBlob": "0bb3e2b28cb41f581704cf57484937bfde6c7245",
+      "sha256": "63de7eef747641eebf5d7afa64e60c59ad425a6794b69d620c41763b63d3e7b4",
+      "bytes": 12133,
+      "leaf": "Apple___Apple_scab:1",
+      "class": "Apple___Apple_scab",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "research/datasets/git2000/plantvillage/photos/Apple___Apple_scab/233b7aec-ccec-47a3-b5bd-27e154d7a8f7___FREC_Scab 2912.JPG",
+      "sourcePath": "raw/color/Apple___Apple_scab/233b7aec-ccec-47a3-b5bd-27e154d7a8f7___FREC_Scab 2912.JPG",
+      "sourceBlob": "d4df2b5328585db58df3ca080712938c0d39b090",
+      "sha256": "9a23d252865359489df7fb4f49c17dd1bbe3e79668e71cf08b147e1534b23d99",
+      "bytes": 14483,
+      "leaf": "Apple___Apple_scab:2",
+      "class": "Apple___Apple_scab",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "research/datasets/git2000/plantvillage/photos/Apple___Apple_scab/c3cb1c6c-30f6-4fda-9887-eaeb7e071ca9___FREC_Scab 2913.JPG",
+      "sourcePath": "raw/color/Apple___Apple_scab/c3cb1c6c-30f6-4fda-9887-eaeb7e071ca9___FREC_Scab 2913.JPG",
+      "sourceBlob": "d29e02c24a6412e2649777b8f95edc8e2320d75d",
+      "sha256": "bafd445dd249fcb4fd175a2e04b13ffeccb926938aa7935e07435da7b190495f",
+      "bytes": 12516,
+      "leaf": "Apple___Apple_scab:2",
+      "class": "Apple___Apple_scab",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "research/datasets/git2000/plantvillage/photos/Apple___Apple_scab/4a7f12ff-a785-4d12-8943-f1644789a21b___FREC_Scab 2916.JPG",
+      "sourcePath": "raw/color/Apple___Apple_scab/4a7f12ff-a785-4d12-8943-f1644789a21b___FREC_Scab 2916.JPG",
+      "sourceBlob": "fad9add88116395c142202014ba441b07c51f118",
+      "sha256": "7ad32dc7e162dcd3c6570833e21ea9e1e731e50af86a175cdf49d39ec52aba89",
+      "bytes": 13328,
+      "leaf": "Apple___Apple_scab:3",
+      "class": "Apple___Apple_scab",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "research/datasets/git2000/plantvillage/photos/Apple___Apple_scab/ca37bd3e-47ec-415d-8012-81e4efcc6be5___FREC_Scab 2917.JPG",
+      "sourcePath": "raw/color/Apple___Apple_scab/ca37bd3e-47ec-415d-8012-81e4efcc6be5___FREC_Scab 2917.JPG",
+      "sourceBlob": "5b9e92c62aabdd4a7553a2a6d4772af529c68abf",
+      "sha256": "0b3d20fae696dc9642660030f85dad5822c45d4d2808b9b0b918f63fd7cef688",
+      "bytes": 13770,
+      "leaf": "Apple___Apple_scab:3",
+      "class": "Apple___Apple_scab",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "research/datasets/git2000/plantvillage/photos/Apple___healthy/a48cbfdf-653b-4ab0-8f63-2d6977ec1014___RS_HL 5639.JPG",
+      "sourcePath": "raw/color/Apple___healthy/a48cbfdf-653b-4ab0-8f63-2d6977ec1014___RS_HL 5639.JPG",
+      "sourceBlob": "440c780261e8755510c81f339fdb6dfb30cc5fb3",
+      "sha256": "b5088c7cbf31360cecd0ef64385ccdb45449a0cabd7d4bc25701d0ab2da1767e",
+      "bytes": 16814,
+      "leaf": "Apple___healthy:1",
+      "class": "Apple___healthy",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "research/datasets/git2000/plantvillage/photos/Apple___healthy/ac7b5666-1fe7-4407-a769-7beb71dadd13___RS_HL 5640.JPG",
+      "sourcePath": "raw/color/Apple___healthy/ac7b5666-1fe7-4407-a769-7beb71dadd13___RS_HL 5640.JPG",
+      "sourceBlob": "65210e259dcae321c205e1328bcaea75db784f92",
+      "sha256": "8105a257c90c8052cbc0b344e8f726d18a5b2b7879a845cfb6e354af0961ab90",
+      "bytes": 18195,
+      "leaf": "Apple___healthy:1",
+      "class": "Apple___healthy",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "research/datasets/git2000/plantvillage/photos/Apple___healthy/556b0ba0-dfb0-45de-9806-c6c068a8149d___RS_HL 5644.JPG",
+      "sourcePath": "raw/color/Apple___healthy/556b0ba0-dfb0-45de-9806-c6c068a8149d___RS_HL 5644.JPG",
+      "sourceBlob": "4c513f650810326fced3f36fd3be99ec7600ecd7",
+      "sha256": "419e7d3f21007d302f06170a6e9118d2d367c19195bcc064ca985b6ea3cee783",
+      "bytes": 15187,
+      "leaf": "Apple___healthy:2",
+      "class": "Apple___healthy",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "research/datasets/git2000/plantvillage/photos/Apple___healthy/d103c4fb-790f-4178-8208-dd191b375600___RS_HL 5645.JPG",
+      "sourcePath": "raw/color/Apple___healthy/d103c4fb-790f-4178-8208-dd191b375600___RS_HL 5645.JPG",
+      "sourceBlob": "1401b63692288cd7e9cb68f0eef8fad66a89323a",
+      "sha256": "b0cb0bb232bed16ec549f791050369e5e8c0a3c7dc45a4d5e589b0faa9696737",
+      "bytes": 17684,
+      "leaf": "Apple___healthy:2",
+      "class": "Apple___healthy",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "research/datasets/git2000/plantvillage/photos/Apple___healthy/21321d47-a7a7-40e7-9514-cfa4f45e2f22___RS_HL 5651.JPG",
+      "sourcePath": "raw/color/Apple___healthy/21321d47-a7a7-40e7-9514-cfa4f45e2f22___RS_HL 5651.JPG",
+      "sourceBlob": "ab874fbaa53a59d5469e37a678af4f15d49499b7",
+      "sha256": "eafc59f09df634e7e7521689d2d3dfc8e9fbf2ea4c3588c30fe2b137156adf59",
+      "bytes": 18119,
+      "leaf": "Apple___healthy:3",
+      "class": "Apple___healthy",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "research/datasets/git2000/plantvillage/photos/Apple___healthy/e2af3daf-392f-4661-baf0-f4d4522a07f9___RS_HL 5652.JPG",
+      "sourcePath": "raw/color/Apple___healthy/e2af3daf-392f-4661-baf0-f4d4522a07f9___RS_HL 5652.JPG",
+      "sourceBlob": "790610da75eef7cef9ef546ee8645a95c437f517",
+      "sha256": "8e9a603fd773641019c60dee7935d10f2c2cad00898e5e87fca4a8eb67dc91d0",
+      "bytes": 17792,
+      "leaf": "Apple___healthy:3",
+      "class": "Apple___healthy",
+      "width": 256,
+      "height": 256
+    }
+  ],
+  "controls": 2,
+  "pairCounts": {
+    "same-leaf": 6,
+    "different-leaf-same-class": 24,
+    "cross-class": 36
+  },
+  "pairs": [
+    {
+      "i": 0,
+      "j": 1,
+      "relation": "same-leaf",
+      "hist": 0.935134597562544,
+      "dh": 0.5,
+      "hybrid": 0.717567298781272
+    },
+    {
+      "i": 0,
+      "j": 2,
+      "relation": "different-leaf-same-class",
+      "hist": 0.7347176154601032,
+      "dh": 0.484375,
+      "hybrid": 0.6095463077300516
+    },
+    {
+      "i": 0,
+      "j": 3,
+      "relation": "different-leaf-same-class",
+      "hist": 0.7790837276050798,
+      "dh": 0.6875,
+      "hybrid": 0.7332918638025399
+    },
+    {
+      "i": 0,
+      "j": 4,
+      "relation": "different-leaf-same-class",
+      "hist": 0.7133129720342314,
+      "dh": 0.53125,
+      "hybrid": 0.6222814860171157
+    },
+    {
+      "i": 0,
+      "j": 5,
+      "relation": "different-leaf-same-class",
+      "hist": 0.7047234047792874,
+      "dh": 0.46875,
+      "hybrid": 0.5867367023896437
+    },
+    {
+      "i": 0,
+      "j": 6,
+      "relation": "cross-class",
+      "hist": 0.4286635342740466,
+      "dh": 0.625,
+      "hybrid": 0.5268317671370233
+    },
+    {
+      "i": 0,
+      "j": 7,
+      "relation": "cross-class",
+      "hist": 0.44504997965046017,
+      "dh": 0.515625,
+      "hybrid": 0.48033748982523006
+    },
+    {
+      "i": 0,
+      "j": 8,
+      "relation": "cross-class",
+      "hist": 0.3713905500435207,
+      "dh": 0.40625,
+      "hybrid": 0.3888202750217603
+    },
+    {
+      "i": 0,
+      "j": 9,
+      "relation": "cross-class",
+      "hist": 0.4184841736743937,
+      "dh": 0.671875,
+      "hybrid": 0.5451795868371969
+    },
+    {
+      "i": 0,
+      "j": 10,
+      "relation": "cross-class",
+      "hist": 0.3871883095499627,
+      "dh": 0.609375,
+      "hybrid": 0.4982816547749813
+    },
+    {
+      "i": 0,
+      "j": 11,
+      "relation": "cross-class",
+      "hist": 0.3893198686325781,
+      "dh": 0.484375,
+      "hybrid": 0.43684743431628903
+    },
+    {
+      "i": 1,
+      "j": 2,
+      "relation": "different-leaf-same-class",
+      "hist": 0.7538642596682295,
+      "dh": 0.515625,
+      "hybrid": 0.6347446298341147
+    },
+    {
+      "i": 1,
+      "j": 3,
+      "relation": "different-leaf-same-class",
+      "hist": 0.8183359404862557,
+      "dh": 0.4375,
+      "hybrid": 0.6279179702431279
+    },
+    {
+      "i": 1,
+      "j": 4,
+      "relation": "different-leaf-same-class",
+      "hist": 0.7866672665694704,
+      "dh": 0.5,
+      "hybrid": 0.6433336332847353
+    },
+    {
+      "i": 1,
+      "j": 5,
+      "relation": "different-leaf-same-class",
+      "hist": 0.7877515655439974,
+      "dh": 0.46875,
+      "hybrid": 0.6282507827719988
+    },
+    {
+      "i": 1,
+      "j": 6,
+      "relation": "cross-class",
+      "hist": 0.4842774360707633,
+      "dh": 0.5,
+      "hybrid": 0.4921387180353817
+    },
+    {
+      "i": 1,
+      "j": 7,
+      "relation": "cross-class",
+      "hist": 0.5097210672223119,
+      "dh": 0.484375,
+      "hybrid": 0.49704803361115596
+    },
+    {
+      "i": 1,
+      "j": 8,
+      "relation": "cross-class",
+      "hist": 0.4316866751010838,
+      "dh": 0.53125,
+      "hybrid": 0.4814683375505419
+    },
+    {
+      "i": 1,
+      "j": 9,
+      "relation": "cross-class",
+      "hist": 0.48234924698974413,
+      "dh": 0.609375,
+      "hybrid": 0.5458621234948721
+    },
+    {
+      "i": 1,
+      "j": 10,
+      "relation": "cross-class",
+      "hist": 0.4532613071240885,
+      "dh": 0.609375,
+      "hybrid": 0.5313181535620443
+    },
+    {
+      "i": 1,
+      "j": 11,
+      "relation": "cross-class",
+      "hist": 0.4512380238738654,
+      "dh": 0.640625,
+      "hybrid": 0.5459315119369327
+    },
+    {
+      "i": 2,
+      "j": 3,
+      "relation": "same-leaf",
+      "hist": 0.9644604692366425,
+      "dh": 0.703125,
+      "hybrid": 0.8337927346183213
+    },
+    {
+      "i": 2,
+      "j": 4,
+      "relation": "different-leaf-same-class",
+      "hist": 0.7633416550094345,
+      "dh": 0.546875,
+      "hybrid": 0.6551083275047173
+    },
+    {
+      "i": 2,
+      "j": 5,
+      "relation": "different-leaf-same-class",
+      "hist": 0.7973305379846797,
+      "dh": 0.671875,
+      "hybrid": 0.7346027689923398
+    },
+    {
+      "i": 2,
+      "j": 6,
+      "relation": "cross-class",
+      "hist": 0.4743652761272311,
+      "dh": 0.515625,
+      "hybrid": 0.49499513806361556
+    },
+    {
+      "i": 2,
+      "j": 7,
+      "relation": "cross-class",
+      "hist": 0.5431621315147981,
+      "dh": 0.34375,
+      "hybrid": 0.44345606575739904
+    },
+    {
+      "i": 2,
+      "j": 8,
+      "relation": "cross-class",
+      "hist": 0.4396881311805765,
+      "dh": 0.578125,
+      "hybrid": 0.5089065655902882
+    },
+    {
+      "i": 2,
+      "j": 9,
+      "relation": "cross-class",
+      "hist": 0.5452764813233689,
+      "dh": 0.59375,
+      "hybrid": 0.5695132406616845
+    },
+    {
+      "i": 2,
+      "j": 10,
+      "relation": "cross-class",
+      "hist": 0.5456095065170755,
+      "dh": 0.53125,
+      "hybrid": 0.5384297532585378
+    },
+    {
+      "i": 2,
+      "j": 11,
+      "relation": "cross-class",
+      "hist": 0.5080590366950972,
+      "dh": 0.5,
+      "hybrid": 0.5040295183475486
+    },
+    {
+      "i": 3,
+      "j": 4,
+      "relation": "different-leaf-same-class",
+      "hist": 0.8035420506857353,
+      "dh": 0.5,
+      "hybrid": 0.6517710253428677
+    },
+    {
+      "i": 3,
+      "j": 5,
+      "relation": "different-leaf-same-class",
+      "hist": 0.8267305960980367,
+      "dh": 0.46875,
+      "hybrid": 0.6477402980490183
+    },
+    {
+      "i": 3,
+      "j": 6,
+      "relation": "cross-class",
+      "hist": 0.49628640615456304,
+      "dh": 0.625,
+      "hybrid": 0.5606432030772815
+    },
+    {
+      "i": 3,
+      "j": 7,
+      "relation": "cross-class",
+      "hist": 0.551765222936635,
+      "dh": 0.421875,
+      "hybrid": 0.4868201114683175
+    },
+    {
+      "i": 3,
+      "j": 8,
+      "relation": "cross-class",
+      "hist": 0.4545094914567345,
+      "dh": 0.53125,
+      "hybrid": 0.49287974572836724
+    },
+    {
+      "i": 3,
+      "j": 9,
+      "relation": "cross-class",
+      "hist": 0.5499029927718926,
+      "dh": 0.640625,
+      "hybrid": 0.5952639963859463
+    },
+    {
+      "i": 3,
+      "j": 10,
+      "relation": "cross-class",
+      "hist": 0.5595485015942854,
+      "dh": 0.578125,
+      "hybrid": 0.5688367507971427
+    },
+    {
+      "i": 3,
+      "j": 11,
+      "relation": "cross-class",
+      "hist": 0.5274499216079034,
+      "dh": 0.515625,
+      "hybrid": 0.5215374608039517
+    },
+    {
+      "i": 4,
+      "j": 5,
+      "relation": "same-leaf",
+      "hist": 0.9574634353129112,
+      "dh": 0.65625,
+      "hybrid": 0.8068567176564556
+    },
+    {
+      "i": 4,
+      "j": 6,
+      "relation": "cross-class",
+      "hist": 0.5910170313723483,
+      "dh": 0.625,
+      "hybrid": 0.6080085156861741
+    },
+    {
+      "i": 4,
+      "j": 7,
+      "relation": "cross-class",
+      "hist": 0.6033600910376025,
+      "dh": 0.515625,
+      "hybrid": 0.5594925455188012
+    },
+    {
+      "i": 4,
+      "j": 8,
+      "relation": "cross-class",
+      "hist": 0.5353387719117498,
+      "dh": 0.65625,
+      "hybrid": 0.595794385955875
+    },
+    {
+      "i": 4,
+      "j": 9,
+      "relation": "cross-class",
+      "hist": 0.5863425922845155,
+      "dh": 0.640625,
+      "hybrid": 0.6134837961422577
+    },
+    {
+      "i": 4,
+      "j": 10,
+      "relation": "cross-class",
+      "hist": 0.564204881472065,
+      "dh": 0.671875,
+      "hybrid": 0.6180399407360325
+    },
+    {
+      "i": 4,
+      "j": 11,
+      "relation": "cross-class",
+      "hist": 0.5499141644331523,
+      "dh": 0.546875,
+      "hybrid": 0.5483945822165761
+    },
+    {
+      "i": 5,
+      "j": 6,
+      "relation": "cross-class",
+      "hist": 0.5876285664869778,
+      "dh": 0.5625,
+      "hybrid": 0.5750642832434889
+    },
+    {
+      "i": 5,
+      "j": 7,
+      "relation": "cross-class",
+      "hist": 0.6218679071869724,
+      "dh": 0.546875,
+      "hybrid": 0.5843714535934862
+    },
+    {
+      "i": 5,
+      "j": 8,
+      "relation": "cross-class",
+      "hist": 0.5415975047314366,
+      "dh": 0.625,
+      "hybrid": 0.5832987523657183
+    },
+    {
+      "i": 5,
+      "j": 9,
+      "relation": "cross-class",
+      "hist": 0.6144263801642051,
+      "dh": 0.546875,
+      "hybrid": 0.5806506900821026
+    },
+    {
+      "i": 5,
+      "j": 10,
+      "relation": "cross-class",
+      "hist": 0.5901931845484613,
+      "dh": 0.546875,
+      "hybrid": 0.5685340922742306
+    },
+    {
+      "i": 5,
+      "j": 11,
+      "relation": "cross-class",
+      "hist": 0.5760504852858483,
+      "dh": 0.578125,
+      "hybrid": 0.5770877426429242
+    },
+    {
+      "i": 6,
+      "j": 7,
+      "relation": "same-leaf",
+      "hist": 0.9083376440298357,
+      "dh": 0.453125,
+      "hybrid": 0.6807313220149178
+    },
+    {
+      "i": 6,
+      "j": 8,
+      "relation": "different-leaf-same-class",
+      "hist": 0.955606408346581,
+      "dh": 0.6875,
+      "hybrid": 0.8215532041732905
+    },
+    {
+      "i": 6,
+      "j": 9,
+      "relation": "different-leaf-same-class",
+      "hist": 0.9486968156142483,
+      "dh": 0.765625,
+      "hybrid": 0.8571609078071242
+    },
+    {
+      "i": 6,
+      "j": 10,
+      "relation": "different-leaf-same-class",
+      "hist": 0.93166619088514,
+      "dh": 0.609375,
+      "hybrid": 0.77052059544257
+    },
+    {
+      "i": 6,
+      "j": 11,
+      "relation": "different-leaf-same-class",
+      "hist": 0.9565552895916721,
+      "dh": 0.546875,
+      "hybrid": 0.7517151447958361
+    },
+    {
+      "i": 7,
+      "j": 8,
+      "relation": "different-leaf-same-class",
+      "hist": 0.9408315645942266,
+      "dh": 0.390625,
+      "hybrid": 0.6657282822971133
+    },
+    {
+      "i": 7,
+      "j": 9,
+      "relation": "different-leaf-same-class",
+      "hist": 0.9653073935636052,
+      "dh": 0.53125,
+      "hybrid": 0.7482786967818026
+    },
+    {
+      "i": 7,
+      "j": 10,
+      "relation": "different-leaf-same-class",
+      "hist": 0.9108124784604535,
+      "dh": 0.59375,
+      "hybrid": 0.7522812392302267
+    },
+    {
+      "i": 7,
+      "j": 11,
+      "relation": "different-leaf-same-class",
+      "hist": 0.914188545254522,
+      "dh": 0.5625,
+      "hybrid": 0.738344272627261
+    },
+    {
+      "i": 8,
+      "j": 9,
+      "relation": "same-leaf",
+      "hist": 0.9545405384723212,
+      "dh": 0.578125,
+      "hybrid": 0.7663327692361606
+    },
+    {
+      "i": 8,
+      "j": 10,
+      "relation": "different-leaf-same-class",
+      "hist": 0.9329316556974427,
+      "dh": 0.578125,
+      "hybrid": 0.7555283278487214
+    },
+    {
+      "i": 8,
+      "j": 11,
+      "relation": "different-leaf-same-class",
+      "hist": 0.9442891338273915,
+      "dh": 0.453125,
+      "hybrid": 0.6987070669136958
+    },
+    {
+      "i": 9,
+      "j": 10,
+      "relation": "different-leaf-same-class",
+      "hist": 0.9662883024442827,
+      "dh": 0.75,
+      "hybrid": 0.8581441512221413
+    },
+    {
+      "i": 9,
+      "j": 11,
+      "relation": "different-leaf-same-class",
+      "hist": 0.9703669564594063,
+      "dh": 0.625,
+      "hybrid": 0.7976834782297031
+    },
+    {
+      "i": 10,
+      "j": 11,
+      "relation": "same-leaf",
+      "hist": 0.9870696396606374,
+      "dh": 0.59375,
+      "hybrid": 0.7904098198303187
+    }
+  ],
+  "metrics": {
+    "hist": {
+      "sameClassAUC": 0.7847222222222222,
+      "aucWins": 113,
+      "aucTies": 0,
+      "aucComparisons": 144,
+      "sameClassStrictTop1": 8,
+      "sameClassTiedTop1": 0,
+      "globalStrictTop1": 8,
+      "queries": 12
+    },
+    "dh": {
+      "sameClassAUC": 0.5798611111111112,
+      "aucWins": 81,
+      "aucTies": 5,
+      "aucComparisons": 144,
+      "sameClassStrictTop1": 3,
+      "sameClassTiedTop1": 0,
+      "globalStrictTop1": 2,
+      "queries": 12
+    },
+    "hybrid": {
+      "sameClassAUC": 0.7291666666666666,
+      "aucWins": 105,
+      "aucTies": 0,
+      "aucComparisons": 144,
+      "sameClassStrictTop1": 5,
+      "sameClassTiedTop1": 0,
+      "globalStrictTop1": 5,
+      "queries": 12
+    }
+  },
+  "limitations": "6 leaf identities, 2 classes, correlated pairs; pilot, no independent holdout, no threshold selection, no original Albumist or modern neural comparison, no product acceptance. Global corpus exact dedup pending."
+}
