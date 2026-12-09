@@ -1,0 +1,141 @@
+{
+  "source_scenes": 24,
+  "images": 120,
+  "queries": 960,
+  "summary": {
+    "all": {
+      "bag": {
+        "correct": 528,
+        "wrong": 432,
+        "unknown": 0
+      },
+      "closed": {
+        "correct": 816,
+        "wrong": 144,
+        "unknown": 0
+      },
+      "open": {
+        "correct": 624,
+        "wrong": 0,
+        "unknown": 336
+      }
+    },
+    "clean": {
+      "bag": {
+        "correct": 96,
+        "wrong": 96,
+        "unknown": 0
+      },
+      "closed": {
+        "correct": 192,
+        "wrong": 0,
+        "unknown": 0
+      },
+      "open": {
+        "correct": 192,
+        "wrong": 0,
+        "unknown": 0
+      }
+    },
+    "jpeg": {
+      "bag": {
+        "correct": 96,
+        "wrong": 96,
+        "unknown": 0
+      },
+      "closed": {
+        "correct": 192,
+        "wrong": 0,
+        "unknown": 0
+      },
+      "open": {
+        "correct": 192,
+        "wrong": 0,
+        "unknown": 0
+      }
+    },
+    "tint": {
+      "bag": {
+        "correct": 96,
+        "wrong": 96,
+        "unknown": 0
+      },
+      "closed": {
+        "correct": 192,
+        "wrong": 0,
+        "unknown": 0
+      },
+      "open": {
+        "correct": 192,
+        "wrong": 0,
+        "unknown": 0
+      }
+    },
+    "occluded": {
+      "bag": {
+        "correct": 120,
+        "wrong": 72,
+        "unknown": 0
+      },
+      "closed": {
+        "correct": 120,
+        "wrong": 72,
+        "unknown": 0
+      },
+      "open": {
+        "correct": 24,
+        "wrong": 0,
+        "unknown": 168
+      }
+    },
+    "tint_occluded": {
+      "bag": {
+        "correct": 120,
+        "wrong": 72,
+        "unknown": 0
+      },
+      "closed": {
+        "correct": 120,
+        "wrong": 72,
+        "unknown": 0
+      },
+      "open": {
+        "correct": 24,
+        "wrong": 0,
+        "unknown": 168
+      }
+    }
+  },
+  "collision": {
+    "identical_pixels": true,
+    "truths": [
+      true,
+      false
+    ],
+    "answers": {
+      "bag": false,
+      "closed": false,
+      "open": null
+    }
+  },
+  "stress": {
+    "cases": 12,
+    "open_wrong": 8,
+    "open_unknown": 4
+  },
+  "cross_media": {
+    "flat_color_presence": true,
+    "same_image_co_presence": false,
+    "flattened_red_square_bag": true,
+    "same_object_red_square": false
+  },
+  "versions": {
+    "opencv": "4.13.0",
+    "numpy": "2.3.5"
+  },
+  "source_sha256": {
+    "results": "65d963c71885eaf8c4a03068dbc94986aa489626992cdc025e318804cab76809",
+    "crosscheck": "c5f02e4aac2ff0fba73ce4ed10f5aaffa5954b8841ba2d7b14aa0bbaf4051927"
+  },
+  "qualification": "Derived compact summary of actual local execution; original 960 row results and 12 stress rows in BX235 archive, not a neural benchmark."
+}

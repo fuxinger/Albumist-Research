@@ -94,3 +94,6 @@ Wettbewerb, Design, Sicherheit, Datenschutz, wissenschaftliche Validierung, Inno
 
 ## Aktueller Teilcheckpoint BX230
 BX226–230: Recherche, Benchmarkvertrag und Copy-Retrieval-Pilot archiviert; Modellvergleich und Rechteprüfung offen. BX231–235 steht aus; BX236–240 hat einen vorgezogenen Teilversuch BX229, keine Abnahme. Die 53 Pakete bleiben eine vorläufige Mindestplanung.
+
+## Teilcheckpoint BX235
+BX231–235 semantische Evidenz, synthetischer Pixeltest und Verdeckungsgegenprobe archiviert; natürliche Daten, tatsächliche neuronale Modelle und kommerzieller/native Vergleich offen. BX236–240 folgt, ohne vorherige offene Punkte als erledigt zu behandeln.

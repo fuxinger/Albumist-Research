@@ -1,0 +1,3 @@
+# BX231–235 — Teilcheckpoint
+[Originalbericht](REPORT.md), [Vorregistrierung](PREREG.md), [Pixelprobe](probe.py), [Gegenprüfung](crosscheck.py), [kompakte Ergebnisdaten](summary.json).
+Drei Python-/Preregistrierungsdateien und REPORT.md per Blob-ID gegen lokale Originale geprüft. Vollständige Rohdaten, Ausführungsprotokolle, Prüfer und kumulativer Vorgänger im externen Masterarchiv BX235. Reproduktion: Python mit OpenCV 4.13.0 und NumPy 2.3.5; python probe.py results.json; python crosscheck.py results.json crosscheck.json. Keine Modellinferenz, natürliche Bilder oder Produktfreigabe. Keine Wiederholung als neue Evidenz.

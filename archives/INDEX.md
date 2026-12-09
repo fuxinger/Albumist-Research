@@ -11,3 +11,6 @@ Historischer Quellen-Pin: `6b3646546a98bddc542591f2c8f9427b814389b4` (1220 Datei
 
 ## BX230 – 2026-12-09
 - `Albumist_MASTERARCHIV_CP41-100_BX230.zip` — SHA256 `655e4e57313e7855a3f70b4c9c011bb1f3eff2d9edea4d316b5f38708086a926`, 224360550 Bytes, 23/23 Manifestpositionen korrekt; BX225 byteidentisch enthalten. 1220/1220 historische Originalquellen erneut geprüft. Vollständige Versuchsdaten und Logs extern im Masterarchiv; historische BX145-Abweichung weiterhin offen. Kein neuer Produktrelease.
+
+## BX235 – 2026-12-09
+- Albumist_MASTERARCHIV_CP41-100_BX235.zip — SHA256 c830354072a3bac0c941a91577cbacfd680b7978dcb26123f9094728047e2b79, 224387709 Bytes, 13/13 Manifestpositionen korrekt, BX230 byteidentisch enthalten. Vollständige 960 Aussagezeilen, 12 Stressfälle, Protokolle und Originalprüfer im Archiv. Keine neuronale Abnahme.

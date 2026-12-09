@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "as_of": "2026-12-09",
-  "last_checkpoint": 230,
+  "last_checkpoint": 235,
   "plan_type": "minimum_provisional",
   "packages": [
     {
@@ -23,7 +23,13 @@
       "end": 235,
       "phase": "Fotointelligenz",
       "topic": "Semantisches Bildverständnis",
-      "status": "planned"
+      "status": "checkpoint_partial",
+      "open": [
+        "Actual pretrained visual and multimodal inference",
+        "Independent natural photo data and rights",
+        "Fair commercial and native comparisons",
+        "Open-world calibration and provenance validation"
+      ]
     },
     {
       "id": "BX236–240",

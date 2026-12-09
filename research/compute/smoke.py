@@ -12,9 +12,9 @@ from pathlib import Path
 MODELS = {
     "dinov2": {
         "id": "facebook/dinov2-small",
-        "revision": "8c0210022ead0e9012784aecff426ff6613bf835",
+        "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
         "files": ["README.md", "config.json", "preprocessor_config.json", "model.safetensors"],
-        "expected_weight_sha256": None,
+        "expected_weight_sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
     },
     "siglip2": {
         "id": "google/siglip2-base-patch16-224",
