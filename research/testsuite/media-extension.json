@@ -1,0 +1,42 @@
+{
+  "scope": "Additive registration, not a modification of historical T1 evidence or full scientific acceptance",
+  "source_commit": "94e9e024236bbb957610531ae317da2261b69ee7",
+  "roadmap_packages": [
+    "BX236-240"
+  ],
+  "test": "crop-pilot-02",
+  "stored_score_replay": {
+    "actual": true,
+    "initial": {
+      "rows": 310,
+      "pairs": 7270,
+      "values": 29080,
+      "aggregates": 176
+    },
+    "series": {
+      "rows": 60,
+      "pairs": 2220,
+      "values": 8880,
+      "aggregates": 48
+    }
+  },
+  "fresh_decode": {
+    "actual_experiment": true,
+    "files": 37,
+    "whole_checkout_runner_executed": false
+  },
+  "media": {
+    "actual_files": 39,
+    "photos": 37,
+    "video_encodings": 2,
+    "video_families": 1,
+    "bytes": 10387002
+  },
+  "remaining": [
+    "new independent source families and rights checks",
+    "neural model and local-feature baselines",
+    "true personal album/trip/instance ground truth",
+    "native and commercial benchmarks",
+    "complete original mandate coverage"
+  ]
+}
