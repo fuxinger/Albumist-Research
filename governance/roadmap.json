@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "as_of": "2026-12-09",
-  "last_checkpoint": 240,
+  "last_checkpoint": 245,
   "plan_type": "minimum_provisional",
   "packages": [
     {
@@ -51,7 +51,13 @@
       "end": 245,
       "phase": "Fotointelligenz",
       "topic": "Ästhetik, technische Qualität, Komposition und emotionale Wirkung",
-      "status": "planned"
+      "status": "checkpoint_partial",
+      "open": [
+        "Actual permitted neural IQA/IAA weights and independent natural photo benchmarks",
+        "Native Apple Vision quality comparisons, output size and region evaluation",
+        "Blind human aesthetic and editorial role judgments, personal relevance separated",
+        "Calibration and rights verification; no universal score selected"
+      ]
     },
     {
       "id": "BX246–250",

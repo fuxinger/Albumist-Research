@@ -100,3 +100,6 @@ BX231–235 semantische Evidenz, synthetischer Pixeltest und Verdeckungsgegenpro
 
 ## Teilcheckpoint BX240
 Zwei simulierte Gruppierungsiterationen, DINOv2 Smoke erfolgreich. BX226–240 natürliche, neuronale und native Vergleichsgates bleiben offen. BX241–245 kann unabhängig fortgesetzt werden.
+
+## Teilcheckpoint BX245
+Lokale technische Qualitätsmessung und Gegenprüfung (Rolle, Ausgabegröße, Störungsart, Ortsunsicherheit). Keine neuronale Modell- oder Ästhetikabnahme. BX246–250 persönliche Relevanz folgt; offene Vergleichs- und Freigabegates BX226–245 bleiben aktiv.

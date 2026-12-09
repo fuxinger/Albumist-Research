@@ -1,0 +1,103 @@
+{
+  "first": {
+    "comparisons": 576,
+    "resolved": 514,
+    "unresolved": 62,
+    "opposite_role_oracle_pairs": 252,
+    "alternative_pairs": 288,
+    "global_ten": {
+      "correct": 257,
+      "wrong": 257
+    },
+    "exact_smooth_ten": {
+      "correct": 430,
+      "wrong": 84
+    },
+    "shift_smooth_ten": {
+      "correct": 258,
+      "wrong": 256
+    },
+    "wrong_smooth_ten": {
+      "correct": 84,
+      "wrong": 430
+    },
+    "by_distortion_exact_smooth_ten": {
+      "blur": [
+        129,
+        129
+      ],
+      "resolution": [
+        121,
+        121
+      ],
+      "noise": [
+        54,
+        128
+      ],
+      "mixed": [
+        126,
+        136
+      ]
+    }
+  },
+  "second": {
+    "comparisons": 576,
+    "resolved": 552,
+    "unresolved": 24,
+    "gradient": {
+      "correct": 333,
+      "wrong": 219
+    },
+    "noise_ratio": {
+      "correct": 337,
+      "wrong": 215
+    },
+    "consensus": {
+      "correct": 71,
+      "wrong": 14,
+      "abstain": 467
+    },
+    "grain": {
+      "gradient": [
+        64,
+        282
+      ],
+      "ratio": [
+        240,
+        282
+      ]
+    },
+    "motion": {
+      "gradient": [
+        269,
+        270
+      ],
+      "ratio": [
+        97,
+        270
+      ]
+    },
+    "shift48_consensus": {
+      "correct": 11,
+      "wrong": 4,
+      "abstain": 169
+    }
+  },
+  "verification": {
+    "status": "PASS",
+    "first": {
+      "sha256": "71993470f83ab3bbe6269ef5135dfe049530fe2bef67a6c8e04a0b9b673f67ee",
+      "rows": 576,
+      "decision_values": 7488,
+      "sources": 12
+    },
+    "second": {
+      "sha256": "bb5673e4ffce73c2daa3b7372a8200588a9cc00eb1da3324fea9ec74648cb0f9",
+      "rows": 576,
+      "decision_values": 1728,
+      "sources": 8
+    },
+    "qualification": "recompute decisions and metrics from archived raw scores; not independent pixel execution or real-world validation"
+  },
+  "qualification": "Compact transcription; full original raw data and verification log in BX245 archive. Synthetic degradations, known local sample corpus, no human aesthetics or model inference."
+}
