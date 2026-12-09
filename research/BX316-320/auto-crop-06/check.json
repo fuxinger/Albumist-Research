@@ -1,0 +1,16 @@
+{
+  "results_blob": "52c96aca4e0f8ddfc1cedbc387d9e964ea900001",
+  "verify_blob": "ea35b95a04ac7c55fe1ef752ade75094ac75623e",
+  "checks": {
+    "images": 24,
+    "windows": 600,
+    "geometry": 64,
+    "ranks": 896,
+    "decisions": 896,
+    "transitions": 640,
+    "summaries": 28,
+    "storedLogitValues": 88088,
+    "scope": "alternate stored-output replay, no fresh pixel/inference validation"
+  },
+  "exactEvaluationReplay": true
+}
