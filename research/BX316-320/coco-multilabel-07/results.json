@@ -1,0 +1,8461 @@
+{
+  "inventory": {
+    "images": 20,
+    "inferences": 66,
+    "scored": 18,
+    "multilabel": 7,
+    "animalBoxes": 22
+  },
+  "summary": {
+    "class-pooled:raw": {
+      "full": {
+        "images": 18,
+        "tp": 5,
+        "fp": 1,
+        "tn": 27,
+        "fn": 3,
+        "exact": 15,
+        "abstain": 14,
+        "perAlbum": {
+          "birds": {
+            "tp": 1,
+            "fp": 1,
+            "tn": 15,
+            "fn": 1
+          },
+          "wildlife": {
+            "tp": 4,
+            "fp": 0,
+            "tn": 12,
+            "fn": 2
+          }
+        }
+      },
+      "center": {
+        "images": 18,
+        "tp": 5,
+        "fp": 0,
+        "tn": 28,
+        "fn": 3,
+        "exact": 16,
+        "abstain": 14,
+        "perAlbum": {
+          "birds": {
+            "tp": 1,
+            "fp": 0,
+            "tn": 16,
+            "fn": 1
+          },
+          "wildlife": {
+            "tp": 4,
+            "fp": 0,
+            "tn": 12,
+            "fn": 2
+          }
+        }
+      },
+      "auto": {
+        "images": 18,
+        "tp": 4,
+        "fp": 0,
+        "tn": 28,
+        "fn": 4,
+        "exact": 15,
+        "abstain": 15,
+        "perAlbum": {
+          "birds": {
+            "tp": 1,
+            "fp": 0,
+            "tn": 16,
+            "fn": 1
+          },
+          "wildlife": {
+            "tp": 3,
+            "fp": 0,
+            "tn": 12,
+            "fn": 3
+          }
+        }
+      },
+      "oracle": {
+        "images": 6,
+        "tp": 7,
+        "fp": 0,
+        "tn": 4,
+        "fn": 1,
+        "exact": 5,
+        "abstain": 0,
+        "perAlbum": {
+          "birds": {
+            "tp": 1,
+            "fp": 0,
+            "tn": 4,
+            "fn": 1
+          },
+          "wildlife": {
+            "tp": 6,
+            "fp": 0,
+            "tn": 0,
+            "fn": 0
+          }
+        }
+      }
+    },
+    "class-pooled:closure": {
+      "full": {
+        "images": 18,
+        "tp": 5,
+        "fp": 1,
+        "tn": 27,
+        "fn": 3,
+        "exact": 15,
+        "abstain": 14,
+        "perAlbum": {
+          "birds": {
+            "tp": 1,
+            "fp": 1,
+            "tn": 15,
+            "fn": 1
+          },
+          "wildlife": {
+            "tp": 4,
+            "fp": 0,
+            "tn": 12,
+            "fn": 2
+          }
+        }
+      },
+      "center": {
+        "images": 18,
+        "tp": 5,
+        "fp": 0,
+        "tn": 28,
+        "fn": 3,
+        "exact": 16,
+        "abstain": 14,
+        "perAlbum": {
+          "birds": {
+            "tp": 1,
+            "fp": 0,
+            "tn": 16,
+            "fn": 1
+          },
+          "wildlife": {
+            "tp": 4,
+            "fp": 0,
+            "tn": 12,
+            "fn": 2
+          }
+        }
+      },
+      "auto": {
+        "images": 18,
+        "tp": 4,
+        "fp": 0,
+        "tn": 28,
+        "fn": 4,
+        "exact": 15,
+        "abstain": 15,
+        "perAlbum": {
+          "birds": {
+            "tp": 1,
+            "fp": 0,
+            "tn": 16,
+            "fn": 1
+          },
+          "wildlife": {
+            "tp": 3,
+            "fp": 0,
+            "tn": 12,
+            "fn": 3
+          }
+        }
+      },
+      "oracle": {
+        "images": 6,
+        "tp": 7,
+        "fp": 0,
+        "tn": 4,
+        "fn": 1,
+        "exact": 5,
+        "abstain": 0,
+        "perAlbum": {
+          "birds": {
+            "tp": 1,
+            "fp": 0,
+            "tn": 4,
+            "fn": 1
+          },
+          "wildlife": {
+            "tp": 6,
+            "fp": 0,
+            "tn": 0,
+            "fn": 0
+          }
+        }
+      }
+    },
+    "class-album:raw": {
+      "full": {
+        "images": 18,
+        "tp": 1,
+        "fp": 1,
+        "tn": 27,
+        "fn": 7,
+        "exact": 12,
+        "abstain": 16,
+        "perAlbum": {
+          "birds": {
+            "tp": 1,
+            "fp": 1,
+            "tn": 15,
+            "fn": 1
+          },
+          "wildlife": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 12,
+            "fn": 6
+          }
+        }
+      },
+      "center": {
+        "images": 18,
+        "tp": 1,
+        "fp": 0,
+        "tn": 28,
+        "fn": 7,
+        "exact": 12,
+        "abstain": 17,
+        "perAlbum": {
+          "birds": {
+            "tp": 1,
+            "fp": 0,
+            "tn": 16,
+            "fn": 1
+          },
+          "wildlife": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 12,
+            "fn": 6
+          }
+        }
+      },
+      "auto": {
+        "images": 18,
+        "tp": 1,
+        "fp": 0,
+        "tn": 28,
+        "fn": 7,
+        "exact": 12,
+        "abstain": 17,
+        "perAlbum": {
+          "birds": {
+            "tp": 1,
+            "fp": 0,
+            "tn": 16,
+            "fn": 1
+          },
+          "wildlife": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 12,
+            "fn": 6
+          }
+        }
+      },
+      "oracle": {
+        "images": 6,
+        "tp": 1,
+        "fp": 0,
+        "tn": 4,
+        "fn": 7,
+        "exact": 0,
+        "abstain": 5,
+        "perAlbum": {
+          "birds": {
+            "tp": 1,
+            "fp": 0,
+            "tn": 4,
+            "fn": 1
+          },
+          "wildlife": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 6
+          }
+        }
+      }
+    },
+    "class-album:closure": {
+      "full": {
+        "images": 18,
+        "tp": 3,
+        "fp": 1,
+        "tn": 27,
+        "fn": 5,
+        "exact": 13,
+        "abstain": 16,
+        "perAlbum": {
+          "birds": {
+            "tp": 1,
+            "fp": 1,
+            "tn": 15,
+            "fn": 1
+          },
+          "wildlife": {
+            "tp": 2,
+            "fp": 0,
+            "tn": 12,
+            "fn": 4
+          }
+        }
+      },
+      "center": {
+        "images": 18,
+        "tp": 2,
+        "fp": 0,
+        "tn": 28,
+        "fn": 6,
+        "exact": 13,
+        "abstain": 17,
+        "perAlbum": {
+          "birds": {
+            "tp": 1,
+            "fp": 0,
+            "tn": 16,
+            "fn": 1
+          },
+          "wildlife": {
+            "tp": 1,
+            "fp": 0,
+            "tn": 12,
+            "fn": 5
+          }
+        }
+      },
+      "auto": {
+        "images": 18,
+        "tp": 2,
+        "fp": 0,
+        "tn": 28,
+        "fn": 6,
+        "exact": 13,
+        "abstain": 17,
+        "perAlbum": {
+          "birds": {
+            "tp": 1,
+            "fp": 0,
+            "tn": 16,
+            "fn": 1
+          },
+          "wildlife": {
+            "tp": 1,
+            "fp": 0,
+            "tn": 12,
+            "fn": 5
+          }
+        }
+      },
+      "oracle": {
+        "images": 6,
+        "tp": 2,
+        "fp": 0,
+        "tn": 4,
+        "fn": 6,
+        "exact": 1,
+        "abstain": 5,
+        "perAlbum": {
+          "birds": {
+            "tp": 1,
+            "fp": 0,
+            "tn": 4,
+            "fn": 1
+          },
+          "wildlife": {
+            "tp": 1,
+            "fp": 0,
+            "tn": 0,
+            "fn": 5
+          }
+        }
+      }
+    }
+  },
+  "geometry": {
+    "full": {
+      "boxes": 22,
+      "meanIoU": 0.048806779326278346,
+      "meanCoverage": 1,
+      "iou50": 0,
+      "rows": [
+        {
+          "image": 41888,
+          "id": 36154,
+          "intersection": 13534,
+          "iou": 0.04405598958333334,
+          "coverage": 1
+        },
+        {
+          "image": 41888,
+          "id": 42626,
+          "intersection": 10890,
+          "iou": 0.03544921875,
+          "coverage": 1
+        },
+        {
+          "image": 41888,
+          "id": 42791,
+          "intersection": 19278,
+          "iou": 0.06275390625,
+          "coverage": 1
+        },
+        {
+          "image": 286994,
+          "id": 1409124,
+          "intersection": 8176,
+          "iou": 0.026614583333333334,
+          "coverage": 1
+        },
+        {
+          "image": 286994,
+          "id": 1410161,
+          "intersection": 748,
+          "iou": 0.002434895833333333,
+          "coverage": 1
+        },
+        {
+          "image": 286994,
+          "id": 1410254,
+          "intersection": 1176,
+          "iou": 0.003828125,
+          "coverage": 1
+        },
+        {
+          "image": 286994,
+          "id": 1410580,
+          "intersection": 1749,
+          "iou": 0.005693359375,
+          "coverage": 1
+        },
+        {
+          "image": 286994,
+          "id": 1410628,
+          "intersection": 308,
+          "iou": 0.0010026041666666666,
+          "coverage": 1
+        },
+        {
+          "image": 286994,
+          "id": 1410655,
+          "intersection": 350,
+          "iou": 0.0011393229166666667,
+          "coverage": 1
+        },
+        {
+          "image": 286994,
+          "id": 1410706,
+          "intersection": 286,
+          "iou": 0.0009309895833333334,
+          "coverage": 1
+        },
+        {
+          "image": 286994,
+          "id": 1410756,
+          "intersection": 648,
+          "iou": 0.002109375,
+          "coverage": 1
+        },
+        {
+          "image": 286994,
+          "id": 1410832,
+          "intersection": 567,
+          "iou": 0.001845703125,
+          "coverage": 1
+        },
+        {
+          "image": 418281,
+          "id": 72652,
+          "intersection": 24165,
+          "iou": 0.08842579039812647,
+          "coverage": 1
+        },
+        {
+          "image": 418281,
+          "id": 278182,
+          "intersection": 3124,
+          "iou": 0.011431498829039813,
+          "coverage": 1
+        },
+        {
+          "image": 456496,
+          "id": 37550,
+          "intersection": 2412,
+          "iou": 0.008846830985915493,
+          "coverage": 1
+        },
+        {
+          "image": 456496,
+          "id": 40774,
+          "intersection": 2968,
+          "iou": 0.010886150234741784,
+          "coverage": 1
+        },
+        {
+          "image": 456496,
+          "id": 42082,
+          "intersection": 3619,
+          "iou": 0.013273914319248827,
+          "coverage": 1
+        },
+        {
+          "image": 500663,
+          "id": 72296,
+          "intersection": 975,
+          "iou": 0.003173828125,
+          "coverage": 1
+        },
+        {
+          "image": 500663,
+          "id": 72459,
+          "intersection": 273,
+          "iou": 0.000888671875,
+          "coverage": 1
+        },
+        {
+          "image": 500663,
+          "id": 2069511,
+          "intersection": 70,
+          "iou": 0.00022786458333333334,
+          "coverage": 1
+        },
+        {
+          "image": 555705,
+          "id": 49029,
+          "intersection": 93120,
+          "iou": 0.3921832884097035,
+          "coverage": 1
+        },
+        {
+          "image": 555705,
+          "id": 49839,
+          "intersection": 84660,
+          "iou": 0.3565532345013477,
+          "coverage": 1
+        }
+      ]
+    },
+    "center": {
+      "boxes": 22,
+      "meanIoU": 0.061370748194719965,
+      "meanCoverage": 0.7033604934929852,
+      "iou50": 0,
+      "rows": [
+        {
+          "image": 41888,
+          "id": 36154,
+          "intersection": 13534,
+          "iou": 0.12237774884259259,
+          "coverage": 1
+        },
+        {
+          "image": 41888,
+          "id": 42626,
+          "intersection": 10890,
+          "iou": 0.09847005208333333,
+          "coverage": 1
+        },
+        {
+          "image": 41888,
+          "id": 42791,
+          "intersection": 16541,
+          "iou": 0.14595558065455444,
+          "coverage": 0.8580246913580247
+        },
+        {
+          "image": 286994,
+          "id": 1409124,
+          "intersection": 8064,
+          "iou": 0.07284289637230813,
+          "coverage": 0.9863013698630136
+        },
+        {
+          "image": 286994,
+          "id": 1410161,
+          "intersection": 748,
+          "iou": 0.006763599537037037,
+          "coverage": 1
+        },
+        {
+          "image": 286994,
+          "id": 1410254,
+          "intersection": 576,
+          "iou": 0.005180228793438377,
+          "coverage": 0.4897959183673469
+        },
+        {
+          "image": 286994,
+          "id": 1410580,
+          "intersection": 1287,
+          "iou": 0.011588956723756011,
+          "coverage": 0.7358490566037735
+        },
+        {
+          "image": 286994,
+          "id": 1410628,
+          "intersection": 308,
+          "iou": 0.002785011574074074,
+          "coverage": 1
+        },
+        {
+          "image": 286994,
+          "id": 1410655,
+          "intersection": 350,
+          "iou": 0.00316478587962963,
+          "coverage": 1
+        },
+        {
+          "image": 286994,
+          "id": 1410706,
+          "intersection": 286,
+          "iou": 0.002586082175925926,
+          "coverage": 1
+        },
+        {
+          "image": 286994,
+          "id": 1410756,
+          "intersection": 0,
+          "iou": 0,
+          "coverage": 0
+        },
+        {
+          "image": 286994,
+          "id": 1410832,
+          "intersection": 0,
+          "iou": 0,
+          "coverage": 0
+        },
+        {
+          "image": 418281,
+          "id": 72652,
+          "intersection": 14352,
+          "iou": 0.13227527856886112,
+          "coverage": 0.5939168218497828
+        },
+        {
+          "image": 418281,
+          "id": 278182,
+          "intersection": 2343,
+          "iou": 0.023555077461319608,
+          "coverage": 0.75
+        },
+        {
+          "image": 456496,
+          "id": 37550,
+          "intersection": 324,
+          "iou": 0.0032273487927324887,
+          "coverage": 0.13432835820895522
+        },
+        {
+          "image": 456496,
+          "id": 40774,
+          "intersection": 2756,
+          "iou": 0.027975151244467904,
+          "coverage": 0.9285714285714286
+        },
+        {
+          "image": 456496,
+          "id": 42082,
+          "intersection": 0,
+          "iou": 0,
+          "coverage": 0
+        },
+        {
+          "image": 500663,
+          "id": 72296,
+          "intersection": 975,
+          "iou": 0.008816189236111112,
+          "coverage": 1
+        },
+        {
+          "image": 500663,
+          "id": 72459,
+          "intersection": 273,
+          "iou": 0.002468532986111111,
+          "coverage": 1
+        },
+        {
+          "image": 500663,
+          "id": 2069511,
+          "intersection": 70,
+          "iou": 0.0006329571759259259,
+          "coverage": 1
+        },
+        {
+          "image": 555705,
+          "id": 49029,
+          "intersection": 42816,
+          "iou": 0.3149717514124294,
+          "coverage": 0.45979381443298967
+        },
+        {
+          "image": 555705,
+          "id": 49839,
+          "intersection": 45492,
+          "iou": 0.36451923076923076,
+          "coverage": 0.5373493975903615
+        }
+      ]
+    },
+    "auto": {
+      "boxes": 22,
+      "meanIoU": 0.05188369520616385,
+      "meanCoverage": 0.6058376620529908,
+      "iou50": 0,
+      "rows": [
+        {
+          "image": 41888,
+          "id": 36154,
+          "intersection": 13534,
+          "iou": 0.12237774884259259,
+          "coverage": 1
+        },
+        {
+          "image": 41888,
+          "id": 42626,
+          "intersection": 10890,
+          "iou": 0.09847005208333333,
+          "coverage": 1
+        },
+        {
+          "image": 41888,
+          "id": 42791,
+          "intersection": 16541,
+          "iou": 0.14595558065455444,
+          "coverage": 0.8580246913580247
+        },
+        {
+          "image": 286994,
+          "id": 1409124,
+          "intersection": 8064,
+          "iou": 0.07284289637230813,
+          "coverage": 0.9863013698630136
+        },
+        {
+          "image": 286994,
+          "id": 1410161,
+          "intersection": 748,
+          "iou": 0.006763599537037037,
+          "coverage": 1
+        },
+        {
+          "image": 286994,
+          "id": 1410254,
+          "intersection": 0,
+          "iou": 0,
+          "coverage": 0
+        },
+        {
+          "image": 286994,
+          "id": 1410580,
+          "intersection": 1749,
+          "iou": 0.015814887152777776,
+          "coverage": 1
+        },
+        {
+          "image": 286994,
+          "id": 1410628,
+          "intersection": 308,
+          "iou": 0.002785011574074074,
+          "coverage": 1
+        },
+        {
+          "image": 286994,
+          "id": 1410655,
+          "intersection": 350,
+          "iou": 0.00316478587962963,
+          "coverage": 1
+        },
+        {
+          "image": 286994,
+          "id": 1410706,
+          "intersection": 286,
+          "iou": 0.002586082175925926,
+          "coverage": 1
+        },
+        {
+          "image": 286994,
+          "id": 1410756,
+          "intersection": 414,
+          "iou": 0.003735585512424882,
+          "coverage": 0.6388888888888888
+        },
+        {
+          "image": 286994,
+          "id": 1410832,
+          "intersection": 0,
+          "iou": 0,
+          "coverage": 0
+        },
+        {
+          "image": 418281,
+          "id": 72652,
+          "intersection": 8771,
+          "iou": 0.07688329447239704,
+          "coverage": 0.362962962962963
+        },
+        {
+          "image": 418281,
+          "id": 278182,
+          "intersection": 0,
+          "iou": 0,
+          "coverage": 0
+        },
+        {
+          "image": 456496,
+          "id": 37550,
+          "intersection": 0,
+          "iou": 0,
+          "coverage": 0
+        },
+        {
+          "image": 456496,
+          "id": 40774,
+          "intersection": 0,
+          "iou": 0,
+          "coverage": 0
+        },
+        {
+          "image": 456496,
+          "id": 42082,
+          "intersection": 0,
+          "iou": 0,
+          "coverage": 0
+        },
+        {
+          "image": 500663,
+          "id": 72296,
+          "intersection": 975,
+          "iou": 0.008816189236111112,
+          "coverage": 1
+        },
+        {
+          "image": 500663,
+          "id": 72459,
+          "intersection": 273,
+          "iou": 0.002468532986111111,
+          "coverage": 1
+        },
+        {
+          "image": 500663,
+          "id": 2069511,
+          "intersection": 42,
+          "iou": 0.0003796781775447478,
+          "coverage": 0.6
+        },
+        {
+          "image": 555705,
+          "id": 49029,
+          "intersection": 38400,
+          "iou": 0.27359781121751026,
+          "coverage": 0.41237113402061853
+        },
+        {
+          "image": 555705,
+          "id": 49839,
+          "intersection": 39780,
+          "iou": 0.3047995586612725,
+          "coverage": 0.46987951807228917
+        }
+      ]
+    },
+    "oracle": {
+      "boxes": 22,
+      "meanIoU": 0.27596181846234236,
+      "meanCoverage": 0.280781427739508,
+      "iou50": 6,
+      "rows": [
+        {
+          "image": 41888,
+          "id": 36154,
+          "intersection": 0,
+          "iou": 0,
+          "coverage": 0
+        },
+        {
+          "image": 41888,
+          "id": 42626,
+          "intersection": 1536,
+          "iou": 0.053646269907795474,
+          "coverage": 0.14104683195592285
+        },
+        {
+          "image": 41888,
+          "id": 42791,
+          "intersection": 19278,
+          "iou": 1,
+          "coverage": 1
+        },
+        {
+          "image": 286994,
+          "id": 1409124,
+          "intersection": 8176,
+          "iou": 1,
+          "coverage": 1
+        },
+        {
+          "image": 286994,
+          "id": 1410161,
+          "intersection": 0,
+          "iou": 0,
+          "coverage": 0
+        },
+        {
+          "image": 286994,
+          "id": 1410254,
+          "intersection": 0,
+          "iou": 0,
+          "coverage": 0
+        },
+        {
+          "image": 286994,
+          "id": 1410580,
+          "intersection": 0,
+          "iou": 0,
+          "coverage": 0
+        },
+        {
+          "image": 286994,
+          "id": 1410628,
+          "intersection": 0,
+          "iou": 0,
+          "coverage": 0
+        },
+        {
+          "image": 286994,
+          "id": 1410655,
+          "intersection": 0,
+          "iou": 0,
+          "coverage": 0
+        },
+        {
+          "image": 286994,
+          "id": 1410706,
+          "intersection": 0,
+          "iou": 0,
+          "coverage": 0
+        },
+        {
+          "image": 286994,
+          "id": 1410756,
+          "intersection": 0,
+          "iou": 0,
+          "coverage": 0
+        },
+        {
+          "image": 286994,
+          "id": 1410832,
+          "intersection": 0,
+          "iou": 0,
+          "coverage": 0
+        },
+        {
+          "image": 418281,
+          "id": 72652,
+          "intersection": 24165,
+          "iou": 1,
+          "coverage": 1
+        },
+        {
+          "image": 418281,
+          "id": 278182,
+          "intersection": 0,
+          "iou": 0,
+          "coverage": 0
+        },
+        {
+          "image": 456496,
+          "id": 37550,
+          "intersection": 0,
+          "iou": 0,
+          "coverage": 0
+        },
+        {
+          "image": 456496,
+          "id": 40774,
+          "intersection": 0,
+          "iou": 0,
+          "coverage": 0
+        },
+        {
+          "image": 456496,
+          "id": 42082,
+          "intersection": 3619,
+          "iou": 1,
+          "coverage": 1
+        },
+        {
+          "image": 500663,
+          "id": 72296,
+          "intersection": 975,
+          "iou": 1,
+          "coverage": 1
+        },
+        {
+          "image": 500663,
+          "id": 72459,
+          "intersection": 0,
+          "iou": 0,
+          "coverage": 0
+        },
+        {
+          "image": 500663,
+          "id": 2069511,
+          "intersection": 0,
+          "iou": 0,
+          "coverage": 0
+        },
+        {
+          "image": 555705,
+          "id": 49029,
+          "intersection": 93120,
+          "iou": 1,
+          "coverage": 1
+        },
+        {
+          "image": 555705,
+          "id": 49839,
+          "intersection": 3060,
+          "iou": 0.017513736263736264,
+          "coverage": 0.03614457831325301
+        }
+      ]
+    }
+  },
+  "rows": [
+    {
+      "id": 6818,
+      "variant": "full",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 515,
+        "wildlife": 28
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 6818,
+      "variant": "full",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 515,
+        "wildlife": 28
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 6818,
+      "variant": "full",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 515,
+        "wildlife": 28
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 6818,
+      "variant": "full",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 515,
+        "wildlife": 28
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 6818,
+      "variant": "center",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 506,
+        "wildlife": 109
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 6818,
+      "variant": "center",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 506,
+        "wildlife": 109
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 6818,
+      "variant": "center",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 506,
+        "wildlife": 109
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 6818,
+      "variant": "center",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 506,
+        "wildlife": 109
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 6818,
+      "variant": "auto",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 228,
+        "wildlife": 74
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 6818,
+      "variant": "auto",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 228,
+        "wildlife": 74
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 6818,
+      "variant": "auto",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 228,
+        "wildlife": 74
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 6818,
+      "variant": "auto",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 228,
+        "wildlife": 74
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 41888,
+      "variant": "full",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [
+        "birds",
+        "wildlife"
+      ],
+      "picked": [
+        "birds",
+        "wildlife"
+      ],
+      "ranks": {
+        "birds": 1,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 41888,
+      "variant": "full",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [
+        "birds",
+        "wildlife"
+      ],
+      "picked": [
+        "birds",
+        "wildlife"
+      ],
+      "ranks": {
+        "birds": 1,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 41888,
+      "variant": "full",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [
+        "birds",
+        "wildlife"
+      ],
+      "picked": [
+        "birds"
+      ],
+      "ranks": {
+        "birds": 1,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 41888,
+      "variant": "full",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [
+        "birds",
+        "wildlife"
+      ],
+      "picked": [
+        "birds",
+        "wildlife"
+      ],
+      "ranks": {
+        "birds": 1,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 41888,
+      "variant": "center",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [
+        "birds",
+        "wildlife"
+      ],
+      "picked": [
+        "birds",
+        "wildlife"
+      ],
+      "ranks": {
+        "birds": 1,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 41888,
+      "variant": "center",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [
+        "birds",
+        "wildlife"
+      ],
+      "picked": [
+        "birds",
+        "wildlife"
+      ],
+      "ranks": {
+        "birds": 1,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 41888,
+      "variant": "center",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [
+        "birds",
+        "wildlife"
+      ],
+      "picked": [
+        "birds"
+      ],
+      "ranks": {
+        "birds": 1,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 41888,
+      "variant": "center",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [
+        "birds",
+        "wildlife"
+      ],
+      "picked": [
+        "birds",
+        "wildlife"
+      ],
+      "ranks": {
+        "birds": 1,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 41888,
+      "variant": "auto",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [
+        "birds",
+        "wildlife"
+      ],
+      "picked": [
+        "birds",
+        "wildlife"
+      ],
+      "ranks": {
+        "birds": 1,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 41888,
+      "variant": "auto",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [
+        "birds",
+        "wildlife"
+      ],
+      "picked": [
+        "birds",
+        "wildlife"
+      ],
+      "ranks": {
+        "birds": 1,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 41888,
+      "variant": "auto",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [
+        "birds",
+        "wildlife"
+      ],
+      "picked": [
+        "birds"
+      ],
+      "ranks": {
+        "birds": 1,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 41888,
+      "variant": "auto",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [
+        "birds",
+        "wildlife"
+      ],
+      "picked": [
+        "birds",
+        "wildlife"
+      ],
+      "ranks": {
+        "birds": 1,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 41888,
+      "variant": "oracle",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [
+        "birds",
+        "wildlife"
+      ],
+      "picked": [
+        "birds",
+        "wildlife"
+      ],
+      "ranks": {
+        "birds": 1,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 41888,
+      "variant": "oracle",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [
+        "birds",
+        "wildlife"
+      ],
+      "picked": [
+        "birds",
+        "wildlife"
+      ],
+      "ranks": {
+        "birds": 1,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 41888,
+      "variant": "oracle",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [
+        "birds",
+        "wildlife"
+      ],
+      "picked": [
+        "birds"
+      ],
+      "ranks": {
+        "birds": 1,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 41888,
+      "variant": "oracle",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [
+        "birds",
+        "wildlife"
+      ],
+      "picked": [
+        "birds",
+        "wildlife"
+      ],
+      "ranks": {
+        "birds": 1,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 58636,
+      "variant": "full",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 39,
+        "wildlife": 18
+      },
+      "scored": false,
+      "multilabel": false
+    },
+    {
+      "id": 58636,
+      "variant": "full",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 39,
+        "wildlife": 18
+      },
+      "scored": false,
+      "multilabel": false
+    },
+    {
+      "id": 58636,
+      "variant": "full",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 39,
+        "wildlife": 18
+      },
+      "scored": false,
+      "multilabel": false
+    },
+    {
+      "id": 58636,
+      "variant": "full",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 39,
+        "wildlife": 18
+      },
+      "scored": false,
+      "multilabel": false
+    },
+    {
+      "id": 58636,
+      "variant": "center",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 151,
+        "wildlife": 80
+      },
+      "scored": false,
+      "multilabel": false
+    },
+    {
+      "id": 58636,
+      "variant": "center",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 151,
+        "wildlife": 80
+      },
+      "scored": false,
+      "multilabel": false
+    },
+    {
+      "id": 58636,
+      "variant": "center",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 151,
+        "wildlife": 80
+      },
+      "scored": false,
+      "multilabel": false
+    },
+    {
+      "id": 58636,
+      "variant": "center",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 151,
+        "wildlife": 80
+      },
+      "scored": false,
+      "multilabel": false
+    },
+    {
+      "id": 58636,
+      "variant": "auto",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 33,
+        "wildlife": 33
+      },
+      "scored": false,
+      "multilabel": false
+    },
+    {
+      "id": 58636,
+      "variant": "auto",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 33,
+        "wildlife": 33
+      },
+      "scored": false,
+      "multilabel": false
+    },
+    {
+      "id": 58636,
+      "variant": "auto",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 33,
+        "wildlife": 33
+      },
+      "scored": false,
+      "multilabel": false
+    },
+    {
+      "id": 58636,
+      "variant": "auto",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 33,
+        "wildlife": 33
+      },
+      "scored": false,
+      "multilabel": false
+    },
+    {
+      "id": 122745,
+      "variant": "full",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 49,
+        "wildlife": 49
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 122745,
+      "variant": "full",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 49,
+        "wildlife": 49
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 122745,
+      "variant": "full",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 49,
+        "wildlife": 49
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 122745,
+      "variant": "full",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 49,
+        "wildlife": 49
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 122745,
+      "variant": "center",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 437,
+        "wildlife": 113
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 122745,
+      "variant": "center",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 437,
+        "wildlife": 113
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 122745,
+      "variant": "center",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 437,
+        "wildlife": 113
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 122745,
+      "variant": "center",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 437,
+        "wildlife": 113
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 122745,
+      "variant": "auto",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 330,
+        "wildlife": 47
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 122745,
+      "variant": "auto",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 330,
+        "wildlife": 47
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 122745,
+      "variant": "auto",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 330,
+        "wildlife": 47
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 122745,
+      "variant": "auto",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 330,
+        "wildlife": 47
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 226111,
+      "variant": "full",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 85,
+        "wildlife": 52
+      },
+      "scored": false,
+      "multilabel": false
+    },
+    {
+      "id": 226111,
+      "variant": "full",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 85,
+        "wildlife": 52
+      },
+      "scored": false,
+      "multilabel": false
+    },
+    {
+      "id": 226111,
+      "variant": "full",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 85,
+        "wildlife": 52
+      },
+      "scored": false,
+      "multilabel": false
+    },
+    {
+      "id": 226111,
+      "variant": "full",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 85,
+        "wildlife": 52
+      },
+      "scored": false,
+      "multilabel": false
+    },
+    {
+      "id": 226111,
+      "variant": "center",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 239,
+        "wildlife": 51
+      },
+      "scored": false,
+      "multilabel": false
+    },
+    {
+      "id": 226111,
+      "variant": "center",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 239,
+        "wildlife": 51
+      },
+      "scored": false,
+      "multilabel": false
+    },
+    {
+      "id": 226111,
+      "variant": "center",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 239,
+        "wildlife": 51
+      },
+      "scored": false,
+      "multilabel": false
+    },
+    {
+      "id": 226111,
+      "variant": "center",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 239,
+        "wildlife": 51
+      },
+      "scored": false,
+      "multilabel": false
+    },
+    {
+      "id": 226111,
+      "variant": "auto",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 207,
+        "wildlife": 127
+      },
+      "scored": false,
+      "multilabel": false
+    },
+    {
+      "id": 226111,
+      "variant": "auto",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 207,
+        "wildlife": 127
+      },
+      "scored": false,
+      "multilabel": false
+    },
+    {
+      "id": 226111,
+      "variant": "auto",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 207,
+        "wildlife": 127
+      },
+      "scored": false,
+      "multilabel": false
+    },
+    {
+      "id": 226111,
+      "variant": "auto",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 207,
+        "wildlife": 127
+      },
+      "scored": false,
+      "multilabel": false
+    },
+    {
+      "id": 252219,
+      "variant": "full",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 214,
+        "wildlife": 12
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 252219,
+      "variant": "full",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 214,
+        "wildlife": 12
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 252219,
+      "variant": "full",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 214,
+        "wildlife": 12
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 252219,
+      "variant": "full",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 214,
+        "wildlife": 12
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 252219,
+      "variant": "center",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 89,
+        "wildlife": 8
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 252219,
+      "variant": "center",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 89,
+        "wildlife": 8
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 252219,
+      "variant": "center",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 89,
+        "wildlife": 8
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 252219,
+      "variant": "center",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 89,
+        "wildlife": 8
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 252219,
+      "variant": "auto",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 118,
+        "wildlife": 4
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 252219,
+      "variant": "auto",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 118,
+        "wildlife": 4
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 252219,
+      "variant": "auto",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 118,
+        "wildlife": 4
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 252219,
+      "variant": "auto",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 118,
+        "wildlife": 4
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 286994,
+      "variant": "full",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [
+        "wildlife"
+      ],
+      "ranks": {
+        "birds": 5,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 286994,
+      "variant": "full",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [
+        "wildlife"
+      ],
+      "ranks": {
+        "birds": 5,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 286994,
+      "variant": "full",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [],
+      "ranks": {
+        "birds": 5,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 286994,
+      "variant": "full",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [],
+      "ranks": {
+        "birds": 5,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 286994,
+      "variant": "center",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [
+        "wildlife"
+      ],
+      "ranks": {
+        "birds": 21,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 286994,
+      "variant": "center",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [
+        "wildlife"
+      ],
+      "ranks": {
+        "birds": 21,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 286994,
+      "variant": "center",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [],
+      "ranks": {
+        "birds": 21,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 286994,
+      "variant": "center",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [],
+      "ranks": {
+        "birds": 21,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 286994,
+      "variant": "auto",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [
+        "wildlife"
+      ],
+      "ranks": {
+        "birds": 15,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 286994,
+      "variant": "auto",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [
+        "wildlife"
+      ],
+      "ranks": {
+        "birds": 15,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 286994,
+      "variant": "auto",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [],
+      "ranks": {
+        "birds": 15,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 286994,
+      "variant": "auto",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [],
+      "ranks": {
+        "birds": 15,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 286994,
+      "variant": "oracle",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [
+        "wildlife"
+      ],
+      "ranks": {
+        "birds": 102,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 286994,
+      "variant": "oracle",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [
+        "wildlife"
+      ],
+      "ranks": {
+        "birds": 102,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 286994,
+      "variant": "oracle",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [],
+      "ranks": {
+        "birds": 102,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 286994,
+      "variant": "oracle",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [],
+      "ranks": {
+        "birds": 102,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 297343,
+      "variant": "full",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 350,
+        "wildlife": 137
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 297343,
+      "variant": "full",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 350,
+        "wildlife": 137
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 297343,
+      "variant": "full",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 350,
+        "wildlife": 137
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 297343,
+      "variant": "full",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 350,
+        "wildlife": 137
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 297343,
+      "variant": "center",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 368,
+        "wildlife": 142
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 297343,
+      "variant": "center",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 368,
+        "wildlife": 142
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 297343,
+      "variant": "center",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 368,
+        "wildlife": 142
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 297343,
+      "variant": "center",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 368,
+        "wildlife": 142
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 297343,
+      "variant": "auto",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 508,
+        "wildlife": 194
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 297343,
+      "variant": "auto",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 508,
+        "wildlife": 194
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 297343,
+      "variant": "auto",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 508,
+        "wildlife": 194
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 297343,
+      "variant": "auto",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 508,
+        "wildlife": 194
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 303818,
+      "variant": "full",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 91,
+        "wildlife": 76
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 303818,
+      "variant": "full",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 91,
+        "wildlife": 76
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 303818,
+      "variant": "full",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 91,
+        "wildlife": 76
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 303818,
+      "variant": "full",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 91,
+        "wildlife": 76
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 303818,
+      "variant": "center",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 217,
+        "wildlife": 66
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 303818,
+      "variant": "center",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 217,
+        "wildlife": 66
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 303818,
+      "variant": "center",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 217,
+        "wildlife": 66
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 303818,
+      "variant": "center",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 217,
+        "wildlife": 66
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 303818,
+      "variant": "auto",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 386,
+        "wildlife": 115
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 303818,
+      "variant": "auto",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 386,
+        "wildlife": 115
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 303818,
+      "variant": "auto",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 386,
+        "wildlife": 115
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 303818,
+      "variant": "auto",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 386,
+        "wildlife": 115
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 329323,
+      "variant": "full",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 128,
+        "wildlife": 15
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 329323,
+      "variant": "full",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 128,
+        "wildlife": 15
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 329323,
+      "variant": "full",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 128,
+        "wildlife": 15
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 329323,
+      "variant": "full",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 128,
+        "wildlife": 15
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 329323,
+      "variant": "center",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 256,
+        "wildlife": 46
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 329323,
+      "variant": "center",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 256,
+        "wildlife": 46
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 329323,
+      "variant": "center",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 256,
+        "wildlife": 46
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 329323,
+      "variant": "center",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 256,
+        "wildlife": 46
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 329323,
+      "variant": "auto",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 303,
+        "wildlife": 29
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 329323,
+      "variant": "auto",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 303,
+        "wildlife": 29
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 329323,
+      "variant": "auto",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 303,
+        "wildlife": 29
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 329323,
+      "variant": "auto",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 303,
+        "wildlife": 29
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 331352,
+      "variant": "full",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 386,
+        "wildlife": 80
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 331352,
+      "variant": "full",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 386,
+        "wildlife": 80
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 331352,
+      "variant": "full",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 386,
+        "wildlife": 80
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 331352,
+      "variant": "full",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 386,
+        "wildlife": 80
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 331352,
+      "variant": "center",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 138,
+        "wildlife": 74
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 331352,
+      "variant": "center",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 138,
+        "wildlife": 74
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 331352,
+      "variant": "center",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 138,
+        "wildlife": 74
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 331352,
+      "variant": "center",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 138,
+        "wildlife": 74
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 331352,
+      "variant": "auto",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 159,
+        "wildlife": 105
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 331352,
+      "variant": "auto",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 159,
+        "wildlife": 105
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 331352,
+      "variant": "auto",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 159,
+        "wildlife": 105
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 331352,
+      "variant": "auto",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 159,
+        "wildlife": 105
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 397133,
+      "variant": "full",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 334,
+        "wildlife": 33
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 397133,
+      "variant": "full",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 334,
+        "wildlife": 33
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 397133,
+      "variant": "full",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 334,
+        "wildlife": 33
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 397133,
+      "variant": "full",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 334,
+        "wildlife": 33
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 397133,
+      "variant": "center",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 406,
+        "wildlife": 44
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 397133,
+      "variant": "center",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 406,
+        "wildlife": 44
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 397133,
+      "variant": "center",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 406,
+        "wildlife": 44
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 397133,
+      "variant": "center",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 406,
+        "wildlife": 44
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 397133,
+      "variant": "auto",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 178,
+        "wildlife": 40
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 397133,
+      "variant": "auto",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 178,
+        "wildlife": 40
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 397133,
+      "variant": "auto",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 178,
+        "wildlife": 40
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 397133,
+      "variant": "auto",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 178,
+        "wildlife": 40
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 403385,
+      "variant": "full",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 584,
+        "wildlife": 76
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 403385,
+      "variant": "full",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 584,
+        "wildlife": 76
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 403385,
+      "variant": "full",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 584,
+        "wildlife": 76
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 403385,
+      "variant": "full",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 584,
+        "wildlife": 76
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 403385,
+      "variant": "center",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 309,
+        "wildlife": 99
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 403385,
+      "variant": "center",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 309,
+        "wildlife": 99
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 403385,
+      "variant": "center",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 309,
+        "wildlife": 99
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 403385,
+      "variant": "center",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 309,
+        "wildlife": 99
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 403385,
+      "variant": "auto",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 503,
+        "wildlife": 21
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 403385,
+      "variant": "auto",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 503,
+        "wildlife": 21
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 403385,
+      "variant": "auto",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 503,
+        "wildlife": 21
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 403385,
+      "variant": "auto",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 503,
+        "wildlife": 21
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 418281,
+      "variant": "full",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [
+        "birds",
+        "wildlife"
+      ],
+      "ranks": {
+        "birds": 1,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 418281,
+      "variant": "full",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [
+        "birds",
+        "wildlife"
+      ],
+      "ranks": {
+        "birds": 1,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 418281,
+      "variant": "full",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [
+        "birds"
+      ],
+      "ranks": {
+        "birds": 1,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 418281,
+      "variant": "full",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [
+        "birds",
+        "wildlife"
+      ],
+      "ranks": {
+        "birds": 1,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 418281,
+      "variant": "center",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [],
+      "ranks": {
+        "birds": 28,
+        "wildlife": 2
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 418281,
+      "variant": "center",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [],
+      "ranks": {
+        "birds": 28,
+        "wildlife": 2
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 418281,
+      "variant": "center",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [],
+      "ranks": {
+        "birds": 28,
+        "wildlife": 2
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 418281,
+      "variant": "center",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [],
+      "ranks": {
+        "birds": 28,
+        "wildlife": 2
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 418281,
+      "variant": "auto",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [],
+      "ranks": {
+        "birds": 98,
+        "wildlife": 13
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 418281,
+      "variant": "auto",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [],
+      "ranks": {
+        "birds": 98,
+        "wildlife": 13
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 418281,
+      "variant": "auto",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [],
+      "ranks": {
+        "birds": 98,
+        "wildlife": 13
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 418281,
+      "variant": "auto",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [],
+      "ranks": {
+        "birds": 98,
+        "wildlife": 13
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 418281,
+      "variant": "oracle",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [
+        "wildlife"
+      ],
+      "ranks": {
+        "birds": 23,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 418281,
+      "variant": "oracle",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [
+        "wildlife"
+      ],
+      "ranks": {
+        "birds": 23,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 418281,
+      "variant": "oracle",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [],
+      "ranks": {
+        "birds": 23,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 418281,
+      "variant": "oracle",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [],
+      "ranks": {
+        "birds": 23,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 456496,
+      "variant": "full",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [
+        "birds",
+        "wildlife"
+      ],
+      "picked": [],
+      "ranks": {
+        "birds": 166,
+        "wildlife": 14
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 456496,
+      "variant": "full",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [
+        "birds",
+        "wildlife"
+      ],
+      "picked": [],
+      "ranks": {
+        "birds": 166,
+        "wildlife": 14
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 456496,
+      "variant": "full",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [
+        "birds",
+        "wildlife"
+      ],
+      "picked": [],
+      "ranks": {
+        "birds": 166,
+        "wildlife": 14
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 456496,
+      "variant": "full",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [
+        "birds",
+        "wildlife"
+      ],
+      "picked": [],
+      "ranks": {
+        "birds": 166,
+        "wildlife": 14
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 456496,
+      "variant": "center",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [
+        "birds",
+        "wildlife"
+      ],
+      "picked": [],
+      "ranks": {
+        "birds": 93,
+        "wildlife": 30
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 456496,
+      "variant": "center",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [
+        "birds",
+        "wildlife"
+      ],
+      "picked": [],
+      "ranks": {
+        "birds": 93,
+        "wildlife": 30
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 456496,
+      "variant": "center",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [
+        "birds",
+        "wildlife"
+      ],
+      "picked": [],
+      "ranks": {
+        "birds": 93,
+        "wildlife": 30
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 456496,
+      "variant": "center",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [
+        "birds",
+        "wildlife"
+      ],
+      "picked": [],
+      "ranks": {
+        "birds": 93,
+        "wildlife": 30
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 456496,
+      "variant": "auto",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [
+        "birds",
+        "wildlife"
+      ],
+      "picked": [],
+      "ranks": {
+        "birds": 183,
+        "wildlife": 73
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 456496,
+      "variant": "auto",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [
+        "birds",
+        "wildlife"
+      ],
+      "picked": [],
+      "ranks": {
+        "birds": 183,
+        "wildlife": 73
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 456496,
+      "variant": "auto",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [
+        "birds",
+        "wildlife"
+      ],
+      "picked": [],
+      "ranks": {
+        "birds": 183,
+        "wildlife": 73
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 456496,
+      "variant": "auto",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [
+        "birds",
+        "wildlife"
+      ],
+      "picked": [],
+      "ranks": {
+        "birds": 183,
+        "wildlife": 73
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 456496,
+      "variant": "oracle",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [
+        "birds",
+        "wildlife"
+      ],
+      "picked": [
+        "wildlife"
+      ],
+      "ranks": {
+        "birds": 4,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 456496,
+      "variant": "oracle",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [
+        "birds",
+        "wildlife"
+      ],
+      "picked": [
+        "wildlife"
+      ],
+      "ranks": {
+        "birds": 4,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 456496,
+      "variant": "oracle",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [
+        "birds",
+        "wildlife"
+      ],
+      "picked": [],
+      "ranks": {
+        "birds": 4,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 456496,
+      "variant": "oracle",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [
+        "birds",
+        "wildlife"
+      ],
+      "picked": [],
+      "ranks": {
+        "birds": 4,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 458054,
+      "variant": "full",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 205,
+        "wildlife": 16
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 458054,
+      "variant": "full",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 205,
+        "wildlife": 16
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 458054,
+      "variant": "full",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 205,
+        "wildlife": 16
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 458054,
+      "variant": "full",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 205,
+        "wildlife": 16
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 458054,
+      "variant": "center",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 80,
+        "wildlife": 9
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 458054,
+      "variant": "center",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 80,
+        "wildlife": 9
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 458054,
+      "variant": "center",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 80,
+        "wildlife": 9
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 458054,
+      "variant": "center",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 80,
+        "wildlife": 9
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 458054,
+      "variant": "auto",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 9,
+        "wildlife": 9
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 458054,
+      "variant": "auto",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 9,
+        "wildlife": 9
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 458054,
+      "variant": "auto",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 9,
+        "wildlife": 9
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 458054,
+      "variant": "auto",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 9,
+        "wildlife": 9
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 500663,
+      "variant": "full",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [],
+      "ranks": {
+        "birds": 132,
+        "wildlife": 18
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 500663,
+      "variant": "full",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [],
+      "ranks": {
+        "birds": 132,
+        "wildlife": 18
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 500663,
+      "variant": "full",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [],
+      "ranks": {
+        "birds": 132,
+        "wildlife": 18
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 500663,
+      "variant": "full",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [],
+      "ranks": {
+        "birds": 132,
+        "wildlife": 18
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 500663,
+      "variant": "center",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [
+        "wildlife"
+      ],
+      "ranks": {
+        "birds": 21,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 500663,
+      "variant": "center",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [
+        "wildlife"
+      ],
+      "ranks": {
+        "birds": 21,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 500663,
+      "variant": "center",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [],
+      "ranks": {
+        "birds": 21,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 500663,
+      "variant": "center",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [],
+      "ranks": {
+        "birds": 21,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 500663,
+      "variant": "auto",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [],
+      "ranks": {
+        "birds": 44,
+        "wildlife": 17
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 500663,
+      "variant": "auto",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [],
+      "ranks": {
+        "birds": 44,
+        "wildlife": 17
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 500663,
+      "variant": "auto",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [],
+      "ranks": {
+        "birds": 44,
+        "wildlife": 17
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 500663,
+      "variant": "auto",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [],
+      "ranks": {
+        "birds": 44,
+        "wildlife": 17
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 500663,
+      "variant": "oracle",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [
+        "wildlife"
+      ],
+      "ranks": {
+        "birds": 60,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 500663,
+      "variant": "oracle",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [
+        "wildlife"
+      ],
+      "ranks": {
+        "birds": 60,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 500663,
+      "variant": "oracle",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [],
+      "ranks": {
+        "birds": 60,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 500663,
+      "variant": "oracle",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [],
+      "ranks": {
+        "birds": 60,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 511321,
+      "variant": "full",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 113,
+        "wildlife": 40
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 511321,
+      "variant": "full",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 113,
+        "wildlife": 40
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 511321,
+      "variant": "full",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 113,
+        "wildlife": 40
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 511321,
+      "variant": "full",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 113,
+        "wildlife": 40
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 511321,
+      "variant": "center",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 41,
+        "wildlife": 39
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 511321,
+      "variant": "center",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 41,
+        "wildlife": 39
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 511321,
+      "variant": "center",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 41,
+        "wildlife": 39
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 511321,
+      "variant": "center",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 41,
+        "wildlife": 39
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 511321,
+      "variant": "auto",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 84,
+        "wildlife": 31
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 511321,
+      "variant": "auto",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 84,
+        "wildlife": 31
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 511321,
+      "variant": "auto",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 84,
+        "wildlife": 31
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 511321,
+      "variant": "auto",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 84,
+        "wildlife": 31
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 555705,
+      "variant": "full",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [
+        "wildlife"
+      ],
+      "ranks": {
+        "birds": 64,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 555705,
+      "variant": "full",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [
+        "wildlife"
+      ],
+      "ranks": {
+        "birds": 64,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 555705,
+      "variant": "full",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [],
+      "ranks": {
+        "birds": 64,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 555705,
+      "variant": "full",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [],
+      "ranks": {
+        "birds": 64,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 555705,
+      "variant": "center",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [
+        "wildlife"
+      ],
+      "ranks": {
+        "birds": 144,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 555705,
+      "variant": "center",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [
+        "wildlife"
+      ],
+      "ranks": {
+        "birds": 144,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 555705,
+      "variant": "center",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [],
+      "ranks": {
+        "birds": 144,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 555705,
+      "variant": "center",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [],
+      "ranks": {
+        "birds": 144,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 555705,
+      "variant": "auto",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [
+        "wildlife"
+      ],
+      "ranks": {
+        "birds": 212,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 555705,
+      "variant": "auto",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [
+        "wildlife"
+      ],
+      "ranks": {
+        "birds": 212,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 555705,
+      "variant": "auto",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [],
+      "ranks": {
+        "birds": 212,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 555705,
+      "variant": "auto",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [],
+      "ranks": {
+        "birds": 212,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 555705,
+      "variant": "oracle",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [
+        "wildlife"
+      ],
+      "ranks": {
+        "birds": 208,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 555705,
+      "variant": "oracle",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [
+        "wildlife"
+      ],
+      "ranks": {
+        "birds": 208,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 555705,
+      "variant": "oracle",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [],
+      "ranks": {
+        "birds": 208,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 555705,
+      "variant": "oracle",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [
+        "wildlife"
+      ],
+      "picked": [],
+      "ranks": {
+        "birds": 208,
+        "wildlife": 1
+      },
+      "scored": true,
+      "multilabel": false
+    },
+    {
+      "id": 565778,
+      "variant": "full",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 141,
+        "wildlife": 66
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 565778,
+      "variant": "full",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 141,
+        "wildlife": 66
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 565778,
+      "variant": "full",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 141,
+        "wildlife": 66
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 565778,
+      "variant": "full",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 141,
+        "wildlife": 66
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 565778,
+      "variant": "center",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 172,
+        "wildlife": 75
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 565778,
+      "variant": "center",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 172,
+        "wildlife": 75
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 565778,
+      "variant": "center",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 172,
+        "wildlife": 75
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 565778,
+      "variant": "center",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 172,
+        "wildlife": 75
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 565778,
+      "variant": "auto",
+      "arm": "class-pooled",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 153,
+        "wildlife": 47
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 565778,
+      "variant": "auto",
+      "arm": "class-pooled",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 153,
+        "wildlife": 47
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 565778,
+      "variant": "auto",
+      "arm": "class-album",
+      "closure": false,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 153,
+        "wildlife": 47
+      },
+      "scored": true,
+      "multilabel": true
+    },
+    {
+      "id": 565778,
+      "variant": "auto",
+      "arm": "class-album",
+      "closure": true,
+      "truth": [],
+      "picked": [],
+      "ranks": {
+        "birds": 153,
+        "wildlife": 47
+      },
+      "scored": true,
+      "multilabel": true
+    }
+  ],
+  "transitions": [
+    {
+      "id": 6818,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 6818,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 41888,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "center",
+      "album": "birds",
+      "truth": true,
+      "full": true,
+      "other": true
+    },
+    {
+      "id": 41888,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": true,
+      "full": true,
+      "other": true
+    },
+    {
+      "id": 122745,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 122745,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 252219,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 252219,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 286994,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 286994,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": true,
+      "full": true,
+      "other": true
+    },
+    {
+      "id": 297343,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 297343,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 303818,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 303818,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 329323,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 329323,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 331352,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 331352,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 397133,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 397133,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 403385,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 403385,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 418281,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": true,
+      "other": false
+    },
+    {
+      "id": 418281,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": true,
+      "full": true,
+      "other": false
+    },
+    {
+      "id": 456496,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "center",
+      "album": "birds",
+      "truth": true,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 456496,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": true,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 458054,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 458054,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 500663,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 500663,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": true,
+      "full": false,
+      "other": true
+    },
+    {
+      "id": 511321,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 511321,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 555705,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 555705,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": true,
+      "full": true,
+      "other": true
+    },
+    {
+      "id": 565778,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 565778,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 6818,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 6818,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 41888,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "auto",
+      "album": "birds",
+      "truth": true,
+      "full": true,
+      "other": true
+    },
+    {
+      "id": 41888,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": true,
+      "full": true,
+      "other": true
+    },
+    {
+      "id": 122745,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 122745,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 252219,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 252219,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 286994,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 286994,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": true,
+      "full": true,
+      "other": true
+    },
+    {
+      "id": 297343,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 297343,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 303818,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 303818,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 329323,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 329323,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 331352,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 331352,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 397133,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 397133,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 403385,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 403385,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 418281,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": true,
+      "other": false
+    },
+    {
+      "id": 418281,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": true,
+      "full": true,
+      "other": false
+    },
+    {
+      "id": 456496,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "auto",
+      "album": "birds",
+      "truth": true,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 456496,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": true,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 458054,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 458054,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 500663,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 500663,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": true,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 511321,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 511321,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 555705,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 555705,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": true,
+      "full": true,
+      "other": true
+    },
+    {
+      "id": 565778,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 565778,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 41888,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "oracle",
+      "album": "birds",
+      "truth": true,
+      "full": true,
+      "other": true
+    },
+    {
+      "id": 41888,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "oracle",
+      "album": "wildlife",
+      "truth": true,
+      "full": true,
+      "other": true
+    },
+    {
+      "id": 286994,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "oracle",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 286994,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "oracle",
+      "album": "wildlife",
+      "truth": true,
+      "full": true,
+      "other": true
+    },
+    {
+      "id": 418281,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "oracle",
+      "album": "birds",
+      "truth": false,
+      "full": true,
+      "other": false
+    },
+    {
+      "id": 418281,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "oracle",
+      "album": "wildlife",
+      "truth": true,
+      "full": true,
+      "other": true
+    },
+    {
+      "id": 456496,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "oracle",
+      "album": "birds",
+      "truth": true,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 456496,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "oracle",
+      "album": "wildlife",
+      "truth": true,
+      "full": false,
+      "other": true
+    },
+    {
+      "id": 500663,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "oracle",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 500663,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "oracle",
+      "album": "wildlife",
+      "truth": true,
+      "full": false,
+      "other": true
+    },
+    {
+      "id": 555705,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "oracle",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 555705,
+      "arm": "class-pooled",
+      "closure": false,
+      "variant": "oracle",
+      "album": "wildlife",
+      "truth": true,
+      "full": true,
+      "other": true
+    },
+    {
+      "id": 6818,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 6818,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 41888,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "center",
+      "album": "birds",
+      "truth": true,
+      "full": true,
+      "other": true
+    },
+    {
+      "id": 41888,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": true,
+      "full": true,
+      "other": true
+    },
+    {
+      "id": 122745,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 122745,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 252219,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 252219,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 286994,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 286994,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": true,
+      "full": true,
+      "other": true
+    },
+    {
+      "id": 297343,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 297343,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 303818,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 303818,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 329323,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 329323,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 331352,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 331352,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 397133,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 397133,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 403385,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 403385,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 418281,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": true,
+      "other": false
+    },
+    {
+      "id": 418281,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": true,
+      "full": true,
+      "other": false
+    },
+    {
+      "id": 456496,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "center",
+      "album": "birds",
+      "truth": true,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 456496,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": true,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 458054,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 458054,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 500663,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 500663,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": true,
+      "full": false,
+      "other": true
+    },
+    {
+      "id": 511321,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 511321,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 555705,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 555705,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": true,
+      "full": true,
+      "other": true
+    },
+    {
+      "id": 565778,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 565778,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 6818,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 6818,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 41888,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "auto",
+      "album": "birds",
+      "truth": true,
+      "full": true,
+      "other": true
+    },
+    {
+      "id": 41888,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": true,
+      "full": true,
+      "other": true
+    },
+    {
+      "id": 122745,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 122745,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 252219,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 252219,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 286994,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 286994,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": true,
+      "full": true,
+      "other": true
+    },
+    {
+      "id": 297343,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 297343,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 303818,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 303818,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 329323,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 329323,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 331352,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 331352,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 397133,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 397133,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 403385,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 403385,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 418281,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": true,
+      "other": false
+    },
+    {
+      "id": 418281,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": true,
+      "full": true,
+      "other": false
+    },
+    {
+      "id": 456496,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "auto",
+      "album": "birds",
+      "truth": true,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 456496,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": true,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 458054,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 458054,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 500663,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 500663,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": true,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 511321,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 511321,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 555705,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 555705,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": true,
+      "full": true,
+      "other": true
+    },
+    {
+      "id": 565778,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 565778,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 41888,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "oracle",
+      "album": "birds",
+      "truth": true,
+      "full": true,
+      "other": true
+    },
+    {
+      "id": 41888,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "oracle",
+      "album": "wildlife",
+      "truth": true,
+      "full": true,
+      "other": true
+    },
+    {
+      "id": 286994,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "oracle",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 286994,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "oracle",
+      "album": "wildlife",
+      "truth": true,
+      "full": true,
+      "other": true
+    },
+    {
+      "id": 418281,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "oracle",
+      "album": "birds",
+      "truth": false,
+      "full": true,
+      "other": false
+    },
+    {
+      "id": 418281,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "oracle",
+      "album": "wildlife",
+      "truth": true,
+      "full": true,
+      "other": true
+    },
+    {
+      "id": 456496,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "oracle",
+      "album": "birds",
+      "truth": true,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 456496,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "oracle",
+      "album": "wildlife",
+      "truth": true,
+      "full": false,
+      "other": true
+    },
+    {
+      "id": 500663,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "oracle",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 500663,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "oracle",
+      "album": "wildlife",
+      "truth": true,
+      "full": false,
+      "other": true
+    },
+    {
+      "id": 555705,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "oracle",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 555705,
+      "arm": "class-pooled",
+      "closure": true,
+      "variant": "oracle",
+      "album": "wildlife",
+      "truth": true,
+      "full": true,
+      "other": true
+    },
+    {
+      "id": 6818,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 6818,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 41888,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "center",
+      "album": "birds",
+      "truth": true,
+      "full": true,
+      "other": true
+    },
+    {
+      "id": 41888,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": true,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 122745,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 122745,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 252219,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 252219,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 286994,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 286994,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": true,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 297343,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 297343,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 303818,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 303818,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 329323,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 329323,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 331352,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 331352,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 397133,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 397133,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 403385,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 403385,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 418281,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": true,
+      "other": false
+    },
+    {
+      "id": 418281,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": true,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 456496,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "center",
+      "album": "birds",
+      "truth": true,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 456496,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": true,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 458054,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 458054,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 500663,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 500663,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": true,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 511321,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 511321,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 555705,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 555705,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": true,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 565778,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 565778,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 6818,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 6818,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 41888,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "auto",
+      "album": "birds",
+      "truth": true,
+      "full": true,
+      "other": true
+    },
+    {
+      "id": 41888,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": true,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 122745,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 122745,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 252219,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 252219,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 286994,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 286994,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": true,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 297343,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 297343,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 303818,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 303818,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 329323,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 329323,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 331352,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 331352,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 397133,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 397133,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 403385,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 403385,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 418281,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": true,
+      "other": false
+    },
+    {
+      "id": 418281,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": true,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 456496,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "auto",
+      "album": "birds",
+      "truth": true,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 456496,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": true,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 458054,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 458054,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 500663,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 500663,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": true,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 511321,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 511321,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 555705,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 555705,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": true,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 565778,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 565778,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 41888,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "oracle",
+      "album": "birds",
+      "truth": true,
+      "full": true,
+      "other": true
+    },
+    {
+      "id": 41888,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "oracle",
+      "album": "wildlife",
+      "truth": true,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 286994,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "oracle",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 286994,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "oracle",
+      "album": "wildlife",
+      "truth": true,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 418281,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "oracle",
+      "album": "birds",
+      "truth": false,
+      "full": true,
+      "other": false
+    },
+    {
+      "id": 418281,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "oracle",
+      "album": "wildlife",
+      "truth": true,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 456496,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "oracle",
+      "album": "birds",
+      "truth": true,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 456496,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "oracle",
+      "album": "wildlife",
+      "truth": true,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 500663,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "oracle",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 500663,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "oracle",
+      "album": "wildlife",
+      "truth": true,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 555705,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "oracle",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 555705,
+      "arm": "class-album",
+      "closure": false,
+      "variant": "oracle",
+      "album": "wildlife",
+      "truth": true,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 6818,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 6818,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 41888,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "center",
+      "album": "birds",
+      "truth": true,
+      "full": true,
+      "other": true
+    },
+    {
+      "id": 41888,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": true,
+      "full": true,
+      "other": true
+    },
+    {
+      "id": 122745,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 122745,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 252219,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 252219,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 286994,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 286994,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": true,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 297343,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 297343,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 303818,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 303818,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 329323,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 329323,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 331352,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 331352,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 397133,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 397133,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 403385,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 403385,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 418281,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": true,
+      "other": false
+    },
+    {
+      "id": 418281,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": true,
+      "full": true,
+      "other": false
+    },
+    {
+      "id": 456496,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "center",
+      "album": "birds",
+      "truth": true,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 456496,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": true,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 458054,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 458054,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 500663,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 500663,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": true,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 511321,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 511321,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 555705,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 555705,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": true,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 565778,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "center",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 565778,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "center",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 6818,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 6818,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 41888,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "auto",
+      "album": "birds",
+      "truth": true,
+      "full": true,
+      "other": true
+    },
+    {
+      "id": 41888,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": true,
+      "full": true,
+      "other": true
+    },
+    {
+      "id": 122745,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 122745,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 252219,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 252219,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 286994,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 286994,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": true,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 297343,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 297343,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 303818,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 303818,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 329323,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 329323,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 331352,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 331352,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 397133,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 397133,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 403385,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 403385,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 418281,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": true,
+      "other": false
+    },
+    {
+      "id": 418281,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": true,
+      "full": true,
+      "other": false
+    },
+    {
+      "id": 456496,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "auto",
+      "album": "birds",
+      "truth": true,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 456496,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": true,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 458054,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 458054,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 500663,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 500663,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": true,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 511321,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 511321,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 555705,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 555705,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": true,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 565778,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "auto",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 565778,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "auto",
+      "album": "wildlife",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 41888,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "oracle",
+      "album": "birds",
+      "truth": true,
+      "full": true,
+      "other": true
+    },
+    {
+      "id": 41888,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "oracle",
+      "album": "wildlife",
+      "truth": true,
+      "full": true,
+      "other": true
+    },
+    {
+      "id": 286994,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "oracle",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 286994,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "oracle",
+      "album": "wildlife",
+      "truth": true,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 418281,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "oracle",
+      "album": "birds",
+      "truth": false,
+      "full": true,
+      "other": false
+    },
+    {
+      "id": 418281,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "oracle",
+      "album": "wildlife",
+      "truth": true,
+      "full": true,
+      "other": false
+    },
+    {
+      "id": 456496,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "oracle",
+      "album": "birds",
+      "truth": true,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 456496,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "oracle",
+      "album": "wildlife",
+      "truth": true,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 500663,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "oracle",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 500663,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "oracle",
+      "album": "wildlife",
+      "truth": true,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 555705,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "oracle",
+      "album": "birds",
+      "truth": false,
+      "full": false,
+      "other": false
+    },
+    {
+      "id": 555705,
+      "arm": "class-album",
+      "closure": true,
+      "variant": "oracle",
+      "album": "wildlife",
+      "truth": true,
+      "full": false,
+      "other": false
+    }
+  ],
+  "pins": [
+    {
+      "ref": "dc3960ffb1b2715f1168ba144955a07db6d574e2",
+      "path": "research/BX316-320/coco-multilabel-07/protocol.json",
+      "blob": "8215c91f1aa0c320027a5be0135186523578e99d"
+    },
+    {
+      "ref": "dc3960ffb1b2715f1168ba144955a07db6d574e2",
+      "path": "research/BX316-320/coco-multilabel-07/batch-0.json",
+      "blob": "9204dc3c539e13351a49f96d61d13c4650983146"
+    },
+    {
+      "ref": "dc3960ffb1b2715f1168ba144955a07db6d574e2",
+      "path": "research/BX316-320/coco-multilabel-07/batch-1.json",
+      "blob": "e4c90fff00921ad868531afccc0d13245cf486d0"
+    },
+    {
+      "ref": "dc3960ffb1b2715f1168ba144955a07db6d574e2",
+      "path": "research/BX316-320/coco-multilabel-07/batch-2.json",
+      "blob": "2c9a9c7e72e52a44e8ea9a202d08fbe3a69ed549"
+    },
+    {
+      "ref": "dc3960ffb1b2715f1168ba144955a07db6d574e2",
+      "path": "research/BX316-320/coco-multilabel-07/batch-3.json",
+      "blob": "62ee6ddb38c120fc7c1d068fbd971d51a13046b0"
+    },
+    {
+      "ref": "dc3960ffb1b2715f1168ba144955a07db6d574e2",
+      "path": "research/BX316-320/coco-multilabel-07/evaluate.js",
+      "blob": "9003f3496b49a5da88c7840a71b5f959cc715ecd"
+    },
+    {
+      "ref": "61a92b72cb71bb7e96024d496afe676294747d30",
+      "path": "research/BX316-320/capacity-03/results.json",
+      "blob": "c1526f44d3346bc68302c31c8ed8dedb94974540"
+    }
+  ]
+}
