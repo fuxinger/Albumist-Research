@@ -73,3 +73,6 @@ Historischer Quellen-Pin: `6b3646546a98bddc542591f2c8f9427b814389b4` (1220 Datei
 
 ## BX310-Z6 — effizienter Überlappungskandidat
 - Albumist_FORSCHUNGSDELTA_BX245-Z1_BX310-Z6.zip — SHA256 `2eaae92f13fe4551ac4fdbb453f0c84431fce6b442b1a5453ae38c19e56ea731`, 12053781 Bytes, 38/38 neue, 306/306 Vorgänger (18 Stufen), gesamt 344. Z5 byteidentisch enthalten; BX245-Lücke und BX145-Konflikt offen.
+
+## BX310-Z7 — Mehrdeutigkeit bei Albumergänzungen
+- Albumist_FORSCHUNGSDELTA_BX245-Z1_BX310-Z7.zip — SHA256 `d791b5da9bad7db37b0c00deccd8a554de6c2c0e40b05905bcde2879ff5791c4`, 11701496 Bytes, 22/22 neue, 344/344 Vorgänger (19 Stufen), gesamt 366. Z6 byteidentisch eingebettet; BX245-Lücke und BX145-Konflikt offen.
