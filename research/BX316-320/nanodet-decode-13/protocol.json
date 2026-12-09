@@ -1,0 +1,17 @@
+{
+  "base": "981e244da2cbb8c3405e6ce78142f05418fff6ca",
+  "scope": "Analytic decoder and NMS verification only; no weight reads or inference.",
+  "upstream": {
+    "repo": "RangiLyu/nanodet",
+    "ref": "be9b4a9001d7f9b6fc89c2df31ae8d428e35b4f0",
+    "blobs": {
+      "head": "09fc2e597f887e22815d1bc0f1a807f1d9329ba0",
+      "integral": "65c457fde08a8dbdb067f2217a3fe793ad20a0b1",
+      "transform": "4b82a8c19f50d351e042ab2f8f6fd6199aa74534",
+      "nms": "e5fa3e216c123d422b67efdba421bd762c68603b",
+      "config": "f8352f56e540cf3593239e54876fc36abf7819eb"
+    }
+  },
+  "modelContract": "320x320, strides 8/16/32/64, 80 already sigmoid scores, 4x8 raw logits LTRB, integer grid origin, row-major, normalized xyxy output, strict score >0.05, class-aware IoU >0.6 suppression, max 100 globally, deterministic tie order by point/class (upstream tie order not guaranteed); reject nonfinite or malformed values, omit degenerate boxes as explicit safety deviation. Stretch inverse normalized coords only, not general warp.",
+  "criteria": "Verify all 2125 centers independently, stable expectation vs direct arithmetic on 256 deterministic vectors, named end-to-end analytic cases, malformed rejection, independent NMS on 128 deterministic fixtures; no real detections or benchmark count."
+}

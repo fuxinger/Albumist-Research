@@ -1,0 +1,8 @@
+'use strict';
+const STRIDES=[8,16,32,64],N=2125,C=80,D=112;
+const assert=(x,m)=>{if(!x)throw Error(m)};
+function centers(){let a=[];for(const s of STRIDES)for(let y=0;y<320;y+=s)for(let x=0;x<320;x+=s)a.push([x,y,s]);return a}
+function integral(a){assert(a.length===8&&a.every(Number.isFinite),'logits');const m=Math.max(...a);let z=0,v=0;for(let i=0;i<8;i++){const e=Math.exp(a[i]-m);z+=e;v+=i*e}return v/z}
+function overlap(a,b){const inter=Math.max(0,Math.min(a[2],b[2])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[3],b[3])-Math.max(a[1],b[1]));const area=b=>(b[2]-b[0])*(b[3]-b[1]);return inter/(area(a)+area(b)-inter)}
+function nms(a){const sorted=a.slice().sort((a,b)=>b.score-a.score||a.point-b.point||a.classId-b.classId),kept=[];for(const q of sorted){if(!kept.some(k=>k.classId===q.classId&&overlap(k.box,q.box)>0.6)){kept.push(q);if(kept.length===100)break}}return kept}
+function decode(raw){assert((Array.isArray(raw)||raw instanceof Float32Array||raw instanceof Float64Array)&&raw.length===N*D,'shape');let out=[],grid=centers();for(let i=0;i<N;i++){const start=i*D;const scores=Array.from(raw.slice(start,start+C)),logits=Array.from(raw.slice(start+C,start+D));assert(scores.every(x=>Number.isFinite(x)&&x>=0&&x<=1),'score');assert(logits.every(Number.isFinite),'logit');if(!scores.some(x=>x>Math.fround(.05)))continue;const [x,y,s]=grid[i],d=Array.from({length:4},(_,j)=>s*integral(logits.slice(j*8,j*8+8)));const clip=x=>Math.max(0,Math.min(320,x))/320;const box=[clip(x-d[0]),clip(y-d[1]),clip(x+d[2]),clip(y+d[3])];if(box[2]<=box[0]||box[3]<=box[1])continue;for(let c=0;c<C;c++)if(scores[c]>Math.fround(.05))out.push({point:i,classId:c,score:scores[c],box})}return {candidates:out.length,detections:nms(out)}}
