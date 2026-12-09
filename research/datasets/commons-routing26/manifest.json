@@ -1,0 +1,67 @@
+{
+  "source": "llama-farm/vision-sample-data",
+  "ref": "a427f1fe8f78663b606e45766ac9bd031dccca2b",
+  "scope": "Four rights-documented natural JPEGs, separate from currently integrated CC0/PlantVillage target verifier",
+  "records": [
+    {
+      "path": "research/datasets/commons-routing26/photos/cats/cats_11.jpg",
+      "blob": "d701ae6e6648ee799c05366b69be363a1929fb7d",
+      "bytes": 64285,
+      "truth": {
+        "birds": false,
+        "wildlife": true
+      },
+      "author": "Julián Monge-Nájera",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Black_male_domestic_cat_004.jpg",
+      "sourcePath": "cats/cats_11.jpg",
+      "sha256": "25ef212680b21f3b361392f3d67ff5859f781011e3552f34497bf7af9dc7c18c",
+      "changes": "Source mirror resized to 800 px width; byte-identical copy of mirror, no further modification"
+    },
+    {
+      "path": "research/datasets/commons-routing26/photos/none-of-the-above/misc_09.jpg",
+      "blob": "0a0ccf1f4904da2111a958dc97b65a27ff74147e",
+      "bytes": 63739,
+      "truth": {
+        "birds": false,
+        "wildlife": false
+      },
+      "author": "Brocken Inaglory",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_at_sunset_1.jpg",
+      "sourcePath": "none-of-the-above/misc_09.jpg",
+      "sha256": "fbf25272da3a10ff2b9288ecbaceaad4e54b7ec66140b27449fb75f775bec550",
+      "changes": "Source mirror resized to 800 px width; byte-identical copy of mirror, no further modification"
+    },
+    {
+      "path": "research/datasets/commons-routing26/photos/none-of-the-above/misc_11.jpg",
+      "blob": "2eacacd51125bee6af0c75b07e7949c45c411afb",
+      "bytes": 118800,
+      "truth": {
+        "birds": false,
+        "wildlife": false
+      },
+      "author": "NASA",
+      "license": "US public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:LargeBinoTelescope_NASA.jpg",
+      "sourcePath": "none-of-the-above/misc_11.jpg",
+      "sha256": "9697e1fac42c332aeaca6cb8a2e703b4c7526bd1c582a75f687d768ed43745f5",
+      "changes": "Source mirror resized to 800 px width; byte-identical copy of mirror, no further modification"
+    },
+    {
+      "path": "research/datasets/commons-routing26/photos/none-of-the-above/misc_13.jpg",
+      "blob": "f1b878fc72ac96524c04459f82373691b3b5a597",
+      "bytes": 91046,
+      "truth": {
+        "birds": false,
+        "wildlife": true
+      },
+      "author": "Rhododendrites",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Monarch_butterfly_(70387).jpg",
+      "sourcePath": "none-of-the-above/misc_13.jpg",
+      "sha256": "a03533cb2fc9e8d82d685a73a339c6a4c1d9dc5fb93bd549a3729b3682dae2d9",
+      "changes": "Source mirror resized to 800 px width; byte-identical copy of mirror, no further modification"
+    }
+  ]
+}
