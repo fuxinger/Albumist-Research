@@ -1,0 +1,2270 @@
+{
+  "arms": [
+    "global",
+    "bank",
+    "ncc",
+    "combo"
+  ],
+  "metadata": [
+    {
+      "id": "a239d203476d1c0534bdabe0d28a525bc381ed9a7d7f5e737bc2b13cba4fd0ec",
+      "dataset": "natural",
+      "subject": "landscapes",
+      "author": "Vsatinet"
+    },
+    {
+      "id": "2f7538a1c2f23237a8c46ef01ea93ff22f03e53101e778da9b906414dbd5899f",
+      "dataset": "natural",
+      "subject": "architecture",
+      "author": "Bernard Seurre"
+    },
+    {
+      "id": "ddadfab68c137e0afbbf874f0c1b32493ae0b0b185a697316d8cd7f42431df66",
+      "dataset": "natural",
+      "subject": "animals",
+      "author": "Bernard Gagnon"
+    },
+    {
+      "id": "4019b8cb9241c9a76e88e2f12eea5b4b473733bfe3da5095a4decc302127c1fc",
+      "dataset": "natural",
+      "subject": "nature",
+      "author": "Hahifuheho"
+    },
+    {
+      "id": "ef808a05b69d28c0c28362744a1b6b0ad87c4aea24b1172d939565c8c79f09e9",
+      "dataset": "natural",
+      "subject": "food",
+      "author": "Jean-Étienne Liotard"
+    },
+    {
+      "id": "d5894367b8357df687e55e8945b6cd903d67cf3d83961a184984118347bed18f",
+      "dataset": "natural",
+      "subject": "text",
+      "author": "Roc0ast3r"
+    },
+    {
+      "id": "ae2554163ec4e5da8f9b5e95ff7bbb68621cd6203cdfc4f107dc3a9e07a9083c",
+      "dataset": "natural",
+      "subject": "transport",
+      "author": "TTTNIS"
+    },
+    {
+      "id": "8cb956d415ace65b7e2823408336af9d54f886c3bb251a4c99e91f845b66a362",
+      "dataset": "natural",
+      "subject": "objects",
+      "author": "George Miquilena"
+    },
+    {
+      "id": "9c3e9296b466327c77d686e79480e0f3ab0ca031117a8b99ac7bd67e3a24e353",
+      "dataset": "natural",
+      "subject": "arts",
+      "author": "unknown"
+    },
+    {
+      "id": "742f8019ece68050f3ad49939bd7f056c76ac608af190672da07536caa7d20b7",
+      "dataset": "natural",
+      "subject": "other",
+      "author": "Charles Le Brun"
+    },
+    {
+      "id": "5772ec41e68545c1f7686463cd47a636d35aa308e3293eb3e0f208daa48fa7be",
+      "dataset": "natural",
+      "subject": "landscapes",
+      "author": "Bgag"
+    },
+    {
+      "id": "5b9d18b33c2f004bcd2a82378f0d4ab8d020fce1b3432d5289d6c92e992697c5",
+      "dataset": "natural",
+      "subject": "architecture",
+      "author": "Kuli"
+    },
+    {
+      "id": "c5dfbb4adb8b78f3f43572353487d0d0a59140bdd6e0adcf107459db0ecc1fae",
+      "dataset": "natural",
+      "subject": "animals",
+      "author": "Estormiz"
+    },
+    {
+      "id": "ad7f5edb5e20c33fd25bf73807f345336961ba8fc1461546e11736ef8bc1c1b6",
+      "dataset": "abo",
+      "product": "B07Q4F4XJ4@amazon.in",
+      "group": "g001"
+    },
+    {
+      "id": "ce72f6961c5ae42572bc7b1e9dfe5fb0e95c923bbe189fd2400af9ab447b4ab7",
+      "dataset": "abo",
+      "product": "B07Q4F4XJ4@amazon.in",
+      "group": "g001"
+    },
+    {
+      "id": "2f1ce23684bfc02b20fc19f3a28ac7a8b9011a99b1b9e745b8e3c1bc7270076f",
+      "dataset": "abo",
+      "product": "B07Q7SK9FZ@amazon.in",
+      "group": "g001"
+    },
+    {
+      "id": "ffcede8e53863a316b9f8aa8176d423f4d6b6226b44d510d77c62f00b4dbb3d7",
+      "dataset": "abo",
+      "product": "B07Q7SK9FZ@amazon.in",
+      "group": "g001"
+    },
+    {
+      "id": "c11a70f2ec45ccf691c96ce51151210e492b3b32ba6aa097d4b6f50a75f74ba5",
+      "dataset": "abo",
+      "product": "B07FR8BG44@amazon.de",
+      "group": ""
+    },
+    {
+      "id": "ec4084239fec4b0f86ab59ebc3b4fae92aac7b58dae556d6774eaf23a8b3d156",
+      "dataset": "abo",
+      "product": "B07FR8BG44@amazon.de",
+      "group": ""
+    },
+    {
+      "id": "1ac6b043cf50a557e87fbfa54ddd7d182d85bced93e7ac779f25bdc05dfe6779",
+      "dataset": "abo",
+      "product": "B08442GL86@amazon.in",
+      "group": "g002"
+    },
+    {
+      "id": "6a6dfb56f5528b8c37fda70e16ef5338bd4b50aa18f0af668b6493d0864ef0b0",
+      "dataset": "abo",
+      "product": "B08442GL86@amazon.in",
+      "group": "g002"
+    },
+    {
+      "id": "500dfe8b13c00df7246e9f8f34eb09b98c94f76584df8b71322e7c2394d789a8",
+      "dataset": "abo",
+      "product": "B08442CV8F@amazon.in",
+      "group": "g002"
+    },
+    {
+      "id": "81fd712f0b3e1479e174b67f305fc22957f59974461dac12bde6cfee411206a5",
+      "dataset": "abo",
+      "product": "B08442CV8F@amazon.in",
+      "group": "g002"
+    },
+    {
+      "id": "a41a8e6c03871d0e7855cb92b2ae7eaadf61b14e2b464bbaae814b13738fcc12",
+      "dataset": "abo",
+      "product": "B07PKDV74F@amazon.fr",
+      "group": "g003"
+    },
+    {
+      "id": "5cd8c81c395361a34018f76051ba647f5519439f1bd5d47bf05c9d4a75e6254e",
+      "dataset": "abo",
+      "product": "B07PKDV74F@amazon.fr",
+      "group": "g003"
+    },
+    {
+      "id": "e4ab4aed9bd8506f436f6cbd744abe1b8c11b4d585d0681c55dd9210964725a5",
+      "dataset": "abo",
+      "product": "B07PKDXR26@amazon.fr",
+      "group": "g003"
+    },
+    {
+      "id": "210be29a113a42578b87b1f9023139d2a631e31d719a4e056f83916d766ef016",
+      "dataset": "abo",
+      "product": "B07PKDXR26@amazon.fr",
+      "group": "g003"
+    },
+    {
+      "id": "d9288ae10d2e06c2f43de93aa682201b341c061188dbd20d98395516db28639b",
+      "dataset": "abo",
+      "product": "B082PN16H9@amazon.com",
+      "group": "g004"
+    },
+    {
+      "id": "33f7cf05740fee304cf91c0ddec0ac2c0e3614d382b6f879e9ef13ced07746e5",
+      "dataset": "abo",
+      "product": "B082PN16H9@amazon.com",
+      "group": "g004"
+    },
+    {
+      "id": "102fc61560710c6b5eb4ca6842d729fb53544e5a90717e5dc381f1f81ae1c674",
+      "dataset": "abo",
+      "product": "B082PMWV2S@amazon.com",
+      "group": "g004"
+    },
+    {
+      "id": "b0df2400054babae7a71d7e7e27030d4b3ea6ddd31100aa34f7dc0ab082f9f17",
+      "dataset": "abo",
+      "product": "B082PMWV2S@amazon.com",
+      "group": "g004"
+    }
+  ],
+  "fit": {
+    "global": [
+      {
+        "threshold": 0.05,
+        "queries": 130,
+        "top1": 65,
+        "pos": 43,
+        "fp": 0,
+        "neg": 1560,
+        "sameListingFP": 0,
+        "sameListingN": 0,
+        "sameGroupFP": 0,
+        "sameGroupN": 0
+      },
+      {
+        "threshold": 0.1,
+        "queries": 130,
+        "top1": 65,
+        "pos": 51,
+        "fp": 0,
+        "neg": 1560,
+        "sameListingFP": 0,
+        "sameListingN": 0,
+        "sameGroupFP": 0,
+        "sameGroupN": 0
+      },
+      {
+        "threshold": 0.15,
+        "queries": 130,
+        "top1": 65,
+        "pos": 52,
+        "fp": 0,
+        "neg": 1560,
+        "sameListingFP": 0,
+        "sameListingN": 0,
+        "sameGroupFP": 0,
+        "sameGroupN": 0
+      },
+      {
+        "threshold": 0.2,
+        "queries": 130,
+        "top1": 65,
+        "pos": 52,
+        "fp": 0,
+        "neg": 1560,
+        "sameListingFP": 0,
+        "sameListingN": 0,
+        "sameGroupFP": 0,
+        "sameGroupN": 0
+      },
+      {
+        "threshold": 0.25,
+        "queries": 130,
+        "top1": 65,
+        "pos": 52,
+        "fp": 0,
+        "neg": 1560,
+        "sameListingFP": 0,
+        "sameListingN": 0,
+        "sameGroupFP": 0,
+        "sameGroupN": 0
+      },
+      {
+        "threshold": 0.3,
+        "queries": 130,
+        "top1": 65,
+        "pos": 59,
+        "fp": 11,
+        "neg": 1560,
+        "sameListingFP": 0,
+        "sameListingN": 0,
+        "sameGroupFP": 0,
+        "sameGroupN": 0
+      },
+      {
+        "threshold": 0.35,
+        "queries": 130,
+        "top1": 65,
+        "pos": 84,
+        "fp": 184,
+        "neg": 1560,
+        "sameListingFP": 0,
+        "sameListingN": 0,
+        "sameGroupFP": 0,
+        "sameGroupN": 0
+      },
+      {
+        "threshold": 0.4,
+        "queries": 130,
+        "top1": 65,
+        "pos": 100,
+        "fp": 527,
+        "neg": 1560,
+        "sameListingFP": 0,
+        "sameListingN": 0,
+        "sameGroupFP": 0,
+        "sameGroupN": 0
+      }
+    ],
+    "bank": [
+      {
+        "threshold": 0.05,
+        "queries": 130,
+        "top1": 86,
+        "pos": 44,
+        "fp": 0,
+        "neg": 1560,
+        "sameListingFP": 0,
+        "sameListingN": 0,
+        "sameGroupFP": 0,
+        "sameGroupN": 0
+      },
+      {
+        "threshold": 0.1,
+        "queries": 130,
+        "top1": 86,
+        "pos": 55,
+        "fp": 0,
+        "neg": 1560,
+        "sameListingFP": 0,
+        "sameListingN": 0,
+        "sameGroupFP": 0,
+        "sameGroupN": 0
+      },
+      {
+        "threshold": 0.15,
+        "queries": 130,
+        "top1": 86,
+        "pos": 59,
+        "fp": 0,
+        "neg": 1560,
+        "sameListingFP": 0,
+        "sameListingN": 0,
+        "sameGroupFP": 0,
+        "sameGroupN": 0
+      },
+      {
+        "threshold": 0.2,
+        "queries": 130,
+        "top1": 86,
+        "pos": 76,
+        "fp": 1,
+        "neg": 1560,
+        "sameListingFP": 0,
+        "sameListingN": 0,
+        "sameGroupFP": 0,
+        "sameGroupN": 0
+      },
+      {
+        "threshold": 0.25,
+        "queries": 130,
+        "top1": 86,
+        "pos": 81,
+        "fp": 6,
+        "neg": 1560,
+        "sameListingFP": 0,
+        "sameListingN": 0,
+        "sameGroupFP": 0,
+        "sameGroupN": 0
+      },
+      {
+        "threshold": 0.3,
+        "queries": 130,
+        "top1": 86,
+        "pos": 106,
+        "fp": 276,
+        "neg": 1560,
+        "sameListingFP": 0,
+        "sameListingN": 0,
+        "sameGroupFP": 0,
+        "sameGroupN": 0
+      },
+      {
+        "threshold": 0.35,
+        "queries": 130,
+        "top1": 86,
+        "pos": 129,
+        "fp": 1499,
+        "neg": 1560,
+        "sameListingFP": 0,
+        "sameListingN": 0,
+        "sameGroupFP": 0,
+        "sameGroupN": 0
+      },
+      {
+        "threshold": 0.4,
+        "queries": 130,
+        "top1": 86,
+        "pos": 130,
+        "fp": 1560,
+        "neg": 1560,
+        "sameListingFP": 0,
+        "sameListingN": 0,
+        "sameGroupFP": 0,
+        "sameGroupN": 0
+      }
+    ],
+    "ncc": [
+      {
+        "threshold": 0.05,
+        "queries": 130,
+        "top1": 110,
+        "pos": 82,
+        "fp": 4,
+        "neg": 1560,
+        "sameListingFP": 0,
+        "sameListingN": 0,
+        "sameGroupFP": 0,
+        "sameGroupN": 0
+      },
+      {
+        "threshold": 0.1,
+        "queries": 130,
+        "top1": 110,
+        "pos": 97,
+        "fp": 33,
+        "neg": 1560,
+        "sameListingFP": 0,
+        "sameListingN": 0,
+        "sameGroupFP": 0,
+        "sameGroupN": 0
+      },
+      {
+        "threshold": 0.15,
+        "queries": 130,
+        "top1": 110,
+        "pos": 111,
+        "fp": 214,
+        "neg": 1560,
+        "sameListingFP": 0,
+        "sameListingN": 0,
+        "sameGroupFP": 0,
+        "sameGroupN": 0
+      },
+      {
+        "threshold": 0.2,
+        "queries": 130,
+        "top1": 110,
+        "pos": 117,
+        "fp": 582,
+        "neg": 1560,
+        "sameListingFP": 0,
+        "sameListingN": 0,
+        "sameGroupFP": 0,
+        "sameGroupN": 0
+      },
+      {
+        "threshold": 0.25,
+        "queries": 130,
+        "top1": 110,
+        "pos": 125,
+        "fp": 1050,
+        "neg": 1560,
+        "sameListingFP": 0,
+        "sameListingN": 0,
+        "sameGroupFP": 0,
+        "sameGroupN": 0
+      },
+      {
+        "threshold": 0.3,
+        "queries": 130,
+        "top1": 110,
+        "pos": 129,
+        "fp": 1417,
+        "neg": 1560,
+        "sameListingFP": 0,
+        "sameListingN": 0,
+        "sameGroupFP": 0,
+        "sameGroupN": 0
+      },
+      {
+        "threshold": 0.35,
+        "queries": 130,
+        "top1": 110,
+        "pos": 130,
+        "fp": 1543,
+        "neg": 1560,
+        "sameListingFP": 0,
+        "sameListingN": 0,
+        "sameGroupFP": 0,
+        "sameGroupN": 0
+      },
+      {
+        "threshold": 0.4,
+        "queries": 130,
+        "top1": 110,
+        "pos": 130,
+        "fp": 1558,
+        "neg": 1560,
+        "sameListingFP": 0,
+        "sameListingN": 0,
+        "sameGroupFP": 0,
+        "sameGroupN": 0
+      }
+    ],
+    "combo": [
+      {
+        "threshold": 0.05,
+        "queries": 130,
+        "top1": 93,
+        "pos": 44,
+        "fp": 0,
+        "neg": 1560,
+        "sameListingFP": 0,
+        "sameListingN": 0,
+        "sameGroupFP": 0,
+        "sameGroupN": 0
+      },
+      {
+        "threshold": 0.1,
+        "queries": 130,
+        "top1": 93,
+        "pos": 55,
+        "fp": 0,
+        "neg": 1560,
+        "sameListingFP": 0,
+        "sameListingN": 0,
+        "sameGroupFP": 0,
+        "sameGroupN": 0
+      },
+      {
+        "threshold": 0.15,
+        "queries": 130,
+        "top1": 93,
+        "pos": 59,
+        "fp": 0,
+        "neg": 1560,
+        "sameListingFP": 0,
+        "sameListingN": 0,
+        "sameGroupFP": 0,
+        "sameGroupN": 0
+      },
+      {
+        "threshold": 0.2,
+        "queries": 130,
+        "top1": 93,
+        "pos": 76,
+        "fp": 0,
+        "neg": 1560,
+        "sameListingFP": 0,
+        "sameListingN": 0,
+        "sameGroupFP": 0,
+        "sameGroupN": 0
+      },
+      {
+        "threshold": 0.25,
+        "queries": 130,
+        "top1": 93,
+        "pos": 81,
+        "fp": 0,
+        "neg": 1560,
+        "sameListingFP": 0,
+        "sameListingN": 0,
+        "sameGroupFP": 0,
+        "sameGroupN": 0
+      },
+      {
+        "threshold": 0.3,
+        "queries": 130,
+        "top1": 93,
+        "pos": 103,
+        "fp": 83,
+        "neg": 1560,
+        "sameListingFP": 0,
+        "sameListingN": 0,
+        "sameGroupFP": 0,
+        "sameGroupN": 0
+      },
+      {
+        "threshold": 0.35,
+        "queries": 130,
+        "top1": 93,
+        "pos": 125,
+        "fp": 949,
+        "neg": 1560,
+        "sameListingFP": 0,
+        "sameListingN": 0,
+        "sameGroupFP": 0,
+        "sameGroupN": 0
+      },
+      {
+        "threshold": 0.4,
+        "queries": 130,
+        "top1": 93,
+        "pos": 130,
+        "fp": 1489,
+        "neg": 1560,
+        "sameListingFP": 0,
+        "sameListingN": 0,
+        "sameGroupFP": 0,
+        "sameGroupN": 0
+      }
+    ]
+  },
+  "selected": {
+    "global": 0.3,
+    "bank": 0.25,
+    "ncc": 0.05,
+    "combo": 0.25
+  },
+  "summary": {
+    "global": {
+      "dev": {
+        "fixed": {
+          "queries": 130,
+          "top1": 65,
+          "pos": 52,
+          "fp": 0,
+          "neg": 1560,
+          "sameListingFP": 0,
+          "sameListingN": 0,
+          "sameGroupFP": 0,
+          "sameGroupN": 0
+        },
+        "fitted": {
+          "queries": 130,
+          "top1": 65,
+          "pos": 59,
+          "fp": 11,
+          "neg": 1560,
+          "sameListingFP": 0,
+          "sameListingN": 0,
+          "sameGroupFP": 0,
+          "sameGroupN": 0
+        },
+        "variants": {
+          "identity": {
+            "queries": 13,
+            "top1": 13,
+            "pos": 13,
+            "fp": 1,
+            "neg": 156,
+            "sameListingFP": 0,
+            "sameListingN": 0,
+            "sameGroupFP": 0,
+            "sameGroupN": 0
+          },
+          "exposure": {
+            "queries": 13,
+            "top1": 13,
+            "pos": 13,
+            "fp": 2,
+            "neg": 156,
+            "sameListingFP": 0,
+            "sameListingN": 0,
+            "sameGroupFP": 0,
+            "sameGroupN": 0
+          },
+          "mirror": {
+            "queries": 13,
+            "top1": 13,
+            "pos": 13,
+            "fp": 0,
+            "neg": 156,
+            "sameListingFP": 0,
+            "sameListingN": 0,
+            "sameGroupFP": 0,
+            "sameGroupN": 0
+          },
+          "rot90": {
+            "queries": 13,
+            "top1": 13,
+            "pos": 13,
+            "fp": 1,
+            "neg": 156,
+            "sameListingFP": 0,
+            "sameListingN": 0,
+            "sameGroupFP": 0,
+            "sameGroupN": 0
+          },
+          "crop76": {
+            "queries": 13,
+            "top1": 4,
+            "pos": 3,
+            "fp": 0,
+            "neg": 156,
+            "sameListingFP": 0,
+            "sameListingN": 0,
+            "sameGroupFP": 0,
+            "sameGroupN": 0
+          },
+          "off62": {
+            "queries": 13,
+            "top1": 1,
+            "pos": 0,
+            "fp": 0,
+            "neg": 156,
+            "sameListingFP": 0,
+            "sameListingN": 0,
+            "sameGroupFP": 0,
+            "sameGroupN": 0
+          },
+          "off46": {
+            "queries": 13,
+            "top1": 0,
+            "pos": 0,
+            "fp": 3,
+            "neg": 156,
+            "sameListingFP": 0,
+            "sameListingN": 0,
+            "sameGroupFP": 0,
+            "sameGroupN": 0
+          },
+          "cropRot": {
+            "queries": 13,
+            "top1": 3,
+            "pos": 2,
+            "fp": 1,
+            "neg": 156,
+            "sameListingFP": 0,
+            "sameListingN": 0,
+            "sameGroupFP": 0,
+            "sameGroupN": 0
+          },
+          "cropExposure": {
+            "queries": 13,
+            "top1": 1,
+            "pos": 0,
+            "fp": 2,
+            "neg": 156,
+            "sameListingFP": 0,
+            "sameListingN": 0,
+            "sameGroupFP": 0,
+            "sameGroupN": 0
+          },
+          "rectangle": {
+            "queries": 13,
+            "top1": 4,
+            "pos": 2,
+            "fp": 1,
+            "neg": 156,
+            "sameListingFP": 0,
+            "sameListingN": 0,
+            "sameGroupFP": 0,
+            "sameGroupN": 0
+          }
+        }
+      },
+      "abo": {
+        "fixed": {
+          "queries": 180,
+          "top1": 84,
+          "pos": 72,
+          "fp": 23,
+          "neg": 3060,
+          "sameListingFP": 0,
+          "sameListingN": 180,
+          "sameGroupFP": 23,
+          "sameGroupN": 320
+        },
+        "fitted": {
+          "queries": 180,
+          "top1": 84,
+          "pos": 83,
+          "fp": 122,
+          "neg": 3060,
+          "sameListingFP": 18,
+          "sameListingN": 180,
+          "sameGroupFP": 44,
+          "sameGroupN": 320
+        },
+        "variants": {
+          "identity": {
+            "queries": 18,
+            "top1": 18,
+            "pos": 18,
+            "fp": 21,
+            "neg": 306,
+            "sameListingFP": 4,
+            "sameListingN": 18,
+            "sameGroupFP": 8,
+            "sameGroupN": 32
+          },
+          "exposure": {
+            "queries": 18,
+            "top1": 18,
+            "pos": 18,
+            "fp": 21,
+            "neg": 306,
+            "sameListingFP": 4,
+            "sameListingN": 18,
+            "sameGroupFP": 8,
+            "sameGroupN": 32
+          },
+          "mirror": {
+            "queries": 18,
+            "top1": 18,
+            "pos": 18,
+            "fp": 22,
+            "neg": 306,
+            "sameListingFP": 3,
+            "sameListingN": 18,
+            "sameGroupFP": 9,
+            "sameGroupN": 32
+          },
+          "rot90": {
+            "queries": 18,
+            "top1": 18,
+            "pos": 18,
+            "fp": 25,
+            "neg": 306,
+            "sameListingFP": 2,
+            "sameListingN": 18,
+            "sameGroupFP": 10,
+            "sameGroupN": 32
+          },
+          "crop76": {
+            "queries": 18,
+            "top1": 3,
+            "pos": 1,
+            "fp": 6,
+            "neg": 306,
+            "sameListingFP": 0,
+            "sameListingN": 18,
+            "sameGroupFP": 0,
+            "sameGroupN": 32
+          },
+          "off62": {
+            "queries": 18,
+            "top1": 2,
+            "pos": 1,
+            "fp": 6,
+            "neg": 306,
+            "sameListingFP": 1,
+            "sameListingN": 18,
+            "sameGroupFP": 3,
+            "sameGroupN": 32
+          },
+          "off46": {
+            "queries": 18,
+            "top1": 1,
+            "pos": 1,
+            "fp": 5,
+            "neg": 306,
+            "sameListingFP": 0,
+            "sameListingN": 18,
+            "sameGroupFP": 2,
+            "sameGroupN": 32
+          },
+          "cropRot": {
+            "queries": 18,
+            "top1": 3,
+            "pos": 3,
+            "fp": 3,
+            "neg": 306,
+            "sameListingFP": 2,
+            "sameListingN": 18,
+            "sameGroupFP": 0,
+            "sameGroupN": 32
+          },
+          "cropExposure": {
+            "queries": 18,
+            "top1": 0,
+            "pos": 1,
+            "fp": 8,
+            "neg": 306,
+            "sameListingFP": 2,
+            "sameListingN": 18,
+            "sameGroupFP": 2,
+            "sameGroupN": 32
+          },
+          "rectangle": {
+            "queries": 18,
+            "top1": 3,
+            "pos": 4,
+            "fp": 5,
+            "neg": 306,
+            "sameListingFP": 0,
+            "sameListingN": 18,
+            "sameGroupFP": 2,
+            "sameGroupN": 32
+          }
+        }
+      },
+      "pooled": {
+        "fixed": {
+          "queries": 180,
+          "top1": 80,
+          "pos": 72,
+          "fp": 23,
+          "neg": 5400,
+          "sameListingFP": 0,
+          "sameListingN": 180,
+          "sameGroupFP": 23,
+          "sameGroupN": 320
+        },
+        "fitted": {
+          "queries": 180,
+          "top1": 80,
+          "pos": 83,
+          "fp": 140,
+          "neg": 5400,
+          "sameListingFP": 18,
+          "sameListingN": 180,
+          "sameGroupFP": 44,
+          "sameGroupN": 320
+        },
+        "variants": {
+          "identity": {
+            "queries": 18,
+            "top1": 18,
+            "pos": 18,
+            "fp": 22,
+            "neg": 540,
+            "sameListingFP": 4,
+            "sameListingN": 18,
+            "sameGroupFP": 8,
+            "sameGroupN": 32
+          },
+          "exposure": {
+            "queries": 18,
+            "top1": 18,
+            "pos": 18,
+            "fp": 23,
+            "neg": 540,
+            "sameListingFP": 4,
+            "sameListingN": 18,
+            "sameGroupFP": 8,
+            "sameGroupN": 32
+          },
+          "mirror": {
+            "queries": 18,
+            "top1": 18,
+            "pos": 18,
+            "fp": 23,
+            "neg": 540,
+            "sameListingFP": 3,
+            "sameListingN": 18,
+            "sameGroupFP": 9,
+            "sameGroupN": 32
+          },
+          "rot90": {
+            "queries": 18,
+            "top1": 18,
+            "pos": 18,
+            "fp": 25,
+            "neg": 540,
+            "sameListingFP": 2,
+            "sameListingN": 18,
+            "sameGroupFP": 10,
+            "sameGroupN": 32
+          },
+          "crop76": {
+            "queries": 18,
+            "top1": 2,
+            "pos": 1,
+            "fp": 9,
+            "neg": 540,
+            "sameListingFP": 0,
+            "sameListingN": 18,
+            "sameGroupFP": 0,
+            "sameGroupN": 32
+          },
+          "off62": {
+            "queries": 18,
+            "top1": 0,
+            "pos": 1,
+            "fp": 8,
+            "neg": 540,
+            "sameListingFP": 1,
+            "sameListingN": 18,
+            "sameGroupFP": 3,
+            "sameGroupN": 32
+          },
+          "off46": {
+            "queries": 18,
+            "top1": 1,
+            "pos": 1,
+            "fp": 7,
+            "neg": 540,
+            "sameListingFP": 0,
+            "sameListingN": 18,
+            "sameGroupFP": 2,
+            "sameGroupN": 32
+          },
+          "cropRot": {
+            "queries": 18,
+            "top1": 2,
+            "pos": 3,
+            "fp": 5,
+            "neg": 540,
+            "sameListingFP": 2,
+            "sameListingN": 18,
+            "sameGroupFP": 0,
+            "sameGroupN": 32
+          },
+          "cropExposure": {
+            "queries": 18,
+            "top1": 0,
+            "pos": 1,
+            "fp": 11,
+            "neg": 540,
+            "sameListingFP": 2,
+            "sameListingN": 18,
+            "sameGroupFP": 2,
+            "sameGroupN": 32
+          },
+          "rectangle": {
+            "queries": 18,
+            "top1": 3,
+            "pos": 4,
+            "fp": 7,
+            "neg": 540,
+            "sameListingFP": 0,
+            "sameListingN": 18,
+            "sameGroupFP": 2,
+            "sameGroupN": 32
+          }
+        }
+      }
+    },
+    "bank": {
+      "dev": {
+        "fixed": {
+          "queries": 130,
+          "top1": 86,
+          "pos": 76,
+          "fp": 1,
+          "neg": 1560,
+          "sameListingFP": 0,
+          "sameListingN": 0,
+          "sameGroupFP": 0,
+          "sameGroupN": 0
+        },
+        "fitted": {
+          "queries": 130,
+          "top1": 86,
+          "pos": 81,
+          "fp": 6,
+          "neg": 1560,
+          "sameListingFP": 0,
+          "sameListingN": 0,
+          "sameGroupFP": 0,
+          "sameGroupN": 0
+        },
+        "variants": {
+          "identity": {
+            "queries": 13,
+            "top1": 13,
+            "pos": 13,
+            "fp": 0,
+            "neg": 156,
+            "sameListingFP": 0,
+            "sameListingN": 0,
+            "sameGroupFP": 0,
+            "sameGroupN": 0
+          },
+          "exposure": {
+            "queries": 13,
+            "top1": 13,
+            "pos": 13,
+            "fp": 0,
+            "neg": 156,
+            "sameListingFP": 0,
+            "sameListingN": 0,
+            "sameGroupFP": 0,
+            "sameGroupN": 0
+          },
+          "mirror": {
+            "queries": 13,
+            "top1": 13,
+            "pos": 13,
+            "fp": 2,
+            "neg": 156,
+            "sameListingFP": 0,
+            "sameListingN": 0,
+            "sameGroupFP": 0,
+            "sameGroupN": 0
+          },
+          "rot90": {
+            "queries": 13,
+            "top1": 13,
+            "pos": 13,
+            "fp": 3,
+            "neg": 156,
+            "sameListingFP": 0,
+            "sameListingN": 0,
+            "sameGroupFP": 0,
+            "sameGroupN": 0
+          },
+          "crop76": {
+            "queries": 13,
+            "top1": 13,
+            "pos": 13,
+            "fp": 0,
+            "neg": 156,
+            "sameListingFP": 0,
+            "sameListingN": 0,
+            "sameGroupFP": 0,
+            "sameGroupN": 0
+          },
+          "off62": {
+            "queries": 13,
+            "top1": 1,
+            "pos": 0,
+            "fp": 0,
+            "neg": 156,
+            "sameListingFP": 0,
+            "sameListingN": 0,
+            "sameGroupFP": 0,
+            "sameGroupN": 0
+          },
+          "off46": {
+            "queries": 13,
+            "top1": 0,
+            "pos": 0,
+            "fp": 0,
+            "neg": 156,
+            "sameListingFP": 0,
+            "sameListingN": 0,
+            "sameGroupFP": 0,
+            "sameGroupN": 0
+          },
+          "cropRot": {
+            "queries": 13,
+            "top1": 12,
+            "pos": 12,
+            "fp": 0,
+            "neg": 156,
+            "sameListingFP": 0,
+            "sameListingN": 0,
+            "sameGroupFP": 0,
+            "sameGroupN": 0
+          },
+          "cropExposure": {
+            "queries": 13,
+            "top1": 2,
+            "pos": 0,
+            "fp": 0,
+            "neg": 156,
+            "sameListingFP": 0,
+            "sameListingN": 0,
+            "sameGroupFP": 0,
+            "sameGroupN": 0
+          },
+          "rectangle": {
+            "queries": 13,
+            "top1": 6,
+            "pos": 4,
+            "fp": 1,
+            "neg": 156,
+            "sameListingFP": 0,
+            "sameListingN": 0,
+            "sameGroupFP": 0,
+            "sameGroupN": 0
+          }
+        }
+      },
+      "abo": {
+        "fixed": {
+          "queries": 180,
+          "top1": 112,
+          "pos": 109,
+          "fp": 55,
+          "neg": 3060,
+          "sameListingFP": 5,
+          "sameListingN": 180,
+          "sameGroupFP": 34,
+          "sameGroupN": 320
+        },
+        "fitted": {
+          "queries": 180,
+          "top1": 112,
+          "pos": 119,
+          "fp": 137,
+          "neg": 3060,
+          "sameListingFP": 17,
+          "sameListingN": 180,
+          "sameGroupFP": 54,
+          "sameGroupN": 320
+        },
+        "variants": {
+          "identity": {
+            "queries": 18,
+            "top1": 18,
+            "pos": 18,
+            "fp": 15,
+            "neg": 306,
+            "sameListingFP": 3,
+            "sameListingN": 18,
+            "sameGroupFP": 8,
+            "sameGroupN": 32
+          },
+          "exposure": {
+            "queries": 18,
+            "top1": 18,
+            "pos": 18,
+            "fp": 18,
+            "neg": 306,
+            "sameListingFP": 2,
+            "sameListingN": 18,
+            "sameGroupFP": 8,
+            "sameGroupN": 32
+          },
+          "mirror": {
+            "queries": 18,
+            "top1": 18,
+            "pos": 18,
+            "fp": 22,
+            "neg": 306,
+            "sameListingFP": 3,
+            "sameListingN": 18,
+            "sameGroupFP": 10,
+            "sameGroupN": 32
+          },
+          "rot90": {
+            "queries": 18,
+            "top1": 18,
+            "pos": 18,
+            "fp": 21,
+            "neg": 306,
+            "sameListingFP": 2,
+            "sameListingN": 18,
+            "sameGroupFP": 9,
+            "sameGroupN": 32
+          },
+          "crop76": {
+            "queries": 18,
+            "top1": 15,
+            "pos": 16,
+            "fp": 13,
+            "neg": 306,
+            "sameListingFP": 2,
+            "sameListingN": 18,
+            "sameGroupFP": 5,
+            "sameGroupN": 32
+          },
+          "off62": {
+            "queries": 18,
+            "top1": 2,
+            "pos": 4,
+            "fp": 7,
+            "neg": 306,
+            "sameListingFP": 1,
+            "sameListingN": 18,
+            "sameGroupFP": 0,
+            "sameGroupN": 32
+          },
+          "off46": {
+            "queries": 18,
+            "top1": 1,
+            "pos": 3,
+            "fp": 11,
+            "neg": 306,
+            "sameListingFP": 1,
+            "sameListingN": 18,
+            "sameGroupFP": 4,
+            "sameGroupN": 32
+          },
+          "cropRot": {
+            "queries": 18,
+            "top1": 15,
+            "pos": 16,
+            "fp": 10,
+            "neg": 306,
+            "sameListingFP": 2,
+            "sameListingN": 18,
+            "sameGroupFP": 5,
+            "sameGroupN": 32
+          },
+          "cropExposure": {
+            "queries": 18,
+            "top1": 0,
+            "pos": 2,
+            "fp": 10,
+            "neg": 306,
+            "sameListingFP": 1,
+            "sameListingN": 18,
+            "sameGroupFP": 1,
+            "sameGroupN": 32
+          },
+          "rectangle": {
+            "queries": 18,
+            "top1": 7,
+            "pos": 6,
+            "fp": 10,
+            "neg": 306,
+            "sameListingFP": 0,
+            "sameListingN": 18,
+            "sameGroupFP": 4,
+            "sameGroupN": 32
+          }
+        }
+      },
+      "pooled": {
+        "fixed": {
+          "queries": 180,
+          "top1": 112,
+          "pos": 109,
+          "fp": 56,
+          "neg": 5400,
+          "sameListingFP": 5,
+          "sameListingN": 180,
+          "sameGroupFP": 34,
+          "sameGroupN": 320
+        },
+        "fitted": {
+          "queries": 180,
+          "top1": 112,
+          "pos": 119,
+          "fp": 146,
+          "neg": 5400,
+          "sameListingFP": 17,
+          "sameListingN": 180,
+          "sameGroupFP": 54,
+          "sameGroupN": 320
+        },
+        "variants": {
+          "identity": {
+            "queries": 18,
+            "top1": 18,
+            "pos": 18,
+            "fp": 16,
+            "neg": 540,
+            "sameListingFP": 3,
+            "sameListingN": 18,
+            "sameGroupFP": 8,
+            "sameGroupN": 32
+          },
+          "exposure": {
+            "queries": 18,
+            "top1": 18,
+            "pos": 18,
+            "fp": 18,
+            "neg": 540,
+            "sameListingFP": 2,
+            "sameListingN": 18,
+            "sameGroupFP": 8,
+            "sameGroupN": 32
+          },
+          "mirror": {
+            "queries": 18,
+            "top1": 18,
+            "pos": 18,
+            "fp": 24,
+            "neg": 540,
+            "sameListingFP": 3,
+            "sameListingN": 18,
+            "sameGroupFP": 10,
+            "sameGroupN": 32
+          },
+          "rot90": {
+            "queries": 18,
+            "top1": 18,
+            "pos": 18,
+            "fp": 21,
+            "neg": 540,
+            "sameListingFP": 2,
+            "sameListingN": 18,
+            "sameGroupFP": 9,
+            "sameGroupN": 32
+          },
+          "crop76": {
+            "queries": 18,
+            "top1": 15,
+            "pos": 16,
+            "fp": 15,
+            "neg": 540,
+            "sameListingFP": 2,
+            "sameListingN": 18,
+            "sameGroupFP": 5,
+            "sameGroupN": 32
+          },
+          "off62": {
+            "queries": 18,
+            "top1": 2,
+            "pos": 4,
+            "fp": 8,
+            "neg": 540,
+            "sameListingFP": 1,
+            "sameListingN": 18,
+            "sameGroupFP": 0,
+            "sameGroupN": 32
+          },
+          "off46": {
+            "queries": 18,
+            "top1": 1,
+            "pos": 3,
+            "fp": 11,
+            "neg": 540,
+            "sameListingFP": 1,
+            "sameListingN": 18,
+            "sameGroupFP": 4,
+            "sameGroupN": 32
+          },
+          "cropRot": {
+            "queries": 18,
+            "top1": 15,
+            "pos": 16,
+            "fp": 11,
+            "neg": 540,
+            "sameListingFP": 2,
+            "sameListingN": 18,
+            "sameGroupFP": 5,
+            "sameGroupN": 32
+          },
+          "cropExposure": {
+            "queries": 18,
+            "top1": 0,
+            "pos": 2,
+            "fp": 12,
+            "neg": 540,
+            "sameListingFP": 1,
+            "sameListingN": 18,
+            "sameGroupFP": 1,
+            "sameGroupN": 32
+          },
+          "rectangle": {
+            "queries": 18,
+            "top1": 7,
+            "pos": 6,
+            "fp": 10,
+            "neg": 540,
+            "sameListingFP": 0,
+            "sameListingN": 18,
+            "sameGroupFP": 4,
+            "sameGroupN": 32
+          }
+        }
+      }
+    },
+    "ncc": {
+      "dev": {
+        "fixed": {
+          "queries": 130,
+          "top1": 110,
+          "pos": 117,
+          "fp": 582,
+          "neg": 1560,
+          "sameListingFP": 0,
+          "sameListingN": 0,
+          "sameGroupFP": 0,
+          "sameGroupN": 0
+        },
+        "fitted": {
+          "queries": 130,
+          "top1": 110,
+          "pos": 82,
+          "fp": 4,
+          "neg": 1560,
+          "sameListingFP": 0,
+          "sameListingN": 0,
+          "sameGroupFP": 0,
+          "sameGroupN": 0
+        },
+        "variants": {
+          "identity": {
+            "queries": 13,
+            "top1": 13,
+            "pos": 13,
+            "fp": 0,
+            "neg": 156,
+            "sameListingFP": 0,
+            "sameListingN": 0,
+            "sameGroupFP": 0,
+            "sameGroupN": 0
+          },
+          "exposure": {
+            "queries": 13,
+            "top1": 13,
+            "pos": 13,
+            "fp": 0,
+            "neg": 156,
+            "sameListingFP": 0,
+            "sameListingN": 0,
+            "sameGroupFP": 0,
+            "sameGroupN": 0
+          },
+          "mirror": {
+            "queries": 13,
+            "top1": 13,
+            "pos": 13,
+            "fp": 0,
+            "neg": 156,
+            "sameListingFP": 0,
+            "sameListingN": 0,
+            "sameGroupFP": 0,
+            "sameGroupN": 0
+          },
+          "rot90": {
+            "queries": 13,
+            "top1": 13,
+            "pos": 13,
+            "fp": 0,
+            "neg": 156,
+            "sameListingFP": 0,
+            "sameListingN": 0,
+            "sameGroupFP": 0,
+            "sameGroupN": 0
+          },
+          "crop76": {
+            "queries": 13,
+            "top1": 13,
+            "pos": 12,
+            "fp": 1,
+            "neg": 156,
+            "sameListingFP": 0,
+            "sameListingN": 0,
+            "sameGroupFP": 0,
+            "sameGroupN": 0
+          },
+          "off62": {
+            "queries": 13,
+            "top1": 9,
+            "pos": 0,
+            "fp": 0,
+            "neg": 156,
+            "sameListingFP": 0,
+            "sameListingN": 0,
+            "sameGroupFP": 0,
+            "sameGroupN": 0
+          },
+          "off46": {
+            "queries": 13,
+            "top1": 3,
+            "pos": 2,
+            "fp": 2,
+            "neg": 156,
+            "sameListingFP": 0,
+            "sameListingN": 0,
+            "sameGroupFP": 0,
+            "sameGroupN": 0
+          },
+          "cropRot": {
+            "queries": 13,
+            "top1": 13,
+            "pos": 12,
+            "fp": 1,
+            "neg": 156,
+            "sameListingFP": 0,
+            "sameListingN": 0,
+            "sameGroupFP": 0,
+            "sameGroupN": 0
+          },
+          "cropExposure": {
+            "queries": 13,
+            "top1": 8,
+            "pos": 0,
+            "fp": 0,
+            "neg": 156,
+            "sameListingFP": 0,
+            "sameListingN": 0,
+            "sameGroupFP": 0,
+            "sameGroupN": 0
+          },
+          "rectangle": {
+            "queries": 13,
+            "top1": 12,
+            "pos": 4,
+            "fp": 0,
+            "neg": 156,
+            "sameListingFP": 0,
+            "sameListingN": 0,
+            "sameGroupFP": 0,
+            "sameGroupN": 0
+          }
+        }
+      },
+      "abo": {
+        "fixed": {
+          "queries": 180,
+          "top1": 146,
+          "pos": 177,
+          "fp": 2029,
+          "neg": 3060,
+          "sameListingFP": 119,
+          "sameListingN": 180,
+          "sameGroupFP": 244,
+          "sameGroupN": 320
+        },
+        "fitted": {
+          "queries": 180,
+          "top1": 146,
+          "pos": 112,
+          "fp": 55,
+          "neg": 3060,
+          "sameListingFP": 3,
+          "sameListingN": 180,
+          "sameGroupFP": 39,
+          "sameGroupN": 320
+        },
+        "variants": {
+          "identity": {
+            "queries": 18,
+            "top1": 18,
+            "pos": 18,
+            "fp": 8,
+            "neg": 306,
+            "sameListingFP": 0,
+            "sameListingN": 18,
+            "sameGroupFP": 6,
+            "sameGroupN": 32
+          },
+          "exposure": {
+            "queries": 18,
+            "top1": 18,
+            "pos": 18,
+            "fp": 6,
+            "neg": 306,
+            "sameListingFP": 0,
+            "sameListingN": 18,
+            "sameGroupFP": 5,
+            "sameGroupN": 32
+          },
+          "mirror": {
+            "queries": 18,
+            "top1": 18,
+            "pos": 18,
+            "fp": 8,
+            "neg": 306,
+            "sameListingFP": 0,
+            "sameListingN": 18,
+            "sameGroupFP": 6,
+            "sameGroupN": 32
+          },
+          "rot90": {
+            "queries": 18,
+            "top1": 18,
+            "pos": 18,
+            "fp": 8,
+            "neg": 306,
+            "sameListingFP": 0,
+            "sameListingN": 18,
+            "sameGroupFP": 6,
+            "sameGroupN": 32
+          },
+          "crop76": {
+            "queries": 18,
+            "top1": 17,
+            "pos": 15,
+            "fp": 5,
+            "neg": 306,
+            "sameListingFP": 0,
+            "sameListingN": 18,
+            "sameGroupFP": 4,
+            "sameGroupN": 32
+          },
+          "off62": {
+            "queries": 18,
+            "top1": 9,
+            "pos": 0,
+            "fp": 5,
+            "neg": 306,
+            "sameListingFP": 2,
+            "sameListingN": 18,
+            "sameGroupFP": 2,
+            "sameGroupN": 32
+          },
+          "off46": {
+            "queries": 18,
+            "top1": 7,
+            "pos": 3,
+            "fp": 4,
+            "neg": 306,
+            "sameListingFP": 0,
+            "sameListingN": 18,
+            "sameGroupFP": 2,
+            "sameGroupN": 32
+          },
+          "cropRot": {
+            "queries": 18,
+            "top1": 17,
+            "pos": 15,
+            "fp": 5,
+            "neg": 306,
+            "sameListingFP": 0,
+            "sameListingN": 18,
+            "sameGroupFP": 4,
+            "sameGroupN": 32
+          },
+          "cropExposure": {
+            "queries": 18,
+            "top1": 11,
+            "pos": 0,
+            "fp": 3,
+            "neg": 306,
+            "sameListingFP": 1,
+            "sameListingN": 18,
+            "sameGroupFP": 1,
+            "sameGroupN": 32
+          },
+          "rectangle": {
+            "queries": 18,
+            "top1": 13,
+            "pos": 7,
+            "fp": 3,
+            "neg": 306,
+            "sameListingFP": 0,
+            "sameListingN": 18,
+            "sameGroupFP": 3,
+            "sameGroupN": 32
+          }
+        }
+      },
+      "pooled": {
+        "fixed": {
+          "queries": 180,
+          "top1": 145,
+          "pos": 177,
+          "fp": 3013,
+          "neg": 5400,
+          "sameListingFP": 119,
+          "sameListingN": 180,
+          "sameGroupFP": 244,
+          "sameGroupN": 320
+        },
+        "fitted": {
+          "queries": 180,
+          "top1": 145,
+          "pos": 112,
+          "fp": 58,
+          "neg": 5400,
+          "sameListingFP": 3,
+          "sameListingN": 180,
+          "sameGroupFP": 39,
+          "sameGroupN": 320
+        },
+        "variants": {
+          "identity": {
+            "queries": 18,
+            "top1": 18,
+            "pos": 18,
+            "fp": 8,
+            "neg": 540,
+            "sameListingFP": 0,
+            "sameListingN": 18,
+            "sameGroupFP": 6,
+            "sameGroupN": 32
+          },
+          "exposure": {
+            "queries": 18,
+            "top1": 18,
+            "pos": 18,
+            "fp": 6,
+            "neg": 540,
+            "sameListingFP": 0,
+            "sameListingN": 18,
+            "sameGroupFP": 5,
+            "sameGroupN": 32
+          },
+          "mirror": {
+            "queries": 18,
+            "top1": 18,
+            "pos": 18,
+            "fp": 8,
+            "neg": 540,
+            "sameListingFP": 0,
+            "sameListingN": 18,
+            "sameGroupFP": 6,
+            "sameGroupN": 32
+          },
+          "rot90": {
+            "queries": 18,
+            "top1": 18,
+            "pos": 18,
+            "fp": 8,
+            "neg": 540,
+            "sameListingFP": 0,
+            "sameListingN": 18,
+            "sameGroupFP": 6,
+            "sameGroupN": 32
+          },
+          "crop76": {
+            "queries": 18,
+            "top1": 17,
+            "pos": 15,
+            "fp": 5,
+            "neg": 540,
+            "sameListingFP": 0,
+            "sameListingN": 18,
+            "sameGroupFP": 4,
+            "sameGroupN": 32
+          },
+          "off62": {
+            "queries": 18,
+            "top1": 8,
+            "pos": 0,
+            "fp": 7,
+            "neg": 540,
+            "sameListingFP": 2,
+            "sameListingN": 18,
+            "sameGroupFP": 2,
+            "sameGroupN": 32
+          },
+          "off46": {
+            "queries": 18,
+            "top1": 7,
+            "pos": 3,
+            "fp": 4,
+            "neg": 540,
+            "sameListingFP": 0,
+            "sameListingN": 18,
+            "sameGroupFP": 2,
+            "sameGroupN": 32
+          },
+          "cropRot": {
+            "queries": 18,
+            "top1": 17,
+            "pos": 15,
+            "fp": 5,
+            "neg": 540,
+            "sameListingFP": 0,
+            "sameListingN": 18,
+            "sameGroupFP": 4,
+            "sameGroupN": 32
+          },
+          "cropExposure": {
+            "queries": 18,
+            "top1": 11,
+            "pos": 0,
+            "fp": 4,
+            "neg": 540,
+            "sameListingFP": 1,
+            "sameListingN": 18,
+            "sameGroupFP": 1,
+            "sameGroupN": 32
+          },
+          "rectangle": {
+            "queries": 18,
+            "top1": 13,
+            "pos": 7,
+            "fp": 3,
+            "neg": 540,
+            "sameListingFP": 0,
+            "sameListingN": 18,
+            "sameGroupFP": 3,
+            "sameGroupN": 32
+          }
+        }
+      }
+    },
+    "combo": {
+      "dev": {
+        "fixed": {
+          "queries": 130,
+          "top1": 93,
+          "pos": 76,
+          "fp": 0,
+          "neg": 1560,
+          "sameListingFP": 0,
+          "sameListingN": 0,
+          "sameGroupFP": 0,
+          "sameGroupN": 0
+        },
+        "fitted": {
+          "queries": 130,
+          "top1": 93,
+          "pos": 81,
+          "fp": 0,
+          "neg": 1560,
+          "sameListingFP": 0,
+          "sameListingN": 0,
+          "sameGroupFP": 0,
+          "sameGroupN": 0
+        },
+        "variants": {
+          "identity": {
+            "queries": 13,
+            "top1": 13,
+            "pos": 13,
+            "fp": 0,
+            "neg": 156,
+            "sameListingFP": 0,
+            "sameListingN": 0,
+            "sameGroupFP": 0,
+            "sameGroupN": 0
+          },
+          "exposure": {
+            "queries": 13,
+            "top1": 13,
+            "pos": 13,
+            "fp": 0,
+            "neg": 156,
+            "sameListingFP": 0,
+            "sameListingN": 0,
+            "sameGroupFP": 0,
+            "sameGroupN": 0
+          },
+          "mirror": {
+            "queries": 13,
+            "top1": 13,
+            "pos": 13,
+            "fp": 0,
+            "neg": 156,
+            "sameListingFP": 0,
+            "sameListingN": 0,
+            "sameGroupFP": 0,
+            "sameGroupN": 0
+          },
+          "rot90": {
+            "queries": 13,
+            "top1": 13,
+            "pos": 13,
+            "fp": 0,
+            "neg": 156,
+            "sameListingFP": 0,
+            "sameListingN": 0,
+            "sameGroupFP": 0,
+            "sameGroupN": 0
+          },
+          "crop76": {
+            "queries": 13,
+            "top1": 13,
+            "pos": 13,
+            "fp": 0,
+            "neg": 156,
+            "sameListingFP": 0,
+            "sameListingN": 0,
+            "sameGroupFP": 0,
+            "sameGroupN": 0
+          },
+          "off62": {
+            "queries": 13,
+            "top1": 2,
+            "pos": 0,
+            "fp": 0,
+            "neg": 156,
+            "sameListingFP": 0,
+            "sameListingN": 0,
+            "sameGroupFP": 0,
+            "sameGroupN": 0
+          },
+          "off46": {
+            "queries": 13,
+            "top1": 2,
+            "pos": 0,
+            "fp": 0,
+            "neg": 156,
+            "sameListingFP": 0,
+            "sameListingN": 0,
+            "sameGroupFP": 0,
+            "sameGroupN": 0
+          },
+          "cropRot": {
+            "queries": 13,
+            "top1": 12,
+            "pos": 12,
+            "fp": 0,
+            "neg": 156,
+            "sameListingFP": 0,
+            "sameListingN": 0,
+            "sameGroupFP": 0,
+            "sameGroupN": 0
+          },
+          "cropExposure": {
+            "queries": 13,
+            "top1": 3,
+            "pos": 0,
+            "fp": 0,
+            "neg": 156,
+            "sameListingFP": 0,
+            "sameListingN": 0,
+            "sameGroupFP": 0,
+            "sameGroupN": 0
+          },
+          "rectangle": {
+            "queries": 13,
+            "top1": 9,
+            "pos": 4,
+            "fp": 0,
+            "neg": 156,
+            "sameListingFP": 0,
+            "sameListingN": 0,
+            "sameGroupFP": 0,
+            "sameGroupN": 0
+          }
+        }
+      },
+      "abo": {
+        "fixed": {
+          "queries": 180,
+          "top1": 119,
+          "pos": 109,
+          "fp": 48,
+          "neg": 3060,
+          "sameListingFP": 4,
+          "sameListingN": 180,
+          "sameGroupFP": 34,
+          "sameGroupN": 320
+        },
+        "fitted": {
+          "queries": 180,
+          "top1": 119,
+          "pos": 119,
+          "fp": 106,
+          "neg": 3060,
+          "sameListingFP": 15,
+          "sameListingN": 180,
+          "sameGroupFP": 51,
+          "sameGroupN": 320
+        },
+        "variants": {
+          "identity": {
+            "queries": 18,
+            "top1": 18,
+            "pos": 18,
+            "fp": 12,
+            "neg": 306,
+            "sameListingFP": 3,
+            "sameListingN": 18,
+            "sameGroupFP": 7,
+            "sameGroupN": 32
+          },
+          "exposure": {
+            "queries": 18,
+            "top1": 18,
+            "pos": 18,
+            "fp": 15,
+            "neg": 306,
+            "sameListingFP": 2,
+            "sameListingN": 18,
+            "sameGroupFP": 8,
+            "sameGroupN": 32
+          },
+          "mirror": {
+            "queries": 18,
+            "top1": 18,
+            "pos": 18,
+            "fp": 16,
+            "neg": 306,
+            "sameListingFP": 2,
+            "sameListingN": 18,
+            "sameGroupFP": 10,
+            "sameGroupN": 32
+          },
+          "rot90": {
+            "queries": 18,
+            "top1": 18,
+            "pos": 18,
+            "fp": 16,
+            "neg": 306,
+            "sameListingFP": 2,
+            "sameListingN": 18,
+            "sameGroupFP": 9,
+            "sameGroupN": 32
+          },
+          "crop76": {
+            "queries": 18,
+            "top1": 15,
+            "pos": 16,
+            "fp": 12,
+            "neg": 306,
+            "sameListingFP": 2,
+            "sameListingN": 18,
+            "sameGroupFP": 5,
+            "sameGroupN": 32
+          },
+          "off62": {
+            "queries": 18,
+            "top1": 3,
+            "pos": 4,
+            "fp": 5,
+            "neg": 306,
+            "sameListingFP": 1,
+            "sameListingN": 18,
+            "sameGroupFP": 0,
+            "sameGroupN": 32
+          },
+          "off46": {
+            "queries": 18,
+            "top1": 1,
+            "pos": 3,
+            "fp": 8,
+            "neg": 306,
+            "sameListingFP": 1,
+            "sameListingN": 18,
+            "sameGroupFP": 3,
+            "sameGroupN": 32
+          },
+          "cropRot": {
+            "queries": 18,
+            "top1": 16,
+            "pos": 16,
+            "fp": 9,
+            "neg": 306,
+            "sameListingFP": 1,
+            "sameListingN": 18,
+            "sameGroupFP": 5,
+            "sameGroupN": 32
+          },
+          "cropExposure": {
+            "queries": 18,
+            "top1": 4,
+            "pos": 2,
+            "fp": 6,
+            "neg": 306,
+            "sameListingFP": 1,
+            "sameListingN": 18,
+            "sameGroupFP": 1,
+            "sameGroupN": 32
+          },
+          "rectangle": {
+            "queries": 18,
+            "top1": 8,
+            "pos": 6,
+            "fp": 7,
+            "neg": 306,
+            "sameListingFP": 0,
+            "sameListingN": 18,
+            "sameGroupFP": 3,
+            "sameGroupN": 32
+          }
+        }
+      },
+      "pooled": {
+        "fixed": {
+          "queries": 180,
+          "top1": 116,
+          "pos": 109,
+          "fp": 48,
+          "neg": 5400,
+          "sameListingFP": 4,
+          "sameListingN": 180,
+          "sameGroupFP": 34,
+          "sameGroupN": 320
+        },
+        "fitted": {
+          "queries": 180,
+          "top1": 116,
+          "pos": 119,
+          "fp": 111,
+          "neg": 5400,
+          "sameListingFP": 15,
+          "sameListingN": 180,
+          "sameGroupFP": 51,
+          "sameGroupN": 320
+        },
+        "variants": {
+          "identity": {
+            "queries": 18,
+            "top1": 18,
+            "pos": 18,
+            "fp": 13,
+            "neg": 540,
+            "sameListingFP": 3,
+            "sameListingN": 18,
+            "sameGroupFP": 7,
+            "sameGroupN": 32
+          },
+          "exposure": {
+            "queries": 18,
+            "top1": 18,
+            "pos": 18,
+            "fp": 15,
+            "neg": 540,
+            "sameListingFP": 2,
+            "sameListingN": 18,
+            "sameGroupFP": 8,
+            "sameGroupN": 32
+          },
+          "mirror": {
+            "queries": 18,
+            "top1": 18,
+            "pos": 18,
+            "fp": 18,
+            "neg": 540,
+            "sameListingFP": 2,
+            "sameListingN": 18,
+            "sameGroupFP": 10,
+            "sameGroupN": 32
+          },
+          "rot90": {
+            "queries": 18,
+            "top1": 18,
+            "pos": 18,
+            "fp": 16,
+            "neg": 540,
+            "sameListingFP": 2,
+            "sameListingN": 18,
+            "sameGroupFP": 9,
+            "sameGroupN": 32
+          },
+          "crop76": {
+            "queries": 18,
+            "top1": 15,
+            "pos": 16,
+            "fp": 13,
+            "neg": 540,
+            "sameListingFP": 2,
+            "sameListingN": 18,
+            "sameGroupFP": 5,
+            "sameGroupN": 32
+          },
+          "off62": {
+            "queries": 18,
+            "top1": 3,
+            "pos": 4,
+            "fp": 5,
+            "neg": 540,
+            "sameListingFP": 1,
+            "sameListingN": 18,
+            "sameGroupFP": 0,
+            "sameGroupN": 32
+          },
+          "off46": {
+            "queries": 18,
+            "top1": 1,
+            "pos": 3,
+            "fp": 8,
+            "neg": 540,
+            "sameListingFP": 1,
+            "sameListingN": 18,
+            "sameGroupFP": 3,
+            "sameGroupN": 32
+          },
+          "cropRot": {
+            "queries": 18,
+            "top1": 16,
+            "pos": 16,
+            "fp": 9,
+            "neg": 540,
+            "sameListingFP": 1,
+            "sameListingN": 18,
+            "sameGroupFP": 5,
+            "sameGroupN": 32
+          },
+          "cropExposure": {
+            "queries": 18,
+            "top1": 1,
+            "pos": 2,
+            "fp": 7,
+            "neg": 540,
+            "sameListingFP": 1,
+            "sameListingN": 18,
+            "sameGroupFP": 1,
+            "sameGroupN": 32
+          },
+          "rectangle": {
+            "queries": 18,
+            "top1": 8,
+            "pos": 6,
+            "fp": 7,
+            "neg": 540,
+            "sameListingFP": 0,
+            "sameListingN": 18,
+            "sameGroupFP": 3,
+            "sameGroupN": 32
+          }
+        }
+      }
+    }
+  },
+  "prior_hash_checks": {
+    "hashes": 169,
+    "mismatches": []
+  },
+  "source_commit": "add1e1c380a0bd3f557273898372f59a03db70b7",
+  "feature_sources": [
+    {
+      "file": "features-natural-0.json",
+      "sha": "7cab5bfb8423e051796cd048488a7fbe178e6bf7",
+      "count": 6
+    },
+    {
+      "file": "features-natural-1.json",
+      "sha": "ce56582242f90a9cbed975b0e37d40c24a93a3eb",
+      "count": 7
+    },
+    {
+      "file": "features-abo-0.json",
+      "sha": "e360cb37f79d288441c07f641bb723ec67ecff14",
+      "count": 9
+    },
+    {
+      "file": "features-abo-1.json",
+      "sha": "7a27f15f0bd4f9f428d78be59cececb69408754b",
+      "count": 9
+    }
+  ],
+  "row_files": [
+    "scores-dev.json",
+    "scores-abo-0.json",
+    "scores-abo-1.json"
+  ]
+}
