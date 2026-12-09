@@ -103,3 +103,6 @@ Zwei simulierte Gruppierungsiterationen, DINOv2 Smoke erfolgreich. BX226–240 n
 
 ## Teilcheckpoint BX245
 Lokale technische Qualitätsmessung und Gegenprüfung (Rolle, Ausgabegröße, Störungsart, Ortsunsicherheit). Keine neuronale Modell- oder Ästhetikabnahme. BX246–250 persönliche Relevanz folgt; offene Vergleichs- und Freigabegates BX226–245 bleiben aktiv.
+
+## Teilcheckpoint BX250 und Zusatz BX245-Z1
+BX245-Z1 zusätzliche Motivschutz-/Crop-Gegenprobe; früheres BX245 unverändert. BX246–250 simulierte Expositions-/Feedback-Bias- und Präferenzdrift-Versuche; reale Nutzer, neuronale Modelle, native/kommerzielle Referenzen und formale Abnahme offen. BX251–255 Videoverständnis nächster unabhängiger Schwerpunkt. Archivdelta separat, Original BX245 lokal fehlt; keine künstliche Vollständigkeit.

@@ -1,0 +1,14 @@
+[
+ {"name":"astronaut.png","detail":[0.42,0.25],"context":[0.85,0.26],"box":[0.29,0.04,0.57,0.40],"intent":"preserve face"},
+ {"name":"camera.png","detail":[0.44,0.28],"context":[0.84,0.28],"box":[0.29,0.12,0.64,0.48],"intent":"preserve face and camera"},
+ {"name":"chelsea.png","detail":[0.47,0.44],"context":[0.85,0.76],"box":[0.29,0.19,0.77,0.90],"intent":"preserve eyes and nose"},
+ {"name":"coffee.png","detail":[0.50,0.32],"context":[0.85,0.19],"box":[0.26,0.02,0.70,0.57],"intent":"preserve cup"},
+ {"name":"rocket.jpg","detail":[0.50,0.55],"context":[0.84,0.40],"box":[0.47,0.27,0.55,0.95],"intent":"preserve central rocket"},
+ {"name":"motorcycle_left.png","detail":[0.57,0.62],"context":[0.85,0.18],"box":[0.10,0.33,0.93,0.91],"intent":"preserve motorcycle"},
+ {"name":"sk:china.jpg","detail":[0.33,0.40],"context":[0.84,0.21],"box":[0.11,0.07,0.55,0.88],"intent":"preserve pavilion"},
+ {"name":"sk:flower.jpg","detail":[0.47,0.52],"context":[0.84,0.19],"box":[0.24,0.17,0.70,0.85],"intent":"preserve upper flower"},
+ {"name":"gr:tower.jpg","detail":[0.56,0.49],"context":[0.16,0.23],"box":[0.20,0.13,0.91,0.98],"intent":"preserve tower structure"},
+ {"name":"gr:lion.jpg","detail":[0.46,0.36],"context":[0.17,0.80],"box":[0.26,0.03,0.69,0.66],"intent":"preserve lion head"},
+ {"name":"gr:cheetah.jpg","detail":[0.68,0.48],"context":[0.17,0.23],"box":[0.17,0.34,0.79,0.71],"intent":"preserve moving animal"},
+ {"name":"mp:grace_hopper.jpg","detail":[0.48,0.36],"context":[0.85,0.20],"box":[0.30,0.04,0.73,0.63],"intent":"preserve face and hat"}
+]

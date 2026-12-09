@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "as_of": "2026-12-09",
-  "last_checkpoint": 245,
+  "last_checkpoint": 250,
   "plan_type": "minimum_provisional",
   "packages": [
     {
@@ -65,7 +65,13 @@
       "end": 250,
       "phase": "Fotointelligenz",
       "topic": "Persönliche Relevanz",
-      "status": "planned"
+      "status": "checkpoint_partial",
+      "open": [
+        "Real independent user and trip preference judgments, user burden and consent",
+        "Actual native, commercial and stronger permitted personal-ranking comparisons",
+        "Preference drift and calibration on realistic dependent events, explicit control and reversible correction",
+        "Privacy and scope validation; no model selection"
+      ]
     },
     {
       "id": "BX251–255",
