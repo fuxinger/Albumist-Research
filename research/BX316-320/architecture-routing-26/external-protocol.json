@@ -1,0 +1,79 @@
+{
+  "anchor": "53e418f34ae691820cde420c40569f1a255e0d8b",
+  "source": "llama-farm/vision-sample-data",
+  "sourceCommit": "a427f1fe8f78663b606e45766ac9bd031dccca2b",
+  "selection": "Four specifically selected source images with individual Commons authors/license metadata verified from linked original pages; source repository declares resized copies, not full resolution. Two animal positives and two human-made negatives; no bird-positive. Labels are salient subject proxies, not exhaustive human album annotation. No previously known image bytes read or ranks seen during selection; family/near-dup and model pretraining overlap not ruled out. External exploratory diagnostic, not representative final holdout.",
+  "rows": [
+    {
+      "path": "cats/cats_11.jpg",
+      "blob": "d701ae6e6648ee799c05366b69be363a1929fb7d",
+      "bytes": 64285,
+      "truth": {
+        "birds": false,
+        "wildlife": true
+      },
+      "author": "Julián Monge-Nájera",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Black_male_domestic_cat_004.jpg"
+    },
+    {
+      "path": "none-of-the-above/misc_09.jpg",
+      "blob": "0a0ccf1f4904da2111a958dc97b65a27ff74147e",
+      "bytes": 63739,
+      "truth": {
+        "birds": false,
+        "wildlife": false
+      },
+      "author": "Brocken Inaglory",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_at_sunset_1.jpg"
+    },
+    {
+      "path": "none-of-the-above/misc_11.jpg",
+      "blob": "2eacacd51125bee6af0c75b07e7949c45c411afb",
+      "bytes": 118800,
+      "truth": {
+        "birds": false,
+        "wildlife": false
+      },
+      "author": "NASA",
+      "license": "US public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:LargeBinoTelescope_NASA.jpg"
+    },
+    {
+      "path": "none-of-the-above/misc_13.jpg",
+      "blob": "f1b878fc72ac96524c04459f82373691b3b5a597",
+      "bytes": 91046,
+      "truth": {
+        "birds": false,
+        "wildlife": true
+      },
+      "author": "Rhododendrites",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Monarch_butterfly_(70387).jpg"
+    }
+  ],
+  "models": [
+    {
+      "key": "s",
+      "repository": "google-coral/test_data",
+      "ref": "104342d2d3480b3e66203073dac24f4e2dbb4c41",
+      "path": "mobilenet_v1_0.25_128_quant.tflite",
+      "blob": "22b67d6a63753ad9907a4c8505632479ac439b94",
+      "sha256": "cb273c23ee76374b05b9583177e28aa19744858a7679c56a250e83d0333da785",
+      "code": "research/BX311-315/mobilenet-pilot-02/mobile.js",
+      "codeBlob": "fb497f2ba0311fe754d31ae5dbece2bcda6b314a"
+    },
+    {
+      "key": "h",
+      "repository": "google-coral/test_data",
+      "ref": "104342d2d3480b3e66203073dac24f4e2dbb4c41",
+      "path": "mobilenet_v1_0.5_160_quant.tflite",
+      "blob": "9e1cfe5f512774a651ce19aab416789463b69665",
+      "sha256": "3cc6d2ca460abd2e0f699a6d0d2550c6b61c6e3b0e27a3616e384ea74cb86f43",
+      "code": "research/BX316-320/capacity-03/mobile-half.js",
+      "codeBlob": "99f15dcfd68cc293420e9570121d2df83d0cdc80"
+    }
+  ],
+  "test": "Run each model on each image, compare exact source blob/SHA256, strict decoder and existing class ranks; preserve full logits and hashes. Apply all previously frozen dev-front candidates and baselines without tuning. No model selection, product claim or native costs. Use pinned byte versions; physical Git transfer only after provenance/dedup check. No cost or CI."
+}
