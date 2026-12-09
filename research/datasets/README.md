@@ -28,3 +28,7 @@ As of 949a94e4c06fe113c1219af5bf8db7e254e60b23: 33 actual files / 8,785,513 byte
 
 ## Update BX311–315 typed-affinity
 54 actual media files / 12,536,344 bytes: 19 natural photos (6,118,947 bytes), 33 ABO JPEGs (4,734,964 bytes), two encodings of one video (1,682,433 bytes). Fifteen additional pinned ABO views from g005/g010/g011, 2,149,342 bytes, 15/15 destination SHA256/length/blob readback, all strictly decoded. Original upstream indices still 675 reference records, not all acquired; 52 actual photo files have been decoded across completed experiments, not independent albums. Individual rights pending. See ../BX311-315/typed-affinity-01/REPORT.md. Catalogue relation labels only, not personal album ground truth. No new video acquisition or neural weights.
+
+
+## Update MobileNet pilot 02
+64 actual media files / 13,622,219 bytes: 19 natural photos (6,118,947 bytes), 43 ABO JPEGs (5,820,839 bytes), two video encodings (1,682,433 bytes). Ten additional pinned ABO views g012/g013, 1,085,875 bytes, destination SHA256/length/blob verified, all decoded and inferred with actual pinned MobileNet model. 62 photos decoded across studies, not independent albums. Individual rights pending. Model externally pinned, no redistribution. See ../BX311-315/mobilenet-pilot-02/REPORT.md. Original 675 reference records still not all acquired.

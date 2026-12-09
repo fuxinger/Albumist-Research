@@ -16,12 +16,14 @@ STAGES = {
     'stereo-copy': ('media', 'Reexecute natural stereo hard-negative copy regression'),
     'typed-affinity-replay': ('media', 'Verify multigranular affinity and corrupted-context results'),
     'typed-affinity-fresh': ('media', 'Decode and reexecute 31-photo typed-affinity study'),
+    'mobilenet-replay': ('media', 'Verify pinned neural embedding comparisons and rankings'),
+    'mobilenet-fresh': ('media', 'Reexecute actual MobileNet reference inference on 41 photographs'),
     'importer': ('tools', 'Offline staging controls; no download'),
 }
 PROFILES = {
     'all': list(STAGES),
-    'replay': ['archive-replay', 'media-integrity', 'photo-replay', 'crop-replay', 'localfeatures', 'typed-affinity-replay', 'importer'],
-    'git': ['media-integrity', 'photo-replay', 'crop-replay', 'photo-fresh', 'crop-fresh', 'localfeatures', 'stereo-copy', 'typed-affinity-replay', 'typed-affinity-fresh', 'importer'],
+    'replay': ['archive-replay', 'media-integrity', 'photo-replay', 'crop-replay', 'localfeatures', 'typed-affinity-replay', 'mobilenet-replay', 'importer'],
+    'git': ['media-integrity', 'photo-replay', 'crop-replay', 'photo-fresh', 'crop-fresh', 'localfeatures', 'stereo-copy', 'typed-affinity-replay', 'typed-affinity-fresh', 'mobilenet-replay', 'mobilenet-fresh', 'importer'],
 }
 # Historical bytes, not a claim that these algorithms meet quality targets.
 LOCAL_RESULT_SHA256 = 'e7e09ffe2a5dc6fecabe525fc94ef53c6b0d5ad7c1829c89557379c90f096057'
@@ -42,6 +44,7 @@ def main():
     p.add_argument('--source', type=Path)
     p.add_argument('--pin', type=Path)
     p.add_argument('--decoder', type=Path)
+    p.add_argument('--model', type=Path, help='Exact externally supplied pinned MobileNet TFLite checkpoint')
     p.add_argument('--jobs', type=int, choices=[1,2,3,4], default=3)
     p.add_argument('--timeout', type=int, default=1800, help='Outer timeout per stage in seconds')
     a = p.parse_args()
@@ -83,7 +86,7 @@ def main():
         status='PASS' if not any(codes) else 'BLOCKED' if codes[-1] in (124,127) else 'FAIL'
         return record(name,status,'' if status=='PASS' else 'See log',returncodes=codes,seconds=round(time.monotonic()-start,3),log=log.name)
     def path(x):return x.resolve() if x else None
-    prepared=path(a.prepared); source=path(a.source); pin=path(a.pin); resume=path(a.resume); delta=path(a.delta); decoder=path(a.decoder)
+    prepared=path(a.prepared); source=path(a.source); pin=path(a.pin); resume=path(a.resume); delta=path(a.delta); decoder=path(a.decoder); model=path(a.model)
     archive=any(s.startswith('archive-') for s in selected)
     # Legacy scripts use fixed temporary paths. Prevent concurrent pipeline invocations by this OS user.
     lock=Path('/tmp')/f'albumist-research-pipeline-{os.getuid()}.lock'
@@ -136,6 +139,10 @@ def main():
                 q=root/'research/BX311-315/typed-affinity-01/reproduce.cjs'
                 if name=='typed-affinity-fresh' and 'media-integrity' in by and by['media-integrity']['status']!='PASS':record(name,'BLOCKED','Media integrity did not pass');continue
                 execute(name,[[node,q]+(['--fresh',decoder] if name=='typed-affinity-fresh' else [])],[node,q]+([decoder] if name=='typed-affinity-fresh' else []))
+            elif name in ('mobilenet-replay','mobilenet-fresh'):
+                q=root/'research/BX311-315/mobilenet-pilot-02/reproduce.cjs'
+                if name=='mobilenet-fresh' and 'media-integrity' in by and by['media-integrity']['status']!='PASS':record(name,'BLOCKED','Media integrity did not pass');continue
+                execute(name,[[node,q]+(['--fresh',decoder,model] if name=='mobilenet-fresh' else [])],[node,q]+([decoder,model] if name=='mobilenet-fresh' else []))
             elif name=='importer':
                 execute(name,[[py,ds/'scale10k/test_stage.py']],[ds/'scale10k/test_stage.py',ds/'scale10k/stage_gld.py'])
     return int(any(r['status']!='PASS' for r in records))

@@ -248,14 +248,16 @@
       "phase": "Albumintelligenz",
       "topic": "Automatische semantische und multimodale Albumerkennung",
       "status": "planned",
-      "work_started": "typed-affinity-01: real catalogue relation and corrupted-context diagnostic, 31 decoded photographs, 15 newly acquired views, separate typed evidence output. No package checkpoint; actual semantic models, user intent and natural album validation remain pending.",
+      "work_started": "typed-affinity-01: real catalogue relation and corrupted-context diagnostic, 31 decoded photographs, 15 newly acquired views, separate typed evidence output. No package checkpoint; actual semantic models, user intent and natural album validation remain pending.; mobilenet-pilot-02 actual pretrained quantized ImageNet MobileNet inference on 41 photographs, 10 newly acquired family views; low recall, no selection.",
       "evidence": [
-        "research/BX311-315/typed-affinity-01/REPORT.md"
+        "research/BX311-315/typed-affinity-01/REPORT.md",
+        "research/BX311-315/mobilenet-pilot-02/REPORT.md"
       ],
       "open": [
         "Rights-cleared natural personal album/event benchmark and user-intent annotations; actual semantic/vision-language models, exact original and optimized OSS/commercial comparisons",
         "Independent source-family evaluation, missing/unreliable context, calibrated abstention with adequate recall; real multi-membership and privacy constraints",
-        "Native iPhone performance and human validation; no candidate selected"
+        "Native iPhone performance and human validation; no candidate selected",
+        "Official TFLite numeric equivalence; historical small MobileNet actual baseline insufficient; modern semantic models, independent natural album evaluation remain open."
       ]
     },
     {
