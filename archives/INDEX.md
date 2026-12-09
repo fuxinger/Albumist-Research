@@ -82,3 +82,7 @@ Historischer Quellen-Pin: `6b3646546a98bddc542591f2c8f9427b814389b4` (1220 Datei
 
 ## BX310-Z9 — Schutzregeln in Merge-Entwürfen
 - Albumist_FORSCHUNGSDELTA_BX245-Z1_BX310-Z9.zip — SHA256 `0fb028ac362c501e847828da617cfa689c43b82edcebb16ec8291b50d61a0087`, 11910455 Bytes, 36/36 neue, 385/385 Vorgänger (21 Stufen), gesamt 421. Z8 byteidentisch; BX245-Lücke und BX145-Konflikt offen.
+
+
+## BX310-T1 — Forschungs-Testsuite
+- `Albumist_TESTSUITE_BX310_T1.zip` — 24.330.034 Bytes, SHA256 `5639deb3104547500c5ad845bd2f82aefbc6f9f64e69ed63c2bff2e37c5384b3`, 144/144 Manifestpositionen. Z9 byteidentisch eingebettet. Enthält Runner, Prüfprotokolle, neu erzeugte Ergebnisdateien, Vergleich und Inventur; kein Originalquellcode. Lokale Datei, nicht als ZIP in Git hochgeladen. Historische BX245-Lücke/BX145-Abweichung unverändert.

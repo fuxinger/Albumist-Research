@@ -1,0 +1,642 @@
+{
+  "scope": "Package-level map, not proof of coverage of every requirement, feature or candidate. No status changes or scientific closure.",
+  "roadmap_commit": "06a87b4a8f13654e0629f6eb86483b5cd8517418",
+  "packages": [
+    {
+      "start": 226,
+      "end": 230,
+      "name": "Internationale Spitzenmodelle, GitHub, Primärliteratur, Benchmarks",
+      "roadmap_status": "checkpoint_partial",
+      "archive_runner_group": "BX226-230",
+      "execution": "replay_and_fresh_completed_existing_experiments_only",
+      "limitations": [
+        "Exact model and data rights/artifact verification",
+        "Actual Vision, SigLIP2, DINOv2/v3, PE, SSCD inference where permitted",
+        "Independent holdout data and commercial product comparison"
+      ],
+      "supplement": null
+    },
+    {
+      "start": 231,
+      "end": 235,
+      "name": "Semantisches Bildverständnis",
+      "roadmap_status": "checkpoint_partial",
+      "archive_runner_group": "BX231-235",
+      "execution": "replay_and_fresh_completed_existing_experiments_only",
+      "limitations": [
+        "Actual pretrained visual and multimodal inference",
+        "Independent natural photo data and rights",
+        "Fair commercial and native comparisons",
+        "Open-world calibration and provenance validation"
+      ],
+      "supplement": null
+    },
+    {
+      "start": 236,
+      "end": 240,
+      "name": "Bildähnlichkeit, Duplikate, Serien und Ereigniszusammenhänge",
+      "roadmap_status": "checkpoint_partial",
+      "archive_runner_group": "BX236-240",
+      "execution": "replay_and_fresh_completed_existing_experiments_only",
+      "limitations": [
+        "Natural image exposure/burst/instance benchmarks with rights",
+        "Real DINOv2 and other model comparisons, not only smoke",
+        "Native and commercial baselines",
+        "Real event clustering and cost-sensitive calibration"
+      ],
+      "supplement": null
+    },
+    {
+      "start": 241,
+      "end": 245,
+      "name": "Ästhetik, technische Qualität, Komposition und emotionale Wirkung",
+      "roadmap_status": "checkpoint_partial",
+      "archive_runner_group": "BX241-245-supplement",
+      "execution": "replay_and_fresh_completed_existing_experiments_only",
+      "limitations": [
+        "Actual permitted neural IQA/IAA weights and independent natural photo benchmarks",
+        "Native Apple Vision quality comparisons, output size and region evaluation",
+        "Blind human aesthetic and editorial role judgments, personal relevance separated",
+        "Calibration and rights verification; no universal score selected"
+      ],
+      "supplement": "Only BX245-Z1, original BX245 master missing"
+    },
+    {
+      "start": 246,
+      "end": 250,
+      "name": "Persönliche Relevanz",
+      "roadmap_status": "checkpoint_partial",
+      "archive_runner_group": "BX246-250",
+      "execution": "replay_and_fresh_completed_existing_experiments_only",
+      "limitations": [
+        "Real independent user and trip preference judgments, user burden and consent",
+        "Actual native, commercial and stronger permitted personal-ranking comparisons",
+        "Preference drift and calibration on realistic dependent events, explicit control and reversible correction",
+        "Privacy and scope validation; no model selection"
+      ],
+      "supplement": null
+    },
+    {
+      "start": 251,
+      "end": 255,
+      "name": "Videoverständnis und Sequenzauswahl",
+      "roadmap_status": "checkpoint_partial",
+      "archive_runner_group": "BX251-255",
+      "execution": "replay_and_fresh_completed_existing_experiments_only",
+      "limitations": [
+        "Natural video and human-annotated moment retrieval, permitted neural and commercial comparisons",
+        "Native presentation time including edit lists, nonzero PTS, HDR, Live Photo, slow motion, iCloud, energy",
+        "Camera versus subject motion, blur, occlusion, realistic camera shake, semantic importance and cut boundaries",
+        "No automatic trimming or product decision"
+      ],
+      "supplement": null
+    },
+    {
+      "start": 256,
+      "end": 260,
+      "name": "Mehrsprachige OCR und Textverständnis",
+      "roadmap_status": "checkpoint_partial",
+      "archive_runner_group": "BX256-270",
+      "execution": "replay_and_fresh_completed_existing_experiments_only",
+      "limitations": [
+        "Natural multilingual photographs of documents, unknown languages/vocabulary, perspective, privacy and sensitive-field evaluation",
+        "Actual native Apple Vision and permitted neural layout-model comparisons, fair real-data splits",
+        "Role binding and deskew tests are synthetic; no product selection"
+      ],
+      "supplement": null
+    },
+    {
+      "start": 261,
+      "end": 265,
+      "name": "Modellkombinationen, multimodale Analyse und lokale iPhone-Verarbeitung",
+      "roadmap_status": "checkpoint_partial",
+      "archive_runner_group": "BX256-270",
+      "execution": "replay_and_fresh_completed_existing_experiments_only",
+      "limitations": [
+        "Actual permitted neural model and natural multimodal/GPS comparison, not only DINOv2 smoke",
+        "Reliability calibration, dependence estimation, rights and native performance/energy",
+        "Typed evidence graph and user authority validation"
+      ],
+      "supplement": null
+    },
+    {
+      "start": 266,
+      "end": 270,
+      "name": "Unabhängige Gegenprüfung und Gesamtarchitektur",
+      "roadmap_status": "checkpoint_partial",
+      "archive_runner_group": "BX256-270",
+      "execution": "replay_and_fresh_completed_existing_experiments_only",
+      "limitations": [
+        "Independent natural holdout, actual model/native/commercial and human comparisons",
+        "Revision and cache-invalidation lifecycle, source reliability, privacy and cross-layer integration",
+        "No complete architecture or product acceptance; prior BX226–265 open gates retained"
+      ],
+      "supplement": null
+    },
+    {
+      "start": 271,
+      "end": 275,
+      "name": "Internationale Verfahren und Referenzalgorithmen",
+      "roadmap_status": "checkpoint_partial",
+      "archive_runner_group": "BX271-290",
+      "execution": "replay_and_fresh_completed_existing_experiments_only",
+      "limitations": [
+        "Fresh full original TripDetector build and optimized actual original/external benchmark (full Linux build signal 9; three original GPS source files executed)",
+        "Actual MovingPandas/ruptures and permitted natural sparse photo/trip holdout and commercial comparison",
+        "Rights and privacy of GeoLife or alternative natural data; continuous tracking is not photo-library ground truth",
+        "BX310-Z3 complete historical TripDetector compiled in isolation with actual dependencies and tested on 1728 civil-time cases; 30 fall-back defects, candidate arithmetic zero errors. Full app/current source, optimized comparative benchmark, native and natural data gates remain open."
+      ],
+      "supplement": null
+    },
+    {
+      "start": 276,
+      "end": 280,
+      "name": "Probabilistische, adaptive, hierarchische Reiseerkennung",
+      "roadmap_status": "checkpoint_partial",
+      "archive_runner_group": "BX271-290",
+      "execution": "replay_and_fresh_completed_existing_experiments_only",
+      "limitations": [
+        "Real travel membership/arrival/identity rather than home-radius state, multi-home, timezone and actual imports",
+        "HMM quick-event and systematic-bias failures; calibration and review burden, joint segmentation/HSMM",
+        "Full original comparator, visual evidence and native/independent natural evaluation"
+      ],
+      "supplement": null
+    },
+    {
+      "start": 281,
+      "end": 285,
+      "name": "Fehlende GPS-Daten, Metadatenfehler und multimodale Rekonstruktion",
+      "roadmap_status": "checkpoint_partial",
+      "archive_runner_group": "BX271-290",
+      "execution": "replay_and_fresh_completed_existing_experiments_only",
+      "limitations": [
+        "Natural sparse trajectories, trustworthy accuracy and time conventions, non-geotagged media and visual evidence",
+        "Uncertainty calibration and useful coverage; current fixed radius rejects all withheld points; invalid stress assumptions",
+        "No exact hidden-route assertions; native and commercial comparisons"
+      ],
+      "supplement": null
+    },
+    {
+      "start": 286,
+      "end": 290,
+      "name": "Aufenthalte, Zwischenstopps, Bewegungsmuster und Verläufe",
+      "roadmap_status": "checkpoint_partial",
+      "archive_runner_group": "BX271-290",
+      "execution": "replay_and_fresh_completed_existing_experiments_only",
+      "limitations": [
+        "Actual temporal stay-point baselines and real visit/stop annotation; original full detector comparison",
+        "Anchor corruption, repeated visits and sparse observation uncertainty; fixed bounded rule low recall and stress false movement",
+        "Native, natural, commercial and multimodal validation; no algorithm selection",
+        "BX310-Z4 actual historical classify: geographical cell sensitivity confirmed in constructed rigid spherical patterns; distance linkage improves regular area counts, fails noisy stress; multi-area nights refute nightly medoid assumption. True stay annotations, provenance-aware robust methods, native and natural evaluation remain open."
+      ],
+      "supplement": null
+    },
+    {
+      "start": 291,
+      "end": 295,
+      "name": "Semantisches Ortsverständnis und Kapitelbildung",
+      "roadmap_status": "checkpoint_partial",
+      "archive_runner_group": "BX295",
+      "execution": "replay_and_fresh_completed_existing_experiments_only",
+      "limitations": [
+        "Independent natural place/episode annotations, actual permitted model comparison and original reference on same inputs",
+        "Source correlation and shared bias; gate1 stress failure, gate2 very low coverage; chapter cue/hybrid no benefit",
+        "Native, commercial, UX and human review; no product selection"
+      ],
+      "supplement": null
+    },
+    {
+      "start": 296,
+      "end": 300,
+      "name": "Reiseidentität, wiederkehrende Reisen und Änderungen",
+      "roadmap_status": "checkpoint_partial",
+      "archive_runner_group": "BX300",
+      "execution": "replay_and_fresh_completed_existing_experiments_only",
+      "limitations": [
+        "Actual original revision engine, complex lineage and recurring trips with symmetric corruption and independent natural data",
+        "Gate canonical corruption, ambiguous overlapping histories, stale authority; Jaccard result confounded",
+        "Native rights/scope/recovery and user review; no selection",
+        "BX310-Z1 actual historical carryOver and symmetric corruption partial evidence: stress <=5% not met, order-sensitive alias cases; full/current revision engine, natural data and reachability remain open"
+      ],
+      "supplement": null
+    },
+    {
+      "start": 301,
+      "end": 305,
+      "name": "Hybridverfahren, Optimierung und unabhängige Gegenexperimente",
+      "roadmap_status": "checkpoint_partial",
+      "archive_runner_group": "BX305",
+      "execution": "replay_and_fresh_completed_existing_experiments_only",
+      "limitations": [
+        "Independent natural holdouts, actual original detector and strong temporal/multimodal baselines, real commercial and native tests",
+        "No candidate meets stress target; twins nonidentifiable; need actual evidence/provenance and review UX",
+        "Actual model inference remains prioritized; no product or algorithm selection"
+      ],
+      "supplement": null
+    },
+    {
+      "start": 306,
+      "end": 310,
+      "name": "Internationale Apps, GitHub und wissenschaftliche Albumverfahren",
+      "roadmap_status": "checkpoint_partial",
+      "archive_runner_group": "BX310",
+      "execution": "replay_and_fresh_completed_existing_experiments_only",
+      "limitations": [
+        "Actual original, optimized open source and commercial hands-on comparison on identical permitted data; exact source revisions",
+        "Natural album benchmark rights; AlbumBench snapshot reconciliation and source-family holdout; actual DINOv2/SigLIP2 and album model runs",
+        "Native performance, human review, product selection not established",
+        "BX310-Z1 is travel-identity supplemental evidence, not closure of album comparative research",
+        "BX310-Z2 exact historic preview selection method-body comparison completed as supplemental synthetic evidence; rank classifier, natural/actual model inputs, full engine/current code, commercial/native and human evaluation remain open; no method selected",
+        "BX310-Z5 actual historical AlbumMatcher overlapping custom periods: status/best ordering sensitivity and local exclusive-other-member candidate; more extension suggestions, intent/review/current reachability and optimized index unresolved. No selection.",
+        "BX310-Z6 efficient equivalent recorded-field prototype tested: per-family cache preserved, fewer albumPhotoReads than Z5; optimized build timed out, native performance/current reachability/intent and integration remain open.",
+        "BX310-Z7 observed ID tie sensitivity of Z6 on ambiguous custom periods; shadow abstention reduces false suggestions but fails validation and stress error gates. Actual user intent, multi-album contention, stronger evidence and current policy/engine validation remain open.",
+        "BX310-Z8 actual historical AlbumOverlapAnalyzer compared with tuned original, complete linkage, maximal cliques and selective cliques. Conflicting intended merges under identical observations, stress precision/recall tradeoff, scalability and real intent/authority/current/native gates remain open.",
+        "BX310-Z9 actual historical merge drafts and caller-aligned counterprobe: target neverAdd/ignore/exclusion mismatch; no execution evidence. Current Claude revision, intended explicit merge policy, preview/executor/undo/authority tests and safe repair remain open.",
+        "BX310-Z9-DATA-2 natural media acquisition and real-pixel pilots: 33 actual media files, 25 JPEGs decoded; rotation-invariant copy hashing fails locked natural listing retrieval. Larger independent rights-cleared family splits, actual pretrained models, full original/OSS/native/commercial/human evidence remain open."
+      ],
+      "supplement": "Additional Z1-Z9 historical reference experiments, cross-cutting; no actual full app comparison"
+    },
+    {
+      "start": 311,
+      "end": 315,
+      "name": "Automatische semantische und multimodale Albumerkennung",
+      "roadmap_status": "planned",
+      "archive_runner_group": null,
+      "execution": "not_registered",
+      "limitations": [],
+      "supplement": null
+    },
+    {
+      "start": 316,
+      "end": 320,
+      "name": "Albumzugehörigkeit und Gruppierung",
+      "roadmap_status": "planned",
+      "archive_runner_group": null,
+      "execution": "not_registered",
+      "limitations": [],
+      "supplement": null
+    },
+    {
+      "start": 321,
+      "end": 325,
+      "name": "Kuratierung, Bildauswahl, Vielfalt und Vollständigkeit",
+      "roadmap_status": "planned",
+      "archive_runner_group": null,
+      "execution": "not_registered",
+      "limitations": [],
+      "supplement": null
+    },
+    {
+      "start": 326,
+      "end": 330,
+      "name": "Persönliche Albumrelevanz",
+      "roadmap_status": "planned",
+      "archive_runner_group": null,
+      "execution": "not_registered",
+      "limitations": [],
+      "supplement": null
+    },
+    {
+      "start": 331,
+      "end": 335,
+      "name": "Hierarchien und Verknüpfungen",
+      "roadmap_status": "planned",
+      "archive_runner_group": null,
+      "execution": "not_registered",
+      "limitations": [],
+      "supplement": null
+    },
+    {
+      "start": 336,
+      "end": 340,
+      "name": "Dynamische Ergänzung und datenschutzgerechte Personalisierung",
+      "roadmap_status": "planned",
+      "archive_runner_group": null,
+      "execution": "not_registered",
+      "limitations": [],
+      "supplement": null
+    },
+    {
+      "start": 341,
+      "end": 345,
+      "name": "Integrierte Albumintelligenz und Gegenexperimente",
+      "roadmap_status": "planned",
+      "archive_runner_group": null,
+      "execution": "not_registered",
+      "limitations": [],
+      "supplement": null
+    },
+    {
+      "start": 346,
+      "end": 350,
+      "name": "Gemeinsames semantisches Verständnis",
+      "roadmap_status": "planned",
+      "archive_runner_group": null,
+      "execution": "not_registered",
+      "limitations": [],
+      "supplement": null
+    },
+    {
+      "start": 351,
+      "end": 355,
+      "name": "Wissensverknüpfung und Kontext",
+      "roadmap_status": "planned",
+      "archive_runner_group": null,
+      "execution": "not_registered",
+      "limitations": [],
+      "supplement": null
+    },
+    {
+      "start": 356,
+      "end": 360,
+      "name": "Semantische Suche und komplexe Anfragen",
+      "roadmap_status": "planned",
+      "archive_runner_group": null,
+      "execution": "not_registered",
+      "limitations": [],
+      "supplement": null
+    },
+    {
+      "start": 361,
+      "end": 365,
+      "name": "Ranking, Relevanz und episodische Suche",
+      "roadmap_status": "planned",
+      "archive_runner_group": null,
+      "execution": "not_registered",
+      "limitations": [],
+      "supplement": null
+    },
+    {
+      "start": 366,
+      "end": 370,
+      "name": "Optimierung der Intelligenzarchitektur",
+      "roadmap_status": "planned",
+      "archive_runner_group": null,
+      "execution": "not_registered",
+      "limitations": [],
+      "supplement": null
+    },
+    {
+      "start": 371,
+      "end": 375,
+      "name": "Internationale Spitzenfilme, Filmtechniken und Open Source",
+      "roadmap_status": "planned",
+      "archive_runner_group": null,
+      "execution": "not_registered",
+      "limitations": [],
+      "supplement": null
+    },
+    {
+      "start": 376,
+      "end": 380,
+      "name": "Dramaturgie und emotionaler Spannungsbogen",
+      "roadmap_status": "planned",
+      "archive_runner_group": null,
+      "execution": "not_registered",
+      "limitations": [],
+      "supplement": null
+    },
+    {
+      "start": 381,
+      "end": 385,
+      "name": "Intelligente Bild- und Videoauswahl",
+      "roadmap_status": "planned",
+      "archive_runner_group": null,
+      "execution": "not_registered",
+      "limitations": [],
+      "supplement": null
+    },
+    {
+      "start": 386,
+      "end": 390,
+      "name": "Schnitt, Rhythmus, Übergänge",
+      "roadmap_status": "planned",
+      "archive_runner_group": null,
+      "execution": "not_registered",
+      "limitations": [],
+      "supplement": null
+    },
+    {
+      "start": 391,
+      "end": 395,
+      "name": "Kamerabewegung, Ausschnitt und Komposition",
+      "roadmap_status": "planned",
+      "archive_runner_group": null,
+      "execution": "not_registered",
+      "limitations": [],
+      "supplement": null
+    },
+    {
+      "start": 396,
+      "end": 400,
+      "name": "Kartenanimation und geografische Inszenierung",
+      "roadmap_status": "planned",
+      "archive_runner_group": null,
+      "execution": "not_registered",
+      "limitations": [],
+      "supplement": null
+    },
+    {
+      "start": 401,
+      "end": 405,
+      "name": "Musik, Rhythmus und emotionale Wirkung",
+      "roadmap_status": "planned",
+      "archive_runner_group": null,
+      "execution": "not_registered",
+      "limitations": [],
+      "supplement": null
+    },
+    {
+      "start": 406,
+      "end": 410,
+      "name": "Evidenzgebundene Geschichten, Titel und Reiseinformationen",
+      "roadmap_status": "planned",
+      "archive_runner_group": null,
+      "execution": "not_registered",
+      "limitations": [],
+      "supplement": null
+    },
+    {
+      "start": 411,
+      "end": 415,
+      "name": "Individuelle Filmvarianten",
+      "roadmap_status": "planned",
+      "archive_runner_group": null,
+      "execution": "not_registered",
+      "limitations": [],
+      "supplement": null
+    },
+    {
+      "start": 416,
+      "end": 420,
+      "name": "Rendering, HDR, Export und technische Qualität",
+      "roadmap_status": "planned",
+      "archive_runner_group": null,
+      "execution": "not_registered",
+      "limitations": [],
+      "supplement": null
+    },
+    {
+      "start": 421,
+      "end": 425,
+      "name": "Integrierte Filmexperimente und Spitzenproduktvergleich",
+      "roadmap_status": "planned",
+      "archive_runner_group": null,
+      "execution": "not_registered",
+      "limitations": [],
+      "supplement": null
+    },
+    {
+      "start": 426,
+      "end": 430,
+      "name": "Apple Design Award und ausgezeichnete Anwendungen",
+      "roadmap_status": "planned",
+      "archive_runner_group": null,
+      "execution": "not_registered",
+      "limitations": [],
+      "supplement": null
+    },
+    {
+      "start": 431,
+      "end": 435,
+      "name": "Informationsarchitektur und intuitive Nutzerführung",
+      "roadmap_status": "planned",
+      "archive_runner_group": null,
+      "execution": "not_registered",
+      "limitations": [],
+      "supplement": null
+    },
+    {
+      "start": 436,
+      "end": 440,
+      "name": "Visuelle Identität und Designsystem",
+      "roadmap_status": "planned",
+      "archive_runner_group": null,
+      "execution": "not_registered",
+      "limitations": [],
+      "supplement": null
+    },
+    {
+      "start": 441,
+      "end": 445,
+      "name": "Interaktionsdesign, Animationen, Mikrointeraktionen",
+      "roadmap_status": "planned",
+      "archive_runner_group": null,
+      "execution": "not_registered",
+      "limitations": [],
+      "supplement": null
+    },
+    {
+      "start": 446,
+      "end": 450,
+      "name": "Emotionale Nutzererfahrung",
+      "roadmap_status": "planned",
+      "archive_runner_group": null,
+      "execution": "not_registered",
+      "limitations": [],
+      "supplement": null
+    },
+    {
+      "start": 451,
+      "end": 455,
+      "name": "Barrierefreiheit, Internationalisierung und Nutzerfreundlichkeit",
+      "roadmap_status": "planned",
+      "archive_runner_group": null,
+      "execution": "not_registered",
+      "limitations": [],
+      "supplement": null
+    },
+    {
+      "start": 456,
+      "end": 460,
+      "name": "Integrierte Designoptimierung",
+      "roadmap_status": "planned",
+      "archive_runner_group": null,
+      "execution": "not_registered",
+      "limitations": [],
+      "supplement": null
+    },
+    {
+      "start": 461,
+      "end": 465,
+      "name": "Internationale Positionierung und Alleinstellungsmerkmale",
+      "roadmap_status": "planned",
+      "archive_runner_group": null,
+      "execution": "not_registered",
+      "limitations": [],
+      "supplement": null
+    },
+    {
+      "start": 466,
+      "end": 470,
+      "name": "Produktstrategie und Innovation",
+      "roadmap_status": "planned",
+      "archive_runner_group": null,
+      "execution": "not_registered",
+      "limitations": [],
+      "supplement": null
+    },
+    {
+      "start": 471,
+      "end": 475,
+      "name": "Monetarisierung und Wirtschaftlichkeit",
+      "roadmap_status": "planned",
+      "archive_runner_group": null,
+      "execution": "not_registered",
+      "limitations": [],
+      "supplement": null
+    },
+    {
+      "start": 476,
+      "end": 480,
+      "name": "Fachübergreifende Performance und Architektur",
+      "roadmap_status": "planned",
+      "archive_runner_group": null,
+      "execution": "not_registered",
+      "limitations": [],
+      "supplement": null
+    },
+    {
+      "start": 481,
+      "end": 485,
+      "name": "Unabhängige wissenschaftliche Gesamtprüfung",
+      "roadmap_status": "planned",
+      "archive_runner_group": null,
+      "execution": "not_registered",
+      "limitations": [],
+      "supplement": null
+    },
+    {
+      "start": 486,
+      "end": 490,
+      "name": "Integration und abschließende Claude-Übergabe",
+      "roadmap_status": "planned",
+      "archive_runner_group": null,
+      "execution": "not_registered",
+      "limitations": [],
+      "supplement": null
+    }
+  ],
+  "earlier": {
+    "BX150_225": "16 archive levels inventoried, 105 script/code files not yet integrated; counts include packaging and fragments, not number of tests",
+    "pre_BX150": "not exhaustively inventoried or integrated"
+  },
+  "media": {
+    "actual_files": 33,
+    "actual_photos": 31,
+    "video_encodings": 2,
+    "video_families": 1,
+    "real_photo_rerun_25": 25,
+    "decision_rows_exact": 388,
+    "real_video_decode": false,
+    "crop_pilot_02": "incomplete"
+  },
+  "gaps": [
+    "requirement-to-test traceability across older CP/BX, FND/V/F/R25 and U2",
+    "current product integration, PhotoKit, full app and authorization/execution",
+    "independent natural albums/trips/series/videos and human annotations",
+    "actual neural models, optimized references and commercial comparisons",
+    "native iPhone performance, memory, energy and privacy",
+    "future film/design/strategy tests"
+  ]
+}

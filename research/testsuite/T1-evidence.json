@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-09",
+  "local_replay": {
+    "groups_passed": 21,
+    "commands_passed": 26
+  },
+  "local_fresh": {
+    "groups_passed": 21,
+    "commands_passed": 49,
+    "source_files_verified": 1220,
+    "unexpected_output_differences": 0,
+    "files_regenerated": 86,
+    "exact_json": 68,
+    "nonexact_json": 18,
+    "timing_fields": 15361,
+    "dependent_hash_fields": 1,
+    "video_container_hash_fields": 48
+  },
+  "archive_preparation": {
+    "delta_levels": 22,
+    "master_levels": 19,
+    "manifest_entries": 961
+  },
+  "media_rerun": {
+    "source_commit": "06a87b4a8f13654e0629f6eb86483b5cd8517418",
+    "decoder_blob": "1982481806e5fe29bd38cb008297f35731ade20b",
+    "script_blob": "7929f8453d76024abe7db609014a782d77d86e28",
+    "copy": {
+      "decoded": 13,
+      "decision_rows": 364,
+      "exact": true
+    },
+    "listing": {
+      "decoded": 12,
+      "decision_rows": 24,
+      "exact": true
+    }
+  },
+  "environment": {
+    "python": "3.13.5",
+    "swift": "6.2.1 Linux",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "sklearn": "1.8.0",
+    "skimage": "0.26.0",
+    "opencv": "4.13.0.92",
+    "Pillow": "12.3.0"
+  },
+  "archive": {
+    "filename": "Albumist_TESTSUITE_BX310_T1.zip",
+    "bytes": 24330034,
+    "sha256": "5639deb3104547500c5ad845bd2f82aefbc6f9f64e69ed63c2bff2e37c5384b3",
+    "new_manifest_entries": 144,
+    "comparison_sha256": "588dd3e8fe82ebd6e57fa942c5aad24c9e51f672390c316178e9af6d0c6d007e",
+    "inventory_sha256": "7e2f589f5d42eaa0c9db667ddfd9c307eda271a63ce20dbed1dde8f8ef233740",
+    "note": "Local downloadable ZIP; not binary uploaded to Git; exact Z9 predecessor embedded; regenerated results and logs included, no proprietary source."
+  }
+}
