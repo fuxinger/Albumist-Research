@@ -1,0 +1,8 @@
+# SIFT/ORB local-feature counterprobe — 2026-12-09
+10 natural/library photographic and texture/document fixtures, 5 development and 5 challenge files. Actual OpenCV SIFT/ORB + homography with query mirroring; DCT orbit comparator uses OpenCV resampling and is not identical to previous JS hash. Nine derived query variants per source, 90 correlated query groups; 675 file-pair rows, 1350 local-score contracts and 56 aggregate rows checked independently. Development 180 negative pairs, challenge 405 negative pairs. Same source file is positive, distinct source proxy negative; sample too small and not difficult same-object negatives. Data from installed packages, not transferred media; two authors may overlap across split. Original data hashes stored in baseline generated results; source rights vary, no media redistribution. Actual challenge results:
+| Method | Accepted/45 | False accepts/405 | Strict top1/45 |
+|---|---:|---:|---:|
+| DCT orbit |20|0|21|
+| SIFT geometric |45|0|45|
+| ORB geometric |42|0|42|
+SIFT threshold 6, ORB 8, DCT .30. Accepted geometric positives' median correspondence error <=4px in these cases, not full transform or false-homography certification. Both initial and pipeline reexecution performed with OpenCV 4.13.0.92, NumPy 2.3.5, scikit-image 0.26.0 and scikit-learn 1.8.0. Fresh results.json SHA256 e7e09ffe2a5dc6fecabe525fc94ef53c6b0d5ad7c1829c89557379c90f096057 byte-identical to initial. Raw results included in local T2 archive; Git stores executable test code and pinned hash, not the full raw file. Need more diverse natural negatives, repeated motifs, actual neural baselines and native performance. No integration decision. Prior mandates unchanged.

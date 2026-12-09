@@ -1,0 +1,42 @@
+{
+  "source_count": 10,
+  "queries": 90,
+  "pair_records": 675,
+  "result_sha256": "e7e09ffe2a5dc6fecabe525fc94ef53c6b0d5ad7c1829c89557379c90f096057",
+  "source_hashes": {
+    "brick": "7966caf324f6ba843118d98f7a07746d22f6a343430add0233eca5f6eaaa8fcf",
+    "coffee": "cc02f8ca188b167c775a7101b5d767d1e71792cf762c33d6fa15a4599b5a8de7",
+    "rocket": "c2dd0de7c538df8d111e479619b129464d0269d0ae5fd18ca91d33a7fdfea95c",
+    "china": "8378025ad2519d649d02e32bd98990db4ab572357d9f09841c2fbfbb4fefad29",
+    "coins": "f8d773fc9cfa6f4d8e5942dc34d0a0788fcaed2a4fefbbed0aef5398d7ef4cba",
+    "grass": "b6b6022426b38936c43a4ac09635cd78af074e90f42ffa8227ac8b7452d39f89",
+    "gravel": "c48615b451bf1e606fbd72c0aa9f8cc0f068ab7111ef7d93bb9b0f2586440c12",
+    "chelsea": "596aa1e7cb875eb79f437e310381d26b338a81c2da23439704a73c4651e8c4bb",
+    "flower": "a77f6ec41e353afdf8bdff2ea981b2955535d8d83294f8cfa49cf4e423dd5638",
+    "text": "bd84aa3a6e3c9887850d45d606c96b2e59433fbef50338570b63c319e668e6d1"
+  },
+  "versions": {
+    "opencv-python": "4.13.0.92",
+    "numpy": "2.3.5",
+    "scikit-image": "0.26.0",
+    "scikit-learn": "1.8.0"
+  },
+  "challenge": {
+    "dct": {
+      "accepted": 20,
+      "false": 0,
+      "strictTop1": 21
+    },
+    "sift": {
+      "accepted": 45,
+      "false": 0,
+      "strictTop1": 45
+    },
+    "orb": {
+      "accepted": 42,
+      "false": 0,
+      "strictTop1": 42
+    }
+  },
+  "not_product_acceptance": true
+}
