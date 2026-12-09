@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-09",
+  "anchor": "1f45f7e13894e0e9986d1d1be670e706a1da80ed",
+  "method": "Actual connector JS execution of same core function to be committed; pinned inputs read from Git, exact field comparisons; Node checkout wrapper and entire pipeline not yet executed",
+  "results": [
+    {
+      "mode": "multiview",
+      "counts": {
+        "pairCount": 36,
+        "matchRows": 8637,
+        "similarityResiduals": 8614,
+        "projectiveResiduals": 8500,
+        "hammingChecks": 4244,
+        "inverseChecks": 114
+      },
+      "totals": {
+        "support": {
+          "positive": 2,
+          "negative": 0,
+          "unknown": 0
+        },
+        "strict": {
+          "positive": 6,
+          "negative": 0,
+          "unknown": 0
+        },
+        "union": {
+          "positive": 6,
+          "negative": 0,
+          "unknown": 0
+        },
+        "and": {
+          "positive": 6,
+          "negative": 0,
+          "unknown": 0
+        },
+        "naiveUnion": {
+          "positive": 8,
+          "negative": 3,
+          "unknown": 0
+        }
+      },
+      "negativeControls": 2,
+      "scope": "saved evidence replay, no inference"
+    },
+    {
+      "mode": "orb-xfeat",
+      "checks": 1959,
+      "distanceChecks": 1189,
+      "pairs": 9,
+      "negativeControls": 2,
+      "scope": "saved evidence replay, no inference"
+    }
+  ],
+  "pins": {
+    "research/BX316-320/multiview-21/audit.js": "2d04ec5521511c53d8c7937b76f9094b0c27f681",
+    "research/BX316-320/multiview-21/results.json": "fc5a76da343f47b962c7e4e5ead32261e866166e",
+    "research/BX316-320/multiview-21/features-0.json": "f141f7faf042e25eba2ab4bfd63c08806b8c1445",
+    "research/BX316-320/multiview-21/features-1.json": "b90f24e35cc654239635cd13209a46b913e97af3",
+    "research/BX316-320/multiview-21/features-2.json": "564365cd35798067b006b094452a99ddf36bda24",
+    "research/BX316-320/multiview-21/audit-results.json": "fea33c944188bbda31ab749c91e9559ec6fcf369",
+    "research/BX316-320/orb-reference-20/audit-fuse.js": "c1fc155f03dbd55df718ad79e653665275af95a0",
+    "research/BX316-320/orb-reference-20/results.json": "1b1716f52ccc97db24bcafc8218448105f2ee264",
+    "research/BX316-320/xfeat-local-19/geometry-results.json": "83fca2ea12485f6b496f9cb4daa6f296929e0a15",
+    "research/BX316-320/orb-reference-20/fusion-results.json": "b839a6a4ff69554ac4079bed52b12c1efe39da50"
+  }
+}
