@@ -1,0 +1,30 @@
+name: Public research photo corpus (manual)
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_public_free:
+        description: 'Confirm public repo, standard free runner, public licensed photos only'
+        required: true
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: albumist-public-photo-corpus
+  cancel-in-progress: false
+jobs:
+  acquire:
+    if: ${{ inputs.confirm_public_free && !github.event.repository.private && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+      - name: Install pinned decoder
+        run: python3 -m venv /tmp/albumist-corpus && /tmp/albumist-corpus/bin/pip install Pillow==11.3.0
+      - name: Acquire, verify and commit in batches
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          /tmp/albumist-corpus/bin/python research/datasets/git2000/acquire.py --target 2000 --max-minutes 48 --push
