@@ -57,3 +57,6 @@ Historischer Quellen-Pin: `6b3646546a98bddc542591f2c8f9427b814389b4` (1220 Datei
 
 ## BX310-Z1 — ergänzende Originalvergleichsforschung
 - Albumist_FORSCHUNGSDELTA_BX245-Z1_BX310-Z1.zip — SHA256 `536185142bd35d54c719c94b0f086acd946f0a0653a286def2d9ec2cd29a3ea6`, 4492237 Bytes, 18/18 neue Manifestpositionen, 13 Vorgänger 203/203 erneut geprüft, insgesamt 221. BX310 byteidentisch eingebettet; keine neue Paketnummer, keine vollständige Masterkette.
+
+## BX310-Z2 — ergänzende Vorschauauswahlforschung
+- Albumist_FORSCHUNGSDELTA_BX245-Z1_BX310-Z2.zip — SHA256 `c4d59bfb93fe1824a2699f6cecaef0aa1d95fe44667ca37b588be7ebd66badb2`, 8230883 Bytes, 18/18 neue Manifestpositionen, 14 Vorgängerstufen 221/221 erneut geprüft, insgesamt 239. BX310-Z1 byteidentisch eingebettet. Keine neue Paketnummer oder vollständige Masterkette.
