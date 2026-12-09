@@ -135,3 +135,7 @@ Begonnen parallel zu offenem BX311–315. Acht zusätzliche natürliche Fotos (2
 
 ## BX316–320 — capacity-03
 Tatsächliches größeres MobileNetV1 0.5/160 auf 35 identischen Naturfotos; 512-dim Embeddings, 1.287.913 Smoke-Werte exakt zwischen eigenen Rechenwegen. Retrospektive 8er-Gegenprobe: pooled class 8/1 TP/FP statt 0/0; pooled Embedding 0/1 statt 2/1. 35 gepaarte IDs, frühere Evaluation exakt, unabhängige Score-/Entscheidungsprüfung bestanden. Keine unabhängige neue Stichprobe oder Auswahl. 90 Medien unverändert, 23 Pipeline-Stufen registriert, neuer Checkout-Wrapper und integrierter Lauf offen, offizielle TFLite-Parität/modernere Modelle/Rechte/Nutzerintention offen. Keine Produktänderungen/CI/Kosten/Checkpoint.
+
+
+## BX316–320 — external-tiny-04
+40 externe beschriftete CIFAR-10-Test-JPEGs (32×32), 80 tatsächliche Inferenzläufe, keine Ausfälle; externe Hash-/Pfadpins, keine Medienumverteilung, Git-Medien 90 unverändert. Unveränderte Schwellen, 28 positive/52 negative Aufgabenfelder je Modell: small pooled 0/0 TP/FP, half pooled 15/1, 27/40 exakte Sets; beide 0/4 Vogeltreffer, half 15/24 Tierproxy. 160 Klassenränge,320 Entscheidungen,8 Summaries unabhängig bestätigt; 24 registrierte Pipeline-Stufen, neuer lokaler Wrapper/Gesamtlauf offen. Kein Nachweis allgemeiner Albumqualität; moderne Modelle, hochauflösende unabhängige Albumdaten und Rechte offen. Kein Produkt/CI/Kosten/Checkpoint.
