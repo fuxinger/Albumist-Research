@@ -1,0 +1,97 @@
+{
+  "scope": "Actual candidate metadata computation only; no rights clearance, privacy clearance, holdout label review or model execution.",
+  "source_commit": "f0a65598c912b6c17638ac057cb68403bfc70f23",
+  "run_id": "617b7e3e-1011-41b9-95f0-603ce6a9cc33",
+  "run_status": "success",
+  "summary": {
+    "status": "CANDIDATE_FEASIBILITY_ONLY",
+    "manifest_sha256": "52cd0c531bc17cf1d83cd1455e5917ddf96687061b161b7f989d4f4669efcb9d",
+    "rows": 10748,
+    "source_split": [
+      {
+        "source": "commons-quality",
+        "split": "dev",
+        "rows": 106,
+        "component_groups": 71
+      },
+      {
+        "source": "commons-quality",
+        "split": "holdout",
+        "rows": 62,
+        "component_groups": 37
+      },
+      {
+        "source": "commons-quality",
+        "split": "validation",
+        "rows": 32,
+        "component_groups": 21
+      },
+      {
+        "source": "openimages-v7",
+        "split": "dev",
+        "rows": 5262,
+        "component_groups": 3508
+      },
+      {
+        "source": "openimages-v7",
+        "split": "holdout",
+        "rows": 3141,
+        "component_groups": 2138
+      },
+      {
+        "source": "openimages-v7",
+        "split": "validation",
+        "rows": 2145,
+        "component_groups": 1414
+      }
+    ],
+    "privacy_flags": {
+      "human_presence": 2878,
+      "no_positive_screening_flag_unknown_not_safe": 7844,
+      "medical_or_intimate": 22,
+      "document_or_identifier": 17
+    },
+    "review_queue_exclusive": {
+      "human_presence": 2865,
+      "unflagged_not_cleared": 7844,
+      "sensitive_or_identifier": 39
+    },
+    "max_exclusions_before_below_10000": 748,
+    "source_exclusive_holdout": {
+      "existing_commons_holdout_rows": 62,
+      "existing_commons_holdout_groups": 37,
+      "commons_dev_validation_rows": 138,
+      "scope": "A source-exclusive auxiliary holdout can reserve the existing Commons holdout only if all Commons data is excluded from fitting and selection for that comparison. Reference labels absent; no claim of independence across unknown pretrained sources. No split reassignment."
+    },
+    "semantic_dev_supported_classes": 691,
+    "semantic_dev_validation_supported_classes": 228,
+    "semantic_min_groups_per_value": 5,
+    "holdout_labels_inspected": false,
+    "rights_review_complete": false,
+    "privacy_review_complete": false,
+    "model_tests_authorized": false,
+    "support_sha256": "1a897db7620643c4dc7847aaca61ff2dfeacf1848dba1e5c464d1d4af3c98a00"
+  },
+  "primary_source_rights_notes": [
+    {
+      "url": "https://storage.googleapis.com/openimages/web/factsfigures_v7.html",
+      "finding": "Publisher warns image-specific license verification is necessary; publisher attribution metadata not a blanket warranty."
+    },
+    {
+      "url": "https://www.flickr.com/services/api/misc.api_keys.html",
+      "finding": "Flickr API requires authorized application key."
+    },
+    {
+      "url": "https://www.flickr.com/help/terms/api",
+      "finding": "API access and photographer license are separate; commercial API key route exists; no paid or key-circumvention actions."
+    },
+    {
+      "url": "https://creativecommons.org/faq/",
+      "finding": "A valid CC grant is generally irrevocable subject to compliance; historical original-license evidence may be relevant even if current source terms changed. No blanket decision from this fact."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia",
+      "finding": "Independent personality/other rights can remain even for free-license or public-domain photos."
+    }
+  ]
+}
