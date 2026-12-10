@@ -1,0 +1,75 @@
+{
+  "actual": {
+    "admission_sha256": "c945c1dfaec15fc18d1c12f9cfbb68df6a9acfd5bb3546fed35ba1126a54efce",
+    "candidate_natural_rows": 10748,
+    "design_coverage": {
+      "by_source": {
+        "hypothesis": 22,
+        "legacy": 23,
+        "pool": 432
+      },
+      "by_task": {
+        "T01": 32,
+        "T02": 153,
+        "T03": 101,
+        "T04": 84,
+        "T05": 84,
+        "T06": 109,
+        "T07": 79,
+        "T08": 99,
+        "T09": 112,
+        "T10": 284,
+        "T11": 207,
+        "T12": 123,
+        "T13": 240,
+        "T14": 169
+      },
+      "entries": 477,
+      "model_tests_authorized": false,
+      "obligations": 1876,
+      "scientific_results": 0,
+      "status": "PASS_DESIGN_COVERAGE_ONLY"
+    },
+    "engine_invoked": false,
+    "open_gates": [
+      "rights_review_complete",
+      "privacy_review_complete",
+      "source_independent_holdout_complete",
+      "model_tests_authorized"
+    ],
+    "phases": [
+      "P0 admission",
+      "P1 features",
+      "P2 T01-T14",
+      "P3 hybrid",
+      "P4 locked holdout / round 1 freeze",
+      "round 2 >=10 distinct",
+      "round 3 >=10 further distinct AI",
+      "P5 native / independent / Claude"
+    ],
+    "reason": "actual corpus reviews and model authorization incomplete",
+    "scope": "orchestration only; not scientific acceptance",
+    "status": "BLOCKED"
+  },
+  "checks": {
+    "actual_design": true,
+    "changed_pool_blocks": true,
+    "duplicate_blocks": true,
+    "invalid_deferral_blocks": true,
+    "missing_adapter_blocks": true,
+    "missing_freeze_blocks": true,
+    "omission_blocks": true,
+    "real_admission_still_blocks": true,
+    "synthetic_complete_plan": true,
+    "unmapped_stage_blocks": true,
+    "unreviewed_reference_blocks": true
+  },
+  "gate_sha256": "1e600479f1079f2bae2e38add379e007f13bd9de5d642b910c18d4e1d069513e",
+  "passed": 11,
+  "runner_sha256": "3f5c8035f8fab95c64498fa80e603444cc9ae3b4b3e783acfaca857714b40c97",
+  "scope": "synthetic launch structure controls only; no model tests",
+  "run_id": "45571928-0ac6-4dbc-a15c-390ba44fffd1",
+  "completed_at": "2026-12-10T11:41:15.795Z",
+  "source_commit": "92730d68f8e128e6a90a0ed81f1963de31426234",
+  "machine": "lake"
+}
