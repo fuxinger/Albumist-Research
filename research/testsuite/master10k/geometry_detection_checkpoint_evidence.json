@@ -1,0 +1,268 @@
+{
+  "scope": "Actual public asset acquisition and data inventory; no model inference or final corpus approval.",
+  "evidence": [
+    {
+      "runId": "8ebb2732-af41-4461-89a8-40a4347ced51",
+      "status": "success",
+      "error": null,
+      "path": "master10k_geometry_assets/summary.json",
+      "summary": {
+        "scope": "Physical public code/weight acquisition only. Code license is not blanket model-weight/product approval.",
+        "sources": {
+          "xfeat": {
+            "commit": "e92685f57f8318b18725c5c8c0bd28c7fe188d9a",
+            "code_license": "Apache-2.0"
+          },
+          "sscd": {
+            "commit": "95902662f2217a5f4aa45f2a3fc70a01dfd3b66a",
+            "code_license": "MIT"
+          }
+        },
+        "files": {
+          "xfeat/LICENSE": {
+            "url": "https://raw.githubusercontent.com/verlab/accelerated_features/e92685f57f8318b18725c5c8c0bd28c7fe188d9a/LICENSE",
+            "path": "master10k_geometry_assets/xfeat/LICENSE",
+            "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+            "bytes": 11357,
+            "forward_executed": false,
+            "weight_rights_review": "pending"
+          },
+          "xfeat/README.md": {
+            "url": "https://raw.githubusercontent.com/verlab/accelerated_features/e92685f57f8318b18725c5c8c0bd28c7fe188d9a/README.md",
+            "path": "master10k_geometry_assets/xfeat/README.md",
+            "sha256": "9f05c442c4ef0ced48deefb51307f65e8d14f72b14fb3fd65e8f75bfd3e321a5",
+            "bytes": 16588,
+            "forward_executed": false,
+            "weight_rights_review": "pending"
+          },
+          "xfeat/modules/xfeat.py": {
+            "url": "https://raw.githubusercontent.com/verlab/accelerated_features/e92685f57f8318b18725c5c8c0bd28c7fe188d9a/modules/xfeat.py",
+            "path": "master10k_geometry_assets/xfeat/modules/xfeat.py",
+            "sha256": "385ccd31d095b0d4176b04e982088b85321b11ade4324f83b097ee6524f2a6e7",
+            "bytes": 13472,
+            "forward_executed": false,
+            "weight_rights_review": "pending"
+          },
+          "xfeat/modules/model.py": {
+            "url": "https://raw.githubusercontent.com/verlab/accelerated_features/e92685f57f8318b18725c5c8c0bd28c7fe188d9a/modules/model.py",
+            "path": "master10k_geometry_assets/xfeat/modules/model.py",
+            "sha256": "d9a665f18fcea5eaf3e278925e1a92103afcba9051e05b2334f3daa29f411964",
+            "bytes": 4542,
+            "forward_executed": false,
+            "weight_rights_review": "pending"
+          },
+          "xfeat/modules/interpolator.py": {
+            "url": "https://raw.githubusercontent.com/verlab/accelerated_features/e92685f57f8318b18725c5c8c0bd28c7fe188d9a/modules/interpolator.py",
+            "path": "master10k_geometry_assets/xfeat/modules/interpolator.py",
+            "sha256": "d63a6163eb6fff81e8720231f62537a42a69fccb44dc8851b04de5115daab4da",
+            "bytes": 1175,
+            "forward_executed": false,
+            "weight_rights_review": "pending"
+          },
+          "xfeat/weights/xfeat.pt": {
+            "url": "https://raw.githubusercontent.com/verlab/accelerated_features/e92685f57f8318b18725c5c8c0bd28c7fe188d9a/weights/xfeat.pt",
+            "path": "master10k_geometry_assets/xfeat/weights/xfeat.pt",
+            "sha256": "0f5187fd7bedd26c7fe6acc9685444493a165a35ecc087b33c2db3627f3ea10b",
+            "bytes": 6247949,
+            "forward_executed": false,
+            "weight_rights_review": "pending"
+          },
+          "sscd/LICENSE": {
+            "url": "https://raw.githubusercontent.com/facebookresearch/sscd-copy-detection/95902662f2217a5f4aa45f2a3fc70a01dfd3b66a/LICENSE",
+            "path": "master10k_geometry_assets/sscd/LICENSE",
+            "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+            "bytes": 1088,
+            "forward_executed": false,
+            "weight_rights_review": "pending"
+          },
+          "sscd/README.md": {
+            "url": "https://raw.githubusercontent.com/facebookresearch/sscd-copy-detection/95902662f2217a5f4aa45f2a3fc70a01dfd3b66a/README.md",
+            "path": "master10k_geometry_assets/sscd/README.md",
+            "sha256": "e446463ab4cbb5a5866cebc1f1d9d943374262c4473bcff75378c3c67706f6cc",
+            "bytes": 11454,
+            "forward_executed": false,
+            "weight_rights_review": "pending"
+          },
+          "sscd/sscd_disc_mixup.torchscript.pt": {
+            "url": "https://dl.fbaipublicfiles.com/sscd-copy-detection/sscd_disc_mixup.torchscript.pt",
+            "path": "master10k_geometry_assets/sscd/sscd_disc_mixup.torchscript.pt",
+            "sha256": "9f26bd4c848cc19b73d2ae92eea6e04886f61a7b764ceb7a13aeee62e6a6db56",
+            "bytes": 98791638,
+            "forward_executed": false,
+            "weight_rights_review": "pending"
+          }
+        },
+        "errors": {}
+      }
+    },
+    {
+      "runId": "df601939-1dec-4bc1-80b6-5ce0731cf4a4",
+      "status": "success",
+      "error": null,
+      "path": "openimages33_shard_6500_9000/summary.json",
+      "summary": {
+        "photos": 2301,
+        "target": 2500,
+        "workers": 24,
+        "candidate_range": [
+          6500,
+          9000
+        ],
+        "seconds_this_phase": 737.9,
+        "bytes": 697162448,
+        "authors": 2026,
+        "positive_classes": 728,
+        "splits": {
+          "holdout": 723,
+          "validation": 457,
+          "dev": 1121
+        },
+        "failures": 3,
+        "selection_sha256": "ed488931af428696017ec8b9b00eec9c5da4f2b042a5ecc4fde097be03c5419f"
+      }
+    },
+    {
+      "runId": "04e20e6a-a73a-42ea-be7e-10b4497abff1",
+      "status": "success",
+      "error": null,
+      "path": "master10k_perceptual/summary.json",
+      "summary": {
+        "scope": "Perceptual duplicate candidate audit only; no model inference, rights approval, or automatic near-duplicate decision.",
+        "algorithm": "phash-dct32-low8-median-noDC-dhash9x8-exif-v1",
+        "snapshot_pins": {
+          "master10k_reconciled/candidate_manifest.json": "c882ed6af213d9b934fba6e86d9f62ddc16f7218efade50f64f1465ce4349f23",
+          "openimages33/rows.jsonl": "2c01d4464f4b8439073c7b894ad9539a0ef920429e09026aa6cce70da2e05a99",
+          "openimages33_shard_1500_4000/rows.jsonl": "47419c917e9a21882f18af19246615f0dfa9d7ebae2e1a4ca65ee618bb2b4c3f",
+          "openimages33_shard_4000_6500/rows.jsonl": "1af82d6eab1d827c58558167c312914f6aabff750fbd786f890ff6923b3b8963",
+          "openimages33_shard_6500_9000/rows.jsonl": "27bd2299e76e11c61cff309dae14429589f47970b664b3ffd6deb3c1805f4b92",
+          "openimages33_parallel_tail/rows.jsonl": "579a90287cc16e86ce7ac3bd414f46fd9b3a28661361dd4672b830a8b70632da"
+        },
+        "rows": 11222,
+        "hashed_rows": 4672,
+        "pending": 6550,
+        "errors": [],
+        "complete_snapshot": false,
+        "model_tests_authorized": false,
+        "pair_scan_complete": false,
+        "elapsed_seconds": 544
+      }
+    },
+    {
+      "runId": "853faa72-017d-4a1b-b36a-8e007acb512a",
+      "status": "success",
+      "error": null,
+      "path": "master10k_detection_reference/summary.json",
+      "summary": {
+        "status": "DETECTION_REFERENCE_INVENTORY_ONLY",
+        "images": 10620,
+        "mapping": {
+          "person": "/m/01g317",
+          "bicycle": "/m/0199g",
+          "car": "/m/0k4j",
+          "motorcycle": "/m/04_sv",
+          "airplane": "/m/05czz6l",
+          "bus": "/m/01bjv",
+          "train": "/m/07jdr",
+          "truck": "/m/07r04",
+          "boat": "/m/019jd",
+          "traffic light": "/m/015qff",
+          "fire hydrant": "/m/01pns0",
+          "stop sign": "/m/02pv19",
+          "parking meter": "/m/015qbp",
+          "bench": "/m/0cvnqh",
+          "bird": "/m/015p6",
+          "cat": "/m/01yrx",
+          "dog": "/m/0bt9lr",
+          "horse": "/m/03k3r",
+          "sheep": "/m/07bgp",
+          "elephant": "/m/0bwd_0j",
+          "bear": "/m/01dws",
+          "zebra": "/m/0898b",
+          "giraffe": "/m/03bk1",
+          "backpack": "/m/01940j",
+          "umbrella": "/m/0hnnb",
+          "handbag": "/m/080hkjn",
+          "tie": "/m/01rkbr",
+          "suitcase": "/m/01s55n",
+          "snowboard": "/m/06__v",
+          "kite": "/m/02zt3",
+          "baseball bat": "/m/03g8mr",
+          "baseball glove": "/m/03grzl",
+          "skateboard": "/m/06_fw",
+          "surfboard": "/m/019w40",
+          "tennis racket": "/m/0h8my_4",
+          "bottle": "/m/04dr76w",
+          "wine glass": "/m/09tvcd",
+          "cup": "/m/07ptj3n",
+          "fork": "/m/0dt3t",
+          "knife": "/m/04ctx",
+          "spoon": "/m/0cmx8",
+          "bowl": "/m/04kkgm",
+          "banana": "/m/09qck",
+          "apple": "/m/014j1m",
+          "sandwich": "/m/0l515",
+          "broccoli": "/m/0hkxq",
+          "carrot": "/m/0fj52s",
+          "hot dog": "/m/01b9xk",
+          "pizza": "/m/0663v",
+          "cake": "/m/0fszt",
+          "chair": "/m/01mzpv",
+          "couch": "/m/02crq1",
+          "bed": "/m/03ssj5",
+          "toilet": "/m/09g1w",
+          "laptop": "/m/01c648",
+          "mouse": "/m/04rmv",
+          "keyboard": "/m/05148p4",
+          "oven": "/m/029bxz",
+          "toaster": "/m/01k6s3",
+          "sink": "/m/0130jx",
+          "refrigerator": "/m/040b_t",
+          "book": "/m/0bt_c3",
+          "clock": "/m/01x3z",
+          "vase": "/m/02s195",
+          "scissors": "/m/01lsmm",
+          "teddy bear": "/m/0kmg4",
+          "toothbrush": "/m/012xff"
+        },
+        "unmapped_coco": [
+          "cow",
+          "frisbee",
+          "skis",
+          "sports ball",
+          "orange",
+          "donut",
+          "potted plant",
+          "dining table",
+          "tv",
+          "remote",
+          "cell phone",
+          "microwave",
+          "hair drier"
+        ],
+        "totals": {
+          "group_or_depiction_review": 887,
+          "positive_without_box_unknown": 686,
+          "positive_box_candidate": 2817,
+          "orientation_review": 414
+        },
+        "candidate_file_sha256": "c9c33e846bd5e1857d8ced6ced00393c44c726bbe2d83372dfcf353eb2f7a779",
+        "reference_review": "pending",
+        "scope": "Exact name overlap only; ontology, annotation completeness, coordinate/EXIF orientation, rights and privacy must be reviewed. Unknowns not negatives. No official Open Images mAP claim."
+      }
+    },
+    {
+      "runId": "0caf0aef-cc5f-4a90-9fe0-5e3e5c1ebc8b",
+      "status": "running",
+      "error": null,
+      "path": "master10k_reconciled_latest/summary.json",
+      "summary": null
+    },
+    {
+      "runId": "220ff00c-0ee8-4664-a279-81941e063524",
+      "status": "running",
+      "error": null,
+      "path": null,
+      "summary": null
+    }
+  ]
+}
