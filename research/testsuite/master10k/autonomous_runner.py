@@ -43,7 +43,7 @@ def supervise(project, source, state, launch=None, basic_free=False, budget=600)
     with (state / "supervisor.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         result = {"scope": "orchestration only; not scientific acceptance", "phases": PHASES,
-                  "model_execution_started": False, "status": "BLOCKED"}
+                  "engine_invoked": False, "status": "BLOCKED"}
         try:
             admission = inside(project, "master10k_admission/summary.json")
             if launch is not None:
@@ -84,7 +84,7 @@ def supervise(project, source, state, launch=None, basic_free=False, budget=600)
             require(all(depends_on_gate(s["id"]) for s in ordered if s["kind"] == "command"),
                     "command bypasses corpus gate")
             out = state / ("registry-" + spec["registry_sha256"])
-            result["model_execution_started"] = True  # invocation, not proof of model forward
+            result["engine_invoked"] = True  # invocation, not proof of model forward
             run = engine.run(registry, source, out, budget)
             result.update(status="COMPLETE_REGISTRY_ONLY" if run["complete"] else "REGISTRY_INCOMPLETE",
                           registry_sha256=spec["registry_sha256"], counts=run["counts"])
