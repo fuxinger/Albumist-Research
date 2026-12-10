@@ -31,9 +31,11 @@
     "data:2ac1a00cde590305e175351bc0733013088ad3b9c06183815bf131f248de0ea6": {
       "role": "data",
       "revision": "2ac1a00cde590305e175351bc0733013088ad3b9c06183815bf131f248de0ea6",
-      "status": "running",
+      "status": "success",
       "external_id": "local-master-394-256-v1",
-      "head": "d9cab4df800ff0204d9ca829de3e0997817922e0"
+      "head": "d9cab4df800ff0204d9ca829de3e0997817922e0",
+      "receipt_commit": "4c9d892d43afec8604a195a8a8bb6aa36854bfbc",
+      "receipt_sha256": "8572df442c4195af8783bfd462e4f74f071b93390c4ee37bbd95e8e978772134"
     }
   },
   "schema": "albumist-role-state-v1"
