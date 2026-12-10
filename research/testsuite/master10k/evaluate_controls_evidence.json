@@ -1,0 +1,23 @@
+{
+  "status": "PASS_SYNTHETIC_EVALUATION_CONTROLS",
+  "count": 13,
+  "checks": [
+    "partial coverage explicit",
+    "no release status",
+    "groups counted",
+    "wrong task metric",
+    "unfrozen plan",
+    "missing predictions",
+    "duplicate predictions",
+    "failed inference",
+    "reference not adjudicated",
+    "reference split differs",
+    "wrong execution pin",
+    "wrong manifest pin",
+    "all 14 suites mapped"
+  ],
+  "scope": "Reference evaluator contract controls only, no model runs.",
+  "evaluator_commit": "2cfe6867ca48dc2f52ff3ed45d65f46591c0aedc",
+  "controls_commit": "1bc36a58dc8045fc0cb76d4405462b3bcc65aa7a",
+  "metric_blob": "a60d59ed4b9c6a6ded42ce8144c34a8ec5f15a38"
+}
