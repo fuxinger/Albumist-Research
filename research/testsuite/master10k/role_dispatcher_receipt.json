@@ -1,0 +1,38 @@
+{
+  "actual_admission": {
+    "approved_natural_rows": 0,
+    "model_tests_authorized": false,
+    "physical_rights_cleared_git_photos": 0,
+    "privacy_review_complete": false,
+    "reference_review_complete": false,
+    "reviewed_launch_v2": false,
+    "rights_review_complete": false,
+    "source_independent_holdout_complete": false
+  },
+  "checks": {
+    "29999_rejected": true,
+    "30000_with_all_reviews": true,
+    "active_writer_no_second_compute": true,
+    "changed_revision_reopens": true,
+    "duplicate_lease_rejected": true,
+    "eight_roles": true,
+    "lease_blocks_audit": true,
+    "no_entitlement_no_compute": true,
+    "no_optimization_without_dev_results": true,
+    "no_validation_without_independent_reviewer": true,
+    "one_compute_and_noncompute": true,
+    "real_test_roles_blocked": true,
+    "same_blocked_revision_not_repeated": true,
+    "state_resume": true,
+    "unverified_inventory_rejected": true,
+    "wrong_receipt_rejected": true
+  },
+  "model_gate": false,
+  "passed": 16,
+  "scope": "synthetic dispatcher controls; no model tests or work execution",
+  "run_id": "a6eae680-f34d-43d7-9775-5c023c0865d8",
+  "terminal_status": "success",
+  "completed_at": "2026-12-10T12:23:18.955Z",
+  "machine": "lake",
+  "source_commit": "8691f5f55d3963fb2e4b55ca370df40e12d58d4d"
+}
