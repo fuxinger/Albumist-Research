@@ -8,7 +8,7 @@ torch.set_num_threads(2)
 torch.manual_seed(32)
 os.environ.update({"HF_HUB_OFFLINE":"1","TRANSFORMERS_OFFLINE":"1","HF_HUB_DISABLE_TELEMETRY":"1","TOKENIZERS_PARALLELISM":"false"})
 if not __debug__ or os.environ.get("PYTHONOPTIMIZE"):raise RuntimeError("assertions required")
-p=argparse.ArgumentParser();p.add_argument("arm",choices=["resnet50","dinov2","siglip2"]);p.add_argument("--manifest",type=Path,required=True);p.add_argument("--gate",type=Path,required=True);p.add_argument("--root",type=Path,required=True);p.add_argument("--out",type=Path,required=True);p.add_argument("--phase-seconds",type=int,default=650);args=p.parse_args();a=args.arm;R=args.out.resolve();R.mkdir(parents=True,exist_ok=True)
+p=argparse.ArgumentParser();p.add_argument("arm",choices=["resnet50","dinov2","siglip2","tinyclip"]);p.add_argument("--manifest",type=Path,required=True);p.add_argument("--gate",type=Path,required=True);p.add_argument("--root",type=Path,required=True);p.add_argument("--out",type=Path,required=True);p.add_argument("--phase-seconds",type=int,default=650);p.add_argument("--model-policy",type=Path);args=p.parse_args();a=args.arm;R=args.out.resolve();R.mkdir(parents=True,exist_ok=True)
 assert 1<=args.phase_seconds<=720
 root=args.root.resolve()
 def media_path(s):
@@ -25,9 +25,27 @@ assert all(x["rights_status"]=="approved" and x["privacy_status"]=="approved" fo
 codehash=sha(Path(__file__));runtime={"python":sys.version,"torch":torch.__version__,"numpy":np.__version__,"Pillow":importlib.metadata.version("Pillow")}
 if a=="resnet50":runtime["torchvision"]=importlib.metadata.version("torchvision")
 else:runtime["transformers"]=importlib.metadata.version("transformers")
-base=media_path("landmark27/resnet50-11ad3fa6.pth") if a=="resnet50" else media_path("public_runtime_preflight/"+a)
+tiny=None
+if a=="tinyclip":
+    assert args.model_policy is not None
+    tiny=json.loads(args.model_policy.read_text())
+    assert tiny["schema"]=="albumist-tinyclip-policy-v1" and tiny["frozen"] is True and tiny["manifest_sha256"]==mh
+    assert tiny["model_rights_review"]=="approved" and tiny["execution_review"]=="approved"
+    assert tiny["revision"]=="a2a8c6eaa2549ad66eb7c31b85022bf58273a26c"
+    assert tiny["torch"]==runtime["torch"] and tiny["transformers"]==runtime["transformers"]
+    base=media_path(tiny["model_dir"])
+else:
+    assert args.model_policy is None
+    base=media_path("landmark27/resnet50-11ad3fa6.pth") if a=="resnet50" else media_path("public_runtime_preflight/"+a)
 asset_pins={base.name:sha(base)} if base.is_file() else {str(x.relative_to(base)):sha(x) for x in sorted(base.rglob("*")) if x.is_file()}
+if tiny:
+    # Only the fixed model files are relevant; unrelated acquisition inventories are not model inputs.
+    expected={"model.safetensors":"9339ee3d736344d0ddcaa6c03edc9f89688f08caaea5401220885233da726fcc","config.json":"c586d856dbd5589b67525db9e791ee0917402405672c7773aead373efb7d7bca","preprocessor_config.json":"910e70b3956ac9879ebc90b22fb3bc8a75b6a0677814500101a4c072bd7857bd","tokenizer.json":"b556ac8c99757ffb677208af34bc8c6721572114111a6e0aaf5fa69ff0b8d842"}
+    assert tiny["asset_sha256"]==expected
+    assert all(asset_pins.get(k)==v for k,v in expected.items())
+    asset_pins=expected
 identity={"arm":a,"manifest":mh,"code":codehash,"runtime":runtime,"assets":asset_pins,"normalization":"EXIF RGB, L2, float32","batch":4,"chunk":64,"threads":2}
+if tiny:identity["model_policy_sha256"]=sha(args.model_policy)
 key=hashlib.sha256(json.dumps(identity,sort_keys=True).encode()).hexdigest()
 out=R/(a+"-"+key);out.mkdir(exist_ok=True)
 lock=(out/"writer.lock").open("a");fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
@@ -53,6 +71,15 @@ if a=="resnet50":
     m=resnet50(weights=None);m.load_state_dict(torch.load(weight,weights_only=True,map_location="cpu"));m.fc=torch.nn.Identity();m.eval()
     pr=w.transforms();dim=2048
     def infer(ims):return m(torch.stack([pr(im) for im in ims]))
+elif a=="tinyclip":
+    from transformers import CLIPModel,AutoImageProcessor
+    pin=asset_pins["model.safetensors"];dim=512
+    m=CLIPModel.from_pretrained(base,local_files_only=True,use_safetensors=True).eval()
+    pr=AutoImageProcessor.from_pretrained(base,local_files_only=True,trust_remote_code=False,use_fast=False)
+    assert m.config.projection_dim==dim
+    def infer(ims):
+        z=pr(images=ims,return_tensors="pt")
+        return m.visual_projection(m.vision_model(pixel_values=z["pixel_values"]).pooler_output)
 else:
     from transformers import AutoModel,AutoImageProcessor
     weight=base
