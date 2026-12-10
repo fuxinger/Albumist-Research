@@ -1,0 +1,29 @@
+{
+  "status": "PASS_SYNTHETIC_ORCHESTRATION_CONTROLS",
+  "count": 19,
+  "checks": [
+    "complete positive",
+    "resumable return code",
+    "failed nonzero",
+    "dependency blocked",
+    "missing report rejected",
+    "incomplete report rejected",
+    "timeout isolated",
+    "human gate not auto-approved",
+    "independent continues",
+    "resume complete",
+    "dependent resumes",
+    "completed not repeated",
+    "failed not retried blindly",
+    "tamper triggers rerun",
+    "registry drift",
+    "dependency cycle",
+    "unknown dependency",
+    "bad input pin blocked",
+    "no false completion"
+  ],
+  "scope": "No model, product or data test; local synthetic subprocess orchestration only.",
+  "run_id": "600e8c5b-5ead-4a23-b536-1a76e3e758ef",
+  "runner_commit": "178371e5d413817d96d9d8574d8424af2f782b2f",
+  "controls_commit": "79da711f7923d2708f743026752d4804c7109137"
+}
