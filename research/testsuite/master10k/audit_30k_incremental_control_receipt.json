@@ -1,0 +1,26 @@
+{
+  "scope": "Synthetic controls executed in local Python container, not model tests or real corpus admission",
+  "adapter_blob": "2813ff1890b335cb5348781a3582efb9cb26ef3d",
+  "descriptor_dependency_blob": "cfbd8a7e044d4a634f5e22c06ffb39185e69e118",
+  "controls_blob": "c87736964599ffedd0a0ad529bb462c352713010",
+  "controls_commit": "cf549f3c29695821f4b64c51313f45ef68766098",
+  "passed": 15,
+  "checks": {
+    "append_only_new_batch": true,
+    "bounded_budget": true,
+    "changed_prefix_rejected": true,
+    "complete_two": true,
+    "completed_no_new_comparisons": true,
+    "exact_duplicate_rejected": true,
+    "first_partial": true,
+    "fixed_radii_and_exact": true,
+    "never_admits": true,
+    "path_escape_rejected": true,
+    "resume_no_old_repetition": true,
+    "wrong_count": true,
+    "wrong_journal_pin": true,
+    "wrong_original_hash_rejected": true,
+    "wrong_source_license_rejected": true
+  },
+  "model_tests_authorized": false
+}
