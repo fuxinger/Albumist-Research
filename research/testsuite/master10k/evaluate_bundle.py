@@ -36,17 +36,10 @@ def main():
  p=argparse.ArgumentParser();p.add_argument("--root",type=Path,required=True);p.add_argument("--bundle",type=Path,required=True);p.add_argument("--manifest",type=Path,required=True);p.add_argument("--out",type=Path,required=True);p.add_argument("--work",type=Path,required=True);p.add_argument("--report",type=Path,required=True);a=p.parse_args()
  root=a.root.resolve();b=inspect(root,a.bundle,a.manifest)
  state=json.loads((a.out/"state.json").read_text());need(state["stages"]["corpus-gate"]["status"]=="COMPLETE","input gate incomplete")
- # Existing metric engine, no new model execution.
- here=Path(__file__).resolve().parent
- js="""const fs=require('node:fs');const crypto=require('node:crypto');const path=require('node:path');
- const [engine,metrics,root,bundle]=process.argv.slice(1);const b=JSON.parse(fs.readFileSync(bundle));
- const read=p=>JSON.parse(fs.readFileSync(path.resolve(root,p)));
- const plan=read(b.plan);plan.plan_sha256=crypto.createHash('sha256').update(fs.readFileSync(path.resolve(root,b.plan))).digest('hex');
- const ev=require(engine)(require(metrics));const ref=read(b.reference);
- const result=Object.entries(b.predictions).map(([arm,p])=>ev.evaluate(plan,ref,read(p)));
- console.log(JSON.stringify({status:'REVIEWED_PREDICTIONS_EVALUATED_NOT_ACCEPTED',task:b.task,split:b.split,results:result}));"""
- q=subprocess.run(["node","-e",js,str(here/"evaluate.cjs"),str(here/"metrics.cjs"),str(root),str(a.bundle)],capture_output=True,text=True,timeout=600)
- need(q.returncode==0,"evaluation error: "+q.stderr[-2000:]);result=json.loads(q.stdout);result["bundle_sha256"]=digest(a.bundle)
+ from evaluate_native import evaluate
+ read=lambda p:json.loads(contained(root,p).read_text())
+ plan=read(b["plan"]);plan["plan_sha256"]=digest(contained(root,b["plan"]))
+ result={"status":"REVIEWED_PREDICTIONS_EVALUATED_NOT_ACCEPTED","task":b["task"],"split":b["split"],"results":[evaluate(plan,read(b["reference"]),read(p)) for p in b["predictions"].values()],"bundle_sha256":digest(a.bundle),"engine_sha256":digest(Path(__file__).with_name("evaluate_native.py"))}
  f=a.work/("evaluation-"+a.report.stem+".json")
  with f.open("x") as h:json.dump(result,h,indent=2)
  with a.report.open("x") as h:json.dump({"status":result["status"],"complete":True,"artifacts":{str(f.relative_to(a.out)):digest(f)}},h,indent=2)
