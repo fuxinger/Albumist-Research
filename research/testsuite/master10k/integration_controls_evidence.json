@@ -1,0 +1,22 @@
+{
+  "status": "PASS_SYNTHETIC_INTEGRATION_CONTROLS",
+  "count": 8,
+  "checks": [
+    "all five Python modules compile",
+    "unapproved corpus refused",
+    "approved-shaped fixture registry assembled",
+    "four executable stages",
+    "seventeen explicit unresolved stages",
+    "feature dependencies pinned to gate",
+    "manifest tamper blocks gate",
+    "no model inference or false completion"
+  ],
+  "blobs": {
+    "campaign_runner.py": "91331e5f6775a93976a343937d20ad4128b4c957",
+    "stage_adapter.py": "ca7bef1e653350cb757f16edd27720728520208b",
+    "build_registry.py": "b2e544c34b46914638bb70571dfc63d97b58d7d6",
+    "input_gate.py": "0f1e7b8520f1e739b17cbdfb9cfe4ee793919fcd",
+    "extract_approved.py": "a75bd6218f004502fd87e6fad639b0c2b39a6db1"
+  },
+  "run_id": "444947ca-da13-4e87-ae86-3745ff513c5c"
+}
