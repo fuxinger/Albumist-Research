@@ -40,7 +40,7 @@ def validate(pool,matrix,raw_pool):
         counts[source]+=1
     need(seen==set(expected),"unmapped pool/hypothesis")
     req=matrix["requirements"]
-    need(req["all_eligible_full_applicable_corpus"] is True and req["no_additional_cost"] is True and req["real_natural_minimum"]>=10000 and req["physical_git_real_minimum"]>=2000,"weakened data or cost gate")
+    need(req["all_eligible_full_applicable_corpus"] is True and req["no_additional_cost"] is True and req["real_natural_minimum"]>=30000 and req["physical_git_real_minimum"]>=2000,"weakened data or cost gate")
     need(req["rounds"]==3 and req["round2_min_distinct"]>=10 and req["round3_min_further_ai"]>=10,"weakened rounds")
     need(set(req["release_gates"])>={"rights","privacy","data","independent_source_group_split","task_reference","runtime_cost","native_device","independent_review"},"missing review gates")
     need(matrix["counts"]["task_obligations"]==len(rows),"obligation count mismatch")
