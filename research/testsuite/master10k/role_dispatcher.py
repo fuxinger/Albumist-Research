@@ -28,8 +28,12 @@ def validate(e,s):
     need(e.get("schema")=="albumist-role-evidence-v1" and gitpin(e.get("head")),"actual head required")
     need(s.get("schema")=="albumist-role-state-v1" and type(s.get("cursor")) is int and 0<=s["cursor"]<8,"state schema")
     need(set(e["revisions"])==set(ROLES) and all(hexpin(v) for v in e["revisions"].values()),"task input pins")
-    need(type(e["active_writable_runs"]) is list and all(isinstance(v,str) and v for v in e["active_writable_runs"]),"actual active run list")
-    need(e.get("run_inventory_verified") is True,"run inventory not verified")
+    need(type(e.get("run_inventory_verified")) is bool,"inventory verification flag required")
+    runs=e.get("active_writable_runs")
+    if e["run_inventory_verified"]:
+        need(type(runs) is list and all(isinstance(v,str) and v for v in runs),"actual active run list")
+    else:
+        need(runs is None or (type(runs) is list and all(isinstance(v,str) and v for v in runs)),"partial run inventory invalid")
     need(e.get("additional_cost_allowed") is False,"cost policy")
     need(type(e["admission"]["approved_natural_rows"]) is int and type(e["admission"]["physical_rights_cleared_git_photos"]) is int,"admission counts")
     for k,j in s["jobs"].items():
@@ -44,6 +48,7 @@ def admission(e):
 def gate(role,e,s):
     spec=ROLES[role];g=spec["gate"]
     if spec["kind"]=="deepnote":
+        if e.get("run_inventory_verified") is not True:return "compute inventory unverified; noncompute work remains eligible"
         if e.get("basic_free_confirmed") is not True:return "Basic no-cost entitlement unverified"
         if e["active_writable_runs"] or any(j["status"]=="running" and ROLES[j["role"]]["kind"]=="deepnote" for j in s["jobs"].values()):return "compute writer occupied"
     if role=="data" and e.get("acquisition_needed") is not True:return "no justified new acquisition"
@@ -67,13 +72,13 @@ def plan(e,s,limit=3):
         if len(chosen)>=limit:blocked[role]="next bounded stage";continue
         chosen.append({"key":key,"role":role,"revision":rev,**ROLES[role]})
         compute|=ROLES[role]["kind"]=="deepnote"
-    return {"scope":"dispatch plan only; not execution or scientific acceptance","head":e["head"],"chosen":chosen,"blocked":blocked,"model_admission":admission(e),"additional_cost_allowed":False}
+    return {"scope":"dispatch plan only; not execution or scientific acceptance","head":e["head"],"chosen":chosen,"blocked":blocked,"model_admission":admission(e),"compute_inventory_verified":e["run_inventory_verified"],"additional_cost_allowed":False}
 def lease(e,s,key,external_id):
     validate(e,s);need(isinstance(external_id,str) and bool(external_id),"external execution identity")
     role,rev=key.split(":",1)
     need(role in ROLES and e["revisions"][role]==rev and key not in s["jobs"],"unknown, stale or already processed job")
     need(not any(j["role"]==role and j["status"]=="running" for j in s["jobs"].values()),"role already running")
-    need(gate(role,e,s) is None,"gate blocked")
+    why=gate(role,e,s);need(why is None,why or "gate blocked")
     s["jobs"][key]={"role":role,"revision":rev,"status":"running","external_id":external_id,"head":e["head"]}
     s["cursor"]=(PINS.index(role)+1)%8
     return s
