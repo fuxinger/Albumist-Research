@@ -1,0 +1,74 @@
+{
+  "status": "SYNTHETIC_LOCAL_OCR_VIDEO_OBSERVED",
+  "scope": "Actual local container execution on generated text and constant-color video only; Deepnote lacks executables. Exact specialist OCR/video function excerpt Git blob checked with git hash-object; original helper imports supplied locally. Reproducer imports specialist module; not a real corpus run.",
+  "source_excerpt_blob": "9d6f9b8973b7290ee26e47074fb3d473cd2fc1f1",
+  "reproducer_commit": "f1158beceee3f401d74ad3d129e4dc7ae717e78e",
+  "count": 6,
+  "passed": 4,
+  "failed": 2,
+  "checks": [
+    {
+      "name": "tesseract-block exact two-line multilingual fixture",
+      "pass": false
+    },
+    {
+      "name": "tesseract-auto exact two-line multilingual fixture",
+      "pass": false
+    },
+    {
+      "name": "frame-difference exact one-second cut",
+      "pass": true
+    },
+    {
+      "name": "histogram-difference exact one-second cut",
+      "pass": true
+    },
+    {
+      "name": "frame-difference no false cut on constant fixture",
+      "pass": true
+    },
+    {
+      "name": "histogram-difference no false cut on constant fixture",
+      "pass": true
+    }
+  ],
+  "expected_ocr": "Albumist Research\nMünchen 2026",
+  "results": {
+    "tesseract-block": "Albumist Research\nMunchen 2026",
+    "tesseract-auto": "Albumist Research\nMunchen 2026",
+    "frame-difference": [
+      1
+    ],
+    "histogram-difference": [
+      1
+    ]
+  },
+  "ocr_cer": 0.03333333333333333,
+  "runtime": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "tesseract": "5.5.0",
+    "ffmpeg": "7.1.5-0+deb13u1"
+  },
+  "pins": {
+    "tesseract": {
+      "path": "/usr/bin/tesseract",
+      "sha256": "74b76a5b994adcc18be362bf64ed5118082b2401d5d9a35242e92fc4c62e2b4b"
+    },
+    "ffmpeg": {
+      "path": "/usr/bin/ffmpeg",
+      "sha256": "e8a8d46f5225f3062cec7c07fb145d58ae73c603cb740dcd5bad34bfb54e455a"
+    },
+    "language_sha256": {
+      "eng": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+      "deu": "19d219bbb6672c869d20a9636c6816a81eb9a71796cb93ebe0cb1530e2cdb22d"
+    },
+    "sample_fps": 4,
+    "max_video_seconds": 4,
+    "thresholds": {
+      "frame-difference": 0.2,
+      "histogram-difference": 0.3
+    }
+  },
+  "excerpt_sha256_with_local_helper_imports": "d14e00532403bc758d4e41efe085a6b1d5d850c56ae83aa59367ee4b91ca6c31"
+}
