@@ -6,7 +6,7 @@ No unlabelled image is treated as a negative. All eligible features already extr
 import argparse,json,sys
 from pathlib import Path
 import numpy as np
-from semantic_probe import ARMS,load_features,component_ids,candidates,sha,need
+from semantic_probe import ARMS,feature_arms,load_features,component_ids,candidates,sha,need
 def landmark_cases(rows,split):
  labels_by_split={}
  for x in rows:
@@ -61,14 +61,15 @@ def evaluate(cases,features,rows,weights,k):
    stats[name].append({"id":c["id"],"group":c["group"],"ap":ap,"recall_at_k":rec})
  def mean(v):return float(np.mean(v)) if v else None
  return {name:{"mAP":mean([x["ap"] for x in rr if x["ap"] is not None]),"recall_at_k":mean([x["recall_at_k"] for x in rr if x["recall_at_k"] is not None]),"defined_queries":sum(x["ap"] is not None for x in rr),**counts,"rows":rr} for name,rr in stats.items()}
-def selection(dev,val,features,rows,k,shortlist):
+def selection(dev,val,features,rows,k,shortlist,arms=ARMS):
+ need(len(features)==len(arms),"feature family coverage")
  need(shortlist>=2,"invalid shortlist")
  need(not {x["group"] for x in dev}&{x["group"] for x in val},"group leakage")
- w=candidates();d=evaluate(dev,features,rows,w,k)
+ w=candidates(arms);d=evaluate(dev,features,rows,w,k)
  def ranked(m):
   need(all(x["mAP"] is not None for x in m.values()),"undefined retrieval metric")
   return sorted(m,key=lambda a:(-m[a]["mAP"],a))
- order=ranked(d);base=next(a for a in order if a in ARMS);chosen=list(dict.fromkeys(order[:shortlist]+[base]));v=evaluate(val,features,rows,{x:w[x] for x in chosen},k);final=ranked(v)[0]
+ order=ranked(d);base=next(a for a in order if a in arms);chosen=list(dict.fromkeys(order[:shortlist]+[base]));v=evaluate(val,features,rows,{x:w[x] for x in chosen},k);final=ranked(v)[0]
  return {"status":"RETRIEVAL_VALIDATION_SELECTED_NOT_CONFIRMED","weights":w,"baseline":base,"finalist":final,"k":k,"dev":d,"validation":v,"dev_groups":sorted({x["group"] for x in dev}),"validation_groups":sorted({x["group"] for x in val}),"scope":"Judged galleries only, no unlabelled negatives; rank fusion; no full product acceptance."}
 def confirm(holdout,features,rows,lock,margin,seed,reps):
  need(lock["status"]=="RETRIEVAL_VALIDATION_SELECTED_NOT_CONFIRMED" and not {x["group"] for x in holdout}&set(lock["dev_groups"]+lock["validation_groups"]),"holdout leak")
@@ -104,12 +105,13 @@ def main():
    need(all(group[i]==group[c["query"]] for i in c["gallery"][c["relevance"]]),"positive relation crosses independent group")
    c["group"]=str(group[c["query"]])
   return result
- features=[];pins={}
- for arm in ARMS:
+ arms=feature_arms(pol);features=[];pins={}
+ for arm in arms:
   z,h=load_features(a.out,mh,rows,arm);features.append(z);pins[arm]=h
  identity={"manifest":mh,"code":sha(Path(__file__)),"semantic_loader":sha(Path(__file__).with_name("semantic_probe.py")),"feature_checkpoints":pins,"reference":sha(a.reference) if a.reference else None,"task":a.task,"numpy":np.__version__}
  fixed={k:pol[k] for k in ("k","shortlist","margin","reps","seed","primary_metric")}
- if a.phase=="select":result=selection(cases("dev"),cases("validation"),features,rows,pol["k"],pol["shortlist"])
+ if "feature_arms" in pol:fixed["feature_arms"]=list(arms)
+ if a.phase=="select":result=selection(cases("dev"),cases("validation"),features,rows,pol["k"],pol["shortlist"],arms)
  else:
   need(a.lock is not None and pol["reviewed_selection_sha256"]==sha(a.lock),"holdout not authorized")
   lock=json.loads(a.lock.read_text());need(lock["identity"]==identity and lock["locked_policy"]==fixed,"lock mismatch")
