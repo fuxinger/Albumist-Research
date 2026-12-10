@@ -1,0 +1,97 @@
+"""Restartable pretrained feature extraction; no ranking or holdout tuning."""
+import argparse,hashlib,io,json,os,resource,shutil,time,zipfile,fcntl,importlib.metadata,sys
+from pathlib import Path
+import numpy as np
+from PIL import Image,ImageOps
+import torch
+torch.set_num_threads(2)
+torch.manual_seed(32)
+os.environ.update({"HF_HUB_OFFLINE":"1","TRANSFORMERS_OFFLINE":"1","HF_HUB_DISABLE_TELEMETRY":"1","TOKENIZERS_PARALLELISM":"false"})
+if not __debug__ or os.environ.get("PYTHONOPTIMIZE"):raise RuntimeError("assertions required")
+p=argparse.ArgumentParser();p.add_argument("arm",choices=["resnet50","dinov2","siglip2"]);p.add_argument("--manifest",type=Path,required=True);p.add_argument("--gate",type=Path,required=True);p.add_argument("--root",type=Path,required=True);p.add_argument("--out",type=Path,required=True);p.add_argument("--phase-seconds",type=int,default=650);args=p.parse_args();a=args.arm;R=args.out.resolve();R.mkdir(parents=True,exist_ok=True)
+assert 1<=args.phase_seconds<=720
+root=args.root.resolve()
+def media_path(s):
+    p=(root/s).resolve();assert p.is_relative_to(root);return p
+def sha(p):
+    with p.open("rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()
+manifest=args.manifest.resolve();mh=sha(manifest);full=json.loads(manifest.read_text());gate=json.loads(args.gate.read_text());assert full["schema"]=="albumist-master10k-v1" and full["frozen"] is True
+assert gate["status"]=="PASS_INPUT_GATE_ONLY" and gate["manifest_sha256"]==mh and gate["kinds"]["natural_photo"]>=10000
+assert full["cross_corpus_near_duplicate_review"]=="approved" and full["independent_group_split_review"]=="approved"
+rows=[x for x in full["rows"] if x["kind"] in ("natural_photo","catalog","document_photo","document_scan","screenshot","synthetic")]
+assert sum(x["kind"]=="natural_photo" for x in rows)>=10000 and len({x["sha256"] for x in rows})==len(rows)
+assert all(x["rights_status"]=="approved" and x["privacy_status"]=="approved" for x in rows)
+# Image-only features. PDF/video and deliberate duplicate variants have separate suites.
+codehash=sha(Path(__file__));runtime={"python":sys.version,"torch":torch.__version__,"numpy":np.__version__,"Pillow":importlib.metadata.version("Pillow")}
+if a=="resnet50":runtime["torchvision"]=importlib.metadata.version("torchvision")
+else:runtime["transformers"]=importlib.metadata.version("transformers")
+base=media_path("landmark27/resnet50-11ad3fa6.pth") if a=="resnet50" else media_path("public_runtime_preflight/"+a)
+asset_pins={base.name:sha(base)} if base.is_file() else {str(x.relative_to(base)):sha(x) for x in sorted(base.rglob("*")) if x.is_file()}
+identity={"arm":a,"manifest":mh,"code":codehash,"runtime":runtime,"assets":asset_pins,"normalization":"EXIF RGB, L2, float32","batch":4,"chunk":64,"threads":2}
+key=hashlib.sha256(json.dumps(identity,sort_keys=True).encode()).hexdigest()
+out=R/(a+"-"+key);out.mkdir(exist_ok=True)
+lock=(out/"writer.lock").open("a");fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+identity_file=out/"identity.json"
+if identity_file.exists():assert json.loads(identity_file.read_text())==identity
+else:identity_file.write_text(json.dumps(identity,sort_keys=True,indent=2))
+t0=time.monotonic();zips={}
+if any("archive_path" in x for x in rows):
+    for name in sorted({x["archive_path"] for x in rows if "archive_path" in x}):
+        pins={x["archive_sha256"] for x in rows if x.get("archive_path")==name};assert len(pins)==1;pin0=pins.pop()
+        temp=Path("/tmp")/("master10k-"+pin0+".zip")
+        if not temp.exists():shutil.copyfile(media_path(name),temp)
+        assert sha(temp)==pin0
+        zips[name]=zipfile.ZipFile(temp)
+def image(x):
+    b=zips[x["archive_path"]].read(x["member"]) if "archive_path" in x else media_path(x["path"]).read_bytes()
+    assert hashlib.sha256(b).hexdigest()==x["sha256"]
+    with Image.open(io.BytesIO(b)) as im:return ImageOps.exif_transpose(im).convert("RGB")
+if a=="resnet50":
+    from torchvision.models import resnet50,ResNet50_Weights
+    w=ResNet50_Weights.IMAGENET1K_V2;weight=base
+    pin="11ad3fa62ca79e40addfd354a8ec4b7c75143b3038b8d2a807fbc68deab379ca";assert sha(weight)==pin
+    m=resnet50(weights=None);m.load_state_dict(torch.load(weight,weights_only=True,map_location="cpu"));m.fc=torch.nn.Identity();m.eval()
+    pr=w.transforms();dim=2048
+    def infer(ims):return m(torch.stack([pr(im) for im in ims]))
+else:
+    from transformers import AutoModel,AutoImageProcessor
+    weight=base
+    pin={"dinov2":"ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1","siglip2":"612923381c76ec5a9bed335d1c48827e3f2e506ac31b044b63b2031fadee6a0b"}[a]
+    assert sha(weight/"model.safetensors")==pin
+    m=AutoModel.from_pretrained(weight,local_files_only=True,trust_remote_code=False,use_safetensors=True).eval()
+    pr=AutoImageProcessor.from_pretrained(weight,local_files_only=True,trust_remote_code=False,use_fast=False);dim=384 if a=="dinov2" else 768
+    def infer(ims):
+        z=pr(images=ims,return_tensors="pt")
+        return m(**z).last_hidden_state[:,0,:] if a=="dinov2" else m.get_image_features(**z)
+records=[]
+def save():
+    s={"arm":a,"manifest_sha256":mh,"weights_sha256":pin,"total":len(rows),"processed":sum(x["count"] for x in records),"dim":dim,"chunks":records,"torch":torch.__version__,"elapsed_this_run":time.monotonic()-t0,"peak_rss_kib":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,"scope":"feature extraction only; no task metrics","execution_identity":key,"complete":sum(x["count"] for x in records)==len(rows)}
+    tmp=out/"checkpoint.tmp";tmp.write_text(json.dumps(s,indent=2));tmp.replace(out/"checkpoint.json")
+    tmp=out/"summary.tmp";tmp.write_text(json.dumps({k:v for k,v in s.items() if k!="chunks"},indent=2));tmp.replace(out/"summary.json")
+    print(json.dumps({k:v for k,v in s.items() if k!="chunks"}),flush=True)
+for start in range(0,len(rows),64):
+    end=min(start+64,len(rows));ids=[x["sha256"] for x in rows[start:end]]
+    p=out/f"{start:06d}.npy";q=out/f"{start:06d}.json"
+    if p.exists() and q.exists():
+        rec=json.loads(q.read_text());assert rec["input_sha256"]==ids and rec["feature_sha256"]==sha(p)
+        arr=np.load(p,allow_pickle=False);assert arr.shape==(end-start,dim) and np.isfinite(arr).all()
+    else:
+        if time.monotonic()-t0>args.phase_seconds:break
+        features=[]
+        with torch.inference_mode():
+            for i in range(start,end,4):
+                z=infer([image(x) for x in rows[i:min(i+4,end)]])
+                assert isinstance(z,torch.Tensor) and z.shape==(min(i+4,end)-i,dim)
+                features.append(z.detach().float().cpu().numpy())
+        arr=np.concatenate(features);n=np.linalg.norm(arr,axis=1,keepdims=True)
+        assert np.isfinite(arr).all() and (n>0).all();arr/=n
+        tmp=p.with_suffix(".tmp")
+        with tmp.open("wb") as f:np.save(f,arr,allow_pickle=False)
+        tmp.replace(p)
+        rec={"start":start,"count":end-start,"input_sha256":ids,"feature_sha256":sha(p)}
+        tmp=q.with_suffix(".tmp");tmp.write_text(json.dumps(rec));tmp.replace(q)
+    records.append(rec);save()
+save()
+for z in zips.values():z.close()
+# Exit 75: resumable incomplete phase, not successful complete coverage.
+sys.exit(0 if sum(x["count"] for x in records)==len(rows) else 75)
