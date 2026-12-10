@@ -1,0 +1,112 @@
+{
+  "status": "CANDIDATE_ACQUISITION_ONLY",
+  "added": 121,
+  "added_bytes": 290563782,
+  "physical_unique_jpeg_candidates": 394,
+  "bytes": 828204103,
+  "topic_counts": {
+    "rural village": 21,
+    "city square": 10,
+    "public park": 8,
+    "historic architecture": 12,
+    "train station": 19,
+    "railway landscape": 10,
+    "road landscape": 23,
+    "harbor boats": 20,
+    "airport exterior": 21,
+    "snow landscape": 12,
+    "desert landscape": 12,
+    "lake shoreline": 18,
+    "forest path": 11,
+    "waterfall": 8,
+    "coastal cliffs": 12,
+    "garden flowers": 28,
+    "wild birds": 5,
+    "wild mammals": 9,
+    "insects macro": 24,
+    "fruit vegetables": 18,
+    "cooked food": 27,
+    "kitchen objects": 13,
+    "indoor architecture": 10,
+    "night city": 2,
+    "sunset clouds": 21,
+    "rain landscape": 20
+  },
+  "search_batches": 8,
+  "download_workers": 2,
+  "aggregate_target_bytes_per_second": 2097152,
+  "skip_counts": {
+    "format_or_size": 84,
+    "rights_metadata_filter": 11
+  },
+  "errors": [
+    {
+      "topic": "kitchen objects",
+      "pageid": 179388707,
+      "step": "download",
+      "error": "decode/dimensions mismatch"
+    },
+    {
+      "topic": "kitchen objects",
+      "pageid": 136297907,
+      "step": "download",
+      "error": "decode/dimensions mismatch"
+    },
+    {
+      "topic": "kitchen objects",
+      "pageid": 147476185,
+      "step": "download",
+      "error": "decode/dimensions mismatch"
+    },
+    {
+      "topic": "indoor architecture",
+      "pageid": 51381588,
+      "step": "download",
+      "error": "decode/dimensions mismatch"
+    }
+  ],
+  "halt_reason": null,
+  "journal_sha256": "8de02f6382398715b360d0e4d7586c8e05bd7e48c00bb42cacdea5a462785bdd",
+  "cursor": {
+    "topic": 27,
+    "offsets": {
+      "0": 30,
+      "1": 30,
+      "2": 30,
+      "3": 30,
+      "4": 30,
+      "5": 30,
+      "6": 30,
+      "7": 30,
+      "8": 30,
+      "9": 30,
+      "10": 30,
+      "11": 30,
+      "12": 30,
+      "13": 30,
+      "14": 30,
+      "15": 30,
+      "16": 30,
+      "17": 30,
+      "18": 30,
+      "19": 30,
+      "20": 30,
+      "21": 30,
+      "22": 30,
+      "23": 30,
+      "24": 30,
+      "25": 30,
+      "26": 30
+    },
+    "exhausted": []
+  },
+  "free_bytes": 72057594021150720,
+  "rights_review_complete": false,
+  "privacy_review_complete": false,
+  "model_tests_authorized": false,
+  "scope": "Source-reported CC0 originals, exact original byte hash and strict JPEG decode; candidate topics not confirmed labels. Incremental near-duplicate, group/source and rights/privacy review pending.",
+  "run_id": "7ed9f1db-2767-4306-94d5-3593f4d6eaea",
+  "completed_at": "2026-12-10T17:07:47.254Z",
+  "terminal_status": "success",
+  "machine": "lake"
+}
