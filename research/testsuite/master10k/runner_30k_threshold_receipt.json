@@ -1,0 +1,73 @@
+{
+  "scope": "changed 30k threshold synthetic controls only; no model tests or real corpus admission",
+  "checks": {
+    "design_30k_bound": true,
+    "matrix_10000_rejected": true,
+    "matrix_29999_rejected": true,
+    "runner_10000_2000_blocks": true,
+    "runner_29999_2000_blocks": true,
+    "runner_30000_1999_blocks": true,
+    "boundary_30k_2k_still_requires_cost_review": true,
+    "real_admission_still_blocks": true
+  },
+  "passed": 8,
+  "actual": {
+    "scope": "orchestration only; not scientific acceptance",
+    "phases": [
+      "P0 admission",
+      "P1 features",
+      "P2 T01-T14",
+      "P3 hybrid",
+      "P4 locked holdout / round 1 freeze",
+      "round 2 >=10 distinct",
+      "round 3 >=10 further distinct AI",
+      "P5 native / independent / Claude"
+    ],
+    "engine_invoked": false,
+    "status": "BLOCKED",
+    "design_coverage": {
+      "status": "PASS_DESIGN_COVERAGE_ONLY",
+      "entries": 477,
+      "obligations": 1876,
+      "by_source": {
+        "pool": 432,
+        "hypothesis": 22,
+        "legacy": 23
+      },
+      "by_task": {
+        "T01": 32,
+        "T02": 153,
+        "T03": 101,
+        "T04": 84,
+        "T05": 84,
+        "T06": 109,
+        "T07": 79,
+        "T08": 99,
+        "T09": 112,
+        "T10": 284,
+        "T11": 207,
+        "T12": 123,
+        "T13": 240,
+        "T14": 169
+      },
+      "scientific_results": 0,
+      "model_tests_authorized": false
+    },
+    "admission_sha256": "c945c1dfaec15fc18d1c12f9cfbb68df6a9acfd5bb3546fed35ba1126a54efce",
+    "candidate_natural_rows": 10748,
+    "open_gates": [
+      "rights_review_complete",
+      "privacy_review_complete",
+      "source_independent_holdout_complete",
+      "model_tests_authorized"
+    ],
+    "reason": "actual corpus reviews and model authorization incomplete"
+  },
+  "runner_sha256": "3cf9572fc26e92d7e9380a0cf271348f2f44a7ceb43ce9a1c503a96db755b283",
+  "matrix_sha256": "f504033e2df3b3f23570adb08e5d41b36682ade1902c400470e039be9ae381b9",
+  "run_id": "62594671-550e-4da6-a3b7-db610f4fc56c",
+  "terminal_status": "success",
+  "completed_at": "2026-12-10T11:48:31.285Z",
+  "machine": "lake",
+  "source_commit": "fe5ed62bb53385d477911941a9211a0f5386c53b"
+}
