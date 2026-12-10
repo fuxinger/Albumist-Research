@@ -1,0 +1,122 @@
+{
+  "scope": "Actual data/weight acquisition and latest audit/download states; no model inference or final corpus approval.",
+  "results": [
+    {
+      "runId": "86d38dd5-93c1-4de1-8210-a19cab04667f",
+      "status": "success",
+      "error": null,
+      "summary": {
+        "scope": "Actual public human annotation inventory, not reviewed task ground truth or corpus approval.",
+        "manifest_sha256": "c882ed6af213d9b934fba6e86d9f62ddc16f7218efade50f64f1465ce4349f23",
+        "image_rows": 9373,
+        "sources": {
+          "boxes.csv": {
+            "url": "https://storage.googleapis.com/openimages/v5/validation-annotations-bbox.csv",
+            "sha256": "d8bbd59410af14835d7733165a7bb8a3f0213981b22dd5077b0b9f7878991ff2",
+            "bytes": 25105048
+          },
+          "captions.jsonl": {
+            "url": "https://storage.googleapis.com/localized-narratives/annotations/open_images_validation_captions.jsonl",
+            "sha256": "01c5eb64af111c546c8b0fec7ea1fee7f74ea9c0449c493e49c0bb749c2d618a",
+            "bytes": 10125320
+          },
+          "classes.csv": {
+            "url": "https://storage.googleapis.com/openimages/v7/oidv7-class-descriptions.csv",
+            "sha256": "84a4373a0efb7fd6d93fe19b0e7ceb6c1b855c233d13b9b78a9a33655c9fdce3",
+            "bytes": 501178
+          }
+        },
+        "errors": {},
+        "boxes": {
+          "source_rows": 303980,
+          "matched_images": 8348,
+          "matched_boxes": 64187,
+          "classes": 560,
+          "invalid_matched_boxes": 0,
+          "missing_images": 1025,
+          "by_split": {
+            "dev": 4201,
+            "validation": 1697,
+            "holdout": 2450
+          },
+          "scope": "Coordinates and flags retained; orientation, ontology, group-of and verified-negative review required. Missing boxes are not negatives."
+        },
+        "captions": {
+          "source_rows": 41691,
+          "matched_images": 9373,
+          "matched_captions": 9390,
+          "by_split": {
+            "validation": 1907,
+            "dev": 4704,
+            "holdout": 2762
+          },
+          "scope": "Human captions retained locally, require privacy review and adjudicated query relevance. Other images cannot automatically be negatives."
+        },
+        "class_names": {
+          "matched": 1600,
+          "missing": 0
+        }
+      }
+    },
+    {
+      "runId": "bf1f49e0-e3f0-4915-8aac-dce21108dcfd",
+      "status": "success",
+      "error": null,
+      "summary": {
+        "scope": "Physical model weights only, no inference, no product license or device compatibility approval.",
+        "weights": {
+          "ssdlite320": {
+            "url": "https://download.pytorch.org/models/ssdlite320_mobilenet_v3_large_coco-a79551df.pth",
+            "path": "master10k_detector_assets/ssdlite320.pth",
+            "sha256": "a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2",
+            "bytes": 14069355,
+            "publisher_prefix": "a79551df",
+            "rights_status": "pending review",
+            "forward_executed": false
+          },
+          "fasterrcnn320": {
+            "url": "https://download.pytorch.org/models/fasterrcnn_mobilenet_v3_large_320_fpn-907ea3f9.pth",
+            "path": "master10k_detector_assets/fasterrcnn320.pth",
+            "sha256": "907ea3f91ff92242bc1baea8049276a3e76bca48ce7560bd268cc029f37977b5",
+            "bytes": 77844807,
+            "publisher_prefix": "907ea3f9",
+            "rights_status": "pending review",
+            "forward_executed": false
+          }
+        },
+        "errors": {}
+      }
+    },
+    {
+      "runId": "04e20e6a-a73a-42ea-be7e-10b4497abff1",
+      "status": "running",
+      "error": null,
+      "summary": null
+    },
+    {
+      "runId": "df601939-1dec-4bc1-80b6-5ce0731cf4a4",
+      "status": "running",
+      "error": null,
+      "summary": {
+        "photos": 1822,
+        "target": 2500,
+        "workers": 24,
+        "candidate_range": [
+          6500,
+          9000
+        ],
+        "seconds_this_phase": 458.4,
+        "bytes": 553793527,
+        "authors": 1648,
+        "positive_classes": 728,
+        "splits": {
+          "holdout": 579,
+          "validation": 362,
+          "dev": 881
+        },
+        "failures": 2,
+        "selection_sha256": "ed488931af428696017ec8b9b00eec9c5da4f2b042a5ecc4fde097be03c5419f"
+      }
+    }
+  ]
+}
