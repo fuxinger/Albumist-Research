@@ -1,0 +1,24 @@
+{
+  "status": "PASS_SYNTHETIC_CLASSICAL_SEMANTIC_CONTROLS",
+  "count": 15,
+  "checks": [
+    "classical dimension and finite",
+    "L2 norm",
+    "color differences",
+    "deterministic",
+    "unknown is masked",
+    "unsupported class excluded",
+    "bounded hybrid family",
+    "perfect validation",
+    "all eligible validation rows",
+    "class coverage explicit",
+    "selection ignores holdout labels",
+    "paired grouped holdout",
+    "no winner on tie",
+    "unknown not negative",
+    "group components merge"
+  ],
+  "scope": "Generated pixels and vectors only, no real model test.",
+  "run_id": "c8225753-db3e-49f5-9ba6-46350d0b485d",
+  "run_status": "success"
+}
