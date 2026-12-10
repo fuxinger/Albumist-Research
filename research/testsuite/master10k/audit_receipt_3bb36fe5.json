@@ -1,0 +1,22 @@
+{
+  "algorithm": "phash-dct32-low8-median-noDC-dhash9x8-exif-v1",
+  "all_pair_comparisons": 3259264,
+  "candidate_pairs_total": 1,
+  "checkpoint_chain_sha256": "16403024cec930ee57dc0f7873c83a9e7a026310110892edb9d340834e8fd400",
+  "journal_rows": 394,
+  "journal_sha256": "8de02f6382398715b360d0e4d7586c8e05bd7e48c00bb42cacdea5a462785bdd",
+  "model_tests_authorized": false,
+  "new_pair_comparisons": 3259264,
+  "new_screened": 256,
+  "previously_screened": 0,
+  "prior_descriptors_reused": 12604,
+  "privacy_review_complete": false,
+  "rights_review_complete": false,
+  "scope": "incremental duplicate screen only; no rights/privacy admission or inference",
+  "screened_total": 256,
+  "status": "PARTIAL_RESUMABLE",
+  "run_id": "3bb36fe5-8d8e-4572-9752-f31306f3d2e1",
+  "completed_at": "2026-12-10T17:46:00.068Z",
+  "terminal_status": "success",
+  "machine": "lake"
+}
