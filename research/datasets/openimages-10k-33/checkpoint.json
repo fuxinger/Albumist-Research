@@ -1,0 +1,55 @@
+{
+  "scope": "Actual aggregate counts and feature checkpoint; 10k not attained, no new quality metrics",
+  "runs": {
+    "f4219f5b-988c-4bd6-b27a-cd012487553d": {
+      "status": "running",
+      "error": null,
+      "openimages33/summary.json": {
+        "photos": 298,
+        "target": 9000,
+        "bytes": 91425926,
+        "authors": 293,
+        "positive_classes": 470,
+        "splits": {
+          "dev": 160,
+          "holdout": 94,
+          "validation": 44
+        },
+        "failures": 2,
+        "selection_sha256": "ed488931af428696017ec8b9b00eec9c5da4f2b042a5ecc4fde097be03c5419f"
+      }
+    },
+    "f6736a9a-3a12-44fd-b58d-4b5781b39565": {
+      "status": "running",
+      "error": null,
+      "full_corpus32/manifest-summary.json": {
+        "rows": 1849,
+        "duplicates": 0,
+        "sources": {
+          "gldv2": 1174,
+          "commons-quality": 200,
+          "abo-catalog": 475
+        },
+        "splits": {
+          "dev": 798,
+          "holdout": 847,
+          "validation": 204
+        },
+        "groups": 373,
+        "sha256": "f7b2c167738ddf8489290c94f2abc2026c2cfa256de4aa41730b56f4577b6f76"
+      },
+      "full_corpus32/resnet50-summary.json": {
+        "arm": "resnet50",
+        "manifest_sha256": "f7b2c167738ddf8489290c94f2abc2026c2cfa256de4aa41730b56f4577b6f76",
+        "weights_sha256": "11ad3fa62ca79e40addfd354a8ec4b7c75143b3038b8d2a807fbc68deab379ca",
+        "total": 1849,
+        "processed": 64,
+        "dim": 2048,
+        "torch": "2.12.0+cu130",
+        "elapsed_this_run": 54.654441091999615,
+        "peak_rss_kib": 863792,
+        "scope": "feature extraction only; no task metrics"
+      }
+    }
+  }
+}
