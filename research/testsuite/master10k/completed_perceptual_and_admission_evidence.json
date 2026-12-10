@@ -1,0 +1,313 @@
+{
+  "scope": "Actual full byte/hash/perceptual scan and conservative group isolation; no final rights, privacy, source independence or model execution approval.",
+  "primary_sources": [
+    {
+      "url": "https://storage.googleapis.com/openimages/web/factsfigures_v7.html",
+      "finding": "Publisher declares image metadata CC BY 2.0 and annotations CC BY 4.0; explicitly recommends individual license verification; no warranty."
+    },
+    {
+      "url": "https://creativecommons.org/licenses/by/2.0/deed.en",
+      "finding": "Copyright license does not resolve third-party privacy/publicity rights."
+    },
+    {
+      "url": "https://github.com/cvdfoundation/google-landmark/blob/183f68ad70c5361ec54f79269cb5a27d06a20e2c/README.md",
+      "finding": "Exact index set is described as CC0 or public domain; train attribution CSV is for a different split; index CSV only identifies IDs."
+    }
+  ],
+  "runs": [
+    {
+      "runId": "0caf0aef-cc5f-4a90-9fe0-5e3e5c1ebc8b",
+      "status": "success",
+      "error": null,
+      "path": "master10k_reconciled_latest/summary.json",
+      "summary": {
+        "status": "TERMINAL_METADATA_RECONCILIATION_ONLY",
+        "prior_rows": 11222,
+        "rows": 12469,
+        "unique_natural_exact": 11994,
+        "sources": {
+          "gldv2": 1174,
+          "commons-quality": 200,
+          "abo-catalog": 475,
+          "openimages-v7": 10620
+        },
+        "journal_counts": {
+          "openimages33": 1496,
+          "openimages33_shard_1500_4000": 2227,
+          "openimages33_shard_4000_6500": 2242,
+          "openimages33_shard_6500_9000": 2301,
+          "openimages33_parallel_tail": 2354
+        },
+        "exact_duplicate_families": 0,
+        "group_split_conflicts": 0,
+        "errors": [],
+        "openimages_license_inventory": {
+          "openimages_complete_declared": 10620
+        },
+        "openimages_label_values": {
+          "1": 28166
+        },
+        "source_splits": [
+          {
+            "source": "gldv2",
+            "split": "dev",
+            "count": 657
+          },
+          {
+            "source": "gldv2",
+            "split": "holdout",
+            "count": 365
+          },
+          {
+            "source": "gldv2",
+            "split": "validation",
+            "count": 152
+          },
+          {
+            "source": "commons-quality",
+            "split": "holdout",
+            "count": 62
+          },
+          {
+            "source": "commons-quality",
+            "split": "dev",
+            "count": 106
+          },
+          {
+            "source": "commons-quality",
+            "split": "validation",
+            "count": 32
+          },
+          {
+            "source": "abo-catalog",
+            "split": "validation",
+            "count": 20
+          },
+          {
+            "source": "abo-catalog",
+            "split": "holdout",
+            "count": 420
+          },
+          {
+            "source": "abo-catalog",
+            "split": "dev",
+            "count": 35
+          },
+          {
+            "source": "openimages-v7",
+            "split": "dev",
+            "count": 5304
+          },
+          {
+            "source": "openimages-v7",
+            "split": "holdout",
+            "count": 3162
+          },
+          {
+            "source": "openimages-v7",
+            "split": "validation",
+            "count": 2154
+          }
+        ],
+        "manifest_sha256": "a4e37bcb15245a87b2ed316ebde0adea1bcb6a40471b8a462f7b8df834d01d4c",
+        "source_pins": {
+          "master10k_reconciled/candidate_manifest.json": "c882ed6af213d9b934fba6e86d9f62ddc16f7218efade50f64f1465ce4349f23",
+          "openimages33/rows.jsonl": "2c01d4464f4b8439073c7b894ad9539a0ef920429e09026aa6cce70da2e05a99",
+          "openimages33_shard_1500_4000/rows.jsonl": "47419c917e9a21882f18af19246615f0dfa9d7ebae2e1a4ca65ee618bb2b4c3f",
+          "openimages33_shard_4000_6500/rows.jsonl": "1af82d6eab1d827c58558167c312914f6aabff750fbd786f890ff6923b3b8963",
+          "openimages33_shard_6500_9000/rows.jsonl": "18f74f4e4387988cfdd7b3d815f052ad5ea4449de9ac1dc59d6c61deeb82f217",
+          "openimages33_parallel_tail/rows.jsonl": "579a90287cc16e86ce7ac3bd414f46fd9b3a28661361dd4672b830a8b70632da"
+        },
+        "model_tests_authorized": false
+      }
+    },
+    {
+      "runId": "2af5aae6-9d0b-4f52-94ec-3fd73f18e014",
+      "status": "success",
+      "error": null,
+      "path": "master10k_perceptual/summary.json",
+      "summary": {
+        "scope": "Perceptual duplicate candidate audit only; no model inference, rights approval, or automatic near-duplicate decision.",
+        "algorithm": "phash-dct32-low8-median-noDC-dhash9x8-exif-v1",
+        "snapshot_pins": {
+          "master10k_reconciled/candidate_manifest.json": "c882ed6af213d9b934fba6e86d9f62ddc16f7218efade50f64f1465ce4349f23",
+          "openimages33/rows.jsonl": "2c01d4464f4b8439073c7b894ad9539a0ef920429e09026aa6cce70da2e05a99",
+          "openimages33_shard_1500_4000/rows.jsonl": "47419c917e9a21882f18af19246615f0dfa9d7ebae2e1a4ca65ee618bb2b4c3f",
+          "openimages33_shard_4000_6500/rows.jsonl": "1af82d6eab1d827c58558167c312914f6aabff750fbd786f890ff6923b3b8963",
+          "openimages33_shard_6500_9000/rows.jsonl": "18f74f4e4387988cfdd7b3d815f052ad5ea4449de9ac1dc59d6c61deeb82f217",
+          "openimages33_parallel_tail/rows.jsonl": "579a90287cc16e86ce7ac3bd414f46fd9b3a28661361dd4672b830a8b70632da"
+        },
+        "rows": 12469,
+        "hashed_rows": 12469,
+        "pending": 0,
+        "errors": [],
+        "complete_snapshot": true,
+        "model_tests_authorized": false,
+        "candidate_pairs": 117,
+        "cross_split_candidates": 44,
+        "exact_pairs": 0,
+        "pair_scan_complete": true,
+        "phash_radius": 6,
+        "dhash_radius": 4,
+        "pair_output_sha256": "9c95e2d7dbc18d27357c268436cec10f205565396d15d18d0b6b994d306cc4ae",
+        "elapsed_seconds": 29.2
+      }
+    },
+    {
+      "runId": "5eff2622-ab04-4cb2-a13b-49a0ee960b99",
+      "status": "success",
+      "error": null,
+      "path": "master10k_admission/summary.json",
+      "summary": {
+        "status": "GROUP_AND_PROVENANCE_PREPARATION_ONLY",
+        "source_pins": {
+          "inventory": "a4e37bcb15245a87b2ed316ebde0adea1bcb6a40471b8a462f7b8df834d01d4c",
+          "perceptual_summary": "d83fc734d958fdd00c0eb2c43ca681079e1d39c4c342c6f7904cfbf3b799c7f9",
+          "candidate_pairs": "9c95e2d7dbc18d27357c268436cec10f205565396d15d18d0b6b994d306cc4ae",
+          "label_overlay": "33a864c8001ed348f86adbe236d6a14914368e819f4fdc42435f8a206acfd629",
+          "commons_metadata": "6d5bdeb7b191042fde884abe3da6d1439b707d3e53c5aa063cb6b203e5850e87",
+          "class_names": "84a4373a0efb7fd6d93fe19b0e7ceb6c1b855c233d13b9b78a9a33655c9fdce3"
+        },
+        "input_rows": 12469,
+        "candidate_natural_rows": 10748,
+        "quarantined_rows": 1721,
+        "quarantine_reasons": {
+          "individual_license_metadata_gap": 1649,
+          "cross_split_component": 535,
+          "separate_media_kind": 475
+        },
+        "cross_split_components": 7,
+        "cross_split_component_rows": 535,
+        "components": 7427,
+        "candidate_edges": 117,
+        "edge_counts": {
+          "original_group": 5001,
+          "commons_author": 71,
+          "author_profile": 3454,
+          "perceptual_candidate": 117
+        },
+        "remaining_known_edge_leakage": 0,
+        "declared_license_inventory": {
+          "publisher_index_cc0_pd_scope_individual_pending": 1174,
+          "publisher_per_image_cc_by_2_metadata": 10620,
+          "catalog_license_pending": 475,
+          "commons_declared_cc0_pd": 200
+        },
+        "privacy_screening_flags": {
+          "no_positive_screening_flag_unknown_not_safe": 9557,
+          "human_presence": 2886,
+          "medical_or_intimate": 22,
+          "document_or_identifier": 17
+        },
+        "candidate_source_splits": [
+          {
+            "source": "commons-quality",
+            "split": "dev",
+            "count": 106
+          },
+          {
+            "source": "commons-quality",
+            "split": "holdout",
+            "count": 62
+          },
+          {
+            "source": "commons-quality",
+            "split": "validation",
+            "count": 32
+          },
+          {
+            "source": "openimages-v7",
+            "split": "dev",
+            "count": 5262
+          },
+          {
+            "source": "openimages-v7",
+            "split": "holdout",
+            "count": 3141
+          },
+          {
+            "source": "openimages-v7",
+            "split": "validation",
+            "count": 2145
+          }
+        ],
+        "component_groups_per_source": {
+          "commons-quality": 129,
+          "openimages-v7": 7060
+        },
+        "candidate_manifest_sha256": "52cd0c531bc17cf1d83cd1455e5917ddf96687061b161b7f989d4f4669efcb9d",
+        "rights_review_complete": false,
+        "privacy_review_complete": false,
+        "source_independent_holdout_complete": false,
+        "model_tests_authorized": false
+      }
+    },
+    {
+      "runId": "ec53e6d4-772e-4cc7-bff8-6ce465f08b9c",
+      "status": "success",
+      "error": null,
+      "path": "master10k_source_rights/summary.json",
+      "summary": {
+        "scope": "Official current Commons image metadata and publisher index membership evidence. No independent pixel equivalence, blanket license warranty, privacy clearance or model execution.",
+        "commons": {
+          "requested": 200,
+          "batches": [
+            {
+              "count": 25,
+              "response_sha256": "3d253759fca5c6537c4f8ffda422d0204927fca999e7a17f72de275ba91047d4"
+            },
+            {
+              "count": 25,
+              "response_sha256": "8268667240889edde1b9f43f7395338448e834f083fa059f92f435d39cc3f65b"
+            },
+            {
+              "count": 25,
+              "response_sha256": "c8029251a1b94f082d01506b26c7c57338e01b32d6d701e9138a2ce4aad6bcd0"
+            },
+            {
+              "count": 25,
+              "response_sha256": "4e22f78f1d971a972c7d16418bd232372a8ba87079f43a94ba5705ec33e22e39"
+            },
+            {
+              "count": 25,
+              "response_sha256": "b882da5c44fffdf476cc3072565bd8ce3ce1908cf0b76c4a5cda8178053ddb39"
+            },
+            {
+              "count": 25,
+              "response_sha256": "2852f1c23a16c56b5ff8070d430696613a8addcc6d23a479c39340947b32204d"
+            },
+            {
+              "count": 25,
+              "response_sha256": "9564c6431497cbc20645898ce18ba6c5fa2b2058676bd6c7a27a9294e05c29c6"
+            },
+            {
+              "count": 25,
+              "response_sha256": "1b4ee0ff3e7386f73677a8811fb9848a8883bd460d38a32f1022028dcb877cea"
+            }
+          ],
+          "errors": [],
+          "returned": 200,
+          "statuses": {
+            "source_cc0_pd_metadata_confirmed": 200
+          },
+          "receipts_sha256": "1a9eccf38b1c33f2111d80c796df9c07734c12459d24e54afdafdfd781bc6697"
+        },
+        "gldv2": {
+          "source": "https://s3.amazonaws.com/google-landmark/metadata/index.csv",
+          "source_sha256": "da8eb6db9f16e49264f16c310d346b6641401794430a5efc667198466dbc66f1",
+          "publisher_index_ids": 761757,
+          "target_images": 1174,
+          "matched": 1174,
+          "missing": 0,
+          "membership_sha256": "6e1dd35bf52b7b1bd8bec44fde5ea7ea790f064c11ab4996484ec3774db91625",
+          "license_scope": "Publisher explicitly identifies index as CC0 or public domain; exact individual license/creator/original page not provided by index.csv. Source scope only."
+        },
+        "flickr": {
+          "status": "original per-image publisher attribution available; independent source verification pending",
+          "note": "Use authorized official API or other reliable original-license evidence; no API-key bypass. No assumption that public license metadata clears privacy."
+        },
+        "model_tests_authorized": false
+      }
+    }
+  ]
+}
