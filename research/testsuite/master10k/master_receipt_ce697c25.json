@@ -1,0 +1,165 @@
+{
+  "run_id": "ce697c25-ab85-4eb7-86a7-5b5c0e92a0f2",
+  "terminal_status": "success",
+  "completed_at": "2026-12-10T19:03:16.885Z",
+  "cycles": [
+    {
+      "revision": "8ac72e39a02d9938199288d12cc7c3cf61b7007c649b55bf2382e8c50542d33d",
+      "receipt_sha256": "bbbe9c2940025d03235c425bdeb5d8910e769485ad6bcb1f5a1b68e8c49d6eb7",
+      "receipt": {
+        "acquisition": {
+          "end": 43363.431195752,
+          "ok": true,
+          "start": 42781.010305349,
+          "value": {
+            "added": 113,
+            "bytes": 1027481378,
+            "download_workers": 2,
+            "halt_reason": null,
+            "journal_sha256": "e2f8830acdb83be781d2f2a5e31802a830ab09deeaa26f5c05e18c0e35858d59",
+            "physical_unique_jpeg_candidates": 507
+          }
+        },
+        "additional_cost_allowed": false,
+        "audit": {
+          "end": 42912.202717264,
+          "ok": true,
+          "start": 42781.01023672,
+          "value": {
+            "algorithm": "phash-dct32-low8-median-noDC-dhash9x8-exif-v1",
+            "all_pair_comparisons": 5043397,
+            "candidate_pairs_total": 7,
+            "checkpoint_chain_sha256": "c8373b73221ca885757549a98c446288506d490551d9784ee1ff373f66971282",
+            "journal_rows": 394,
+            "journal_sha256": "8de02f6382398715b360d0e4d7586c8e05bd7e48c00bb42cacdea5a462785bdd",
+            "model_tests_authorized": false,
+            "new_pair_comparisons": 1784133,
+            "new_screened": 138,
+            "previously_screened": 256,
+            "prior_descriptors_reused": 12604,
+            "privacy_review_complete": false,
+            "rights_review_complete": false,
+            "scope": "incremental duplicate screen only; no rights/privacy admission or inference",
+            "screened_total": 394,
+            "snapshot_mode": true,
+            "status": "COMPLETE_INCREMENTAL_SCREEN_ONLY"
+          }
+        },
+        "initial_journal_sha256": "8de02f6382398715b360d0e4d7586c8e05bd7e48c00bb42cacdea5a462785bdd",
+        "initial_rows": 394,
+        "model_tests_authorized": false,
+        "overlap_seconds": 131.192,
+        "prefix_intact": true,
+        "scope": "actual acquisition and incremental snapshot audit; no model tests or admission",
+        "status": "COMPLETE_WORKSTREAMS"
+      }
+    },
+    {
+      "revision": "c830c93439ff1d7e540764fa664051a49c118cb0957bdbc47f77a494af70417a",
+      "receipt_sha256": "ccbfbb2a520a97bc300809f56bfbe9d6ad4da5003f9b7e61a1f2ed2b2e8c8fd8",
+      "receipt": {
+        "acquisition": {
+          "end": 43889.157447586,
+          "ok": true,
+          "start": 43372.970228431,
+          "value": {
+            "added": 93,
+            "bytes": 1235765787,
+            "download_workers": 2,
+            "halt_reason": null,
+            "journal_sha256": "bb0be767c7db81d556ba1096364807d94a59515ac094181ead73467816ca3e68",
+            "physical_unique_jpeg_candidates": 600
+          }
+        },
+        "additional_cost_allowed": false,
+        "audit": {
+          "end": 43449.749365919,
+          "ok": true,
+          "start": 43372.970129274,
+          "value": {
+            "algorithm": "phash-dct32-low8-median-noDC-dhash9x8-exif-v1",
+            "all_pair_comparisons": 6518499,
+            "candidate_pairs_total": 15,
+            "checkpoint_chain_sha256": "c2bc3f2b28ce052e0bf66fe060704203743f5164bb55b91c9b854f209b063742",
+            "journal_rows": 507,
+            "journal_sha256": "e2f8830acdb83be781d2f2a5e31802a830ab09deeaa26f5c05e18c0e35858d59",
+            "model_tests_authorized": false,
+            "new_pair_comparisons": 1475102,
+            "new_screened": 113,
+            "previously_screened": 394,
+            "prior_descriptors_reused": 12604,
+            "privacy_review_complete": false,
+            "rights_review_complete": false,
+            "scope": "incremental duplicate screen only; no rights/privacy admission or inference",
+            "screened_total": 507,
+            "snapshot_mode": true,
+            "status": "COMPLETE_INCREMENTAL_SCREEN_ONLY"
+          }
+        },
+        "initial_journal_sha256": "e2f8830acdb83be781d2f2a5e31802a830ab09deeaa26f5c05e18c0e35858d59",
+        "initial_rows": 507,
+        "model_tests_authorized": false,
+        "overlap_seconds": 76.779,
+        "prefix_intact": true,
+        "scope": "actual acquisition and incremental snapshot audit; no model tests or admission",
+        "status": "COMPLETE_WORKSTREAMS"
+      }
+    },
+    {
+      "revision": "629ecff08746845d4b7109234cb7c22ad596de51de9ef8ae615d670af63754f6",
+      "receipt_sha256": "45adfdf6ab6e416818c1ae91672c9f54cf729e116fd4246082f5d35467d1ef4d",
+      "receipt": {
+        "acquisition": {
+          "end": 44443.280937776,
+          "ok": true,
+          "start": 43895.851378572,
+          "value": {
+            "added": 143,
+            "bytes": 1505302290,
+            "download_workers": 2,
+            "halt_reason": null,
+            "journal_sha256": "f4bd59fe9e211cfd83fe943d87e00042598c7df7f6b2fd93a2f8b6df32addc40",
+            "physical_unique_jpeg_candidates": 743
+          }
+        },
+        "additional_cost_allowed": false,
+        "audit": {
+          "end": 43947.465512333,
+          "ok": true,
+          "start": 43895.851296198,
+          "value": {
+            "algorithm": "phash-dct32-low8-median-noDC-dhash9x8-exif-v1",
+            "all_pair_comparisons": 7742100,
+            "candidate_pairs_total": 17,
+            "checkpoint_chain_sha256": "41d22b07de6143f3c0b8bd662f0cbbcee5b6a2cbe1b8e65bb4ac5582fe79b3c6",
+            "journal_rows": 600,
+            "journal_sha256": "bb0be767c7db81d556ba1096364807d94a59515ac094181ead73467816ca3e68",
+            "model_tests_authorized": false,
+            "new_pair_comparisons": 1223601,
+            "new_screened": 93,
+            "previously_screened": 507,
+            "prior_descriptors_reused": 12604,
+            "privacy_review_complete": false,
+            "rights_review_complete": false,
+            "scope": "incremental duplicate screen only; no rights/privacy admission or inference",
+            "screened_total": 600,
+            "snapshot_mode": true,
+            "status": "COMPLETE_INCREMENTAL_SCREEN_ONLY"
+          }
+        },
+        "initial_journal_sha256": "bb0be767c7db81d556ba1096364807d94a59515ac094181ead73467816ca3e68",
+        "initial_rows": 600,
+        "model_tests_authorized": false,
+        "overlap_seconds": 51.614,
+        "prefix_intact": true,
+        "scope": "actual acquisition and incremental snapshot audit; no model tests or admission",
+        "status": "COMPLETE_WORKSTREAMS"
+      }
+    }
+  ],
+  "added": 349,
+  "screened": 344,
+  "overlap_seconds": 259.585,
+  "sqlite_direct_binary_read": false,
+  "model_tests_authorized": false
+}
