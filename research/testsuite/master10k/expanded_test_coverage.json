@@ -1,0 +1,7487 @@
+{
+  "schema": "albumist-expanded-coverage-v1",
+  "anchor": "cce4c9a33b9ac29f1688608a38550869fd194d65",
+  "pool_path": "research/testsuite/master10k/owner_expanded_candidate_pool.json",
+  "pool_blob": "5c6aec8245e829b2a3e60dda4527e820b210e35a",
+  "scope": "Design coverage and executable coverage validation only; not frozen candidate registry, not completed tests. One entry has explicit task obligations, expanded into rows by validator. All original 34 historical stages and open BX tests remain binding and still require individual mapping.",
+  "task_profiles": {
+    "T01": {
+      "name": "ingestion",
+      "fixtures": "JPEG HEIC RAW PNG video PDF (as in scope); corrupt truncated orientation color profile EXIF timezone missing metadata",
+      "metrics": [
+        "invariants",
+        "exact identity",
+        "crash and loss rate",
+        "decode parity"
+      ],
+      "checks": "native format/error matrix, byte identity, cancel/restart/import-order, atomicity",
+      "existing_partial_routes": [
+        "portable_media_probe.py",
+        "specialist_candidates.py"
+      ],
+      "state": "partial_existing_route_not_confirmatory",
+      "required_reference": "approved_independent_task_reference",
+      "required_metrics": "predeclare per applicable subtask; extend evaluator if not supported"
+    },
+    "T02": {
+      "name": "object_scene",
+      "fixtures": "independently judged natural multi-object scenes rare labels hard negatives boxes masks and unknowns",
+      "metrics": [
+        "macro/micro F1",
+        "mAP",
+        "detection AP/IoU",
+        "mask IoU",
+        "calibration/risk-coverage"
+      ],
+      "checks": "open-vocabulary label mapping, multi-label, localization and segmentation separately; no inference on unjudged negatives",
+      "existing_partial_routes": [
+        "extract_approved.py",
+        "semantic_probe.py",
+        "detector_extract.py",
+        "detector_evaluate.py"
+      ],
+      "state": "partial_existing_route_not_confirmatory",
+      "required_reference": "approved_independent_task_reference",
+      "required_metrics": "predeclare per applicable subtask; extend evaluator if not supported"
+    },
+    "T03": {
+      "name": "similarity",
+      "fixtures": "real burst/copy/edit/perspective groups, lookalikes, deliberate stress tier",
+      "metrics": [
+        "pair precision/recall",
+        "retrieval mAP/recall@k",
+        "false merge/split",
+        "geometric inliers and homography error"
+      ],
+      "checks": "exact vs perceptual vs same scene distinction; group partition; candidate recall and verification",
+      "existing_partial_routes": [
+        "geometry_extract.py",
+        "geometry_evaluate.py",
+        "retrieval_probe.py"
+      ],
+      "state": "partial_existing_route_not_confirmatory",
+      "required_reference": "approved_independent_task_reference",
+      "required_metrics": "predeclare per applicable subtask; extend evaluator if not supported"
+    },
+    "T04": {
+      "name": "technical_quality",
+      "fixtures": "human-rated real natural photos, blur/noise/exposure/compression and intentional effects",
+      "metrics": [
+        "Spearman/Kendall",
+        "paired ranking",
+        "defect recall",
+        "calibration"
+      ],
+      "checks": "full-reference metrics only matched pairs; no-reference models on common rated single images; content/defect strata",
+      "existing_partial_routes": [
+        "specialist_candidates.py",
+        "learned_probe.py"
+      ],
+      "state": "partial_existing_route_not_confirmatory",
+      "required_reference": "approved_independent_task_reference",
+      "required_metrics": "predeclare per applicable subtask; extend evaluator if not supported"
+    },
+    "T05": {
+      "name": "aesthetics_curation",
+      "fixtures": "blind human relative preferences within actual burst/event, representative coverage and disagreement",
+      "metrics": [
+        "pairwise preference accuracy",
+        "rank correlation",
+        "nDCG",
+        "diversity",
+        "redundancy",
+        "interrater agreement"
+      ],
+      "checks": "separate subjective taste from technical quality; burst selection, crop/cover and story suitability",
+      "existing_partial_routes": [
+        "specialist_candidates.py",
+        "learned_probe.py"
+      ],
+      "state": "partial_existing_route_not_confirmatory",
+      "required_reference": "approved_independent_task_reference",
+      "required_metrics": "predeclare per applicable subtask; extend evaluator if not supported"
+    },
+    "T06": {
+      "name": "document",
+      "fixtures": "approved photos of documents/receipts/screenshots, scene signage and mixed memory photos",
+      "metrics": [
+        "macro F1",
+        "false memory exclusion",
+        "document boundary IoU",
+        "detection AP"
+      ],
+      "checks": "document vs text-in-scene; perspective, handwriting, edge cases; layout separate",
+      "existing_partial_routes": [
+        "specialist_candidates.py",
+        "detector_extract.py"
+      ],
+      "state": "partial_existing_route_not_confirmatory",
+      "required_reference": "approved_independent_task_reference",
+      "required_metrics": "predeclare per applicable subtask; extend evaluator if not supported"
+    },
+    "T07": {
+      "name": "ocr_layout",
+      "fixtures": "approved multilingual transcription and layout/field truth, rotated low contrast handwriting",
+      "metrics": [
+        "CER/WER",
+        "layout IoU/AP",
+        "field exact match",
+        "abstention"
+      ],
+      "checks": "language/script segmentation, source text exactness, no sensitive material export",
+      "existing_partial_routes": [
+        "specialist_candidates.py"
+      ],
+      "state": "partial_existing_route_not_confirmatory",
+      "required_reference": "approved_independent_task_reference",
+      "required_metrics": "predeclare per applicable subtask; extend evaluator if not supported"
+    },
+    "T08": {
+      "name": "place",
+      "fixtures": "independent site/capture/author groups, lookalikes, unknowns, no GPS and GPS conflicts",
+      "metrics": [
+        "recall@k",
+        "mAP",
+        "false confident match",
+        "geo-distance",
+        "risk-coverage"
+      ],
+      "checks": "global geo vs local place matching; GPS available/missing/conflicting; no train/holdout site leakage",
+      "existing_partial_routes": [
+        "geometry_extract.py",
+        "geometry_evaluate.py",
+        "retrieval_probe.py"
+      ],
+      "state": "partial_existing_route_not_confirmatory",
+      "required_reference": "approved_independent_task_reference",
+      "required_metrics": "predeclare per applicable subtask; extend evaluator if not supported"
+    },
+    "T09": {
+      "name": "events",
+      "fixtures": "real chronological multi-day trip/event sequences, overlap, missing/edited timestamps/GPS and timezone",
+      "metrics": [
+        "boundary F1",
+        "pairwise/B-cubed",
+        "split/merge",
+        "timestamp error"
+      ],
+      "checks": "time-only and geo-only vs visual, multi-granular event nesting, incremental and out-of-order",
+      "existing_partial_routes": [
+        "specialist_candidates.py"
+      ],
+      "state": "partial_existing_route_not_confirmatory",
+      "required_reference": "approved_independent_task_reference",
+      "required_metrics": "predeclare per applicable subtask; extend evaluator if not supported"
+    },
+    "T10": {
+      "name": "albums",
+      "fixtures": "human-adjudicated overlapping events, concepts, ambiguous and personal-intent cases",
+      "metrics": [
+        "multi-label F1",
+        "false auto-add/exclusion",
+        "coverage",
+        "cohesion",
+        "risk-coverage",
+        "overrides/neverAdd"
+      ],
+      "checks": "set/graph/rule models; multi-membership; unknown/abstain; contradictory evidence and edits",
+      "existing_partial_routes": [
+        "specialist_candidates.py",
+        "learned_probe.py"
+      ],
+      "state": "partial_existing_route_not_confirmatory",
+      "required_reference": "approved_independent_task_reference",
+      "required_metrics": "predeclare per applicable subtask; extend evaluator if not supported"
+    },
+    "T11": {
+      "name": "search",
+      "fixtures": "multilingual judged query galleries, hard negatives, OCR queries, natural semantic queries",
+      "metrics": [
+        "mAP",
+        "nDCG@k",
+        "recall@k",
+        "MRR",
+        "latency",
+        "index recall"
+      ],
+      "checks": "lexical vs embeddings vs rank fusion; query types; exact search reference for ANN; no incomplete galleries",
+      "existing_partial_routes": [
+        "search_siglip.py",
+        "retrieval_probe.py"
+      ],
+      "state": "partial_existing_route_not_confirmatory",
+      "required_reference": "approved_independent_task_reference",
+      "required_metrics": "predeclare per applicable subtask; extend evaluator if not supported"
+    },
+    "T12": {
+      "name": "video",
+      "fixtures": "real videos with scene transitions, variable frame rate, motion and independently judged highlights",
+      "metrics": [
+        "boundary F1",
+        "temporal IoU/mAP",
+        "highlight ranking",
+        "frame quality",
+        "temporal consistency"
+      ],
+      "checks": "PTS alignment, shot vs scene vs event, missing audio and short/long duration",
+      "existing_partial_routes": [
+        "specialist_candidates.py",
+        "portable_media_probe.py"
+      ],
+      "state": "partial_existing_route_not_confirmatory",
+      "required_reference": "approved_independent_task_reference",
+      "required_metrics": "predeclare per applicable subtask; extend evaluator if not supported"
+    },
+    "T13": {
+      "name": "film",
+      "fixtures": "actual multi-day golden trips with lawful video/audio/photos, blind editorial comparisons",
+      "metrics": [
+        "coverage",
+        "diversity",
+        "redundancy",
+        "factual/temporal coherence",
+        "audiovisual synchronization",
+        "human preference"
+      ],
+      "checks": "story structure, duplicate handling, shot length, factual errors, rhythm, subjective disagreement; no invented ground truth",
+      "existing_partial_routes": [
+        "specialist_candidates.py"
+      ],
+      "state": "partial_existing_route_not_confirmatory",
+      "required_reference": "approved_independent_task_reference",
+      "required_metrics": "predeclare per applicable subtask; extend evaluator if not supported"
+    },
+    "T14": {
+      "name": "lifecycle_resources",
+      "fixtures": "real iPhones and approved fixtures, cold/warm runs, offline and edit/delete/revocation",
+      "metrics": [
+        "invariants",
+        "p50/p95 latency",
+        "peak RAM",
+        "energy",
+        "thermal",
+        "crash/restore",
+        "quality-resource Pareto"
+      ],
+      "checks": "native actual measurement, no Linux proxy; model compression and routing compare same output quality; permissions/undo",
+      "existing_partial_routes": [
+        "portable_media_probe.py",
+        "specialist_candidates.py"
+      ],
+      "state": "partial_existing_route_not_confirmatory",
+      "required_reference": "approved_independent_task_reference",
+      "required_metrics": "predeclare per applicable subtask; extend evaluator if not supported"
+    }
+  },
+  "entry_profiles": {
+    "model": "exact model/version/code/weight pins; pretrained local forward only after admission; task-specific outputs and feature parity; compare same eligible full applicable corpus",
+    "model_family": "resolve exact architecture/version/checkpoint; model family not a unique arm; local eligibility and weight review",
+    "research_model_or_method": "identify primary paper and implementation; pin reproducible method and artifact; select applicable task adapter",
+    "research_project": "resolve exact paper and implementation, distinguish idea vs executable model; independent reproduction",
+    "reference_dataset": "rights/privacy, byte and label identity, source/group independence, official split, overlap and coverage audit; not competition arm",
+    "research_archive": "verify actual primary-source links and deduplicate methods; discovery only, not competition arm",
+    "software_reference": "public lawful fixture observed behavior or architecture audit; no private data upload or server/account expansion; reference only",
+    "commercial_reference": "lawful public-fixture functional comparison within existing cost/privacy constraints; no reverse-engineering or guessed internal architecture",
+    "native": "actual supported OS/device, framework version, behavior and performance; native tests not inferred from Linux",
+    "platform_component": "device runtime and conversion fidelity; compare same candidate and quality-resource tradeoff; not separate arm by itself",
+    "component": "ablation of isolated contribution, no count inflation; verify exact identity",
+    "library": "review exact algorithm and version; adapter parity, dependency license; library alone not a method",
+    "research_library": "identify concrete supported algorithms, pin version, test implementation parity; library alone not a method",
+    "library_or_index": "exact-reference recall, index build/update/delete, memory and latency; concrete configuration only",
+    "calibration_or_selective_method": "calibration/dev-only thresholds, risk-coverage, false confident error, class/group strata and OOD; no holdout tuning",
+    "optimization_method": "same model and cases, output parity or noninferiority, compression and actual device RAM/energy/latency; no distinct arm without justified novelty",
+    "baseline": "unchanged original pinned build and exact existing behavior; no production writes",
+    "default": "verify precise method, source, reproducibility, applicability and dependency pins; compare with strongest simple baseline",
+    "hybrid": "pin distinct mechanism and components; compare original, all singles, strongest simple fusion, ablations and resource matched adaptive variants; predeclare dev-only selection, locked holdout and safety"
+  },
+  "requirements": {
+    "all_eligible_full_applicable_corpus": true,
+    "real_natural_minimum": 10000,
+    "physical_git_real_minimum": 2000,
+    "rounds": 3,
+    "round2_min_distinct": 10,
+    "round3_min_further_ai": 10,
+    "round_selection": "after prior round freeze; fresh independent group/source holdouts",
+    "tier_sequence": [
+      "0 eligibility and pinned runtime",
+      "1 golden and regressions",
+      "2 paired specialist comparison",
+      "3 dev-only hybrid/ablation",
+      "4 frozen independent confirmation",
+      "5 native end-to-end and independent review"
+    ],
+    "release_gates": [
+      "rights",
+      "privacy",
+      "data",
+      "independent_source_group_split",
+      "task_reference",
+      "runtime_cost",
+      "native_device",
+      "independent_review"
+    ],
+    "no_additional_cost": true
+  },
+  "known_route_evidence": {
+    "specialist_candidates_blob": "661adb0ed47673a468936475fe81a39fb98f76a2",
+    "prior_readiness_blob": "710ce8635ae34d50e39e640eca24fd6e2e9b1594",
+    "note": "205 historical infrastructure controls and 5 supervisor controls preserved; no new tests or results implied. Existing 17 full-suite/fusion/review manual blockers remain. MobileCLIP/MobileCLIP2 and IQA-PyTorch existing restrictions recorded, no bypass; original weights per source separately review."
+  },
+  "entries": [
+    {
+      "id": "POOL-001",
+      "name": "DINOv3",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-002",
+      "name": "DINOv2",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "partial_route_review_required",
+      "route": "extract_approved.py;semantic_probe.py;retrieval_probe.py",
+      "profile": "model"
+    },
+    {
+      "id": "POOL-003",
+      "name": "Perception Encoder (PE-Core)",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-004",
+      "name": "PE-Spatial",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-005",
+      "name": "SigLIP2",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "partial_route_review_required",
+      "route": "extract_approved.py;semantic_probe.py;search_siglip.py",
+      "profile": "model"
+    },
+    {
+      "id": "POOL-006",
+      "name": "OpenCLIP",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-007",
+      "name": "EVA-CLIP",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-008",
+      "name": "Long-CLIP",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-009",
+      "name": "FG-CLIP",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-010",
+      "name": "C-RADIO",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-011",
+      "name": "ConvNeXt",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-012",
+      "name": "Swin Transformer",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-013",
+      "name": "EfficientNet",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-014",
+      "name": "MaxViT",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-015",
+      "name": "MAE",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-016",
+      "name": "iBOT",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-017",
+      "name": "BEiT",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-018",
+      "name": "ResNeXt",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-019",
+      "name": "CLIP",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-020",
+      "name": "DeiT",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-021",
+      "name": "FastViT",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-022",
+      "name": "MobileOne",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-023",
+      "name": "MobileNetV3",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-024",
+      "name": "MobileNetV4",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-025",
+      "name": "MobileViT",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-026",
+      "name": "MobileViTv2",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-027",
+      "name": "EfficientFormer",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-028",
+      "name": "EfficientViT",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-029",
+      "name": "RepViT",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-030",
+      "name": "GhostNet",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-031",
+      "name": "ShuffleNetV2",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-032",
+      "name": "TinyCLIP",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "partial_route_review_required",
+      "route": "extract_approved.py;search_siglip.py",
+      "profile": "model"
+    },
+    {
+      "id": "POOL-033",
+      "name": "MobileCLIP2",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "blocked_existing_product_use_terms",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-034",
+      "name": "SqueezeNet",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-035",
+      "name": "EdgeNeXt",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-036",
+      "name": "TinyViT",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-037",
+      "name": "MobileCLIP",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "blocked_existing_product_use_terms",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-038",
+      "name": "Grounding DINO",
+      "tasks": [
+        "T02",
+        "T06",
+        "T10"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-039",
+      "name": "YOLO-World",
+      "tasks": [
+        "T02",
+        "T06",
+        "T10"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-040",
+      "name": "OWLv2",
+      "tasks": [
+        "T02",
+        "T06",
+        "T10"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-041",
+      "name": "Florence-2",
+      "tasks": [
+        "T02",
+        "T06",
+        "T10"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-042",
+      "name": "YOLO11",
+      "tasks": [
+        "T02",
+        "T06",
+        "T10"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-043",
+      "name": "YOLO26",
+      "tasks": [
+        "T02",
+        "T06",
+        "T10"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-044",
+      "name": "RT-DETR",
+      "tasks": [
+        "T02",
+        "T06",
+        "T10"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-045",
+      "name": "RF-DETR",
+      "tasks": [
+        "T02",
+        "T06",
+        "T10"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-046",
+      "name": "DETR",
+      "tasks": [
+        "T02",
+        "T06",
+        "T10"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-047",
+      "name": "Faster R-CNN",
+      "tasks": [
+        "T02",
+        "T06",
+        "T10"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "partial_route_review_required",
+      "route": "detector_extract.py;detector_evaluate.py",
+      "profile": "model"
+    },
+    {
+      "id": "POOL-048",
+      "name": "RetinaNet",
+      "tasks": [
+        "T02",
+        "T06",
+        "T10"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-049",
+      "name": "CenterNet",
+      "tasks": [
+        "T02",
+        "T06",
+        "T10"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-050",
+      "name": "EfficientDet",
+      "tasks": [
+        "T02",
+        "T06",
+        "T10"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-051",
+      "name": "SSD",
+      "tasks": [
+        "T02",
+        "T06",
+        "T10"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-052",
+      "name": "SSDLite",
+      "tasks": [
+        "T02",
+        "T06",
+        "T10"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "partial_route_review_required",
+      "route": "detector_extract.py;detector_evaluate.py",
+      "profile": "model"
+    },
+    {
+      "id": "POOL-053",
+      "name": "SAM 3",
+      "tasks": [
+        "T02",
+        "T06",
+        "T10"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-054",
+      "name": "SAM 2",
+      "tasks": [
+        "T02",
+        "T06",
+        "T10"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-055",
+      "name": "MobileSAM",
+      "tasks": [
+        "T02",
+        "T06",
+        "T10"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-056",
+      "name": "FastSAM",
+      "tasks": [
+        "T02",
+        "T06",
+        "T10"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-057",
+      "name": "Mask2Former",
+      "tasks": [
+        "T02",
+        "T06",
+        "T10"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-058",
+      "name": "DeepLabV3+",
+      "tasks": [
+        "T02",
+        "T06",
+        "T10"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-059",
+      "name": "SegFormer",
+      "tasks": [
+        "T02",
+        "T06",
+        "T10"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-060",
+      "name": "SSCD",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "partial_route_review_required",
+      "route": "geometry_extract.py;geometry_evaluate.py",
+      "profile": "model"
+    },
+    {
+      "id": "POOL-061",
+      "name": "XFeat",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "partial_route_review_required",
+      "route": "geometry_extract.py;geometry_evaluate.py",
+      "profile": "model"
+    },
+    {
+      "id": "POOL-062",
+      "name": "LightGlue",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-063",
+      "name": "RoMa",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-064",
+      "name": "Tiny-RoMa",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-065",
+      "name": "SuperPoint",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-066",
+      "name": "SuperGlue",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-067",
+      "name": "LoFTR",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-068",
+      "name": "ALIKED",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-069",
+      "name": "DeDoDe",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-070",
+      "name": "DISK",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-071",
+      "name": "D2-Net",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-072",
+      "name": "R2D2",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-073",
+      "name": "OmniGlue",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-074",
+      "name": "Patch2Pix",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-075",
+      "name": "SIFT",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "classical",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-076",
+      "name": "SURF",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "classical",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-077",
+      "name": "ORB",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "classical",
+      "source": "pool",
+      "state": "partial_route_review_required",
+      "route": "geometry_extract.py;geometry_evaluate.py",
+      "profile": "default"
+    },
+    {
+      "id": "POOL-078",
+      "name": "AKAZE",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "classical",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-079",
+      "name": "BRISK",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "classical",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-080",
+      "name": "PDQ",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "classical",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-081",
+      "name": "Wavelet Hash",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "classical",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-082",
+      "name": "pHash",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "classical",
+      "source": "pool",
+      "state": "partial_route_review_required",
+      "route": "replacement_incremental_audit.py (corpus audit, not model comparison)",
+      "profile": "default"
+    },
+    {
+      "id": "POOL-083",
+      "name": "dHash",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "classical",
+      "source": "pool",
+      "state": "partial_route_review_required",
+      "route": "replacement_incremental_audit.py (corpus audit, not model comparison)",
+      "profile": "default"
+    },
+    {
+      "id": "POOL-084",
+      "name": "MAGSAC++",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "classical",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-085",
+      "name": "TOPIQ",
+      "tasks": [
+        "T04",
+        "T05",
+        "T13"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-086",
+      "name": "MANIQA",
+      "tasks": [
+        "T04",
+        "T05",
+        "T13"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-087",
+      "name": "LIQE",
+      "tasks": [
+        "T04",
+        "T05",
+        "T13"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-088",
+      "name": "MUSIQ",
+      "tasks": [
+        "T04",
+        "T05",
+        "T13"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-089",
+      "name": "HyperIQA",
+      "tasks": [
+        "T04",
+        "T05",
+        "T13"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-090",
+      "name": "TReS",
+      "tasks": [
+        "T04",
+        "T05",
+        "T13"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-091",
+      "name": "ARNIQA",
+      "tasks": [
+        "T04",
+        "T05",
+        "T13"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-092",
+      "name": "CLIP-IQA",
+      "tasks": [
+        "T04",
+        "T05",
+        "T13"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-093",
+      "name": "Q-Align",
+      "tasks": [
+        "T04",
+        "T05",
+        "T13"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-094",
+      "name": "NIMA",
+      "tasks": [
+        "T04",
+        "T05",
+        "T13"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-095",
+      "name": "TOPIQ-IAA",
+      "tasks": [
+        "T04",
+        "T05",
+        "T13"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-096",
+      "name": "LAION Aesthetics Predictor",
+      "tasks": [
+        "T04",
+        "T05",
+        "T13"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-097",
+      "name": "PAQ2PIQ",
+      "tasks": [
+        "T04",
+        "T05",
+        "T13"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-098",
+      "name": "UNIQUE",
+      "tasks": [
+        "T04",
+        "T05",
+        "T13"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-099",
+      "name": "BRISQUE",
+      "tasks": [
+        "T04",
+        "T05"
+      ],
+      "kind": "classical_or_learned_metric",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-100",
+      "name": "NIQE",
+      "tasks": [
+        "T04",
+        "T05"
+      ],
+      "kind": "classical_or_learned_metric",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-101",
+      "name": "PIQE",
+      "tasks": [
+        "T04",
+        "T05"
+      ],
+      "kind": "classical_or_learned_metric",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-102",
+      "name": "ILNIQE",
+      "tasks": [
+        "T04",
+        "T05"
+      ],
+      "kind": "classical_or_learned_metric",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-103",
+      "name": "CPBD",
+      "tasks": [
+        "T04",
+        "T05"
+      ],
+      "kind": "classical_or_learned_metric",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-104",
+      "name": "Tenengrad",
+      "tasks": [
+        "T04",
+        "T05"
+      ],
+      "kind": "classical_or_learned_metric",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-105",
+      "name": "Varianz des Laplace-Operators",
+      "tasks": [
+        "T04",
+        "T05"
+      ],
+      "kind": "classical_or_learned_metric",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-106",
+      "name": "FFT-Analyse",
+      "tasks": [
+        "T04",
+        "T05"
+      ],
+      "kind": "classical_or_learned_metric",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-107",
+      "name": "MegaLoc",
+      "tasks": [
+        "T08",
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-108",
+      "name": "SALAD",
+      "tasks": [
+        "T08",
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-109",
+      "name": "AnyLoc",
+      "tasks": [
+        "T08",
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-110",
+      "name": "CosPlace",
+      "tasks": [
+        "T08",
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-111",
+      "name": "EigenPlaces",
+      "tasks": [
+        "T08",
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-112",
+      "name": "MixVPR",
+      "tasks": [
+        "T08",
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-113",
+      "name": "CricaVPR",
+      "tasks": [
+        "T08",
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-114",
+      "name": "NetVLAD",
+      "tasks": [
+        "T08",
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-115",
+      "name": "Patch-NetVLAD",
+      "tasks": [
+        "T08",
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-116",
+      "name": "AP-GeM",
+      "tasks": [
+        "T08",
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-117",
+      "name": "DELG",
+      "tasks": [
+        "T08",
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-118",
+      "name": "DELF",
+      "tasks": [
+        "T08",
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-119",
+      "name": "GeoCLIP",
+      "tasks": [
+        "T08",
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-120",
+      "name": "PlaNet",
+      "tasks": [
+        "T08",
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-121",
+      "name": "GeM Pooling",
+      "tasks": [
+        "T08",
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "component",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "component"
+    },
+    {
+      "id": "POOL-122",
+      "name": "H3",
+      "tasks": [
+        "T08",
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "component",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "component"
+    },
+    {
+      "id": "POOL-123",
+      "name": "Geohash",
+      "tasks": [
+        "T08",
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "component",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "component"
+    },
+    {
+      "id": "POOL-124",
+      "name": "GPS",
+      "tasks": [
+        "T08",
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "component",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "component"
+    },
+    {
+      "id": "POOL-125",
+      "name": "HDBSCAN",
+      "tasks": [
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "classical_or_statistical",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-126",
+      "name": "OPTICS",
+      "tasks": [
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "classical_or_statistical",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-127",
+      "name": "PELT",
+      "tasks": [
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "classical_or_statistical",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-128",
+      "name": "DBSCAN",
+      "tasks": [
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "classical_or_statistical",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-129",
+      "name": "K-Means",
+      "tasks": [
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "classical_or_statistical",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-130",
+      "name": "K-Medoids",
+      "tasks": [
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "classical_or_statistical",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-131",
+      "name": "BIRCH",
+      "tasks": [
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "classical_or_statistical",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-132",
+      "name": "Mean Shift",
+      "tasks": [
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "classical_or_statistical",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-133",
+      "name": "Spectral Clustering",
+      "tasks": [
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "classical_or_statistical",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-134",
+      "name": "Agglomerative Clustering",
+      "tasks": [
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "classical_or_statistical",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-135",
+      "name": "Affinity Propagation",
+      "tasks": [
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "classical_or_statistical",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-136",
+      "name": "Gaussian Mixture Models",
+      "tasks": [
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "classical_or_statistical",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-137",
+      "name": "Fuzzy C-Means",
+      "tasks": [
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "classical_or_statistical",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-138",
+      "name": "Leiden",
+      "tasks": [
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "classical_or_statistical",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-139",
+      "name": "Louvain",
+      "tasks": [
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "classical_or_statistical",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-140",
+      "name": "Label Propagation",
+      "tasks": [
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "classical_or_statistical",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-141",
+      "name": "Hidden Markov Models",
+      "tasks": [
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "classical_or_statistical",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-142",
+      "name": "Bayesian Change Point Detection",
+      "tasks": [
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "classical_or_statistical",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-143",
+      "name": "Kernel Change Point Detection",
+      "tasks": [
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "classical_or_statistical",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-144",
+      "name": "Dynamic Time Warping",
+      "tasks": [
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "classical_or_statistical",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-145",
+      "name": "Graph Neural Networks",
+      "tasks": [
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "method_family",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-146",
+      "name": "GraphSAGE",
+      "tasks": [
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "method_family",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-147",
+      "name": "Graph Attention Networks",
+      "tasks": [
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "method_family",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-148",
+      "name": "PaddleOCR",
+      "tasks": [
+        "T06",
+        "T07",
+        "T11"
+      ],
+      "kind": "model_or_pipeline",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-149",
+      "name": "PP-Structure",
+      "tasks": [
+        "T06",
+        "T07",
+        "T11"
+      ],
+      "kind": "model_or_pipeline",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-150",
+      "name": "PP-DocLayout",
+      "tasks": [
+        "T06",
+        "T07",
+        "T11"
+      ],
+      "kind": "model_or_pipeline",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-151",
+      "name": "docTR",
+      "tasks": [
+        "T06",
+        "T07",
+        "T11"
+      ],
+      "kind": "model_or_pipeline",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-152",
+      "name": "Surya",
+      "tasks": [
+        "T06",
+        "T07",
+        "T11"
+      ],
+      "kind": "model_or_pipeline",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-153",
+      "name": "EasyOCR",
+      "tasks": [
+        "T06",
+        "T07",
+        "T11"
+      ],
+      "kind": "model_or_pipeline",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-154",
+      "name": "Tesseract",
+      "tasks": [
+        "T06",
+        "T07",
+        "T11"
+      ],
+      "kind": "model_or_pipeline",
+      "source": "pool",
+      "state": "partial_route_review_required",
+      "route": "specialist_candidates.py",
+      "profile": "default"
+    },
+    {
+      "id": "POOL-155",
+      "name": "TrOCR",
+      "tasks": [
+        "T06",
+        "T07",
+        "T11"
+      ],
+      "kind": "model_or_pipeline",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-156",
+      "name": "PARSeq",
+      "tasks": [
+        "T06",
+        "T07",
+        "T11"
+      ],
+      "kind": "model_or_pipeline",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-157",
+      "name": "CRAFT",
+      "tasks": [
+        "T06",
+        "T07",
+        "T11"
+      ],
+      "kind": "model_or_pipeline",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-158",
+      "name": "DBNet",
+      "tasks": [
+        "T06",
+        "T07",
+        "T11"
+      ],
+      "kind": "model_or_pipeline",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-159",
+      "name": "EAST",
+      "tasks": [
+        "T06",
+        "T07",
+        "T11"
+      ],
+      "kind": "model_or_pipeline",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-160",
+      "name": "Donut",
+      "tasks": [
+        "T06",
+        "T07",
+        "T11"
+      ],
+      "kind": "model_or_pipeline",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-161",
+      "name": "LayoutLMv3",
+      "tasks": [
+        "T06",
+        "T07",
+        "T11"
+      ],
+      "kind": "model_or_pipeline",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-162",
+      "name": "DocLayout-YOLO",
+      "tasks": [
+        "T06",
+        "T07",
+        "T11"
+      ],
+      "kind": "model_or_pipeline",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-163",
+      "name": "Hough-Transformation",
+      "tasks": [
+        "T06",
+        "T07"
+      ],
+      "kind": "classical",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-164",
+      "name": "Adaptive Thresholding",
+      "tasks": [
+        "T06",
+        "T07"
+      ],
+      "kind": "classical",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-165",
+      "name": "Sauvola",
+      "tasks": [
+        "T06",
+        "T07"
+      ],
+      "kind": "classical",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-166",
+      "name": "V-JEPA 2.1",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-167",
+      "name": "TransNetV2",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-168",
+      "name": "VideoMAE",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-169",
+      "name": "FAST-VQA",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-170",
+      "name": "FasterVQA",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-171",
+      "name": "InternVideo2",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-172",
+      "name": "VideoPrism",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-173",
+      "name": "X3D",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-174",
+      "name": "SlowFast",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-175",
+      "name": "TimeSformer",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-176",
+      "name": "Video Swin Transformer",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-177",
+      "name": "VASNet",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-178",
+      "name": "PGL-SUM",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-179",
+      "name": "SUM-GAN",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-180",
+      "name": "RAFT",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-181",
+      "name": "LiteFlowNet",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "model",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model"
+    },
+    {
+      "id": "POOL-182",
+      "name": "PySceneDetect",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "classical_or_optimization",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-183",
+      "name": "Farnebäck Optical Flow",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "classical_or_optimization",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-184",
+      "name": "Facility Location",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "classical_or_optimization",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-185",
+      "name": "Determinantal Point Processes",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "classical_or_optimization",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-186",
+      "name": "Submodulare Optimierung",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "classical_or_optimization",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-187",
+      "name": "Maximal Marginal Relevance",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "classical_or_optimization",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-188",
+      "name": "Librosa",
+      "tasks": [
+        "T13"
+      ],
+      "kind": "library",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "library"
+    },
+    {
+      "id": "POOL-189",
+      "name": "aubio",
+      "tasks": [
+        "T13"
+      ],
+      "kind": "library",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "library"
+    },
+    {
+      "id": "POOL-190",
+      "name": "Essentia",
+      "tasks": [
+        "T13"
+      ],
+      "kind": "library",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "library"
+    },
+    {
+      "id": "POOL-191",
+      "name": "Reciprocal Rank Fusion",
+      "tasks": [
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "classical_or_learned_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-192",
+      "name": "Mixture of Experts",
+      "tasks": [
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "classical_or_learned_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-193",
+      "name": "Learning to Rank",
+      "tasks": [
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "classical_or_learned_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-194",
+      "name": "LambdaMART",
+      "tasks": [
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "classical_or_learned_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-195",
+      "name": "LightGBM",
+      "tasks": [
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "classical_or_learned_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-196",
+      "name": "CatBoost",
+      "tasks": [
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "classical_or_learned_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-197",
+      "name": "XGBoost",
+      "tasks": [
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "classical_or_learned_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-198",
+      "name": "BM25",
+      "tasks": [
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "classical_or_learned_method",
+      "source": "pool",
+      "state": "partial_route_review_required",
+      "route": "specialist_candidates.py;search_siglip.py",
+      "profile": "default"
+    },
+    {
+      "id": "POOL-199",
+      "name": "TF-IDF",
+      "tasks": [
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "classical_or_learned_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-200",
+      "name": "HNSW",
+      "tasks": [
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "classical_or_learned_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-201",
+      "name": "Product Quantization",
+      "tasks": [
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "classical_or_learned_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-202",
+      "name": "Early Fusion",
+      "tasks": [
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "classical_or_learned_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-203",
+      "name": "Late Fusion",
+      "tasks": [
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "classical_or_learned_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-204",
+      "name": "Cross-Attention Fusion",
+      "tasks": [
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "classical_or_learned_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-205",
+      "name": "Stacking",
+      "tasks": [
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "classical_or_learned_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-206",
+      "name": "Cascading Inference",
+      "tasks": [
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "classical_or_learned_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-207",
+      "name": "Confidence-based Routing",
+      "tasks": [
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "classical_or_learned_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-208",
+      "name": "Conformal Prediction",
+      "tasks": [
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "classical_or_learned_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-209",
+      "name": "FAISS",
+      "tasks": [
+        "T11",
+        "T14"
+      ],
+      "kind": "library_or_index",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "library_or_index"
+    },
+    {
+      "id": "POOL-210",
+      "name": "ScaNN",
+      "tasks": [
+        "T11",
+        "T14"
+      ],
+      "kind": "library_or_index",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "library_or_index"
+    },
+    {
+      "id": "POOL-211",
+      "name": "Apple Vision",
+      "tasks": [
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "native",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "native"
+    },
+    {
+      "id": "POOL-212",
+      "name": "Apple Vision OCR",
+      "tasks": [
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "native",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "native"
+    },
+    {
+      "id": "POOL-213",
+      "name": "Vision Feature Print",
+      "tasks": [
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "native",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "native"
+    },
+    {
+      "id": "POOL-214",
+      "name": "Vision Image Classification",
+      "tasks": [
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "native",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "native"
+    },
+    {
+      "id": "POOL-215",
+      "name": "Vision Aesthetics Scoring",
+      "tasks": [
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "native",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "native"
+    },
+    {
+      "id": "POOL-216",
+      "name": "Vision Attention Saliency",
+      "tasks": [
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "native",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "native"
+    },
+    {
+      "id": "POOL-217",
+      "name": "Vision Objectness Saliency",
+      "tasks": [
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "native",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "native"
+    },
+    {
+      "id": "POOL-218",
+      "name": "Vision Optical Flow",
+      "tasks": [
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "native",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "native"
+    },
+    {
+      "id": "POOL-219",
+      "name": "Vision Object Tracking",
+      "tasks": [
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "native",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "native"
+    },
+    {
+      "id": "POOL-220",
+      "name": "Vision Document Segmentation",
+      "tasks": [
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "native",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "native"
+    },
+    {
+      "id": "POOL-221",
+      "name": "Core ML",
+      "tasks": [
+        "T01",
+        "T07",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "platform_component",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "platform_component"
+    },
+    {
+      "id": "POOL-222",
+      "name": "Accelerate / vImage",
+      "tasks": [
+        "T01",
+        "T07",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "platform_component",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "platform_component"
+    },
+    {
+      "id": "POOL-223",
+      "name": "Metal Performance Shaders",
+      "tasks": [
+        "T01",
+        "T07",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "platform_component",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "platform_component"
+    },
+    {
+      "id": "POOL-224",
+      "name": "AVFoundation",
+      "tasks": [
+        "T01",
+        "T07",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "platform_component",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "platform_component"
+    },
+    {
+      "id": "POOL-225",
+      "name": "Natural Language",
+      "tasks": [
+        "T01",
+        "T07",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "platform_component",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "platform_component"
+    },
+    {
+      "id": "POOL-226",
+      "name": "Apple Fotos",
+      "tasks": [
+        "T10",
+        "T11",
+        "T13",
+        "T14"
+      ],
+      "kind": "commercial_reference",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "commercial_reference"
+    },
+    {
+      "id": "POOL-227",
+      "name": "Google Fotos",
+      "tasks": [
+        "T10",
+        "T11",
+        "T13",
+        "T14"
+      ],
+      "kind": "commercial_reference",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "commercial_reference"
+    },
+    {
+      "id": "POOL-228",
+      "name": "Adobe Lightroom",
+      "tasks": [
+        "T10",
+        "T11",
+        "T13",
+        "T14"
+      ],
+      "kind": "commercial_reference",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "commercial_reference"
+    },
+    {
+      "id": "POOL-229",
+      "name": "Mylio Photos",
+      "tasks": [
+        "T10",
+        "T11",
+        "T13",
+        "T14"
+      ],
+      "kind": "commercial_reference",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "commercial_reference"
+    },
+    {
+      "id": "POOL-230",
+      "name": "GoPro Quik",
+      "tasks": [
+        "T10",
+        "T11",
+        "T13",
+        "T14"
+      ],
+      "kind": "commercial_reference",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "commercial_reference"
+    },
+    {
+      "id": "POOL-231",
+      "name": "CapCut",
+      "tasks": [
+        "T10",
+        "T11",
+        "T13",
+        "T14"
+      ],
+      "kind": "commercial_reference",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "commercial_reference"
+    },
+    {
+      "id": "POOL-232",
+      "name": "Magisto",
+      "tasks": [
+        "T10",
+        "T11",
+        "T13",
+        "T14"
+      ],
+      "kind": "commercial_reference",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "commercial_reference"
+    },
+    {
+      "id": "POOL-233",
+      "name": "IQA-PyTorch",
+      "tasks": [
+        "T04",
+        "T05"
+      ],
+      "kind": "library",
+      "source": "pool",
+      "state": "blocked_existing_product_use_terms",
+      "route": null,
+      "profile": "library"
+    },
+    {
+      "id": "POOL-234",
+      "name": "Unchanged Albumist original",
+      "tasks": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "baseline",
+      "source": "pool",
+      "state": "partial_route_review_required",
+      "route": "native original checkout/execution still open",
+      "profile": "baseline"
+    },
+    {
+      "id": "POOL-235",
+      "name": "FG-IAA",
+      "tasks": [
+        "T04",
+        "T05",
+        "T13"
+      ],
+      "kind": "research_project",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_project"
+    },
+    {
+      "id": "POOL-236",
+      "name": "JoPPO",
+      "tasks": [
+        "T04",
+        "T05",
+        "T13"
+      ],
+      "kind": "research_project",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_project"
+    },
+    {
+      "id": "POOL-237",
+      "name": "Venus",
+      "tasks": [
+        "T04",
+        "T05",
+        "T13"
+      ],
+      "kind": "research_project",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_project"
+    },
+    {
+      "id": "POOL-238",
+      "name": "Charm",
+      "tasks": [
+        "T04",
+        "T05",
+        "T13"
+      ],
+      "kind": "research_project",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_project"
+    },
+    {
+      "id": "POOL-239",
+      "name": "CropReward",
+      "tasks": [
+        "T04",
+        "T05",
+        "T13"
+      ],
+      "kind": "research_project",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_project"
+    },
+    {
+      "id": "POOL-240",
+      "name": "Microsoft Research Photo Story",
+      "tasks": [
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "research_project",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_project"
+    },
+    {
+      "id": "POOL-241",
+      "name": "Automatic Triage for a Photo Series",
+      "tasks": [
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "research_project",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_project"
+    },
+    {
+      "id": "POOL-242",
+      "name": "Hierarchically-Attentive RNN",
+      "tasks": [
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "research_project",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_project"
+    },
+    {
+      "id": "POOL-243",
+      "name": "Supporting Personal Photo Storytelling",
+      "tasks": [
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "research_project",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_project"
+    },
+    {
+      "id": "POOL-244",
+      "name": "Sentiment-based Sub-event Segmentation",
+      "tasks": [
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "research_project",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_project"
+    },
+    {
+      "id": "POOL-245",
+      "name": "Visual Storytelling (VIST)",
+      "tasks": [
+        "T10",
+        "T13"
+      ],
+      "kind": "reference_dataset",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "reference_dataset"
+    },
+    {
+      "id": "POOL-246",
+      "name": "Lighthouse",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "research_library",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_library"
+    },
+    {
+      "id": "POOL-247",
+      "name": "BoQ (Bag of Queries)",
+      "tasks": [
+        "T08",
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-248",
+      "name": "EffoVPR",
+      "tasks": [
+        "T08",
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-249",
+      "name": "SelaVPR",
+      "tasks": [
+        "T08",
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-250",
+      "name": "SelaVPR++",
+      "tasks": [
+        "T08",
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-251",
+      "name": "Pair-VPR",
+      "tasks": [
+        "T08",
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-252",
+      "name": "DINO-Mix",
+      "tasks": [
+        "T08",
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-253",
+      "name": "DC-VLAQ",
+      "tasks": [
+        "T08",
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-254",
+      "name": "AdaptVPR",
+      "tasks": [
+        "T08",
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-255",
+      "name": "LaVPR",
+      "tasks": [
+        "T08",
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-256",
+      "name": "MASt3R",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-257",
+      "name": "DUSt3R",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-258",
+      "name": "MINIMA",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-259",
+      "name": "MatchAnything",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-260",
+      "name": "Efficient-LoFTR",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-261",
+      "name": "XoFTR",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-262",
+      "name": "ReDFeat",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-263",
+      "name": "MapGlue",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-264",
+      "name": "CrossFeat",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-265",
+      "name": "ConvMatch",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-266",
+      "name": "Speedy MASt3R",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-267",
+      "name": "RaCo",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-268",
+      "name": "MatchGS",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-269",
+      "name": "QualiCLIP",
+      "tasks": [
+        "T04",
+        "T05",
+        "T13"
+      ],
+      "kind": "research_model_or_metric",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-270",
+      "name": "CONTRIQUE",
+      "tasks": [
+        "T04",
+        "T05",
+        "T13"
+      ],
+      "kind": "research_model_or_metric",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-271",
+      "name": "Re-IQA",
+      "tasks": [
+        "T04",
+        "T05",
+        "T13"
+      ],
+      "kind": "research_model_or_metric",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-272",
+      "name": "DisQUE",
+      "tasks": [
+        "T04",
+        "T05",
+        "T13"
+      ],
+      "kind": "research_model_or_metric",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-273",
+      "name": "DBCNN",
+      "tasks": [
+        "T04",
+        "T05",
+        "T13"
+      ],
+      "kind": "research_model_or_metric",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-274",
+      "name": "UIQA",
+      "tasks": [
+        "T04",
+        "T05",
+        "T13"
+      ],
+      "kind": "research_model_or_metric",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-275",
+      "name": "LPIPS",
+      "tasks": [
+        "T04",
+        "T05",
+        "T13"
+      ],
+      "kind": "research_model_or_metric",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-276",
+      "name": "DISTS",
+      "tasks": [
+        "T04",
+        "T05",
+        "T13"
+      ],
+      "kind": "research_model_or_metric",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-277",
+      "name": "AHIQ",
+      "tasks": [
+        "T04",
+        "T05",
+        "T13"
+      ],
+      "kind": "research_model_or_metric",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-278",
+      "name": "RankIQA",
+      "tasks": [
+        "T04",
+        "T05",
+        "T13"
+      ],
+      "kind": "research_model_or_metric",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-279",
+      "name": "NR-IQA-AGM",
+      "tasks": [
+        "T04",
+        "T05",
+        "T13"
+      ],
+      "kind": "research_model_or_metric",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-280",
+      "name": "Apple FastVLM",
+      "tasks": [
+        "T02",
+        "T06",
+        "T07",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "model_family",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model_family"
+    },
+    {
+      "id": "POOL-281",
+      "name": "SmolVLM",
+      "tasks": [
+        "T02",
+        "T06",
+        "T07",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "model_family",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model_family"
+    },
+    {
+      "id": "POOL-282",
+      "name": "SmolVLM2",
+      "tasks": [
+        "T02",
+        "T06",
+        "T07",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "model_family",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model_family"
+    },
+    {
+      "id": "POOL-283",
+      "name": "Moondream",
+      "tasks": [
+        "T02",
+        "T06",
+        "T07",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "model_family",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model_family"
+    },
+    {
+      "id": "POOL-284",
+      "name": "Moondream 3.1",
+      "tasks": [
+        "T02",
+        "T06",
+        "T07",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "model_family",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model_family"
+    },
+    {
+      "id": "POOL-285",
+      "name": "MiniCPM-V",
+      "tasks": [
+        "T02",
+        "T06",
+        "T07",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "model_family",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model_family"
+    },
+    {
+      "id": "POOL-286",
+      "name": "MiniCPM-o",
+      "tasks": [
+        "T02",
+        "T06",
+        "T07",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "model_family",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model_family"
+    },
+    {
+      "id": "POOL-287",
+      "name": "InternVL2",
+      "tasks": [
+        "T02",
+        "T06",
+        "T07",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "model_family",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model_family"
+    },
+    {
+      "id": "POOL-288",
+      "name": "InternVL3",
+      "tasks": [
+        "T02",
+        "T06",
+        "T07",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "model_family",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model_family"
+    },
+    {
+      "id": "POOL-289",
+      "name": "MobileVLM",
+      "tasks": [
+        "T02",
+        "T06",
+        "T07",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "model_family",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model_family"
+    },
+    {
+      "id": "POOL-290",
+      "name": "Gemma 3",
+      "tasks": [
+        "T02",
+        "T06",
+        "T07",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "model_family",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model_family"
+    },
+    {
+      "id": "POOL-291",
+      "name": "Gemma 3n",
+      "tasks": [
+        "T02",
+        "T06",
+        "T07",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "model_family",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model_family"
+    },
+    {
+      "id": "POOL-292",
+      "name": "Molmo",
+      "tasks": [
+        "T02",
+        "T06",
+        "T07",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "model_family",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model_family"
+    },
+    {
+      "id": "POOL-293",
+      "name": "Qwen2.5-VL",
+      "tasks": [
+        "T02",
+        "T06",
+        "T07",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "model_family",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model_family"
+    },
+    {
+      "id": "POOL-294",
+      "name": "Qwen3-VL",
+      "tasks": [
+        "T02",
+        "T06",
+        "T07",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "model_family",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model_family"
+    },
+    {
+      "id": "POOL-295",
+      "name": "Phi-4 Multimodal",
+      "tasks": [
+        "T02",
+        "T06",
+        "T07",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "model_family",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model_family"
+    },
+    {
+      "id": "POOL-296",
+      "name": "SAIL-VL2",
+      "tasks": [
+        "T02",
+        "T06",
+        "T07",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "model_family",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model_family"
+    },
+    {
+      "id": "POOL-297",
+      "name": "Kimi-VL",
+      "tasks": [
+        "T02",
+        "T06",
+        "T07",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "model_family",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model_family"
+    },
+    {
+      "id": "POOL-298",
+      "name": "EfficientViM",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model_family",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model_family"
+    },
+    {
+      "id": "POOL-299",
+      "name": "SHViT",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model_family",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model_family"
+    },
+    {
+      "id": "POOL-300",
+      "name": "SwiftFormer",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model_family",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model_family"
+    },
+    {
+      "id": "POOL-301",
+      "name": "FasterNet",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model_family",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model_family"
+    },
+    {
+      "id": "POOL-302",
+      "name": "MambaOut",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model_family",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model_family"
+    },
+    {
+      "id": "POOL-303",
+      "name": "MambaVision",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model_family",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model_family"
+    },
+    {
+      "id": "POOL-304",
+      "name": "EfficientFormerV2",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model_family",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model_family"
+    },
+    {
+      "id": "POOL-305",
+      "name": "RepGhostNet",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model_family",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model_family"
+    },
+    {
+      "id": "POOL-306",
+      "name": "Next-ViT",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model_family",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model_family"
+    },
+    {
+      "id": "POOL-307",
+      "name": "PoolFormer",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model_family",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model_family"
+    },
+    {
+      "id": "POOL-308",
+      "name": "ConvFormer",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model_family",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model_family"
+    },
+    {
+      "id": "POOL-309",
+      "name": "CAFormer",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model_family",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model_family"
+    },
+    {
+      "id": "POOL-310",
+      "name": "DaViT",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model_family",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model_family"
+    },
+    {
+      "id": "POOL-311",
+      "name": "FocalNet",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model_family",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model_family"
+    },
+    {
+      "id": "POOL-312",
+      "name": "GCViT",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model_family",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model_family"
+    },
+    {
+      "id": "POOL-313",
+      "name": "HGNetV2",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model_family",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model_family"
+    },
+    {
+      "id": "POOL-314",
+      "name": "InceptionNeXt",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model_family",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model_family"
+    },
+    {
+      "id": "POOL-315",
+      "name": "PVTv2",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model_family",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model_family"
+    },
+    {
+      "id": "POOL-316",
+      "name": "ReXNet",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model_family",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model_family"
+    },
+    {
+      "id": "POOL-317",
+      "name": "TResNet",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model_family",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model_family"
+    },
+    {
+      "id": "POOL-318",
+      "name": "RegNet",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model_family",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model_family"
+    },
+    {
+      "id": "POOL-319",
+      "name": "NFNet",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model_family",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model_family"
+    },
+    {
+      "id": "POOL-320",
+      "name": "CoAtNet",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model_family",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model_family"
+    },
+    {
+      "id": "POOL-321",
+      "name": "MobileNetV5",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model_family",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model_family"
+    },
+    {
+      "id": "POOL-322",
+      "name": "OpenEmbed",
+      "tasks": [
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-323",
+      "name": "VLM2Vec",
+      "tasks": [
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-324",
+      "name": "VLM2Vec-V2",
+      "tasks": [
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-325",
+      "name": "WeMM-Embedding",
+      "tasks": [
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-326",
+      "name": "MM-Embed",
+      "tasks": [
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-327",
+      "name": "GME",
+      "tasks": [
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-328",
+      "name": "Qwen3-VL-Embedding",
+      "tasks": [
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-329",
+      "name": "Nomic Embed Multimodal",
+      "tasks": [
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-330",
+      "name": "Omni-Embed-Nemotron",
+      "tasks": [
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-331",
+      "name": "Tianmu-Emb-Uni",
+      "tasks": [
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-332",
+      "name": "Magic-MM-Embedding",
+      "tasks": [
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-333",
+      "name": "UniME-V2",
+      "tasks": [
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-334",
+      "name": "UniVL-DR",
+      "tasks": [
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-335",
+      "name": "M3DR",
+      "tasks": [
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-336",
+      "name": "Moment-DETR",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-337",
+      "name": "QD-DETR",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-338",
+      "name": "CG-DETR",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-339",
+      "name": "TR-DETR",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-340",
+      "name": "EaTR",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-341",
+      "name": "UVCOM",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-342",
+      "name": "TaskWeave",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-343",
+      "name": "VideoLights",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-344",
+      "name": "MomentMamba",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-345",
+      "name": "TDP-DETR",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-346",
+      "name": "CoSTL",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-347",
+      "name": "SDST",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-348",
+      "name": "OmniShotCut",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-349",
+      "name": "Energy-Based Shot Assembly",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-350",
+      "name": "Learning Video-Story Composition",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-351",
+      "name": "Automated Movie Trailer Generation",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-352",
+      "name": "Immich",
+      "tasks": [
+        "T01",
+        "T03",
+        "T06",
+        "T09",
+        "T10",
+        "T11",
+        "T13",
+        "T14"
+      ],
+      "kind": "software_reference",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "software_reference"
+    },
+    {
+      "id": "POOL-353",
+      "name": "PhotoPrism",
+      "tasks": [
+        "T01",
+        "T03",
+        "T06",
+        "T09",
+        "T10",
+        "T11",
+        "T13",
+        "T14"
+      ],
+      "kind": "software_reference",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "software_reference"
+    },
+    {
+      "id": "POOL-354",
+      "name": "LibrePhotos",
+      "tasks": [
+        "T01",
+        "T03",
+        "T06",
+        "T09",
+        "T10",
+        "T11",
+        "T13",
+        "T14"
+      ],
+      "kind": "software_reference",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "software_reference"
+    },
+    {
+      "id": "POOL-355",
+      "name": "digiKam",
+      "tasks": [
+        "T01",
+        "T03",
+        "T06",
+        "T09",
+        "T10",
+        "T11",
+        "T13",
+        "T14"
+      ],
+      "kind": "software_reference",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "software_reference"
+    },
+    {
+      "id": "POOL-356",
+      "name": "SelfPhotos",
+      "tasks": [
+        "T01",
+        "T03",
+        "T06",
+        "T09",
+        "T10",
+        "T11",
+        "T13",
+        "T14"
+      ],
+      "kind": "software_reference",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "software_reference"
+    },
+    {
+      "id": "POOL-357",
+      "name": "Lap",
+      "tasks": [
+        "T01",
+        "T03",
+        "T06",
+        "T09",
+        "T10",
+        "T11",
+        "T13",
+        "T14"
+      ],
+      "kind": "software_reference",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "software_reference"
+    },
+    {
+      "id": "POOL-358",
+      "name": "Photonix",
+      "tasks": [
+        "T01",
+        "T03",
+        "T06",
+        "T09",
+        "T10",
+        "T11",
+        "T13",
+        "T14"
+      ],
+      "kind": "software_reference",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "software_reference"
+    },
+    {
+      "id": "POOL-359",
+      "name": "Ente Photos",
+      "tasks": [
+        "T01",
+        "T03",
+        "T06",
+        "T09",
+        "T10",
+        "T11",
+        "T13",
+        "T14"
+      ],
+      "kind": "software_reference",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "software_reference"
+    },
+    {
+      "id": "POOL-360",
+      "name": "Photoview",
+      "tasks": [
+        "T01",
+        "T03",
+        "T06",
+        "T09",
+        "T10",
+        "T11",
+        "T13",
+        "T14"
+      ],
+      "kind": "software_reference",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "software_reference"
+    },
+    {
+      "id": "POOL-361",
+      "name": "HomeGallery",
+      "tasks": [
+        "T01",
+        "T03",
+        "T06",
+        "T09",
+        "T10",
+        "T11",
+        "T13",
+        "T14"
+      ],
+      "kind": "software_reference",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "software_reference"
+    },
+    {
+      "id": "POOL-362",
+      "name": "Damselfly",
+      "tasks": [
+        "T01",
+        "T03",
+        "T06",
+        "T09",
+        "T10",
+        "T11",
+        "T13",
+        "T14"
+      ],
+      "kind": "software_reference",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "software_reference"
+    },
+    {
+      "id": "POOL-363",
+      "name": "Piwigo",
+      "tasks": [
+        "T01",
+        "T03",
+        "T06",
+        "T09",
+        "T10",
+        "T11",
+        "T13",
+        "T14"
+      ],
+      "kind": "software_reference",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "software_reference"
+    },
+    {
+      "id": "POOL-364",
+      "name": "Montage AI",
+      "tasks": [
+        "T01",
+        "T03",
+        "T06",
+        "T09",
+        "T10",
+        "T11",
+        "T13",
+        "T14"
+      ],
+      "kind": "software_reference",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "software_reference"
+    },
+    {
+      "id": "POOL-365",
+      "name": "Awesome Image Matching",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "research_archive",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_archive"
+    },
+    {
+      "id": "POOL-366",
+      "name": "Awesome Visual Place Recognition",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "research_archive",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_archive"
+    },
+    {
+      "id": "POOL-367",
+      "name": "Image Matching Models",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "research_archive",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_archive"
+    },
+    {
+      "id": "POOL-368",
+      "name": "Awesome Image Quality Assessment",
+      "tasks": [
+        "T04",
+        "T05"
+      ],
+      "kind": "research_archive",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_archive"
+    },
+    {
+      "id": "POOL-369",
+      "name": "Awesome Video Editing",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "research_archive",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_archive"
+    },
+    {
+      "id": "POOL-370",
+      "name": "Awesome Unified Embedding",
+      "tasks": [
+        "T10",
+        "T11"
+      ],
+      "kind": "research_archive",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_archive"
+    },
+    {
+      "id": "POOL-371",
+      "name": "Apple AI/ML Research",
+      "tasks": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "research_archive",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_archive"
+    },
+    {
+      "id": "POOL-372",
+      "name": "TIMM",
+      "tasks": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "research_archive",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_archive"
+    },
+    {
+      "id": "POOL-373",
+      "name": "PETA (Photo Albums Event Recognition using Transformers Attention)",
+      "tasks": [
+        "T09",
+        "T10"
+      ],
+      "kind": "research_project",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_project"
+    },
+    {
+      "id": "POOL-374",
+      "name": "Stopwatch HMM",
+      "tasks": [
+        "T09",
+        "T10"
+      ],
+      "kind": "research_project",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_project"
+    },
+    {
+      "id": "POOL-375",
+      "name": "Compositional Object Pattern (IBM Research)",
+      "tasks": [
+        "T09",
+        "T10"
+      ],
+      "kind": "research_project",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_project"
+    },
+    {
+      "id": "POOL-376",
+      "name": "Album-based Object-centric Event Recognition",
+      "tasks": [
+        "T09",
+        "T10"
+      ],
+      "kind": "research_project",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_project"
+    },
+    {
+      "id": "POOL-377",
+      "name": "Multi-granular Event Recognition",
+      "tasks": [
+        "T09",
+        "T10"
+      ],
+      "kind": "research_project",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_project"
+    },
+    {
+      "id": "POOL-378",
+      "name": "Active Learning for Photo Collections",
+      "tasks": [
+        "T09",
+        "T10"
+      ],
+      "kind": "research_project",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_project"
+    },
+    {
+      "id": "POOL-379",
+      "name": "Multiple Instance Learning",
+      "tasks": [
+        "T09",
+        "T10"
+      ],
+      "kind": "research_project",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_project"
+    },
+    {
+      "id": "POOL-380",
+      "name": "Light-Head Adversarial Network (Microsoft Research)",
+      "tasks": [
+        "T03",
+        "T04",
+        "T05",
+        "T10"
+      ],
+      "kind": "research_project",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_project"
+    },
+    {
+      "id": "POOL-381",
+      "name": "RDCD (Relational Self-Supervised Distillation)",
+      "tasks": [
+        "T03",
+        "T04",
+        "T05",
+        "T10"
+      ],
+      "kind": "research_project",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_project"
+    },
+    {
+      "id": "POOL-382",
+      "name": "DTML (Amazon Science)",
+      "tasks": [
+        "T03",
+        "T04",
+        "T05",
+        "T10"
+      ],
+      "kind": "research_project",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_project"
+    },
+    {
+      "id": "POOL-383",
+      "name": "ISC21 Descriptor Track Winner",
+      "tasks": [
+        "T03",
+        "T04",
+        "T05",
+        "T10"
+      ],
+      "kind": "research_project",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_project"
+    },
+    {
+      "id": "POOL-384",
+      "name": "Active Indexing (Meta Research)",
+      "tasks": [
+        "T03",
+        "T04",
+        "T05",
+        "T10"
+      ],
+      "kind": "research_project",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_project"
+    },
+    {
+      "id": "POOL-385",
+      "name": "Apple AIMv1",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model_family",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model_family"
+    },
+    {
+      "id": "POOL-386",
+      "name": "Apple AIMv2",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model_family",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model_family"
+    },
+    {
+      "id": "POOL-387",
+      "name": "I-JEPA",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model_family",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model_family"
+    },
+    {
+      "id": "POOL-388",
+      "name": "Hiera",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model_family",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model_family"
+    },
+    {
+      "id": "POOL-389",
+      "name": "ConvNeXt V2",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model_family",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "model_family"
+    },
+    {
+      "id": "POOL-390",
+      "name": "Deep Sets",
+      "tasks": [
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "method_family",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-391",
+      "name": "Set Transformer",
+      "tasks": [
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "method_family",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-392",
+      "name": "Perceiver IO",
+      "tasks": [
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "method_family",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "default"
+    },
+    {
+      "id": "POOL-393",
+      "name": "CLIP-It",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-394",
+      "name": "SGNet",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-395",
+      "name": "Cap2Sum",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-396",
+      "name": "V2Xum-LLM",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-397",
+      "name": "Hierarchical Temporal Modeling",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-398",
+      "name": "QFVS",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "research_model_or_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "research_model_or_method"
+    },
+    {
+      "id": "POOL-399",
+      "name": "Risk-Controlling Prediction Sets",
+      "tasks": [
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "calibration_or_selective_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "calibration_or_selective_method"
+    },
+    {
+      "id": "POOL-400",
+      "name": "Selective Conformal Risk Control",
+      "tasks": [
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "calibration_or_selective_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "calibration_or_selective_method"
+    },
+    {
+      "id": "POOL-401",
+      "name": "Adaptive Prediction Sets",
+      "tasks": [
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "calibration_or_selective_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "calibration_or_selective_method"
+    },
+    {
+      "id": "POOL-402",
+      "name": "Regularized Adaptive Prediction Sets",
+      "tasks": [
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "calibration_or_selective_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "calibration_or_selective_method"
+    },
+    {
+      "id": "POOL-403",
+      "name": "Temperature Scaling",
+      "tasks": [
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "calibration_or_selective_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "calibration_or_selective_method"
+    },
+    {
+      "id": "POOL-404",
+      "name": "Deep Ensembles",
+      "tasks": [
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "calibration_or_selective_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "calibration_or_selective_method"
+    },
+    {
+      "id": "POOL-405",
+      "name": "Monte Carlo Dropout",
+      "tasks": [
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "calibration_or_selective_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "calibration_or_selective_method"
+    },
+    {
+      "id": "POOL-406",
+      "name": "Out-of-Distribution Detection",
+      "tasks": [
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "calibration_or_selective_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "calibration_or_selective_method"
+    },
+    {
+      "id": "POOL-407",
+      "name": "OpenMax",
+      "tasks": [
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "calibration_or_selective_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "calibration_or_selective_method"
+    },
+    {
+      "id": "POOL-408",
+      "name": "SelectiveNet",
+      "tasks": [
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "calibration_or_selective_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "calibration_or_selective_method"
+    },
+    {
+      "id": "POOL-409",
+      "name": "MAPIE",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "library",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "library"
+    },
+    {
+      "id": "POOL-410",
+      "name": "ExecuTorch",
+      "tasks": [
+        "T01",
+        "T02",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "platform_component",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "platform_component"
+    },
+    {
+      "id": "POOL-411",
+      "name": "MLX",
+      "tasks": [
+        "T01",
+        "T02",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "platform_component",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "platform_component"
+    },
+    {
+      "id": "POOL-412",
+      "name": "ONNX Runtime Mobile",
+      "tasks": [
+        "T01",
+        "T02",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "platform_component",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "platform_component"
+    },
+    {
+      "id": "POOL-413",
+      "name": "MNN",
+      "tasks": [
+        "T01",
+        "T02",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "platform_component",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "platform_component"
+    },
+    {
+      "id": "POOL-414",
+      "name": "NCNN",
+      "tasks": [
+        "T01",
+        "T02",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "platform_component",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "platform_component"
+    },
+    {
+      "id": "POOL-415",
+      "name": "XNNPACK",
+      "tasks": [
+        "T01",
+        "T02",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "platform_component",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "platform_component"
+    },
+    {
+      "id": "POOL-416",
+      "name": "Core ML Palettization",
+      "tasks": [
+        "T01",
+        "T02",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "platform_component",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "platform_component"
+    },
+    {
+      "id": "POOL-417",
+      "name": "Knowledge Distillation",
+      "tasks": [
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "optimization_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "optimization_method"
+    },
+    {
+      "id": "POOL-418",
+      "name": "Quantization-aware Training",
+      "tasks": [
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "optimization_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "optimization_method"
+    },
+    {
+      "id": "POOL-419",
+      "name": "Structured Pruning",
+      "tasks": [
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "optimization_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "optimization_method"
+    },
+    {
+      "id": "POOL-420",
+      "name": "Early Exit Networks",
+      "tasks": [
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "optimization_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "optimization_method"
+    },
+    {
+      "id": "POOL-421",
+      "name": "Token Merging",
+      "tasks": [
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "optimization_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "optimization_method"
+    },
+    {
+      "id": "POOL-422",
+      "name": "Once-for-All Networks",
+      "tasks": [
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "optimization_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "optimization_method"
+    },
+    {
+      "id": "POOL-423",
+      "name": "Matryoshka Representation Learning",
+      "tasks": [
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "optimization_method",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "optimization_method"
+    },
+    {
+      "id": "POOL-424",
+      "name": "PEC",
+      "tasks": [
+        "T09",
+        "T10"
+      ],
+      "kind": "reference_dataset",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "reference_dataset"
+    },
+    {
+      "id": "POOL-425",
+      "name": "DISC21",
+      "tasks": [
+        "T03"
+      ],
+      "kind": "reference_dataset",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "reference_dataset"
+    },
+    {
+      "id": "POOL-426",
+      "name": "SumMe",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "reference_dataset",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "reference_dataset"
+    },
+    {
+      "id": "POOL-427",
+      "name": "TVSum",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "reference_dataset",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "reference_dataset"
+    },
+    {
+      "id": "POOL-428",
+      "name": "QVHighlights",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "reference_dataset",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "reference_dataset"
+    },
+    {
+      "id": "POOL-429",
+      "name": "VideoXum",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "reference_dataset",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "reference_dataset"
+    },
+    {
+      "id": "POOL-430",
+      "name": "HiSum",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "reference_dataset",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "reference_dataset"
+    },
+    {
+      "id": "POOL-431",
+      "name": "MultiVENT-Raw",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "reference_dataset",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "reference_dataset"
+    },
+    {
+      "id": "POOL-432",
+      "name": "QFVS Dataset",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "reference_dataset",
+      "source": "pool",
+      "state": "planned_identity_and_eligibility",
+      "route": null,
+      "profile": "reference_dataset"
+    },
+    {
+      "id": "HYB-01",
+      "name": "DINOv3 + SigLIP2",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11"
+      ],
+      "kind": "hypothesis",
+      "source": "hypothesis",
+      "state": "planned_hypothesis_implementation_and_ablation",
+      "route": null,
+      "profile": "hybrid"
+    },
+    {
+      "id": "HYB-02",
+      "name": "SSCD + XFeat + LightGlue",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "hypothesis",
+      "source": "hypothesis",
+      "state": "planned_hypothesis_implementation_and_ablation",
+      "route": null,
+      "profile": "hybrid"
+    },
+    {
+      "id": "HYB-03",
+      "name": "SALAD + AnyLoc + GPS",
+      "tasks": [
+        "T08",
+        "T09"
+      ],
+      "kind": "hypothesis",
+      "source": "hypothesis",
+      "state": "planned_hypothesis_implementation_and_ablation",
+      "route": null,
+      "profile": "hybrid"
+    },
+    {
+      "id": "HYB-04",
+      "name": "TOPIQ + MANIQA",
+      "tasks": [
+        "T04",
+        "T05"
+      ],
+      "kind": "hypothesis",
+      "source": "hypothesis",
+      "state": "planned_hypothesis_implementation_and_ablation",
+      "route": null,
+      "profile": "hybrid"
+    },
+    {
+      "id": "HYB-05",
+      "name": "TransNetV2 + KI-Bildanalyse + submodulare Optimierung",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "hypothesis",
+      "source": "hypothesis",
+      "state": "planned_hypothesis_implementation_and_ablation",
+      "route": null,
+      "profile": "hybrid"
+    },
+    {
+      "id": "HYB-06",
+      "name": "DINOv3 + SigLIP2 + HDBSCAN + GraphSAGE",
+      "tasks": [
+        "T09",
+        "T10"
+      ],
+      "kind": "hypothesis",
+      "source": "hypothesis",
+      "state": "planned_hypothesis_implementation_and_ablation",
+      "route": null,
+      "profile": "hybrid"
+    },
+    {
+      "id": "HYB-07",
+      "name": "MegaLoc + GPS + PELT + HDBSCAN",
+      "tasks": [
+        "T08",
+        "T09",
+        "T13"
+      ],
+      "kind": "hypothesis",
+      "source": "hypothesis",
+      "state": "planned_hypothesis_implementation_and_ablation",
+      "route": null,
+      "profile": "hybrid"
+    },
+    {
+      "id": "HYB-08",
+      "name": "TOPIQ + LIQE + NIMA + Facility Location",
+      "tasks": [
+        "T04",
+        "T05",
+        "T13"
+      ],
+      "kind": "hypothesis",
+      "source": "hypothesis",
+      "state": "planned_hypothesis_implementation_and_ablation",
+      "route": null,
+      "profile": "hybrid"
+    },
+    {
+      "id": "HYB-09",
+      "name": "pHash + SSCD + XFeat + MAGSAC++",
+      "tasks": [
+        "T03"
+      ],
+      "kind": "hypothesis",
+      "source": "hypothesis",
+      "state": "planned_hypothesis_implementation_and_ablation",
+      "route": null,
+      "profile": "hybrid"
+    },
+    {
+      "id": "HYB-10",
+      "name": "PE-Core + SigLIP2 + OCR + BM25 + Rank Fusion",
+      "tasks": [
+        "T11"
+      ],
+      "kind": "hypothesis",
+      "source": "hypothesis",
+      "state": "planned_hypothesis_implementation_and_ablation",
+      "route": null,
+      "profile": "hybrid"
+    },
+    {
+      "id": "HYB-11",
+      "name": "V-JEPA 2.1 + TransNetV2 + FAST-VQA + submodulare Optimierung",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "hypothesis",
+      "source": "hypothesis",
+      "state": "planned_hypothesis_implementation_and_ablation",
+      "route": null,
+      "profile": "hybrid"
+    },
+    {
+      "id": "HYB-12",
+      "name": "Apple Vision + PaddleOCR + Grounding DINO",
+      "tasks": [
+        "T06",
+        "T07"
+      ],
+      "kind": "hypothesis",
+      "source": "hypothesis",
+      "state": "planned_hypothesis_implementation_and_ablation",
+      "route": null,
+      "profile": "hybrid"
+    },
+    {
+      "id": "HYB-13",
+      "name": "FastViT + MobileOne + adaptive Spezialistenauswahl",
+      "tasks": [
+        "T02",
+        "T10",
+        "T14"
+      ],
+      "kind": "hypothesis",
+      "source": "hypothesis",
+      "state": "planned_hypothesis_implementation_and_ablation",
+      "route": null,
+      "profile": "hybrid"
+    },
+    {
+      "id": "HYB-14",
+      "name": "Originalalgorithmen + lokale KI + lernende Verfahrenssteuerung",
+      "tasks": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "hypothesis",
+      "source": "hypothesis",
+      "state": "planned_hypothesis_implementation_and_ablation",
+      "route": null,
+      "profile": "hybrid"
+    },
+    {
+      "id": "HYB-15",
+      "name": "Albumist Memory Graph",
+      "tasks": [
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T13"
+      ],
+      "kind": "hypothesis",
+      "source": "hypothesis",
+      "state": "planned_hypothesis_implementation_and_ablation",
+      "route": null,
+      "profile": "hybrid"
+    },
+    {
+      "id": "HYB-16",
+      "name": "Albumist Adaptive Intelligence",
+      "tasks": [
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "hypothesis",
+      "source": "hypothesis",
+      "state": "planned_hypothesis_implementation_and_ablation",
+      "route": null,
+      "profile": "hybrid"
+    },
+    {
+      "id": "HYB-17",
+      "name": "Albumist Story Engine",
+      "tasks": [
+        "T09",
+        "T12",
+        "T13"
+      ],
+      "kind": "hypothesis",
+      "source": "hypothesis",
+      "state": "planned_hypothesis_implementation_and_ablation",
+      "route": null,
+      "profile": "hybrid"
+    },
+    {
+      "id": "HYB-18",
+      "name": "Albumist Consensus AI",
+      "tasks": [
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13"
+      ],
+      "kind": "hypothesis",
+      "source": "hypothesis",
+      "state": "planned_hypothesis_implementation_and_ablation",
+      "route": null,
+      "profile": "hybrid"
+    },
+    {
+      "id": "HYB-19",
+      "name": "Albumist Smart Ranking",
+      "tasks": [
+        "T03",
+        "T04",
+        "T05",
+        "T10",
+        "T13"
+      ],
+      "kind": "hypothesis",
+      "source": "hypothesis",
+      "state": "planned_hypothesis_implementation_and_ablation",
+      "route": null,
+      "profile": "hybrid"
+    },
+    {
+      "id": "HYB-20",
+      "name": "Albumist Uncertainty Guard",
+      "tasks": [
+        "T02",
+        "T03",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "hypothesis",
+      "source": "hypothesis",
+      "state": "planned_hypothesis_implementation_and_ablation",
+      "route": null,
+      "profile": "hybrid"
+    },
+    {
+      "id": "HYB-21",
+      "name": "Albumist Incremental Intelligence",
+      "tasks": [
+        "T01",
+        "T03",
+        "T09",
+        "T10",
+        "T11",
+        "T13",
+        "T14"
+      ],
+      "kind": "hypothesis",
+      "source": "hypothesis",
+      "state": "planned_hypothesis_implementation_and_ablation",
+      "route": null,
+      "profile": "hybrid"
+    },
+    {
+      "id": "HYB-22",
+      "name": "Albumist Model Evolution",
+      "tasks": [
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "hypothesis",
+      "source": "hypothesis",
+      "state": "planned_hypothesis_implementation_and_ablation",
+      "route": null,
+      "profile": "hybrid"
+    },
+    {
+      "id": "LEG-001",
+      "name": "ResNet50",
+      "tasks": [
+        "T02",
+        "T03",
+        "T08",
+        "T10"
+      ],
+      "kind": "legacy_baseline",
+      "source": "legacy",
+      "state": "partial_route_review_required",
+      "route": "extract_approved.py",
+      "note": "historical pilot plus prepared full feature route",
+      "profile": "default"
+    },
+    {
+      "id": "LEG-002",
+      "name": "Classical 336-dimensional RGB/spatial/gradient/thumbnail descriptor",
+      "tasks": [
+        "T02",
+        "T03",
+        "T08",
+        "T10"
+      ],
+      "kind": "legacy_baseline",
+      "source": "legacy",
+      "state": "partial_route_review_required",
+      "route": "extract_classical.py",
+      "note": "prepared full feature route; synthetic controls only",
+      "profile": "default"
+    },
+    {
+      "id": "LEG-003",
+      "name": "Token overlap lexical search",
+      "tasks": [
+        "T11"
+      ],
+      "kind": "legacy_baseline",
+      "source": "legacy",
+      "state": "partial_route_review_required",
+      "route": "specialist_candidates.py;search_siglip.py",
+      "note": "prepared route",
+      "profile": "default"
+    },
+    {
+      "id": "LEG-004",
+      "name": "Tesseract block layout",
+      "tasks": [
+        "T07"
+      ],
+      "kind": "legacy_baseline",
+      "source": "legacy",
+      "state": "partial_route_review_required",
+      "route": "specialist_candidates.py",
+      "note": "prepared route; prior local OCR failures retained",
+      "profile": "default"
+    },
+    {
+      "id": "LEG-005",
+      "name": "Tesseract automatic layout",
+      "tasks": [
+        "T07"
+      ],
+      "kind": "legacy_baseline",
+      "source": "legacy",
+      "state": "partial_route_review_required",
+      "route": "specialist_candidates.py",
+      "note": "prepared route; prior local OCR failures retained",
+      "profile": "default"
+    },
+    {
+      "id": "LEG-006",
+      "name": "verify-first",
+      "tasks": [
+        "T01"
+      ],
+      "kind": "legacy_baseline",
+      "source": "legacy",
+      "state": "partial_route_review_required",
+      "route": "specialist_candidates.py",
+      "note": "prepared narrow route, not real result",
+      "profile": "default"
+    },
+    {
+      "id": "LEG-007",
+      "name": "stage-first",
+      "tasks": [
+        "T01"
+      ],
+      "kind": "legacy_baseline",
+      "source": "legacy",
+      "state": "partial_route_review_required",
+      "route": "specialist_candidates.py",
+      "note": "prepared narrow route, not real result",
+      "profile": "default"
+    },
+    {
+      "id": "LEG-008",
+      "name": "verify-first",
+      "tasks": [
+        "T14"
+      ],
+      "kind": "legacy_baseline",
+      "source": "legacy",
+      "state": "partial_route_review_required",
+      "route": "specialist_candidates.py",
+      "note": "prepared narrow route, not real result",
+      "profile": "default"
+    },
+    {
+      "id": "LEG-009",
+      "name": "stage-first",
+      "tasks": [
+        "T14"
+      ],
+      "kind": "legacy_baseline",
+      "source": "legacy",
+      "state": "partial_route_review_required",
+      "route": "specialist_candidates.py",
+      "note": "prepared narrow route, not real result",
+      "profile": "default"
+    },
+    {
+      "id": "LEG-010",
+      "name": "sharpness",
+      "tasks": [
+        "T04"
+      ],
+      "kind": "legacy_baseline",
+      "source": "legacy",
+      "state": "partial_route_review_required",
+      "route": "specialist_candidates.py",
+      "note": "prepared narrow route, not real result",
+      "profile": "default"
+    },
+    {
+      "id": "LEG-011",
+      "name": "technical-composite",
+      "tasks": [
+        "T04"
+      ],
+      "kind": "legacy_baseline",
+      "source": "legacy",
+      "state": "partial_route_review_required",
+      "route": "specialist_candidates.py",
+      "note": "prepared narrow route, not real result",
+      "profile": "default"
+    },
+    {
+      "id": "LEG-012",
+      "name": "technical-rank",
+      "tasks": [
+        "T05"
+      ],
+      "kind": "legacy_baseline",
+      "source": "legacy",
+      "state": "partial_route_review_required",
+      "route": "specialist_candidates.py",
+      "note": "prepared narrow route, not real result",
+      "profile": "default"
+    },
+    {
+      "id": "LEG-013",
+      "name": "composition-proxy",
+      "tasks": [
+        "T05"
+      ],
+      "kind": "legacy_baseline",
+      "source": "legacy",
+      "state": "partial_route_review_required",
+      "route": "specialist_candidates.py",
+      "note": "prepared narrow route, not real result",
+      "profile": "default"
+    },
+    {
+      "id": "LEG-014",
+      "name": "page-brightness",
+      "tasks": [
+        "T06"
+      ],
+      "kind": "legacy_baseline",
+      "source": "legacy",
+      "state": "partial_route_review_required",
+      "route": "specialist_candidates.py",
+      "note": "prepared narrow route, not real result",
+      "profile": "default"
+    },
+    {
+      "id": "LEG-015",
+      "name": "page-texture",
+      "tasks": [
+        "T06"
+      ],
+      "kind": "legacy_baseline",
+      "source": "legacy",
+      "state": "partial_route_review_required",
+      "route": "specialist_candidates.py",
+      "note": "prepared narrow route, not real result",
+      "profile": "default"
+    },
+    {
+      "id": "LEG-016",
+      "name": "time-gap",
+      "tasks": [
+        "T09"
+      ],
+      "kind": "legacy_baseline",
+      "source": "legacy",
+      "state": "partial_route_review_required",
+      "route": "specialist_candidates.py",
+      "note": "prepared narrow route, not real result",
+      "profile": "default"
+    },
+    {
+      "id": "LEG-017",
+      "name": "time-geo-gap",
+      "tasks": [
+        "T09"
+      ],
+      "kind": "legacy_baseline",
+      "source": "legacy",
+      "state": "partial_route_review_required",
+      "route": "specialist_candidates.py",
+      "note": "prepared narrow route, not real result",
+      "profile": "default"
+    },
+    {
+      "id": "LEG-018",
+      "name": "literal-rule",
+      "tasks": [
+        "T10"
+      ],
+      "kind": "legacy_baseline",
+      "source": "legacy",
+      "state": "partial_route_review_required",
+      "route": "specialist_candidates.py",
+      "note": "prepared narrow route, not real result",
+      "profile": "default"
+    },
+    {
+      "id": "LEG-019",
+      "name": "normalized-rule",
+      "tasks": [
+        "T10"
+      ],
+      "kind": "legacy_baseline",
+      "source": "legacy",
+      "state": "partial_route_review_required",
+      "route": "specialist_candidates.py",
+      "note": "prepared narrow route, not real result",
+      "profile": "default"
+    },
+    {
+      "id": "LEG-020",
+      "name": "frame-difference",
+      "tasks": [
+        "T12"
+      ],
+      "kind": "legacy_baseline",
+      "source": "legacy",
+      "state": "partial_route_review_required",
+      "route": "specialist_candidates.py",
+      "note": "prepared narrow route, not real result",
+      "profile": "default"
+    },
+    {
+      "id": "LEG-021",
+      "name": "histogram-difference",
+      "tasks": [
+        "T12"
+      ],
+      "kind": "legacy_baseline",
+      "source": "legacy",
+      "state": "partial_route_review_required",
+      "route": "specialist_candidates.py",
+      "note": "prepared narrow route, not real result",
+      "profile": "default"
+    },
+    {
+      "id": "LEG-022",
+      "name": "chronological-uniform",
+      "tasks": [
+        "T13"
+      ],
+      "kind": "legacy_baseline",
+      "source": "legacy",
+      "state": "partial_route_review_required",
+      "route": "specialist_candidates.py",
+      "note": "prepared narrow route, not real result",
+      "profile": "default"
+    },
+    {
+      "id": "LEG-023",
+      "name": "quality-coverage",
+      "tasks": [
+        "T13"
+      ],
+      "kind": "legacy_baseline",
+      "source": "legacy",
+      "state": "partial_route_review_required",
+      "route": "specialist_candidates.py",
+      "note": "prepared narrow route, not real result",
+      "profile": "default"
+    }
+  ],
+  "counts": {
+    "pool": 432,
+    "hypotheses": 22,
+    "legacy": 23,
+    "total": 477,
+    "task_obligations": 1876,
+    "planned_or_partial": 477,
+    "scientifically_passed": 0
+  }
+}
