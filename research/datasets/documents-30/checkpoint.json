@@ -1,0 +1,56 @@
+{
+  "scope": "Actual aggregate counts only, no document content; separate sources and Git target; acquisition not model evaluation.",
+  "runs": [
+    {
+      "runId": "cca581f2-3a97-4d19-969a-656b7011d710",
+      "status": "running",
+      "error": null,
+      "summary": {
+        "photos": 1078,
+        "sources": {
+          "gldv2": 1078
+        },
+        "groups": 204,
+        "splits": {
+          "holdout": 365,
+          "dev": 561,
+          "validation": 152
+        },
+        "bytes": 114274744,
+        "failures": []
+      }
+    },
+    {
+      "runId": "8d7d0d99-4a04-4124-a73f-559b5b8d0b6e",
+      "status": "success",
+      "error": null,
+      "summary": {
+        "count": 675,
+        "sources": {
+          "commons-quality": 200,
+          "abo-catalog": 475
+        },
+        "groups": 145,
+        "splits": {
+          "holdout": 482,
+          "dev": 141,
+          "validation": 52
+        },
+        "bytes": 128806220,
+        "failures": [
+          {
+            "source": "koniq",
+            "error": "<urlopen error timed out>"
+          }
+        ],
+        "failure_count": 1
+      }
+    },
+    {
+      "runId": "beeb127c-b9e2-42c0-a064-1ddcad101c7c",
+      "status": "running",
+      "error": null,
+      "summary": null
+    }
+  ]
+}
