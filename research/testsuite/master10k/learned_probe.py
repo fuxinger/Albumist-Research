@@ -6,7 +6,7 @@ No native claim or confirmatory holdout; a reviewed final lock remains required.
 import argparse,json,math,sys
 from pathlib import Path
 import numpy as np
-from semantic_probe import ARMS,load_features,candidates,sha,need,component_ids
+from semantic_probe import ARMS,feature_arms,load_features,candidates,sha,need,component_ids
 from evaluate_native import evaluate
 from campaign_runner import contained,atomic
 from specialist_run import gate
@@ -73,7 +73,7 @@ def inspect(root,bundle,manifest):
  read=lambda p:json.loads(contained(root,p).read_text());plan,dev,val,pol=map(read,needed)
  task=plan["task"];metric=plan["metric"];need(task in TASKS and metric in TASKS[task],"unsupported head task")
  need(plan["frozen"] is True and plan["split"]=="validation" and plan["corpus_sha256"]==mh and plan["reference_sha256"]==b["inputs"][b["validation_reference"]] and plan["dev_reference_sha256"]==b["inputs"][b["dev_reference"]] and plan["policy_sha256"]==b["inputs"][b["policy"]] and "plan_sha256" not in plan,"plan pin mismatch")
- need(set(plan["candidate_arms"])==set(candidates()) and len(plan["candidate_arms"])==len(candidates()),"all candidate variants required")
+ need(set(plan["candidate_arms"])==set(candidates(feature_arms(pol))) and len(plan["candidate_arms"])==len(candidates(feature_arms(pol))),"all candidate variants required")
  need(pol["frozen"] is True and 0<pol["ridge_alpha"]<=10 and type(pol["min_groups"])==int and pol["min_groups"]>=5 and 0<=pol["tie_margin"]<=1 and type(pol["pair"])==bool,"invalid fixed policy")
  need(not (metric=="preference" and not pol["pair"]),"pair preference requires pair")
  rows=[x for x in m["rows"] if x["kind"] in ("natural_photo","catalog","document_photo","document_scan","screenshot","synthetic")];idx={x["id"]:i for i,x in enumerate(rows)};g=component_ids(rows,np.arange(len(rows)));group_sets=[]
@@ -92,10 +92,10 @@ def inspect(root,bundle,manifest):
 def main():
  p=argparse.ArgumentParser();p.add_argument("--root",type=Path,required=True);p.add_argument("--bundle",type=Path,required=True);p.add_argument("--manifest",type=Path,required=True);p.add_argument("--out",type=Path,required=True);p.add_argument("--work",type=Path,required=True);p.add_argument("--report",type=Path,required=True);a=p.parse_args()
  b,plan,dev,val,pol,rows,idx,groups=inspect(a.root.resolve(),a.bundle,a.manifest);mh=sha(a.manifest);gate(a.out,mh)
- features=[];pins={}
- for arm in ARMS:
+ arms=feature_arms(pol);features=[];pins={}
+ for arm in arms:
   z,h=load_features(a.out,mh,rows,arm);features.append(z);pins[arm]=h
- scores,support=fit_all(features,dev,val,idx,groups,plan["metric"],pol["pair"],pol);weights=candidates()
+ scores,support=fit_all(features,dev,val,idx,groups,plan["metric"],pol["pair"],pol);weights=candidates(arms)
  identity={"bundle":sha(a.bundle),"manifest":mh,"features":pins,"code":sha(Path(__file__)),"loader":sha(Path(__file__).with_name("semantic_probe.py")),"numpy":np.__version__}
  artifacts={};results=[]
  for arm,w in weights.items():
@@ -107,7 +107,7 @@ def main():
   artifacts[str(p.relative_to(a.out))]=sha(p)
   result=evaluate(plan,val,{"arm":arm,"plan_sha256":plan["plan_sha256"],"corpus_sha256":mh,"execution_sha256":sha(p),"rows":[{"id":x["id"],"status":"abstain" if v is None else "ok","prediction":v} for x,v in zip(val,pred)]})
   results.append(result)
- f=a.work/("results-"+a.report.stem+".json");atomic(f,{"status":"LEARNED_HEAD_VALIDATION_EVALUATED_NOT_CONFIRMED","task":plan["task"],"identity":identity,"fit_cases":len(dev),"validation_cases":len(val),"supported_targets":support,"results":results,"scope":"Frozen embeddings; dev-only supervised fit, 23 single/fusion candidates, validation only. Not a complete specialist comparison or native test."});artifacts[str(f.relative_to(a.out))]=sha(f)
+ f=a.work/("results-"+a.report.stem+".json");atomic(f,{"status":"LEARNED_HEAD_VALIDATION_EVALUATED_NOT_CONFIRMED","task":plan["task"],"identity":identity,"fit_cases":len(dev),"validation_cases":len(val),"supported_targets":support,"results":results,"scope":"Frozen embeddings; dev-only supervised fit, all frozen single/fusion candidates, validation only. Not a complete specialist comparison or native test."});artifacts[str(f.relative_to(a.out))]=sha(f)
  with a.report.open("x") as h:json.dump({"status":"LEARNED_HEAD_VALIDATION_EVALUATED_NOT_CONFIRMED","complete":True,"artifacts":artifacts},h)
  return 0
 if __name__=="__main__":sys.exit(main())
