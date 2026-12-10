@@ -7,7 +7,7 @@ from pathlib import Path
 def sha(p):
  with p.open("rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()
 def main():
- p=argparse.ArgumentParser();p.add_argument("--source-root",type=Path,required=True);p.add_argument("--manifest",type=Path,required=True);p.add_argument("--corpus-root",type=Path,required=True);p.add_argument("--out",type=Path,required=True);p.add_argument("--semantic-policy",type=Path);p.add_argument("--landmark-policy",type=Path);p.add_argument("--relation-policy",type=Path);p.add_argument("--relation-reference",type=Path);p.add_argument("--evaluation-bundle",type=Path,action="append",default=[]);p.add_argument("--specialist-bundle",type=Path,action="append",default=[]);p.add_argument("--learned-bundle",type=Path,action="append",default=[]);p.add_argument("--detector-policy",type=Path);p.add_argument("--search-bundle",type=Path,action="append",default=[]);a=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument("--source-root",type=Path,required=True);p.add_argument("--manifest",type=Path,required=True);p.add_argument("--corpus-root",type=Path,required=True);p.add_argument("--out",type=Path,required=True);p.add_argument("--semantic-policy",type=Path);p.add_argument("--landmark-policy",type=Path);p.add_argument("--relation-policy",type=Path);p.add_argument("--relation-reference",type=Path);p.add_argument("--evaluation-bundle",type=Path,action="append",default=[]);p.add_argument("--specialist-bundle",type=Path,action="append",default=[]);p.add_argument("--learned-bundle",type=Path,action="append",default=[]);p.add_argument("--detector-policy",type=Path);p.add_argument("--geometry-policy",type=Path);p.add_argument("--search-bundle",type=Path,action="append",default=[]);a=p.parse_args()
  root=a.source_root.resolve();manifest=a.manifest.resolve();rel=str(manifest.relative_to(root));here=Path(__file__).resolve().parent
  m=json.loads(manifest.read_text())
  if not (m.get("schema")=="albumist-master10k-v1" and m.get("frozen") is True and m.get("cross_corpus_near_duplicate_review")=="approved" and m.get("independent_group_split_review")=="approved" and sum(x["kind"]=="natural_photo" for x in m["rows"])>=10000):
@@ -69,6 +69,14 @@ def main():
    f=here/n;inputs[str(f.relative_to(root))]=sha(f)
   for arm in DETECTOR_ARMS:
    stages.append({"id":"T02-detection-"+arm,"kind":"command","depends":["corpus-gate"],"reviewed":True,"script":sr,"inputs":inputs,"args":["--arm",arm,"--policy","@ROOT@/"+pr,"--manifest","@ROOT@/"+rel,"--corpus-root",str(a.corpus_root.resolve()),"--out","@OUT@","--work","@WORK@","--report","@REPORT@"],"timeout":720,"report_status":"DETECTOR_FEATURES_COMPLETE_ONLY"})
+ from geometry_extract import inspect as inspect_geometry, ARMS as GEOMETRY_ARMS
+ if a.geometry_policy:
+  policy=a.geometry_policy.resolve();pr=str(policy.relative_to(root));inspect_geometry(policy,manifest);script=here/"geometry_extract.py";sr=str(script.relative_to(root))
+  inputs={rel:sha(manifest),pr:sha(policy),sr:sha(script)}
+  for n in ("campaign_runner.py","specialist_run.py","specialist_candidates.py","evaluate_native.py","portable_media_probe.py"):
+   f=here/n;inputs[str(f.relative_to(root))]=sha(f)
+  for arm in GEOMETRY_ARMS:
+   stages.append({"id":"T03-geometry-"+arm,"kind":"command","depends":["corpus-gate"],"reviewed":True,"script":sr,"inputs":inputs,"args":["--arm",arm,"--policy","@ROOT@/"+pr,"--manifest","@ROOT@/"+rel,"--corpus-root",str(a.corpus_root.resolve()),"--out","@OUT@","--work","@WORK@","--report","@REPORT@"],"timeout":720,"report_status":"GEOMETRY_FEATURES_COMPLETE_ONLY"})
  from search_siglip import inspect as inspect_search
  for bundle in a.search_bundle:
   bundle=bundle.resolve();br=str(bundle.relative_to(root));bb,plan,*_=inspect_search(root,bundle,manifest);script=here/"search_siglip.py";sr=str(script.relative_to(root))
