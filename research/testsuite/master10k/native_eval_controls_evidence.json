@@ -1,0 +1,17 @@
+{
+  "status": "PASS_SYNTHETIC_LATE_INTEGRATION_CONTROLS",
+  "count": 8,
+  "checks": [
+    "old selection unchanged",
+    "reviewed lock pinned and holdout connected",
+    "post-selection margin changes",
+    "unreviewed selection",
+    "complete pinned prediction bundle",
+    "actual common evaluator CLI",
+    "tampered prediction rejected",
+    "same landmark across splits"
+  ],
+  "scope": "Generated metadata and predictions, no natural photos or real model runs.",
+  "run_id": "ed534575-6640-4735-ad6a-f6d4f0be4982",
+  "run_status": "success"
+}
