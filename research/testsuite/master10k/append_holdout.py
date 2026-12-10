@@ -27,7 +27,7 @@ def append_stage(old,state,root,out,task,policy_path):
  need(digest(original)==prev["inputs"][str(original.relative_to(root))],"original policy changed")
  oldpol=json.loads(original.read_text())
  fixed=("primary_metric","min_dev_groups_per_label_value","margin","bootstrap_reps","seed") if task=="T02" else ("k","shortlist","margin","reps","seed","primary_metric")
- need(all(pol[k]==oldpol[k] for k in fixed),"holdout policy changed after selection")
+ need(all(pol[k]==oldpol[k] for k in fixed) and pol.get("feature_arms")==oldpol.get("feature_arms"),"holdout policy changed after selection")
  need(pol["manifest_sha256"]==oldpol["manifest_sha256"],"corpus changed")
  rel=str(policy_path.relative_to(root));args[i]="@ROOT@/"+rel;args[0 if task=="T02" else 1]="confirm"
  args+=["--lock",str(lock)]
