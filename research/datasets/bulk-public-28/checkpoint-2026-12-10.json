@@ -1,0 +1,41 @@
+{
+  "scope": "Actual intermediate summary read from Deepnote project files; not Git photo import or model quality.",
+  "bulk28": {
+    "runId": "cca581f2-3a97-4d19-969a-656b7011d710",
+    "status": "running",
+    "summary": {
+      "photos": 585,
+      "sources": {
+        "gldv2": 585
+      },
+      "groups": 98,
+      "splits": {
+        "holdout": 204,
+        "dev": 305,
+        "validation": 76
+      },
+      "bytes": 60295093,
+      "failures": []
+    }
+  },
+  "bulk29": {
+    "runId": "8d7d0d99-4a04-4124-a73f-559b5b8d0b6e",
+    "status": "running",
+    "summary": {
+      "count": 675,
+      "sources": {
+        "commons-quality": 200,
+        "abo-catalog": 475
+      },
+      "groups": 145,
+      "splits": {
+        "holdout": 482,
+        "dev": 141,
+        "validation": 52
+      },
+      "bytes": 128806220,
+      "failures": [],
+      "failure_count": 0
+    }
+  }
+}
