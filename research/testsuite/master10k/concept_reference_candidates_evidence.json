@@ -1,0 +1,66 @@
+{
+  "scope": "Actual candidate label-reference preparation only; no model inference, approved references or holdout evaluation.",
+  "reference": {
+    "run_id": "7a4617a1-4b40-4742-9699-1d56e89f40ac",
+    "status": "success",
+    "code_commit": "2c2f74bd84fc098b9a5a061cbf4a3da7f6eb1ac8",
+    "summary": {
+      "status": "DEVVAL_REFERENCE_CANDIDATES_ONLY",
+      "manifest_sha256": "52cd0c531bc17cf1d83cd1455e5917ddf96687061b161b7f989d4f4669efcb9d",
+      "ontology_sha256": "84a4373a0efb7fd6d93fe19b0e7ceb6c1b855c233d13b9b78a9a33655c9fdce3",
+      "caption_source_sha256": "01c5eb64af111c546c8b0fec7ea1fee7f74ea9c0449c493e49c0bb749c2d618a",
+      "eligible_input_images": 7407,
+      "supported_concepts": 228,
+      "unambiguous_exact_name_concepts": 228,
+      "excluded_ambiguous_or_missing_names": 0,
+      "gallery_candidates": 456,
+      "judged_label_assignments": [
+        {
+          "split": "dev",
+          "value": "negative",
+          "count": 17343
+        },
+        {
+          "split": "dev",
+          "value": "positive",
+          "count": 23344
+        },
+        {
+          "split": "validation",
+          "value": "negative",
+          "count": 7279
+        },
+        {
+          "split": "validation",
+          "value": "positive",
+          "count": 9275
+        }
+      ],
+      "gallery_size_range": [
+        10,
+        1741
+      ],
+      "group_count_range_per_label_value": [
+        5,
+        872
+      ],
+      "gallery_sha256": "63b506106c79e9dfbedb4e97c3ee7ea000593f83661f086a0d64b5c393cc91d3",
+      "caption_reference_images": 7407,
+      "caption_reference_count": 7419,
+      "caption_reference_images_by_split": {
+        "validation": 2145,
+        "dev": 5262
+      },
+      "caption_reference_sha256": "7fd10a84094420bb112b9235e7b4ffd49c5da7e3775ec6a9a69ae3a771606078",
+      "scope": "Every known positive/negative for each exact-name concept in each development/validation partition. Unknown is not negative. Not free-form query relevance, personal preference or independent case-level statistics; correlated galleries share images/groups, use suitable clustered analysis. Captions reference only, never observation text. No rights/privacy/reference review, no model forwards, no holdout label inspection.",
+      "model_tests_authorized": false
+    }
+  },
+  "replacement_pool": {
+    "run_id": "7ba6a691-20e3-4145-907c-f9b424e62ced",
+    "status": "running",
+    "error": null,
+    "code_commit": "de229b1bde223fd440ad8c37dd4f8d98cb82473b",
+    "summary": null
+  }
+}
