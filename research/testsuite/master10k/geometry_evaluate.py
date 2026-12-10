@@ -10,7 +10,7 @@ from campaign_runner import atomic,contained
 from specialist_candidates import need,file_sha
 from specialist_run import gate
 from geometry_extract import ARMS as GEOMETRY,KINDS
-from semantic_probe import ARMS as GLOBAL,load_features
+from semantic_probe import ARMS as GLOBAL,feature_arms,load_features
 from retrieval_probe import relation_cases,rank_scores,ap_and_recall
 def inspect(root,bundle,manifest):
  b=json.loads(bundle.read_text());mh=file_sha(manifest);m=json.loads(manifest.read_text())
@@ -66,14 +66,14 @@ def main():
  a=a.parse_args();b,p,rows,cases=inspect(a.root.resolve(),a.bundle,a.manifest);mh=file_sha(a.manifest);gate(a.out,mh)
  import cv2
  need(cv2.__version__==p["opencv"],"OpenCV drift");cv2.setNumThreads(1)
- g=[];pins={}
- for arm in GLOBAL:
+ arms=feature_arms(p);g=[];pins={}
+ for arm in arms:
   z,h=load_features(a.out,mh,rows,arm);g.append(z);pins[arm]=h
  caches=[Cache(a.out,arm,rows,mh) for arm in GEOMETRY]
- names=list(GLOBAL)+list(GEOMETRY);weights={n:np.eye(len(names))[i] for i,n in enumerate(names)}
+ names=list(arms)+list(GEOMETRY);weights={n:np.eye(len(names))[i] for i,n in enumerate(names)}
  # All singles and equal-weight pairs; three-way complementary geometry/copy/global.
  for i,j in itertools.combinations(range(len(names)),2):weights[names[i]+"+"+names[j]]=(weights[names[i]]+weights[names[j]])/2
- for n in GLOBAL:weights[n+"+sscd+xfeat"]=(weights[n]+weights["sscd"]+weights["xfeat"])/3
+ for n in arms:weights[n+"+sscd+xfeat"]=(weights[n]+weights["sscd"]+weights["xfeat"])/3
  identity={"manifest":mh,"bundle":file_sha(a.bundle),"global":pins,"geometry":{x.arm:x.identity for x in caches},"code":file_sha(Path(__file__)),"opencv":cv2.__version__,"numpy":np.__version__}
  ip=a.work/"identity.json"
  if ip.exists():need(json.loads(ip.read_text())==identity,"evaluation identity drift")
