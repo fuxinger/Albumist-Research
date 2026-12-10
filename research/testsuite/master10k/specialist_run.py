@@ -54,7 +54,7 @@ def execute(root,bundle,manifest,corpus,out,work,report,phase):
  b,plan,refs,cases,obs,pol,rows=inspect(root,bundle,manifest);mh=file_sha(manifest);gate(out,mh)
  task=plan["task"];metric=plan["metric"];arms=plan["candidate_arms"]
  # Runtime pins for optional external executables are part of the frozen policy.
- identity={"bundle":file_sha(bundle),"manifest":mh,"code":{n:file_sha(Path(__file__).with_name(n)) for n in ("specialist_run.py","specialist_candidates.py","evaluate_native.py")},"runtime":{"python":platform.python_version(),"numpy":np.__version__,"pillow":Image.__version__}}
+ identity={"bundle":file_sha(bundle),"manifest":mh,"code":{n:file_sha(Path(__file__).with_name(n)) for n in ("specialist_run.py","specialist_candidates.py","evaluate_native.py","portable_media_probe.py")},"runtime":{"python":platform.python_version(),"numpy":np.__version__,"pillow":Image.__version__}}
  ip=work/"identity.json"
  if ip.exists():need(json.loads(ip.read_text())==identity,"specialist execution identity changed")
  else:atomic(ip,identity)
