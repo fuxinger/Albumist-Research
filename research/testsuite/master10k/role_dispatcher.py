@@ -3,7 +3,7 @@
 The existing scheduled supervisor is the external executor and must verify actual Git/run receipts.
 All state is JSON, portable to a future separately approved runtime.
 """
-import argparse, hashlib, json, os, re, tempfile
+import argparse, hashlib, json, os, re, tempfile, fcntl
 from pathlib import Path
 ROLES={
  "data": {"kind":"deepnote","action":"resume_pinned_public_acquisition","gate":"basic"},
@@ -93,11 +93,14 @@ def atomic(path,x):
         if os.path.exists(tmp):os.unlink(tmp)
 def main():
     p=argparse.ArgumentParser();p.add_argument("op",choices=("plan","lease","finish"));p.add_argument("--evidence",type=Path);p.add_argument("--state",type=Path,required=True);p.add_argument("--key");p.add_argument("--external-id");p.add_argument("--receipt",type=Path);a=p.parse_args()
-    s=json.loads(a.state.read_text()) if a.state.exists() else fresh()
-    if a.op=="finish":result=finish(s,a.key,json.loads(a.receipt.read_text()))
-    else:
-        e=json.loads(a.evidence.read_text())
-        result=plan(e,s) if a.op=="plan" else lease(e,s,a.key,a.external_id)
-    if a.op!="plan":atomic(a.state,result)
-    print(json.dumps(result,sort_keys=True))
+    a.state.parent.mkdir(parents=True,exist_ok=True)
+    with a.state.with_suffix(".lock").open("a") as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        s=json.loads(a.state.read_text()) if a.state.exists() else fresh()
+        if a.op=="finish":result=finish(s,a.key,json.loads(a.receipt.read_text()))
+        else:
+            e=json.loads(a.evidence.read_text())
+            result=plan(e,s) if a.op=="plan" else lease(e,s,a.key,a.external_id)
+        if a.op!="plan":atomic(a.state,result)
+        print(json.dumps(result,sort_keys=True))
 if __name__=="__main__":main()
