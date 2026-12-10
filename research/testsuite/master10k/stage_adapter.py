@@ -11,7 +11,7 @@ def need(x,msg):
 def write(p,x):
  with p.open("x") as f:json.dump(x,f,indent=2,sort_keys=True)
 def main():
- p=argparse.ArgumentParser();p.add_argument("stage",choices=["gate","resnet50","dinov2","siglip2","classical"]);p.add_argument("--manifest",type=Path,required=True);p.add_argument("--corpus-root",type=Path,required=True);p.add_argument("--work",type=Path,required=True);p.add_argument("--report",type=Path,required=True);p.add_argument("--out",type=Path,required=True);p.add_argument("--phase-seconds",type=int,default=540);a=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument("stage",choices=["gate","resnet50","dinov2","siglip2","classical","tinyclip"]);p.add_argument("--manifest",type=Path,required=True);p.add_argument("--corpus-root",type=Path,required=True);p.add_argument("--work",type=Path,required=True);p.add_argument("--report",type=Path,required=True);p.add_argument("--out",type=Path,required=True);p.add_argument("--phase-seconds",type=int,default=540);p.add_argument("--model-policy",type=Path);a=p.parse_args()
  here=Path(__file__).resolve().parent
  manifest=a.manifest.resolve();out=a.out.resolve();work=a.work.resolve();mh=sha(manifest)
  need(work.is_relative_to(out) and a.report.resolve().is_relative_to(work),"invalid output paths")
@@ -29,6 +29,9 @@ def main():
  need(sha(gate)==g["evidence"][receipt["gate_path"]] and receipt["manifest_sha256"]==mh,"gate evidence mismatch")
  features=work/"features";features.mkdir(exist_ok=True)
  prefix=[sys.executable,str(here/"extract_classical.py")] if a.stage=="classical" else [sys.executable,str(here/"extract_approved.py"),a.stage]
+ if a.stage=="tinyclip":
+  need(a.model_policy is not None,"TinyCLIP needs reviewed policy");prefix+=["--model-policy",str(a.model_policy)]
+ else:need(a.model_policy is None,"unexpected model policy")
  rc=subprocess.run(prefix+["--manifest",str(manifest),"--gate",str(gate),"--root",str(a.corpus_root),"--out",str(features),"--phase-seconds",str(a.phase_seconds)]).returncode
  if rc:return rc
  candidates=list(features.glob(a.stage+"-*/checkpoint.json"))
