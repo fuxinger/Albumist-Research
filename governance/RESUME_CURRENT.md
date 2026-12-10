@@ -13,4 +13,4 @@ Last numbered partial BX310;17 partial,2 started,34/53 not started. 34 historica
 ## Next concrete work
 1. Inspect actual reconciliation, label-overlay and perceptual runs; resolve annotation discrepancy, rerun detection inventory, complete duplicate candidate review, rights/privacy and independent source/group admission. No model tests before gate passes.
 2. Actual approved references and additional specialist AI (MobileCLIP, segmentation, dedicated quality/aesthetic, OCR, etc.), original/native/commercial adapters. No repeated generic infrastructure controls; real cases where allowed.
-3. Full common-corpus campaign, relevant hybrids, statistical/native/commercial comparison, reproducible Claude handoff. Preserve failures, no fabricated winner. Git2000 remains. No paid actions.
+3. Full common-corpus campaign and relevant hybrids. After first real round freeze results, research and compare >=10 genuinely additional candidates against strongest prior arms and original, fresh independent confirmation; owner extension in CAMPAIGN_10K.md 49496470014df74b06d0b2381d2bf4957c7693bc. Then native/commercial comparison and Claude handoff. Git2000 open. No paid actions.
