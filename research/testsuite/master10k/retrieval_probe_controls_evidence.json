@@ -1,0 +1,21 @@
+{
+  "status": "PASS_SYNTHETIC_RETRIEVAL_CONTROLS",
+  "count": 12,
+  "checks": [
+    "tie midrank",
+    "ranking AP",
+    "undefined singleton",
+    "all labelled queries",
+    "exclude self",
+    "no unknown negatives",
+    "selection perfect",
+    "all dev arms",
+    "paired grouped tie",
+    "holdout leakage",
+    "explicit relation reference",
+    "relation cross split"
+  ],
+  "scope": "Generated vectors and reference relations only; no real inference or quality claims.",
+  "run_id": "9bf1f8a7-3b8b-41fe-9a72-22101db8c660",
+  "run_status": "success"
+}
