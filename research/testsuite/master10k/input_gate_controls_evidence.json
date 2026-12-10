@@ -1,0 +1,28 @@
+{
+  "status": "PASS_SYNTHETIC_GATE_CONTROLS",
+  "count": 15,
+  "checks": [
+    "synthetic 10000 boundary positive",
+    "9999 insufficient",
+    "catalog does not count",
+    "not frozen",
+    "near duplicate review missing",
+    "split review missing",
+    "duplicate id",
+    "duplicate bytes",
+    "cross split group",
+    "unapproved rights",
+    "unapproved privacy",
+    "wrong hash",
+    "wrong size",
+    "path escape",
+    "decode failure with matching hash"
+  ],
+  "scope": "Generated control fixtures only, never actual natural photos or rights evidence.",
+  "extractor_syntax_compiled": true,
+  "input_gate_blob": "0f1e7b8520f1e739b17cbdfb9cfe4ee793919fcd",
+  "controls_commit": "2bd1fad3cbf0ff0cff71c4346bc0c2144891ce01",
+  "extractor_blob": "a75bd6218f004502fd87e6fad639b0c2b39a6db1",
+  "run_id": "afd1ed79-3112-4f00-9679-0a615850c177",
+  "run_status": "success"
+}
