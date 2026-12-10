@@ -8,6 +8,12 @@ from pathlib import Path
 import numpy as np
 from semantic_probe import ARMS,load_features,component_ids,candidates,sha,need
 def landmark_cases(rows,split):
+ labels_by_split={}
+ for x in rows:
+  if x["source"]=="gldv2" and x["kind"]=="natural_photo":
+   label=str(x.get("label",""));need(bool(label),"missing landmark label")
+   need(labels_by_split.setdefault(label,x["split"])==x["split"],"landmark label crosses split")
+   need("gld:"+label in x["groups"] or "landmark:"+label in x["groups"],"landmark label not bound to provenance group")
  ix=[i for i,x in enumerate(rows) if x["split"]==split and x["source"]=="gldv2" and x["kind"]=="natural_photo"]
  need(len(ix)>=2 and all(str(rows[i].get("label","")) for i in ix),"missing landmark reference")
  labels=np.array([str(rows[i]["label"]) for i in ix]);g=component_ids(rows,np.array(ix));cases=[]
@@ -94,7 +100,9 @@ def main():
   result=landmark_cases(rows,s) if a.task=="T08" else relation_cases(rows,ref,s)
   # Bind bootstrap groups globally to overlap-connected corpus groups, not per-split ordinal numbers.
   ix=np.arange(len(rows));group=component_ids(rows,ix)
-  for c in result:c["group"]=str(group[c["query"]])
+  for c in result:
+   need(all(group[i]==group[c["query"]] for i in c["gallery"][c["relevance"]]),"positive relation crosses independent group")
+   c["group"]=str(group[c["query"]])
   return result
  features=[];pins={}
  for arm in ARMS:
