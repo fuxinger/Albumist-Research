@@ -3,6 +3,7 @@
 import argparse, fcntl, hashlib, json, os, sys, tempfile
 from pathlib import Path
 import campaign_runner as engine
+import coverage_launch_gate as coverage
 
 def sha(p):
     with p.open("rb") as f: return hashlib.file_digest(f, "sha256").hexdigest()
@@ -45,10 +46,14 @@ def supervise(project, source, state, launch=None, basic_free=False, budget=600)
         result = {"scope": "orchestration only; not scientific acceptance", "phases": PHASES,
                   "engine_invoked": False, "status": "BLOCKED"}
         try:
+            here = Path(__file__).resolve().parent
+            require(here.is_relative_to(source), "runner source isolation")
+            summary, obligations = coverage.design(here)
+            result["design_coverage"] = summary
             admission = inside(project, "master10k_admission/summary.json")
             if launch is not None:
                 spec = read(launch)
-                require(spec.get("schema") == "albumist-autonomous-launch-v1", "launch schema")
+                require(spec.get("schema") == "albumist-autonomous-launch-v2", "launch schema: v2 coverage contract required")
                 require(spec.get("reviewed") is True, "launch review absent")
                 require(spec.get("machine") == "lake" and spec.get("additional_cost_allowed") is False,
                         "launch cost contract")
@@ -83,7 +88,9 @@ def supervise(project, source, state, launch=None, basic_free=False, budget=600)
                 return k == "corpus-gate" or any(depends_on_gate(d) for d in by[k].get("depends", []))
             require(all(depends_on_gate(s["id"]) for s in ordered if s["kind"] == "command"),
                     "command bypasses corpus gate")
-            out = state / ("registry-" + spec["registry_sha256"])
+            result["coverage_launch"] = coverage.reviewed_launch(source, here, spec, registry, obligations)
+            # Separate state identity whenever the reviewed coverage/round plan changes.
+            out = state / ("registry-" + spec["registry_sha256"] + "-coverage-" + spec["coverage_plan_sha256"])
             result["engine_invoked"] = True  # invocation, not proof of model forward
             run = engine.run(registry, source, out, budget)
             result.update(status="COMPLETE_REGISTRY_ONLY" if run["complete"] else "REGISTRY_INCOMPLETE",
