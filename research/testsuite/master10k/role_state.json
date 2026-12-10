@@ -1,5 +1,5 @@
 {
-  "cursor": 1,
+  "cursor": 2,
   "jobs": {
     "research:a5f205c5a4108ce332bfda9a7c7d3a9c296fb89a476c9e28860ed180a3ca532e": {
       "external_id": "research-vpr-primary-001",
@@ -18,6 +18,13 @@
       "head": "ab8bfdf202d517c485cfb002c0a8d523f3371280",
       "receipt_commit": "e0ecb18645e1e5e6e6b8aaaaa4e189ff69ab74c7",
       "receipt_sha256": "55586241d90f8dc5f130d9be6ce6b38a8a363cbb3866bddb08658019eaf708a3"
+    },
+    "audit:8de02f6382398715b360d0e4d7586c8e05bd7e48c00bb42cacdea5a462785bdd": {
+      "role": "audit",
+      "revision": "8de02f6382398715b360d0e4d7586c8e05bd7e48c00bb42cacdea5a462785bdd",
+      "status": "running",
+      "external_id": "audit-commons-394-prefix-0",
+      "head": "3d9b632388c2b20a4c8719c55560e0c17e3db2d2"
     }
   },
   "schema": "albumist-role-state-v1"
