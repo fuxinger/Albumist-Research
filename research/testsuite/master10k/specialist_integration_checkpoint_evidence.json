@@ -1,0 +1,250 @@
+{
+  "scope": "Verified Deepnote synthetic infrastructure controls and actual acquisition metadata inventory; not real model results.",
+  "prior_controls": 125,
+  "new_controls": 80,
+  "evidence": [
+    {
+      "run_id": "ed534575-6640-4735-ad6a-f6d4f0be4982",
+      "run_status": "success",
+      "status": "PASS_SYNTHETIC_LATE_INTEGRATION_CONTROLS",
+      "count": 8,
+      "checks": [
+        "old selection unchanged",
+        "reviewed lock pinned and holdout connected",
+        "post-selection margin changes",
+        "unreviewed selection",
+        "complete pinned prediction bundle",
+        "actual common evaluator CLI",
+        "tampered prediction rejected",
+        "same landmark across splits"
+      ],
+      "scope": "Generated metadata and predictions, no natural photos or real model runs."
+    },
+    {
+      "run_id": "dd0fc1ad-babf-4408-97b6-66bc8f06e872",
+      "run_status": "success",
+      "status": "PASS_SYNTHETIC_SPECIALIST_CONTROLS",
+      "count": 17,
+      "checks": [
+        "technical sharpness declines with blur",
+        "document line detector",
+        "solid image not document",
+        "composition score finite",
+        "time-only events",
+        "time-geo events",
+        "unicode normalized membership",
+        "exclusion cannot be overridden",
+        "lexical search",
+        "BM25 search",
+        "film exclusion and budget chronological-uniform",
+        "film exclusion and budget quality-coverage",
+        "actual specialist runner executes both arms",
+        "common metric and exact case coverage",
+        "resume uses verified identity",
+        "tampered case input fails closed",
+        "tampered gate receipt fails closed"
+      ],
+      "scope": "Generated pixels/metadata only. No actual natural-photo model tests, OCR/video runtime tests, or real corpus admission."
+    },
+    {
+      "run_id": "3ede94d3-507c-4310-b586-3a4cb008232a",
+      "run_status": "success",
+      "status": "PASS_SYNTHETIC_LEARNED_HEAD_CONTROLS",
+      "count": 7,
+      "checks": [
+        "group-balanced ridge classification",
+        "unsupported target stays unknown",
+        "pair preference antisymmetric features",
+        "pair relation symmetric features",
+        "actual learned CLI all 23 variants",
+        "all validation cases same count",
+        "changed validation truth rejected by pin"
+      ],
+      "scope": "Generated vectors and metadata only, no actual model forward or real corpus admission."
+    },
+    {
+      "run_id": "a6a34a71-496d-457d-994d-adc339a73b94",
+      "run_status": "success",
+      "status": "PASS_SYNTHETIC_PORTABLE_AND_NATIVE_METRIC_PARITY",
+      "count": 48,
+      "metric_parity_count": 30,
+      "portable_count": 18,
+      "checks": [
+        "native parity T01 invariants",
+        "native parity T02 multilabel",
+        "native parity T03 binary",
+        "native parity T03 retrieval",
+        "native parity T03 clusters",
+        "native parity T04 spearman",
+        "native parity T04 binary",
+        "native parity T05 preference",
+        "native parity T05 spearman",
+        "native parity T06 multilabel",
+        "native parity T06 iou",
+        "native parity T07 cer",
+        "native parity T07 wer",
+        "native parity T07 iou",
+        "native parity T07 binary",
+        "native parity T08 retrieval",
+        "native parity T08 binary",
+        "native parity T09 boundaries",
+        "native parity T09 clusters",
+        "native parity T10 multilabel",
+        "native parity T10 binary",
+        "native parity T10 invariants",
+        "native parity T11 retrieval",
+        "native parity T12 boundaries",
+        "native parity T12 preference",
+        "native parity T12 binary",
+        "native parity T13 preference",
+        "native parity T13 invariants",
+        "native parity T13 binary",
+        "native parity T14 invariants",
+        "portable verify-first bytes-roundtrip",
+        "portable verify-first stable-id",
+        "portable verify-first idempotent",
+        "portable verify-first corruption-rejected",
+        "portable verify-first image-decode",
+        "portable verify-first orientation-preserved",
+        "portable verify-first path-confined",
+        "portable verify-first delete-derived",
+        "portable verify-first source-unchanged",
+        "portable stage-first bytes-roundtrip",
+        "portable stage-first stable-id",
+        "portable stage-first idempotent",
+        "portable stage-first corruption-rejected",
+        "portable stage-first image-decode",
+        "portable stage-first orientation-preserved",
+        "portable stage-first path-confined",
+        "portable stage-first delete-derived",
+        "portable stage-first source-unchanged"
+      ],
+      "scope": "Generated control media and reference results only, no real corpus inference or native Apple tests."
+    },
+    {
+      "run_id": "cd851c0a-055a-4376-aff0-a4c866870ff8",
+      "run_status": "success",
+      "status": "PROVENANCE_INVENTORY_ONLY",
+      "candidate_manifest_sha256": "c882ed6af213d9b934fba6e86d9f62ddc16f7218efade50f64f1465ce4349f23",
+      "source_pins": {
+        "bulk_public29": "6d5bdeb7b191042fde884abe3da6d1439b707d3e53c5aa063cb6b203e5850e87",
+        "landmark27": "f2ae37759d66ca160698df2b72f6a481d30ffe463e609e421a37a0770706a191",
+        "bulk_public28": "ba1d0c27f087ccfb36ed53d3cc9f7dd4deeeb9bd172185fbe4f4ea8779292a65"
+      },
+      "counts": {
+        "gldv2": 1174,
+        "commons-quality": 200,
+        "abo-catalog": 475,
+        "openimages-v7": 9373
+      },
+      "declared_licenses": [
+        {
+          "source": "gldv2",
+          "license": "publisher CC0/PD scope; individual row license not preserved",
+          "count": 1174
+        },
+        {
+          "source": "commons-quality",
+          "license": "CC0",
+          "count": 189
+        },
+        {
+          "source": "commons-quality",
+          "license": "Public domain",
+          "count": 11
+        },
+        {
+          "source": "abo-catalog",
+          "license": "catalog license separately pending",
+          "count": 475
+        },
+        {
+          "source": "openimages-v7",
+          "license": "https://creativecommons.org/licenses/by/2.0/",
+          "count": 9373
+        }
+      ],
+      "missing_fields": [
+        {
+          "source": "gldv2",
+          "issue": "individual license/provenance review pending",
+          "count": 1174
+        },
+        {
+          "source": "abo-catalog",
+          "issue": "catalog rights scope separate",
+          "count": 475
+        }
+      ],
+      "source_splits": [
+        {
+          "source": "gldv2",
+          "split": "dev",
+          "count": 657
+        },
+        {
+          "source": "gldv2",
+          "split": "holdout",
+          "count": 365
+        },
+        {
+          "source": "gldv2",
+          "split": "validation",
+          "count": 152
+        },
+        {
+          "source": "commons-quality",
+          "split": "holdout",
+          "count": 62
+        },
+        {
+          "source": "commons-quality",
+          "split": "dev",
+          "count": 106
+        },
+        {
+          "source": "commons-quality",
+          "split": "validation",
+          "count": 32
+        },
+        {
+          "source": "abo-catalog",
+          "split": "validation",
+          "count": 20
+        },
+        {
+          "source": "abo-catalog",
+          "split": "holdout",
+          "count": 420
+        },
+        {
+          "source": "abo-catalog",
+          "split": "dev",
+          "count": 35
+        },
+        {
+          "source": "openimages-v7",
+          "split": "dev",
+          "count": 4704
+        },
+        {
+          "source": "openimages-v7",
+          "split": "holdout",
+          "count": 2762
+        },
+        {
+          "source": "openimages-v7",
+          "split": "validation",
+          "count": 1907
+        }
+      ],
+      "natural_rows_with_complete_declared_metadata": 9573,
+      "individual_rights_review_complete": false,
+      "privacy_review_complete": false,
+      "near_duplicate_review_complete": false,
+      "model_tests_authorized": false
+    }
+  ],
+  "local_av_evidence": "db21468e1a38451bb96df50aab7117b0a4dba9bf",
+  "download_resume_run": "df601939-1dec-4bc1-80b6-5ce0731cf4a4"
+}
