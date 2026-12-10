@@ -24,10 +24,16 @@ def main():
   policy=a.tinyclip_policy.resolve();pr=str(policy.relative_to(root));po=json.loads(policy.read_text())
   if not(po["schema"]=="albumist-tinyclip-policy-v1" and po["frozen"] is True and po["manifest_sha256"]==sha(manifest) and po["model_rights_review"]=="approved" and po["execution_review"]=="approved" and po["revision"]=="a2a8c6eaa2549ad66eb7c31b85022bf58273a26c"):raise ValueError("unapproved TinyCLIP policy")
   st=make("features-tinyclip","tinyclip",["corpus-gate"],["extract_approved.py"],"COMPLETE_FEATURE_EXTRACTION_ONLY",720);st["inputs"][pr]=sha(policy);st["args"]+=["--model-policy","@ROOT@/"+pr];stages.append(st)
+ from semantic_probe import feature_arms,ARMS
+ active=ARMS+("tinyclip",) if a.tinyclip_policy else ARMS
+ def require_family(policy):
+  if feature_arms(policy)!=active:raise ValueError("all enabled global feature arms required in task policy")
+  return ["features-"+arm for arm in active]
  if a.semantic_policy:
   policy=a.semantic_policy.resolve();pr=str(policy.relative_to(root));po=json.loads(policy.read_text());
   if not(po["frozen"] is True and po["manifest_sha256"]==sha(manifest) and po["verified_label_provenance_review"]=="approved"):raise ValueError("unapproved semantic policy")
-  script=here/"semantic_probe.py";sr=str(script.relative_to(root));stages.append({"id":"T02-verified-label-selection","kind":"command","depends":["features-"+arm for arm in ["classical","resnet50","dinov2","siglip2"]],"reviewed":True,"script":sr,"inputs":{rel:sha(manifest),pr:sha(policy),sr:sha(script)},"args":["select","--manifest","@ROOT@/"+rel,"--policy","@ROOT@/"+pr,"--work","@WORK@","--out","@OUT@","--report","@REPORT@"],"timeout":720,"report_status":"T02_VALIDATION_SELECTED_NOT_CONFIRMED"})
+  deps=require_family(po)
+  script=here/"semantic_probe.py";sr=str(script.relative_to(root));stages.append({"id":"T02-verified-label-selection","kind":"command","depends":deps,"reviewed":True,"script":sr,"inputs":{rel:sha(manifest),pr:sha(policy),sr:sha(script)},"args":["select","--manifest","@ROOT@/"+rel,"--policy","@ROOT@/"+pr,"--work","@WORK@","--out","@OUT@","--report","@REPORT@"],"timeout":720,"report_status":"T02_VALIDATION_SELECTED_NOT_CONFIRMED"})
  else:stages.append({"id":"T02-verified-label-selection","kind":"manual","depends":["corpus-gate"],"reason":"approved label provenance and frozen metric policy required"})
  for task,policy,reference in [("T03",a.relation_policy,a.relation_reference),("T08",a.landmark_policy,None)]:
   k=task+"-retrieval-selection"
@@ -35,6 +41,7 @@ def main():
    stages.append({"id":k,"kind":"manual","depends":["corpus-gate"],"reason":"approved retrieval reference and metric policy required"});continue
   policy=policy.resolve();pr=str(policy.relative_to(root));po=json.loads(policy.read_text())
   if not(po["frozen"] is True and po["manifest_sha256"]==sha(manifest) and po["task"]==task and po["reference_review"]=="approved"):raise ValueError("unapproved retrieval policy")
+  deps=require_family(po)
   script=here/"retrieval_probe.py";sr=str(script.relative_to(root));loader=here/"semantic_probe.py"
   inputs={rel:sha(manifest),pr:sha(policy),sr:sha(script),str(loader.relative_to(root)):sha(loader)}
   args=[task,"select","--manifest","@ROOT@/"+rel,"--policy","@ROOT@/"+pr,"--work","@WORK@","--out","@OUT@","--report","@REPORT@"]
@@ -43,7 +50,7 @@ def main():
    reference=reference.resolve();rr=str(reference.relative_to(root))
    if sha(reference)!=po["reference_sha256"]:raise ValueError("reference mismatch")
    inputs[rr]=sha(reference);args+=["--reference","@ROOT@/"+rr]
-  stages.append({"id":k,"kind":"command","depends":["features-"+arm for arm in ["classical","resnet50","dinov2","siglip2"]],"reviewed":True,"script":sr,"inputs":inputs,"args":args,"timeout":720,"report_status":"RETRIEVAL_VALIDATION_SELECTED_NOT_CONFIRMED"})
+  stages.append({"id":k,"kind":"command","depends":deps,"reviewed":True,"script":sr,"inputs":inputs,"args":args,"timeout":720,"report_status":"RETRIEVAL_VALIDATION_SELECTED_NOT_CONFIRMED"})
  from evaluate_bundle import inspect
  for bundle in a.evaluation_bundle:
   bundle=bundle.resolve();br=str(bundle.relative_to(root));bb=inspect(root,bundle,manifest);script=here/"evaluate_bundle.py";sr=str(script.relative_to(root))
@@ -60,11 +67,11 @@ def main():
   stages.append({"id":plan["task"]+"-specialist-"+plan["split"]+"-"+sha(bundle)[:12],"kind":"command","depends":["corpus-gate"],"reviewed":True,"script":sr,"inputs":inputs,"args":["--root","@ROOT@","--bundle","@ROOT@/"+br,"--manifest","@ROOT@/"+rel,"--corpus-root",str(a.corpus_root.resolve()),"--out","@OUT@","--work","@WORK@","--report","@REPORT@"],"timeout":720,"report_status":"SPECIALIST_EVALUATED_NOT_ACCEPTED"})
  from learned_probe import inspect as inspect_learned
  for bundle in a.learned_bundle:
-  bundle=bundle.resolve();br=str(bundle.relative_to(root));bb,plan,*_=inspect_learned(root,bundle,manifest);script=here/"learned_probe.py";sr=str(script.relative_to(root))
+  bundle=bundle.resolve();br=str(bundle.relative_to(root));bb,plan,*_=inspect_learned(root,bundle,manifest);deps=require_family(json.loads((root/bb["policy"]).read_text()));script=here/"learned_probe.py";sr=str(script.relative_to(root))
   inputs={**bb["inputs"],rel:sha(manifest),br:sha(bundle),sr:sha(script)}
   for n in ("campaign_runner.py","semantic_probe.py","specialist_run.py","specialist_candidates.py","evaluate_native.py"):
    f=here/n;inputs[str(f.relative_to(root))]=sha(f)
-  stages.append({"id":plan["task"]+"-learned-validation-"+sha(bundle)[:12],"kind":"command","depends":["features-"+arm for arm in ["classical","resnet50","dinov2","siglip2"]],"reviewed":True,"script":sr,"inputs":inputs,"args":["--root","@ROOT@","--bundle","@ROOT@/"+br,"--manifest","@ROOT@/"+rel,"--out","@OUT@","--work","@WORK@","--report","@REPORT@"],"timeout":720,"report_status":"LEARNED_HEAD_VALIDATION_EVALUATED_NOT_CONFIRMED"})
+  stages.append({"id":plan["task"]+"-learned-validation-"+sha(bundle)[:12],"kind":"command","depends":deps,"reviewed":True,"script":sr,"inputs":inputs,"args":["--root","@ROOT@","--bundle","@ROOT@/"+br,"--manifest","@ROOT@/"+rel,"--out","@OUT@","--work","@WORK@","--report","@REPORT@"],"timeout":720,"report_status":"LEARNED_HEAD_VALIDATION_EVALUATED_NOT_CONFIRMED"})
  from detector_extract import inspect as inspect_detector, ARMS as DETECTOR_ARMS
  if a.detector_policy:
   policy=a.detector_policy.resolve();pr=str(policy.relative_to(root));inspect_detector(policy,manifest);script=here/"detector_extract.py";sr=str(script.relative_to(root))
@@ -92,11 +99,11 @@ def main():
  from geometry_evaluate import inspect as inspect_geometry_eval
  for bundle in a.geometry_bundle:
   if not a.geometry_policy:raise ValueError("geometry evaluation requires geometry extraction policy")
-  bundle=bundle.resolve();br=str(bundle.relative_to(root));bb,plan,*_=inspect_geometry_eval(root,bundle,manifest);script=here/"geometry_evaluate.py";sr=str(script.relative_to(root))
+  bundle=bundle.resolve();br=str(bundle.relative_to(root));bb,plan,*_=inspect_geometry_eval(root,bundle,manifest);deps=require_family(plan);script=here/"geometry_evaluate.py";sr=str(script.relative_to(root))
   inputs={**bb["inputs"],rel:sha(manifest),br:sha(bundle),sr:sha(script)}
   for n in ("campaign_runner.py","geometry_extract.py","semantic_probe.py","retrieval_probe.py","specialist_run.py","specialist_candidates.py","evaluate_native.py","portable_media_probe.py"):
    f=here/n;inputs[str(f.relative_to(root))]=sha(f)
-  stages.append({"id":"T03-geometry-eval-"+plan["split"]+"-"+sha(bundle)[:12],"kind":"command","depends":["T03-geometry-"+arm for arm in GEOMETRY_ARMS]+["features-"+arm for arm in ["classical","resnet50","dinov2","siglip2"]],"reviewed":True,"script":sr,"inputs":inputs,"args":["--root","@ROOT@","--bundle","@ROOT@/"+br,"--manifest","@ROOT@/"+rel,"--out","@OUT@","--work","@WORK@","--report","@REPORT@"],"timeout":720,"report_status":"GEOMETRY_EVALUATED_NOT_CONFIRMED"})
+  stages.append({"id":"T03-geometry-eval-"+plan["split"]+"-"+sha(bundle)[:12],"kind":"command","depends":["T03-geometry-"+arm for arm in GEOMETRY_ARMS]+deps,"reviewed":True,"script":sr,"inputs":inputs,"args":["--root","@ROOT@","--bundle","@ROOT@/"+br,"--manifest","@ROOT@/"+rel,"--out","@OUT@","--work","@WORK@","--report","@REPORT@"],"timeout":720,"report_status":"GEOMETRY_EVALUATED_NOT_CONFIRMED"})
  from search_siglip import inspect as inspect_search
  for bundle in a.search_bundle:
   bundle=bundle.resolve();br=str(bundle.relative_to(root));bb,plan,*_=inspect_search(root,bundle,manifest);script=here/"search_siglip.py";sr=str(script.relative_to(root))
