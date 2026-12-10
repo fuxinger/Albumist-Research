@@ -19,6 +19,12 @@ def main():
    x=json.loads(line);i=x["id"]
    if i in rows and rows[i]["sha256"]!=x["sha256"]:raise ValueError("source ID drift")
    rows[i]=x
+ overlay=ROOT/"master10k_verified_label_overlay/labels.jsonl";raw=overlay.read_bytes();pins[str(overlay.relative_to(ROOT))]=sha(raw);seen=set()
+ for line in raw.splitlines():
+  x=json.loads(line);i=x["id"]
+  if i not in rows or i in seen or x["sha256"]!=rows[i]["sha256"]:raise ValueError("label overlay identity mismatch")
+  seen.add(i);rows[i]["labels"]=x["labels"]
+ if seen!=set(rows):raise ValueError("incomplete verified label overlay")
  base=ROOT/"master10k_reference_sources";f=base/"classes.csv";pins[str(f.relative_to(ROOT))]=sha(f.read_bytes());byname=collections.defaultdict(list)
  with f.open(encoding="utf-8-sig",newline="") as s:
   for x in csv.DictReader(s):byname[norm(x["DisplayName"])].append(x["LabelName"])
