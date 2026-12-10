@@ -1,0 +1,10 @@
+{
+  "scope": "actual local synthetic watchdog tests only; no model inference, no remote write or download",
+  "command": "python -m unittest -v test_master_watchdog.Watchdog",
+  "source_blob": "a781f1eb8398461b6118fe6862ffc2d2be1f7f39",
+  "test_blob": "1aac87cf3d752969e02ee3e85f22b1fd6d562b98",
+  "fixture_blob": "e6508b0889068e2e252c8cf987ae8df3c1e5d26b",
+  "passed": 14,
+  "failed": 0,
+  "elapsed_seconds": 0.133
+}
