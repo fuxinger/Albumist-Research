@@ -7,7 +7,7 @@ from pathlib import Path
 def sha(p):
  with p.open("rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()
 def main():
- p=argparse.ArgumentParser();p.add_argument("--source-root",type=Path,required=True);p.add_argument("--manifest",type=Path,required=True);p.add_argument("--corpus-root",type=Path,required=True);p.add_argument("--out",type=Path,required=True);p.add_argument("--semantic-policy",type=Path);p.add_argument("--landmark-policy",type=Path);p.add_argument("--relation-policy",type=Path);p.add_argument("--relation-reference",type=Path);a=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument("--source-root",type=Path,required=True);p.add_argument("--manifest",type=Path,required=True);p.add_argument("--corpus-root",type=Path,required=True);p.add_argument("--out",type=Path,required=True);p.add_argument("--semantic-policy",type=Path);p.add_argument("--landmark-policy",type=Path);p.add_argument("--relation-policy",type=Path);p.add_argument("--relation-reference",type=Path);p.add_argument("--evaluation-bundle",type=Path,action="append",default=[]);a=p.parse_args()
  root=a.source_root.resolve();manifest=a.manifest.resolve();rel=str(manifest.relative_to(root));here=Path(__file__).resolve().parent
  m=json.loads(manifest.read_text())
  if not (m.get("schema")=="albumist-master10k-v1" and m.get("frozen") is True and m.get("cross_corpus_near_duplicate_review")=="approved" and m.get("independent_group_split_review")=="approved" and sum(x["kind"]=="natural_photo" for x in m["rows"])>=10000):
@@ -21,7 +21,8 @@ def main():
  stages=[make("corpus-gate","gate",[],["input_gate.py"],"PASS_INPUT_GATE_ONLY",1800)]
  for arm in ["classical","resnet50","dinov2","siglip2"]:stages.append(make("features-"+arm,arm,["corpus-gate"],["extract_classical.py" if arm=="classical" else "extract_approved.py"],"COMPLETE_FEATURE_EXTRACTION_ONLY",720))
  if a.semantic_policy:
-  policy=a.semantic_policy.resolve();pr=str(policy.relative_to(root));po=json.loads(policy.read_text());assert po["frozen"] is True and po["manifest_sha256"]==sha(manifest) and po["verified_label_provenance_review"]=="approved"
+  policy=a.semantic_policy.resolve();pr=str(policy.relative_to(root));po=json.loads(policy.read_text());
+  if not(po["frozen"] is True and po["manifest_sha256"]==sha(manifest) and po["verified_label_provenance_review"]=="approved"):raise ValueError("unapproved semantic policy")
   script=here/"semantic_probe.py";sr=str(script.relative_to(root));stages.append({"id":"T02-verified-label-selection","kind":"command","depends":["features-"+arm for arm in ["classical","resnet50","dinov2","siglip2"]],"reviewed":True,"script":sr,"inputs":{rel:sha(manifest),pr:sha(policy),sr:sha(script)},"args":["select","--manifest","@ROOT@/"+rel,"--policy","@ROOT@/"+pr,"--work","@WORK@","--out","@OUT@","--report","@REPORT@"],"timeout":720,"report_status":"T02_VALIDATION_SELECTED_NOT_CONFIRMED"})
  else:stages.append({"id":"T02-verified-label-selection","kind":"manual","depends":["corpus-gate"],"reason":"approved label provenance and frozen metric policy required"})
  for task,policy,reference in [("T03",a.relation_policy,a.relation_reference),("T08",a.landmark_policy,None)]:
@@ -39,6 +40,13 @@ def main():
    if sha(reference)!=po["reference_sha256"]:raise ValueError("reference mismatch")
    inputs[rr]=sha(reference);args+=["--reference","@ROOT@/"+rr]
   stages.append({"id":k,"kind":"command","depends":["features-"+arm for arm in ["classical","resnet50","dinov2","siglip2"]],"reviewed":True,"script":sr,"inputs":inputs,"args":args,"timeout":720,"report_status":"RETRIEVAL_VALIDATION_SELECTED_NOT_CONFIRMED"})
+ from evaluate_bundle import inspect
+ for bundle in a.evaluation_bundle:
+  bundle=bundle.resolve();br=str(bundle.relative_to(root));bb=inspect(root,bundle,manifest);script=here/"evaluate_bundle.py";sr=str(script.relative_to(root))
+  inputs={**bb["inputs"],rel:sha(manifest),br:sha(bundle),sr:sha(script)}
+  for n in ("campaign_runner.py","evaluate.cjs","metrics.cjs"):
+   f=here/n;inputs[str(f.relative_to(root))]=sha(f)
+  stages.append({"id":bb["task"]+"-eval-"+bb["split"]+"-"+sha(bundle)[:12],"kind":"command","depends":["corpus-gate"],"reviewed":True,"script":sr,"inputs":inputs,"args":["--root","@ROOT@","--bundle","@ROOT@/"+br,"--manifest","@ROOT@/"+rel,"--out","@OUT@","--work","@WORK@","--report","@REPORT@"],"timeout":720,"report_status":"REVIEWED_PREDICTIONS_EVALUATED_NOT_ACCEPTED"})
  reasons=["native import/lifecycle harness and reference cases","object detection/classification adapters and reference labels","duplicate/series ground truth and similarity adapters","quality adapters and rated corpus","aesthetic adapters and blinded ratings","document adapters and cleared references","OCR/layout adapters and multilingual truth","geographic retrieval and unknown-location reference","real event boundaries and grouping truth","album membership and user control references","text embeddings and multilingual search judgments","real video and temporal annotations","real travel-film references and blinded editorial comparisons","native original/iPhone lifecycle, performance and privacy"]
  for i,reason in enumerate(reasons,1):stages.append({"id":f"T{i:02d}","kind":"manual","depends":["T02-verified-label-selection"] if i==2 else [f"T{i:02d}-retrieval-selection"] if i in (3,8) else ["corpus-gate"],"reason":reason+"; missing executable task registry, not a passed test"})
  stages.extend([{"id":"fusion-dev","kind":"manual","depends":[f"T{i:02d}" for i in range(1,15)],"reason":"complete task-specific candidate outputs and preregistered fusion search required"},{"id":"locked-holdout","kind":"manual","depends":["fusion-dev"],"reason":"locked finalists and independent holdout references required"},{"id":"native-and-review","kind":"manual","depends":["locked-holdout"],"reason":"real native original/commercial comparison, independent review and Claude handoff"}])
