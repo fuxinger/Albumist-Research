@@ -44,7 +44,7 @@ def main():
  for bundle in a.evaluation_bundle:
   bundle=bundle.resolve();br=str(bundle.relative_to(root));bb=inspect(root,bundle,manifest);script=here/"evaluate_bundle.py";sr=str(script.relative_to(root))
   inputs={**bb["inputs"],rel:sha(manifest),br:sha(bundle),sr:sha(script)}
-  for n in ("campaign_runner.py","evaluate.cjs","metrics.cjs"):
+  for n in ("campaign_runner.py","evaluate_native.py"):
    f=here/n;inputs[str(f.relative_to(root))]=sha(f)
   stages.append({"id":bb["task"]+"-eval-"+bb["split"]+"-"+sha(bundle)[:12],"kind":"command","depends":["corpus-gate"],"reviewed":True,"script":sr,"inputs":inputs,"args":["--root","@ROOT@","--bundle","@ROOT@/"+br,"--manifest","@ROOT@/"+rel,"--out","@OUT@","--work","@WORK@","--report","@REPORT@"],"timeout":720,"report_status":"REVIEWED_PREDICTIONS_EVALUATED_NOT_ACCEPTED"})
  reasons=["native import/lifecycle harness and reference cases","object detection/classification adapters and reference labels","duplicate/series ground truth and similarity adapters","quality adapters and rated corpus","aesthetic adapters and blinded ratings","document adapters and cleared references","OCR/layout adapters and multilingual truth","geographic retrieval and unknown-location reference","real event boundaries and grouping truth","album membership and user control references","text embeddings and multilingual search judgments","real video and temporal annotations","real travel-film references and blinded editorial comparisons","native original/iPhone lifecycle, performance and privacy"]
