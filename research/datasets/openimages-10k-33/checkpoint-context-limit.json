@@ -1,0 +1,71 @@
+{
+  "anchor": "b00c1dd21f5bccb2760d128dbc370b4bf35b65b8",
+  "project": "d9047800-0d97-4f9e-9bf5-3eb77a8bd123",
+  "scope": "Verified project summary snapshot; not a backup of all images. Separate shards require final cross-hash dedup; no final 10k or quality claims.",
+  "runs": [
+    {
+      "runId": "f4219f5b-988c-4bd6-b27a-cd012487553d",
+      "status": "success",
+      "error": null,
+      "path": "openimages33/summary.json",
+      "summary": {
+        "photos": 1496,
+        "target": 9000,
+        "bytes": 450241754,
+        "authors": 1381,
+        "positive_classes": 1537,
+        "splits": {
+          "dev": 741,
+          "holdout": 456,
+          "validation": 299
+        },
+        "failures": 4,
+        "selection_sha256": "ed488931af428696017ec8b9b00eec9c5da4f2b042a5ecc4fde097be03c5419f"
+      }
+    },
+    {
+      "runId": "7b793b0c-96b5-4d65-ba93-9fb0f2df800a",
+      "status": "running",
+      "error": null,
+      "path": "openimages33_parallel_tail/summary.json",
+      "summary": {
+        "photos": 384,
+        "target": 3000,
+        "workers": 24,
+        "candidate_range": [
+          9000,
+          12000
+        ],
+        "seconds_this_phase": 194.8,
+        "bytes": 123631621,
+        "authors": 375,
+        "positive_classes": 445,
+        "splits": {
+          "holdout": 108,
+          "dev": 194,
+          "validation": 82
+        },
+        "failures": 0,
+        "selection_sha256": "ed488931af428696017ec8b9b00eec9c5da4f2b042a5ecc4fde097be03c5419f"
+      }
+    },
+    {
+      "runId": "f6736a9a-3a12-44fd-b58d-4b5781b39565",
+      "status": "running",
+      "error": null,
+      "path": "full_corpus32/resnet50-summary.json",
+      "summary": {
+        "arm": "resnet50",
+        "manifest_sha256": "f7b2c167738ddf8489290c94f2abc2026c2cfa256de4aa41730b56f4577b6f76",
+        "weights_sha256": "11ad3fa62ca79e40addfd354a8ec4b7c75143b3038b8d2a807fbc68deab379ca",
+        "total": 1849,
+        "processed": 1024,
+        "dim": 2048,
+        "torch": "2.12.0+cu130",
+        "elapsed_this_run": 692.7853729339986,
+        "peak_rss_kib": 870492,
+        "scope": "feature extraction only; no task metrics"
+      }
+    }
+  ]
+}
