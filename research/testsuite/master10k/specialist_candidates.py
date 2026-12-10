@@ -9,6 +9,8 @@ import numpy as np
 from PIL import Image,ImageOps,ImageFile
 ImageFile.LOAD_TRUNCATED_IMAGES=False
 ARMS={
+ "T01":("verify-first","stage-first"),
+ "T14":("verify-first","stage-first"),
  "T04":("sharpness","technical-composite"),
  "T05":("technical-rank","composition-proxy"),
  "T06":("page-brightness","page-texture"),
@@ -19,7 +21,7 @@ ARMS={
  "T12":("frame-difference","histogram-difference"),
  "T13":("chronological-uniform","quality-coverage")
 }
-METRICS={"T04":{"spearman","binary"},"T05":{"preference","spearman"},"T06":{"multilabel"},"T07":{"cer","wer"},"T09":{"boundaries","clusters"},"T10":{"binary","multilabel"},"T11":{"retrieval"},"T12":{"boundaries"},"T13":{"invariants"}}
+METRICS={"T01":{"invariants"},"T14":{"invariants"},"T04":{"spearman","binary"},"T05":{"preference","spearman"},"T06":{"multilabel"},"T07":{"cer","wer"},"T09":{"boundaries","clusters"},"T10":{"binary","multilabel"},"T11":{"retrieval"},"T12":{"boundaries"},"T13":{"invariants"}}
 def need(x,msg):
  if not x:raise ValueError(msg)
 def finite(x):return type(x) in (float,int) and math.isfinite(x)
@@ -151,6 +153,11 @@ def film(ids,obs,arm,policy):
 def predict(task,metric,arm,case,obs,media,policy):
  need(arm in ARMS[task] and metric in METRICS[task],"unsupported arm or metric")
  ids=case["media_ids"];need(ids and len(set(ids))==len(ids),"invalid media list")
+ if task in ("T01","T14"):
+  from portable_media_probe import check_media
+  need(len(ids)==1,"single portable media case")
+  i=ids[0];row=media.rows[i]
+  return check_media(media.bytes(i),row["sha256"],row["kind"],arm,case["invariant"])
  if task in ("T04","T05"):
   v=[technical(image_stats(media.image(i)),arm) for i in ids]
   if metric=="preference":
