@@ -1,0 +1,24 @@
+{
+  "scope": "local synthetic controls; subprocess mocked for two-cycle test; no actual download/inference",
+  "source_blob": "2285e9f01a8ac3572789f1addc53c7399f41f5f2",
+  "pipeline_blob": "7ad5f9d931a5d3949bb14b25310418c77efabba1",
+  "passed": 14,
+  "failed": 0,
+  "tests": [
+    "test_actual_queue_two_mock_cycles",
+    "test_bad_audit_tip",
+    "test_bad_journal",
+    "test_bounded_cycles",
+    "test_claim_and_finish",
+    "test_evidence",
+    "test_interruption_failclosed",
+    "test_no_concurrent_claim",
+    "test_no_progress",
+    "test_no_repeat",
+    "test_persistence",
+    "test_source_stop",
+    "test_stale_receipt",
+    "test_valid_receipt"
+  ],
+  "runtime_seconds": 0.214
+}
