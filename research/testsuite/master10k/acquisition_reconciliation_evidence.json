@@ -1,0 +1,51 @@
+{
+  "scope": "Metadata reconciliation using existing acquisition evidence; not independent byte validation or final approval.",
+  "source_counts": {
+    "full_corpus32/manifest.json": 1849,
+    "openimages33/rows.jsonl": 1496,
+    "openimages33_shard_1500_4000/rows.jsonl": 2227,
+    "openimages33_shard_4000_6500/rows.jsonl": 2242,
+    "openimages33_shard_6500_9000/rows.jsonl": 1054,
+    "openimages33_parallel_tail/rows.jsonl": 2354
+  },
+  "source_pins": {
+    "full_corpus32/manifest.json": "f7b2c167738ddf8489290c94f2abc2026c2cfa256de4aa41730b56f4577b6f76",
+    "openimages33/rows.jsonl": "2c01d4464f4b8439073c7b894ad9539a0ef920429e09026aa6cce70da2e05a99",
+    "openimages33_shard_1500_4000/rows.jsonl": "47419c917e9a21882f18af19246615f0dfa9d7ebae2e1a4ca65ee618bb2b4c3f",
+    "openimages33_shard_4000_6500/rows.jsonl": "1af82d6eab1d827c58558167c312914f6aabff750fbd786f890ff6923b3b8963",
+    "openimages33_shard_6500_9000/rows.jsonl": "27bd2299e76e11c61cff309dae14429589f47970b664b3ffd6deb3c1805f4b92",
+    "openimages33_parallel_tail/rows.jsonl": "579a90287cc16e86ce7ac3bd414f46fd9b3a28661361dd4672b830a8b70632da"
+  },
+  "rows_available": 11222,
+  "unique_natural_exact": 10747,
+  "catalog": 475,
+  "duplicate_families": 0,
+  "repeated_source_ids": 0,
+  "group_split_conflicts": 0,
+  "problems": [
+    {
+      "source": "openimages33_shard_1500_4000/rows.jsonl",
+      "reason": "summary/journal mismatch",
+      "summary": 2208,
+      "journal": 2227
+    },
+    {
+      "source": "openimages33_shard_4000_6500/rows.jsonl",
+      "reason": "summary/journal mismatch",
+      "summary": 2206,
+      "journal": 2242
+    },
+    {
+      "source": "openimages33_parallel_tail/rows.jsonl",
+      "reason": "summary/journal mismatch",
+      "summary": 2301,
+      "journal": 2354
+    }
+  ],
+  "frozen": false,
+  "rights_review_complete": false,
+  "near_duplicate_review_complete": false,
+  "model_tests_authorized": false,
+  "run_id": "27126aa8-ebca-4e26-ac6c-15b1d6cead92",
+  "run_status": "success"
+}
