@@ -1,0 +1,53 @@
+{
+  "scope": "Public-only Basic CPU actual execution; notebook success does not imply inner subprocess success. Detached packages ephemeral, project files persist. No private inputs.",
+  "runs": [
+    {
+      "runId": "158a3f0a-811a-4068-a62c-64b0d23447db",
+      "status": "success",
+      "outputs": [
+        {
+          "id": "8c3355a44531432d8198f76aa4ef5f0c",
+          "outputs": [
+            {
+              "name": "stdout",
+              "text": "{\"/sys/fs/cgroup/cpu.max\": \"200000 100000\", \"/sys/fs/cgroup/memory.max\": \"5368709120\", \"cpu\": 16, \"disk_free_gib\": 67108863.98, \"modules\": {\"PIL\": true, \"cv2\": false, \"huggingface_hub\": false, \"numpy\": true, \"onnx\": false, \"onnxruntime\": false, \"safetensors\": false, \"timm\": false, \"torch\": true, \"torchvision\": true, \"transformers\": false}, \"network\": {\"github\": {\"bytes\": 1517, \"sha256\": \"6502f676851cfe25f8af75531dfb32375b7325b73c37e7b43741fa422893e71d\", \"status\": 200}, \"huggingface\": {\"bytes\": 547, \"sha256\": \"1809f83e3bdb1609a501a610ad4a742f4fd8ae44d72ca4aa0df52d1f2ac8628d\", \"status\": 200}, \"pypi\": {\"bytes\": 1048576, \"sha256\": \"36f51763b60a1cd853f1dc8e59a27705e762d6922ae4ec4ae0b6e05ae0400efa\", \"status\": 200}}, \"platform\": \"Linux-6.12.115-140.210.amzn2023.x86_64-x86_64-with-glibc2.41\", \"python\": \"3.13.18\", \"storage_test\": true}\n",
+              "output_type": "stream"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "runId": "10fd2570-085d-4406-a8aa-9e7a37a55ba7",
+      "status": "success",
+      "outputs": [
+        {
+          "id": "0e242208357d4d70802d12c298397540",
+          "outputs": [
+            {
+              "name": "stdout",
+              "text": "INSTALL semantic 0\nINSTALL onnx 0\nINSTALL vision 0\nMODEL dinov2 0\nMODEL siglip2 1\n{\"installs\": {\"semantic\": {\"rc\": 0, \"seconds\": 15.76, \"error\": \"\"}, \"onnx\": {\"rc\": 0, \"seconds\": 6.76, \"error\": \"\"}, \"vision\": {\"rc\": 0, \"seconds\": 4.99, \"error\": \"\"}}, \"smokes\": {\"dinov2\": {\"rc\": 0, \"seconds\": 53.56, \"feature_shape\": [3, 384], \"weight_sha256\": \"ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1\", \"rss\": 1469940, \"error\": \"\"}, \"siglip2\": {\"rc\": 1, \"seconds\": 104.78, \"feature_shape\": null, \"weight_sha256\": null, \"rss\": null, \"error\": \"ase.py\\\"\\u001b[0m, line \\u001b[35m248\\u001b[0m, in \\u001b[35m__init__\\u001b[0m\\n    \\u001b[31mself.convert_to_tensors\\u001b[0m\\u001b[1;31m(tensor_type=tensor_type, prepend_batch_axis=prepend_batch_axis)\\u001b[0m\\n    \\u001b[31m~~~~~~~~~~~~~~~~~~~~~~~\\u001b[0m\\u001b[1;31m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\u001b[0m\\n  File \\u001b[35m\\\"/root/venv/lib/python3.13/site-packages/transformers/tokenization_utils_base.py\\\"\\u001b[0m, line \\u001b[35m811\\u001b[0m, in \\u001b[35mconvert_to_tensors\\u001b[0m\\n    raise ValueError(\\n    ...<4 lines>...\\n    ) from e\\n\\u001b[1;35mValueError\\u001b[0m: \\u001b[35mUnable to create tensor, you should probably activate truncation and/or padding with 'padding=True' 'truncation=True' to have batched tensors with the same length. Perhaps your features (`input_ids` in this case) have excessive nesting (inputs type `list` where type `int` is expected).\\u001b[0m\\n\"}}}\n",
+              "output_type": "stream"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "runId": "9728272b-6f90-4bff-baa3-44f18faf0d67",
+      "status": "success",
+      "outputs": [
+        {
+          "id": "198cb51e6b3d436a9e6bcbf07fef9e33",
+          "outputs": [
+            {
+              "name": "stdout",
+              "text": "onnx_cpu 1\nopencv 1\ntimm 1\nsiglip2_fix 1\n{\"onnx_cpu\": {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"Traceback (most recent call last):\\n  File \\u001b[35m\\\"/datasets/_deepnote_work/public_runtime_preflight/onnx_cpu.py\\\"\\u001b[0m, line \\u001b[35m1\\u001b[0m, in \\u001b[35m<module>\\u001b[0m\\n    import torch,onnx,onnxruntime as ort,numpy as np,json\\n\\u001b[1;35mModuleNotFoundError\\u001b[0m: \\u001b[35mNo module named 'onnx'\\u001b[0m\\n\"}, \"opencv\": {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"Traceback (most recent call last):\\n  File \\u001b[35m\\\"/datasets/_deepnote_work/public_runtime_preflight/opencv.py\\\"\\u001b[0m, line \\u001b[35m1\\u001b[0m, in \\u001b[35m<module>\\u001b[0m\\n    import cv2,numpy as np,json\\n\\u001b[1;35mModuleNotFoundError\\u001b[0m: \\u001b[35mNo module named 'cv2'\\u001b[0m\\n\"}, \"timm\": {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"Traceback (most recent call last):\\n  File \\u001b[35m\\\"/datasets/_deepnote_work/public_runtime_preflight/timm.py\\\"\\u001b[0m, line \\u001b[35m1\\u001b[0m, in \\u001b[35m<module>\\u001b[0m\\n    import timm,torch,json\\n  File \\u001b[35m\\\"/datasets/_deepnote_work/public_runtime_preflight/timm.py\\\"\\u001b[0m, line \\u001b[35m3\\u001b[0m, in \\u001b[35m<module>\\u001b[0m\\n    m=\\u001b[1;31mtimm.create_model\\u001b[0m(\\\"mobilenetv3_small_100\\\",pretrained=False).eval()\\n      \\u001b[1;31m^^^^^^^^^^^^^^^^^\\u001b[0m\\n\\u001b[1;35mAttributeError\\u001b[0m: \\u001b[35mmodule 'timm' has no attribute 'create_model' (consider renaming '/datasets/_deepnote_work/public_runtime_preflight/timm.py' if it has the same name as a library you intended to import)\\u001b[0m\\n\"}, \"siglip2_fix\": {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"Traceback (most recent call last):\\n  File \\u001b[35m\\\"/datasets/_deepnote_work/public_runtime_preflight/siglip2_fix.py\\\"\\u001b[0m, line \\u001b[35m4\\u001b[0m, in \\u001b[35m<module>\\u001b[0m\\n    from transformers import AutoModel,AutoProcessor,AutoTokenizer\\n\\u001b[1;35mModuleNotFoundError\\u001b[0m: \\u001b[35mNo module named 'transformers'\\u001b[0m\\n\"}}\n",
+              "output_type": "stream"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
