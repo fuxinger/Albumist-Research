@@ -1,0 +1,32 @@
+{
+  "scope": "new bulk-source triage; not acquisition or rights admission",
+  "sources": [
+    {
+      "name": "PxHere mirrored WebDataset",
+      "url": "https://huggingface.co/datasets/nyuuzyou/pxhere",
+      "publisher_claims": "original photos, 761 archives, about 1000 per archive, image IDs and original URLs, tags and EXIF metadata; dataset CC0 claim",
+      "source_terms": "https://pxhere.com/en/license and https://pxhere.com/en/terms not accessible in verification",
+      "decision": "promising physical bulk packages, no clearance or download; verify original provider license and each selected image, provenance, source bias, privacy and shard size before acquisition"
+    },
+    {
+      "name": "Safe Commons PD 3M",
+      "url": "https://huggingface.co/datasets/Mitsua/safe-commons-pd-3m",
+      "publisher_claims": "CC0 or public domain image metadata with original Commons URLs, filtered categories, no synthetic images, face filter, no automated caption/CLIP screening",
+      "decision": "metadata accelerator only, same Commons origin not independent, no bulk image archive confirmed; images and text licenses differ; publisher screening not admission"
+    },
+    {
+      "name": "Spawning PD3M",
+      "url": "https://huggingface.co/datasets/Spawning/PD3M",
+      "publisher_claims": "parquet URL metadata, aesthetic-selected subset of PD12M",
+      "decision": "not unbiased representative benchmark; no physical archive confirmed; investigate source/license and selection bias only if useful"
+    },
+    {
+      "name": "THINGSplus",
+      "url": "https://things-initiative.org/",
+      "decision": "existing 1854 CC0/PD source lead; direct official OSF file API inaccessible in this verification, no repeated acquisition or clearance claim"
+    }
+  ],
+  "added_photos": 0,
+  "model_tests_authorized": false,
+  "additional_cost_allowed": false
+}
