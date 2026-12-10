@@ -22,9 +22,11 @@
     "audit:8de02f6382398715b360d0e4d7586c8e05bd7e48c00bb42cacdea5a462785bdd": {
       "role": "audit",
       "revision": "8de02f6382398715b360d0e4d7586c8e05bd7e48c00bb42cacdea5a462785bdd",
-      "status": "running",
+      "status": "success",
       "external_id": "audit-commons-394-prefix-0",
-      "head": "3d9b632388c2b20a4c8719c55560e0c17e3db2d2"
+      "head": "3d9b632388c2b20a4c8719c55560e0c17e3db2d2",
+      "receipt_commit": "05cc3db3331f972416f39b35635448bc44f260dc",
+      "receipt_sha256": "c83e72f2c702933883be8a73970469a0dc22633031832288fee766916b38d1fd"
     }
   },
   "schema": "albumist-role-state-v1"
