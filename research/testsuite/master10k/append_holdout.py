@@ -23,6 +23,8 @@ def append_stage(old,state,root,out,task,policy_path):
  pol=json.loads(policy_path.read_text());need(pol["frozen"] is True and pol["reviewed_selection_sha256"]==digest(lock),"selection not reviewed")
  # Find the exact original selection command's policy and manifest via pinned paths.
  prev=by[name];args=list(prev["args"]);i=args.index("--policy")+1;original=contained(root,args[i].removeprefix("@ROOT@/"))
+ need(policy_path.resolve()!=original.resolve(),"reviewed policy must be a separate immutable file")
+ need(digest(original)==prev["inputs"][str(original.relative_to(root))],"original policy changed")
  oldpol=json.loads(original.read_text())
  fixed=("primary_metric","min_dev_groups_per_label_value","margin","bootstrap_reps","seed") if task=="T02" else ("k","shortlist","margin","reps","seed","primary_metric")
  need(all(pol[k]==oldpol[k] for k in fixed),"holdout policy changed after selection")
