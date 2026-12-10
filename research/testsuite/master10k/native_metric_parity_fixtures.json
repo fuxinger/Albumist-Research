@@ -1,0 +1,2807 @@
+{
+  "scope": "Actual JavaScript reference engine results for synthetic controls",
+  "metric_blob": "a60d59ed4b9c6a6ded42ce8144c34a8ec5f15a38",
+  "evaluator_blob": "b02dff9bc0674e31cb42b0a0ea30519a5043a64e",
+  "fixtures": [
+    {
+      "plan": {
+        "task": "T01",
+        "metric": "invariants",
+        "split": "dev",
+        "frozen": true,
+        "case_ids": [
+          "c0",
+          "c1"
+        ],
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "reference_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "k": 2,
+        "tolerance": 1
+      },
+      "refs": [
+        {
+          "id": "c0",
+          "group": "g0",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": true
+        },
+        {
+          "id": "c1",
+          "group": "g1",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": true
+        }
+      ],
+      "prediction": {
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "rows": [
+          {
+            "id": "c0",
+            "status": "ok",
+            "prediction": true
+          },
+          {
+            "id": "c1",
+            "status": "ok",
+            "prediction": false
+          }
+        ]
+      },
+      "expected": {
+        "status": "EVALUATED_NOT_ACCEPTED",
+        "task": "T01",
+        "metric": "invariants",
+        "split": "dev",
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "cases": 2,
+        "independentGroups": 2,
+        "abstentions": 0,
+        "coverage": 1,
+        "result": {
+          "passed": false,
+          "failures": [
+            "c1"
+          ]
+        },
+        "perCase": null,
+        "limitations": "Answered-case metrics require coverage and abstention policy; confirmatory group uncertainty, practical margins, scope completeness and native verification remain separate."
+      }
+    },
+    {
+      "plan": {
+        "task": "T02",
+        "metric": "multilabel",
+        "split": "dev",
+        "frozen": true,
+        "case_ids": [
+          "c0",
+          "c1"
+        ],
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "reference_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "k": 2,
+        "tolerance": 1
+      },
+      "refs": [
+        {
+          "id": "c0",
+          "group": "g0",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": [
+            1,
+            0,
+            null
+          ]
+        },
+        {
+          "id": "c1",
+          "group": "g1",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": [
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "prediction": {
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "rows": [
+          {
+            "id": "c0",
+            "status": "ok",
+            "prediction": [
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "id": "c1",
+            "status": "ok",
+            "prediction": [
+              0,
+              1,
+              null
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "status": "EVALUATED_NOT_ACCEPTED",
+        "task": "T02",
+        "metric": "multilabel",
+        "split": "dev",
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "cases": 2,
+        "independentGroups": 2,
+        "abstentions": 0,
+        "coverage": 1,
+        "result": {
+          "micro": {
+            "tp": 2,
+            "fp": 1,
+            "tn": 1,
+            "fn": 0,
+            "unknown": 1,
+            "abstain": 1,
+            "precision": 0.6666666666666666,
+            "recall": 1,
+            "f1": 0.8,
+            "coverage": 0.8
+          },
+          "macroF1": 0.8333333333333333,
+          "evaluatedClasses": 2,
+          "perClass": [
+            {
+              "tp": 1,
+              "fp": 0,
+              "tn": 1,
+              "fn": 0,
+              "unknown": 0,
+              "abstain": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1,
+              "coverage": 1
+            },
+            {
+              "tp": 1,
+              "fp": 1,
+              "tn": 0,
+              "fn": 0,
+              "unknown": 0,
+              "abstain": 0,
+              "precision": 0.5,
+              "recall": 1,
+              "f1": 0.6666666666666666,
+              "coverage": 1
+            },
+            {
+              "tp": 0,
+              "fp": 0,
+              "tn": 0,
+              "fn": 0,
+              "unknown": 1,
+              "abstain": 1,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "coverage": 0
+            }
+          ]
+        },
+        "perCase": null,
+        "limitations": "Answered-case metrics require coverage and abstention policy; confirmatory group uncertainty, practical margins, scope completeness and native verification remain separate."
+      }
+    },
+    {
+      "plan": {
+        "task": "T03",
+        "metric": "binary",
+        "split": "dev",
+        "frozen": true,
+        "case_ids": [
+          "c0",
+          "c1",
+          "c2"
+        ],
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "reference_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "k": 2,
+        "tolerance": 1
+      },
+      "refs": [
+        {
+          "id": "c0",
+          "group": "g0",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": 1
+        },
+        {
+          "id": "c1",
+          "group": "g1",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": 0
+        },
+        {
+          "id": "c2",
+          "group": "g2",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": null
+        }
+      ],
+      "prediction": {
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "rows": [
+          {
+            "id": "c0",
+            "status": "ok",
+            "prediction": 1
+          },
+          {
+            "id": "c1",
+            "status": "abstain",
+            "prediction": null
+          },
+          {
+            "id": "c2",
+            "status": "ok",
+            "prediction": 0
+          }
+        ]
+      },
+      "expected": {
+        "status": "EVALUATED_NOT_ACCEPTED",
+        "task": "T03",
+        "metric": "binary",
+        "split": "dev",
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "cases": 3,
+        "independentGroups": 3,
+        "abstentions": 1,
+        "coverage": 0.6666666666666666,
+        "result": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "unknown": 1,
+          "abstain": 1,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "coverage": 0.5
+        },
+        "perCase": null,
+        "limitations": "Answered-case metrics require coverage and abstention policy; confirmatory group uncertainty, practical margins, scope completeness and native verification remain separate."
+      }
+    },
+    {
+      "plan": {
+        "task": "T03",
+        "metric": "retrieval",
+        "split": "dev",
+        "frozen": true,
+        "case_ids": [
+          "c0"
+        ],
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "reference_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "k": 2,
+        "tolerance": 1
+      },
+      "refs": [
+        {
+          "id": "c0",
+          "group": "g0",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": {
+            "a": 2,
+            "b": 0,
+            "c": 1,
+            "d": 1
+          }
+        }
+      ],
+      "prediction": {
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "rows": [
+          {
+            "id": "c0",
+            "status": "ok",
+            "prediction": [
+              "b",
+              "a",
+              "c"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "status": "EVALUATED_NOT_ACCEPTED",
+        "task": "T03",
+        "metric": "retrieval",
+        "split": "dev",
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "cases": 1,
+        "independentGroups": 1,
+        "abstentions": 0,
+        "coverage": 1,
+        "result": {
+          "mAP": {
+            "value": 0.38888888888888884,
+            "defined": 1,
+            "total": 1
+          },
+          "recallAtK": {
+            "value": 0.3333333333333333,
+            "defined": 1,
+            "total": 1
+          },
+          "ndcgAtK": {
+            "value": 0.52129602861432,
+            "defined": 1,
+            "total": 1
+          }
+        },
+        "perCase": [
+          {
+            "id": "c0",
+            "group": "g0",
+            "value": {
+              "AP": 0.38888888888888884,
+              "recallAtK": 0.3333333333333333,
+              "ndcgAtK": 0.52129602861432,
+              "judged": 4,
+              "ranked": 3
+            },
+            "status": "ok"
+          }
+        ],
+        "limitations": "Answered-case metrics require coverage and abstention policy; confirmatory group uncertainty, practical margins, scope completeness and native verification remain separate."
+      }
+    },
+    {
+      "plan": {
+        "task": "T03",
+        "metric": "clusters",
+        "split": "dev",
+        "frozen": true,
+        "case_ids": [
+          "c0"
+        ],
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "reference_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "k": 2,
+        "tolerance": 1
+      },
+      "refs": [
+        {
+          "id": "c0",
+          "group": "g0",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": [
+            "a",
+            "a",
+            "b",
+            "b"
+          ]
+        }
+      ],
+      "prediction": {
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "rows": [
+          {
+            "id": "c0",
+            "status": "ok",
+            "prediction": [
+              "x",
+              "x",
+              "x",
+              "y"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "status": "EVALUATED_NOT_ACCEPTED",
+        "task": "T03",
+        "metric": "clusters",
+        "split": "dev",
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "cases": 1,
+        "independentGroups": 1,
+        "abstentions": 0,
+        "coverage": 1,
+        "result": {
+          "macroF1": {
+            "value": 0.7058823529411765,
+            "defined": 1,
+            "total": 1
+          }
+        },
+        "perCase": [
+          {
+            "id": "c0",
+            "group": "g0",
+            "value": {
+              "precision": 0.6666666666666666,
+              "recall": 0.75,
+              "f1": 0.7058823529411765
+            },
+            "status": "ok"
+          }
+        ],
+        "limitations": "Answered-case metrics require coverage and abstention policy; confirmatory group uncertainty, practical margins, scope completeness and native verification remain separate."
+      }
+    },
+    {
+      "plan": {
+        "task": "T04",
+        "metric": "spearman",
+        "split": "dev",
+        "frozen": true,
+        "case_ids": [
+          "c0",
+          "c1",
+          "c2",
+          "c3"
+        ],
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "reference_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "k": 2,
+        "tolerance": 1
+      },
+      "refs": [
+        {
+          "id": "c0",
+          "group": "g0",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": 1
+        },
+        {
+          "id": "c1",
+          "group": "g1",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": 2
+        },
+        {
+          "id": "c2",
+          "group": "g2",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": 2
+        },
+        {
+          "id": "c3",
+          "group": "g3",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": 4
+        }
+      ],
+      "prediction": {
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "rows": [
+          {
+            "id": "c0",
+            "status": "ok",
+            "prediction": 2
+          },
+          {
+            "id": "c1",
+            "status": "ok",
+            "prediction": 1
+          },
+          {
+            "id": "c2",
+            "status": "ok",
+            "prediction": 1
+          },
+          {
+            "id": "c3",
+            "status": "ok",
+            "prediction": 4
+          }
+        ]
+      },
+      "expected": {
+        "status": "EVALUATED_NOT_ACCEPTED",
+        "task": "T04",
+        "metric": "spearman",
+        "split": "dev",
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "cases": 4,
+        "independentGroups": 4,
+        "abstentions": 0,
+        "coverage": 1,
+        "result": {
+          "rho": 0.3333333333333333,
+          "answered": 4,
+          "total": 4
+        },
+        "perCase": null,
+        "limitations": "Answered-case metrics require coverage and abstention policy; confirmatory group uncertainty, practical margins, scope completeness and native verification remain separate."
+      }
+    },
+    {
+      "plan": {
+        "task": "T04",
+        "metric": "binary",
+        "split": "dev",
+        "frozen": true,
+        "case_ids": [
+          "c0",
+          "c1",
+          "c2"
+        ],
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "reference_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "k": 2,
+        "tolerance": 1
+      },
+      "refs": [
+        {
+          "id": "c0",
+          "group": "g0",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": 1
+        },
+        {
+          "id": "c1",
+          "group": "g1",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": 0
+        },
+        {
+          "id": "c2",
+          "group": "g2",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": null
+        }
+      ],
+      "prediction": {
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "rows": [
+          {
+            "id": "c0",
+            "status": "ok",
+            "prediction": 1
+          },
+          {
+            "id": "c1",
+            "status": "abstain",
+            "prediction": null
+          },
+          {
+            "id": "c2",
+            "status": "ok",
+            "prediction": 0
+          }
+        ]
+      },
+      "expected": {
+        "status": "EVALUATED_NOT_ACCEPTED",
+        "task": "T04",
+        "metric": "binary",
+        "split": "dev",
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "cases": 3,
+        "independentGroups": 3,
+        "abstentions": 1,
+        "coverage": 0.6666666666666666,
+        "result": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "unknown": 1,
+          "abstain": 1,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "coverage": 0.5
+        },
+        "perCase": null,
+        "limitations": "Answered-case metrics require coverage and abstention policy; confirmatory group uncertainty, practical margins, scope completeness and native verification remain separate."
+      }
+    },
+    {
+      "plan": {
+        "task": "T05",
+        "metric": "preference",
+        "split": "dev",
+        "frozen": true,
+        "case_ids": [
+          "c0",
+          "c1",
+          "c2",
+          "c3"
+        ],
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "reference_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "k": 2,
+        "tolerance": 1
+      },
+      "refs": [
+        {
+          "id": "c0",
+          "group": "g0",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": 1
+        },
+        {
+          "id": "c1",
+          "group": "g1",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": -1
+        },
+        {
+          "id": "c2",
+          "group": "g2",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": 0
+        },
+        {
+          "id": "c3",
+          "group": "g3",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": null
+        }
+      ],
+      "prediction": {
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "rows": [
+          {
+            "id": "c0",
+            "status": "ok",
+            "prediction": 1
+          },
+          {
+            "id": "c1",
+            "status": "ok",
+            "prediction": 1
+          },
+          {
+            "id": "c2",
+            "status": "abstain",
+            "prediction": null
+          },
+          {
+            "id": "c3",
+            "status": "ok",
+            "prediction": 0
+          }
+        ]
+      },
+      "expected": {
+        "status": "EVALUATED_NOT_ACCEPTED",
+        "task": "T05",
+        "metric": "preference",
+        "split": "dev",
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "cases": 4,
+        "independentGroups": 4,
+        "abstentions": 1,
+        "coverage": 0.75,
+        "result": {
+          "correct": 1,
+          "judged": 3,
+          "unknown": 1,
+          "abstain": 1,
+          "accuracyAll": 0.3333333333333333,
+          "accuracyAnswered": 0.5,
+          "coverage": 0.6666666666666666
+        },
+        "perCase": null,
+        "limitations": "Answered-case metrics require coverage and abstention policy; confirmatory group uncertainty, practical margins, scope completeness and native verification remain separate."
+      }
+    },
+    {
+      "plan": {
+        "task": "T05",
+        "metric": "spearman",
+        "split": "dev",
+        "frozen": true,
+        "case_ids": [
+          "c0",
+          "c1",
+          "c2",
+          "c3"
+        ],
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "reference_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "k": 2,
+        "tolerance": 1
+      },
+      "refs": [
+        {
+          "id": "c0",
+          "group": "g0",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": 1
+        },
+        {
+          "id": "c1",
+          "group": "g1",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": 2
+        },
+        {
+          "id": "c2",
+          "group": "g2",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": 2
+        },
+        {
+          "id": "c3",
+          "group": "g3",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": 4
+        }
+      ],
+      "prediction": {
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "rows": [
+          {
+            "id": "c0",
+            "status": "ok",
+            "prediction": 2
+          },
+          {
+            "id": "c1",
+            "status": "ok",
+            "prediction": 1
+          },
+          {
+            "id": "c2",
+            "status": "ok",
+            "prediction": 1
+          },
+          {
+            "id": "c3",
+            "status": "ok",
+            "prediction": 4
+          }
+        ]
+      },
+      "expected": {
+        "status": "EVALUATED_NOT_ACCEPTED",
+        "task": "T05",
+        "metric": "spearman",
+        "split": "dev",
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "cases": 4,
+        "independentGroups": 4,
+        "abstentions": 0,
+        "coverage": 1,
+        "result": {
+          "rho": 0.3333333333333333,
+          "answered": 4,
+          "total": 4
+        },
+        "perCase": null,
+        "limitations": "Answered-case metrics require coverage and abstention policy; confirmatory group uncertainty, practical margins, scope completeness and native verification remain separate."
+      }
+    },
+    {
+      "plan": {
+        "task": "T06",
+        "metric": "multilabel",
+        "split": "dev",
+        "frozen": true,
+        "case_ids": [
+          "c0",
+          "c1"
+        ],
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "reference_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "k": 2,
+        "tolerance": 1
+      },
+      "refs": [
+        {
+          "id": "c0",
+          "group": "g0",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": [
+            1,
+            0,
+            null
+          ]
+        },
+        {
+          "id": "c1",
+          "group": "g1",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": [
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "prediction": {
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "rows": [
+          {
+            "id": "c0",
+            "status": "ok",
+            "prediction": [
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "id": "c1",
+            "status": "ok",
+            "prediction": [
+              0,
+              1,
+              null
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "status": "EVALUATED_NOT_ACCEPTED",
+        "task": "T06",
+        "metric": "multilabel",
+        "split": "dev",
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "cases": 2,
+        "independentGroups": 2,
+        "abstentions": 0,
+        "coverage": 1,
+        "result": {
+          "micro": {
+            "tp": 2,
+            "fp": 1,
+            "tn": 1,
+            "fn": 0,
+            "unknown": 1,
+            "abstain": 1,
+            "precision": 0.6666666666666666,
+            "recall": 1,
+            "f1": 0.8,
+            "coverage": 0.8
+          },
+          "macroF1": 0.8333333333333333,
+          "evaluatedClasses": 2,
+          "perClass": [
+            {
+              "tp": 1,
+              "fp": 0,
+              "tn": 1,
+              "fn": 0,
+              "unknown": 0,
+              "abstain": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1,
+              "coverage": 1
+            },
+            {
+              "tp": 1,
+              "fp": 1,
+              "tn": 0,
+              "fn": 0,
+              "unknown": 0,
+              "abstain": 0,
+              "precision": 0.5,
+              "recall": 1,
+              "f1": 0.6666666666666666,
+              "coverage": 1
+            },
+            {
+              "tp": 0,
+              "fp": 0,
+              "tn": 0,
+              "fn": 0,
+              "unknown": 1,
+              "abstain": 1,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "coverage": 0
+            }
+          ]
+        },
+        "perCase": null,
+        "limitations": "Answered-case metrics require coverage and abstention policy; confirmatory group uncertainty, practical margins, scope completeness and native verification remain separate."
+      }
+    },
+    {
+      "plan": {
+        "task": "T06",
+        "metric": "iou",
+        "split": "dev",
+        "frozen": true,
+        "case_ids": [
+          "c0"
+        ],
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "reference_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "k": 2,
+        "tolerance": 1
+      },
+      "refs": [
+        {
+          "id": "c0",
+          "group": "g0",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": [
+            0,
+            0,
+            2,
+            2
+          ]
+        }
+      ],
+      "prediction": {
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "rows": [
+          {
+            "id": "c0",
+            "status": "ok",
+            "prediction": [
+              1,
+              1,
+              3,
+              3
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "status": "EVALUATED_NOT_ACCEPTED",
+        "task": "T06",
+        "metric": "iou",
+        "split": "dev",
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "cases": 1,
+        "independentGroups": 1,
+        "abstentions": 0,
+        "coverage": 1,
+        "result": {
+          "meanIoU": {
+            "value": 0.14285714285714285,
+            "defined": 1,
+            "total": 1
+          }
+        },
+        "perCase": [
+          {
+            "id": "c0",
+            "group": "g0",
+            "value": 0.14285714285714285,
+            "status": "ok"
+          }
+        ],
+        "limitations": "Answered-case metrics require coverage and abstention policy; confirmatory group uncertainty, practical margins, scope completeness and native verification remain separate."
+      }
+    },
+    {
+      "plan": {
+        "task": "T07",
+        "metric": "cer",
+        "split": "dev",
+        "frozen": true,
+        "case_ids": [
+          "c0"
+        ],
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "reference_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "k": 2,
+        "tolerance": 1
+      },
+      "refs": [
+        {
+          "id": "c0",
+          "group": "g0",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": "München 😃"
+        }
+      ],
+      "prediction": {
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "rows": [
+          {
+            "id": "c0",
+            "status": "ok",
+            "prediction": "Munchen 😃"
+          }
+        ]
+      },
+      "expected": {
+        "status": "EVALUATED_NOT_ACCEPTED",
+        "task": "T07",
+        "metric": "cer",
+        "split": "dev",
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "cases": 1,
+        "independentGroups": 1,
+        "abstentions": 0,
+        "coverage": 1,
+        "result": {
+          "totalErrors": 1,
+          "totalReferenceUnits": 9,
+          "rate": 0.1111111111111111,
+          "meanCaseRate": {
+            "value": 0.1111111111111111,
+            "defined": 1,
+            "total": 1
+          }
+        },
+        "perCase": [
+          {
+            "id": "c0",
+            "group": "g0",
+            "value": {
+              "errors": 1,
+              "referenceUnits": 9,
+              "rate": 0.1111111111111111
+            },
+            "status": "ok"
+          }
+        ],
+        "limitations": "Answered-case metrics require coverage and abstention policy; confirmatory group uncertainty, practical margins, scope completeness and native verification remain separate."
+      }
+    },
+    {
+      "plan": {
+        "task": "T07",
+        "metric": "wer",
+        "split": "dev",
+        "frozen": true,
+        "case_ids": [
+          "c0"
+        ],
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "reference_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "k": 2,
+        "tolerance": 1
+      },
+      "refs": [
+        {
+          "id": "c0",
+          "group": "g0",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": "ein gutes Bild"
+        }
+      ],
+      "prediction": {
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "rows": [
+          {
+            "id": "c0",
+            "status": "ok",
+            "prediction": "ein Bild"
+          }
+        ]
+      },
+      "expected": {
+        "status": "EVALUATED_NOT_ACCEPTED",
+        "task": "T07",
+        "metric": "wer",
+        "split": "dev",
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "cases": 1,
+        "independentGroups": 1,
+        "abstentions": 0,
+        "coverage": 1,
+        "result": {
+          "totalErrors": 1,
+          "totalReferenceUnits": 3,
+          "rate": 0.3333333333333333,
+          "meanCaseRate": {
+            "value": 0.3333333333333333,
+            "defined": 1,
+            "total": 1
+          }
+        },
+        "perCase": [
+          {
+            "id": "c0",
+            "group": "g0",
+            "value": {
+              "errors": 1,
+              "referenceUnits": 3,
+              "rate": 0.3333333333333333
+            },
+            "status": "ok"
+          }
+        ],
+        "limitations": "Answered-case metrics require coverage and abstention policy; confirmatory group uncertainty, practical margins, scope completeness and native verification remain separate."
+      }
+    },
+    {
+      "plan": {
+        "task": "T07",
+        "metric": "iou",
+        "split": "dev",
+        "frozen": true,
+        "case_ids": [
+          "c0"
+        ],
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "reference_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "k": 2,
+        "tolerance": 1
+      },
+      "refs": [
+        {
+          "id": "c0",
+          "group": "g0",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": [
+            0,
+            0,
+            2,
+            2
+          ]
+        }
+      ],
+      "prediction": {
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "rows": [
+          {
+            "id": "c0",
+            "status": "ok",
+            "prediction": [
+              1,
+              1,
+              3,
+              3
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "status": "EVALUATED_NOT_ACCEPTED",
+        "task": "T07",
+        "metric": "iou",
+        "split": "dev",
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "cases": 1,
+        "independentGroups": 1,
+        "abstentions": 0,
+        "coverage": 1,
+        "result": {
+          "meanIoU": {
+            "value": 0.14285714285714285,
+            "defined": 1,
+            "total": 1
+          }
+        },
+        "perCase": [
+          {
+            "id": "c0",
+            "group": "g0",
+            "value": 0.14285714285714285,
+            "status": "ok"
+          }
+        ],
+        "limitations": "Answered-case metrics require coverage and abstention policy; confirmatory group uncertainty, practical margins, scope completeness and native verification remain separate."
+      }
+    },
+    {
+      "plan": {
+        "task": "T07",
+        "metric": "binary",
+        "split": "dev",
+        "frozen": true,
+        "case_ids": [
+          "c0",
+          "c1",
+          "c2"
+        ],
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "reference_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "k": 2,
+        "tolerance": 1
+      },
+      "refs": [
+        {
+          "id": "c0",
+          "group": "g0",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": 1
+        },
+        {
+          "id": "c1",
+          "group": "g1",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": 0
+        },
+        {
+          "id": "c2",
+          "group": "g2",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": null
+        }
+      ],
+      "prediction": {
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "rows": [
+          {
+            "id": "c0",
+            "status": "ok",
+            "prediction": 1
+          },
+          {
+            "id": "c1",
+            "status": "abstain",
+            "prediction": null
+          },
+          {
+            "id": "c2",
+            "status": "ok",
+            "prediction": 0
+          }
+        ]
+      },
+      "expected": {
+        "status": "EVALUATED_NOT_ACCEPTED",
+        "task": "T07",
+        "metric": "binary",
+        "split": "dev",
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "cases": 3,
+        "independentGroups": 3,
+        "abstentions": 1,
+        "coverage": 0.6666666666666666,
+        "result": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "unknown": 1,
+          "abstain": 1,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "coverage": 0.5
+        },
+        "perCase": null,
+        "limitations": "Answered-case metrics require coverage and abstention policy; confirmatory group uncertainty, practical margins, scope completeness and native verification remain separate."
+      }
+    },
+    {
+      "plan": {
+        "task": "T08",
+        "metric": "retrieval",
+        "split": "dev",
+        "frozen": true,
+        "case_ids": [
+          "c0"
+        ],
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "reference_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "k": 2,
+        "tolerance": 1
+      },
+      "refs": [
+        {
+          "id": "c0",
+          "group": "g0",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": {
+            "a": 2,
+            "b": 0,
+            "c": 1,
+            "d": 1
+          }
+        }
+      ],
+      "prediction": {
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "rows": [
+          {
+            "id": "c0",
+            "status": "ok",
+            "prediction": [
+              "b",
+              "a",
+              "c"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "status": "EVALUATED_NOT_ACCEPTED",
+        "task": "T08",
+        "metric": "retrieval",
+        "split": "dev",
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "cases": 1,
+        "independentGroups": 1,
+        "abstentions": 0,
+        "coverage": 1,
+        "result": {
+          "mAP": {
+            "value": 0.38888888888888884,
+            "defined": 1,
+            "total": 1
+          },
+          "recallAtK": {
+            "value": 0.3333333333333333,
+            "defined": 1,
+            "total": 1
+          },
+          "ndcgAtK": {
+            "value": 0.52129602861432,
+            "defined": 1,
+            "total": 1
+          }
+        },
+        "perCase": [
+          {
+            "id": "c0",
+            "group": "g0",
+            "value": {
+              "AP": 0.38888888888888884,
+              "recallAtK": 0.3333333333333333,
+              "ndcgAtK": 0.52129602861432,
+              "judged": 4,
+              "ranked": 3
+            },
+            "status": "ok"
+          }
+        ],
+        "limitations": "Answered-case metrics require coverage and abstention policy; confirmatory group uncertainty, practical margins, scope completeness and native verification remain separate."
+      }
+    },
+    {
+      "plan": {
+        "task": "T08",
+        "metric": "binary",
+        "split": "dev",
+        "frozen": true,
+        "case_ids": [
+          "c0",
+          "c1",
+          "c2"
+        ],
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "reference_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "k": 2,
+        "tolerance": 1
+      },
+      "refs": [
+        {
+          "id": "c0",
+          "group": "g0",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": 1
+        },
+        {
+          "id": "c1",
+          "group": "g1",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": 0
+        },
+        {
+          "id": "c2",
+          "group": "g2",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": null
+        }
+      ],
+      "prediction": {
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "rows": [
+          {
+            "id": "c0",
+            "status": "ok",
+            "prediction": 1
+          },
+          {
+            "id": "c1",
+            "status": "abstain",
+            "prediction": null
+          },
+          {
+            "id": "c2",
+            "status": "ok",
+            "prediction": 0
+          }
+        ]
+      },
+      "expected": {
+        "status": "EVALUATED_NOT_ACCEPTED",
+        "task": "T08",
+        "metric": "binary",
+        "split": "dev",
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "cases": 3,
+        "independentGroups": 3,
+        "abstentions": 1,
+        "coverage": 0.6666666666666666,
+        "result": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "unknown": 1,
+          "abstain": 1,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "coverage": 0.5
+        },
+        "perCase": null,
+        "limitations": "Answered-case metrics require coverage and abstention policy; confirmatory group uncertainty, practical margins, scope completeness and native verification remain separate."
+      }
+    },
+    {
+      "plan": {
+        "task": "T09",
+        "metric": "boundaries",
+        "split": "dev",
+        "frozen": true,
+        "case_ids": [
+          "c0"
+        ],
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "reference_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "k": 2,
+        "tolerance": 1
+      },
+      "refs": [
+        {
+          "id": "c0",
+          "group": "g0",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": [
+            0,
+            5,
+            10
+          ]
+        }
+      ],
+      "prediction": {
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "rows": [
+          {
+            "id": "c0",
+            "status": "ok",
+            "prediction": [
+              0.5,
+              4,
+              8
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "status": "EVALUATED_NOT_ACCEPTED",
+        "task": "T09",
+        "metric": "boundaries",
+        "split": "dev",
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "cases": 1,
+        "independentGroups": 1,
+        "abstentions": 0,
+        "coverage": 1,
+        "result": {
+          "macroF1": {
+            "value": 0.6666666666666666,
+            "defined": 1,
+            "total": 1
+          }
+        },
+        "perCase": [
+          {
+            "id": "c0",
+            "group": "g0",
+            "value": {
+              "tp": 2,
+              "fp": 1,
+              "fn": 1,
+              "precision": 0.6666666666666666,
+              "recall": 0.6666666666666666,
+              "f1": 0.6666666666666666
+            },
+            "status": "ok"
+          }
+        ],
+        "limitations": "Answered-case metrics require coverage and abstention policy; confirmatory group uncertainty, practical margins, scope completeness and native verification remain separate."
+      }
+    },
+    {
+      "plan": {
+        "task": "T09",
+        "metric": "clusters",
+        "split": "dev",
+        "frozen": true,
+        "case_ids": [
+          "c0"
+        ],
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "reference_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "k": 2,
+        "tolerance": 1
+      },
+      "refs": [
+        {
+          "id": "c0",
+          "group": "g0",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": [
+            "a",
+            "a",
+            "b",
+            "b"
+          ]
+        }
+      ],
+      "prediction": {
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "rows": [
+          {
+            "id": "c0",
+            "status": "ok",
+            "prediction": [
+              "x",
+              "x",
+              "x",
+              "y"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "status": "EVALUATED_NOT_ACCEPTED",
+        "task": "T09",
+        "metric": "clusters",
+        "split": "dev",
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "cases": 1,
+        "independentGroups": 1,
+        "abstentions": 0,
+        "coverage": 1,
+        "result": {
+          "macroF1": {
+            "value": 0.7058823529411765,
+            "defined": 1,
+            "total": 1
+          }
+        },
+        "perCase": [
+          {
+            "id": "c0",
+            "group": "g0",
+            "value": {
+              "precision": 0.6666666666666666,
+              "recall": 0.75,
+              "f1": 0.7058823529411765
+            },
+            "status": "ok"
+          }
+        ],
+        "limitations": "Answered-case metrics require coverage and abstention policy; confirmatory group uncertainty, practical margins, scope completeness and native verification remain separate."
+      }
+    },
+    {
+      "plan": {
+        "task": "T10",
+        "metric": "multilabel",
+        "split": "dev",
+        "frozen": true,
+        "case_ids": [
+          "c0",
+          "c1"
+        ],
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "reference_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "k": 2,
+        "tolerance": 1
+      },
+      "refs": [
+        {
+          "id": "c0",
+          "group": "g0",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": [
+            1,
+            0,
+            null
+          ]
+        },
+        {
+          "id": "c1",
+          "group": "g1",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": [
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "prediction": {
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "rows": [
+          {
+            "id": "c0",
+            "status": "ok",
+            "prediction": [
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "id": "c1",
+            "status": "ok",
+            "prediction": [
+              0,
+              1,
+              null
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "status": "EVALUATED_NOT_ACCEPTED",
+        "task": "T10",
+        "metric": "multilabel",
+        "split": "dev",
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "cases": 2,
+        "independentGroups": 2,
+        "abstentions": 0,
+        "coverage": 1,
+        "result": {
+          "micro": {
+            "tp": 2,
+            "fp": 1,
+            "tn": 1,
+            "fn": 0,
+            "unknown": 1,
+            "abstain": 1,
+            "precision": 0.6666666666666666,
+            "recall": 1,
+            "f1": 0.8,
+            "coverage": 0.8
+          },
+          "macroF1": 0.8333333333333333,
+          "evaluatedClasses": 2,
+          "perClass": [
+            {
+              "tp": 1,
+              "fp": 0,
+              "tn": 1,
+              "fn": 0,
+              "unknown": 0,
+              "abstain": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1,
+              "coverage": 1
+            },
+            {
+              "tp": 1,
+              "fp": 1,
+              "tn": 0,
+              "fn": 0,
+              "unknown": 0,
+              "abstain": 0,
+              "precision": 0.5,
+              "recall": 1,
+              "f1": 0.6666666666666666,
+              "coverage": 1
+            },
+            {
+              "tp": 0,
+              "fp": 0,
+              "tn": 0,
+              "fn": 0,
+              "unknown": 1,
+              "abstain": 1,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "coverage": 0
+            }
+          ]
+        },
+        "perCase": null,
+        "limitations": "Answered-case metrics require coverage and abstention policy; confirmatory group uncertainty, practical margins, scope completeness and native verification remain separate."
+      }
+    },
+    {
+      "plan": {
+        "task": "T10",
+        "metric": "binary",
+        "split": "dev",
+        "frozen": true,
+        "case_ids": [
+          "c0",
+          "c1",
+          "c2"
+        ],
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "reference_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "k": 2,
+        "tolerance": 1
+      },
+      "refs": [
+        {
+          "id": "c0",
+          "group": "g0",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": 1
+        },
+        {
+          "id": "c1",
+          "group": "g1",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": 0
+        },
+        {
+          "id": "c2",
+          "group": "g2",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": null
+        }
+      ],
+      "prediction": {
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "rows": [
+          {
+            "id": "c0",
+            "status": "ok",
+            "prediction": 1
+          },
+          {
+            "id": "c1",
+            "status": "abstain",
+            "prediction": null
+          },
+          {
+            "id": "c2",
+            "status": "ok",
+            "prediction": 0
+          }
+        ]
+      },
+      "expected": {
+        "status": "EVALUATED_NOT_ACCEPTED",
+        "task": "T10",
+        "metric": "binary",
+        "split": "dev",
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "cases": 3,
+        "independentGroups": 3,
+        "abstentions": 1,
+        "coverage": 0.6666666666666666,
+        "result": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "unknown": 1,
+          "abstain": 1,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "coverage": 0.5
+        },
+        "perCase": null,
+        "limitations": "Answered-case metrics require coverage and abstention policy; confirmatory group uncertainty, practical margins, scope completeness and native verification remain separate."
+      }
+    },
+    {
+      "plan": {
+        "task": "T10",
+        "metric": "invariants",
+        "split": "dev",
+        "frozen": true,
+        "case_ids": [
+          "c0",
+          "c1"
+        ],
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "reference_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "k": 2,
+        "tolerance": 1
+      },
+      "refs": [
+        {
+          "id": "c0",
+          "group": "g0",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": true
+        },
+        {
+          "id": "c1",
+          "group": "g1",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": true
+        }
+      ],
+      "prediction": {
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "rows": [
+          {
+            "id": "c0",
+            "status": "ok",
+            "prediction": true
+          },
+          {
+            "id": "c1",
+            "status": "ok",
+            "prediction": false
+          }
+        ]
+      },
+      "expected": {
+        "status": "EVALUATED_NOT_ACCEPTED",
+        "task": "T10",
+        "metric": "invariants",
+        "split": "dev",
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "cases": 2,
+        "independentGroups": 2,
+        "abstentions": 0,
+        "coverage": 1,
+        "result": {
+          "passed": false,
+          "failures": [
+            "c1"
+          ]
+        },
+        "perCase": null,
+        "limitations": "Answered-case metrics require coverage and abstention policy; confirmatory group uncertainty, practical margins, scope completeness and native verification remain separate."
+      }
+    },
+    {
+      "plan": {
+        "task": "T11",
+        "metric": "retrieval",
+        "split": "dev",
+        "frozen": true,
+        "case_ids": [
+          "c0"
+        ],
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "reference_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "k": 2,
+        "tolerance": 1
+      },
+      "refs": [
+        {
+          "id": "c0",
+          "group": "g0",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": {
+            "a": 2,
+            "b": 0,
+            "c": 1,
+            "d": 1
+          }
+        }
+      ],
+      "prediction": {
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "rows": [
+          {
+            "id": "c0",
+            "status": "ok",
+            "prediction": [
+              "b",
+              "a",
+              "c"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "status": "EVALUATED_NOT_ACCEPTED",
+        "task": "T11",
+        "metric": "retrieval",
+        "split": "dev",
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "cases": 1,
+        "independentGroups": 1,
+        "abstentions": 0,
+        "coverage": 1,
+        "result": {
+          "mAP": {
+            "value": 0.38888888888888884,
+            "defined": 1,
+            "total": 1
+          },
+          "recallAtK": {
+            "value": 0.3333333333333333,
+            "defined": 1,
+            "total": 1
+          },
+          "ndcgAtK": {
+            "value": 0.52129602861432,
+            "defined": 1,
+            "total": 1
+          }
+        },
+        "perCase": [
+          {
+            "id": "c0",
+            "group": "g0",
+            "value": {
+              "AP": 0.38888888888888884,
+              "recallAtK": 0.3333333333333333,
+              "ndcgAtK": 0.52129602861432,
+              "judged": 4,
+              "ranked": 3
+            },
+            "status": "ok"
+          }
+        ],
+        "limitations": "Answered-case metrics require coverage and abstention policy; confirmatory group uncertainty, practical margins, scope completeness and native verification remain separate."
+      }
+    },
+    {
+      "plan": {
+        "task": "T12",
+        "metric": "boundaries",
+        "split": "dev",
+        "frozen": true,
+        "case_ids": [
+          "c0"
+        ],
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "reference_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "k": 2,
+        "tolerance": 1
+      },
+      "refs": [
+        {
+          "id": "c0",
+          "group": "g0",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": [
+            0,
+            5,
+            10
+          ]
+        }
+      ],
+      "prediction": {
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "rows": [
+          {
+            "id": "c0",
+            "status": "ok",
+            "prediction": [
+              0.5,
+              4,
+              8
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "status": "EVALUATED_NOT_ACCEPTED",
+        "task": "T12",
+        "metric": "boundaries",
+        "split": "dev",
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "cases": 1,
+        "independentGroups": 1,
+        "abstentions": 0,
+        "coverage": 1,
+        "result": {
+          "macroF1": {
+            "value": 0.6666666666666666,
+            "defined": 1,
+            "total": 1
+          }
+        },
+        "perCase": [
+          {
+            "id": "c0",
+            "group": "g0",
+            "value": {
+              "tp": 2,
+              "fp": 1,
+              "fn": 1,
+              "precision": 0.6666666666666666,
+              "recall": 0.6666666666666666,
+              "f1": 0.6666666666666666
+            },
+            "status": "ok"
+          }
+        ],
+        "limitations": "Answered-case metrics require coverage and abstention policy; confirmatory group uncertainty, practical margins, scope completeness and native verification remain separate."
+      }
+    },
+    {
+      "plan": {
+        "task": "T12",
+        "metric": "preference",
+        "split": "dev",
+        "frozen": true,
+        "case_ids": [
+          "c0",
+          "c1",
+          "c2",
+          "c3"
+        ],
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "reference_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "k": 2,
+        "tolerance": 1
+      },
+      "refs": [
+        {
+          "id": "c0",
+          "group": "g0",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": 1
+        },
+        {
+          "id": "c1",
+          "group": "g1",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": -1
+        },
+        {
+          "id": "c2",
+          "group": "g2",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": 0
+        },
+        {
+          "id": "c3",
+          "group": "g3",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": null
+        }
+      ],
+      "prediction": {
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "rows": [
+          {
+            "id": "c0",
+            "status": "ok",
+            "prediction": 1
+          },
+          {
+            "id": "c1",
+            "status": "ok",
+            "prediction": 1
+          },
+          {
+            "id": "c2",
+            "status": "abstain",
+            "prediction": null
+          },
+          {
+            "id": "c3",
+            "status": "ok",
+            "prediction": 0
+          }
+        ]
+      },
+      "expected": {
+        "status": "EVALUATED_NOT_ACCEPTED",
+        "task": "T12",
+        "metric": "preference",
+        "split": "dev",
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "cases": 4,
+        "independentGroups": 4,
+        "abstentions": 1,
+        "coverage": 0.75,
+        "result": {
+          "correct": 1,
+          "judged": 3,
+          "unknown": 1,
+          "abstain": 1,
+          "accuracyAll": 0.3333333333333333,
+          "accuracyAnswered": 0.5,
+          "coverage": 0.6666666666666666
+        },
+        "perCase": null,
+        "limitations": "Answered-case metrics require coverage and abstention policy; confirmatory group uncertainty, practical margins, scope completeness and native verification remain separate."
+      }
+    },
+    {
+      "plan": {
+        "task": "T12",
+        "metric": "binary",
+        "split": "dev",
+        "frozen": true,
+        "case_ids": [
+          "c0",
+          "c1",
+          "c2"
+        ],
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "reference_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "k": 2,
+        "tolerance": 1
+      },
+      "refs": [
+        {
+          "id": "c0",
+          "group": "g0",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": 1
+        },
+        {
+          "id": "c1",
+          "group": "g1",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": 0
+        },
+        {
+          "id": "c2",
+          "group": "g2",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": null
+        }
+      ],
+      "prediction": {
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "rows": [
+          {
+            "id": "c0",
+            "status": "ok",
+            "prediction": 1
+          },
+          {
+            "id": "c1",
+            "status": "abstain",
+            "prediction": null
+          },
+          {
+            "id": "c2",
+            "status": "ok",
+            "prediction": 0
+          }
+        ]
+      },
+      "expected": {
+        "status": "EVALUATED_NOT_ACCEPTED",
+        "task": "T12",
+        "metric": "binary",
+        "split": "dev",
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "cases": 3,
+        "independentGroups": 3,
+        "abstentions": 1,
+        "coverage": 0.6666666666666666,
+        "result": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "unknown": 1,
+          "abstain": 1,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "coverage": 0.5
+        },
+        "perCase": null,
+        "limitations": "Answered-case metrics require coverage and abstention policy; confirmatory group uncertainty, practical margins, scope completeness and native verification remain separate."
+      }
+    },
+    {
+      "plan": {
+        "task": "T13",
+        "metric": "preference",
+        "split": "dev",
+        "frozen": true,
+        "case_ids": [
+          "c0",
+          "c1",
+          "c2",
+          "c3"
+        ],
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "reference_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "k": 2,
+        "tolerance": 1
+      },
+      "refs": [
+        {
+          "id": "c0",
+          "group": "g0",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": 1
+        },
+        {
+          "id": "c1",
+          "group": "g1",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": -1
+        },
+        {
+          "id": "c2",
+          "group": "g2",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": 0
+        },
+        {
+          "id": "c3",
+          "group": "g3",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": null
+        }
+      ],
+      "prediction": {
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "rows": [
+          {
+            "id": "c0",
+            "status": "ok",
+            "prediction": 1
+          },
+          {
+            "id": "c1",
+            "status": "ok",
+            "prediction": 1
+          },
+          {
+            "id": "c2",
+            "status": "abstain",
+            "prediction": null
+          },
+          {
+            "id": "c3",
+            "status": "ok",
+            "prediction": 0
+          }
+        ]
+      },
+      "expected": {
+        "status": "EVALUATED_NOT_ACCEPTED",
+        "task": "T13",
+        "metric": "preference",
+        "split": "dev",
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "cases": 4,
+        "independentGroups": 4,
+        "abstentions": 1,
+        "coverage": 0.75,
+        "result": {
+          "correct": 1,
+          "judged": 3,
+          "unknown": 1,
+          "abstain": 1,
+          "accuracyAll": 0.3333333333333333,
+          "accuracyAnswered": 0.5,
+          "coverage": 0.6666666666666666
+        },
+        "perCase": null,
+        "limitations": "Answered-case metrics require coverage and abstention policy; confirmatory group uncertainty, practical margins, scope completeness and native verification remain separate."
+      }
+    },
+    {
+      "plan": {
+        "task": "T13",
+        "metric": "invariants",
+        "split": "dev",
+        "frozen": true,
+        "case_ids": [
+          "c0",
+          "c1"
+        ],
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "reference_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "k": 2,
+        "tolerance": 1
+      },
+      "refs": [
+        {
+          "id": "c0",
+          "group": "g0",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": true
+        },
+        {
+          "id": "c1",
+          "group": "g1",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": true
+        }
+      ],
+      "prediction": {
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "rows": [
+          {
+            "id": "c0",
+            "status": "ok",
+            "prediction": true
+          },
+          {
+            "id": "c1",
+            "status": "ok",
+            "prediction": false
+          }
+        ]
+      },
+      "expected": {
+        "status": "EVALUATED_NOT_ACCEPTED",
+        "task": "T13",
+        "metric": "invariants",
+        "split": "dev",
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "cases": 2,
+        "independentGroups": 2,
+        "abstentions": 0,
+        "coverage": 1,
+        "result": {
+          "passed": false,
+          "failures": [
+            "c1"
+          ]
+        },
+        "perCase": null,
+        "limitations": "Answered-case metrics require coverage and abstention policy; confirmatory group uncertainty, practical margins, scope completeness and native verification remain separate."
+      }
+    },
+    {
+      "plan": {
+        "task": "T13",
+        "metric": "binary",
+        "split": "dev",
+        "frozen": true,
+        "case_ids": [
+          "c0",
+          "c1",
+          "c2"
+        ],
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "reference_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "k": 2,
+        "tolerance": 1
+      },
+      "refs": [
+        {
+          "id": "c0",
+          "group": "g0",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": 1
+        },
+        {
+          "id": "c1",
+          "group": "g1",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": 0
+        },
+        {
+          "id": "c2",
+          "group": "g2",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": null
+        }
+      ],
+      "prediction": {
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "rows": [
+          {
+            "id": "c0",
+            "status": "ok",
+            "prediction": 1
+          },
+          {
+            "id": "c1",
+            "status": "abstain",
+            "prediction": null
+          },
+          {
+            "id": "c2",
+            "status": "ok",
+            "prediction": 0
+          }
+        ]
+      },
+      "expected": {
+        "status": "EVALUATED_NOT_ACCEPTED",
+        "task": "T13",
+        "metric": "binary",
+        "split": "dev",
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "cases": 3,
+        "independentGroups": 3,
+        "abstentions": 1,
+        "coverage": 0.6666666666666666,
+        "result": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "unknown": 1,
+          "abstain": 1,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "coverage": 0.5
+        },
+        "perCase": null,
+        "limitations": "Answered-case metrics require coverage and abstention policy; confirmatory group uncertainty, practical margins, scope completeness and native verification remain separate."
+      }
+    },
+    {
+      "plan": {
+        "task": "T14",
+        "metric": "invariants",
+        "split": "dev",
+        "frozen": true,
+        "case_ids": [
+          "c0",
+          "c1"
+        ],
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "reference_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "k": 2,
+        "tolerance": 1
+      },
+      "refs": [
+        {
+          "id": "c0",
+          "group": "g0",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": true
+        },
+        {
+          "id": "c1",
+          "group": "g1",
+          "split": "dev",
+          "adjudicated": true,
+          "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "truth": true
+        }
+      ],
+      "prediction": {
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "rows": [
+          {
+            "id": "c0",
+            "status": "ok",
+            "prediction": true
+          },
+          {
+            "id": "c1",
+            "status": "ok",
+            "prediction": false
+          }
+        ]
+      },
+      "expected": {
+        "status": "EVALUATED_NOT_ACCEPTED",
+        "task": "T14",
+        "metric": "invariants",
+        "split": "dev",
+        "arm": "fixture",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "cases": 2,
+        "independentGroups": 2,
+        "abstentions": 0,
+        "coverage": 1,
+        "result": {
+          "passed": false,
+          "failures": [
+            "c1"
+          ]
+        },
+        "perCase": null,
+        "limitations": "Answered-case metrics require coverage and abstention policy; confirmatory group uncertainty, practical margins, scope completeness and native verification remain separate."
+      }
+    }
+  ]
+}
