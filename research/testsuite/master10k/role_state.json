@@ -1,5 +1,13 @@
 {
-  "schema": "albumist-role-state-v1",
-  "cursor": 0,
-  "jobs": {}
+  "cursor": 3,
+  "jobs": {
+    "research:a5f205c5a4108ce332bfda9a7c7d3a9c296fb89a476c9e28860ed180a3ca532e": {
+      "external_id": "research-vpr-primary-001",
+      "head": "a5c82524f43cfc1a3c2d100eb83b2fc30c670bba",
+      "revision": "a5f205c5a4108ce332bfda9a7c7d3a9c296fb89a476c9e28860ed180a3ca532e",
+      "role": "research",
+      "status": "running"
+    }
+  },
+  "schema": "albumist-role-state-v1"
 }
