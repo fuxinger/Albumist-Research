@@ -3,14 +3,15 @@
   "date": "2026-12-10",
   "owner_instruction": "Ja mach das, nimm alle auf",
   "base_head": "b140672482cbfb2d7f7c28725c61938e9ae90794",
-  "scope": "All named approaches from the two preceding research lists, including commercial references, native APIs, libraries and hybrid hypotheses. Intake, not verified or frozen competition registry. Names may be families, versions, methods or components, not individually countable arms.",
+  "scope": "All named approaches from the two preceding research lists, including commercial references, native APIs, libraries and hybrid hypotheses. Intake, not verified or frozen competition registry. Names may be families, versions, methods or components, not individually countable arms. Extended with all named research projects, research methods, reference datasets, software systems and discovery archives from the subsequent owner-approved list; repeated names represented once.",
   "rules": [
     "Reconcile exact candidate identity, aliases, architecture, checkpoints, data, weights, licenses, and existing Git registry before assigning any round. Reuse completed valid evidence; never repeat completed work.",
     "Screen every listed entry, record reviewed primary source, code and exact weight hashes, license and product-use restrictions, on-device feasibility and task relevance; retain justified exclusion, blocked or component-only disposition. No claiming any current benchmark winner.",
     "No model execution before complete actual corpus, rights, privacy, independent source/group splits and task-reference gates. Original, native and commercial baselines unchanged. No new cost, private or derived-data transfer, product repository write, new CI, biometric expansion or external AI.",
     "Every eligible arm on full applicable common corpus; freeze first round before selecting at least 10 genuinely new distinct methods for round 2, then freeze second before at least 10 further distinct relevant AI methods for round 3, with fresh independent holdouts. No pre-assigning rounds, no counting libraries, APIs, aliases, variants or mere parameters toward minima unless justified genuinely distinct method.",
     "All 14 areas including T01/T14 lifecycle and real native measurements remain required, even if not directly covered by a named model. Test AI+AI, AI+classical, original+AI, pre/postprocessing, adaptive routing and ablations; independent counter-review and Claude handoff only after scientific readiness.",
-    "Commercial systems only permitted observed behavior with public lawful fixtures and within existing privacy/cost limits; never infer internal architecture or upload private data. No guarantee of iPhone deployment, legal eligibility, or completeness of an external implementation."
+    "Commercial systems only permitted observed behavior with public lawful fixtures and within existing privacy/cost limits; never infer internal architecture or upload private data. No guarantee of iPhone deployment, legal eligibility, or completeness of an external implementation.",
+    "Research archives are discovery resources, reference datasets require independent rights/privacy and label checks, software systems are references; none counts toward new competition methods solely by being listed. Resolve ambiguous research names and variants from primary publications and official implementations; record unavailable, ambiguous, duplicate, excluded or blocked dispositions without silently deleting entries. Do not equate reported publication venue or claimed availability with verified evidence."
   ],
   "items": [
     {
@@ -3837,6 +3838,2708 @@
       "status": "intake_only",
       "eligibility": "pending_exact_source_license_runtime_and_scope_review",
       "round": null
+    },
+    {
+      "id": "POOL-235",
+      "name": "FG-IAA",
+      "area": "quality",
+      "tasks": [
+        "T04",
+        "T05",
+        "T13"
+      ],
+      "kind": "research_project",
+      "priority": "early_screen",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "conversation_supplied_source_lead_not_independently_reverified",
+      "source_lead": "https://github.com/yzc-ippl/FG-IAA"
+    },
+    {
+      "id": "POOL-236",
+      "name": "JoPPO",
+      "area": "quality",
+      "tasks": [
+        "T04",
+        "T05",
+        "T13"
+      ],
+      "kind": "research_project",
+      "priority": "early_screen",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "conversation_supplied_source_lead_not_independently_reverified",
+      "source_lead": "https://github.com/SpatialVision-Research/JoPPO_CVPR2026"
+    },
+    {
+      "id": "POOL-237",
+      "name": "Venus",
+      "area": "quality",
+      "tasks": [
+        "T04",
+        "T05",
+        "T13"
+      ],
+      "kind": "research_project",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "exact_paper_project_version_or_identity_unresolved"
+    },
+    {
+      "id": "POOL-238",
+      "name": "Charm",
+      "area": "quality",
+      "tasks": [
+        "T04",
+        "T05",
+        "T13"
+      ],
+      "kind": "research_project",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "exact_paper_project_version_or_identity_unresolved"
+    },
+    {
+      "id": "POOL-239",
+      "name": "CropReward",
+      "area": "quality",
+      "tasks": [
+        "T04",
+        "T05",
+        "T13"
+      ],
+      "kind": "research_project",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-240",
+      "name": "Microsoft Research Photo Story",
+      "area": "albums",
+      "tasks": [
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "research_project",
+      "priority": "early_screen",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "conversation_supplied_source_lead_not_independently_reverified",
+      "source_lead": "https://www.microsoft.com/en-us/research/project/photo-story/",
+      "aliases": [
+        "Photo Story",
+        "Microsoft Photo Story"
+      ]
+    },
+    {
+      "id": "POOL-241",
+      "name": "Automatic Triage for a Photo Series",
+      "area": "albums",
+      "tasks": [
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "research_project",
+      "priority": "early_screen",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "exact_paper_project_version_or_identity_unresolved",
+      "aliases": [
+        "Automatic Triage"
+      ]
+    },
+    {
+      "id": "POOL-242",
+      "name": "Hierarchically-Attentive RNN",
+      "area": "albums",
+      "tasks": [
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "research_project",
+      "priority": "early_screen",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "exact_paper_project_version_or_identity_unresolved"
+    },
+    {
+      "id": "POOL-243",
+      "name": "Supporting Personal Photo Storytelling",
+      "area": "albums",
+      "tasks": [
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "research_project",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "exact_paper_project_version_or_identity_unresolved"
+    },
+    {
+      "id": "POOL-244",
+      "name": "Sentiment-based Sub-event Segmentation",
+      "area": "albums",
+      "tasks": [
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "research_project",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "exact_paper_project_version_or_identity_unresolved"
+    },
+    {
+      "id": "POOL-245",
+      "name": "Visual Storytelling (VIST)",
+      "area": "albums",
+      "tasks": [
+        "T10",
+        "T13"
+      ],
+      "kind": "reference_dataset",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "reference_or_discovery_only_until_specific_eligible_method_identified",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-246",
+      "name": "Lighthouse",
+      "area": "video",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "research_library",
+      "priority": "early_screen",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "reference_or_discovery_only_until_specific_eligible_method_identified",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "conversation_supplied_source_lead_not_independently_reverified",
+      "source_lead": "https://github.com/line/lighthouse"
+    },
+    {
+      "id": "POOL-247",
+      "name": "BoQ (Bag of Queries)",
+      "area": "geo",
+      "tasks": [
+        "T08",
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "research_model_or_method",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending",
+      "aliases": [
+        "BoQ"
+      ]
+    },
+    {
+      "id": "POOL-248",
+      "name": "EffoVPR",
+      "area": "geo",
+      "tasks": [
+        "T08",
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "research_model_or_method",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-249",
+      "name": "SelaVPR",
+      "area": "geo",
+      "tasks": [
+        "T08",
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "research_model_or_method",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-250",
+      "name": "SelaVPR++",
+      "area": "geo",
+      "tasks": [
+        "T08",
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "research_model_or_method",
+      "priority": "early_screen",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-251",
+      "name": "Pair-VPR",
+      "area": "geo",
+      "tasks": [
+        "T08",
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "research_model_or_method",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-252",
+      "name": "DINO-Mix",
+      "area": "geo",
+      "tasks": [
+        "T08",
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "research_model_or_method",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "exact_paper_project_version_or_identity_unresolved"
+    },
+    {
+      "id": "POOL-253",
+      "name": "DC-VLAQ",
+      "area": "geo",
+      "tasks": [
+        "T08",
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "research_model_or_method",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "exact_paper_project_version_or_identity_unresolved"
+    },
+    {
+      "id": "POOL-254",
+      "name": "AdaptVPR",
+      "area": "geo",
+      "tasks": [
+        "T08",
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "research_model_or_method",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "exact_paper_project_version_or_identity_unresolved"
+    },
+    {
+      "id": "POOL-255",
+      "name": "LaVPR",
+      "area": "geo",
+      "tasks": [
+        "T08",
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "kind": "research_model_or_method",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "exact_paper_project_version_or_identity_unresolved"
+    },
+    {
+      "id": "POOL-256",
+      "name": "MASt3R",
+      "area": "matching",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "research_model_or_method",
+      "priority": "early_screen",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-257",
+      "name": "DUSt3R",
+      "area": "matching",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "research_model_or_method",
+      "priority": "early_screen",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-258",
+      "name": "MINIMA",
+      "area": "matching",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "research_model_or_method",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-259",
+      "name": "MatchAnything",
+      "area": "matching",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "research_model_or_method",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-260",
+      "name": "Efficient-LoFTR",
+      "area": "matching",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "research_model_or_method",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-261",
+      "name": "XoFTR",
+      "area": "matching",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "research_model_or_method",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-262",
+      "name": "ReDFeat",
+      "area": "matching",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "research_model_or_method",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-263",
+      "name": "MapGlue",
+      "area": "matching",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "research_model_or_method",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "exact_paper_project_version_or_identity_unresolved"
+    },
+    {
+      "id": "POOL-264",
+      "name": "CrossFeat",
+      "area": "matching",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "research_model_or_method",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "exact_paper_project_version_or_identity_unresolved"
+    },
+    {
+      "id": "POOL-265",
+      "name": "ConvMatch",
+      "area": "matching",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "research_model_or_method",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-266",
+      "name": "Speedy MASt3R",
+      "area": "matching",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "research_model_or_method",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-267",
+      "name": "RaCo",
+      "area": "matching",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "research_model_or_method",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "exact_paper_project_version_or_identity_unresolved"
+    },
+    {
+      "id": "POOL-268",
+      "name": "MatchGS",
+      "area": "matching",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "research_model_or_method",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "exact_paper_project_version_or_identity_unresolved"
+    },
+    {
+      "id": "POOL-269",
+      "name": "QualiCLIP",
+      "area": "quality",
+      "tasks": [
+        "T04",
+        "T05",
+        "T13"
+      ],
+      "kind": "research_model_or_metric",
+      "priority": "early_screen",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-270",
+      "name": "CONTRIQUE",
+      "area": "quality",
+      "tasks": [
+        "T04",
+        "T05",
+        "T13"
+      ],
+      "kind": "research_model_or_metric",
+      "priority": "early_screen",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-271",
+      "name": "Re-IQA",
+      "area": "quality",
+      "tasks": [
+        "T04",
+        "T05",
+        "T13"
+      ],
+      "kind": "research_model_or_metric",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-272",
+      "name": "DisQUE",
+      "area": "quality",
+      "tasks": [
+        "T04",
+        "T05",
+        "T13"
+      ],
+      "kind": "research_model_or_metric",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-273",
+      "name": "DBCNN",
+      "area": "quality",
+      "tasks": [
+        "T04",
+        "T05",
+        "T13"
+      ],
+      "kind": "research_model_or_metric",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-274",
+      "name": "UIQA",
+      "area": "quality",
+      "tasks": [
+        "T04",
+        "T05",
+        "T13"
+      ],
+      "kind": "research_model_or_metric",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "exact_paper_project_version_or_identity_unresolved"
+    },
+    {
+      "id": "POOL-275",
+      "name": "LPIPS",
+      "area": "quality",
+      "tasks": [
+        "T04",
+        "T05",
+        "T13"
+      ],
+      "kind": "research_model_or_metric",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending",
+      "applicability_note": "reference-based metric; not standalone no-reference photo quality score"
+    },
+    {
+      "id": "POOL-276",
+      "name": "DISTS",
+      "area": "quality",
+      "tasks": [
+        "T04",
+        "T05",
+        "T13"
+      ],
+      "kind": "research_model_or_metric",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending",
+      "applicability_note": "reference-based metric; not standalone no-reference photo quality score"
+    },
+    {
+      "id": "POOL-277",
+      "name": "AHIQ",
+      "area": "quality",
+      "tasks": [
+        "T04",
+        "T05",
+        "T13"
+      ],
+      "kind": "research_model_or_metric",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending",
+      "applicability_note": "reference-based metric; not standalone no-reference photo quality score"
+    },
+    {
+      "id": "POOL-278",
+      "name": "RankIQA",
+      "area": "quality",
+      "tasks": [
+        "T04",
+        "T05",
+        "T13"
+      ],
+      "kind": "research_model_or_metric",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-279",
+      "name": "NR-IQA-AGM",
+      "area": "quality",
+      "tasks": [
+        "T04",
+        "T05",
+        "T13"
+      ],
+      "kind": "research_model_or_metric",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "exact_paper_project_version_or_identity_unresolved"
+    },
+    {
+      "id": "POOL-280",
+      "name": "Apple FastVLM",
+      "area": "multimodal",
+      "tasks": [
+        "T02",
+        "T06",
+        "T07",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "model_family",
+      "priority": "early_screen",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending",
+      "aliases": [
+        "FastVLM"
+      ]
+    },
+    {
+      "id": "POOL-281",
+      "name": "SmolVLM",
+      "area": "multimodal",
+      "tasks": [
+        "T02",
+        "T06",
+        "T07",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "model_family",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-282",
+      "name": "SmolVLM2",
+      "area": "multimodal",
+      "tasks": [
+        "T02",
+        "T06",
+        "T07",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "model_family",
+      "priority": "early_screen",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-283",
+      "name": "Moondream",
+      "area": "multimodal",
+      "tasks": [
+        "T02",
+        "T06",
+        "T07",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "model_family",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-284",
+      "name": "Moondream 3.1",
+      "area": "multimodal",
+      "tasks": [
+        "T02",
+        "T06",
+        "T07",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "model_family",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "exact_paper_project_version_or_identity_unresolved"
+    },
+    {
+      "id": "POOL-285",
+      "name": "MiniCPM-V",
+      "area": "multimodal",
+      "tasks": [
+        "T02",
+        "T06",
+        "T07",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "model_family",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-286",
+      "name": "MiniCPM-o",
+      "area": "multimodal",
+      "tasks": [
+        "T02",
+        "T06",
+        "T07",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "model_family",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-287",
+      "name": "InternVL2",
+      "area": "multimodal",
+      "tasks": [
+        "T02",
+        "T06",
+        "T07",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "model_family",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-288",
+      "name": "InternVL3",
+      "area": "multimodal",
+      "tasks": [
+        "T02",
+        "T06",
+        "T07",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "model_family",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-289",
+      "name": "MobileVLM",
+      "area": "multimodal",
+      "tasks": [
+        "T02",
+        "T06",
+        "T07",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "model_family",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-290",
+      "name": "Gemma 3",
+      "area": "multimodal",
+      "tasks": [
+        "T02",
+        "T06",
+        "T07",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "model_family",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-291",
+      "name": "Gemma 3n",
+      "area": "multimodal",
+      "tasks": [
+        "T02",
+        "T06",
+        "T07",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "model_family",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-292",
+      "name": "Molmo",
+      "area": "multimodal",
+      "tasks": [
+        "T02",
+        "T06",
+        "T07",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "model_family",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-293",
+      "name": "Qwen2.5-VL",
+      "area": "multimodal",
+      "tasks": [
+        "T02",
+        "T06",
+        "T07",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "model_family",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-294",
+      "name": "Qwen3-VL",
+      "area": "multimodal",
+      "tasks": [
+        "T02",
+        "T06",
+        "T07",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "model_family",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-295",
+      "name": "Phi-4 Multimodal",
+      "area": "multimodal",
+      "tasks": [
+        "T02",
+        "T06",
+        "T07",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "model_family",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-296",
+      "name": "SAIL-VL2",
+      "area": "multimodal",
+      "tasks": [
+        "T02",
+        "T06",
+        "T07",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "model_family",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-297",
+      "name": "Kimi-VL",
+      "area": "multimodal",
+      "tasks": [
+        "T02",
+        "T06",
+        "T07",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "model_family",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-298",
+      "name": "EfficientViM",
+      "area": "mobile",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model_family",
+      "priority": "early_screen",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-299",
+      "name": "SHViT",
+      "area": "mobile",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model_family",
+      "priority": "early_screen",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-300",
+      "name": "SwiftFormer",
+      "area": "mobile",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model_family",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-301",
+      "name": "FasterNet",
+      "area": "mobile",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model_family",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-302",
+      "name": "MambaOut",
+      "area": "mobile",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model_family",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-303",
+      "name": "MambaVision",
+      "area": "mobile",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model_family",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-304",
+      "name": "EfficientFormerV2",
+      "area": "mobile",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model_family",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-305",
+      "name": "RepGhostNet",
+      "area": "mobile",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model_family",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-306",
+      "name": "Next-ViT",
+      "area": "mobile",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model_family",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-307",
+      "name": "PoolFormer",
+      "area": "mobile",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model_family",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-308",
+      "name": "ConvFormer",
+      "area": "mobile",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model_family",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-309",
+      "name": "CAFormer",
+      "area": "mobile",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model_family",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-310",
+      "name": "DaViT",
+      "area": "mobile",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model_family",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-311",
+      "name": "FocalNet",
+      "area": "mobile",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model_family",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-312",
+      "name": "GCViT",
+      "area": "mobile",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model_family",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-313",
+      "name": "HGNetV2",
+      "area": "mobile",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model_family",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-314",
+      "name": "InceptionNeXt",
+      "area": "mobile",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model_family",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-315",
+      "name": "PVTv2",
+      "area": "mobile",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model_family",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-316",
+      "name": "ReXNet",
+      "area": "mobile",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model_family",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-317",
+      "name": "TResNet",
+      "area": "mobile",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model_family",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-318",
+      "name": "RegNet",
+      "area": "mobile",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model_family",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-319",
+      "name": "NFNet",
+      "area": "mobile",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model_family",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-320",
+      "name": "CoAtNet",
+      "area": "mobile",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model_family",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-321",
+      "name": "MobileNetV5",
+      "area": "mobile",
+      "tasks": [
+        "T02",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "model_family",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "exact_paper_project_version_or_identity_unresolved"
+    },
+    {
+      "id": "POOL-322",
+      "name": "OpenEmbed",
+      "area": "search",
+      "tasks": [
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "research_model_or_method",
+      "priority": "early_screen",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "exact_paper_project_version_or_identity_unresolved"
+    },
+    {
+      "id": "POOL-323",
+      "name": "VLM2Vec",
+      "area": "search",
+      "tasks": [
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "research_model_or_method",
+      "priority": "early_screen",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-324",
+      "name": "VLM2Vec-V2",
+      "area": "search",
+      "tasks": [
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "research_model_or_method",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-325",
+      "name": "WeMM-Embedding",
+      "area": "search",
+      "tasks": [
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "research_model_or_method",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "exact_paper_project_version_or_identity_unresolved"
+    },
+    {
+      "id": "POOL-326",
+      "name": "MM-Embed",
+      "area": "search",
+      "tasks": [
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "research_model_or_method",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-327",
+      "name": "GME",
+      "area": "search",
+      "tasks": [
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "research_model_or_method",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-328",
+      "name": "Qwen3-VL-Embedding",
+      "area": "search",
+      "tasks": [
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "research_model_or_method",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-329",
+      "name": "Nomic Embed Multimodal",
+      "area": "search",
+      "tasks": [
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "research_model_or_method",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-330",
+      "name": "Omni-Embed-Nemotron",
+      "area": "search",
+      "tasks": [
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "research_model_or_method",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-331",
+      "name": "Tianmu-Emb-Uni",
+      "area": "search",
+      "tasks": [
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "research_model_or_method",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "exact_paper_project_version_or_identity_unresolved"
+    },
+    {
+      "id": "POOL-332",
+      "name": "Magic-MM-Embedding",
+      "area": "search",
+      "tasks": [
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "research_model_or_method",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "exact_paper_project_version_or_identity_unresolved"
+    },
+    {
+      "id": "POOL-333",
+      "name": "UniME-V2",
+      "area": "search",
+      "tasks": [
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "research_model_or_method",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "exact_paper_project_version_or_identity_unresolved"
+    },
+    {
+      "id": "POOL-334",
+      "name": "UniVL-DR",
+      "area": "search",
+      "tasks": [
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "research_model_or_method",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "exact_paper_project_version_or_identity_unresolved"
+    },
+    {
+      "id": "POOL-335",
+      "name": "M3DR",
+      "area": "search",
+      "tasks": [
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "kind": "research_model_or_method",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "exact_paper_project_version_or_identity_unresolved"
+    },
+    {
+      "id": "POOL-336",
+      "name": "Moment-DETR",
+      "area": "video",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "research_model_or_method",
+      "priority": "early_screen",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-337",
+      "name": "QD-DETR",
+      "area": "video",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "research_model_or_method",
+      "priority": "early_screen",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-338",
+      "name": "CG-DETR",
+      "area": "video",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "research_model_or_method",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-339",
+      "name": "TR-DETR",
+      "area": "video",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "research_model_or_method",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-340",
+      "name": "EaTR",
+      "area": "video",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "research_model_or_method",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-341",
+      "name": "UVCOM",
+      "area": "video",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "research_model_or_method",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-342",
+      "name": "TaskWeave",
+      "area": "video",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "research_model_or_method",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-343",
+      "name": "VideoLights",
+      "area": "video",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "research_model_or_method",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-344",
+      "name": "MomentMamba",
+      "area": "video",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "research_model_or_method",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-345",
+      "name": "TDP-DETR",
+      "area": "video",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "research_model_or_method",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending"
+    },
+    {
+      "id": "POOL-346",
+      "name": "CoSTL",
+      "area": "video",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "research_model_or_method",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "exact_paper_project_version_or_identity_unresolved"
+    },
+    {
+      "id": "POOL-347",
+      "name": "SDST",
+      "area": "video",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "research_model_or_method",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "exact_paper_project_version_or_identity_unresolved"
+    },
+    {
+      "id": "POOL-348",
+      "name": "OmniShotCut",
+      "area": "video",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "research_model_or_method",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "exact_paper_project_version_or_identity_unresolved"
+    },
+    {
+      "id": "POOL-349",
+      "name": "Energy-Based Shot Assembly",
+      "area": "video",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "research_model_or_method",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "exact_paper_project_version_or_identity_unresolved"
+    },
+    {
+      "id": "POOL-350",
+      "name": "Learning Video-Story Composition",
+      "area": "video",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "research_model_or_method",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "exact_paper_project_version_or_identity_unresolved"
+    },
+    {
+      "id": "POOL-351",
+      "name": "Automated Movie Trailer Generation",
+      "area": "video",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "research_model_or_method",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "pending_exact_source_license_runtime_and_scope_review",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "exact_paper_project_version_or_identity_unresolved"
+    },
+    {
+      "id": "POOL-352",
+      "name": "Immich",
+      "area": "systems",
+      "tasks": [
+        "T01",
+        "T03",
+        "T06",
+        "T09",
+        "T10",
+        "T11",
+        "T13",
+        "T14"
+      ],
+      "kind": "software_reference",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "reference_or_discovery_only_until_specific_eligible_method_identified",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "conversation_supplied_source_lead_not_independently_reverified",
+      "source_lead": "https://github.com/immich-app/immich",
+      "applicability_note": "lawful public-fixture functional/architecture comparison only; no deployment requiring new server/account in Albumist, no external private-data transfer"
+    },
+    {
+      "id": "POOL-353",
+      "name": "PhotoPrism",
+      "area": "systems",
+      "tasks": [
+        "T01",
+        "T03",
+        "T06",
+        "T09",
+        "T10",
+        "T11",
+        "T13",
+        "T14"
+      ],
+      "kind": "software_reference",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "reference_or_discovery_only_until_specific_eligible_method_identified",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "conversation_supplied_source_lead_not_independently_reverified",
+      "source_lead": "https://github.com/photoprism/photoprism",
+      "applicability_note": "lawful public-fixture functional/architecture comparison only; no deployment requiring new server/account in Albumist, no external private-data transfer"
+    },
+    {
+      "id": "POOL-354",
+      "name": "LibrePhotos",
+      "area": "systems",
+      "tasks": [
+        "T01",
+        "T03",
+        "T06",
+        "T09",
+        "T10",
+        "T11",
+        "T13",
+        "T14"
+      ],
+      "kind": "software_reference",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "reference_or_discovery_only_until_specific_eligible_method_identified",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "conversation_supplied_source_lead_not_independently_reverified",
+      "source_lead": "https://github.com/LibrePhotos/librephotos",
+      "applicability_note": "lawful public-fixture functional/architecture comparison only; no deployment requiring new server/account in Albumist, no external private-data transfer"
+    },
+    {
+      "id": "POOL-355",
+      "name": "digiKam",
+      "area": "systems",
+      "tasks": [
+        "T01",
+        "T03",
+        "T06",
+        "T09",
+        "T10",
+        "T11",
+        "T13",
+        "T14"
+      ],
+      "kind": "software_reference",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "reference_or_discovery_only_until_specific_eligible_method_identified",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "conversation_supplied_source_lead_not_independently_reverified",
+      "source_lead": "https://www.digikam.org/",
+      "applicability_note": "lawful public-fixture functional/architecture comparison only; no deployment requiring new server/account in Albumist, no external private-data transfer"
+    },
+    {
+      "id": "POOL-356",
+      "name": "SelfPhotos",
+      "area": "systems",
+      "tasks": [
+        "T01",
+        "T03",
+        "T06",
+        "T09",
+        "T10",
+        "T11",
+        "T13",
+        "T14"
+      ],
+      "kind": "software_reference",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "reference_or_discovery_only_until_specific_eligible_method_identified",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "exact_paper_project_version_or_identity_unresolved",
+      "applicability_note": "lawful public-fixture functional/architecture comparison only; no deployment requiring new server/account in Albumist, no external private-data transfer"
+    },
+    {
+      "id": "POOL-357",
+      "name": "Lap",
+      "area": "systems",
+      "tasks": [
+        "T01",
+        "T03",
+        "T06",
+        "T09",
+        "T10",
+        "T11",
+        "T13",
+        "T14"
+      ],
+      "kind": "software_reference",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "reference_or_discovery_only_until_specific_eligible_method_identified",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "exact_paper_project_version_or_identity_unresolved",
+      "applicability_note": "lawful public-fixture functional/architecture comparison only; no deployment requiring new server/account in Albumist, no external private-data transfer"
+    },
+    {
+      "id": "POOL-358",
+      "name": "Photonix",
+      "area": "systems",
+      "tasks": [
+        "T01",
+        "T03",
+        "T06",
+        "T09",
+        "T10",
+        "T11",
+        "T13",
+        "T14"
+      ],
+      "kind": "software_reference",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "reference_or_discovery_only_until_specific_eligible_method_identified",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending",
+      "applicability_note": "lawful public-fixture functional/architecture comparison only; no deployment requiring new server/account in Albumist, no external private-data transfer"
+    },
+    {
+      "id": "POOL-359",
+      "name": "Ente Photos",
+      "area": "systems",
+      "tasks": [
+        "T01",
+        "T03",
+        "T06",
+        "T09",
+        "T10",
+        "T11",
+        "T13",
+        "T14"
+      ],
+      "kind": "software_reference",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "reference_or_discovery_only_until_specific_eligible_method_identified",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending",
+      "applicability_note": "lawful public-fixture functional/architecture comparison only; no deployment requiring new server/account in Albumist, no external private-data transfer"
+    },
+    {
+      "id": "POOL-360",
+      "name": "Photoview",
+      "area": "systems",
+      "tasks": [
+        "T01",
+        "T03",
+        "T06",
+        "T09",
+        "T10",
+        "T11",
+        "T13",
+        "T14"
+      ],
+      "kind": "software_reference",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "reference_or_discovery_only_until_specific_eligible_method_identified",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending",
+      "applicability_note": "lawful public-fixture functional/architecture comparison only; no deployment requiring new server/account in Albumist, no external private-data transfer"
+    },
+    {
+      "id": "POOL-361",
+      "name": "HomeGallery",
+      "area": "systems",
+      "tasks": [
+        "T01",
+        "T03",
+        "T06",
+        "T09",
+        "T10",
+        "T11",
+        "T13",
+        "T14"
+      ],
+      "kind": "software_reference",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "reference_or_discovery_only_until_specific_eligible_method_identified",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending",
+      "applicability_note": "lawful public-fixture functional/architecture comparison only; no deployment requiring new server/account in Albumist, no external private-data transfer"
+    },
+    {
+      "id": "POOL-362",
+      "name": "Damselfly",
+      "area": "systems",
+      "tasks": [
+        "T01",
+        "T03",
+        "T06",
+        "T09",
+        "T10",
+        "T11",
+        "T13",
+        "T14"
+      ],
+      "kind": "software_reference",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "reference_or_discovery_only_until_specific_eligible_method_identified",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending",
+      "applicability_note": "lawful public-fixture functional/architecture comparison only; no deployment requiring new server/account in Albumist, no external private-data transfer"
+    },
+    {
+      "id": "POOL-363",
+      "name": "Piwigo",
+      "area": "systems",
+      "tasks": [
+        "T01",
+        "T03",
+        "T06",
+        "T09",
+        "T10",
+        "T11",
+        "T13",
+        "T14"
+      ],
+      "kind": "software_reference",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "reference_or_discovery_only_until_specific_eligible_method_identified",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending",
+      "applicability_note": "lawful public-fixture functional/architecture comparison only; no deployment requiring new server/account in Albumist, no external private-data transfer"
+    },
+    {
+      "id": "POOL-364",
+      "name": "Montage AI",
+      "area": "systems",
+      "tasks": [
+        "T01",
+        "T03",
+        "T06",
+        "T09",
+        "T10",
+        "T11",
+        "T13",
+        "T14"
+      ],
+      "kind": "software_reference",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "reference_or_discovery_only_until_specific_eligible_method_identified",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "primary_source_verification_pending",
+      "applicability_note": "lawful public-fixture functional/architecture comparison only; no deployment requiring new server/account in Albumist, no external private-data transfer"
+    },
+    {
+      "id": "POOL-365",
+      "name": "Awesome Image Matching",
+      "area": "discovery",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "research_archive",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "reference_or_discovery_only_until_specific_eligible_method_identified",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "conversation_supplied_source_lead_not_independently_reverified",
+      "source_lead": "https://github.com/ericzzj1989/Awesome-Image-Matching"
+    },
+    {
+      "id": "POOL-366",
+      "name": "Awesome Visual Place Recognition",
+      "area": "discovery",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "research_archive",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "reference_or_discovery_only_until_specific_eligible_method_identified",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "conversation_supplied_source_lead_not_independently_reverified",
+      "source_lead": "https://github.com/gmberton/awesome-Visual-Place-Recognition"
+    },
+    {
+      "id": "POOL-367",
+      "name": "Image Matching Models",
+      "area": "discovery",
+      "tasks": [
+        "T03",
+        "T08"
+      ],
+      "kind": "research_archive",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "reference_or_discovery_only_until_specific_eligible_method_identified",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "conversation_supplied_source_lead_not_independently_reverified",
+      "source_lead": "https://github.com/sirbastiano/image-matching-models"
+    },
+    {
+      "id": "POOL-368",
+      "name": "Awesome Image Quality Assessment",
+      "area": "discovery",
+      "tasks": [
+        "T04",
+        "T05"
+      ],
+      "kind": "research_archive",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "reference_or_discovery_only_until_specific_eligible_method_identified",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "conversation_supplied_source_lead_not_independently_reverified",
+      "source_lead": "https://github.com/chaofengc/Awesome-Image-Quality-Assessment"
+    },
+    {
+      "id": "POOL-369",
+      "name": "Awesome Video Editing",
+      "area": "discovery",
+      "tasks": [
+        "T12",
+        "T13"
+      ],
+      "kind": "research_archive",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "reference_or_discovery_only_until_specific_eligible_method_identified",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "conversation_supplied_source_lead_not_independently_reverified",
+      "source_lead": "https://github.com/wentianli/awesome-video-editing"
+    },
+    {
+      "id": "POOL-370",
+      "name": "Awesome Unified Embedding",
+      "area": "discovery",
+      "tasks": [
+        "T10",
+        "T11"
+      ],
+      "kind": "research_archive",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "reference_or_discovery_only_until_specific_eligible_method_identified",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "conversation_supplied_source_lead_not_independently_reverified",
+      "source_lead": "https://github.com/yunzeliu/awesome-unified-embedding"
+    },
+    {
+      "id": "POOL-371",
+      "name": "Apple AI/ML Research",
+      "area": "discovery",
+      "tasks": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "research_archive",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "reference_or_discovery_only_until_specific_eligible_method_identified",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "conversation_supplied_source_lead_not_independently_reverified",
+      "source_lead": "https://github.com/apple-aiml-research"
+    },
+    {
+      "id": "POOL-372",
+      "name": "TIMM",
+      "area": "discovery",
+      "tasks": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "kind": "research_archive",
+      "priority": "normal",
+      "prior_overlap": "reconcile_with_existing_registry",
+      "status": "intake_only",
+      "eligibility": "reference_or_discovery_only_until_specific_eligible_method_identified",
+      "round": null,
+      "intake_batch": "owner_research_projects_2026-12-10",
+      "source_status": "conversation_supplied_source_lead_not_independently_reverified",
+      "source_lead": "https://github.com/huggingface/pytorch-image-models"
     }
   ],
   "hybrid_hypotheses": [
@@ -4010,8 +6713,22 @@
     }
   ],
   "counts": {
-    "named_entries": 234,
+    "named_entries": 372,
     "hybrid_hypotheses": 14,
-    "prior_overlap_flagged": 11
-  }
+    "prior_overlap_flagged": 11,
+    "research_extension_entries": 138,
+    "research_archives": 8,
+    "additional_software_references": 13
+  },
+  "intake_extensions": [
+    {
+      "date": "2026-12-10",
+      "owner_instruction": "Aufnehmen",
+      "previous_blob": "fe214e1e95ef5f097cc4d9524fc421e433cec8ec",
+      "added": 138,
+      "first": "POOL-235",
+      "last": "POOL-372",
+      "scope": "All unique named leads from the Geheimtipps/Forschungsprojekte answer. Source claims and versions remain unverified where indicated. Includes aliases, no duplicate Photo Story, SelaVPR++, MASt3R, DUSt3R or favorites."
+    }
+  ]
 }
