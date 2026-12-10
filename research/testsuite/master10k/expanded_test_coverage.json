@@ -296,7 +296,7 @@
   },
   "requirements": {
     "all_eligible_full_applicable_corpus": true,
-    "real_natural_minimum": 10000,
+    "real_natural_minimum": 30000,
     "physical_git_real_minimum": 2000,
     "rounds": 3,
     "round2_min_distinct": 10,
@@ -320,7 +320,8 @@
       "native_device",
       "independent_review"
     ],
-    "no_additional_cost": true
+    "no_additional_cost": true,
+    "data_target_extension": "governance/CAMPAIGN_30K_EXTENSION.md"
   },
   "known_route_evidence": {
     "specialist_candidates_blob": "661adb0ed47673a468936475fe81a39fb98f76a2",
