@@ -7,6 +7,8 @@ import argparse,hashlib,json,sys,itertools
 from pathlib import Path
 import numpy as np
 ARMS=("classical","resnet50","dinov2","siglip2")
+def feature_arms(policy):
+ a=tuple(policy.get("feature_arms",ARMS));need(a in (ARMS,ARMS+("tinyclip",)),"unsupported feature arm registry");return a
 def need(x,msg):
  if not x:raise ValueError(msg)
 def sha(p):
@@ -71,14 +73,15 @@ def f1(c):
 def metrics(y,s):
  c=counts(y,s);fs=[f1(counts(y[:,j],s[:,j])) for j in range(y.shape[1])]
  return {"micro_f1":f1(c),"macro_f1":float(np.mean([v for v in fs if v is not None])) if any(v is not None for v in fs) else None,"tp_fp_fn_tn":c.tolist(),"known_labels":int(np.sum(y!=-1)),"unknown_labels":int(np.sum(y==-1)),"images":len(y),"classes":y.shape[1],"classes_with_defined_f1":sum(v is not None for v in fs)}
-def candidates():
- out={a:[float(a==b) for b in ARMS] for a in ARMS}
- for i,j in itertools.combinations(range(len(ARMS)),2):
+def candidates(arms=ARMS):
+ out={a:[float(a==b) for b in arms] for a in arms}
+ for i,j in itertools.combinations(range(len(arms)),2):
   for w in (.25,.5,.75):
-   z=[0.]*len(ARMS);z[i]=w;z[j]=1-w;out[f"{ARMS[i]}+{ARMS[j]}:{w}"]=z
- out["equal-all"]=[.25]*4;return out
+   z=[0.]*len(arms);z[i]=w;z[j]=1-w;out[f"{arms[i]}+{arms[j]}:{w}"]=z
+ out["equal-all"]=[1/len(arms)]*len(arms);return out
 def fusion(scores,w):return sum(float(a)*x for a,x in zip(w,scores))
-def select(rows,features,min_groups=5):
+def select(rows,features,min_groups=5,arms=ARMS):
+ need(len(features)==len(arms),"feature family coverage")
  di,dy,classes=labelled(rows,"dev");g=component_ids(rows,di);keep=eligible(dy,g,min_groups)
  need(len(keep)>0,"no sufficiently supported development class")
  excluded=[x for j,x in enumerate(classes) if j not in set(keep)];classes=[classes[j] for j in keep];dy=dy[:,keep]
@@ -86,11 +89,11 @@ def select(rows,features,min_groups=5):
  need(np.any(vy==1) and np.any(vy==0),"validation missing known positives or negatives")
  ds=[train_scores(x,di,dy,g,di) for x in features];vs=[train_scores(x,di,dy,g,vi) for x in features]
  # Training-set scores are descriptive only. No selection on same-data fit metrics.
- dev_desc={a:metrics(dy,s) for a,s in zip(ARMS,ds)}
- results={k:metrics(vy,fusion(vs,w)) for k,w in candidates().items()}
+ dev_desc={a:metrics(dy,s) for a,s in zip(arms,ds)}
+ results={k:metrics(vy,fusion(vs,w)) for k,w in candidates(arms).items()}
  rank=sorted(results,key=lambda k:(-(results[k]["micro_f1"] if results[k]["micro_f1"] is not None else -1),k))
- baseline=next(k for k in rank if k in ARMS)
- return {"status":"T02_VALIDATION_SELECTED_NOT_CONFIRMED","classes":classes,"excluded_dev_classes":excluded,"min_dev_groups_per_label_value":min_groups,"train_descriptive":dev_desc,"validation":results,"rank":rank,"baseline":baseline,"finalist":rank[0],"weights":candidates(),"dev_rows":len(di),"validation_rows":len(vi),"dev_groups":len(set(g)),"validation_groups":len(set(component_ids(rows,vi))),"threshold":.5,"primary_metric":"micro_f1","limitations":"Open Images verified label subset only, full image features but not every image labelled. No detection, localization, source-held-out claim, or release decision. Validation selection descriptive; holdout untouched by select."}
+ baseline=next(k for k in rank if k in arms)
+ return {"status":"T02_VALIDATION_SELECTED_NOT_CONFIRMED","classes":classes,"excluded_dev_classes":excluded,"min_dev_groups_per_label_value":min_groups,"train_descriptive":dev_desc,"validation":results,"rank":rank,"baseline":baseline,"finalist":rank[0],"weights":candidates(arms),"dev_rows":len(di),"validation_rows":len(vi),"dev_groups":len(set(g)),"validation_groups":len(set(component_ids(rows,vi))),"threshold":.5,"primary_metric":"micro_f1","limitations":"Open Images verified label subset only, full image features but not every image labelled. No detection, localization, source-held-out claim, or release decision. Validation selection descriptive; holdout untouched by select."}
 def confirm(rows,features,lock,margin,seed=32,reps=2000):
  need(lock["status"]=="T02_VALIDATION_SELECTED_NOT_CONFIRMED" and 0<=margin<=1 and reps>=1000,"bad lock policy")
  di,dy,_=labelled(rows,"dev",lock["classes"]);hi,hy,_=labelled(rows,"holdout",lock["classes"]);g=component_ids(rows,di);hg=component_ids(rows,hi)
@@ -111,16 +114,18 @@ def main():
  need(pol["min_dev_groups_per_label_value"]>=5 and 0<=pol["margin"]<=1 and pol["bootstrap_reps"]>=1000,"weak policy")
  state=json.loads((a.out/"state.json").read_text());g=state["stages"]["corpus-gate"];need(g["status"]=="COMPLETE","gate incomplete")
  rows=[x for x in m["rows"] if x["kind"] in ("natural_photo","catalog","document_photo","document_scan","screenshot","synthetic")]
- arr=[];pins={}
- for arm in ARMS:
+ arms=feature_arms(pol);arr=[];pins={}
+ for arm in arms:
   z,h=load_features(a.out,mh,rows,arm);arr.append(z);pins[arm]=h
  identity={"manifest_sha256":mh,"policy_sha256":sha(a.policy),"code_sha256":sha(Path(__file__)),"feature_checkpoints":pins,"numpy":np.__version__}
- if a.phase=="select":result=select(rows,arr,pol["min_dev_groups_per_label_value"])
+ fixed={k:pol[k] for k in ("primary_metric","min_dev_groups_per_label_value","margin","bootstrap_reps","seed")}
+ if "feature_arms" in pol:fixed["feature_arms"]=list(arms)
+ if a.phase=="select":result=select(rows,arr,pol["min_dev_groups_per_label_value"],arms)
  else:
   need(a.lock is not None and pol.get("reviewed_selection_sha256")==sha(a.lock),"holdout not authorized by reviewed selection pin")
-  lock=json.loads(a.lock.read_text());need(lock["identity"]["manifest_sha256"]==mh and lock["identity"]["code_sha256"]==identity["code_sha256"] and lock["identity"]["feature_checkpoints"]==pins and lock["locked_policy"]=={k:pol[k] for k in ("primary_metric","min_dev_groups_per_label_value","margin","bootstrap_reps","seed")},"lock changed")
+  lock=json.loads(a.lock.read_text());need(lock["identity"]["manifest_sha256"]==mh and lock["identity"]["code_sha256"]==identity["code_sha256"] and lock["identity"]["feature_checkpoints"]==pins and lock["locked_policy"]==fixed,"lock changed")
   result=confirm(rows,arr,lock,pol["margin"],pol["seed"],pol["bootstrap_reps"])
- result["identity"]=identity;result["locked_policy"]={k:pol[k] for k in ("primary_metric","min_dev_groups_per_label_value","margin","bootstrap_reps","seed")}
+ result["identity"]=identity;result["locked_policy"]=fixed
  f=a.work/("T02-"+a.phase+"-"+a.report.stem+".json")
  with f.open("x") as h:json.dump(result,h,indent=2)
  with a.report.open("x") as h:json.dump({"status":result["status"],"complete":True,"artifacts":{str(f.relative_to(a.out)):sha(f)}},h,indent=2)
