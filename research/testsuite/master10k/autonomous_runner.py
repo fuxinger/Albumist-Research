@@ -65,8 +65,8 @@ def supervise(project, source, state, launch=None, basic_free=False, budget=600)
             result["open_gates"] = [k for k in GATES if a.get(k) is not True]
             require(not result["open_gates"], "actual corpus reviews and model authorization incomplete")
             require(launch is not None, "no reviewed launch contract")
-            require(a.get("approved_natural_rows", 0) >= 10000 and
-                    a.get("physical_rights_cleared_git_photos", 0) >= 2000, "minimum real data")
+            require(a.get("approved_natural_rows", 0) >= 30000 and
+                    a.get("physical_rights_cleared_git_photos", 0) >= 2000, "minimum reviewed real data: 30000 natural / 2000 physical Git")
             require(basic_free is True, "current no-extra-cost entitlement not confirmed by supervisor")
             registry_path = inside(source, spec["registry_path"])
             require(sha(registry_path) == spec["registry_sha256"], "registry digest")
