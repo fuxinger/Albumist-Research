@@ -51,7 +51,7 @@ def main():
  for bundle in a.specialist_bundle:
   bundle=bundle.resolve();br=str(bundle.relative_to(root));bb,plan,*_=inspect_specialist(root,bundle,manifest);script=here/"specialist_run.py";sr=str(script.relative_to(root))
   inputs={**bb["inputs"],rel:sha(manifest),br:sha(bundle),sr:sha(script)}
-  for n in ("campaign_runner.py","specialist_candidates.py","evaluate_native.py"):
+  for n in ("campaign_runner.py","specialist_candidates.py","evaluate_native.py","portable_media_probe.py"):
    f=here/n;inputs[str(f.relative_to(root))]=sha(f)
   stages.append({"id":plan["task"]+"-specialist-"+plan["split"]+"-"+sha(bundle)[:12],"kind":"command","depends":["corpus-gate"],"reviewed":True,"script":sr,"inputs":inputs,"args":["--root","@ROOT@","--bundle","@ROOT@/"+br,"--manifest","@ROOT@/"+rel,"--corpus-root",str(a.corpus_root.resolve()),"--out","@OUT@","--work","@WORK@","--report","@REPORT@"],"timeout":720,"report_status":"SPECIALIST_EVALUATED_NOT_ACCEPTED"})
  from learned_probe import inspect as inspect_learned
