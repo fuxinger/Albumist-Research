@@ -1,0 +1,13 @@
+{
+  "arm": "resnet50",
+  "shape": [
+    96,
+    2048
+  ],
+  "weights_sha256": "11ad3fa62ca79e40addfd354a8ec4b7c75143b3038b8d2a807fbc68deab379ca",
+  "feature_sha256": "af15561a300aa5da36dac642e46d8cb5251523f8b464ef3491f41805f7299bd7",
+  "torch": "2.12.0+cu130",
+  "load_seconds": 11.977896210999461,
+  "forward_and_preprocess_seconds": 26.95342804000029,
+  "peak_rss_kib": 874100
+}
