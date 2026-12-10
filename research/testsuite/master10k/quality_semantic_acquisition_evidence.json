@@ -1,0 +1,195 @@
+{
+  "scope": "Actual data source acquisition, license source check and run status. No real model benchmark or final rights/privacy approval.",
+  "license_findings": [
+    {
+      "candidate": "MobileCLIP/MobileCLIP2",
+      "source": "https://github.com/apple-aiml-research/ml-mobileclip/blob/48faa0fea4b08d74188b3841771aca6ff2c92852/LICENSE_MODELS",
+      "blob": "2b55aced2f91ede627cd778600eb1ac4d8ce0bb9",
+      "finding": "Publisher restricts model weights and derivatives to non-commercial scientific research; expressly excludes product development/commercial use. Not eligible as product candidate under current terms. Do not execute for product-directed research without compatible permission."
+    },
+    {
+      "candidate": "IQA-PyTorch",
+      "source": "https://github.com/chaofengc/IQA-PyTorch/blob/main/pyproject.toml",
+      "finding": "Publisher declares PolyForm-Noncommercial-1.0.0, README notes additional NTU S-Lab terms. Do not adopt as product library. Use original individual model sources and separately assess weights/training overlap."
+    },
+    {
+      "candidate": "MUSIQ",
+      "source": "https://github.com/google-research/google-research/tree/cd1487a47bbe6d08ab025cd7a522ca3da0c79a58/musiq",
+      "readme_blob": "6a557d5cdd23d4e82ec22613b7293d105c9b05ac",
+      "finding": "Original Google Research code Apache-2.0; official separate checkpoints for AVA, KonIQ, PaQ2PiQ, SPAQ. Exact checkpoint rights/runtime and training overlap not yet verified; KonIQ-trained model not a clean independent KonIQ evaluation without original split proof."
+    },
+    {
+      "candidate": "TinyCLIP-8M-16-Text-3M",
+      "source": "https://huggingface.co/wkcn/TinyCLIP-ViT-8M-16-Text-3M-YFCC15M",
+      "finding": "Author model page declares MIT; exact revision, safe artifact and upstream terms separately checked in acquisition run. No product approval yet."
+    }
+  ],
+  "alternative_quality_dataset_source": {
+    "url": "https://darus.uni-stuttgart.de/dataset.xhtml?persistentId=doi%3A10.18419%2Fdarus-2435&version=1.0",
+    "finding": "Official university repository alternative to timed-out source, 512x384 zip published MD5 dc213332574e8431a86c7ff34e1fa924; custom dataset terms must be inspected before use. Not acquired."
+  },
+  "runs": [
+    {
+      "runId": "c7afa5ea-1486-41ff-84bb-109c67e27643",
+      "status": "success",
+      "error": null,
+      "path": "master10k_quality_reference/summary.json",
+      "summary": {
+        "scope": "Source annotations and same-original-ID overlap only; no verified image-pixel equivalence, ratings transfer or model results.",
+        "files": {
+          "koniq_author.csv": {
+            "url": "https://raw.githubusercontent.com/subpic/koniq/1c271570ac83aeb6aa8e7ff25449f3299b0d2e53/metadata/koniq10k_distributions_sets.csv",
+            "sha256": "d0bd1ad54a60bc36fe172049e46ac76c83554e50ab84acebfd47b82b3e698a0a",
+            "bytes": 1147194,
+            "columns": [
+              "image_name",
+              "c1",
+              "c2",
+              "c3",
+              "c4",
+              "c5",
+              "c_total",
+              "MOS",
+              "SD",
+              "set"
+            ]
+          }
+        },
+        "errors": {
+          "koniqpp.csv": "<urlopen error timed out>"
+        },
+        "source_pins": {
+          "openimages33/rows.jsonl": "2c01d4464f4b8439073c7b894ad9539a0ef920429e09026aa6cce70da2e05a99",
+          "openimages33_shard_1500_4000/rows.jsonl": "47419c917e9a21882f18af19246615f0dfa9d7ebae2e1a4ca65ee618bb2b4c3f",
+          "openimages33_shard_4000_6500/rows.jsonl": "1af82d6eab1d827c58558167c312914f6aabff750fbd786f890ff6923b3b8963",
+          "openimages33_shard_6500_9000/rows.jsonl": "18f74f4e4387988cfdd7b3d815f052ad5ea4449de9ac1dc59d6c61deeb82f217",
+          "openimages33_parallel_tail/rows.jsonl": "579a90287cc16e86ce7ac3bd414f46fd9b3a28661361dd4672b830a8b70632da"
+        },
+        "indexed_flickr_ids": 10604,
+        "koniq_author.csv": {
+          "valid_rows": 10073,
+          "invalid_rows": 0,
+          "score_range": [
+            3.91176470588,
+            88.3888888889
+          ],
+          "original_published_splits": {
+            "training": 7058,
+            "test": 2015,
+            "validation": 1000
+          },
+          "matching_source_ids": 2,
+          "matching_records": 2,
+          "overlap_sha256": "c00d7d414c391e2b804fde45f3af16a3469cb21155a10a093a5fee49093a5a0c",
+          "warning": "Original source ID alone does not establish exact crop/resolution/edit or transferability of technical ratings. Source dataset training membership must be screened per model."
+        }
+      }
+    },
+    {
+      "runId": "b7a43ce3-7e6c-428d-acab-067408400fcd",
+      "status": "success",
+      "error": null,
+      "path": "master10k_tinyclip_assets/summary.json",
+      "summary": {
+        "scope": "Physical public asset acquisition and actual label-support inventory only. No inference, final rights or corpus approval.",
+        "model": "wkcn/TinyCLIP-ViT-8M-16-Text-3M-YFCC15M",
+        "files": {
+          "hf_model_api.json": {
+            "url": "https://huggingface.co/api/models/wkcn/TinyCLIP-ViT-8M-16-Text-3M-YFCC15M",
+            "sha256": "2810db2b9e060c79e36d542fd91b9d91adadf8a69b0ddb15b27de7cbff808b64",
+            "bytes": 1350
+          },
+          "README.md": {
+            "url": "https://huggingface.co/wkcn/TinyCLIP-ViT-8M-16-Text-3M-YFCC15M/resolve/a2a8c6eaa2549ad66eb7c31b85022bf58273a26c/README.md",
+            "sha256": "f0358aa986c559a7d80a147b65c1c40892f14ba02920fa2a01903a2347b36f7f",
+            "bytes": 5961
+          },
+          "config.json": {
+            "url": "https://huggingface.co/wkcn/TinyCLIP-ViT-8M-16-Text-3M-YFCC15M/resolve/a2a8c6eaa2549ad66eb7c31b85022bf58273a26c/config.json",
+            "sha256": "c586d856dbd5589b67525db9e791ee0917402405672c7773aead373efb7d7bca",
+            "bytes": 4602
+          },
+          "preprocessor_config.json": {
+            "url": "https://huggingface.co/wkcn/TinyCLIP-ViT-8M-16-Text-3M-YFCC15M/resolve/a2a8c6eaa2549ad66eb7c31b85022bf58273a26c/preprocessor_config.json",
+            "sha256": "910e70b3956ac9879ebc90b22fb3bc8a75b6a0677814500101a4c072bd7857bd",
+            "bytes": 316
+          },
+          "tokenizer.json": {
+            "url": "https://huggingface.co/wkcn/TinyCLIP-ViT-8M-16-Text-3M-YFCC15M/resolve/a2a8c6eaa2549ad66eb7c31b85022bf58273a26c/tokenizer.json",
+            "sha256": "b556ac8c99757ffb677208af34bc8c6721572114111a6e0aaf5fa69ff0b8d842",
+            "bytes": 2224041
+          },
+          "model.safetensors": {
+            "url": "https://huggingface.co/wkcn/TinyCLIP-ViT-8M-16-Text-3M-YFCC15M/resolve/a2a8c6eaa2549ad66eb7c31b85022bf58273a26c/model.safetensors",
+            "sha256": "9339ee3d736344d0ddcaa6c03edc9f89688f08caaea5401220885233da726fcc",
+            "bytes": 93812468
+          }
+        },
+        "errors": {},
+        "semantic_label_support": {
+          "images": 10620,
+          "classes": 6316,
+          "label_values": {
+            "0": 60021,
+            "1": 101110
+          },
+          "dev_supported_classes": 694,
+          "dev_validation_supported_classes": 230,
+          "all_three_supported_classes": 210,
+          "minimum_groups_each_value": 5,
+          "overlay_sha256": "33a864c8001ed348f86adbe236d6a14914368e819f4fdc42435f8a206acfd629",
+          "support_sha256": "33ecd913121eb687978c83c40cda586931b1682c4f1af69cb2c0b6b20abc5b01",
+          "final_group_review": "pending"
+        },
+        "revision": "a2a8c6eaa2549ad66eb7c31b85022bf58273a26c",
+        "declared_license": "mit",
+        "available_files": [
+          ".gitattributes",
+          "README.md",
+          "config.json",
+          "figure/TinyCLIP.jpg",
+          "figure/fig1.jpg",
+          "model.safetensors",
+          "preprocessor_config.json",
+          "pytorch_model.bin",
+          "tokenizer.json"
+        ],
+        "safetensors_acquired": true,
+        "product_rights_review": "pending exact weight and upstream dependencies review"
+      }
+    },
+    {
+      "runId": "0caf0aef-cc5f-4a90-9fe0-5e3e5c1ebc8b",
+      "status": "running",
+      "error": null,
+      "path": "master10k_reconciled_latest/summary.json",
+      "summary": null
+    },
+    {
+      "runId": "da7afb17-9524-4e90-a6b7-52820a9ea13f",
+      "status": "running",
+      "error": null,
+      "path": "master10k_perceptual/summary.json",
+      "summary": {
+        "scope": "Perceptual duplicate candidate audit only; no model inference, rights approval, or automatic near-duplicate decision.",
+        "algorithm": "phash-dct32-low8-median-noDC-dhash9x8-exif-v1",
+        "snapshot_pins": {
+          "master10k_reconciled/candidate_manifest.json": "c882ed6af213d9b934fba6e86d9f62ddc16f7218efade50f64f1465ce4349f23",
+          "openimages33/rows.jsonl": "2c01d4464f4b8439073c7b894ad9539a0ef920429e09026aa6cce70da2e05a99",
+          "openimages33_shard_1500_4000/rows.jsonl": "47419c917e9a21882f18af19246615f0dfa9d7ebae2e1a4ca65ee618bb2b4c3f",
+          "openimages33_shard_4000_6500/rows.jsonl": "1af82d6eab1d827c58558167c312914f6aabff750fbd786f890ff6923b3b8963",
+          "openimages33_shard_6500_9000/rows.jsonl": "18f74f4e4387988cfdd7b3d815f052ad5ea4449de9ac1dc59d6c61deeb82f217",
+          "openimages33_parallel_tail/rows.jsonl": "579a90287cc16e86ce7ac3bd414f46fd9b3a28661361dd4672b830a8b70632da"
+        },
+        "rows": 12469,
+        "hashed_rows": 8000,
+        "pending": 4469,
+        "errors": [],
+        "complete_snapshot": false,
+        "model_tests_authorized": false,
+        "pair_scan_complete": false,
+        "elapsed_seconds": 541.6
+      }
+    }
+  ]
+}
