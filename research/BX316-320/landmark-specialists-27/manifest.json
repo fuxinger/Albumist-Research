@@ -1,0 +1,971 @@
+{
+  "source": "https://s3.amazonaws.com/google-landmark/index/images_000.tar",
+  "license_scope": "GLDv2 index publisher CC0/PD; individual rights before Git redistribution; annotations CC BY 4.0",
+  "archive_bytes": 875028992,
+  "archive_md5": "76c38e3b87c42c236c742c2540a34fd5",
+  "archive_sha256": "fdc4c1e4ddf78b9f6fa2521df069752beb6bc303d6ca0b1b5e8090da876f3a4a",
+  "labels_sha256": "f0e28b767f823a133a9e324f1416d1394ba29945bed935896087261f8ba0834d",
+  "eligible_groups": 122,
+  "rows": [
+    {
+      "id": "01e9bb85ae7c03cf",
+      "label": "90364",
+      "split": "dev",
+      "path": "landmark27/photos/01e9bb85ae7c03cf.jpg",
+      "sha256": "92531e96156366a3a4bbab5bd1ea3c5c796e391f83fab05d8fe285f59e73a000",
+      "bytes": 124874,
+      "width": 571,
+      "height": 800
+    },
+    {
+      "id": "0273603c1f3480ce",
+      "label": "90364",
+      "split": "dev",
+      "path": "landmark27/photos/0273603c1f3480ce.jpg",
+      "sha256": "5e77700b7632f78ec3c70ae3348d22c1c44de91c4204707c004cfdc505d4ee27",
+      "bytes": 134908,
+      "width": 575,
+      "height": 800
+    },
+    {
+      "id": "011a1a0edb19f126",
+      "label": "90364",
+      "split": "dev",
+      "path": "landmark27/photos/011a1a0edb19f126.jpg",
+      "sha256": "35228d21068b38c12c456c367bca7cbc8b9e546fe5b9c8759fced90e8b21268b",
+      "bytes": 141331,
+      "width": 800,
+      "height": 568
+    },
+    {
+      "id": "0004efe387fbb067",
+      "label": "90364",
+      "split": "dev",
+      "path": "landmark27/photos/0004efe387fbb067.jpg",
+      "sha256": "1dc26c851688ab07319c4e716d87ddad93a23f0bbb7816dae5d3484a98d1ccdd",
+      "bytes": 122615,
+      "width": 573,
+      "height": 800
+    },
+    {
+      "id": "012f92dc619ae8ca",
+      "label": "100491",
+      "split": "heldout",
+      "path": "landmark27/photos/012f92dc619ae8ca.jpg",
+      "sha256": "fec3d9e4437d9b854484de5a0b223da5e25333e724672ea22d9c3acf282a04bb",
+      "bytes": 241119,
+      "width": 800,
+      "height": 599
+    },
+    {
+      "id": "01e9e8ce141f5367",
+      "label": "100491",
+      "split": "heldout",
+      "path": "landmark27/photos/01e9e8ce141f5367.jpg",
+      "sha256": "aeda6adb29da31802f0f6a3bd199599369142dd601fcad684af274ad1f4e6649",
+      "bytes": 103866,
+      "width": 800,
+      "height": 599
+    },
+    {
+      "id": "00787591af524f1a",
+      "label": "100491",
+      "split": "heldout",
+      "path": "landmark27/photos/00787591af524f1a.jpg",
+      "sha256": "779eab0c613c1b1848f24e2ae675add459b1d8a983029aee30d384be8e6e7e23",
+      "bytes": 224270,
+      "width": 800,
+      "height": 599
+    },
+    {
+      "id": "00426ee89d801ea7",
+      "label": "100491",
+      "split": "heldout",
+      "path": "landmark27/photos/00426ee89d801ea7.jpg",
+      "sha256": "8dc37c0405e425ec963162612aa562f6e79b18a64dcd0bb3dfe3c4a143c886ca",
+      "bytes": 136591,
+      "width": 800,
+      "height": 420
+    },
+    {
+      "id": "00864871311c8ff8",
+      "label": "20124",
+      "split": "dev",
+      "path": "landmark27/photos/00864871311c8ff8.jpg",
+      "sha256": "96a1ccc3ccfcdf647ed1bf672cfbd3a86fc716a26274ff2c06827d2ac9e0d8e6",
+      "bytes": 109926,
+      "width": 800,
+      "height": 592
+    },
+    {
+      "id": "0113ed45523a7b00",
+      "label": "20124",
+      "split": "dev",
+      "path": "landmark27/photos/0113ed45523a7b00.jpg",
+      "sha256": "b1d59fb3c04d065c30daf90fc70598d11ea4ea1b9182d72233f24e3770c16568",
+      "bytes": 75477,
+      "width": 410,
+      "height": 600
+    },
+    {
+      "id": "01c37f9ff0f93ec3",
+      "label": "20124",
+      "split": "dev",
+      "path": "landmark27/photos/01c37f9ff0f93ec3.jpg",
+      "sha256": "634c53c99f4bfb801a4d7500d73abab1835028d1152bc0e898c113820db1b42c",
+      "bytes": 32374,
+      "width": 409,
+      "height": 600
+    },
+    {
+      "id": "00d765b830232844",
+      "label": "20124",
+      "split": "dev",
+      "path": "landmark27/photos/00d765b830232844.jpg",
+      "sha256": "9783baaf958c85db905d9864ee933088a85c345c45b9a45a1be5759256bc9d0e",
+      "bytes": 108119,
+      "width": 800,
+      "height": 543
+    },
+    {
+      "id": "008e7f4b4bbc9660",
+      "label": "66405",
+      "split": "heldout",
+      "path": "landmark27/photos/008e7f4b4bbc9660.jpg",
+      "sha256": "093ad2393795fda7de134b978ce6b51c0d0393f0c8b81a18ee5c3c0dc9a26ffa",
+      "bytes": 156003,
+      "width": 800,
+      "height": 577
+    },
+    {
+      "id": "00bd5278c0b8e0cf",
+      "label": "66405",
+      "split": "heldout",
+      "path": "landmark27/photos/00bd5278c0b8e0cf.jpg",
+      "sha256": "288dd9dcbff3c3c65f22138a7713d25ef7df10b6b774acde0f4c5517e369b0da",
+      "bytes": 21271,
+      "width": 567,
+      "height": 600
+    },
+    {
+      "id": "022c313c911f3e9e",
+      "label": "66405",
+      "split": "heldout",
+      "path": "landmark27/photos/022c313c911f3e9e.jpg",
+      "sha256": "4f96704c6bab51d5639ebc26af7aaf8877311da322471fe0a2461e4455bdc679",
+      "bytes": 148256,
+      "width": 800,
+      "height": 562
+    },
+    {
+      "id": "01eafb99532b6163",
+      "label": "66405",
+      "split": "heldout",
+      "path": "landmark27/photos/01eafb99532b6163.jpg",
+      "sha256": "09439fb4ff7d914e9198af6eaf44468b9d2e585550c21685dd6d8a8e8bce9497",
+      "bytes": 42206,
+      "width": 476,
+      "height": 600
+    },
+    {
+      "id": "0188440e68c08167",
+      "label": "48474",
+      "split": "dev",
+      "path": "landmark27/photos/0188440e68c08167.jpg",
+      "sha256": "edc1ccbcd3fefe0889c9112f809a64099c0006303af8ca649c00cc1b4e9628f8",
+      "bytes": 96641,
+      "width": 768,
+      "height": 603
+    },
+    {
+      "id": "00ef2315351d3f65",
+      "label": "48474",
+      "split": "dev",
+      "path": "landmark27/photos/00ef2315351d3f65.jpg",
+      "sha256": "c1907736b62cb3c115ea74535946ff397e0347238f4816faecec0a4660f56429",
+      "bytes": 97181,
+      "width": 768,
+      "height": 603
+    },
+    {
+      "id": "00458d3f609a763d",
+      "label": "48474",
+      "split": "dev",
+      "path": "landmark27/photos/00458d3f609a763d.jpg",
+      "sha256": "fe504918ad10a754348d2f88536dabc2ad3eb7f18dc816c34ff2d0d74165cfb8",
+      "bytes": 116321,
+      "width": 768,
+      "height": 586
+    },
+    {
+      "id": "015193b6c31e4667",
+      "label": "48474",
+      "split": "dev",
+      "path": "landmark27/photos/015193b6c31e4667.jpg",
+      "sha256": "fb2d6fb324713c5c31b991702e749de2481f98790ef4dc62283ea7ff4892f92e",
+      "bytes": 135345,
+      "width": 664,
+      "height": 800
+    },
+    {
+      "id": "00dfa89b1b2287bf",
+      "label": "96750",
+      "split": "heldout",
+      "path": "landmark27/photos/00dfa89b1b2287bf.jpg",
+      "sha256": "8a00fa2d24192aff78d7006dce729fd1aa17f23e53d42bdd0ee0e077f8512f36",
+      "bytes": 75915,
+      "width": 450,
+      "height": 600
+    },
+    {
+      "id": "019179a3a9be3b97",
+      "label": "96750",
+      "split": "heldout",
+      "path": "landmark27/photos/019179a3a9be3b97.jpg",
+      "sha256": "692c6ae6747040d640065e0d238453e4b001cb558692d3f84b8abc317d0f0d17",
+      "bytes": 60378,
+      "width": 484,
+      "height": 600
+    },
+    {
+      "id": "0180170066528658",
+      "label": "96750",
+      "split": "heldout",
+      "path": "landmark27/photos/0180170066528658.jpg",
+      "sha256": "66899c1f42baf693d33219a766a4096e2cb9653d70e6c64084a38d422162aeb4",
+      "bytes": 55302,
+      "width": 800,
+      "height": 373
+    },
+    {
+      "id": "017bba7dc2c038cc",
+      "label": "96750",
+      "split": "heldout",
+      "path": "landmark27/photos/017bba7dc2c038cc.jpg",
+      "sha256": "8f4022c08cc3091d261eda962d28a5ff9c2dc9b3f77b6a7beefdb3d0f4384c07",
+      "bytes": 115433,
+      "width": 507,
+      "height": 600
+    },
+    {
+      "id": "005f1906a75eb488",
+      "label": "27932",
+      "split": "dev",
+      "path": "landmark27/photos/005f1906a75eb488.jpg",
+      "sha256": "e0c48cd698c0327d29f6cfee524adf4ad9668d0b2a0d4c500773bf8281a07329",
+      "bytes": 22872,
+      "width": 447,
+      "height": 600
+    },
+    {
+      "id": "02339c2ae1fda138",
+      "label": "27932",
+      "split": "dev",
+      "path": "landmark27/photos/02339c2ae1fda138.jpg",
+      "sha256": "71159d725b5e722840dfde7d8d4ac3ea9ac5cc629f2d7a85cd06e2756d8ce20c",
+      "bytes": 37372,
+      "width": 384,
+      "height": 600
+    },
+    {
+      "id": "0078089397fccc1e",
+      "label": "27932",
+      "split": "dev",
+      "path": "landmark27/photos/0078089397fccc1e.jpg",
+      "sha256": "f8ffa75e4e7d03149cc8e4d3994fb344845318b64d25a5ce447b6f8aa0d4c32f",
+      "bytes": 104051,
+      "width": 800,
+      "height": 600
+    },
+    {
+      "id": "013b61fce9f9b5b4",
+      "label": "27932",
+      "split": "dev",
+      "path": "landmark27/photos/013b61fce9f9b5b4.jpg",
+      "sha256": "ea17f8535c9a66e45128c395c96f33aade0ecaf899b5ffdabf31f4777441debb",
+      "bytes": 32690,
+      "width": 464,
+      "height": 600
+    },
+    {
+      "id": "00b177436bad4c6a",
+      "label": "90169",
+      "split": "heldout",
+      "path": "landmark27/photos/00b177436bad4c6a.jpg",
+      "sha256": "c32cd018f39ea3fb8bca7d4d03492ae80c34fe8f02bfee85474b14dc7f342f1f",
+      "bytes": 97292,
+      "width": 800,
+      "height": 635
+    },
+    {
+      "id": "028d22217db738bb",
+      "label": "90169",
+      "split": "heldout",
+      "path": "landmark27/photos/028d22217db738bb.jpg",
+      "sha256": "4f934553461b243fe01967a559fac2595e877166d83e55e96acc5ec6a07e5df7",
+      "bytes": 96393,
+      "width": 800,
+      "height": 652
+    },
+    {
+      "id": "01da0acddd673e5d",
+      "label": "90169",
+      "split": "heldout",
+      "path": "landmark27/photos/01da0acddd673e5d.jpg",
+      "sha256": "89589586a39fbac3373e2488fc41787acc4b5f7efac6ced0582cc6396be9a700",
+      "bytes": 81052,
+      "width": 800,
+      "height": 642
+    },
+    {
+      "id": "00791c38b526e66b",
+      "label": "90169",
+      "split": "heldout",
+      "path": "landmark27/photos/00791c38b526e66b.jpg",
+      "sha256": "3c6cc01a70f72e06a11df784864e6aadaf7908300176bbaf116dbd09184a84b3",
+      "bytes": 86757,
+      "width": 800,
+      "height": 647
+    },
+    {
+      "id": "01b1986aea036fe5",
+      "label": "34634",
+      "split": "dev",
+      "path": "landmark27/photos/01b1986aea036fe5.jpg",
+      "sha256": "a7f4d05c77b50ce8ac66ae964a73c62776b2c0369532b0af5c1d6b65a663dcbd",
+      "bytes": 98213,
+      "width": 800,
+      "height": 464
+    },
+    {
+      "id": "012f2e1eb79ac01c",
+      "label": "34634",
+      "split": "dev",
+      "path": "landmark27/photos/012f2e1eb79ac01c.jpg",
+      "sha256": "c804e7aa5d34e8149349a4ded307ce21c0929c6cdd7578e39c46e8ee666ee87b",
+      "bytes": 126870,
+      "width": 531,
+      "height": 800
+    },
+    {
+      "id": "01ca492bc4df22a4",
+      "label": "34634",
+      "split": "dev",
+      "path": "landmark27/photos/01ca492bc4df22a4.jpg",
+      "sha256": "d0a1bd048f6dc66c1d3e9f9a27cad12bfd51fb1d0fe4675c2276bacee3b7c124",
+      "bytes": 118936,
+      "width": 800,
+      "height": 502
+    },
+    {
+      "id": "0172c21ea65a0b6b",
+      "label": "34634",
+      "split": "dev",
+      "path": "landmark27/photos/0172c21ea65a0b6b.jpg",
+      "sha256": "6ad091f883576959e6c37fab280997538bcf44eeb7c1ca6322c25529ddc188f0",
+      "bytes": 212494,
+      "width": 800,
+      "height": 550
+    },
+    {
+      "id": "024c60a0df5aec4a",
+      "label": "29531",
+      "split": "heldout",
+      "path": "landmark27/photos/024c60a0df5aec4a.jpg",
+      "sha256": "100a8696a51f2b6dfcc7f36a07ee8d587efbb9c6f8a95b2949713f0841e44ea0",
+      "bytes": 30429,
+      "width": 568,
+      "height": 600
+    },
+    {
+      "id": "01463dd9b3f72395",
+      "label": "29531",
+      "split": "heldout",
+      "path": "landmark27/photos/01463dd9b3f72395.jpg",
+      "sha256": "773d1c024946e390a7646ad27d49d89068e7349deffd4f26ee93d776e6cd720f",
+      "bytes": 42342,
+      "width": 570,
+      "height": 600
+    },
+    {
+      "id": "023f42e029f0366a",
+      "label": "29531",
+      "split": "heldout",
+      "path": "landmark27/photos/023f42e029f0366a.jpg",
+      "sha256": "6e5ad89eeacc155c3706303c7bcde217f1a78e9a7b51314ada18c58605a5840d",
+      "bytes": 56967,
+      "width": 570,
+      "height": 600
+    },
+    {
+      "id": "0159f9783c56d6eb",
+      "label": "29531",
+      "split": "heldout",
+      "path": "landmark27/photos/0159f9783c56d6eb.jpg",
+      "sha256": "a371276d954c1e43ed41256e4789a945a5251c50e279ee9d545727d274918d1f",
+      "bytes": 99496,
+      "width": 800,
+      "height": 578
+    },
+    {
+      "id": "00dd63588b4b787f",
+      "label": "4782",
+      "split": "dev",
+      "path": "landmark27/photos/00dd63588b4b787f.jpg",
+      "sha256": "285879b15e5bf4ad6d537c570520d4c0af2b79ea1483acb88a2c9bc5981a3a23",
+      "bytes": 66975,
+      "width": 768,
+      "height": 508
+    },
+    {
+      "id": "01c77ff49c26fed5",
+      "label": "4782",
+      "split": "dev",
+      "path": "landmark27/photos/01c77ff49c26fed5.jpg",
+      "sha256": "065361edb157cad43e74cf70f9710b72996bbdbf99d329e0cc336bc27880b78a",
+      "bytes": 60193,
+      "width": 752,
+      "height": 591
+    },
+    {
+      "id": "014cbb06ff87d3ed",
+      "label": "4782",
+      "split": "dev",
+      "path": "landmark27/photos/014cbb06ff87d3ed.jpg",
+      "sha256": "058928f6d700481eae1ccd0b60f7cd76e14344318e1f83ea44bfa3e98c72a679",
+      "bytes": 123527,
+      "width": 768,
+      "height": 526
+    },
+    {
+      "id": "0188f91436f5ab31",
+      "label": "4782",
+      "split": "dev",
+      "path": "landmark27/photos/0188f91436f5ab31.jpg",
+      "sha256": "2d509190ed749a40a017df9b30c687c2044fe24dfbd7c4c3b53e2ac7fb516142",
+      "bytes": 83492,
+      "width": 631,
+      "height": 768
+    },
+    {
+      "id": "009b2a3696eb10e6",
+      "label": "74682",
+      "split": "heldout",
+      "path": "landmark27/photos/009b2a3696eb10e6.jpg",
+      "sha256": "49683a1a1de5e076dc398eec1c649f18966fcec8c05ad47ff437a62be00e5186",
+      "bytes": 124076,
+      "width": 573,
+      "height": 600
+    },
+    {
+      "id": "027f4ddedc7399b5",
+      "label": "74682",
+      "split": "heldout",
+      "path": "landmark27/photos/027f4ddedc7399b5.jpg",
+      "sha256": "75b0dde8d0cac61b8cea87467630b4e1a3b3d6b338c3af8dd21e55dd7b601f18",
+      "bytes": 108590,
+      "width": 596,
+      "height": 600
+    },
+    {
+      "id": "0151970452bd39a3",
+      "label": "74682",
+      "split": "heldout",
+      "path": "landmark27/photos/0151970452bd39a3.jpg",
+      "sha256": "8b110ffe90cc5192ae8e289003b794c30d7f4b7e0d585670dfeb8aec79cac540",
+      "bytes": 136528,
+      "width": 609,
+      "height": 600
+    },
+    {
+      "id": "0206d94a21967994",
+      "label": "74682",
+      "split": "heldout",
+      "path": "landmark27/photos/0206d94a21967994.jpg",
+      "sha256": "1a85b0879713f600c9f64c5d74210a5804a347f57177e30885e3cbd72e033c32",
+      "bytes": 85412,
+      "width": 582,
+      "height": 600
+    },
+    {
+      "id": "0055c65b58171242",
+      "label": "37244",
+      "split": "dev",
+      "path": "landmark27/photos/0055c65b58171242.jpg",
+      "sha256": "a51180822806ad268af5664936bbddcd47042ec8bf8a2f17e3fc7c51094b6df7",
+      "bytes": 63051,
+      "width": 800,
+      "height": 600
+    },
+    {
+      "id": "00173ba71b6eea88",
+      "label": "37244",
+      "split": "dev",
+      "path": "landmark27/photos/00173ba71b6eea88.jpg",
+      "sha256": "ac9b1aa34f7704e5d8a3ce4febbe1097223f10bfa200131bf23f5ac69f1cfad5",
+      "bytes": 79049,
+      "width": 800,
+      "height": 601
+    },
+    {
+      "id": "01cec65ac418a4f2",
+      "label": "37244",
+      "split": "dev",
+      "path": "landmark27/photos/01cec65ac418a4f2.jpg",
+      "sha256": "8df48001bbd09147b20aba3851e66733ddedad735d41c3f2a78a3c2632232479",
+      "bytes": 66733,
+      "width": 800,
+      "height": 600
+    },
+    {
+      "id": "006e70cbb1f1b1ff",
+      "label": "37244",
+      "split": "dev",
+      "path": "landmark27/photos/006e70cbb1f1b1ff.jpg",
+      "sha256": "dea7c23425c488b4e63cd4f12d549316a1b5720ab82f14c2c38d0dbd89c6bb1b",
+      "bytes": 148775,
+      "width": 599,
+      "height": 800
+    },
+    {
+      "id": "0168732e7fc38f9a",
+      "label": "90323",
+      "split": "heldout",
+      "path": "landmark27/photos/0168732e7fc38f9a.jpg",
+      "sha256": "6769bc52d8dcebdda11b0726b67a52d6369632bed8135496642cc254839de36e",
+      "bytes": 132572,
+      "width": 783,
+      "height": 600
+    },
+    {
+      "id": "023b82162fdf0647",
+      "label": "90323",
+      "split": "heldout",
+      "path": "landmark27/photos/023b82162fdf0647.jpg",
+      "sha256": "edcfe3f5218c38caf6dafe3955bea17c9018a2a0ed60cbd64f3d301fec871456",
+      "bytes": 109730,
+      "width": 650,
+      "height": 600
+    },
+    {
+      "id": "022f6fcaa12e82c4",
+      "label": "90323",
+      "split": "heldout",
+      "path": "landmark27/photos/022f6fcaa12e82c4.jpg",
+      "sha256": "6b91a8b13f0350e39c052ef9a36fd511d7dac406fa2479f727103213068312b6",
+      "bytes": 75508,
+      "width": 609,
+      "height": 600
+    },
+    {
+      "id": "000269d4e3a35c0a",
+      "label": "90323",
+      "split": "heldout",
+      "path": "landmark27/photos/000269d4e3a35c0a.jpg",
+      "sha256": "15da3274ba9e25e615a313c0a1d8cbbe847c31333f5bd0ee2a37f5d889629260",
+      "bytes": 86903,
+      "width": 482,
+      "height": 600
+    },
+    {
+      "id": "01908fc4f2c32e6f",
+      "label": "77531",
+      "split": "dev",
+      "path": "landmark27/photos/01908fc4f2c32e6f.jpg",
+      "sha256": "0b481d93125fec9244e8868975c96943b89d061db04183417bcdb6c34d719c3f",
+      "bytes": 61015,
+      "width": 533,
+      "height": 800
+    },
+    {
+      "id": "0230d19d6473cba8",
+      "label": "77531",
+      "split": "dev",
+      "path": "landmark27/photos/0230d19d6473cba8.jpg",
+      "sha256": "45d1ae0b8d47260c5c33c440d7602e347a21d48034f1a405af50b46a2efffe79",
+      "bytes": 116157,
+      "width": 800,
+      "height": 739
+    },
+    {
+      "id": "00c9c67539b18217",
+      "label": "77531",
+      "split": "dev",
+      "path": "landmark27/photos/00c9c67539b18217.jpg",
+      "sha256": "8a355c3a7184cb03f923b996b6c6cadfb56402d9c7c9b46a3f835dc785b8c32e",
+      "bytes": 137614,
+      "width": 800,
+      "height": 546
+    },
+    {
+      "id": "0157956b305ba72f",
+      "label": "77531",
+      "split": "dev",
+      "path": "landmark27/photos/0157956b305ba72f.jpg",
+      "sha256": "0d45d12c56488d3b208d3048bbb02bc4b86884582e2cb5dbd5ea095ef2778b68",
+      "bytes": 66453,
+      "width": 800,
+      "height": 534
+    },
+    {
+      "id": "01d7cc09678b860f",
+      "label": "30852",
+      "split": "heldout",
+      "path": "landmark27/photos/01d7cc09678b860f.jpg",
+      "sha256": "245c25b985bac957b46ec0faabdbfb711a3dee9a6bf7da4b531a3509b61f6392",
+      "bytes": 245376,
+      "width": 600,
+      "height": 800
+    },
+    {
+      "id": "02756ffe9e622f29",
+      "label": "30852",
+      "split": "heldout",
+      "path": "landmark27/photos/02756ffe9e622f29.jpg",
+      "sha256": "5964f9cf9a2e1e31a6d3ce664d346e5d80db1f81f650ac6061f923fae3ef715c",
+      "bytes": 100494,
+      "width": 800,
+      "height": 600
+    },
+    {
+      "id": "0118e96d581c91d6",
+      "label": "30852",
+      "split": "heldout",
+      "path": "landmark27/photos/0118e96d581c91d6.jpg",
+      "sha256": "215cd754b47071c6aacbc23f33c1c19161119573c031689ab807fab37b9590c3",
+      "bytes": 201191,
+      "width": 600,
+      "height": 800
+    },
+    {
+      "id": "025fb6742183634a",
+      "label": "30852",
+      "split": "heldout",
+      "path": "landmark27/photos/025fb6742183634a.jpg",
+      "sha256": "f44e09d4fff451f3d66403471389550daa3741d322ffd2a963e00569c369ce6e",
+      "bytes": 154319,
+      "width": 800,
+      "height": 600
+    },
+    {
+      "id": "020271983e0e9cc7",
+      "label": "98723",
+      "split": "dev",
+      "path": "landmark27/photos/020271983e0e9cc7.jpg",
+      "sha256": "19d868a83c248b0ac49b2d6076bd7199af88620e363d600985b453d02ac6fc71",
+      "bytes": 160362,
+      "width": 600,
+      "height": 800
+    },
+    {
+      "id": "005b4627ce198e2b",
+      "label": "98723",
+      "split": "dev",
+      "path": "landmark27/photos/005b4627ce198e2b.jpg",
+      "sha256": "9303fa5da93638bd1a59798f936fa3cb3d309ee464a6cc717481491e1afff8b1",
+      "bytes": 131809,
+      "width": 800,
+      "height": 600
+    },
+    {
+      "id": "01334aaa03feeb35",
+      "label": "98723",
+      "split": "dev",
+      "path": "landmark27/photos/01334aaa03feeb35.jpg",
+      "sha256": "4746be95befd9fa062d4ce4c0bc58f021cfd8b3c8c73c14188b551204012c99b",
+      "bytes": 227212,
+      "width": 800,
+      "height": 600
+    },
+    {
+      "id": "02034b7ec0604a0d",
+      "label": "98723",
+      "split": "dev",
+      "path": "landmark27/photos/02034b7ec0604a0d.jpg",
+      "sha256": "e7fece9409670185d128fcb7ea7a42daf85e7bca448951e2b0064ce0a2b8adee",
+      "bytes": 78590,
+      "width": 600,
+      "height": 800
+    },
+    {
+      "id": "013c5f1226a0e19c",
+      "label": "91822",
+      "split": "heldout",
+      "path": "landmark27/photos/013c5f1226a0e19c.jpg",
+      "sha256": "275758f844bbb34b753e3158d458005c726ffa4432499320251ef4bf48e6533d",
+      "bytes": 59314,
+      "width": 800,
+      "height": 600
+    },
+    {
+      "id": "020353aaf707537a",
+      "label": "91822",
+      "split": "heldout",
+      "path": "landmark27/photos/020353aaf707537a.jpg",
+      "sha256": "f480a1056108c4d3c17a37af6efbafae5e1ee80a73b2f830f95f3ca8a3db0714",
+      "bytes": 190785,
+      "width": 800,
+      "height": 600
+    },
+    {
+      "id": "0078d7b08d44e582",
+      "label": "91822",
+      "split": "heldout",
+      "path": "landmark27/photos/0078d7b08d44e582.jpg",
+      "sha256": "d8803d46242847d2380aff8f10663063538fa07bb7a539270c8e2b92940525e0",
+      "bytes": 139771,
+      "width": 800,
+      "height": 600
+    },
+    {
+      "id": "02738a9853134b74",
+      "label": "91822",
+      "split": "heldout",
+      "path": "landmark27/photos/02738a9853134b74.jpg",
+      "sha256": "9a8d8827b09ce31074ae4a4f1b64a759ac586780686415d411f478c248478a1f",
+      "bytes": 130209,
+      "width": 800,
+      "height": 600
+    },
+    {
+      "id": "009eb6bdb4dce4e1",
+      "label": "31207",
+      "split": "dev",
+      "path": "landmark27/photos/009eb6bdb4dce4e1.jpg",
+      "sha256": "5db689e4d29930fe4ff8f9c9986e75c5632ecb87faa3b70699c1411555b0da49",
+      "bytes": 57740,
+      "width": 333,
+      "height": 431
+    },
+    {
+      "id": "0291abe23b870afd",
+      "label": "31207",
+      "split": "dev",
+      "path": "landmark27/photos/0291abe23b870afd.jpg",
+      "sha256": "e8a6cba7ab1adeff77eff2b721fe8c773f1adf5eb84843af46c24d3f39b6636e",
+      "bytes": 72844,
+      "width": 552,
+      "height": 800
+    },
+    {
+      "id": "0021a3cebded62e9",
+      "label": "31207",
+      "split": "dev",
+      "path": "landmark27/photos/0021a3cebded62e9.jpg",
+      "sha256": "89d093989a37d267c46a7334b06c307cc48c612024bca06de9f3089b67a8c4ba",
+      "bytes": 106574,
+      "width": 800,
+      "height": 495
+    },
+    {
+      "id": "012fb57f96a411a8",
+      "label": "31207",
+      "split": "dev",
+      "path": "landmark27/photos/012fb57f96a411a8.jpg",
+      "sha256": "c4c7d74824bc2f81d6c3b5180936318964eff0881c8c0f8ea3507f239c80959f",
+      "bytes": 49189,
+      "width": 604,
+      "height": 453
+    },
+    {
+      "id": "019337941156befc",
+      "label": "24977",
+      "split": "heldout",
+      "path": "landmark27/photos/019337941156befc.jpg",
+      "sha256": "043eb1c8fe69b7b3e6ddb11fb3601ff1f8b43be6b57a49366e04e14730140c8d",
+      "bytes": 142365,
+      "width": 800,
+      "height": 574
+    },
+    {
+      "id": "013bc2136c240b7d",
+      "label": "24977",
+      "split": "heldout",
+      "path": "landmark27/photos/013bc2136c240b7d.jpg",
+      "sha256": "1e42e3a54606fedb5b66d8ab8c973604a2172297020452988cda5c1464696ee9",
+      "bytes": 85989,
+      "width": 800,
+      "height": 447
+    },
+    {
+      "id": "00b9a57a77d745e4",
+      "label": "24977",
+      "split": "heldout",
+      "path": "landmark27/photos/00b9a57a77d745e4.jpg",
+      "sha256": "3166e44efd275950e6bd2277e68fffeda1553eb12dea06434bdc398aa0c8e321",
+      "bytes": 44795,
+      "width": 450,
+      "height": 317
+    },
+    {
+      "id": "0202ed7e5a8ea23e",
+      "label": "24977",
+      "split": "heldout",
+      "path": "landmark27/photos/0202ed7e5a8ea23e.jpg",
+      "sha256": "b9623d2c3c8f6f3c5cecd11772451f400bb32491c766fe0293fc2541a0c65022",
+      "bytes": 89117,
+      "width": 800,
+      "height": 389
+    },
+    {
+      "id": "02857d579250e3d1",
+      "label": "11789",
+      "split": "dev",
+      "path": "landmark27/photos/02857d579250e3d1.jpg",
+      "sha256": "56c1217cfd49c691b23ed2b1394d907a840679e2a35df5d17738159164872847",
+      "bytes": 182678,
+      "width": 596,
+      "height": 800
+    },
+    {
+      "id": "010be3da8c519fc9",
+      "label": "11789",
+      "split": "dev",
+      "path": "landmark27/photos/010be3da8c519fc9.jpg",
+      "sha256": "ee030937111e3b9de9afffe09a191748f0909adf3c77d31f4eb1a5ead03204c6",
+      "bytes": 97142,
+      "width": 800,
+      "height": 521
+    },
+    {
+      "id": "00e2d91239d814e6",
+      "label": "11789",
+      "split": "dev",
+      "path": "landmark27/photos/00e2d91239d814e6.jpg",
+      "sha256": "71205632185464a4dbbbe4fb25b631765cf9b39ed3462257dce61c1d0b8a5154",
+      "bytes": 145027,
+      "width": 800,
+      "height": 634
+    },
+    {
+      "id": "016b72197acd05e6",
+      "label": "11789",
+      "split": "dev",
+      "path": "landmark27/photos/016b72197acd05e6.jpg",
+      "sha256": "acfecff01ad32f6fa03f46c440107a93a1387d07c668771ccd4cc1e93feee6a3",
+      "bytes": 110054,
+      "width": 800,
+      "height": 530
+    },
+    {
+      "id": "029191cb6de5db5e",
+      "label": "19462",
+      "split": "heldout",
+      "path": "landmark27/photos/029191cb6de5db5e.jpg",
+      "sha256": "d5d5a0f5cc118d62c31ceae0fe397300efd2749e1873efa88515be3949f7c3a6",
+      "bytes": 79777,
+      "width": 541,
+      "height": 780
+    },
+    {
+      "id": "00ab2c5bd88c983f",
+      "label": "19462",
+      "split": "heldout",
+      "path": "landmark27/photos/00ab2c5bd88c983f.jpg",
+      "sha256": "a1c5dafb78f05545199862683b90d1a7fec0a4cc6e542b2224085d56446479fc",
+      "bytes": 56457,
+      "width": 448,
+      "height": 600
+    },
+    {
+      "id": "00863c49c0216064",
+      "label": "19462",
+      "split": "heldout",
+      "path": "landmark27/photos/00863c49c0216064.jpg",
+      "sha256": "23b0d7342e26dfe4bcbd75e1abbd3c5b9e10880ecb11a30f693547744adc6b72",
+      "bytes": 68051,
+      "width": 503,
+      "height": 600
+    },
+    {
+      "id": "022d8b9ef71dd963",
+      "label": "19462",
+      "split": "heldout",
+      "path": "landmark27/photos/022d8b9ef71dd963.jpg",
+      "sha256": "40d403eff952d3d89dc676086ee00019697efae6f64cc58cf8d7613ea6bb6daf",
+      "bytes": 72171,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "id": "00d6aa83bf09fdee",
+      "label": "93036",
+      "split": "dev",
+      "path": "landmark27/photos/00d6aa83bf09fdee.jpg",
+      "sha256": "6be6663b55b4c6d14adc880c1f364b9024dc617ffbd920f819f0f324fba5665c",
+      "bytes": 98692,
+      "width": 800,
+      "height": 532
+    },
+    {
+      "id": "0001e99724ddbf3b",
+      "label": "93036",
+      "split": "dev",
+      "path": "landmark27/photos/0001e99724ddbf3b.jpg",
+      "sha256": "d17d4662b2d5bf237e5ff6e9b676f3723e291338fbf152f55130fd4f0fce4b52",
+      "bytes": 88295,
+      "width": 800,
+      "height": 571
+    },
+    {
+      "id": "0233f8fd1093f399",
+      "label": "93036",
+      "split": "dev",
+      "path": "landmark27/photos/0233f8fd1093f399.jpg",
+      "sha256": "75183b929433bd94e12e8fd7acc07af90ba49cff45b04bc3257617ae9261119f",
+      "bytes": 76466,
+      "width": 800,
+      "height": 571
+    },
+    {
+      "id": "0245a3aa6a77f9ff",
+      "label": "93036",
+      "split": "dev",
+      "path": "landmark27/photos/0245a3aa6a77f9ff.jpg",
+      "sha256": "40c6d11d18f9c37cd801db8f7ca7f597421c928ca91ba427dd2d70e305257450",
+      "bytes": 128936,
+      "width": 800,
+      "height": 533
+    },
+    {
+      "id": "0112f5963bb083d0",
+      "label": "79580",
+      "split": "heldout",
+      "path": "landmark27/photos/0112f5963bb083d0.jpg",
+      "sha256": "3947d6da644d75ac8dcb642454a541b0274b147128ca44d7763ddc4bfe91aa65",
+      "bytes": 62235,
+      "width": 794,
+      "height": 600
+    },
+    {
+      "id": "00e0143990caee7b",
+      "label": "79580",
+      "split": "heldout",
+      "path": "landmark27/photos/00e0143990caee7b.jpg",
+      "sha256": "f4a7e248c1165acfd3cac02315198bdb9c284b830c2afaada9cbcf1146da77a4",
+      "bytes": 46068,
+      "width": 453,
+      "height": 600
+    },
+    {
+      "id": "00bcb67523efd02d",
+      "label": "79580",
+      "split": "heldout",
+      "path": "landmark27/photos/00bcb67523efd02d.jpg",
+      "sha256": "8217a7ca2cd99ea95c1b35c794e920c56b8cbcb939ff7b4ac0b952bfbc40803f",
+      "bytes": 66875,
+      "width": 800,
+      "height": 598
+    },
+    {
+      "id": "00b4a4493bd5e62c",
+      "label": "79580",
+      "split": "heldout",
+      "path": "landmark27/photos/00b4a4493bd5e62c.jpg",
+      "sha256": "1237eb708065c24c3ad525ad39ccc46614de20c2e1fc7889bc5669c0a352b02e",
+      "bytes": 72085,
+      "width": 451,
+      "height": 600
+    }
+  ]
+}
