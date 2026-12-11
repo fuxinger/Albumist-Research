@@ -209,3 +209,6 @@ Distinct diagnostic: submitted title slug contains `benchmark`, requested ID doe
 
 ### Both T02 GPU and readback leases CLOSED
 Exact provider-owned title-derived slug contained `benchmark`; prior requested ID differed. Actual version1/source/private/internet-off and 2xT4 benchmark verified at 2026-12-11T17:22:23.829446+00:00; private terminal kaggle/t02-score-benchmark-v1-terminal.json commit 0582ee032c5c03c3aa9c1245ff9c37a17273a4f7 blob cd6b0ad03359cdbaa4c97dfc63bbe778aee6f8d2. No resubmission. Safe quota block restored sha256:ca446c76f0e17b478837880eef3cd2ab48b341326468e1dc2e521e324defa1c0. Fresh quota needed before any new accelerator use. FP32 both arms zero sign mismatches; FP16 231 per GPU per arm; synthetic numerical result only, not model accuracy.
+
+## Foreground fresh quota read lease RESERVED
+Previous GPU benchmark fully verified, both leases closed. One read-only existing quota probe after verified T4 run, no submission; safe block exact hash checked and Basic available. Foreground owns this probe, do not overlap.
