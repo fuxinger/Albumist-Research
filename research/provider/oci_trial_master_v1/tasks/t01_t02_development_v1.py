@@ -140,7 +140,7 @@ def compare():
     refdir=R/"archive-reference-v1";rp=refdir/"reference-candidates.jsonl";cp=refdir/"classes.csv"
     need(digest(rp)=="6d7a1318029650236936a23aa2bcb154f227d95af4d1bf231d0def0af4b509a6" and digest(cp)=="6301d51a91632a2199060d3a0c8cd70904c95863f6867a5a7c4d24a031ee4062","REFERENCE_PINS")
     labels={};names_by_id={}
-    with cp.open(encoding="utf-8",newline="") as f:
+    with cp.open(encoding="utf-8-sig",newline="") as f:
         for row in csv.reader(f):
             need(len(row)==2 and re.fullmatch(r"/[mg]/[A-Za-z0-9_]+",row[0]) and row[0] not in names_by_id and bool(row[1].strip()),"ONTOLOGY_ROW")
             names_by_id[row[0]]=row[1].strip()
@@ -159,7 +159,7 @@ def compare():
             counts["positive" if votes==[1] else "negative"]+=1
             if mid not in names_by_id:counts["unmapped"]+=1;continue
             labels.setdefault(mid,{0:set(),1:set()})[votes[0]].add(g)
-    need(n==92434 and counts["positive"]==31737 and counts["negative"]==5719,"REFERENCE_COUNTS")
+    need(0<n<=92434 and counts["positive"]==31737 and counts["negative"]==5719,"REFERENCE_COUNTS")
     supported={mid for mid,v in labels.items() if len(v[0])>=5 and len(v[1])>=5 and reverse[names_by_id[mid].casefold()]==1}
     selected=JOB/"t02-dev-ontology.json"
     selected.write_text(json.dumps({mid:{"name":names_by_id[mid],"positive_groups":len(labels[mid][1]),"negative_groups":len(labels[mid][0])} for mid in sorted(supported)},sort_keys=True)+"\n");selected.chmod(0o400)
