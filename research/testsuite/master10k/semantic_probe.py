@@ -18,15 +18,20 @@ def load_features(out,manifest,rows,arm):
  state=json.loads((out/"state.json").read_text());s=state["stages"]["features-"+arm]
  need(s["status"]=="COMPLETE","feature prerequisite incomplete "+arm)
  paths=[out/x for x in s["evidence"] if Path(x).name=="checkpoint.json"];need(len(paths)==1,"missing checkpoint")
- p=paths[0];need(sha(p)==s["evidence"][str(p.relative_to(out))],"checkpoint changed")
+ p=paths[0].resolve();need(p.is_relative_to(out.resolve()),"checkpoint path escape");ph=sha(p);need(ph==s["evidence"][str(p.relative_to(out))],"checkpoint changed")
  c=json.loads(p.read_text());need(c["arm"]==arm and c["manifest_sha256"]==manifest and c["complete"] is True and c["total"]==len(rows)==c["processed"],"wrong feature corpus")
- arrays=[];i=0
+ result=None;i=0
  for v in c["chunks"]:
   n=v["count"];q=p.parent/f"{i:06d}.npy"
+  need(type(n) is int and 0<n<=len(rows)-i and q.resolve().is_relative_to(out.resolve()),"invalid feature chunk")
   need(v["start"]==i and v["input_sha256"]==[x["sha256"] for x in rows[i:i+n]] and sha(q)==v["feature_sha256"]==s["evidence"][str(q.relative_to(out))],"feature row mismatch")
   a=np.load(q,allow_pickle=False);need(a.shape==(n,c["dim"]) and np.isfinite(a).all() and np.allclose(np.linalg.norm(a,axis=1),1,atol=1e-4),"invalid embeddings")
-  arrays.append(a);i+=n
- need(i==len(rows),"incomplete feature corpus");return np.concatenate(arrays),sha(p)
+  # All current global feature adapters write float32. Allocate once and
+  # release each chunk after validation instead of retaining a second matrix.
+  need(a.dtype==np.float32,"unexpected feature dtype")
+  if result is None:result=np.empty((len(rows),c["dim"]),dtype=np.float32)
+  result[i:i+n]=a;i+=n
+ need(i==len(rows) and result is not None,"incomplete feature corpus");return result,ph
 def labelled(rows,split,classes=None):
  idx=[i for i,x in enumerate(rows) if x["split"]==split and x["source"]=="openimages-v7" and x["kind"]=="natural_photo"]
  need(bool(idx),"no applicable reference rows")
@@ -53,7 +58,7 @@ def component_ids(rows,idx):
  return np.array([find(j) for j in range(len(idx))])
 def eligible(y,groups,min_groups):
  return [j for j in range(y.shape[1]) if all(len(set(groups[y[:,j]==v]))>=min_groups for v in (0,1))]
-def train_scores(x,dev,y,groups,target):
+def train_centroids(x,dev,y,groups):
  # Group-balanced centroids for known positives and known negatives.
  n=x.shape[1];centroids=[]
  for j in range(y.shape[1]):
@@ -65,15 +70,28 @@ def train_scores(x,dev,y,groups,target):
    need(norm>0 and np.isfinite(norm),"invalid centroid")
    vv.append(v/norm)
   centroids.append(vv[1]-vv[0])
- return np.clip(.5+(x[target]@np.asarray(centroids).T)/4,0,1)
+ return np.asarray(centroids)
+def score_centroids(x,target,centroids):
+ return np.clip(.5+(x[target]@centroids.T)/4,0,1)
+def train_scores(x,dev,y,groups,target):
+ return score_centroids(x,target,train_centroids(x,dev,y,groups))
 def counts(y,s):
  p=s>=.5;k=y!=-1
  return np.array([np.sum(k&(y==1)&p),np.sum(k&(y==0)&p),np.sum(k&(y==1)&~p),np.sum(k&(y==0)&~p)],dtype=np.int64)
 def f1(c):
  t,p,n,_=c;d=2*t+p+n;return float(2*t/d) if d else None
 def metrics(y,s):
- c=counts(y,s);fs=[f1(counts(y[:,j],s[:,j])) for j in range(y.shape[1])]
- return {"micro_f1":f1(c),"macro_f1":float(np.mean([v for v in fs if v is not None])) if any(v is not None for v in fs) else None,"tp_fp_fn_tn":c.tolist(),"known_labels":int(np.sum(y!=-1)),"unknown_labels":int(np.sum(y==-1)),"images":len(y),"classes":y.shape[1],"classes_with_defined_f1":sum(v is not None for v in fs)}
+ # Bounded class blocks: integer confusion counts, same threshold and unknown
+ # semantics as the scalar reference. Do not retain full-size boolean arrays.
+ need(y.ndim==2 and y.shape==s.shape,"score/label shape")
+ totals=np.zeros((4,y.shape[1]),dtype=np.int64)
+ for start in range(0,y.shape[1],64):
+  t=y[:,start:start+64];p=s[:,start:start+64]>=.5
+  pos=t==1;neg=t==0
+  totals[:,start:start+64]=np.stack(((pos&p).sum(axis=0),(neg&p).sum(axis=0),(pos&~p).sum(axis=0),(neg&~p).sum(axis=0)))
+ c=totals.sum(axis=1);fs=[f1(totals[:,j]) for j in range(y.shape[1])]
+ unknown=int(np.sum(y==-1))
+ return {"micro_f1":f1(c),"macro_f1":float(np.mean([v for v in fs if v is not None])) if any(v is not None for v in fs) else None,"tp_fp_fn_tn":c.tolist(),"known_labels":int(y.size-unknown),"unknown_labels":unknown,"images":len(y),"classes":y.shape[1],"classes_with_defined_f1":sum(v is not None for v in fs)}
 def candidates(arms=ARMS):
  out={a:[float(a==b) for b in arms] for a in arms}
  for i,j in itertools.combinations(range(len(arms)),2):
@@ -88,7 +106,9 @@ def select(rows,features,min_groups=5,arms=ARMS):
  excluded=[x for j,x in enumerate(classes) if j not in set(keep)];classes=[classes[j] for j in keep];dy=dy[:,keep]
  vi,vy,_=labelled(rows,"validation",classes)
  need(np.any(vy==1) and np.any(vy==0),"validation missing known positives or negatives")
- ds=[train_scores(x,di,dy,g,di) for x in features];vs=[train_scores(x,di,dy,g,vi) for x in features]
+ # Train each arm once and reuse exact centroids across dev and validation.
+ centroids=[train_centroids(x,di,dy,g) for x in features]
+ ds=[score_centroids(x,di,z) for x,z in zip(features,centroids)];vs=[score_centroids(x,vi,z) for x,z in zip(features,centroids)]
  # Training-set scores are descriptive only. No selection on same-data fit metrics.
  dev_desc={a:metrics(dy,s) for a,s in zip(arms,ds)}
  results={k:metrics(vy,fusion(vs,w)) for k,w in candidates(arms).items()}
