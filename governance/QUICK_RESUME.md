@@ -95,3 +95,5 @@ Actual run 281bf6f8-9fee-4d7f-916b-6b0c7140dc4b succeeded at 14:46:16Z; expected
 
 ## Kaggle live auth v4 lease RESERVED — 2026-12-11
 Fresh inventory idle, Basic lake running and available, v3 terminal verified token present, reviewed original auth probe restored. Exclusive next live-mode read-only authentication and quota probe on existing Basic kernel, no research data transfer or GPU submission, no paid resources. Prior detached failure not repeated. Reconcile actual inner output before further jobs; no duplicate.
+
+Actual live auth v4 submitted run 11bdc3ee-7bcd-4114-8e96-6d50e1bf2fae; status pending. Reconcile this exact run, do not repeat.
