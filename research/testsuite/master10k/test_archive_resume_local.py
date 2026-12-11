@@ -62,5 +62,26 @@ class ResumeTests(unittest.TestCase):
             self.assertEqual(part.read_bytes(), data[:16])
             self.assertEqual(result["admitted_images"], 0)
 
+    def test_explicit_reserve_and_recheck_after_fetch(self):
+        data = b"\x1f\x8b" + b"x" * 30
+        reserve = 8 * 1024**3
+        def identity(name):
+            return {"object": name, "size": len(data), "generation": "1", "etag": "fixture"}
+        enough = shutil._ntuple_diskusage(20 * 1024**3, 0, reserve + a.CHECKPOINT_HEADROOM + 8)
+        short = enough._replace(free=enough.free - 1)
+        with tempfile.TemporaryDirectory() as tmp, patch.object(a, "identity", side_effect=identity), patch.object(a, "range_bytes", return_value=data[:8]) as fetch, patch.object(a.shutil, "disk_usage", side_effect=[enough, short]):
+            with self.assertRaisesRegex(ValueError, "free-space floor after fetch"):
+                a.run(Path(tmp), budget=8, min_free=reserve)
+            fetch.assert_called_once()
+            out = Path(tmp) / "master30k_crowdsource_bulk"
+            self.assertEqual(json.loads((out / "state.json").read_text())["committed_bytes"], 0)
+            self.assertEqual((out / (a.OBJECT + ".part")).stat().st_size, 0)
+
+    def test_reserve_cannot_weaken_default(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(a, "identity") as identify:
+            with self.assertRaisesRegex(ValueError, "invalid free-space reserve"):
+                a.run(Path(tmp), budget=8, min_free=a.MIN_FREE - 1)
+            identify.assert_not_called()
+
 if __name__ == "__main__":
     unittest.main()
