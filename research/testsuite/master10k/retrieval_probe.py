@@ -35,13 +35,14 @@ def relation_cases(rows,ref,split):
   seen.add(x["id"]);cs.append({"query":q,"gallery":g,"relevance":rel.astype(bool),"group":x["group"],"id":x["id"]})
  need(bool(cs),"no adjudicated relation cases");return cs
 def rank_scores(raw):
- # Midrank percentiles, comparable by rank, not calibrated probabilities.
+ # Exact stable midranks, vectorized tie runs. Same float64 arithmetic as
+ # reference; do not approximate ranks or change gallery membership.
  n=len(raw);need(n>=2 and np.isfinite(raw).all(),"invalid score")
- o=np.argsort(raw,kind="stable");s=np.empty(n);i=0
- while i<n:
-  j=i+1
-  while j<n and raw[o[j]]==raw[o[i]]:j+=1
-  s[o[i:j]]=(i+j-1)/(2*(n-1));i=j
+ o=np.argsort(raw,kind="stable");v=raw[o]
+ starts=np.r_[0,np.flatnonzero(v[1:]!=v[:-1])+1]
+ ends=np.r_[starts[1:],n]
+ ranks=(starts+ends-1)/(2*(n-1))
+ s=np.empty(n);s[o]=np.repeat(ranks,ends-starts)
  return s
 def cache(cases,features,rows):
  # All common candidates scored once, reused in fusion.
