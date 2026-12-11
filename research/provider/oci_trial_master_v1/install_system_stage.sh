@@ -29,6 +29,9 @@ else
   export RESEARCH_VENV=BLOCKED
 fi
 # Actual read-only OCI permission probes and sanitized receipt; no resource creation.
+# Serialize private repository pushes against the existing telemetry job.
+exec 8>"$R/telemetry.lock"
+flock -w 90 8
 timeout 150 "$P" - "$R" <<'PY'
 import datetime as dt
 import json
