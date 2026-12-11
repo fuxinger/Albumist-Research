@@ -4,7 +4,7 @@ terraform {
   required_providers {
     oci = {
       source  = "oracle/oci"
-      version = "~> 7.0"
+      version = "= 7.32.0"
     }
   }
 }
@@ -158,7 +158,7 @@ resource "oci_core_subnet" "master" {
   freeform_tags = local.tags
   lifecycle {
     precondition {
-      condition = [for s in data.oci_core_subnets.existing.subnets : s.cidr_block if s.display_name != "albumist-trial-v1-private"] == tolist(["10.42.1.0/24"])
+      condition = tolist([for s in data.oci_core_subnets.existing.subnets : s.cidr_block if s.display_name != "albumist-trial-v1-private"]) == tolist(["10.42.1.0/24"])
       error_message = "Existing subnet inventory differs: review before creating private subnet."
     }
   }
