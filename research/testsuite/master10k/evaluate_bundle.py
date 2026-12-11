@@ -5,6 +5,7 @@ Development/validation only: confirmatory plans require separate reviewed lock.
 """
 import argparse,json,hashlib,subprocess,sys
 from pathlib import Path
+from sample_plan import validate_sample_plan
 from campaign_runner import digest,contained
 def need(x,msg):
  if not x:raise ValueError(msg)
@@ -21,7 +22,7 @@ def inspect(root,bundle,manifest):
  need("plan_sha256" not in plan and plan["task"]==b["task"] and plan["split"]==b["split"] and plan["corpus_sha256"]==mh and plan["frozen"] is True,"plan identity mismatch")
  need(plan["reference_sha256"]==b["inputs"][b["reference"]],"reference pin mismatch")
  need(set(plan["candidate_arms"])==set(b["predictions"]) and len(plan["candidate_arms"])==len(b["predictions"]),"candidate set differs from plan")
- m=json.loads(manifest.read_text());need(m["schema"]=="albumist-master10k-v1" and m["frozen"] is True and sum(x["kind"]=="natural_photo" for x in m["rows"])>=10000,"unapproved manifest")
+ m=json.loads(manifest.read_text());validate_sample_plan(m)
  rows={x["id"]:x for x in m["rows"]};refs=json.loads(contained(root,b["reference"]).read_text())
  for x in refs:
   need(isinstance(x["media_ids"],list) and bool(x["media_ids"]) and len(set(x["media_ids"]))==len(x["media_ids"]),"missing case media")

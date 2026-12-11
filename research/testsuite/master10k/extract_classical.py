@@ -5,6 +5,7 @@ No trainable or pretrained network. No product claims.
 """
 import argparse,hashlib,io,json,os,sys,time,zipfile,fcntl
 from pathlib import Path
+from sample_plan import validate_gate
 import numpy as np
 from PIL import Image,ImageOps
 def sha(p):
@@ -29,9 +30,9 @@ def descriptor(im):
  n=np.linalg.norm(v);need(n>0 and np.isfinite(v).all(),"invalid descriptor");return v/n
 def main():
  p=argparse.ArgumentParser();p.add_argument("--manifest",type=Path,required=True);p.add_argument("--gate",type=Path,required=True);p.add_argument("--root",type=Path,required=True);p.add_argument("--out",type=Path,required=True);p.add_argument("--phase-seconds",type=int,default=540);a=p.parse_args()
- mh=sha(a.manifest);m=json.loads(a.manifest.read_text());g=json.loads(a.gate.read_text());need(m["frozen"] is True and m["schema"]=="albumist-master10k-v1" and g["status"]=="PASS_INPUT_GATE_ONLY" and g["manifest_sha256"]==mh and g["kinds"]["natural_photo"]>=10000,"unapproved corpus")
+ mh=sha(a.manifest);m=json.loads(a.manifest.read_text());g=json.loads(a.gate.read_text());plan=validate_gate(m,g,mh)
  rows=[x for x in m["rows"] if x["kind"] in ("natural_photo","catalog","document_photo","document_scan","screenshot","synthetic")]
- need(sum(x["kind"]=="natural_photo" for x in rows)>=10000,"insufficient natural photos")
+ need(sum(x["kind"]=="natural_photo" for x in rows)==plan["natural_rows"],"sample count mismatch")
  need(1<=a.phase_seconds<=720,"phase limit")
  ident={"manifest":mh,"code":sha(Path(__file__)),"numpy":np.__version__,"pillow":Image.__version__,"descriptor":"spatial/hist/grad/thumb-v1"}
  key=hashlib.sha256(json.dumps(ident,sort_keys=True).encode()).hexdigest();out=a.out/("classical-"+key);out.mkdir(parents=True,exist_ok=True)

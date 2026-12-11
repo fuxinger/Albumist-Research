@@ -16,9 +16,9 @@ def design(here):
     matrix=json.loads((here/"expanded_test_coverage.json").read_text())
     summary,rows=validate(json.loads(raw),matrix,raw)
     return summary,rows
-def reviewed_launch(source,here,spec,registry,rows):
+def reviewed_launch(source,here,spec,registry,rows,allowed_tasks=None):
     # All local design files and implementation must be bound to the reviewed launch.
-    for name in ("owner_expanded_candidate_pool.json","expanded_test_coverage.json","validate_expanded_coverage.py","coverage_launch_gate.py","autonomous_runner.py"):
+    for name in ("owner_expanded_candidate_pool.json","expanded_test_coverage.json","validate_expanded_coverage.py","coverage_launch_gate.py","autonomous_runner.py","sample_plan.py"):
         p=here/name
         need(p.is_relative_to(source),"coverage source isolation")
         pinned(source,str(p.relative_to(source)),spec["coverage_pins"][name])
@@ -47,6 +47,7 @@ def reviewed_launch(source,here,spec,registry,rows):
             if e not in evidence_cache:
                 pinned(source,*e);evidence_cache.add(e)
         if disposition=="execute":
+            if allowed_tasks is not None:need(x["task"] in allowed_tasks,"task outside reviewed sample plan")
             need(x.get("eligibility_review")=="approved" and x.get("reference_review")=="approved","eligibility/reference review missing")
             stages=x["stage_ids"]
             need(isinstance(stages,list) and stages and len(stages)==len(set(stages)) and all(s in by and s!="corpus-gate" and by[s]["kind"]=="command" and by[s].get("reviewed") is True for s in stages),"missing reviewed executable adapter")

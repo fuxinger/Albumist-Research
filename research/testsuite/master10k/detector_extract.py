@@ -4,6 +4,7 @@ No quality verdict; model weights and execution require reviewed policy and real
 """
 import argparse,json,math,sys,os,time,platform
 from pathlib import Path
+from sample_plan import validate_sample_plan
 import numpy as np
 from PIL import Image
 from specialist_candidates import Media,need,file_sha
@@ -15,7 +16,7 @@ def inspect(policy,manifest):
  p=json.loads(policy.read_text());m=json.loads(manifest.read_text())
  need(p["schema"]=="albumist-detector-policy-v1" and p["frozen"] is True and p["manifest_sha256"]==file_sha(manifest),"unapproved detector policy")
  need(set(p["arms"])==set(ARMS),"both candidate arms required")
- need(m["schema"]=="albumist-master10k-v1" and m["frozen"] is True and sum(x["kind"]=="natural_photo" for x in m["rows"])>=10000,"unapproved corpus")
+ validate_sample_plan(m)
  need(p["max_detections"]==100 and p["score_floor"]==.01,"fixed extraction policy mismatch")
  for a in ARMS:
   z=p["arms"][a];need(z["rights_review"]=="approved" and len(z["sha256"])==64 and z["path"],"weight rights/pin missing")

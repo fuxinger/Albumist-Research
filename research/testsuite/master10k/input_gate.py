@@ -3,6 +3,7 @@
 import argparse, hashlib, json, re, sys, zipfile, io
 from pathlib import Path
 from collections import Counter
+from sample_plan import validate_sample_plan
 from PIL import Image, ImageFile
 ImageFile.LOAD_TRUNCATED_IMAGES=False
 def sha(data): return hashlib.sha256(data).hexdigest()
@@ -43,10 +44,10 @@ def verify(manifest,root):
                 with Image.open(io.BytesIO(b)) as im: im.load()
             ids.add(i);seen.add(h);kinds[kind]+=1
             if kind=="natural_photo":splits[x["split"]]+=1;sources[x["source"]]+=1
-        need(kinds["natural_photo"]>=10000,"fewer than 10000 verified unique natural photos")
+        plan=validate_sample_plan(manifest,root)
         need(all(splits[k]>0 for k in ("dev","validation","holdout")),"missing natural photo split")
         need(len(sources)>=2,"missing source diversity")
-        return {"status":"PASS_INPUT_GATE_ONLY","kinds":dict(kinds),"natural_splits":dict(splits),"natural_sources":dict(sources),"groups":len(groups),"rows":len(rows),"limitations":"Does not prove rights judgements, near-duplicate decisions, annotation quality, video/PDF decoding, split independence or model performance; independent audits and task gates remain required."}
+        return {"status":"PASS_INPUT_GATE_ONLY",**plan,"kinds":dict(kinds),"natural_splits":dict(splits),"natural_sources":dict(sources),"groups":len(groups),"rows":len(rows),"limitations":"Does not prove rights judgements, near-duplicate decisions, annotation quality, video/PDF decoding, split independence or model performance; independent audits and task gates remain required."}
     finally:
         for z,_ in zips.values():z.close()
 def main():

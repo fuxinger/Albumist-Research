@@ -5,6 +5,7 @@ Resumable per-arm chunks; gate required; no scientific verdict from completion.
 """
 import argparse,json,sys,time,platform,math,os
 from pathlib import Path
+from sample_plan import validate_sample_plan
 import numpy as np
 from PIL import Image
 from specialist_candidates import ARMS,METRICS,Media,predict,need,file_sha
@@ -13,7 +14,7 @@ from campaign_runner import atomic,contained
 def inspect(root,bundle,manifest):
  b=json.loads(bundle.read_text());mh=file_sha(manifest)
  need(b["schema"]=="albumist-specialist-v1" and b["frozen"] is True and b["reference_review"]=="approved" and b["observation_review"]=="approved" and b["manifest_sha256"]==mh,"unreviewed specialist contract")
- m=json.loads(manifest.read_text());need(m["schema"]=="albumist-master10k-v1" and m["frozen"] is True and sum(x["kind"]=="natural_photo" for x in m["rows"])>=10000,"unapproved manifest")
+ m=json.loads(manifest.read_text());validate_sample_plan(m)
  for p,h in b["inputs"].items():
   f=contained(root,p);need(f.is_file() and file_sha(f)==h,"input pin mismatch "+p)
  needed=[b["plan"],b["reference"],b["cases"],b["observations"],b["policy"]];need(len(set(needed))==len(needed) and all(p in b["inputs"] for p in needed),"missing independent input file")
@@ -49,7 +50,7 @@ def gate(out,mh):
  need(len(receipts)==1,"missing gate receipt")
  p=contained(out,receipts[0]);need(file_sha(p)==s["evidence"][receipts[0]],"gate receipt changed");q=json.loads(p.read_text())
  f=contained(out,q["gate_path"]);need(file_sha(f)==s["evidence"][q["gate_path"]],"gate proof changed")
- g=json.loads(f.read_text());need(g["manifest_sha256"]==mh and g["status"]=="PASS_INPUT_GATE_ONLY" and g["kinds"]["natural_photo"]>=10000,"gate mismatch")
+ g=json.loads(f.read_text());need(g["manifest_sha256"]==mh and g["status"]=="PASS_INPUT_GATE_ONLY" and type(g.get("sample_plan_sha256")) is str and len(g["sample_plan_sha256"])==64 and type(g["kinds"]["natural_photo"]) is int and g["kinds"]["natural_photo"]>0,"gate mismatch")
 def execute(root,bundle,manifest,corpus,out,work,report,phase):
  b,plan,refs,cases,obs,pol,rows=inspect(root,bundle,manifest);mh=file_sha(manifest);gate(out,mh)
  task=plan["task"];metric=plan["metric"];arms=plan["candidate_arms"]

@@ -4,6 +4,7 @@ Dev/validation only; no model inference, no final holdout selection.
 """
 import argparse,json,sys,itertools
 from pathlib import Path
+from sample_plan import validate_sample_plan
 from functools import lru_cache
 import numpy as np
 from campaign_runner import atomic,contained
@@ -15,7 +16,7 @@ from retrieval_probe import relation_cases,rank_scores,ap_and_recall
 def inspect(root,bundle,manifest):
  b=json.loads(bundle.read_text());mh=file_sha(manifest);m=json.loads(manifest.read_text())
  need(b["schema"]=="albumist-geometry-eval-v1" and b["frozen"] is True and b["manifest_sha256"]==mh and b["reference_review"]=="approved","unreviewed geometry evaluation")
- need(m["schema"]=="albumist-master10k-v1" and m["frozen"] is True and sum(x["kind"]=="natural_photo" for x in m["rows"])>=10000,"unapproved manifest")
+ validate_sample_plan(m)
  for p,h in b["inputs"].items():
   f=contained(root,p);need(f.is_file() and file_sha(f)==h,"input pin mismatch")
  need(b["reference"] in b["inputs"] and b["policy"] in b["inputs"],"missing inputs")

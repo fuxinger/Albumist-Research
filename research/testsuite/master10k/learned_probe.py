@@ -5,6 +5,7 @@ No native claim or confirmatory holdout; a reviewed final lock remains required.
 """
 import argparse,json,math,sys
 from pathlib import Path
+from sample_plan import validate_sample_plan
 import numpy as np
 from semantic_probe import ARMS,feature_arms,load_features,candidates,sha,need,component_ids
 from evaluate_native import evaluate
@@ -66,7 +67,7 @@ def fit_all(features,dev,val,index,groups,metric,pair,policy):
 def inspect(root,bundle,manifest):
  b=json.loads(bundle.read_text());mh=sha(manifest)
  need(b["schema"]=="albumist-supervised-head-v1" and b["frozen"] is True and b["reference_review"]=="approved" and b["manifest_sha256"]==mh,"unreviewed learned contract")
- m=json.loads(manifest.read_text());need(m["schema"]=="albumist-master10k-v1" and m["frozen"] is True and sum(x["kind"]=="natural_photo" for x in m["rows"])>=10000,"unapproved manifest")
+ m=json.loads(manifest.read_text());validate_sample_plan(m)
  for p,h in b["inputs"].items():
   f=contained(root,p);need(f.is_file() and sha(f)==h,"input pin mismatch")
  needed=[b["plan"],b["dev_reference"],b["validation_reference"],b["policy"]];need(len(set(needed))==4 and all(k in b["inputs"] for k in needed),"missing pinned references")

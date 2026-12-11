@@ -14,7 +14,7 @@ c["one_compute_and_noncompute"]=roles(e,s)==["data","research","development"]
 c["real_test_roles_blocked"]=all(k in d.plan(e,s)["blocked"] for k in ("test","optimization","validation"))
 x=copy.deepcopy(e);x["basic_free_confirmed"]=False;c["no_entitlement_no_compute"]=roles(x,s)==["research","development","handoff"]
 x=copy.deepcopy(e);x["active_writable_runs"]=["real-run"];c["active_writer_no_second_compute"]=roles(x,s)==["research","development","handoff"]
-x=copy.deepcopy(e);x["run_inventory_verified"]=False;c["unverified_inventory_rejected"]=rejects(lambda:d.plan(x,s))
+x=copy.deepcopy(e);x["run_inventory_verified"]=False;c["unverified_inventory_blocks_compute_only"]=roles(x,s)==["research","development","handoff"] and all("inventory unverified" in d.plan(x,s)["blocked"][k] for k in ("data","audit","test","optimization"))
 key="data:"+e["revisions"]["data"];d.lease(e,s,key,"dispatch-1")
 c["lease_blocks_audit"]=all(k not in roles(e,s) for k in ("data","audit"))
 c["duplicate_lease_rejected"]=rejects(lambda:d.lease(e,s,key,"dispatch-2"))
@@ -23,8 +23,8 @@ c["wrong_receipt_rejected"]=rejects(lambda:d.finish(s,key,receipt))
 receipt["external_id"]="dispatch-1";receipt["status"]="blocked";d.finish(s,key,receipt)
 c["same_blocked_revision_not_repeated"]="data" not in roles(e,s)
 x=copy.deepcopy(e);x["revisions"]["data"]=d.digest("new inputs");s["cursor"]=0;c["changed_revision_reopens"]="data" in roles(x,s)
-x=copy.deepcopy(e);x["admission"].update(approved_natural_rows=29999,physical_rights_cleared_git_photos=2000,receipt_sha256="b"*64,**{k:True for k in ("rights_review_complete","privacy_review_complete","source_independent_holdout_complete","model_tests_authorized","reference_review_complete","reviewed_launch_v2")});c["29999_rejected"]=not d.admission(x)
-x["admission"]["approved_natural_rows"]=30000;c["30000_with_all_reviews"]=d.admission(x)
+x=copy.deepcopy(e);x["admission"].update(approved_natural_rows=29999,physical_rights_cleared_git_photos=2000,receipt_sha256="b"*64,**{k:True for k in ("rights_review_complete","privacy_review_complete","source_independent_holdout_complete","model_tests_authorized","reference_review_complete","reviewed_launch_v2")});c["missing_reviewed_plan_rejected"]=not d.admission(x)
+x["admission"].update(approved_natural_rows=12,physical_rights_cleared_git_photos=0,sample_plan_review_complete=True,sample_plan_sha256="c"*64);c["task_plan_with_all_reviews"]=d.admission(x)
 c["no_optimization_without_dev_results"]=d.gate("optimization",x,d.fresh()) is not None
 c["no_validation_without_independent_reviewer"]=d.gate("validation",x,d.fresh()) is not None
 with tempfile.TemporaryDirectory() as t:

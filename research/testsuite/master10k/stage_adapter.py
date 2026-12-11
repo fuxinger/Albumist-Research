@@ -4,6 +4,7 @@ No synthetic input accepted as a real campaign by this wrapper's caller.
 """
 import argparse,hashlib,json,subprocess,sys
 from pathlib import Path
+from sample_plan import validate_gate
 def sha(p):
  with p.open("rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()
 def need(x,msg):
@@ -20,7 +21,7 @@ def main():
   if gate.exists():gate=work/("gate-"+a.report.stem+".json")
   rc=subprocess.run([sys.executable,str(here/"input_gate.py"),"--manifest",str(manifest),"--root",str(a.corpus_root),"--out",str(gate)]).returncode
   if rc:return rc
-  g=json.loads(gate.read_text());need(g["status"]=="PASS_INPUT_GATE_ONLY" and g["manifest_sha256"]==mh and g["kinds"]["natural_photo"]>=10000,"invalid gate")
+  g=json.loads(gate.read_text());validate_gate(json.loads(manifest.read_text()),g,mh)
   write(a.report,{"status":"PASS_INPUT_GATE_ONLY","complete":True,"manifest_sha256":mh,"gate_path":str(gate.relative_to(out)),"artifacts":{str(gate.relative_to(out)):sha(gate)}});return 0
  state=json.loads((out/"state.json").read_text());g=state["stages"]["corpus-gate"];need(g["status"]=="COMPLETE","gate dependency incomplete")
  reports=[out/f for f in g["evidence"] if Path(f).name.startswith("report-")]

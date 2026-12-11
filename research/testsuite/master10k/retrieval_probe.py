@@ -5,6 +5,7 @@ No unlabelled image is treated as a negative. All eligible features already extr
 """
 import argparse,json,sys
 from pathlib import Path
+from sample_plan import validate_sample_plan
 import numpy as np
 from semantic_probe import ARMS,feature_arms,load_features,component_ids,candidates,sha,need
 def landmark_cases(rows,split):
@@ -87,7 +88,7 @@ def confirm(holdout,features,rows,lock,margin,seed,reps):
 def main():
  p=argparse.ArgumentParser();p.add_argument("task",choices=["T03","T08"]);p.add_argument("phase",choices=["select","confirm"]);p.add_argument("--manifest",type=Path,required=True);p.add_argument("--policy",type=Path,required=True);p.add_argument("--reference",type=Path);p.add_argument("--lock",type=Path);p.add_argument("--out",type=Path,required=True);p.add_argument("--work",type=Path,required=True);p.add_argument("--report",type=Path,required=True);a=p.parse_args()
  mh=sha(a.manifest);m=json.loads(a.manifest.read_text());pol=json.loads(a.policy.read_text())
- need(m["schema"]=="albumist-master10k-v1" and m["frozen"] is True and sum(x["kind"]=="natural_photo" for x in m["rows"])>=10000,"unapproved corpus")
+ validate_sample_plan(m)
  need(pol["frozen"] is True and pol["manifest_sha256"]==mh and pol["task"]==a.task and pol["reference_review"]=="approved" and pol["primary_metric"]=="mAP","unapproved reference")
  need(isinstance(pol["k"],int) and pol["k"]>0 and pol["shortlist"]>=2 and 0<=pol["margin"]<=1 and pol["reps"]>=1000,"bad policy")
  state=json.loads((a.out/"state.json").read_text());need(state["stages"]["corpus-gate"]["status"]=="COMPLETE","input gate incomplete")

@@ -1,6 +1,7 @@
 """Restartable pretrained feature extraction; no ranking or holdout tuning."""
 import argparse,hashlib,io,json,os,resource,shutil,time,zipfile,fcntl,importlib.metadata,sys
 from pathlib import Path
+from sample_plan import validate_gate
 import numpy as np
 from PIL import Image,ImageOps
 import torch
@@ -16,10 +17,10 @@ def media_path(s):
 def sha(p):
     with p.open("rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()
 manifest=args.manifest.resolve();mh=sha(manifest);full=json.loads(manifest.read_text());gate=json.loads(args.gate.read_text());assert full["schema"]=="albumist-master10k-v1" and full["frozen"] is True
-assert gate["status"]=="PASS_INPUT_GATE_ONLY" and gate["manifest_sha256"]==mh and gate["kinds"]["natural_photo"]>=10000
+plan=validate_gate(full,gate,mh)
 assert full["cross_corpus_near_duplicate_review"]=="approved" and full["independent_group_split_review"]=="approved"
 rows=[x for x in full["rows"] if x["kind"] in ("natural_photo","catalog","document_photo","document_scan","screenshot","synthetic")]
-assert sum(x["kind"]=="natural_photo" for x in rows)>=10000 and len({x["sha256"] for x in rows})==len(rows)
+assert sum(x["kind"]=="natural_photo" for x in rows)==plan["natural_rows"] and len({x["sha256"] for x in rows})==len(rows)
 assert all(x["rights_status"]=="approved" and x["privacy_status"]=="approved" for x in rows)
 # Image-only features. PDF/video and deliberate duplicate variants have separate suites.
 codehash=sha(Path(__file__));runtime={"python":sys.version,"torch":torch.__version__,"numpy":np.__version__,"Pillow":importlib.metadata.version("Pillow")}
