@@ -11,3 +11,7 @@ Role contracts and actual initial tasks:
 - validation: actual independent reviewer, frozen round and fresh holdout; no self-certification. Three rounds and >=10 distinct new in each follow-up unchanged.
 - handoff: maintain concise evidence index/negative findings and technical integration docs; final Claude handoff only after scientific readiness, separate independent review.
 Each scheduled iteration: reconcile actual terminal run receipts first, update state and checkpoint. Build evidence revision inputs from concrete source/registry/journal/adapter/review pins, not changing HEAD alone; use plan up to three tasks, at most one writable compute lease, advance cursor fairly. Persist lease in Git before external dispatch. If no eligible task, no unnecessary commits. Model gates delegated again to actual existing supervisor, never inferred from role planner output. Role scheduler cannot call connected tools by itself; the existing scheduled ChatGPT executor performs external dispatch. No guaranteed continuous execution. No new GitHub Actions until separate approval.
+
+
+## Owner numerical-gate reconciliation — 2026-12-11
+For new launches, fixed numerical natural-photo and Git-photo minima are superseded by REVIEWED_SAMPLE_PLAN.md. Dispatcher requires the reviewed sample-plan hash and admission receipt, alongside all original independent scientific, privacy, rights, reference and entitlement checks. No new runner or scientific approval.

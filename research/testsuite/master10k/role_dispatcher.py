@@ -43,7 +43,7 @@ def validate(e,s):
     need(sum(j["status"]=="running" and ROLES[j["role"]]["kind"]=="deepnote" for j in s["jobs"].values())<=1,"multiple compute leases")
 def admission(e):
     a=e["admission"]
-    return (a["approved_natural_rows"]>=30000 and a["physical_rights_cleared_git_photos"]>=2000 and
+    return (a["approved_natural_rows"]>0 and a["physical_rights_cleared_git_photos"]>=0 and a.get("sample_plan_review_complete") is True and hexpin(a.get("sample_plan_sha256")) and
       all(a.get(k) is True for k in ("rights_review_complete","privacy_review_complete","source_independent_holdout_complete","model_tests_authorized","reference_review_complete","reviewed_launch_v2")) and hexpin(a.get("receipt_sha256")))
 def gate(role,e,s):
     spec=ROLES[role];g=spec["gate"]

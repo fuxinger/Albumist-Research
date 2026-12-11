@@ -5,6 +5,7 @@ Only fully judged image/category pairs, unknowns ignored, no group-of scoring.
 import argparse,json,math,sys
 from collections import defaultdict
 from pathlib import Path
+from sample_plan import validate_sample_plan
 from campaign_runner import atomic,contained
 from specialist_candidates import need,file_sha
 from specialist_run import gate
@@ -13,7 +14,7 @@ from evaluate_native import iou
 def inspect(root,bundle,manifest):
  b=json.loads(bundle.read_text());mh=file_sha(manifest);m=json.loads(manifest.read_text())
  need(b["schema"]=="albumist-detection-eval-v1" and b["frozen"] is True and b["manifest_sha256"]==mh and b["reference_review"]=="approved" and b["ontology_review"]=="approved" and b["orientation_review"]=="approved","unreviewed detection bundle")
- need(m["schema"]=="albumist-master10k-v1" and m["frozen"] is True and sum(x["kind"]=="natural_photo" for x in m["rows"])>=10000,"unapproved manifest")
+ validate_sample_plan(m)
  for p,h in b["inputs"].items():
   f=contained(root,p);need(f.is_file() and file_sha(f)==h,"input pin mismatch")
  need(b["reference"] in b["inputs"] and b["policy"] in b["inputs"],"missing inputs")
