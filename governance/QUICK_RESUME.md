@@ -131,3 +131,4 @@ Actual readback 8045aa10-c663-47ab-919b-5e3c44a53417 terminal at 14:57:11Z; matc
 
 ## Kaggle GPU smoke v1 readback 2 lease RESERVED — 2026-12-11
 Owner requests continuation. Fresh Basic entitlement and idle inventory checked. Read only existing exact accepted Kaggle version using unchanged pinned verifier; prior status queued. No new GPU submission. Preserve GPU lease until verified terminal, and restore safe quota block after completion.
+Actual readback 2 run f99150ef-bdca-4907-8601-d4d615498424 status pending. No duplicate.
