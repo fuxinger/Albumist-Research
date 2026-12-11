@@ -227,3 +227,6 @@ Read RESUME_CURRENT.md commit 7e2b568d20654b0eb4490a575e01f1cdf06b05fb and gover
 
 ## Foreground lazy model resume lease RESERVED
 Basic lake availability and idle checked; exact generated-fixture TinyCLIP old/new extractor resume test, no actual corpus admission or extra cost. Source ba67120eea4ff3bb129a9944af01a3e4f133449c blob ce417c448fafa4227d6ad2b132d2d9326be34a8f. Foreground owns block; restore safe quota block after actual terminal readback.
+
+### Lazy model resume lease CLOSED
+Actual TinyCLIP terminal 21:09:32Z, private model-eligibility/pipeline-lazy-model-resume-v1-terminal.json commit f729b80fc1a2c313210d2f43e9f709c67fd21b09 blob 5801ae7bab19b0cbde7c4a5fbc296dbfa17558fc. 17 controls, 96 generated images, 49,152 exact feature values, complete resume 5.5067→2.3822s, initial 9.1529→9.4742s. Zero model initializations complete resume, one on partial resume, aggregate rebuilt from chunk receipts, tamper rejected. Merged main 830e7132a185d455f43f1846b6962178e796acac. Other model arms compiled, not forward-tested under changed code. No actual corpus admission or extra cost. Safe quota block restored sha256:ca446c76f0e17b478837880eef3cd2ab48b341326468e1dc2e521e324defa1c0.
