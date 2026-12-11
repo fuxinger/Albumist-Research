@@ -170,3 +170,4 @@ Owner expressly requires entire test track in dashboard. Frontend private Logs m
 
 ## Kaggle GPU smoke v1 readback 4 lease RESERVED — 2026-12-11
 Owner explicitly asks current Kaggle status. Prior GPU still queued, latest readback lease closed. One read-only existing verifier run, fresh free Basic and idle inventory checked. No duplicate GPU submission, no paid resources, no Oracle stop. Foreground owns this readback; existing coordinator must not dispatch another until closure.
+Actual readback 4 run 9938cadb-bcfd-42c7-8313-1e54c7b71b64 status pending. No duplicate.
