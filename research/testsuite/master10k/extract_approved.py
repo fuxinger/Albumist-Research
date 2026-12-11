@@ -2,6 +2,7 @@
 import argparse,hashlib,io,json,os,resource,shutil,time,zipfile,fcntl,importlib.metadata,sys
 from pathlib import Path
 from sample_plan import validate_gate
+from frozen_media_reader import FrozenMediaReader
 import numpy as np
 from PIL import Image,ImageOps
 import torch
@@ -45,7 +46,7 @@ if tiny:
     assert tiny["asset_sha256"]==expected
     assert all(asset_pins.get(k)==v for k,v in expected.items())
     asset_pins=expected
-identity={"arm":a,"manifest":mh,"code":codehash,"runtime":runtime,"assets":asset_pins,"normalization":"EXIF RGB, L2, float32","batch":4,"chunk":64,"threads":2}
+identity={"arm":a,"manifest":mh,"code":codehash,"reader":sha(Path(__file__).with_name("frozen_media_reader.py")),"runtime":runtime,"assets":asset_pins,"normalization":"EXIF RGB, L2, float32","batch":4,"chunk":64,"threads":2}
 if tiny:identity["model_policy_sha256"]=sha(args.model_policy)
 key=hashlib.sha256(json.dumps(identity,sort_keys=True).encode()).hexdigest()
 out=R/(a+"-"+key);out.mkdir(exist_ok=True)
@@ -53,18 +54,10 @@ lock=(out/"writer.lock").open("a");fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
 identity_file=out/"identity.json"
 if identity_file.exists():assert json.loads(identity_file.read_text())==identity
 else:identity_file.write_text(json.dumps(identity,sort_keys=True,indent=2))
-t0=time.monotonic();zips={}
-if any("archive_path" in x for x in rows):
-    for name in sorted({x["archive_path"] for x in rows if "archive_path" in x}):
-        pins={x["archive_sha256"] for x in rows if x.get("archive_path")==name};assert len(pins)==1;pin0=pins.pop()
-        temp=Path("/tmp")/("master10k-"+pin0+".zip")
-        if not temp.exists():shutil.copyfile(media_path(name),temp)
-        assert sha(temp)==pin0
-        zips[name]=zipfile.ZipFile(temp)
+t0=time.monotonic()
+reader=FrozenMediaReader(root)
 def image(x):
-    b=zips[x["archive_path"]].read(x["member"]) if "archive_path" in x else media_path(x["path"]).read_bytes()
-    assert hashlib.sha256(b).hexdigest()==x["sha256"]
-    with Image.open(io.BytesIO(b)) as im:return ImageOps.exif_transpose(im).convert("RGB")
+    with Image.open(io.BytesIO(reader.bytes(x))) as im:return ImageOps.exif_transpose(im).convert("RGB")
 if a=="resnet50":
     from torchvision.models import resnet50,ResNet50_Weights
     w=ResNet50_Weights.IMAGENET1K_V2;weight=base
@@ -120,6 +113,6 @@ for start in range(0,len(rows),64):
         tmp=q.with_suffix(".tmp");tmp.write_text(json.dumps(rec));tmp.replace(q)
     records.append(rec);save()
 save()
-for z in zips.values():z.close()
+reader.close()
 # Exit 75: resumable incomplete phase, not successful complete coverage.
 sys.exit(0 if sum(x["count"] for x in records)==len(rows) else 75)
