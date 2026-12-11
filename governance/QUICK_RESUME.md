@@ -132,3 +132,6 @@ Actual readback 8045aa10-c663-47ab-919b-5e3c44a53417 terminal at 14:57:11Z; matc
 ## Kaggle GPU smoke v1 readback 2 lease RESERVED — 2026-12-11
 Owner requests continuation. Fresh Basic entitlement and idle inventory checked. Read only existing exact accepted Kaggle version using unchanged pinned verifier; prior status queued. No new GPU submission. Preserve GPU lease until verified terminal, and restore safe quota block after completion.
 Actual readback 2 run f99150ef-bdca-4907-8601-d4d615498424 status pending. No duplicate.
+
+### GPU readback 2 terminal — readback lease CLOSED, GPU lease remains RESERVED
+Actual readback f99150ef-bdca-4907-8601-d4d615498424 completed 14:58:32Z with matching block hash; exact remote source, private and internet off verified again. Kaggle session still QUEUED at 14:58:23Z. No new GPU submissions. Current Deepnote block is read-only verifier, safe to leave until terminal. Do not retry GPU dispatch or switch accelerator to bypass provider queue; next existing coordinator reconcile once on current free Basic and idle entitlement, only if no active readback lease, then safe quota block restore on terminal. Provider timeout constrains run, not queue waiting. Parallel permissible Oracle and scientific software work should continue rather than repeated immediate status loops.
