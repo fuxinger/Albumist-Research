@@ -206,3 +206,6 @@ Read latest governance/RESUME_CURRENT.md (commit f1391f92df2449e72ca87c978bd92e4
 
 ## Foreground readback lease RESERVED — 18:19 CET
 Distinct diagnostic: submitted title slug contains `benchmark`, requested ID does not. Exact owned inventory only, exact source/private/version proof before any result; no resubmission. Source bf9d74c582084b3968c44cbd39a72fa984c17416 blob fb2adbe9d1526245840569b531abd23d658cfa44. Foreground owns Deepnote read-only lease; do not overlap.
+
+### Both T02 GPU and readback leases CLOSED
+Exact provider-owned title-derived slug contained `benchmark`; prior requested ID differed. Actual version1/source/private/internet-off and 2xT4 benchmark verified at 2026-12-11T17:22:23.829446+00:00; private terminal kaggle/t02-score-benchmark-v1-terminal.json commit 0582ee032c5c03c3aa9c1245ff9c37a17273a4f7 blob cd6b0ad03359cdbaa4c97dfc63bbe778aee6f8d2. No resubmission. Safe quota block restored sha256:ca446c76f0e17b478837880eef3cd2ab48b341326468e1dc2e521e324defa1c0. Fresh quota needed before any new accelerator use. FP32 both arms zero sign mismatches; FP16 231 per GPU per arm; synthetic numerical result only, not model accuracy.
