@@ -90,7 +90,7 @@ resource "oci_core_nat_gateway" "master" {
       error_message = "Expected root compartment and existing Albumist VCN."
     }
     precondition {
-      condition = length([for g in data.oci_core_nat_gateways.existing.nat_gateways : g if g.state != "TERMINATED"]) == 0
+      condition = length([for g in data.oci_core_nat_gateways.existing.nat_gateways : g if g.state != "TERMINATED" && g.display_name != "albumist-trial-v1-nat"]) == 0
       error_message = "Existing NAT gateway: review and reuse rather than duplicate."
     }
   }
@@ -106,7 +106,7 @@ resource "oci_core_service_gateway" "master" {
   freeform_tags = local.tags
   lifecycle {
     precondition {
-      condition = length([for g in data.oci_core_service_gateways.existing.service_gateways : g if g.state != "TERMINATED"]) == 0
+      condition = length([for g in data.oci_core_service_gateways.existing.service_gateways : g if g.state != "TERMINATED" && g.display_name != "albumist-trial-v1-services"]) == 0
       error_message = "Existing service gateway: review and reuse rather than duplicate."
     }
   }
@@ -158,7 +158,7 @@ resource "oci_core_subnet" "master" {
   freeform_tags = local.tags
   lifecycle {
     precondition {
-      condition = length(data.oci_core_subnets.existing.subnets) == 1 && data.oci_core_subnets.existing.subnets[0].cidr_block == "10.42.1.0/24"
+      condition = [for s in data.oci_core_subnets.existing.subnets : s.cidr_block if s.display_name != "albumist-trial-v1-private"] == tolist(["10.42.1.0/24"])
       error_message = "Existing subnet inventory differs: review before creating private subnet."
     }
   }
