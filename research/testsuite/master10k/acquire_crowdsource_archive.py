@@ -11,6 +11,7 @@ CHUNK=16*1024**2
 BUDGET=2*1024**3
 SECONDS=480
 MIN_FREE=2*1024**3
+CHECKPOINT_HEADROOM=1024**2
 UA="AlbumistResearch/1.0 (public dataset archive provenance; https://github.com/fuxinger/Albumist-Research)"
 def need(ok,msg):
     if not ok: raise ValueError(msg)
@@ -39,7 +40,9 @@ def range_bytes(info,start,end):
         raw=q.read(end-start+2)
         need(len(raw)==end-start+1,"short or oversized range")
         return raw
-def run(root,budget=BUDGET,seconds=SECONDS):
+def run(root,budget=BUDGET,seconds=SECONDS,min_free=None):
+    if min_free is None:min_free=MIN_FREE
+    need(type(min_free) is int and min_free>=MIN_FREE,"invalid free-space reserve")
     need(0<budget<=BUDGET and 0<seconds<=SECONDS,"budget invalid")
     out=root.resolve()/"master30k_crowdsource_bulk";out.mkdir(exist_ok=True)
     with (out/"writer.lock").open("a") as lock:
@@ -70,8 +73,9 @@ def run(root,budget=BUDGET,seconds=SECONDS):
             added=0
             while n<info["size"] and added<budget and time.monotonic()-start<seconds:
                 size=min(CHUNK,info["size"]-n,budget-added)
-                need(shutil.disk_usage(out).free>=MIN_FREE+size,"free-space floor")
+                need(shutil.disk_usage(out).free>=min_free+size+CHECKPOINT_HEADROOM,"free-space floor")
                 raw=range_bytes(info,n,n+size-1)
+                need(shutil.disk_usage(out).free>=min_free+size+CHECKPOINT_HEADROOM,"free-space floor after fetch")
                 if n==0:need(raw[:2]==b"\x1f\x8b","not gzip")
                 f.seek(n);f.write(raw);f.flush();os.fsync(f.fileno())
                 s["chunks"].append({"start":n,"bytes":size,"sha256":hashlib.sha256(raw).hexdigest()})
@@ -85,5 +89,5 @@ def run(root,budget=BUDGET,seconds=SECONDS):
         atomic(out/"summary.json",result);print(json.dumps(result,sort_keys=True),flush=True)
         return result
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--root",type=Path,default=Path.cwd());p.add_argument("--budget",type=int,default=BUDGET);p.add_argument("--seconds",type=int,default=SECONDS);a=p.parse_args()
-    run(a.root,a.budget,a.seconds)
+    p=argparse.ArgumentParser();p.add_argument("--root",type=Path,default=Path.cwd());p.add_argument("--budget",type=int,default=BUDGET);p.add_argument("--seconds",type=int,default=SECONDS);p.add_argument("--min-free",type=int,default=MIN_FREE);a=p.parse_args()
+    run(a.root,a.budget,a.seconds,a.min_free)
