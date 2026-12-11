@@ -110,3 +110,4 @@ Actual Deepnote run 2da706a3-0f37-4928-9d1d-d45dbfac2e36 completed 14:49:26Z, co
 
 ## Kaggle quota v6 lease RESERVED — 2026-12-11
 Owner requests continuation. Fresh Basic entitlement and idle inventory verified; prior v5 closed AUTH_OK. One live read-only quota probe pinned commit 182fa27950161d8aee2cfe6f4d1740c7416aaedc blob e6351b378f0d11baad91062f8f5ac61617a39ade. Official v2.2.5 quota schema resource/used/remaining/total/refreshAt verified from upstream source. Strict parser and five fixtures; only hours and reset timestamp emitted. No GPU submission, no dataset transfer, no paid resources. Reconcile actual inner output before other runs.
+Actual quota v6 run 9b3cb3f0-1ae1-495f-8b8c-46531115d17d block hash sha256:ca446c76f0e17b478837880eef3cd2ab48b341326468e1dc2e521e324defa1c0 submitted, status pending. No duplicate.
