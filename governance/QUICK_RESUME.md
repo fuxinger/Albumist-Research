@@ -233,3 +233,6 @@ Actual TinyCLIP terminal 21:09:32Z, private model-eligibility/pipeline-lazy-mode
 
 ## Foreground V3–V6 terminal checkpoint
 Read RESUME_CURRENT.md commit 0096664afc10c5a02989bfbc85a18b75f89756fe and governance/PIPELINE_OPTIMIZATION_20261211.md commit 936aead14f43e2c88b00cfc8db4db6f89dd72729. Four additional verified research-only merges, 121 control executions, all actual terminal, feed43, queue 27/32, 55 receipts, pending []. All leases CLOSED; safe Deepnote block restored. No further setup repetitions, no new scientific admission, no costs, no production changes; old registry pins must be refreshed before approved launch. Independent source/group/privacy/reference review and real full competition remain.
+
+## Foreground dual-GPU score dispatch lease RESERVED
+Basic lake availability and idle checked, prior Kaggle job closed. New synthetic single/dual GPU row-sharding comparison, exact source f6ade059a671c36c7d722510c608a0db597a0585 blob a9b27e64f89f8c62a589196b3cd695a12191b8a5. Fresh provider quota gate in dispatch before submission, private/internet off, no real data, 300s timeout, no new paid resource. Foreground owns Deepnote and Kaggle leases, no duplicate; inspect terminal dispatch and exact owned version status, restore safe block after readback.
