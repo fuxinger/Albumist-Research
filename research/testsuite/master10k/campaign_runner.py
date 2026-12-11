@@ -134,9 +134,19 @@ def _run(registry,root,out,budget):
     else:state={"registry_sha256":identity,"stages":{},"scope":"orchestration only; not scientific acceptance"}
     records=state["stages"];start=time.monotonic()
     verify=EvidenceEpoch(by,records,root,out)
+    state_writes=0
     def save():
+        nonlocal state_writes
+        state_writes+=1
         atomic(sf,state)
         verify.clear(files=False)
+    def passive(k,row):
+        # No process starts or terminal execution result here. Losing a passive
+        # status on abrupt exit only means recomputing it on the next invocation.
+        # All passive updates are flushed before a launch or at final save.
+        if records.get(k)!=row:
+            records[k]=row
+            verify.clear(files=False)
     def valid(k):return verify.valid(k)
     for s in fair_order(ordered,records):
         k=s["id"];prev=records.get(k,{})
@@ -148,29 +158,29 @@ def _run(registry,root,out,budget):
             records[k]={**prev,"status":"BLOCKED_INTERRUPTED","reason":"interrupted attempt requires explicit process and checkpoint reconciliation"};save();continue
         if prev.get("status") in ("FAILED","TIMED_OUT","BLOCKED_INTERRUPTED"):continue
         if any(not valid(d) for d in s.get("depends",[])):
-            records[k]={"status":"BLOCKED_DEPENDENCY","attempt":attempt,"reason":"uncompleted prerequisite"};save();continue
+            passive(k,{"status":"BLOCKED_DEPENDENCY","attempt":attempt,"reason":"uncompleted prerequisite"});continue
         if s["kind"]=="manual":
             # Never auto-approve a human/native/rights gate.
-            records[k]={"status":"BLOCKED_MANUAL","attempt":attempt,"reason":s["reason"]};save();continue
+            passive(k,{"status":"BLOCKED_MANUAL","attempt":attempt,"reason":s["reason"]});continue
         bad=[]
         for f,h in s["inputs"].items():
             if not verify.file(root,f,h):bad.append(f)
         if bad:
-            records[k]={"status":"BLOCKED_INPUT","attempt":attempt,"reason":"missing or mismatched pinned inputs","inputs":bad};save();continue
+            passive(k,{"status":"BLOCKED_INPUT","attempt":attempt,"reason":"missing or mismatched pinned inputs","inputs":bad});continue
         remaining=budget-(time.monotonic()-start)
         # Existing reviewed feature adapter is explicitly checkpointable. Avoid
         # starting a new slice with insufficient time to initialize and checkpoint.
         phase_adapter=(("--phase-seconds" not in s["args"]) and ((Path(s["script"]).name=="stage_adapter.py" and s["args"] and s["args"][0] in ("resnet50","dinov2","siglip2","classical","tinyclip")) or (Path(s["script"]).name in ("detector_extract.py","geometry_extract.py") and s["report_status"] in ("DETECTOR_FEATURES_COMPLETE_ONLY","GEOMETRY_FEATURES_COMPLETE_ONLY"))))
         if min(remaining,s["timeout"])<(90 if phase_adapter else 1):
-            records[k]={"status":"PENDING_BUDGET","attempt":attempt};save();continue
+            passive(k,{"status":"PENDING_BUDGET","attempt":attempt});continue
         # Revalidate dependencies and inputs at every external process boundary.
         verify.clear()
         if not all(valid(d) for d in s.get("depends",[])) or not all(verify.file(root,f,h) for f,h in s["inputs"].items()):
-            records[k]={"status":"BLOCKED_INPUT","attempt":attempt,"reason":"prerequisite changed before launch"};save();continue
+            passive(k,{"status":"BLOCKED_INPUT","attempt":attempt,"reason":"prerequisite changed before launch"});continue
         dependency_evidence=verify.dep_pins(k)
         remaining=budget-(time.monotonic()-start)
         if remaining<(90 if phase_adapter else 1):
-            records[k]={"status":"PENDING_BUDGET","attempt":attempt};save();continue
+            passive(k,{"status":"PENDING_BUDGET","attempt":attempt});continue
         attempt+=1;work=out/k;work.mkdir(exist_ok=True)
         report=work/("report-"+str(attempt)+".json");log=work/("attempt-"+str(attempt)+".log")
         need(not report.exists() and not log.exists(),"attempt collision")
@@ -218,6 +228,7 @@ def _run(registry,root,out,budget):
     state["complete"]=all(verified)
     state["validation_stats"]=verify.stats
     state["counts"]={k:sum(x["status"]==k for x in records.values()) for k in sorted({x["status"] for x in records.values()})}
+    state["state_writes_this_run"]=state_writes+1
     save();return state
 def main():
     p=argparse.ArgumentParser();p.add_argument("--registry",type=Path,required=True);p.add_argument("--root",type=Path,required=True);p.add_argument("--out",type=Path,required=True);p.add_argument("--budget",type=int,default=650);a=p.parse_args()
