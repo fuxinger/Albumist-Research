@@ -18,14 +18,70 @@ def order(stages):
     by={x["id"]:x for x in stages}
     need(len(by)==len(stages),"duplicate stage")
     done=set();active=set();result=[]
-    def visit(k):
-        need(k in by,"unknown dependency "+k);need(k not in active,"dependency cycle")
-        if k in done:return
-        active.add(k)
-        for d in by[k].get("depends",[]):visit(d)
-        active.remove(k);done.add(k);result.append(by[k])
-    for k in by:visit(k)
+    # Stable iterative DFS, identical dependency-first order without recursion depth limits.
+    for k in by:
+        stack=[(k,False)]
+        while stack:
+            name,leave=stack.pop()
+            need(name in by,"unknown dependency "+name)
+            if leave:
+                active.remove(name);done.add(name);result.append(by[name]);continue
+            if name in done:continue
+            need(name not in active,"dependency cycle")
+            active.add(name);stack.append((name,True))
+            stack.extend((d,False) for d in reversed(by[name].get("depends",[])))
     return result
+
+class EvidenceEpoch:
+    """Process-local validation only. Never reuse a digest across adapter execution,
+    a final acceptance check, or another runner invocation."""
+    def __init__(self,by,records,root,out):
+        self.by=by;self.records=records;self.root=root;self.out=out
+        self.memo={};self.hashes={}
+        self.stats={"digest_reads":0,"digest_bytes":0,"digest_hits":0,"stage_checks":0,"epochs":1}
+    def clear(self,files=True):
+        self.memo.clear()
+        if files:self.hashes.clear();self.stats["epochs"]+=1
+    @staticmethod
+    def signature(row):
+        return hashlib.sha256(json.dumps({"attempt":row.get("attempt"),"evidence":row.get("evidence")},sort_keys=True).encode()).hexdigest()
+    def dep_pins(self,k):
+        return {d:self.signature(self.records[d]) for d in self.by[k].get("depends",[])}
+    def file(self,root,name,h):
+        p=contained(root,name)
+        if not p.is_file():return False
+        # The cache belongs to one read-only validation epoch. Check inode, size,
+        # mtime and ctime before reuse and check stability during the actual read.
+        def stamp():
+            a=p.stat();return (a.st_dev,a.st_ino,a.st_size,a.st_mtime_ns,a.st_ctime_ns)
+        before=stamp();cached=self.hashes.get(p)
+        if cached is not None and cached[0]==before:
+            self.stats["digest_hits"]+=1;got=cached[1]
+        else:
+            got=digest(p);self.stats["digest_reads"]+=1;self.stats["digest_bytes"]+=before[2]
+            if stamp()!=before:return False
+            self.hashes[p]=(before,got)
+        return got==h
+    def valid(self,k):
+        stack=[(k,False)]
+        while stack:
+            name,leave=stack.pop()
+            if name in self.memo:continue
+            row=self.records.get(name,{})
+            if row.get("status")!="COMPLETE" or not row.get("evidence"):
+                self.memo[name]=False;continue
+            deps=self.by[name].get("depends",[])
+            if not leave:
+                stack.append((name,True));stack.extend((d,False) for d in reversed(deps) if d not in self.memo);continue
+            self.stats["stage_checks"]+=1
+            ok=all(self.memo[d] for d in deps)
+            # Old rows without dependency pins are conservatively invalidated only
+            # when they have dependencies; no invented migration proof.
+            ok=ok and (not deps or row.get("dependency_evidence")==self.dep_pins(name))
+            if ok:ok=all(self.file(self.out,f,h) for f,h in row["evidence"].items())
+            if ok:ok=all(self.file(self.root,f,h) for f,h in self.by[name].get("inputs",{}).items())
+            self.memo[name]=ok
+        return self.memo[k]
 def run(registry,root,out,budget):
     root=root.resolve();out=out.resolve();out.mkdir(parents=True,exist_ok=True)
     need(not out.is_relative_to(root),"output must be separate from source/input root")
@@ -52,19 +108,11 @@ def _run(registry,root,out,budget):
         state=json.loads(sf.read_text());need(state["registry_sha256"]==identity,"registry changed; new output directory required")
     else:state={"registry_sha256":identity,"stages":{},"scope":"orchestration only; not scientific acceptance"}
     records=state["stages"];start=time.monotonic()
-    def save():atomic(sf,state)
-    def valid(k):
-        row=records.get(k,{})
-        if row.get("status")!="COMPLETE":return False
-        for d in by[k].get("depends",[]):
-            if not valid(d):return False
-        for f,h in row.get("evidence",{}).items():
-            p=contained(out,f)
-            if not p.is_file() or digest(p)!=h:return False
-        for f,h in by[k].get("inputs",{}).items():
-            p=contained(root,f)
-            if not p.is_file() or digest(p)!=h:return False
-        return bool(row.get("evidence"))
+    verify=EvidenceEpoch(by,records,root,out)
+    def save():
+        atomic(sf,state)
+        verify.clear(files=False)
+    def valid(k):return verify.valid(k)
     for s in ordered:
         k=s["id"];prev=records.get(k,{})
         if valid(k):continue
@@ -80,16 +128,32 @@ def _run(registry,root,out,budget):
             if not p.is_file() or digest(p)!=h:bad.append(f)
         if bad:
             records[k]={"status":"BLOCKED_INPUT","attempt":attempt,"reason":"missing or mismatched pinned inputs","inputs":bad};save();continue
-        if prev.get("status") in ("FAILED","TIMED_OUT"):
+        if prev.get("status") in ("FAILED","TIMED_OUT","BLOCKED_INTERRUPTED"):
             # No infinite retry of deterministic errors. Independent arms still execute.
             records[k]=prev;continue
+        if prev.get("status")=="RUNNING":
+            # A killed parent might have left a live orphan; never auto-repeat it.
+            records[k]={**prev,"status":"BLOCKED_INTERRUPTED","reason":"interrupted attempt requires explicit process and checkpoint reconciliation"};save();continue
         remaining=budget-(time.monotonic()-start)
-        if remaining<1:
+        # Existing reviewed feature adapter is explicitly checkpointable. Avoid
+        # starting a new slice with insufficient time to initialize and checkpoint.
+        phase_adapter=Path(s["script"]).name=="stage_adapter.py" and s["args"] and s["args"][0] in ("resnet50","dinov2","siglip2","classical","tinyclip") and "--phase-seconds" not in s["args"]
+        if remaining<(90 if phase_adapter else 1):
+            records[k]={"status":"PENDING_BUDGET","attempt":attempt};save();continue
+        # Revalidate dependencies and inputs at every external process boundary.
+        verify.clear()
+        if not all(valid(d) for d in s.get("depends",[])) or not all(verify.file(root,f,h) for f,h in s["inputs"].items()):
+            records[k]={"status":"BLOCKED_INPUT","attempt":attempt,"reason":"prerequisite changed before launch"};save();continue
+        dependency_evidence=verify.dep_pins(k)
+        remaining=budget-(time.monotonic()-start)
+        if remaining<(90 if phase_adapter else 1):
             records[k]={"status":"PENDING_BUDGET","attempt":attempt};save();continue
         attempt+=1;work=out/k;work.mkdir(exist_ok=True)
         report=work/("report-"+str(attempt)+".json");log=work/("attempt-"+str(attempt)+".log")
         need(not report.exists() and not log.exists(),"attempt collision")
         args=[a.replace("@ROOT@",str(root)).replace("@WORK@",str(work)).replace("@REPORT@",str(report)).replace("@OUT@",str(out)) for a in s["args"]]
+        if phase_adapter:
+            args+=["--phase-seconds",str(max(1,min(540,int(min(s["timeout"],remaining))-60)))]
         cmd=[sys.executable,str(contained(root,s["script"])),*args]
         records[k]={"status":"RUNNING","attempt":attempt,"log":str(log.relative_to(out))};save()
         timed=False
@@ -101,6 +165,8 @@ def _run(registry,root,out,budget):
             try:rc=p.wait(timeout=min(s["timeout"],remaining))
             except subprocess.TimeoutExpired:
                 timed=True;os.killpg(p.pid,signal.SIGKILL);rc=p.wait()
+        # Adapters may have changed artifacts or inputs; rehash from scratch.
+        verify.clear()
         row={"attempt":attempt,"returncode":rc,"log":str(log.relative_to(out))}
         if timed:row.update(status="TIMED_OUT",reason="bounded process timeout")
         elif rc==75:row.update(status="RESUMABLE",reason="adapter reported incomplete phase")
@@ -114,10 +180,15 @@ def _run(registry,root,out,budget):
                 evidence={str(report.relative_to(out)):digest(report)}
                 for path,h in result.get("artifacts",{}).items():
                     f=contained(out,path);need(f.is_file() and digest(f)==h,"artifact mismatch");evidence[path]=h
-                row.update(status="COMPLETE",evidence=evidence)
+                need(all(valid(d) for d in s.get("depends",[])) and verify.dep_pins(k)==dependency_evidence,"dependency changed during execution")
+                need(all(verify.file(root,f,h) for f,h in s["inputs"].items()),"input changed during execution")
+                row.update(status="COMPLETE",evidence=evidence,dependency_evidence=dependency_evidence)
             except Exception as e:row.update(status="FAILED",reason=str(e))
         records[k]=row;save()
-    state["complete"]=all(valid(x["id"]) for x in ordered)
+    verify.clear()
+    verified=[valid(x["id"]) for x in ordered]
+    state["complete"]=all(verified)
+    state["validation_stats"]=verify.stats
     state["counts"]={k:sum(x["status"]==k for x in records.values()) for k in sorted({x["status"] for x in records.values()})}
     save();return state
 def main():
