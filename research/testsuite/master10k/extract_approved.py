@@ -58,46 +58,61 @@ t0=time.monotonic()
 reader=FrozenMediaReader(root)
 def image(x):
     with Image.open(io.BytesIO(reader.bytes(x))) as im:return ImageOps.exif_transpose(im).convert("RGB")
-if a=="resnet50":
-    from torchvision.models import resnet50,ResNet50_Weights
-    w=ResNet50_Weights.IMAGENET1K_V2;weight=base
-    pin="11ad3fa62ca79e40addfd354a8ec4b7c75143b3038b8d2a807fbc68deab379ca";assert sha(weight)==pin
-    m=resnet50(weights=None);m.load_state_dict(torch.load(weight,weights_only=True,map_location="cpu"));m.fc=torch.nn.Identity();m.eval()
-    pr=w.transforms();dim=2048
-    def infer(ims):return m(torch.stack([pr(im) for im in ims]))
-elif a=="tinyclip":
-    from transformers import CLIPModel,AutoImageProcessor
-    pin=asset_pins["model.safetensors"];dim=512
-    m=CLIPModel.from_pretrained(base,local_files_only=True,use_safetensors=True).eval()
-    pr=AutoImageProcessor.from_pretrained(base,local_files_only=True,trust_remote_code=False,use_fast=False)
-    assert m.config.projection_dim==dim
-    def infer(ims):
-        z=pr(images=ims,return_tensors="pt")
-        return m.visual_projection(m.vision_model(pixel_values=z["pixel_values"]).pooler_output)
-else:
-    from transformers import AutoModel,AutoImageProcessor
-    weight=base
-    pin={"dinov2":"ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1","siglip2":"612923381c76ec5a9bed335d1c48827e3f2e506ac31b044b63b2031fadee6a0b"}[a]
-    assert sha(weight/"model.safetensors")==pin
-    m=AutoModel.from_pretrained(weight,local_files_only=True,trust_remote_code=False,use_safetensors=True).eval()
-    pr=AutoImageProcessor.from_pretrained(weight,local_files_only=True,trust_remote_code=False,use_fast=False);dim=384 if a=="dinov2" else 768
-    def infer(ims):
-        z=pr(images=ims,return_tensors="pt")
-        return m(**z).last_hidden_state[:,0,:] if a=="dinov2" else m.get_image_features(**z)
+# Pin the exact expected weights and dimensions even if no forward is needed.
+dim={"resnet50":2048,"tinyclip":512,"dinov2":384,"siglip2":768}[a]
+pin={"resnet50":"11ad3fa62ca79e40addfd354a8ec4b7c75143b3038b8d2a807fbc68deab379ca",
+     "tinyclip":"9339ee3d736344d0ddcaa6c03edc9f89688f08caaea5401220885233da726fcc",
+     "dinov2":"ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+     "siglip2":"612923381c76ec5a9bed335d1c48827e3f2e506ac31b044b63b2031fadee6a0b"}[a]
+assert asset_pins[base.name if a=="resnet50" else "model.safetensors"]==pin
+def load_model():
+    # Weight loading is only necessary for a genuinely missing chunk. Exact
+    # asset identity was already checked; the complete-cache path never forwards.
+    if a=="resnet50":
+        from torchvision.models import resnet50,ResNet50_Weights
+        w=ResNet50_Weights.IMAGENET1K_V2;weight=base
+        m=resnet50(weights=None);m.load_state_dict(torch.load(weight,weights_only=True,map_location="cpu"));m.fc=torch.nn.Identity();m.eval()
+        pr=w.transforms()
+        def infer(ims):return m(torch.stack([pr(im) for im in ims]))
+    elif a=="tinyclip":
+        from transformers import CLIPModel,AutoImageProcessor
+        m=CLIPModel.from_pretrained(base,local_files_only=True,use_safetensors=True).eval()
+        pr=AutoImageProcessor.from_pretrained(base,local_files_only=True,trust_remote_code=False,use_fast=False)
+        assert m.config.projection_dim==dim
+        def infer(ims):
+            z=pr(images=ims,return_tensors="pt")
+            return m.visual_projection(m.vision_model(pixel_values=z["pixel_values"]).pooler_output)
+    else:
+        from transformers import AutoModel,AutoImageProcessor
+        m=AutoModel.from_pretrained(base,local_files_only=True,trust_remote_code=False,use_safetensors=True).eval()
+        pr=AutoImageProcessor.from_pretrained(base,local_files_only=True,trust_remote_code=False,use_fast=False)
+        def infer(ims):
+            z=pr(images=ims,return_tensors="pt")
+            return m(**z).last_hidden_state[:,0,:] if a=="dinov2" else m.get_image_features(**z)
+    return infer
+infer=None
+model_initializations=0
+new_chunks=0
+reused_chunks=0
 records=[]
+processed=0
 def save():
-    s={"arm":a,"manifest_sha256":mh,"weights_sha256":pin,"total":len(rows),"processed":sum(x["count"] for x in records),"dim":dim,"chunks":records,"torch":torch.__version__,"elapsed_this_run":time.monotonic()-t0,"peak_rss_kib":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,"scope":"feature extraction only; no task metrics","execution_identity":key,"complete":sum(x["count"] for x in records)==len(rows)}
+    s={"arm":a,"manifest_sha256":mh,"weights_sha256":pin,"total":len(rows),"processed":processed,"dim":dim,"chunks":records,"torch":torch.__version__,"elapsed_this_run":time.monotonic()-t0,"peak_rss_kib":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,"scope":"feature extraction only; no task metrics","execution_identity":key,"complete":processed==len(rows),"model_initializations":model_initializations,"new_chunks":new_chunks,"reused_chunks":reused_chunks}
     tmp=out/"checkpoint.tmp";tmp.write_text(json.dumps(s,indent=2));tmp.replace(out/"checkpoint.json")
     tmp=out/"summary.tmp";tmp.write_text(json.dumps({k:v for k,v in s.items() if k!="chunks"},indent=2));tmp.replace(out/"summary.json")
     print(json.dumps({k:v for k,v in s.items() if k!="chunks"}),flush=True)
 for start in range(0,len(rows),64):
     end=min(start+64,len(rows));ids=[x["sha256"] for x in rows[start:end]]
     p=out/f"{start:06d}.npy";q=out/f"{start:06d}.json"
+    fresh=False
     if p.exists() and q.exists():
         rec=json.loads(q.read_text());assert rec["input_sha256"]==ids and rec["feature_sha256"]==sha(p)
-        arr=np.load(p,allow_pickle=False);assert arr.shape==(end-start,dim) and np.isfinite(arr).all()
+        arr=np.load(p,allow_pickle=False);assert arr.shape==(end-start,dim) and arr.dtype==np.float32 and np.isfinite(arr).all()
+        reused_chunks+=1
     else:
         if time.monotonic()-t0>args.phase_seconds:break
+        if infer is None:
+            infer=load_model();model_initializations+=1
         features=[]
         with torch.inference_mode():
             for i in range(start,end,4):
@@ -111,8 +126,12 @@ for start in range(0,len(rows),64):
         tmp.replace(p)
         rec={"start":start,"count":end-start,"input_sha256":ids,"feature_sha256":sha(p)}
         tmp=q.with_suffix(".tmp");tmp.write_text(json.dumps(rec));tmp.replace(q)
-    records.append(rec);save()
+        new_chunks+=1;fresh=True
+    records.append(rec);processed+=rec["count"]
+    # Each chunk receipt remains independently atomic. Full aggregate snapshot
+    # only at bounded intervals or phase end; resume scans exact chunk receipts.
+    if fresh and new_chunks%16==0:save()
 save()
 reader.close()
 # Exit 75: resumable incomplete phase, not successful complete coverage.
-sys.exit(0 if sum(x["count"] for x in records)==len(rows) else 75)
+sys.exit(0 if processed==len(rows) else 75)
