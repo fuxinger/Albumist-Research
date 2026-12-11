@@ -236,3 +236,6 @@ Read RESUME_CURRENT.md commit 0096664afc10c5a02989bfbc85a18b75f89756fe and gover
 
 ## Foreground dual-GPU score dispatch lease RESERVED
 Basic lake availability and idle checked, prior Kaggle job closed. New synthetic single/dual GPU row-sharding comparison, exact source f6ade059a671c36c7d722510c608a0db597a0585 blob a9b27e64f89f8c62a589196b3cd695a12191b8a5. Fresh provider quota gate in dispatch before submission, private/internet off, no real data, 300s timeout, no new paid resource. Foreground owns Deepnote and Kaggle leases, no duplicate; inspect terminal dispatch and exact owned version status, restore safe block after readback.
+
+### Both dual GPU and Deepnote leases CLOSED
+Exact provider version1, source/private/internet-off and two T4 verified; actual terminal 21:46:06Z private kaggle/dual-gpu-score-v1-terminal.json commit 8874cc349eccab98add55daa465868230362e70d blob e5bce5e0d2222eb98572daf97f6b5e051aef466b. 16,384 x512 synthetic scores, five randomized reps each. Dense single 32.599ms vs dual19.737ms, 1.65x including host transfer, zero sign mismatches/top5 overlap1, max abs2.71e-7 vs float64. No real data/model quality. Safe quota block restored sha256:ca446c76f0e17b478837880eef3cd2ab48b341326468e1dc2e521e324defa1c0. Fresh quota needed for any new accelerator dispatch. No duplicate submission.
