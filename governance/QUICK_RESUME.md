@@ -12,3 +12,5 @@ This is a navigation/checkpoint snapshot, not a replacement for binding mandates
 - Latest owner product-policy revision (2026-12-11): no categorical ban on own production server, tracking, ads or account; see METHODIK latest section for exact remaining boundaries. No new implementation, costs, data permission or product write authorized.
 
 - Joint ChatGPT/Claude development master concept (draft, no new permissions): governance/DUAL_AI_MASTER_CONCEPT.md, verified commit 6dc1dd8f1009a2536bb21759cfdb37cd7d2dbd82. Equal partners, neutral charter, shared issue/lease workflow, separate branches, reciprocal review, permanent no-extra-cost infrastructure. Claude review and read-only pilot first; no product write, new automation, CI or production deployment authorized.
+
+- Owner design goal: Apple Design Award-level design/UX for both KIs; see DUAL_AI_MASTER_CONCEPT.md §13, 213793386b866e244611fa5282ffb341949b7e4e. Shared design review/gate proposed; no award claim or app/CI write.
