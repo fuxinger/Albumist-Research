@@ -92,3 +92,6 @@ Live diagnostic v3 actual run 281bf6f8-9fee-4d7f-916b-6b0c7140dc4b submitted 14:
 
 ### Kaggle live diagnostic v3 terminal — lease CLOSED
 Actual run 281bf6f8-9fee-4d7f-916b-6b0c7140dc4b succeeded at 14:46:16Z; expected snapshot block hash matched. KAGGLE_API_TOKEN present=true in live kernel; other five names false. No actual authentication/quota/GPU submission yet. Previous detached tests had no injected token; owner may also have corrected settings, so do not ascribe cause exclusively to runtime mode. Restored reviewed auth probe v1, readback matched. Basic live editor running. Reserve next one read-only actual authentication/quota test on same existing Basic live kernel after fresh idle/entitlement check; no GPU or data transfer.
+
+## Kaggle live auth v4 lease RESERVED — 2026-12-11
+Fresh inventory idle, Basic lake running and available, v3 terminal verified token present, reviewed original auth probe restored. Exclusive next live-mode read-only authentication and quota probe on existing Basic kernel, no research data transfer or GPU submission, no paid resources. Prior detached failure not repeated. Reconcile actual inner output before further jobs; no duplicate.
