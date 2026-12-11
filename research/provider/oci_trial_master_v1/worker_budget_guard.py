@@ -4,6 +4,7 @@ All money values are EUR decimal strings, including taxes/overhead where applica
 """
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal, InvalidOperation
+import re
 
 CLEANUP = datetime(2027, 1, 6, 22, 59, tzinfo=timezone.utc)
 MAX_AGE = timedelta(minutes=60)
@@ -13,8 +14,8 @@ FLAGS = ('trial_no_upgrade_verified', 'scope_verified', 'rates_verified',
 
 
 def money(value):
-    if not isinstance(value, str):
-        raise ValueError('money must be a decimal string')
+    if not isinstance(value, str) or not re.fullmatch(r'[0-9]{1,7}(?:\.[0-9]{1,6})?', value):
+        raise ValueError('money must be a bounded decimal string')
     d = Decimal(value)
     if not d.is_finite() or d < 0:
         raise ValueError('invalid money')
@@ -78,6 +79,8 @@ def selftest():
     test('BLOCK', actual_credit_eur='99.99')
     test('BLOCK', actual_credit_eur=None)
     test('BLOCK', actual_credit_eur='NaN')
+    test('BLOCK', actual_credit_eur='1e999999999')
+    test('BLOCK', actual_credit_eur='100.0000001')
     test('BLOCK', worker_all_in_hourly_eur='0')
     test('BLOCK', existing_and_unbilled_eur='-1')
     test('BLOCK', reserve_eur='49.99')
@@ -91,7 +94,7 @@ def selftest():
     assert evaluate(base, CLEANUP)['reason']=='cleanup_deadline'
     assert evaluate(dict(base, verified_at=(CLEANUP-timedelta(minutes=30)).isoformat()), CLEANUP-timedelta(minutes=30))['reason']=='cleanup_deadline'
     assert evaluate({}, now)['decision']=='BLOCK'
-    print('PASS 22 deterministic calculation controls; no cloud writes or actual entitlement proof')
+    print('PASS 24 deterministic calculation controls; no cloud writes or actual entitlement proof')
 
 
 if __name__ == '__main__':
