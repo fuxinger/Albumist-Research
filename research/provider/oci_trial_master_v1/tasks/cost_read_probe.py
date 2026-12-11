@@ -3,6 +3,8 @@ import datetime as dt
 import json
 from pathlib import Path
 import tempfile
+import sys
+sys.path.insert(0,str(Path.home()/".albumist-oci"))
 import oci
 from dulwich import porcelain
 from dulwich.client import get_transport_and_path
