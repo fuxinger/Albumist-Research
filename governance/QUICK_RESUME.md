@@ -149,3 +149,6 @@ Actual readback 3 run 1a8a46f6-3d7d-44b4-a0c1-3b1ed986ff30 status pending. No du
 ## GPU readback 3 lease RESERVED — 2026-12-11
 Owner requests completion of prerequisites. Fresh Basic entitlement and idle notebook inventory checked. Read only existing exact accepted Kaggle version using unchanged pinned verifier; prior status queued. No new GPU submission. Preserve GPU lease until verified terminal. Oracle decode v1 actually RUNNING at 15:34:04Z; starter succeeded, no terminal report yet. Do not duplicate. Dashboard v3 deployment confirmed 16 HTTP checks, no restart.
 Actual readback 3 run b367d405-c6ec-42e9-830a-b2ef6dd3aebb status pending. No duplicate.
+
+### GPU readback 3 terminal — readback lease CLOSED, GPU lease remains RESERVED
+Run b367d405-c6ec-42e9-830a-b2ef6dd3aebb completed 15:35:05Z; exact source, privacy and internet-off verified, still SESSION_QUEUED at 15:34:57Z. No further GPU submission; no duplicate. Decoder v1 started separately, terminal still required. CPU research preparation does not wait on GPU.
