@@ -2,7 +2,7 @@
 """Local fail-closed campaign runner. No network, paid action or product writes by design.
 Only trusted research adapters from a reviewed pinned registry may be executed.
 """
-import argparse,fcntl,hashlib,json,os,signal,subprocess,sys,time,uuid
+import argparse,fcntl,hashlib,json,os,signal,subprocess,sys,time,uuid,heapq
 from pathlib import Path
 def digest(p):
     with p.open("rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()
@@ -30,6 +30,31 @@ def order(stages):
             need(name not in active,"dependency cycle")
             active.add(name);stack.append((name,True))
             stack.extend((d,False) for d in reversed(by[name].get("depends",[])))
+    return result
+
+def fair_order(ordered,records):
+    """Dependency-first, prioritize stages with fewer prior attempts.
+    A resumed long feature arm cannot repeatedly starve untouched peers.
+    No overlapping subprocesses or changes to the frozen registry identity."""
+    by={s["id"]:s for s in ordered};position={s["id"]:i for i,s in enumerate(ordered)}
+    degree={k:len(s.get("depends",[])) for k,s in by.items()}
+    children={k:[] for k in by}
+    for k,s in by.items():
+        for d in s.get("depends",[]):children[d].append(k)
+    heap=[]
+    def add(k):
+        a=records.get(k,{}).get("attempt",0)
+        need(type(a) is int and a>=0,"invalid attempt count")
+        heapq.heappush(heap,(a,position[k],k))
+    for k,n in degree.items():
+        if n==0:add(k)
+    result=[]
+    while heap:
+        _,_,k=heapq.heappop(heap);result.append(by[k])
+        for child in children[k]:
+            degree[child]-=1
+            if degree[child]==0:add(child)
+    need(len(result)==len(ordered),"invalid dependency order")
     return result
 
 class EvidenceEpoch:
@@ -113,10 +138,15 @@ def _run(registry,root,out,budget):
         atomic(sf,state)
         verify.clear(files=False)
     def valid(k):return verify.valid(k)
-    for s in ordered:
+    for s in fair_order(ordered,records):
         k=s["id"];prev=records.get(k,{})
         if valid(k):continue
         attempt=prev.get("attempt",0)
+        # Never overwrite interrupted/terminal attempts with dependency or input
+        # blockers; doing so could cause an unsafe relaunch later.
+        if prev.get("status")=="RUNNING":
+            records[k]={**prev,"status":"BLOCKED_INTERRUPTED","reason":"interrupted attempt requires explicit process and checkpoint reconciliation"};save();continue
+        if prev.get("status") in ("FAILED","TIMED_OUT","BLOCKED_INTERRUPTED"):continue
         if any(not valid(d) for d in s.get("depends",[])):
             records[k]={"status":"BLOCKED_DEPENDENCY","attempt":attempt,"reason":"uncompleted prerequisite"};save();continue
         if s["kind"]=="manual":
@@ -124,21 +154,14 @@ def _run(registry,root,out,budget):
             records[k]={"status":"BLOCKED_MANUAL","attempt":attempt,"reason":s["reason"]};save();continue
         bad=[]
         for f,h in s["inputs"].items():
-            p=contained(root,f)
-            if not p.is_file() or digest(p)!=h:bad.append(f)
+            if not verify.file(root,f,h):bad.append(f)
         if bad:
             records[k]={"status":"BLOCKED_INPUT","attempt":attempt,"reason":"missing or mismatched pinned inputs","inputs":bad};save();continue
-        if prev.get("status") in ("FAILED","TIMED_OUT","BLOCKED_INTERRUPTED"):
-            # No infinite retry of deterministic errors. Independent arms still execute.
-            records[k]=prev;continue
-        if prev.get("status")=="RUNNING":
-            # A killed parent might have left a live orphan; never auto-repeat it.
-            records[k]={**prev,"status":"BLOCKED_INTERRUPTED","reason":"interrupted attempt requires explicit process and checkpoint reconciliation"};save();continue
         remaining=budget-(time.monotonic()-start)
         # Existing reviewed feature adapter is explicitly checkpointable. Avoid
         # starting a new slice with insufficient time to initialize and checkpoint.
         phase_adapter=(("--phase-seconds" not in s["args"]) and ((Path(s["script"]).name=="stage_adapter.py" and s["args"] and s["args"][0] in ("resnet50","dinov2","siglip2","classical","tinyclip")) or (Path(s["script"]).name in ("detector_extract.py","geometry_extract.py") and s["report_status"] in ("DETECTOR_FEATURES_COMPLETE_ONLY","GEOMETRY_FEATURES_COMPLETE_ONLY"))))
-        if remaining<(90 if phase_adapter else 1):
+        if min(remaining,s["timeout"])<(90 if phase_adapter else 1):
             records[k]={"status":"PENDING_BUDGET","attempt":attempt};save();continue
         # Revalidate dependencies and inputs at every external process boundary.
         verify.clear()
