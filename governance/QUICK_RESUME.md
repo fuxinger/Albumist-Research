@@ -224,3 +224,6 @@ Actual terminal 20:51:10Z, private model-eligibility/tinyclip-batch-throughput-v
 
 ## Foreground pipeline optimization terminal checkpoint — 21:51 CET
 Read RESUME_CURRENT.md commit 7e2b568d20654b0eb4490a575e01f1cdf06b05fb and governance/PIPELINE_OPTIMIZATION_20261211.md commit 6c7aa1949943ecb484bd134527a3c28d94069b97. Both optimized research branches merged and actual 71+104 control executions passed, 61.68x resume, 3.0x gate, 2.05x classical on generated fixtures, no global optimum claim. TinyCLIP 10-config actual CPU Basic benchmark terminal, all leases CLOSED, safe block restored; batch8 candidate only. Queue24/32 all52 receipts preserved, no pending. No new automation/extra cost/production writes/shutdown or scientific admission. No real full model or iPhone claim; next actual independent data/ref review and task-specific improved arms.
+
+## Foreground lazy model resume lease RESERVED
+Basic lake availability and idle checked; exact generated-fixture TinyCLIP old/new extractor resume test, no actual corpus admission or extra cost. Source ba67120eea4ff3bb129a9944af01a3e4f133449c blob ce417c448fafa4227d6ad2b132d2d9326be34a8f. Foreground owns block; restore safe quota block after actual terminal readback.
