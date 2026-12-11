@@ -12,7 +12,7 @@ def reject(name,fn,reason):
     else:checks[name]=False
 with tempfile.TemporaryDirectory() as d:
     p=Path(d);s=p/"source";s.mkdir()
-    files=["owner_expanded_candidate_pool.json","expanded_test_coverage.json","validate_expanded_coverage.py","coverage_launch_gate.py","autonomous_runner.py"]
+    files=["owner_expanded_candidate_pool.json","expanded_test_coverage.json","validate_expanded_coverage.py","coverage_launch_gate.py","autonomous_runner.py","sample_plan.py"]
     for name in files:(s/name).write_bytes((source/name).read_bytes())
     (s/"review.json").write_text('{"scope":"synthetic control only"}')
     pins={name:gate.sha(s/name) for name in files}
@@ -25,6 +25,7 @@ with tempfile.TemporaryDirectory() as d:
         (s/"plan.json").write_text(json.dumps(x));spec["coverage_plan_sha256"]=gate.sha(s/"plan.json")
         return gate.reviewed_launch(s,s,spec,reg,rows)
     checks["synthetic_complete_plan"]=invoke(plan)["dispositions"]["blocked"]==1875
+    reject("task outside sample scope",lambda:gate.reviewed_launch(s,s,spec,reg,rows,allowed_tasks=[]),"task outside reviewed sample plan")
     x=copy.deepcopy(plan);x["obligations"].pop();reject("omission_blocks",lambda:invoke(x),"unmapped coverage")
     x=copy.deepcopy(plan);x["obligations"].append(x["obligations"][0]);reject("duplicate_blocks",lambda:invoke(x),"duplicate obligation")
     x=copy.deepcopy(plan);x["obligations"][0]["reference_review"]="pending";reject("unreviewed_reference_blocks",lambda:invoke(x),"reference review")

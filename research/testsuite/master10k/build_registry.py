@@ -4,14 +4,14 @@ Unimplemented tasks stay explicit manual blockers; never invent completion.
 """
 import argparse,hashlib,json
 from pathlib import Path
+from sample_plan import validate_sample_plan
 def sha(p):
  with p.open("rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()
 def main():
  p=argparse.ArgumentParser();p.add_argument("--source-root",type=Path,required=True);p.add_argument("--manifest",type=Path,required=True);p.add_argument("--corpus-root",type=Path,required=True);p.add_argument("--out",type=Path,required=True);p.add_argument("--semantic-policy",type=Path);p.add_argument("--tinyclip-policy",type=Path);p.add_argument("--landmark-policy",type=Path);p.add_argument("--relation-policy",type=Path);p.add_argument("--relation-reference",type=Path);p.add_argument("--evaluation-bundle",type=Path,action="append",default=[]);p.add_argument("--specialist-bundle",type=Path,action="append",default=[]);p.add_argument("--learned-bundle",type=Path,action="append",default=[]);p.add_argument("--detector-policy",type=Path);p.add_argument("--geometry-policy",type=Path);p.add_argument("--geometry-bundle",type=Path,action="append",default=[]);p.add_argument("--detector-bundle",type=Path,action="append",default=[]);p.add_argument("--search-bundle",type=Path,action="append",default=[]);a=p.parse_args()
  root=a.source_root.resolve();manifest=a.manifest.resolve();rel=str(manifest.relative_to(root));here=Path(__file__).resolve().parent
  m=json.loads(manifest.read_text())
- if not (m.get("schema")=="albumist-master10k-v1" and m.get("frozen") is True and m.get("cross_corpus_near_duplicate_review")=="approved" and m.get("independent_group_split_review")=="approved" and sum(x["kind"]=="natural_photo" for x in m["rows"])>=10000):
-  raise ValueError("final reviewed corpus not available")
+ validate_sample_plan(m,a.corpus_root.resolve())
  adapter=str((here/"stage_adapter.py").relative_to(root))
  def make(k,mode,dep,extra,status,timeout):
   inputs={rel:sha(manifest),adapter:sha(root/adapter)}
@@ -116,5 +116,8 @@ def main():
  reasons=["native import/lifecycle harness and reference cases","object detection/classification adapters and reference labels","duplicate/series ground truth and similarity adapters","quality adapters and rated corpus","aesthetic adapters and blinded ratings","document adapters and cleared references","OCR/layout adapters and multilingual truth","geographic retrieval and unknown-location reference","real event boundaries and grouping truth","album membership and user control references","text embeddings and multilingual search judgments","real video and temporal annotations","real travel-film references and blinded editorial comparisons","native original/iPhone lifecycle, performance and privacy"]
  for i,reason in enumerate(reasons,1):stages.append({"id":f"T{i:02d}","kind":"manual","depends":["T02-verified-label-selection"] if i==2 else [f"T{i:02d}-retrieval-selection"] if i in (3,8) else ["corpus-gate"],"reason":reason+"; missing executable task registry, not a passed test"})
  stages.extend([{"id":"fusion-dev","kind":"manual","depends":[f"T{i:02d}" for i in range(1,15)],"reason":"complete task-specific candidate outputs and preregistered fusion search required"},{"id":"locked-holdout","kind":"manual","depends":["fusion-dev"],"reason":"locked finalists and independent holdout references required"},{"id":"native-and-review","kind":"manual","depends":["locked-holdout"],"reason":"real native original/commercial comparison, independent review and Claude handoff"}])
+ for stage in stages:
+  if stage["kind"]=="command":
+   f=here/"sample_plan.py";stage["inputs"][str(f.relative_to(root))]=sha(f)
  with a.out.open("x") as f:json.dump({"schema":"albumist-campaign-v1","scope":"approved-public-research-only","frozen":True,"stages":stages},f,indent=2)
 if __name__=="__main__":main()

@@ -4,6 +4,7 @@ import argparse, fcntl, hashlib, json, os, sys, tempfile
 from pathlib import Path
 import campaign_runner as engine
 import coverage_launch_gate as coverage
+from sample_plan import validate_sample_plan
 
 def sha(p):
     with p.open("rb") as f: return hashlib.file_digest(f, "sha256").hexdigest()
@@ -65,8 +66,7 @@ def supervise(project, source, state, launch=None, basic_free=False, budget=600)
             result["open_gates"] = [k for k in GATES if a.get(k) is not True]
             require(not result["open_gates"], "actual corpus reviews and model authorization incomplete")
             require(launch is not None, "no reviewed launch contract")
-            require(a.get("approved_natural_rows", 0) >= 30000 and
-                    a.get("physical_rights_cleared_git_photos", 0) >= 2000, "minimum reviewed real data: 30000 natural / 2000 physical Git")
+            # Acquisition counts are planning metrics, never substitute for reviewed sufficiency.
             require(basic_free is True, "current no-extra-cost entitlement not confirmed by supervisor")
             registry_path = inside(source, spec["registry_path"])
             require(sha(registry_path) == spec["registry_sha256"], "registry digest")
@@ -74,6 +74,8 @@ def supervise(project, source, state, launch=None, basic_free=False, budget=600)
             manifest = inside(source, spec["manifest_path"])
             require(sha(manifest) == spec["manifest_sha256"] == a["approved_manifest_sha256"],
                     "approved manifest digest")
+            plan=validate_sample_plan(read(manifest))
+            require(a.get("approved_natural_rows")==plan["natural_rows"] and a.get("sample_plan_sha256")==plan["sample_plan_sha256"],"admission sample plan identity/count mismatch")
             registry = read(registry_path)
             ordered = engine.order(registry["stages"])
             by = {s["id"]: s for s in ordered}
@@ -88,7 +90,7 @@ def supervise(project, source, state, launch=None, basic_free=False, budget=600)
                 return k == "corpus-gate" or any(depends_on_gate(d) for d in by[k].get("depends", []))
             require(all(depends_on_gate(s["id"]) for s in ordered if s["kind"] == "command"),
                     "command bypasses corpus gate")
-            result["coverage_launch"] = coverage.reviewed_launch(source, here, spec, registry, obligations)
+            result["coverage_launch"] = coverage.reviewed_launch(source, here, spec, registry, obligations, allowed_tasks=plan["tasks"])
             # Separate state identity whenever the reviewed coverage/round plan changes.
             out = state / ("registry-" + spec["registry_sha256"] + "-coverage-" + spec["coverage_plan_sha256"])
             result["engine_invoked"] = True  # invocation, not proof of model forward
