@@ -65,10 +65,12 @@ def reviewed_launch(source,here,spec,registry,rows,allowed_tasks=None):
     need(set(actual)==set(expected),"unmapped coverage obligation")
     need(bool(used),"no executable reviewed obligation")
     # Dependencies may be shared feature extraction/support, but no unrelated command runs.
-    def closure(k):
+    pending=list(used)
+    while pending:
+        k=pending.pop()
         for d in by[k].get("depends",[]):
-            if d not in used:used.add(d);closure(d)
-    for k in list(used):closure(k)
+            need(d in by,"unknown coverage dependency")
+            if d not in used:used.add(d);pending.append(d)
     need(all(s["id"] in used for s in by.values() if s["kind"]=="command"),"unmapped executable stage")
     if round_no>1:
         previous=set();holdouts=set()

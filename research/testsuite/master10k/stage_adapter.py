@@ -43,8 +43,9 @@ def main():
  for chunk in c["chunks"]:
   n=chunk["count"];need(n>0 and chunk["start"]==cursor and chunk["input_sha256"]==[x["sha256"] for x in rows[cursor:cursor+n]],"feature coverage mismatch")
   p=checkpoint.parent/f"{cursor:06d}.npy";q=checkpoint.parent/f"{cursor:06d}.json"
-  need(sha(p)==chunk["feature_sha256"] and json.loads(q.read_text())==chunk,"chunk receipt mismatch")
-  for f in [p,q]:artifacts[str(f.relative_to(out))]=sha(f)
+  ph=sha(p);qh=sha(q)
+  need(ph==chunk["feature_sha256"] and json.loads(q.read_text())==chunk,"chunk receipt mismatch")
+  artifacts[str(p.relative_to(out))]=ph;artifacts[str(q.relative_to(out))]=qh
   cursor+=n
  need(cursor==len(rows),"missing feature rows")
  write(a.report,{"status":"COMPLETE_FEATURE_EXTRACTION_ONLY","complete":True,"arm":a.stage,"manifest_sha256":mh,"processed":cursor,"artifacts":artifacts});return 0

@@ -81,8 +81,21 @@ def verify(manifest,root,workers=None):
             for job in jobs:inspect(job)
         else:
             with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
-                for start in range(0,len(jobs),workers*4):
-                    for _ in pool.map(inspect,jobs[start:start+workers*4]):pass
+                # Large or non-image media retain serial memory behavior; no
+                # arbitrary size-based exclusion. Keep deterministic input order.
+                pending=[]
+                def flush():
+                    if pending:
+                        for _ in pool.map(inspect,pending):pass
+                        pending.clear()
+                for job in jobs:
+                    x=job[0]
+                    if x["kind"] in ("video","pdf") or x["bytes"]>64*1024**2:
+                        flush();inspect(job)
+                    else:
+                        pending.append(job)
+                        if len(pending)>=workers*4:flush()
+                flush()
         for p,(z,h,before) in zips.items():need(stamp(p)==before,"archive changed during validation")
         need(all(splits[k]>0 for k in ("dev","validation","holdout")),"missing natural photo split")
         need(len(sources)>=2,"missing source diversity")
