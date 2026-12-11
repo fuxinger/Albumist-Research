@@ -14,7 +14,7 @@ c["one_compute_and_noncompute"]=roles(e,s)==["data","research","development"]
 c["real_test_roles_blocked"]=all(k in d.plan(e,s)["blocked"] for k in ("test","optimization","validation"))
 x=copy.deepcopy(e);x["basic_free_confirmed"]=False;c["no_entitlement_no_compute"]=roles(x,s)==["research","development","handoff"]
 x=copy.deepcopy(e);x["active_writable_runs"]=["real-run"];c["active_writer_no_second_compute"]=roles(x,s)==["research","development","handoff"]
-x=copy.deepcopy(e);x["run_inventory_verified"]=False;c["unverified_inventory_rejected"]=rejects(lambda:d.plan(x,s))
+x=copy.deepcopy(e);x["run_inventory_verified"]=False;c["unverified_inventory_blocks_compute_only"]=roles(x,s)==["research","development","handoff"] and all("inventory unverified" in d.plan(x,s)["blocked"][k] for k in ("data","audit","test","optimization"))
 key="data:"+e["revisions"]["data"];d.lease(e,s,key,"dispatch-1")
 c["lease_blocks_audit"]=all(k not in roles(e,s) for k in ("data","audit"))
 c["duplicate_lease_rejected"]=rejects(lambda:d.lease(e,s,key,"dispatch-2"))
