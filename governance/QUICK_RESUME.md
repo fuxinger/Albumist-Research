@@ -125,3 +125,9 @@ Deepnote dispatcher run 9610bde9-7545-4d9b-a515-4ea3284b1b34 terminal success at
 ## Kaggle GPU smoke v1 readback lease RESERVED — 2026-12-11
 One read-only verification of exact accepted private notebook version 1. Fresh Basic entitlement and idle notebook inventory checked. Pinned verifier research/provider/kaggle_gpu_smoke_verify_v1.py commit a4cbe0a4a8a2aa828c31506794ffa6e4e5600346 blob 7824462d85f2ddda5f8c36fbc4156335caf81589. Checks remote source SHA, privacy, internet disabled and no data sources, exact version status and bounded synthetic GPU result. No new GPU submission; if still running/unknown, retain GPU lease. Do not execute dispatch block again.
 Actual readback run 8045aa10-c663-47ab-919b-5e3c44a53417 block hash sha256:2426959a27bfa0f545286dc33c8783f74ecea197c6132fcf7ee6f1e73260c757 submitted, status pending. No duplicate.
+
+### GPU readback 1 terminal — readback lease CLOSED, GPU lease remains RESERVED
+Actual readback 8045aa10-c663-47ab-919b-5e3c44a53417 terminal at 14:57:11Z; matching block hash, remote exact source/private/internet-off verified, session queued. No duplicate GPU submission.
+
+## Kaggle GPU smoke v1 readback 2 lease RESERVED — 2026-12-11
+Owner requests continuation. Fresh Basic entitlement and idle inventory checked. Read only existing exact accepted Kaggle version using unchanged pinned verifier; prior status queued. No new GPU submission. Preserve GPU lease until verified terminal, and restore safe quota block after completion.
