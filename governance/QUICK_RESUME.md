@@ -218,3 +218,6 @@ Read governance/RESUME_CURRENT.md commit 7eaa902726f05c12b26f4e581de94d7474d14dc
 
 ## Foreground TinyCLIP throughput lease RESERVED
 Basic lake availability and idle checked, no GPU use or extra cost. Distinct batch/thread benchmark on 32 generated images, exact existing assets, pinned source a4eec0a184b53ebcb4bffb24478e9240508b2649 blob 9cd32dc49c6c07863ca8a421056df2ec4c4be328. Foreground owns Deepnote block, no overlap. Restore safe quota block after actual terminal readback.
+
+### TinyCLIP throughput lease CLOSED
+Actual terminal 20:51:10Z, private model-eligibility/tinyclip-batch-throughput-v1-terminal.json commit a7a1b8b58c25e4b26d4aff9d665204178546acec blob e46edd86be3f9e08ce612b9f3e1b5dab386a3178. 10 configs, batch16/2 threads fastest 20.103 images/s vs4/2 15.556; batch8/2 19.882 images/s and exactly zero diff on generated inputs. All repeats zero diff, batch16 max2.38e-7 vs baseline. CPU Basic only, no real photos or model quality, do not auto-change real model execution pins. Safe quota block restored sha256:ca446c76f0e17b478837880eef3cd2ab48b341326468e1dc2e521e324defa1c0.
