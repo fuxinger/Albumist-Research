@@ -97,3 +97,9 @@ Actual run 281bf6f8-9fee-4d7f-916b-6b0c7140dc4b succeeded at 14:46:16Z; expected
 Fresh inventory idle, Basic lake running and available, v3 terminal verified token present, reviewed original auth probe restored. Exclusive next live-mode read-only authentication and quota probe on existing Basic kernel, no research data transfer or GPU submission, no paid resources. Prior detached failure not repeated. Reconcile actual inner output before further jobs; no duplicate.
 
 Actual live auth v4 submitted run 11bdc3ee-7bcd-4114-8e96-6d50e1bf2fae; status pending. Reconcile this exact run, do not repeat.
+
+### Kaggle live auth v4 terminal — lease CLOSED
+Actual run 11bdc3ee-7bcd-4114-8e96-6d50e1bf2fae succeeded externally 14:47:38Z, inner AUTH_UNCONFIRMED auth_exit=1; token available and install passed, no quota/auth/GPU. Exact error unknown. Kaggle CLI 2.2.5 isolated dependency omission (six) is plausible from public reports, not proven.
+
+## Kaggle live auth v5 lease RESERVED — 2026-12-11
+Fresh idle inventory and Basic lake available. One revised read-only live probe, pinned research/provider/kaggle_auth_probe_v5.py commit 37b81b4a76f9f92cc457b77c2ac42e20c1c1a885 blob 53634f89c351960f3e597689567f387a8260d04e. Explicit six dependency, CLI version smoke, quota first, fixed categorical error reporting only, no raw output or token. No GPU submission, no paid resources, no research-data transfer. Quota row count alone does not establish available hours. Reconcile this lease before another run.
