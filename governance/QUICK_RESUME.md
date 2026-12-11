@@ -87,3 +87,5 @@ Actual Deepnote run 2c68b537-1b1a-4386-ab42-a6f546584c50 succeeded 14:41:56Z, sn
 
 ## Kaggle live diagnostic v3 lease RESERVED — 2026-12-11
 Owner says 'Jetzt' after secure integration configuration check; changed conditions assumed, exact settings not independently visible. Fresh Basic lake availability, stopped editor, one notebook, all listed runs terminal, v2 closed. Reserve one live-mode presence-only run using reviewed v2 code 5cb9dde30ff165a3de38481a99776ad41182cdd0 blob b6a63d11a99577e574bc896da93910c96854cab1 to distinguish live versus detached environment injection. No token values, no network/credential transfer, no GPU submission. Use existing block only, no project data writes, no second run until terminal and lease reconciled; restore pinned auth probe after. No paid fallback or Oracle changes.
+
+Live diagnostic v3 actual run 281bf6f8-9fee-4d7f-916b-6b0c7140dc4b submitted 14:46:05Z; get_run confirmed running with correct notebook, Basic editor starting. Block content hash sha256:45ce0e07a55bc2a2175d78414c8fe9acc72199f0dc59f8a75c4561d645d1dd99. Lease remains reserved until terminal evidence; no other Deepnote job. Existing idle timeout unchanged.
