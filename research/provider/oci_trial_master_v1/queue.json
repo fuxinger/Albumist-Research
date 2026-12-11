@@ -1,0 +1,9 @@
+{
+  "schema": "albumist-oci-queue-v1",
+  "tasks": [
+    {
+      "id": "initial-health-v1",
+      "kind": "health"
+    }
+  ]
+}
