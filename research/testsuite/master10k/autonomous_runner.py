@@ -86,9 +86,11 @@ def supervise(project, source, state, launch=None, basic_free=False, budget=600)
                     gate.get("args", [None])[0] == "gate" and
                     gate.get("inputs", {}).get(spec["manifest_path"]) == spec["manifest_sha256"],
                     "missing pinned corpus gate")
-            def depends_on_gate(k):
-                return k == "corpus-gate" or any(depends_on_gate(d) for d in by[k].get("depends", []))
-            require(all(depends_on_gate(s["id"]) for s in ordered if s["kind"] == "command"),
+            # Dependency-first order is already validated; one linear pass.
+            gate_ancestor={}
+            for s in ordered:
+                k=s["id"];gate_ancestor[k]=k=="corpus-gate" or any(gate_ancestor[d] for d in s.get("depends",[]))
+            require(all(gate_ancestor[s["id"]] for s in ordered if s["kind"] == "command"),
                     "command bypasses corpus gate")
             result["coverage_launch"] = coverage.reviewed_launch(source, here, spec, registry, obligations, allowed_tasks=plan["tasks"])
             # Separate state identity whenever the reviewed coverage/round plan changes.

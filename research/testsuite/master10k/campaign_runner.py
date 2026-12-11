@@ -137,7 +137,7 @@ def _run(registry,root,out,budget):
         remaining=budget-(time.monotonic()-start)
         # Existing reviewed feature adapter is explicitly checkpointable. Avoid
         # starting a new slice with insufficient time to initialize and checkpoint.
-        phase_adapter=Path(s["script"]).name=="stage_adapter.py" and s["args"] and s["args"][0] in ("resnet50","dinov2","siglip2","classical","tinyclip") and "--phase-seconds" not in s["args"]
+        phase_adapter=(("--phase-seconds" not in s["args"]) and ((Path(s["script"]).name=="stage_adapter.py" and s["args"] and s["args"][0] in ("resnet50","dinov2","siglip2","classical","tinyclip")) or (Path(s["script"]).name in ("detector_extract.py","geometry_extract.py") and s["report_status"] in ("DETECTOR_FEATURES_COMPLETE_ONLY","GEOMETRY_FEATURES_COMPLETE_ONLY"))))
         if remaining<(90 if phase_adapter else 1):
             records[k]={"status":"PENDING_BUDGET","attempt":attempt};save();continue
         # Revalidate dependencies and inputs at every external process boundary.
@@ -187,6 +187,11 @@ def _run(registry,root,out,budget):
         records[k]=row;save()
     verify.clear()
     verified=[valid(x["id"]) for x in ordered]
+    # Counts must describe verified completion, not stale labels.
+    for s,ok in zip(ordered,verified):
+        k=s["id"];row=records.get(k,{})
+        if row.get("status")=="COMPLETE" and not ok:
+            records[k]={**row,"status":"INVALIDATED","reason":"final exact evidence/dependency verification failed"}
     state["complete"]=all(verified)
     state["validation_stats"]=verify.stats
     state["counts"]={k:sum(x["status"]==k for x in records.values()) for k in sorted({x["status"] for x in records.values()})}

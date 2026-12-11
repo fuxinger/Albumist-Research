@@ -119,5 +119,8 @@ def main():
  for stage in stages:
   if stage["kind"]=="command":
    f=here/"sample_plan.py";stage["inputs"][str(f.relative_to(root))]=sha(f)
+   if stage["id"].startswith("features-"):
+    for n in ("frozen_media_reader.py","input_gate.py"):
+     f=here/n;stage["inputs"][str(f.relative_to(root))]=sha(f)
  with a.out.open("x") as f:json.dump({"schema":"albumist-campaign-v1","scope":"approved-public-research-only","frozen":True,"stages":stages},f,indent=2)
 if __name__=="__main__":main()
