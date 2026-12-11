@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import re
+import resource
 import subprocess
 import sys
 import tempfile
@@ -52,6 +53,9 @@ def download(x):
     if len(b)>262144 or hashlib.sha1(("blob %d"%len(b)).encode()+b"\0"+b).hexdigest()!=x["blob"]:
         raise ValueError("code integrity")
     return b
+def limit_output():
+    resource.setrlimit(resource.RLIMIT_FSIZE,(1024*1024,1024*1024))
+
 def main():
     if os.getuid()==0 or dt.datetime.now(dt.timezone.utc)>=DEADLINE: return
     with (R/"private-task.lock").open("a") as lock,(R/"telemetry.lock").open("a") as gitlock:
@@ -76,7 +80,7 @@ def main():
                 env={k:os.environ[k] for k in ("HOME","PATH","LANG","LC_ALL") if k in os.environ}
                 try:
                     with log.open("wb") as out:
-                        p=subprocess.run(["/usr/bin/timeout","--kill-after=5","180",sys.executable,str(script)],cwd=str(R),env=env,stdout=out,stderr=subprocess.STDOUT,timeout=190)
+                        p=subprocess.run(["/usr/bin/timeout","--kill-after=5","180",sys.executable,str(script)],cwd=str(R),env=env,stdout=out,stderr=subprocess.STDOUT,timeout=190,preexec_fn=limit_output)
                     rec.update(status="SUCCEEDED" if p.returncode==0 else "FAILED",exit_code=p.returncode)
                 except subprocess.TimeoutExpired:
                     rec.update(status="TIMED_OUT")
