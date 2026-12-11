@@ -5,6 +5,7 @@ Validation selects a bounded late-fusion family; separate holdout needs a review
 """
 import argparse,hashlib,json,sys,itertools
 from pathlib import Path
+from sample_plan import validate_sample_plan
 import numpy as np
 ARMS=("classical","resnet50","dinov2","siglip2")
 def feature_arms(policy):
@@ -109,7 +110,7 @@ def confirm(rows,features,lock,margin,seed=32,reps=2000):
 def main():
  p=argparse.ArgumentParser();p.add_argument("phase",choices=["select","confirm"]);p.add_argument("--manifest",type=Path,required=True);p.add_argument("--out",type=Path,required=True);p.add_argument("--report",type=Path,required=True);p.add_argument("--work",type=Path,required=True);p.add_argument("--lock",type=Path);p.add_argument("--policy",type=Path,required=True);a=p.parse_args()
  mh=sha(a.manifest);m=json.loads(a.manifest.read_text());pol=json.loads(a.policy.read_text())
- need(m["schema"]=="albumist-master10k-v1" and m["frozen"] is True and sum(x["kind"]=="natural_photo" for x in m["rows"])>=10000,"unapproved corpus")
+ validate_sample_plan(m)
  need(pol["manifest_sha256"]==mh and pol["verified_label_provenance_review"]=="approved" and pol["frozen"] is True and pol["primary_metric"]=="micro_f1","missing reference policy")
  need(pol["min_dev_groups_per_label_value"]>=5 and 0<=pol["margin"]<=1 and pol["bootstrap_reps"]>=1000,"weak policy")
  state=json.loads((a.out/"state.json").read_text());g=state["stages"]["corpus-gate"];need(g["status"]=="COMPLETE","gate incomplete")

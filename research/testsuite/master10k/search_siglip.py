@@ -6,6 +6,7 @@ Development/validation only, with no confirmatory or product claim.
 """
 import argparse,json,math,os,platform,sys
 from pathlib import Path
+from sample_plan import validate_sample_plan
 import numpy as np
 from semantic_probe import load_features,sha,need,component_ids
 from retrieval_probe import rank_scores
@@ -21,7 +22,7 @@ def search_arms(policy):
 def inspect(root,bundle,manifest):
  b=json.loads(bundle.read_text());mh=sha(manifest);m=json.loads(manifest.read_text())
  need(b["schema"]=="albumist-T11-search-v1" and b["frozen"] is True and b["reference_review"]=="approved" and b["observation_review"]=="approved" and b["manifest_sha256"]==mh,"unreviewed search contract")
- need(m["schema"]=="albumist-master10k-v1" and m["frozen"] is True and sum(x["kind"]=="natural_photo" for x in m["rows"])>=10000,"unapproved manifest")
+ validate_sample_plan(m)
  for p,h in b["inputs"].items():
   f=contained(root,p);need(f.is_file() and sha(f)==h,"input pin mismatch")
  names=[b[k] for k in ("plan","reference","queries","observations","policy")];need(len(set(names))==5 and all(n in b["inputs"] for n in names),"missing pinned inputs")

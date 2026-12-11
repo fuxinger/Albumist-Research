@@ -4,6 +4,7 @@ XFeat, ORB and SSCD are complementary, not interchangeable relation labels.
 """
 import argparse,json,math,os,platform,sys,time
 from pathlib import Path
+from sample_plan import validate_sample_plan
 import numpy as np
 from PIL import Image
 from specialist_candidates import Media,need,file_sha
@@ -14,7 +15,7 @@ KINDS={"natural_photo","catalog","document_photo","document_scan","screenshot","
 def inspect(policy,manifest):
  p=json.loads(policy.read_text());m=json.loads(manifest.read_text())
  need(p["schema"]=="albumist-geometry-policy-v1" and p["frozen"] is True and p["manifest_sha256"]==file_sha(manifest),"unreviewed geometry policy")
- need(m["schema"]=="albumist-master10k-v1" and m["frozen"] is True and sum(x["kind"]=="natural_photo" for x in m["rows"])>=10000,"unapproved corpus")
+ validate_sample_plan(m)
  need(set(p["arms"])==set(ARMS) and p["top_k"]==512 and p["max_side"]==768,"geometry policy mismatch")
  for a in ("xfeat","sscd"):
   x=p["arms"][a];need(x["rights_review"]=="approved" and x["execution_review"]=="approved" and x["assets"] and all(len(h)==64 for h in x["assets"].values()),"missing model artifact approval")

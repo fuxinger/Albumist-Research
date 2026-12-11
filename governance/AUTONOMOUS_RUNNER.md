@@ -12,3 +12,7 @@ Research order: P0 complete individual rights/privacy review, >=10000 approved u
 Software entry point: research/testsuite/master10k/autonomous_runner.py. Its preflight is orchestration evidence only; not a new experiment or a scientific admission. A launch contract must pin reviewed registry, runner, approved admission receipt and corpus manifest; approved registry command adapters must depend on the corpus-gate. The supervisor must independently check current cost entitlement and reviews before launching. A blocked preflight is not a pass and should not be rerun repeatedly absent new evidence. No automatic expansion of registry or synthetic substitution for real tests.
 
 Initial state: prior verified HEAD dc7e9c0aa22479c636004b4880c7868e9ad2a615; 10748 grouped candidates not admitted, 135 additional CC0 replacement candidates not admitted, 205 previously passed infrastructure controls, 14 partially implemented test routes. No completed common-corpus competition round.
+
+
+## Owner numerical-gate reconciliation — 2026-12-11
+For new launches, fixed natural-photo and physical-Git numerical minima above are superseded by the independently reviewed task-specific sufficiency contract in REVIEWED_SAMPLE_PLAN.md. All other scientific, data, rights, privacy, cost, coverage and product gates remain. No automatic approval or reduced research scope; historical counts are not altered.
