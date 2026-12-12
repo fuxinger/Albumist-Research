@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 from controller_core import Ledger, canonical, digest
 from legacy_import import bundle_pin
-from unified_archive import UnifiedLedger, inspect_sources
+from unified_archive import snapshot_bytes, UnifiedLedger, inspect_sources
 from versioned_plan import VersionedLedger, plan_pin
 from test_controller_core import task, gate, finish
 from test_legacy_import import documents
@@ -16,7 +16,7 @@ class Tests(unittest.TestCase):
         tmp=tempfile.TemporaryDirectory();self.addCleanup(tmp.cleanup);self.p=Path(tmp.name)
         self.docs=documents();self.lp=bundle_pin(self.docs)
         src=Ledger(self.p/'source.db');self.addCleanup(src.close);old=task('prior');src.install_plan([old]);finish(src,src.claim({'prior':gate(old)},now=100))
-        self.sources=[src.db.serialize()];self.sp=digest(inspect_sources(self.sources))
+        self.sources=[snapshot_bytes(src.db)];self.sp=digest(inspect_sources(self.sources))
         self.a=task('a');self.b=task('b',['a']);self.plan=[self.a];self.next=[self.a,self.b];self.path=self.p/'target.db'
         self.l=self.open(plan_pin(self.plan));self.l.import_archive(self.docs,self.lp,quiescent=True);self.l.import_sources(self.sources,quiescent=True);self.l.install_plan(self.plan)
     def open(self,pin):
