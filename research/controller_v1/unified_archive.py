@@ -1,7 +1,10 @@
 """Offline consolidation of completed prototype journals, never a live migration."""
+import contextlib
 import hashlib
 import json
 import sqlite3
+import tempfile
+from pathlib import Path
 from controller_core import canonical, digest, require, validate_plan, HEX
 from legacy_import import ArchiveLedger
 
@@ -13,13 +16,41 @@ def identity(spec):
     return digest({k: spec[k] for k in ('purpose','code','input','config','scope')})
 
 
+def snapshot_bytes(db):
+    """Portable committed SQLite backup; bounded, no live-source modification."""
+    require(not db.in_transaction, 'active transaction')
+    with tempfile.TemporaryDirectory(prefix='albumist-snapshot-') as tmp:
+        path = Path(tmp) / 'snapshot.db'
+        with contextlib.closing(sqlite3.connect(path)) as target:
+            page_size = db.execute('PRAGMA page_size').fetchone()[0]
+            require(page_size * db.execute('PRAGMA page_count').fetchone()[0] <= MAX_SNAPSHOT, 'snapshot bounds')
+            def progress(status, remaining, total):
+                require(total * page_size <= MAX_SNAPSHOT, 'snapshot bounds')
+                require(status not in (5, 6), 'snapshot busy')
+            db.backup(target, pages=64, progress=progress)
+            target.execute('PRAGMA journal_mode=DELETE').fetchone()
+        require(0 < path.stat().st_size <= MAX_SNAPSHOT, 'snapshot bounds')
+        return path.read_bytes()
+
+
+@contextlib.contextmanager
+def source_connection(raw):
+    """Portable read-only SQLite snapshot, isolated from the live journal."""
+    require(type(raw) is bytes and 100 <= len(raw) <= MAX_SNAPSHOT, 'snapshot bounds')
+    require(raw[:16] == b'SQLite format 3\x00' and raw[18:20] == b'\x01\x01', 'standalone snapshot format')
+    with tempfile.TemporaryDirectory(prefix='albumist-source-') as tmp:
+        path = Path(tmp) / 'source.db'
+        path.write_bytes(raw)
+        with contextlib.closing(sqlite3.connect(path.as_uri()+'?mode=ro&immutable=1', uri=True)) as db:
+            db.execute('PRAGMA trusted_schema=OFF')
+            require(db.execute('PRAGMA trusted_schema').fetchone() == (0,), 'trusted schema control unavailable')
+            db.execute('PRAGMA query_only=ON')
+            require(db.execute('PRAGMA query_only').fetchone() == (1,), 'read-only control unavailable')
+            yield db
+
+
 def inspect_source(raw):
-    require(type(raw) is bytes and 0 < len(raw) <= MAX_SNAPSHOT, 'snapshot bounds')
-    db = sqlite3.connect(':memory:')
-    try:
-        db.deserialize(raw)
-        db.execute('PRAGMA trusted_schema=OFF')
-        db.execute('PRAGMA query_only=ON')
+    with source_connection(raw) as db:
         require(db.execute('PRAGMA integrity_check').fetchall()==[('ok',)], 'source integrity')
         require(not db.execute('PRAGMA foreign_key_check').fetchall(), 'source references')
         tables = {n for (n,) in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
@@ -49,8 +80,6 @@ def inspect_source(raw):
                 payload=json.loads(publication[1])
                 require(payload['task']==k and payload['attempt']==attempt and payload['artifact']==rec['artifact'] and payload['receipt']==digest(rec) and payload['state']==state, 'publication binding')
         return {'mode':mode,'ids':sorted(by),'identities':sorted(identity(t) for t in by.values()),'sha256':hashlib.sha256(raw).hexdigest()}
-    finally:
-        db.close()
 
 
 def inspect_sources(sources):
@@ -108,11 +137,8 @@ class UnifiedLedger(ArchiveLedger):
                 m=inspect_source(raw)
                 self.db.execute('INSERT INTO historical_snapshots VALUES (?,?)',(m['sha256'],raw))
                 # Store IDs and semantic identities independently; never infer pairing from sorted lists.
-                db=sqlite3.connect(':memory:')
-                try:
-                    db.deserialize(raw)
+                with source_connection(raw) as db:
                     pairs=[(k,identity(json.loads(s))) for k,s in db.execute('SELECT id,spec FROM tasks')]
-                finally: db.close()
                 self.db.executemany('INSERT INTO historical_index VALUES (?,?)',pairs)
             self.db.execute("INSERT INTO meta VALUES ('sources_pin',?)",(self.sources_pin,))
             self.check_history()
@@ -128,11 +154,8 @@ class UnifiedLedger(ArchiveLedger):
         require(digest(manifests)==self.sources_pin,'historical snapshot pin')
         expected=[]
         for _,raw in rows:
-            db=sqlite3.connect(':memory:')
-            try:
-                db.deserialize(raw)
-                expected.extend((k,identity(json.loads(s))) for k,s in db.execute('SELECT id,spec FROM tasks'))
-            finally: db.close()
+            with source_connection(raw) as db:
+                expected.extend((k,identity(json.loads(s))) for k,s in db.execute('SELECT id,spec FROM tasks')]
         require(self.db.execute('SELECT id,identity FROM historical_index ORDER BY id').fetchall()==sorted(expected),'historical replay index')
         require(not self.db.execute('SELECT 1 FROM historical_index JOIN legacy_ids USING(id) LIMIT 1').fetchone(),'legacy/prototype ID collision')
         for k,raw in self.db.execute('SELECT id,spec FROM tasks'):
