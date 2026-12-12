@@ -1,0 +1,9 @@
+# Independent audit — receipt scope and privacy vocabulary, 2026-12-12
+
+Main e66d155c83e7c707f3ee5c26c4812c6f9181375f; QUICK_RESUME cad344690e3ff4f24cdcd13cf0aed9670496cf1e including owner correction, RESUME_CURRENT 62a049ebaf3ffc8e5843e8c226fb2ac1513e7fb1. Owner local photo authorization unchanged.
+
+Two bounded synthetic counterchecks of work branch 73c096b60cde9030426c21223c3e7fe6a54e209f:
+1. review_receipt_restart_controls.py blob a93f6f30d37450f7765bc7c0d90fe8e7fecf412b uses PRIMARY KEY(reviewer,packet,protocol). Actual local Python SQLite in-memory reproduction of the schema and insertion serialization accepted two receipts for the same invented reviewer/media/protocol under different packet IDs. This is a limitation of packet receipt uniqueness, not proof of actual duplicate reviews. Keep packet receipts, add transactional media/task/reviewer uniqueness and explicit supersession policy.
+2. blind_review_controls.py blob 338786a9103e525bdf03fd00427c0c2e2c92ff81 validates present/absent/uncertain; privacy_stratified_pilot_v2.py source aa46a8f3df9094c2655f0718b3e0dc0fdca0df17 specifies clear/restricted/uncertain. Actual local predicate countercheck confirms clear is rejected. Require task-specific vocabulary and explicit semantics, no generic agreement as clearance. Both checks passed as counterexamples; reproduced isolated logic, not full module execution or deployment.
+
+Coordinator latest report and actual branch HEAD agree no new implementation commit after prompt archive. No new test evidence or demonstrated write blocker. No private queue inspection in this stage; historical or semantic dispatch duplication not assessed. Next coordinator step: integrate task-specific validation and per-media transactional uniqueness into the importer, fixture-test cross-packet replay and valid privacy answers. No real decisions fabricated, no scientific admission, no dispatch or resource change.
