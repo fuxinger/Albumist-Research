@@ -103,6 +103,9 @@ class Ledger:
     def snapshot(self):
         return {k:s for k,s in self.db.execute('SELECT id,state FROM tasks ORDER BY id')}
 
+    def dependencies_ready(self, spec, states):
+        return all(states[d] == 'VERIFIED' for d in spec['deps'])
+
     def claim(self, preflight, *, now=None):
         """Return a durable reservation, never launch anything. Gates are test assertions."""
         now = time.time() if now is None else now
@@ -111,7 +114,7 @@ class Ledger:
             states = self.snapshot()
             for k, raw in self.db.execute("SELECT id,spec FROM tasks WHERE state='PENDING' ORDER BY id").fetchall():
                 spec = json.loads(raw)
-                if any(states[d] != 'VERIFIED' for d in spec['deps']): continue
+                if not self.dependencies_ready(spec, states): continue
                 gate = preflight.get(k, {})
                 # Explicitly bound to exact spec; fresh bounded technical clearance.
                 if not (gate.get('spec') == digest(spec) and gate.get('reviewed') is True
