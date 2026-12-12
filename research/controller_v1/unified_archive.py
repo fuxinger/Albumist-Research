@@ -155,7 +155,7 @@ class UnifiedLedger(ArchiveLedger):
         expected=[]
         for _,raw in rows:
             with source_connection(raw) as db:
-                expected.extend((k,identity(json.loads(s))) for k,s in db.execute('SELECT id,spec FROM tasks')]
+                expected.extend((k,identity(json.loads(s))) for k,s in db.execute('SELECT id,spec FROM tasks'))
         require(self.db.execute('SELECT id,identity FROM historical_index ORDER BY id').fetchall()==sorted(expected),'historical replay index')
         require(not self.db.execute('SELECT 1 FROM historical_index JOIN legacy_ids USING(id) LIMIT 1').fetchone(),'legacy/prototype ID collision')
         for k,raw in self.db.execute('SELECT id,spec FROM tasks'):
