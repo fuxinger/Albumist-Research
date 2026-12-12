@@ -177,6 +177,6 @@ class Ledger:
 
     def backup(self, destination):
         """SQLite consistent snapshot; caller must select authorized storage."""
-        with sqlite3.connect(destination) as target:
+        with contextlib.closing(sqlite3.connect(destination)) as target:
             self.db.backup(target)
             require(target.execute('PRAGMA integrity_check').fetchone()[0]=='ok', 'backup integrity')
