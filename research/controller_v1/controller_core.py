@@ -106,10 +106,23 @@ class Ledger:
     def dependencies_ready(self, spec, states):
         return all(states[d] == 'VERIFIED' for d in spec['deps'])
 
+    def check_plan(self):
+        """Detect accidental plan drift; the database is not an external trust anchor."""
+        require(self.db.in_transaction, 'plan check requires transaction')
+        rows = self.db.execute('SELECT id,spec FROM tasks ORDER BY id').fetchall()
+        plan = [json.loads(raw) for _,raw in rows]
+        by = validate_plan(plan)
+        require([k for k,_ in rows] == sorted(by), 'plan row identity')
+        stored = self.db.execute("SELECT value FROM meta WHERE key='plan'").fetchone()
+        require(stored is not None and stored[0]==digest([by[k] for k in sorted(by)]), 'plan integrity')
+        return stored[0]
+
     def claim(self, preflight, *, now=None):
         """Return a durable reservation, never launch anything. Gates are test assertions."""
         now = time.time() if now is None else now
+        require(type(preflight) is dict, 'preflight schema')
         with self.tx():
+            self.check_plan()
             if self.db.execute('SELECT 1 FROM tasks WHERE state IN (?,?,?,?)', ACTIVE).fetchone(): return None
             states = self.snapshot()
             for k, raw in self.db.execute("SELECT id,spec FROM tasks WHERE state='PENDING' ORDER BY id").fetchall():
@@ -117,7 +130,7 @@ class Ledger:
                 if not self.dependencies_ready(spec, states): continue
                 gate = preflight.get(k, {})
                 # Explicitly bound to exact spec; fresh bounded technical clearance.
-                if not (gate.get('spec') == digest(spec) and gate.get('reviewed') is True
+                if not (type(gate) is dict and gate.get('spec') == digest(spec) and gate.get('reviewed') is True
                         and gate.get('cost_ok') is True and gate.get('resources_ok') is True
                         and type(gate.get('valid_until')) in (int,float)
                         and now < gate['valid_until'] <= now+300): continue
