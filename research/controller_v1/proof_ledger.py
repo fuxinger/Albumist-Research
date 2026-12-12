@@ -42,6 +42,7 @@ class ProofLedger(Ledger):
 
     def verify_bundle(self, task, attempt, config, raw, worker, reviewer, publisher):
         with self.tx():
+            self.check_plan()
             row = self.db.execute('SELECT spec,state,attempt,receipt FROM tasks WHERE id=?',(task,)).fetchone()
             require(row is not None and row[1]=='TERMINAL' and row[2]==attempt and row[3], 'not terminal attempt')
             spec, receipt = json.loads(row[0]), json.loads(row[3])
@@ -56,7 +57,12 @@ class ProofLedger(Ledger):
     def dependencies_ready(self, spec, states):
         require(self.db.in_transaction, 'proof gate must run inside reservation transaction')
         if not super().dependencies_ready(spec, states): return False
-        for dep in spec['deps']:
+        todo = list(spec['deps'])
+        checked = set()
+        while todo:
+            dep = todo.pop()
+            if dep in checked: continue
+            if states.get(dep) != 'VERIFIED': return False
             row = self.db.execute('''SELECT t.spec,t.attempt,t.receipt,t.evidence,b.config,b.artifact,b.worker,b.reviewer,b.publisher,b.verdict
                 FROM tasks t JOIN proof_bundles b ON t.id=b.task WHERE t.id=?''',(dep,)).fetchone()
             if row is None: return False
@@ -66,6 +72,8 @@ class ProofLedger(Ledger):
                 verdict = verify_release(parent, attempt, json.loads(config), raw, json.loads(worker), json.loads(reviewer), json.loads(publisher), self.keys)
                 if not (parent['id']==dep and verdict['outcome']=='PASS' and verdict==json.loads(stored)==json.loads(evidence)
                         and json.loads(receipt)=={k:verdict[k] for k in ('task','attempt','spec','outcome','artifact')}): return False
+                checked.add(dep)
+                todo.extend(parent['deps'])
             except (ValueError, KeyError, TypeError, RecursionError):
                 return False
         return True
