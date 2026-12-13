@@ -1,0 +1,39 @@
+{
+  "schema": "albumist-local-synthetic-test-receipt-v1",
+  "source_commit": "790b6d194b178658690915e899627e8d277fe23e",
+  "source_blobs": {
+    "privacy_review_authenticated.py": "7b1b622337cb265df9454e17791d743170dcac84",
+    "privacy_review_importer.py": "c9a40ab801d68e77f69bbdcc784f45da41a8af33",
+    "privacy_review_receipt_handoff.py": "c1aa5e27cc8f929538f252869c493331b2519a48",
+    "test_privacy_review_end_to_end.py": "14a705ebc5b723703345bf0b99537333eeec9628"
+  },
+  "execution": "local container, reconstructed source files verified with git hash-object",
+  "python": "3.13.5",
+  "sqlite": "3.46.1",
+  "command": "python -m unittest -v test_privacy_review_end_to_end",
+  "tests": [
+    {
+      "name": "test_complete_chain_disagreement_and_restart",
+      "result": "ok"
+    },
+    {
+      "name": "test_cross_identity_rejected_before_write",
+      "result": "ok"
+    },
+    {
+      "name": "test_mapping_tamper_rejected_before_write",
+      "result": "ok"
+    },
+    {
+      "name": "test_public_readback_rejected_before_write",
+      "result": "ok"
+    },
+    {
+      "name": "test_rollback_through_full_chain",
+      "result": "ok"
+    }
+  ],
+  "duration_seconds": 0.027,
+  "exit_code": 0,
+  "limitations": "Synthetic receipt, reviewer identities, keys and decisions only. Real Git transport and local access provisioning not tested. No private receipt details, private media or scientific admission."
+}
