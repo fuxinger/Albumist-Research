@@ -1,5 +1,7 @@
 """Local review session controller; trusted host only, no network or export."""
 import json
+from pathlib import Path
+from privacy_review_draft import DraftStore
 
 from privacy_review_importer import SCHEMA, DECISIONS, digest, hex_id, parse, require
 from privacy_review_receipt_handoff import verify_handoff, import_from_readback
@@ -19,7 +21,7 @@ class ReviewSession:
     def __init__(self, *, principal, anchor, readback, receipt_raw,
                  assignments_raw, assignments_pin, packets, mapping,
                  retained_raw, retained_pin, corpus_root, display_local,
-                 db_path, trusted_principal_keys):
+                 db_path, trusted_principal_keys, draft_path=None, draft_key=None):
         self._receipt_pin, self._principals = verify_handoff(
             anchor, readback, receipt_raw, assignments_raw, assignments_pin)
         require(principal in self._principals.values(), "unauthorized principal")
@@ -50,7 +52,16 @@ class ReviewSession:
         self._import_args = (db_path, self._packets, mapping, dict(anchor),
                              dict(readback), receipt_raw, assignments_raw,
                              assignments_pin, dict(trusted_principal_keys))
+        require((draft_path is None) == (draft_key is None), "draft configuration pair")
+        self._draft = None
+        self._draft_rev = 0
         self._decisions = {}
+        if draft_path is not None:
+            require(Path(draft_path).resolve() != Path(db_path).resolve(), "separate draft database required")
+            self._draft = DraftStore(draft_path, draft_key, principal=principal,
+                receipt=self._receipt_pin, packet=self._pins[self._slot],
+                mapping=self._pins["mapping"], retained=retained_pin, tokens=self._tokens)
+            self._draft_rev, self._decisions = self._draft.load()
         self._active = None
         self._closed = False
 
@@ -61,10 +72,18 @@ class ReviewSession:
         self._open()
         return self._tokens
 
+    def pending_tokens(self):
+        self._open()
+        return tuple(t for t in self._tokens if t not in self._decisions)
+
+    def progress(self):
+        self._open()
+        return len(self._decisions), len(self._tokens)
+
     def view(self, token):
         self._open()
         self._active = None
-        require(token in self._tokens, "token unavailable")
+        require(token in self._tokens and (self._draft is None or token not in self._decisions), "token unavailable")
         resolve_local_media(
             principal=self._principal, slot_principals=self._principals,
             token=token, packets=self._packets, mapping=self._mapping,
@@ -79,8 +98,11 @@ class ReviewSession:
                 "successful local display required")
         require(isinstance(decision, str) and decision in DECISIONS,
                 "explicit privacy decision required")
-        self._decisions[token] = decision
         self._active = None
+        if self._draft is not None:
+            self._draft_rev, self._decisions = self._draft.append(self._draft_rev, token, decision)
+        else:
+            self._decisions[token] = decision
 
     def submission(self):
         self._open()
@@ -102,6 +124,7 @@ class ReviewSession:
         return result
 
     def cancel(self):
+        # Closing preserves authenticated drafts, but never submits them.
         self._closed = True
         self._active = None
         self._decisions.clear()
