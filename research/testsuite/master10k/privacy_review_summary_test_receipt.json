@@ -1,0 +1,17 @@
+{
+  "schema": "albumist-local-synthetic-test-receipt-v1",
+  "source_commit": "2959aeadff1da25afbd447674703ab8d9e5727a6",
+  "source_blobs": {
+    "privacy_review_summary.py": "26d40c03fa1ef0ccd10f8d442dc316f36a5af7bb",
+    "test_privacy_review_summary.py": "28e10c38ef4ad3f2bfc89288cbc4bf7f8f29c2c8"
+  },
+  "execution": "Actual local container, exact local Git blobs verified by immutable GitHub readback",
+  "python": "3.13.5",
+  "sqlite": "3.46.1",
+  "command": "python -W error::ResourceWarning -m unittest -q",
+  "tests": 11,
+  "duration_seconds": 0.058,
+  "exit_code": 0,
+  "scope": "Read-only dedicated local pilot ledger aggregation; per-media paired decisions, distinct provisional groups, mixed group dispositions and cross-split group counts, rejection of partial/mixed submission, principal and mapping mismatch; no identifiers in result.",
+  "limitations": "Synthetic SQLite fixtures only, not run on the actual Oracle review ledger or integrated into Mission Control. Requires trusted mapping/packet pins and principal assignments from the authorized local coordinator. Stored rows are not proof of reviewer identity, independence or completeness of the real corpus. No scientific admission, group clearance, prevalence estimate, private media export, new provider jobs, resources or extra personal cost. The new master controller is not installed."
+}
