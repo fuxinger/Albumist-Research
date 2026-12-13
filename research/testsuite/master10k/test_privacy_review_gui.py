@@ -23,6 +23,12 @@ class FixtureSession:
     def tokens(self):
         return ("a", "b")
 
+    def pending_tokens(self):
+        return self.tokens()
+
+    def progress(self):
+        return 0, len(self.tokens())
+
     def view(self, token):
         self.display(self.raw)
 
