@@ -272,3 +272,5 @@ Actual Deepnote terminal success 12:12:53Z, 20 pinned source blobs, 83 headless 
 
 ## Foreground changed-source SQLite regression lease RESERVED
 Explicit connection closure implemented in draft store and affected synthetic fixtures; local virtual-display additional resume test passed. Existing Basic free available, editor stopped, complete run history idle and safe block exact verified. One changed-source detached read-only regression, snapshot 88ca7349639517f995b0b61af782d5e612d82ff1, no GPU/TPU, real photos or new cost. Foreground owns block; restore after terminal; no overlap.
+
+Actual regression run 47a0a6b4-82d6-43cb-b2ee-cdad6097ea80 accepted pending; runner commit 9a2cec8934387352e0e2a2f76a5c9f7bb1a3f2c2 blob 1d11be9942cbaea443f18369036beb4bc7771704, block sha256:1bc813dda2a747ba7753b966b78bcfbc6053455d51206b261c9ad8759768db99. No duplicate; restore safe block only after terminal.
