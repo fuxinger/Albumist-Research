@@ -248,3 +248,4 @@ Owner asks continuation. PR #1 merged pinned research snapshot 640810166b66d20da
 
 ## Foreground quota refresh 2026-12-13 lease RESERVED
 One read-only existing quota probe, exact safe v6 block sha256:ca446c76f0e17b478837880eef3cd2ab48b341326468e1dc2e521e324defa1c0. Previous GPU/Deepnote leases closed. Fresh existing free Basic lake availability, stopped machine, one notebook and no active run verified. No new GPU/TPU submission or model test. Foreground owns Deepnote lease until actual terminal reconciled, no duplicate; same safe block remains.
+Actual quota refresh run 6cfb25e1-b6a4-41d6-adae-71d80215f8b6 status pending. No duplicate.
