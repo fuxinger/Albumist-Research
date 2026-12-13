@@ -4,6 +4,7 @@ import hmac
 import json
 import re
 import sqlite3
+from contextlib import closing
 
 DECISIONS = ('clear', 'restricted', 'uncertain')
 DOMAIN = b'albumist-review-draft-v1\x00'
@@ -35,7 +36,7 @@ class DraftStore:
                 and all(isinstance(t, str) and re.fullmatch('[0-9a-f]{64}', t) for t in self.tokens), 'tokens')
         self.path, self.key = path, key
         self.scope = hashlib.sha256(canonical([principal, receipt, packet, mapping, retained, self.tokens])).hexdigest()
-        with sqlite3.connect(path) as db:
+        with closing(sqlite3.connect(path)) as db, db:
             db.execute('CREATE TABLE IF NOT EXISTS review_drafts (scope TEXT PRIMARY KEY, rev INTEGER NOT NULL, payload BLOB NOT NULL, mac TEXT NOT NULL)')
 
     def _mac(self, rev, raw):
@@ -55,7 +56,7 @@ class DraftStore:
         return rev, values
 
     def load(self):
-        with sqlite3.connect(self.path) as db:
+        with closing(sqlite3.connect(self.path)) as db, db:
             return self._read(db)
 
     def append(self, expected_rev, token, decision):

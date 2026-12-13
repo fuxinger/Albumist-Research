@@ -3,6 +3,7 @@ import hashlib
 import hmac
 import json
 import sqlite3
+from contextlib import closing
 import tempfile
 import unittest
 from pathlib import Path
@@ -80,7 +81,7 @@ class SessionTests(unittest.TestCase):
             self.assertEqual(s.commit(self.proof(s)), digest(answer))
             with self.assertRaises(ValueError):
                 s.tokens()
-        with sqlite3.connect(self.db) as db:
+        with closing(sqlite3.connect(self.db)) as db, db:
             self.assertEqual(db.execute("SELECT COUNT(*) FROM privacy_v2_decisions").fetchone()[0], 4)
         self.assertEqual(len(self.views), 4)
 
@@ -121,6 +122,51 @@ class SessionTests(unittest.TestCase):
             s.commit(self.proof(s, self.keys["fixture-b"]))
         self.assertFalse(self.db.exists())
         s.commit(self.proof(s))
+
+    def test_draft_reopen_and_submit(self):
+        self.args.update(draft_path=self.db.with_name("draft.sqlite"), draft_key=b"d" * 32)
+        s = self.session()
+        a, b = s.tokens()
+        s.view(a)
+        s.decide(a, "restricted")
+        s.cancel()
+        self.assertFalse(self.db.exists())
+        s = self.session()
+        self.assertEqual(s.progress(), (1, 2))
+        self.assertEqual(s.pending_tokens(), (b,))
+        with self.assertRaises(ValueError):
+            s.view(a)
+        s.view(b)
+        s.decide(b, "uncertain")
+        self.assertEqual(s.pending_tokens(), ())
+        s.commit(self.proof(s))
+        with closing(sqlite3.connect(self.db)) as db, db:
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM privacy_v2_decisions").fetchone()[0], 2)
+
+    def test_draft_concurrent_stale_writer_rejected(self):
+        self.args.update(draft_path=self.db.with_name("draft.sqlite"), draft_key=b"d" * 32)
+        a, b = self.tokens["A"]
+        first, stale = self.session(), self.session()
+        first.view(a)
+        first.decide(a, "clear")
+        stale.view(b)
+        with self.assertRaises(ValueError):
+            stale.decide(b, "restricted")
+        self.assertEqual(self.session().pending_tokens(), (b,))
+        self.assertFalse(self.db.exists())
+
+    def test_draft_scope_and_missing_key(self):
+        self.args.update(draft_path=self.db.with_name("draft.sqlite"))
+        with self.assertRaises(ValueError):
+            self.session()
+        self.args.update(draft_key=b"d" * 32)
+        s = self.session()
+        s.view(s.tokens()[0])
+        s.decide(s.tokens()[0], "clear")
+        self.assertEqual(self.session("B").progress(), (0, 2))
+        self.args["draft_key"] = b"x" * 32
+        with self.assertRaises(ValueError):
+            self.session()
 
     def test_unknown_principal(self):
         with self.assertRaises(ValueError):

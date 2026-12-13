@@ -3,6 +3,7 @@ import hashlib
 import hmac
 import json
 import sqlite3
+from contextlib import closing
 import tempfile
 import unittest
 from pathlib import Path
@@ -68,7 +69,7 @@ class AuthenticatedPrivacyTests(unittest.TestCase):
             self.assertEqual(self.submit(answer, self.sign(slot, answer)), digest(answer))
         with self.assertRaises(sqlite3.IntegrityError):
             self.submit(answer, self.sign("B", answer))
-        with sqlite3.connect(self.db) as db:
+        with closing(sqlite3.connect(self.db)) as db, db:
             self.assertEqual(db.execute("SELECT COUNT(*) FROM privacy_v2_decisions").fetchone()[0], 4)
 
     def test_wrong_signer(self):

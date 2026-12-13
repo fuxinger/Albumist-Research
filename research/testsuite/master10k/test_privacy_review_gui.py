@@ -23,6 +23,12 @@ class FixtureSession:
     def tokens(self):
         return ("a", "b")
 
+    def pending_tokens(self):
+        return self.tokens()
+
+    def progress(self):
+        return 0, len(self.tokens())
+
     def view(self, token):
         self.display(self.raw)
 
@@ -71,6 +77,23 @@ class GuiTests(unittest.TestCase):
         p.submit()
         self.assertEqual(self.session.commits, ["fixture-proof"])
         self.assertTrue(p.closed)
+
+    def test_resumed_progress_only_pending(self):
+        class ResumedSession(FixtureSession):
+            def pending_tokens(self):
+                return ("b",)
+
+            def progress(self):
+                return 1, 2
+
+        panel = ReviewPanel(self.root, ResumedSession, self.sign)
+        self.assertEqual(panel.status.get(), "Item 2 of 2")
+        panel.submit()
+        self.assertEqual(self.signs, [])
+        panel.buttons[2].invoke()
+        self.assertEqual(panel.session.answers, [("b", "uncertain")])
+        panel.submit()
+        self.assertEqual(panel.session.commits, ["fixture-proof"])
 
     def test_zoom_full_resolution(self):
         p = self.panel

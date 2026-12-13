@@ -1,4 +1,5 @@
 import sqlite3
+from contextlib import closing
 import tempfile
 import unittest
 from pathlib import Path
@@ -42,7 +43,7 @@ class DraftTests(unittest.TestCase):
     def test_tamper(self):
         s = self.store()
         s.append(0, self.tokens[0], 'clear')
-        with sqlite3.connect(self.path) as db:
+        with closing(sqlite3.connect(self.path)) as db, db:
             db.execute('UPDATE review_drafts SET payload=?', (b'{}',))
         with self.assertRaises(ValueError):
             s.load()
