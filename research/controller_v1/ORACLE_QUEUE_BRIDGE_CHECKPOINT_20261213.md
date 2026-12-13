@@ -1,0 +1,16 @@
+# Existing Oracle queue publication bridge — 2026-12-13
+
+Status: executable development adapter; NOT installed, NOT authorized for live dispatch. Does not replace or modify the existing poller. This closes the missing Git publication mechanism for one externally reviewed task, not the complete autonomous controller, DAG scheduler, live launch gate or provider adapters.
+
+## Actual implementation and evidence
+- oracle_queue_bridge.py commit 3a4feec786a9581d7f7ceab7687f6a465518d2e1, Git blob 703bac431d0e26ebdbbd5c438c6c2851cfe62eef.
+- test_oracle_queue_bridge.py commit 479a9c005ff105761e9aac8e482853e1ad0f7eca, Git blob 55f80276d68700c70b9ee8871b5bf6340ff4ef8d.
+- Both exact local Git hashes matched immutable connector readback. Local Python 3.13.5, Git 2.47.3; actual command python -W error::ResourceWarning -m unittest -q, 13 tests, 0.601 s, OK. Python 3.9 grammar checked, no target runtime claim for these files.
+- Actual isolated local Git checkout and bare repository for each fixture: stage one exact queue blob, actual push, exact remote ref/readback, unchanged other files and working HEAD. Reject changed remote HEAD, wrong remote, expired authorization, pre-push recheck failure, missing actual credit, worker launch guard absent, insufficient poll/deadline window, source tamper, historical blob replay, pending queue, unresolved launcher.
+- Default CLI only prepares. Explicit apply additionally needs installed user, existing owner-only runner/telemetry locks, exact live journal, independently pinned remote URL, reviewed worker-side fresh launch gate, trusted release pin and all positive current evidence. Git lease is a conditional direct-child push, not an unrestricted overwrite. On ambiguous publication no automatic retry. A queued task is not a completed worker.
+
+## Actual live observation
+Private visibility checked before acquisition. Heartbeat 2026-12-13 10:45:02 UTC READY, 50.28 GiB free; 21/21 current queue entries matched successful launcher receipts by exact source pins, 60 historical records, latest launcher completion 2026-12-12 12:50:19 UTC. Current credit remains null in available cost report; usage cutoff 2026-12-11 00:00 UTC. No new live task, private queue change, install, cost/plan change, CI, resource or IAM change. Existing trial accrual unknown. No private payloads or revision pins disclosed.
+
+## Remaining operational work
+Trusted release-packet origin, real source review and launch-time verification of actual credit, worker quiescence and all scientific/privacy approvals are still required; input pin is not a signature or independent authentication. Existing legacy runner does not check these conditions at launch; the reviewed worker must do so, and no such live worker is approved by this change. Local Git binary, auth/remote configuration, existing lock permissions and the actual installed user route must be verified on Oracle. No direct admin route available in current tools. The adapter is not yet a persistent scheduler and has not been exercised on Oracle or GitHub Logs. Do not self-install through the research queue. Do not construct fixture gates for actual dispatch. Complete live worker/cost gate and independent review before bounded deployment via authorized route. Use existing research execution infrastructure and preserve all current governance constraints.
