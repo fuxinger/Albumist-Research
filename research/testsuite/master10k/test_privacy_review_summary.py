@@ -41,11 +41,18 @@ class SummaryTests(unittest.TestCase):
 
     def test_mixed_group_no_clearance(self):
         self.fill('A');self.fill('B');r=self.result()
-        self.assertEqual(r['independent_sample_groups'],2);self.assertEqual(r['repeated_group_rows'],1)
+        self.assertEqual(r['distinct_provisional_groups'],2);self.assertEqual(r['repeated_group_rows'],1)
         self.assertEqual(r['groups_with_mixed_dispositions'],1);self.assertEqual(r['paired_reviews'],3)
         self.assertEqual(r['dispositions'],{'clear_agreement_not_admission':1,'restricted_agreement':1,'needs_adjudication':1})
         self.assertFalse(r['group_clearance_authorized']);self.assertEqual(r['admitted_images'],0)
         self.assertNotIn(self.media[0],json.dumps(r))
+
+    def test_group_spanning_splits_reported(self):
+        for slot in ('A','B'):
+            self.maps[slot][pin((slot+self.media[1]).encode())]['split']='validation'
+        self.raw=json.dumps(self.maps).encode();self.pins['mapping']=pin(self.raw)
+        r=self.result();self.assertEqual(r['groups_spanning_splits'],1)
+        self.assertFalse(r['statistical_independence_verified'])
 
     def test_partial_packet_denied(self):
         self.fill('A',('clear',));self.assertRaises(ValueError,self.result)
