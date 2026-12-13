@@ -1,6 +1,7 @@
 """Synthetic regression fixtures only; no real reviewer decisions."""
 import json
 import sqlite3
+from contextlib import closing
 import tempfile
 import unittest
 from pathlib import Path
@@ -42,7 +43,7 @@ class PrivacyImportTests(unittest.TestCase):
             principal, self.principals)
 
     def rows(self):
-        with sqlite3.connect(self.db) as db:
+        with closing(sqlite3.connect(self.db)) as db, db:
             return db.execute("SELECT * FROM privacy_v2_decisions ORDER BY media_sha256, principal").fetchall()
 
     def test_independent_media_decisions(self):
@@ -87,7 +88,7 @@ class PrivacyImportTests(unittest.TestCase):
 
     def test_partial_insert_rollback(self):
         self.submit(self.answer("A"))
-        with sqlite3.connect(self.db) as db:
+        with closing(sqlite3.connect(self.db)) as db, db:
             db.execute("CREATE TRIGGER reject_restricted BEFORE INSERT ON privacy_v2_decisions WHEN NEW.slot='B' AND NEW.decision='restricted' BEGIN SELECT RAISE(ABORT, 'synthetic failure'); END")
         before = self.rows()
         with self.assertRaises(sqlite3.IntegrityError):
