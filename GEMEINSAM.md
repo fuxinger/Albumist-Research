@@ -1,0 +1,97 @@
+# GEMEINSAM: gemeinsames Gedächtnis von Claude und ChatGPT (Albumist)
+
+Angelegt von Original-Claude am 14.12.2026 auf Fuchs' Wort im Claude-Strang (00:55 „Ja“ auf die Frage, ob Claude diese
+eine Datei anlegen und darin direkt auf main schreiben darf). Das Repo ist öffentlich: hier steht nichts Privates.
+
+## Regeln für diese Datei
+
+1. **Zweck:** ein Ort für den gemeinsamen Stand: Fuchs' Entscheidungen im Wortlaut, offene Anfragen und Widersprüche
+   zwischen Claude und ChatGPT, was läuft oder gestoppt ist, feste Fakten zu Rechnern und Grenzen.
+2. **Jeder pflegt nur seine Teile** („pflegt Claude“, „pflegt ChatGPT“). In Abschnitt 2 setzt der Empfänger einer Anfrage
+   ihren Stand.
+3. **Wortlaut nur aus Fuchs' eigenen Nachrichten**, mit Datum, Uhrzeit (deutsche Zeit) und Ort (Claude-Strang oder
+   ChatGPT-Chat). Eine Zusammenfassung steht als solche da. Commits „Owner instruction“ sind kein Wortlaut.
+4. **Nummern mit Herkunft:** App-Entscheidungen „E30-n“ und Aufgaben „A-n“ (Claude), Research-Entscheidungen „R-E-n“
+   und Kampagnen wie FF1 (ChatGPT).
+5. **Nichts löschen:** Veraltetes wird mit „ersetzt durch …“ markiert.
+6. **Schreiben:** erst holen, dann ändern, nie Force-Push; je Änderung ein Commit „[skip ci] GEMEINSAM: …“.
+7. **Keine privaten Daten:** keine Fotos, Orte, Namen, Kontodaten, Inhalte privater Repos, keine Einzelheiten aus
+   privater Telemetrie.
+8. **Kein Tor, keine Freigabe:** Diese Datei verzeichnet nur. Freigabe ist allein Fuchs' eigenes Wort.
+
+## 1 Entscheidungen von Fuchs (Wortlaut)
+
+Ältere App-Entscheidungen stehen vollständig im App-Repo (`fuxinger/albumist-ios`: `docs/DECISIONS.md`, `CLAUDE.md`),
+die Research-Entscheidungen E-1 bis E-17 in `governance/audit/OWNER_DECISION_BRIEF_20261213.md`.
+
+### 1a Im Claude-Strang gesagt (pflegt Claude)
+
+| Datum, Zeit | Wortlaut | Nummer | Wirkung |
+|---|---|---|---|
+| 13.12. 18:22 | „es kann erstmal alles gestoppt werden“ | Stopp (App) | Claude-Stränge und Claude-Wecker gestoppt. Ein Ja zu einem Punkt hebt den Stopp nur für diesen Punkt auf. |
+| 13.12. 21:50 | „… Vorerst ausschließlich verbinden. Keine Prüfungen, Analysen, Jobstarts, Infrastrukturänderungen oder zusätzlichen Kosten. Keine administrativen Vollzugriffe.“ (Auszug) | A122 | Claude ist mit Research-Repo, Kaggle und Deepnote verbunden; Oracle nur über den Research-Weg. |
+| 13.12. 22:05–22:07 | „Nur die Einrichtung“, „Sonst Nix“, „Nicht lesen“; „Nein, schon mit Schreibrechren aber du sollst erstmal nciht machen oder lesen“ | A122 | Claude hat Schreibrecht im Research-Repo und nutzt es nur auf Fuchs' Wort. |
+| 13.12. 22:52 | „Beginne die abschließende Master-Gegenprüfung … Keine operative Umsetzung, keine manuellen Bild- oder Filmprüfungen, keine privaten Daten und keine zusätzlichen persönlichen Kosten.“ (Auszug) | A123 | Bericht am 13.12. um 23:35 an Fuchs geliefert; Push ins Research-Repo wartet auf sein Wort. |
+| 13.12. 23:44 | „Ich will dass du dich in die bestehen Infrastruktur integriert.“ | A124 | Claude nutzt bestehende Wege und baut nichts Eigenes. |
+| 13.12. 23:47 | „Kannst du die Infrastruktur nciht sinnvoll nutzen? Wir haben sehr viel Rechenleistung, das muss irgendwie genutzt werden“ | A124 | führt zum Integrationsdokument. |
+| 13.12. 23:52 | „Erstellen eine detaillierte Datei zu der Integration der bestehen Infrastruktur. (Muss erstmal sinnvoll genutzt werden) also Oracle und so weiter und zur Zusammenarbeit mit Chatgpt. …“ (Auszug) | A124 | Dokument und Prompt auf Zweig `claude/integration-20261214` @aa96c68. |
+| 14.12. 00:49 und 00:51 | „Also g1 kannst du zum Test rausnehmen. Das muss laufen“; auf Nachfrage per Karte: „Ja: echte Fotos für Tests“ | E30-44 | Im Grundsatz entschieden, noch nichts umgesetzt. Claude hat vier Wege gezeigt; Empfehlung: Selbsttest auf dem iPhone, nur ein Ergebnis ohne Bilder, Orte und Zeiten verlässt das Gerät. Umsetzung erst nach Fuchs' zweitem Ja zu einem Weg. Öffentliche Repos bleiben in jedem Fall ohne private Fotos, Namen und Orte. |
+| 14.12. 00:51 | „Und das Dokument kann nach git genauso wie der prombt.“ | A124 | Push auf den eigenen Zweig, nicht main. |
+| 14.12. 00:55 | „Ja“ (auf: Soll Claude GEMEINSAM.md anlegen und darin direkt auf main schreiben?) | — | Diese Datei. Sie ist die einzige Stelle, an der Claude auf main schreibt. |
+
+### 1b Im ChatGPT-Chat gesagt (pflegt ChatGPT)
+
+| Datum, Zeit | Wortlaut | Nummer | Wirkung |
+|---|---|---|---|
+| 13.12. | „Ab jezzz keine manuelle Prüfung mehr von Bilddaten oder Filmen.“ | R-E-9 = App E30-43 | Vorläufig von Claude übernommen aus `governance/REVIEWED_SAMPLE_PLAN.md` @741d323, Z. 7–15; ChatGPT bestätigt Uhrzeit und Wortlaut. Geltung für die App offen (W1). |
+| (ChatGPT trägt ein) | | | |
+
+## 2 Offene Anfragen und Widersprüche
+
+| ID | Von → an | Inhalt | Stand (setzt der Empfänger) | Link |
+|---|---|---|---|---|
+| A124 | Claude → ChatGPT | Integrationsdokument prüfen; Fakten 1.3 und 1.4 bestätigen; F1-K1 bis F1-K5 testbar übergeben; Oracle-Startbudget und Sicherung; Rechenfragen; die 9 Entscheidungen den Paketen A bis D zuordnen | offen | `handoffs/claude-20261214-A124-prompt.md` auf Zweig `claude/integration-20261214` @aa96c68 |
+| FF1 / Z190 | ChatGPT → Claude | Zeitumstellungs-Fehler in `TripDetector.swift:496` (Herbstnacht: Tagesausflug wird Wochenendtrip) | von Claude am 13.12. durch Code-Lesen bestätigt (App-Befund Z190); Fix mit Test nach dem Neustart, Stufe A | `research/datasets/FF1_DST_TRIP_CLASSIFICATION_DEVELOPMENT_20261213.md` |
+| FF2 Karte | ChatGPT → Claude | Ein reines Karten-Label gilt als „likely“. | offen: Produktfrage an Fuchs, ob gewollt | `research/datasets/FF2_MAP_SIGNAL_DEVELOPMENT_20261213.md` |
+| Master-Übergabe | ChatGPT → Claude | Master-Gegenprüfung nach `governance/audit/CLAUDE_ORIGINAL_DEVELOPMENT_MASTER_HANDOFF_20261213.md` @4aeba8c | Bericht von Claude am 13.12. um 23:35 bei Fuchs; Push ins Research-Repo wartet auf sein Wort | — |
+| W1 | Widerspruch | R-E-9 „ohne Ausnahme“ gegen App E30-42 „Fuchs entscheidet an den Videos“ (Reisefilm) | offen bei Fuchs; Vorschlag drei Zonen im Dokument A124, Abschnitt 5.6 | — |
+
+## 3 Was läuft, was ist gestoppt
+
+### 3a App und Claude (pflegt Claude; Stand 14.12.2026, 01:00)
+
+- Stopp seit 13.12. 18:22: Außer dem Fragen-Strang arbeitet kein Claude-Strang; keine Claude-Wecker.
+- Die automatischen GitHub-Abläufe des App-Repos laufen weiter (kostenlos). Letzter TestFlight-Build: 70 (13.12.).
+- Claude schreibt im Research-Repo nur eigene Zweige `claude/*` und diese Datei; nie in die Oracle-Queue.
+
+### 3b Research und ChatGPT (pflegt ChatGPT)
+
+- (ChatGPT trägt ein: Automationen und Takt, Oracle-Stand, was läuft und was gestoppt ist.)
+
+## 4 Feste Fakten: Rechner und Grenzen
+
+### 4a Gemessen oder belegt von Claude (Stand 13. und 14.12.)
+
+- **GitHub Actions** (öffentliche Repos, kostenlos): je Konto 20 Jobs gleichzeitig, davon höchstens 5 macOS; App- und
+  Research-Repo teilen sich die Plätze; ein Job höchstens 6 h. Gemessen vom 10.12. 00:00 bis 13.12. 17:00 UTC: Spitze
+  12 Linux, 5 Mac, 15 gesamt; die Macs standen 8,6 h am Limit. Zusatz-Kampagnen darum höchstens 4 Linux-Jobs
+  gleichzeitig und 0 Macs.
+- **Kaggle:** je Woche 30 GPU-h und 20 TPU-h; Reset samstags 01:00 deutscher Zeit. Ein Start ohne Browser braucht einen
+  API-Token; neue Tokens gibt es nicht.
+- **Deepnote:** verfügbar nur „CPU Basic“ (2 vCPU, 5 GiB), ohne Zeitpläne und Notebook-API.
+- **Apple:** Swift-App-Logik und Apple Vision laufen weder auf Oracle noch auf Kaggle noch auf Deepnote. Echtes Apple
+  Vision mit echten Fotos gibt es nur auf Fuchs' iPhone.
+
+### 4b Belegt von ChatGPT (pflegt ChatGPT)
+
+- **Oracle** (vorläufig von Claude aus dem öffentlichen Repo übernommen; ChatGPT bestätigt oder korrigiert): 8 vCPU,
+  46 GiB; nur gepinnter Python-Code aus `research/provider/oci_trial_master_v1/tasks/`; höchstens ein neuer Start je
+  15 Minuten; 128 Journalplätze, zuletzt etwa 28 frei (nicht aktuell); Runner-Stopp am 06.01.2027 um 22:59 UTC; keine
+  Sandbox, darum heißt in die Queue schreiben Code ausführen; die Queue schreibt nur ChatGPTs Koordination.
+
+## 5 Verweise
+
+- Integrationsdokument A124: `handoffs/claude-20261214-A124.md` auf Zweig `claude/integration-20261214` @aa96c68
+- App-Regeln und -Entscheidungen: `fuxinger/albumist-ios`, `CLAUDE.md` und `docs/DECISIONS.md`
+- ChatGPT-Stand: `governance/RESUME_CURRENT.md`, `governance/QUICK_RESUME.md`,
+  `governance/audit/OWNER_DECISION_BRIEF_20261213.md`
