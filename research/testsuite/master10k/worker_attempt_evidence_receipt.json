@@ -1,0 +1,18 @@
+{
+  "schema": "albumist-worker-attempt-evidence-controls-v1",
+  "source_commit": "95c2c439888cb192bd1c9c9edd3d1966a85f9e26",
+  "source_blob": "82b9d8934344ed57c650ba253216a2a4311ee3d4",
+  "python": "3.13.5",
+  "tests": 13,
+  "failures": 0,
+  "elapsed_seconds": 0.002,
+  "synthetic_only": true,
+  "live_worker_inventory_verified": false,
+  "actual_process_exit_verified": false,
+  "dispatch_authorized": false,
+  "scientific_admission": false,
+  "limitations": [
+    "Independent verification flags are supplied by the caller, not established by this module.",
+    "No host deployment, lifetime lease implementation or live process observation."
+  ]
+}
