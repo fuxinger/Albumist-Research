@@ -1,0 +1,7653 @@
+{
+  "schema": "albumist-t09-source-assignment-robustness-v4",
+  "synthetic_only": true,
+  "scientific_release": false,
+  "holdout_used": false,
+  "scenarios": 72,
+  "seeds": [
+    9132027,
+    9132028,
+    9132029
+  ],
+  "rows_per_seed": 5000,
+  "paired_method_decisions": 4320000,
+  "fixture_checks": 5,
+  "results": [
+    {
+      "p": 0.65,
+      "missing": 0,
+      "sharedProbability": 0,
+      "assignmentError": 0,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 10771,
+          "wrong": 4229,
+          "abstained": 0
+        },
+        "observed_family_guard": {
+          "correct": 10771,
+          "wrong": 4229,
+          "abstained": 0
+        },
+        "anchor_agreement": {
+          "correct": 8612,
+          "wrong": 3037,
+          "abstained": 3351
+        },
+        "anchor_unanimity": {
+          "correct": 4067,
+          "wrong": 657,
+          "abstained": 10276
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 3584,
+              "wrong": 1416,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 3584,
+              "wrong": 1416,
+              "abstained": 0
+            },
+            "anchor_agreement": {
+              "correct": 2875,
+              "wrong": 1039,
+              "abstained": 1086
+            },
+            "anchor_unanimity": {
+              "correct": 1354,
+              "wrong": 246,
+              "abstained": 3400
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 3588,
+              "wrong": 1412,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 3588,
+              "wrong": 1412,
+              "abstained": 0
+            },
+            "anchor_agreement": {
+              "correct": 2875,
+              "wrong": 1010,
+              "abstained": 1115
+            },
+            "anchor_unanimity": {
+              "correct": 1364,
+              "wrong": 197,
+              "abstained": 3439
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 3599,
+              "wrong": 1401,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 3599,
+              "wrong": 1401,
+              "abstained": 0
+            },
+            "anchor_agreement": {
+              "correct": 2862,
+              "wrong": 988,
+              "abstained": 1150
+            },
+            "anchor_unanimity": {
+              "correct": 1349,
+              "wrong": 214,
+              "abstained": 3437
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.65,
+      "missing": 0,
+      "sharedProbability": 0,
+      "assignmentError": 0.1,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 10771,
+          "wrong": 4229,
+          "abstained": 0
+        },
+        "observed_family_guard": {
+          "correct": 10108,
+          "wrong": 3870,
+          "abstained": 1022
+        },
+        "anchor_agreement": {
+          "correct": 8612,
+          "wrong": 3037,
+          "abstained": 3351
+        },
+        "anchor_unanimity": {
+          "correct": 4067,
+          "wrong": 657,
+          "abstained": 10276
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 3584,
+              "wrong": 1416,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 3363,
+              "wrong": 1302,
+              "abstained": 335
+            },
+            "anchor_agreement": {
+              "correct": 2875,
+              "wrong": 1039,
+              "abstained": 1086
+            },
+            "anchor_unanimity": {
+              "correct": 1354,
+              "wrong": 246,
+              "abstained": 3400
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 3588,
+              "wrong": 1412,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 3371,
+              "wrong": 1283,
+              "abstained": 346
+            },
+            "anchor_agreement": {
+              "correct": 2875,
+              "wrong": 1010,
+              "abstained": 1115
+            },
+            "anchor_unanimity": {
+              "correct": 1364,
+              "wrong": 197,
+              "abstained": 3439
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 3599,
+              "wrong": 1401,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 3374,
+              "wrong": 1285,
+              "abstained": 341
+            },
+            "anchor_agreement": {
+              "correct": 2862,
+              "wrong": 988,
+              "abstained": 1150
+            },
+            "anchor_unanimity": {
+              "correct": 1349,
+              "wrong": 214,
+              "abstained": 3437
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.65,
+      "missing": 0,
+      "sharedProbability": 0,
+      "assignmentError": 0.3,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 10771,
+          "wrong": 4229,
+          "abstained": 0
+        },
+        "observed_family_guard": {
+          "correct": 8776,
+          "wrong": 3152,
+          "abstained": 3072
+        },
+        "anchor_agreement": {
+          "correct": 8612,
+          "wrong": 3037,
+          "abstained": 3351
+        },
+        "anchor_unanimity": {
+          "correct": 4067,
+          "wrong": 657,
+          "abstained": 10276
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 3584,
+              "wrong": 1416,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 2937,
+              "wrong": 1034,
+              "abstained": 1029
+            },
+            "anchor_agreement": {
+              "correct": 2875,
+              "wrong": 1039,
+              "abstained": 1086
+            },
+            "anchor_unanimity": {
+              "correct": 1354,
+              "wrong": 246,
+              "abstained": 3400
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 3588,
+              "wrong": 1412,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 2922,
+              "wrong": 1049,
+              "abstained": 1029
+            },
+            "anchor_agreement": {
+              "correct": 2875,
+              "wrong": 1010,
+              "abstained": 1115
+            },
+            "anchor_unanimity": {
+              "correct": 1364,
+              "wrong": 197,
+              "abstained": 3439
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 3599,
+              "wrong": 1401,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 2917,
+              "wrong": 1069,
+              "abstained": 1014
+            },
+            "anchor_agreement": {
+              "correct": 2862,
+              "wrong": 988,
+              "abstained": 1150
+            },
+            "anchor_unanimity": {
+              "correct": 1349,
+              "wrong": 214,
+              "abstained": 3437
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.65,
+      "missing": 0,
+      "sharedProbability": 0,
+      "assignmentError": 0.5,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 10771,
+          "wrong": 4229,
+          "abstained": 0
+        },
+        "observed_family_guard": {
+          "correct": 7463,
+          "wrong": 2479,
+          "abstained": 5058
+        },
+        "anchor_agreement": {
+          "correct": 8612,
+          "wrong": 3037,
+          "abstained": 3351
+        },
+        "anchor_unanimity": {
+          "correct": 4067,
+          "wrong": 657,
+          "abstained": 10276
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 3584,
+              "wrong": 1416,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 2465,
+              "wrong": 824,
+              "abstained": 1711
+            },
+            "anchor_agreement": {
+              "correct": 2875,
+              "wrong": 1039,
+              "abstained": 1086
+            },
+            "anchor_unanimity": {
+              "correct": 1354,
+              "wrong": 246,
+              "abstained": 3400
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 3588,
+              "wrong": 1412,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 2509,
+              "wrong": 827,
+              "abstained": 1664
+            },
+            "anchor_agreement": {
+              "correct": 2875,
+              "wrong": 1010,
+              "abstained": 1115
+            },
+            "anchor_unanimity": {
+              "correct": 1364,
+              "wrong": 197,
+              "abstained": 3439
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 3599,
+              "wrong": 1401,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 2489,
+              "wrong": 828,
+              "abstained": 1683
+            },
+            "anchor_agreement": {
+              "correct": 2862,
+              "wrong": 988,
+              "abstained": 1150
+            },
+            "anchor_unanimity": {
+              "correct": 1349,
+              "wrong": 214,
+              "abstained": 3437
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.65,
+      "missing": 0,
+      "sharedProbability": 0.5,
+      "assignmentError": 0,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 10204,
+          "wrong": 4796,
+          "abstained": 0
+        },
+        "observed_family_guard": {
+          "correct": 8570,
+          "wrong": 3058,
+          "abstained": 3372
+        },
+        "anchor_agreement": {
+          "correct": 7474,
+          "wrong": 2466,
+          "abstained": 5060
+        },
+        "anchor_unanimity": {
+          "correct": 5181,
+          "wrong": 1255,
+          "abstained": 8564
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 3377,
+              "wrong": 1623,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 2842,
+              "wrong": 1027,
+              "abstained": 1131
+            },
+            "anchor_agreement": {
+              "correct": 2469,
+              "wrong": 840,
+              "abstained": 1691
+            },
+            "anchor_unanimity": {
+              "correct": 1716,
+              "wrong": 471,
+              "abstained": 2813
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 3393,
+              "wrong": 1607,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 2870,
+              "wrong": 1027,
+              "abstained": 1103
+            },
+            "anchor_agreement": {
+              "correct": 2499,
+              "wrong": 829,
+              "abstained": 1672
+            },
+            "anchor_unanimity": {
+              "correct": 1743,
+              "wrong": 387,
+              "abstained": 2870
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 3434,
+              "wrong": 1566,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 2858,
+              "wrong": 1004,
+              "abstained": 1138
+            },
+            "anchor_agreement": {
+              "correct": 2506,
+              "wrong": 797,
+              "abstained": 1697
+            },
+            "anchor_unanimity": {
+              "correct": 1722,
+              "wrong": 397,
+              "abstained": 2881
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.65,
+      "missing": 0,
+      "sharedProbability": 0.5,
+      "assignmentError": 0.1,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 10204,
+          "wrong": 4796,
+          "abstained": 0
+        },
+        "observed_family_guard": {
+          "correct": 8401,
+          "wrong": 3052,
+          "abstained": 3547
+        },
+        "anchor_agreement": {
+          "correct": 7474,
+          "wrong": 2466,
+          "abstained": 5060
+        },
+        "anchor_unanimity": {
+          "correct": 5181,
+          "wrong": 1255,
+          "abstained": 8564
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 3377,
+              "wrong": 1623,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 2781,
+              "wrong": 1021,
+              "abstained": 1198
+            },
+            "anchor_agreement": {
+              "correct": 2469,
+              "wrong": 840,
+              "abstained": 1691
+            },
+            "anchor_unanimity": {
+              "correct": 1716,
+              "wrong": 471,
+              "abstained": 2813
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 3393,
+              "wrong": 1607,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 2816,
+              "wrong": 1017,
+              "abstained": 1167
+            },
+            "anchor_agreement": {
+              "correct": 2499,
+              "wrong": 829,
+              "abstained": 1672
+            },
+            "anchor_unanimity": {
+              "correct": 1743,
+              "wrong": 387,
+              "abstained": 2870
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 3434,
+              "wrong": 1566,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 2804,
+              "wrong": 1014,
+              "abstained": 1182
+            },
+            "anchor_agreement": {
+              "correct": 2506,
+              "wrong": 797,
+              "abstained": 1697
+            },
+            "anchor_unanimity": {
+              "correct": 1722,
+              "wrong": 397,
+              "abstained": 2881
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.65,
+      "missing": 0,
+      "sharedProbability": 0.5,
+      "assignmentError": 0.3,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 10204,
+          "wrong": 4796,
+          "abstained": 0
+        },
+        "observed_family_guard": {
+          "correct": 8056,
+          "wrong": 3036,
+          "abstained": 3908
+        },
+        "anchor_agreement": {
+          "correct": 7474,
+          "wrong": 2466,
+          "abstained": 5060
+        },
+        "anchor_unanimity": {
+          "correct": 5181,
+          "wrong": 1255,
+          "abstained": 8564
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 3377,
+              "wrong": 1623,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 2680,
+              "wrong": 998,
+              "abstained": 1322
+            },
+            "anchor_agreement": {
+              "correct": 2469,
+              "wrong": 840,
+              "abstained": 1691
+            },
+            "anchor_unanimity": {
+              "correct": 1716,
+              "wrong": 471,
+              "abstained": 2813
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 3393,
+              "wrong": 1607,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 2691,
+              "wrong": 1018,
+              "abstained": 1291
+            },
+            "anchor_agreement": {
+              "correct": 2499,
+              "wrong": 829,
+              "abstained": 1672
+            },
+            "anchor_unanimity": {
+              "correct": 1743,
+              "wrong": 387,
+              "abstained": 2870
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 3434,
+              "wrong": 1566,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 2685,
+              "wrong": 1020,
+              "abstained": 1295
+            },
+            "anchor_agreement": {
+              "correct": 2506,
+              "wrong": 797,
+              "abstained": 1697
+            },
+            "anchor_unanimity": {
+              "correct": 1722,
+              "wrong": 397,
+              "abstained": 2881
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.65,
+      "missing": 0,
+      "sharedProbability": 0.5,
+      "assignmentError": 0.5,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 10204,
+          "wrong": 4796,
+          "abstained": 0
+        },
+        "observed_family_guard": {
+          "correct": 7703,
+          "wrong": 3021,
+          "abstained": 4276
+        },
+        "anchor_agreement": {
+          "correct": 7474,
+          "wrong": 2466,
+          "abstained": 5060
+        },
+        "anchor_unanimity": {
+          "correct": 5181,
+          "wrong": 1255,
+          "abstained": 8564
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 3377,
+              "wrong": 1623,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 2537,
+              "wrong": 1004,
+              "abstained": 1459
+            },
+            "anchor_agreement": {
+              "correct": 2469,
+              "wrong": 840,
+              "abstained": 1691
+            },
+            "anchor_unanimity": {
+              "correct": 1716,
+              "wrong": 471,
+              "abstained": 2813
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 3393,
+              "wrong": 1607,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 2583,
+              "wrong": 1016,
+              "abstained": 1401
+            },
+            "anchor_agreement": {
+              "correct": 2499,
+              "wrong": 829,
+              "abstained": 1672
+            },
+            "anchor_unanimity": {
+              "correct": 1743,
+              "wrong": 387,
+              "abstained": 2870
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 3434,
+              "wrong": 1566,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 2583,
+              "wrong": 1001,
+              "abstained": 1416
+            },
+            "anchor_agreement": {
+              "correct": 2506,
+              "wrong": 797,
+              "abstained": 1697
+            },
+            "anchor_unanimity": {
+              "correct": 1722,
+              "wrong": 397,
+              "abstained": 2881
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.65,
+      "missing": 0,
+      "sharedProbability": 1,
+      "assignmentError": 0,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 9614,
+          "wrong": 5386,
+          "abstained": 0
+        },
+        "observed_family_guard": {
+          "correct": 6291,
+          "wrong": 1873,
+          "abstained": 6836
+        },
+        "anchor_agreement": {
+          "correct": 6291,
+          "wrong": 1873,
+          "abstained": 6836
+        },
+        "anchor_unanimity": {
+          "correct": 6291,
+          "wrong": 1873,
+          "abstained": 6836
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 3170,
+              "wrong": 1830,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 2071,
+              "wrong": 649,
+              "abstained": 2280
+            },
+            "anchor_agreement": {
+              "correct": 2071,
+              "wrong": 649,
+              "abstained": 2280
+            },
+            "anchor_unanimity": {
+              "correct": 2071,
+              "wrong": 649,
+              "abstained": 2280
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 3221,
+              "wrong": 1779,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 2119,
+              "wrong": 621,
+              "abstained": 2260
+            },
+            "anchor_agreement": {
+              "correct": 2119,
+              "wrong": 621,
+              "abstained": 2260
+            },
+            "anchor_unanimity": {
+              "correct": 2119,
+              "wrong": 621,
+              "abstained": 2260
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 3223,
+              "wrong": 1777,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 2101,
+              "wrong": 603,
+              "abstained": 2296
+            },
+            "anchor_agreement": {
+              "correct": 2101,
+              "wrong": 603,
+              "abstained": 2296
+            },
+            "anchor_unanimity": {
+              "correct": 2101,
+              "wrong": 603,
+              "abstained": 2296
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.65,
+      "missing": 0,
+      "sharedProbability": 1,
+      "assignmentError": 0.1,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 9614,
+          "wrong": 5386,
+          "abstained": 0
+        },
+        "observed_family_guard": {
+          "correct": 6618,
+          "wrong": 2213,
+          "abstained": 6169
+        },
+        "anchor_agreement": {
+          "correct": 6291,
+          "wrong": 1873,
+          "abstained": 6836
+        },
+        "anchor_unanimity": {
+          "correct": 6291,
+          "wrong": 1873,
+          "abstained": 6836
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 3170,
+              "wrong": 1830,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 2187,
+              "wrong": 760,
+              "abstained": 2053
+            },
+            "anchor_agreement": {
+              "correct": 2071,
+              "wrong": 649,
+              "abstained": 2280
+            },
+            "anchor_unanimity": {
+              "correct": 2071,
+              "wrong": 649,
+              "abstained": 2280
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 3221,
+              "wrong": 1779,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 2226,
+              "wrong": 725,
+              "abstained": 2049
+            },
+            "anchor_agreement": {
+              "correct": 2119,
+              "wrong": 621,
+              "abstained": 2260
+            },
+            "anchor_unanimity": {
+              "correct": 2119,
+              "wrong": 621,
+              "abstained": 2260
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 3223,
+              "wrong": 1777,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 2205,
+              "wrong": 728,
+              "abstained": 2067
+            },
+            "anchor_agreement": {
+              "correct": 2101,
+              "wrong": 603,
+              "abstained": 2296
+            },
+            "anchor_unanimity": {
+              "correct": 2101,
+              "wrong": 603,
+              "abstained": 2296
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.65,
+      "missing": 0,
+      "sharedProbability": 1,
+      "assignmentError": 0.3,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 9614,
+          "wrong": 5386,
+          "abstained": 0
+        },
+        "observed_family_guard": {
+          "correct": 7277,
+          "wrong": 2888,
+          "abstained": 4835
+        },
+        "anchor_agreement": {
+          "correct": 6291,
+          "wrong": 1873,
+          "abstained": 6836
+        },
+        "anchor_unanimity": {
+          "correct": 6291,
+          "wrong": 1873,
+          "abstained": 6836
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 3170,
+              "wrong": 1830,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 2424,
+              "wrong": 981,
+              "abstained": 1595
+            },
+            "anchor_agreement": {
+              "correct": 2071,
+              "wrong": 649,
+              "abstained": 2280
+            },
+            "anchor_unanimity": {
+              "correct": 2071,
+              "wrong": 649,
+              "abstained": 2280
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 3221,
+              "wrong": 1779,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 2439,
+              "wrong": 950,
+              "abstained": 1611
+            },
+            "anchor_agreement": {
+              "correct": 2119,
+              "wrong": 621,
+              "abstained": 2260
+            },
+            "anchor_unanimity": {
+              "correct": 2119,
+              "wrong": 621,
+              "abstained": 2260
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 3223,
+              "wrong": 1777,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 2414,
+              "wrong": 957,
+              "abstained": 1629
+            },
+            "anchor_agreement": {
+              "correct": 2101,
+              "wrong": 603,
+              "abstained": 2296
+            },
+            "anchor_unanimity": {
+              "correct": 2101,
+              "wrong": 603,
+              "abstained": 2296
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.65,
+      "missing": 0,
+      "sharedProbability": 1,
+      "assignmentError": 0.5,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 9614,
+          "wrong": 5386,
+          "abstained": 0
+        },
+        "observed_family_guard": {
+          "correct": 7898,
+          "wrong": 3560,
+          "abstained": 3542
+        },
+        "anchor_agreement": {
+          "correct": 6291,
+          "wrong": 1873,
+          "abstained": 6836
+        },
+        "anchor_unanimity": {
+          "correct": 6291,
+          "wrong": 1873,
+          "abstained": 6836
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 3170,
+              "wrong": 1830,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 2636,
+              "wrong": 1215,
+              "abstained": 1149
+            },
+            "anchor_agreement": {
+              "correct": 2071,
+              "wrong": 649,
+              "abstained": 2280
+            },
+            "anchor_unanimity": {
+              "correct": 2071,
+              "wrong": 649,
+              "abstained": 2280
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 3221,
+              "wrong": 1779,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 2634,
+              "wrong": 1174,
+              "abstained": 1192
+            },
+            "anchor_agreement": {
+              "correct": 2119,
+              "wrong": 621,
+              "abstained": 2260
+            },
+            "anchor_unanimity": {
+              "correct": 2119,
+              "wrong": 621,
+              "abstained": 2260
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 3223,
+              "wrong": 1777,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 2628,
+              "wrong": 1171,
+              "abstained": 1201
+            },
+            "anchor_agreement": {
+              "correct": 2101,
+              "wrong": 603,
+              "abstained": 2296
+            },
+            "anchor_unanimity": {
+              "correct": 2101,
+              "wrong": 603,
+              "abstained": 2296
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.65,
+      "missing": 0.3,
+      "sharedProbability": 0,
+      "assignmentError": 0,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 6400,
+          "wrong": 2294,
+          "abstained": 6306
+        },
+        "observed_family_guard": {
+          "correct": 6400,
+          "wrong": 2294,
+          "abstained": 6306
+        },
+        "anchor_agreement": {
+          "correct": 4752,
+          "wrong": 1605,
+          "abstained": 8643
+        },
+        "anchor_unanimity": {
+          "correct": 3182,
+          "wrong": 761,
+          "abstained": 11057
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 2127,
+              "wrong": 780,
+              "abstained": 2093
+            },
+            "observed_family_guard": {
+              "correct": 2127,
+              "wrong": 780,
+              "abstained": 2093
+            },
+            "anchor_agreement": {
+              "correct": 1559,
+              "wrong": 556,
+              "abstained": 2885
+            },
+            "anchor_unanimity": {
+              "correct": 1038,
+              "wrong": 277,
+              "abstained": 3685
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 2133,
+              "wrong": 760,
+              "abstained": 2107
+            },
+            "observed_family_guard": {
+              "correct": 2133,
+              "wrong": 760,
+              "abstained": 2107
+            },
+            "anchor_agreement": {
+              "correct": 1600,
+              "wrong": 528,
+              "abstained": 2872
+            },
+            "anchor_unanimity": {
+              "correct": 1092,
+              "wrong": 242,
+              "abstained": 3666
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 2140,
+              "wrong": 754,
+              "abstained": 2106
+            },
+            "observed_family_guard": {
+              "correct": 2140,
+              "wrong": 754,
+              "abstained": 2106
+            },
+            "anchor_agreement": {
+              "correct": 1593,
+              "wrong": 521,
+              "abstained": 2886
+            },
+            "anchor_unanimity": {
+              "correct": 1052,
+              "wrong": 242,
+              "abstained": 3706
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.65,
+      "missing": 0.3,
+      "sharedProbability": 0,
+      "assignmentError": 0.1,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 6400,
+          "wrong": 2294,
+          "abstained": 6306
+        },
+        "observed_family_guard": {
+          "correct": 6071,
+          "wrong": 2142,
+          "abstained": 6787
+        },
+        "anchor_agreement": {
+          "correct": 4752,
+          "wrong": 1605,
+          "abstained": 8643
+        },
+        "anchor_unanimity": {
+          "correct": 3182,
+          "wrong": 761,
+          "abstained": 11057
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 2127,
+              "wrong": 780,
+              "abstained": 2093
+            },
+            "observed_family_guard": {
+              "correct": 2012,
+              "wrong": 735,
+              "abstained": 2253
+            },
+            "anchor_agreement": {
+              "correct": 1559,
+              "wrong": 556,
+              "abstained": 2885
+            },
+            "anchor_unanimity": {
+              "correct": 1038,
+              "wrong": 277,
+              "abstained": 3685
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 2133,
+              "wrong": 760,
+              "abstained": 2107
+            },
+            "observed_family_guard": {
+              "correct": 2041,
+              "wrong": 709,
+              "abstained": 2250
+            },
+            "anchor_agreement": {
+              "correct": 1600,
+              "wrong": 528,
+              "abstained": 2872
+            },
+            "anchor_unanimity": {
+              "correct": 1092,
+              "wrong": 242,
+              "abstained": 3666
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 2140,
+              "wrong": 754,
+              "abstained": 2106
+            },
+            "observed_family_guard": {
+              "correct": 2018,
+              "wrong": 698,
+              "abstained": 2284
+            },
+            "anchor_agreement": {
+              "correct": 1593,
+              "wrong": 521,
+              "abstained": 2886
+            },
+            "anchor_unanimity": {
+              "correct": 1052,
+              "wrong": 242,
+              "abstained": 3706
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.65,
+      "missing": 0.3,
+      "sharedProbability": 0,
+      "assignmentError": 0.3,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 6400,
+          "wrong": 2294,
+          "abstained": 6306
+        },
+        "observed_family_guard": {
+          "correct": 5435,
+          "wrong": 1822,
+          "abstained": 7743
+        },
+        "anchor_agreement": {
+          "correct": 4752,
+          "wrong": 1605,
+          "abstained": 8643
+        },
+        "anchor_unanimity": {
+          "correct": 3182,
+          "wrong": 761,
+          "abstained": 11057
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 2127,
+              "wrong": 780,
+              "abstained": 2093
+            },
+            "observed_family_guard": {
+              "correct": 1802,
+              "wrong": 615,
+              "abstained": 2583
+            },
+            "anchor_agreement": {
+              "correct": 1559,
+              "wrong": 556,
+              "abstained": 2885
+            },
+            "anchor_unanimity": {
+              "correct": 1038,
+              "wrong": 277,
+              "abstained": 3685
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 2133,
+              "wrong": 760,
+              "abstained": 2107
+            },
+            "observed_family_guard": {
+              "correct": 1835,
+              "wrong": 607,
+              "abstained": 2558
+            },
+            "anchor_agreement": {
+              "correct": 1600,
+              "wrong": 528,
+              "abstained": 2872
+            },
+            "anchor_unanimity": {
+              "correct": 1092,
+              "wrong": 242,
+              "abstained": 3666
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 2140,
+              "wrong": 754,
+              "abstained": 2106
+            },
+            "observed_family_guard": {
+              "correct": 1798,
+              "wrong": 600,
+              "abstained": 2602
+            },
+            "anchor_agreement": {
+              "correct": 1593,
+              "wrong": 521,
+              "abstained": 2886
+            },
+            "anchor_unanimity": {
+              "correct": 1052,
+              "wrong": 242,
+              "abstained": 3706
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.65,
+      "missing": 0.3,
+      "sharedProbability": 0,
+      "assignmentError": 0.5,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 6400,
+          "wrong": 2294,
+          "abstained": 6306
+        },
+        "observed_family_guard": {
+          "correct": 4805,
+          "wrong": 1529,
+          "abstained": 8666
+        },
+        "anchor_agreement": {
+          "correct": 4752,
+          "wrong": 1605,
+          "abstained": 8643
+        },
+        "anchor_unanimity": {
+          "correct": 3182,
+          "wrong": 761,
+          "abstained": 11057
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 2127,
+              "wrong": 780,
+              "abstained": 2093
+            },
+            "observed_family_guard": {
+              "correct": 1572,
+              "wrong": 527,
+              "abstained": 2901
+            },
+            "anchor_agreement": {
+              "correct": 1559,
+              "wrong": 556,
+              "abstained": 2885
+            },
+            "anchor_unanimity": {
+              "correct": 1038,
+              "wrong": 277,
+              "abstained": 3685
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 2133,
+              "wrong": 760,
+              "abstained": 2107
+            },
+            "observed_family_guard": {
+              "correct": 1647,
+              "wrong": 516,
+              "abstained": 2837
+            },
+            "anchor_agreement": {
+              "correct": 1600,
+              "wrong": 528,
+              "abstained": 2872
+            },
+            "anchor_unanimity": {
+              "correct": 1092,
+              "wrong": 242,
+              "abstained": 3666
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 2140,
+              "wrong": 754,
+              "abstained": 2106
+            },
+            "observed_family_guard": {
+              "correct": 1586,
+              "wrong": 486,
+              "abstained": 2928
+            },
+            "anchor_agreement": {
+              "correct": 1593,
+              "wrong": 521,
+              "abstained": 2886
+            },
+            "anchor_unanimity": {
+              "correct": 1052,
+              "wrong": 242,
+              "abstained": 3706
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.65,
+      "missing": 0.3,
+      "sharedProbability": 0.5,
+      "assignmentError": 0,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 6499,
+          "wrong": 2751,
+          "abstained": 5750
+        },
+        "observed_family_guard": {
+          "correct": 5212,
+          "wrong": 1743,
+          "abstained": 8045
+        },
+        "anchor_agreement": {
+          "correct": 4393,
+          "wrong": 1415,
+          "abstained": 9192
+        },
+        "anchor_unanimity": {
+          "correct": 3586,
+          "wrong": 982,
+          "abstained": 10432
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 2148,
+              "wrong": 938,
+              "abstained": 1914
+            },
+            "observed_family_guard": {
+              "correct": 1696,
+              "wrong": 585,
+              "abstained": 2719
+            },
+            "anchor_agreement": {
+              "correct": 1421,
+              "wrong": 480,
+              "abstained": 3099
+            },
+            "anchor_unanimity": {
+              "correct": 1153,
+              "wrong": 347,
+              "abstained": 3500
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 2170,
+              "wrong": 918,
+              "abstained": 1912
+            },
+            "observed_family_guard": {
+              "correct": 1765,
+              "wrong": 589,
+              "abstained": 2646
+            },
+            "anchor_agreement": {
+              "correct": 1492,
+              "wrong": 474,
+              "abstained": 3034
+            },
+            "anchor_unanimity": {
+              "correct": 1229,
+              "wrong": 317,
+              "abstained": 3454
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 2181,
+              "wrong": 895,
+              "abstained": 1924
+            },
+            "observed_family_guard": {
+              "correct": 1751,
+              "wrong": 569,
+              "abstained": 2680
+            },
+            "anchor_agreement": {
+              "correct": 1480,
+              "wrong": 461,
+              "abstained": 3059
+            },
+            "anchor_unanimity": {
+              "correct": 1204,
+              "wrong": 318,
+              "abstained": 3478
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.65,
+      "missing": 0.3,
+      "sharedProbability": 0.5,
+      "assignmentError": 0.1,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 6499,
+          "wrong": 2751,
+          "abstained": 5750
+        },
+        "observed_family_guard": {
+          "correct": 5180,
+          "wrong": 1774,
+          "abstained": 8046
+        },
+        "anchor_agreement": {
+          "correct": 4393,
+          "wrong": 1415,
+          "abstained": 9192
+        },
+        "anchor_unanimity": {
+          "correct": 3586,
+          "wrong": 982,
+          "abstained": 10432
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 2148,
+              "wrong": 938,
+              "abstained": 1914
+            },
+            "observed_family_guard": {
+              "correct": 1684,
+              "wrong": 590,
+              "abstained": 2726
+            },
+            "anchor_agreement": {
+              "correct": 1421,
+              "wrong": 480,
+              "abstained": 3099
+            },
+            "anchor_unanimity": {
+              "correct": 1153,
+              "wrong": 347,
+              "abstained": 3500
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 2170,
+              "wrong": 918,
+              "abstained": 1912
+            },
+            "observed_family_guard": {
+              "correct": 1751,
+              "wrong": 598,
+              "abstained": 2651
+            },
+            "anchor_agreement": {
+              "correct": 1492,
+              "wrong": 474,
+              "abstained": 3034
+            },
+            "anchor_unanimity": {
+              "correct": 1229,
+              "wrong": 317,
+              "abstained": 3454
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 2181,
+              "wrong": 895,
+              "abstained": 1924
+            },
+            "observed_family_guard": {
+              "correct": 1745,
+              "wrong": 586,
+              "abstained": 2669
+            },
+            "anchor_agreement": {
+              "correct": 1480,
+              "wrong": 461,
+              "abstained": 3059
+            },
+            "anchor_unanimity": {
+              "correct": 1204,
+              "wrong": 318,
+              "abstained": 3478
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.65,
+      "missing": 0.3,
+      "sharedProbability": 0.5,
+      "assignmentError": 0.3,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 6499,
+          "wrong": 2751,
+          "abstained": 5750
+        },
+        "observed_family_guard": {
+          "correct": 5083,
+          "wrong": 1837,
+          "abstained": 8080
+        },
+        "anchor_agreement": {
+          "correct": 4393,
+          "wrong": 1415,
+          "abstained": 9192
+        },
+        "anchor_unanimity": {
+          "correct": 3586,
+          "wrong": 982,
+          "abstained": 10432
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 2148,
+              "wrong": 938,
+              "abstained": 1914
+            },
+            "observed_family_guard": {
+              "correct": 1660,
+              "wrong": 601,
+              "abstained": 2739
+            },
+            "anchor_agreement": {
+              "correct": 1421,
+              "wrong": 480,
+              "abstained": 3099
+            },
+            "anchor_unanimity": {
+              "correct": 1153,
+              "wrong": 347,
+              "abstained": 3500
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 2170,
+              "wrong": 918,
+              "abstained": 1912
+            },
+            "observed_family_guard": {
+              "correct": 1711,
+              "wrong": 621,
+              "abstained": 2668
+            },
+            "anchor_agreement": {
+              "correct": 1492,
+              "wrong": 474,
+              "abstained": 3034
+            },
+            "anchor_unanimity": {
+              "correct": 1229,
+              "wrong": 317,
+              "abstained": 3454
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 2181,
+              "wrong": 895,
+              "abstained": 1924
+            },
+            "observed_family_guard": {
+              "correct": 1712,
+              "wrong": 615,
+              "abstained": 2673
+            },
+            "anchor_agreement": {
+              "correct": 1480,
+              "wrong": 461,
+              "abstained": 3059
+            },
+            "anchor_unanimity": {
+              "correct": 1204,
+              "wrong": 318,
+              "abstained": 3478
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.65,
+      "missing": 0.3,
+      "sharedProbability": 0.5,
+      "assignmentError": 0.5,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 6499,
+          "wrong": 2751,
+          "abstained": 5750
+        },
+        "observed_family_guard": {
+          "correct": 5092,
+          "wrong": 1872,
+          "abstained": 8036
+        },
+        "anchor_agreement": {
+          "correct": 4393,
+          "wrong": 1415,
+          "abstained": 9192
+        },
+        "anchor_unanimity": {
+          "correct": 3586,
+          "wrong": 982,
+          "abstained": 10432
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 2148,
+              "wrong": 938,
+              "abstained": 1914
+            },
+            "observed_family_guard": {
+              "correct": 1652,
+              "wrong": 624,
+              "abstained": 2724
+            },
+            "anchor_agreement": {
+              "correct": 1421,
+              "wrong": 480,
+              "abstained": 3099
+            },
+            "anchor_unanimity": {
+              "correct": 1153,
+              "wrong": 347,
+              "abstained": 3500
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 2170,
+              "wrong": 918,
+              "abstained": 1912
+            },
+            "observed_family_guard": {
+              "correct": 1727,
+              "wrong": 633,
+              "abstained": 2640
+            },
+            "anchor_agreement": {
+              "correct": 1492,
+              "wrong": 474,
+              "abstained": 3034
+            },
+            "anchor_unanimity": {
+              "correct": 1229,
+              "wrong": 317,
+              "abstained": 3454
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 2181,
+              "wrong": 895,
+              "abstained": 1924
+            },
+            "observed_family_guard": {
+              "correct": 1713,
+              "wrong": 615,
+              "abstained": 2672
+            },
+            "anchor_agreement": {
+              "correct": 1480,
+              "wrong": 461,
+              "abstained": 3059
+            },
+            "anchor_unanimity": {
+              "correct": 1204,
+              "wrong": 318,
+              "abstained": 3478
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.65,
+      "missing": 0.3,
+      "sharedProbability": 1,
+      "assignmentError": 0,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 6533,
+          "wrong": 3231,
+          "abstained": 5236
+        },
+        "observed_family_guard": {
+          "correct": 3965,
+          "wrong": 1209,
+          "abstained": 9826
+        },
+        "anchor_agreement": {
+          "correct": 3965,
+          "wrong": 1209,
+          "abstained": 9826
+        },
+        "anchor_unanimity": {
+          "correct": 3965,
+          "wrong": 1209,
+          "abstained": 9826
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 2174,
+              "wrong": 1086,
+              "abstained": 1740
+            },
+            "observed_family_guard": {
+              "correct": 1287,
+              "wrong": 401,
+              "abstained": 3312
+            },
+            "anchor_agreement": {
+              "correct": 1287,
+              "wrong": 401,
+              "abstained": 3312
+            },
+            "anchor_unanimity": {
+              "correct": 1287,
+              "wrong": 401,
+              "abstained": 3312
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 2177,
+              "wrong": 1075,
+              "abstained": 1748
+            },
+            "observed_family_guard": {
+              "correct": 1350,
+              "wrong": 408,
+              "abstained": 3242
+            },
+            "anchor_agreement": {
+              "correct": 1350,
+              "wrong": 408,
+              "abstained": 3242
+            },
+            "anchor_unanimity": {
+              "correct": 1350,
+              "wrong": 408,
+              "abstained": 3242
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 2182,
+              "wrong": 1070,
+              "abstained": 1748
+            },
+            "observed_family_guard": {
+              "correct": 1328,
+              "wrong": 400,
+              "abstained": 3272
+            },
+            "anchor_agreement": {
+              "correct": 1328,
+              "wrong": 400,
+              "abstained": 3272
+            },
+            "anchor_unanimity": {
+              "correct": 1328,
+              "wrong": 400,
+              "abstained": 3272
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.65,
+      "missing": 0.3,
+      "sharedProbability": 1,
+      "assignmentError": 0.1,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 6533,
+          "wrong": 3231,
+          "abstained": 5236
+        },
+        "observed_family_guard": {
+          "correct": 4209,
+          "wrong": 1410,
+          "abstained": 9381
+        },
+        "anchor_agreement": {
+          "correct": 3965,
+          "wrong": 1209,
+          "abstained": 9826
+        },
+        "anchor_unanimity": {
+          "correct": 3965,
+          "wrong": 1209,
+          "abstained": 9826
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 2174,
+              "wrong": 1086,
+              "abstained": 1740
+            },
+            "observed_family_guard": {
+              "correct": 1385,
+              "wrong": 468,
+              "abstained": 3147
+            },
+            "anchor_agreement": {
+              "correct": 1287,
+              "wrong": 401,
+              "abstained": 3312
+            },
+            "anchor_unanimity": {
+              "correct": 1287,
+              "wrong": 401,
+              "abstained": 3312
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 2177,
+              "wrong": 1075,
+              "abstained": 1748
+            },
+            "observed_family_guard": {
+              "correct": 1416,
+              "wrong": 461,
+              "abstained": 3123
+            },
+            "anchor_agreement": {
+              "correct": 1350,
+              "wrong": 408,
+              "abstained": 3242
+            },
+            "anchor_unanimity": {
+              "correct": 1350,
+              "wrong": 408,
+              "abstained": 3242
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 2182,
+              "wrong": 1070,
+              "abstained": 1748
+            },
+            "observed_family_guard": {
+              "correct": 1408,
+              "wrong": 481,
+              "abstained": 3111
+            },
+            "anchor_agreement": {
+              "correct": 1328,
+              "wrong": 400,
+              "abstained": 3272
+            },
+            "anchor_unanimity": {
+              "correct": 1328,
+              "wrong": 400,
+              "abstained": 3272
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.65,
+      "missing": 0.3,
+      "sharedProbability": 1,
+      "assignmentError": 0.3,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 6533,
+          "wrong": 3231,
+          "abstained": 5236
+        },
+        "observed_family_guard": {
+          "correct": 4718,
+          "wrong": 1825,
+          "abstained": 8457
+        },
+        "anchor_agreement": {
+          "correct": 3965,
+          "wrong": 1209,
+          "abstained": 9826
+        },
+        "anchor_unanimity": {
+          "correct": 3965,
+          "wrong": 1209,
+          "abstained": 9826
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 2174,
+              "wrong": 1086,
+              "abstained": 1740
+            },
+            "observed_family_guard": {
+              "correct": 1565,
+              "wrong": 608,
+              "abstained": 2827
+            },
+            "anchor_agreement": {
+              "correct": 1287,
+              "wrong": 401,
+              "abstained": 3312
+            },
+            "anchor_unanimity": {
+              "correct": 1287,
+              "wrong": 401,
+              "abstained": 3312
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 2177,
+              "wrong": 1075,
+              "abstained": 1748
+            },
+            "observed_family_guard": {
+              "correct": 1586,
+              "wrong": 591,
+              "abstained": 2823
+            },
+            "anchor_agreement": {
+              "correct": 1350,
+              "wrong": 408,
+              "abstained": 3242
+            },
+            "anchor_unanimity": {
+              "correct": 1350,
+              "wrong": 408,
+              "abstained": 3242
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 2182,
+              "wrong": 1070,
+              "abstained": 1748
+            },
+            "observed_family_guard": {
+              "correct": 1567,
+              "wrong": 626,
+              "abstained": 2807
+            },
+            "anchor_agreement": {
+              "correct": 1328,
+              "wrong": 400,
+              "abstained": 3272
+            },
+            "anchor_unanimity": {
+              "correct": 1328,
+              "wrong": 400,
+              "abstained": 3272
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.65,
+      "missing": 0.3,
+      "sharedProbability": 1,
+      "assignmentError": 0.5,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 6533,
+          "wrong": 3231,
+          "abstained": 5236
+        },
+        "observed_family_guard": {
+          "correct": 5231,
+          "wrong": 2184,
+          "abstained": 7585
+        },
+        "anchor_agreement": {
+          "correct": 3965,
+          "wrong": 1209,
+          "abstained": 9826
+        },
+        "anchor_unanimity": {
+          "correct": 3965,
+          "wrong": 1209,
+          "abstained": 9826
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 2174,
+              "wrong": 1086,
+              "abstained": 1740
+            },
+            "observed_family_guard": {
+              "correct": 1746,
+              "wrong": 726,
+              "abstained": 2528
+            },
+            "anchor_agreement": {
+              "correct": 1287,
+              "wrong": 401,
+              "abstained": 3312
+            },
+            "anchor_unanimity": {
+              "correct": 1287,
+              "wrong": 401,
+              "abstained": 3312
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 2177,
+              "wrong": 1075,
+              "abstained": 1748
+            },
+            "observed_family_guard": {
+              "correct": 1748,
+              "wrong": 703,
+              "abstained": 2549
+            },
+            "anchor_agreement": {
+              "correct": 1350,
+              "wrong": 408,
+              "abstained": 3242
+            },
+            "anchor_unanimity": {
+              "correct": 1350,
+              "wrong": 408,
+              "abstained": 3242
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 2182,
+              "wrong": 1070,
+              "abstained": 1748
+            },
+            "observed_family_guard": {
+              "correct": 1737,
+              "wrong": 755,
+              "abstained": 2508
+            },
+            "anchor_agreement": {
+              "correct": 1328,
+              "wrong": 400,
+              "abstained": 3272
+            },
+            "anchor_unanimity": {
+              "correct": 1328,
+              "wrong": 400,
+              "abstained": 3272
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.8,
+      "missing": 0,
+      "sharedProbability": 0,
+      "assignmentError": 0,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 13451,
+          "wrong": 1549,
+          "abstained": 0
+        },
+        "observed_family_guard": {
+          "correct": 13451,
+          "wrong": 1549,
+          "abstained": 0
+        },
+        "anchor_agreement": {
+          "correct": 11602,
+          "wrong": 1060,
+          "abstained": 2338
+        },
+        "anchor_unanimity": {
+          "correct": 7661,
+          "wrong": 112,
+          "abstained": 7227
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 4490,
+              "wrong": 510,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 4490,
+              "wrong": 510,
+              "abstained": 0
+            },
+            "anchor_agreement": {
+              "correct": 3842,
+              "wrong": 339,
+              "abstained": 819
+            },
+            "anchor_unanimity": {
+              "correct": 2548,
+              "wrong": 34,
+              "abstained": 2418
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 4498,
+              "wrong": 502,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 4498,
+              "wrong": 502,
+              "abstained": 0
+            },
+            "anchor_agreement": {
+              "correct": 3893,
+              "wrong": 349,
+              "abstained": 758
+            },
+            "anchor_unanimity": {
+              "correct": 2577,
+              "wrong": 41,
+              "abstained": 2382
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 4463,
+              "wrong": 537,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 4463,
+              "wrong": 537,
+              "abstained": 0
+            },
+            "anchor_agreement": {
+              "correct": 3867,
+              "wrong": 372,
+              "abstained": 761
+            },
+            "anchor_unanimity": {
+              "correct": 2536,
+              "wrong": 37,
+              "abstained": 2427
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.8,
+      "missing": 0,
+      "sharedProbability": 0,
+      "assignmentError": 0.1,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 13451,
+          "wrong": 1549,
+          "abstained": 0
+        },
+        "observed_family_guard": {
+          "correct": 12867,
+          "wrong": 1409,
+          "abstained": 724
+        },
+        "anchor_agreement": {
+          "correct": 11602,
+          "wrong": 1060,
+          "abstained": 2338
+        },
+        "anchor_unanimity": {
+          "correct": 7661,
+          "wrong": 112,
+          "abstained": 7227
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 4490,
+              "wrong": 510,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 4293,
+              "wrong": 465,
+              "abstained": 242
+            },
+            "anchor_agreement": {
+              "correct": 3842,
+              "wrong": 339,
+              "abstained": 819
+            },
+            "anchor_unanimity": {
+              "correct": 2548,
+              "wrong": 34,
+              "abstained": 2418
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 4498,
+              "wrong": 502,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 4295,
+              "wrong": 454,
+              "abstained": 251
+            },
+            "anchor_agreement": {
+              "correct": 3893,
+              "wrong": 349,
+              "abstained": 758
+            },
+            "anchor_unanimity": {
+              "correct": 2577,
+              "wrong": 41,
+              "abstained": 2382
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 4463,
+              "wrong": 537,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 4279,
+              "wrong": 490,
+              "abstained": 231
+            },
+            "anchor_agreement": {
+              "correct": 3867,
+              "wrong": 372,
+              "abstained": 761
+            },
+            "anchor_unanimity": {
+              "correct": 2536,
+              "wrong": 37,
+              "abstained": 2427
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.8,
+      "missing": 0,
+      "sharedProbability": 0,
+      "assignmentError": 0.3,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 13451,
+          "wrong": 1549,
+          "abstained": 0
+        },
+        "observed_family_guard": {
+          "correct": 11743,
+          "wrong": 1113,
+          "abstained": 2144
+        },
+        "anchor_agreement": {
+          "correct": 11602,
+          "wrong": 1060,
+          "abstained": 2338
+        },
+        "anchor_unanimity": {
+          "correct": 7661,
+          "wrong": 112,
+          "abstained": 7227
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 4490,
+              "wrong": 510,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 3893,
+              "wrong": 359,
+              "abstained": 748
+            },
+            "anchor_agreement": {
+              "correct": 3842,
+              "wrong": 339,
+              "abstained": 819
+            },
+            "anchor_unanimity": {
+              "correct": 2548,
+              "wrong": 34,
+              "abstained": 2418
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 4498,
+              "wrong": 502,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 3942,
+              "wrong": 364,
+              "abstained": 694
+            },
+            "anchor_agreement": {
+              "correct": 3893,
+              "wrong": 349,
+              "abstained": 758
+            },
+            "anchor_unanimity": {
+              "correct": 2577,
+              "wrong": 41,
+              "abstained": 2382
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 4463,
+              "wrong": 537,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 3908,
+              "wrong": 390,
+              "abstained": 702
+            },
+            "anchor_agreement": {
+              "correct": 3867,
+              "wrong": 372,
+              "abstained": 761
+            },
+            "anchor_unanimity": {
+              "correct": 2536,
+              "wrong": 37,
+              "abstained": 2427
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.8,
+      "missing": 0,
+      "sharedProbability": 0,
+      "assignmentError": 0.5,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 13451,
+          "wrong": 1549,
+          "abstained": 0
+        },
+        "observed_family_guard": {
+          "correct": 10644,
+          "wrong": 838,
+          "abstained": 3518
+        },
+        "anchor_agreement": {
+          "correct": 11602,
+          "wrong": 1060,
+          "abstained": 2338
+        },
+        "anchor_unanimity": {
+          "correct": 7661,
+          "wrong": 112,
+          "abstained": 7227
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 4490,
+              "wrong": 510,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 3503,
+              "wrong": 275,
+              "abstained": 1222
+            },
+            "anchor_agreement": {
+              "correct": 3842,
+              "wrong": 339,
+              "abstained": 819
+            },
+            "anchor_unanimity": {
+              "correct": 2548,
+              "wrong": 34,
+              "abstained": 2418
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 4498,
+              "wrong": 502,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 3600,
+              "wrong": 269,
+              "abstained": 1131
+            },
+            "anchor_agreement": {
+              "correct": 3893,
+              "wrong": 349,
+              "abstained": 758
+            },
+            "anchor_unanimity": {
+              "correct": 2577,
+              "wrong": 41,
+              "abstained": 2382
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 4463,
+              "wrong": 537,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 3541,
+              "wrong": 294,
+              "abstained": 1165
+            },
+            "anchor_agreement": {
+              "correct": 3867,
+              "wrong": 372,
+              "abstained": 761
+            },
+            "anchor_unanimity": {
+              "correct": 2536,
+              "wrong": 37,
+              "abstained": 2427
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.8,
+      "missing": 0,
+      "sharedProbability": 0.5,
+      "assignmentError": 0,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 12683,
+          "wrong": 2317,
+          "abstained": 0
+        },
+        "observed_family_guard": {
+          "correct": 11542,
+          "wrong": 1098,
+          "abstained": 2360
+        },
+        "anchor_agreement": {
+          "correct": 10615,
+          "wrong": 841,
+          "abstained": 3544
+        },
+        "anchor_unanimity": {
+          "correct": 8640,
+          "wrong": 371,
+          "abstained": 5989
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 4220,
+              "wrong": 780,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 3811,
+              "wrong": 355,
+              "abstained": 834
+            },
+            "anchor_agreement": {
+              "correct": 3499,
+              "wrong": 266,
+              "abstained": 1235
+            },
+            "anchor_unanimity": {
+              "correct": 2860,
+              "wrong": 122,
+              "abstained": 2018
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 4252,
+              "wrong": 748,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 3898,
+              "wrong": 362,
+              "abstained": 740
+            },
+            "anchor_agreement": {
+              "correct": 3581,
+              "wrong": 283,
+              "abstained": 1136
+            },
+            "anchor_unanimity": {
+              "correct": 2930,
+              "wrong": 124,
+              "abstained": 1946
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 4211,
+              "wrong": 789,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 3833,
+              "wrong": 381,
+              "abstained": 786
+            },
+            "anchor_agreement": {
+              "correct": 3535,
+              "wrong": 292,
+              "abstained": 1173
+            },
+            "anchor_unanimity": {
+              "correct": 2850,
+              "wrong": 125,
+              "abstained": 2025
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.8,
+      "missing": 0,
+      "sharedProbability": 0.5,
+      "assignmentError": 0.1,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 12683,
+          "wrong": 2317,
+          "abstained": 0
+        },
+        "observed_family_guard": {
+          "correct": 11374,
+          "wrong": 1171,
+          "abstained": 2455
+        },
+        "anchor_agreement": {
+          "correct": 10615,
+          "wrong": 841,
+          "abstained": 3544
+        },
+        "anchor_unanimity": {
+          "correct": 8640,
+          "wrong": 371,
+          "abstained": 5989
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 4220,
+              "wrong": 780,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 3762,
+              "wrong": 377,
+              "abstained": 861
+            },
+            "anchor_agreement": {
+              "correct": 3499,
+              "wrong": 266,
+              "abstained": 1235
+            },
+            "anchor_unanimity": {
+              "correct": 2860,
+              "wrong": 122,
+              "abstained": 2018
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 4252,
+              "wrong": 748,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 3844,
+              "wrong": 382,
+              "abstained": 774
+            },
+            "anchor_agreement": {
+              "correct": 3581,
+              "wrong": 283,
+              "abstained": 1136
+            },
+            "anchor_unanimity": {
+              "correct": 2930,
+              "wrong": 124,
+              "abstained": 1946
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 4211,
+              "wrong": 789,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 3768,
+              "wrong": 412,
+              "abstained": 820
+            },
+            "anchor_agreement": {
+              "correct": 3535,
+              "wrong": 292,
+              "abstained": 1173
+            },
+            "anchor_unanimity": {
+              "correct": 2850,
+              "wrong": 125,
+              "abstained": 2025
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.8,
+      "missing": 0,
+      "sharedProbability": 0.5,
+      "assignmentError": 0.3,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 12683,
+          "wrong": 2317,
+          "abstained": 0
+        },
+        "observed_family_guard": {
+          "correct": 11060,
+          "wrong": 1254,
+          "abstained": 2686
+        },
+        "anchor_agreement": {
+          "correct": 10615,
+          "wrong": 841,
+          "abstained": 3544
+        },
+        "anchor_unanimity": {
+          "correct": 8640,
+          "wrong": 371,
+          "abstained": 5989
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 4220,
+              "wrong": 780,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 3657,
+              "wrong": 401,
+              "abstained": 942
+            },
+            "anchor_agreement": {
+              "correct": 3499,
+              "wrong": 266,
+              "abstained": 1235
+            },
+            "anchor_unanimity": {
+              "correct": 2860,
+              "wrong": 122,
+              "abstained": 2018
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 4252,
+              "wrong": 748,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 3730,
+              "wrong": 410,
+              "abstained": 860
+            },
+            "anchor_agreement": {
+              "correct": 3581,
+              "wrong": 283,
+              "abstained": 1136
+            },
+            "anchor_unanimity": {
+              "correct": 2930,
+              "wrong": 124,
+              "abstained": 1946
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 4211,
+              "wrong": 789,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 3673,
+              "wrong": 443,
+              "abstained": 884
+            },
+            "anchor_agreement": {
+              "correct": 3535,
+              "wrong": 292,
+              "abstained": 1173
+            },
+            "anchor_unanimity": {
+              "correct": 2850,
+              "wrong": 125,
+              "abstained": 2025
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.8,
+      "missing": 0,
+      "sharedProbability": 0.5,
+      "assignmentError": 0.5,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 12683,
+          "wrong": 2317,
+          "abstained": 0
+        },
+        "observed_family_guard": {
+          "correct": 10732,
+          "wrong": 1336,
+          "abstained": 2932
+        },
+        "anchor_agreement": {
+          "correct": 10615,
+          "wrong": 841,
+          "abstained": 3544
+        },
+        "anchor_unanimity": {
+          "correct": 8640,
+          "wrong": 371,
+          "abstained": 5989
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 4220,
+              "wrong": 780,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 3537,
+              "wrong": 441,
+              "abstained": 1022
+            },
+            "anchor_agreement": {
+              "correct": 3499,
+              "wrong": 266,
+              "abstained": 1235
+            },
+            "anchor_unanimity": {
+              "correct": 2860,
+              "wrong": 122,
+              "abstained": 2018
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 4252,
+              "wrong": 748,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 3619,
+              "wrong": 427,
+              "abstained": 954
+            },
+            "anchor_agreement": {
+              "correct": 3581,
+              "wrong": 283,
+              "abstained": 1136
+            },
+            "anchor_unanimity": {
+              "correct": 2930,
+              "wrong": 124,
+              "abstained": 1946
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 4211,
+              "wrong": 789,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 3576,
+              "wrong": 468,
+              "abstained": 956
+            },
+            "anchor_agreement": {
+              "correct": 3535,
+              "wrong": 292,
+              "abstained": 1173
+            },
+            "anchor_unanimity": {
+              "correct": 2850,
+              "wrong": 125,
+              "abstained": 2025
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.8,
+      "missing": 0,
+      "sharedProbability": 1,
+      "assignmentError": 0,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 11914,
+          "wrong": 3086,
+          "abstained": 0
+        },
+        "observed_family_guard": {
+          "correct": 9609,
+          "wrong": 604,
+          "abstained": 4787
+        },
+        "anchor_agreement": {
+          "correct": 9609,
+          "wrong": 604,
+          "abstained": 4787
+        },
+        "anchor_unanimity": {
+          "correct": 9609,
+          "wrong": 604,
+          "abstained": 4787
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 3978,
+              "wrong": 1022,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 3179,
+              "wrong": 188,
+              "abstained": 1633
+            },
+            "anchor_agreement": {
+              "correct": 3179,
+              "wrong": 188,
+              "abstained": 1633
+            },
+            "anchor_unanimity": {
+              "correct": 3179,
+              "wrong": 188,
+              "abstained": 1633
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 3986,
+              "wrong": 1014,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 3237,
+              "wrong": 205,
+              "abstained": 1558
+            },
+            "anchor_agreement": {
+              "correct": 3237,
+              "wrong": 205,
+              "abstained": 1558
+            },
+            "anchor_unanimity": {
+              "correct": 3237,
+              "wrong": 205,
+              "abstained": 1558
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 3950,
+              "wrong": 1050,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 3193,
+              "wrong": 211,
+              "abstained": 1596
+            },
+            "anchor_agreement": {
+              "correct": 3193,
+              "wrong": 211,
+              "abstained": 1596
+            },
+            "anchor_unanimity": {
+              "correct": 3193,
+              "wrong": 211,
+              "abstained": 1596
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.8,
+      "missing": 0,
+      "sharedProbability": 1,
+      "assignmentError": 0.1,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 11914,
+          "wrong": 3086,
+          "abstained": 0
+        },
+        "observed_family_guard": {
+          "correct": 9830,
+          "wrong": 862,
+          "abstained": 4308
+        },
+        "anchor_agreement": {
+          "correct": 9609,
+          "wrong": 604,
+          "abstained": 4787
+        },
+        "anchor_unanimity": {
+          "correct": 9609,
+          "wrong": 604,
+          "abstained": 4787
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 3978,
+              "wrong": 1022,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 3262,
+              "wrong": 274,
+              "abstained": 1464
+            },
+            "anchor_agreement": {
+              "correct": 3179,
+              "wrong": 188,
+              "abstained": 1633
+            },
+            "anchor_unanimity": {
+              "correct": 3179,
+              "wrong": 188,
+              "abstained": 1633
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 3986,
+              "wrong": 1014,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 3316,
+              "wrong": 293,
+              "abstained": 1391
+            },
+            "anchor_agreement": {
+              "correct": 3237,
+              "wrong": 205,
+              "abstained": 1558
+            },
+            "anchor_unanimity": {
+              "correct": 3237,
+              "wrong": 205,
+              "abstained": 1558
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 3950,
+              "wrong": 1050,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 3252,
+              "wrong": 295,
+              "abstained": 1453
+            },
+            "anchor_agreement": {
+              "correct": 3193,
+              "wrong": 211,
+              "abstained": 1596
+            },
+            "anchor_unanimity": {
+              "correct": 3193,
+              "wrong": 211,
+              "abstained": 1596
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.8,
+      "missing": 0,
+      "sharedProbability": 1,
+      "assignmentError": 0.3,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 11914,
+          "wrong": 3086,
+          "abstained": 0
+        },
+        "observed_family_guard": {
+          "correct": 10276,
+          "wrong": 1320,
+          "abstained": 3404
+        },
+        "anchor_agreement": {
+          "correct": 9609,
+          "wrong": 604,
+          "abstained": 4787
+        },
+        "anchor_unanimity": {
+          "correct": 9609,
+          "wrong": 604,
+          "abstained": 4787
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 3978,
+              "wrong": 1022,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 3437,
+              "wrong": 427,
+              "abstained": 1136
+            },
+            "anchor_agreement": {
+              "correct": 3179,
+              "wrong": 188,
+              "abstained": 1633
+            },
+            "anchor_unanimity": {
+              "correct": 3179,
+              "wrong": 188,
+              "abstained": 1633
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 3986,
+              "wrong": 1014,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 3444,
+              "wrong": 439,
+              "abstained": 1117
+            },
+            "anchor_agreement": {
+              "correct": 3237,
+              "wrong": 205,
+              "abstained": 1558
+            },
+            "anchor_unanimity": {
+              "correct": 3237,
+              "wrong": 205,
+              "abstained": 1558
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 3950,
+              "wrong": 1050,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 3395,
+              "wrong": 454,
+              "abstained": 1151
+            },
+            "anchor_agreement": {
+              "correct": 3193,
+              "wrong": 211,
+              "abstained": 1596
+            },
+            "anchor_unanimity": {
+              "correct": 3193,
+              "wrong": 211,
+              "abstained": 1596
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.8,
+      "missing": 0,
+      "sharedProbability": 1,
+      "assignmentError": 0.5,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 11914,
+          "wrong": 3086,
+          "abstained": 0
+        },
+        "observed_family_guard": {
+          "correct": 10708,
+          "wrong": 1790,
+          "abstained": 2502
+        },
+        "anchor_agreement": {
+          "correct": 9609,
+          "wrong": 604,
+          "abstained": 4787
+        },
+        "anchor_unanimity": {
+          "correct": 9609,
+          "wrong": 604,
+          "abstained": 4787
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 3978,
+              "wrong": 1022,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 3584,
+              "wrong": 602,
+              "abstained": 814
+            },
+            "anchor_agreement": {
+              "correct": 3179,
+              "wrong": 188,
+              "abstained": 1633
+            },
+            "anchor_unanimity": {
+              "correct": 3179,
+              "wrong": 188,
+              "abstained": 1633
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 3986,
+              "wrong": 1014,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 3571,
+              "wrong": 581,
+              "abstained": 848
+            },
+            "anchor_agreement": {
+              "correct": 3237,
+              "wrong": 205,
+              "abstained": 1558
+            },
+            "anchor_unanimity": {
+              "correct": 3237,
+              "wrong": 205,
+              "abstained": 1558
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 3950,
+              "wrong": 1050,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 3553,
+              "wrong": 607,
+              "abstained": 840
+            },
+            "anchor_agreement": {
+              "correct": 3193,
+              "wrong": 211,
+              "abstained": 1596
+            },
+            "anchor_unanimity": {
+              "correct": 3193,
+              "wrong": 211,
+              "abstained": 1596
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.8,
+      "missing": 0.3,
+      "sharedProbability": 0,
+      "assignmentError": 0,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 8785,
+          "wrong": 793,
+          "abstained": 5422
+        },
+        "observed_family_guard": {
+          "correct": 8785,
+          "wrong": 793,
+          "abstained": 5422
+        },
+        "anchor_agreement": {
+          "correct": 6770,
+          "wrong": 552,
+          "abstained": 7678
+        },
+        "anchor_unanimity": {
+          "correct": 5452,
+          "wrong": 230,
+          "abstained": 9318
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 2918,
+              "wrong": 257,
+              "abstained": 1825
+            },
+            "observed_family_guard": {
+              "correct": 2918,
+              "wrong": 257,
+              "abstained": 1825
+            },
+            "anchor_agreement": {
+              "correct": 2209,
+              "wrong": 177,
+              "abstained": 2614
+            },
+            "anchor_unanimity": {
+              "correct": 1782,
+              "wrong": 76,
+              "abstained": 3142
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 2959,
+              "wrong": 265,
+              "abstained": 1776
+            },
+            "observed_family_guard": {
+              "correct": 2959,
+              "wrong": 265,
+              "abstained": 1776
+            },
+            "anchor_agreement": {
+              "correct": 2304,
+              "wrong": 182,
+              "abstained": 2514
+            },
+            "anchor_unanimity": {
+              "correct": 1872,
+              "wrong": 77,
+              "abstained": 3051
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 2908,
+              "wrong": 271,
+              "abstained": 1821
+            },
+            "observed_family_guard": {
+              "correct": 2908,
+              "wrong": 271,
+              "abstained": 1821
+            },
+            "anchor_agreement": {
+              "correct": 2257,
+              "wrong": 193,
+              "abstained": 2550
+            },
+            "anchor_unanimity": {
+              "correct": 1798,
+              "wrong": 77,
+              "abstained": 3125
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.8,
+      "missing": 0.3,
+      "sharedProbability": 0,
+      "assignmentError": 0.1,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 8785,
+          "wrong": 793,
+          "abstained": 5422
+        },
+        "observed_family_guard": {
+          "correct": 8462,
+          "wrong": 733,
+          "abstained": 5805
+        },
+        "anchor_agreement": {
+          "correct": 6770,
+          "wrong": 552,
+          "abstained": 7678
+        },
+        "anchor_unanimity": {
+          "correct": 5452,
+          "wrong": 230,
+          "abstained": 9318
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 2918,
+              "wrong": 257,
+              "abstained": 1825
+            },
+            "observed_family_guard": {
+              "correct": 2804,
+              "wrong": 238,
+              "abstained": 1958
+            },
+            "anchor_agreement": {
+              "correct": 2209,
+              "wrong": 177,
+              "abstained": 2614
+            },
+            "anchor_unanimity": {
+              "correct": 1782,
+              "wrong": 76,
+              "abstained": 3142
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 2959,
+              "wrong": 265,
+              "abstained": 1776
+            },
+            "observed_family_guard": {
+              "correct": 2860,
+              "wrong": 246,
+              "abstained": 1894
+            },
+            "anchor_agreement": {
+              "correct": 2304,
+              "wrong": 182,
+              "abstained": 2514
+            },
+            "anchor_unanimity": {
+              "correct": 1872,
+              "wrong": 77,
+              "abstained": 3051
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 2908,
+              "wrong": 271,
+              "abstained": 1821
+            },
+            "observed_family_guard": {
+              "correct": 2798,
+              "wrong": 249,
+              "abstained": 1953
+            },
+            "anchor_agreement": {
+              "correct": 2257,
+              "wrong": 193,
+              "abstained": 2550
+            },
+            "anchor_unanimity": {
+              "correct": 1798,
+              "wrong": 77,
+              "abstained": 3125
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.8,
+      "missing": 0.3,
+      "sharedProbability": 0,
+      "assignmentError": 0.3,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 8785,
+          "wrong": 793,
+          "abstained": 5422
+        },
+        "observed_family_guard": {
+          "correct": 7825,
+          "wrong": 614,
+          "abstained": 6561
+        },
+        "anchor_agreement": {
+          "correct": 6770,
+          "wrong": 552,
+          "abstained": 7678
+        },
+        "anchor_unanimity": {
+          "correct": 5452,
+          "wrong": 230,
+          "abstained": 9318
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 2918,
+              "wrong": 257,
+              "abstained": 1825
+            },
+            "observed_family_guard": {
+              "correct": 2574,
+              "wrong": 196,
+              "abstained": 2230
+            },
+            "anchor_agreement": {
+              "correct": 2209,
+              "wrong": 177,
+              "abstained": 2614
+            },
+            "anchor_unanimity": {
+              "correct": 1782,
+              "wrong": 76,
+              "abstained": 3142
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 2959,
+              "wrong": 265,
+              "abstained": 1776
+            },
+            "observed_family_guard": {
+              "correct": 2665,
+              "wrong": 209,
+              "abstained": 2126
+            },
+            "anchor_agreement": {
+              "correct": 2304,
+              "wrong": 182,
+              "abstained": 2514
+            },
+            "anchor_unanimity": {
+              "correct": 1872,
+              "wrong": 77,
+              "abstained": 3051
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 2908,
+              "wrong": 271,
+              "abstained": 1821
+            },
+            "observed_family_guard": {
+              "correct": 2586,
+              "wrong": 209,
+              "abstained": 2205
+            },
+            "anchor_agreement": {
+              "correct": 2257,
+              "wrong": 193,
+              "abstained": 2550
+            },
+            "anchor_unanimity": {
+              "correct": 1798,
+              "wrong": 77,
+              "abstained": 3125
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.8,
+      "missing": 0.3,
+      "sharedProbability": 0,
+      "assignmentError": 0.5,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 8785,
+          "wrong": 793,
+          "abstained": 5422
+        },
+        "observed_family_guard": {
+          "correct": 7169,
+          "wrong": 502,
+          "abstained": 7329
+        },
+        "anchor_agreement": {
+          "correct": 6770,
+          "wrong": 552,
+          "abstained": 7678
+        },
+        "anchor_unanimity": {
+          "correct": 5452,
+          "wrong": 230,
+          "abstained": 9318
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 2918,
+              "wrong": 257,
+              "abstained": 1825
+            },
+            "observed_family_guard": {
+              "correct": 2347,
+              "wrong": 162,
+              "abstained": 2491
+            },
+            "anchor_agreement": {
+              "correct": 2209,
+              "wrong": 177,
+              "abstained": 2614
+            },
+            "anchor_unanimity": {
+              "correct": 1782,
+              "wrong": 76,
+              "abstained": 3142
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 2959,
+              "wrong": 265,
+              "abstained": 1776
+            },
+            "observed_family_guard": {
+              "correct": 2465,
+              "wrong": 169,
+              "abstained": 2366
+            },
+            "anchor_agreement": {
+              "correct": 2304,
+              "wrong": 182,
+              "abstained": 2514
+            },
+            "anchor_unanimity": {
+              "correct": 1872,
+              "wrong": 77,
+              "abstained": 3051
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 2908,
+              "wrong": 271,
+              "abstained": 1821
+            },
+            "observed_family_guard": {
+              "correct": 2357,
+              "wrong": 171,
+              "abstained": 2472
+            },
+            "anchor_agreement": {
+              "correct": 2257,
+              "wrong": 193,
+              "abstained": 2550
+            },
+            "anchor_unanimity": {
+              "correct": 1798,
+              "wrong": 77,
+              "abstained": 3125
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.8,
+      "missing": 0.3,
+      "sharedProbability": 0.5,
+      "assignmentError": 0,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 8720,
+          "wrong": 1250,
+          "abstained": 5030
+        },
+        "observed_family_guard": {
+          "correct": 7452,
+          "wrong": 592,
+          "abstained": 6956
+        },
+        "anchor_agreement": {
+          "correct": 6434,
+          "wrong": 476,
+          "abstained": 8090
+        },
+        "anchor_unanimity": {
+          "correct": 5759,
+          "wrong": 318,
+          "abstained": 8923
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 2896,
+              "wrong": 410,
+              "abstained": 1694
+            },
+            "observed_family_guard": {
+              "correct": 2447,
+              "wrong": 184,
+              "abstained": 2369
+            },
+            "anchor_agreement": {
+              "correct": 2099,
+              "wrong": 148,
+              "abstained": 2753
+            },
+            "anchor_unanimity": {
+              "correct": 1880,
+              "wrong": 104,
+              "abstained": 3016
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 2962,
+              "wrong": 413,
+              "abstained": 1625
+            },
+            "observed_family_guard": {
+              "correct": 2552,
+              "wrong": 198,
+              "abstained": 2250
+            },
+            "anchor_agreement": {
+              "correct": 2212,
+              "wrong": 160,
+              "abstained": 2628
+            },
+            "anchor_unanimity": {
+              "correct": 1979,
+              "wrong": 106,
+              "abstained": 2915
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 2862,
+              "wrong": 427,
+              "abstained": 1711
+            },
+            "observed_family_guard": {
+              "correct": 2453,
+              "wrong": 210,
+              "abstained": 2337
+            },
+            "anchor_agreement": {
+              "correct": 2123,
+              "wrong": 168,
+              "abstained": 2709
+            },
+            "anchor_unanimity": {
+              "correct": 1900,
+              "wrong": 108,
+              "abstained": 2992
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.8,
+      "missing": 0.3,
+      "sharedProbability": 0.5,
+      "assignmentError": 0.1,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 8720,
+          "wrong": 1250,
+          "abstained": 5030
+        },
+        "observed_family_guard": {
+          "correct": 7420,
+          "wrong": 642,
+          "abstained": 6938
+        },
+        "anchor_agreement": {
+          "correct": 6434,
+          "wrong": 476,
+          "abstained": 8090
+        },
+        "anchor_unanimity": {
+          "correct": 5759,
+          "wrong": 318,
+          "abstained": 8923
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 2896,
+              "wrong": 410,
+              "abstained": 1694
+            },
+            "observed_family_guard": {
+              "correct": 2435,
+              "wrong": 197,
+              "abstained": 2368
+            },
+            "anchor_agreement": {
+              "correct": 2099,
+              "wrong": 148,
+              "abstained": 2753
+            },
+            "anchor_unanimity": {
+              "correct": 1880,
+              "wrong": 104,
+              "abstained": 3016
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 2962,
+              "wrong": 413,
+              "abstained": 1625
+            },
+            "observed_family_guard": {
+              "correct": 2542,
+              "wrong": 216,
+              "abstained": 2242
+            },
+            "anchor_agreement": {
+              "correct": 2212,
+              "wrong": 160,
+              "abstained": 2628
+            },
+            "anchor_unanimity": {
+              "correct": 1979,
+              "wrong": 106,
+              "abstained": 2915
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 2862,
+              "wrong": 427,
+              "abstained": 1711
+            },
+            "observed_family_guard": {
+              "correct": 2443,
+              "wrong": 229,
+              "abstained": 2328
+            },
+            "anchor_agreement": {
+              "correct": 2123,
+              "wrong": 168,
+              "abstained": 2709
+            },
+            "anchor_unanimity": {
+              "correct": 1900,
+              "wrong": 108,
+              "abstained": 2992
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.8,
+      "missing": 0.3,
+      "sharedProbability": 0.5,
+      "assignmentError": 0.3,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 8720,
+          "wrong": 1250,
+          "abstained": 5030
+        },
+        "observed_family_guard": {
+          "correct": 7332,
+          "wrong": 703,
+          "abstained": 6965
+        },
+        "anchor_agreement": {
+          "correct": 6434,
+          "wrong": 476,
+          "abstained": 8090
+        },
+        "anchor_unanimity": {
+          "correct": 5759,
+          "wrong": 318,
+          "abstained": 8923
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 2896,
+              "wrong": 410,
+              "abstained": 1694
+            },
+            "observed_family_guard": {
+              "correct": 2404,
+              "wrong": 212,
+              "abstained": 2384
+            },
+            "anchor_agreement": {
+              "correct": 2099,
+              "wrong": 148,
+              "abstained": 2753
+            },
+            "anchor_unanimity": {
+              "correct": 1880,
+              "wrong": 104,
+              "abstained": 3016
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 2962,
+              "wrong": 413,
+              "abstained": 1625
+            },
+            "observed_family_guard": {
+              "correct": 2497,
+              "wrong": 243,
+              "abstained": 2260
+            },
+            "anchor_agreement": {
+              "correct": 2212,
+              "wrong": 160,
+              "abstained": 2628
+            },
+            "anchor_unanimity": {
+              "correct": 1979,
+              "wrong": 106,
+              "abstained": 2915
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 2862,
+              "wrong": 427,
+              "abstained": 1711
+            },
+            "observed_family_guard": {
+              "correct": 2431,
+              "wrong": 248,
+              "abstained": 2321
+            },
+            "anchor_agreement": {
+              "correct": 2123,
+              "wrong": 168,
+              "abstained": 2709
+            },
+            "anchor_unanimity": {
+              "correct": 1900,
+              "wrong": 108,
+              "abstained": 2992
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.8,
+      "missing": 0.3,
+      "sharedProbability": 0.5,
+      "assignmentError": 0.5,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 8720,
+          "wrong": 1250,
+          "abstained": 5030
+        },
+        "observed_family_guard": {
+          "correct": 7298,
+          "wrong": 766,
+          "abstained": 6936
+        },
+        "anchor_agreement": {
+          "correct": 6434,
+          "wrong": 476,
+          "abstained": 8090
+        },
+        "anchor_unanimity": {
+          "correct": 5759,
+          "wrong": 318,
+          "abstained": 8923
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 2896,
+              "wrong": 410,
+              "abstained": 1694
+            },
+            "observed_family_guard": {
+              "correct": 2392,
+              "wrong": 243,
+              "abstained": 2365
+            },
+            "anchor_agreement": {
+              "correct": 2099,
+              "wrong": 148,
+              "abstained": 2753
+            },
+            "anchor_unanimity": {
+              "correct": 1880,
+              "wrong": 104,
+              "abstained": 3016
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 2962,
+              "wrong": 413,
+              "abstained": 1625
+            },
+            "observed_family_guard": {
+              "correct": 2493,
+              "wrong": 254,
+              "abstained": 2253
+            },
+            "anchor_agreement": {
+              "correct": 2212,
+              "wrong": 160,
+              "abstained": 2628
+            },
+            "anchor_unanimity": {
+              "correct": 1979,
+              "wrong": 106,
+              "abstained": 2915
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 2862,
+              "wrong": 427,
+              "abstained": 1711
+            },
+            "observed_family_guard": {
+              "correct": 2413,
+              "wrong": 269,
+              "abstained": 2318
+            },
+            "anchor_agreement": {
+              "correct": 2123,
+              "wrong": 168,
+              "abstained": 2709
+            },
+            "anchor_unanimity": {
+              "correct": 1900,
+              "wrong": 108,
+              "abstained": 2992
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.8,
+      "missing": 0.3,
+      "sharedProbability": 1,
+      "assignmentError": 0,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 8635,
+          "wrong": 1689,
+          "abstained": 4676
+        },
+        "observed_family_guard": {
+          "correct": 6092,
+          "wrong": 390,
+          "abstained": 8518
+        },
+        "anchor_agreement": {
+          "correct": 6092,
+          "wrong": 390,
+          "abstained": 8518
+        },
+        "anchor_unanimity": {
+          "correct": 6092,
+          "wrong": 390,
+          "abstained": 8518
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 2876,
+              "wrong": 536,
+              "abstained": 1588
+            },
+            "observed_family_guard": {
+              "correct": 1987,
+              "wrong": 114,
+              "abstained": 2899
+            },
+            "anchor_agreement": {
+              "correct": 1987,
+              "wrong": 114,
+              "abstained": 2899
+            },
+            "anchor_unanimity": {
+              "correct": 1987,
+              "wrong": 114,
+              "abstained": 2899
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 2908,
+              "wrong": 574,
+              "abstained": 1518
+            },
+            "observed_family_guard": {
+              "correct": 2084,
+              "wrong": 134,
+              "abstained": 2782
+            },
+            "anchor_agreement": {
+              "correct": 2084,
+              "wrong": 134,
+              "abstained": 2782
+            },
+            "anchor_unanimity": {
+              "correct": 2084,
+              "wrong": 134,
+              "abstained": 2782
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 2851,
+              "wrong": 579,
+              "abstained": 1570
+            },
+            "observed_family_guard": {
+              "correct": 2021,
+              "wrong": 142,
+              "abstained": 2837
+            },
+            "anchor_agreement": {
+              "correct": 2021,
+              "wrong": 142,
+              "abstained": 2837
+            },
+            "anchor_unanimity": {
+              "correct": 2021,
+              "wrong": 142,
+              "abstained": 2837
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.8,
+      "missing": 0.3,
+      "sharedProbability": 1,
+      "assignmentError": 0.1,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 8635,
+          "wrong": 1689,
+          "abstained": 4676
+        },
+        "observed_family_guard": {
+          "correct": 6326,
+          "wrong": 534,
+          "abstained": 8140
+        },
+        "anchor_agreement": {
+          "correct": 6092,
+          "wrong": 390,
+          "abstained": 8518
+        },
+        "anchor_unanimity": {
+          "correct": 6092,
+          "wrong": 390,
+          "abstained": 8518
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 2876,
+              "wrong": 536,
+              "abstained": 1588
+            },
+            "observed_family_guard": {
+              "correct": 2082,
+              "wrong": 163,
+              "abstained": 2755
+            },
+            "anchor_agreement": {
+              "correct": 1987,
+              "wrong": 114,
+              "abstained": 2899
+            },
+            "anchor_unanimity": {
+              "correct": 1987,
+              "wrong": 114,
+              "abstained": 2899
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 2908,
+              "wrong": 574,
+              "abstained": 1518
+            },
+            "observed_family_guard": {
+              "correct": 2156,
+              "wrong": 178,
+              "abstained": 2666
+            },
+            "anchor_agreement": {
+              "correct": 2084,
+              "wrong": 134,
+              "abstained": 2782
+            },
+            "anchor_unanimity": {
+              "correct": 2084,
+              "wrong": 134,
+              "abstained": 2782
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 2851,
+              "wrong": 579,
+              "abstained": 1570
+            },
+            "observed_family_guard": {
+              "correct": 2088,
+              "wrong": 193,
+              "abstained": 2719
+            },
+            "anchor_agreement": {
+              "correct": 2021,
+              "wrong": 142,
+              "abstained": 2837
+            },
+            "anchor_unanimity": {
+              "correct": 2021,
+              "wrong": 142,
+              "abstained": 2837
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.8,
+      "missing": 0.3,
+      "sharedProbability": 1,
+      "assignmentError": 0.3,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 8635,
+          "wrong": 1689,
+          "abstained": 4676
+        },
+        "observed_family_guard": {
+          "correct": 6838,
+          "wrong": 775,
+          "abstained": 7387
+        },
+        "anchor_agreement": {
+          "correct": 6092,
+          "wrong": 390,
+          "abstained": 8518
+        },
+        "anchor_unanimity": {
+          "correct": 6092,
+          "wrong": 390,
+          "abstained": 8518
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 2876,
+              "wrong": 536,
+              "abstained": 1588
+            },
+            "observed_family_guard": {
+              "correct": 2270,
+              "wrong": 241,
+              "abstained": 2489
+            },
+            "anchor_agreement": {
+              "correct": 1987,
+              "wrong": 114,
+              "abstained": 2899
+            },
+            "anchor_unanimity": {
+              "correct": 1987,
+              "wrong": 114,
+              "abstained": 2899
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 2908,
+              "wrong": 574,
+              "abstained": 1518
+            },
+            "observed_family_guard": {
+              "correct": 2321,
+              "wrong": 255,
+              "abstained": 2424
+            },
+            "anchor_agreement": {
+              "correct": 2084,
+              "wrong": 134,
+              "abstained": 2782
+            },
+            "anchor_unanimity": {
+              "correct": 2084,
+              "wrong": 134,
+              "abstained": 2782
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 2851,
+              "wrong": 579,
+              "abstained": 1570
+            },
+            "observed_family_guard": {
+              "correct": 2247,
+              "wrong": 279,
+              "abstained": 2474
+            },
+            "anchor_agreement": {
+              "correct": 2021,
+              "wrong": 142,
+              "abstained": 2837
+            },
+            "anchor_unanimity": {
+              "correct": 2021,
+              "wrong": 142,
+              "abstained": 2837
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.8,
+      "missing": 0.3,
+      "sharedProbability": 1,
+      "assignmentError": 0.5,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 8635,
+          "wrong": 1689,
+          "abstained": 4676
+        },
+        "observed_family_guard": {
+          "correct": 7336,
+          "wrong": 1005,
+          "abstained": 6659
+        },
+        "anchor_agreement": {
+          "correct": 6092,
+          "wrong": 390,
+          "abstained": 8518
+        },
+        "anchor_unanimity": {
+          "correct": 6092,
+          "wrong": 390,
+          "abstained": 8518
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 2876,
+              "wrong": 536,
+              "abstained": 1588
+            },
+            "observed_family_guard": {
+              "correct": 2442,
+              "wrong": 313,
+              "abstained": 2245
+            },
+            "anchor_agreement": {
+              "correct": 1987,
+              "wrong": 114,
+              "abstained": 2899
+            },
+            "anchor_unanimity": {
+              "correct": 1987,
+              "wrong": 114,
+              "abstained": 2899
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 2908,
+              "wrong": 574,
+              "abstained": 1518
+            },
+            "observed_family_guard": {
+              "correct": 2484,
+              "wrong": 327,
+              "abstained": 2189
+            },
+            "anchor_agreement": {
+              "correct": 2084,
+              "wrong": 134,
+              "abstained": 2782
+            },
+            "anchor_unanimity": {
+              "correct": 2084,
+              "wrong": 134,
+              "abstained": 2782
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 2851,
+              "wrong": 579,
+              "abstained": 1570
+            },
+            "observed_family_guard": {
+              "correct": 2410,
+              "wrong": 365,
+              "abstained": 2225
+            },
+            "anchor_agreement": {
+              "correct": 2021,
+              "wrong": 142,
+              "abstained": 2837
+            },
+            "anchor_unanimity": {
+              "correct": 2021,
+              "wrong": 142,
+              "abstained": 2837
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.95,
+      "missing": 0,
+      "sharedProbability": 0,
+      "assignmentError": 0,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 14880,
+          "wrong": 120,
+          "abstained": 0
+        },
+        "observed_family_guard": {
+          "correct": 14880,
+          "wrong": 120,
+          "abstained": 0
+        },
+        "anchor_agreement": {
+          "correct": 14243,
+          "wrong": 72,
+          "abstained": 685
+        },
+        "anchor_unanimity": {
+          "correct": 12900,
+          "wrong": 2,
+          "abstained": 2098
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 4949,
+              "wrong": 51,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 4949,
+              "wrong": 51,
+              "abstained": 0
+            },
+            "anchor_agreement": {
+              "correct": 4724,
+              "wrong": 34,
+              "abstained": 242
+            },
+            "anchor_unanimity": {
+              "correct": 4266,
+              "wrong": 2,
+              "abstained": 732
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 4969,
+              "wrong": 31,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 4969,
+              "wrong": 31,
+              "abstained": 0
+            },
+            "anchor_agreement": {
+              "correct": 4756,
+              "wrong": 16,
+              "abstained": 228
+            },
+            "anchor_unanimity": {
+              "correct": 4319,
+              "wrong": 0,
+              "abstained": 681
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 4962,
+              "wrong": 38,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 4962,
+              "wrong": 38,
+              "abstained": 0
+            },
+            "anchor_agreement": {
+              "correct": 4763,
+              "wrong": 22,
+              "abstained": 215
+            },
+            "anchor_unanimity": {
+              "correct": 4315,
+              "wrong": 0,
+              "abstained": 685
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.95,
+      "missing": 0,
+      "sharedProbability": 0,
+      "assignmentError": 0.1,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 14880,
+          "wrong": 120,
+          "abstained": 0
+        },
+        "observed_family_guard": {
+          "correct": 14692,
+          "wrong": 111,
+          "abstained": 197
+        },
+        "anchor_agreement": {
+          "correct": 14243,
+          "wrong": 72,
+          "abstained": 685
+        },
+        "anchor_unanimity": {
+          "correct": 12900,
+          "wrong": 2,
+          "abstained": 2098
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 4949,
+              "wrong": 51,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 4883,
+              "wrong": 47,
+              "abstained": 70
+            },
+            "anchor_agreement": {
+              "correct": 4724,
+              "wrong": 34,
+              "abstained": 242
+            },
+            "anchor_unanimity": {
+              "correct": 4266,
+              "wrong": 2,
+              "abstained": 732
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 4969,
+              "wrong": 31,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 4898,
+              "wrong": 29,
+              "abstained": 73
+            },
+            "anchor_agreement": {
+              "correct": 4756,
+              "wrong": 16,
+              "abstained": 228
+            },
+            "anchor_unanimity": {
+              "correct": 4319,
+              "wrong": 0,
+              "abstained": 681
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 4962,
+              "wrong": 38,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 4911,
+              "wrong": 35,
+              "abstained": 54
+            },
+            "anchor_agreement": {
+              "correct": 4763,
+              "wrong": 22,
+              "abstained": 215
+            },
+            "anchor_unanimity": {
+              "correct": 4315,
+              "wrong": 0,
+              "abstained": 685
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.95,
+      "missing": 0,
+      "sharedProbability": 0,
+      "assignmentError": 0.3,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 14880,
+          "wrong": 120,
+          "abstained": 0
+        },
+        "observed_family_guard": {
+          "correct": 14255,
+          "wrong": 87,
+          "abstained": 658
+        },
+        "anchor_agreement": {
+          "correct": 14243,
+          "wrong": 72,
+          "abstained": 685
+        },
+        "anchor_unanimity": {
+          "correct": 12900,
+          "wrong": 2,
+          "abstained": 2098
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 4949,
+              "wrong": 51,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 4734,
+              "wrong": 35,
+              "abstained": 231
+            },
+            "anchor_agreement": {
+              "correct": 4724,
+              "wrong": 34,
+              "abstained": 242
+            },
+            "anchor_unanimity": {
+              "correct": 4266,
+              "wrong": 2,
+              "abstained": 732
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 4969,
+              "wrong": 31,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 4760,
+              "wrong": 27,
+              "abstained": 213
+            },
+            "anchor_agreement": {
+              "correct": 4756,
+              "wrong": 16,
+              "abstained": 228
+            },
+            "anchor_unanimity": {
+              "correct": 4319,
+              "wrong": 0,
+              "abstained": 681
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 4962,
+              "wrong": 38,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 4761,
+              "wrong": 25,
+              "abstained": 214
+            },
+            "anchor_agreement": {
+              "correct": 4763,
+              "wrong": 22,
+              "abstained": 215
+            },
+            "anchor_unanimity": {
+              "correct": 4315,
+              "wrong": 0,
+              "abstained": 685
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.95,
+      "missing": 0,
+      "sharedProbability": 0,
+      "assignmentError": 0.5,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 14880,
+          "wrong": 120,
+          "abstained": 0
+        },
+        "observed_family_guard": {
+          "correct": 13863,
+          "wrong": 68,
+          "abstained": 1069
+        },
+        "anchor_agreement": {
+          "correct": 14243,
+          "wrong": 72,
+          "abstained": 685
+        },
+        "anchor_unanimity": {
+          "correct": 12900,
+          "wrong": 2,
+          "abstained": 2098
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 4949,
+              "wrong": 51,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 4585,
+              "wrong": 29,
+              "abstained": 386
+            },
+            "anchor_agreement": {
+              "correct": 4724,
+              "wrong": 34,
+              "abstained": 242
+            },
+            "anchor_unanimity": {
+              "correct": 4266,
+              "wrong": 2,
+              "abstained": 732
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 4969,
+              "wrong": 31,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 4630,
+              "wrong": 20,
+              "abstained": 350
+            },
+            "anchor_agreement": {
+              "correct": 4756,
+              "wrong": 16,
+              "abstained": 228
+            },
+            "anchor_unanimity": {
+              "correct": 4319,
+              "wrong": 0,
+              "abstained": 681
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 4962,
+              "wrong": 38,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 4648,
+              "wrong": 19,
+              "abstained": 333
+            },
+            "anchor_agreement": {
+              "correct": 4763,
+              "wrong": 22,
+              "abstained": 215
+            },
+            "anchor_unanimity": {
+              "correct": 4315,
+              "wrong": 0,
+              "abstained": 685
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.95,
+      "missing": 0,
+      "sharedProbability": 0.5,
+      "assignmentError": 0,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 14563,
+          "wrong": 437,
+          "abstained": 0
+        },
+        "observed_family_guard": {
+          "correct": 14221,
+          "wrong": 78,
+          "abstained": 701
+        },
+        "anchor_agreement": {
+          "correct": 13908,
+          "wrong": 54,
+          "abstained": 1038
+        },
+        "anchor_unanimity": {
+          "correct": 13240,
+          "wrong": 20,
+          "abstained": 1740
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 4835,
+              "wrong": 165,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 4707,
+              "wrong": 34,
+              "abstained": 259
+            },
+            "anchor_agreement": {
+              "correct": 4599,
+              "wrong": 23,
+              "abstained": 378
+            },
+            "anchor_unanimity": {
+              "correct": 4376,
+              "wrong": 9,
+              "abstained": 615
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 4879,
+              "wrong": 121,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 4768,
+              "wrong": 17,
+              "abstained": 215
+            },
+            "anchor_agreement": {
+              "correct": 4663,
+              "wrong": 13,
+              "abstained": 324
+            },
+            "anchor_unanimity": {
+              "correct": 4440,
+              "wrong": 4,
+              "abstained": 556
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 4849,
+              "wrong": 151,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 4746,
+              "wrong": 27,
+              "abstained": 227
+            },
+            "anchor_agreement": {
+              "correct": 4646,
+              "wrong": 18,
+              "abstained": 336
+            },
+            "anchor_unanimity": {
+              "correct": 4424,
+              "wrong": 7,
+              "abstained": 569
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.95,
+      "missing": 0,
+      "sharedProbability": 0.5,
+      "assignmentError": 0.1,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 14563,
+          "wrong": 437,
+          "abstained": 0
+        },
+        "observed_family_guard": {
+          "correct": 14173,
+          "wrong": 114,
+          "abstained": 713
+        },
+        "anchor_agreement": {
+          "correct": 13908,
+          "wrong": 54,
+          "abstained": 1038
+        },
+        "anchor_unanimity": {
+          "correct": 13240,
+          "wrong": 20,
+          "abstained": 1740
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 4835,
+              "wrong": 165,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 4689,
+              "wrong": 42,
+              "abstained": 269
+            },
+            "anchor_agreement": {
+              "correct": 4599,
+              "wrong": 23,
+              "abstained": 378
+            },
+            "anchor_unanimity": {
+              "correct": 4376,
+              "wrong": 9,
+              "abstained": 615
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 4879,
+              "wrong": 121,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 4748,
+              "wrong": 30,
+              "abstained": 222
+            },
+            "anchor_agreement": {
+              "correct": 4663,
+              "wrong": 13,
+              "abstained": 324
+            },
+            "anchor_unanimity": {
+              "correct": 4440,
+              "wrong": 4,
+              "abstained": 556
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 4849,
+              "wrong": 151,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 4736,
+              "wrong": 42,
+              "abstained": 222
+            },
+            "anchor_agreement": {
+              "correct": 4646,
+              "wrong": 18,
+              "abstained": 336
+            },
+            "anchor_unanimity": {
+              "correct": 4424,
+              "wrong": 7,
+              "abstained": 569
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.95,
+      "missing": 0,
+      "sharedProbability": 0.5,
+      "assignmentError": 0.3,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 14563,
+          "wrong": 437,
+          "abstained": 0
+        },
+        "observed_family_guard": {
+          "correct": 14024,
+          "wrong": 182,
+          "abstained": 794
+        },
+        "anchor_agreement": {
+          "correct": 13908,
+          "wrong": 54,
+          "abstained": 1038
+        },
+        "anchor_unanimity": {
+          "correct": 13240,
+          "wrong": 20,
+          "abstained": 1740
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 4835,
+              "wrong": 165,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 4636,
+              "wrong": 66,
+              "abstained": 298
+            },
+            "anchor_agreement": {
+              "correct": 4599,
+              "wrong": 23,
+              "abstained": 378
+            },
+            "anchor_unanimity": {
+              "correct": 4376,
+              "wrong": 9,
+              "abstained": 615
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 4879,
+              "wrong": 121,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 4705,
+              "wrong": 51,
+              "abstained": 244
+            },
+            "anchor_agreement": {
+              "correct": 4663,
+              "wrong": 13,
+              "abstained": 324
+            },
+            "anchor_unanimity": {
+              "correct": 4440,
+              "wrong": 4,
+              "abstained": 556
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 4849,
+              "wrong": 151,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 4683,
+              "wrong": 65,
+              "abstained": 252
+            },
+            "anchor_agreement": {
+              "correct": 4646,
+              "wrong": 18,
+              "abstained": 336
+            },
+            "anchor_unanimity": {
+              "correct": 4424,
+              "wrong": 7,
+              "abstained": 569
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.95,
+      "missing": 0,
+      "sharedProbability": 0.5,
+      "assignmentError": 0.5,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 14563,
+          "wrong": 437,
+          "abstained": 0
+        },
+        "observed_family_guard": {
+          "correct": 13900,
+          "wrong": 243,
+          "abstained": 857
+        },
+        "anchor_agreement": {
+          "correct": 13908,
+          "wrong": 54,
+          "abstained": 1038
+        },
+        "anchor_unanimity": {
+          "correct": 13240,
+          "wrong": 20,
+          "abstained": 1740
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 4835,
+              "wrong": 165,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 4584,
+              "wrong": 90,
+              "abstained": 326
+            },
+            "anchor_agreement": {
+              "correct": 4599,
+              "wrong": 23,
+              "abstained": 378
+            },
+            "anchor_unanimity": {
+              "correct": 4376,
+              "wrong": 9,
+              "abstained": 615
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 4879,
+              "wrong": 121,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 4661,
+              "wrong": 70,
+              "abstained": 269
+            },
+            "anchor_agreement": {
+              "correct": 4663,
+              "wrong": 13,
+              "abstained": 324
+            },
+            "anchor_unanimity": {
+              "correct": 4440,
+              "wrong": 4,
+              "abstained": 556
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 4849,
+              "wrong": 151,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 4655,
+              "wrong": 83,
+              "abstained": 262
+            },
+            "anchor_agreement": {
+              "correct": 4646,
+              "wrong": 18,
+              "abstained": 336
+            },
+            "anchor_unanimity": {
+              "correct": 4424,
+              "wrong": 7,
+              "abstained": 569
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.95,
+      "missing": 0,
+      "sharedProbability": 1,
+      "assignmentError": 0,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 14227,
+          "wrong": 773,
+          "abstained": 0
+        },
+        "observed_family_guard": {
+          "correct": 13557,
+          "wrong": 39,
+          "abstained": 1404
+        },
+        "anchor_agreement": {
+          "correct": 13557,
+          "wrong": 39,
+          "abstained": 1404
+        },
+        "anchor_unanimity": {
+          "correct": 13557,
+          "wrong": 39,
+          "abstained": 1404
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 4719,
+              "wrong": 281,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 4476,
+              "wrong": 16,
+              "abstained": 508
+            },
+            "anchor_agreement": {
+              "correct": 4476,
+              "wrong": 16,
+              "abstained": 508
+            },
+            "anchor_unanimity": {
+              "correct": 4476,
+              "wrong": 16,
+              "abstained": 508
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 4761,
+              "wrong": 239,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 4543,
+              "wrong": 11,
+              "abstained": 446
+            },
+            "anchor_agreement": {
+              "correct": 4543,
+              "wrong": 11,
+              "abstained": 446
+            },
+            "anchor_unanimity": {
+              "correct": 4543,
+              "wrong": 11,
+              "abstained": 446
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 4747,
+              "wrong": 253,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 4538,
+              "wrong": 12,
+              "abstained": 450
+            },
+            "anchor_agreement": {
+              "correct": 4538,
+              "wrong": 12,
+              "abstained": 450
+            },
+            "anchor_unanimity": {
+              "correct": 4538,
+              "wrong": 12,
+              "abstained": 450
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.95,
+      "missing": 0,
+      "sharedProbability": 1,
+      "assignmentError": 0.1,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 14227,
+          "wrong": 773,
+          "abstained": 0
+        },
+        "observed_family_guard": {
+          "correct": 13610,
+          "wrong": 108,
+          "abstained": 1282
+        },
+        "anchor_agreement": {
+          "correct": 13557,
+          "wrong": 39,
+          "abstained": 1404
+        },
+        "anchor_unanimity": {
+          "correct": 13557,
+          "wrong": 39,
+          "abstained": 1404
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 4719,
+              "wrong": 281,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 4498,
+              "wrong": 40,
+              "abstained": 462
+            },
+            "anchor_agreement": {
+              "correct": 4476,
+              "wrong": 16,
+              "abstained": 508
+            },
+            "anchor_unanimity": {
+              "correct": 4476,
+              "wrong": 16,
+              "abstained": 508
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 4761,
+              "wrong": 239,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 4560,
+              "wrong": 37,
+              "abstained": 403
+            },
+            "anchor_agreement": {
+              "correct": 4543,
+              "wrong": 11,
+              "abstained": 446
+            },
+            "anchor_unanimity": {
+              "correct": 4543,
+              "wrong": 11,
+              "abstained": 446
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 4747,
+              "wrong": 253,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 4552,
+              "wrong": 31,
+              "abstained": 417
+            },
+            "anchor_agreement": {
+              "correct": 4538,
+              "wrong": 12,
+              "abstained": 450
+            },
+            "anchor_unanimity": {
+              "correct": 4538,
+              "wrong": 12,
+              "abstained": 450
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.95,
+      "missing": 0,
+      "sharedProbability": 1,
+      "assignmentError": 0.3,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 14227,
+          "wrong": 773,
+          "abstained": 0
+        },
+        "observed_family_guard": {
+          "correct": 13760,
+          "wrong": 271,
+          "abstained": 969
+        },
+        "anchor_agreement": {
+          "correct": 13557,
+          "wrong": 39,
+          "abstained": 1404
+        },
+        "anchor_unanimity": {
+          "correct": 13557,
+          "wrong": 39,
+          "abstained": 1404
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 4719,
+              "wrong": 281,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 4550,
+              "wrong": 96,
+              "abstained": 354
+            },
+            "anchor_agreement": {
+              "correct": 4476,
+              "wrong": 16,
+              "abstained": 508
+            },
+            "anchor_unanimity": {
+              "correct": 4476,
+              "wrong": 16,
+              "abstained": 508
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 4761,
+              "wrong": 239,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 4607,
+              "wrong": 82,
+              "abstained": 311
+            },
+            "anchor_agreement": {
+              "correct": 4543,
+              "wrong": 11,
+              "abstained": 446
+            },
+            "anchor_unanimity": {
+              "correct": 4543,
+              "wrong": 11,
+              "abstained": 446
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 4747,
+              "wrong": 253,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 4603,
+              "wrong": 93,
+              "abstained": 304
+            },
+            "anchor_agreement": {
+              "correct": 4538,
+              "wrong": 12,
+              "abstained": 450
+            },
+            "anchor_unanimity": {
+              "correct": 4538,
+              "wrong": 12,
+              "abstained": 450
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.95,
+      "missing": 0,
+      "sharedProbability": 1,
+      "assignmentError": 0.5,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 14227,
+          "wrong": 773,
+          "abstained": 0
+        },
+        "observed_family_guard": {
+          "correct": 13887,
+          "wrong": 423,
+          "abstained": 690
+        },
+        "anchor_agreement": {
+          "correct": 13557,
+          "wrong": 39,
+          "abstained": 1404
+        },
+        "anchor_unanimity": {
+          "correct": 13557,
+          "wrong": 39,
+          "abstained": 1404
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 4719,
+              "wrong": 281,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 4594,
+              "wrong": 156,
+              "abstained": 250
+            },
+            "anchor_agreement": {
+              "correct": 4476,
+              "wrong": 16,
+              "abstained": 508
+            },
+            "anchor_unanimity": {
+              "correct": 4476,
+              "wrong": 16,
+              "abstained": 508
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 4761,
+              "wrong": 239,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 4650,
+              "wrong": 131,
+              "abstained": 219
+            },
+            "anchor_agreement": {
+              "correct": 4543,
+              "wrong": 11,
+              "abstained": 446
+            },
+            "anchor_unanimity": {
+              "correct": 4543,
+              "wrong": 11,
+              "abstained": 446
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 4747,
+              "wrong": 253,
+              "abstained": 0
+            },
+            "observed_family_guard": {
+              "correct": 4643,
+              "wrong": 136,
+              "abstained": 221
+            },
+            "anchor_agreement": {
+              "correct": 4538,
+              "wrong": 12,
+              "abstained": 450
+            },
+            "anchor_unanimity": {
+              "correct": 4538,
+              "wrong": 12,
+              "abstained": 450
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.95,
+      "missing": 0.3,
+      "sharedProbability": 0,
+      "assignmentError": 0,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 11038,
+          "wrong": 66,
+          "abstained": 3896
+        },
+        "observed_family_guard": {
+          "correct": 11038,
+          "wrong": 66,
+          "abstained": 3896
+        },
+        "anchor_agreement": {
+          "correct": 8801,
+          "wrong": 44,
+          "abstained": 6155
+        },
+        "anchor_unanimity": {
+          "correct": 8362,
+          "wrong": 17,
+          "abstained": 6621
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 3644,
+              "wrong": 30,
+              "abstained": 1326
+            },
+            "observed_family_guard": {
+              "correct": 3644,
+              "wrong": 30,
+              "abstained": 1326
+            },
+            "anchor_agreement": {
+              "correct": 2876,
+              "wrong": 22,
+              "abstained": 2102
+            },
+            "anchor_unanimity": {
+              "correct": 2733,
+              "wrong": 9,
+              "abstained": 2258
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 3704,
+              "wrong": 20,
+              "abstained": 1276
+            },
+            "observed_family_guard": {
+              "correct": 3704,
+              "wrong": 20,
+              "abstained": 1276
+            },
+            "anchor_agreement": {
+              "correct": 2969,
+              "wrong": 11,
+              "abstained": 2020
+            },
+            "anchor_unanimity": {
+              "correct": 2825,
+              "wrong": 4,
+              "abstained": 2171
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 3690,
+              "wrong": 16,
+              "abstained": 1294
+            },
+            "observed_family_guard": {
+              "correct": 3690,
+              "wrong": 16,
+              "abstained": 1294
+            },
+            "anchor_agreement": {
+              "correct": 2956,
+              "wrong": 11,
+              "abstained": 2033
+            },
+            "anchor_unanimity": {
+              "correct": 2804,
+              "wrong": 4,
+              "abstained": 2192
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.95,
+      "missing": 0.3,
+      "sharedProbability": 0,
+      "assignmentError": 0.1,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 11038,
+          "wrong": 66,
+          "abstained": 3896
+        },
+        "observed_family_guard": {
+          "correct": 10787,
+          "wrong": 63,
+          "abstained": 4150
+        },
+        "anchor_agreement": {
+          "correct": 8801,
+          "wrong": 44,
+          "abstained": 6155
+        },
+        "anchor_unanimity": {
+          "correct": 8362,
+          "wrong": 17,
+          "abstained": 6621
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 3644,
+              "wrong": 30,
+              "abstained": 1326
+            },
+            "observed_family_guard": {
+              "correct": 3551,
+              "wrong": 29,
+              "abstained": 1420
+            },
+            "anchor_agreement": {
+              "correct": 2876,
+              "wrong": 22,
+              "abstained": 2102
+            },
+            "anchor_unanimity": {
+              "correct": 2733,
+              "wrong": 9,
+              "abstained": 2258
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 3704,
+              "wrong": 20,
+              "abstained": 1276
+            },
+            "observed_family_guard": {
+              "correct": 3627,
+              "wrong": 19,
+              "abstained": 1354
+            },
+            "anchor_agreement": {
+              "correct": 2969,
+              "wrong": 11,
+              "abstained": 2020
+            },
+            "anchor_unanimity": {
+              "correct": 2825,
+              "wrong": 4,
+              "abstained": 2171
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 3690,
+              "wrong": 16,
+              "abstained": 1294
+            },
+            "observed_family_guard": {
+              "correct": 3609,
+              "wrong": 15,
+              "abstained": 1376
+            },
+            "anchor_agreement": {
+              "correct": 2956,
+              "wrong": 11,
+              "abstained": 2033
+            },
+            "anchor_unanimity": {
+              "correct": 2804,
+              "wrong": 4,
+              "abstained": 2192
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.95,
+      "missing": 0.3,
+      "sharedProbability": 0,
+      "assignmentError": 0.3,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 11038,
+          "wrong": 66,
+          "abstained": 3896
+        },
+        "observed_family_guard": {
+          "correct": 10251,
+          "wrong": 52,
+          "abstained": 4697
+        },
+        "anchor_agreement": {
+          "correct": 8801,
+          "wrong": 44,
+          "abstained": 6155
+        },
+        "anchor_unanimity": {
+          "correct": 8362,
+          "wrong": 17,
+          "abstained": 6621
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 3644,
+              "wrong": 30,
+              "abstained": 1326
+            },
+            "observed_family_guard": {
+              "correct": 3356,
+              "wrong": 24,
+              "abstained": 1620
+            },
+            "anchor_agreement": {
+              "correct": 2876,
+              "wrong": 22,
+              "abstained": 2102
+            },
+            "anchor_unanimity": {
+              "correct": 2733,
+              "wrong": 9,
+              "abstained": 2258
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 3704,
+              "wrong": 20,
+              "abstained": 1276
+            },
+            "observed_family_guard": {
+              "correct": 3454,
+              "wrong": 17,
+              "abstained": 1529
+            },
+            "anchor_agreement": {
+              "correct": 2969,
+              "wrong": 11,
+              "abstained": 2020
+            },
+            "anchor_unanimity": {
+              "correct": 2825,
+              "wrong": 4,
+              "abstained": 2171
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 3690,
+              "wrong": 16,
+              "abstained": 1294
+            },
+            "observed_family_guard": {
+              "correct": 3441,
+              "wrong": 11,
+              "abstained": 1548
+            },
+            "anchor_agreement": {
+              "correct": 2956,
+              "wrong": 11,
+              "abstained": 2033
+            },
+            "anchor_unanimity": {
+              "correct": 2804,
+              "wrong": 4,
+              "abstained": 2192
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.95,
+      "missing": 0.3,
+      "sharedProbability": 0,
+      "assignmentError": 0.5,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 11038,
+          "wrong": 66,
+          "abstained": 3896
+        },
+        "observed_family_guard": {
+          "correct": 9729,
+          "wrong": 43,
+          "abstained": 5228
+        },
+        "anchor_agreement": {
+          "correct": 8801,
+          "wrong": 44,
+          "abstained": 6155
+        },
+        "anchor_unanimity": {
+          "correct": 8362,
+          "wrong": 17,
+          "abstained": 6621
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 3644,
+              "wrong": 30,
+              "abstained": 1326
+            },
+            "observed_family_guard": {
+              "correct": 3183,
+              "wrong": 21,
+              "abstained": 1796
+            },
+            "anchor_agreement": {
+              "correct": 2876,
+              "wrong": 22,
+              "abstained": 2102
+            },
+            "anchor_unanimity": {
+              "correct": 2733,
+              "wrong": 9,
+              "abstained": 2258
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 3704,
+              "wrong": 20,
+              "abstained": 1276
+            },
+            "observed_family_guard": {
+              "correct": 3281,
+              "wrong": 13,
+              "abstained": 1706
+            },
+            "anchor_agreement": {
+              "correct": 2969,
+              "wrong": 11,
+              "abstained": 2020
+            },
+            "anchor_unanimity": {
+              "correct": 2825,
+              "wrong": 4,
+              "abstained": 2171
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 3690,
+              "wrong": 16,
+              "abstained": 1294
+            },
+            "observed_family_guard": {
+              "correct": 3265,
+              "wrong": 9,
+              "abstained": 1726
+            },
+            "anchor_agreement": {
+              "correct": 2956,
+              "wrong": 11,
+              "abstained": 2033
+            },
+            "anchor_unanimity": {
+              "correct": 2804,
+              "wrong": 4,
+              "abstained": 2192
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.95,
+      "missing": 0.3,
+      "sharedProbability": 0.5,
+      "assignmentError": 0,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 10988,
+          "wrong": 244,
+          "abstained": 3768
+        },
+        "observed_family_guard": {
+          "correct": 9807,
+          "wrong": 48,
+          "abstained": 5145
+        },
+        "anchor_agreement": {
+          "correct": 8695,
+          "wrong": 40,
+          "abstained": 6265
+        },
+        "anchor_unanimity": {
+          "correct": 8471,
+          "wrong": 22,
+          "abstained": 6507
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 3625,
+              "wrong": 86,
+              "abstained": 1289
+            },
+            "observed_family_guard": {
+              "correct": 3204,
+              "wrong": 22,
+              "abstained": 1774
+            },
+            "anchor_agreement": {
+              "correct": 2835,
+              "wrong": 17,
+              "abstained": 2148
+            },
+            "anchor_unanimity": {
+              "correct": 2767,
+              "wrong": 10,
+              "abstained": 2223
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 3703,
+              "wrong": 73,
+              "abstained": 1224
+            },
+            "observed_family_guard": {
+              "correct": 3314,
+              "wrong": 10,
+              "abstained": 1676
+            },
+            "anchor_agreement": {
+              "correct": 2948,
+              "wrong": 10,
+              "abstained": 2042
+            },
+            "anchor_unanimity": {
+              "correct": 2866,
+              "wrong": 6,
+              "abstained": 2128
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 3660,
+              "wrong": 85,
+              "abstained": 1255
+            },
+            "observed_family_guard": {
+              "correct": 3289,
+              "wrong": 16,
+              "abstained": 1695
+            },
+            "anchor_agreement": {
+              "correct": 2912,
+              "wrong": 13,
+              "abstained": 2075
+            },
+            "anchor_unanimity": {
+              "correct": 2838,
+              "wrong": 6,
+              "abstained": 2156
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.95,
+      "missing": 0.3,
+      "sharedProbability": 0.5,
+      "assignmentError": 0.1,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 10988,
+          "wrong": 244,
+          "abstained": 3768
+        },
+        "observed_family_guard": {
+          "correct": 9809,
+          "wrong": 66,
+          "abstained": 5125
+        },
+        "anchor_agreement": {
+          "correct": 8695,
+          "wrong": 40,
+          "abstained": 6265
+        },
+        "anchor_unanimity": {
+          "correct": 8471,
+          "wrong": 22,
+          "abstained": 6507
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 3625,
+              "wrong": 86,
+              "abstained": 1289
+            },
+            "observed_family_guard": {
+              "correct": 3207,
+              "wrong": 23,
+              "abstained": 1770
+            },
+            "anchor_agreement": {
+              "correct": 2835,
+              "wrong": 17,
+              "abstained": 2148
+            },
+            "anchor_unanimity": {
+              "correct": 2767,
+              "wrong": 10,
+              "abstained": 2223
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 3703,
+              "wrong": 73,
+              "abstained": 1224
+            },
+            "observed_family_guard": {
+              "correct": 3307,
+              "wrong": 17,
+              "abstained": 1676
+            },
+            "anchor_agreement": {
+              "correct": 2948,
+              "wrong": 10,
+              "abstained": 2042
+            },
+            "anchor_unanimity": {
+              "correct": 2866,
+              "wrong": 6,
+              "abstained": 2128
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 3660,
+              "wrong": 85,
+              "abstained": 1255
+            },
+            "observed_family_guard": {
+              "correct": 3295,
+              "wrong": 26,
+              "abstained": 1679
+            },
+            "anchor_agreement": {
+              "correct": 2912,
+              "wrong": 13,
+              "abstained": 2075
+            },
+            "anchor_unanimity": {
+              "correct": 2838,
+              "wrong": 6,
+              "abstained": 2156
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.95,
+      "missing": 0.3,
+      "sharedProbability": 0.5,
+      "assignmentError": 0.3,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 10988,
+          "wrong": 244,
+          "abstained": 3768
+        },
+        "observed_family_guard": {
+          "correct": 9739,
+          "wrong": 105,
+          "abstained": 5156
+        },
+        "anchor_agreement": {
+          "correct": 8695,
+          "wrong": 40,
+          "abstained": 6265
+        },
+        "anchor_unanimity": {
+          "correct": 8471,
+          "wrong": 22,
+          "abstained": 6507
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 3625,
+              "wrong": 86,
+              "abstained": 1289
+            },
+            "observed_family_guard": {
+              "correct": 3176,
+              "wrong": 36,
+              "abstained": 1788
+            },
+            "anchor_agreement": {
+              "correct": 2835,
+              "wrong": 17,
+              "abstained": 2148
+            },
+            "anchor_unanimity": {
+              "correct": 2767,
+              "wrong": 10,
+              "abstained": 2223
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 3703,
+              "wrong": 73,
+              "abstained": 1224
+            },
+            "observed_family_guard": {
+              "correct": 3277,
+              "wrong": 29,
+              "abstained": 1694
+            },
+            "anchor_agreement": {
+              "correct": 2948,
+              "wrong": 10,
+              "abstained": 2042
+            },
+            "anchor_unanimity": {
+              "correct": 2866,
+              "wrong": 6,
+              "abstained": 2128
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 3660,
+              "wrong": 85,
+              "abstained": 1255
+            },
+            "observed_family_guard": {
+              "correct": 3286,
+              "wrong": 40,
+              "abstained": 1674
+            },
+            "anchor_agreement": {
+              "correct": 2912,
+              "wrong": 13,
+              "abstained": 2075
+            },
+            "anchor_unanimity": {
+              "correct": 2838,
+              "wrong": 6,
+              "abstained": 2156
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.95,
+      "missing": 0.3,
+      "sharedProbability": 0.5,
+      "assignmentError": 0.5,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 10988,
+          "wrong": 244,
+          "abstained": 3768
+        },
+        "observed_family_guard": {
+          "correct": 9745,
+          "wrong": 144,
+          "abstained": 5111
+        },
+        "anchor_agreement": {
+          "correct": 8695,
+          "wrong": 40,
+          "abstained": 6265
+        },
+        "anchor_unanimity": {
+          "correct": 8471,
+          "wrong": 22,
+          "abstained": 6507
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 3625,
+              "wrong": 86,
+              "abstained": 1289
+            },
+            "observed_family_guard": {
+              "correct": 3184,
+              "wrong": 53,
+              "abstained": 1763
+            },
+            "anchor_agreement": {
+              "correct": 2835,
+              "wrong": 17,
+              "abstained": 2148
+            },
+            "anchor_unanimity": {
+              "correct": 2767,
+              "wrong": 10,
+              "abstained": 2223
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 3703,
+              "wrong": 73,
+              "abstained": 1224
+            },
+            "observed_family_guard": {
+              "correct": 3283,
+              "wrong": 39,
+              "abstained": 1678
+            },
+            "anchor_agreement": {
+              "correct": 2948,
+              "wrong": 10,
+              "abstained": 2042
+            },
+            "anchor_unanimity": {
+              "correct": 2866,
+              "wrong": 6,
+              "abstained": 2128
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 3660,
+              "wrong": 85,
+              "abstained": 1255
+            },
+            "observed_family_guard": {
+              "correct": 3278,
+              "wrong": 52,
+              "abstained": 1670
+            },
+            "anchor_agreement": {
+              "correct": 2912,
+              "wrong": 13,
+              "abstained": 2075
+            },
+            "anchor_unanimity": {
+              "correct": 2838,
+              "wrong": 6,
+              "abstained": 2156
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.95,
+      "missing": 0.3,
+      "sharedProbability": 1,
+      "assignmentError": 0,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 10934,
+          "wrong": 403,
+          "abstained": 3663
+        },
+        "observed_family_guard": {
+          "correct": 8588,
+          "wrong": 34,
+          "abstained": 6378
+        },
+        "anchor_agreement": {
+          "correct": 8588,
+          "wrong": 34,
+          "abstained": 6378
+        },
+        "anchor_unanimity": {
+          "correct": 8588,
+          "wrong": 34,
+          "abstained": 6378
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 3606,
+              "wrong": 130,
+              "abstained": 1264
+            },
+            "observed_family_guard": {
+              "correct": 2796,
+              "wrong": 13,
+              "abstained": 2191
+            },
+            "anchor_agreement": {
+              "correct": 2796,
+              "wrong": 13,
+              "abstained": 2191
+            },
+            "anchor_unanimity": {
+              "correct": 2796,
+              "wrong": 13,
+              "abstained": 2191
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 3679,
+              "wrong": 143,
+              "abstained": 1178
+            },
+            "observed_family_guard": {
+              "correct": 2912,
+              "wrong": 10,
+              "abstained": 2078
+            },
+            "anchor_agreement": {
+              "correct": 2912,
+              "wrong": 10,
+              "abstained": 2078
+            },
+            "anchor_unanimity": {
+              "correct": 2912,
+              "wrong": 10,
+              "abstained": 2078
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 3649,
+              "wrong": 130,
+              "abstained": 1221
+            },
+            "observed_family_guard": {
+              "correct": 2880,
+              "wrong": 11,
+              "abstained": 2109
+            },
+            "anchor_agreement": {
+              "correct": 2880,
+              "wrong": 11,
+              "abstained": 2109
+            },
+            "anchor_unanimity": {
+              "correct": 2880,
+              "wrong": 11,
+              "abstained": 2109
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.95,
+      "missing": 0.3,
+      "sharedProbability": 1,
+      "assignmentError": 0.1,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 10934,
+          "wrong": 403,
+          "abstained": 3663
+        },
+        "observed_family_guard": {
+          "correct": 8800,
+          "wrong": 68,
+          "abstained": 6132
+        },
+        "anchor_agreement": {
+          "correct": 8588,
+          "wrong": 34,
+          "abstained": 6378
+        },
+        "anchor_unanimity": {
+          "correct": 8588,
+          "wrong": 34,
+          "abstained": 6378
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 3606,
+              "wrong": 130,
+              "abstained": 1264
+            },
+            "observed_family_guard": {
+              "correct": 2880,
+              "wrong": 23,
+              "abstained": 2097
+            },
+            "anchor_agreement": {
+              "correct": 2796,
+              "wrong": 13,
+              "abstained": 2191
+            },
+            "anchor_unanimity": {
+              "correct": 2796,
+              "wrong": 13,
+              "abstained": 2191
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 3679,
+              "wrong": 143,
+              "abstained": 1178
+            },
+            "observed_family_guard": {
+              "correct": 2977,
+              "wrong": 22,
+              "abstained": 2001
+            },
+            "anchor_agreement": {
+              "correct": 2912,
+              "wrong": 10,
+              "abstained": 2078
+            },
+            "anchor_unanimity": {
+              "correct": 2912,
+              "wrong": 10,
+              "abstained": 2078
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 3649,
+              "wrong": 130,
+              "abstained": 1221
+            },
+            "observed_family_guard": {
+              "correct": 2943,
+              "wrong": 23,
+              "abstained": 2034
+            },
+            "anchor_agreement": {
+              "correct": 2880,
+              "wrong": 11,
+              "abstained": 2109
+            },
+            "anchor_unanimity": {
+              "correct": 2880,
+              "wrong": 11,
+              "abstained": 2109
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.95,
+      "missing": 0.3,
+      "sharedProbability": 1,
+      "assignmentError": 0.3,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 10934,
+          "wrong": 403,
+          "abstained": 3663
+        },
+        "observed_family_guard": {
+          "correct": 9278,
+          "wrong": 150,
+          "abstained": 5572
+        },
+        "anchor_agreement": {
+          "correct": 8588,
+          "wrong": 34,
+          "abstained": 6378
+        },
+        "anchor_unanimity": {
+          "correct": 8588,
+          "wrong": 34,
+          "abstained": 6378
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 3606,
+              "wrong": 130,
+              "abstained": 1264
+            },
+            "observed_family_guard": {
+              "correct": 3052,
+              "wrong": 49,
+              "abstained": 1899
+            },
+            "anchor_agreement": {
+              "correct": 2796,
+              "wrong": 13,
+              "abstained": 2191
+            },
+            "anchor_unanimity": {
+              "correct": 2796,
+              "wrong": 13,
+              "abstained": 2191
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 3679,
+              "wrong": 143,
+              "abstained": 1178
+            },
+            "observed_family_guard": {
+              "correct": 3138,
+              "wrong": 45,
+              "abstained": 1817
+            },
+            "anchor_agreement": {
+              "correct": 2912,
+              "wrong": 10,
+              "abstained": 2078
+            },
+            "anchor_unanimity": {
+              "correct": 2912,
+              "wrong": 10,
+              "abstained": 2078
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 3649,
+              "wrong": 130,
+              "abstained": 1221
+            },
+            "observed_family_guard": {
+              "correct": 3088,
+              "wrong": 56,
+              "abstained": 1856
+            },
+            "anchor_agreement": {
+              "correct": 2880,
+              "wrong": 11,
+              "abstained": 2109
+            },
+            "anchor_unanimity": {
+              "correct": 2880,
+              "wrong": 11,
+              "abstained": 2109
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.95,
+      "missing": 0.3,
+      "sharedProbability": 1,
+      "assignmentError": 0.5,
+      "n": 15000,
+      "counts": {
+        "majority": {
+          "correct": 10934,
+          "wrong": 403,
+          "abstained": 3663
+        },
+        "observed_family_guard": {
+          "correct": 9721,
+          "wrong": 231,
+          "abstained": 5048
+        },
+        "anchor_agreement": {
+          "correct": 8588,
+          "wrong": 34,
+          "abstained": 6378
+        },
+        "anchor_unanimity": {
+          "correct": 8588,
+          "wrong": 34,
+          "abstained": 6378
+        }
+      },
+      "seedResults": [
+        {
+          "seed": 9132027,
+          "counts": {
+            "majority": {
+              "correct": 3606,
+              "wrong": 130,
+              "abstained": 1264
+            },
+            "observed_family_guard": {
+              "correct": 3200,
+              "wrong": 76,
+              "abstained": 1724
+            },
+            "anchor_agreement": {
+              "correct": 2796,
+              "wrong": 13,
+              "abstained": 2191
+            },
+            "anchor_unanimity": {
+              "correct": 2796,
+              "wrong": 13,
+              "abstained": 2191
+            }
+          }
+        },
+        {
+          "seed": 9132028,
+          "counts": {
+            "majority": {
+              "correct": 3679,
+              "wrong": 143,
+              "abstained": 1178
+            },
+            "observed_family_guard": {
+              "correct": 3288,
+              "wrong": 76,
+              "abstained": 1636
+            },
+            "anchor_agreement": {
+              "correct": 2912,
+              "wrong": 10,
+              "abstained": 2078
+            },
+            "anchor_unanimity": {
+              "correct": 2912,
+              "wrong": 10,
+              "abstained": 2078
+            }
+          }
+        },
+        {
+          "seed": 9132029,
+          "counts": {
+            "majority": {
+              "correct": 3649,
+              "wrong": 130,
+              "abstained": 1221
+            },
+            "observed_family_guard": {
+              "correct": 3233,
+              "wrong": 79,
+              "abstained": 1688
+            },
+            "anchor_agreement": {
+              "correct": 2880,
+              "wrong": 11,
+              "abstained": 2109
+            },
+            "anchor_unanimity": {
+              "correct": 2880,
+              "wrong": 11,
+              "abstained": 2109
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "limitations": "Synthetic independent anchor C assumed; true reliability, dependencies and family labels not inferred. Reused seeded cases across conditions, not independent samples. No oracle-prefilled correct answers. Compare full-correct fraction, wrong fraction and coverage; no real-event performance claim.",
+  "source_commit": "d9357a2ed999c3dc646ee3502a27627334ca3148",
+  "source_blob": "ea00fb2a4e9f22e38cb47baaf1084e2dd38c0460",
+  "execution": "Actual JavaScript execution in tool runtime of exact readback source; standalone CLI wrapper not executed."
+}
