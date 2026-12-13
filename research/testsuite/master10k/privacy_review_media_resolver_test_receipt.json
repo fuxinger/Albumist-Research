@@ -1,0 +1,53 @@
+{
+  "schema": "albumist-local-synthetic-test-receipt-v1",
+  "source_commit": "6d76073ca5873960a2d9f68e4c2ae5ac1b2c4e7a",
+  "source_blobs": {
+    "privacy_review_importer.py": "c9a40ab801d68e77f69bbdcc784f45da41a8af33",
+    "privacy_review_media_resolver.py": "8c752d2c5b618e5e38acc25322ff65c5b09786d7",
+    "test_privacy_review_media_resolver.py": "38302b1f7268e64295d539ffb5d6acde96b2b8cf"
+  },
+  "execution": "local container, git hash-object verified against GitHub source blobs",
+  "python": "3.13.5",
+  "command": "python -m unittest -v test_privacy_review_media_resolver",
+  "tests": [
+    {
+      "name": "test_duplicate_retained",
+      "result": "ok"
+    },
+    {
+      "name": "test_holdout_rejected_even_when_pinned",
+      "result": "ok"
+    },
+    {
+      "name": "test_manifest_tamper",
+      "result": "ok"
+    },
+    {
+      "name": "test_mapping_tamper",
+      "result": "ok"
+    },
+    {
+      "name": "test_other_slot",
+      "result": "ok"
+    },
+    {
+      "name": "test_own_slot_no_return",
+      "result": "ok"
+    },
+    {
+      "name": "test_packet_tamper",
+      "result": "ok"
+    },
+    {
+      "name": "test_unknown_principal",
+      "result": "ok"
+    },
+    {
+      "name": "test_wrong_bytes_not_displayed",
+      "result": "ok"
+    }
+  ],
+  "duration_seconds": 0.007,
+  "exit_code": 0,
+  "limitations": "Synthetic bytes and local callback fixtures only. No real media reader or local display installed; trusted principal, receipt pins and access layer still required. No real reviews, provider dispatch, photo export or scientific admission."
+}

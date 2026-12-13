@@ -1,0 +1,50 @@
+{
+  "schema": "albumist-local-synthetic-test-receipt-v1",
+  "source_commit": "4732894c8cb5e2b2ba0473ccedb6c544f1265f2a",
+  "source_blobs": {
+    "privacy_review_authenticated.py": "7b1b622337cb265df9454e17791d743170dcac84",
+    "privacy_review_corpus_reader.py": "b95bdc581c5c534b7a2de693f86c76cd4e6f6bb3",
+    "privacy_review_importer.py": "c9a40ab801d68e77f69bbdcc784f45da41a8af33",
+    "privacy_review_media_resolver.py": "8c752d2c5b618e5e38acc25322ff65c5b09786d7",
+    "privacy_review_receipt_handoff.py": "c1aa5e27cc8f929538f252869c493331b2519a48",
+    "privacy_review_session.py": "0a32b241b32c1f92e43fb2abe741f1b4c90dde1f",
+    "test_privacy_review_session.py": "55040c0e788336409fd33a506864d93be6c9c0a4"
+  },
+  "execution": "local container, git hash-object verified for all seven files",
+  "python": "3.13.5",
+  "sqlite": "3.46.1",
+  "command": "python -m unittest -v test_privacy_review_session",
+  "tests": [
+    {
+      "name": "test_failed_display_cannot_decide",
+      "result": "ok"
+    },
+    {
+      "name": "test_incomplete_and_cancel",
+      "result": "ok"
+    },
+    {
+      "name": "test_only_active_token_and_valid_decision",
+      "result": "ok"
+    },
+    {
+      "name": "test_other_slot_and_no_view",
+      "result": "ok"
+    },
+    {
+      "name": "test_two_sessions_to_ledger",
+      "result": "ok"
+    },
+    {
+      "name": "test_unknown_principal",
+      "result": "ok"
+    },
+    {
+      "name": "test_wrong_signer_and_retry",
+      "result": "ok"
+    }
+  ],
+  "duration_seconds": 0.04,
+  "exit_code": 0,
+  "limitations": "Synthetic file bytes, local display callback fixture, synthetic identities and keys; no real GUI or production installation, no authorized reviewer access or real decisions, no photo export, provider dispatch or scientific admission."
+}

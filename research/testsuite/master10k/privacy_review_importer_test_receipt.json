@@ -1,0 +1,49 @@
+{
+  "schema": "albumist-local-synthetic-test-receipt-v1",
+  "source_commit": "5eaa7e72a87ccbfa0dc6ac7fa8d91ccd21f45548",
+  "source_blobs": {
+    "privacy_review_importer.py": "c9a40ab801d68e77f69bbdcc784f45da41a8af33",
+    "test_privacy_review_importer.py": "edb4d2453a1f705e84a2162c5f2d3b86ef65b3e2"
+  },
+  "execution": "local container; reconstructed readback bytes verified with git hash-object",
+  "python": "3.13.5",
+  "sqlite": "3.46.1",
+  "command": "python -m unittest -v test_privacy_review_importer",
+  "tests": [
+    {
+      "name": "test_duplicate_json_key",
+      "result": "ok"
+    },
+    {
+      "name": "test_independent_media_decisions",
+      "result": "ok"
+    },
+    {
+      "name": "test_missing_token",
+      "result": "ok"
+    },
+    {
+      "name": "test_partial_insert_rollback",
+      "result": "ok"
+    },
+    {
+      "name": "test_replay",
+      "result": "ok"
+    },
+    {
+      "name": "test_tampered_mapping",
+      "result": "ok"
+    },
+    {
+      "name": "test_tampered_packet",
+      "result": "ok"
+    },
+    {
+      "name": "test_wrong_identity",
+      "result": "ok"
+    }
+  ],
+  "duration_seconds": 0.033,
+  "exit_code": 0,
+  "scope": "synthetic only; no actual reviewer authentication, real decisions, provider dispatch or scientific admission"
+}

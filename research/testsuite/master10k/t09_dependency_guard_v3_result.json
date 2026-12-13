@@ -1,0 +1,277 @@
+{
+  "source_commit": "cf690da856f259ddd23f0e42d5dff4637bdca647",
+  "source_blob": "b4a360f8beb2370bd8f9e66cb0ae50054321ff62",
+  "execution": "Actual JavaScript execution in tool runtime of the same experiment function serialized into the verified source; standalone CLI wrapper not executed.",
+  "synthetic_only": true,
+  "scientific_release": false,
+  "holdout_used": false,
+  "scenarios": 12,
+  "decisions": 360000,
+  "results": [
+    {
+      "p": 0.65,
+      "missing": 0,
+      "shared": false,
+      "counts": {
+        "agreement": {
+          "correct": 6479,
+          "wrong": 732,
+          "abstained": 2789
+        },
+        "family_guard": {
+          "correct": 6479,
+          "wrong": 732,
+          "abstained": 2789
+        },
+        "three_family": {
+          "correct": 5597,
+          "wrong": 271,
+          "abstained": 4132
+        }
+      }
+    },
+    {
+      "p": 0.65,
+      "missing": 0,
+      "shared": true,
+      "counts": {
+        "agreement": {
+          "correct": 7947,
+          "wrong": 2053,
+          "abstained": 0
+        },
+        "family_guard": {
+          "correct": 6554,
+          "wrong": 747,
+          "abstained": 2699
+        },
+        "three_family": {
+          "correct": 4000,
+          "wrong": 0,
+          "abstained": 6000
+        }
+      }
+    },
+    {
+      "p": 0.65,
+      "missing": 0.3,
+      "shared": false,
+      "counts": {
+        "agreement": {
+          "correct": 5165,
+          "wrong": 351,
+          "abstained": 4484
+        },
+        "family_guard": {
+          "correct": 5165,
+          "wrong": 351,
+          "abstained": 4484
+        },
+        "three_family": {
+          "correct": 4517,
+          "wrong": 97,
+          "abstained": 5386
+        }
+      }
+    },
+    {
+      "p": 0.65,
+      "missing": 0.3,
+      "shared": true,
+      "counts": {
+        "agreement": {
+          "correct": 5880,
+          "wrong": 1027,
+          "abstained": 3093
+        },
+        "family_guard": {
+          "correct": 5614,
+          "wrong": 475,
+          "abstained": 3911
+        },
+        "three_family": {
+          "correct": 4000,
+          "wrong": 0,
+          "abstained": 6000
+        }
+      }
+    },
+    {
+      "p": 0.8,
+      "missing": 0,
+      "shared": false,
+      "counts": {
+        "agreement": {
+          "correct": 7836,
+          "wrong": 241,
+          "abstained": 1923
+        },
+        "family_guard": {
+          "correct": 7836,
+          "wrong": 241,
+          "abstained": 1923
+        },
+        "three_family": {
+          "correct": 7038,
+          "wrong": 46,
+          "abstained": 2916
+        }
+      }
+    },
+    {
+      "p": 0.8,
+      "missing": 0,
+      "shared": true,
+      "counts": {
+        "agreement": {
+          "correct": 8844,
+          "wrong": 1156,
+          "abstained": 0
+        },
+        "family_guard": {
+          "correct": 7846,
+          "wrong": 226,
+          "abstained": 1928
+        },
+        "three_family": {
+          "correct": 4000,
+          "wrong": 0,
+          "abstained": 6000
+        }
+      }
+    },
+    {
+      "p": 0.8,
+      "missing": 0.3,
+      "shared": false,
+      "counts": {
+        "agreement": {
+          "correct": 5834,
+          "wrong": 119,
+          "abstained": 4047
+        },
+        "family_guard": {
+          "correct": 5834,
+          "wrong": 119,
+          "abstained": 4047
+        },
+        "three_family": {
+          "correct": 4994,
+          "wrong": 20,
+          "abstained": 4986
+        }
+      }
+    },
+    {
+      "p": 0.8,
+      "missing": 0.3,
+      "shared": true,
+      "counts": {
+        "agreement": {
+          "correct": 6331,
+          "wrong": 576,
+          "abstained": 3093
+        },
+        "family_guard": {
+          "correct": 6400,
+          "wrong": 145,
+          "abstained": 3455
+        },
+        "three_family": {
+          "correct": 4000,
+          "wrong": 0,
+          "abstained": 6000
+        }
+      }
+    },
+    {
+      "p": 0.95,
+      "missing": 0,
+      "shared": false,
+      "counts": {
+        "agreement": {
+          "correct": 9392,
+          "wrong": 14,
+          "abstained": 594
+        },
+        "family_guard": {
+          "correct": 9392,
+          "wrong": 14,
+          "abstained": 594
+        },
+        "three_family": {
+          "correct": 9134,
+          "wrong": 0,
+          "abstained": 866
+        }
+      }
+    },
+    {
+      "p": 0.95,
+      "missing": 0,
+      "shared": true,
+      "counts": {
+        "agreement": {
+          "correct": 9698,
+          "wrong": 302,
+          "abstained": 0
+        },
+        "family_guard": {
+          "correct": 9431,
+          "wrong": 14,
+          "abstained": 555
+        },
+        "three_family": {
+          "correct": 4000,
+          "wrong": 0,
+          "abstained": 6000
+        }
+      }
+    },
+    {
+      "p": 0.95,
+      "missing": 0.3,
+      "shared": false,
+      "counts": {
+        "agreement": {
+          "correct": 6613,
+          "wrong": 8,
+          "abstained": 3379
+        },
+        "family_guard": {
+          "correct": 6613,
+          "wrong": 8,
+          "abstained": 3379
+        },
+        "three_family": {
+          "correct": 5718,
+          "wrong": 0,
+          "abstained": 4282
+        }
+      }
+    },
+    {
+      "p": 0.95,
+      "missing": 0.3,
+      "shared": true,
+      "counts": {
+        "agreement": {
+          "correct": 6758,
+          "wrong": 149,
+          "abstained": 3093
+        },
+        "family_guard": {
+          "correct": 7437,
+          "wrong": 8,
+          "abstained": 2555
+        },
+        "three_family": {
+          "correct": 4000,
+          "wrong": 0,
+          "abstained": 6000
+        }
+      }
+    }
+  ],
+  "limitations": "Assumed correct family labels and independent third signal; baseline unambiguous truth constructed. No empirical reliability or scientific admission."
+}
