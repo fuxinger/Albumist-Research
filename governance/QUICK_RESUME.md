@@ -269,3 +269,6 @@ Actual detached integration run eada1912-4617-4ec2-900d-89ac1a3ef4ea accepted pe
 
 ### Optimization integration lease CLOSED — 2026-12-13
 Actual Deepnote terminal success 12:12:53Z, 20 pinned source blobs, 83 headless +2 decode tests passed, SQLite ResourceWarnings observed; virtual GUI not available there. Exact GUI and test source blobs locally checked under Xvfb, 7/7 passed (two decode controls repeated). 90 distinct methods /92 actual executions. Receipt branch `collab/optimization-followup-20261213` commit 621c48289ee6908210ecc7ad1c3215c3792ffb7b blob 9ad73817f215267a73c5492d03053ccfc607a9d3. Exact safe quota block restored and readback sha256:ca446c76f0e17b478837880eef3cd2ab48b341326468e1dc2e521e324defa1c0. No data admission, real reviewer, paid resource or deployment. Correct connection lifecycle warnings before merging; no repeat unchanged.
+
+## Foreground changed-source SQLite regression lease RESERVED
+Explicit connection closure implemented in draft store and affected synthetic fixtures; local virtual-display additional resume test passed. Existing Basic free available, editor stopped, complete run history idle and safe block exact verified. One changed-source detached read-only regression, snapshot 88ca7349639517f995b0b61af782d5e612d82ff1, no GPU/TPU, real photos or new cost. Foreground owns block; restore after terminal; no overlap.
