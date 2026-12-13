@@ -1,0 +1,20 @@
+{
+  "schema": "albumist-resource-advice-controls-v1",
+  "python": "3.13.5",
+  "sampling_source_commit": "424b8db0efa532b95301ad15ecbf29a3b09e1c61",
+  "sampling_source_blob": "a905f8617b79713e292d90037ee579e36be09162",
+  "sampling_controls": 8,
+  "advice_source_commit": "94f06e8134afd21b99b168f05d36e3051c59e4a6",
+  "advice_source_blob": "90e19a1235460e44d2bb12d0d12982a048e78c49",
+  "advice_controls": 14,
+  "failures": 0,
+  "synthetic_only": true,
+  "live_worker_inventory_verified": false,
+  "actual_server_measurement_verified": false,
+  "dispatch_authorized": false,
+  "limitations": [
+    "Both test groups executed locally against synthetic fixtures, not a server benchmark.",
+    "Candidate only; no live job scheduling or thread changes. Thresholds and reserves provisional.",
+    "Verified current lease inventory, effective CPU quota, cost policy and measured job profile required."
+  ]
+}
