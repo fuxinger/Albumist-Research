@@ -1,0 +1,52 @@
+{
+  "schema": "albumist-local-synthetic-test-receipt-v1",
+  "source_commit": "e68cd2bbb8c4a8bb40a396312702ae297a088cc4",
+  "source_blobs": {
+    "privacy_review_corpus_reader.py": "b95bdc581c5c534b7a2de693f86c76cd4e6f6bb3",
+    "test_privacy_review_corpus_reader.py": "9ad1331ecab8ed2c0d5962269df6d37bff7f36bf"
+  },
+  "execution": "local container, reconstructed files verified by git hash-object against immutable GitHub readbacks",
+  "python": "3.13.5",
+  "command": "python -m unittest -v test_privacy_review_corpus_reader",
+  "tests": [
+    {
+      "name": "test_changed_object",
+      "result": "ok"
+    },
+    {
+      "name": "test_directory_symlink",
+      "result": "ok"
+    },
+    {
+      "name": "test_fifo_rejected",
+      "result": "ok"
+    },
+    {
+      "name": "test_file_symlink",
+      "result": "ok"
+    },
+    {
+      "name": "test_holdout_and_duplicate_rejected",
+      "result": "ok"
+    },
+    {
+      "name": "test_other_hash_and_traversal",
+      "result": "ok"
+    },
+    {
+      "name": "test_oversize_rejected",
+      "result": "ok"
+    },
+    {
+      "name": "test_read_existing_object",
+      "result": "ok"
+    },
+    {
+      "name": "test_wrong_manifest_pin",
+      "result": "ok"
+    }
+  ],
+  "duration_seconds": 0.018,
+  "exit_code": 0,
+  "limitations": "Synthetic filesystem only; actual OCI corpus not accessed. Trusted local root and manifest pin and authorized reviewer display still required. No installation, photo export, provider dispatch or scientific admission."
+}
