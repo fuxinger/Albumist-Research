@@ -1,0 +1,32 @@
+# T07 independent OCR comparison protocol (pre-data-access candidate)
+2026-12-13. Post-audit-freeze research; no new media admitted or downloaded.
+This is a fixed methodological baseline, not a release approval, trained-model qualification, or a claim that the candidate sources already form independent holdouts.
+
+## Questions and fixed arms
+Primary question: Does the previously observed reduction in German historical Fraktur line OCR errors reproduce on a separate publisher collection, with acceptable measured overhead?
+Development evidence: actual live Mannheim comparison, terminal blob e4dda65a7518dc529da549eeae019827f63ce9c7; 1,552 lines, same previously used development set; CER 14.3432% fixed vs 10.7800% cascade. Do not mix those development rows with external validation.
+Fixed source: research/provider/oci_trial_master_v1/tasks/t07_ocr_live_cascade_v1.py, commit 8230aa35fc6e992f177df04e7150e5f9d2c87d65, blob f8f3ecd188586fa5c021b51187676142db993133.
+- Arm A: Tesseract frk --psm 13 --oem 1.
+- Arm B: Tesseract frk --psm 7 --oem 1; invoke frk --psm 13 --oem 1 only if the first call fails technically or yields empty normalized output. No reference-dependent routing.
+- Binary SHA256 cb46b11c26e56927c6c4774db69aa9cff0e1b317616523282f036b55d8752b27; frk traineddata SHA256 7cd1b541e9d3884b9546a7d292c4f349cdb45ff646b4b43166dfc5099a8ad1a1. Pin all actual runtime dependencies and crop/decoder versions before execution; executable and weight checks alone are not complete environment authenticity.
+- Same input bytes per arm; retain all technical failures, record failed first attempts, fallback calls and unrecovered failures separately. Timeout per engine call 12s, strict UTF-8, max output 16,384 bytes, one OMP thread. Identical bounded resource conditions and balanced arm execution order, record actual time including fallback; do not infer native iPhone latency from Linux.
+- Normalize references/predictions with Unicode NFC, whitespace collapsed to one space and trimmed; preserve case, punctuation, historical glyphs and diacritics. Report any incompatibility of published transcription conventions before inference. No silently changed normalization after looking at scores.
+
+## Reference qualification — fail closed
+Candidate sources listed in INDEPENDENT_REFERENCE_CANDIDATES_20261213.md. BnL original resource 1.8 GB per government catalog, marked unavailable by that catalog at source check; direct URL reachability not yet established. BnL terms require included copyright notice; original collection public domain/CC0, separate positive privacy basis still required. Metadata-only task t07-independent-reference-metadata-v1 probes official archive HEAD, official catalog JSON, alternative BigLAM mirror metadata and two Zenodo record APIs. No media GET, archive range requests or image viewing. Any mirror must demonstrate exact correspondence to publisher content, reference identity and preserved source grouping; do not treat a mirror as a new independent collection.
+For Berlin State Library record 2583866, published 50 pages, PAGE-XML references and full/binary TIFF archives; rights field not resolved from visible record. GT4HistOCR record 1344132 remains candidate; check subcorpus rights and overlap, not just dataset headline.
+Prior to any qualification of a real asset: document exact publisher/asset/revision/license and copyright notice, positive lawful privacy scope, source provenance and reference validity, archive checksum and byte integrity, decode bounds, unique document/source/issue and duplicate groups. Publisher metadata is not alone proof of privacy approval. No manual image/film/frame review. Exclude unresolved rows. No transfer of private or derived private media. Do not download/process media outside the approved scope.
+Seal evaluation membership with deterministic manifest and hash prior to inference; keep known Mannheim development sources and any discovered duplicate/reprinted material outside evaluation. Establish training overlap status for the exact engine/weights; if unknown label this limitation and avoid claiming training-independent holdout. Use publisher typography and language metadata for strata; unknown language stays unknown, not inferred from OCR output. Primary population only verified German Fraktur; other fonts/languages separately descriptive. If source group identity or reference conventions cannot be validated, block the independent confirmatory claim. Do not use any existing sealed holdout during preflight.
+
+## Measures and interpretation
+Primary endpoint: paired aggregate micro CER (sum character edit distances / sum reference characters). Secondary WER, exact-line rate, empty output, failure and fallback rates, engine calls and latency distributions (median/p95), total throughput. Report absolute CER difference and relative reduction only with positive baseline denominator. Preserve failures in denominators; report actual references and numerator/denominator totals as non-identifying aggregates. Report group-level distribution, not just pooled line counts.
+Use paired resampling by independently identified newspaper issue or stronger source/duplicate grouping; report paired group-bootstrap interval conditional on qualified collection, not population certainty. Predeclare resampling seed, number of repetitions and analysis code before seal. If too few independent groups, report descriptive results only, no false precision. Sample size and composition must follow task-specific sufficiency under current REVIEWED_SAMPLE_PLAN rather than legacy universal quotas. Separate technical reproducibility, independent collection replication and eventual scientific/product acceptance. Report negative results and resource overhead. No product pass or native claim without further validation.
+No method selection on evaluation scores: any subsequent revised cascade is a new development hypothesis requiring fresh independent evaluation sources. Freeze this document and exact executable before qualified evaluation. Any necessary changes before seal must be versioned and justified; after seal no silent changes.
+
+Sources checked:
+https://data.bnl.lu/data/historical-newspapers/
+https://data.bnl.lu/data/rights/
+https://data.public.lu/en/datasets/digitised-luxembourg-historical-newspapers-journaux-historiques-luxembourgeois-numerises/
+https://huggingface.co/datasets/biglam/bnl_ground_truth_newspapers_before_1878
+https://zenodo.org/records/2583866
+https://zenodo.org/records/1344132 (not accessible during web check).
