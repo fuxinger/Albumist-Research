@@ -25,7 +25,8 @@ class ReviewPanel:
         self.root = root
         self.sign_local = sign_local
         self.session = session_factory(self.display)
-        self.tokens = self.session.tokens()
+        self.tokens = self.session.pending_tokens()
+        self.previous, self.total = self.session.progress()
         self.index = 0
         self.image = self.photo = None
         self.fit = True
@@ -52,7 +53,7 @@ class ReviewPanel:
         tk.Button(controls, text="Fit / 1:1", command=self.zoom).pack(side="left")
         tk.Button(controls, text="Retry view", command=self.show).pack(side="left")
         tk.Button(controls, text="Submit complete review", command=self.submit).pack(side="left")
-        tk.Button(controls, text="Cancel", command=self.cancel).pack(side="right")
+        tk.Button(controls, text="Close session", command=self.cancel).pack(side="right")
         root.protocol("WM_DELETE_WINDOW", self.cancel)
         self.show()
 
@@ -105,7 +106,7 @@ class ReviewPanel:
             self.status.set("Local display unavailable; retry or cancel")
             return
         self.enable(True)
-        self.status.set(f"Item {self.index + 1} of {len(self.tokens)}")
+        self.status.set(f"Item {self.previous + self.index + 1} of {self.total}")
 
     def decide(self, decision):
         if not self.ready or self.closed:
