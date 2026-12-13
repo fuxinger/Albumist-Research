@@ -1,0 +1,31 @@
+{
+  "schema": "albumist-optimization-integration-v1",
+  "tested_source": "e18f0643a8186e60d5d5dc049250a922f91ce492",
+  "runner_blob": "4bf5c018af5c443c6abec1a049bc9871c00f5fbd",
+  "synthetic_only": true,
+  "headless": {
+    "python": "3.13.18",
+    "source_blobs_verified": 20,
+    "tests": 83,
+    "failed": 0,
+    "seconds": 0.345,
+    "decode_tests": 2,
+    "decode_seconds": 0.024,
+    "resource_warnings": "SQLite unclosed connection warnings observed",
+    "gui_widgets_executed": false
+  },
+  "local_gui": {
+    "python": "3.13.5",
+    "gui_blob": "95fdfceeab1c678548f212b51bb1822c4175ee92",
+    "test_blob": "8996ba877fe24b674c8f2337ad92fe2b8e666050",
+    "tests": 7,
+    "failed": 0,
+    "seconds": 0.891,
+    "virtual_display": true
+  },
+  "distinct_test_methods": 90,
+  "actual_test_executions": 92,
+  "independent_review_completed": 0,
+  "scientific_admission": false,
+  "production_deployment": false
+}
