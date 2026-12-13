@@ -1,0 +1,50 @@
+pruefer_id,pruefer,prioritaet_pruefer,befund_synthese,prioritaet_synthese,urteil,begruendung,an_quelle_nachgeprueft
+GB-01,Opus 5.5 max (Produkt),P0,IP-02,P0,übernommen,gebaute Filmregeln an der Quelle bestätigt,ja (Commits #119/#120 nein)
+GB-02,Opus 5.5 max (Produkt),P0,IP-01,P0,übernommen,"E30-42 Punkte 3, 7, 11 und A70 bestätigt",ja
+GB-03,Opus 5.5 max (Produkt),P0,IP-04,P1,"übernommen, Priorität P1",keine Wirkung auf Fotos oder Daten; Fuchs kann mit datierter Entscheidung auflösen,ja
+GB-04,Opus 5.5 max (Produkt),P1,IP-05,P1,zusammengeführt,mit GA-10 und GA-11,ja
+GB-05,Opus 5.5 max (Produkt),P1,IP-03,P1,zusammengeführt,mit GB-06 und GA-25,ja
+GB-06,Opus 5.5 max (Produkt),P1,IP-03,P1,zusammengeführt,Kandidaten-Stopp bestätigt,ja
+GB-07,Opus 5.5 max (Produkt),P1,IP-02,P0,zusammengeführt,Pilot gehört zur Neuausrichtung von I1,ja
+GB-08,Opus 5.5 max (Produkt),P1,IP-07,P1,übernommen,Mandatstext nennt ausdrücklich auch den Eigentümer,ja
+GB-09,Opus 5.5 max (Produkt),P1,IP-11,P1,zusammengeführt,"mit GB-17, GA-18, GA-20, GA-09",ja
+GB-10,Opus 5.5 max (Produkt),P1,IP-13,P1,übernommen,"Lücke im Plan, kein Fehlerbeleg",ja
+GB-11,Opus 5.5 max (Produkt),P1,IP-06,P1 (terminiert),zusammengeführt,mit GA-12; Journal und Warteschlange an der Quelle getrennt,ja
+GB-12,Opus 5.5 max (Produkt),P2,IP-14,P2,zusammengeführt,Stufe B laut CLAUDE.md,ja
+GB-13,Opus 5.5 max (Produkt),P2,IP-12,P2,zusammengeführt,fünf Macs im Delta gelesen,ja
+GB-14,Opus 5.5 max (Produkt),P2,IP-10,P2,zusammengeführt,"mit GA-06, GA-07, GA-26",Bewertung
+GB-15,Opus 5.5 max (Produkt),P2,IP-15,P2,übernommen; Nebenbefund Feature Print in IP-15 und IP-16,Feature Print ohne Erzeuger bestätigt,ja
+GB-16,Opus 5.5 max (Produkt),P2,IP-14,P2,zusammengeführt,Rückfall auf alte ruhige Fassung bestätigt,ja
+GB-17,Opus 5.5 max (Produkt),P2,IP-11,P1,zusammengeführt,Evidenzklassen K0 bis K7 aus Phase A,Bewertung
+GB-18,Opus 5.5 max (Produkt),P2,IP-07,P1,zusammengeführt,0 Treffer für 11.12./13.12. in DECISIONS.md bestätigt,ja
+GB-19,Opus 5.5 max (Produkt),P3,IP-08,P1,zusammengeführt,AI-03 in den Datenschutz-Strang,ja
+GB-20,Opus 5.5 max (Produkt),P3,IP-16,P3,übernommen,—,ja
+GB-21,Opus 5.5 max (Produkt),P3,IP-16,P3,übernommen,—,ja
+GB-22,Opus 5.5 max (Produkt),bestätigt,—,—,übernommen in Bericht Abschnitt 8,Leitplanken des Plans,teilweise
+GA-01,Fable 5.2 max (Architektur),P1,IP-01,P0,"übernommen, Priorität P0 für die Planänderung",die P0-Abhilfe des Plans selbst ist falsch,ja
+GA-02,Fable 5.2 max (Architektur),P1,IP-17,P2,übernommen als App-Befund P2,"Mechanismus bestätigt, Häufigkeit ungemessen",ja
+GA-03,Fable 5.2 max (Architektur),P1,IP-08,P1,zusammengeführt,resultAssets ohne inView bestätigt,ja
+GA-04,Fable 5.2 max (Architektur),P1,IP-09,P1,zusammengeführt,Invalidierung und precondition bestätigt,ja
+GA-05,Fable 5.2 max (Architektur),P1,IP-09,P1,zusammengeführt,contentVersion bestätigt,ja
+GA-06,Fable 5.2 max (Architektur),P1,IP-10,P2,"übernommen, Priorität P2",vor 1.1 kein Modell,Bewertung
+GA-07,Fable 5.2 max (Architektur),P1,IP-10,P2,"übernommen, Priorität P2",vor 1.1 kein Modell,Bewertung
+GA-08,Fable 5.2 max (Architektur),P2,IP-14,P2,zusammengeführt,FilmEdition.swift nicht selbst gelesen,nein
+GA-09,Fable 5.2 max (Architektur),P1,IP-11,P1,zusammengeführt,Gerätebestand unbekannt (E-10),Bewertung
+GA-10,Fable 5.2 max (Architektur),P1,IP-05,P1,zusammengeführt,mac-proof.yml bestätigt,ja
+GA-11,Fable 5.2 max (Architektur),P1,IP-05,P1,zusammengeführt,Diagnoseweg bestätigt,ja
+GA-12,Fable 5.2 max (Architektur),P1 (terminiert),IP-06,P1 (terminiert),zusammengeführt,Journal 128 bestätigt,ja
+GA-13,Fable 5.2 max (Architektur),P2,IP-12,P2,zusammengeführt,"Smoke manuell, dinov2/siglip2 bestätigt",ja
+GA-14,Fable 5.2 max (Architektur),P2,IP-12,P2,zusammengeführt,Konvertierung auf Linux als Hypothese ergänzt,Bewertung
+GA-15,Fable 5.2 max (Architektur),P1,IP-08,P1,übernommen,keptValues bestätigt,ja
+GA-16,Fable 5.2 max (Architektur),P1,IP-08,P1,übernommen,—,ja
+GA-17,Fable 5.2 max (Architektur),P2,IP-15,P2,übernommen,"AI_PIPELINE.md:4, :14 bestätigt",ja
+GA-18,Fable 5.2 max (Architektur),P1,IP-11,P1,zusammengeführt,"1,75 Fotos/s, Mac-Speicher, test03 bestätigt",ja
+GA-19,Fable 5.2 max (Architektur),P1,IP-09,P1,zusammengeführt,weitere Ladestellen nicht selbst gelesen,teilweise
+GA-20,Fable 5.2 max (Architektur),P2,IP-11,P1,zusammengeführt,Umfang Jahr bestätigt,teilweise
+GA-21,Fable 5.2 max (Architektur),P1,IP-09,P1,übernommen,keine Prüfung auf neuere Datenbank bestätigt,ja
+GA-22,Fable 5.2 max (Architektur),P2,IP-12,P2,zusammengeführt,—,Bewertung
+GA-23,Fable 5.2 max (Architektur),P2,IP-02,P0,"zusammengeführt, Priorität P0",Teil der Neuausrichtung von I1,ja
+GA-24,Fable 5.2 max (Architektur),P3,IP-16,P3,zusammengeführt,—,teilweise
+GA-25,Fable 5.2 max (Architektur),P1,IP-03,P1,übernommen,testflight.yml nur main bestätigt,ja
+GA-26,Fable 5.2 max (Architektur),P2,IP-10,P2,zusammengeführt,—,Bewertung
+GA-27,Fable 5.2 max (Architektur),P1,IP-09,P1,übernommen,Fehlergrenze fünf bestätigt,ja

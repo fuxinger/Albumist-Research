@@ -1,0 +1,258 @@
+{
+ "meta": {
+  "audit": "Albumist Master-Audit, Delta-Prüfung 1",
+  "stand": "2026-12-13",
+  "nachtrag": "Delta 1 (13.12.2026, Research c8d1e70)",
+  "pins": {
+   "albumist-ios": "cca53fa7dd995fa752735da4bbf5031a0b49564a",
+   "Albumist-Research main": "c8d1e702b8e75dfee20ec28fc9563818e448936f",
+   "Albumist-Research automation/media-evidence-v1": "434072b67a1e898c4a0b7acf899d2624b8ec1fa8"
+  },
+  "phase_a": "unverändert, /mnt/project-files/audit-phase-a/ (SHA256SUMS)",
+  "zaehlung": {
+   "Fehler oder Widerspruch (belegt)": 1,
+   "Risiko oder Lücke (Bewertung des Auditors auf belegter Verteilung)": 1,
+   "Risiko oder Lücke (belegt)": 7
+  },
+  "risikostufen": {
+   "mittel": 6,
+   "niedrig": 2,
+   "hoch": 1
+  }
+ },
+ "befunde": [
+  {
+   "befund_id": "N-01",
+   "klasse": "Fehler oder Widerspruch (belegt)",
+   "risikostufe": "mittel",
+   "prioritaet": "P2",
+   "bereich": "E/J",
+   "titel": "Automatisches Entwicklungs-Vorabtor während des Audits per Direkt-Push ohne PR in Research-main übernommen; nach naheliegender Auslegung entgegen der eigenen Regel „kein Architektur-Merge vor dem Audit-Abgleich“",
+   "typ": "Widerspruch (Prozess)",
+   "schweregrad_detail": "mittel",
+   "quelle_commit_pfad_zeile_oder_evidenz": "Commit 941eaad (Elternteil 4996d09, kein Merge-Commit); governance/RESUME_CURRENT.md:138 (Regel) und :177-178 (Integration, „Existing CI workflows manual-dispatch only; no CI invoked“); PR #4 offen mit Kopf 434072b (GitHub-API); research/testsuite/master10k/sample_plan.py:56, autonomous_runner.py:84, specialist_run.py:53; gh api …/branches/main (protected false) und …/rulesets (leer); automated_gate_regression_v1.py:1, :34; ORACLE_RESEARCH_OFFENSIVE_20261213.md:14",
+   "beobachtete_tatsache": "Die sieben integrierten Dateien sind blob-gleich mit dem in Phase A geprüften Medienzweig 434072b. Lokal laufen 18 Tests, 20 Kontrollen und 16 Tests grün (34 Methoden, 47 Ausführungen wie in der Oracle-Quittung behauptet). Der neue Status PASS_AUTOMATED_DEVELOPMENT_PREFLIGHT_ONLY wird von keinem konfirmatorischen Verbraucher akzeptiert; diese verlangen PASS_INPUT_GATE_ONLY. Die Integration geschah während des laufenden Audits als Direkt-Push: Zu 941eaad gibt es laut GitHub-API 0 zugehörige PRs, 0 Check-Runs und 0 Statusmeldungen; die einzigen Actions-Läufe des Repos sind zwei manuelle Smoke-Tests vom 09.12.2026. Übernommen wurden 7 Dateien; die beiden Testquittungen des Zweigs (automated_input_preflight_test_receipt.json, automated_media_evidence_test_receipt.json) fehlen in main. PR #4 ist weiter offen. Research-main ist ungeschützt (protected false, keine Rulesets). Die Regressions-Task, auf die sich die Übernahme stützt, endete um 18:54:05 UTC, der Commit folgte um 18:55:05 UTC.",
+   "unsicherheit_gegenbeleg": "Ob die Übernahme von sieben Dateien eines Entwicklungs-Vorabtors ein „architectural merge“ ist, legt die Quelle nicht fest; dafür spricht die eigene Abgrenzung der Regressions-Task („no model dispatch or merge“, automated_gate_regression_v1.py:1; „not … merge authorization“, :34). „Ohne CI“ ist kein Regelverstoß: Der Plan schließt neue CI- oder Automationsdienste aus (ORACLE_RESEARCH_OFFENSIVE_20261213.md:14; RESUME_CURRENT.md:178). Der Eigentümer hat „direct acceleration across T01–T14“ freigegeben; ein Zitat für die Übernahme nach main fehlt. Technisch ist das Risiko gering.",
+   "auswirkungen": "Der Inhalt des geprüften Zweigs wurde während der Prüfung nach main übernommen; die eingefrorenen Stände blieben unverändert. Research-main hat weder Schutz noch automatischen Testlauf; ein offener PR mit bereits übernommenem Inhalt verwirrt künftige Prüfungen.",
+   "alternativen": "Übernahme erst nach dem Audit-Abgleich oder per PR mit dokumentierter Freigabe.",
+   "abhilfe": "PR #4 mit Verweis auf 941eaad schließen oder kommentieren; Freigaberegel für Tor-Änderungen während eines Audits festhalten; Push-CI für research/testsuite (kostenlose Linux-Standard-Runner im öffentlichen Repo) nur nach ausdrücklicher Änderung der Vorgabe „keine neuen CI- oder Automationsdienste“ durch den Eigentümer.",
+   "akzeptanzkriterium": "PR #4 geschlossen oder kommentiert; Freigaberegel dokumentiert; falls der Eigentümer Push-CI zulässt, startet jeder Push auf main die drei Testmodule (34 Methoden) und ist grün.",
+   "abhaengigkeit": "E-12",
+   "aufwand_kosten": "gering, 0 EUR",
+   "gegenpruefung": "bestätigt mit Korrektur (klein): Auslegung der Regel offengelegt; „ohne CI“ kein Regelverstoß",
+   "nachtrag": "Delta 1 (13.12.2026, Research c8d1e70)"
+  },
+  {
+   "befund_id": "N-02",
+   "klasse": "Risiko oder Lücke (Bewertung des Auditors auf belegter Verteilung)",
+   "risikostufe": "mittel",
+   "prioritaet": "P2",
+   "bereich": "A/C/I",
+   "titel": "Die Offensive arbeitet überwiegend an Suites mit geringem Produktbezug; F1, F2 und die Blocker der Phase A bleiben unbearbeitet (Entscheidungsvorlage)",
+   "typ": "Lücke (Priorisierung)",
+   "schweregrad_detail": "mittel",
+   "quelle_commit_pfad_zeile_oder_evidenz": "23 neue Task-Skripte seit 0ad28ea (20_delta_inventar.csv); governance/ORACLE_RESEARCH_OFFENSIVE_20261213.md:33; Phase A 04_suites_T01_T14.csv (T03, T07, T12); albumist-ios App/Albumist/Platform/VisionAnalyzer.swift:383 (Apple RecognizeTextRequest); VisionAnalyzer.swift:330 (Videos nur über das Vorschaubild), :348 (Ästhetikwert, T04); Sources/AlbumistCore/Analysis/AnalysisContracts.swift:254-258; docs/PRODUCT_SPEC.md:41; RESUME_CURRENT.md:178",
+   "beobachtete_tatsache": "Von 23 neuen Tasks betreffen 7 T07 (Tesseract auf historischen Fraktur-Zeitungen und deren Referenzen), 2 T03/T04 und 1 T12 mit generierten Daten, 1 T02 (Metadaten), 1 die Tor-Regression und 11 Infrastruktur. Keiner bearbeitet T09 (Reisen-Erkennung, F1), die Schwellen der Bilderkennung (F2), den Datenschutzweg (B-02) oder eine macOS-Laufzeit für Apple Vision (E-3); B-04 nur am Rand (Paketmanifest, Index-Sicherung). Die App liest Text mit Apples RecognizeTextRequest (Deutsch, Englisch) nur auf Bildschirmfotos und dokumentartigen Bildern, erkennt keine visuellen Nah-Duplikate (Nicht-Ziel ist „Duplikate löschen“) und analysiert Videos nur über ihr Vorschaubild, nicht über die Zeit. T04 (technische Qualität) hat Produktbezug über Apples Ästhetikwert.",
+   "unsicherheit_gegenbeleg": "Der Plan des Eigentümers verlangt diese Breite („Alle T01–T14 bedarfsgerecht voranbringen, insbesondere … OCR-Routing, Video-/Filmanalyse …“, ORACLE_RESEARCH_OFFENSIVE_20261213.md:33), und er hat „direct acceleration across T01–T14“ freigegeben (RESUME_CURRENT.md:178). Auf der Linux-ARM-VM lassen sich F2 und E-3 nicht bearbeiten, B-02 braucht zuerst eine Entscheidung; erreichbar waren dort nur F1 und B-04. Dass die Verteilung ein Mangel ist, ist eine Bewertung des Auditors, die an der offenen Entscheidung E-2 hängt. Für Version 1.1 könnten T03 und T12 wichtiger werden.",
+   "auswirkungen": "Aufmerksamkeit, verbleibende Starts des Runners (N-09) und die rund drei Wochen bis zur Frist fließen in Antworten ohne Wirkung auf Version 1.0; das Testguthaben verfällt ohnehin.",
+   "alternativen": "F1 mit erzeugten Reisen-Szenarien als Regeltest unter Linux; F2 und ein OCR-Vergleich mit Apples Motor auf Bildschirmfotos und Dokumenten (Produktbereich) auf macOS als Stellvertreter, kurz und außerhalb voller Läufe der App (fünf Macs des Kontos); Sicherung und Wiederherstellungstest zuerst; T03 zurückstellen, T04 nur zusammen mit F2.",
+   "abhilfe": "Jeder neue Arbeitsauftrag nennt die Produktfrage oder den Befund, dem er dient, und die Umgebung, in der die Frage beantwortbar ist; Werkzeug- und Generatorarbeit nur als Zulieferung dazu.",
+   "akzeptanzkriterium": "Jeder neue Arbeitsauftrag nennt Produktfrage oder Befund und Umgebung (Linux-VM: F1, B-04; macOS: F2, E-3; Eigentümer: B-02); E-2 und E-14 entschieden.",
+   "abhaengigkeit": "E-2, E-3, E-14",
+   "aufwand_kosten": "0 EUR (Umplanung)",
+   "gegenpruefung": "bestätigt mit Korrektur (mittel): Videos über das Vorschaubild; T04 mit Produktbezug; hoch → mittel als Bewertung",
+   "nachtrag": "Delta 1 (13.12.2026, Research c8d1e70)"
+  },
+  {
+   "befund_id": "N-03",
+   "klasse": "Risiko oder Lücke (belegt)",
+   "risikostufe": "mittel",
+   "prioritaet": "P2",
+   "bereich": "C/E",
+   "titel": "Ergebnisse auf generierten Daten sind kein Methodenvergleich; bei T12 sind sie zirkulär",
+   "typ": "Risiko (Aussagekraft)",
+   "schweregrad_detail": "mittel",
+   "quelle_commit_pfad_zeile_oder_evidenz": "research/provider/oci_trial_master_v1/tasks/t12_generated_scene_cascade_v2.py:37-39, 48-76, 101-117; t03_t04_generated_comparison_v2.py; oracle_offensive_runtime_validation_v2.py; governance/RESUME_CURRENT.md:162, 168, 180; t03_t04_robustness_bundle_v1.py:26-28, :81-82; Commit be1e8df; RESUME_CURRENT.md:163",
+   "beobachtete_tatsache": "Bei T12 stehen Generator und Detektoren in derselben Datei; der Hybrid-Detektor enthält Regeln genau für zwei der erzeugten Fallarten (Blitz-Veto, Unterdrückung gleichmäßiger Helligkeitssprünge) und erreicht F1 = 1,0 auf 80 von 80 Clips. Die Gegenprüfung hat drei Arme auf der verlustfreien Hälfte unabhängig nachgebaut (TP/FP/FN: Pixel 24/12/0, mit Blitz-Veto 24/4/0, mit Helligkeitsregel 24/0/0); verdoppelt sind das die berichteten Werte. Bei T03/T04 (F1 0,9505 auf generierten Paaren) sind die Regeln nicht erkennbar auf den Generator zugeschnitten; das Robustheitspaket fügt zwei Arme hinzu (mutual_geometry, strict_hybrid) und prüft sie auf einer zweiten Generatorfamilie desselben Autors. Vorgängerfassungen (v1) beider Experimente und die Herkunft der Schwellen sind nicht öffentlich; ob auf denselben Fällen abgestimmt wurde, ist nicht prüfbar. Die ONNX-Messung nutzt ein generiertes Matrixprodukt (16 × 256 mal 256 × 256). Die RESUME-Einträge nennen diese Grenzen; missverständlich ist nur der Commit-Titel „real precision benchmarks“ (be1e8df).",
+   "unsicherheit_gegenbeleg": "Als Softwarekontrollen (K2) sind generierte Fälle legitim und nützlich.",
+   "auswirkungen": "Gefahr, Rangfolgen von Methoden aus generierten Daten abzuleiten; Aufwand ohne wissenschaftlichen Ertrag.",
+   "alternativen": "Generierte Fälle nur als Regressionstests; Methodenvergleiche erst auf unabhängigen, rechtlich und datenschutzrechtlich geprüften Referenzen; wenn synthetisch, dann mit getrennt erstellten Generatorfamilien.",
+   "abhilfe": "Jeder Registereintrag trägt Evidenzklasse und Statusstufe; keine Rangfolge aus generierten Daten.",
+   "akzeptanzkriterium": "Register zeigt je Eintrag Klasse und Stufe; RESUME und Pläne enthalten keine Methodenrangfolge auf generierten Daten.",
+   "abhaengigkeit": "-",
+   "aufwand_kosten": "gering",
+   "gegenpruefung": "bestätigt mit Korrektur (klein): T12 zirkulär und nachgebaut; T03/T04 schwächer; Matrix und Commit-Titel korrigiert",
+   "nachtrag": "Delta 1 (13.12.2026, Research c8d1e70)"
+  },
+  {
+   "befund_id": "N-04",
+   "klasse": "Risiko oder Lücke (belegt)",
+   "risikostufe": "mittel",
+   "prioritaet": "P2",
+   "bereich": "F/G",
+   "titel": "Routing-Kandidat prüft nur vom Aufrufer gesetzte Wahrheitswerte; die Kurzform im RESUME („authenticated … gates“) ist missverständlich, und vier Nachweisfelder haben keinen Negativtest",
+   "typ": "Risiko (missverständliche Kurzform, fehlende Negativtests)",
+   "schweregrad_detail": "mittel",
+   "quelle_commit_pfad_zeile_oder_evidenz": "research/provider/oci_trial_master_v1/tasks/oracle_offensive_dispatch_backup_v1.py:2, :34, :36, :38, :51, :55, :103-128; governance/RESUME_CURRENT.md:163",
+   "beobachtete_tatsache": "route() prüft für authenticated, quota_verified, cost_policy_verified, lease_inventory_verified, runtime_verified und profile_verified nur „is True“ auf übergebenen Werten (:51), ebenso vier Wahrheitswerte des Auftrags (:38); es gibt keinen Abruf und keine Signaturprüfung. Der Code sagt das selbst („Advisory only“, :2; „Caller must authenticate all proofs“, :34), jedes Ergebnis trägt dispatch_authorized=False und additional_personal_cost_authorized=False (:36), und persönliche Kosten ungleich 0 blockieren (:55). Von den 13 generierten Kontrollen prüft keine authenticated=False, cost_policy_verified=False, runtime_verified=False oder existing_authorized_resource=False (:103-128). Das RESUME nennt „authenticated fresh quota/leases/cost/profile/capacity/transfer-time gates, candidate-only no dispatch“.",
+   "unsicherheit_gegenbeleg": "Die RESUME-Zeile lässt sich als Liste der Torbedingungen lesen; derselbe Satz sagt „generated controls“ und „candidate-only no dispatch“. Derzeit kein Schaden; dasselbe Muster steht seit Phase A in worker_budget_guard.py (B-03).",
+   "auswirkungen": "Würde der Kandidat eingebunden und missachtete ein späterer Aufrufer dispatch_authorized=False, könnten Läufe durch bloße Behauptung an ungeprüfte Anbieter gehen.",
+   "alternativen": "Signierte Nachweise des Eigentümers oder lesende Abfragen bei den Anbietern.",
+   "abhilfe": "Felder als caller_asserted_* benennen; Nachweisobjekte mit Hash und Signatur verlangen; Negativtests für jedes Nachweisfeld; die RESUME-Kurzform präzisieren.",
+   "akzeptanzkriterium": "Für jedes Nachweisfeld führt False oder ein fehlendes Nachweisobjekt zu BLOCKED (Test).",
+   "abhaengigkeit": "E-5",
+   "aufwand_kosten": "gering",
+   "gegenpruefung": "bestätigt mit Korrektur (klein): Widerspruch → Risiko; Selbstbegrenzung im Code; vier Felder ohne Negativtest",
+   "nachtrag": "Delta 1 (13.12.2026, Research c8d1e70)"
+  },
+  {
+   "befund_id": "N-05",
+   "klasse": "Risiko oder Lücke (belegt)",
+   "risikostufe": "mittel",
+   "prioritaet": "P1 (terminiert; Nachtrag zu B-04)",
+   "bereich": "F",
+   "titel": "Sicherung und Wiederherstellung weiter offen; der Plan legt sie auf die letzten zwei Tage vor der Selbstabschaltung des Task-Kanals (06.01.2027, 22:59 UTC = 23:59 MEZ), ohne Ziel und Weg zu nennen",
+   "typ": "Risiko (Termin)",
+   "schweregrad_detail": "mittel",
+   "quelle_commit_pfad_zeile_oder_evidenz": "governance/ORACLE_RESEARCH_OFFENSIVE_20261213.md:5, :12, :23-24, :33; research/provider/oci_trial_master_v1/main.tf:35 (Etikett 2027-01-06), :194 (preserve_boot_volume = false), :224 („Deadline tags are NOT shutdown automation“); install_telemetry.sh:11, :40; private_task_runner.py:56; worker_budget_guard.py:9, :39-40, :49-50; 88 Task-Skripte prüfen t.DEADLINE; oracle_offensive_dispatch_backup_v1.py:67-94; services.tf:25-36; governance/RESUME_CURRENT.md:136, 166, 172",
+   "beobachtete_tatsache": "Der Plan nennt als bisher angenommenen Ablauf des Testzeitraums den 08.01.2027, Sicherung am 04.01. und Bereinigung am 06.01. (:5); seine Tabelle setzt Sicherung und Wiederherstellung auf den 04.–05.01. und die Bereinigung auf den 06.–07.01. (:23-24). Runner, Telemetrie und Worker-Zulassung enden am 06.01.2027 um 22:59 UTC (23:59 MEZ), die Worker-Zulassung früher, wenn die geplante Laufzeit die Frist überschreitet. Die IaC trägt nur das Etikett 2027-01-06 und schaltet nichts ab (main.tf:224); das Boot-Volume wird beim Entfernen nicht erhalten (:194). Am zweiten Bereinigungstag ist der Task-Kanal schon abgeschaltet; die Bereinigung läuft dann nur über die Konsole. Im Delta ausgeführt ist nur die Sicherung eines Beleg-Index mit 7 Einträgen (1.087 Byte) auf derselben Platte; davor gab es eine Wiederherstellung des Mannheim-Korpus, ebenfalls auf derselben Platte (RESUME_CURRENT.md:136). Das Paketmanifest (10 Umgebungen) ist exportiert, ein Wiederaufbau auf anderer Hardware nicht getestet. Ziel und Weg der Sicherung sind nicht benannt (ein Bucket ist in services.tf nur als Entwurf vorbereitet); der Plan verbietet die Übertragung privater oder abgeleiteter privater Mediendaten (:33).",
+   "unsicherheit_gegenbeleg": "Das tatsächliche Ende des Testzeitraums ist nicht einsehbar; laut Oracle folgen danach 30 Tage Karenz (Phase A, EV-W-0001). Das Risiko selbst trägt bereits B-04 (hoch, P1); neu sind der späte Termin, die Unstimmigkeit im Plan und der fehlende Weg.",
+   "auswirkungen": "Rutscht die Sicherung, gehen nur auf der VM liegende Korpora, lokale Ledger und Umgebungen verloren; zwischen dem geplanten Sicherungsfenster und der Frist liegen ein bis zwei Tage; ein volles Journal des Runners (N-09) kann die Sicherungs-Tasks zusätzlich blockieren.",
+   "alternativen": "Sicherung im Dezember statt am 04.01.; Ziel ohne Kosten: Gerät des Eigentümers über den vorhandenen Tailscale-Dienst oder über den in services.tf vorbereiteten Bucket mit Abruf durch den Eigentümer (beides nur mit seiner Freigabe), für kleine Aggregate das private Log-Repository; statt Löschung eine Verkleinerung auf eine Always-Free-Form prüfen (E-4; Bedingungen an der Primärquelle prüfen).",
+   "abhilfe": "Zuerst Inventar mit Größen und Einstufung je Datenart (öffentlich neu beschaffbar, abgeleitet, personenbezogen ohne Grundlage, Schlüssel). Gesichert werden nur zulässige Daten; für personenbezogene Kandidaten genügen Manifest und Hash-Liste. Starts des Runners dafür reservieren (N-09). Sicherung und Wiederherstellungstest auf einem zweiten Ziel so früh wie möglich; der 20.12.2026 ist eine Empfehlung des Auditors, die einzige belegte Frist ist der 06.01.2027, 23:59 MEZ. Plan und Tabelle auf dieselben Daten bringen.",
+   "akzeptanzkriterium": "Inventar mit Einstufung; Bericht über die Wiederherstellung mit identischen Hashes auf einem zweiten Ziel; Plan und Tabelle nennen dieselben Daten.",
+   "abhaengigkeit": "E-4, E-8, E-13, N-09",
+   "aufwand_kosten": "mittel, 0 EUR möglich",
+   "gegenpruefung": "bestätigt mit Korrektur (mittel): knapper Termin statt Widerspruch; hoch → mittel als Nachtrag zu B-04; Weg ergänzt",
+   "nachtrag": "Delta 1 (13.12.2026, Research c8d1e70)"
+  },
+  {
+   "befund_id": "N-06",
+   "klasse": "Risiko oder Lücke (belegt)",
+   "risikostufe": "mittel",
+   "prioritaet": "P2",
+   "bereich": "F/E",
+   "titel": "Publikationscode in 95 Task-Skripten kopiert; der Sperrfehler wurde nur per Konvention behoben",
+   "typ": "Risiko (Wartbarkeit, Sicherheit)",
+   "schweregrad_detail": "mittel",
+   "quelle_commit_pfad_zeile_oder_evidenz": "research/provider/oci_trial_master_v1/tasks/*.py (95 Dateien mit porcelain.push); t07_ocr_adaptive_recover_v2.py:194; governance/RESUME_CURRENT.md:141-142; private_task_runner.py seit dem Pin unverändert; automated_gate_regression_v1.py:26",
+   "beobachtete_tatsache": "Jede Task veröffentlicht ihren Abschlussbericht selbst per Klon und Push mit dem Schlüssel des Runners. Die adaptive OCR-Task scheiterte mit Exit 124, weil der Runner telemetry.lock hält und der Publisher dieselbe Sperre erneut anforderte. Behoben wurde das in der Folgetask per Kommentar und Konvention („runner-owned lock contract“), nicht im Runner. Folge der Kopien: Drei Tasks ohne Bezug zu OCR-Quellen (automated_gate_regression_v1.py:26, t03_t04_generated_comparison_v2.py, t03_t04_robustness_bundle_v1.py) veröffentlichen ihre Abschlussquittung mit der Commit-Nachricht „Private independent OCR source metadata preflight“ einer fremden Task.",
+   "unsicherheit_gegenbeleg": "Unveränderliche, per Blob gepinnte Tasks sind gewollt; Kopien erhöhen die Reproduzierbarkeit einzelner Läufe.",
+   "auswirkungen": "Derselbe Fehler kann in jeder Kopie wiederkehren; jede neue Task enthält sicherheitsrelevanten Push-Code mit Schlüsselzugriff (B-05).",
+   "alternativen": "Der Runner veröffentlicht; Tasks liefern nur den Bericht zurück.",
+   "abhilfe": "Zentraler, versionierter Publisher im Runner mit getestetem Sperrvertrag; Tasks ohne Schlüsselzugriff.",
+   "akzeptanzkriterium": "Neue Tasks enthalten keinen Push-Code; ein Test bildet den Sperrfall nach und ist grün.",
+   "abhaengigkeit": "B-05, E-5",
+   "aufwand_kosten": "mittel, 0 EUR",
+   "gegenpruefung": "bestätigt; ergänzt um falsche Commit-Nachrichten in drei Quittungen",
+   "nachtrag": "Delta 1 (13.12.2026, Research c8d1e70)"
+  },
+  {
+   "befund_id": "N-07",
+   "klasse": "Risiko oder Lücke (belegt)",
+   "risikostufe": "niedrig",
+   "prioritaet": "P3",
+   "bereich": "F",
+   "titel": "Werkzeugausbau ohne Abnehmer für sieben von zehn Umgebungen, auf einer Maschine mit Ablaufdatum",
+   "typ": "Risiko (Effizienz)",
+   "schweregrad_detail": "niedrig",
+   "quelle_commit_pfad_zeile_oder_evidenz": "governance/RESUME_CURRENT.md:162-172, 177",
+   "beobachtete_tatsache": "Installiert sind 10 isolierte Umgebungen mit 904 Paketzuordnungen und 363 eindeutigen Archiven (685 MB), darunter PyTorch CPU, scikit-learn mit Optuna, Polars und Memray; zwei Gruppen scheiterten. Die Werkzeugkette brauchte drei, die Berliner Referenzprüfung drei Fassungen. Später hält das RESUME selbst fest: „use existing compute, no additional unnecessary software“. Abnehmer unter den Tasks haben nur video (t12_generated_scene_cascade_v2.py), vision (T12, T03/T04) und inference (nur die Messung in oracle_offensive_runtime_validation_v2.py); für die übrigen sieben (Bild, PDF, Analytik und vier Gruppen der Erweiterung) gibt es keinen.",
+   "unsicherheit_gegenbeleg": "Spätere Experimente könnten die Werkzeuge nutzen; das Paketmanifest sichert die Reproduzierbarkeit.",
+   "auswirkungen": "Zeit und Aufmerksamkeit; freier Speicher sank von 47 auf 39 GiB; keine direkten Kosten.",
+   "alternativen": "Installation nur je Arbeitsauftrag; Probelauf des Solvers lokal vor der Ausführung auf dem Server.",
+   "abhilfe": "Jede Umgebung einem Arbeitsauftrag zuordnen oder aus der Planung nehmen.",
+   "akzeptanzkriterium": "Liste der Umgebungen mit zugeordnetem Arbeitsauftrag.",
+   "abhaengigkeit": "-",
+   "aufwand_kosten": "gering",
+   "gegenpruefung": "bestätigt mit Korrektur (klein): sieben von zehn Umgebungen ohne Abnehmer",
+   "nachtrag": "Delta 1 (13.12.2026, Research c8d1e70)"
+  },
+  {
+   "befund_id": "N-08",
+   "klasse": "Risiko oder Lücke (belegt)",
+   "risikostufe": "niedrig",
+   "prioritaet": "P3",
+   "bereich": "E/J",
+   "titel": "„verified“ im privaten Belegregister bedeutet Eigenrücklesung gelungener Läufe; mehr als die Hälfte der genannten Hashes ist nicht öffentlich",
+   "typ": "Risiko (Begriffe, Prüfbarkeit)",
+   "schweregrad_detail": "niedrig",
+   "quelle_commit_pfad_zeile_oder_evidenz": "governance/RESUME_CURRENT.md:156, 162-180; Abgleich der Pins (25_kommandos.md)",
+   "beobachtete_tatsache": "Das private Register zählt 99 Einträge, davon 92 „verified“, ausdrücklich „technical scope only, not scientific passes“. Die neuen RESUME-Zeilen nennen 138 verschiedene 40-stellige Hashes: 63 sind öffentliche Objekte (31 Research-Commits, 30 Research-Blobs, 2 iOS-Commits), 75 nicht in den öffentlichen Repos (15 als commit, 33 als blob bezeichnet, 27 ohne Bezeichnung, etwa Terminal-Quittungen; einer ist eine öffentliche Hugging-Face-Revision). Alle 30 öffentlichen Blobs liegen unter dem genannten Pfad im genannten Commit (pins_pruefen.py, 7 davon von Hand). Seit dem Einfrieren kamen 16 Einträge hinzu (83 → 99), alle „verified“; „blocked“ blieb bei 7, obwohl im selben Zeitraum mindestens sieben Läufe scheiterten oder nur teilweise gelangen (RESUME_CURRENT.md:142, 154, 166, 181). Die Quote „92 von 99“ ist keine Erfolgsrate.",
+   "unsicherheit_gegenbeleg": "Die Einträge benennen ihre Grenzen selbst.",
+   "auswirkungen": "Zählungen „verified“ können als Bestätigung gelesen werden; unabhängige Prüfung ohne Index nicht möglich.",
+   "alternativen": "-",
+   "abhilfe": "Fünfstufiger Status je Eintrag (geplant, implementiert, ausgeführt, technisch unabhängig verifiziert, wissenschaftlich validiert); den vorhandenen Audit-Belegindex teilen (E-6).; gescheiterte und teilweise Läufe ins Register aufnehmen",
+   "akzeptanzkriterium": "Registerschema mit Statusstufe; Index geteilt.",
+   "abhaengigkeit": "E-6",
+   "aufwand_kosten": "gering",
+   "gegenpruefung": "bestätigt mit Korrektur (klein): 138/75 statt 136/73; Register nur mit gelungenen Läufen",
+   "nachtrag": "Delta 1 (13.12.2026, Research c8d1e70)"
+  },
+  {
+   "befund_id": "N-09",
+   "klasse": "Risiko oder Lücke (belegt)",
+   "risikostufe": "hoch",
+   "prioritaet": "P1 (vor jeder weiteren Breite)",
+   "bereich": "F",
+   "titel": "Der Task-Kanal der VM ist auf 128 Starts über ihre Lebenszeit begrenzt; 97 sind verbraucht, für Inventar, Sicherung und Wiederherstellung ist nichts reserviert",
+   "typ": "Lücke (Kapazität)",
+   "schweregrad_detail": "hoch",
+   "quelle_commit_pfad_zeile_oder_evidenz": "research/provider/oci_trial_master_v1/private_task_runner.py:64-69 (Journal, „journal full“), :94 (Quittung = Journal); pull_runner.py:84-92 (dieselbe Grenze für Gesundheits-Tasks); governance/RESUME_CURRENT.md:139 (77 receipts), :169 („receipts unchanged by compaction“), :181 (97 receipts, drei neue Tasks offen); main.tf:187-192 (Run Command aktiviert); Runner seit dem Pin unverändert",
+   "beobachtete_tatsache": "Der Runner startet je Lauf höchstens eine neue Task und trägt sie dauerhaft in sein lokales Journal ein (At-most-once); ab 128 Einträgen bricht jeder Lauf mit „journal full“ ab, ein Eintrag wird nie entfernt. Die veröffentlichte Quittung ist genau dieses Journal. Das RESUME zählt um 17:45 UTC 77 und am Ende des Delta 97 Quittungen; die Verdichtung der Warteschlange ließ sie unverändert. Im Delta wurden 20 Starts in rund 80 Minuten verbraucht. Phase A hat die Grenze nicht erfasst.",
+   "unsicherheit_gegenbeleg": "Dass „receipts“ die Journaleinträge zählt, folgt aus dem Code (:94), ist ohne das private Repository aber nicht direkt prüfbar. Ob die drei zuletzt eingereihten Tasks schon gestartet sind, ist offen; übrig sind 28 bis 31 Starts.",
+   "auswirkungen": "Ist das Journal voll, starten auch die für den 04.–05.01. geplanten Tasks für Inventar, Sicherung und Wiederherstellung nicht; bei der Rate des Delta wäre der Rest in wenigen Stunden verbraucht. Folge wäre ein Stillstand zur Unzeit, kein Datenverlust.",
+   "alternativen": "Starts bündeln (eine Task für Inventar, Sicherung und Prüfung); Journal archivieren statt löschen, als geprüfte Änderung am Runner.",
+   "abhilfe": "Sofort ein Startbudget festlegen und Starts für Inventar, Sicherung und Wiederherstellungstest reservieren; weitere Breite erst danach. Eine Erweiterung oder Archivierung des Journals nur als geprüfte Runner-Änderung durch den Eigentümer (etwa über den aktivierten Run Command), unter Wahrung von At-most-once.",
+   "akzeptanzkriterium": "Startbudget dokumentiert; reservierte Starts vorhanden, solange Sicherung und Wiederherstellung nicht geprüft sind; jede Quittung nennt den Journalstand.",
+   "abhaengigkeit": "E-13, E-4",
+   "aufwand_kosten": "gering, 0 EUR",
+   "gegenpruefung": "neu aus der Gegenprüfung (GP-01), an der Quelle bestätigt",
+   "nachtrag": "Delta 1 (13.12.2026, Research c8d1e70)"
+  }
+ ],
+ "positiv": [
+  {
+   "id": "NS-01",
+   "titel": "Entwurf eines Protokolls für eine unabhängige OCR-Prüfung, vor dem Datenzugriff festgehalten",
+   "beleg": "research/datasets/T07_INDEPENDENT_OCR_PROTOCOL_20261213.md (1f3c777, „pre-data-access candidate“, :1): feste Arme, Normalisierung, gepaarte Gruppen-Bootstrap-Intervalle, Fehlerzählung im Nenner, Versiegelung vor der Inferenz, kein Abstimmen auf der Auswertung. Startwert, Wiederholungen, Auswertungscode und Stichprobenumfang sind noch festzulegen (:23). Gegenstand sind historische Fraktur-Zeitungen (N-02). Stufe: geplant (K0)."
+  },
+  {
+   "id": "NS-02",
+   "titel": "Sorgfältig geprüfte Downloads der Werkzeuge",
+   "beleg": "oracle_offensive_toolchain_v3.py:60-139: Micromamba per SHA256 gepinnt, nur conda-forge-URLs, SHA256 und Größe je Archiv, Umleitungen nur auf dieselbe Ressource, nur CPU-Builds, Lizenzmetadaten, Offline-Installation, Speicher- und Zeitgrenzen. Restschwächen: installierte Hashes dürfen fehlen (:139), Lizenzfilter nur als Negativliste (:105). Dritte Restschwäche: Versionen und Archiv-Hashes werden zur Laufzeit vom selben Kanal bezogen und sind nicht im Quelltext gepinnt (:16, :65); die Prüfung sichert die Übertragung, nicht die Herkunft."
+  },
+  {
+   "id": "NS-03",
+   "titel": "Netzzugriff für Referenzen eng begrenzt",
+   "beleg": "t07_berlin_reference_structure_v3.py und t07_independent_reference_metadata_v1.py: feste URLs, keine fremden Umleitungen, Größe und MD5 gepinnt, nur Metadaten und XML, keine Bilder."
+  },
+  {
+   "id": "NS-04",
+   "titel": "Ehrliche Einträge und stimmige Pins",
+   "beleg": "Alle 30 öffentlich prüfbaren Quellpins (Commit, Pfad, Blob) im RESUME stimmen, ohne Verwechslung von Commit und Blob; jede Ergebnisangabe nennt ihre Grenzen (kein Holdout, nicht nativ, generiert); die Kennzahlen sind arithmetisch stimmig (CER 7.451 und 5.600 von 51.948; F1 0,9505; 48 Schnitte) bis auf die relative Minderung in RESUME_CURRENT.md:157 (24,8436 % statt 24,8423 %, ohne Wirkung)."
+  },
+  {
+   "id": "NS-05",
+   "titel": "Entwicklungsstatus technisch abgegrenzt",
+   "beleg": "Der automatische Pfad liefert PASS_AUTOMATED_DEVELOPMENT_PREFLIGHT_ONLY (automated_input_preflight.py:13) und lehnt Video und PDF ab (:36); sample_plan.py:56, autonomous_runner.py:84 und specialist_run.py:53 akzeptieren nur PASS_INPUT_GATE_ONLY. Lokal reproduziert."
+  }
+ ],
+ "neue_entscheidungen": [
+  {
+   "id": "E-12",
+   "entscheidung": "Freigaberegel für Tor-Änderungen während eines Audits; ob Research-main Schutz und einen automatischen Testlauf bekommt, was die Vorgabe „keine neuen CI- oder Automationsdienste“ (Offensivplan :14) ändern würde",
+   "befunde": "N-01"
+  },
+  {
+   "id": "E-13",
+   "entscheidung": "Sicherungsumfang (nur zulässige Daten; Manifeste für personenbezogene Kandidaten), Ziel und Weg ohne Kosten (gemeinsam mit E-8, Tailscale) und reserviertes Startbudget des Runners; Sicherung und Wiederherstellungstest so früh wie möglich",
+   "befunde": "N-05, N-09, B-04"
+  },
+  {
+   "id": "E-14",
+   "entscheidung": "Entscheidungsvorlage: Fokus der restlichen Testzeit auf F1, F2 und die Blocker vor weiterer Breite über T01–T14; jeder neue Auftrag nennt Produktfrage und Umgebung",
+   "befunde": "N-02, E-2"
+  }
+ ]
+}

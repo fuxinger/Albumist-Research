@@ -1,0 +1,31 @@
+befund_id,status_nach_delta,beleg,bemerkung
+B-01,unverändert,RESUME_CURRENT.md:135-180; validate_expanded_coverage.py unverändert,0 wissenschaftlich bestätigt; neue Ergebnisse nur Entwicklung oder generiert
+B-02,unverändert,"RESUME_CURRENT.md:135, 180; t02_candidate_evidence_binding_v1.py",weiterhin kein positiver Datenschutzweg; der automatische Pfad bleibt Entwicklung
+B-03,"unverändert, Muster wiederholt",input_gate.py:106-116 (Vertrag und Hash vom Aufrufer); N-04,kein unabhängiger Vertrauensanker
+B-04,teilweise adressiert; durch N-09 zusätzlich gefährdet,"N-05, N-09; M-16; ORACLE_RESEARCH_OFFENSIVE_20261213.md:23","erstmals ein Plan mit Abnahme (Prüfsummen, Wiederherstellungstest, unabhängiges Ziel) und ein Paketmanifest; Sicherung weiter offen, Termin knapp; Startbudget des Runners begrenzt"
+B-05,"unverändert, Exposition gestiegen","23 neue Tasks in rund 80 Minuten, 95 Kopien des Push-Codes; Freigaben als Zitate im RESUME",N-06
+B-06,unverändert,IaC seit dem Pin unverändert,-
+B-07,unverändert,coverage_launch_gate.py unverändert,das T07-Protokoll sieht Versiegelung vor (NS-01)
+B-08,unverändert,-,-
+B-09,unverändert,expanded_test_coverage.json und Validator unverändert,-
+B-10,unverändert,keine macOS-Laufzeit; Offensive installiert ONNX und PyTorch statt Apple Vision,N-02
+B-11,"leicht gestützt (ein Datenpunkt), weiter Hypothese",M-24; RESUME_CURRENT.md:163,Deepnote ohne GPU; Kaggle ungeprüft; die Breite der Offensive belegt die Hypothese nicht
+B-12,unverändert; Voraussetzung geschaffen,"M-10, M-11; automated_input_preflight.py:36",Tore lehnen Video und PDF weiter ab; Werkzeuge installiert und an erzeugten Dateien geprüft; RAW nicht
+B-13,"unverändert (iOS unverändert, nicht erneut geprüft)",cca53fa,-
+B-14,unverändert (iOS unverändert),cca53fa,-
+B-15,unverändert (iOS unverändert),cca53fa,-
+B-16,unverändert (iOS unverändert),cca53fa,-
+B-17,unverändert (iOS unverändert),cca53fa,-
+B-18,unverändert (iOS unverändert),cca53fa,-
+B-19,unverändert,Token dieser Sitzung,-
+B-20,"unverändert, Weg benannt","RESUME_CURRENT.md:135 (privater Index 441fa0d, 83 Einträge, 570 Kennzahlen)",Index teilen (E-6)
+B-21,unverändert,-,-
+B-22,unverändert,-,-
+B-23,unverändert,-,neue Referenzkandidaten nur als Metadaten
+B-24,unverändert,-,betrifft die Rechte der Modell- und Methodenkandidaten; die Lizenzlage der T07-Referenzen steht bei M-05
+B-25,teilweise adressiert,"M-01, M-16",neue Quittungen nennen Versionen; Paketmanifest mit exakten Versionen
+B-26,unverändert (iOS unverändert),cca53fa,-
+B-27,unverändert,T13 nicht bearbeitet,-
+B-28,unverändert,-,-
+B-29,unverändert,-,-
+B-30,unverändert,-,-
