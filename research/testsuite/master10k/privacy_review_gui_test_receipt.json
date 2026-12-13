@@ -1,0 +1,45 @@
+{
+  "schema": "albumist-local-synthetic-test-receipt-v1",
+  "source_commit": "9b7196251364bc2a178cd84af7dbfbc91d9cc687",
+  "source_blobs": {
+    "privacy_review_gui.py": "67fea46a8e7858d8c9c6c35cfa0e4a145a5b5417",
+    "test_privacy_review_gui.py": "057fb708bd54d042dc1b29bfa385c4dc47bc3015"
+  },
+  "execution": "local container, both reconstructed source files verified by git hash-object; direct display :0 unavailable; existing xvfb-run used",
+  "python": "3.13.5",
+  "pillow": "12.3.0",
+  "command": "xvfb-run -a python -m unittest -v test_privacy_review_gui",
+  "tests": [
+    {
+      "name": "test_memory_decode",
+      "result": "ok"
+    },
+    {
+      "name": "test_multiframe_rejected",
+      "result": "ok"
+    },
+    {
+      "name": "test_bad_image_disables_decisions",
+      "result": "ok"
+    },
+    {
+      "name": "test_cancel_does_not_submit",
+      "result": "ok"
+    },
+    {
+      "name": "test_explicit_decisions_and_submit",
+      "result": "ok"
+    },
+    {
+      "name": "test_signing_failure_does_not_close",
+      "result": "ok"
+    },
+    {
+      "name": "test_zoom_full_resolution",
+      "result": "ok"
+    }
+  ],
+  "duration_seconds": 0.918,
+  "exit_code": 0,
+  "limitations": "Real Tk widgets on local virtual display with synthetic images and fixture session/signer only. No human review, actual OCI display, live access provisioning, production installation or scientific admission."
+}
