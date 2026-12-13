@@ -1,0 +1,56 @@
+{
+  "schema": "albumist-local-synthetic-test-receipt-v1",
+  "source_commit": "e1dcc8b698a3ab61442ad7eed407d1952c9997b1",
+  "source_blobs": {
+    "privacy_review_receipt_handoff.py": "c1aa5e27cc8f929538f252869c493331b2519a48",
+    "test_privacy_review_receipt_handoff.py": "5cf066634054d6c575ea5888dfe529f4d3c8cce2"
+  },
+  "execution": "local container, both reconstructed source files verified by git hash-object against immutable GitHub readbacks before execution",
+  "python": "3.13.5",
+  "command": "python -m unittest -v test_privacy_review_receipt_handoff",
+  "tests": [
+    {
+      "name": "test_assignment_bound_to_other_receipt",
+      "result": "ok"
+    },
+    {
+      "name": "test_blocked_receipt",
+      "result": "ok"
+    },
+    {
+      "name": "test_forwarding_and_reject_before_import",
+      "result": "ok"
+    },
+    {
+      "name": "test_modified_assignments",
+      "result": "ok"
+    },
+    {
+      "name": "test_modified_receipt",
+      "result": "ok"
+    },
+    {
+      "name": "test_public_repository",
+      "result": "ok"
+    },
+    {
+      "name": "test_same_principal",
+      "result": "ok"
+    },
+    {
+      "name": "test_valid",
+      "result": "ok"
+    },
+    {
+      "name": "test_wrong_commit",
+      "result": "ok"
+    },
+    {
+      "name": "test_wrong_terminal_ref",
+      "result": "ok"
+    }
+  ],
+  "duration_seconds": 0.003,
+  "exit_code": 0,
+  "limitations": "Synthetic receipt and assignment fixtures; forwarding test mocks downstream authenticated_import. No live private repository visibility or worker receipt verified, no actual assignments or human review, no end-to-end production test, no provider dispatch or scientific admission."
+}
