@@ -1,0 +1,28 @@
+{
+  "schema": "albumist-observation-control-receipt-v1",
+  "source_blob": "3a21d049c1535fe1d38d7dce294fd0232942e582",
+  "runtime": "ECMAScript V8 code execution",
+  "synthetic_tests": {
+    "passed": 14,
+    "tests": [
+      "launcher_not_worker",
+      "missing_receipt",
+      "pin_conflict",
+      "started_launcher",
+      "historical_started",
+      "timeout_terminal_not_success",
+      "duplicate_queue",
+      "duplicate_evidence",
+      "stale_telemetry",
+      "future_receipt",
+      "history_regression",
+      "no_scientific_promotion",
+      "capacity",
+      "source_pin_required"
+    ]
+  },
+  "live_snapshot_schema_validated": true,
+  "live_worker_inventory_verified": false,
+  "private_data_in_public_report": false,
+  "dispatch_authorized": false
+}
