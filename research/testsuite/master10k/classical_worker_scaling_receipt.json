@@ -1,0 +1,45 @@
+{
+  "schema": "albumist-classical-worker-scaling-receipt-v1",
+  "source_commit": "9cc23ef22f8b4c80aade3b79db00dc4619fbf967",
+  "source_blob": "67693f123a2502216690757d4c09763eb5f6c8ea",
+  "descriptor_blob": "5342e65dc55e9b6096a22349070c4c2059afd239",
+  "technical_only": true,
+  "generated_images": 96,
+  "order": [
+    4,
+    6,
+    6,
+    4,
+    4,
+    6
+  ],
+  "trials_per_arm": 3,
+  "median_seconds": {
+    "4": 0.36928,
+    "6": 0.404379
+  },
+  "median_images_per_second": {
+    "4": 259.965338,
+    "6": 237.401052
+  },
+  "four_worker_throughput_advantage_percent": 9.504712,
+  "bitwise_feature_parity": true,
+  "peak_process_rss_mib": 122.324,
+  "local_preflight_controls": 5,
+  "local_preflight_failures": 0,
+  "oracle_terminal_verified": true,
+  "oracle_terminal_utc": "2026-12-13T13:08:11.029893+00:00",
+  "numpy": "2.2.6",
+  "pillow": "13.0.0",
+  "recommended_threads_for_measured_workload": 4,
+  "scope": "Generated in-memory JPEG classical descriptor on existing Oracle host; not full extraction pipeline, real corpus, or scientific evaluation.",
+  "worker_inventory_verified": false,
+  "live_adaptive_dispatch": false,
+  "holdout_used": false,
+  "scientific_admission": false,
+  "limitations": [
+    "Only four versus six threads compared; no global optimum demonstrated.",
+    "Existing input gate and extractor already cap workers at four; no need to change them.",
+    "Do not infer independent worker capacity from this benchmark."
+  ]
+}
