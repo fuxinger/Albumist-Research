@@ -3,6 +3,7 @@ import hashlib
 import hmac
 import json
 import sqlite3
+from contextlib import closing
 import tempfile
 import unittest
 from pathlib import Path
@@ -68,7 +69,7 @@ class EndToEnd(unittest.TestCase):
             self.assignment_pin, self.keys, answer, proof)
 
     def rows(self):
-        with sqlite3.connect(self.db) as db:
+        with closing(sqlite3.connect(self.db)) as db, db:
             return db.execute("SELECT * FROM privacy_v2_decisions ORDER BY media_sha256, principal").fetchall()
 
     def test_complete_chain_disagreement_and_restart(self):
@@ -82,7 +83,7 @@ class EndToEnd(unittest.TestCase):
             pair = {r[1]: r[3] for r in rows if r[0] == media}
             self.assertEqual(pair, {"fixture-a": ("clear", "restricted", "uncertain")[i],
                                     "fixture-b": ("restricted", "clear", "uncertain")[i]})
-        with sqlite3.connect(self.db) as db:
+        with closing(sqlite3.connect(self.db)) as db, db:
             self.assertEqual([r[0] for r in db.execute(
                 "SELECT name FROM sqlite_master WHERE type='table'")], ["privacy_v2_decisions"])
         with self.assertRaises(sqlite3.IntegrityError):
@@ -113,7 +114,7 @@ class EndToEnd(unittest.TestCase):
         answer = self.answer("A")
         self.submit(answer, self.sign("A", answer))
         before = self.rows()
-        with sqlite3.connect(self.db) as db:
+        with closing(sqlite3.connect(self.db)) as db, db:
             db.execute("CREATE TRIGGER reject_b BEFORE INSERT ON privacy_v2_decisions "
                        "WHEN NEW.slot='B' AND NEW.decision='clear' "
                        "BEGIN SELECT RAISE(ABORT, 'fixture failure'); END")
