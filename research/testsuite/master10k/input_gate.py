@@ -103,12 +103,20 @@ def verify(manifest,root,workers=None):
     finally:
         for z,_,_ in zips.values():z.close()
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--manifest",type=Path,required=True);p.add_argument("--root",type=Path,required=True);p.add_argument("--out",type=Path,required=True);p.add_argument("--workers",type=int,choices=(1,2,3,4));a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("--manifest",type=Path,required=True);p.add_argument("--root",type=Path,required=True);p.add_argument("--out",type=Path,required=True);p.add_argument("--workers",type=int,choices=(1,2,3,4));p.add_argument("--automated-contract",type=Path);p.add_argument("--automated-contract-sha256");a=p.parse_args()
     if a.out.exists():raise FileExistsError(a.out)
     raw=a.manifest.read_bytes()
-    try:result=verify(json.loads(raw),a.root.resolve(),a.workers)
+    expected="PASS_INPUT_GATE_ONLY"
+    try:
+        if a.automated_contract is not None or a.automated_contract_sha256 is not None:
+            need(a.automated_contract is not None and a.automated_contract_sha256 is not None,"both automated contract arguments required")
+            need(a.workers is None,"automated preflight uses serial decoding")
+            from automated_input_preflight import verify as verify_automated, STATUS
+            expected=STATUS
+            result=verify_automated(raw,a.root.resolve(),a.automated_contract.read_bytes(),a.automated_contract_sha256)
+        else:result=verify(json.loads(raw),a.root.resolve(),a.workers)
     except Exception as e:result={"status":"BLOCKED","reason":str(e)}
     result["manifest_sha256"]=sha(raw)
     with a.out.open("x") as f:json.dump(result,f,indent=2)
-    print(json.dumps(result));return 0 if result["status"]=="PASS_INPUT_GATE_ONLY" else 2
+    print(json.dumps(result));return 0 if result["status"]==expected else 2
 if __name__=="__main__":sys.exit(main())
