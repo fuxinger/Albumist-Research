@@ -264,3 +264,5 @@ Actual Oracle launcher SUCCEEDED 12:02:06Z and separate LOCAL_MEDIA_READINESS_VE
 
 ## Foreground optimization integration test lease RESERVED — 2026-12-13
 Existing free Basic project: stopped editor and no pending/running notebook runs verified, exact quota block matches pinned public source research/provider/kaggle_quota_probe_v6.py (blob e6351b378f0d11baad91062f8f5ac61617a39ade). Foreground owns one detached read-only synthetic integration test of PR #2 exact source snapshot e18f0643a8186e60d5d5dc049250a922f91ce492, no real data, GPU/TPU, new resource, scientific admission or production changes. Do not overlap; restore the exact safe block after terminal readback. No other dispatch authorization.
+
+Actual detached integration run eada1912-4617-4ec2-900d-89ac1a3ef4ea accepted pending; runner commit dae03b49e95e195d1a76acf52dc73884d5b2a687 blob 4bf5c018af5c443c6abec1a049bc9871c00f5fbd, block sha256:cf13161e7f918460e18132eabd0c509b18e27357d71eb5b309849a70db917680. Keep lease until terminal and exact safe block restoration; no duplicate.
