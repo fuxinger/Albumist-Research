@@ -95,6 +95,7 @@ def summarize(db_path, mapping_raw, pins, principals):
              'partial or mixed submission')
     dispositions = Counter()
     groups = defaultdict(list)
+    group_splits = defaultdict(set)
     for media, metadata in index.items():
         d = decisions.get(media, {})
         if len(d) != 2:
@@ -107,8 +108,11 @@ def summarize(db_path, mapping_raw, pins, principals):
             state = 'needs_adjudication'
         dispositions[state] += 1
         groups[metadata['group']].append(state)
+        group_splits[metadata['group']].add(metadata['split'])
     return dict(schema='albumist-local-privacy-review-summary-v1',
-                sampled_media=len(index), independent_sample_groups=len(groups),
+                sampled_media=len(index), distinct_provisional_groups=len(groups),
+                groups_spanning_splits=sum(len(v)>1 for v in group_splits.values()),
+                statistical_independence_verified=False,
                 repeated_group_rows=len(index)-len(groups),
                 groups_with_multiple_sampled_media=sum(len(v)>1 for v in groups.values()),
                 groups_with_mixed_dispositions=sum(len(set(v))>1 for v in groups.values()),
