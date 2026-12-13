@@ -1,0 +1,18 @@
+{
+  "schema": "albumist-local-synthetic-test-receipt-v1",
+  "source_commit": "732672071581cbe80af9c7c776486ce3d5df437b",
+  "source_blobs": {
+    "privacy_review_draft.py": "63906164b9bda969c1ed8869a627bddc7cedf667",
+    "test_privacy_review_draft.py": "d7389ca6d7d3f49f96cd3c2caff72ead8a4a5142"
+  },
+  "execution": "Actual local Python 3.13.5 / SQLite 3.46.1 unittest; both local git hash-object results matched immutable GitHub readback.",
+  "command": "python -m unittest -v test_privacy_review_draft",
+  "tests": 6,
+  "failures": 0,
+  "errors": 0,
+  "exit_code": 0,
+  "duration_seconds": 0.049,
+  "scientific_release": false,
+  "holdout_used": false,
+  "limitations": "Synthetic only, standalone draft store; not yet integrated with ReviewSession or GUI, not deployed. HMAC detects changed content without key; cannot detect deletion or rollback of entire database or privileged host manipulation. No real reviewer or data, no scientific admission."
+}
