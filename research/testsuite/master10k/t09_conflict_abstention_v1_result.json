@@ -1,0 +1,245 @@
+{
+  "schema": "albumist-t09-synthetic-diagnostic-result-v1",
+  "source_commit": "cb1ffb0ee3b4b420255dab73a70146b6ee85cee6",
+  "source_blob": "27ddd0a25791e010927e46f1fc089c9ea90d8f9f",
+  "execution": {
+    "runtime": "Python 3.13.5",
+    "command": "python t09_conflict_abstention_v1.py",
+    "exit_code": 0,
+    "source_integrity": "local git hash-object matched immutable GitHub source blob"
+  },
+  "seed": 9122026,
+  "rows": 400,
+  "evaluated_decisions": 800,
+  "raw_sha256": "f9a728b8ba44ef760db5cba20d170d79616b1844a90b68c33e667288ef215f43",
+  "aggregate": {
+    "baseline": {
+      "n": 400,
+      "decided": 400,
+      "abstained": 0,
+      "coverage": 1,
+      "decided_accuracy": 0.7,
+      "full_correct_fraction": 0.7,
+      "tp": 120,
+      "tn": 160,
+      "fp": 40,
+      "fn": 80,
+      "f1_decided": 0.6666666666666666
+    },
+    "selective": {
+      "n": 400,
+      "decided": 160,
+      "abstained": 240,
+      "coverage": 0.4,
+      "decided_accuracy": 1,
+      "full_correct_fraction": 0.4,
+      "tp": 80,
+      "tn": 80,
+      "fp": 0,
+      "fn": 0,
+      "f1_decided": 1
+    }
+  },
+  "slices": {
+    "changed_context_short_gap": {
+      "baseline": {
+        "n": 80,
+        "decided": 80,
+        "abstained": 0,
+        "coverage": 1,
+        "decided_accuracy": 0.5,
+        "full_correct_fraction": 0.5,
+        "tp": 40,
+        "tn": 0,
+        "fp": 40,
+        "fn": 0,
+        "f1_decided": 0.6666666666666666
+      },
+      "selective": {
+        "n": 80,
+        "decided": 0,
+        "abstained": 80,
+        "coverage": 0,
+        "decided_accuracy": null,
+        "full_correct_fraction": 0,
+        "tp": 0,
+        "tn": 0,
+        "fp": 0,
+        "fn": 0,
+        "f1_decided": null
+      }
+    },
+    "coherent_boundary": {
+      "baseline": {
+        "n": 40,
+        "decided": 40,
+        "abstained": 0,
+        "coverage": 1,
+        "decided_accuracy": 1,
+        "full_correct_fraction": 1,
+        "tp": 40,
+        "tn": 0,
+        "fp": 0,
+        "fn": 0,
+        "f1_decided": 1
+      },
+      "selective": {
+        "n": 40,
+        "decided": 40,
+        "abstained": 0,
+        "coverage": 1,
+        "decided_accuracy": 1,
+        "full_correct_fraction": 1,
+        "tp": 40,
+        "tn": 0,
+        "fp": 0,
+        "fn": 0,
+        "f1_decided": 1
+      }
+    },
+    "coherent_continuity": {
+      "baseline": {
+        "n": 40,
+        "decided": 40,
+        "abstained": 0,
+        "coverage": 1,
+        "decided_accuracy": 1,
+        "full_correct_fraction": 1,
+        "tp": 0,
+        "tn": 40,
+        "fp": 0,
+        "fn": 0,
+        "f1_decided": null
+      },
+      "selective": {
+        "n": 40,
+        "decided": 40,
+        "abstained": 0,
+        "coverage": 1,
+        "decided_accuracy": 1,
+        "full_correct_fraction": 1,
+        "tp": 0,
+        "tn": 40,
+        "fp": 0,
+        "fn": 0,
+        "f1_decided": null
+      }
+    },
+    "missing_context_far_gap": {
+      "baseline": {
+        "n": 40,
+        "decided": 40,
+        "abstained": 0,
+        "coverage": 1,
+        "decided_accuracy": 1,
+        "full_correct_fraction": 1,
+        "tp": 40,
+        "tn": 0,
+        "fp": 0,
+        "fn": 0,
+        "f1_decided": 1
+      },
+      "selective": {
+        "n": 40,
+        "decided": 40,
+        "abstained": 0,
+        "coverage": 1,
+        "decided_accuracy": 1,
+        "full_correct_fraction": 1,
+        "tp": 40,
+        "tn": 0,
+        "fp": 0,
+        "fn": 0,
+        "f1_decided": 1
+      }
+    },
+    "missing_context_near_gap": {
+      "baseline": {
+        "n": 80,
+        "decided": 80,
+        "abstained": 0,
+        "coverage": 1,
+        "decided_accuracy": 0.5,
+        "full_correct_fraction": 0.5,
+        "tp": 0,
+        "tn": 40,
+        "fp": 0,
+        "fn": 40,
+        "f1_decided": 0
+      },
+      "selective": {
+        "n": 80,
+        "decided": 0,
+        "abstained": 80,
+        "coverage": 0,
+        "decided_accuracy": null,
+        "full_correct_fraction": 0,
+        "tp": 0,
+        "tn": 0,
+        "fp": 0,
+        "fn": 0,
+        "f1_decided": null
+      }
+    },
+    "missing_context_short_gap": {
+      "baseline": {
+        "n": 40,
+        "decided": 40,
+        "abstained": 0,
+        "coverage": 1,
+        "decided_accuracy": 1,
+        "full_correct_fraction": 1,
+        "tp": 0,
+        "tn": 40,
+        "fp": 0,
+        "fn": 0,
+        "f1_decided": null
+      },
+      "selective": {
+        "n": 40,
+        "decided": 40,
+        "abstained": 0,
+        "coverage": 1,
+        "decided_accuracy": 1,
+        "full_correct_fraction": 1,
+        "tp": 0,
+        "tn": 40,
+        "fp": 0,
+        "fn": 0,
+        "f1_decided": null
+      }
+    },
+    "same_context_long_gap": {
+      "baseline": {
+        "n": 80,
+        "decided": 80,
+        "abstained": 0,
+        "coverage": 1,
+        "decided_accuracy": 0.5,
+        "full_correct_fraction": 0.5,
+        "tp": 0,
+        "tn": 40,
+        "fp": 0,
+        "fn": 40,
+        "f1_decided": 0
+      },
+      "selective": {
+        "n": 80,
+        "decided": 0,
+        "abstained": 80,
+        "coverage": 0,
+        "decided_accuracy": null,
+        "full_correct_fraction": 0,
+        "tp": 0,
+        "tn": 0,
+        "fp": 0,
+        "fn": 0,
+        "f1_decided": null
+      }
+    }
+  },
+  "synthetic_only": true,
+  "holdout_used": false,
+  "scientific_release": false,
+  "limitations": "Constructed ambiguous pairs have identical observations and opposite truth, so the perfect selective accuracy is expected by construction. Baseline is a boundary-level adaptation of the earlier context-adaptive rule with fixed 2 km threshold and supplied cadence, not a rerun of the full prior event grouping method. No claim of superiority on real events; 60% abstention and lower full correct fraction must be preserved. No real data, human labels, provider dispatch or scientific admission."
+}
