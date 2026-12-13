@@ -1,0 +1,50 @@
+{
+  "schema": "albumist-local-synthetic-test-receipt-v1",
+  "source_commit": "c2b43eb2a9417f4033dc976fb2aec87ff08d239d",
+  "source_blobs": {
+    "privacy_review_authenticated.py": "7b1b622337cb265df9454e17791d743170dcac84",
+    "privacy_review_importer.py": "c9a40ab801d68e77f69bbdcc784f45da41a8af33",
+    "test_privacy_review_authenticated.py": "5aadff3edc2185285158e8eec8bfa3eabe596fd0"
+  },
+  "execution": "local container, reconstructed files verified with git hash-object against immutable GitHub readback",
+  "python": "3.13.5",
+  "sqlite": "3.46.1",
+  "command": "python -m unittest -v test_privacy_review_authenticated",
+  "tests": [
+    {
+      "name": "test_blocked_terminal_even_when_pinned",
+      "result": "ok"
+    },
+    {
+      "name": "test_changed_receipt_bytes",
+      "result": "ok"
+    },
+    {
+      "name": "test_inconsistent_count",
+      "result": "ok"
+    },
+    {
+      "name": "test_modified_answer",
+      "result": "ok"
+    },
+    {
+      "name": "test_proof_bound_to_receipt",
+      "result": "ok"
+    },
+    {
+      "name": "test_shared_key",
+      "result": "ok"
+    },
+    {
+      "name": "test_two_authenticated_reviewers_and_replay",
+      "result": "ok"
+    },
+    {
+      "name": "test_wrong_signer",
+      "result": "ok"
+    }
+  ],
+  "duration_seconds": 0.016,
+  "exit_code": 0,
+  "scope": "Synthetic only; no actual keys or human review, production installation, private data export, provider dispatch or scientific admission."
+}
