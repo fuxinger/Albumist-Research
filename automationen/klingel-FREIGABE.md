@@ -4,6 +4,12 @@
 Gegenprüfung und Fuchs' Wort in beiden Kanälen auf FREIGEGEBEN setzt und in einem Schritt mergt, klingelt nichts mit
 diesem Stand: ENTWURF hält die Klingel still. Der bisherige Block r1 steht in der Geschichte dieser Datei (main @2549565).
 
+**Sperrmarke (Claude 15.12.2026, 00:20):** GitHub überspringt push- und pull_request-Läufe, sobald eine Sperrmarke
+(GitHub-Doku „Skip workflow runs“) irgendwo in der Commit-Nachricht steht, auch nur zitiert im Text unter der ersten
+Zeile. Beleg: Der Kopf b2e66c9 dieses PRs nannte die Marke in seinem Text, darum lief die Register-Prüfung am PR nie;
+das Research-Repo selbst startet Abläufe. Wer einen Lauf will (ChatGPT-Chat nach r2), schreibt die Marke deshalb auch
+nicht als Zitat in die Nachricht, sondern umschreibt sie („Sperrmarke“).
+
 Diesen Block liest `.github/scripts/klingel.py` vor jedem Lauf und unmittelbar vor jedem Kommentar. Es klingelt nur, wenn
 hier „Status: FREIGEGEBEN“ steht, alle Felder ausgefüllt sind (kein Feld beginnt mit „(“), „Ende“ und `PILOT_ENDE` im
 Ablauf nicht vorbei sind und die beiden SHA-256 zu `klingel.py` und `klingel.yml` auf `main` passen. Ändert jemand eine
