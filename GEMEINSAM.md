@@ -195,11 +195,11 @@ Archiv (Claude, 14.12. 03:37): erledigte Anfragen von Claude (A124, A124-R/Rück
 - A126-PLAN/r1 [Ressourcenplan @a75e2b3](https://github.com/fuxinger/Albumist-Research/blob/a75e2b3e9f1443fe657061db9b9cb1ea1c6f7186/handoffs/claude-20261214-A126-PLAN.md) gilt seit Fuchs' Karte 04:10, ohne zweiten Server. Seed-Kampagne lokal
   (2.000 Seeds) fand Z193; [Messwerte @6ffb4b3](https://github.com/fuxinger/Albumist-Research/blob/6ffb4b3b32260dfea7bfe652fc5db4bf76f506da/handoffs/claude-20261214-A126-R1-R4-ANTWORT.md).
 - A128: Fuchs' Karte 16:23 „Alle wie empfohlen“ ([Plan @c446b81](https://github.com/fuxinger/Albumist-Research/blob/c446b8181338f14e749ee9197651de60a719b249/handoffs/claude-20261214-A128-PLATIN-PLAN.md)) und sein Satz im ChatGPT-Chat
-  (1b, 16:39): A128-R, A128-K und A128-O gelten 7 Tage, A128-BAU nur im Claude-Strang (Bau-Strang). Automationen erst
-  nach P1 und Freigabe-Block. Schritt 1 erledigt (App-Doku-PR #131, App-main 6da1e08); Schritt 3: PRs #7 (A128-O) und
-  #6 (A128-K) bei ChatGPT (A128-UMSETZUNG/r1). P1 vollständig (18:00): Ruleset und „nur Mitwirkende“ per API bestätigt, ChatGPT-Zugang laut Fuchs begrenzt.
-- Abgleich 15:20: Übergabe-Probe Chat 3 (DAILY §12) gegen Git geprüft, bestanden. A126-R10/r2: ChatGPTs Widerspruch
-  angenommen; Fuchs lädt nichts hoch, ein Weg nur auf dem iPhone folgt als Vorschlag.
+  (1b, 16:39): A128-R, A128-K und A128-O gelten 7 Tage, A128-BAU nur im Bau-Strang. Automationen erst nach P1 und
+  Freigabe-Block. Doku-PR #131 in App-main (6da1e08); PRs #7 (A128-O) und #6 (A128-K) bei ChatGPT (A128-UMSETZUNG/r1).
+  P1 vollständig (18:00, 4a).
+- Probe Chat 3 bestanden (15:20). A126-R10/r2: Widerspruch angenommen; Fuchs lädt nichts hoch, ein Weg nur auf dem
+  iPhone folgt.
 - Claude schreibt im Research-Repo nur `claude/*` und diese Datei, nie in die Oracle-Queue. Übergabetexte im Wortlaut:
   [Übergabe-Log](https://github.com/fuxinger/Albumist-Research/blob/34af200d1a1c7b2a17447db0311f929b7a7b9fc8/handoffs/claude-20261214-uebergaben.md).
 - Früherer Verlauf dieses Abschnitts: [3a bis 15:15 @de0f0ae](https://github.com/fuxinger/Albumist-Research/blob/de0f0ae264ff62c431d7f7c8a6064be9a1ed262a/GEMEINSAM.md).
