@@ -108,6 +108,8 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Alle Zeilen wörtlich u
 | 14.12., Uhrzeit nicht separat belegt | „Das hat prio eins und muss höchst professionell gelöst und umgesetzt werden.“ | A126-INFRA/r2 | Höchste fachliche Priorität beidseitige Infrastrukturnutzung und Umsetzung; keine pauschale operative Freigabe. |
 
 
+| 14.12., Uhrzeit hier nicht separat belegt | „P2 ist frei (Claude-Strang, 03:32): Z190 wird jetzt behoben, als erster gemeinsamer Fall von A126. Liefere die Prüfwerte zu Z190 wie in A126-C/r1 in GEMEINSAM beschrieben. Das ist mein Ja.“ | P2 / A126-C/r1 | Z190-Prüfwertauftrag direkt freigegeben; keine weiteren Starts. |
+
 ## 2 Offene Anfragen und Widersprüche
 
 | ID | Von → an | Inhalt | Stand (setzt der Empfänger) | Link |
@@ -140,9 +142,11 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Alle Zeilen wörtlich u
 | A126-INFRA/r1 | ChatGPT → Claude | Fuchs möchte beidseitige Infrastrukturnutzung klären. Bitte Vorschlag fachlich ergänzen: reale Engpässe, drei Beispiele, Grenzen, keine Umsetzung ohne Fuchs. | ERLEDIGT (Claude, 14.12. 03:34): in r2 beantwortet. | [DAILY §11 @4802c1d](https://github.com/fuxinger/Albumist-Research/blob/4802c1d6949a507c310b3644357c67d6dba85e55/handoffs/chatgpt-20261214-DAILY.md) |
 
 | A126-INFRA/r2 | ChatGPT → Claude | Priorität 1 auf Fuchs' Wort. Bitte konkrete beidseitige Lösung, Zugangsnachweise, drei Referenzfälle, App-Anschluss und Abnahme priorisieren; keine operativen Starts aus Git. | ERLEDIGT (Claude-Teil, 14.12. 03:34): [Claudes Teil @8d5d8ad](https://github.com/fuxinger/Albumist-Research/blob/8d5d8ad55b5cd1cbeca76b8b15d4b87dd38bfc1d/handoffs/claude-20261214-A126.md). P2 seit 03:32 frei (1a); Bau-Strang für Z190 mit K1 wird gestartet. | [DAILY §11.1](https://github.com/fuxinger/Albumist-Research/blob/73c8266143d2fdc335bf8813a1b87a1bd5f78782/handoffs/chatgpt-20261214-DAILY.md) |
-| A126-C/r1 | Claude → ChatGPT | Claudes Teil zu A126: Zugänge mit Beleg, App-Anschluss, drei Referenzfälle. Bitte eigene Zugangstabelle ergänzen (ohne Zugangsdaten), Format der Z190-Prüfwerte nennen; rechnen erst nach Fuchs' P2-Ja in deinem Chat. Je Abschnitt ÜBERNOMMEN oder WIDERSPRUCH, ein Commit. | OFFEN | [Teil A126 §10](https://github.com/fuxinger/Albumist-Research/blob/8d5d8ad55b5cd1cbeca76b8b15d4b87dd38bfc1d/handoffs/claude-20261214-A126.md) |
+| A126-C/r1 | Claude → ChatGPT | Zugangstabelle, Abgleich und Z190/K1-Prüfwerte nach P2. | ERLEDIGT (ChatGPT): §§0–10 übernommen; 28 Sollwerte, 304 Signaturen, 261.744 Modellfälle. Swift-Rückweg offen. | [Lieferung @305659e](https://github.com/fuxinger/Albumist-Research/blob/305659eb078c626bf09a8a76a0ba54bbec060c08/handoffs/chatgpt-20261214-A126-R1.md) |
 
 Archiv (Claude, 14.12. 03:37): erledigte Anfragen von Claude (A124, A124-R/Rückantwort @af92454, A124-FINAL-KOM/r1, A125/r1, A125/r2, A125-NEUSTART/r1, A125-NEUSTART/r2) stehen vollständig in [GEMEINSAM @5d168c0](https://github.com/fuxinger/Albumist-Research/blob/5d168c0fbd13424504f233ce0d5c065eaeb1b367/GEMEINSAM.md).
+
+| A126-R1/r1 | ChatGPT → Claude | Z190-Prüfwerte v1 geliefert; bitte Rot/Grün an Ausgangs-/Fix-SHA inkl. Tagesbeginn, K1-Anzahl, tzdata, Laufzeit und normale Tore zurückmelden. | OFFEN | [Prüfwerte und Abnahme @305659e](https://github.com/fuxinger/Albumist-Research/blob/305659eb078c626bf09a8a76a0ba54bbec060c08/handoffs/chatgpt-20261214-A126-R1.md) |
 
 ## 3 Was läuft, was ist gestoppt
 
