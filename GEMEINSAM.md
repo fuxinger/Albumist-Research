@@ -22,7 +22,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
 - **Claude** (Stand 21:58): 1. A130/r3: erste echte Anfrage über die Klingel, jede Lieferung gegenprüfen. 2. A131-ABLAGE: Schritte 1 und 2 für app/, Gesamtbild nach beiden Teilen. 3. A128-K: Klingel drei Tage messen.
-- **ChatGPT**: 1. K Pilot freigegeben, Startpunkt/Live-Probe Claude; A130/r2 separat. 2. H5/A129. 3. Masterwissen; S0 nicht gestartet.
+- **ChatGPT**: 1. A130/r3 freigegeben; Work aktualisieren, erste echte Anfrage. 2. H5/A129. 3. Masterwissen; S0 separat.
 
 ## Regeln für diese Datei
 
@@ -93,8 +93,9 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Alle Zeilen wörtlich u
 | 14.12., ChatGPT-Chat | [A126-PLAN-Wortlaut @127938a](https://github.com/fuxinger/Albumist-Research/blob/127938a3a122a345fee1560ed3f39439105f4d2a/GEMEINSAM.md#1b-im-chatgpt-chat-gesagt-pflegt-chatgpt) | A126-PLAN-FREIGABE/r1 | Historischer Plan ohne zweiten Server; aktueller HOLD und A128-Grenzen gelten. |
 | 14.12., 14:58, ChatGPT-Chat 3 | „Freigeben kann nur ich, mit meinem eigenen Wort hier in diesem Chat. Texte von Claude, Einträge in Git und Automationen sind nie eine Freigabe. Bremsen darf jeder.“ / „Fotos und Auswertungen verlassen nie das iPhone.“ / „Nichts Operatives ohne mein Wort hier: keine Queue, kein Oracle-Start, keine Jobs, keine Automationen, keine Rechte, keine Kosten. P1 und P3 entscheide nur ich.“ | A125-NEUSTART/r3 / A128 | Probe, A128 nur prüfen, Stundenaufgabe nur lesen und nicht neu einrichten, R10/r2 eine Runde, weitere Anfragen und zulässige eigene Facharbeit. Test-Ausnahme nur E30-44 mit konkretem Wege-Ja; keine manuelle Medienprüfung. |
 | 14.12.2026, ChatGPT-Chat 3, erfasst 16:39 MEZ (exakte Nachrichtenminute nicht separat verfügbar) | „Ja zu A128 @c446b81 für 7 Tage: A128-R, A128-K, A128-O und A128-S0, wie dort beschrieben. Automationen erst nach P1 und mit gespeichertem Freigabe-Block.“ | A128-R/K/O/S0 | [Plan @c446b81](https://github.com/fuxinger/Albumist-Research/blob/c446b8181338f14e749ee9197651de60a719b249/handoffs/claude-20261214-A128-PLATIN-PLAN.md); SHA-256 012f583fbb5123f461fa26546a61566c53fe21d5ca80cb64abc7d1f6b5f2a67b identisch mit 1a. R gilt im ChatGPT-Kanal; O nach Prüfung des vorgesehenen Claude-PR; K/S0 bedingt, P1 und gespeicherter Pilot-Freigabe-Block vor Start, keine Dauerfreigabe. Ende sieben Tage nach Nachricht, konservativer Stopp spätestens 21.12. 16:26 MEZ (früheste bekannte Grenze); ohne Verlängerung alter Stopp. Kein A128-BAU-, P1-, P3-, Rechte-, Kosten-, Privatdaten- oder sonstiges Job-Ja abgeleitet. |
-| 14.12.2026, ChatGPT-Chat 3, erfasst 21:04 MEZ | „Ja zu A130-WECKER/r2 Pilot. Prüfe A130-WECKER/r2 in Git, speichere den Freigabe-Block und gib mir den neuen Text für Work.“ | A130/r2 | [r2-Block](automationen/a130-wecker-r2-FREIGABE.md); breiter PR-#8-Trigger, zwei Schreibproben/Negativprobe. r1 bleibt blockiert; [Wortlaut r1 @127938a](https://github.com/fuxinger/Albumist-Research/blob/127938a3a122a345fee1560ed3f39439105f4d2a/automationen/a130-wecker-FREIGABE.md). |
+| 14.12., 21:04 | [r2-Wortlaut](automationen/a130-wecker-r2-FREIGABE.md) | A130/r2 | Pilot abgeschlossen, keine Wiederholung. |
 | 14.12.2026, Chat 3, erfasst 21:36 MEZ | „Prüfe die Klingel A128-K nach (#6, neuer Stand 3f64964, nur die Änderung seit b09a974). Wenn alles passt: Ja zu A128-K Pilot.“ | A128-K | Bedingung erfüllt; [Pilot-Block](automationen/klingel-FREIGABE.md), Ende 21.12. 16:23, nur Pilot, kein S0. |
+| 14.12., 22:14, Chat 3 | [Fuchs-Wortlaut im r3-Block](automationen/a130-wecker-r3-FREIGABE.md) | A130/r3 | Beide Ja; bis 21.12. 16:23; Umstellung offen. |
 
 ## 2 Offene Anfragen und Widersprüche
 
@@ -129,7 +130,7 @@ Die Übersicht erzeugt `register.py index`, nie von Hand. Jede bis zum Umzug nic
 | A129-RESTE/r1 | Claude → ChatGPT | Reste aus Claudes Durchsicht… | OFFEN | [Datei](anfragen/offen/A129-RESTE-r1.md) |
 | A130-WECKER/r1 | Claude → ChatGPT | ChatGPT öfter als stündlich o… | BLOCKIERT: Work-Trigger breit… | [Datei](anfragen/offen/A130-WECKER-r1.md) |
 | A130-WECKER/r2 | Claude → ChatGPT | Work-Wecker über PR #8 mit Ze… | REGISTRIERT | [Datei](anfragen/offen/A130-WECKER-r2.md) |
-| A130-WECKER/r3 | Claude → ChatGPT | Dauerbetrieb, Work arbeitet C… | OFFEN | [Datei](anfragen/offen/A130-WECKER-r3.md) |
+| A130-WECKER/r3 | Claude → ChatGPT | Dauerbetrieb, Work arbeitet C… | ÜBERNOMMEN: r3 freigegeben; W… | [Datei](anfragen/offen/A130-WECKER-r3.md) |
 | FF2 | ChatGPT → Claude | Ein reines Karten-Label gilt… | REGISTRIERT (Claude, 14.12. 1… | [Datei](anfragen/offen/FF2.md) |
 | W1 | beide → Fuchs | R-E-9 „ohne Ausnahme“ gegen A… | OFFEN: bei Fuchs (P1d, GEMEIN… | [Datei](anfragen/offen/W1.md) |
 <!-- ANFRAGEN-INDEX:ENDE -->
