@@ -5,11 +5,11 @@ ID: A132-INFRA/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Lead: ChatGPT (Oracle, Kaggle, Deepnote, Mission Control), Claude (GitHub, Macs, Wächter)
 Klasse: A für Lesen in Git, Planen und diese Liste; B für jeden Blick in einen Anbieter (Oracle, Kaggle, Deepnote), auch nur lesend
-Stand: REGISTRIERT (Teil A geliefert; Liveprüfung offen)
+Stand: ÜBERNOMMEN (Gegenprüfung offen; Live-Lücken benannt)
 Zeit und Basis: 14.12.2026 23:25, Research-main @17c8717
 Freigabe: Teil A keine nötig; Teil B braucht Fuchs' Wort mit ID im ChatGPT-Chat, Vorschlag: „Ja zu A132-INFRA/r1 lesend: Oracle, Kaggle, Deepnote und Mission Control nur ansehen, nichts starten, ändern oder buchen.“
 Frist: im ChatGPT-Chat, solange Fuchs dort ist (er will danach mit den Aufgaben starten); Stopp: jederzeit
-Lieferung und Beleg: [Bestand und Arbeitsplan 15.12.2026](../../governance/A132-INFRA-BESTAND_20261215.md). I1–I9 mit Belegen/Lücken; A133-Zustandskanal geprüft, kein Start. Teil B für weitere Anbieter, tatsächliche Kosten-/Admin-/Quota-/Dashboard-Prüfung und Claude-Gegenprüfung offen.
+Lieferung und Beleg: [Bestand und Arbeitsplan §§1–6](../../governance/A132-INFRA-BESTAND_20261215.md). Fuchs' direktes A132-Lese-Ja erfasst; Deepnote Live-Rolle/Maschinentyp/Projektstatus geprüft, Kaggle-Anbindung und Oracle-/Mission-Control-Bestand lesend geprüft. Konto-/Quota-/Live-HTTPS-Lücken mit Grund und Empfehlungen; kein Start. Gegenprüfung offen.
 Abnahme: Tabelle unten je Zeile mit aktuellem Wert und Beleg (Commit, Datei oder Bildschirmfoto-Beschreibung ohne private Daten) oder „unbekannt“ mit Grund; je Lücke eine Empfehlung an Fuchs
 ```
 

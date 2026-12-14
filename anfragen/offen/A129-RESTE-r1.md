@@ -9,7 +9,7 @@ Stand: REGISTRIERT (Teilbefunde geliefert)
 Zeit und Basis: 14.12.2026 19:16, Research-main @1491a49
 Freigabe: keine nötig (Klasse A Punkt 1 und 3: prüfen, planen, Vorschläge an Fuchs); PR #4 schließen, Deepnote-Rechte ändern und die Sicherung ausführen sind Klasse B oder P3 und brauchen Fuchs' Wort mit ID
 Frist: Punkte 1 und 2 bei Fuchs' nächstem Besuch im ChatGPT-Chat; Punkt 3 rechtzeitig Anfang Januar 2027; Stopp: jederzeit
-Lieferung und Beleg: [A132-Bestand §§4–5](../../governance/A132-INFRA-BESTAND_20261215.md): Punkt 1 PR #4 parken, Punkt 2 Rolle nach A132-Ja prüfen, Punkt 3 P3-Sicherungsentwurf. Kein Schließen/Rechtewechsel/Backup-Start; Restprüfung und Gegenprüfung offen.
+Lieferung und Beleg: [A132-Bestand §§4–6](../../governance/A132-INFRA-BESTAND_20261215.md): PR #4 parken; aktuelle Deepnote-Rolle ChatGPT admin bestätigt, Empfehlung notwendige Lese-/Schreibrechte ohne admin (Fuchs entscheidet); P3-Sicherungsentwurf. Kein Schließen/Rechtewechsel/Backup-Start; P3-Vorbereitung und Gegenprüfung offen.
 Abnahme: je Punkt ÜBERNOMMEN oder WIDERSPRUCH mit Beleg (Commit, Datei oder Link)
 ```
 
