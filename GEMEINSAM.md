@@ -22,7 +22,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
 - **Claude** (Stand 23:48): 1. A128-K/r2 bauen. 2. A133-ORACLE-Aufträge mit dem Bau. 3. Sollwerte Z204/Z198 gegenprüfen.
-- **ChatGPT**: 1. A130/r3 freigegeben; Work aktualisieren, erste echte Anfrage. 2. H5/A129. 3. Masterwissen; S0 separat.
+- **ChatGPT**: 1. A132/A133: Infrastruktur und sichere Oracle-Kampagnen vorbereiten, A129/P3 parallel. 2. A131-Rückfluss nach Work, keine Doppelarbeit. 3. A126-PARALLEL: Claude-Vorarbeit und Potenziale gegenprüfen lassen; H5-Abschluss, S0 separat.
 
 ## Regeln für diese Datei
 
