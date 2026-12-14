@@ -55,6 +55,18 @@ class Uhr:
         return self.jetzt
 
 
+def lauf_eintrag(nr, ergebnis="success", status="completed", lauf_id=None):
+    """Ein Lauf, wie ihn die API in workflow_runs liefert (nur die Felder, die die Klingel liest)."""
+    return {"id": lauf_id or 5000 + nr, "run_number": nr, "status": status, "event": "schedule",
+            "conclusion": ergebnis if status == "completed" else None, "created_at": "2026-12-15T09:00:00Z"}
+
+
+def neustart_kommentar(lauf_id, sha="a" * 40):
+    return {"body": f"{klingel.NEUSTART_TEXT}, Merkpunkt neu gesetzt. Kein Weckinhalt.\n"
+                    f"klingel-lauf: {lauf_id}.1 2026-12-15T09:00:00+00:00\nklingel-stand: {sha}",
+            "created_at": "2026-12-15T09:00:30Z", "user": {"login": klingel.BOT}}
+
+
 class EchteCommits(unittest.TestCase):
     """Gespeicherte echte Commits von Research-main (CLAUDE.md, Immer 9: grüner und roter Fall)."""
 
@@ -123,6 +135,14 @@ class EchteDateien(unittest.TestCase):
         self.assertNotIn("pull_request", kopf)
         self.assertIn("default: true", kopf)        # Start von Hand ist trocken, wenn niemand es ändert
 
+    def test_rechte_nur_kommentare_und_eigene_laeufe_lesen(self):
+        # §17: einziges neues Recht ist das Lesen der eigenen Läufe (actions: read); kein weiteres Schreibrecht
+        ablauf = self.lies(".github/workflows/klingel.yml")
+        block = re.search(r"^permissions:\n((?:  .*\n)+)", ablauf, flags=re.M).group(1)
+        rechte = dict(re.findall(r"^  ([a-z-]+): ([a-z]+)", block, flags=re.M))
+        self.assertEqual(rechte, {"contents": "read", "pull-requests": "write", "actions": "read"})
+        self.assertEqual(ablauf.count("permissions:"), 1)    # keine Rechte auf Job-Ebene
+
     def test_block_ende_gleich_pilot_ende_und_hashes_passen(self):
         ablauf = self.lies(".github/workflows/klingel.yml")
         felder = klingel.kopf_felder(self.lies(klingel.FREIGABE_DATEI))
@@ -137,6 +157,11 @@ class RepoBasis(unittest.TestCase):
     """Nachgebautes Repo mit Freigabe-Block; nur Hilfen, keine Tests."""
 
     def setUp(self):
+        umgebung = mock.patch.dict(os.environ)      # Tests laufen auch in GitHub Actions: dessen Lauf-Kennungen raus
+        umgebung.start()
+        self.addCleanup(umgebung.stop)
+        for name in ("GITHUB_RUN_ID", "GITHUB_RUN_NUMBER", "GITHUB_RUN_ATTEMPT"):
+            os.environ.pop(name, None)
         self.tmp = tempfile.TemporaryDirectory()
         self.d = self.tmp.name
         self.git("init", "-q", "-b", "main")
@@ -169,6 +194,24 @@ class RepoBasis(unittest.TestCase):
 
     def funde(self, von):
         return klingel.lieferungen(von, "HEAD", cwd=self.d)
+
+    def laufen(self, gh, uhr=None, neustart="", pilot_ende=None, wiederhole=None):
+        """Ein ganzer Lauf wie auf GitHub (eigene Lauf-ID, -Nummer und Versuch, Rückgabewert wie main); danach steht er
+        mit seinem Ergebnis in der Historie der Attrappe. wiederhole=n: Re-run von Lauf n (gleiche ID, Versuch 2)."""
+        if wiederhole is None:
+            gh.lauf_nr += 1
+        nr, versuch = (gh.lauf_nr, "1") if wiederhole is None else (wiederhole, "2")
+        lauf_id = 5000 + nr
+        werte = {"GITHUB_RUN_ID": str(lauf_id), "GITHUB_RUN_NUMBER": str(nr), "GITHUB_RUN_ATTEMPT": versuch}
+        with mock.patch.dict(os.environ, werte):
+            try:
+                rueckgabe, zeile = klingel.ausfuehren(gh, 1, neustart, cwd=self.d, uhr=uhr or Uhr(JETZT),
+                                                      pilot_ende=pilot_ende)
+            except Exception as e:            # Unerwartetes endet im Runner rot
+                rueckgabe, zeile = 1, f"Ausnahme: {e!r}"
+        gh.laeufe_liste = [r for r in gh.laeufe_liste if r["id"] != lauf_id]
+        gh.laeufe_liste.append(lauf_eintrag(nr, "success" if rueckgabe == 0 else "failure"))
+        return rueckgabe, zeile
 
 
 class NachgebautesRepo(RepoBasis):
@@ -331,20 +374,73 @@ class Paginierung(unittest.TestCase):
             self.assertEqual(len(gh.kommentare(5)), 103)
         self.assertEqual(len(aufrufe), 2)
 
+    def historie(self, laeufe, kommentare=(), fehler_auf_seite=None, eigener=("9999", "251")):
+        """sperre() mit der echten GitHub-Klasse; nur die HTTP-Schicht ist nachgebaut. Gibt (Ergebnis, Aufrufe) zurück."""
+        gh, aufrufe = klingel.GitHub("x/y", "t"), []
+
+        def anfrage(methode, pfad, daten=None):
+            self.assertEqual(methode, "GET")
+            self.assertTrue(pfad.startswith(f"/actions/workflows/{klingel.ABLAUF_DATEI}/runs?per_page=100&page="), pfad)
+            seite = int(pfad.rsplit("page=", 1)[1])
+            aufrufe.append(seite)
+            if seite == fehler_auf_seite:
+                raise urllib.error.HTTPError("https://example.invalid", 502, "Bad Gateway", None, None)
+            return {"total_count": len(laeufe), "workflow_runs": laeufe[(seite - 1) * 100: seite * 100]}
+        werte = {"GITHUB_RUN_ID": eigener[0], "GITHUB_RUN_NUMBER": eigener[1]}
+        with mock.patch.object(gh, "_anfrage", side_effect=anfrage), mock.patch.dict(os.environ, werte):
+            return klingel.sperre(gh, list(kommentare)), aufrufe
+
+    def test_lauf_historie_liest_alle_seiten(self):
+        laeufe = [lauf_eintrag(250 - i) for i in range(250)]            # neueste zuerst, drei Seiten
+        self.assertEqual(self.historie(laeufe), (None, [1, 2, 3]))
+        laeufe[230] = lauf_eintrag(20, "failure")                        # ältester Teil, Seite 3
+        ergebnis, aufrufe = self.historie(laeufe)
+        self.assertIn("gesperrt: Lauf #20 endete mit „failure“", ergebnis)
+        self.assertEqual(aufrufe, [1, 2, 3])
+        ergebnis, aufrufe = self.historie(laeufe, fehler_auf_seite=2)    # Seite 2 nicht lesbar: kein Versand
+        self.assertIn("Lauf-Historie nicht lesbar (HTTPError)", ergebnis)
+
+    def test_bestaetigter_neustart_beendet_das_lesen(self):
+        laeufe = [lauf_eintrag(250 - i) for i in range(250)]
+        laeufe[230] = lauf_eintrag(20, "failure")                        # vor dem Neustart: zählt nicht mehr
+        neustart = [neustart_kommentar(5000 + 240)]                      # Lauf #240 steht auf Seite 1
+        self.assertEqual(self.historie(laeufe, neustart), (None, [1]))
+        laeufe[5] = lauf_eintrag(245, "cancelled")                       # nach dem Neustart: sperrt
+        self.assertIn("Lauf #245 endete mit „cancelled“", self.historie(laeufe, neustart)[0])
+        laeufe[5], laeufe[10] = lauf_eintrag(245), lauf_eintrag(240, "failure")   # Neustart-Lauf selbst rot
+        self.assertIn("Neustart aus Lauf #240 nicht bestätigt (failure)", self.historie(laeufe, neustart)[0])
+        alle_gruen = [lauf_eintrag(250 - i) for i in range(250)]
+        ergebnis, aufrufe = self.historie(alle_gruen, [neustart_kommentar(4)])
+        self.assertIn("Lauf 4 des letzten Neustarts nicht in der Historie", ergebnis)
+        self.assertEqual(aufrufe, [1, 2, 3])
+
 
 class FakeGitHub:
     """Nachgebauter Klingel-PR. fehler: jeder POST scheitert; fehler_folge: je POST ein Fehler oder None;
     beim_lesen(n): läuft beim n-ten Lesen der Kommentare (Zeit, main, STOPP ändern sich „während der Paginierung“);
-    falsch_zurueck: IDs, deren Rücklesen einen anderen Text liefert."""
+    falsch_zurueck: IDs, deren Rücklesen einen anderen Text liefert. Lauf-Historie: laeufe (Einträge wie die API),
+    laeufe_fehler (Lesen scheitert), beim_laeufe(n) (läuft beim n-ten Lesen der Historie)."""
 
     def __init__(self, pr_text="", kommentare=None, fehler=None, speichert_trotz_fehler=False, cwd=None,
-                 fehler_folge=None, beim_lesen=None, falsch_zurueck=()):
+                 fehler_folge=None, beim_lesen=None, falsch_zurueck=(), laeufe=None, laeufe_fehler=None,
+                 beim_laeufe=None):
         self.pr_text, self.liste = pr_text, list(kommentare or [])
         self.fehler, self.speichert = fehler, speichert_trotz_fehler
         self.fehler_folge = list(fehler_folge) if fehler_folge is not None else None
         self.beim_lesen, self.falsch_zurueck = beim_lesen, set(falsch_zurueck)
         self.gesendet, self.lesungen, self.naechste_id = [], 0, 1
         self.cwd, self.bewegt = cwd, False
+        self.laeufe_liste = list(laeufe or [])
+        self.lauf_nr = max((r["run_number"] for r in self.laeufe_liste), default=0)
+        self.laeufe_fehler, self.beim_laeufe, self.laeufe_lesungen = laeufe_fehler, beim_laeufe, 0
+
+    def laeufe(self):
+        self.laeufe_lesungen += 1
+        if self.beim_laeufe:
+            self.beim_laeufe(self.laeufe_lesungen)
+        if self.laeufe_fehler:
+            raise self.laeufe_fehler
+        return sorted(self.laeufe_liste, key=lambda r: r["run_number"], reverse=True)
 
     def main_kopf(self):
         if self.bewegt:
@@ -500,11 +596,16 @@ class Lauf(RepoBasis):
         self.assertIn("Rückstand", klingel.lauf(gh, 1, cwd=self.d, jetzt=JETZT))
 
     def test_neustart_von_hand(self):
+        # Ganze Läufe mit Lauf-Kennung: „steht schon“ gilt nur, wenn der vorige Neustart-Lauf grün in der Historie steht
         gh = self.fake()
-        self.assertIn("Neustart gesetzt", klingel.neustart_setzen(gh, 1, self.start, cwd=self.d, jetzt=JETZT))
+        self.assertEqual(self.laufen(gh, neustart=self.start)[0], 0)
+        self.assertTrue(gh.gesendet[0].startswith(klingel.NEUSTART_TEXT))
         self.assertTrue(gh.gesendet[0].endswith(f"klingel-stand: {self.start}"))
-        self.assertIn("steht schon", klingel.neustart_setzen(gh, 1, self.start, cwd=self.d, jetzt=JETZT))
-        self.assertTrue(klingel.neustart_setzen(gh, 1, "f" * 40, cwd=self.d, jetzt=JETZT).startswith("STÖRUNG"))
+        self.assertEqual(self.laufen(gh, neustart=self.start), (0, f"Ende: Merkpunkt steht schon auf {self.start[:7]}, "
+                                                                   "nichts gesperrt"))
+        rueckgabe, zeile = self.laufen(gh, neustart="f" * 40)
+        self.assertEqual(rueckgabe, 1)
+        self.assertTrue(zeile.startswith("STÖRUNG"))
         self.assertEqual(len(gh.gesendet), 1)
 
     def test_pilot_ende_aus_dem_ablauf_bremst(self):
@@ -673,6 +774,199 @@ class EinSendeweg(RepoBasis):
         gh = self.fake(kommentare=alt, falsch_zurueck={1})
         self.assertTrue(klingel.lauf(gh, 1, cwd=self.d, jetzt=JETZT).startswith("STÖRUNG"))
         self.assertIn("still bis zum Neustart", klingel.lauf(gh, 1, cwd=self.d, jetzt=JETZT))
+        self.assertEqual(len(gh.gesendet), 2)
+
+
+class DauerhafteSperre(RepoBasis):
+    """K2-Rest nach ChatGPTs §17: Sind Kommentar und Vermerk beide unbestätigt, sperrt der rote Lauf selbst, weil GitHub
+    sein Ergebnis speichert. laufen() spielt ganze Läufe mit Lauf-ID durch und trägt ihr Ergebnis in die Historie ein."""
+
+    def fake(self, *args, **kwargs):
+        return FakeGitHub(*args, cwd=self.d, **kwargs)
+
+    def liefere(self, name="A300"):
+        self.schreibe(f"anfragen/offen/{name}.md", anfrage(name, "ChatGPT", "Claude"))
+        return self.commit(f"neu {name}", CHATGPT)
+
+    def test_kommentar_und_vermerk_unbestaetigt_sperrt_dauerhaft(self):
+        self.liefere()
+        gh = self.fake(f"klingel-start: {self.start}", fehler=urllib.error.URLError("weg"))
+        rueckgabe, zeile = self.laufen(gh)
+        self.assertEqual(rueckgabe, 1, zeile)
+        self.assertIn("Vermerk nicht bestätigt", zeile)
+        self.assertEqual(gh.liste, [])                           # weder Weckruf noch Vermerk gespeichert
+        gh.fehler = None                                         # GitHub nimmt wieder an
+        for _ in range(2):
+            rueckgabe, zeile = self.laufen(gh)
+            self.assertEqual(rueckgabe, 0, zeile)
+            self.assertIn("gesperrt: Lauf #1 endete mit „failure“; nur ein Neustart von Hand (Klasse B)", zeile)
+        self.assertEqual(gh.gesendet, [])
+        # Gegenprobe: dieselben Kommentare ohne die Historie hätten erneut geweckt (die Lücke aus §17)
+        ohne = self.fake(f"klingel-start: {self.start}", kommentare=gh.liste)
+        self.assertIn("gesendet", self.laufen(ohne)[1])
+
+    def test_unklarer_versand_endet_rot_auch_wenn_der_vermerk_klappt(self):
+        kopf = self.liefere()
+        gh = self.fake(f"klingel-start: {self.start}", fehler_folge=[urllib.error.URLError("weg"), None])
+        rueckgabe, zeile = self.laufen(gh)
+        self.assertEqual(rueckgabe, 1, zeile)
+        self.assertIn(f"klingel-unklar: {kopf}", gh.gesendet[0])
+        self.assertEqual(self.laufen(gh)[0], 0)
+        self.assertEqual(len(gh.gesendet), 1)
+        self.assertEqual(self.laufen(gh, neustart=kopf)[0], 0)  # hebt Vermerk und Historie auf
+        self.liefere("A301")
+        self.assertIn("gesendet", self.laufen(gh)[1])
+        self.assertEqual(len(gh.gesendet), 3)
+
+    def test_auch_nach_kopfwechsel_gesperrt(self):
+        # Der Weckruf scheitert, dann bewegt sich main, bevor der Vermerk geht: kein Vermerk, und der nächste Lauf
+        # hätte für den neuen Kopf einen neuen Schlüssel.
+        self.liefere()
+
+        def main_bewegt(n):
+            if n == 3:                                           # Rücklesen nach dem gescheiterten Weckruf
+                self.liefere("A301")
+        gh = self.fake(f"klingel-start: {self.start}", fehler_folge=[urllib.error.URLError("weg")],
+                       beim_lesen=main_bewegt)
+        rueckgabe, zeile = self.laufen(gh)
+        self.assertEqual(rueckgabe, 1, zeile)
+        self.assertIn("main hat sich bewegt", zeile)
+        self.assertEqual(gh.liste, [])
+        rueckgabe, zeile = self.laufen(gh)                       # neuer Kopf; ein POST ginge jetzt durch
+        self.assertEqual((rueckgabe, gh.gesendet), (0, []))
+        self.assertIn("gesperrt: Lauf #1", zeile)
+
+    def test_auch_bei_erschoepftem_budget_gesperrt(self):
+        # Störungsmeldung als zwölfter eigener Kommentar des Tages, Rücklesen passt nicht; für den Vermerk reicht das
+        # Budget nicht mehr. Am nächsten Tag ist Budget da, die Störung besteht weiter: gesperrt.
+        alt = [{"body": f"klingel-stand: {'f' * 40}", "created_at": "2026-12-15T07:00:00Z",
+                "user": {"login": klingel.BOT}}]
+        alt += [{"body": "Hinweis", "created_at": "2026-12-15T07:01:00Z", "user": {"login": klingel.BOT}}] * 10
+        gh = self.fake(kommentare=alt, falsch_zurueck={1})
+        rueckgabe, zeile = self.laufen(gh)
+        self.assertEqual(rueckgabe, 1, zeile)
+        self.assertIn("Budget erschöpft", zeile)
+        self.assertEqual(len(gh.gesendet), 1)                    # nur die Störungsmeldung, kein Vermerk
+        rueckgabe, zeile = self.laufen(gh, uhr=Uhr(JETZT + dt.timedelta(days=1)))
+        self.assertEqual((rueckgabe, len(gh.gesendet)), (0, 1))
+        self.assertIn("gesperrt: Lauf #1", zeile)
+
+    def test_historie_nicht_lesbar_kein_versand(self):
+        self.liefere()
+        verboten = urllib.error.HTTPError("https://example.invalid", 403, "Resource not accessible", None, None)
+        gh = self.fake(f"klingel-start: {self.start}", laeufe_fehler=verboten)
+        rueckgabe, zeile = self.laufen(gh)
+        self.assertEqual((rueckgabe, gh.gesendet), (0, []))
+        self.assertIn("Lauf-Historie nicht lesbar (HTTPError): kein Versand in diesem Lauf", zeile)
+        gh.laeufe_fehler = None                                  # nicht klebrig: wieder lesbar → normaler Weckruf
+        self.assertIn("gesendet", self.laufen(gh)[1])
+
+    def test_bestaetigter_neustart_hebt_die_sperre_auf(self):
+        kopf = self.liefere()
+        weg = urllib.error.URLError("weg")
+        gh = self.fake(f"klingel-start: {self.start}", fehler_folge=[weg, weg])
+        self.assertEqual(self.laufen(gh)[0], 1)                  # Lauf #1: Weckruf und Vermerk unbestätigt
+        self.assertIn("gesperrt", self.laufen(gh)[1])            # Lauf #2
+        rueckgabe, zeile = self.laufen(gh, neustart=kopf)         # Lauf #3: Neustart von Hand, grün
+        self.assertEqual(rueckgabe, 0, zeile)
+        self.assertTrue(zeile.startswith("Neustart gesetzt"), zeile)
+        self.liefere("A301")
+        rueckgabe, zeile = self.laufen(gh)                       # Lauf #4: weckt nur für das Neue
+        self.assertEqual(rueckgabe, 0, zeile)
+        self.assertIn("gesendet", zeile)
+        self.assertIn("A301", gh.gesendet[-1])
+        self.assertNotIn("A300", gh.gesendet[-1])
+        self.assertEqual(len(gh.gesendet), 2)
+
+    def test_unklarer_neustart_sperre_bleibt(self):
+        kopf = self.liefere()
+        gh = self.fake(f"klingel-start: {self.start}", laeufe=[lauf_eintrag(1, "failure")], falsch_zurueck={1})
+        rueckgabe, zeile = self.laufen(gh, neustart=kopf)         # Lauf #2: Neustart gespeichert, Rücklesen passt nicht
+        self.assertEqual(rueckgabe, 1, zeile)
+        self.assertIn("Vermerk nicht bestätigt", zeile)
+        self.assertEqual(len(gh.gesendet), 1)
+        gh.falsch_zurueck = set()
+        self.liefere("A301")
+        rueckgabe, zeile = self.laufen(gh)
+        self.assertEqual((rueckgabe, len(gh.gesendet)), (0, 1))
+        self.assertIn("Neustart aus Lauf #2 nicht bestätigt (failure)", zeile)
+
+    def test_jedes_nicht_gruene_ergebnis_sperrt(self):
+        self.liefere()
+        for ergebnis in ("failure", "cancelled", "timed_out", "startup_failure", "action_required", "neutral", "stale",
+                         None):
+            gh = self.fake(f"klingel-start: {self.start}",
+                           laeufe=[lauf_eintrag(1), lauf_eintrag(2, ergebnis), lauf_eintrag(3, "skipped")])
+            rueckgabe, zeile = self.laufen(gh)
+            self.assertEqual((rueckgabe, gh.gesendet), (0, []), ergebnis)
+            self.assertIn(f"gesperrt: Lauf #2 endete mit „{ergebnis}“", zeile)
+        gh = self.fake(f"klingel-start: {self.start}", laeufe=[lauf_eintrag(1), lauf_eintrag(2, "skipped")])
+        self.assertIn("gesendet", self.laufen(gh)[1])           # grün und übersprungen sperren nicht
+
+    def test_aelterer_lauf_laut_github_noch_nicht_fertig(self):
+        # Die API führt den vorigen Lauf noch als laufend: in diesem Lauf nichts senden, ohne dauerhafte Sperre. Der
+        # eigene Lauf (laufend) und ein Lauf, der hinter ihm wartet, halten nichts auf.
+        self.liefere()
+        gh = self.fake(f"klingel-start: {self.start}", laeufe=[lauf_eintrag(1, status="in_progress"),
+                       lauf_eintrag(2, status="in_progress"), lauf_eintrag(9, status="queued")])
+        gh.lauf_nr = 1                                           # dieser Lauf ist #2
+        rueckgabe, zeile = self.laufen(gh)
+        self.assertEqual((rueckgabe, gh.gesendet), (0, []))
+        self.assertIn("Lauf #1 ist laut GitHub noch nicht fertig (in_progress): kein Versand in diesem Lauf", zeile)
+        gh.laeufe_liste[0] = lauf_eintrag(1)                     # jetzt fertig und grün
+        self.assertIn("gesendet", self.laufen(gh)[1])
+
+    def test_uhr_springt_zwischen_main_abfrage_und_senden(self):
+        self.liefere()
+        uhr, ende = Uhr(JETZT), JETZT + dt.timedelta(minutes=5)
+        gh = self.fake(f"klingel-start: {self.start}", beim_laeufe=lambda n: setattr(uhr, "jetzt", ende))
+        rueckgabe, zeile = self.laufen(gh, uhr=uhr, pilot_ende=ende)
+        self.assertEqual((rueckgabe, gh.gesendet), (0, []))
+        self.assertIn("PILOT_ENDE", zeile)
+        uhr2, block_ende = Uhr(JETZT), dt.datetime(2026, 12, 21, 15, 23, tzinfo=dt.timezone.utc)   # Ende im Block
+        gh2 = self.fake(f"klingel-start: {self.start}", beim_laeufe=lambda n: setattr(uhr2, "jetzt", block_ende))
+        rueckgabe, zeile = self.laufen(gh2, uhr=uhr2)
+        self.assertEqual((rueckgabe, gh2.gesendet), (0, []))
+        self.assertIn("Pilot beendet (2026-12-21T16:23:00+01:00)", zeile)
+
+    def test_budget_mit_der_uhr_direkt_vor_dem_senden(self):
+        # Runner-Uhr knapp vor Mitternacht (deutsche Zeit), GitHubs Zeitstempel schon im neuen Tag: gezählt wird für
+        # den Tag, an dem tatsächlich gesendet würde.
+        self.liefere()
+        vorher = dt.datetime(2026, 12, 15, 22, 59, 55, tzinfo=dt.timezone.utc)       # 15.12. 23:59:55
+        uhr = Uhr(vorher)
+        neuer_tag = [{"body": "Hinweis", "created_at": "2026-12-15T23:00:01Z", "user": {"login": klingel.BOT}}] * 10
+        gh = self.fake(f"klingel-start: {self.start}", kommentare=neuer_tag,
+                       beim_laeufe=lambda n: setattr(uhr, "jetzt", vorher + dt.timedelta(seconds=10)))
+        rueckgabe, zeile = self.laufen(gh, uhr=uhr)
+        self.assertEqual((rueckgabe, gh.gesendet), (0, []))
+        self.assertIn("Budget erschöpft (10 eigene Kommentare heute, Grenze 10 für weckruf)", zeile)
+
+    def test_wiederholter_lauf_sendet_nicht_und_bleibt_rot(self):
+        self.liefere()
+        gh = self.fake(f"klingel-start: {self.start}", fehler=urllib.error.URLError("weg"))
+        self.assertEqual(self.laufen(gh)[0], 1)
+        gh.fehler = None
+        # Re-run von Lauf #1: Er sieht seinen eigenen Fehlschlag nicht (er läuft ja); grün überschriebe er ihn.
+        rueckgabe, zeile = self.laufen(gh, wiederhole=1)
+        self.assertEqual((rueckgabe, gh.gesendet), (1, []))
+        self.assertIn("wiederholter Lauf (Versuch 2) sendet nichts", zeile)
+        self.assertIn("gesperrt: Lauf #1", self.laufen(gh)[1])
+        self.assertEqual(gh.gesendet, [])
+
+    def test_neustart_auf_denselben_stand_hebt_eine_sperre_auf(self):
+        # Ein abgebrochener Lauf sperrt, obwohl der Merkpunkt schon auf main steht: Der Neustart darf ihn trotzdem
+        # setzen, sonst bliebe die Sperre, bis sich main bewegt.
+        kopf = self.liefere()
+        gh = self.fake(f"klingel-start: {self.start}")
+        self.assertIn("gesendet", self.laufen(gh)[1])                    # Lauf #1: Weckruf, Merkpunkt = kopf
+        gh.laeufe_liste.append(lauf_eintrag(2, "cancelled"))
+        gh.lauf_nr = 2
+        rueckgabe, zeile = self.laufen(gh, neustart=kopf)                 # Lauf #3
+        self.assertEqual(rueckgabe, 0, zeile)
+        self.assertTrue(zeile.startswith("Neustart gesetzt"), zeile)
+        self.assertEqual(self.laufen(gh, neustart=kopf), (0, f"Ende: Merkpunkt steht schon auf {kopf[:7]}, "
+                                                              "nichts gesperrt"))
         self.assertEqual(len(gh.gesendet), 2)
 
 

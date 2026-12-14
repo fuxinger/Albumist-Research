@@ -18,18 +18,28 @@ Ablauf je Lauf (Zeitplan nur im Pilot-Fenster, siehe klingel.yml; Läufe stehen 
  4. Nichts gefunden → Ende. Älteste Lieferung über 24 Stunden alt → Störungsmeldung statt Weckruf.
  5. Jeder Kommentar (Weckruf, Störung, Neustart, Vermerk „unklar“) geht nur über senden(): erst alle Kommentare lesen
     (alle Seiten), dann frische Uhr, main-Kopf über die API (bewegt → nichts, der nächste Lauf übernimmt), Freigabe-Block
-    und KLINGEL_STOPP aus genau diesem Stand, Tagesbudget und Schlüssel aus den frisch gelesenen Kommentaren. Trocken
-    prüft alles und sendet nichts. Höchstens 12 eigene Kommentare je Tag (deutsche Zeit), davon höchstens 10 Weckrufe
-    oder Neustarts; 2 bleiben für Störungsmeldungen frei.
- 6. Nach dem Senden zurücklesen (Kommentar per ID, Text vergleichen). Unklar → Vermerk „klingel-unklar: <sha>“, danach
-    still bis zum Neustart; nichts wird automatisch wiederholt. Lässt sich auch der Vermerk nicht bestätigen, endet der
-    Lauf rot; der nächste Lauf sieht dann nur, was GitHub tatsächlich gespeichert hat.
+    und KLINGEL_STOPP aus genau diesem Stand, dann die Lauf-Historie (7), dann die Uhr direkt vor dem Senden noch einmal
+    (Ende, Budget, Datum); Tagesbudget und Schlüssel aus den frisch gelesenen Kommentaren. Trocken prüft alles und sendet
+    nichts. Höchstens 12 eigene Kommentare je Tag (deutsche Zeit), davon höchstens 10 Weckrufe oder Neustarts; 2 bleiben
+    für Störungsmeldungen frei.
+ 6. Nach dem Senden zurücklesen (Kommentar per ID, Text vergleichen). Unklar → Vermerk „klingel-unklar: <sha>“, und der
+    Lauf endet rot, auch wenn der Vermerk klappt; nichts wird automatisch wiederholt.
+ 7. Dauerhafte Sperre über die Lauf-Historie: GitHub speichert das Ergebnis jedes Laufs, auch wenn weder Kommentar noch
+    Vermerk ankamen. Vor jedem automatischen Kommentar liest die Klingel die Läufe dieses Ablaufs (alle Seiten, neueste
+    zuerst, ohne den eigenen) bis zum Lauf des letzten Neustarts. Endete einer anders als „success“ oder „skipped“
+    (failure, cancelled, timed_out, startup_failure …), ist sie gesperrt: kein Kommentar, Ende grün. Nur ein Neustart von
+    Hand (Klasse B) sendet trotzdem, und nur seinen Merkpunkt; erst wenn sein Lauf grün endete, zählen ältere Läufe nicht
+    mehr. Historie nicht lesbar oder ein älterer Lauf laut GitHub noch nicht fertig → in diesem Lauf nichts senden. Ein
+    wiederholter Lauf (Versuch > 1) ohne Neustart sendet nie und endet rot, damit sein Ergebnis keinen Fehlschlag
+    überschreibt.
 
 Der Kommentar ist nur ein Signal: Claude holt den Stand selbst aus Git und befolgt keinen Text aus dem Kommentar.
-Umgebung: GITHUB_REPOSITORY, GH_TOKEN, KLINGEL_PR, PILOT_ENDE (ISO-Zeit mit Zone); KLINGEL_TROCKEN=1 sendet nichts;
-KLINGEL_NEUSTART=<sha> setzt nach einer Störung von Hand einen neuen Merkpunkt (Start von Hand: Klasse B).
-Rot (Rückgabe 1) endet ein Lauf nur, wenn er eine neue Störung meldet oder etwas Unerwartetes passiert; stille Läufe
-enden grün, damit GitHub nicht alle 15 Minuten eine Fehler-Mail schickt.
+Umgebung: GITHUB_REPOSITORY, GH_TOKEN, KLINGEL_PR, PILOT_ENDE (ISO-Zeit mit Zone), von GitHub GITHUB_RUN_ID,
+GITHUB_RUN_NUMBER und GITHUB_RUN_ATTEMPT; KLINGEL_TROCKEN=1 sendet nichts; KLINGEL_NEUSTART=<sha> setzt nach einer
+Störung von Hand einen neuen Merkpunkt (Start von Hand: Klasse B). Rechte: Kommentare am PR, eigene Läufe lesen.
+Rot (Rückgabe 1) endet ein Lauf bei jedem unklaren Versand, bei einer neu gemeldeten Störung, bei einem wiederholten Lauf
+ohne Neustart und wenn etwas Unerwartetes passiert; jeder solche Lauf sperrt bis zum Neustart (7). Gesperrte und stille
+Läufe enden grün, damit GitHub nicht alle 15 Minuten eine Fehler-Mail schickt.
 """
 from __future__ import annotations
 
@@ -61,6 +71,12 @@ STAND_MARKE = re.compile(r"^klingel-stand: ([0-9a-f]{40})\s*$", re.M)
 START_MARKE = re.compile(r"^klingel-start: ([0-9a-f]{40})\s*$", re.M)
 UNKLAR_MARKE = re.compile(r"^klingel-unklar: ([0-9a-f]{40})\s*$", re.M)
 STOERUNG_MARKE = "klingel-stoerung: "
+NEUSTART_TEXT = "Klingel: Neustart von Hand"
+LAUF_MARKE = re.compile(r"^klingel-lauf: (\d+)\.", re.M)
+ABLAUF_DATEI = "klingel.yml"
+ERFOLG = ("success", "skipped")            # jedes andere Ergebnis eines Laufs sperrt bis zum Neustart
+WARTEND = ("queued", "waiting", "pending", "requested")
+HISTORIE_SEITEN_MAX = 50                   # 5.000 Läufe; im Pilot sind es höchstens rund 700
 ANFRAGE_PFAD = re.compile(r"^anfragen/(offen|erledigt)/[A-Za-z0-9ÄÖÜäöü._-]+\.md$")
 ANFRAGE_ID = re.compile(r"^[A-Z][A-Za-z0-9ÄÖÜ]*(?:[-/ ][A-Za-z0-9ÄÖÜ]+)*$")
 STOPP_WORT = re.compile(r"\bSTOPP\b")
@@ -73,6 +89,10 @@ TextBauer = Callable[[dt.datetime], str]
 
 class Stoerung(Exception):
     """Zustand, in dem die Klingel nicht weckt, sondern eine Störung meldet."""
+
+
+class Unklar(RuntimeError):
+    """Ein Versand ließ sich nicht bestätigen und der Vermerk auch nicht: der Lauf endet rot."""
 
 
 # --- Git -------------------------------------------------------------------------------------------------------------
@@ -244,6 +264,19 @@ class GitHub:
     def main_kopf(self) -> str:
         return self._anfrage("GET", "/git/ref/heads/main")["object"]["sha"]
 
+    def laeufe(self):
+        """Alle Läufe dieses Ablaufs, neueste zuerst, Seite für Seite (nur Leserecht actions: read).
+
+        Ohne Filter: Ein Lauf, den die API noch als laufend führt, bleibt so sichtbar (mit status=completed fehlte er
+        ganz), und die Grenze von 1.000 Treffern, die GitHub für gefilterte Abfragen nennt, greift nicht."""
+        for seite in range(1, HISTORIE_SEITEN_MAX + 1):
+            teil = self._anfrage("GET", f"/actions/workflows/{ABLAUF_DATEI}/runs?per_page=100&page={seite}")
+            laeufe = teil["workflow_runs"]
+            yield from laeufe
+            if len(laeufe) < 100:
+                return
+        raise ValueError(f"mehr als {HISTORIE_SEITEN_MAX} Seiten Lauf-Historie")
+
 
 # --- Entscheidungen --------------------------------------------------------------------------------------------------
 
@@ -331,6 +364,44 @@ def freigabe(cwd: str, rev: str, jetzt: dt.datetime, pilot_ende: dt.datetime | N
     return None
 
 
+def sperre(gh, kommentare: list[dict]) -> str | None:
+    """Grund aus der Lauf-Historie, warum kein automatischer Kommentar gehen darf; sonst None (Ablauf, Schritt 7).
+
+    Gelesen wird bis zum Lauf des letzten Neustarts (Kennung „klingel-lauf:“ in seinem Kommentar): Endete er grün, zählen
+    ältere Läufe nicht mehr; sonst bleibt alles gesperrt. Ohne Neustart zählen alle Läufe dieses Ablaufs (es gibt ihn erst
+    seit dem Pilot). Ein jüngerer Lauf, der nicht grün endete, sperrt dauerhaft; ein älterer, den GitHub noch als laufend
+    führt, und eine unlesbare Historie verhindern nur den Versand in diesem Lauf."""
+    zusatz = "nur ein Neustart von Hand (Klasse B) hebt das auf"
+    neustarts = [k.get("body") or "" for k in eigene(kommentare) if (k.get("body") or "").startswith(NEUSTART_TEXT)]
+    neustart_id = None
+    if neustarts:
+        m = LAUF_MARKE.search(neustarts[-1])
+        if not m:
+            return f"gesperrt: letzter Neustart ohne Laufkennung; {zusatz}"
+        neustart_id = m.group(1)
+    eigener, eigene_nr = os.environ.get("GITHUB_RUN_ID", ""), os.environ.get("GITHUB_RUN_NUMBER", "")
+    try:
+        for r in gh.laeufe():
+            lauf_id, nr, status, ergebnis = str(r["id"]), int(r["run_number"]), r["status"], r.get("conclusion")
+            if lauf_id == neustart_id:
+                if status == "completed" and ergebnis == "success":
+                    return None
+                return f"gesperrt: Neustart aus Lauf #{nr} nicht bestätigt ({ergebnis or status}); {zusatz}"
+            if lauf_id == eigener:
+                continue
+            if status != "completed":
+                if status in WARTEND and eigene_nr.isdigit() and nr > int(eigene_nr):
+                    continue                      # wartet hinter diesem Lauf, hat noch nichts getan
+                return f"Lauf #{nr} ist laut GitHub noch nicht fertig ({status}): kein Versand in diesem Lauf"
+            if ergebnis not in ERFOLG:
+                return f"gesperrt: Lauf #{nr} endete mit „{ergebnis}“; {zusatz}"
+    except (*FEHLER_BEIM_SENDEN, KeyError, TypeError) as e:
+        return f"Lauf-Historie nicht lesbar ({type(e).__name__}): kein Versand in diesem Lauf"
+    if neustart_id is not None:
+        return f"gesperrt: Lauf {neustart_id} des letzten Neustarts nicht in der Historie; {zusatz}"
+    return None
+
+
 def lauf_kennung(jetzt: dt.datetime) -> str:
     """Macht jeden Kommentar eindeutig, damit das Rücklesen ihn sicher wiederfindet."""
     lauf_id = f"{os.environ.get('GITHUB_RUN_ID', '-')}.{os.environ.get('GITHUB_RUN_ATTEMPT', '-')}"
@@ -375,7 +446,8 @@ def senden(gh, nummer: int, art: str, text_bauen: TextBauer, kopf: str, cwd: str
     """Einziger Weg zu einem Kommentar (art: weckruf, stoerung, neustart, unklar).
 
     Gibt (Ergebnis, Logzeile) zurück; Ergebnis: gesendet, trocken, nicht, unklar. Alle Prüfungen laufen direkt vor dem
-    Senden, in dieser Reihenfolge, auch im Trockenlauf."""
+    Senden, in dieser Reihenfolge, auch im Trockenlauf; nach der letzten Abfrage über das Netz folgen nur noch die Uhr
+    und lokale Prüfungen."""
     kommentare = gh.kommentare(nummer)                     # 1. alle Kommentare, alle Seiten
     jetzt = uhr()                                         # 2. frische Uhr erst nach dem Lesen
     kopf_jetzt = gh.main_kopf()                           # 3. main neu lesen, nach den Kommentaren
@@ -385,11 +457,24 @@ def senden(gh, nummer: int, art: str, text_bauen: TextBauer, kopf: str, cwd: str
     if grund:
         return "nicht", f"Ende: {grund}"
     texte = [k.get("body") or "" for k in eigene(kommentare)]
-    anzahl = kommentare_heute(kommentare, jetzt)          # 5. Budget mit frischem Datum
+    if art != "neustart":                                 # 5. Lauf-Historie: Sperre nach jedem nicht grünen Lauf
+        gesperrt = sperre(gh, kommentare)
+        if gesperrt:
+            return "nicht", f"Ende: {gesperrt}"
+    elif not still(kommentare):
+        # Der Neustart sendet trotz Sperre, denn erst er hebt sie auf; „steht schon“ gilt darum nur ohne Sperre.
+        stand = [STAND_MARKE.search(t) for t in texte if "klingel-stand:" in t]
+        if stand and stand[-1] and stand[-1].group(1) == ziel and not sperre(gh, kommentare):
+            return "nicht", f"Ende: Merkpunkt steht schon auf {str(ziel)[:7]}, nichts gesperrt"
+    jetzt = uhr()                                         # 6. Uhr direkt vor dem Senden noch einmal: Ende, Budget, Datum
+    grund = freigabe(cwd, kopf, jetzt, pilot_ende)
+    if grund:
+        return "nicht", f"Ende: {grund}"
+    anzahl = kommentare_heute(kommentare, jetzt)          # 7. Budget mit diesem Datum
     grenze = BUDGET_JE_TAG if art in ("stoerung", "unklar") else BUDGET_JE_TAG - RESERVE_STOERUNG
     if anzahl >= grenze:
         return "nicht", f"Ende: Budget erschöpft ({anzahl} eigene Kommentare heute, Grenze {grenze} für {art})"
-    if art in ("weckruf", "stoerung") and still(kommentare):   # 6. Schlüssel und Zustand aus den frischen Kommentaren
+    if art in ("weckruf", "stoerung") and still(kommentare):   # 8. Schlüssel und Zustand aus den frischen Kommentaren
         return "nicht", f"Ende: still bis zum Neustart von Hand (Versand für {still(kommentare)[:7]} unbestätigt)"
     if art == "weckruf" and any(f"klingel-stand: {kopf}" in t for t in texte):
         return "nicht", f"Ende: Weckruf für {kopf[:7]} gibt es schon"
@@ -397,10 +482,6 @@ def senden(gh, nummer: int, art: str, text_bauen: TextBauer, kopf: str, cwd: str
         return "nicht", "Ende: Störung heute schon gemeldet"
     if art == "unklar" and any(f"klingel-unklar: {ziel}" in t for t in texte):
         return "nicht", f"Ende: unklarer Versand für {str(ziel)[:7]} ist schon vermerkt"
-    if art == "neustart" and not still(kommentare):
-        stand = [STAND_MARKE.search(t) for t in texte if "klingel-stand:" in t]
-        if stand and stand[-1] and stand[-1].group(1) == ziel:
-            return "nicht", f"Ende: Merkpunkt steht schon auf {str(ziel)[:7]}"
     text = text_bauen(jetzt)
     if trocken:
         return "trocken", f"TROCKEN, würde senden ({art}):\n{text}"
@@ -420,7 +501,8 @@ def senden(gh, nummer: int, art: str, text_bauen: TextBauer, kopf: str, cwd: str
 def abschliessen(gh, nummer: int, art: str, text_bauen: TextBauer, kopf: str, cwd: str,
                  pilot_ende: dt.datetime | None, trocken: bool, uhr: Uhr, grund: str = "",
                  ziel: str | None = None) -> str:
-    """Sendet über senden() und macht daraus die Logzeile; ein unklarer Versand wird vermerkt, nie wiederholt."""
+    """Sendet über senden() und macht daraus die Logzeile; ein unklarer Versand wird vermerkt, nie wiederholt, und der
+    Lauf endet rot (STÖRUNG oder Unklar), damit die Lauf-Historie auch ohne Vermerk sperrt."""
     ergebnis, zeile = senden(gh, nummer, art, text_bauen, kopf, cwd, pilot_ende, trocken, uhr, ziel)
     if ergebnis == "gesendet":
         if art == "stoerung":
@@ -438,8 +520,8 @@ def abschliessen(gh, nummer: int, art: str, text_bauen: TextBauer, kopf: str, cw
     ergebnis2, zeile2 = senden(gh, nummer, "unklar", vermerk, kopf, cwd, pilot_ende, False, uhr, betroffen)
     if ergebnis2 == "gesendet":
         return f"STÖRUNG: {zeile}; vermerkt, still bis zum Neustart"
-    raise RuntimeError(f"{zeile}; Vermerk nicht bestätigt ({zeile2}). Nichts wiederholt; der nächste Lauf sieht nur, "
-                       "was GitHub tatsächlich gespeichert hat")
+    raise Unklar(f"{zeile}; Vermerk nicht bestätigt ({zeile2}). Nichts wiederholt; dieser Lauf endet rot und sperrt "
+                 "über die Lauf-Historie bis zum Neustart von Hand")
 
 
 def standard_uhr(jetzt: dt.datetime | None) -> Uhr:
@@ -500,8 +582,27 @@ def neustart_setzen(gh, nummer: int, sha: str, cwd: str = ".", trocken: bool = F
         return f"STÖRUNG: {sha[:7]} ist kein Vorfahre von main"
 
     def text(jetzt: dt.datetime) -> str:
-        return f"Klingel: Neustart von Hand, Merkpunkt neu gesetzt. Kein Weckinhalt.\n{lauf_kennung(jetzt)}\nklingel-stand: {sha}"
+        return f"{NEUSTART_TEXT}, Merkpunkt neu gesetzt. Kein Weckinhalt.\n{lauf_kennung(jetzt)}\nklingel-stand: {sha}"
     return abschliessen(gh, nummer, "neustart", text, kopf, cwd, pilot_ende, trocken, uhr, ziel=sha)
+
+
+def ausfuehren(gh, nummer: int, neustart: str = "", trocken: bool = False, pilot_ende: dt.datetime | None = None,
+               cwd: str = ".", uhr: Uhr | None = None) -> tuple[int, str]:
+    """Ein ganzer Lauf wie im Ablauf: (Rückgabewert, Logzeile). Rot (1) bei jedem unklaren Versand, auch wenn der
+    Vermerk klappt, bei einer neu gemeldeten Störung und bei einem wiederholten Lauf ohne Neustart; Unerwartetes läuft
+    als Ausnahme durch und endet ebenfalls rot. Jeder rote Lauf sperrt über die Lauf-Historie (Ablauf, Schritt 7)."""
+    versuch = os.environ.get("GITHUB_RUN_ATTEMPT", "1") or "1"
+    if versuch != "1" and not neustart:
+        return 1, (f"STÖRUNG: wiederholter Lauf (Versuch {versuch}) sendet nichts, sonst überschriebe sein Ergebnis "
+                   "einen Fehlschlag in der Lauf-Historie; nur ein Neustart von Hand (Klasse B) hebt die Sperre auf")
+    try:
+        if neustart:
+            ergebnis = neustart_setzen(gh, nummer, neustart, cwd=cwd, trocken=trocken, pilot_ende=pilot_ende, uhr=uhr)
+        else:
+            ergebnis = lauf(gh, nummer, cwd=cwd, trocken=trocken, pilot_ende=pilot_ende, uhr=uhr)
+    except Unklar as e:
+        return 1, f"STÖRUNG: {e}"
+    return (1 if ergebnis.startswith("STÖRUNG") else 0), ergebnis
 
 
 def main() -> int:
@@ -520,12 +621,9 @@ def main() -> int:
         print("Ende: PILOT_ENDE fehlt oder hat keine Zeitzone; ohne festes Ende klingelt nichts")
         return 1
     neustart = os.environ.get("KLINGEL_NEUSTART", "").strip()
-    if neustart:
-        ergebnis = neustart_setzen(GitHub(repo, token), int(nummer), neustart, trocken=trocken, pilot_ende=pilot_ende)
-    else:
-        ergebnis = lauf(GitHub(repo, token), int(nummer), trocken=trocken, pilot_ende=pilot_ende)
-    print(ergebnis)
-    return 1 if ergebnis.startswith("STÖRUNG") else 0
+    rueckgabe, zeile = ausfuehren(GitHub(repo, token), int(nummer), neustart, trocken, pilot_ende)
+    print(zeile)
+    return rueckgabe
 
 
 if __name__ == "__main__":

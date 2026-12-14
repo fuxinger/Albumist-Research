@@ -6,6 +6,8 @@
 # Datei passen. Bremsen: Datei KLINGEL_STOPP auf main; ganz ohne Läufe: Ablauf in GitHub deaktivieren oder Datei entfernen.
 # cron kennt kein Jahr: Nach dem Pilot entfernt ChatGPT diese Datei (Pflicht im Block), außer Fuchs verlängert mit neuem
 # Block. Nur Zeitplan, kein Push-Auslöser („[skip ci]“ bleibt). Jeder Start von Hand ist Klasse B (Fuchs' Wort mit ID).
+# Jeder nicht grüne Lauf (rot, abgebrochen, Zeitlimit) sperrt alle automatischen Kommentare, bis ein Neustart von Hand
+# grün endet; ein Re-run ohne Neustart sendet nie und endet rot. Dafür liest die Klingel die eigenen Läufe (actions: read).
 name: Klingel A128-K
 on:
   schedule:
@@ -27,6 +29,7 @@ on:
 permissions:
   contents: read
   pull-requests: write
+  actions: read                    # nur lesen: eigene Läufe, Sperre nach jedem nicht grünen Lauf (§17)
 concurrency:
   group: klingel
   cancel-in-progress: false        # Läufe stehen hintereinander an, keiner bricht einen anderen ab
