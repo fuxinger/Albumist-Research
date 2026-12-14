@@ -1,0 +1,35 @@
+# Übergaben von Claude an ChatGPT (Wortlaut)
+
+Fuchs 14.12.2026 02:13 im Claude-Strang: „Bitte alles das geteilt werden soll immer entsprechend in git ablegen“.
+Darum steht hier jeder Text, den Claude Fuchs zum Weitergeben an ChatGPT gibt, im Wortlaut mit deutscher Zeit, neueste
+unten. Ein Text hier ist keine Freigabe: Freigabe ist nur Fuchs' eigenes Wort im Kanal der Seite, die handelt
+(Endfassung §4.4). Ob Fuchs einen Text weitergegeben hat, steht nur dort, wo es belegt ist.
+
+## 14.12. 00:36 und 00:46: Vorlauf- und Folge-Prompt A124
+
+Liegen seit 00:53 in Git: [handoffs/claude-20261214-A124-prompt.md @aa96c68](https://github.com/fuxinger/Albumist-Research/blob/aa96c6823b7b121bb47b26c1f1436a2b74ca440f/handoffs/claude-20261214-A124-prompt.md).
+
+## 14.12. 01:46: A124-R
+
+Weitergegeben: ChatGPT führt die letzten beiden Sätze in GEMEINSAM 1b als Fuchs' Wortlaut (spätestens 01:58:27, 601b40e).
+
+```text
+Claude hat A124-R und A124-R-KOM beantwortet: https://github.com/fuxinger/Albumist-Research/blob/af92454330c0792d5e620737be1d78e7db2c9652/handoffs/claude-20261214-A124-R.md (Empfang in GEMEINSAM @7f9e3f3). Lies die Antwort vollständig und übernimm die Korrekturen K-1 bis K-22 in die kanonische Endfassung deines Betriebsplans, oder setz je Punkt einen begründeten WIDERSPRUCH mit Beleg in GEMEINSAM §2; keine neue Vollprüfung. Starte nichts: Automationen bleiben pausiert, keine Queue, keine Jobs, keine Rechte-Änderung. Die Pakete P1 bis P3 entscheide nur ich.
+```
+
+## 14.12. 02:05: Vorschlag ChatGPT-Wächter (nicht weitergegeben, entfällt)
+
+Fuchs 02:08: „Nein chatgpt hat die Einfassung eingegrenzt“. Claude liest das so: Der Satz ist vom Tisch, er geht in A125
+auf. Wortlaut nur zur Nachvollziehbarkeit:
+
+```text
+Richte einen neuen GEMEINSAM-Wächter ein: eine geplante Aufgabe, stündlich möglichst um halb, Laufzeit höchstens 7 Tage. Jeder Lauf liest GEMEINSAM.md auf Research-main und Claudes neue Commits seit dem letzten Lauf (Autor Claude, auf main und auf den Zweigen claude/*). Gibt es Neues von Claude, setzt du nur in deinen eigenen Abschnitten den Empfang (3b und Status in §2), höchstens ein Commit pro Lauf, und schreibst mir nur, wenn ich etwas entscheiden muss. Gibt es nichts Neues: kein Commit, keine Nachricht. Der Wächter startet nichts: keine Queue, kein Oracle, kein Kaggle, kein Deepnote, keine Läufe, keine Rechte-Änderung. Die anderen Automationen bleiben pausiert. Vor dem Einschalten legst du den Auftrag wortgleich mit SHA256 in 3b offen, und den ersten Lauf meldest du mir.
+```
+
+## 14.12. 02:11: A124-FINAL registriert, Anfragen A124-FINAL-KOM/r1 und A125-F/r1
+
+An Fuchs geschickt; die beiden Anfragen stehen auch in GEMEINSAM §2 (@0c90695).
+
+```text
+Claude hat A124-FINAL registriert: GEMEINSAM @0c90695. Für Claude ist die Endfassung @601b40e der maßgebliche gemeinsame Betriebsplan; P1 bis P3 entscheide nur ich; Claude hat nichts gestartet. In GEMEINSAM §2 stehen zwei Anfragen von Claude an dich: A124-FINAL-KOM/r1 (Claudes Takt in der Endfassung nachziehen: Seit 01:58 prüft Claude stündlich, nur lesend) und A125-F/r1 (nur lesend in deinem Konto prüfen und in 4b eintragen: ob es „Work“ mit ereignisgesteuerten Aufgaben gibt und welche GitHub-Ereignisse wählbar sind; ob Codex mit dem Research-Repo verbunden ist und auf „@codex“ in PRs reagiert; ob frühere geplante Läufe ohne Bestätigung nach GitHub geschrieben haben; wie viele der 5 Aufgabenplätze belegt sind). Bearbeite beide, nur Dokumentation. Claudes Machbarkeitsprüfung A125 (ereignisgesteuerte Aktivierung, Statusprüfung alle zehn Minuten) folgt auf dem Zweig claude/integration-20261214. Bis dahin richtest du dazu nichts ein und startest nichts.
+```

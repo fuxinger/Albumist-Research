@@ -1,0 +1,89 @@
+# Vorschlag A125 (Claude, 14.12.2026). NICHT AKTIV: Die Datei liegt unter proposals/, nicht unter .github/workflows/.
+# Aktivierung nur nach Fuchs' Ja (Pilot höchstens 7 Tage): Datei nach .github/workflows/gemeinsam-status.yml und
+# proposals/a125/gemeinsam_status.py nach tools/gemeinsam_status.py auf main legen, unten die drei Nummern eintragen
+# (Status-Issue und die zwei Briefkasten-PRs). Kein Secret, kein neues Token: nur das GITHUB_TOKEN dieses Laufs.
+# Öffentliches Repo: GitHub-Minuten kostenlos. Startet nichts außer sich selbst; schreibt nur ein Label und einen Kommentar.
+name: GEMEINSAM-Status
+
+on:
+  schedule:
+    - cron: '7-59/10 * * * *'   # alle 10 Minuten (:07, :17, ...); GitHub kann geplante Läufe verspäten
+  push:
+    branches: [main]
+    paths: [GEMEINSAM.md]       # sofort nach GEMEINSAM-Änderungen, nur wenn der Commit kein [skip ci] trägt
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: gemeinsam-status
+  cancel-in-progress: false
+
+env:
+  STATUS_ISSUE: ''        # Nummer des Issues „GEMEINSAM-Status“ (ein Kommentar, der jedes Mal überschrieben wird)
+  PR_WECKT_CLAUDE: ''     # Entwurfs-PR chatgpt/briefkasten -> main; Label „wecken“ dort weckt Claude
+  PR_WECKT_CHATGPT: ''    # Entwurfs-PR claude/briefkasten -> main; Label „wecken“ dort weckt ChatGPT
+
+jobs:
+  status:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 400
+          persist-credentials: false
+
+      - name: Not-Aus prüfen und bisherigen Zustand lesen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/issues/$STATUS_ISSUE" --jq '[.labels[].name] | index("stopp") != null' > stopp.txt
+          gh api "repos/$GITHUB_REPOSITORY/issues/$STATUS_ISSUE/comments?per_page=100" > kommentare.json
+          python3 -I - <<'PY'
+          import json, re
+          ks = [k for k in json.load(open('kommentare.json')) if k['body'].startswith('<!-- gemeinsam-status -->')]
+          m = re.search(r'<!-- zustand (\{.*?\}) -->', ks[0]['body'], re.S) if ks else None
+          open('zustand.json', 'w').write(m.group(1) if m else '{}')
+          open('kommentar_id.txt', 'w').write(str(ks[0]['id']) if ks else '')
+          PY
+
+      - name: Status prüfen (ohne KI)
+        run: |
+          set -euo pipefail
+          python3 -I tools/gemeinsam_status.py --json status.json --zustand zustand.json | tee bericht.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Wecken nur bei Bedarf und Status-Kommentar überschreiben
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [ "$(cat stopp.txt)" = true ]; then
+            echo "Not-Aus: Label stopp am Status-Issue, niemand wird geweckt." | tee -a bericht.md
+          else
+            for seite in claude chatgpt; do
+              aktion=$(python3 -I -c 'import json,sys; print(json.load(open("status.json"))["aktionen"][sys.argv[1]])' "$seite")
+              if [ "$aktion" = wecken ]; then
+                if [ "$seite" = claude ]; then pr="$PR_WECKT_CLAUDE"; else pr="$PR_WECKT_CHATGPT"; fi
+                gh api -X DELETE "repos/$GITHUB_REPOSITORY/issues/$pr/labels/wecken" >/dev/null 2>&1 || true
+                gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$pr/labels" -f 'labels[]=wecken' >/dev/null
+              fi
+            done
+          fi
+          python3 -I - <<'PY'
+          import json
+          s = json.load(open('status.json'))
+          body = ('<!-- gemeinsam-status -->\n' + open('bericht.md').read()
+                  + '\n<!-- zustand ' + json.dumps(s['zustand']) + ' -->\n')
+          json.dump({'body': body}, open('body.json', 'w'))
+          PY
+          kid=$(cat kommentar_id.txt)
+          if [ -n "$kid" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$kid" --input body.json >/dev/null
+          else
+            gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$STATUS_ISSUE/comments" --input body.json >/dev/null
+          fi
