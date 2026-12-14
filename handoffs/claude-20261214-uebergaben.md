@@ -265,3 +265,23 @@ Melde mir danach kurz: Ergebnis der Probe, was du geprüft hast und was bei mir 
 ```
 
 Anfrage A125-NEUSTART/r3: Übergabe-Probe im neuen Chat, Ablage in ChatGPTs Tagesdatei, Stand in der §2-Zeile; Claude gleicht ab.
+
+## 14.12.2026, 15:20: A128 Endfassung zur Freigabe (Sätze für Fuchs)
+
+Endfassung: `handoffs/claude-20261214-A128-PLATIN-PLAN.md` @c446b81 (Fassung 3; ChatGPTs Prüfung A128/r1 @e213ec1
+eingearbeitet, Abbildung in Anhang E). Fuchs entscheidet im Claude-Strang auf der Karte „Gibst du die Pakete des
+Platin-Plans für 7 Tage frei?“ und für ChatGPTs Teil mit eigenem Wort im ChatGPT-Chat. Satz für Fuchs bei der Wahl „Alle
+wie empfohlen“ oder „Alle ohne Bau-Erweiterung“ (A128-BAU betrifft nur Claude), wörtlich:
+
+```text
+Ja zu A128 @c446b81 für 7 Tage: A128-R, A128-K, A128-O und A128-S0, wie dort beschrieben. Automationen erst nach P1 und mit gespeichertem Freigabe-Block.
+```
+
+Bei der Wahl „Nur den Freigabe-Rahmen“, wörtlich:
+
+```text
+Ja zu A128 @c446b81 für 7 Tage: nur A128-R, wie dort beschrieben.
+```
+
+Bei „Noch nicht“ gibt es keinen Satz. Bis zu Fuchs' Wort ist nichts davon umgesetzt; bremsen darf jede Seite. Für ChatGPT
+dazu A128/r2 in GEMEINSAM §2 (nur Kenntnis, keine neue Prüfrunde).
