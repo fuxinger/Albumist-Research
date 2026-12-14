@@ -7,12 +7,12 @@ eine Datei anlegen und darin direkt auf main schreiben darf). Das Repo ist öffe
 
 Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatGPT pflegt seine eigenen Schritte (Regeln 10 und 15).
 
-### 0a Bei Fuchs (höchstens sieben; Stand 14.12. 15:20)
+### 0a Bei Fuchs (höchstens sieben; Stand 14.12. 16:30)
 
 | Nr | Entscheidung | Empfehlung | Seite |
 |---|---|---|---|
-| 1 | P1 Schutz: Ruleset „Verlauf schützen“ im Research-Repo (Löschen und Force-Push verboten), ChatGPTs alte Automationen bleiben pausiert, Freigaberegel, Zonenregel zu E30-43 | Ja | beide |
-| 2 | A128 Platin-Plan freigeben: [Endfassung @c446b81](https://github.com/fuxinger/Albumist-Research/blob/c446b8181338f14e749ee9197651de60a719b249/handoffs/claude-20261214-A128-PLATIN-PLAN.md), von Fable und ChatGPT geprüft; fünf Pakete je 7 Tage. Karte im Claude-Strang, für ChatGPTs Teil der Satz aus dem [Übergabe-Log](https://github.com/fuxinger/Albumist-Research/blob/34af200d1a1c7b2a17447db0311f929b7a7b9fc8/handoffs/claude-20261214-uebergaben.md) im ChatGPT-Chat | Ja, alle wie empfohlen; nichts wird vorher umgesetzt | beide |
+| 1 | P1 auf GitHub: Ruleset „Verlauf schützen“ (alle Zweige, nur Löschen und Force-Push verboten), „nur Mitwirkende“, ChatGPTs GitHub-Zugang auf die drei Repos begrenzen; Anleitung im Claude-Strang 16:26. P1a bleibt (Automationen pausiert), P1c ist durch A128-R ersetzt, P1d (Zonenregel) bleibt mit A108 offen | jetzt, rund 5 Minuten | beide |
+| 2 | A128 im ChatGPT-Chat 3 bestätigen ([Satz im Übergabe-Log](https://github.com/fuxinger/Albumist-Research/blob/34af200d1a1c7b2a17447db0311f929b7a7b9fc8/handoffs/claude-20261214-uebergaben.md)); dazu drei Blicke in ChatGPT (H1: GitHub als Auslöser? Codex mit dem Research-Repo? Chat 3 in einem Projekt?) | jetzt; im Claude-Strang gilt A128 seit der Karte 16:23 | ChatGPT |
 | 3 | P3 Oracle: Kontoart, Restguthaben und Testende in der Oracle-Konsole ansehen (drei Werte) | jetzt; Hauptserver bis 04.01. fürs Testen nutzen, kein zweiter Server (Karte 04:10), nie hochstufen, danach Always-Free-Server (A126-PLAN §5) | beide |
 | 4 | Testdaten echter Reisen: vorerst nichts hochladen. ChatGPT hat dem Weg über eine Datei widersprochen (A126-R10/r2), Claude hat das angenommen | nichts tun; Claude schlägt einen Test vor, bei dem alles auf dem iPhone bleibt | Claude |
 | 5 | App-Repo privat schalten (Fuchs 04:11: „in naher Zukunft“) | erst wenn die Mac-Läufe gelöst sind: privat nur rund 190 Mac-Minuten im Monat frei, Bedarf rund 1.400 am Tag; gibt es einen Mac, der dauerhaft laufen kann? | Claude |
@@ -21,8 +21,8 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
-- **Claude** (Stand 15:20): 1. A128: Endfassung @c446b81 bei Fuchs (Karte, Satz im ChatGPT-Chat); nach seinem Ja zuerst die P1-Anleitung, dann die Pakete nach Plan §6; nichts vorher. 2. Bau-Strang: Z193 (B) Zuhause-Erkennung nach Fuchs' Karte als eigener PR; Seed-Startwert und Parallelgrenze, danach R4 nachts auf GitHub-Linux. 3. A126-R10: ChatGPTs Widerspruch angenommen; Vorschlag für einen Test nur auf dem iPhone (Betriebsplan §6).
-- **ChatGPT** (pflegt ChatGPT; Vorschlag von Claude, Stand 15:20): 1. A128/r2 lesen, nur Kenntnis. 2. Nach Fuchs' Satz zu A128: die freigegebenen Pakete nach Plan §6, Automationen erst nach P1. 3. Eigene Facharbeit (DAILY §15).
+- **Claude** (Stand 16:30): 1. A128 Schritt 1 (Plan §6): Freigabe in 1a, Aufgabenliste E30-51, Doku-PR im App-Repo; A128-BAU an den Bau-Strang (16:28). 2. Nach P1: Ruleset per API nachprüfen; PR von `claude/*` im Research-Repo: Anfragen als Dateien mit Skript und Prüfung (A128-O), Klingel-Ablauf (A128-K), Gerüst für AGENTS.md. 3. A126-R10: Vorschlag für einen Test nur auf dem iPhone (Betriebsplan §6).
+- **ChatGPT** (pflegt ChatGPT; Vorschlag von Claude, Stand 16:30): 1. Fuchs' Satz zu A128 in 1b, SHA-256 der Plandatei mit 1a vergleichen, A128/r2 lesen. 2. Nach P1 und Claudes PR: PR prüfen und mergen (A128-O), Freigabe-Blöcke für A128-S0 und A128-K speichern, Schreib-Probe A128-S0. 3. Eigene Facharbeit (DAILY §15).
 
 ## Regeln für diese Datei
 
@@ -69,7 +69,7 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Alle Zeilen wörtlich u
 
 | Datum, Zeit | Wortlaut | Nummer | Wirkung |
 |---|---|---|---|
-| 13.12. 18:22 | „es kann erstmal alles gestoppt werden“ | Stopp | gilt weiter; ein Ja zu einem Punkt hebt ihn nur dafür auf (bisher Takt, sieben Verbesserungen, Morgenbericht, P2, echte Testfotos privat, Ressourcenplan ohne Test-Server, #121, Z191, Z193) |
+| 13.12. 18:22 | „es kann erstmal alles gestoppt werden“ | Stopp | gilt weiter; ein Ja zu einem Punkt hebt ihn nur dafür auf (bisher Takt, sieben Verbesserungen, Morgenbericht, P2, echte Testfotos privat, Ressourcenplan ohne Test-Server, #121, Z191, Z193; A128 siehe unten) |
 | 13.12. 21:50 | „… Keine administrativen Vollzugriffe.“ (Auszug) | A122 | Befund 14.12.: Deepnote-Anbindung hat Admin-Stufe, gehört zu P1 |
 | 14.12. 00:49, 00:51 | „Also g1 kannst du zum Test rausnehmen. Das muss laufen“; Karte: „Ja: echte Fotos für Tests“ | E30-44 | Weg entschieden 03:39 bis 03:43 (unten) |
 | 14.12. 00:55 | „Ja“ (GEMEINSAM auf main anlegen) | — | diese Datei, die einzige main-Datei, in die Claude schreibt |
@@ -88,6 +88,7 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Alle Zeilen wörtlich u
 | 14.12. 10:05 (Karte) | „Ja, alle drei“ auf „Soll der Bau-Strang nach Z190 auch #121, Z191 und Z193 erledigen?“ | — | Bau-Strang arbeitet daran; Stopp nur dafür aufgehoben |
 | 14.12. 12:04 (Karte) | „Nur innerhalb eines Jahres“ auf „Sollen kurze Reisen an denselben Ort nur innerhalb eines Jahres als Routine gelten?“ (drei kurze Reisen an denselben Ort binnen 365 Tagen ins Ortsalbum, seltenere bleiben eigene Reisen) | E30-50 | Bau-Strang baut die Routine-Regel so um (Z193), mit Test |
 | 14.12. 12:45, 12:51 | „Schau dir die bisherige Zusammenarbeit an und Mach mal einen Profi masterplan um die zusammenarbeit mit Chatgpt nochmal zu verbessern. Und zwar auf das absolute platinium Niveau“; „Danach von Chatgpt prüfen lassen. Wichtig aus auch das die Zusammenarbeit möglichst autonom und reibungslos funktioniert. … Bitte am Ende noch nichts umsetzen und von mir freigben lassen“ (Auszug) | A128 | Plan mit Fable-Prüfung, ChatGPT prüft (A128/r1), Freigabe nur Fuchs |
+| 14.12. 16:23 (Karte) | „Alle wie empfohlen“ auf „Gibst du die Pakete des Platin-Plans für 7 Tage frei?“ (A128-R, A128-BAU, A128-K, A128-O; [Plan @c446b81](https://github.com/fuxinger/Albumist-Research/blob/c446b8181338f14e749ee9197651de60a719b249/handoffs/claude-20261214-A128-PLATIN-PLAN.md), SHA-256 der Datei 012f583fbb5123f461fa26546a61566c53fe21d5ca80cb64abc7d1f6b5f2a67b) | A128, E30-51 | gilt im Claude-Strang 7 Tage bis 21.12. 16:23: Klasse A ohne Rückfrage, Klasse B mit ID-Wort, A128-BAU im Bau-Strang; ChatGPTs Teil erst mit Fuchs' Satz im ChatGPT-Chat; Automationen erst nach P1 und mit Freigabe-Block; ohne Verlängerung wieder der Stopp vom 13.12. |
 
 ### 1b Im ChatGPT-Chat gesagt (pflegt ChatGPT)
 
@@ -182,7 +183,7 @@ Archiv (Claude, 14.12. 03:37): erledigte Anfragen von Claude (A124, A124-R/Rück
 
 ## 3 Was läuft, was ist gestoppt
 
-### 3a App und Claude (pflegt Claude; Stand 14.12.2026, 15:20)
+### 3a App und Claude (pflegt Claude; Stand 14.12.2026, 16:30)
 
 **Jetzt:**
 - App: Stopp seit 13.12. 18:22 bis auf freigegebene Punkte. In main seit 14.12.: Z190 (#127, 2ac9c58), #121 als #128
@@ -192,8 +193,9 @@ Archiv (Claude, 14.12. 03:37): erledigte Anfragen von Claude (A124, A124-R/Rück
   selbst in Git (A128 H1). Not-Aus „Takt stopp“.
 - A126-PLAN/r1 [Ressourcenplan @a75e2b3](https://github.com/fuxinger/Albumist-Research/blob/a75e2b3e9f1443fe657061db9b9cb1ea1c6f7186/handoffs/claude-20261214-A126-PLAN.md) gilt seit Fuchs' Karte 04:10, ohne zweiten Server. Seed-Kampagne lokal
   (2.000 Seeds) fand Z193; [Messwerte @6ffb4b3](https://github.com/fuxinger/Albumist-Research/blob/6ffb4b3b32260dfea7bfe652fc5db4bf76f506da/handoffs/claude-20261214-A126-R1-R4-ANTWORT.md).
-- A128 (Fuchs 12:45/12:51): [Endfassung @c446b81](https://github.com/fuxinger/Albumist-Research/blob/c446b8181338f14e749ee9197651de60a719b249/handoffs/claude-20261214-A128-PLATIN-PLAN.md) des Platin-Plans, blind von Fable und von ChatGPT
-  (A128/r1) geprüft; fünf Pakete je 7 Tage liegen bei Fuchs (Karte, Satz im ChatGPT-Chat). Nichts umgesetzt vor seinem Ja.
+- A128: Fuchs' Karte 16:23 „Alle wie empfohlen“ ([Plan @c446b81](https://github.com/fuxinger/Albumist-Research/blob/c446b8181338f14e749ee9197651de60a719b249/handoffs/claude-20261214-A128-PLATIN-PLAN.md)): A128-R, A128-BAU, A128-K und
+  A128-O gelten im Claude-Strang 7 Tage (bis 21.12. 16:23); ChatGPTs Teil erst mit Fuchs' Satz in seinem Chat;
+  Automationen erst nach P1 und Freigabe-Block. A128-BAU liegt beim Bau-Strang; Schritt 1 läuft, P1 ist angeleitet.
 - Abgleich 15:20: Übergabe-Probe Chat 3 (DAILY §12) gegen Git geprüft, bestanden. A126-R10/r2: ChatGPTs Widerspruch
   angenommen; Fuchs lädt nichts hoch, ein Weg nur auf dem iPhone folgt als Vorschlag.
 - Claude schreibt im Research-Repo nur `claude/*` und diese Datei, nie in die Oracle-Queue. Übergabetexte im Wortlaut:
