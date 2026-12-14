@@ -22,7 +22,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
 - **Claude** (Stand 15.12. 00:44): 1. Gegenprüfungen erledigt (Qualitätsplan, A132, Design: Z157, Z214). 2. Z207-Karte bei Fuchs. 3. Klingel und P3 später (Fuchs 00:29); Weckruf 00:26 ungültig (Leerzeile zu viel), Work lief nicht. Bau ruht.
-- **ChatGPT**: 1. A132/A133: Infrastruktur und sichere Oracle-Kampagnen vorbereiten, A129/P3 parallel. 2. A131-Rückfluss nach Work, keine Doppelarbeit. 3. A126-PARALLEL: Claude-Vorarbeit und Potenziale gegenprüfen lassen; H5-Abschluss, S0 separat.
+- **ChatGPT**: 1. A132/A133 inkl. Design-Infra parallel, K0 zuerst; P3 später. 2. A131/H5 Rückfluss, keine Doppelarbeit. 3. A126-PARALLEL: geprüfter Qualitätsplan; Design-Infra-Vorarbeit, S0 separat.
 
 ## Regeln für diese Datei
 
@@ -95,7 +95,7 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Alle Zeilen wörtlich u
 | 14.12.2026, Chat 3, erfasst 21:36 MEZ | „Prüfe die Klingel A128-K nach (#6, neuer Stand 3f64964, nur die Änderung seit b09a974). Wenn alles passt: Ja zu A128-K Pilot.“ | A128-K | Bedingung erfüllt; [Pilot-Block](automationen/klingel-FREIGABE.md), Ende 21.12. 16:23, nur Pilot, kein S0. |
 | 14.12., 22:14, Chat 3 | [Fuchs-Wortlaut im r3-Block](automationen/a130-wecker-r3-FREIGABE.md) | A130/r3 | Beide Ja; bis 21.12. 16:23; Umstellung offen. |
 | 14.12., Chat 4, erfasst 23:49 MEZ | [Direkter Wortlaut A133-ORACLE](governance/A133-ORACLE-FREIGABE.md) | A133-ORACLE | App-Testkampagnen synthetisch + geprüfte öffentliche rechtmäßig nutzbare Testmedien (Fuchs 23:53 „Ja bitte“); über ChatGPT/Work; Trial-Guthaben/VM-Vergrößerung, kein Upgrade/keine Kosten; Medien-Gegenprüfung, Startprüfung und Fristen gelten. |
-| 15.12., Chat 4 | [Wortlaut und Qualitätsplan](anfragen/offen/A126-PARALLEL-r1.md) | A126-PARALLEL | Claude-Prüfung, danach im Freigaberahmen. |
+| 15.12., Chat 4 | [Wortlaut Qualitätsplan/Design-Infra](anfragen/offen/A126-PARALLEL-r1.md) | A126-PARALLEL | Claude-Prüfung; Design-Infra parallel, kein Bau. |
 
 ## 2 Offene Anfragen und Widersprüche
 

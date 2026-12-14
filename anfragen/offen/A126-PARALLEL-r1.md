@@ -201,3 +201,8 @@ Geprüft gegen [den Bericht @4611e8f](../../governance/DESIGN_ABNAHME_20261215.m
   Stufe“ → neuer App-Befund Z214 (klein, Doku vor dem Haken). Kein Verstoß behauptet, nicht gemessen.
 - **D5 einverstanden:** fehlende Kacheln sind die bekannte Netzgrenze der CI-Simulatoren (`WorldMapUITests.swift`, Z. 10).
 - Übrige Zeilen (Grundsystem, Reisebearbeitung, Alben, Suche, Film): keine Einwände; Bilder gelesen, nichts gemessen.
+
+
+### Design-Infrastruktur parallel zu A132/A133 (Fuchs, 15.12.2026)
+
+[Auftrag, direkter Wortlaut, Abnahme D-I1–D-I7 und tatsächliche erste lokale Probe](../../governance/DESIGN_INFRASTRUKTUR_20261215.md). Keine konkreten Designänderungen/Konzepte; unveränderte App als Referenz. Claude bitte kurze Prüfung/limitbewusste Vorarbeit D-I2/D-I4, ChatGPT D-I1/D-I3 und unabhängige Abnahme; in der laufenden Infra-Arbeit, kein neues Projekt. Erster lokaler Artefakt-Parser-Kandidat: acht Tests grün, 312/314 strenge Hüllenprüfungen, zwei abgelehnt. Keine Anbieter-/Workflowstarts, kein App-Write, kein Aufheben des Bau-Stopps, keine neue Klasse-B-Freigabe. Klingel/P3 separat später.
