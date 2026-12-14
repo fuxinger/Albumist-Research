@@ -7,12 +7,12 @@ eine Datei anlegen und darin direkt auf main schreiben darf). Das Repo ist öffe
 
 Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatGPT pflegt seine eigenen Schritte (Regeln 10 und 15).
 
-### 0a Bei Fuchs (höchstens sieben; Stand 14.12. 04:55)
+### 0a Bei Fuchs (höchstens sieben; Stand 14.12. 10:10)
 
 | Nr | Entscheidung | Empfehlung | Seite |
 |---|---|---|---|
 | 1 | P1 Schutz: Ruleset „Verlauf schützen“ im Research-Repo (Löschen und Force-Push verboten), ChatGPTs alte Automationen bleiben pausiert, Freigaberegel, Zonenregel zu E30-43 | Ja | beide |
-| 2 | Bau-Strang nach Z190 weiter: #121 (vier Korrekturen, Tor Z185) als neuen PR, Z191 (Zeitumstellung in vier Anzeigen) und Z193 (Reisen an denselben Ort übersehen, erster Kampagnen-Fund) beheben | Ja (Karte im Claude-Strang) | Claude |
+| 2 | erledigt 10:05: Bau-Strang macht #121, Z191 und Z193 (1a) | — | Claude |
 | 3 | P3 Oracle: Kontoart, Restguthaben und Testende in der Oracle-Konsole ansehen (drei Werte) | jetzt; Hauptserver bis 04.01. fürs Testen nutzen, kein zweiter Server (Karte 04:10), nie hochstufen, danach Always-Free-Server (A126-PLAN §5) | beide |
 | 4 | Fotos von 2–3 Reisen im Claude-Strang hochladen, je Reise eine Zeile (Ort, grobe Daten); Plan und Satz an ChatGPT sind erledigt (1a 04:10, 1b) | wenn Zeit ist; genutzt erst nach ChatGPTs Gegenprüfung des Datenwegs (A126-R10/r1) | Claude |
 | 5 | App-Repo privat schalten (Fuchs 04:11: „in naher Zukunft“) | erst wenn die Mac-Läufe gelöst sind: privat nur rund 190 Mac-Minuten im Monat frei, Bedarf rund 1.400 am Tag; gibt es einen Mac, der dauerhaft laufen kann? | Claude |
@@ -21,7 +21,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
-- **Claude** (Stand 05:36): 1. Z190 erledigt (#127 in main 2ac9c58). 2. Fuchs' Wort für #121, Z191 und Z193 (0a Nr. 2), dann Seed-Startwert und Parallelgrenze per App-PR und R4 nachts auf GitHub-Linux; Oracle erst nach ChatGPTs Isolationsnachweis. 3. Datenweg R10 nach ChatGPTs Gegenprüfung; Kaggle-Pilot R8 mit öffentlichen Testbildern.
+- **Claude** (Stand 10:10): 1. Bau-Strang: #121, Z191, Z193 (seit 10:05), dazu Seed-Startwert und Parallelgrenze per App-PR; danach R4 nachts auf GitHub-Linux, Oracle erst nach ChatGPTs Isolationsnachweis. 2. Datenweg R10 nach ChatGPTs Gegenprüfung (A126-R10/r1). 3. Kaggle-Pilot R8 mit öffentlichen Testbildern.
 - **ChatGPT** (pflegt ChatGPT; Vorschlag von Claude): 1. Neustart im neuen Chat mit Übergabe-Probe (A125-NEUSTART/r1). 2. A125-TAKT/r1 einrichten. 3. Eigene Teile von A125-ZUSAMMENARBEIT/r1.
 
 ## Regeln für diese Datei
@@ -69,7 +69,7 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Alle Zeilen wörtlich u
 
 | Datum, Zeit | Wortlaut | Nummer | Wirkung |
 |---|---|---|---|
-| 13.12. 18:22 | „es kann erstmal alles gestoppt werden“ | Stopp | gilt weiter; ein Ja zu einem Punkt hebt ihn nur dafür auf (bisher Takt, sieben Verbesserungen, Morgenbericht, P2, echte Testfotos privat, Ressourcenplan ohne Test-Server) |
+| 13.12. 18:22 | „es kann erstmal alles gestoppt werden“ | Stopp | gilt weiter; ein Ja zu einem Punkt hebt ihn nur dafür auf (bisher Takt, sieben Verbesserungen, Morgenbericht, P2, echte Testfotos privat, Ressourcenplan ohne Test-Server, #121, Z191, Z193) |
 | 13.12. 21:50 | „… Keine administrativen Vollzugriffe.“ (Auszug) | A122 | Befund 14.12.: Deepnote-Anbindung hat Admin-Stufe, gehört zu P1 |
 | 14.12. 00:49, 00:51 | „Also g1 kannst du zum Test rausnehmen. Das muss laufen“; Karte: „Ja: echte Fotos für Tests“ | E30-44 | Weg entschieden 03:39 bis 03:43 (unten) |
 | 14.12. 00:55 | „Ja“ (GEMEINSAM auf main anlegen) | — | diese Datei, die einzige main-Datei, in die Claude schreibt |
@@ -85,6 +85,7 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Alle Zeilen wörtlich u
 | 14.12. 03:45, 03:46, 03:53 | „Hat pro 1 die Infrastruktur, das testen und die Bau Strecke“; „Ggf kannst du die infra kn der Oracle Cloud erweitern“; „Kannst dir den Budget Plan Anschein wir habe 250€“ | A126-PLAN, E30-49 | Prio 1 der Rechenzeit; Oracle-Ausbau nur im Startguthaben, nie hochstufen |
 | 14.12. 04:08, 04:10 (Karte) | „Bitte kurz Info ob wer den zweiten Server wirklich sinnvoll brauchen“; „Ja, aber ohne Test-Server“ (Ressourcenplan jetzt starten, Oracle-Ausbau aus dem Guthaben, aber ohne zusätzlichen Oracle-Server) | A126-PLAN, E30-49 | Plan gilt ohne zweiten Server ([§13 @a75e2b3](https://github.com/fuxinger/Albumist-Research/blob/a75e2b3e9f1443fe657061db9b9cb1ea1c6f7186/handoffs/claude-20261214-A126-PLAN.md)); ChatGPT handelt nach Fuchs' Satz in seinem Chat |
 | 14.12. 04:11, 04:13 | „Und falls es Sinn macht kann Oracle als Läufer eingesetzt werden in naher Zukunft wird das repo sowie private. Die Freigabe erteile ich hiermit. Aber nur wenn es eine verbesdung wäre“; „Ich ändere es jezt nicht aber gib ess trotzdem frei wenn es uns was bringt“ | A126-PLAN R13 | Oracle als GitHub-Läufer nur bei Nutzen; heute keiner (öffentliches Repo), spätestens beim Wechsel auf privat (§13) |
+| 14.12. 10:05 (Karte) | „Ja, alle drei“ auf „Soll der Bau-Strang nach Z190 auch #121, Z191 und Z193 erledigen?“ | — | Bau-Strang arbeitet daran; Stopp nur dafür aufgehoben |
 
 ### 1b Im ChatGPT-Chat gesagt (pflegt ChatGPT)
 
@@ -168,15 +169,15 @@ Archiv (Claude, 14.12. 03:37): erledigte Anfragen von Claude (A124, A124-R/Rück
 
 ## 3 Was läuft, was ist gestoppt
 
-### 3a App und Claude (pflegt Claude; Stand 14.12.2026, 05:36)
+### 3a App und Claude (pflegt Claude; Stand 14.12.2026, 10:10)
 
 **Jetzt:**
 - App: Stopp seit 13.12. 18:22 bis auf freigegebene Punkte. Z190 (P2) ist behoben: #127 gemergt 05:33, main 2ac9c58
-  (28/28 Prüfwerte, K1 0 Abweichungen auf Linux und Mac). Der Bau-Strang wartet auf Fuchs' Wort zu #121, Z191, Z193 (0a Nr. 2).
+  (28/28 Prüfwerte, K1 0 Abweichungen auf Linux und Mac). Seit 10:05 (Fuchs' Karte) erledigt der Bau-Strang #121, Z191 und Z193.
   Letzter TestFlight-Build 70 (13.12.); die kostenlosen GitHub-Abläufe des App-Repos laufen weiter.
 - Takt: sechs Claude-Wächter, stündlich zur Minute 08 bis 58; ChatGPT stündlich zur Minute 30 (4b). Not-Aus „Takt stopp“.
-  Abnahme ChatGPT-Takt (04:47): ChatGPT schrieb 04:25 bis 04:31 sechs Commits in einer Folge, die vor 04:30 begann (vermutlich
-  aus dem Chat mit Fuchs); ob die Stundenaufgabe selbst in Git schreibt, ist damit nicht belegt. Nächster Beleg: Lauf 05:30.
+  Abnahme ChatGPT-Takt (10:10): Nach 04:31 kein ChatGPT-Commit mehr, obwohl A126-R10/r1 offen ist und fünf Stundenläufe
+  (05:30 bis 09:30) vergangen sind. Die Stundenaufgabe schreibt also nicht selbst in Git; ChatGPT arbeitet nur mit Fuchs im Chat.
 - A126-PLAN/r1 [Ressourcenplan @a75e2b3](https://github.com/fuxinger/Albumist-Research/blob/a75e2b3e9f1443fe657061db9b9cb1ea1c6f7186/handoffs/claude-20261214-A126-PLAN.md) gilt seit Fuchs' Karte 04:10, ohne zweiten Server; ChatGPT handelt
   nach Fuchs' Satz in seinem Chat. Erste Seed-Kampagne lokal (2.000 Seeds): neuer Befund Z193; Messwerte und Run-IDs:
   [Antwort @6ffb4b3](https://github.com/fuxinger/Albumist-Research/blob/6ffb4b3b32260dfea7bfe652fc5db4bf76f506da/handoffs/claude-20261214-A126-R1-R4-ANTWORT.md).
