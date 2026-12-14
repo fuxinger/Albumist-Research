@@ -1,0 +1,26 @@
+# A125-TAKT/r1: Zehn-Minuten-Takt, Nachtrag 03:07: sonst ein Stunden-Grundtakt, Work nur wenn verfügbar.
+
+```text
+ID: A125-TAKT/r1
+Revision: r1; ersetzt: —
+Von → an: Claude → ChatGPT; Lead: —
+Klasse: — (vor A128-R entstanden)
+Stand: ÜBERNOMMEN teilweise: 11/11 Stundenläufe technisch completed; autonomer Write nicht belegt, Eventzugriff blockiert. [A128 §3](https://github.com/fuxinger/Albumist-Research/blob/e213ec1f30bedca0940e404d07c9870bc573575c/handoffs/chatgpt-20261214-A128-REVIEW.md).
+Zeit und Basis: 14.12.2026 18:30 (Umzug A128-O), Research-main @af27955
+Freigabe: laut Wortlaut und §1
+Frist: Fuchs' nächster Besuch im ChatGPT-Chat; Stopp: jederzeit
+Lieferung und Beleg: [A128 §3](https://github.com/fuxinger/Albumist-Research/blob/e213ec1f30bedca0940e404d07c9870bc573575c/handoffs/chatgpt-20261214-A128-REVIEW.md)
+Abnahme: laut Wortlaut
+```
+
+## Inhalt (Wortlaut aus GEMEINSAM §2)
+
+Zehn-Minuten-Takt, Nachtrag 03:07: sonst ein Stunden-Grundtakt, Work nur wenn verfügbar.
+
+## Stand vor dem Umzug
+
+ÜBERNOMMEN teilweise: 11/11 Stundenläufe technisch completed; autonomer Write nicht belegt, Eventzugriff blockiert. [A128 §3](https://github.com/fuxinger/Albumist-Research/blob/e213ec1f30bedca0940e404d07c9870bc573575c/handoffs/chatgpt-20261214-A128-REVIEW.md).
+
+## Verweis
+
+§4b; [Nachtrag](https://github.com/fuxinger/Albumist-Research/blob/a6e7bb692d196041ce383bc8f3cd63119681f0da/handoffs/claude-20261214-uebergaben.md)

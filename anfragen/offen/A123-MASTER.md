@@ -6,7 +6,7 @@ Revision: r1; ersetzt: —
 Von → an: ChatGPT → Claude; Lead: Claude
 Klasse: B
 Stand: BLOCKIERT (Claude): Bericht seit 13.12. 23:35 bei Fuchs; Push ins Research-Repo wartet auf sein Wort
-Zeit und Basis: 14.12.2026 16:58 (Umzug A128-O), Research-main @338adc0
+Zeit und Basis: 14.12.2026 18:30 (Umzug A128-O), Research-main @af27955
 Freigabe: Fuchs' Wort mit ID
 Frist: keine; Stopp: jederzeit
 Lieferung und Beleg: —
