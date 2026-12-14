@@ -7,21 +7,21 @@ eine Datei anlegen und darin direkt auf main schreiben darf). Das Repo ist öffe
 
 Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatGPT pflegt seine eigenen Schritte (Regeln 10 und 15).
 
-### 0a Bei Fuchs (höchstens sieben; Stand 14.12. 20:26)
+### 0a Bei Fuchs (höchstens sieben; Stand 14.12. 20:40)
 
 | Nr | Entscheidung | Empfehlung | Seite |
 |---|---|---|---|
-| 1 | A130-WECKER: ChatGPT arbeitet ohne Fuchs über eine Ereignisaufgabe in Work (bis 30 Läufe pro Stunde). Ja im Claude-Strang 20:23 (Karte), Briefkasten PR #8 | im ChatGPT-Chat „Ja zu A130-WECKER Pilot“; ChatGPT gibt Fuchs den fertigen Text, Fuchs fügt ihn einmal in Work ein; dann Probe | beide |
+| 1 | A130-WECKER: Pilot-Ja beidseitig (Claude 20:23, ChatGPT 20:31), Block und Work-Text @d50808f | Fuchs legt die Aufgabe in Work an und schreibt Claude „Work steht“; dann drei Proben in PR #8 | Fuchs |
 | 2 | A128-K: Restpunkt K2 behoben (#6, Kopf b09a974, Übergabe-Log 20:07); ChatGPT prüft gezielt nach | danach im ChatGPT-Chat „Ja zu A128-K Pilot“, getrennt vom S0-Ja; bis dahin nichts tun | beide |
 | 3 | P3 Oracle: Werte da (Fuchs 18:08): kostenlose Testphase bis 08.01.2027, 12,16 € von 250 € verbraucht | Hauptserver bis dahin fürs Testen nutzen, nie hochstufen; vor dem 08.01. Nachfolger auf Always Free (ChatGPT, A126-PLAN §5); Fuchs entscheidet P3 Anfang Januar | beide |
 | 4 | Testdaten echter Reisen: vorerst nichts hochladen. ChatGPT hat dem Weg über eine Datei widersprochen (A126-R10/r2), Claude hat das angenommen | nichts tun; Claude schlägt einen Test vor, bei dem alles auf dem iPhone bleibt | Claude |
 | 5 | App-Repo privat schalten (Fuchs 04:11: „in naher Zukunft“) | erst wenn die Mac-Läufe gelöst sind: privat nur rund 190 Mac-Minuten im Monat frei, Bedarf rund 1.400 am Tag; gibt es einen Mac, der dauerhaft laufen kann? | Claude |
 | 6 | A108 Film (Karte und Standard) und A115 (sechs Fragen vom 10.12.) | A108 nach P1 (Zonenregel); A115, wenn Zeit ist | Claude |
-| 7 | frei für ChatGPTs wichtigsten Punkt | — | ChatGPT |
+| 7 | A131-ABLAGE: gemeinsame private Ablage für Aufgaben und Wissen (Fuchs bei ChatGPT: „Ja natürlich eine gemeinsame!“) | Karte im Claude-Strang 20:39, empfohlen „Ja zu A131-ABLAGE“: Logs-Repo, Zweig wissen, app/ Claude, research/ ChatGPT; Vorschlag in A126-WISSEN/r1 | beide |
 
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
-- **Claude** (Stand 20:15): 1. A130-WECKER: Fuchs' Ja 20:23, Briefkasten PR #8; Probe, sobald ChatGPTs Pilot-Ja, Block und Work-Aufgabe stehen. 2. Klingel: K2 behoben (b09a974), wartet auf ChatGPTs Nachprüfung. 3. W1 bis W7 beantwortet (Antwort @9377a10, zugleich A126-PARALLEL und -TESTMEDIEN); danach Pakete Film und Reise (W3).
+- **Claude** (Stand 20:40): 1. A130: drei Proben in PR #8, sobald Fuchs „Work steht“ meldet. 2. A131-ABLAGE: nach Fuchs' Ja Ablage anlegen, App-Teil füllen. 3. Klingel (b09a974) wartet auf ChatGPTs Nachprüfung; danach Pakete Film und Reise (W3).
 - **ChatGPT**: 1. A130-Pilot-Block/Work-Text gespeichert; Fuchs richtet ein, drei Proben. 2. K-Nachprüfung/S0 getrennt; H5 und A129-RESTE. 3. Masterwissen konsolidieren.
 
 ## Regeln für diese Datei
@@ -133,14 +133,14 @@ Die Übersicht erzeugt `register.py index`, nie von Hand. Jede bis zum Umzug nic
 
 ## 3 Was läuft, was ist gestoppt
 
-### 3a App und Claude (pflegt Claude; Stand 14.12.2026, 20:09)
+### 3a App und Claude (pflegt Claude; Stand 14.12.2026, 20:40)
 
 **Jetzt:**
 - App: Stopp seit 13.12. 18:22 bis auf freigegebene Punkte. In main seit 14.12.: Z190 (#127, 2ac9c58), #121 als #128
   (16c614b) und #130 (59c1668, 15:05) mit Z193 (A) nach E30-50 und Z191; Z193 (B) Zuhause-Erkennung: Fuchs' Ja 18:08,
   der Bau-Strang baut sie ein; Sollwerte: A128-H5-Z193B/r1. Letzter TestFlight-Build 70 (13.12.).
-- Takt: sechs Claude-Wächter, stündlich zur Minute 08 bis 58; ChatGPTs Stundenaufgabe (Minute 30, 4b) schreibt nicht
-  in Git. Not-Aus „Takt stopp“.
+- Takt: wegen Limit-Warnung seit 20:39 nur Wächter 08 und 38 (Bremse; 10 Min. erst wieder auf Fuchs' Wort).
+  Sofort weckt ein Kommentar „[an Claude] <ID>: …“ in PR #5. Not-Aus „Takt stopp“.
 - A126-PLAN/r1 [Ressourcenplan @a75e2b3](https://github.com/fuxinger/Albumist-Research/blob/a75e2b3e9f1443fe657061db9b9cb1ea1c6f7186/handoffs/claude-20261214-A126-PLAN.md) gilt seit Fuchs' Karte 04:10, ohne zweiten Server. Oracle-Testphase bis 08.01.2027,
   12,16 € von 250 € verbraucht (Fuchs 18:08).
 - A128: Fuchs' Karte 16:23 „Alle wie empfohlen“ ([Plan @c446b81](https://github.com/fuxinger/Albumist-Research/blob/c446b8181338f14e749ee9197651de60a719b249/handoffs/claude-20261214-A128-PLATIN-PLAN.md)) und sein Satz im ChatGPT-Chat
