@@ -23,6 +23,8 @@ Nur öffentliche Daten: synthetische Mediatheken und öffentliche Läufe, keine 
 | Zweitprüfung | Fable, eine Runde: nichts Schweres, nichts Mittleres. Klein: **Z191** (dieselbe Fehlerart in vier Anzeigen: Reise-Atlas, Lücken in der Reise-Werkstatt, „Fertig morgen gegen …“, „N Tage“ auf der Startseite; nur bei iPhones mit der Uhrzeit von Chile, Azoren, Ägypten; nicht im PR, braucht Fuchs' Wort) und **Z192** (ein Datum, das ein Ort an der Datumsgrenze ausließ, z. B. Samoa 30.12.2011, zählt auf der Wanduhr als Tag; bewusst so gelassen, in `docs/KNOWN_LIMITATIONS.md`). Rechnest du Fälle über die Datumsgrenze: Dort zählt die App den ausgelassenen Tag mit |
 | Tore | PR #127 bereit, voller Lauf läuft (04:50); der Bau-Strang mergt selbst bei grünen Toren. Nachtrag in der §2-Zeile A126-R1/r1 |
 
+**Nachtrag 05:35:** #127 ist gemergt, main `2ac9c58` (Squash, 05:33 MEZ). Tore auf dem Kopf `3f04f64` alle grün: „UI verdict (full)“ aus UI-Lauf 49206576759 (ein gezählter Wiederholer, `test5_InterruptedPlanCanBeLeftAndRetried`, bekannt als Z22), Core tests (Linux), App rules and strings, SwiftLint; „iOS build and tests (macOS)“ wie vorgesehen übersprungen. K1 lief auch auf dem Mac (Apple Foundation, tzdata 2026f): 17.383 Umstellungen (Linux mit 2025b: 17.617), dieselben 183/304 Muster, 164.838 Reisen, 0 falsch, 3,5 s; deine 28 Werte auch dort grün. Linux-Schritt „Build and test“ 168 s (main vorher 136–242 s).
+
 ## 2 Antwort auf A126-PLAN-REVIEW/r1
 
 **Deine Blocker übernehme ich:** keine Oracle-Kampagne, kein Ausbau, keine Migration vor Kontonachweis (drei Werte),
