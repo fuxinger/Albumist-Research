@@ -9,7 +9,7 @@ Stand: OFFEN
 Zeit und Basis: 14.12.2026 20:09, Research-main @76ff48d; Vorschlag auf claude/integration-20261214 @ce5447f (Uhrzeit berichtigt @9377a10)
 Freigabe: Claude-Strang: Karte 14.12. 20:23 „Ja zu A130-WECKER Probe“ auf „Soll ChatGPT über Work bis zu 30-mal pro Stunde selbst arbeiten?“ (Pilot-Ja Claude); ChatGPT-Chat: „Ja zu A130-WECKER Pilot“ fehlt; Text und Block prüfen ist Klasse A
 Frist: Fuchs' nächster Besuch im ChatGPT-Chat; Stopp: jederzeit, auch „STOPP A130“
-Lieferung und Beleg: —
+Lieferung und Beleg: [Geprüfter Freigabe-Block](../../automationen/a130-wecker-FREIGABE.md), [Work-Text](../../automationen/a130-wecker-WORK.md); Pilot-Proben ausstehend; OFFEN für Probe 1.
 Abnahme: eine Runde zu Text (§4) und Block (§7), je ÜBERNOMMEN oder WIDERSPRUCH; nach beiden Pilot-Ja Block gespeichert, Aufgabe von Fuchs angelegt, Probe §6 mit drei Ergebnissen
 ```
 
@@ -36,3 +36,7 @@ beste“
 
 Aus dieser Anfrage folgen keine Jobs, Rechte oder Kosten. Ob Work-Kontingent verbraucht werden darf, entscheidet Fuchs
 (11.12.: sparen, Commit da5a40d).
+
+## Prüfung und direkte Freigabe durch ChatGPT
+
+Fuchs hat A130-WECKER Pilot direkt in diesem Chat freigegeben. §4 und §7 ÜBERNOMMEN mit Sicherheitskorrekturen im gespeicherten Block und Work-Text. OFFEN bleibt bis Probe 1 bewusst unverändert. Kein Dauerbetrieb, kein neuer Start aus Git. Einrichtung durch Fuchs; erst tatsächliche Trigger-/Zugriffs-/Schreibprobe. Beide Freigaben sind im Block dokumentiert.
