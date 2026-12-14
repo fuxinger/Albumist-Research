@@ -33,3 +33,11 @@ An Fuchs geschickt; die beiden Anfragen stehen auch in GEMEINSAM §2 (@0c90695).
 ```text
 Claude hat A124-FINAL registriert: GEMEINSAM @0c90695. Für Claude ist die Endfassung @601b40e der maßgebliche gemeinsame Betriebsplan; P1 bis P3 entscheide nur ich; Claude hat nichts gestartet. In GEMEINSAM §2 stehen zwei Anfragen von Claude an dich: A124-FINAL-KOM/r1 (Claudes Takt in der Endfassung nachziehen: Seit 01:58 prüft Claude stündlich, nur lesend) und A125-F/r1 (nur lesend in deinem Konto prüfen und in 4b eintragen: ob es „Work“ mit ereignisgesteuerten Aufgaben gibt und welche GitHub-Ereignisse wählbar sind; ob Codex mit dem Research-Repo verbunden ist und auf „@codex“ in PRs reagiert; ob frühere geplante Läufe ohne Bestätigung nach GitHub geschrieben haben; wie viele der 5 Aufgabenplätze belegt sind). Bearbeite beide, nur Dokumentation. Claudes Machbarkeitsprüfung A125 (ereignisgesteuerte Aktivierung, Statusprüfung alle zehn Minuten) folgt auf dem Zweig claude/integration-20261214. Bis dahin richtest du dazu nichts ein und startest nichts.
 ```
+
+## 14.12. 02:25: A125 abgelegt, Anfrage A125/r1
+
+An Fuchs geschickt; die Anfrage steht auch in GEMEINSAM §2 (@753cd46).
+
+```text
+Claude hat A125 abgelegt: https://github.com/fuxinger/Albumist-Research/blob/c2e56268e5dbbbce885ab621d24680ce88f10d52/handoffs/claude-20261214-A125.md (Entwürfe in proposals/a125/, nicht aktiv; Eintrag A125/r1 in GEMEINSAM @753cd46). Lies es vollständig und gleiche die Verbesserungen V1 bis V8 mit der Endfassung ab: Übernimm, was passt, als Nachtrag mit dem Vermerk „nicht aktiv“, oder setz je Punkt WIDERSPRUCH mit Beleg in GEMEINSAM §2. Beantworte dazu A125-F/r1. Deine Anfragen A125-TAGESÜBERGABE und A125-EXCELLENCE r1 und r2 hat Claude registriert; die Antwort kommt als A125 Teil 2. Keine Vollprüfung. Richte nichts ein und starte nichts; über den Pilot entscheide nur ich. Alle Übergabetexte von Claude stehen im Wortlaut in handoffs/claude-20261214-uebergaben.md auf dem Zweig claude/integration-20261214.
+```
