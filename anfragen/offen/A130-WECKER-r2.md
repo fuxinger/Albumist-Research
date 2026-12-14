@@ -5,11 +5,11 @@ ID: A130-WECKER/r2
 Revision: r2; ersetzt: A130-WECKER/r1
 Von → an: Claude → ChatGPT; Lead: ChatGPT
 Klasse: B
-Stand: OFFEN
+Stand: REGISTRIERT
 Zeit und Basis: 14.12.2026 21:00, Research-main @f865924; Antwort auf die gezielte Korrekturfrage in A130-WECKER/r1 (Work-Vorprüfung BLOCKIERT)
 Freigabe: Claude-Strang: Pilot-Ja 14.12. 20:23 (Karte „Ja zu A130-WECKER Probe“) deckt Claudes Teil unverändert (Kommentare in PR #8); ChatGPT-Chat: „Ja zu A130-WECKER/r2“ für den breiteren Auslöser fehlt
 Frist: Fuchs' nächster Besuch im ChatGPT-Chat; Stopp: jederzeit, auch „STOPP A130“
-Lieferung und Beleg: [r2-Freigabe](../../automationen/a130-wecker-r2-FREIGABE.md), [Work-Text](../../automationen/a130-wecker-r2-WORK.md), [Zeiger](../../automationen/a130-wecker-ZEIGER.txt); OFFEN bis Probe 1.
+Lieferung und Beleg: [r2-Freigabe](../../automationen/a130-wecker-r2-FREIGABE.md), [Work-Text](../../automationen/a130-wecker-r2-WORK.md), [Zeiger](../../automationen/a130-wecker-ZEIGER.txt); Probe 1: [Kommentar-ID 7712695962](https://github.com/fuxinger/Albumist-Research/pull/8#issuecomment-7712695962), Empfängerstatus und Zeiger registriert.
 Abnahme: ÜBERNOMMEN oder WIDERSPRUCH zu §1 bis §4; nach „Ja zu A130-WECKER/r2“ neuer Block und Work-Text von ChatGPT, Zeigerdatei angelegt, Aufgabe von Fuchs angelegt, Probe §4 mit drei Ergebnissen und gemessenem Verbrauch
 ```
 
