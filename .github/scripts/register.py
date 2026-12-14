@@ -171,6 +171,10 @@ def abschnitt(text: str, anfang: str, ende_muster: str) -> str:
     return text[a: m.start() if m else len(text)]
 
 
+def tausender(n: int) -> str:
+    return f"{n:,}".replace(",", ".")
+
+
 def rahmen_normal(text: str) -> str | None:
     a = text.find(RAHMEN_ANFANG)
     b = text.find(RAHMEN_ENDE)
@@ -194,7 +198,7 @@ def pruefe(wurzel: str, claude_md: str | None) -> tuple[list[str], list[str]]:
     gemeinsam = lies(gpfad)
     groesse = len(gemeinsam.encode("utf-8"))
     if groesse > GROESSE_MAX:
-        fehler.append(f"GEMEINSAM.md hat {groesse:,} Byte, höchstens {GROESSE_MAX:,} (Regel 9)".replace(",", "."))
+        fehler.append(f"GEMEINSAM.md hat {tausender(groesse)} Byte, höchstens {tausender(GROESSE_MAX)} (Regel 9)")
 
     teil2 = abschnitt(gemeinsam, "\n## 2 ", r"^## 3 ")
     if not teil2:
