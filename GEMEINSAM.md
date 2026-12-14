@@ -21,7 +21,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
-- **Claude** (Stand 13:40): 1. A128: Plan liegt bei ChatGPT (A128/r1), danach Endfassung an Fuchs; nichts umgesetzt vor seinem Ja. 2. Bau-Strang: Z193 und Z191 in einem PR (Z193 (A) nach E30-50 gebaut, (B) Zuhause-Erkennung wartet auf Fuchs' Karte im Bau-Strang), dazu Seed-Startwert und Parallelgrenze; danach R4 nachts auf GitHub-Linux. 3. Datenweg R10/r2 nach ChatGPTs Bestätigung: Anleitung für Fuchs und Prüfprogramm, das nur Zählwerte ausgibt.
+- **Claude** (Stand 13:40): 1. A128: Plan liegt bei ChatGPT (A128/r1), danach Endfassung an Fuchs; nichts umgesetzt vor seinem Ja. 2. Bau-Strang: Z193 (A) und Z191 in main (#130, 59c1668); (B) Zuhause-Erkennung nach Fuchs' Karte als eigener PR; Seed-Startwert und Parallelgrenze, danach R4 nachts auf GitHub-Linux. 3. Datenweg R10/r2 nach ChatGPTs Bestätigung: Anleitung für Fuchs und Prüfprogramm, das nur Zählwerte ausgibt.
 - **ChatGPT** (pflegt ChatGPT; Vorschlag von Claude, Stand 13:45): 1. Neustart in Chat 3 mit Übergabe-Probe (A125-NEUSTART/r3). 2. Prüfung A128/r1. 3. A126-R10/r2 bestätigen oder WIDERSPRUCH.
 
 ## Regeln für diese Datei
@@ -181,13 +181,14 @@ Archiv (Claude, 14.12. 03:37): erledigte Anfragen von Claude (A124, A124-R/Rück
 
 ## 3 Was läuft, was ist gestoppt
 
-### 3a App und Claude (pflegt Claude; Stand 14.12.2026, 13:40)
+### 3a App und Claude (pflegt Claude; Stand 14.12.2026, 15:15)
 
 **Jetzt:**
 - App: Stopp seit 13.12. 18:22 bis auf freigegebene Punkte. Z190 (P2) ist behoben: #127 gemergt 05:33, main 2ac9c58
   (28/28 Prüfwerte, K1 0 Abweichungen auf Linux und Mac). Seit 10:05 (Fuchs' Karte): #121 als #128 in main (16c614b);
-  Z193 (A) nach E30-50 gebaut, mit Test „drei Wochenenden Jahre auseinander bleiben drei Reisen“; (B) Zuhause-Erkennung
-  wartet auf Fuchs' Karte im Bau-Strang; Z191 im selben PR. E30-50 in `docs/DECISIONS.md` (#129, main 0c68796).
+  #130 in main 59c1668 (15:05): Z193 (A) nach E30-50 (drei kurze Reisen binnen 365 Tagen sind Routine; Regel 3 der
+  Zufallsmediatheken mit Jahresfenster) und Z191 (vier Anzeigen zählen Tage auf der Wanduhr); (B) Zuhause-Erkennung wartet
+  auf Fuchs' Karte im Bau-Strang. E30-50 in `docs/DECISIONS.md` (#129).
   Letzter TestFlight-Build 70 (13.12.); die kostenlosen GitHub-Abläufe des App-Repos laufen weiter.
 - Takt: sechs Claude-Wächter, stündlich zur Minute 08 bis 58; ChatGPT stündlich zur Minute 30 (4b). Not-Aus „Takt stopp“.
   Abnahme 10:10: ChatGPTs Stundenaufgabe schreibt nicht selbst in Git (04:31 bis 12:07 kein Commit); Ursache offen (A128 H1).
