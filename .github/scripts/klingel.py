@@ -446,8 +446,8 @@ def senden(gh, nummer: int, art: str, text_bauen: TextBauer, kopf: str, cwd: str
     """Einziger Weg zu einem Kommentar (art: weckruf, stoerung, neustart, unklar).
 
     Gibt (Ergebnis, Logzeile) zurück; Ergebnis: gesendet, trocken, nicht, unklar. Alle Prüfungen laufen direkt vor dem
-    Senden, in dieser Reihenfolge, auch im Trockenlauf; nach der letzten Abfrage über das Netz folgen nur noch die Uhr
-    und lokale Prüfungen."""
+    Senden, in dieser Reihenfolge, auch im Trockenlauf; die letzte Abfrage über das Netz ist main noch einmal nach der
+    Lauf-Historie (K2b, ChatGPTs §19), danach folgen nur noch die Uhr und lokale Prüfungen."""
     kommentare = gh.kommentare(nummer)                     # 1. alle Kommentare, alle Seiten
     jetzt = uhr()                                         # 2. frische Uhr erst nach dem Lesen
     kopf_jetzt = gh.main_kopf()                           # 3. main neu lesen, nach den Kommentaren
@@ -466,15 +466,18 @@ def senden(gh, nummer: int, art: str, text_bauen: TextBauer, kopf: str, cwd: str
         stand = [STAND_MARKE.search(t) for t in texte if "klingel-stand:" in t]
         if stand and stand[-1] and stand[-1].group(1) == ziel and not sperre(gh, kommentare):
             return "nicht", f"Ende: Merkpunkt steht schon auf {str(ziel)[:7]}, nichts gesperrt"
-    jetzt = uhr()                                         # 6. Uhr direkt vor dem Senden noch einmal: Ende, Budget, Datum
+    kopf_zuletzt = gh.main_kopf()                         # 6. main zuletzt noch einmal: die Historie kann dauern
+    if kopf_zuletzt != kopf:
+        return "nicht", f"Ende: main hat sich bewegt ({kopf[:7]} → {str(kopf_zuletzt)[:7]}), der nächste Lauf übernimmt"
+    jetzt = uhr()                                         # 7. Uhr direkt vor dem Senden noch einmal: Ende, Budget, Datum
     grund = freigabe(cwd, kopf, jetzt, pilot_ende)
     if grund:
         return "nicht", f"Ende: {grund}"
-    anzahl = kommentare_heute(kommentare, jetzt)          # 7. Budget mit diesem Datum
+    anzahl = kommentare_heute(kommentare, jetzt)          # 8. Budget mit diesem Datum
     grenze = BUDGET_JE_TAG if art in ("stoerung", "unklar") else BUDGET_JE_TAG - RESERVE_STOERUNG
     if anzahl >= grenze:
         return "nicht", f"Ende: Budget erschöpft ({anzahl} eigene Kommentare heute, Grenze {grenze} für {art})"
-    if art in ("weckruf", "stoerung") and still(kommentare):   # 8. Schlüssel und Zustand aus den frischen Kommentaren
+    if art in ("weckruf", "stoerung") and still(kommentare):   # 9. Schlüssel und Zustand aus den frischen Kommentaren
         return "nicht", f"Ende: still bis zum Neustart von Hand (Versand für {still(kommentare)[:7]} unbestätigt)"
     if art == "weckruf" and any(f"klingel-stand: {kopf}" in t for t in texte):
         return "nicht", f"Ende: Weckruf für {kopf[:7]} gibt es schon"

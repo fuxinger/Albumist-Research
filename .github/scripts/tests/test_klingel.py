@@ -970,5 +970,85 @@ class DauerhafteSperre(RepoBasis):
         self.assertEqual(len(gh.gesendet), 2)
 
 
+
+class KopfNachHistorie(RepoBasis):
+    """K2b nach ChatGPTs §19: Die Lauf-Historie kann lange dauern. Bewegt sich main währenddessen (KLINGEL_STOPP,
+    widerrufener Block oder nur ein neuer Commit), geht kein Kommentar; der nächste Lauf entscheidet am neuen Stand."""
+
+    def fake(self, *args, **kwargs):
+        return FakeGitHub(*args, cwd=self.d, **kwargs)
+
+    def liefere(self):
+        self.schreibe("anfragen/offen/A300.md", anfrage("A300", "ChatGPT", "Claude"))
+        return self.commit("neu", CHATGPT)
+
+    def alter_checkout(self):
+        checkout = self.git("rev-parse", "HEAD").strip()
+        ablage = tempfile.TemporaryDirectory()
+        self.addCleanup(ablage.cleanup)
+        lauf_dir = os.path.join(ablage.name, "lauf")  # Checkout des Laufs bleibt auf dem alten Stand wie im Runner
+        self.git("worktree", "add", "-q", "--detach", lauf_dir, checkout)
+        return lauf_dir
+
+    def waehrend_der_historie(self, aenderung):
+        self.liefere()
+        lauf_dir = self.alter_checkout()
+        gh = self.fake(f"klingel-start: {self.start}", beim_laeufe=lambda n: aenderung() if n == 1 else None)
+        return gh, klingel.lauf(gh, 1, cwd=lauf_dir, jetzt=JETZT)
+
+    def test_stopp_waehrend_der_historie(self):
+        def bremse():
+            self.schreibe(klingel.STOPP_DATEI, "bremsen\n")
+            self.commit("STOPP-Datei", CHATGPT)
+        gh, zeile = self.waehrend_der_historie(bremse)
+        self.assertIn("main hat sich bewegt", zeile)
+        self.assertEqual(gh.gesendet, [])
+        self.assertIn(klingel.STOPP_DATEI, klingel.lauf(gh, 1, cwd=self.d, jetzt=JETZT))   # nächster Lauf: still
+        self.assertEqual(gh.gesendet, [])
+
+    def test_block_widerrufen_waehrend_der_historie(self):
+        def widerruf():
+            self.schreibe(klingel.FREIGABE_DATEI, freigabe_text("ENTWURF"))
+            self.commit("Block zurück auf ENTWURF", CHATGPT)
+        gh, zeile = self.waehrend_der_historie(widerruf)
+        self.assertIn("main hat sich bewegt", zeile)
+        self.assertEqual(gh.gesendet, [])
+        self.assertIn("nicht freigegeben", klingel.lauf(gh, 1, cwd=self.d, jetzt=JETZT))
+        self.assertEqual(gh.gesendet, [])
+
+    def test_neuer_commit_ohne_stopp_waehrend_der_historie(self):
+        def anderes():
+            self.schreibe("NOTIZ.md", "neu\n")
+            self.commit("anderes", CHATGPT)
+        gh, zeile = self.waehrend_der_historie(anderes)
+        self.assertIn("main hat sich bewegt", zeile)
+        self.assertEqual(gh.gesendet, [])
+
+    def test_stoerung_fragt_main_nach_der_historie(self):
+        # Gemeinsamer Sendepfad: auch die Störungsmeldung liest main nach der Historie noch einmal.
+        alt = [{"body": f"klingel-stand: {'f' * 40}", "created_at": "2026-12-15T07:00:00Z",
+                "user": {"login": klingel.BOT}}]
+        self.liefere()
+        gh = self.fake(kommentare=alt)
+        gh.beim_laeufe = lambda n: setattr(gh, "bewegt", True)
+        self.assertIn("main hat sich bewegt", klingel.lauf(gh, 1, cwd=self.d, jetzt=JETZT))
+        self.assertEqual(gh.gesendet, [])
+
+    def test_uhr_nach_der_letzten_kopfabfrage(self):
+        # Läuft das Ende ab, während main zum letzten Mal gelesen wird, geht nichts: die Uhr kommt danach.
+        self.liefere()
+        uhr, ende = Uhr(JETZT), JETZT + dt.timedelta(minutes=5)
+        gh = self.fake(f"klingel-start: {self.start}")
+        echt, nach_historie = gh.main_kopf, []
+        gh.beim_laeufe = lambda n: nach_historie.append(n)
+
+        def kopf():
+            if nach_historie:
+                uhr.jetzt = ende
+            return echt()
+        gh.main_kopf = kopf
+        self.assertIn("PILOT_ENDE", klingel.lauf(gh, 1, cwd=self.d, uhr=uhr, pilot_ende=ende))
+        self.assertEqual(gh.gesendet, [])
+
 if __name__ == "__main__":
     unittest.main()

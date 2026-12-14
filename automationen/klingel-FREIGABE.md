@@ -24,7 +24,7 @@ sondern nur so, in einem Schritt (ChatGPT als Lead des Repos, Rahmen A128-R, Pla
 ```text
 Status: ENTWURF
 Ende: 2026-12-21T16:23:00+01:00
-SHA-256 klingel.py: 3a8a434df7440aef929846f3b75b8cc39fb354baf1c3aa9b6591c53c53d26fde
+SHA-256 klingel.py: 7e81dfa88512d8602ca4b69af67be96a5d45e78a7ed29a2a3d7693b11d3e4a32
 SHA-256 klingel.yml: 60d99d92010d7f708c909d4f1bfe63730c3842c7ab4b88bdca835e586846b8c8
 Umfang: Klingel-Probe A128-K nach Plan @c446b81 (H3, Anhang A): Zeitplan alle 15 Minuten nur im Pilot-Fenster bis 21.12.2026 16:23 (letzter Lauf 21.12. 15:22 UTC), nur Kommentare am Klingel-PR #5 (IDs, Pfade, Commit-Kennungen), höchstens 12 am Tag (davon höchstens 10 Weckrufe oder Neustarts), keine Geheimnisse, keine anderen Schreibrechte; dazu nur Leserecht auf die eigenen Läufe (actions: read) für die dauerhafte Sperre nach jedem nicht grünen Lauf (§17); „Ja zu A128-K Pilot“ umfasst dieses Leserecht
 Wortlaut Claude-Strang: 14.12.2026 16:23, Karte „Gibst du die Pakete des Platin-Plans für 7 Tage frei?“, Tipp „Alle wie empfohlen“ (E30-51, GEMEINSAM 1a)
