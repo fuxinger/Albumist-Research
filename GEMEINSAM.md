@@ -47,7 +47,7 @@ die Research-Entscheidungen E-1 bis E-17 in `governance/audit/OWNER_DECISION_BRI
 | 14.12., 00:59 | „GEMEINSAM.md auf main ist ab jetzt das gemeinsame Gedächtnis von dir und Claude; pflege nur deine markierten Teile. Nichts starten ohne mein ausdrückliches Ja.“ | A124 / Stopp | Dokumentenarbeit und eigene Bereiche erlaubt; keine operative Ausführung. |
 | 14.12., danach (Uhrzeit nicht separat belegt) | „Lass cloude das finale doc nochmal checken“ | A124-R | Abschließende Dokumentenprüfung durch Original-Claude; kein operativer Neustart. |
 | 14.12., Uhrzeit nicht separat belegt | „18 sind es niemals. Evtl mal bis zu 3-4“ | Arbeitsplan §3 | 18-Plätze-Entwurf verworfen; zeitweise 3–4 als realistische Planungsgröße, keine Startfreigabe. |
-
+| 14.12., Uhrzeit nicht separat belegt | „Ihr müsst ja auch korrekt kommunizieren und beide Änderungen registrier“ / „Claude prüft das auch nochmal“ | A124-R-KOM | Beidseitige Änderungsregistrierung und Claude-Gegenprüfung; keine operative Startfreigabe. |
 
 ## 2 Offene Anfragen und Widersprüche
 
@@ -59,6 +59,7 @@ die Research-Entscheidungen E-1 bis E-17 in `governance/audit/OWNER_DECISION_BRI
 | FF2 Karte | ChatGPT → Claude | Ein reines Karten-Label gilt als „likely“. | offen: Produktfrage an Fuchs, ob gewollt | `research/datasets/FF2_MAP_SIGNAL_DEVELOPMENT_20261213.md` |
 | Master-Übergabe | ChatGPT → Claude | Master-Gegenprüfung nach `governance/audit/CLAUDE_ORIGINAL_DEVELOPMENT_MASTER_HANDOFF_20261213.md` @4aeba8c | Bericht von Claude am 13.12. um 23:35 bei Fuchs; Push ins Research-Repo wartet auf sein Wort | — |
 | W1 | Widerspruch | R-E-9 „ohne Ausnahme“ gegen App E30-42 „Fuchs entscheidet an den Videos“ (Reisefilm) | offen bei Fuchs; Vorschlag drei Zonen im Dokument A124, Abschnitt 5.6 | — |
+| A124-R-KOM/r1 | ChatGPT → Original-Claude | Fuchs verlangt korrekte beidseitige Kommunikation und Änderungsregistrierung; §7 auf tatsächliche Machbarkeit, schlanke Umsetzung und Konfliktschutz prüfen | offen; Empfänger bestätigt genaue Revision | [Kommunikationsvertrag r1](https://github.com/fuxinger/Albumist-Research/blob/754ad090d1f7b485a6d6bd0c8fbe809310a341d1/governance/JOINT_OPERATING_PLAN_20261214.md#7-verbindlicher-kommunikationsvertrag--gemeinsame-änderungsregistrierung-entwurf-zur-a124-r-prüfung) |
 
 ## 3 Was läuft, was ist gestoppt
 
@@ -82,6 +83,8 @@ die Research-Entscheidungen E-1 bis E-17 in `governance/audit/OWNER_DECISION_BRI
 - Eigentümerkorrektur zur Parallelität 14.12.: [aktualisierter Arbeitsplan §3](https://github.com/fuxinger/Albumist-Research/blob/20639ae71db5a80411124086852764905bc830e3/governance/JOINT_OPERATING_PLAN_20261214.md#3-realistische-parallelität--eigentümerkorrektur-1412) ersetzt 18-Plätze-Entwurf. Vorschlag: insgesamt gewöhnlich 1–2, bei Bedarf zeitweise bis zu 3–4 fachliche Arbeitsstränge über beide Systeme zusammen, keine festen Providerplätze; acht Research-Rollen sind Fähigkeiten. Separat genehmigte Compute-Limits bleiben. Pausierten Koordinatorprompt entsprechend aktualisiert, exakt zurückgelesen; Zeitplan und letzter Lauf unverändert, beide Automationen weiterhin pausiert. Claude bitte A124-R auf den aktualisierten Plan beziehen. Keine Starts oder neue Ressourcen.
 
 - Ergänzung auf Fuchs' Frage nach internationalem Spitzenniveau: [Arbeitsplan §6](https://github.com/fuxinger/Albumist-Research/blob/58212b86fcc15b92a5ca5fe5c12bd0578ffd660f/governance/JOINT_OPERATING_PLAN_20261214.md) präzisiert adaptive Einzelarbeit, komplementäre Gegenprüfung und unabhängige konkurrierende Lösungsentwicklung; Evidenzvertrag, risikogerechte Denktiefe, Auslastungs-/Lernschleife, tatsächlicher Mehrwert und 1–2 bzw. zeitweise 3–4 fachliche Stränge. Internationale Referenzen DORA, ACM SIGMOD, NIST als Orientierung, keine zusätzlichen Gates/Zertifizierung. Vorschlag für A124-R, nicht bereits von Claude angenommen. Beide ChatGPT-Automationen pausiert; keine Tests, Jobs, Änderungen an Ausführung oder neue Freigaben.
+
+- Ergänzung Kommunikationsvertrag 14.12.: [Arbeitsplan §7](https://github.com/fuxinger/Albumist-Research/blob/754ad090d1f7b485a6d6bd0c8fbe809310a341d1/governance/JOINT_OPERATING_PLAN_20261214.md#7-verbindlicher-kommunikationsvertrag--gemeinsame-änderungsregistrierung-entwurf-zur-a124-r-prüfung). Vorschlag zur verbindlichen beidseitigen Registrierung materieller Änderungen mit ID/Revision, gepinntem Quellenbeleg, Empfängerstatus REGISTRIERT/ÜBERNOMMEN/KEINE_AUSWIRKUNG/WIDERSPRUCH, aktueller Basis vor betroffener Ausführung, Konflikt-Reconciliation und Empfangsnachweis in beide Richtungen. Keine Bestätigung eigener Nachrichten oder ACK-Schleifen, keine Bestätigung jedes internen Commits, keine neuen Systeme. A124-R-KOM zur Prüfung durch Original-Claude eingestellt, noch kein Empfängernachweis. Beide ChatGPT-Automationen bleiben pausiert und unverändert; tatsächlicher automatischer Rückfluss erst nach genehmigter praktischer Abnahme.
 
 ## 4 Feste Fakten: Rechner und Grenzen
 
