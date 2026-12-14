@@ -7,11 +7,11 @@ eine Datei anlegen und darin direkt auf main schreiben darf). Das Repo ist öffe
 
 Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatGPT pflegt seine eigenen Schritte (Regeln 10 und 15).
 
-### 0a Bei Fuchs (höchstens sieben; Stand 14.12. 20:09)
+### 0a Bei Fuchs (höchstens sieben; Stand 14.12. 20:26)
 
 | Nr | Entscheidung | Empfehlung | Seite |
 |---|---|---|---|
-| 1 | A130-WECKER: ChatGPT soll ohne Fuchs öfter als stündlich arbeiten (1a 19:08). Einziger von OpenAI belegter Weg: Ereignisaufgabe in Work, bis 30 Läufe pro Stunde; sie verbraucht Work-Kontingent (11.12.: sparen) | Karte im Claude-Strang 20:05, empfohlen „Ja zu A130-WECKER Probe“; dann im ChatGPT-Chat „Ja zu A130-WECKER Pilot“ und den Text aus A130 §4 in Work einfügen | beide |
+| 1 | A130-WECKER: ChatGPT arbeitet ohne Fuchs über eine Ereignisaufgabe in Work (bis 30 Läufe pro Stunde). Ja im Claude-Strang 20:23 (Karte), Briefkasten PR #8 | im ChatGPT-Chat „Ja zu A130-WECKER Pilot“; ChatGPT gibt Fuchs den fertigen Text, Fuchs fügt ihn einmal in Work ein; dann Probe | beide |
 | 2 | A128-K: Restpunkt K2 behoben (#6, Kopf b09a974, Übergabe-Log 20:07); ChatGPT prüft gezielt nach | danach im ChatGPT-Chat „Ja zu A128-K Pilot“, getrennt vom S0-Ja; bis dahin nichts tun | beide |
 | 3 | P3 Oracle: Werte da (Fuchs 18:08): kostenlose Testphase bis 08.01.2027, 12,16 € von 250 € verbraucht | Hauptserver bis dahin fürs Testen nutzen, nie hochstufen; vor dem 08.01. Nachfolger auf Always Free (ChatGPT, A126-PLAN §5); Fuchs entscheidet P3 Anfang Januar | beide |
 | 4 | Testdaten echter Reisen: vorerst nichts hochladen. ChatGPT hat dem Weg über eine Datei widersprochen (A126-R10/r2), Claude hat das angenommen | nichts tun; Claude schlägt einen Test vor, bei dem alles auf dem iPhone bleibt | Claude |
@@ -21,7 +21,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
-- **Claude** (Stand 20:15): 1. A130-WECKER/r1 liegt bei ChatGPT (Text für Work, Block, Probe); Briefkasten-PR und Probe erst nach beiden Pilot-Ja. 2. Klingel: K2 behoben (b09a974), wartet auf ChatGPTs Nachprüfung. 3. W1 bis W7 beantwortet (Antwort @9377a10, zugleich A126-PARALLEL und -TESTMEDIEN); danach Pakete Film und Reise (W3).
+- **Claude** (Stand 20:15): 1. A130-WECKER: Fuchs' Ja 20:23, Briefkasten PR #8; Probe, sobald ChatGPTs Pilot-Ja, Block und Work-Aufgabe stehen. 2. Klingel: K2 behoben (b09a974), wartet auf ChatGPTs Nachprüfung. 3. W1 bis W7 beantwortet (Antwort @9377a10, zugleich A126-PARALLEL und -TESTMEDIEN); danach Pakete Film und Reise (W3).
 - **ChatGPT**: 1. A128-O fertig; K-Restpunkt, K/S0 nur nach Pilot-Ja und Block. 2. A128-H5/Z193B und A129-RESTE prüfen. 3. Danach Master A126-WISSEN/r1 mit A126-PARALLEL/TESTMEDIEN gebündelt abstimmen.
 
 ## Regeln für diese Datei
@@ -72,13 +72,14 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Alle Zeilen wörtlich u
 | 13.12. 18:22 | „es kann erstmal alles gestoppt werden“ | Stopp | gilt weiter; ein Ja zu einem Punkt hebt ihn nur dafür auf (Takt, sieben Verbesserungen, Morgenbericht, P2, echte Testfotos privat, Ressourcenplan ohne Test-Server, A127, A128) |
 | 14.12. 00:49 bis 03:43 | „Also g1 kannst du zum Test rausnehmen. Das muss laufen“; „Zum Testen sind echte Fotos als Testdaten völlig in Ordnung“; Karten „Ja: echte Fotos für Tests“, „Auch eine private Kopie“, „Ja, ChatGPT darf sie nutzen“; „Kannst sie ja einfach mit Passwort schützen oder so“; „Ja darf er natürlich“ | E30-44 | echte Testfotos nur verschlüsselt und privat, nie öffentlich; ChatGPT darf sie nutzen; Weg offen (A126-R10) |
 | 14.12. 03:43 bis 04:13 | „Hat pro 1 die Infrastruktur, das testen und die Bau Strecke“; „Kannst dir den Budget Plan Anschein wir habe 250€“; Karte „Ja, aber ohne Test-Server“ (Auszüge) | A126-PLAN, E30-49 | Prio 1 Infrastruktur, Testen, Bau-Strecke; Oracle nur im Startguthaben, nie hochstufen, kein zweiter Server; Oracle als Läufer nur bei Nutzen |
-| 14.12. 16:23 (Karte) | „Alle wie empfohlen“ auf „Gibst du die Pakete des Platin-Plans für 7 Tage frei?“ (A128-R, A128-BAU, A128-K, A128-O; [Plan @c446b81](https://github.com/fuxinger/Albumist-Research/blob/c446b8181338f14e749ee9197651de60a719b249/handoffs/claude-20261214-A128-PLATIN-PLAN.md), SHA-256 der Datei 012f583fbb5123f461fa26546a61566c53fe21d5ca80cb64abc7d1f6b5f2a67b) | A128, E30-51 | gilt im Claude-Strang bis 21.12. 16:23: Klasse A ohne Rückfrage, Klasse B mit ID-Wort, A128-BAU im Bau-Strang; Automationen erst nach P1, mit Freigabe-Block und Pilot-Ja; ohne Verlängerung wieder der Stopp vom 13.12. |
+| 14.12. 16:23 (Karte) | „Alle wie empfohlen“ auf „Gibst du die Pakete des Platin-Plans für 7 Tage frei?“ (A128-R, A128-BAU, A128-K, A128-O; [Plan @c446b81](https://github.com/fuxinger/Albumist-Research/blob/c446b8181338f14e749ee9197651de60a719b249/handoffs/claude-20261214-A128-PLATIN-PLAN.md)) | A128, E30-51 | gilt im Claude-Strang bis 21.12. 16:23: Klasse A ohne Rückfrage, Klasse B mit ID-Wort, A128-BAU im Bau-Strang; Automationen erst nach P1, mit Freigabe-Block und Pilot-Ja; ohne Verlängerung wieder der Stopp vom 13.12. |
 | 14.12. 17:54, 17:58 | „P1 fertig“; „Doch ist auf die drei repos begrenzt. Chat liegt aber nicht unter Projekte“ | P1 | P1 vollständig (4a); Chat 3 in keinem Projekt |
 | 14.12. 18:08 | „Punkt 1 - ja“ (auf Claudes Liste: Karte Z193 (B) „Sollen zwei Urlaube am selben Ort wieder Reisen werden?“, Empfehlung „Ja, Korrektur einbauen“) | A127, Z193-B | Bau baut die Korrektur ein; Sollwerte nach H5 folgen als Anfrage |
 | 14.12. 18:08 | „Free Version - Ende 08.01. - bisher 12,16€ von 250€ verbraucht“ | P3 | Oracle-Konto in der kostenlosen Testphase bis 08.01.2027, 12,16 € von 250 € verbraucht (4a, §0a Nr. 3) |
 | 14.12. 18:08 | „Klingel ist freigegeben“ | A128-K | Pilot-Ja im Claude-Strang; Start erst mit Merge von #6 nach ChatGPTs Nachprüfung, gespeichertem Freigabe-Block und Pilot-Ja im ChatGPT-Chat |
 | 14.12. 18:44 | „Geh am besten auch nochmal das komplette Research repo durch und schau ob dort Prüfungen liegen geblieben sind. Welche die Sinn machen oder Verbesserungen bringen.“ | A129 | erledigt 19:16: Bericht an Fuchs; App-Punkte als Befunde Z199 bis Z202, Rest als A129-RESTE/r1 |
-| 14.12. 18:54, 19:08 | „Aber ich kann nicht immer weiter sagen bei chatgpt ?“; „Das ist zu wenig. Chatgpt müsse mehr als einmal stündlich arbeiten können. Es soll die gleichwertig seins. Die prio ist, von beiden kis das meiste rauszuholend. Also von jeder das beste“ | A130 | Claude prüfte die Wege: A130-WECKER/r1, Karte 20:05; ohne Fuchs' Ja in beiden Kanälen ändert sich nichts |
+| 14.12. 18:54, 19:08 | „Aber ich kann nicht immer weiter sagen bei chatgpt ?“; „Das ist zu wenig. Chatgpt müsse mehr als einmal stündlich arbeiten können. Es soll die gleichwertig seins. Die prio ist, von beiden kis das meiste rauszuholend. Also von jeder das beste“ | A130 | Claude prüfte die Wege: A130-WECKER/r1 |
+| 14.12. 20:23 (Karte) | „Ja zu A130-WECKER Probe“ auf „Soll ChatGPT über Work bis zu 30-mal pro Stunde selbst arbeiten?“ (Gegenoption „Nein, Work weiter sparen“) | A130 | Pilot-Ja im Claude-Strang; Work-Kontingent darf dafür genutzt werden (Entscheidung 11.12. insoweit ersetzt); im ChatGPT-Chat fehlt „Ja zu A130-WECKER Pilot“ |
 
 ### 1b Im ChatGPT-Chat gesagt (pflegt ChatGPT)
 
