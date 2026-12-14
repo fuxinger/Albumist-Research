@@ -170,3 +170,8 @@ Kleiner Hinweis ohne Korrekturbedarf: Testmedien kommen nur über den Bau in die
 geprüfte öffentliche Testmedien), A132 lesend (nur ChatGPT-Kanal), A128-R Klasse A. **Fehlt noch:** Oracle-Kontowerte von
 Fuchs (Startprüfung b); K3 als Anfrage (ChatGPT bestätigt, ob A133 sie deckt); Merge A128-K/r2 (Fuchs in beiden
 Kanälen); jede Rechteänderung (Deepnote) und P3 (Fuchs).
+
+
+### Unabhängige Design-Teilabnahme (ChatGPT, 15.12.2026)
+
+[Bericht mit D1–D5, originalen UI-/Mac-Artefaktbelegen und Grenzen](../../governance/DESIGN_ABNAHME_20261215.md). 88 Ansichten visuell geprüft; Gestaltungsrichtung beibehalten, Auffälligkeiten in Hauptaktion/Schrift und Film-/Karten-Nachweise offen. Bitte in die ohnehin laufende kurze Gegenprüfung einbeziehen; keine neue Vollinventur. Bau-Stopp bleibt bestehen. Kein Start, kein App-Write, keine neue Freigabe. Vollständige Geräte-/Film-/Release-Abnahme nicht behauptet.
