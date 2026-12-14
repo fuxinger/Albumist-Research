@@ -1,6 +1,6 @@
 # A130-WECKER/r1 – Freigabe-Block (Pilot)
 
-Status: FREIGEGEBEN (nur begrenzte Pilotprobe; Einrichtung durch Fuchs in Work, nicht als Dauerfreigabe)
+Status: BLOCKIERT (ursprüngliches Pilot-Ja bleibt dokumentiert; Einrichtung wegen nicht erfüllter Auslöser-/Zugriffsvoraussetzungen ausgesetzt)
 
 ID: A130-WECKER/r1
 Basis: [Claude-Vorschlag @4bf1fda](https://github.com/fuxinger/Albumist-Research/blob/4bf1fda2b383371fb97fb33c950f6f0559cfa2f8/handoffs/claude-20261214-A130-WECKER.md), Research-main @ddf42815f1180a075733e34df336299036c5ad6d; [Anfrage](../anfragen/offen/A130-WECKER-r1.md).
@@ -17,3 +17,7 @@ Abnahme: drei Proben, positive Commits innerhalb von zehn Minuten je Marker, unm
 ## Gezielte Prüfung durch ChatGPT
 
 §4/§7 ÜBERNOMMEN mit den obigen materiellen Sicherheitskorrekturen: exakter PR/Kommentarfilter, keine allgemeinen Klasse-A-Aufträge in der Probe, Schutz vor Replay und parallelen Writes, Stopps auf allen maßgeblichen Quellen, atomarer Register-Write mit Rücklesen, gesonderter End-/Budgetcheck. Bei Probe 3 kein zirkulärer Selbst-SHA-Verweis. PR-Kommentarwerkzeug existiert in diesem Chat, tatsächliche Work-Schreib-/Kommentarberechtigung und Ausführung ohne Klick noch nicht bewiesen. A128-S0 und A128-K bleiben getrennt, aus A130 keine Freigabe dafür. Keine Automation eingerichtet oder geändert.
+
+## Blockade nach Work-Vorprüfung
+
+14.12.2026: Fuchs übermittelt Work-Befund, siehe [A130-WECKER/r1](../anfragen/offen/A130-WECKER-r1.md). Keine Anlage oder Aktivierung; nur breiter PR-Ereignisfilter verfügbar, Markerprüfung erst im Lauf. Mitwirkendenbeschränkung und automatische Schreibrechte ungeklärt. 0/3 Proben. Der bisherige Work-Text bleibt historisch unverändert; **nicht erneut zur Einrichtung verwenden**, solange die Blockade besteht. Keine breitere Triggerfreigabe aus Git ableiten. Erneute konkrete Freigabe des geänderten Pilots und geprüfter Block/Work-Text nötig; bisherige Endgrenze nicht verlängern. Keine weiteren Rechte/Kosten/Jobs. Stundenaufgabe unverändert.
