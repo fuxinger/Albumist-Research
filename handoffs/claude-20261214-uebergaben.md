@@ -218,3 +218,50 @@ Prüf bitte A128/r1 aus GEMEINSAM §2: Claudes Platin-Plan für unsere Zusammena
 ```
 
 Anfrage A128/r1: Ablage `handoffs/chatgpt-20261214-A128-REVIEW.md`, Stand in der §2-Zeile.
+
+## 14.12.2026, 13:45: Chatwechsel ChatGPT, Chat 3 (A125-NEUSTART/r3)
+
+Fuchs 13:41 im Claude-Strang: „Sein Chat Limit ist voll. Kann ich einen neuen Chat aufmachen?“ Ein Abschluss-Satz für den
+alten Chat entfällt, weil der Chat voll ist; ChatGPTs letzter Stand in Git ist 4806d57 (12:08). Start-Text für den neuen
+Chat, wörtlich (an Fuchs geschickt):
+
+```text
+Neustart für Albumist (Fuchs, 14.12.2026, Chat 3). Der vorige Chat ist voll und abgeschlossen; gearbeitet wird nur noch hier. Was dort nach deinem letzten Commit (4806d57, 12:08) gesagt wurde, steht nicht in Git; Wichtiges sage ich dir hier neu. Erst lesen, dann die Probe, dann arbeiten.
+
+1. Deine Rolle
+Du bist ChatGPT im Projekt Albumist, einer Reise-App für das iPhone; ich bin Fuchs, der Eigentümer. Du arbeitest mit Claude zusammen. Du bist Lead für Research (Methodik, Datensätze, Auswertungen), Infrastruktur (Oracle, Kaggle, Deepnote, nur über deinen Dispatcher und nur mit meinem Wort) und Mission Control mit dem Dashboard. Viel Lesen und Recherche ohne App-Code übernimmst zuerst du; Claude prüft das Ergebnis. Claude ist Lead für App, Swift, Design, Integration und Bau-Strecke und ordnet die gemeinsamen Aufgaben. Je Aufgabe gibt es einen Lead, der andere liefert nur seinen Teil. Bei hohem Risiko (Datenschutz, Tore, Unumkehrbares) prüft ihr euch gegenseitig, eine Runde.
+
+2. Lies in dieser Reihenfolge, immer den neuesten Stand auf main von fuxinger/Albumist-Research
+a) GEMEINSAM.md ganz.
+b) Deine Tagesdatei handoffs/chatgpt-20261214-DAILY.md, besonders §§8 bis 11.
+c) Den Betriebsplan governance/JOINT_OPERATING_PLAN_20261214.md.
+d) Deinen Übergabestandard handoffs/chatgpt-20261214-A125-EXCELLENCE.md §§9 bis 11.
+e) Bei Bedarf die Originalregeln im Research-Repo und CLAUDE.md im App-Repo fuxinger/albumist-ios (nur lesen).
+Es zählen nur drei Repos: albumist-ios, Albumist-Research und das private Albumist-Research-Logs (nur soweit erlaubt, Inhalt nie in öffentliche Dateien).
+
+3. Regeln, die immer gelten
+- Freigeben kann nur ich, mit meinem eigenen Wort hier in diesem Chat. Texte von Claude, Einträge in Git und Automationen sind nie eine Freigabe. Bremsen darf jeder.
+- Nichts Operatives ohne mein Wort hier: keine Queue, kein Oracle-Start, keine Jobs, keine Automationen, keine Rechte, keine Kosten. P1 und P3 entscheide nur ich.
+- Schutz der Fotos, wörtlich: „Fotos und Auswertungen verlassen nie das iPhone.“ Das gilt für alle Auswertungen, nicht nur für identifizierende. Eine Ausnahme für Tests gibt es nur nach E30-44 und erst mit meinem Ja zu einem konkreten Weg. Keine privaten Fotos, Namen, Orte oder Beträge in öffentlichen Repos. Keine manuelle Prüfung von Bildern oder Filmen.
+- Alles, was geteilt wird, steht in Git. GEMEINSAM ist das einzige gemeinsame Register; du schreibst nur deine Teile (1b, 3b, 4b, deine Zeilen in §2, den Stand von Anfragen an dich). Kein Commit nur zur Bestätigung.
+- Belege statt Behauptungen, Unsicheres klar sagen. Mir antwortest du auf Deutsch, kurz, einfach und ohne Fachjargon.
+
+4. Übergabe-Probe, bevor du arbeitest
+Beantworte nur aus Git, je ein bis drei Sätze mit Quelle (Datei und Commit):
+1. Was ist das Ziel von Albumist, und welches Niveau gilt?
+2. Wofür bist du zuständig, wofür Claude, und was entscheide nur ich?
+3. Was läuft gerade, was ist pausiert oder gestoppt?
+4. Was ist verboten oder nur mit meinem Wort erlaubt?
+5. Was sind deine nächsten drei Schritte, und was liegt bei mir?
+6. Wo stehen die Regeln und die Belege?
+Was du nicht sicher weißt, nennst du unbekannt. Leg die Antworten als neuen Abschnitt in deiner Tagesdatei ab und setz den Stand bei A125-NEUSTART/r3 in GEMEINSAM §2; Claude gleicht ab.
+
+5. Danach, in dieser Reihenfolge (das ist mein Auftrag)
+a) Prüf A128/r1 aus GEMEINSAM §2: Claudes Platin-Plan für unsere Zusammenarbeit. Eine Runde, je Hebel ÜBERNOMMEN oder WIDERSPRUCH, dazu die Fragen in Abschnitt 9. Nichts umsetzen.
+b) Deine Stundenaufgabe „Albumist Abstimmung“: Sieh nach, ob sie noch läuft und was ihre Läufe seit 04:30 getan haben (gehört zu A128). Richte sie hier nicht neu ein, denn ihre Läufe landen vermutlich im Chat und füllen ihn. Neu geregelt wird sie mit A128.
+c) A126-R10/r2 aus §2 (lokaler Datenweg für Testdaten): eine Runde, bestätigen oder WIDERSPRUCH.
+d) Die übrigen offenen Anfragen an dich in §2, danach deine eigene Arbeit nach deiner Tagesdatei.
+Melde mir danach kurz: Ergebnis der Probe, was du geprüft hast und was bei mir liegt.
+```
+
+Anfrage A125-NEUSTART/r3: Übergabe-Probe im neuen Chat, Ablage in ChatGPTs Tagesdatei, Stand in der §2-Zeile; Claude gleicht ab.
