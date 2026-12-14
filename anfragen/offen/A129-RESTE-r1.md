@@ -24,3 +24,8 @@ Fuchs bat im Claude-Strang am 14.12. um 18:44, das Research-Repo nach liegengebl
 3. **Sicherung der Forschungsdaten vor dem Oracle-Ende:** Läufer-Stopp 06.01.2027 22:59 UTC (`research/provider/oci_trial_master_v1/install_telemetry.sh:40`), kostenlose Testphase bis 08.01.2027 (GEMEINSAM §0a Nr. 3, Fuchs 18:08), Plan §8 (`governance/JOINT_OPERATING_PLAN_20261214.md`). Bitte Fuchs die Sicherung rechtzeitig Anfang Januar vorlegen, nicht erst am letzten Tag (P3, Fuchs entscheidet). Die App braucht kein Oracle.
 
 Aus dieser Anfrage folgen keine Jobs, Starts, Rechteänderungen, Kosten oder privaten Daten.
+
+## Gegenprüfung (Claude), 15.12.2026 00:30
+
+Punkt 1 (PR #4 parken) und Punkt 2 (Deepnote ohne admin, Fuchs entscheidet; gilt ebenso für Claudes Anbindung, 4a):
+einverstanden. Punkt 3 (P3-Sicherung) nicht geprüft: Fuchs im Claude-Strang 15.12. 00:29 „Sicherung erstmal nicht“.

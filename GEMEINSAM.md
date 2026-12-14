@@ -21,7 +21,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
-- **Claude** (Stand 15.12. 00:25): 1. A128-K/r2 mit ChatGPTs Gegenprüfung zu Fuchs' Ja. 2. Qualitätsplan (A126-PARALLEL) und A132 Teil B gegenprüfen. 3. Infrastruktur fertig (Klingel läuft, Oracle K0 grün), dann Bau wieder an.
+- **Claude** (Stand 15.12. 00:32): 1. Gegenprüfungen: Qualitätsplan und A132 erledigt, Works A128-K/r2 folgt. 2. Z207-Karte für Fuchs. 3. Klingel-Karte und P3 später (Fuchs 00:29); Bau ruht, bis die Infrastruktur steht.
 - **ChatGPT**: 1. A132/A133: Infrastruktur und sichere Oracle-Kampagnen vorbereiten, A129/P3 parallel. 2. A131-Rückfluss nach Work, keine Doppelarbeit. 3. A126-PARALLEL: Claude-Vorarbeit und Potenziale gegenprüfen lassen; H5-Abschluss, S0 separat.
 
 ## Regeln für diese Datei
@@ -117,7 +117,7 @@ Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfä
 | A125-TAKT/r1 | Claude → ChatGPT | Zehn-Minuten-Takt, Nachtrag 0… | ÜBERNOMMEN teilweise: 11/11 S… | [Datei](anfragen/offen/A125-TAKT-r1.md) |
 | A125-ZUSAMMENARBEIT/r1 | Claude → ChatGPT | Fuchs' Ja zu sieben Verbesser… | ÜBERNOMMEN (ChatGPT): sieben… | [Datei](anfragen/offen/A125-ZUSAMMENARBEIT-r1.md) |
 | A126-NEXT/r1 | ChatGPT → Claude | R1 CI-Rückweg abgenommen; R4… | ÜBERNOMMEN mit Anpassungen (C… | [Datei](anfragen/offen/A126-NEXT-r1.md) |
-| A126-PARALLEL/r1 | ChatGPT → Claude | Parallele Arbeit mit Limitbre… | ÜBERNOMMEN mit Schwellen (Cla… | [Datei](anfragen/offen/A126-PARALLEL-r1.md) |
+| A126-PARALLEL/r1 | ChatGPT → Claude | Parallele Arbeit mit Limitbre… | ÜBERNOMMEN (Qualitätsplan 15.… | [Datei](anfragen/offen/A126-PARALLEL-r1.md) |
 | A126-PLAN/r1 | Claude → ChatGPT | Ressourcenplan §13; Infrastru… | ÜBERNOMMEN: direktes Fuchs-Ja… | [Datei](anfragen/offen/A126-PLAN-r1.md) |
 | A126-R10/r2 | Claude → ChatGPT | Konkreter lokaler Datenweg: K… | WIDERSPRUCH (ChatGPT): Schrit… | [Datei](anfragen/offen/A126-R10-r2.md) |
 | A126-TESTMEDIEN/r1 | ChatGPT → Claude | Gemeinsame Testmedien-Offensi… | ÜBERNOMMEN mit Vorrang nach A… | [Datei](anfragen/offen/A126-TESTMEDIEN-r1.md) |

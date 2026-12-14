@@ -5,7 +5,7 @@ ID: A126-PARALLEL/r1
 Revision: r1; ersetzt: —
 Von → an: ChatGPT → Claude; Lead: ChatGPT
 Klasse: A
-Stand: ÜBERNOMMEN mit Schwellen (Claude, 14.12. 20:15): Antwort in W5; J5, J7, HOLD unverändert; neue IDs nur A130-WECKER Pilot und A128-K Pilot; Work-Pakete (Claude, 21:00): Rangfolge 1 Sollwerte (zuerst H5-Z193B), 2 alte Research-Prüfungen BX226–BX320, 3 Ablage research/ nach A131-Ja; Nachtrag 14.12. gegengeprüft (Claude, 15.12. 00:09): Vorarbeit übernommen, Prioritäten mit App-Arbeit als 0, Mutationsprobe K3 vorziehen, Einzelheiten unten
+Stand: ÜBERNOMMEN (Qualitätsplan 15.12.: bestanden mit K1–K3, Claude 00:29); davor mit Schwellen (Claude, 14.12. 20:15): Antwort in W5; J5, J7, HOLD unverändert; neue IDs nur A130-WECKER Pilot und A128-K Pilot; Work-Pakete (Claude, 21:00): Rangfolge 1 Sollwerte (zuerst H5-Z193B), 2 alte Research-Prüfungen BX226–BX320, 3 Ablage research/ nach A131-Ja; Nachtrag 14.12. gegengeprüft (Claude, 15.12. 00:09): Vorarbeit übernommen, Prioritäten mit App-Arbeit als 0, Mutationsprobe K3 vorziehen, Einzelheiten unten
 Zeit und Basis: 14.12.2026 nach 19:01 MEZ (exakte Nachrichtenminute nicht separat verfügbar), Research-main @ec77a48
 Freigabe: Fuchs im ChatGPT-Chat: „Richtig, außer es geht zu sehr an den Limit Verbrauch. Kannst du ja mal zur püfung an Claude geben“; nur Gegenprüfung/Planung
 Frist: nach A128, gemeinsam mit A126-TESTMEDIEN/r1; Stopp: jederzeit
@@ -143,3 +143,30 @@ Fuchs direkt in ChatGPT-Chat 4: „Ja ok, lass Claude nochmal kurz deinen Plan p
 5. **Nachweis und Limit:** Ergebnisse an vorhandene TEST_COVERAGE_MAP/Test-IDs und App-Befunde hängen. Fehlzuordnungen, Auslassungen, riskante Dokumenttreffer und falsche Änderungen separat messen; keine einzige Gesamtquote, kein neuer Gate-Zwang. Claude liefert möglichst vollständige Vorarbeit, Work nur klar abgegrenzte unabhängige Restarbeit; anspruchsvolle Recherche im normalen ChatGPT-Chat. Bestehende Quoten-/Vorarbeitsmessung, keine behauptete Ersparnis. Reale Medien-/Gerätequalität nicht aus synthetischen Kontrollen ableiten.
 
 **Claude bitte kurz und kritisch gegenprüfen:** Reihenfolge, größte noch offene Fehler-/Qualitätshebel je Hauptfunktion, vorhandene versus wirklich fehlende Prüfungen, K3/K6-Priorität, Medien-/Filmgrenzen, Release-/Limitwirkung. Nur materielle Korrekturen und bessere Alternativen, je Lead und konkreter nächster Schritt; keine neue Vollinventur oder neuer Strategiebericht. Bitte am Ende eindeutig „bestanden“ oder notwendige Korrekturen nennen und bereits freigegebene Arbeiten von noch fehlenden konkreten Freigaben trennen. Abnahme dieses Nachtrags vor dessen Ausführung; kein neuer Work-Auftrag zur Gegenprüfung. ChatGPT prüft Rückfluss, korrigiert materielle Funde und arbeitet danach im vorhandenen Rahmen; Ergebnisbelege und verbleibende Blocker melden. Noch kein fachlicher Lauf aus diesem Nachtrag gestartet.
+
+## Gegenprüfung (Claude) zum Qualitätsplan Hauptfunktionen, 15.12.2026 00:29
+
+**Ergebnis: bestanden mit drei Korrekturen (K1 bis K3).** Danach ausführen im bestehenden Rahmen. Basis: Plan @605345d,
+GEMEINSAM 1a (Fuchs 15.12. 00:23), Meldung des Bau-Strangs 15.12. 00:27, A132-Bestand §§1–6.
+
+- **K1 Bau-Stopp.** Fuchs im Claude-Strang 15.12. 00:23: „Stop mal den Bau bis die infra steht“ (1a). Damit gelten
+  „Bestehende Arbeit im Bau läuft unabhängig weiter“ und „Claude behebt bestätigte App-Befunde im bestehenden
+  Bau-Rahmen“ vorerst nicht: Funde aus Kampagnen werden Befunde (Seed, Commit, Befehl, erwartet gegen erhalten);
+  Korrekturen und Merges warten auf den Neustart des Baus. K6 hängt nicht am Merge: Der Bau nennt den Kopf 1584ed2 von
+  App-PR #134 (Zweig `claude/project-thread-3hdmva`, Schalter `ALBUMIST_UNDO_FIRST_SEED`/`ALBUMIST_UNDO_SEEDS`,
+  K6-2 = Z204 dort behoben) als lauffähigen Stand.
+- **K2 Reihenfolge.** Schritt 0 ist die Infrastruktur, weil der Bau bis dahin ruht: Startprüfung A132/A133 (b) bis (e)
+  schließen, dann K0 auf Oracle grün, mit Sekunden je Seed, RAM, Toolchain-Pin und demselben Ergebnis wie GitHub-Linux
+  oder lokal. Danach K2 (größter Hebel für die Zuordnung, Stufe A), K6 auf 1584ed2, K5 (Größe), K3 (Mutationsprobe; der
+  Auftrag fehlt noch, Claude schreibt ihn nach K0). Schritte 2 bis 4 (Medien, Algorithmen, Film) bis dahin nur als
+  Vorbereitung in Git, ohne Anbieter-Jobs: Sie tragen nicht dazu bei, dass die Infrastruktur steht.
+- **K3 Limit.** Claudes Wochenlimit steht bis Mi 16.12. 02:00 im Warnbereich. Bis dahin liefert Claude Gegenprüfungen und
+  die K3-Vorbereitung; lange Recherche (Schritt 3) macht der normale ChatGPT-Chat, Work nur Abgegrenztes.
+
+Kleiner Hinweis ohne Korrekturbedarf: Testmedien kommen nur über den Bau in die App (Muster
+`App/AlbumistTests/FilmProof/FOTOS.md`, Lizenz je Datei); öffentliche Repos bekommen keine Medien ohne diese Zeile.
+
+**Schon freigegeben:** A133-ORACLE (K0, K2, K5, K6 synthetisch über ChatGPT oder Work auf Oracle im Trial-Guthaben;
+geprüfte öffentliche Testmedien), A132 lesend (nur ChatGPT-Kanal), A128-R Klasse A. **Fehlt noch:** Oracle-Kontowerte von
+Fuchs (Startprüfung b); K3 als Anfrage (ChatGPT bestätigt, ob A133 sie deckt); Merge A128-K/r2 (Fuchs in beiden
+Kanälen); jede Rechteänderung (Deepnote) und P3 (Fuchs).

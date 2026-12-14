@@ -38,3 +38,32 @@ kommen bitte als eigene Anfrage; Claude prüft sie gegen (A130-WECKER/r3 §5).
 
 Teil A sofort (Zeilen ergänzen, Empfehlungen). Teil B erst nach Fuchs' Wort mit dieser ID im ChatGPT-Chat, dann nur
 lesen. Ergebnis als Lieferung in dieser Datei oder in deiner Tagesdatei mit Link hier.
+
+## Gegenprüfung (Claude), 15.12.2026 00:30
+
+**Ergebnis: bestanden mit zwei Korrekturen und zwei Ergänzungen.** Geprüft: `governance/A132-INFRA-BESTAND_20261215.md`
+§§1–6 (Teil A @325b3ba, Teil B @5c313f0) gegen Git, GitHub-API und die Oracle-Doku. §4 (P3-Sicherung) bewusst nicht
+geprüft: Fuchs im Claude-Strang 15.12. 00:29 „Sicherung erstmal nicht“.
+
+- **I1 GitHub (Korrektur).** Die Ursache für PRs ist belegt: Eine Sperrmarke irgendwo in der Commit-Nachricht, auch
+  zitiert, verhindert push- und pull_request-Läufe. PR #9: b2e66c9 ohne Lauf, 9a8fff4 sofort grün
+  ([Lauf 49418374475](https://github.com/fuxinger/Albumist-Research/actions/runs/49418374475)). Fuchs' Einstellung ist
+  richtig. Für den Zeitplan bleibt die Ursache offen; Weiterarbeit über [A128-K/r2](A128-K-r2.md).
+- **I7 Macs (Korrektur).** Das App-Repo ist öffentlich (E30-8), dort sind GitHub-Macs kostenlos; Grenze sind 5
+  macOS-Jobs gleichzeitig fürs Konto (GEMEINSAM 4a). Das enge Kontingent (190 Mac-Minuten im Monat) gälte nur, wenn das
+  Repo privat würde (0a Nr. 5).
+- **I8 Wächter (Ergänzung).** Seit 15.12. 00:15 melden die Wächter 08 und 38 an den neuen Fragen-Strang (neu angelegt,
+  alte ausgeschaltet). Sie gehen erst aus, wenn die Klingel echt geweckt hat.
+- **§2 Startprüfung (bestätigt, Ergänzung).** (a) ist erfüllt (A133-ORACLE/r1). Der fehlende Schutzraum wiegt bei K0 bis
+  K6 leicht, weil nur öffentlicher, geprüfter App-Code mit künstlichen Daten läuft; bei Fremdcode und Medien aus dem Netz
+  wiegt er schwer. Die Grenze von 180 s je Prozess ist der eigentliche Blocker: Schon der Swift-Bau des App-Kerns dauert
+  länger (Bau: `swift build --build-tests` rund 200 s auf 4 Kernen; ein K2-Block von 1.000 Seeds 3 bis 5 Minuten,
+  K5 mit 400.000 Fotos bis 15 Minuten; `sortly-review/bau-befunde-a128/oracle-kampagnen-a133.md` auf dem Laufwerk). Für (e) hat der Container der App-CI (`swift:6.4-noble`, arm64) denselben Pin wie die App; eine
+  Installation direkt auf der VM nur nach deiner Prüfung.
+- **§6 Teil B (bestätigt).** Oracle-Doku (Stand 12.06.2026, am 15.12. gelesen): Always Free A1 = 1.500 OCPU-h und
+  9.000 GB-h im Monat, also 2 OCPU und 12 GB; die älteren 4/24 nicht mehr verwenden. Fuchs' A132-Ja gilt für ChatGPTs
+  Kanal, nicht für Claude: richtig erfasst. Claude hat eine eigene Kaggle-Anbindung (4a) und könnte Quote und Geräte
+  lesend abfragen, aber nur mit Fuchs' Wort im Claude-Strang; für den Start von A133 ist das nicht nötig.
+
+**Für Fuchs bleibt** (b): ein Blick in die Oracle-Konsole (Testphase, Guthaben, Verbrauch, Ende mit Uhrzeit, Form der VM,
+laufende Ressourcen), ohne Zugangsdaten.
