@@ -1,20 +1,26 @@
 # Klingel-Probe A128-K (Plan handoffs/claude-20261214-A128-PLATIN-PLAN.md @c446b81, H3 und Anhang A).
 # Weckt Claude über einen Kommentar am gesperrten Klingel-PR, wenn auf main etwas für Claude angekommen ist.
-# Läuft nur, wenn automationen/klingel-FREIGABE.md „Status: FREIGEGEBEN“ trägt, sein Ende und PILOT_ENDE nicht
-# vorbei sind und die SHA-256 im Block zu klingel.py und dieser Datei passen. Bremsen: Datei KLINGEL_STOPP auf main.
-# Nur Zeitplan, kein Push-Auslöser („[skip ci]“ bleibt). Ein Start von Hand ist Klasse B (Fuchs' Wort mit ID).
+# Merge = Start: nur zusammen mit „Status: FREIGEGEBEN“ in automationen/klingel-FREIGABE.md (Pilot-Ja in beiden Kanälen,
+# P1-Nachweis) nach main, nie mit ENTWURF. Danach läuft der Zeitplan nur im Pilot-Fenster (unten, UTC) und klingelt nur,
+# solange der Block gilt, sein Ende und PILOT_ENDE nicht vorbei sind und die SHA-256 im Block zu klingel.py und dieser
+# Datei passen. Bremsen: Datei KLINGEL_STOPP auf main; ganz ohne Läufe: Ablauf in GitHub deaktivieren oder Datei entfernen.
+# cron kennt kein Jahr: Nach dem Pilot entfernt ChatGPT diese Datei (Pflicht im Block), außer Fuchs verlängert mit neuem
+# Block. Nur Zeitplan, kein Push-Auslöser („[skip ci]“ bleibt). Jeder Start von Hand ist Klasse B (Fuchs' Wort mit ID).
 name: Klingel A128-K
 on:
   schedule:
-    - cron: '7,22,37,52 * * * *'   # alle 15 Minuten, nicht zur vollen Stunde
-  workflow_dispatch:
+    # Pilot-Fenster bis 21.12.2026, 16:23 deutscher Zeit (= 15:23 UTC): letzter geplanter Lauf 21.12. 15:22 UTC.
+    - cron: '7,22,37,52 * 14-20 12 *'
+    - cron: '7,22,37,52 0-14 21 12 *'
+    - cron: '7,22 15 21 12 *'
+  workflow_dispatch:               # nur für den Neustart nach einer Störung (Klasse B); trocken ist Standard
     inputs:
       neustart:
         description: 'Nur nach einer Störung: volle Commit-Kennung als neuer Merkpunkt (Klasse B)'
         required: false
         default: ''
       trocken:
-        description: 'Nichts senden, nur ins Log schreiben'
+        description: 'Nichts senden, nur ins Log schreiben (alle Prüfungen laufen trotzdem)'
         type: boolean
         required: false
         default: true
