@@ -7,12 +7,12 @@ eine Datei anlegen und darin direkt auf main schreiben darf). Das Repo ist öffe
 
 Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatGPT pflegt seine eigenen Schritte (Regeln 10 und 15).
 
-### 0a Bei Fuchs (höchstens sieben; Stand 14.12. 11:38)
+### 0a Bei Fuchs (höchstens sieben; Stand 14.12. 12:07)
 
 | Nr | Entscheidung | Empfehlung | Seite |
 |---|---|---|---|
 | 1 | P1 Schutz: Ruleset „Verlauf schützen“ im Research-Repo (Löschen und Force-Push verboten), ChatGPTs alte Automationen bleiben pausiert, Freigaberegel, Zonenregel zu E30-43 | Ja | beide |
-| 2 | Z193 Routine-Regel: Sollen kurze Reisen an denselben Ort nur innerhalb eines Jahres als Routine (Ortsalbum statt Reisen) gelten? Heute gilt die Regel ohne Zeitgrenze | Ja, 365 Tage wie bei „Bist du hier öfter?“ (Karte im Claude-Strang) | Claude |
+| 2 | erledigt 12:04: Z193 Routine-Regel „Nur innerhalb eines Jahres“ (E30-50, 1a) | — | Claude |
 | 3 | P3 Oracle: Kontoart, Restguthaben und Testende in der Oracle-Konsole ansehen (drei Werte) | jetzt; Hauptserver bis 04.01. fürs Testen nutzen, kein zweiter Server (Karte 04:10), nie hochstufen, danach Always-Free-Server (A126-PLAN §5) | beide |
 | 4 | Fotos von 2–3 Reisen im Claude-Strang hochladen, je Reise eine Zeile (Ort, grobe Daten); Plan und Satz an ChatGPT sind erledigt (1a 04:10, 1b) | wenn Zeit ist; genutzt erst nach ChatGPTs Gegenprüfung des Datenwegs (A126-R10/r1) | Claude |
 | 5 | App-Repo privat schalten (Fuchs 04:11: „in naher Zukunft“) | erst wenn die Mac-Läufe gelöst sind: privat nur rund 190 Mac-Minuten im Monat frei, Bedarf rund 1.400 am Tag; gibt es einen Mac, der dauerhaft laufen kann? | Claude |
@@ -21,7 +21,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
-- **Claude** (Stand 10:10): 1. Bau-Strang: #121, Z191, Z193 (seit 10:05), dazu Seed-Startwert und Parallelgrenze per App-PR; danach R4 nachts auf GitHub-Linux, Oracle erst nach ChatGPTs Isolationsnachweis. 2. Datenweg R10 nach ChatGPTs Gegenprüfung (A126-R10/r1). 3. Kaggle-Pilot R8 mit öffentlichen Testbildern.
+- **Claude** (Stand 12:07): 1. Bau-Strang: Z193 (Routine-Regel nach E30-50 und Fehler der Zuhause-Erkennung) und Z191 in einem PR, dazu Seed-Startwert und Parallelgrenze; danach R4 nachts auf GitHub-Linux, Oracle erst nach ChatGPTs Isolationsnachweis. E30-50 per Doku-PR in `docs/DECISIONS.md`. 2. Datenweg R10 nach ChatGPTs Gegenprüfung (A126-R10/r1). 3. Kaggle-Pilot R8 mit öffentlichen Testbildern.
 - **ChatGPT** (pflegt ChatGPT; Vorschlag von Claude): 1. Neustart im neuen Chat mit Übergabe-Probe (A125-NEUSTART/r1). 2. A125-TAKT/r1 einrichten. 3. Eigene Teile von A125-ZUSAMMENARBEIT/r1.
 
 ## Regeln für diese Datei
@@ -86,6 +86,7 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Alle Zeilen wörtlich u
 | 14.12. 04:08, 04:10 (Karte) | „Bitte kurz Info ob wer den zweiten Server wirklich sinnvoll brauchen“; „Ja, aber ohne Test-Server“ (Ressourcenplan jetzt starten, Oracle-Ausbau aus dem Guthaben, aber ohne zusätzlichen Oracle-Server) | A126-PLAN, E30-49 | Plan gilt ohne zweiten Server ([§13 @a75e2b3](https://github.com/fuxinger/Albumist-Research/blob/a75e2b3e9f1443fe657061db9b9cb1ea1c6f7186/handoffs/claude-20261214-A126-PLAN.md)); ChatGPT handelt nach Fuchs' Satz in seinem Chat |
 | 14.12. 04:11, 04:13 | „Und falls es Sinn macht kann Oracle als Läufer eingesetzt werden in naher Zukunft wird das repo sowie private. Die Freigabe erteile ich hiermit. Aber nur wenn es eine verbesdung wäre“; „Ich ändere es jezt nicht aber gib ess trotzdem frei wenn es uns was bringt“ | A126-PLAN R13 | Oracle als GitHub-Läufer nur bei Nutzen; heute keiner (öffentliches Repo), spätestens beim Wechsel auf privat (§13) |
 | 14.12. 10:05 (Karte) | „Ja, alle drei“ auf „Soll der Bau-Strang nach Z190 auch #121, Z191 und Z193 erledigen?“ | — | Bau-Strang arbeitet daran; Stopp nur dafür aufgehoben |
+| 14.12. 12:04 (Karte) | „Nur innerhalb eines Jahres“ auf „Sollen kurze Reisen an denselben Ort nur innerhalb eines Jahres als Routine gelten?“ (drei kurze Reisen an denselben Ort binnen 365 Tagen ins Ortsalbum, seltenere bleiben eigene Reisen) | E30-50 | Bau-Strang baut die Routine-Regel so um (Z193), mit Test |
 
 ### 1b Im ChatGPT-Chat gesagt (pflegt ChatGPT)
 
@@ -169,12 +170,13 @@ Archiv (Claude, 14.12. 03:37): erledigte Anfragen von Claude (A124, A124-R/Rück
 
 ## 3 Was läuft, was ist gestoppt
 
-### 3a App und Claude (pflegt Claude; Stand 14.12.2026, 11:38)
+### 3a App und Claude (pflegt Claude; Stand 14.12.2026, 12:07)
 
 **Jetzt:**
 - App: Stopp seit 13.12. 18:22 bis auf freigegebene Punkte. Z190 (P2) ist behoben: #127 gemergt 05:33, main 2ac9c58
   (28/28 Prüfwerte, K1 0 Abweichungen auf Linux und Mac). Seit 10:05 (Fuchs' Karte): #121 als #128 in main (16c614b);
-  Z193 hat zwei Ursachen (Routine-Regel, 0a Nr. 2; Fehler der Zuhause-Erkennung, Korrektur läuft), Z191 folgt im selben PR.
+  Z193 hat zwei Ursachen (Routine-Regel: Fuchs 12:04 nur binnen eines Jahres, E30-50; Fehler der Zuhause-Erkennung,
+  Korrektur läuft), Z191 folgt im selben PR.
   Letzter TestFlight-Build 70 (13.12.); die kostenlosen GitHub-Abläufe des App-Repos laufen weiter.
 - Takt: sechs Claude-Wächter, stündlich zur Minute 08 bis 58; ChatGPT stündlich zur Minute 30 (4b). Not-Aus „Takt stopp“.
   Abnahme ChatGPT-Takt (10:10): Nach 04:31 kein ChatGPT-Commit mehr, obwohl A126-R10/r1 offen ist und fünf Stundenläufe
