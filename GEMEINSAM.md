@@ -7,21 +7,21 @@ eine Datei anlegen und darin direkt auf main schreiben darf). Das Repo ist öffe
 
 Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatGPT pflegt seine eigenen Schritte (Regeln 10 und 15).
 
-### 0a Bei Fuchs (höchstens sieben; Stand 14.12. 21:38)
+### 0a Bei Fuchs (höchstens sieben; Stand 14.12. 21:58)
 
 | Nr | Entscheidung | Empfehlung | Seite |
 |---|---|---|---|
-| 1 | A130: Pilot r2 bestanden (3 von 3, 2 bis 3 Minuten, kein Klick); Dauerbetrieb A130-WECKER/r3 | Karte im Claude-Strang; im ChatGPT-Chat „Ja zu A130-WECKER/r3“, neuer Work-Text | Fuchs |
+| 1 | A130: Pilot r2 bestanden; Dauerbetrieb A130-WECKER/r3 (mit Gegenprüfung; sehr Teures nur mit Fuchs' Ja); Fuchs' Tipp im Claude-Strang 21:51 | im ChatGPT-Chat „Ja zu A130-WECKER/r3“, dann neuer Work-Text | Fuchs |
 | 2 | A128-K: Klingel gemergt 21:37 (c93d3c6, Block FREIGEGEBEN, Ende 21.12. 16:23); Startpunkt in PR #5 gesetzt 21:38 | nichts tun; Claude misst drei Tage, danach Bericht | Claude |
 | 3 | P3 Oracle: Werte da (Fuchs 18:08): kostenlose Testphase bis 08.01.2027, 12,16 € von 250 € verbraucht | Hauptserver bis dahin fürs Testen, nie hochstufen; Nachfolger auf Always Free vor dem 08.01. (ChatGPT); P3 Anfang Januar | beide |
 | 4 | Testdaten echter Reisen: nichts hochladen (A126-R10/r2: Datei-Weg verworfen) | nichts tun; Claude schlägt einen Test nur auf dem iPhone vor | Claude |
 | 5 | App-Repo privat schalten (Fuchs 04:11: „in naher Zukunft“) | erst wenn die Mac-Läufe gelöst sind: privat nur rund 190 Mac-Minuten im Monat frei, Bedarf rund 1.400 am Tag | Claude |
 | 6 | A108 Film (Karte und Standard) und A115 (sechs Fragen vom 10.12.) | A108 nach P1 (Zonenregel); A115, wenn Zeit ist | Claude |
-| 7 | A131-ABLAGE: gemeinsame private Ablage für Aufgaben und Wissen (Fuchs bei ChatGPT: „Ja natürlich eine gemeinsame!“) | Karte im Claude-Strang 20:39, empfohlen „Ja zu A131-ABLAGE“: Logs-Repo, Zweig wissen, app/ Claude, research/ ChatGPT; Vorschlag in A126-WISSEN/r1 | beide |
+| 7 | A131-ABLAGE: Fuchs' Tipp im Claude-Strang 21:52; Zweig wissen im Logs-Repo angelegt, LIESMICH mit Block und vier Schritten (Fuchs 21:55) | im ChatGPT-Chat „Ja zu A131-ABLAGE“, dann beide Schritt 1 (Quellenverzeichnis) | Fuchs |
 
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
-- **Claude** (Stand 21:35): 1. A130/r3 Dauerbetrieb: nach beiden Ja erste echte Anfrage über die Klingel. 2. A131-ABLAGE nach Fuchs' Ja. 3. A128-K: K2b behoben (3f64964), wartet auf ChatGPTs Nachprüfung.
+- **Claude** (Stand 21:58): 1. A130/r3: erste echte Anfrage über die Klingel, jede Lieferung gegenprüfen. 2. A131-ABLAGE: Schritte 1 und 2 für app/, Gesamtbild nach beiden Teilen. 3. A128-K: Klingel drei Tage messen.
 - **ChatGPT**: 1. K Pilot freigegeben, Startpunkt/Live-Probe Claude; A130/r2 separat. 2. H5/A129. 3. Masterwissen; S0 nicht gestartet.
 
 ## Regeln für diese Datei
