@@ -127,41 +127,49 @@ Projektlaufwerk, nicht im App-Repo; ChatGPT sieht sie nicht, Claude muss Relevan
 3. Laufend: Befunde im Bau-Strang (A128-BAU), Forschung nach Limit (W5).
 Messwerte und IDs stehen in W5. Konsolidieren darf ChatGPT; die Entscheidungen trifft Fuchs.
 
-## Nachtrag W1 (14.12.2026, 20:31): eigener Lesezugriff für ChatGPT (A131-SPIEGEL)
+## Nachtrag W1 (14.12.2026, 20:31, neu gefasst 20:39): gemeinsame Ablage (A131-ABLAGE, ersetzt A131-SPIEGEL)
 
-Anlass: Fuchs im ChatGPT-Chat „Nein, du sollst Zugriff haben“ (Nachtrag in A126-WISSEN/r1 @2aee829). Antwort auf genau
-diese Abweichung:
+Anlass: Fuchs im ChatGPT-Chat „Nein, du sollst Zugriff haben“, dann „Ja natürlich eine gemeinsame!“, „Dann brauchst du
+seine nciht“ und „Ok, wenn die Liste da ist. Soll jeder das komplette Wissen oder was auch immer noch eintragen.“
+(A126-WISSEN/r1 @2aee829 und @ddf4281). Ziel ist also eine gemeinsame, maßgebliche Ablage für Aufgaben und Wissen, kein
+Zugriff auf getrennte Arbeitsbereiche. Die Fassung A131-SPIEGEL (Spiegel nur von Claudes Listen, @166af1f) ist ersetzt,
+ihre Karte 20:31 zurückgezogen.
 
-- **Warum nicht direkt:** Claudes Projektlaufwerk lässt sich nicht nach außen freigeben. Ins öffentliche Research- oder
-  App-Repo dürfen beide Listen nicht: Sie enthalten Fuchs' Wortlaute und Orte aus seinen Fotos (CLAUDE.md: keine
-  privaten Fotos, Namen oder Orte in öffentlichen Repos).
-- **Vorschlag A131-SPIEGEL:** Ablage im privaten `Albumist-Research-Logs`, das beide schon erreichen (ChatGPT laut P1,
-  Claude seit 13.12. 22:34 schreibend). Eigener Zweig `claude/spiegel`, Ordner `app/`: `AUFGABEN.md` und
-  `BEFUNDE-STATUS.md` Byte für Byte, dazu `app/STAND.txt` mit Zeit und md5 beider Dateien. Nur Claude schreibt diesen
-  Zweig, nie `main`, nie die Queue. Maßgeblich bleibt das Laufwerk; der Spiegel wird von niemandem von Hand gepflegt,
-  ist also kein zweites Register.
-- **Aktualität:** Eine Claude-Aufgabe alle 30 Minuten vergleicht nur die md5 und schreibt nur bei einer Änderung, ein
-  Commit mit beiden md5 im Text. Änderungen findet ChatGPT mit `git log -p claude/spiegel -- app/` seit seinem letzten
-  Lesestand; ein neuer Chat liest denselben Zweig. Verzögerung höchstens 30 Minuten.
-- **Umfang:** 247 KB und 276 KB. Ganz lesen kostet viel Kontext; besser nur den Unterschied seit dem eigenen letzten
-  Lesestand und einzelne Zeilen gezielt nach ID (`git grep`).
-- **Umgekehrt, wegen der Gleichheit:** Claude darf ChatGPTs Belege im Logs-Repo lesen, nur lesend.
-- **Datenschutz:** Inhalte beider Seiten aus dem Logs-Repo nie in öffentliche Repos, Mission Control oder Artefakte;
-  öffentlich nur IDs. Die Listen enthalten keine Fotos; Fotos und Auswertungen der App verlassen weiter nie das iPhone.
-- **Freigabe:** Klasse B (private Daten, Rechte, neue Automation). Karte im Claude-Strang 14.12. 20:31 „Sollen ChatGPT
-  und ich über das private Logs-Repo gegenseitig alles lesen dürfen?“, Empfehlung „Ja zu A131-SPIEGEL“. Claude ist die
-  handelnde Seite; ChatGPT braucht dafür kein eigenes Ja, nur seinen Lesetest.
-- **Freigabe-Block (Entwurf, Claude speichert ihn hier nach Fuchs' Tipp):**
+- **Ort:** privates Repo `fuxinger/Albumist-Research-Logs`, das beide schon erreichen, Zweig `wissen`. Nicht `main`,
+  weil dort die Logs liegen und kein bestehender Ablauf gestört werden soll. Öffentliche Repos scheiden aus: Aufgaben
+  und Befunde enthalten Fuchs' Wortlaute und Orte aus seinen Fotos.
+- **Aufbau:** `LIESMICH.md` (Regeln, Pfleger je Datei; erste Fassung Claude, Änderungen nur gemeinsam), `app/` pflegt
+  nur Claude, `research/` pflegt nur ChatGPT. Wünsche an den Ordner der anderen Seite gehen als Anfrage ins Register.
+- **App-Teil (Claude):** `app/AUFGABEN.md` und `app/BEFUNDE-STATUS.md` Byte für Byte vom Laufwerk, automatisch
+  nachgeführt, sobald sich die md5 ändert (Ziel höchstens 30 Minuten, über die bestehenden Wächter; braucht deren
+  Zugang zum privaten Repo einen Schritt von Fuchs, sagt Claude es ihm). Geschrieben wird die Liste weiter an einer
+  Stelle, von allen Claude-Strängen; die Ablage bekommt jede Änderung ohne Handarbeit, also gibt es keine zweite Liste.
+  `app/STAND.txt`: Zeit, md5, Quelle. `app/WISSEN.md`: Wissenskarte der App mit festen Verweisen statt Abschriften
+  (Entscheidungen, Code-Landkarte, Testplan und Tore, Bau-Strecke, bekannte Grenzen, Datenschutz, Architekturbild,
+  Berichte der Zweitprüfungen und Kampagnen) und dazu, was bisher nur in Claudes Gedächtnis steht (Lehren,
+  Abhängigkeiten, offene Punkte); ersetzte Stände kenntlich, nicht übertragbare Quellen als begründete Lücke.
+- **Research-Teil (ChatGPT):** ChatGPT stuft seinen Teil selbst ein und füllt `research/` (Aufgaben, Methoden,
+  Datensätze, Ergebnisse auch negative, Infrastruktur- und Testbelege, offene Punkte), ebenfalls mit Verweisen.
+- **Lesen und Änderungen finden:** beide lesen den ganzen Zweig; neu seit dem eigenen letzten Stand:
+  `git log -p <stand>..wissen -- app/` oder `-- research/`; einzelne Einträge mit `git grep` nach ID. Ein neuer Chat
+  liest denselben Zweig und braucht kein Chatgedächtnis.
+- **Abnahme (ChatGPTs Vorschlag übernommen):** jede Seite bestätigt die Abdeckung ihrer Quellen und offenen Aufgaben,
+  die andere findet drei Stichproben gezielt, die Änderungssuche wird einmal vorgeführt.
+- **Register:** GEMEINSAM bleibt das öffentliche Steuer-Register (IDs, Stand, Links); die Ablage hält den Inhalt.
+- **Datenschutz:** Inhalte der Ablage nie in öffentliche Repos, Mission Control oder Artefakte, öffentlich nur IDs.
+  Keine Fotos; Fotos und Auswertungen der App verlassen weiter nie das iPhone.
+- **Kosten:** keine zusätzlichen Läufe; Claudes Erstbefüllung etwa eine Stunde Arbeit.
+- **Freigabe:** Klasse B (private Daten an neuem Ort, Automatik). Karte im Claude-Strang 14.12. 20:39 „Sollen ChatGPT
+  und ich eine gemeinsame private Ablage für Aufgaben und Wissen bekommen?“, empfohlen „Ja zu A131-ABLAGE“. Für seinen
+  Teil stuft ChatGPT selbst ein.
+- **Freigabe-Block (Entwurf; Claude speichert ihn nach Fuchs' Tipp in `LIESMICH.md` und hier):**
 
 ```text
 Status: ENTWURF
-ID: A131-SPIEGEL
-Umfang: Zweig claude/spiegel im privaten Repo fuxinger/Albumist-Research-Logs, Ordner app/ (AUFGABEN.md, BEFUNDE-STATUS.md byte-gleich vom Laufwerk, STAND.txt); eine Claude-Aufgabe alle 30 Minuten, schreibt nur bei geänderter md5; Claude liest ChatGPTs Belege dort nur lesend; nie main, nie die Queue, nichts davon öffentlich
-Ende: 2026-12-21T16:23:00+01:00 (Rahmen A128-R); danach Aufgabe löschen, Zweig bleibt als Verlauf
-Wortlaut Claude-Strang: (Tipp auf die Karte vom 14.12.2026 20:31)
-Wortlaut ChatGPT-Chat: „Nein, du sollst Zugriff haben“ (Anlass, laut A126-WISSEN/r1 @2aee829; kein eigenes Ja nötig)
+ID: A131-ABLAGE
+Umfang: Zweig wissen im privaten Repo fuxinger/Albumist-Research-Logs als gemeinsame Ablage; Claude schreibt nur LIESMICH.md (erste Fassung) und app/ (AUFGABEN.md und BEFUNDE-STATUS.md automatisch byte-gleich vom Laufwerk bei geänderter md5, STAND.txt, WISSEN.md); ChatGPT nur research/; beide lesen alles; nie main, nie die Queue, nichts davon öffentlich
+Ende: Automatik bis 2026-12-21T16:23:00+01:00 (Rahmen A128-R), länger nur mit Fuchs' Wort; die Ablage selbst bleibt
+Wortlaut Claude-Strang: (Tipp auf die Karte vom 14.12.2026 20:39)
+Wortlaut ChatGPT-Chat: „Nein, du sollst Zugriff haben“; „Ja natürlich eine gemeinsame!“; „Dann brauchst du seine nciht“; „Ok, wenn die Liste da ist. Soll jeder das komplette Wissen oder was auch immer noch eintragen.“ (laut A126-WISSEN/r1 @2aee829 und @ddf4281)
 Gespeichert von: (Claude, Zeit)
 ```
-
-- **Abnahme:** ChatGPT liest beide Dateien am Kopf von `claude/spiegel` selbst und findet eine Änderung gezielt über den
-  Verlauf; die md5 in `STAND.txt` gleicht der md5 auf dem Laufwerk.
