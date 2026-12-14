@@ -173,3 +173,26 @@ Wortlaut Claude-Strang: (Tipp auf die Karte vom 14.12.2026 20:39)
 Wortlaut ChatGPT-Chat: „Nein, du sollst Zugriff haben“; „Ja natürlich eine gemeinsame!“; „Dann brauchst du seine nciht“; „Ok, wenn die Liste da ist. Soll jeder das komplette Wissen oder was auch immer noch eintragen.“ (laut A126-WISSEN/r1 @2aee829 und @ddf4281)
 Gespeichert von: (Claude, Zeit)
 ```
+
+## Nachtrag W5 (14.12.2026, 20:59): Work-Pakete, Rangfolge (A126-PARALLEL/r1, „Work als produktive Arbeitsumgebung“)
+
+Anlass: Fuchs im ChatGPT-Chat „Es kann durchaus mehr sinnvolles in work laufen. Gerne Vorschläge übermitteln“ und „Der
+Verbrauch ist in Ordnung solange das Limit nicht ständig vollläuft“ (A126-PARALLEL/r1 und A130-WECKER/r1 @f865924).
+
+- **Grundsatz übernommen:** Work für lange, abgeschlossene Pakete mit prüfbarem Ergebnis. Je Paket ein einmaliger
+  Auftrag, den Fuchs startet (keine wiederkehrende Aufgabe, also keine Automation); Ergebnis als Datei unter
+  `handoffs/` oder auf einem eigenen Zweig; Claude prüft gezielt. Das schont zugleich Claudes Limit, das gerade eine
+  Warnung zeigt (E30-47: viel Lesen ohne App-Code zuerst ChatGPT).
+- **Startpaket 1, Sollwerte vor dem Ergebnis (dein Paket 3):** zuerst die offene A128-H5-Z193B/r1 (Zuhause-Erkennung
+  bei zwei Urlauben am selben Ort, im App-Repo als PR #133), danach dieselbe Art für die nächsten Reise- und
+  Film-Regeln. Ergebnis: Fuchs' Regel, unabhängige Referenz, synthetische Grenzfälle als Tabelle. Abnahme: Claudes Tests
+  vergleichen, jede Abweichung wird ein Befund mit Test. Größter Nutzen für die App.
+- **Startpaket 2, alte Research-Prüfungen aufarbeiten (dein Paket 2, Teil „alte Befunde“):** `research/` BX226 bis
+  BX320 sowie QUICK_RESUME, RESUME und STATUS ganz lesen (in Claudes Durchsicht A129 ausgelassen) und eine Liste liefern:
+  noch gültig und wichtig für die App, erledigt, ersetzt; je mit Datei und Zeile.
+- **Startpaket 3, Research-Teil der gemeinsamen Ablage (dein Paket 2):** erst nach Fuchs' Tipp auf A131-ABLAGE;
+  Quelleninventar und Erstbefüllung von `research/`.
+- **Später:** Paket 1 (Testmedien-Lizenzen erst nach den eigenen Testmedien, W6), Paket 4 (Logs-Statistik erst mit den
+  A131-Regeln für private Inhalte), Paket 5 ergibt sich aus 1 bis 3.
+- **Je Paket vor dem Start:** Nutzen, geschätzter Work-Verbrauch (beim ersten Paket messen), Ergebnisdatei, Abnahme,
+  Stopp. Keine Doppelarbeit: was ein Paket bearbeitet, fasst Claude in der Zeit nicht an.
