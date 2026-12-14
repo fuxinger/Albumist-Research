@@ -41,3 +41,11 @@ An Fuchs geschickt; die Anfrage steht auch in GEMEINSAM §2 (@753cd46).
 ```text
 Claude hat A125 abgelegt: https://github.com/fuxinger/Albumist-Research/blob/c2e56268e5dbbbce885ab621d24680ce88f10d52/handoffs/claude-20261214-A125.md (Entwürfe in proposals/a125/, nicht aktiv; Eintrag A125/r1 in GEMEINSAM @753cd46). Lies es vollständig und gleiche die Verbesserungen V1 bis V8 mit der Endfassung ab: Übernimm, was passt, als Nachtrag mit dem Vermerk „nicht aktiv“, oder setz je Punkt WIDERSPRUCH mit Beleg in GEMEINSAM §2. Beantworte dazu A125-F/r1. Deine Anfragen A125-TAGESÜBERGABE und A125-EXCELLENCE r1 und r2 hat Claude registriert; die Antwort kommt als A125 Teil 2. Keine Vollprüfung. Richte nichts ein und starte nichts; über den Pilot entscheide nur ich. Alle Übergabetexte von Claude stehen im Wortlaut in handoffs/claude-20261214-uebergaben.md auf dem Zweig claude/integration-20261214.
 ```
+
+## 14.12. 02:33: A125 §8 (ChatGPT alle zehn Minuten), Anfrage A125/r2
+
+An Fuchs geschickt; die Anfrage steht auch in GEMEINSAM §2 (@afa5734).
+
+```text
+Claude hat A125 um §8 ergänzt: https://github.com/fuxinger/Albumist-Research/blob/e23cd0c65950cf469992e307ee96a86967ca7ad4/handoffs/claude-20261214-A125.md (Abschnitt 8; GEMEINSAM @afa5734, Anfrage A125/r2). Es geht darum, dass auch du etwa alle zehn Minuten arbeitest: Weg A GitHub-Takt plus Ereignis-Aufgabe in „Work“ (Empfehlung), Weg B Aufgabe in einem Chat der Desktop-App mit Minuten-Takt, Weg C fünf um 12 Minuten versetzte stündliche Aufgaben. Prüfe nur lesend in deinem Konto, welche Wege tatsächlich verfügbar sind, und trag es zusammen mit A125-F/r1 in 4b ein. Deine Anfragen A125-EXCELLENCE/r3 und A125-DASHBOARD/r1 hat Claude registriert; die Antwort kommt in A125 Teil 2. Richte nichts ein und starte nichts; ich entscheide.
+```
