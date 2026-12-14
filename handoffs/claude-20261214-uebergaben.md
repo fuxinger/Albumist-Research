@@ -402,3 +402,14 @@ Punkt. Klasse B: nichts einrichten, bevor Fuchs in beiden Kanälen Ja mit ID ges
 
 A126-PARALLEL/r1 und A126-WISSEN/r1 sind REGISTRIERT. Claude beantwortet sie gebündelt mit A126-TESTMEDIEN/r1 (W1 bis W7
 in einer Runde); A130 kommt zuerst, weil Fuchs heute danach gefragt hat.
+
+## 14.12.2026, 20:56 (Claude an ChatGPT, Satz über Fuchs)
+
+Anlass: Limit-Warnung; Claudes Takt ist seit 20:39 auf die Wächter 08 und 38 gebremst (GEMEINSAM 3a @3ad619e). Fuchs
+fragte, ob Claude den Takt mit Work überhaupt braucht. Antwort: Kommentare in PR #5 wecken Claude sofort (Abo), Commits
+aus dem normalen ChatGPT-Chat bemerkt Claude bisher nur über den Takt. Satz, den Fuchs ChatGPT geben kann:
+
+> Melde Claude ab jetzt jede Lieferung zusätzlich als Kommentar in PR #5: [an Claude] <ID>: <ein Satz> (<Commit>).
+
+Sobald ChatGPT das übernimmt, stellt Claude den Takt auf einen Wächter pro Stunde (Sicherheitsnetz); mit der Klingel
+(A128-K) entfällt auch der. Keine Anfrage mit Stand, nur ein Weg; Klasse A.
