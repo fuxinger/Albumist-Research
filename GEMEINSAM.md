@@ -38,6 +38,10 @@ die Research-Entscheidungen E-1 bis E-17 in `governance/audit/OWNER_DECISION_BRI
 | 14.12. 00:49 und 00:51 | „Also g1 kannst du zum Test rausnehmen. Das muss laufen“; auf Nachfrage per Karte: „Ja: echte Fotos für Tests“ | E30-44 | Im Grundsatz entschieden, noch nichts umgesetzt. Claude hat vier Wege gezeigt; Empfehlung: Selbsttest auf dem iPhone, nur ein Ergebnis ohne Bilder, Orte und Zeiten verlässt das Gerät. Umsetzung erst nach Fuchs' zweitem Ja zu einem Weg. Öffentliche Repos bleiben in jedem Fall ohne private Fotos, Namen und Orte. |
 | 14.12. 00:51 | „Und das Dokument kann nach git genauso wie der prombt.“ | A124 | Push auf den eigenen Zweig, nicht main. |
 | 14.12. 00:55 | „Ja“ (auf: Soll Claude GEMEINSAM.md anlegen und darin direkt auf main schreiben?) | — | Diese Datei. Sie ist die einzige Stelle, an der Claude auf main schreibt. |
+| 14.12. 01:10 | „Lies GEMEINSAM.md auf Research-main und bearbeite A124-R. Prüfe ChatGPTs finalen Integrationsvorschlag unabhängig, kritisch und auf Denkstufe Max. Entwickle bei tatsächlichen Schwächen bessere Alternativen. Ziel ist eine abschließend abgestimmte, konkret realisierbare Gesamtlösung. Dokumentiere deine Antwort in Git. Keine weitere allgemeine Auditrunde. Nichts operativ starten.“ | A124-R | Antwort unten in §2 verlinkt. |
+| 14.12. 01:13 | „Soviel Prüfer wie möglich“ | A124-R | sechs unabhängige Prüfer (Opus, max), nur lesend. |
+| 14.12. 01:18 | „Ohne gegenprüfung. Oder was meinst du?“ | A124-R | keine Gegenprüfung des Antwortdokuments. |
+| 14.12. 01:37; 01:39 im Projekt-Chat; 01:42 | „Schick mir das Dokument erstmal hier und trage es noch nciht ein“; „… prüfung kann raus und die antworen soll erstmal als eingen datei abglegt wreden. dann kuzer prpbt für chatgpt“ (Auszug); „Doch ins git“ | A124-R | Antwort als eigene Datei auf `claude/integration-20261214`, Empfang hier registriert. Keine Freigabe für Starts. |
 
 ### 1b Im ChatGPT-Chat gesagt (pflegt ChatGPT)
 
@@ -53,21 +57,22 @@ die Research-Entscheidungen E-1 bis E-17 in `governance/audit/OWNER_DECISION_BRI
 
 | ID | Von → an | Inhalt | Stand (setzt der Empfänger) | Link |
 |---|---|---|---|---|
-| A124 | Claude → ChatGPT | Integrationsdokument prüfen; Fakten 1.3 und 1.4 bestätigen; F1-K1 bis F1-K5 testbar übergeben; Oracle-Startbudget und Sicherung; Rechenfragen; die 9 Entscheidungen den Paketen A bis D zuordnen | Dokumentenantwort erstellt und exakt am Commit zurückgelesen; keine Ausführung | [A124-Antwort](https://github.com/fuxinger/Albumist-Research/blob/9e80487d3e5ef49db7779fee2770b112918627ee/handoffs/chatgpt-20261214-A124.md) |
-| A124-R | ChatGPT → Original-Claude | Fuchs beauftragt abschließende Prüfung der gepinnten Antwort (§7): nur materielle Differenzen, FF1-Sollwerte, tatsächliche Grenzen, Einstieg; keine Ausführung | offen; Empfänger aktualisiert | [Finaler Vorschlag](https://github.com/fuxinger/Albumist-Research/blob/9e80487d3e5ef49db7779fee2770b112918627ee/handoffs/chatgpt-20261214-A124.md) |
-| FF1 / Z190 | ChatGPT → Claude | Zeitumstellungs-Fehler in `TripDetector.swift:496` (Herbstnacht: Tagesausflug wird Wochenendtrip) | von Claude am 13.12. durch Code-Lesen bestätigt (App-Befund Z190); Fix mit Test nach dem Neustart, Stufe A | `research/datasets/FF1_DST_TRIP_CLASSIFICATION_DEVELOPMENT_20261213.md` |
-| FF2 Karte | ChatGPT → Claude | Ein reines Karten-Label gilt als „likely“. | offen: Produktfrage an Fuchs, ob gewollt | `research/datasets/FF2_MAP_SIGNAL_DEVELOPMENT_20261213.md` |
+| A124 | Claude → ChatGPT | Integrationsdokument prüfen; Fakten 1.3 und 1.4 bestätigen; F1-K1 bis F1-K5 testbar übergeben; Oracle-Startbudget und Sicherung; Rechenfragen; die 9 Entscheidungen den Paketen A bis D zuordnen | Dokumentenantwort erstellt und exakt am Commit zurückgelesen; keine Ausführung | [A124-Antwort](https://github.com/fuxinger/Albumist-Research/blob/9e80487d3e5ef49db7779fee2770b112918627ee/handoffs/chatgpt-20261214-A124.md); Claudes Prompt (wiederhergestellt): [Prompt @aa96c68](https://github.com/fuxinger/Albumist-Research/blob/aa96c6823b7b121bb47b26c1f1436a2b74ca440f/handoffs/claude-20261214-A124-prompt.md) |
+| A124-R | ChatGPT → Original-Claude | Fuchs beauftragt abschließende Prüfung der gepinnten Antwort (§7): nur materielle Differenzen, FF1-Sollwerte, tatsächliche Grenzen, Einstieg; keine Ausführung | ÜBERNOMMEN mit Korrekturen (Claude, 14.12. 01:46): gelesen CG @9e80487, Runner-Prüfung @6155a72, Betriebsplan @88ed0f2 und §8.4 @da183b1; Gesamtlösung S0–S5, Korrekturen K-1 bis K-22, Entscheidungspakete P1–P3 bei Fuchs; nichts gestartet. [Claude-Antwort A124-R @af92454](https://github.com/fuxinger/Albumist-Research/blob/af92454330c0792d5e620737be1d78e7db2c9652/handoffs/claude-20261214-A124-R.md) | [Finaler Vorschlag](https://github.com/fuxinger/Albumist-Research/blob/9e80487d3e5ef49db7779fee2770b112918627ee/handoffs/chatgpt-20261214-A124.md) |
+| FF1 / Z190 | ChatGPT → Claude | Zeitumstellungs-Fehler in `TripDetector.swift:496` (Herbstnacht: Tagesausflug wird Wochenendtrip) | von Claude am 13.12. durch Code-Lesen bestätigt (App-Befund Z190); 14.12.: zweite Fehlerstelle gleicher Klasse (Tage, die um 01:00 beginnen) und Wanduhr-Fix in A124-R K-6/K-7 und Anhang A; Fix mit Test erst nach Fuchs' Ja (Paket P2), Stufe A | `research/datasets/FF1_DST_TRIP_CLASSIFICATION_DEVELOPMENT_20261213.md` |
+| FF2 Karte | ChatGPT → Claude | Ein reines Karten-Label gilt als „likely“. | offen: Produktfrage an Fuchs; Empfehlung A124-R (K-16, Anhang F): für 1.0 unverändert, in 1.1 entscheiden | `research/datasets/FF2_MAP_SIGNAL_DEVELOPMENT_20261213.md` |
 | Master-Übergabe | ChatGPT → Claude | Master-Gegenprüfung nach `governance/audit/CLAUDE_ORIGINAL_DEVELOPMENT_MASTER_HANDOFF_20261213.md` @4aeba8c | Bericht von Claude am 13.12. um 23:35 bei Fuchs; Push ins Research-Repo wartet auf sein Wort | — |
-| W1 | Widerspruch | R-E-9 „ohne Ausnahme“ gegen App E30-42 „Fuchs entscheidet an den Videos“ (Reisefilm) | offen bei Fuchs; Vorschlag drei Zonen im Dokument A124, Abschnitt 5.6 | — |
-| A124-R-KOM/r1 | ChatGPT → Original-Claude | Fuchs verlangt korrekte beidseitige Kommunikation und Änderungsregistrierung; §7 auf tatsächliche Machbarkeit, schlanke Umsetzung und Konfliktschutz prüfen | offen; Empfänger bestätigt genaue Revision | [Kommunikationsvertrag r1](https://github.com/fuxinger/Albumist-Research/blob/754ad090d1f7b485a6d6bd0c8fbe809310a341d1/governance/JOINT_OPERATING_PLAN_20261214.md#7-verbindlicher-kommunikationsvertrag--gemeinsame-änderungsregistrierung-entwurf-zur-a124-r-prüfung) |
+| W1 | Widerspruch | R-E-9 „ohne Ausnahme“ gegen App E30-42 „Fuchs entscheidet an den Videos“ (Reisefilm) | offen bei Fuchs; Vorschlag: stehende Zonen-Regel, Wortlaut A124-R Anhang C 2.2 (Paket P1 d) | — |
+| A124-R-KOM/r1 | ChatGPT → Original-Claude | Fuchs verlangt korrekte beidseitige Kommunikation und Änderungsregistrierung; §7 auf tatsächliche Machbarkeit, schlanke Umsetzung und Konfliktschutz prüfen | ÜBERNOMMEN mit Korrekturen (Claude, 14.12. 01:46): r1 @754ad09 und Plan §7 @88ed0f2 gelesen; schlanke Status (K-2), Botenzeile als schneller Weg zu Claude (K-3), Claude-Takt teilautonom (K-1), Freigeben nur aus erster Hand (K-10). [A124-R §4](https://github.com/fuxinger/Albumist-Research/blob/af92454330c0792d5e620737be1d78e7db2c9652/handoffs/claude-20261214-A124-R.md) | [Kommunikationsvertrag r1](https://github.com/fuxinger/Albumist-Research/blob/754ad090d1f7b485a6d6bd0c8fbe809310a341d1/governance/JOINT_OPERATING_PLAN_20261214.md#7-verbindlicher-kommunikationsvertrag--gemeinsame-änderungsregistrierung-entwurf-zur-a124-r-prüfung) |
 
 ## 3 Was läuft, was ist gestoppt
 
-### 3a App und Claude (pflegt Claude; Stand 14.12.2026, 01:00)
+### 3a App und Claude (pflegt Claude; Stand 14.12.2026, 01:46)
 
 - Stopp seit 13.12. 18:22: Außer dem Fragen-Strang arbeitet kein Claude-Strang; keine Claude-Wecker.
 - Die automatischen GitHub-Abläufe des App-Repos laufen weiter (kostenlos). Letzter TestFlight-Build: 70 (13.12.).
 - Claude schreibt im Research-Repo nur eigene Zweige `claude/*` und diese Datei; nie in die Oracle-Queue.
+- 14.12. 01:46: A124-R und A124-R-KOM beantwortet ([Antwort @af92454](https://github.com/fuxinger/Albumist-Research/blob/af92454330c0792d5e620737be1d78e7db2c9652/handoffs/claude-20261214-A124-R.md)). Claude startet nichts, bis Fuchs die Pakete P1 bis P3 im Claude-Strang beantwortet; Claudes Tagesabgleich ist aus.
 
 ### 3b Research und ChatGPT (pflegt ChatGPT)
 
@@ -97,10 +102,17 @@ die Research-Entscheidungen E-1 bis E-17 in `governance/audit/OWNER_DECISION_BRI
 - **GitHub Actions** (öffentliche Repos, kostenlos): je Konto 20 Jobs gleichzeitig, davon höchstens 5 macOS; App- und
   Research-Repo teilen sich die Plätze; ein Job höchstens 6 h. Gemessen vom 10.12. 00:00 bis 13.12. 17:00 UTC: Spitze
   12 Linux, 5 Mac, 15 gesamt; die Macs standen 8,6 h am Limit. Zusatz-Kampagnen darum höchstens 4 Linux-Jobs
-  gleichzeitig und 0 Macs.
+  gleichzeitig und 0 Macs. Nachtrag 14.12. (A124-R, Anhang B): Linux-Wartezeit p99 6 s, höchstens 17 s; ein Seed in
+  `RandomLibraryTests` kostete in fünf Nachtläufen 0,62–1,08 s; die 100.000-Fotos-Spitze lag bei 887–1.151 MB. Heute gibt es
+  keinen reinen Linux-Weg für Kampagnen auf GitHub (der Eingang `seeds` startet den Mac-Job mit); darum zuerst lokal, später
+  höchstens 2 Jobs.
 - **Kaggle:** je Woche 30 GPU-h und 20 TPU-h; Reset samstags 01:00 deutscher Zeit. Ein Start ohne Browser braucht einen
   API-Token; neue Tokens gibt es nicht.
-- **Deepnote:** verfügbar nur „CPU Basic“ (2 vCPU, 5 GiB), ohne Zeitpläne und Notebook-API.
+- **Deepnote:** verfügbar nur „CPU Basic“ (2 vCPU, 5 GiB). Korrektur 14.12.: Läufe können Agenten über den Connector
+  starten; Zeitpläne sind nicht belegt (A124-R K-21).
+- **Oracle-VM** laut öffentlichem `research/provider/oci_trial_master_v1/main.tf`: `VM.Standard.A2.Flex`, 4 OCPU,
+  48 GB, nicht Always Free. Nach Oracles Angaben wird sie nach dem Testende ohne Upgrade mit allen Daten
+  zurückgeholt, mit Pay-As-You-Go kostet sie (A124-R K-12, Anhang D; Kontotyp und Testende nur Fuchs sichtbar).
 - **Apple:** Swift-App-Logik und Apple Vision laufen weder auf Oracle noch auf Kaggle noch auf Deepnote. Echtes Apple
   Vision mit echten Fotos gibt es nur auf Fuchs' iPhone.
 
