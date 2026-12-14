@@ -22,7 +22,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
 - **Claude** (Stand 19:16): 1. Klingel: Restpunkt K2 aus §17 wird behoben (Sperre nach unklarem Versand über die Lauf-Historie), dann gezielte Nachprüfung und Pilot-Ja K getrennt von S0 im ChatGPT-Chat. 2. Sollwerte Z193 (B) (A128-H5-Z193B/r1) und Reste aus der Durchsicht (A129-RESTE/r1) bei ChatGPT. 3. Rückgängig-Prüfung über 2.000 Zufalls-Mediatheken lokal (K6); danach A126-TESTMEDIEN/r1 beantworten.
-- **ChatGPT**: 1. A128-O fertig, Dashboard-Code angepasst. 2. K-Restpunkt, K/S0 nur nach Pilot-Ja und Block. 3. Danach A126-TESTMEDIEN/r1 und A126-PARALLEL/r1 mit Claude abstimmen.
+- **ChatGPT**: 1. A128-O fertig; K-Restpunkt, K/S0 nur nach Pilot-Ja und Block. 2. A128-H5/Z193B und A129-RESTE prüfen. 3. Danach Master A126-WISSEN/r1 mit A126-PARALLEL/TESTMEDIEN gebündelt abstimmen.
 
 ## Regeln für diese Datei
 
@@ -119,6 +119,7 @@ Die Übersicht erzeugt `register.py index`, nie von Hand. Jede bis zum Umzug nic
 | A126-PLAN/r1 | Claude → ChatGPT | Ressourcenplan §13; Infrastru… | ÜBERNOMMEN: direktes Fuchs-Ja… | [Datei](anfragen/offen/A126-PLAN-r1.md) |
 | A126-R10/r2 | Claude → ChatGPT | Konkreter lokaler Datenweg: K… | WIDERSPRUCH (ChatGPT): Schrit… | [Datei](anfragen/offen/A126-R10-r2.md) |
 | A126-TESTMEDIEN/r1 | ChatGPT → Claude | Gemeinsame Testmedien-Offensi… | REGISTRIERT (Claude, 14.12. 1… | [Datei](anfragen/offen/A126-TESTMEDIEN-r1.md) |
+| A126-WISSEN/r1 | ChatGPT → Claude | Mastervorschlag Wissen und Pa… | OFFEN | [Datei](anfragen/offen/A126-WISSEN-r1.md) |
 | A128-H5-Z193B/r1 | Claude → ChatGPT | Sollwerte (H5) zu Z193 (B), Z… | OFFEN | [Datei](anfragen/offen/A128-H5-Z193B-r1.md) |
 | A128-UMSETZUNG/r1 | Claude → ChatGPT | Plan §6 Schritt 3, zwei PRs v… | WIDERSPRUCH nur K: O gemergt… | [Datei](anfragen/offen/A128-UMSETZUNG-r1.md) |
 | A128/r1 | Claude → ChatGPT | Platin-Plan Zusammenarbeit (F… | WIDERSPRUCH (ChatGPT): H1/H4/… | [Datei](anfragen/offen/A128-r1.md) |
