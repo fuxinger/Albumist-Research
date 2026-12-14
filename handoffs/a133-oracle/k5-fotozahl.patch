@@ -1,0 +1,21 @@
+diff --git a/Tests/AlbumistEngineTests/LoadTests.swift b/Tests/AlbumistEngineTests/LoadTests.swift
+index 2de6fb2..3d0ae74 100644
+--- a/Tests/AlbumistEngineTests/LoadTests.swift
++++ b/Tests/AlbumistEngineTests/LoadTests.swift
+@@ -35,6 +35,16 @@ struct LoadTests {
+                       limits: (first: .seconds(300), second: .seconds(60), peakMB: 1_500)) // measured: 54 s, 12 s, 563 MB
+     }
+ 
++    /// Campaign K5 (A133): one library of `ALBUMIST_LOAD_PHOTOS` photos in its own process, scaled from the
++    /// 100,000 above; time and memory are only reported (`LOAD_TIMING`, `LOAD_MEMORY`), no limit.
++    @Test(.enabled(if: ProcessInfo.processInfo.environment["ALBUMIST_LOAD_PHOTOS"] != nil))
++    func scaledPhotos() async throws {
++        let photos = ProcessInfo.processInfo.environment["ALBUMIST_LOAD_PHOTOS"].flatMap(Int.init) ?? 200_000
++        try await run(photos: photos, perDay: max(1, 45 * photos / 100_000), tripPerDay: max(1, 60 * photos / 100_000),
++                      albumCount: max(1, 500 * photos / 100_000), cloudShare: 0.8,
++                      limits: (first: .seconds(86_400), second: .seconds(86_400), peakMB: nil))
++    }
++
+     /// Highest resident memory of this process so far (Linux), in MB.
+     static func peakMemoryMB() -> Int? {
+         guard let status = try? String(contentsOfFile: "/proc/self/status", encoding: .utf8),

@@ -1,0 +1,438 @@
+diff --git a/Sources/AlbumistCore/Trips/TripDetector.swift b/Sources/AlbumistCore/Trips/TripDetector.swift
+index 89e8c13..38fe8bd 100644
+--- a/Sources/AlbumistCore/Trips/TripDetector.swift
++++ b/Sources/AlbumistCore/Trips/TripDetector.swift
+@@ -926,7 +926,7 @@ extension HabitualArea {
+             let arrivals = list.indices.filter { $0 == 0 || list[$0].timeIntervalSince(list[$0 - 1]) > Self.stayGap }.map { list[$0] }
+             for stay in stays(of: cluster, in: list, length: { $0 < Self.minimumHomeSpread }) {
+                 let around = arrivals.filter { abs($0.timeIntervalSince(stay.start)) <= RecurringPlaces.window }
+-                guard !RecurringPlaces.isRecurring(around),
++                guard !Z207Guard.keepsHabitual(around),
+                       stay.days.contains(where: { homesByDay[days[$0].day]?.contains(cluster) == true }),
+                       let before = nearestHabitualPlace(from: stay.days.lowerBound - 1, step: -1, until: stay.start.addingTimeInterval(-Self.returnHorizon)),
+                       let after = nearestHabitualPlace(from: stay.days.upperBound, step: 1, until: stay.end.addingTimeInterval(Self.returnHorizon)),
+@@ -1007,3 +1007,24 @@ struct HomeReference: Sendable {
+         }
+     }
+ }
++
++/// SCRATCH (Z207 measurement, never committed): the arrivals a place needs within a year to stay
++/// habitual; `ALBUMIST_Z207_GUARD` = 4 (main), 6, 8 or never.
++enum Z207Guard {
++    static let minimum: Int? = {
++        let value = ProcessInfo.processInfo.environment["ALBUMIST_Z207_GUARD"] ?? "4"
++        return value == "never" ? nil : (Int(value) ?? 4)
++    }()
++
++    static func keepsHabitual(_ starts: [Date]) -> Bool {
++        guard let minimum else { return false }
++        let sorted = starts.sorted()
++        guard sorted.count >= minimum else { return false }
++        var lo = 0
++        for hi in sorted.indices {
++            while sorted[hi].timeIntervalSince(sorted[lo]) > RecurringPlaces.window { lo += 1 }
++            if hi - lo + 1 >= minimum, sorted[hi].timeIntervalSince(sorted[lo]) >= RecurringPlaces.minimumSpan { return true }
++        }
++        return false
++    }
++}
+diff --git a/Tests/AlbumistEngineTests/Z207Cases.swift b/Tests/AlbumistEngineTests/Z207Cases.swift
+new file mode 100644
+index 0000000..725ab79
+--- /dev/null
++++ b/Tests/AlbumistEngineTests/Z207Cases.swift
+@@ -0,0 +1,143 @@
++import Foundation
++@testable import AlbumistEngine
++@testable import AlbumistCore
++import AlbumistTestSupport
++
++// SCRATCH (Z207 measurement, 14.12.2026): ChatGPT's 14 reference cases (A128-H5-Z207/r1) as
++// libraries, each with three kinds of home photographer. Never committed.
++enum Z207Cases {
++    typealias Case = Z207MeasureTests.Case
++
++    struct Density {
++        let name: String
++        let perDay: Int
++        let every: Int
++    }
++
++    struct Planned {
++        let start: String
++        let days: Int
++        let place: Int
++        let perDay: Int
++    }
++
++    static let home = Fixture.Places.munichHome
++    static let densities = [Density(name: "dicht", perDay: 2, every: 1), Density(name: "selten", perDay: 3, every: 5),
++                            Density(name: "sehr selten", perDay: 2, every: 10)]
++
++    static func at(_ km: Double, _ bearing: Double) -> GeoCoordinate { RandomLibraryTests.offset(home, km: km, bearing: bearing) }
++    static func day(_ base: String, plus days: Int) -> String { RandomLibraryTests.iso(RandomLibraryTests.day(base, plus: days)) }
++
++    static func answer(_ place: GeoCoordinate, _ kind: PersonalPlaceKind) -> RecurringPlaceAnswers {
++        RecurringPlaceAnswers(places: [PlaceAnswer(id: AlbumistID(), center: place, oftenHere: true, name: nil,
++                                                   answeredAt: Fixture.date("2024-01-01"), kind: kind)])
++    }
++
++    static func build(_ id: String, _ density: Density, places: [GeoCoordinate], stays: [Planned],
++                      answers: RecurringPlaceAnswers? = nil, note: String) -> Case {
++        var lib = LibraryBuilder()
++        let ranges = stays.map { ($0.start, day($0.start, plus: $0.days - 1)) }
++        lib.daily(from: "2023-06-01", to: "2026-03-31", at: home, perDay: density.perDay, everyNthDay: density.every, hour: 18, skipping: ranges)
++        for (stay, range) in zip(stays, ranges) {
++            lib.daily(from: range.0, to: range.1, at: places[stay.place], perDay: stay.perDay, hour: 9)
++        }
++        let intervals = places.indices.map { index in
++            stays.filter { $0.place == index }.map { stay in
++                DateInterval(start: Fixture.date(stay.start), end: Fixture.date(day(stay.start, plus: stay.days - 1)))
++            }
++        }
++        return Case(family: "cases", id: "\(id) | Zuhause \(density.name)\(answers == nil ? "" : " | mit Antwort")", assets: lib.assets,
++                    home: home, places: places, stays: intervals, answers: answers, note: note)
++    }
++
++    static func same(_ starts: [String], days: [Int], place: Int = 0, perDay: Int = 15) -> [Planned] {
++        zip(starts, days).map { Planned(start: $0.0, days: $0.1, place: place, perDay: perDay) }
++    }
++
++    static func every(_ first: String, step: Int, days: [Int], place: Int = 0, perDay: Int = 15) -> [Planned] {
++        days.enumerated().map { Planned(start: day(first, plus: $0.offset * step), days: $0.element, place: place, perDay: perDay) }
++    }
++
++    /// Nine weeks Monday to Thursday at the workplace, weekends at home.
++    static var commuting: [Planned] {
++        (0..<9).map { Planned(start: day("2024-09-02", plus: $0 * 7), days: 4, place: 0, perDay: 4) }
++    }
++
++    /// Moved on 1.7.2024 to `newHome` (one arrival), few photos there; visits to the old home every 45 days.
++    static func moved(_ density: Density, confirmed: Bool) -> Case {
++        let newHome = at(300, 0)
++        var lib = LibraryBuilder()
++        var visits: [(String, String)] = []
++        var cursor = "2024-08-10"
++        while cursor < "2026-03-25" {
++            visits.append((cursor, day(cursor, plus: 1)))
++            cursor = day(cursor, plus: 45)
++        }
++        lib.daily(from: "2023-06-01", to: "2024-06-30", at: home, perDay: 2, hour: 18)
++        lib.daily(from: "2024-07-01", to: "2026-03-31", at: newHome, perDay: density.perDay, everyNthDay: density.every, hour: 18, skipping: visits)
++        for visit in visits { lib.daily(from: visit.0, to: visit.1, at: home, perDay: 6, hour: 10) }
++        let settings = confirmed
++            ? HomeSettings(mode: .confirmed, confirmed: HomePlace(center: newHome, components: nil), confirmedFrom: Fixture.date("2024-07-01"),
++                           former: [FormerHome(place: HomePlace(center: home, components: nil), until: Fixture.date("2024-06-30"))])
++            : nil
++        let stays = visits.map { DateInterval(start: Fixture.date($0.0), end: Fixture.date($0.1)) }
++        // Here the old home is the "place" visited again and again; the new home is the "home".
++        return Case(family: "cases", id: "11 Zuhause bestätigt (1 Ankunft) | Zuhause \(density.name)\(confirmed ? " | mit Antwort" : "")",
++                    assets: lib.assets, home: newHome, places: [home], stays: [stays], homeSettings: settings,
++                    note: "Umzug 1.7.2024 an einen neuen Ort mit wenigen Fotos, Besuche am alten Ort alle 45 Tage")
++    }
++
++    static let all: [Case] = densities.flatMap { d -> [Case] in
++        let coast = at(700, 200), ski = at(180, 170), caravan = at(150, 300), cottage = at(400, 120)
++        let work = at(150, 330), season = at(300, 250), parents = at(150, 60), mixed = at(250, 90)
++        let window = at(500, 230), x = at(300, 45), shortTrips = at(200, 280)
++        let mixedStays = same(["2024-01-20", "2024-03-02", "2024-05-11", "2024-08-31", "2024-10-26"], days: [2, 3, 2, 3, 2], place: 0, perDay: 4)
++            + same(["2024-02-10", "2024-06-15", "2024-12-07"], days: [9, 9, 9], place: 1)
++        let mixedPlaces = [mixed, RandomLibraryTests.offset(mixed, km: 3, bearing: 45)]
++        return [
++            build("1 Küste 3×", d, places: [coast], stays: same(["2024-03-09", "2024-07-13", "2024-11-16"], days: [9, 9, 9]),
++                  note: "drei 9-Tage-Urlaube über 9 Monate; Soll: 3 Reisen"),
++            build("2 Ski 4×", d, places: [ski], stays: same(["2024-12-12", "2025-01-09", "2025-02-06", "2025-03-06"], days: [4, 4, 4, 4], perDay: 12),
++                  note: "vier 4-Tage-Skiurlaube im Winter; Soll: 4 Reisen"),
++            build("3 Küste 5×", d, places: [coast],
++                  stays: same(["2024-02-03", "2024-04-20", "2024-07-06", "2024-09-14", "2024-11-23"], days: [8, 8, 8, 8, 8]),
++                  note: "fünf Wochen an derselben Küste übers Jahr; Soll: 5 Reisen"),
++            build("4 Wohnwagen 6×", d, places: [caravan], stays: every("2024-01-12", step: 63, days: [5, 5, 5, 5, 5, 5], perDay: 10),
++                  note: "sechs 5-Tage-Aufenthalte am Campingplatz; Soll: 6 Reisen"),
++            build("5 Ferienhaus 7×", d, places: [cottage], stays: every("2024-01-06", step: 52, days: [3, 10, 5, 7, 4, 9, 6]),
++                  note: "sieben Aufenthalte 3 bis 10 Tage; Soll: 7 Reisen"),
++            build("6 Ferienhaus 8×", d, places: [cottage], stays: every("2024-01-06", step: 45, days: [5, 9, 6, 8, 7, 5, 9, 6]),
++                  note: "acht Aufenthalte 5 bis 9 Tage; Soll: 8 Reisen"),
++            build("7 Wochenpendeln 9×", d, places: [work], stays: commuting,
++                  note: "neun Wochen Montag bis Donnerstag am Arbeitsort; Soll: gewohnter Arbeitsort"),
++            build("7 Wochenpendeln 9×", d, places: [work], stays: commuting, answers: answer(work, .work),
++                  note: "wie oben, Arbeitsort als Arbeit bestätigt; Soll: gewohnter Arbeitsort, keine Reisen"),
++            build("8 Saisonarbeit 2×", d, places: [season], stays: same(["2024-05-01", "2025-05-01"], days: [70, 70], perDay: 4),
++                  note: "zwei Arbeitsblöcke von 10 Wochen; Soll: gewohnter Arbeitsort"),
++            build("8 Saisonarbeit 2×", d, places: [season], stays: same(["2024-05-01", "2025-05-01"], days: [70, 70], perDay: 4),
++                  answers: answer(season, .work), note: "wie oben, als Arbeit bestätigt; Soll: gewohnter Arbeitsort"),
++            build("9 Eltern 6×", d, places: [parents], stays: every("2024-01-12", step: 63, days: [5, 5, 5, 5, 5, 5], perDay: 10),
++                  note: "Zählprofil wie Wohnwagen, ohne Antwort; Soll: zunächst Reisen mit Rückfrage"),
++            build("9 Eltern 6×", d, places: [parents], stays: every("2024-01-12", step: 63, days: [5, 5, 5, 5, 5, 5], perDay: 10),
++                  answers: answer(parents, .parents), note: "wie oben, als Eltern bestätigt; Soll: gewohnter Ort, keine Reisen"),
++            build("10 Gemischt 8×", d, places: mixedPlaces, stays: mixedStays,
++                  note: "fünf Alltagsaufenthalte (p0) und drei 9-Tage-Urlaube (p1) unter 5 km; Soll: 3 Urlaube Reisen"),
++            build("10 Gemischt 8×", d, places: mixedPlaces, stays: mixedStays, answers: answer(mixed, .other),
++                  note: "wie oben, Ort bestätigt; Soll: 3 Urlaube Reisen, Alltag Routine"),
++            moved(d, confirmed: false),
++            moved(d, confirmed: true),
++            build("12 365-Tage-Fenster", d, places: [window], stays: same(["2024-02-01", "2024-05-11", "2024-08-19", "2025-02-01"], days: [5, 5, 5, 5]),
++                  note: "Ankünfte an Tag 0, 100, 200, 366; Soll: 4 Reisen"),
++            build("13 Abgrenzung 8 km", d, places: [x, RandomLibraryTests.offset(x, km: 8, bearing: 90)],
++                  stays: [Planned(start: "2024-03-02", days: 5, place: 0, perDay: 15), Planned(start: "2024-05-04", days: 5, place: 1, perDay: 15),
++                          Planned(start: "2024-07-06", days: 5, place: 0, perDay: 15), Planned(start: "2024-09-07", days: 5, place: 1, perDay: 15)],
++                  note: "je zwei Aufenthalte an X und Y, 8 km auseinander; Soll: 4 Reisen, zwei Gruppen"),
++            build("13 Abgrenzung 40 km", d, places: [x, RandomLibraryTests.offset(x, km: 40, bearing: 90)],
++                  stays: [Planned(start: "2024-03-02", days: 5, place: 0, perDay: 15), Planned(start: "2024-05-04", days: 5, place: 1, perDay: 15),
++                          Planned(start: "2024-07-06", days: 5, place: 0, perDay: 15), Planned(start: "2024-09-07", days: 5, place: 1, perDay: 15)],
++                  note: "je zwei Aufenthalte an X und Y, 40 km auseinander; Soll: 4 Reisen, zwei Gruppen"),
++            build("14 E30-50", d, places: [shortTrips], stays: same(["2024-03-02", "2024-06-08", "2024-09-14"], days: [2, 2, 2], perDay: 12),
++                  note: "drei 2-Tage-Aufenthalte in 196 Tagen; Soll: Ortsalbum nach E30-50, kein zweites Zuhause"),
++        ]
++    }
++}
+diff --git a/Tests/AlbumistEngineTests/Z207MeasureTests.swift b/Tests/AlbumistEngineTests/Z207MeasureTests.swift
+new file mode 100644
+index 0000000..7cbba48
+--- /dev/null
++++ b/Tests/AlbumistEngineTests/Z207MeasureTests.swift
+@@ -0,0 +1,245 @@
++import Foundation
++import Testing
++@testable import AlbumistEngine
++@testable import AlbumistCore
++import AlbumistStore
++import AlbumistTestSupport
++
++// SCRATCH (Z207 measurement, 14.12.2026): never committed. Runs libraries through the whole
++// pipeline with the guard of `ALBUMIST_Z207_GUARD` and writes one JSON line per library.
++@Suite("Z207 measurement (scratch)")
++struct Z207MeasureTests {
++    struct Case: Sendable {
++        var family: String
++        var id: String
++        var assets: [AssetSnapshot]
++        var home: GeoCoordinate
++        var places: [GeoCoordinate]
++        var stays: [[DateInterval]]
++        var answers: RecurringPlaceAnswers?
++        var homeSettings: HomeSettings?
++        var albums: [CollectionSnapshot] = []
++        var note: String
++    }
++
++    struct Row: Codable {
++        var family: String
++        var id: String
++        var note: String
++        var trips: [[String]]
++        var routineFolded: [String]
++        var questions: [[String]]
++        var kinds: [String: Int]
++        var stays: [Int]
++        var maxPerYear: [Int]
++    }
++
++    typealias Seeded = RandomLibraryTests.Seeded
++
++    static func ymd(_ date: Date) -> String { RandomLibraryTests.iso(date) }
++    static func day(_ base: String, plus days: Int) -> Date { RandomLibraryTests.day(base, plus: days) }
++    static func offset(_ c: GeoCoordinate, km: Double, bearing: Double) -> GeoCoordinate {
++        RandomLibraryTests.offset(c, km: km, bearing: bearing)
++    }
++
++    static func whereIs(_ ids: Set<AssetID>, _ c: Case, coords: [AssetID: GeoCoordinate]) -> String {
++        var counts: [String: Int] = [:]
++        for id in ids {
++            guard let point = coords[id] else { continue }
++            counts[label(point, c), default: 0] += 1
++        }
++        return counts.max { ($0.value, $1.key) < ($1.value, $0.key) }?.key ?? "none"
++    }
++
++    static func label(_ point: GeoCoordinate, _ c: Case) -> String {
++        if GeoMath.distance(point, c.home) <= 30_000 { return "home" }
++        for (i, place) in c.places.enumerated() where GeoMath.distance(point, place) <= 15_000 { return "p\(i)" }
++        return "other"
++    }
++
++    static func maxPerYear(_ stays: [DateInterval]) -> Int {
++        let starts = stays.map(\.start).sorted()
++        var best = 0, lo = 0
++        for hi in starts.indices {
++            while starts[hi].timeIntervalSince(starts[lo]) > RecurringPlaces.window { lo += 1 }
++            best = max(best, hi - lo + 1)
++        }
++        return best
++    }
++
++    static func run(_ c: Case) async throws -> Row {
++        let store = try AlbumistStore(url: nil)
++        let reader = InMemoryLibraryReader(assets: c.assets, inventory: CollectionInventory(c.albums))
++        var settings = OrganizationSettings()
++        settings.titleLanguage = .german
++        let pipeline = AnalysisPipeline(
++            store: store, reader: reader, analyzer: FakeContentAnalyzer(labels: { _ in [] }, text: { _ in "" }),
++            geocoder: FakeGeocoder(), map: DecisionLifecycleTests.map, conditions: FakeConditions(pauseAfterChecks: nil),
++            settings: settings, calendar: Fixture.calendar, time: ManualTime().source, batchSize: 200
++        )
++        if c.answers != nil || c.homeSettings != nil { try await pipeline.setHomeChange(home: c.homeSettings, places: c.answers) }
++        _ = try await pipeline.run()
++        let snapshot = try #require(try await pipeline.latestProposals())
++        let report = try await pipeline.recurringPlaceReport() ?? RecurringPlaceReport()
++        var coords: [AssetID: GeoCoordinate] = [:]
++        for asset in c.assets { if let point = asset.location { coords[asset.id] = point } }
++        let trips = snapshot.proposals.filter { $0.kind == .trip }.sorted { ($0.dateRange?.start ?? .distantPast) < ($1.dateRange?.start ?? .distantPast) }
++        var kinds: [String: Int] = [:]
++        for proposal in snapshot.proposals { kinds[String(describing: proposal.kind), default: 0] += 1 }
++        return Row(
++            family: c.family, id: c.id, note: c.note,
++            trips: trips.map { trip in
++                [trip.dateRange.map { ymd($0.start) } ?? "?", trip.dateRange.map { ymd($0.end) } ?? "?", trip.title,
++                 String(trip.assetIDs.count), whereIs(trip.assetIDs, c, coords: coords)]
++            },
++            routineFolded: snapshot.standIns.filter { $0.reason == .routineVisit }.map { whereIs($0.assetIDs, c, coords: coords) },
++            questions: report.candidates.map { [label($0.center, c), String($0.stayCount), String($0.tripIDs.count)] },
++            kinds: kinds,
++            stays: c.stays.map(\.count),
++            maxPerYear: c.stays.map(maxPerYear)
++        )
++    }
++
++    static func runAll(_ ids: [Int], width: Int = 4, make: @escaping @Sendable (Int) -> Case) async throws -> [Row] {
++        var rows: [Row] = []
++        try await withThrowingTaskGroup(of: Row.self) { group in
++            var next = 0
++            while next < min(width, ids.count) {
++                let id = ids[next]
++                group.addTask { try await run(make(id)) }
++                next += 1
++            }
++            while let row = try await group.next() {
++                rows.append(row)
++                if next < ids.count {
++                    let id = ids[next]
++                    group.addTask { try await run(make(id)) }
++                    next += 1
++                }
++            }
++        }
++        return rows
++    }
++
++    // MARK: Families
++
++    static func random(_ seed: Int) -> Case {
++        let library = RandomLibraryTests.library(seed: seed)
++        var rng = Seeded(state: UInt64(seed) &* 0x2545F4914F6CDD1D)
++        let home = RandomLibraryTests.homes[Int.random(in: 0..<RandomLibraryTests.homes.count, using: &rng)]
++        return Case(family: "random", id: String(seed), assets: library.assets, home: home, places: [], stays: [],
++                    albums: library.albums, note: library.description)
++    }
++
++    /// Holidays at one place `perYear` times a year in 2024 and 2025, home photos every `gap` days.
++    static func holiday(_ seed: Int) -> Case {
++        var rng = Seeded(state: UInt64(seed) &* 0x9E3779B97F4A7C15 ^ 0x5A07)
++        let home = RandomLibraryTests.homes[Int.random(in: 0..<RandomLibraryTests.homes.count, using: &rng)]
++        let gap = [1, 2, 3, 5, 7, 10][Int.random(in: 0..<6, using: &rng)]
++        let homePerDay = Int.random(in: 1...3, using: &rng)
++        let far = Bool.random(using: &rng)
++        let farAway = LoadTests.destinations.filter { GeoMath.distance($0, home) > 400_000 }
++        let place = far ? farAway[Int.random(in: 0..<farAway.count, using: &rng)]
++            : offset(home, km: Double.random(in: 80...250, using: &rng), bearing: Double.random(in: 0..<360, using: &rng))
++        let perYear = Int.random(in: 3...10, using: &rng)
++        var stays: [DateInterval] = []
++        var lib = LibraryBuilder()
++        var planned: [(String, String, Int)] = []
++        for year in ["2024-01-01", "2025-01-01"] {
++            let slot = 365 / perYear
++            for k in 0..<perYear {
++                let days = Int.random(in: 3...min(10, slot - 3), using: &rng)
++                let start = day(year, plus: k * slot + Int.random(in: 0...max(0, slot - days - 3), using: &rng))
++                let end = day(ymd(start), plus: days - 1)
++                planned.append((ymd(start), ymd(end), Int.random(in: 3...25, using: &rng)))
++                stays.append(DateInterval(start: start, end: end))
++            }
++        }
++        lib.daily(from: "2023-06-01", to: "2026-03-31", at: home, perDay: homePerDay, everyNthDay: gap, hour: 18,
++                  skipping: planned.map { ($0.0, $0.1) })
++        for stay in planned { lib.daily(from: stay.0, to: stay.1, at: place, perDay: stay.2, hour: 9) }
++        let note = "holiday seed \(seed): \(perYear)/year at \(far ? "far" : "near") place, home \(homePerDay)/day every \(gap) days"
++        return Case(family: "holiday", id: String(seed), assets: lib.assets, home: home, places: [place], stays: [stays], note: note)
++    }
++
++    /// Few photo days at home (random gaps, mean `gap` days), a family place every 30 days for 3 photo days (Fable K5).
++    static func sparseHome(_ seed: Int) -> Case {
++        let gaps = [6, 10, 14, 18, 22, 30, 40, 50]
++        let gap = gaps[(seed - 1) % gaps.count]
++        var rng = Seeded(state: UInt64(seed) &* 0x9E3779B97F4A7C15 ^ 0x5A08)
++        let home = RandomLibraryTests.homes[Int.random(in: 0..<RandomLibraryTests.homes.count, using: &rng)]
++        let family = offset(home, km: Double.random(in: 150...600, using: &rng), bearing: Double.random(in: 0..<360, using: &rng))
++        var lib = LibraryBuilder()
++        var stays: [DateInterval] = []
++        var visits: [(String, String)] = []
++        var cursor = day("2023-06-01", plus: Int.random(in: 0..<30, using: &rng))
++        while cursor < Fixture.date("2026-03-28") {
++            let end = day(ymd(cursor), plus: 2)
++            visits.append((ymd(cursor), ymd(end)))
++            stays.append(DateInterval(start: cursor, end: end))
++            cursor = day(ymd(cursor), plus: 30)
++        }
++        var homeDay = day("2023-06-01", plus: Int.random(in: 0..<gap, using: &rng))
++        while homeDay < Fixture.date("2026-03-31") {
++            if !stays.contains(where: { $0.start <= homeDay && homeDay <= $0.end }) {
++                lib.daily(from: ymd(homeDay), to: ymd(homeDay), at: home, perDay: Int.random(in: 1...3, using: &rng), hour: 18)
++            }
++            homeDay = day(ymd(homeDay), plus: Int.random(in: 1...(2 * gap - 1), using: &rng))
++        }
++        for visit in visits { lib.daily(from: visit.0, to: visit.1, at: family, perDay: Int.random(in: 3...8, using: &rng), hour: 10) }
++        let note = "sparse home seed \(seed): home photo day every \(gap) days on average, family 3 days every 30 days"
++        return Case(family: "sparse", id: String(seed), assets: lib.assets, home: home, places: [family], stays: [stays], note: note)
++    }
++
++    /// Home photos only in a few blocks a year (Fable K7), family two photo days every 30 days.
++    static func blocks(_ seed: Int) -> Case {
++        let occasions = [2, 3, 4, 5, 6, 8, 12]
++        let perYear = occasions[(seed - 1) % occasions.count]
++        var rng = Seeded(state: UInt64(seed) &* 0x9E3779B97F4A7C15 ^ 0x5A09)
++        let home = RandomLibraryTests.homes[Int.random(in: 0..<RandomLibraryTests.homes.count, using: &rng)]
++        let family = offset(home, km: Double.random(in: 150...600, using: &rng), bearing: Double.random(in: 0..<360, using: &rng))
++        var lib = LibraryBuilder()
++        var stays: [DateInterval] = []
++        var cursor = day("2023-06-01", plus: Int.random(in: 0..<30, using: &rng))
++        while cursor < Fixture.date("2026-03-28") {
++            let end = day(ymd(cursor), plus: 1)
++            stays.append(DateInterval(start: cursor, end: end))
++            lib.daily(from: ymd(cursor), to: ymd(end), at: family, perDay: Int.random(in: 3...8, using: &rng), hour: 10)
++            cursor = day(ymd(cursor), plus: 30)
++        }
++        for year in ["2023-06-01", "2024-06-01", "2025-06-01"] {
++            for _ in 0..<perYear {
++                let length = Int.random(in: 1...6, using: &rng)
++                var start = day(year, plus: Int.random(in: 0..<(300 - length), using: &rng))
++                while stays.contains(where: { $0.start <= day(ymd(start), plus: length) && start <= $0.end }) { start = day(ymd(start), plus: 3) }
++                lib.daily(from: ymd(start), to: ymd(day(ymd(start), plus: length - 1)), at: home, perDay: Int.random(in: 1...3, using: &rng), hour: 18)
++            }
++        }
++        let note = "blocks seed \(seed): home photos in \(perYear) blocks a year, family 2 days every 30 days"
++        return Case(family: "blocks", id: String(seed), assets: lib.assets, home: home, places: [family], stays: [stays], note: note)
++    }
++
++    // MARK: Runs
++
++    @Test func measure() async throws {
++        let env = ProcessInfo.processInfo.environment
++        let family = env["ALBUMIST_Z207_FAMILY"] ?? "random"
++        let count = env["ALBUMIST_Z207_COUNT"].flatMap(Int.init) ?? 20
++        let first = env["ALBUMIST_Z207_FIRST"].flatMap(Int.init) ?? 1
++        let out = env["ALBUMIST_Z207_OUT"] ?? "/tmp/z207-out.jsonl"
++        let ids = Array(first..<(first + count))
++        let rows: [Row]
++        switch family {
++        case "holiday": rows = try await Self.runAll(ids, make: Self.holiday)
++        case "sparse": rows = try await Self.runAll(ids, make: Self.sparseHome)
++        case "blocks": rows = try await Self.runAll(ids, make: Self.blocks)
++        case "cases": rows = try await Self.runAll(Array(0..<Z207Cases.all.count), make: { Z207Cases.all[$0] })
++        default: rows = try await Self.runAll(ids, make: Self.random)
++        }
++        let encoder = JSONEncoder()
++        encoder.outputFormatting = [.sortedKeys]
++        let lines = try rows.sorted { ($0.family, Int($0.id) ?? 0, $0.id) < ($1.family, Int($1.id) ?? 0, $1.id) }
++            .map { String(decoding: try encoder.encode($0), as: UTF8.self) }
++        try (lines.joined(separator: "\n") + "\n").write(toFile: out, atomically: true, encoding: .utf8)
++    }
++}
