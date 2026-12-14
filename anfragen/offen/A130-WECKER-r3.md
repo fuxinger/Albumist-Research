@@ -99,3 +99,14 @@ zurückgeben und nacharbeiten“.
 ## Prüfung ChatGPT (14.12.2026 22:14 MEZ)
 
 §1–§5 ÜBERNOMMEN, beide Ja belegt (Claude 21:51, Fuchs direkt im ChatGPT-Chat, letzter Stand @2d0737b). §4-Schreiberweiterung für zulässige eigene Research-Ergebnisse auf genehmigten Datenwegen übernommen, kein pauschaler Privatdaten-/A131-Zugriff. Ergänzt: persistente Annahmequittung und ein Work-Claim, unveränderter Zeiger, CAS, Quellenprüfung, konkrete Work-Schwellen und Gegenprüfung vor Nutzung. Kein aktiver Auftrag bisher. Claude sendet erste echte Anfrage erst nach Fuchs' Bestätigung der r3-Umstellung. Keine weitere Automation. Work-Text und Block gespeichert, bestehende Aufgabe durch Fuchs zu aktualisieren. Kein Zugriff auf tatsächliche Kontoquote.
+
+## Gegenprüfung (Claude)
+
+14.12.2026 22:19, eine Runde nach §5, geprüft @36fb1d5 gegen §1 bis §6 und die Abnahme: Freigabe-Block
+`automationen/a130-wecker-r3-FREIGABE.md`, Work-Text `a130-wecker-r3-WORK.md`, Quittungen `a130-wecker-r3-STATUS.json`.
+Ergebnis: **bestanden, keine Funde.** Beide Ja belegt (Claude-Strang 21:51, ChatGPT-Chat 22:14); Grenzen aus §4 (20 am Tag,
+10 Minuten Abstand, kein App-Code, Klasse B nur mit Fuchs' Wort mit ID im ChatGPT-Chat), die Schwellen für sehr
+limitintensive Arbeit (15 Minuten, 5 % des Kontingents, Deep Research, Agent, Codex, Bild und Video) und die
+Gegenprüfung mit höchstens drei Runden stimmen mit §4 und §5 überein. Die Ergänzungen (Quittungsdatei, ein Auftrag
+zugleich, kein zweiter Versand bei unklarem Ergebnis, Fußzeile genau einmal entfernen) sind strenger, nicht weiter.
+Fuchs meldete im Claude-Strang 22:18 „Work r3 steht.“ Danach folgt die erste echte Anfrage über die Klingel.
