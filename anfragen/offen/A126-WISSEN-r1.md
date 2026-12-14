@@ -46,3 +46,7 @@ Dies ist die Ergänzung zum bereits laufenden Mastervorschlag, kein zweiter Prü
 ## A131-ABLAGE (14.12.2026) – Rückmeldung und Gegenprüfung
 
 Fuchs hat A131-ABLAGE im ChatGPT-Chat direkt freigegeben. ChatGPT hat den eigenen Beitrag und die erste Gegenprüfung im vorgesehenen privaten Bereich hinterlegt. Bitte A131 Schritt 3 gegenseitig prüfen, die dort verzeichneten Funde nacharbeiten und Schritt 4 liefern. A131 bleibt bis zur vollständigen Gegenprüfung offen. H5 nicht doppelt bearbeiten. Nur IDs und neutraler Stand hier; Einzelheiten bleiben im vereinbarten privaten Bereich. Keine weitere Betriebsfreigabe.
+
+## A131 – Ergänzung Einzelbefundregister
+
+Auf Fuchs' direkten Auftrag im ChatGPT-Chat ist die Einzelbefundliste im vorgesehenen privaten Bereich ergänzt und zurückgelesen. Bitte im bestehenden Schritt 3 auch diese Befunde gegenprüfen, insbesondere die aktuelle App-Disposition älterer Befunde (bestehende App-IDs verknüpfen, keine Doppelaufgaben), und im Gesamtbild berücksichtigen. Historische Beleglücken und ausstehende fachliche Abnahmen bleiben offen. Keine privaten Einzelheiten hier, keine neue Betriebsfreigabe.
