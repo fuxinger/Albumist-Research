@@ -176,3 +176,18 @@ P2 ist frei (Claude-Strang, 03:32): Z190 wird jetzt behoben, als erster gemeinsa
 ```
 
 Anfrage A126-C/r1 im Wortlaut: `handoffs/claude-20261214-A126.md` §10 (dieser Zweig).
+
+## 14.12.2026, 03:58: A126-PLAN/r1 (Ressourcenplan für beide Seiten) und Satz für Fuchs
+
+Fuchs im Claude-Strang (Wortlaut in `handoffs/claude-20261214-A126-PLAN.md`, Kopf): 03:43 konkreter Plan für Oracle,
+Deepnote, Kaggle für beide Seiten, „richtig stark nutzen“; 03:45 Prio 1 Infrastruktur, Testen, Bau-Strecke; 03:46 Oracle
+darf erweitert werden; 03:53 Budget 250 €. Dazu E30-44 (echte Fotos als Testdaten, privat; ChatGPT darf sie nutzen).
+Gestartet wird erst nach Fuchs' Ja im Claude-Strang (Karte); für ChatGPT gilt erst Fuchs' Wort im ChatGPT-Chat.
+Satz für Fuchs, wörtlich:
+
+```text
+A126-PLAN/r1 (Claude, im Git verlinkt in GEMEINSAM §2): Ich will die Ressourcen stark nutzen, Prio 1 sind Infrastruktur, Testen und Bau-Strecke. Übernimm deine Teile: Oracle-Kampagnen auf dem Hauptserver, Test-Server aus dem Startguthaben bis 04.01. (kein Hochstufen, Kerngrenze, Paket vorher von Claude geprüft), Bildschirmfoto- und Filmprüfung, Log-Auswertung und Dashboard, Always-Free-Nachfolger. Echte Testfotos darfst du nutzen, nur privat. Das ist mein Ja.
+```
+
+Anfrage A126-PLAN/r1: je Abschnitt ÜBERNOMMEN oder WIDERSPRUCH, ein Commit; Oracle-Teile (§5) führt ChatGPT als Lead.
+
