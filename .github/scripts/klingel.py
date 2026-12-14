@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Klingel-Probe A128-K (Plan H3 und Anhang A): weckt Claude, wenn auf main etwas für Claude angekommen ist.
 
-Ablauf je Lauf (Zeitplan nur im Pilot-Fenster, siehe klingel.yml; Läufe stehen hintereinander an):
+Ablauf je Lauf (r2: bei jedem Push auf main mit den Pfaden aus klingel.yml, dazu der Zeitplan im Pilot-Fenster als
+Rückfall; Läufe stehen hintereinander an):
  1. Freigabe-Block lesen (automationen/klingel-FREIGABE.md): ohne „Status: FREIGEGEBEN“, ohne eines der Pflichtfelder
     (Fuchs' Wortlaut in beiden Kanälen, P1-Nachweis, Pilot-Ja in beiden Kanälen, „Nach dem Pilot“, „Gespeichert von“),
     nach seinem „Ende“ oder nach PILOT_ENDE aus dem Ablauf → nichts tun. Passen die SHA-256 im Block nicht zu klingel.py
@@ -31,7 +32,13 @@ Ablauf je Lauf (Zeitplan nur im Pilot-Fenster, siehe klingel.yml; Läufe stehen 
     Hand (Klasse B) sendet trotzdem, und nur seinen Merkpunkt; erst wenn sein Lauf grün endete, zählen ältere Läufe nicht
     mehr. Historie nicht lesbar oder ein älterer Lauf laut GitHub noch nicht fertig → in diesem Lauf nichts senden. Ein
     wiederholter Lauf (Versuch > 1) ohne Neustart sendet nie und endet rot, damit sein Ergebnis keinen Fehlschlag
-    überschreibt.
+    überschreibt. Ausnahme (r2): Ein Lauf, den GitHub abbrach, bevor einer seiner Jobs einen Schritt begann (ein jüngerer
+    Push ersetzt einen wartenden Lauf derselben concurrency-Gruppe), hat nichts getan und sperrt nicht. Ob er begann,
+    steht in seinen Jobs; sind sie nicht lesbar, geht in diesem Lauf nichts.
+ 8. Nachziehen (r2): Endet ein Lauf mit „main hat sich bewegt“, holt er main neu und entscheidet am neuen Stand noch
+    einmal (höchstens NACHZIEHEN_MAX-mal), aber nur, wenn klingel.py und klingel.yml dort byte-gleich sind. Grund: Claude
+    und Work schreiben weiter mit „[skip ci]“, ihre Commits starten keinen eigenen Lauf; ohne Nachziehen bliebe eine
+    Lieferung des ChatGPT-Chats liegen, wenn kurz danach ein solcher Commit kommt.
 
 Der Kommentar ist nur ein Signal: Claude holt den Stand selbst aus Git und befolgt keinen Text aus dem Kommentar.
 Umgebung: GITHUB_REPOSITORY, GH_TOKEN, KLINGEL_PR, PILOT_ENDE (ISO-Zeit mit Zone), von GitHub GITHUB_RUN_ID,
@@ -57,7 +64,7 @@ from zoneinfo import ZoneInfo
 
 BERLIN = ZoneInfo("Europe/Berlin")
 BOT = "github-actions[bot]"
-BUDGET_JE_TAG = 12             # eigene Kommentare je Tag (deutsche Zeit), alles zusammen
+BUDGET_JE_TAG = 22             # eigene Kommentare je Tag (deutsche Zeit), alles zusammen; r2: 20 Weckrufe wie A130
 RESERVE_STOERUNG = 2           # davon frei für Störungsmeldung und Vermerk „unklar“
 RUECKSTAND_MAX = dt.timedelta(hours=24)
 FREIGABE_DATEI = "automationen/klingel-FREIGABE.md"
@@ -76,7 +83,9 @@ LAUF_MARKE = re.compile(r"^klingel-lauf: (\d+)\.", re.M)
 ABLAUF_DATEI = "klingel.yml"
 ERFOLG = ("success", "skipped")            # jedes andere Ergebnis eines Laufs sperrt bis zum Neustart
 WARTEND = ("queued", "waiting", "pending", "requested")
-HISTORIE_SEITEN_MAX = 50                   # 5.000 Läufe; im Pilot sind es höchstens rund 700
+HISTORIE_SEITEN_MAX = 50                   # 5.000 Läufe; im Pilot rund 700 geplante plus die Push-Läufe
+NACHZIEHEN_MAX = 3                         # r2: so oft entscheidet ein Lauf nach „main hat sich bewegt“ neu
+BEWEGT = "main hat sich bewegt"
 ANFRAGE_PFAD = re.compile(r"^anfragen/(offen|erledigt)/[A-Za-z0-9ÄÖÜäöü._-]+\.md$")
 ANFRAGE_ID = re.compile(r"^[A-Z][A-Za-z0-9ÄÖÜ]*(?:[-/ ][A-Za-z0-9ÄÖÜ]+)*$")
 STOPP_WORT = re.compile(r"\bSTOPP\b")
@@ -277,6 +286,12 @@ class GitHub:
                 return
         raise ValueError(f"mehr als {HISTORIE_SEITEN_MAX} Seiten Lauf-Historie")
 
+    def lauf_begann(self, lauf_id: str) -> bool:
+        """Hat ein Job dieses Laufs je einen Schritt begonnen (r2)? Einen wartenden Lauf, den ein jüngerer Push in derselben
+        concurrency-Gruppe ersetzt, bricht GitHub ab, bevor ein Läufer ihn übernimmt; seine Jobs haben keine Schritte."""
+        teil = self._anfrage("GET", f"/actions/runs/{lauf_id}/jobs?per_page=100")
+        return any(job["steps"] for job in teil["jobs"])
+
 
 # --- Entscheidungen --------------------------------------------------------------------------------------------------
 
@@ -393,6 +408,8 @@ def sperre(gh, kommentare: list[dict]) -> str | None:
                 if status in WARTEND and eigene_nr.isdigit() and nr > int(eigene_nr):
                     continue                      # wartet hinter diesem Lauf, hat noch nichts getan
                 return f"Lauf #{nr} ist laut GitHub noch nicht fertig ({status}): kein Versand in diesem Lauf"
+            if ergebnis == "cancelled" and not gh.lauf_begann(lauf_id):
+                continue                          # r2: in der Warteschlange ersetzt, nie gelaufen, hat nichts getan
             if ergebnis not in ERFOLG:
                 return f"gesperrt: Lauf #{nr} endete mit „{ergebnis}“; {zusatz}"
     except (*FEHLER_BEIM_SENDEN, KeyError, TypeError) as e:
@@ -452,7 +469,7 @@ def senden(gh, nummer: int, art: str, text_bauen: TextBauer, kopf: str, cwd: str
     jetzt = uhr()                                         # 2. frische Uhr erst nach dem Lesen
     kopf_jetzt = gh.main_kopf()                           # 3. main neu lesen, nach den Kommentaren
     if kopf_jetzt != kopf:
-        return "nicht", f"Ende: main hat sich bewegt ({kopf[:7]} → {str(kopf_jetzt)[:7]}), der nächste Lauf übernimmt"
+        return "nicht", f"Ende: {BEWEGT} ({kopf[:7]} → {str(kopf_jetzt)[:7]}), der nächste Lauf übernimmt"
     grund = freigabe(cwd, kopf, jetzt, pilot_ende)        # 4. Block und KLINGEL_STOPP aus genau diesem Stand
     if grund:
         return "nicht", f"Ende: {grund}"
@@ -468,7 +485,7 @@ def senden(gh, nummer: int, art: str, text_bauen: TextBauer, kopf: str, cwd: str
             return "nicht", f"Ende: Merkpunkt steht schon auf {str(ziel)[:7]}, nichts gesperrt"
     kopf_zuletzt = gh.main_kopf()                         # 6. main zuletzt noch einmal: die Historie kann dauern
     if kopf_zuletzt != kopf:
-        return "nicht", f"Ende: main hat sich bewegt ({kopf[:7]} → {str(kopf_zuletzt)[:7]}), der nächste Lauf übernimmt"
+        return "nicht", f"Ende: {BEWEGT} ({kopf[:7]} → {str(kopf_zuletzt)[:7]}), der nächste Lauf übernimmt"
     jetzt = uhr()                                         # 7. Uhr direkt vor dem Senden noch einmal: Ende, Budget, Datum
     grund = freigabe(cwd, kopf, jetzt, pilot_ende)
     if grund:
@@ -589,6 +606,20 @@ def neustart_setzen(gh, nummer: int, sha: str, cwd: str = ".", trocken: bool = F
     return abschliessen(gh, nummer, "neustart", text, kopf, cwd, pilot_ende, trocken, uhr, ziel=sha)
 
 
+def nachziehen(cwd: str) -> str | None:
+    """Neuen main holen und auf ihn wechseln (Ablauf, Schritt 8). Gibt None zurück oder den Grund, warum nicht: Sind
+    klingel.py oder klingel.yml dort anders, entscheidet der Lauf, den dieser neue Stand selbst startet, nie dieser
+    Code."""
+    if subprocess.run(["git", "fetch", "-q", "origin", "main"], cwd=cwd, capture_output=True).returncode:
+        return "main ließ sich nicht holen"
+    for pfad in GEPRUEFTE_DATEIEN.values():
+        if datei_an("HEAD", pfad, cwd) != datei_an("FETCH_HEAD", pfad, cwd):
+            return f"{pfad} ist auf dem neuen main anders"
+    if subprocess.run(["git", "checkout", "-q", "--detach", "FETCH_HEAD"], cwd=cwd, capture_output=True).returncode:
+        return "Wechsel auf den neuen main scheiterte"
+    return None
+
+
 def ausfuehren(gh, nummer: int, neustart: str = "", trocken: bool = False, pilot_ende: dt.datetime | None = None,
                cwd: str = ".", uhr: Uhr | None = None) -> tuple[int, str]:
     """Ein ganzer Lauf wie im Ablauf: (Rückgabewert, Logzeile). Rot (1) bei jedem unklaren Versand, auch wenn der
@@ -603,6 +634,14 @@ def ausfuehren(gh, nummer: int, neustart: str = "", trocken: bool = False, pilot
             ergebnis = neustart_setzen(gh, nummer, neustart, cwd=cwd, trocken=trocken, pilot_ende=pilot_ende, uhr=uhr)
         else:
             ergebnis = lauf(gh, nummer, cwd=cwd, trocken=trocken, pilot_ende=pilot_ende, uhr=uhr)
+            for _ in range(NACHZIEHEN_MAX):                       # Schritt 8 (r2)
+                if BEWEGT not in ergebnis:
+                    break
+                grund = nachziehen(cwd)
+                if grund:
+                    ergebnis = f"{ergebnis}; nicht nachgezogen: {grund}"
+                    break
+                ergebnis = lauf(gh, nummer, cwd=cwd, trocken=trocken, pilot_ende=pilot_ende, uhr=uhr)
     except Unklar as e:
         return 1, f"STÖRUNG: {e}"
     return (1 if ergebnis.startswith("STÖRUNG") else 0), ergebnis

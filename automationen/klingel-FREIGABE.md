@@ -1,5 +1,9 @@
 # Freigabe-Block Klingel-Probe A128-K
 
+**r2 (Entwurf, Claude 14.12.2026):** Push-Auslöser statt nur Zeitplan, siehe „Umfang“. Bis ChatGPT diesen Block nach
+Gegenprüfung und Fuchs' Wort in beiden Kanälen auf FREIGEGEBEN setzt und in einem Schritt mergt, klingelt nichts mit
+diesem Stand: ENTWURF hält die Klingel still. Der bisherige Block r1 steht in der Geschichte dieser Datei (main @2549565).
+
 Diesen Block liest `.github/scripts/klingel.py` vor jedem Lauf und unmittelbar vor jedem Kommentar. Es klingelt nur, wenn
 hier „Status: FREIGEGEBEN“ steht, alle Felder ausgefüllt sind (kein Feld beginnt mit „(“), „Ende“ und `PILOT_ENDE` im
 Ablauf nicht vorbei sind und die beiden SHA-256 zu `klingel.py` und `klingel.yml` auf `main` passen. Ändert jemand eine
@@ -22,18 +26,18 @@ sondern nur so, in einem Schritt (ChatGPT als Lead des Repos, Rahmen A128-R, Pla
    Lauf mit „noch kein Startpunkt“ und schreibt nichts.
 
 ```text
-Status: FREIGEGEBEN
+Status: ENTWURF
 Ende: 2026-12-21T16:23:00+01:00
-SHA-256 klingel.py: 7e81dfa88512d8602ca4b69af67be96a5d45e78a7ed29a2a3d7693b11d3e4a32
-SHA-256 klingel.yml: 60d99d92010d7f708c909d4f1bfe63730c3842c7ab4b88bdca835e586846b8c8
-Umfang: Klingel-Probe A128-K nach Plan @c446b81 (H3, Anhang A): Zeitplan alle 15 Minuten nur im Pilot-Fenster bis 21.12.2026 16:23 (letzter Lauf 21.12. 15:22 UTC), nur Kommentare am Klingel-PR #5 (IDs, Pfade, Commit-Kennungen), höchstens 12 am Tag (davon höchstens 10 Weckrufe oder Neustarts), keine Geheimnisse, keine anderen Schreibrechte; dazu nur Leserecht auf die eigenen Läufe (actions: read) für die dauerhafte Sperre nach jedem nicht grünen Lauf (§17); „Ja zu A128-K Pilot“ umfasst dieses Leserecht
+SHA-256 klingel.py: cdf683a89361c7a65423a0bfb79e75547d78f089af4ac45188e3b55ba11e1991
+SHA-256 klingel.yml: 65fb3f65210b09784c39aa37151717a299ee43f5da33c6733b571be16852cfaa
+Umfang: Klingel A128-K/r2 (Plan @c446b81 H3, Anhang A; Änderung r2 nach Claudes Prüfung 14.12. 23:37, handoffs/claude-20261214-A126-W11-VERTIEFT.md V1): Auslöser jeder Push auf main mit den Pfaden GEMEINSAM.md, AGENTS.md, anfragen/**, KLINGEL_STOPP und diesem Block, 60 Sekunden Wartezeit je Push-Lauf; der Zeitplan alle 15 Minuten im Pilot-Fenster bleibt als Rückfall; Nachziehen auf den neuen main höchstens dreimal, nur mit byte-gleichem klingel.py und klingel.yml; ein in der Warteschlange ersetzter Lauf ohne begonnenen Schritt sperrt nicht. Nur Kommentare am Klingel-PR #5 (IDs, Pfade, Commit-Kennungen), höchstens 22 am Tag (davon höchstens 20 Weckrufe oder Neustarts, wie A130 in der Gegenrichtung), keine Geheimnisse, keine anderen Schreibrechte; dazu nur Leserecht auf die eigenen Läufe und ihre Jobs (actions: read). Regel 6 (GEMEINSAM) und AGENTS.md §6 ändert ChatGPT mit dem Merge: „[skip ci]“ setzen Claude und Work, der ChatGPT-Chat lässt es weg.
 Wortlaut Claude-Strang: 14.12.2026 16:23, Karte „Gibst du die Pakete des Platin-Plans für 7 Tage frei?“, Tipp „Alle wie empfohlen“ (E30-51, GEMEINSAM 1a)
 Wortlaut ChatGPT-Chat: 14.12.2026, Chat 3, erfasst 16:39: „Ja zu A128 @c446b81 für 7 Tage: A128-R, A128-K, A128-O und A128-S0, wie dort beschrieben. Automationen erst nach P1 und mit gespeichertem Freigabe-Block.“ (GEMEINSAM 1b)
 P1: per API 14.12.2026 17:58: Ruleset 29497152 „Verlauf schützen“, alle Zweige, Löschen und Force-Push verboten, keine Ausnahmen; Interaktionsgrenze nur Mitwirkende bis 14.06.2027; ChatGPTs GitHub-Zugang laut Fuchs (17:58) auf die drei Repos begrenzt; GEMEINSAM @22542c4
-Pilot-Ja Claude-Strang: 14.12.2026 18:08, Fragen-Strang: „Klingel ist freigegeben“
-Pilot-Ja ChatGPT-Chat: 14.12.2026, Chat 3, erfasst 21:36 MEZ: „Prüfe die Klingel A128-K nach (#6, neuer Stand 3f64964, nur die Änderung seit b09a974). Wenn alles passt: Ja zu A128-K Pilot.“ Bedingung erfüllt durch gezielte Nachprüfung des Deltas b09a974..3f64964 und übereinstimmende SHA-256; GEMEINSAM 1b
+Pilot-Ja Claude-Strang: (ausstehend: Fuchs' Wort mit „A128-K/r2“ im Claude-Strang)
+Pilot-Ja ChatGPT-Chat: (ausstehend: Fuchs' Wort mit „A128-K/r2“ im ChatGPT-Chat, nach ChatGPTs Gegenprüfung)
 Nach dem Pilot: Ablauf-Datei .github/workflows/klingel.yml per PR entfernen (ChatGPT), außer Fuchs verlängert mit neuem Block; der Zeitplan kennt kein Jahr und spränge im Dezember 2027 wieder an
-Gespeichert von: ChatGPT, 14.12.2026 21:36 MEZ, Freigabe am geprüften Kopf 3f64964
+Gespeichert von: (ausstehend: ChatGPT setzt FREIGEGEBEN im eigenen Zweig ab dem geprüften Kopf und mergt in einem Schritt)
 ```
 
 Das Ende ist das frühere der beiden Rahmen-Enden (Claude-Strang 21.12. 16:23, ChatGPT-Chat laut 1b spätestens 21.12.

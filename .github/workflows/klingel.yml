@@ -1,16 +1,28 @@
 # Klingel-Probe A128-K (Plan handoffs/claude-20261214-A128-PLATIN-PLAN.md @c446b81, H3 und Anhang A).
 # Weckt Claude über einen Kommentar am gesperrten Klingel-PR, wenn auf main etwas für Claude angekommen ist.
 # Merge = Start: nur zusammen mit „Status: FREIGEGEBEN“ in automationen/klingel-FREIGABE.md (Pilot-Ja in beiden Kanälen,
-# P1-Nachweis) nach main, nie mit ENTWURF. Danach läuft der Zeitplan nur im Pilot-Fenster (unten, UTC) und klingelt nur,
-# solange der Block gilt, sein Ende und PILOT_ENDE nicht vorbei sind und die SHA-256 im Block zu klingel.py und dieser
-# Datei passen. Bremsen: Datei KLINGEL_STOPP auf main; ganz ohne Läufe: Ablauf in GitHub deaktivieren oder Datei entfernen.
+# P1-Nachweis) nach main, nie mit ENTWURF. r2: Auslöser ist jeder Push auf main mit den Pfaden unten (Commits des
+# ChatGPT-Chats ohne „[skip ci]“; Claude und Work schreiben weiter mit „[skip ci]“, die Klingel zieht nach), der Zeitplan
+# im Pilot-Fenster bleibt als Rückfall, denn GitHub startet Zeitpläne in diesem Konto oft Stunden zu spät oder gar nicht
+# (App-BEFUNDE Z29, Z43; der Zeitplan allein lief vom Merge 21:37 bis 23:26 kein einziges Mal). Klingeln nur, solange der
+# Block gilt, sein Ende und PILOT_ENDE nicht vorbei sind und die SHA-256 im Block zu klingel.py und dieser Datei passen.
+# Bremsen: Datei KLINGEL_STOPP auf main; ganz ohne Läufe: Ablauf in GitHub deaktivieren oder Datei entfernen.
 # cron kennt kein Jahr: Nach dem Pilot entfernt ChatGPT diese Datei (Pflicht im Block), außer Fuchs verlängert mit neuem
-# Block. Nur Zeitplan, kein Push-Auslöser („[skip ci]“ bleibt). Jeder Start von Hand ist Klasse B (Fuchs' Wort mit ID).
+# Block. Jeder Start von Hand ist Klasse B (Fuchs' Wort mit ID). Ein Push-Lauf wartet erst 60 Sekunden, damit mehrere
+# Commits einer Sitzung zusammen ankommen; ein dabei ersetzter wartender Lauf sperrt nicht (klingel.py, Schritt 7).
 # Jeder nicht grüne Lauf (rot, abgebrochen, Zeitlimit) sperrt alle automatischen Kommentare, bis ein Neustart von Hand
 # grün endet; ein Re-run ohne Neustart sendet nie und endet rot. Dafür liest die Klingel die eigenen Läufe (actions: read).
 name: Klingel A128-K
 on:
-  schedule:
+  push:                            # r2: Ereignis statt Zeitplan; nur main und nur, was klingel.py liest
+    branches: [main]
+    paths:
+      - 'GEMEINSAM.md'
+      - 'AGENTS.md'
+      - 'anfragen/**'
+      - 'KLINGEL_STOPP'
+      - 'automationen/klingel-FREIGABE.md'
+  schedule:                        # Rückfall, falls ein Push-Lauf ausbleibt
     # Pilot-Fenster bis 21.12.2026, 16:23 deutscher Zeit (= 15:23 UTC): letzter geplanter Lauf 21.12. 15:22 UTC.
     - cron: '7,22,37,52 * 14-20 12 *'
     - cron: '7,22,37,52 0-14 21 12 *'
@@ -39,6 +51,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
+      - name: Bei einem Push kurz warten, damit mehrere Commits zusammen ankommen
+        if: github.event_name == 'push'
+        run: sleep 60
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
