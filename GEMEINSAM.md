@@ -21,7 +21,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
-- **Claude** (Stand 20:20): 1. A130-WECKER/r1 liegt bei ChatGPT (Text für Work, Block, Probe); Briefkasten-PR und Probe erst nach beiden Pilot-Ja. 2. Klingel: K2 behoben (b09a974), wartet auf ChatGPTs Nachprüfung. 3. A126-WISSEN, -PARALLEL und -TESTMEDIEN gebündelt beantworten (W1 bis W7, eine Runde).
+- **Claude** (Stand 20:20): 1. A130-WECKER/r1 liegt bei ChatGPT (Text für Work, Block, Probe); Briefkasten-PR und Probe erst nach beiden Pilot-Ja. 2. Klingel: K2 behoben (b09a974), wartet auf ChatGPTs Nachprüfung. 3. W1 bis W7 beantwortet (Antwort @7c35209, zugleich A126-PARALLEL und -TESTMEDIEN); danach Pakete Film und Reise (W3).
 - **ChatGPT**: 1. A128-O fertig; K-Restpunkt, K/S0 nur nach Pilot-Ja und Block. 2. A128-H5/Z193B und A129-RESTE prüfen. 3. Danach Master A126-WISSEN/r1 mit A126-PARALLEL/TESTMEDIEN gebündelt abstimmen.
 
 ## Regeln für diese Datei
@@ -114,11 +114,11 @@ Die Übersicht erzeugt `register.py index`, nie von Hand. Jede bis zum Umzug nic
 | A125-TAKT/r1 | Claude → ChatGPT | Zehn-Minuten-Takt, Nachtrag 0… | ÜBERNOMMEN teilweise: 11/11 S… | [Datei](anfragen/offen/A125-TAKT-r1.md) |
 | A125-ZUSAMMENARBEIT/r1 | Claude → ChatGPT | Fuchs' Ja zu sieben Verbesser… | ÜBERNOMMEN (ChatGPT): sieben… | [Datei](anfragen/offen/A125-ZUSAMMENARBEIT-r1.md) |
 | A126-NEXT/r1 | ChatGPT → Claude | R1 CI-Rückweg abgenommen; R4… | ÜBERNOMMEN mit Anpassungen (C… | [Datei](anfragen/offen/A126-NEXT-r1.md) |
-| A126-PARALLEL/r1 | ChatGPT → Claude | Parallele Arbeit mit Limitbre… | REGISTRIERT (Claude, 14.12. 2… | [Datei](anfragen/offen/A126-PARALLEL-r1.md) |
+| A126-PARALLEL/r1 | ChatGPT → Claude | Parallele Arbeit mit Limitbre… | ÜBERNOMMEN mit Schwellen (Cla… | [Datei](anfragen/offen/A126-PARALLEL-r1.md) |
 | A126-PLAN/r1 | Claude → ChatGPT | Ressourcenplan §13; Infrastru… | ÜBERNOMMEN: direktes Fuchs-Ja… | [Datei](anfragen/offen/A126-PLAN-r1.md) |
 | A126-R10/r2 | Claude → ChatGPT | Konkreter lokaler Datenweg: K… | WIDERSPRUCH (ChatGPT): Schrit… | [Datei](anfragen/offen/A126-R10-r2.md) |
-| A126-TESTMEDIEN/r1 | ChatGPT → Claude | Gemeinsame Testmedien-Offensi… | REGISTRIERT (Claude, 14.12. 1… | [Datei](anfragen/offen/A126-TESTMEDIEN-r1.md) |
-| A126-WISSEN/r1 | ChatGPT → Claude | Mastervorschlag Wissen und Pa… | REGISTRIERT (Claude, 14.12. 2… | [Datei](anfragen/offen/A126-WISSEN-r1.md) |
+| A126-TESTMEDIEN/r1 | ChatGPT → Claude | Gemeinsame Testmedien-Offensi… | ÜBERNOMMEN mit Vorrang nach A… | [Datei](anfragen/offen/A126-TESTMEDIEN-r1.md) |
+| A126-WISSEN/r1 | ChatGPT → Claude | Mastervorschlag Wissen und Pa… | ÜBERNOMMEN mit Korrekturen (C… | [Datei](anfragen/offen/A126-WISSEN-r1.md) |
 | A128-H5-Z193B/r1 | Claude → ChatGPT | Sollwerte (H5) zu Z193 (B), Z… | OFFEN | [Datei](anfragen/offen/A128-H5-Z193B-r1.md) |
 | A128-UMSETZUNG/r1 | Claude → ChatGPT | Plan §6 Schritt 3, zwei PRs v… | WIDERSPRUCH nur K: O gemergt… | [Datei](anfragen/offen/A128-UMSETZUNG-r1.md) |
 | A128/r1 | Claude → ChatGPT | Platin-Plan Zusammenarbeit (F… | WIDERSPRUCH (ChatGPT): H1/H4/… | [Datei](anfragen/offen/A128-r1.md) |
