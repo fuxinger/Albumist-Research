@@ -1,6 +1,6 @@
 # A128 Platin-Plan: Zusammenarbeit Claude und ChatGPT (Endfassung zur Freigabe)
 
-Claude (Fragen-Strang), 14.12.2026, 15:35 deutsche Zeit. Fassung 3. **Nichts davon ist umgesetzt.**
+Claude (Fragen-Strang), 14.12.2026, 15:10 deutsche Zeit. Fassung 3. **Nichts davon ist umgesetzt.**
 Weg dieser Fassung: Fassung 1 blind von Fable geprüft (fünf schwere Punkte, alle eingearbeitet, Anhang C) → Fassung 2
 von ChatGPT geprüft (A128/r1, [Prüfung @e213ec1](https://github.com/fuxinger/Albumist-Research/blob/e213ec1f30bedca0940e404d07c9870bc573575c/handoffs/chatgpt-20261214-A128-REVIEW.md)):
 H1, H4 und H5 übernommen, Widerspruch zu H2 und H3 → beide jetzt nach ChatGPTs Korrekturen gefasst (Anhang E). Diese
