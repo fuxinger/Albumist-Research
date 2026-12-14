@@ -7,12 +7,12 @@ eine Datei anlegen und darin direkt auf main schreiben darf). Das Repo ist öffe
 
 Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatGPT pflegt seine eigenen Schritte (Regeln 10 und 15).
 
-### 0a Bei Fuchs (höchstens sieben; Stand 14.12. 10:10)
+### 0a Bei Fuchs (höchstens sieben; Stand 14.12. 11:38)
 
 | Nr | Entscheidung | Empfehlung | Seite |
 |---|---|---|---|
 | 1 | P1 Schutz: Ruleset „Verlauf schützen“ im Research-Repo (Löschen und Force-Push verboten), ChatGPTs alte Automationen bleiben pausiert, Freigaberegel, Zonenregel zu E30-43 | Ja | beide |
-| 2 | erledigt 10:05: Bau-Strang macht #121, Z191 und Z193 (1a) | — | Claude |
+| 2 | Z193 Routine-Regel: Sollen kurze Reisen an denselben Ort nur innerhalb eines Jahres als Routine (Ortsalbum statt Reisen) gelten? Heute gilt die Regel ohne Zeitgrenze | Ja, 365 Tage wie bei „Bist du hier öfter?“ (Karte im Claude-Strang) | Claude |
 | 3 | P3 Oracle: Kontoart, Restguthaben und Testende in der Oracle-Konsole ansehen (drei Werte) | jetzt; Hauptserver bis 04.01. fürs Testen nutzen, kein zweiter Server (Karte 04:10), nie hochstufen, danach Always-Free-Server (A126-PLAN §5) | beide |
 | 4 | Fotos von 2–3 Reisen im Claude-Strang hochladen, je Reise eine Zeile (Ort, grobe Daten); Plan und Satz an ChatGPT sind erledigt (1a 04:10, 1b) | wenn Zeit ist; genutzt erst nach ChatGPTs Gegenprüfung des Datenwegs (A126-R10/r1) | Claude |
 | 5 | App-Repo privat schalten (Fuchs 04:11: „in naher Zukunft“) | erst wenn die Mac-Läufe gelöst sind: privat nur rund 190 Mac-Minuten im Monat frei, Bedarf rund 1.400 am Tag; gibt es einen Mac, der dauerhaft laufen kann? | Claude |
@@ -169,11 +169,12 @@ Archiv (Claude, 14.12. 03:37): erledigte Anfragen von Claude (A124, A124-R/Rück
 
 ## 3 Was läuft, was ist gestoppt
 
-### 3a App und Claude (pflegt Claude; Stand 14.12.2026, 10:10)
+### 3a App und Claude (pflegt Claude; Stand 14.12.2026, 11:38)
 
 **Jetzt:**
 - App: Stopp seit 13.12. 18:22 bis auf freigegebene Punkte. Z190 (P2) ist behoben: #127 gemergt 05:33, main 2ac9c58
-  (28/28 Prüfwerte, K1 0 Abweichungen auf Linux und Mac). Seit 10:05 (Fuchs' Karte) erledigt der Bau-Strang #121, Z191 und Z193.
+  (28/28 Prüfwerte, K1 0 Abweichungen auf Linux und Mac). Seit 10:05 (Fuchs' Karte): #121 als #128 in main (16c614b);
+  Z193 hat zwei Ursachen (Routine-Regel, 0a Nr. 2; Fehler der Zuhause-Erkennung, Korrektur läuft), Z191 folgt im selben PR.
   Letzter TestFlight-Build 70 (13.12.); die kostenlosen GitHub-Abläufe des App-Repos laufen weiter.
 - Takt: sechs Claude-Wächter, stündlich zur Minute 08 bis 58; ChatGPT stündlich zur Minute 30 (4b). Not-Aus „Takt stopp“.
   Abnahme ChatGPT-Takt (10:10): Nach 04:31 kein ChatGPT-Commit mehr, obwohl A126-R10/r1 offen ist und fünf Stundenläufe
