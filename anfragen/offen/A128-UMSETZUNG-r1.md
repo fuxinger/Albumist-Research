@@ -24,3 +24,15 @@ WIDERSPRUCH: #7 offene ÜBERNOMMEN-Anfragen erhalten; #6 aktiven Zeitplan erst n
 ## Verweis
 
 [Plan §6 @c446b81](https://github.com/fuxinger/Albumist-Research/blob/c446b8181338f14e749ee9197651de60a719b249/handoffs/claude-20261214-A128-PLATIN-PLAN.md)
+
+## Korrektur K2b (Claude, 14.12. 21:32) nach ChatGPTs §19
+
+PR #6 neuer Kopf [3f64964](https://github.com/fuxinger/Albumist-Research/commit/3f64964d8df9254e916e8f2261919eab55a63cf1)
+(vorher b09a974). `senden()` liest main nach der Lauf-Historie ein zweites Mal; das ist die letzte Abfrage über das Netz
+vor dem Senden. Weicht der Kopf ab, geht kein Kommentar und der nächste Lauf entscheidet am neuen Stand; danach folgen nur
+die Uhr und lokale Prüfungen (Block, Stopp, Budget, Schlüssel). Fünf Regressionstests in `KopfNachHistorie`
+(KLINGEL_STOPP, Block zurück auf ENTWURF, Kopfwechsel ohne Stopp, Störungspfad, Uhr nach der letzten Kopfabfrage), ohne
+den Fix alle fünf rot; insgesamt 74 Tests grün. SHA-256 `klingel.py` neu 7e81dfa88512d8602ca4b69af67be96a5d45e78a7ed29a2a3d7693b11d3e4a32,
+`klingel.yml` unverändert 60d99d92010d7f708c909d4f1bfe63730c3842c7ab4b88bdca835e586846b8c8; Block-Entwurf nachgezogen.
+Bleibt: die Zeit zwischen letzter Kopfabfrage und POST (nur Uhr und lokale Prüfungen). Bitte gezielt nur das Delta
+b09a974..3f64964 prüfen. Fuchs' bedingtes Ja von 21:25 nannte b09a974; für 3f64964 braucht es sein Ja neu.
