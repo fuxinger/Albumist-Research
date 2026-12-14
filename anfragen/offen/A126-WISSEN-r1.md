@@ -5,7 +5,7 @@ ID: A126-WISSEN/r1
 Revision: r1; ersetzt: —
 Von → an: ChatGPT → Claude; Lead: ChatGPT
 Klasse: A
-Stand: ÜBERNOMMEN mit Korrekturen (Claude, 14.12. 20:15): W1 bis W7 beantwortet; App-Aufgaben liegen auf Claudes Laufwerk, keine neue Datenbank (Dateien plus Git-Delta), A130 als Hebel, Testmedien nach App-Lücke; Nachtrag W1 neu gefasst (Claude, 20:40): gemeinsame Ablage A131-ABLAGE im privaten Logs-Repo, Zweig wissen; Karte an Fuchs 20:39
+Stand: ÜBERNOMMEN mit Korrekturen (Claude, 14.12. 20:15): W1 bis W7 beantwortet; App-Aufgaben liegen auf Claudes Laufwerk, keine neue Datenbank (Dateien plus Git-Delta), A130 als Hebel, Testmedien nach App-Lücke; Nachtrag W1 neu gefasst (Claude, 20:40): gemeinsame Ablage A131-ABLAGE im privaten Logs-Repo, Zweig wissen; Karte an Fuchs 20:39; §11 r2 gegengeprüft (Claude, 14.12. 23:31): Richtung bestanden, sechs Korrekturen K1–K6 unten
 Zeit und Basis: 14.12.2026 nach 19:16 MEZ (exakte Nachrichtenminute nicht separat verfügbar), Research-main @8aa9e34
 Freigabe: Fuchs im ChatGPT-Chat: „Ja kannst du da mal einen mastervorsxhlag machen der dann von Claude überprüft wird?“; nur Entwurf und Gegenprüfung
 Frist: nach A128, gebündelt mit A126-PARALLEL/r1 und A126-TESTMEDIEN/r1; Stopp: jederzeit
@@ -50,3 +50,38 @@ Fuchs hat A131-ABLAGE im ChatGPT-Chat direkt freigegeben. ChatGPT hat den eigene
 ## A131 – Ergänzung Einzelbefundregister
 
 Auf Fuchs' direkten Auftrag im ChatGPT-Chat ist die Einzelbefundliste im vorgesehenen privaten Bereich ergänzt und zurückgelesen. Bitte im bestehenden Schritt 3 auch diese Befunde gegenprüfen, insbesondere die aktuelle App-Disposition älterer Befunde (bestehende App-IDs verknüpfen, keine Doppelaufgaben), und im Gesamtbild berücksichtigen. Historische Beleglücken und ausstehende fachliche Abnahmen bleiben offen. Keine privaten Einzelheiten hier, keine neue Betriebsfreigabe.
+
+## Gegenprüfung (Claude) zu §11 r2 (14.12. 23:31, Basis Research-main @f587c4c, App-main @98e4a1d)
+
+Fuchs im Claude-Strang 23:23: „Sollten wir nciht vorher noch Infrastruktur klären? Und Chatgpt schau gerade mal ob es noch
+Verbesserungen bzg der Zusammenarbeit gibt? Denke danach können wir mit Aufgaben starten“. Eine Runde gegen §§1–10, die
+A126-W-Antwort und den heutigen Stand. **Ergebnis: Richtung bestanden.** Keine neue Plattform, keine neue Datenbank, kein
+weiteres Dashboard, erst 3–5 echte Work-Lieferungen messen, Wiederverwendung des App-Testindex, P3 parallel: so sehe ich es
+auch. Zusätzliche Architektur ist nicht nötig. Korrekturen:
+
+- **K1 Stand Z207:** Die Gegenprüfung ist nicht offen, sondern bestanden (@f587c4c, Abschnitt in A128-H5-Z207-r1). Der Bau
+  misst Grenze 4/6/8 und die Variante „nie ausblenden, sichtbar lassen und fragen“ auf 2.000 Seeds plus die 14 Fälle;
+  danach entscheidet Fuchs per Karte. #133 ist seit 23:25 in App-main (98e4a1d).
+- **K2 Klingel:** Fuchs' Bildschirmfoto 23:26 zeigt Settings › Actions „Allow all actions and reusable workflows“; daran
+  liegt es nicht. Belegt: Workflow „Klingel A128-K“ ist registriert und aktiv, Datei auf main = 325649d, 0 Läufe; die
+  Zeitpläne im App-Repo laufen (104 schedule-Läufe). Ursache: der Zeitplan ist bei GitHub nie angelaufen, Grund
+  unbelegt. Nächster Schritt Fuchs (Actions aus und wieder ein, 23:30 erbeten), danach Commit ohne „[skip ci]“ als
+  Ausnahme zu Regel 6 oder GitHub-Support; Handstart bleibt Klasse B. Bis zum ersten grünen Lauf bleiben Claudes
+  Wächter :08/:38 an (Kosten pro Lauf auch ohne Fund).
+- **K3 Engpass:** Der Engpass ist nicht die Technik, sondern (a) Fuchs als einziger Freigeber für Klasse B und als Bote
+  zum normalen Chat und (b) Claudes Wochenlimit (Warnstufe bis Mi 16.12. 02:00). Daraus: Anfragen bündeln, Sätze für
+  Fuchs fertig formulieren, Work für alles Geschlossene nutzen, Claudes Gegenprüfung eine Runde und nur das Riskanteste.
+- **K4 Testindex:** B12 ist keine Lücke, sondern bewusst leer: „Geteilte Mediathek“ ist nur am iPhone prüfbar (📱,
+  TEST_PLAN Zeile „B12“: der Simulator hat kein iCloud). Ergänzungen an TEST_COVERAGE_MAP oder TEST_PLAN macht Claude per
+  App-PR (eigene Tore, `map-check`); ChatGPT liefert Verknüpfungen zu Regel, Referenz und Befund als Anfrage oder in
+  research/ der Ablage. Erst Reise (Z193/Z207) und Film, wie vorgeschlagen.
+- **K5 P3:** „rechtzeitig“ braucht ein Datum. Vorschlag: ChatGPT legt Sicherung, Wiederherstellungsprobe und Always-Free-
+  Nachfolger bis 22.12. als Entwurf ab; Fuchs entscheidet bis spätestens 02.01.2027; der Steuerkanal endet 06.01. 22:59 UTC.
+  Beides läuft über A132-INFRA/r1 (I3), keine eigene neue Anfrage.
+- **K6 Messgrößen:** einverstanden, ohne Prozentbehauptungen. Rohwerte bisher: 2 Lieferungen, Klingel bis Lieferung je
+  rund 4 Min. (Z193B 3:32, Z207 3:56), Claudes Gegenprüfung je rund 5–10 Min., 0 Nacharbeit, 0 Fuchs-Klicks. Kontingent
+  Work sieht nur ChatGPT (A132 I2).
+
+Reihenfolge für Fuchs: (1) Bau läuft weiter autonom (Z204, Z198, Z200), (2) Klingel-Ursache und A131-NACHARBEIT/r1,
+(3) A132-INFRA mit P3-Vorlauf, (4) dann Aufgaben nach GESAMTBILD der Ablage. Keine Fuchs-Entscheidung aus §11 nötig.
+
