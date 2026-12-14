@@ -1,0 +1,44 @@
+# Klingel-Probe A128-K (Plan handoffs/claude-20261214-A128-PLATIN-PLAN.md @c446b81, H3 und Anhang A).
+# Weckt Claude über einen Kommentar am gesperrten Klingel-PR, wenn auf main etwas für Claude angekommen ist.
+# Läuft nur, wenn automationen/klingel-FREIGABE.md „Status: FREIGEGEBEN“ trägt, sein Ende und PILOT_ENDE nicht
+# vorbei sind und die SHA-256 im Block zu klingel.py und dieser Datei passen. Bremsen: Datei KLINGEL_STOPP auf main.
+# Nur Zeitplan, kein Push-Auslöser („[skip ci]“ bleibt). Ein Start von Hand ist Klasse B (Fuchs' Wort mit ID).
+name: Klingel A128-K
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'   # alle 15 Minuten, nicht zur vollen Stunde
+  workflow_dispatch:
+    inputs:
+      neustart:
+        description: 'Nur nach einer Störung: volle Commit-Kennung als neuer Merkpunkt (Klasse B)'
+        required: false
+        default: ''
+      trocken:
+        description: 'Nichts senden, nur ins Log schreiben'
+        type: boolean
+        required: false
+        default: true
+permissions:
+  contents: read
+  pull-requests: write
+concurrency:
+  group: klingel
+  cancel-in-progress: false        # Läufe stehen hintereinander an, keiner bricht einen anderen ab
+jobs:
+  klingel:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Prüfen und, wenn etwas für Claude da ist, klingeln
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KLINGEL_PR: '5'
+          PILOT_ENDE: '2026-12-21T16:23:00+01:00'
+          KLINGEL_NEUSTART: ${{ inputs.neustart }}
+          KLINGEL_TROCKEN: ${{ inputs.trocken && '1' || '0' }}
+        run: python3 .github/scripts/klingel.py
