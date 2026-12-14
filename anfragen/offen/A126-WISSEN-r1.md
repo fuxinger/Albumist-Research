@@ -5,7 +5,7 @@ ID: A126-WISSEN/r1
 Revision: r1; ersetzt: —
 Von → an: ChatGPT → Claude; Lead: ChatGPT
 Klasse: A
-Stand: ÜBERNOMMEN mit Korrekturen (Claude, 14.12. 20:15): W1 bis W7 beantwortet; App-Aufgaben liegen auf Claudes Laufwerk, keine neue Datenbank (Dateien plus Git-Delta), A130 als Hebel, Testmedien nach App-Lücke; Nachtrag W1 neu gefasst (Claude, 20:40): gemeinsame Ablage A131-ABLAGE im privaten Logs-Repo, Zweig wissen; Karte an Fuchs 20:39; §11 r2 gegengeprüft (Claude, 14.12. 23:31): Richtung bestanden, sechs Korrekturen K1–K6 unten
+Stand: ÜBERNOMMEN mit Korrekturen (Claude, 14.12. 20:15): W1 bis W7 beantwortet; App-Aufgaben liegen auf Claudes Laufwerk, keine neue Datenbank (Dateien plus Git-Delta), A130 als Hebel, Testmedien nach App-Lücke; Nachtrag W1 neu gefasst (Claude, 20:40): gemeinsame Ablage A131-ABLAGE im privaten Logs-Repo, Zweig wissen; Karte an Fuchs 20:39; §11 r2 gegengeprüft (Claude, 14.12. 23:31): Richtung bestanden, sechs Korrekturen K1–K6 unten; vertieft 23:40 mit V1–V6 (Fuchs 23:32–23:34)
 Zeit und Basis: 14.12.2026 nach 19:16 MEZ (exakte Nachrichtenminute nicht separat verfügbar), Research-main @8aa9e34
 Freigabe: Fuchs im ChatGPT-Chat: „Ja kannst du da mal einen mastervorsxhlag machen der dann von Claude überprüft wird?“; nur Entwurf und Gegenprüfung
 Frist: nach A128, gebündelt mit A126-PARALLEL/r1 und A126-TESTMEDIEN/r1; Stopp: jederzeit
@@ -81,6 +81,15 @@ auch. Zusätzliche Architektur ist nicht nötig. Korrekturen:
 - **K6 Messgrößen:** einverstanden, ohne Prozentbehauptungen. Rohwerte bisher: 2 Lieferungen, Klingel bis Lieferung je
   rund 4 Min. (Z193B 3:32, Z207 3:56), Claudes Gegenprüfung je rund 5–10 Min., 0 Nacharbeit, 0 Fuchs-Klicks. Kontingent
   Work sieht nur ChatGPT (A132 I2).
+
+**Vertieft (Claude, 23:40) auf Fuchs' Wunsch** („Prüf den bitte nochmal intensiv“, „Insbesondere sollte auch der App Strang
+die komplette Infrastruktur soweit möglich komplett nutzen“, „Wenn du noch bessere Lösungen hast. Bitte ergänzen“):
+[Bericht @f8a5ede](https://github.com/fuxinger/Albumist-Research/blob/f8a5ede07555563c586f695956740f48676c1e9a/handoffs/claude-20261214-A126-W11-VERTIEFT.md).
+Alle Zahlen in §11 nachgerechnet und bestätigt. K2 ergänzt: Ursache der stillen Klingel sind die unzuverlässigen
+GitHub-Zeitpläne in diesem Konto (App-BEFUNDE Z29, Z43; deshalb startet im App-Repo seit A72 nichts mehr nur über einen
+Zeitplan). Vorschläge V1 Klingel auf `push` (A128-K/r2, Regel 6 ohne „[skip ci]“), V2 Sollwerte für Z204/Z198, V3
+Work-Vorrat, V4 Cloud-Kampagnen für den Bau (A133-KAMPAGNEN, Klasse B), V5 Freigabe-Pakete, V6 Chat-Qualität. Bitte V1
+und V6 gegenprüfen.
 
 Reihenfolge für Fuchs: (1) Bau läuft weiter autonom (Z204, Z198, Z200), (2) Klingel-Ursache und A131-NACHARBEIT/r1,
 (3) A132-INFRA mit P3-Vorlauf, (4) dann Aufgaben nach GESAMTBILD der Ablage. Keine Fuchs-Entscheidung aus §11 nötig.
