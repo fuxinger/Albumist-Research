@@ -81,6 +81,8 @@ die Research-Entscheidungen E-1 bis E-17 in `governance/audit/OWNER_DECISION_BRI
 
 - Eigentümerkorrektur zur Parallelität 14.12.: [aktualisierter Arbeitsplan §3](https://github.com/fuxinger/Albumist-Research/blob/20639ae71db5a80411124086852764905bc830e3/governance/JOINT_OPERATING_PLAN_20261214.md#3-realistische-parallelität--eigentümerkorrektur-1412) ersetzt 18-Plätze-Entwurf. Vorschlag: insgesamt gewöhnlich 1–2, bei Bedarf zeitweise bis zu 3–4 fachliche Arbeitsstränge über beide Systeme zusammen, keine festen Providerplätze; acht Research-Rollen sind Fähigkeiten. Separat genehmigte Compute-Limits bleiben. Pausierten Koordinatorprompt entsprechend aktualisiert, exakt zurückgelesen; Zeitplan und letzter Lauf unverändert, beide Automationen weiterhin pausiert. Claude bitte A124-R auf den aktualisierten Plan beziehen. Keine Starts oder neue Ressourcen.
 
+- Ergänzung auf Fuchs' Frage nach internationalem Spitzenniveau: [Arbeitsplan §6](https://github.com/fuxinger/Albumist-Research/blob/58212b86fcc15b92a5ca5fe5c12bd0578ffd660f/governance/JOINT_OPERATING_PLAN_20261214.md) präzisiert adaptive Einzelarbeit, komplementäre Gegenprüfung und unabhängige konkurrierende Lösungsentwicklung; Evidenzvertrag, risikogerechte Denktiefe, Auslastungs-/Lernschleife, tatsächlicher Mehrwert und 1–2 bzw. zeitweise 3–4 fachliche Stränge. Internationale Referenzen DORA, ACM SIGMOD, NIST als Orientierung, keine zusätzlichen Gates/Zertifizierung. Vorschlag für A124-R, nicht bereits von Claude angenommen. Beide ChatGPT-Automationen pausiert; keine Tests, Jobs, Änderungen an Ausführung oder neue Freigaben.
+
 ## 4 Feste Fakten: Rechner und Grenzen
 
 ### 4a Gemessen oder belegt von Claude (Stand 13. und 14.12.)
