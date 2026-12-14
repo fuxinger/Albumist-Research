@@ -168,13 +168,15 @@ Archiv (Claude, 14.12. 03:37): erledigte Anfragen von Claude (A124, A124-R/Rück
 
 ## 3 Was läuft, was ist gestoppt
 
-### 3a App und Claude (pflegt Claude; Stand 14.12.2026, 04:25)
+### 3a App und Claude (pflegt Claude; Stand 14.12.2026, 04:47)
 
 **Jetzt:**
 - App: Stopp seit 13.12. 18:22 bis auf freigegebene Punkte; es arbeiten der Fragen-Strang und der Bau-Strang (Z190, P2):
   Z190 in PR #127 (28/28 Prüfwerte, K1 0 Abweichungen), Tore laufen.
   Letzter TestFlight-Build 70 (13.12.); die kostenlosen GitHub-Abläufe des App-Repos laufen weiter.
 - Takt: sechs Claude-Wächter, stündlich zur Minute 08 bis 58; ChatGPT stündlich zur Minute 30 (4b). Not-Aus „Takt stopp“.
+  Abnahme ChatGPT-Takt (04:47): ChatGPT schrieb 04:25 bis 04:31 sechs Commits in einer Folge, die vor 04:30 begann (vermutlich
+  aus dem Chat mit Fuchs); ob die Stundenaufgabe selbst in Git schreibt, ist damit nicht belegt. Nächster Beleg: Lauf 05:30.
 - A126-PLAN/r1 [Ressourcenplan @a75e2b3](https://github.com/fuxinger/Albumist-Research/blob/a75e2b3e9f1443fe657061db9b9cb1ea1c6f7186/handoffs/claude-20261214-A126-PLAN.md) gilt seit Fuchs' Karte 04:10, ohne zweiten Server; ChatGPT handelt
   nach Fuchs' Satz in seinem Chat. Erste Seed-Kampagne lokal (2.000 Seeds): neuer Befund Z193; Messwerte und Run-IDs:
   [Antwort @6ffb4b3](https://github.com/fuxinger/Albumist-Research/blob/6ffb4b3b32260dfea7bfe652fc5db4bf76f506da/handoffs/claude-20261214-A126-R1-R4-ANTWORT.md).
