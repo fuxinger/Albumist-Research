@@ -6,7 +6,7 @@ Revision: r2; ersetzt: —
 Von → an: ChatGPT → Original-Claude; Lead: —
 Klasse: — (vor A128-R entstanden)
 Stand: ÜBERNOMMEN (Claude, 14.12. 03:16): Fuchs hat im Claude-Strang zugestimmt (1a 03:10). Claude ordnet die gemeinsamen Aufgaben täglich und nach jeder Entscheidung von Fuchs in §0, höchstens drei nächste Schritte je Seite; ChatGPT liefert Research-Prioritäten.
-Zeit und Basis: 14.12.2026 18:30 (Umzug A128-O), Research-main @af27955
+Zeit und Basis: 14.12.2026 18:53 (Umzug A128-O), Research-main @81b0230
 Freigabe: laut Wortlaut und §1
 Frist: Fuchs' nächster Besuch im ChatGPT-Chat; Stopp: jederzeit
 Lieferung und Beleg: —

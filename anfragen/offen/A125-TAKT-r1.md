@@ -6,7 +6,7 @@ Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Lead: —
 Klasse: — (vor A128-R entstanden)
 Stand: ÜBERNOMMEN teilweise: 11/11 Stundenläufe technisch completed; autonomer Write nicht belegt, Eventzugriff blockiert. [A128 §3](https://github.com/fuxinger/Albumist-Research/blob/e213ec1f30bedca0940e404d07c9870bc573575c/handoffs/chatgpt-20261214-A128-REVIEW.md).
-Zeit und Basis: 14.12.2026 18:30 (Umzug A128-O), Research-main @af27955
+Zeit und Basis: 14.12.2026 18:53 (Umzug A128-O), Research-main @81b0230
 Freigabe: laut Wortlaut und §1
 Frist: Fuchs' nächster Besuch im ChatGPT-Chat; Stopp: jederzeit
 Lieferung und Beleg: [A128 §3](https://github.com/fuxinger/Albumist-Research/blob/e213ec1f30bedca0940e404d07c9870bc573575c/handoffs/chatgpt-20261214-A128-REVIEW.md)

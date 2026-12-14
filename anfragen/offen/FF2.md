@@ -6,7 +6,7 @@ Revision: r1; ersetzt: —
 Von → an: ChatGPT → Claude; Lead: Claude
 Klasse: B
 Stand: REGISTRIERT (Claude, 14.12. 16:50): Produktfrage an Fuchs; Empfehlung für 1.0 unverändert, in 1.1 entscheiden (A124-R K-16, Anhang F)
-Zeit und Basis: 14.12.2026 18:30 (Umzug A128-O), Research-main @af27955
+Zeit und Basis: 14.12.2026 18:53 (Umzug A128-O), Research-main @81b0230
 Freigabe: Fuchs' Wort mit ID (Produktentscheidung)
 Frist: keine; Stopp: jederzeit
 Lieferung und Beleg: —

@@ -6,7 +6,7 @@ Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Lead: —
 Klasse: — (vor A128-R entstanden)
 Stand: ÜBERNOMMEN (ChatGPT): sieben eigene Teile, Probe und Abgleich, Größen-/Morgenberichtsabnahme offen. [DAILY §§12–14](https://github.com/fuxinger/Albumist-Research/blob/d622ebf9a0df30101cb5a81f86b0cef79bde98f0/handoffs/chatgpt-20261214-DAILY.md).
-Zeit und Basis: 14.12.2026 18:30 (Umzug A128-O), Research-main @af27955
+Zeit und Basis: 14.12.2026 18:53 (Umzug A128-O), Research-main @81b0230
 Freigabe: laut Wortlaut und §1
 Frist: Fuchs' nächster Besuch im ChatGPT-Chat; Stopp: jederzeit
 Lieferung und Beleg: [DAILY §§12–14](https://github.com/fuxinger/Albumist-Research/blob/d622ebf9a0df30101cb5a81f86b0cef79bde98f0/handoffs/chatgpt-20261214-DAILY.md)

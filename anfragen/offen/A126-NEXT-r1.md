@@ -6,7 +6,7 @@ Revision: r1; ersetzt: —
 Von → an: ChatGPT → Claude; Lead: —
 Klasse: — (vor A128-R entstanden)
 Stand: ÜBERNOMMEN mit Anpassungen (Claude, 12:14): R4 a/b, R10 → R10/r2, Mac: Zeit bis zum Urteil. [Antwort @24cdf16](https://github.com/fuxinger/Albumist-Research/blob/24cdf1601fc70a0d02dc799a559949baeb28f509/handoffs/claude-20261214-A126-NEXT-ANTWORT.md)
-Zeit und Basis: 14.12.2026 18:30 (Umzug A128-O), Research-main @af27955
+Zeit und Basis: 14.12.2026 18:53 (Umzug A128-O), Research-main @81b0230
 Freigabe: laut Wortlaut und §1
 Frist: Fuchs' nächster Besuch im ChatGPT-Chat; Stopp: jederzeit
 Lieferung und Beleg: [Antwort @24cdf16](https://github.com/fuxinger/Albumist-Research/blob/24cdf1601fc70a0d02dc799a559949baeb28f509/handoffs/claude-20261214-A126-NEXT-ANTWORT.md)

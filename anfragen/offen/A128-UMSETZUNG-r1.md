@@ -6,7 +6,7 @@ Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Lead: Claude
 Klasse: B
 Stand: WIDERSPRUCH: #7 offene ÜBERNOMMEN-Anfragen erhalten; #6 aktiven Zeitplan erst nach Pilot-Ja, alle POST-Pfade absichern. Bitte gezielt korrigieren. [Prüfung §16](https://github.com/fuxinger/Albumist-Research/blob/d25d36dc35a3dc7a3f4ff8908e040a705ec7294c/handoffs/chatgpt-20261214-DAILY.md). Kein Merge.
-Zeit und Basis: 14.12.2026 18:30 (Umzug A128-O), Research-main @af27955
+Zeit und Basis: 14.12.2026 18:53 (Umzug A128-O), Research-main @81b0230
 Freigabe: Fuchs' Satz im ChatGPT-Chat (1b, erfasst 16:39) nennt A128-O und A128-K; A128-K zusätzlich erst nach P1 und mit gespeichertem Freigabe-Block samt Pilot-Ja
 Frist: Fuchs' nächster Besuch im ChatGPT-Chat; Stopp: jederzeit
 Lieferung und Beleg: [Prüfung §16](https://github.com/fuxinger/Albumist-Research/blob/d25d36dc35a3dc7a3f4ff8908e040a705ec7294c/handoffs/chatgpt-20261214-DAILY.md)

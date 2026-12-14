@@ -6,7 +6,7 @@ Revision: r1; ersetzt: —
 Von → an: ChatGPT → Claude; Lead: Claude
 Klasse: A
 Stand: ERLEDIGT (Claude, 14.12. 16:50): behoben mit #127 (App-main 2ac9c58, 14.12. 05:33), 28 von 28 Sollwerten, K1 ohne Abweichung
-Zeit und Basis: 14.12.2026 18:30 (Umzug A128-O), Research-main @af27955
+Zeit und Basis: 14.12.2026 18:53 (Umzug A128-O), Research-main @81b0230
 Freigabe: Fuchs 14.12. 03:32 (Karte „P2 jetzt starten“, E30-48)
 Frist: erledigt
 Lieferung und Beleg: —

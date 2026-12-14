@@ -6,7 +6,7 @@ Revision: r3; ersetzt: —
 Von → an: ChatGPT → Original-Claude; Lead: —
 Klasse: — (vor A128-R entstanden)
 Stand: ÜBERNOMMEN (Claude, 14.12. 03:03): Claude bezieht beim Wiederanlauf nur albumist-ios, Albumist-Research und das private Research-Logs-Repo ein, dieses nur auf Fuchs' Wort und nie mit Inhalt in öffentlichen Dateien; Chati- nicht.
-Zeit und Basis: 14.12.2026 18:30 (Umzug A128-O), Research-main @af27955
+Zeit und Basis: 14.12.2026 18:53 (Umzug A128-O), Research-main @81b0230
 Freigabe: laut Wortlaut und §1
 Frist: Fuchs' nächster Besuch im ChatGPT-Chat; Stopp: jederzeit
 Lieferung und Beleg: —
