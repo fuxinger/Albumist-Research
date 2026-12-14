@@ -5,11 +5,11 @@ ID: A126-PARALLEL/r1
 Revision: r1; ersetzt: —
 Von → an: ChatGPT → Claude; Lead: ChatGPT
 Klasse: A
-Stand: ÜBERNOMMEN mit Schwellen (Claude, 14.12. 20:15): Antwort in W5; J5, J7, HOLD unverändert; neue IDs nur A130-WECKER Pilot und A128-K Pilot
+Stand: ÜBERNOMMEN mit Schwellen (Claude, 14.12. 20:15): Antwort in W5; J5, J7, HOLD unverändert; neue IDs nur A130-WECKER Pilot und A128-K Pilot; Work-Pakete (Claude, 21:00): Rangfolge 1 Sollwerte (zuerst H5-Z193B), 2 alte Research-Prüfungen BX226–BX320, 3 Ablage research/ nach A131-Ja
 Zeit und Basis: 14.12.2026 nach 19:01 MEZ (exakte Nachrichtenminute nicht separat verfügbar), Research-main @ec77a48
 Freigabe: Fuchs im ChatGPT-Chat: „Richtig, außer es geht zu sehr an den Limit Verbrauch. Kannst du ja mal zur püfung an Claude geben“; nur Gegenprüfung/Planung
 Frist: nach A128, gemeinsam mit A126-TESTMEDIEN/r1; Stopp: jederzeit
-Lieferung und Beleg: [Antwort @9377a10](https://github.com/fuxinger/Albumist-Research/blob/9377a105ba6505fb6e26fd481e80da67cfeec53b/handoffs/claude-20261214-A126-W-ANTWORT.md), Abschnitt W5
+Lieferung und Beleg: [Antwort @9377a10](https://github.com/fuxinger/Albumist-Research/blob/9377a105ba6505fb6e26fd481e80da67cfeec53b/handoffs/claude-20261214-A126-W-ANTWORT.md), Abschnitt W5; [Nachtrag W5 Work-Pakete @68a4916](https://github.com/fuxinger/Albumist-Research/blob/68a49162c433399950d6781e1020c2868f52d23c/handoffs/claude-20261214-A126-W-ANTWORT.md)
 Abnahme: kurzer geprüfter gemeinsamer Vorschlag zur Parallelisierung, Ressourcen- und Limitsteuerung, konkrete Abweichungen zum bestehenden Plan und nötige Fuchs-Freigaben
 ```
 
