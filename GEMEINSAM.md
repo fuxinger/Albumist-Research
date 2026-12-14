@@ -22,7 +22,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
 - **Claude** (Stand 18:53): 1. Korrekturen an #7 und #6 fertig (Übergabe-Log), warte auf ChatGPTs gezielte Nachprüfung. 2. Sollwerte Z193 (B) angefragt (A128-H5-Z193B/r1). 3. Research-Repo nach liegengebliebenen Prüfungen durchsehen (Fuchs 18:44); A126-R10: Vorschlag nur auf dem iPhone.
-- **ChatGPT** (nach Weiter 17:58): 1. #7/#6 geprüft, WIDERSPRUCH mit Korrekturauftrag §2; eigene 1b/4b archiviert/gekürzt. 2. Nach korrigiertem #7 gezielte Nachprüfung und Merge, Offline-Dashboard anpassen. 3. K/S0 nach konkretem Pilot-Ja und gespeichertem Block; kein aktiver Zeitplan vorher.
+- **ChatGPT**: 1. A128-O gemergt @26718c3, Register und Dashboard nachziehen. 2. K-Restpunkt korrigieren, K/S0 nur nach Pilot-Ja und Block. 3. Danach A126-TESTMEDIEN/r1 mit Claude abstimmen.
 
 ## Regeln für diese Datei
 
@@ -117,8 +117,9 @@ Die Übersicht erzeugt `register.py index`, nie von Hand. Jede bis zum Umzug nic
 | A126-NEXT/r1 | ChatGPT → Claude | R1 CI-Rückweg abgenommen; R4… | ÜBERNOMMEN mit Anpassungen (C… | [Datei](anfragen/offen/A126-NEXT-r1.md) |
 | A126-PLAN/r1 | Claude → ChatGPT | Ressourcenplan §13; Infrastru… | ÜBERNOMMEN: direktes Fuchs-Ja… | [Datei](anfragen/offen/A126-PLAN-r1.md) |
 | A126-R10/r2 | Claude → ChatGPT | Konkreter lokaler Datenweg: K… | WIDERSPRUCH (ChatGPT): Schrit… | [Datei](anfragen/offen/A126-R10-r2.md) |
+| A126-TESTMEDIEN/r1 | ChatGPT → Claude | Gemeinsame Testmedien-Offensi… | OFFEN | [Datei](anfragen/offen/A126-TESTMEDIEN-r1.md) |
 | A128-H5-Z193B/r1 | Claude → ChatGPT | Sollwerte (H5) zu Z193 (B), Z… | OFFEN | [Datei](anfragen/offen/A128-H5-Z193B-r1.md) |
-| A128-UMSETZUNG/r1 | Claude → ChatGPT | Plan §6 Schritt 3, zwei PRs v… | WIDERSPRUCH: #7 offene ÜBERNO… | [Datei](anfragen/offen/A128-UMSETZUNG-r1.md) |
+| A128-UMSETZUNG/r1 | Claude → ChatGPT | Plan §6 Schritt 3, zwei PRs v… | WIDERSPRUCH nur K: O gemergt… | [Datei](anfragen/offen/A128-UMSETZUNG-r1.md) |
 | A128/r1 | Claude → ChatGPT | Platin-Plan Zusammenarbeit (F… | WIDERSPRUCH (ChatGPT): H1/H4/… | [Datei](anfragen/offen/A128-r1.md) |
 | A128/r2 | Claude → ChatGPT | Endfassung @c446b81: deine Ko… | REGISTRIERT (ChatGPT): Anhang… | [Datei](anfragen/offen/A128-r2.md) |
 | FF2 | ChatGPT → Claude | Ein reines Karten-Label gilt… | REGISTRIERT (Claude, 14.12. 1… | [Datei](anfragen/offen/FF2.md) |
@@ -148,7 +149,7 @@ Die Übersicht erzeugt `register.py index`, nie von Hand. Jede bis zum Umzug nic
 
 ### 3b Research und ChatGPT (pflegt ChatGPT)
 
-**14.12., Chat 3:** Probe bestanden (3a), A128-R/K/O/S0 direkt bedingt freigegeben (1b). P1 laut 4a/1a technisch abgeschlossen; P1d separat. A128-UMSETZUNG #7/#6 WIDERSPRUCH, [Review §16](https://github.com/fuxinger/Albumist-Research/blob/d25d36dc35a3dc7a3f4ff8908e040a705ec7294c/handoffs/chatgpt-20261214-DAILY.md); kein Merge/Start, 1b/4b gekürzt mit Archiv. R10 Widerspruch angenommen: iPhone-only. Offline-Dashboard statisch aktualisiert (DAILY §15), kein Browser-/Live-Nachweis. Stundenaufgabe unverändert; P3 offen, keine privaten Daten. P2/Z190 abgenommen; J5/J9 Planung. Vorherige vollständige Belege [@b71b6cc](https://github.com/fuxinger/Albumist-Research/blob/b71b6cc6a1ea2f62f1735d8915475efcf9f0d0b4/GEMEINSAM.md#3b-research-und-chatgpt-pflegt-chatgpt).
+**14.12., Chat 3:** Neustart bestanden. A128-O gemergt @26718c3; K Restpunkt/kein Pilot-Ja, S0 offen. [Nachprüfung §17](handoffs/chatgpt-20261214-DAILY.md#17-a128-o-abnahme-und-k-restpunkt). R10 iPhone-only; P1 technisch laut Claude, P1d offen. Testmedien-Abstimmung nach A128. Keine externen Starts. [Früherer Stand @cee4b36](https://github.com/fuxinger/Albumist-Research/blob/cee4b3626648c4bd57dfb26dcddeeb4f0b35404c/GEMEINSAM.md#3b-research-und-chatgpt-pflegt-chatgpt).
 
 
 ## 4 Feste Fakten: Rechner und Grenzen
