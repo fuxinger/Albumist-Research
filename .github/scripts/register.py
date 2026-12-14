@@ -4,6 +4,9 @@
   python3 .github/scripts/register.py index     Übersicht der offenen Anfragen in GEMEINSAM.md §2 neu erzeugen
   python3 .github/scripts/register.py pruefen   Verstöße als FEHLER melden (Exit 1), Planungsgrenzen als HINWEIS
 
+`pruefen` vergleicht auch mit der Basis des Umzugs (Archiv-Link in §2, über `git show`): Jede damals nicht
+abgeschlossene §2-Zeile muss als Datei existieren, mit gleicher Richtung und gleichem „Stand vor dem Umzug“.
+
 Die Prüfung ist kein Tor: Sie meldet nur. Optionen: --repo PFAD (Wurzel des Research-Repos, Standard: zwei Ebenen über
 diesem Skript), --claude-md PFAD_ODER_URL (Standard: CLAUDE.md auf main des App-Repos), --ohne-netz (Rahmenvergleich
 überspringen, dann HINWEIS statt Vergleich).
@@ -14,6 +17,7 @@ import argparse
 import hashlib
 import os
 import re
+import subprocess
 import sys
 import urllib.request
 from dataclasses import dataclass, field
@@ -21,6 +25,7 @@ from dataclasses import dataclass, field
 STAENDE = ("OFFEN", "REGISTRIERT", "ÜBERNOMMEN", "ERLEDIGT", "WIDERSPRUCH", "BLOCKIERT", "ERSETZT")
 ABGESCHLOSSEN = ("ERLEDIGT", "ERSETZT")
 SEITEN = ("Claude", "ChatGPT", "beide", "Fuchs")
+ALTE_SEITEN = ("Original-Claude",)  # ChatGPTs frühere Bezeichnung für Claude, nur in umgezogenen Anfragen
 FELDER = ("ID", "Revision", "Von → an", "Klasse", "Stand", "Zeit und Basis", "Freigabe", "Frist", "Lieferung und Beleg",
           "Abnahme")
 ID_MUSTER = re.compile(r"^[A-Z][A-Za-z0-9ÄÖÜ]*(?:[-/ ][A-Za-z0-9ÄÖÜ]+)*$")
@@ -32,6 +37,12 @@ INDEX_ANFANG = "<!-- ANFRAGEN-INDEX:ANFANG -->"
 INDEX_ENDE = "<!-- ANFRAGEN-INDEX:ENDE -->"
 INDEX_KOPF = ("| ID | Von → an | Inhalt | Stand (setzt der Empfänger) | Link |\n"
               "|---|---|---|---|---|")
+INDEX_INHALT = 30             # Zeichen je Zelle der Übersicht; Einzelheiten in der Datei (Regel 9: 25 KB)
+INDEX_STAND = 30
+UMZUG_ABSCHNITT = "## Stand vor dem Umzug"
+UMZUG_LINK = re.compile(r"\[§2 bis zum Umzug @[0-9a-f]{7,40}\]\(https://github\.com/fuxinger/Albumist-Research/blob/"
+                        r"([0-9a-f]{40})/GEMEINSAM\.md[^)]*\)")
+UMBENANNT = {"FF1 / Z190": "FF1", "FF2 Karte": "FF2", "Master-Übergabe": "A123-MASTER"}  # alte §2-ID → Datei-ID
 RAHMEN_ANFANG = "<!-- A128-RAHMEN:ANFANG -->"
 RAHMEN_ENDE = "<!-- A128-RAHMEN:ENDE -->"
 CLAUDE_MD_URL = "https://raw.githubusercontent.com/fuxinger/albumist-ios/main/CLAUDE.md"
@@ -43,6 +54,11 @@ class Anfrage:
     titel: str = ""
     felder: dict = field(default_factory=dict)
     fehler: list = field(default_factory=list)
+    alt_stand: str | None = None   # Abschnitt „Stand vor dem Umzug“ (nur umgezogene Anfragen)
+
+    @property
+    def umgezogen(self) -> bool:
+        return self.alt_stand is not None
 
     @property
     def id(self) -> str:
@@ -88,6 +104,10 @@ def lies_anfrage(wurzel: str, pfad: str) -> Anfrage:
         a.fehler.append(f"nicht lesbar: {e}")
         return a
     zeilen = text.splitlines()
+    if UMZUG_ABSCHNITT in zeilen:
+        rest = zeilen[zeilen.index(UMZUG_ABSCHNITT) + 1:]
+        ende = next((i for i, z in enumerate(rest) if z.startswith("## ")), len(rest))
+        a.alt_stand = "\n".join(rest[:ende]).strip()
     if zeilen and zeilen[0].startswith("# "):
         a.titel = zeilen[0][2:].strip()
     else:
@@ -111,12 +131,14 @@ def lies_anfrage(wurzel: str, pfad: str) -> Anfrage:
             a.fehler.append(f"Feld fehlt oder leer: {f}")
     if a.id and not ID_MUSTER.match(a.id):
         a.fehler.append(f"ID ungültig: {a.id}")
-    if a.felder.get("Klasse") and a.felder["Klasse"].split(" ", 1)[0] not in ("A", "B"):
+    klasse = a.felder.get("Klasse", "").split(" ", 1)[0]
+    if klasse and klasse not in ("A", "B") and not (a.umgezogen and klasse == "—"):
         a.fehler.append(f"Klasse muss A oder B sein: {a.felder['Klasse']}")
     if a.felder.get("Stand") and a.stand not in STAENDE:
         a.fehler.append(f"Stand ungültig: {a.stand} (erlaubt: {', '.join(STAENDE)})")
     von, an = a.von_an
-    if a.felder.get("Von → an") and (von not in SEITEN or an not in SEITEN):
+    seiten = SEITEN + (ALTE_SEITEN if a.umgezogen else ())
+    if a.felder.get("Von → an") and (von not in seiten or an not in seiten):
         a.fehler.append(f"„Von → an“ ungültig: {a.felder['Von → an']} (Seiten: {', '.join(SEITEN)})")
     if a.id and os.path.basename(pfad) != dateiname_fuer(a.id):
         a.fehler.append(f"Dateiname passt nicht zur ID: erwartet {dateiname_fuer(a.id)}")
@@ -148,8 +170,9 @@ def index_text(anfragen: list[Anfrage]) -> str:
     for a in sorted(offen, key=lambda x: x.pfad):
         von, an = a.von_an
         titel = a.titel.split(":", 1)[1].strip() if ":" in a.titel else a.titel
-        stand = kuerze(a.felder.get("Stand", "?"), 120)
-        zeilen.append(f"| {a.id or '?'} | {von} → {an} | {kuerze(titel, 140)} | {stand} | [{a.pfad}]({a.pfad}) |")
+        stand = kuerze(a.felder.get("Stand", "?"), INDEX_STAND)
+        inhalt = kuerze(titel, INDEX_INHALT)
+        zeilen.append(f"| {a.id or '?'} | {von} → {an} | {inhalt} | {stand} | [Datei]({a.pfad}) |")
     if not offen:
         zeilen.append("| — | — | keine offenen Anfragen | — | — |")
     return "\n".join(zeilen)
@@ -169,6 +192,64 @@ def abschnitt(text: str, anfang: str, ende_muster: str) -> str:
         return ""
     m = re.compile(ende_muster, re.M).search(text, a + len(anfang))
     return text[a: m.start() if m else len(text)]
+
+
+def stand_wort(stand: str) -> str:
+    return stand.lstrip("*").split(" ", 1)[0].rstrip(":,;*")
+
+
+def zeilen_2(text: str) -> list[list[str]]:
+    """Datenzeilen der alten §2-Tabelle, gelesen wie beim Umzug (Spalten: ID, Von → an, Inhalt, Stand, Verweis)."""
+    ergebnis = []
+    for zeile in abschnitt(text, "\n## 2 ", r"^## 3 ").splitlines():
+        if zeile.startswith("| ") and not zeile.startswith("| ID") and not zeile.startswith("|---"):
+            ergebnis.append([x.strip() for x in zeile.strip().strip("|").split(" | ")])
+    return ergebnis
+
+
+def basis_aus_git(wurzel: str, sha: str) -> str:
+    r = subprocess.run(["git", "-C", wurzel, "show", f"{sha}:GEMEINSAM.md"], capture_output=True, text=True)
+    if r.returncode != 0:
+        letzte = (r.stderr or "").strip().splitlines()
+        raise RuntimeError(letzte[-1] if letzte else f"git show Exit {r.returncode}")
+    return r.stdout
+
+
+def pruefe_umzug(gemeinsam: str, anfragen: list[Anfrage], lade_basis) -> list[str]:
+    """Jede bis zum Umzug nicht abgeschlossene §2-Zeile der Basis existiert als Datei (offen/ oder erledigt/)."""
+    m = UMZUG_LINK.search(abschnitt(gemeinsam, "\n## 2 ", r"^## 3 "))
+    if not m:
+        return ["Archiv-Link „§2 bis zum Umzug @…“ fehlt in §2; ohne ihn ist der Umzug nicht prüfbar"]
+    sha = m.group(1)
+    try:
+        basis = lade_basis(sha)
+    except Exception as e:  # fail-closed: ohne Basis kein Grün
+        return [f"Basis des Umzugs @{sha[:7]} nicht lesbar ({e}); der Ablauf holt mit fetch-depth 0, lokal: git fetch"]
+    zeilen = zeilen_2(basis)
+    if not zeilen:
+        return [f"Basis des Umzugs @{sha[:7]}: keine Zeilen in §2"]
+    fehler = []
+    nach_id = {a.id: a for a in anfragen if a.id}
+    for c in zeilen:
+        if len(c) < 4:
+            fehler.append(f"Basis @{sha[:7]}: §2-Zeile ohne Stand: {c[0][:40]}")
+            continue
+        alt_id, richtung, stand = c[0], c[1], c[3]
+        if stand_wort(stand) in ABGESCHLOSSEN:
+            continue
+        a = nach_id.get(UMBENANNT.get(alt_id, alt_id))
+        if a is None:
+            fehler.append(f"Anfrage {alt_id} (Basis @{sha[:7]}: {stand_wort(stand)}) fehlt als Datei unter anfragen/")
+            continue
+        if "→" in richtung:
+            soll = " → ".join(x.strip() for x in richtung.split("→", 1))
+            if " → ".join(a.von_an) != soll:
+                fehler.append(f"{a.pfad}: „Von → an“ ist {' → '.join(a.von_an)}, in der Basis {soll}")
+        if a.alt_stand is None:
+            fehler.append(f"{a.pfad}: Abschnitt „{UMZUG_ABSCHNITT[3:]}“ fehlt (Basis @{sha[:7]})")
+        elif a.alt_stand != stand:
+            fehler.append(f"{a.pfad}: „{UMZUG_ABSCHNITT[3:]}“ weicht vom Wortlaut der Basis @{sha[:7]} ab")
+    return fehler
 
 
 def tausender(n: int) -> str:
@@ -191,7 +272,7 @@ def lade_claude_md(quelle: str) -> str:
     return lies(quelle)
 
 
-def pruefe(wurzel: str, claude_md: str | None) -> tuple[list[str], list[str]]:
+def pruefe(wurzel: str, claude_md: str | None, lade_basis=None) -> tuple[list[str], list[str]]:
     fehler: list[str] = []
     hinweise: list[str] = []
     gpfad = os.path.join(wurzel, "GEMEINSAM.md")
@@ -240,6 +321,8 @@ def pruefe(wurzel: str, claude_md: str | None) -> tuple[list[str], list[str]]:
     for (von, an), n in sorted(offen_je_richtung.items()):
         if n > OFFEN_JE_RICHTUNG:
             hinweise.append(f"{n} Anfragen {von} → {an} mit Stand OFFEN, geplant höchstens {OFFEN_JE_RICHTUNG}")
+
+    fehler.extend(pruefe_umzug(gemeinsam, anfragen, lade_basis or (lambda sha: basis_aus_git(wurzel, sha))))
 
     neu = ersetze_index(gemeinsam, index_text(anfragen))
     if neu is None:

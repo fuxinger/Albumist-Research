@@ -3,6 +3,7 @@
 Start: python3 -m unittest discover -s .github/scripts/tests
 """
 import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -14,19 +15,39 @@ RAHMEN = ("<!-- A128-RAHMEN:ANFANG -->\n> **Klasse A, ohne Rückfrage:**\n> 1. L
           "<!-- A128-RAHMEN:ENDE -->\n")
 
 
-def anfrage(anfrage_id, von="ChatGPT", an="Claude", stand="OFFEN", weg=None):
-    zeilen = {"ID": anfrage_id, "Revision": "r1; ersetzt: —", "Von → an": f"{von} → {an}; Lead: {von}", "Klasse": "A",
+SHA = "a" * 40
+ARCHIV = (f"[§2 bis zum Umzug @aaaaaaa](https://github.com/fuxinger/Albumist-Research/blob/{SHA}/GEMEINSAM.md"
+          "#2-offene-anfragen-und-widersprüche)")
+WURZEL = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+
+
+def basis(*zeilen):
+    """Alte GEMEINSAM.md mit §2-Tabelle (Spalten wie vor dem Umzug)."""
+    tabelle = "\n".join(f"| {' | '.join(z)} |" for z in zeilen)
+    return ("# GEMEINSAM\n\n## 2 Offene Anfragen und Widersprüche\n\n| ID | Von → an | Inhalt | Stand | Verweis |\n"
+            f"|---|---|---|---|---|\n{tabelle}\n\n## 3 Was läuft\n")
+
+
+BASIS = basis(("A0", "ChatGPT → Claude", "Alt", "ERLEDIGT (Claude): fertig", "—"))
+
+
+def anfrage(anfrage_id, von="ChatGPT", an="Claude", stand="OFFEN", weg=None, klasse="A", alt_stand=None):
+    zeilen = {"ID": anfrage_id, "Revision": "r1; ersetzt: —", "Von → an": f"{von} → {an}; Lead: {von}",
+              "Klasse": klasse,
               "Stand": stand, "Zeit und Basis": "15.12.2026 10:00, main", "Freigabe": "keine nötig (Klasse A)",
               "Frist": "—; Stopp: jederzeit", "Lieferung und Beleg": "—", "Abnahme": "—"}
     for k in (weg or ()):
         zeilen.pop(k)
     kopf = "\n".join(f"{k}: {v}" for k, v in zeilen.items())
-    return f"# {anfrage_id}: Kurzer Titel\n\n```text\n{kopf}\n```\n\nInhalt.\n"
+    text = f"# {anfrage_id}: Kurzer Titel\n\n```text\n{kopf}\n```\n\nInhalt.\n"
+    if alt_stand is not None:  # wie umzug.py (A128-O): Altstand im Wortlaut, dann der Verweis
+        text += f"\n## Stand vor dem Umzug\n\n{alt_stand}\n\n## Verweis\n\n—\n"
+    return text
 
 
-def gemeinsam(index="", jetzt="Kurz.", extra=""):
+def gemeinsam(index="", jetzt="Kurz.", extra="", archiv=ARCHIV):
     return ("# GEMEINSAM\n\n## 0 Jetzt\n\n## 1 Entscheidungen\n\n### 1b Im ChatGPT-Chat gesagt\n\n"
-            "## 2 Offene Anfragen und Widersprüche\n\nText.\n\n"
+            f"## 2 Offene Anfragen und Widersprüche\n\nText. Alle Zeilen: {archiv}.\n\n"
             f"{register.INDEX_ANFANG}\n{index}\n{register.INDEX_ENDE}\n{extra}\n"
             f"## 3 Was läuft\n\n### 3a App und Claude\n\n**Jetzt:**\n- {jetzt}\n- Früherer Verlauf: x\n\n"
             "### 3b Research und ChatGPT\n\nKurz.\n\n## 4 Feste Fakten\n")
@@ -42,6 +63,7 @@ class Pruefung(unittest.TestCase):
         self.schreibe("anfragen/offen/A1.md", anfrage("A1"))
         self.schreibe("anfragen/erledigt/A0.md", anfrage("A0", stand="ERLEDIGT (Claude)"))
         self.schreibe("GEMEINSAM.md", gemeinsam())
+        self.basis = BASIS
         self.index()
 
     def tearDown(self):
@@ -60,8 +82,13 @@ class Pruefung(unittest.TestCase):
     def index(self):
         self.assertEqual(register.main(["index", "--repo", self.d]), 0)
 
-    def pruefe(self):
-        return register.pruefe(self.d, os.path.join(self.d, "CLAUDE.md"))
+    def lade_basis(self, sha):
+        if sha != SHA or self.basis is None:
+            raise RuntimeError(f"fatal: invalid object name '{sha}'")
+        return self.basis
+
+    def pruefe(self, claude_md="CLAUDE.md"):
+        return register.pruefe(self.d, claude_md and os.path.join(self.d, claude_md), lade_basis=self.lade_basis)
 
     def assertFehler(self, teil):
         fehler, _ = self.pruefe()
@@ -69,7 +96,8 @@ class Pruefung(unittest.TestCase):
 
     def test_gruen(self):
         self.assertEqual(self.pruefe(), ([], []))
-        self.assertIn("| A1 | ChatGPT → Claude | Kurzer Titel | OFFEN | [anfragen/offen/A1.md]", self.lies("GEMEINSAM.md"))
+        self.assertIn("| A1 | ChatGPT → Claude | Kurzer Titel | OFFEN | [Datei](anfragen/offen/A1.md) |",
+                      self.lies("GEMEINSAM.md"))
         self.assertNotIn("A0", self.lies("GEMEINSAM.md"))
 
     def test_index_bleibt_lesbar_fuer_den_waechter(self):
@@ -142,7 +170,7 @@ class Pruefung(unittest.TestCase):
         self.assertFehler("CLAUDE.md im App-Repo hat keinen Rahmen")
 
     def test_ohne_netz_nur_hinweis(self):
-        fehler, hinweise = register.pruefe(self.d, None)
+        fehler, hinweise = self.pruefe(claude_md=None)
         self.assertEqual(fehler, [])
         self.assertTrue(any("ohne Netz" in h for h in hinweise))
 
@@ -154,10 +182,91 @@ class Pruefung(unittest.TestCase):
         self.assertEqual(fehler, [])
         self.assertTrue(any("5 Anfragen ChatGPT → Claude" in h for h in hinweise))
 
+    def test_index_kurz_und_statuswort_vorn(self):
+        self.schreibe("anfragen/offen/A2.md", anfrage("A2", stand="ÜBERNOMMEN (ChatGPT): " + "lang " * 40).replace(
+            "Kurzer Titel", "Ein sehr langer Titel " * 5))
+        self.index()
+        zeile = next(z for z in self.lies("GEMEINSAM.md").splitlines() if z.startswith("| A2 "))
+        c = zeile.split(" | ")
+        self.assertTrue(c[3].startswith("ÜBERNOMMEN") and len(c[2]) <= register.INDEX_INHALT
+                        and len(c[3]) <= register.INDEX_STAND, zeile)
+
+    # Umzug A128-O (ChatGPT §16): jede damals nicht abgeschlossene Zeile der gepinnten Basis existiert als Datei
+    def test_umzug_uebernommen_ohne_datei(self):
+        self.basis = basis(("A5", "Claude → ChatGPT", "Takt", "ÜBERNOMMEN teilweise: 11/11", "—"))
+        self.assertFehler("Anfrage A5 (Basis @aaaaaaa: ÜBERNOMMEN) fehlt als Datei")
+
+    def test_umzug_vollstaendig_gruen(self):
+        self.basis = basis(("A5", "Claude → ChatGPT", "Takt", "ÜBERNOMMEN teilweise: 11/11", "—"),
+                           ("FF1 / Z190", "ChatGPT → Claude", "Fall", "von Claude bestätigt", "—"),
+                           ("W9", "Widerspruch", "Zonen", "offen bei Fuchs", "—"),
+                           ("A0", "ChatGPT → Claude", "Alt", "ERLEDIGT (Claude): fertig", "—"),
+                           ("A4", "ChatGPT → Claude", "Alt", "ERSETZT (Claude): durch A5", "—"))
+        self.schreibe("anfragen/offen/A5.md", anfrage("A5", von="Claude", an="ChatGPT",
+                                                      stand="ÜBERNOMMEN teilweise: 11/11",
+                                                      klasse="— (vor A128-R entstanden)",
+                                                      alt_stand="ÜBERNOMMEN teilweise: 11/11"))
+        self.schreibe("anfragen/erledigt/FF1.md", anfrage("FF1", stand="ERLEDIGT (Claude): #127",
+                                                          alt_stand="von Claude bestätigt"))
+        self.schreibe("anfragen/offen/W9.md", anfrage("W9", von="beide", an="Fuchs", stand="OFFEN: bei Fuchs",
+                                                      alt_stand="offen bei Fuchs"))
+        self.index()
+        self.assertEqual(self.pruefe()[0], [])
+
+    def test_umzug_altstand_veraendert(self):
+        self.basis = basis(("A5", "Claude → ChatGPT", "Takt", "ÜBERNOMMEN teilweise: 11/11", "—"))
+        self.schreibe("anfragen/offen/A5.md", anfrage("A5", von="Claude", an="ChatGPT", stand="ERLEDIGT (Claude)",
+                                                      alt_stand="ERLEDIGT (Claude): geschönt"))
+        self.index()
+        self.assertFehler("weicht vom Wortlaut der Basis @aaaaaaa ab")
+
+    def test_umzug_altstand_fehlt(self):
+        self.basis = basis(("A1", "ChatGPT → Claude", "Neu", "REGISTRIERT (Claude)", "—"))
+        self.assertFehler("anfragen/offen/A1.md: Abschnitt „Stand vor dem Umzug“ fehlt")
+
+    def test_umzug_richtung_veraendert(self):
+        self.basis = basis(("A5", "ChatGPT → Original-Claude", "Takt", "ÜBERNOMMEN (Claude)", "—"))
+        self.schreibe("anfragen/offen/A5.md", anfrage("A5", von="ChatGPT", an="Claude", stand="ÜBERNOMMEN (Claude)",
+                                                      alt_stand="ÜBERNOMMEN (Claude)"))
+        self.index()
+        self.assertFehler("„Von → an“ ist ChatGPT → Claude, in der Basis ChatGPT → Original-Claude")
+
+    def test_umzug_ohne_archiv_link(self):
+        self.schreibe("GEMEINSAM.md", gemeinsam(archiv="(Link fehlt)"))
+        self.index()
+        self.assertFehler("Archiv-Link „§2 bis zum Umzug @…“ fehlt")
+
+    def test_umzug_basis_nicht_lesbar_ist_rot(self):
+        self.basis = None
+        self.assertFehler("Basis des Umzugs @aaaaaaa nicht lesbar (fatal: invalid object name")
+
+    def test_altfelder_nur_bei_umgezogenen_anfragen(self):
+        self.schreibe("anfragen/offen/A2.md", anfrage("A2", an="Original-Claude", klasse="— (vor A128-R entstanden)"))
+        self.index()
+        self.assertFehler("A2.md: „Von → an“ ungültig")
+        self.assertFehler("A2.md: Klasse muss A oder B sein")
+        self.schreibe("anfragen/offen/A2.md", anfrage("A2", an="Original-Claude", klasse="— (vor A128-R entstanden)",
+                                                      alt_stand="ÜBERNOMMEN (Claude)"))
+        fehler, _ = self.pruefe()
+        self.assertFalse([f for f in fehler if "A2.md" in f], fehler)
+
     def test_index_ohne_markierungen(self):
         self.schreibe("GEMEINSAM.md", gemeinsam().replace(register.INDEX_ENDE, ""))
         self.assertEqual(register.main(["index", "--repo", self.d]), 1)
         self.assertFehler("Übersicht fehlt")
+
+
+class EchterUmzug(unittest.TestCase):
+    """Echtlauf gegen die gepinnte Basis im Git-Verlauf dieses Repos (Ablauf: fetch-depth 0)."""
+
+    def test_alle_offenen_basis_zeilen_sind_dateien(self):
+        r = subprocess.run(["git", "-C", WURZEL, "rev-parse", "--is-inside-work-tree"], capture_output=True, text=True)
+        self.assertEqual(r.stdout.strip(), "true", "kein Git-Verlauf: Echtlauf nicht möglich (fail-closed)")
+        gemeinsam = register.lies(os.path.join(WURZEL, "GEMEINSAM.md"))
+        anfragen = register.alle_anfragen(WURZEL)
+        fehler = register.pruefe_umzug(gemeinsam, anfragen, lambda sha: register.basis_aus_git(WURZEL, sha))
+        self.assertEqual(fehler, [])
+        self.assertTrue(all(not a.fehler for a in anfragen), [(a.pfad, a.fehler) for a in anfragen if a.fehler])
 
 
 if __name__ == "__main__":
