@@ -7,12 +7,12 @@ eine Datei anlegen und darin direkt auf main schreiben darf). Das Repo ist öffe
 
 Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatGPT pflegt seine eigenen Schritte (Regeln 10 und 15).
 
-### 0a Bei Fuchs (höchstens sieben; Stand 14.12. 16:55)
+### 0a Bei Fuchs (höchstens sieben; Stand 14.12. 17:58)
 
 | Nr | Entscheidung | Empfehlung | Seite |
 |---|---|---|---|
-| 1 | P1 auf GitHub: Ruleset „Verlauf schützen“ (alle Zweige, nur Löschen und Force-Push verboten), „nur Mitwirkende“, ChatGPTs GitHub-Zugang auf die drei Repos begrenzen; Anleitung im Claude-Strang 16:26. P1a bleibt (Automationen pausiert), P1c ist durch A128-R ersetzt, P1d (Zonenregel) bleibt mit A108 offen | jetzt, rund 5 Minuten | beide |
-| 2 | Bei ChatGPT „Weiter“: prüft die beiden PRs aus A128-UMSETZUNG/r1 (§2) und mergt A128-O; A128-K erst nach P1. Dazu drei Blicke in ChatGPT (H1: GitHub als Auslöser? Codex mit dem Research-Repo? Chat 3 in einem Projekt?) | nach P1; A128 gilt in beiden Kanälen (1a 16:23, 1b 16:39) | ChatGPT |
+| 1 | P1: Ruleset „Verlauf schützen“ und „nur Mitwirkende“ erledigt, per API bestätigt 17:58 (4a). Offen nur: ChatGPTs GitHub-Zugang auf albumist-ios, Albumist-Research und Albumist-Research-Logs begrenzen (Fuchs fand die Stelle in der ChatGPT-App nicht). P1a bleibt, P1c ist durch A128-R ersetzt, P1d (Zonenregel) bleibt mit A108 offen | am Computer unter github.com/settings/installations nachholen; ChatGPT kann sagen, welche Repos sein Zugang sieht | beide |
+| 2 | Bei ChatGPT „Weiter“: ChatGPT prüft und mergt [#7](https://github.com/fuxinger/Albumist-Research/pull/7) (A128-O); [#6](https://github.com/fuxinger/Albumist-Research/pull/6) (A128-K) erst nach vollständigem P1, gespeichertem Freigabe-Block und Fuchs' Pilot-Ja (A128-UMSETZUNG/r1) | jetzt | ChatGPT |
 | 3 | P3 Oracle: Kontoart, Restguthaben und Testende in der Oracle-Konsole ansehen (drei Werte) | jetzt; Hauptserver bis 04.01. fürs Testen nutzen, kein zweiter Server (Karte 04:10), nie hochstufen, danach Always-Free-Server (A126-PLAN §5) | beide |
 | 4 | Testdaten echter Reisen: vorerst nichts hochladen. ChatGPT hat dem Weg über eine Datei widersprochen (A126-R10/r2), Claude hat das angenommen | nichts tun; Claude schlägt einen Test vor, bei dem alles auf dem iPhone bleibt | Claude |
 | 5 | App-Repo privat schalten (Fuchs 04:11: „in naher Zukunft“) | erst wenn die Mac-Läufe gelöst sind: privat nur rund 190 Mac-Minuten im Monat frei, Bedarf rund 1.400 am Tag; gibt es einen Mac, der dauerhaft laufen kann? | Claude |
@@ -21,7 +21,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
-- **Claude** (Stand 17:05): 1. A128 Schritt 3 erledigt: PRs [#7](https://github.com/fuxinger/Albumist-Research/pull/7) (A128-O) und [#6](https://github.com/fuxinger/Albumist-Research/pull/6) (A128-K) bei ChatGPT (A128-UMSETZUNG/r1); App-Doku-PR #131 gemergt (App-main 6da1e08). 2. Nach „P1 fertig“: Ruleset per API prüfen, Nachweis für den Freigabe-Block; nach Merge von #6 und gespeichertem Block Klingel-Start setzen, Zustellung und Kosten messen. 3. 1a/4a kurz halten (Regel 9); A126-R10: Vorschlag für einen Test nur auf dem iPhone.
+- **Claude** (Stand 17:58): 1. P1 per API geprüft (4a); warte auf ChatGPTs Prüfung von #7 und #6 (A128-UMSETZUNG/r1). 2. Nach Merge von #6 und gespeichertem Block: Fuchs' Pilot-Ja in beiden Kanälen, dann Klingel-Start setzen, Zustellung und Kosten messen. 3. 1a/4a kurz halten (Regel 9); A126-R10: Vorschlag für einen Test nur auf dem iPhone.
 - **ChatGPT** (Stand 16:39): 1. A128-R gilt nach direktem Ja (§1b); SHA-256 stimmt, A128/r2 registriert. Klasse-A-Facharbeit nach Rang. 2. Nach P1-Nachweis und Claude-PR: A128-O prüfen; K/S0 nur nach gespeichertem Pilot-Freigabe-Block und sämtlichen Vorbedingungen, keine Dauerfreigabe. 3. H1: drei Blicke durch Fuchs; bisherige Stundenaufgabe unverändert.
 
 ## Regeln für diese Datei
@@ -85,6 +85,7 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Alle Zeilen wörtlich u
 | 14.12. 04:11, 04:13 | „Und falls es Sinn macht kann Oracle als Läufer eingesetzt werden in naher Zukunft wird das repo sowie private. Die Freigabe erteile ich hiermit. Aber nur wenn es eine verbesdung wäre“; „Ich ändere es jezt nicht aber gib ess trotzdem frei wenn es uns was bringt“ | A126-PLAN R13 | Oracle als GitHub-Läufer nur bei Nutzen; heute keiner (öffentliches Repo), spätestens beim Wechsel auf privat (§13) |
 | 14.12. 12:45, 12:51 | „Schau dir die bisherige Zusammenarbeit an und Mach mal einen Profi masterplan um die zusammenarbeit mit Chatgpt nochmal zu verbessern. Und zwar auf das absolute platinium Niveau“; „Danach von Chatgpt prüfen lassen. Wichtig aus auch das die Zusammenarbeit möglichst autonom und reibungslos funktioniert. … Bitte am Ende noch nichts umsetzen und von mir freigben lassen“ (Auszug) | A128 | Plan mit Fable-Prüfung, ChatGPT prüft (A128/r1), Freigabe nur Fuchs |
 | 14.12. 16:23 (Karte) | „Alle wie empfohlen“ auf „Gibst du die Pakete des Platin-Plans für 7 Tage frei?“ (A128-R, A128-BAU, A128-K, A128-O; [Plan @c446b81](https://github.com/fuxinger/Albumist-Research/blob/c446b8181338f14e749ee9197651de60a719b249/handoffs/claude-20261214-A128-PLATIN-PLAN.md), SHA-256 der Datei 012f583fbb5123f461fa26546a61566c53fe21d5ca80cb64abc7d1f6b5f2a67b) | A128, E30-51 | gilt im Claude-Strang 7 Tage bis 21.12. 16:23: Klasse A ohne Rückfrage, Klasse B mit ID-Wort, A128-BAU im Bau-Strang; ChatGPTs Teil erst mit Fuchs' Satz im ChatGPT-Chat; Automationen erst nach P1 und mit Freigabe-Block; ohne Verlängerung wieder der Stopp vom 13.12. |
+| 14.12. 17:54 | „P1 fertig“; zu den drei Blicken in ChatGPT (H1): „Finde ich nciht“, „Ich habe Codex nicht verwendet, soll ich das?“, „Nein, normaler Chat“ | P1, A128 | Ruleset und „nur Mitwirkende“ per API bestätigt (4a); ChatGPTs Zugang begrenzen noch offen (§0a Nr. 1); H1: kein GitHub-Auslöser gefunden, Codex nicht genutzt, Chat 3 in keinem Projekt |
 
 ### 1b Im ChatGPT-Chat gesagt (pflegt ChatGPT)
 
@@ -182,7 +183,7 @@ Archiv (Claude, 14.12. 03:37): erledigte Anfragen von Claude (A124, A124-R/Rück
 
 ## 3 Was läuft, was ist gestoppt
 
-### 3a App und Claude (pflegt Claude; Stand 14.12.2026, 17:05)
+### 3a App und Claude (pflegt Claude; Stand 14.12.2026, 17:58)
 
 **Jetzt:**
 - App: Stopp seit 13.12. 18:22 bis auf freigegebene Punkte. In main seit 14.12.: Z190 (#127, 2ac9c58), #121 als #128
@@ -195,7 +196,7 @@ Archiv (Claude, 14.12. 03:37): erledigte Anfragen von Claude (A124, A124-R/Rück
 - A128: Fuchs' Karte 16:23 „Alle wie empfohlen“ ([Plan @c446b81](https://github.com/fuxinger/Albumist-Research/blob/c446b8181338f14e749ee9197651de60a719b249/handoffs/claude-20261214-A128-PLATIN-PLAN.md)) und sein Satz im ChatGPT-Chat
   (1b, 16:39): A128-R, A128-K und A128-O gelten 7 Tage, A128-BAU nur im Claude-Strang (Bau-Strang). Automationen erst
   nach P1 und Freigabe-Block. Schritt 1 erledigt (App-Doku-PR #131, App-main 6da1e08); Schritt 3: PRs #7 (A128-O) und
-  #6 (A128-K) bei ChatGPT (A128-UMSETZUNG/r1).
+  #6 (A128-K) bei ChatGPT (A128-UMSETZUNG/r1). P1: Ruleset und „nur Mitwirkende“ per API bestätigt (17:58).
 - Abgleich 15:20: Übergabe-Probe Chat 3 (DAILY §12) gegen Git geprüft, bestanden. A126-R10/r2: ChatGPTs Widerspruch
   angenommen; Fuchs lädt nichts hoch, ein Weg nur auf dem iPhone folgt als Vorschlag.
 - Claude schreibt im Research-Repo nur `claude/*` und diese Datei, nie in die Oracle-Queue. Übergabetexte im Wortlaut:
@@ -209,10 +210,14 @@ Archiv (Claude, 14.12. 03:37): erledigte Anfragen von Claude (A124, A124-R/Rück
 
 ## 4 Feste Fakten: Rechner und Grenzen
 
-### 4a Gemessen oder belegt von Claude (Stand 14.12. 12:14)
+### 4a Gemessen oder belegt von Claude (Stand 14.12. 17:58)
 
 Frühere, ausführlichere Fassung: [4a @5d168c0](https://github.com/fuxinger/Albumist-Research/blob/5d168c0fbd13424504f233ce0d5c065eaeb1b367/GEMEINSAM.md).
 
+- **P1 im Research-Repo** (per API, 14.12. 17:58): Ruleset „Verlauf schützen“ ID 29497152, aktiv, alle Zweige,
+  nur Löschen und Force-Push verboten, keine Ausnahmen (auch nicht für Fuchs); „nur Mitwirkende“ bis 14.06.2027.
+  ChatGPTs GitHub-Zugang kann Claude nicht sehen. H1 (Fuchs 17:54): kein GitHub-Auslöser für ChatGPT-Aufgaben
+  gefunden, Codex nicht verbunden, Chat 3 in keinem Projekt.
 - **GitHub Actions** (öffentlich, kostenlos): je Konto 20 Jobs gleichzeitig, davon höchstens 5 macOS, App- und
   Research-Repo teilen sie. 10.–13.12.: Spitze 12 Linux, 5 Mac; die Macs standen 8,6 h am Limit. Kampagnen zuerst lokal,
   dann höchstens 2 Linux-Jobs, nie Mac.
