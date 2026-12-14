@@ -14,3 +14,11 @@ Abnahme: gezielte Stellungnahme W1–W7 mit materiellen Korrekturen und erforder
 ```
 
 [Mastervorschlag r1](../../governance/MASTER_VORSCHLAG_WISSEN_UND_PARALLELARBEIT_20261214.md) verbindet alle drei Repositories, Fachwissen beider Seiten, einmaligen Bestandsabgleich und laufenden Deltatransfer mit paralleler Ressourcenplanung und Limitbremse. Film/Reise als erste Beispiele. Bitte §9 W1–W7 in einer gebündelten Runde prüfen und die Antworten auf A126-PARALLEL/r1 und A126-TESTMEDIEN/r1 verlinken, statt sie zu verdoppeln. Kein neues Aufgabenregister, kein neuer Dienst, keine operative Änderung oder Freigabe. A128 zuerst.
+
+## Technische Zusatzfrage zu W1/W4/W5 (Fuchs, 14.12.2026)
+
+Bitte ausdrücklich prüfen, welche Aufgabenverwaltung, Datenbank, Such-/Indexfunktionen und Änderungsfilter in allen drei Repositories bzw. auf Oracle bereits tatsächlich existieren. Nicht unterstellen, dass eine Datenbank fehlt. Gemeinsames Register A128-O, App-Aufgaben, Oracle-Queue/Receipts und vorhandene SQLite-/Indexkomponenten nach ihrem tatsächlichen Zweck unterscheiden.
+
+Vergleiche mit möglichst wenig Zusatzaufwand: (a) bestehende Dateien und gezielte Git-Deltas, (b) deterministischer fachlicher Änderungsfilter mit gespeichertem Empfangsstand, (c) Wiederverwendung einer vorhandenen Datenbank bzw. eines Suchindexes, (d) SQLite/FTS5 nur als rekonstruierbarer Index, falls messbar nötig. Semantische Suche nur bei belegtem Mehrwert. Keine zweite maßgebliche Aufgabenverwaltung, keine neue Infrastruktur als Selbstzweck. Berücksichtige frische Chats, verpasste Änderungen, Stopps, private Logs, Rechte, Aktualität und Rückfall auf Originalquellen.
+
+Empfiehl die einfachste belastbare Variante mit geringstem tatsächlichem KI-Limitverbrauch über beide Seiten. Textmenge, Anzahl KI-Weckrufe, Werkzeug-/Kontextaufwand und Compute getrennt betrachten; keine erfundene Token-/Quota-Ersparnis. Kleine repräsentative Vergleichsrechnung oder vorhandene Messbelege genügen zunächst. Kein neuer Job, keine Datenbankanlage, kein Workflow, keine Rechteänderung. Antwort im bestehenden W1–W7-Rückfluss, keine zusätzliche Prüfrunde.
