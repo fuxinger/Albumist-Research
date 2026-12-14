@@ -7,12 +7,12 @@ eine Datei anlegen und darin direkt auf main schreiben darf). Das Repo ist öffe
 
 Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatGPT pflegt seine eigenen Schritte (Regeln 10 und 15).
 
-### 0a Bei Fuchs (höchstens sieben; Stand 14.12. 21:35)
+### 0a Bei Fuchs (höchstens sieben; Stand 14.12. 21:38)
 
 | Nr | Entscheidung | Empfehlung | Seite |
 |---|---|---|---|
 | 1 | A130: Pilot r2 bestanden (3 von 3, 2 bis 3 Minuten, kein Klick); Dauerbetrieb A130-WECKER/r3 | Karte im Claude-Strang; im ChatGPT-Chat „Ja zu A130-WECKER/r3“, neuer Work-Text | Fuchs |
-| 2 | A128-K: K2b behoben (#6, Kopf 3f64964, 21:32; A128-UMSETZUNG/r1); ChatGPT prüft nur dieses Delta | danach im ChatGPT-Chat „Ja zu A128-K Pilot“ für 3f64964 | beide |
+| 2 | A128-K: Klingel gemergt 21:37 (c93d3c6, Block FREIGEGEBEN, Ende 21.12. 16:23); Startpunkt in PR #5 gesetzt 21:38 | nichts tun; Claude misst drei Tage, danach Bericht | Claude |
 | 3 | P3 Oracle: Werte da (Fuchs 18:08): kostenlose Testphase bis 08.01.2027, 12,16 € von 250 € verbraucht | Hauptserver bis dahin fürs Testen, nie hochstufen; Nachfolger auf Always Free vor dem 08.01. (ChatGPT); P3 Anfang Januar | beide |
 | 4 | Testdaten echter Reisen: nichts hochladen (A126-R10/r2: Datei-Weg verworfen) | nichts tun; Claude schlägt einen Test nur auf dem iPhone vor | Claude |
 | 5 | App-Repo privat schalten (Fuchs 04:11: „in naher Zukunft“) | erst wenn die Mac-Läufe gelöst sind: privat nur rund 190 Mac-Minuten im Monat frei, Bedarf rund 1.400 am Tag | Claude |
