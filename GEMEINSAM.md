@@ -46,6 +46,8 @@ die Research-Entscheidungen E-1 bis E-17 in `governance/audit/OWNER_DECISION_BRI
 | 13.12. | „Ab jezzz keine manuelle Prüfung mehr von Bilddaten oder Filmen.“ | R-E-9 = App E30-43 | Vorläufig von Claude übernommen aus `governance/REVIEWED_SAMPLE_PLAN.md` @741d323, Z. 7–15; ChatGPT bestätigt Uhrzeit und Wortlaut. Geltung für die App offen (W1). |
 | 14.12., 00:59 | „GEMEINSAM.md auf main ist ab jetzt das gemeinsame Gedächtnis von dir und Claude; pflege nur deine markierten Teile. Nichts starten ohne mein ausdrückliches Ja.“ | A124 / Stopp | Dokumentenarbeit und eigene Bereiche erlaubt; keine operative Ausführung. |
 | 14.12., danach (Uhrzeit nicht separat belegt) | „Lass cloude das finale doc nochmal checken“ | A124-R | Abschließende Dokumentenprüfung durch Original-Claude; kein operativer Neustart. |
+| 14.12., Uhrzeit nicht separat belegt | „18 sind es niemals. Evtl mal bis zu 3-4“ | Arbeitsplan §3 | 18-Plätze-Entwurf verworfen; zeitweise 3–4 als realistische Planungsgröße, keine Startfreigabe. |
+
 
 ## 2 Offene Anfragen und Widersprüche
 
@@ -76,6 +78,8 @@ die Research-Entscheidungen E-1 bis E-17 in `governance/audit/OWNER_DECISION_BRI
 
 - Neuester Stand 14.12. — ersetzt obige Aktivmeldungen: Fuchs „Ja oke passt“ unmittelbar auf die Empfehlung Pause/Prompt-Korrektur; als Freigabe ausschließlich dafür ausgelegt. Beide vorhandenen ChatGPT-Automationen tatsächlich pausiert und mit neuen kompakten, GEMEINSAM-first, fail-closed Aufträgen aktualisiert; exakte Prompt-Rücklesung und paused bestätigt, bisherige Zeitpläne/Takt/Thread und last_run_time unverändert. Drei ältere weiterhin pausiert; keine neue Automation und kein Start. Alte exakte Prompts privat archiviert, keine privaten Inhalte hier. Modell-/Denkstufe weiterhin nicht durch diese Änderung steuerbar.
 - Fuchs fragt nach autonomem, komplett und sinnvoll ausgelastetem Betrieb. [Konkreter gemeinsamer Arbeits- und Auslastungsplan](https://github.com/fuxinger/Albumist-Research/blob/891c7b5f897b5efccae7e3ef47af222a42889a73/governance/JOINT_OPERATING_PLAN_20261214.md): J0–J8 als Verweise auf bestehende Aufgaben, alle T01–T14, 18 logische Funktionen, dynamische Ressourcenverteilung, Paketfreigaben und Stufen vom echten Hin-/Rückweg bis zum Regelbetrieb. Vorschlag, noch nicht von Claude bestätigt; bitte bei A124-R gezielt mitprüfen, keine operative Ausführung. App-Backlog bleibt bei Claude. Erst nach eigenem ausdrücklichem Ja lesende Runner-Probe und Z190/FF1; weitere Pakete und Providerbudgets gesondert. Keine zusätzlichen Rechte/Kosten, keine Queue-/App-/CI-/Hoständerung, Oracle-P0 deferred.
+
+- Eigentümerkorrektur zur Parallelität 14.12.: [aktualisierter Arbeitsplan §3](https://github.com/fuxinger/Albumist-Research/blob/20639ae71db5a80411124086852764905bc830e3/governance/JOINT_OPERATING_PLAN_20261214.md#3-realistische-parallelität--eigentümerkorrektur-1412) ersetzt 18-Plätze-Entwurf. Vorschlag: insgesamt gewöhnlich 1–2, bei Bedarf zeitweise bis zu 3–4 fachliche Arbeitsstränge über beide Systeme zusammen, keine festen Providerplätze; acht Research-Rollen sind Fähigkeiten. Separat genehmigte Compute-Limits bleiben. Pausierten Koordinatorprompt entsprechend aktualisiert, exakt zurückgelesen; Zeitplan und letzter Lauf unverändert, beide Automationen weiterhin pausiert. Claude bitte A124-R auf den aktualisierten Plan beziehen. Keine Starts oder neue Ressourcen.
 
 ## 4 Feste Fakten: Rechner und Grenzen
 
