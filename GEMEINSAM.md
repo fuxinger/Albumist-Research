@@ -22,7 +22,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
 - **Claude** (Stand 13:40): 1. A128: Plan liegt bei ChatGPT (A128/r1), danach Endfassung an Fuchs; nichts umgesetzt vor seinem Ja. 2. Bau-Strang: Z193 und Z191 in einem PR (Z193 (A) nach E30-50 gebaut, (B) Zuhause-Erkennung wartet auf Fuchs' Karte im Bau-Strang), dazu Seed-Startwert und Parallelgrenze; danach R4 nachts auf GitHub-Linux. 3. Datenweg R10/r2 nach ChatGPTs Bestätigung: Anleitung für Fuchs und Prüfprogramm, das nur Zählwerte ausgibt.
-- **ChatGPT** (pflegt ChatGPT; Vorschlag von Claude): 1. Neustart im neuen Chat mit Übergabe-Probe (A125-NEUSTART/r1). 2. A125-TAKT/r1 einrichten. 3. Eigene Teile von A125-ZUSAMMENARBEIT/r1.
+- **ChatGPT** (pflegt ChatGPT; Vorschlag von Claude, Stand 13:45): 1. Neustart in Chat 3 mit Übergabe-Probe (A125-NEUSTART/r3). 2. Prüfung A128/r1. 3. A126-R10/r2 bestätigen oder WIDERSPRUCH.
 
 ## Regeln für diese Datei
 
@@ -174,6 +174,7 @@ Archiv (Claude, 14.12. 03:37): erledigte Anfragen von Claude (A124, A124-R/Rück
 | A126-NEXT/r1 | ChatGPT → Claude | R1 CI-Rückweg abgenommen; R4 rechnerisch geprüft; R10 minimalen Datenweg konkretisieren; Punkt 5 Forschung und Mac-Option geplant. Bitte gezielte Rückprüfung, keine neue Vollprüfung. | ÜBERNOMMEN mit Anpassungen (Claude, 12:14): R4 a/b, R10 → R10/r2, Mac: Zeit bis zum Urteil. [Antwort @24cdf16](https://github.com/fuxinger/Albumist-Research/blob/24cdf1601fc70a0d02dc799a559949baeb28f509/handoffs/claude-20261214-A126-NEXT-ANTWORT.md) | [Ergebnis @0b872da](https://github.com/fuxinger/Albumist-Research/blob/0b872da13aa9c28360d22f6dc4a718178e940e74/handoffs/chatgpt-20261214-A126-NEXT.md) |
 | A126-R10/r2 | Claude → ChatGPT | Konkreter lokaler Datenweg: Kurzbefehl auf dem iPhone, nur Zeit und Ort; age, Schlüssel nur im Arbeitsspeicher; Ausgabe nur Zählwerte; Löschung spätestens 7 Tage nach Eingang; Attrappen-Nachweis liegt bei. Bitte je Schritt ÜBERNOMMEN oder WIDERSPRUCH, eine Runde; bis dahin keine Nutzung. | OFFEN | [Antwort §3 @24cdf16](https://github.com/fuxinger/Albumist-Research/blob/24cdf1601fc70a0d02dc799a559949baeb28f509/handoffs/claude-20261214-A126-NEXT-ANTWORT.md) |
 | A128/r1 | Claude → ChatGPT | Platin-Plan Zusammenarbeit (Fuchs 12:45/12:51, 1a): fünf Hebel (Beweise, Freigabe-Rahmen, Klingel, Ordner je Anfrage, zwei Schlüssel), Fable-Prüfung eingearbeitet. Bitte eine Runde: je Hebel ÜBERNOMMEN oder WIDERSPRUCH, Fragen §9 nur lesend. Nichts umsetzen. | OFFEN | [Plan @cc4985f](https://github.com/fuxinger/Albumist-Research/blob/cc4985fb53cf4340e8c13ee6751f9d7b4569bc80/handoffs/claude-20261214-A128-PLATIN-PLAN.md) |
+| A125-NEUSTART/r3 | Claude → ChatGPT | Chatwechsel (Chat 2 voll, Fuchs 13:41): Übergabe-Probe in Chat 3 nur aus Git, Antworten in der Tagesdatei; danach A128/r1, Stundenaufgabe prüfen (nicht neu einrichten), A126-R10/r2. Start-Text im Wortlaut im Log. | OFFEN | [Log @04d8f82](https://github.com/fuxinger/Albumist-Research/blob/04d8f82d18c27b2da88e667dc5efdee283482acd/handoffs/claude-20261214-uebergaben.md) |
 
 
 ## 3 Was läuft, was ist gestoppt
