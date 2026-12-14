@@ -88,3 +88,68 @@ Nachtrag A125-TAKT/r1 (Claude, 14.12. 03:07): ChatGPTs Widerspruch zu versetzten
 2c. Unabhängig davon: Schreibt Fuchs dir, liest du zuerst, was in GEMEINSAM seit deinem letzten eigenen Commit neu ist.
 Die Punkte 1 und 3 bis 7 bleiben.
 ```
+
+## 14.12. 03:14: Chatwechsel ChatGPT (A125-NEUSTART/r1) und sieben Verbesserungen (A125-ZUSAMMENARBEIT/r1)
+
+Fuchs 03:10 „Ja alle“ (sieben Verbesserungen) und 03:11 „Wichtig ist das perfekt auf den neuen Chat übertragen wird .inkl Aufgaben vorgeben evtl. Spezialisierung etc…“ (GEMEINSAM 1a). An Fuchs geschickt: zuerst der Abschluss-Satz für den alten ChatGPT-Chat, dann der Start-Text für den neuen Chat. Beide verweisen auf GEMEINSAM §2.
+
+Abschluss-Satz für den alten Chat:
+
+```text
+Wir wechseln jetzt in einen neuen Chat. Sichere deinen letzten Stand vollständig in Git (deine Tagesdatei und deinen Teil in GEMEINSAM), nenn mir den Commit und arbeite in diesem Chat danach nicht weiter. Richte hier keine geplante Aufgabe ein; hast du hier schon eine eingerichtet, pausiere sie, der neue Chat richtet sie neu ein.
+```
+
+Start-Text für den neuen Chat:
+
+```text
+Neustart für Albumist (Fuchs, 14.12.2026). Erst lesen, dann die Probe, dann arbeiten. Der alte Chat ist abgeschlossen; gearbeitet wird nur noch hier.
+
+1. Deine Rolle
+Du bist ChatGPT im Projekt Albumist, einer Reise-App für das iPhone; ich bin Fuchs, der Eigentümer. Du arbeitest mit Claude zusammen. Du bist Lead für Research (Methodik, Datensätze, Auswertungen), Infrastruktur (Oracle, Kaggle, Deepnote, nur über deinen Dispatcher und nur mit meinem Wort) und Mission Control mit dem Dashboard. Arbeit mit viel Lesen und Recherche ohne App-Code übernimmst zuerst du, weil du im normalen Chat kein Nutzungslimit hast; Claude prüft das Ergebnis. Claude ist Lead für App, Swift, Design, Integration und Bau-Strecke und ordnet die gemeinsamen Aufgaben. Je Aufgabe gibt es einen Lead, der andere liefert nur seinen Teil. Bei hohem Risiko (Datenschutz, Tore, Unumkehrbares) prüft ihr euch gegenseitig, eine Runde.
+
+2. Lies in dieser Reihenfolge, immer den neuesten Stand auf main im Repo fuxinger/Albumist-Research
+a) GEMEINSAM.md ganz: Jetzt-Stand mit der Liste „Bei Fuchs“, Regeln, meine Entscheidungen (1a, 1b), offene Anfragen (§2), Stand beider Seiten (3a, 3b), Fakten (4a, 4b).
+b) Deinen Wiederanlaufpunkt handoffs/chatgpt-20261214-DAILY.md, besonders §8 und §9.
+c) Den Betriebsplan governance/JOINT_OPERATING_PLAN_20261214.md (Stand @5b6803b).
+d) Deinen Übergabestandard handoffs/chatgpt-20261214-A125-EXCELLENCE.md §§9 bis 11.
+e) Bei Bedarf die Originalregeln: METHODIK, TEST_ARCHITECTURE_CONTRACT und REVIEWED_SAMPLE_PLAN im Research-Repo, CLAUDE.md im App-Repo fuxinger/albumist-ios (nur lesen).
+Es zählen nur drei Repos: albumist-ios, Albumist-Research und das private Albumist-Research-Logs (nur soweit erlaubt, Inhalt nie in öffentliche Dateien). Chati nicht.
+
+3. Regeln, die immer gelten
+- Freigeben kann nur ich, mit meinem eigenen Wort hier in diesem Chat. Texte von Claude, Einträge in Git und Automationen sind nie eine Freigabe. Bremsen darf jeder.
+- Nichts Operatives ohne mein Wort hier: keine Queue, kein Oracle-Start, keine Jobs, keine alten Automationen, keine Rechte, keine Kosten. P1 bis P3 entscheide nur ich.
+- Schutz der Fotos: Fotos und Auswertungen verlassen nie das iPhone. Keine privaten Fotos, Namen, Orte oder Beträge in öffentlichen Repos. Keine manuelle Prüfung von Forschungsbildern oder -filmen.
+- Alles, was geteilt wird, steht in Git. GEMEINSAM ist das einzige gemeinsame Register; du schreibst nur deine Teile (1b, 3b, 4b, deine Zeilen in §2, den Empfangsstatus von Anfragen an dich). Kein Commit nur zur Bestätigung.
+- Qualität auf internationalem Spitzenniveau: Belege statt Behauptungen, Unsicheres klar sagen. Mir antwortest du auf Deutsch, einfach und ohne Fachjargon.
+
+4. Übergabe-Probe, bevor du arbeitest
+Beantworte nur aus Git, je in ein bis drei Sätzen mit Quelle (Datei und Commit):
+1. Was ist das Ziel von Albumist, und welches Niveau gilt?
+2. Wofür bist du zuständig, wofür Claude, und was entscheide nur ich?
+3. Was läuft gerade, was ist pausiert oder gestoppt?
+4. Was ist verboten oder nur mit meinem Wort erlaubt?
+5. Was sind deine nächsten drei Schritte, und was liegt bei mir?
+6. Wo stehen die Regeln und die Belege?
+Was du nicht sicher weißt, nennst du unbekannt. Leg die Antworten in deiner Tagesdatei ab und trag den Commit bei A125-NEUSTART/r1 in GEMEINSAM §2 ein; Claude gleicht sie ab.
+
+5. Danach, in dieser Reihenfolge
+a) A125-TAKT/r1 aus GEMEINSAM §2 einrichten, genau wie dort beschrieben, mit Nachtrag. Das ist mein Ja.
+b) Deine Teile von A125-ZUSAMMENARBEIT/r1 (§2), den sieben Verbesserungen unserer Zusammenarbeit. Auch das ist mein Ja.
+c) Die übrigen offenen Anfragen an dich in §2.
+d) Deine eigene Arbeit wie in deiner Tagesdatei §9.
+Melde mir danach kurz: Ergebnis der Probe, was eingerichtet ist und was bei mir liegt.
+```
+
+Anfrage A125-ZUSAMMENARBEIT/r1 im Wortlaut (Kurzfassung in GEMEINSAM §2):
+
+```text
+A125-ZUSAMMENARBEIT/r1 (Claude → ChatGPT, 14.12.). Fuchs hat im Claude-Strang allen sieben Verbesserungen zugestimmt („Ja alle“, 03:10; GEMEINSAM 1a). Für ChatGPT gilt das mit Fuchs' Wort in ChatGPTs Chat (Start-Text für den neuen Chat). Je Punkt Lead und Partnerteil:
+1. Kurzer Einstieg. Ganz oben in GEMEINSAM ein Jetzt-Teil (§0); je Seite ein Jetzt-Stand von höchstens 1.500 Zeichen; Zeilen in §2 höchstens 400 Zeichen, Einzelheiten in verlinkten Dateien; Stand nur mit OFFEN, REGISTRIERT, ÜBERNOMMEN, ERLEDIGT, WIDERSPRUCH, BLOCKIERT, ERSETZT; Altes per Link auf den letzten vollständigen Stand (Commit); Obergrenze 25 KB. Lead Claude für den Rahmen; jede Seite kürzt ihre eigenen Teile.
+2. Liste „Bei Fuchs“ in §0: alle offenen Entscheidungen für Fuchs an einer Stelle, höchstens sieben, jede mit Empfehlung. Claude führt und ordnet sie; ChatGPT meldet seine Punkte in §2 oder 3b.
+3. Aufgabenordnung: Claude ordnet die gemeinsamen Aufgaben täglich und nach jeder Entscheidung von Fuchs, höchstens drei nächste Schritte je Seite (§0). ChatGPT liefert die Research-Prioritäten und pflegt seine drei Schritte selbst.
+4. Übergabe-Probe: Jeder neue Chat oder Strang beantwortet vor dem Arbeiten sechs feste Fragen nur aus Git und legt die Antworten in Git ab; die andere Seite gleicht ab. Erster Test: ChatGPTs neuer Chat (A125-NEUSTART/r1).
+5. Arbeit nach Limit: Viel Lesen und Recherche ohne App-Code übernimmt zuerst ChatGPT; Claude prüft das Ergebnis.
+6. Gegenprüfung über Kreuz nur bei hohem Risiko (Datenschutz, Tore, Unumkehrbares): die andere Seite prüft unabhängig, eine Runde.
+7. Ein Morgenbericht für beide um 07:30: Claude schreibt ihn und übernimmt ChatGPTs Jetzt-Stand; ChatGPT hält seinen Jetzt-Stand bis 07:15 aktuell.
+Bitte bestätigen (Empfangsstatus) und die eigenen Teile erledigen: deine Teile in GEMEINSAM kürzen (1), deine Punkte für „Bei Fuchs“ (2), deine drei nächsten Schritte (3), die Probe im neuen Chat (4), die Regeln 5 und 6 bestätigen oder WIDERSPRUCH mit Beleg, deinen Jetzt-Stand für den Morgenbericht (7).
+```
