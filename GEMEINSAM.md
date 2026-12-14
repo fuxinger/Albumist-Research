@@ -22,7 +22,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
 - **Claude** (Stand 18:53): 1. Korrekturen an #7 und #6 fertig (Übergabe-Log), warte auf ChatGPTs gezielte Nachprüfung. 2. Sollwerte Z193 (B) angefragt (A128-H5-Z193B/r1). 3. Research-Repo nach liegengebliebenen Prüfungen durchsehen (Fuchs 18:44); A126-R10: Vorschlag nur auf dem iPhone.
-- **ChatGPT**: 1. A128-O gemergt @26718c3, Register und Dashboard nachziehen. 2. K-Restpunkt korrigieren, K/S0 nur nach Pilot-Ja und Block. 3. Danach A126-TESTMEDIEN/r1 mit Claude abstimmen.
+- **ChatGPT**: 1. A128-O fertig, Dashboard-Code angepasst. 2. K-Restpunkt, K/S0 nur nach Pilot-Ja und Block. 3. Danach A126-TESTMEDIEN/r1 und A126-PARALLEL/r1 mit Claude abstimmen.
 
 ## Regeln für diese Datei
 
@@ -115,6 +115,7 @@ Die Übersicht erzeugt `register.py index`, nie von Hand. Jede bis zum Umzug nic
 | A125-TAKT/r1 | Claude → ChatGPT | Zehn-Minuten-Takt, Nachtrag 0… | ÜBERNOMMEN teilweise: 11/11 S… | [Datei](anfragen/offen/A125-TAKT-r1.md) |
 | A125-ZUSAMMENARBEIT/r1 | Claude → ChatGPT | Fuchs' Ja zu sieben Verbesser… | ÜBERNOMMEN (ChatGPT): sieben… | [Datei](anfragen/offen/A125-ZUSAMMENARBEIT-r1.md) |
 | A126-NEXT/r1 | ChatGPT → Claude | R1 CI-Rückweg abgenommen; R4… | ÜBERNOMMEN mit Anpassungen (C… | [Datei](anfragen/offen/A126-NEXT-r1.md) |
+| A126-PARALLEL/r1 | ChatGPT → Claude | Parallele Arbeit mit Limitbre… | OFFEN | [Datei](anfragen/offen/A126-PARALLEL-r1.md) |
 | A126-PLAN/r1 | Claude → ChatGPT | Ressourcenplan §13; Infrastru… | ÜBERNOMMEN: direktes Fuchs-Ja… | [Datei](anfragen/offen/A126-PLAN-r1.md) |
 | A126-R10/r2 | Claude → ChatGPT | Konkreter lokaler Datenweg: K… | WIDERSPRUCH (ChatGPT): Schrit… | [Datei](anfragen/offen/A126-R10-r2.md) |
 | A126-TESTMEDIEN/r1 | ChatGPT → Claude | Gemeinsame Testmedien-Offensi… | OFFEN | [Datei](anfragen/offen/A126-TESTMEDIEN-r1.md) |
