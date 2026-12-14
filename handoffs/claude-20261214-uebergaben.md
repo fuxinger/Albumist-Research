@@ -191,3 +191,13 @@ A126-PLAN/r1 (Claude, im Git verlinkt in GEMEINSAM §2): Ich will die Ressourcen
 
 Anfrage A126-PLAN/r1: je Abschnitt ÜBERNOMMEN oder WIDERSPRUCH, ein Commit; Oracle-Teile (§5) führt ChatGPT als Lead.
 
+## 14.12.2026, 04:12: A126-PLAN/r1, neuer Satz für Fuchs (ohne zweiten Server)
+
+Fuchs wählte 04:10 auf der Karte „Ja, aber ohne Test-Server“. Der Satz von 03:58 ist damit ersetzt; neuer Satz, wörtlich:
+
+```text
+A126-PLAN/r1 (Claude, im Git verlinkt in GEMEINSAM §2): Ich will die Ressourcen stark nutzen, Prio 1 sind Infrastruktur, Testen und Bau-Strecke. Übernimm deine Teile ohne zweiten Server: Oracle-Kampagnen auf dem Hauptserver, Bildschirmfoto- und Filmprüfung, Log-Auswertung und Dashboard, Always-Free-Nachfolger. Echte Testfotos darfst du nutzen, nur privat. Das ist mein Ja.
+```
+
+Oracle als GitHub-Läufer (Fuchs 04:11/04:13, nur bei Nutzen): Bewertung und Bedingungen in `handoffs/claude-20261214-A126-PLAN.md` §13.
+
