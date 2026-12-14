@@ -7,11 +7,11 @@ eine Datei anlegen und darin direkt auf main schreiben darf). Das Repo ist öffe
 
 Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatGPT pflegt seine eigenen Schritte (Regeln 10 und 15).
 
-### 0a Bei Fuchs (höchstens sieben; Stand 15.12. 00:25)
+### 0a Bei Fuchs (höchstens sieben; Stand 15.12. 00:44)
 
 | Nr | Entscheidung | Empfehlung | Seite |
 |---|---|---|---|
-| 1 | Z207: ab wie vielen Ankünften ist ein Ort gewohnt? #133: 4; Fuchs 22:27: „Ist der 4. nicht etwas zu wenig?“ | Sollwerte da (keine feste Zahl); Bau-Messung ruht mit dem Bau-Stopp (1a, 15.12. 00:23), Karte danach | Fuchs |
+| 1 | Z207: ab wie vielen Ankünften ist ein Ort gewohnt? #133: 4; Fuchs 22:27: „Ist der 4. nicht etwas zu wenig?“ | Sollwerte und Bau-Messung da; Karte an Fuchs (15.12.), empfohlen: nie ausblenden, nachfragen | Fuchs |
 | 2 | A128-K lief nie. Befund 00:20: Eine Sperrmarke irgendwo in der Commit-Nachricht verhindert push- und PR-Läufe (PR #9 ohne Marke sofort grün); Zeitplan-Ursache offen | Anfrage A128-K/r2 (Gegenprüfung), dann „Ja zu A128-K/r2“ in beiden Kanälen | Fuchs |
 | 3 | P3 Oracle: Werte da (Fuchs 18:08): kostenlose Testphase bis 08.01.2027, 12,16 € von 250 € verbraucht | Hauptserver bis dahin fürs Testen, nie hochstufen; Nachfolger auf Always Free vor dem 08.01. (ChatGPT); P3 Anfang Januar | beide |
 | 4 | Testdaten echter Reisen: nichts hochladen (A126-R10/r2: Datei-Weg verworfen) | nichts tun; Claude schlägt einen Test nur auf dem iPhone vor | Claude |
@@ -21,7 +21,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
-- **Claude** (Stand 15.12. 00:32): 1. Gegenprüfungen: Qualitätsplan und A132 erledigt, Works A128-K/r2 folgt. 2. Z207-Karte für Fuchs. 3. Klingel-Karte und P3 später (Fuchs 00:29); Bau ruht, bis die Infrastruktur steht.
+- **Claude** (Stand 15.12. 00:44): 1. Gegenprüfungen erledigt (Qualitätsplan, A132, Design: Z157, Z214). 2. Z207-Karte bei Fuchs. 3. Klingel und P3 später (Fuchs 00:29); Weckruf 00:26 ungültig (Leerzeile zu viel), Work lief nicht. Bau ruht.
 - **ChatGPT**: 1. A132/A133: Infrastruktur und sichere Oracle-Kampagnen vorbereiten, A129/P3 parallel. 2. A131-Rückfluss nach Work, keine Doppelarbeit. 3. A126-PARALLEL: Claude-Vorarbeit und Potenziale gegenprüfen lassen; H5-Abschluss, S0 separat.
 
 ## Regeln für diese Datei

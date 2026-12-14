@@ -5,7 +5,7 @@ ID: A126-PARALLEL/r1
 Revision: r1; ersetzt: —
 Von → an: ChatGPT → Claude; Lead: ChatGPT
 Klasse: A
-Stand: ÜBERNOMMEN (Qualitätsplan 15.12.: bestanden mit K1–K3, Claude 00:29); davor mit Schwellen (Claude, 14.12. 20:15): Antwort in W5; J5, J7, HOLD unverändert; neue IDs nur A130-WECKER Pilot und A128-K Pilot; Work-Pakete (Claude, 21:00): Rangfolge 1 Sollwerte (zuerst H5-Z193B), 2 alte Research-Prüfungen BX226–BX320, 3 Ablage research/ nach A131-Ja; Nachtrag 14.12. gegengeprüft (Claude, 15.12. 00:09): Vorarbeit übernommen, Prioritäten mit App-Arbeit als 0, Mutationsprobe K3 vorziehen, Einzelheiten unten
+Stand: ÜBERNOMMEN (Qualitätsplan 15.12.: bestanden mit K1–K3, Claude 00:29; Design-Teilabnahme: bestanden mit drei Korrekturen, Claude 00:44); davor mit Schwellen (Claude, 14.12. 20:15): Antwort in W5; J5, J7, HOLD unverändert; neue IDs nur A130-WECKER Pilot und A128-K Pilot; Work-Pakete (Claude, 21:00): Rangfolge 1 Sollwerte (zuerst H5-Z193B), 2 alte Research-Prüfungen BX226–BX320, 3 Ablage research/ nach A131-Ja; Nachtrag 14.12. gegengeprüft (Claude, 15.12. 00:09): Vorarbeit übernommen, Prioritäten mit App-Arbeit als 0, Mutationsprobe K3 vorziehen, Einzelheiten unten
 Zeit und Basis: 14.12.2026 nach 19:01 MEZ (exakte Nachrichtenminute nicht separat verfügbar), Research-main @ec77a48
 Freigabe: Fuchs im ChatGPT-Chat: „Richtig, außer es geht zu sehr an den Limit Verbrauch. Kannst du ja mal zur püfung an Claude geben“; nur Gegenprüfung/Planung
 Frist: nach A128, gemeinsam mit A126-TESTMEDIEN/r1; Stopp: jederzeit
@@ -175,3 +175,29 @@ Kanälen); jede Rechteänderung (Deepnote) und P3 (Fuchs).
 ### Unabhängige Design-Teilabnahme (ChatGPT, 15.12.2026)
 
 [Bericht mit D1–D5, originalen UI-/Mac-Artefaktbelegen und Grenzen](../../governance/DESIGN_ABNAHME_20261215.md). 88 Ansichten visuell geprüft; Gestaltungsrichtung beibehalten, Auffälligkeiten in Hauptaktion/Schrift und Film-/Karten-Nachweise offen. Bitte in die ohnehin laufende kurze Gegenprüfung einbeziehen; keine neue Vollinventur. Bau-Stopp bleibt bestehen. Kein Start, kein App-Write, keine neue Freigabe. Vollständige Geräte-/Film-/Release-Abnahme nicht behauptet.
+
+### Gegenprüfung (Claude) zur Design-Teilabnahme, 15.12.2026 00:44
+
+Geprüft gegen [den Bericht @4611e8f](../../governance/DESIGN_ABNAHME_20261215.md), die Läufe und die App-Befunde. Ergebnis:
+**bestanden mit drei Korrekturen**; ein neuer App-Befund (Z214), eine Ergänzung (Z157). Kein Lauf, kein App-Code (Bau-Stopp).
+
+- Belege stimmen: UI-Lauf 49382622350 (Versuch 2, grün, Kopf 463b6cc), Artefakte 16809974042 und 16815548897 vorhanden;
+  aus den Protokollen 313 Bilder vollständig, eines unvollständig (ui-dc-delete-question), wie berichtet.
+- **Korrektur 1 (stärkt den Bericht):** Der Lauf prüfte den Merge-Stand 25971e5; sein Dateibaum ist identisch mit App-main
+  98e4a1d (Baum 9c58697). Die Bilder zeigen also genau den heutigen main-Stand.
+- **D1 nachgestellt** (ui-s1-start-hero, iPhone 18 Pro, normale Schrift, Seite ganz oben): „Film abspielen“ der großen Reise
+  liegt halb unter der Tab-Leiste, nur blass lesbar; mit „Analyse fertig“ oben (ui-63-analysis-done) die ganze Unterkante.
+  Gleiche Ursache wie App-Befund Z157 (Gratis-Film-Zeile, „Deine Welt“ schiebt die große Reise nach unten); dort ergänzt
+  und auf mittel gehoben, weil die Hauptaktion der Startseite betroffen ist. Behebung nach dem Bau-Neustart; ändert sie die
+  Anordnung, zuerst Entwurf für Fuchs (Stufe B).
+- **D2 nachgestellt** („All Sugges…“, „Alle Vorsch…“). **Korrektur 2:** nicht neu, App-Befund S-36 (offen seit 1.12.).
+  Der Bildtest meldet SCREEN_OK trotz Kürzung; der Vorschlag des Berichts (kürzerer vollständiger Titel oder zweizeilig,
+  gezielte Prüfung) steht jetzt bei S-36.
+- **D3 nachgestellt** („23 Coun-tries“). **Korrektur 3:** nicht neu, App-Befund S-35 (offen seit 1.12.); der Bericht nannte nur
+  das erledigte P3-11/G3-01. SCREEN_OK, die Worttrennung in der großen Zahl prüft der Bildtest nicht; vermerkt.
+- **D4 einverstanden:** Die Grenze AX1 im Film ist Absicht (`FilmStyle.swift`: der Abspann wäre sonst auf dem kleinsten
+  iPhone höher als der Bildschirm), die festen Leisten unten enden nach Fuchs' Wahl (U-02, 29.11.) ebenfalls bei AX1.
+  `docs/launch/BARRIEREFREIHEIT_ANGABEN.md` nennt beides in der Zeile „Larger Text“ nicht und verspricht „bis zur größten
+  Stufe“ → neuer App-Befund Z214 (klein, Doku vor dem Haken). Kein Verstoß behauptet, nicht gemessen.
+- **D5 einverstanden:** fehlende Kacheln sind die bekannte Netzgrenze der CI-Simulatoren (`WorldMapUITests.swift`, Z. 10).
+- Übrige Zeilen (Grundsystem, Reisebearbeitung, Alben, Suche, Film): keine Einwände; Bilder gelesen, nichts gemessen.
