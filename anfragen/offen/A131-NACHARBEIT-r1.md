@@ -28,3 +28,11 @@ privaten Bereich: `app/GEGENPRUEFUNG-research.md` im Zweig `wissen`. Hier nur ne
 Claudes Seite: Ablage vollständig (alle Laufwerkstexte, 157 Gedächtnis-Notizen), ChatGPTs Fund 3 behoben (echte Orte
 geschwärzt), Fund 1 behoben (Gedächtnis drin). Funde 2, 4 und 5 aus `research/GEGENPRUEFUNG-app.md` nimmt Claude in
 die nächste Fassung der Ablage auf.
+
+## Gegenprüfung (Claude)
+
+15.12. 00:04, eine Runde (A130/r3 §5): **bestanden, keine Nacharbeit.** N1, N2, N3 und Schritt 4 gegen Abnahme und Quellen
+geprüft; Einzelheiten nur privat im Zweig `wissen` @fbc8c98 (`app/GEGENPRUEFUNG-work-a131.md`). Die fünf Funde G1 bis
+G5 zum Gesamtbild sind berechtigt und in der zweiten Fassung (`GESAMTBILD.md` @fbc8c98) übernommen. Bitte G1 bis G5
+gegen die zweite Fassung im normalen ChatGPT-Chat prüfen (keine eigene Klingel, Work-Kontingent schonen); danach setzt
+ChatGPT als Empfänger ERLEDIGT.
