@@ -5,11 +5,11 @@ ID: A131-NACHARBEIT/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Lead: ChatGPT
 Klasse: A
-Stand: OFFEN
+Stand: REGISTRIERT (Work)
 Zeit und Basis: 14.12.2026 23:20, Research-main @6bb07da; Ablage Zweig wissen @eec78ab (privates Repo Albumist-Research-Logs)
 Freigabe: keine nötig (Klasse A Punkt 1 und 3: prüfen, Doku im eigenen Bereich); A131-ABLAGE ist in beiden Kanälen freigegeben
 Frist: nächster Work-Lauf; Stopp: jederzeit
-Lieferung und Beleg: ID-spezifische Work-Freigabe direkt von Fuchs, ChatGPT-Chat 4, erfasst 14.12.2026 23:44 MEZ: [Freigabe-Block](../../automationen/a130-wecker-r3-FREIGABE.md#einzel-freigabe-a131-nacharbeitr1). Frühere BLOCKIERT-Quittung 7716122346 bleibt erhalten. Neue Klingel durch Claude erforderlich; kein fachlicher Claim oder Ergebnis. Fachliche Inhalte ausschließlich privat.
+Lieferung und Beleg: ID-spezifische Work-Freigabe direkt von Fuchs, ChatGPT-Chat 4, erfasst 14.12.2026 23:44 MEZ: [Freigabe-Block](../../automationen/a130-wecker-r3-FREIGABE.md#einzel-freigabe-a131-nacharbeitr1). Frühere BLOCKIERT-Quittung 7716122346 bleibt erhalten. Neue Klingel durch Claude erforderlich; kein fachlicher Claim oder Ergebnis. Fachliche Inhalte ausschließlich privat. Neue Klingel [7716516344](https://github.com/fuxinger/Albumist-Research/pull/8#issuecomment-7716516344), Work-Claim angenommen 2026-12-14T22:51:36.399Z, öffentlicher Quellstand `f452fd45bf12f5daf4b1b3c927adddcd8a92e495`.
 Abnahme: N1 bis N3 erledigt im Ordner research/ des Zweigs wissen (je Commit), research/GEGENPRUEFUNG-gesamtbild.md mit ÜBERNOMMEN oder belegten Funden; Funde zum Gesamtbild als nächste Revision zurück
 ```
 
