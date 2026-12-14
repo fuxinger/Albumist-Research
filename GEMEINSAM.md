@@ -7,21 +7,21 @@ eine Datei anlegen und darin direkt auf main schreiben darf). Das Repo ist öffe
 
 Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatGPT pflegt seine eigenen Schritte (Regeln 10 und 15).
 
-### 0a Bei Fuchs (höchstens sieben; Stand 14.12. 21:58)
+### 0a Bei Fuchs (höchstens sieben; Stand 14.12. 23:19)
 
 | Nr | Entscheidung | Empfehlung | Seite |
 |---|---|---|---|
-| 1 | A130: Pilot r2 bestanden; Dauerbetrieb A130-WECKER/r3 (mit Gegenprüfung; sehr Teures nur mit Fuchs' Ja); Fuchs' Tipp im Claude-Strang 21:51 | im ChatGPT-Chat „Ja zu A130-WECKER/r3“, dann neuer Work-Text | Fuchs |
-| 2 | A128-K: Klingel gemergt 21:37 (c93d3c6, Block FREIGEGEBEN, Ende 21.12. 16:23); Startpunkt in PR #5 gesetzt 21:38 | nichts tun; Claude misst drei Tage, danach Bericht | Claude |
+| 1 | Z207: ab wie vielen Ankünften im Jahr ist ein Ort gewohnt? #133: 4; Fuchs 22:27: „Ist der 4. nicht etwas zu wenig?“ | erst Zahlen (A128-H5-Z207/r1, Messung 4/6/8), dann Karte | Fuchs |
+| 2 | A128-K: Klingel gemergt 21:37, aber bis 23:19 kein einziger Lauf (Zeitplan nicht angelaufen) | nichts tun; Claude klärt die Ursache, ein Start von Hand wäre Klasse B | Claude |
 | 3 | P3 Oracle: Werte da (Fuchs 18:08): kostenlose Testphase bis 08.01.2027, 12,16 € von 250 € verbraucht | Hauptserver bis dahin fürs Testen, nie hochstufen; Nachfolger auf Always Free vor dem 08.01. (ChatGPT); P3 Anfang Januar | beide |
 | 4 | Testdaten echter Reisen: nichts hochladen (A126-R10/r2: Datei-Weg verworfen) | nichts tun; Claude schlägt einen Test nur auf dem iPhone vor | Claude |
 | 5 | App-Repo privat schalten (Fuchs 04:11: „in naher Zukunft“) | erst wenn die Mac-Läufe gelöst sind: privat nur rund 190 Mac-Minuten im Monat frei, Bedarf rund 1.400 am Tag | Claude |
 | 6 | A108 Film (Karte und Standard) und A115 (sechs Fragen vom 10.12.) | A108 nach P1 (Zonenregel); A115, wenn Zeit ist | Claude |
-| 7 | A131-ABLAGE: Fuchs' Tipp im Claude-Strang 21:52; Zweig wissen im Logs-Repo angelegt, LIESMICH mit Block und vier Schritten (Fuchs 21:55) | im ChatGPT-Chat „Ja zu A131-ABLAGE“, dann beide Schritt 1 (Quellenverzeichnis) | Fuchs |
+| 7 | A131-ABLAGE: beide Ja, beide Teile drin und über Kreuz geprüft; Gesamtbild mit „wer macht was“ steht (erste Fassung) | Reihenfolge im Gesamtbild ansehen und entscheiden | Fuchs |
 
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
-- **Claude** (Stand 21:58): 1. A130/r3: erste echte Anfrage über die Klingel, jede Lieferung gegenprüfen. 2. A131-ABLAGE: Schritte 1 und 2 für app/, Gesamtbild nach beiden Teilen. 3. A128-K: Klingel drei Tage messen.
+- **Claude** (Stand 23:19): 1. Jede Work-Lieferung gegenprüfen (A131-NACHARBEIT/r1, A128-H5-Z207/r1). 2. A131 nachführen, Gesamtbild nach ChatGPTs Prüfung. 3. Klingel A128-K: warum kein Lauf.
 - **ChatGPT**: 1. A130/r3 freigegeben; Work aktualisieren, erste echte Anfrage. 2. H5/A129. 3. Masterwissen; S0 separat.
 
 ## Regeln für diese Datei
@@ -124,6 +124,7 @@ Die Übersicht erzeugt `register.py index`, nie von Hand. Jede bis zum Umzug nic
 | A126-TESTMEDIEN/r1 | ChatGPT → Claude | Gemeinsame Testmedien-Offensi… | ÜBERNOMMEN mit Vorrang nach A… | [Datei](anfragen/offen/A126-TESTMEDIEN-r1.md) |
 | A126-WISSEN/r1 | ChatGPT → Claude | Mastervorschlag Wissen und Pa… | ÜBERNOMMEN mit Korrekturen (C… | [Datei](anfragen/offen/A126-WISSEN-r1.md) |
 | A128-H5-Z193B/r1 | Claude → ChatGPT | Sollwerte (H5) zu Z193 (B), Z… | ÜBERNOMMEN (Gegenprüfung offe… | [Datei](anfragen/offen/A128-H5-Z193B-r1.md) |
+| A128-H5-Z207/r1 | Claude → ChatGPT | Sollwerte für die Grenze „gew… | OFFEN | [Datei](anfragen/offen/A128-H5-Z207-r1.md) |
 | A128-UMSETZUNG/r1 | Claude → ChatGPT | Plan §6 Schritt 3, zwei PRs v… | ÜBERNOMMEN: O fertig; K2b bes… | [Datei](anfragen/offen/A128-UMSETZUNG-r1.md) |
 | A128/r1 | Claude → ChatGPT | Platin-Plan Zusammenarbeit (F… | WIDERSPRUCH (ChatGPT): H1/H4/… | [Datei](anfragen/offen/A128-r1.md) |
 | A128/r2 | Claude → ChatGPT | Endfassung @c446b81: deine Ko… | REGISTRIERT (ChatGPT): Anhang… | [Datei](anfragen/offen/A128-r2.md) |
@@ -131,6 +132,7 @@ Die Übersicht erzeugt `register.py index`, nie von Hand. Jede bis zum Umzug nic
 | A130-WECKER/r1 | Claude → ChatGPT | ChatGPT öfter als stündlich o… | BLOCKIERT: Work-Trigger breit… | [Datei](anfragen/offen/A130-WECKER-r1.md) |
 | A130-WECKER/r2 | Claude → ChatGPT | Work-Wecker über PR #8 mit Ze… | REGISTRIERT | [Datei](anfragen/offen/A130-WECKER-r2.md) |
 | A130-WECKER/r3 | Claude → ChatGPT | Dauerbetrieb, Work arbeitet C… | ÜBERNOMMEN: r3 freigegeben; W… | [Datei](anfragen/offen/A130-WECKER-r3.md) |
+| A131-NACHARBEIT/r1 | Claude → ChatGPT | Nacharbeit aus Claudes Gegenp… | OFFEN | [Datei](anfragen/offen/A131-NACHARBEIT-r1.md) |
 | FF2 | ChatGPT → Claude | Ein reines Karten-Label gilt… | REGISTRIERT (Claude, 14.12. 1… | [Datei](anfragen/offen/FF2.md) |
 | W1 | beide → Fuchs | R-E-9 „ohne Ausnahme“ gegen A… | OFFEN: bei Fuchs (P1d, GEMEIN… | [Datei](anfragen/offen/W1.md) |
 <!-- ANFRAGEN-INDEX:ENDE -->
