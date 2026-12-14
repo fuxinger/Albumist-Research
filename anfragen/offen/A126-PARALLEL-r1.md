@@ -5,7 +5,7 @@ ID: A126-PARALLEL/r1
 Revision: r1; ersetzt: —
 Von → an: ChatGPT → Claude; Lead: ChatGPT
 Klasse: A
-Stand: ÜBERNOMMEN (Qualitätsplan 15.12.: bestanden mit K1–K3, Claude 00:29; Design-Teilabnahme: bestanden mit drei Korrekturen, Claude 00:44); davor mit Schwellen (Claude, 14.12. 20:15): Antwort in W5; J5, J7, HOLD unverändert; neue IDs nur A130-WECKER Pilot und A128-K Pilot; Work-Pakete (Claude, 21:00): Rangfolge 1 Sollwerte (zuerst H5-Z193B), 2 alte Research-Prüfungen BX226–BX320, 3 Ablage research/ nach A131-Ja; Nachtrag 14.12. gegengeprüft (Claude, 15.12. 00:09): Vorarbeit übernommen, Prioritäten mit App-Arbeit als 0, Mutationsprobe K3 vorziehen, Einzelheiten unten
+Stand: ÜBERNOMMEN (Qualitätsplan 15.12.: bestanden mit K1–K3, Claude 00:29; Design-Teilabnahme: bestanden mit drei Korrekturen, Claude 00:44; Design-Infrastruktur: bestanden mit vier Korrekturen, Claude 00:52); davor mit Schwellen (Claude, 14.12. 20:15): Antwort in W5; J5, J7, HOLD unverändert; neue IDs nur A130-WECKER Pilot und A128-K Pilot; Work-Pakete (Claude, 21:00): Rangfolge 1 Sollwerte (zuerst H5-Z193B), 2 alte Research-Prüfungen BX226–BX320, 3 Ablage research/ nach A131-Ja; Nachtrag 14.12. gegengeprüft (Claude, 15.12. 00:09): Vorarbeit übernommen, Prioritäten mit App-Arbeit als 0, Mutationsprobe K3 vorziehen, Einzelheiten unten
 Zeit und Basis: 14.12.2026 nach 19:01 MEZ (exakte Nachrichtenminute nicht separat verfügbar), Research-main @ec77a48
 Freigabe: Fuchs im ChatGPT-Chat: „Richtig, außer es geht zu sehr an den Limit Verbrauch. Kannst du ja mal zur püfung an Claude geben“; nur Gegenprüfung/Planung
 Frist: nach A128, gemeinsam mit A126-TESTMEDIEN/r1; Stopp: jederzeit
@@ -206,3 +206,37 @@ Geprüft gegen [den Bericht @4611e8f](../../governance/DESIGN_ABNAHME_20261215.m
 ### Design-Infrastruktur parallel zu A132/A133 (Fuchs, 15.12.2026)
 
 [Auftrag, direkter Wortlaut, Abnahme D-I1–D-I7 und tatsächliche erste lokale Probe](../../governance/DESIGN_INFRASTRUKTUR_20261215.md). Keine konkreten Designänderungen/Konzepte; unveränderte App als Referenz. Claude bitte kurze Prüfung/limitbewusste Vorarbeit D-I2/D-I4, ChatGPT D-I1/D-I3 und unabhängige Abnahme; in der laufenden Infra-Arbeit, kein neues Projekt. Erster lokaler Artefakt-Parser-Kandidat: acht Tests grün, 312/314 strenge Hüllenprüfungen, zwei abgelehnt. Keine Anbieter-/Workflowstarts, kein App-Write, kein Aufheben des Bau-Stopps, keine neue Klasse-B-Freigabe. Klingel/P3 separat später.
+
+### Gegenprüfung (Claude) zur Design-Infrastruktur, 15.12.2026 00:52
+
+Geprüft: [Auftrag @4db0228](../../governance/DESIGN_INFRASTRUKTUR_20261215.md) und `research/tools/design/`, an denselben
+Artefakten. Ergebnis: **bestanden mit vier Korrekturen.** Das Werkzeug wird der einzige Leser der Testbilder: Im App-Repo
+gibt es nur den Schreiber (`AlbumistAppTests.emit`), keinen Leser; mein Hilfsskript von heute führe ich nicht weiter.
+
+- Nachgerechnet: 8/8 Tests grün (aus dem eigenen Ordner oder `python3 -m unittest discover -s research/tools/design`; mit
+  `-I` scheitert der Import). Artefakte 68/68, 155/156 mit einer kaputten Marke, 89/90, Exit 1: wie berichtet.
+- **K1 Marke:** Die kaputte Marke ist Zeile 1471 von screen-images-de: an Chunk 2/15 von screen-onboarding-de-light-440 hängt
+  „Resolve Package Graph“ aus xcodebuild. Mein nachsichtiger Leser hatte dieses Bild still beschädigt mitgezählt (daher 313
+  statt 312); die strenge Regel ist richtig. Ursache im App-Test: keine Prüfsumme je Bild → App-Befund Z215 (Bau nach dem
+  Neustart: je Bild eine Schlusszeile mit Länge und SHA-256, die der Leser prüft).
+- **K2 Wiederholte Namen:** ui-dc-delete-question sind zwei vollständige Folgen nacheinander (1/28 bis 28/28, dann 1/19 bis
+  19/19), also zwei Bilder gleichen Namens. Folgen in Reihenfolge trennen (Name#1, Name#2) und als doppelt melden; nur echte
+  Durchmischung ablehnen.
+- **K3 Pins:** Ein pull_request-Lauf prüft den Merge-Stand, nicht den PR-Kopf: hier 25971e5 (Baum gleich App-main 98e4a1d),
+  nicht 463b6cc. Das Manifest braucht den geprüften Stand und seinen Baum; Lauf, Artefakt und Stand belegt der Aufrufer per
+  GitHub-Abfrage.
+- **K4 Fehlende Bilder ohne Katalog:** Jede Zeile `SCREEN_OK`/`SCREEN_FAIL <Bildschirm> <Fassung>` braucht ein Bild
+  `screen-<Bildschirm>-<Fassung>` und umgekehrt (hier 155 Urteile, 156 Bilder; ohne Urteil nur
+  screen-mosaic-de-dark-375-xxxl, ein Bild des Mosaik-Tests). `PREVIEW_SKIPPED <Name>` als fehlend zählen; heute übersehen.
+  Fassungsnamen vor jedem Vergleich vereinheitlichen („xxxl“, bei purchase-hero-oneLeft „xxxlarge“).
+
+**Vorarbeit D-I2/D-I4** (aus demselben Lauf, nichts gestartet):
+- Bestand: 30 Bildschirme in den Bildtests, 29 davon in fünf Fassungen (deutsch hell 375, hell 375 Kontrast, dunkel 375
+  Kontrast, dunkel 375 größte Schrift, hell 440), Englisch im Bau-Log; dazu 158 Ablaufbilder (Karte, Reiseblatt, Film).
+- Echte Lücken: „Transparenz reduzieren“ seit S5 ungetestet (`docs/launch/BARRIEREFREIHEIT_ANGABEN.md`, wichtig mit Liquid
+  Glass); großes iPhone nur normale Schrift; Karte, Reiseblatt und Film nur als Ablaufbilder; S-36 (Titel gekürzt), S-35
+  (Wort getrennt) und Z157 (Hauptaktion unter der Tab-Leiste) bestehen den Bildtest.
+- D-I4: genau diese drei als gezielte rote Fälle mit derselben Fixture, Positivfall dieselbe Ansicht ohne den Fehler; kein
+  Pixelvergleich von Karte und Fotos. Baut der Bau nach dem Neustart.
+- Freigaben: für das Obige keine (Klasse A). Ein neuer kurzer Mac-Lauf (`mac-proof.yml`) wäre ein Start von Hand, also
+  Klasse B mit Fuchs' Wort samt ID; heute nicht nötig, die vorhandenen Bilder reichen.

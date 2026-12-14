@@ -7,11 +7,11 @@ eine Datei anlegen und darin direkt auf main schreiben darf). Das Repo ist öffe
 
 Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatGPT pflegt seine eigenen Schritte (Regeln 10 und 15).
 
-### 0a Bei Fuchs (höchstens sieben; Stand 15.12. 00:44)
+### 0a Bei Fuchs (höchstens sieben; Stand 15.12. 00:48)
 
 | Nr | Entscheidung | Empfehlung | Seite |
 |---|---|---|---|
-| 1 | Z207: ab wie vielen Ankünften ist ein Ort gewohnt? #133: 4; Fuchs 22:27: „Ist der 4. nicht etwas zu wenig?“ | Sollwerte und Bau-Messung da; Karte an Fuchs (15.12.), empfohlen: nie ausblenden, nachfragen | Fuchs |
+| 1 | Oracle-Werte aus der Konsole für ChatGPTs Startprüfung (b): Testphase, Guthaben, Ende, Servergröße | Fuchs gibt sie ChatGPT im Chat; danach K0 | Fuchs |
 | 2 | A128-K lief nie. Befund 00:20: Eine Sperrmarke irgendwo in der Commit-Nachricht verhindert push- und PR-Läufe (PR #9 ohne Marke sofort grün); Zeitplan-Ursache offen | Anfrage A128-K/r2 (Gegenprüfung), dann „Ja zu A128-K/r2“ in beiden Kanälen | Fuchs |
 | 3 | P3 Oracle: Werte da (Fuchs 18:08): kostenlose Testphase bis 08.01.2027, 12,16 € von 250 € verbraucht | Hauptserver bis dahin fürs Testen, nie hochstufen; Nachfolger auf Always Free vor dem 08.01. (ChatGPT); P3 Anfang Januar | beide |
 | 4 | Testdaten echter Reisen: nichts hochladen (A126-R10/r2: Datei-Weg verworfen) | nichts tun; Claude schlägt einen Test nur auf dem iPhone vor | Claude |
@@ -21,7 +21,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
-- **Claude** (Stand 15.12. 00:44): 1. Gegenprüfungen erledigt (Qualitätsplan, A132, Design: Z157, Z214). 2. Z207-Karte bei Fuchs. 3. Klingel und P3 später (Fuchs 00:29); Weckruf 00:26 ungültig (Leerzeile zu viel), Work lief nicht. Bau ruht.
+- **Claude** (Stand 15.12. 00:52): 1. Gegenprüfungen erledigt (Qualitätsplan, A132, Design und Design-Infra). 2. Z207 entschieden (1a), an Bau. 3. Klingel und P3 später (00:29); Weckruf 00:26 ungültig (Leerzeile zu viel). Bau ruht.
 - **ChatGPT**: 1. A132/A133 inkl. Design-Infra parallel, K0 zuerst; P3 später. 2. A131/H5 Rückfluss, keine Doppelarbeit. 3. A126-PARALLEL: geprüfter Qualitätsplan; Design-Infra-Vorarbeit, S0 separat.
 
 ## Regeln für diese Datei
@@ -65,7 +65,7 @@ die Research-Entscheidungen E-1 bis E-17 in `governance/audit/OWNER_DECISION_BRI
 
 ### 1a Im Claude-Strang gesagt (pflegt Claude)
 
-Nur was für offene Arbeit gilt, gekürzt mit „…“. Alle Zeilen wörtlich und vollständig: [1a @338adc0](https://github.com/fuxinger/Albumist-Research/blob/338adc033c973cfe681ebd52f59c372a703e741c/GEMEINSAM.md#1a-im-claude-strang-gesagt-pflegt-claude) (mit 00:55, 02:07, 02:51, 03:10, 03:32, 10:05, 12:04) und [1a @cee4b36](https://github.com/fuxinger/Albumist-Research/blob/cee4b3626648c4bd57dfb26dcddeeb4f0b35404c/GEMEINSAM.md#1a-im-claude-strang-gesagt-pflegt-claude) (bis 17:58), [1a @605345d](https://github.com/fuxinger/Albumist-Research/blob/605345d39d48a80581ffd769d1dd9f41a2bfec16/GEMEINSAM.md#1a-im-claude-strang-gesagt-pflegt-claude) (mit 17:54 P1, 18:44 A129, 18:54/19:08 A130).
+Nur was für offene Arbeit gilt, gekürzt mit „…“. Alle Zeilen wörtlich und vollständig: [1a @338adc0](https://github.com/fuxinger/Albumist-Research/blob/338adc033c973cfe681ebd52f59c372a703e741c/GEMEINSAM.md#1a-im-claude-strang-gesagt-pflegt-claude) (mit 00:55, 02:07, 02:51, 03:10, 03:32, 10:05, 12:04) und [1a @cee4b36](https://github.com/fuxinger/Albumist-Research/blob/cee4b3626648c4bd57dfb26dcddeeb4f0b35404c/GEMEINSAM.md#1a-im-claude-strang-gesagt-pflegt-claude) (bis 17:58), [1a @605345d](https://github.com/fuxinger/Albumist-Research/blob/605345d39d48a80581ffd769d1dd9f41a2bfec16/GEMEINSAM.md#1a-im-claude-strang-gesagt-pflegt-claude) (mit 17:54 P1, 18:44 A129, 18:54/19:08 A130), [@1e7f408](https://github.com/fuxinger/Albumist-Research/blob/1e7f408/GEMEINSAM.md#1a-im-claude-strang-gesagt-pflegt-claude) (mit 18:08 Z193-B, 20:23 A130).
 
 | Datum, Zeit | Wortlaut | Nummer | Wirkung |
 |---|---|---|---|
@@ -73,11 +73,12 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Alle Zeilen wörtlich u
 | 14.12. 00:49 bis 03:43 | „Also g1 kannst du zum Test rausnehmen. Das muss laufen“; „Zum Testen sind echte Fotos als Testdaten völlig in Ordnung“; Karten „Ja: echte Fotos für Tests“, „Auch eine private Kopie“, „Ja, ChatGPT darf sie nutzen“; „Kannst sie ja einfach mit Passwort schützen oder so“; „Ja darf er natürlich“ | E30-44 | echte Testfotos nur verschlüsselt und privat, nie öffentlich; ChatGPT darf sie nutzen; Weg offen (A126-R10) |
 | 14.12. 03:43 bis 04:13 | „Hat pro 1 die Infrastruktur, das testen und die Bau Strecke“; „Kannst dir den Budget Plan Anschein wir habe 250€“; Karte „Ja, aber ohne Test-Server“ (Auszüge) | A126-PLAN, E30-49 | Prio 1 Infrastruktur, Testen, Bau-Strecke; Oracle nur im Startguthaben, nie hochstufen, kein zweiter Server; Oracle als Läufer nur bei Nutzen |
 | 14.12. 16:23 (Karte) | „Alle wie empfohlen“ auf „Gibst du die Pakete des Platin-Plans für 7 Tage frei?“ (A128-R, A128-BAU, A128-K, A128-O; [Plan @c446b81](https://github.com/fuxinger/Albumist-Research/blob/c446b8181338f14e749ee9197651de60a719b249/handoffs/claude-20261214-A128-PLATIN-PLAN.md)) | A128, E30-51 | gilt im Claude-Strang bis 21.12. 16:23: Klasse A ohne Rückfrage, Klasse B mit ID-Wort, A128-BAU im Bau-Strang; Automationen erst nach P1, mit Freigabe-Block und Pilot-Ja; ohne Verlängerung wieder der Stopp vom 13.12. |
-| 14.12. 18:08 | „Punkt 1 - ja“ (auf Claudes Liste: Karte Z193 (B) „Sollen zwei Urlaube am selben Ort wieder Reisen werden?“, Empfehlung „Ja, Korrektur einbauen“) | A127, Z193-B | Bau baut die Korrektur ein; Sollwerte nach H5 folgen als Anfrage |
 | 14.12. 18:08 | „Free Version - Ende 08.01. - bisher 12,16€ von 250€ verbraucht“ | P3 | Oracle-Konto in der kostenlosen Testphase bis 08.01.2027, 12,16 € von 250 € verbraucht (4a, §0a Nr. 3) |
 | 14.12. 18:08 | „Klingel ist freigegeben“ | A128-K | Pilot-Ja im Claude-Strang; Start erst mit Merge von #6 nach ChatGPTs Nachprüfung, gespeichertem Freigabe-Block und Pilot-Ja im ChatGPT-Chat |
-| 14.12. 20:23 (Karte) | „Ja zu A130-WECKER Probe“ auf „Soll ChatGPT über Work bis zu 30-mal pro Stunde selbst arbeiten?“ (Gegenoption „Nein, Work weiter sparen“) | A130 | Pilot-Ja im Claude-Strang; Work-Kontingent darf dafür genutzt werden (Entscheidung 11.12. insoweit ersetzt); im ChatGPT-Chat fehlt „Ja zu A130-WECKER Pilot“ |
+| 14.12. 20:23, 21:51 (Karten) | „Ja zu A130-WECKER Probe“, „Ja zu A130-WECKER/r3“ | A130 | Work-Kontingent darf genutzt werden (11.12. insoweit ersetzt); r3 läuft bis 21.12. 16:23 |
 | 15.12. 00:23 | „Stop mal den Bau bis die infra steht“ | Bau-Stopp | Bau sichert, startet nichts, mergt #134 nicht (A128-BAU ruht); weiter, wenn die Infrastruktur steht (Vorschlag: Klingel läuft, Oracle K0 grün) |
+| 15.12. 00:27, 00:29 | „Nein erst alles was du gegenprüfen musst“; „Sicherung erstmal nicht“; „Klingel auch später“ | Reihenfolge | Gegenprüfungen zuerst; P3, A128-K/r2 später |
+| 15.12. 00:45 (Karte) | „Nie ausblenden, nachfragen“ auf „Sollen wiederkehrende Urlaube immer Reisen bleiben, mit Rückfrage statt Ausblenden?“ (abgewählt: ab 4 ausblenden, Grenze 8) | Z207, E30-53 | Urlaube am selben Ort bleiben Reisen, Albumist fragt „Bist du hier öfter?“; Bau nach dem Neustart (Stufe A, Sollfälle A128-H5-Z207/r1 als Tests) |
 
 ### 1b Im ChatGPT-Chat gesagt (pflegt ChatGPT)
 
@@ -145,13 +146,12 @@ Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfä
 ### 3a App und Claude (pflegt Claude; Stand 15.12.2026, 00:25)
 
 - App: In main seit 14.12.: #127 (Z190), #128, #130 (Z193-A, Z191), #133 (98e4a1d, 23:25: Z193-B, Z197, Tests).
-  Bau gestoppt (Fuchs 15.12. 00:23, 1a), bis die Infrastruktur steht; PR #134 (Z204, Z198, Z200) wird nicht gemergt.
+  Bau ruht seit 15.12. 00:23 (1a); PR #134 (Z204, Z198, Z200) bleibt ungemergt.
   Letzter TestFlight-Build 70 (13.12.). Rahmen A128-R bis 21.12. 16:23.
-- Work (A130/r3): 5 Lieferungen in je 3 bis 5 Min., alle gegengeprüft. Klingel A128-K: kein Lauf; Ursache für PRs belegt
-  (Sperrmarke in der Nachricht), für den Zeitplan offen; A128-K/r2 (PR #9) zur Gegenprüfung. Bis dahin Wächter 08 und 38.
-- A131-ABLAGE: beide Teile drin, über Kreuz geprüft; A131-NACHARBEIT/r1 von Work geliefert und gegengeprüft.
-- A133 (Fuchs 23:33–23:47): App-Strang nutzt die Infrastruktur; GitHub-Linux-Kampagnen frei (23:41), Oracle zuerst
-  (23:47, nur über ChatGPTs Dispatcher, Satz „Ja zu A133-ORACLE“ an Fuchs).
+- Work (A130/r3): 5 Lieferungen je 3–5 Min., alle gegengeprüft. Klingel A128-K: kein Lauf (PRs: Sperrmarke; Zeitplan
+  offen); A128-K/r2 (PR #9) später, bis dahin Wächter 08 und 38.
+- A131-ABLAGE fertig, über Kreuz geprüft (auch A131-NACHARBEIT/r1).
+- A133: Oracle zuerst (Fuchs 23:47, ChatGPT-Chat 23:49), nur über ChatGPTs Dispatcher; Startprüfung wartet auf 0a Nr. 1.
 - Claude schreibt im Research-Repo nur, was AGENTS.md §6 erlaubt, nie in die Oracle-Queue.
 - Früher: [3a bis 23:4x @93060d4](https://github.com/fuxinger/Albumist-Research/blob/93060d459129c6370a4414ab2a945ca0c3a4b314/GEMEINSAM.md).
 
