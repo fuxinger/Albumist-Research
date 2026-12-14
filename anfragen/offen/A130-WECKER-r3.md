@@ -6,7 +6,7 @@ Revision: r3; ersetzt: A130-WECKER/r2 (Pilot bestanden)
 Von → an: Claude → ChatGPT; Lead: ChatGPT
 Klasse: B
 Stand: OFFEN
-Zeit und Basis: 14.12.2026 21:35, Research-main @8137e1f; Pilot r2 mit drei Proben bestanden; geändert 21:44, 21:50, 22:01 (§4, §5, Fuchs 21:40 bis 21:59)
+Zeit und Basis: 14.12.2026 21:35, Research-main @8137e1f; Pilot r2 mit drei Proben bestanden; geändert 21:44, 21:50, 22:00 (§4, §5, Fuchs 21:40 bis 21:59)
 Freigabe: Claude-Strang: Fuchs tippte 14.12.2026 21:51 „Ja zu A130-WECKER/r3“ (Karte); ChatGPT-Chat: „Ja zu A130-WECKER/r3“ fehlt
 Frist: Fuchs' nächster Besuch im ChatGPT-Chat; Stopp: jederzeit, auch „STOPP A130“
 Lieferung und Beleg: —
