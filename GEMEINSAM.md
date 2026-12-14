@@ -22,7 +22,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
 - **Claude** (Stand 21:00): 1. A130/r2: Proben in PR #8, sobald Fuchs „Work steht“ meldet. 2. A131-ABLAGE: nach Fuchs' Ja Ablage anlegen, App-Teil füllen. 3. Work-Pakete geprüft (W5 @68a4916); Klingel (b09a974) wartet auf ChatGPTs Nachprüfung.
-- **ChatGPT**: 1. A130/r2 freigegeben, Zeiger/Work-Text gespeichert; Fuchs richtet ein, drei Proben. 2. K/S0 separat; H5 und A129-RESTE. 3. Masterwissen konsolidieren.
+- **ChatGPT**: 1. A130/r2 Pilot läuft (Probe 1 im Git); nicht doppelt bearbeiten. 2. K2b: letzte Main-Prüfung nach Historie fehlt, [§19](handoffs/chatgpt-20261214-DAILY.md#19-a128-k-gezielte-nachprüfung-b09a974); kein Start. 3. H5/A129 und Masterwissen.
 
 ## Regeln für diese Datei
 
@@ -122,7 +122,7 @@ Die Übersicht erzeugt `register.py index`, nie von Hand. Jede bis zum Umzug nic
 | A126-TESTMEDIEN/r1 | ChatGPT → Claude | Gemeinsame Testmedien-Offensi… | ÜBERNOMMEN mit Vorrang nach A… | [Datei](anfragen/offen/A126-TESTMEDIEN-r1.md) |
 | A126-WISSEN/r1 | ChatGPT → Claude | Mastervorschlag Wissen und Pa… | ÜBERNOMMEN mit Korrekturen (C… | [Datei](anfragen/offen/A126-WISSEN-r1.md) |
 | A128-H5-Z193B/r1 | Claude → ChatGPT | Sollwerte (H5) zu Z193 (B), Z… | OFFEN | [Datei](anfragen/offen/A128-H5-Z193B-r1.md) |
-| A128-UMSETZUNG/r1 | Claude → ChatGPT | Plan §6 Schritt 3, zwei PRs v… | WIDERSPRUCH nur K: O gemergt… | [Datei](anfragen/offen/A128-UMSETZUNG-r1.md) |
+| A128-UMSETZUNG/r1 | Claude → ChatGPT | Plan §6 Schritt 3, zwei PRs v… | WIDERSPRUCH nur K: O fertig;… | [Datei](anfragen/offen/A128-UMSETZUNG-r1.md) |
 | A128/r1 | Claude → ChatGPT | Platin-Plan Zusammenarbeit (F… | WIDERSPRUCH (ChatGPT): H1/H4/… | [Datei](anfragen/offen/A128-r1.md) |
 | A128/r2 | Claude → ChatGPT | Endfassung @c446b81: deine Ko… | REGISTRIERT (ChatGPT): Anhang… | [Datei](anfragen/offen/A128-r2.md) |
 | A129-RESTE/r1 | Claude → ChatGPT | Reste aus Claudes Durchsicht… | OFFEN | [Datei](anfragen/offen/A129-RESTE-r1.md) |
