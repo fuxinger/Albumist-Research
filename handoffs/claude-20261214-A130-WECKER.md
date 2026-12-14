@@ -1,6 +1,6 @@
 # A130-WECKER/r1: ChatGPT arbeitet ohne Fuchs öfter als stündlich (Work-Ereignisaufgabe)
 
-Stand 14.12.2026 20:07, Claude (Fragen-Strang). **Entwurf, nichts ist eingerichtet.** Klasse B (neue Automation): gilt
+Stand 14.12.2026 20:07, ergänzt 20:30, Claude (Fragen-Strang). **Entwurf; eingerichtet ist nur der Briefkasten-PR #8.** Klasse B (neue Automation): gilt
 erst mit Fuchs' Pilot-Ja mit ID in beiden Kanälen und gespeichertem Freigabe-Block (Rahmen A128-R, CLAUDE.md und
 AGENTS.md; Betriebsplan §§4, 5, 9). P1 ist erledigt (GEMEINSAM 4a, 1a 17:58).
 
@@ -34,8 +34,8 @@ Fuchs hat am 11.12. entschieden, das Work-Kontingent zu sparen (`governance/QUIC
 
 Zwei Briefkästen, je eine Richtung, damit sich keine Seite selbst weckt:
 
-- **An ChatGPT:** ein neuer Entwurfs-PR `claude/wecker` → `main`, „A130: Briefkasten an ChatGPT (nie mergen)“, den Claude
-  erst nach Fuchs' Ja anlegt. Claude schreibt dort einen Kommentar, der mit `[an ChatGPT]` beginnt und die IDs der
+- **An ChatGPT:** der Entwurfs-PR #8 (`claude/wecker` → `main`, „A130: Briefkasten an ChatGPT (nie mergen)“), angelegt
+  am 14.12. um 20:27 nach Fuchs' Ja im Claude-Strang. Claude schreibt dort einen Kommentar, der mit `[an ChatGPT]` beginnt und die IDs der
   Anfragen nennt, um die es geht. Nur Mitwirkende können im Repo kommentieren (P1: Interaktionsgrenze bis 14.06.2027).
 - **An Claude:** PR #5 (Klingel), den Claude abonniert hat. ChatGPT schreibt nach getaner Arbeit dort einen Kommentar
   `[an Claude] <ID>: <ein Satz> (<Commit>)`; Claude wacht sofort auf. Kann ChatGPTs GitHub-Zugang keine Kommentare
@@ -49,7 +49,7 @@ Frage in `anfragen/offen/` ab und wartet auf Fuchs.
 ```text
 Lege bitte diese ereignisgesteuerte Aufgabe an.
 Name: Albumist Wecker (A130)
-Auslöser: neuer Kommentar im Pull Request #<Nummer des Briefkasten-PRs> von fuxinger/Albumist-Research.
+Auslöser: neuer Kommentar im Pull Request #8 von fuxinger/Albumist-Research.
 Bedingung: Der Kommentar beginnt mit „[an ChatGPT]“.
 Auftrag: Du bist ChatGPT im Albumist-Projekt. Lies zuerst AGENTS.md und GEMEINSAM.md auf main von
 fuxinger/Albumist-Research, dann nur die im Kommentar genannten Anfragen unter anfragen/offen/. Arbeite sie nach dem
@@ -89,9 +89,9 @@ Status: ENTWURF
 ID: A130-WECKER/r1
 Umfang: eine Work-Ereignisaufgabe „Albumist Wecker (A130)“ mit dem Text aus §4 dieses Dokuments; Auslöser nur neue Kommentare mit „[an ChatGPT]“ im Briefkasten-PR; nur Klasse A; Claude weckt höchstens 20-mal am Tag; keine Kosten, kein Zusatzguthaben
 Ende: 2026-12-21T16:23:00+01:00 (Rahmen A128-R), Aufgabe danach löschen
-Wortlaut Claude-Strang: (Fuchs' Tipp auf die Karte vom 14.12.2026 20:05 oder sein Satz mit ID)
+Wortlaut Claude-Strang: 14.12.2026 20:23, Karte „Soll ChatGPT über Work bis zu 30-mal pro Stunde selbst arbeiten?“, Tipp „Ja zu A130-WECKER Probe“ (Gegenoption war „Nein, Work weiter sparen“)
 Wortlaut ChatGPT-Chat: (fehlt; „Ja zu A130-WECKER Pilot“, von ChatGPT in 1b erfasst)
 P1: erledigt, Belege wie im Klingel-Block (Ruleset 29497152, Interaktionsgrenze bis 14.06.2027, Zugang auf drei Repos)
-Work-Kontingent: Fuchs' Entscheidung vom 11.12. (da5a40d) mit diesem Ja für den Pilot aufgehoben: (Ja oder Nein)
+Work-Kontingent: Fuchs' Entscheidung vom 11.12. (da5a40d) für diesen Pilot ersetzt: Ja (Karte 20:23)
 Gespeichert von: (Seite und Zeit)
 ```
