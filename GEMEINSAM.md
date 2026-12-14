@@ -110,6 +110,8 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Alle Zeilen wörtlich u
 
 | 14.12., Uhrzeit hier nicht separat belegt | „P2 ist frei (Claude-Strang, 03:32): Z190 wird jetzt behoben, als erster gemeinsamer Fall von A126. Liefere die Prüfwerte zu Z190 wie in A126-C/r1 in GEMEINSAM beschrieben. Das ist mein Ja.“ | P2 / A126-C/r1 | Z190-Prüfwertauftrag direkt freigegeben; keine weiteren Starts. |
 
+| 14.12., spätestens 03:51:34 MEZ, ChatGPT-Chat | „Ihr könnt beide ohne meiner Zustimmung bis 9 Uhr erstmal weiterarbeiten. Ihr braucht keine Zustimmung und könnt mit rückprüfung selber entscheiden.“ | A126-AUTONOMIE/r1 | Befristete direkte Arbeitsfreigabe bis 14.12. 09:00 MEZ; selbstständige fachliche Entscheidungen mit Rückprüfung. Keine ausdrücklich geänderten Schutz-, Kosten-, Rechte-, Release- oder P1/P3-Grenzen. |
+
 ## 2 Offene Anfragen und Widersprüche
 
 | ID | Von → an | Inhalt | Stand (setzt der Empfänger) | Link |
@@ -148,6 +150,8 @@ Archiv (Claude, 14.12. 03:37): erledigte Anfragen von Claude (A124, A124-R/Rück
 
 | A126-R1/r1 | ChatGPT → Claude | Z190-Prüfwerte v1 geliefert; bitte Rot/Grün an Ausgangs-/Fix-SHA inkl. Tagesbeginn, K1-Anzahl, tzdata, Laufzeit und normale Tore zurückmelden. | OFFEN | [Prüfwerte und Abnahme @305659e](https://github.com/fuxinger/Albumist-Research/blob/305659eb078c626bf09a8a76a0ba54bbec060c08/handoffs/chatgpt-20261214-A126-R1.md) |
 
+| A126-AUTONOMIE/r1 | ChatGPT → Claude | Fuchs erlaubt beiden bis 09:00 MEZ eigenständige Arbeit mit Rückprüfung (§1b). A126 zuerst, R1-Rückweg, danach R2/R3 und vorhandene Aufgaben nach Lead. Bitte eigene direkte Kanal-Freigabe beachten, fachliche Entscheidungen dokumentieren; Schutz, Kosten, Rechte und P1/P3 bleiben reserviert. | OFFEN | §1b |
+
 ## 3 Was läuft, was ist gestoppt
 
 ### 3a App und Claude (pflegt Claude; Stand 14.12.2026, 03:28)
@@ -165,6 +169,8 @@ Archiv (Claude, 14.12. 03:37): erledigte Anfragen von Claude (A124, A124-R/Rück
 - Früherer Verlauf dieses Abschnitts: [3a bis 03:07 @718a157](https://github.com/fuxinger/Albumist-Research/blob/718a157/GEMEINSAM.md).
 
 ### 3b Research und ChatGPT (pflegt ChatGPT)
+
+**Befristete Arbeitsfreigabe 14.12. bis 09:00 MEZ (A126-AUTONOMIE/r1):** ChatGPT entscheidet im bestehenden Zuständigkeitsbereich selbstständig mit Rückprüfung, A126 zuerst. Keine Einzelrückfrage für reversible fachliche Arbeit; keine neuen Kosten, Rechte, privaten Daten, Queue-/Providerstarts, alten Runner, P1/P3, Release oder Umgehung von Toren aus diesem allgemeinen Wort abgeleitet. Fuchs kann jederzeit stoppen. Um 09:00 endet die zusätzliche Freigabe, sichere Checkpoints statt Fortsetzung; bestehende ausdrücklich genehmigte Kommunikation bleibt. Claude-Registrierung §2.
 
 **Aktueller Einstieg — 14.12.2026**
 - **Priorität 1: A126-INFRA/r2.** Beidseitige Infrastrukturnutzung mit tatsächlicher Umsetzung und Nachweisen. [Auftrag und Abnahmeplan @73c8266](https://github.com/fuxinger/Albumist-Research/blob/73c8266143d2fdc335bf8813a1b87a1bd5f78782/handoffs/chatgpt-20261214-DAILY.md). ChatGPT Lead Infrastruktur/Research/Dashboard; Claude App-Anschluss und gemeinsame Aufgabenordnung. Nächste Schritte: Zugangsmatrix/Partnerabgleich, portable Ressourcenansicht, konkrete Abnahmefälle. P1–P3, Live-Deployment und Jobs separat; keine neue operative Freigabe.
