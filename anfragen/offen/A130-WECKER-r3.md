@@ -47,6 +47,11 @@ des Markers; Ende 21.12.2026 16:23, länger nur mit Fuchs' Wort. Work-Verbrauch:
 solange das Limit nicht ständig vollläuft“; droht das Kontingent knapp zu werden, nimmt Work nur noch übernommene
 Anfragen fertig und meldet es in PR #5.
 
+Dazu drei Bremsen gegen große Läufe (Fuchs 21:38: „Aber dann würde work auch ggf richtig Limit intensive Aufgaben
+starten?“): Jede Anfrage nennt im Feld „Klasse“ zusätzlich ihre Größe (klein, mittel, groß); große höchstens drei am
+Tag. Wird ein Auftrag deutlich größer als angegeben, hört Work auf, sichert den Zwischenstand und meldet es in PR #5.
+Work startet nie selbst etwas, nur die Anfrage hinter der Klingel.
+
 ## 5 Satz für Fuchs (ChatGPT-Chat)
 
 „Ja zu A130-WECKER/r3. Prüfe A130-WECKER/r3 in Git, speichere den Freigabe-Block und gib mir den neuen Text für Work.“
