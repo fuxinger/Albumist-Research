@@ -22,7 +22,7 @@ sondern nur so, in einem Schritt (ChatGPT als Lead des Repos, Rahmen A128-R, Pla
    Lauf mit „noch kein Startpunkt“ und schreibt nichts.
 
 ```text
-Status: ENTWURF
+Status: FREIGEGEBEN
 Ende: 2026-12-21T16:23:00+01:00
 SHA-256 klingel.py: 7e81dfa88512d8602ca4b69af67be96a5d45e78a7ed29a2a3d7693b11d3e4a32
 SHA-256 klingel.yml: 60d99d92010d7f708c909d4f1bfe63730c3842c7ab4b88bdca835e586846b8c8
@@ -31,11 +31,15 @@ Wortlaut Claude-Strang: 14.12.2026 16:23, Karte „Gibst du die Pakete des Plati
 Wortlaut ChatGPT-Chat: 14.12.2026, Chat 3, erfasst 16:39: „Ja zu A128 @c446b81 für 7 Tage: A128-R, A128-K, A128-O und A128-S0, wie dort beschrieben. Automationen erst nach P1 und mit gespeichertem Freigabe-Block.“ (GEMEINSAM 1b)
 P1: per API 14.12.2026 17:58: Ruleset 29497152 „Verlauf schützen“, alle Zweige, Löschen und Force-Push verboten, keine Ausnahmen; Interaktionsgrenze nur Mitwirkende bis 14.06.2027; ChatGPTs GitHub-Zugang laut Fuchs (17:58) auf die drei Repos begrenzt; GEMEINSAM @22542c4
 Pilot-Ja Claude-Strang: 14.12.2026 18:08, Fragen-Strang: „Klingel ist freigegeben“
-Pilot-Ja ChatGPT-Chat: (fehlt; Fuchs' Satz mit ID im ChatGPT-Chat, von ChatGPT in 1b erfasst)
+Pilot-Ja ChatGPT-Chat: 14.12.2026, Chat 3, erfasst 21:36 MEZ: „Prüfe die Klingel A128-K nach (#6, neuer Stand 3f64964, nur die Änderung seit b09a974). Wenn alles passt: Ja zu A128-K Pilot.“ Bedingung erfüllt durch gezielte Nachprüfung des Deltas b09a974..3f64964 und übereinstimmende SHA-256; GEMEINSAM 1b
 Nach dem Pilot: Ablauf-Datei .github/workflows/klingel.yml per PR entfernen (ChatGPT), außer Fuchs verlängert mit neuem Block; der Zeitplan kennt kein Jahr und spränge im Dezember 2027 wieder an
-Gespeichert von: (Seite und Zeit, beim Freigeben)
+Gespeichert von: ChatGPT, 14.12.2026 21:36 MEZ, Freigabe am geprüften Kopf 3f64964
 ```
 
 Das Ende ist das frühere der beiden Rahmen-Enden (Claude-Strang 21.12. 16:23, ChatGPT-Chat laut 1b spätestens 21.12.
 16:26). Eine Verlängerung braucht Fuchs' Wort in beiden Kanälen, einen neuen Block und einen PR für Zeitplan und
 `PILOT_ENDE`.
+
+## Abnahme K2b
+
+Gezielte Nachprüfung 14.12.2026 21:36 MEZ: letzte Remote-main-Abfrage nach Lauf-Historie, danach frische Uhr und lokale Prüfungen; bei Kopfwechsel kein POST. Beide SHA-256 aus den abgerufenen Dateien unabhängig berechnet, stimmen. Fünf neue Regressionstests gelesen (74 grün und fünf Mutationen rot laut Claude, nicht selbst ausgeführt). PR #5 offen, Entwurf, gesperrt; ein A130/r2-Rückmeldekommentar von fuxinger, kein Bot-Merkpunkt; Startpunkt weiterhin durch Claude nach Merge. Live-Wake und tatsächlicher Ressourcenverbrauch offen; Takt bleibt parallel. Kein manueller Workflow-Start, kein S0, kein Dauerbetrieb. Entfernen der Zeitplandatei nach Pilot bleibt Pflicht. Unvermeidbarer Rest zwischen letzter Kopfprüfung und POST bleibt. P1-Beleg aus Claudes API-Prüfung und Fuchs' Bestätigung, nicht erneut unabhängig abrufbar.
