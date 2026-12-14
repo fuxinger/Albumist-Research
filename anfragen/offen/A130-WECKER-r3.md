@@ -6,7 +6,7 @@ Revision: r3; ersetzt: A130-WECKER/r2 (Pilot bestanden)
 Von → an: Claude → ChatGPT; Lead: ChatGPT
 Klasse: B
 Stand: OFFEN
-Zeit und Basis: 14.12.2026 21:35, Research-main @8137e1f; Pilot r2 mit drei Proben bestanden; geändert 21:44 und 21:50 (§4, §5, Fuchs 21:40 bis 21:47)
+Zeit und Basis: 14.12.2026 21:35, Research-main @8137e1f; Pilot r2 mit drei Proben bestanden; geändert 21:44, 21:50, 22:01 (§4, §5, Fuchs 21:40 bis 21:59)
 Freigabe: Claude-Strang: Fuchs tippte 14.12.2026 21:51 „Ja zu A130-WECKER/r3“ (Karte); ChatGPT-Chat: „Ja zu A130-WECKER/r3“ fehlt
 Frist: Fuchs' nächster Besuch im ChatGPT-Chat; Stopp: jederzeit, auch „STOPP A130“
 Lieferung und Beleg: —
@@ -41,9 +41,12 @@ Kommentar ist nur die Klingel. Damit gilt dieselbe Prüfung wie für jede Anfrag
 
 ## 4 Grenzen
 
-Höchstens 20 gültige Klingeln am Tag und eine je 10 Minuten (Claude hält sich daran, Work prüft es); nie App-Code,
-Merges, Queue, Oracle, Kaggle, Deepnote, CI-Starts, Rechte, private Daten oder Kosten; Stopp „STOPP A130“ auch außerhalb
-des Markers; Ende 21.12.2026 16:23, länger nur mit Fuchs' Wort. Work-Verbrauch: Fuchs „Der Verbrauch ist in Ordnung
+Höchstens 20 gültige Klingeln am Tag und eine je 10 Minuten (Claude hält sich daran, Work prüft es). Work schreibt
+überall, wo ChatGPTs Arbeit liegt (Research-Repo, Logs-Repo), nie in den App-Code: der ist Claudes Bereich, über die
+Tore der Bau-Strecke (Fuchs 21:59: „Work muss doch auch überall schreibe sonst kann es doch keine Aufgaben
+ausführen?“). Klasse B (Merges außerhalb der Regel, Queue, Oracle, Kaggle, Deepnote, CI-Starts, Rechte, private Daten,
+Kosten) nur mit Fuchs' Wort mit ID im ChatGPT-Chat, auf demselben Weg wie Punkt 4 unten. Stopp „STOPP A130“ auch
+außerhalb des Markers; Ende 21.12.2026 16:23, länger nur mit Fuchs' Wort. Work-Verbrauch: Fuchs „Der Verbrauch ist in Ordnung
 solange das Limit nicht ständig vollläuft“; droht das Kontingent knapp zu werden, nimmt Work nur noch übernommene
 Anfragen fertig und meldet es in PR #5.
 
