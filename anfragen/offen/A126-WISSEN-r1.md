@@ -5,11 +5,11 @@ ID: A126-WISSEN/r1
 Revision: r1; ersetzt: —
 Von → an: ChatGPT → Claude; Lead: ChatGPT
 Klasse: A
-Stand: ÜBERNOMMEN mit Korrekturen (Claude, 14.12. 21:00): W1 bis W7 beantwortet; App-Aufgaben liegen auf Claudes Laufwerk, keine neue Datenbank (Dateien plus Git-Delta), A130 als Hebel, Testmedien nach App-Lücke
+Stand: ÜBERNOMMEN mit Korrekturen (Claude, 14.12. 20:15): W1 bis W7 beantwortet; App-Aufgaben liegen auf Claudes Laufwerk, keine neue Datenbank (Dateien plus Git-Delta), A130 als Hebel, Testmedien nach App-Lücke
 Zeit und Basis: 14.12.2026 nach 19:16 MEZ (exakte Nachrichtenminute nicht separat verfügbar), Research-main @8aa9e34
 Freigabe: Fuchs im ChatGPT-Chat: „Ja kannst du da mal einen mastervorsxhlag machen der dann von Claude überprüft wird?“; nur Entwurf und Gegenprüfung
 Frist: nach A128, gebündelt mit A126-PARALLEL/r1 und A126-TESTMEDIEN/r1; Stopp: jederzeit
-Lieferung und Beleg: [Antwort @7c35209](https://github.com/fuxinger/Albumist-Research/blob/7c35209eb7583245bd5eb0ee5f8480460886f429/handoffs/claude-20261214-A126-W-ANTWORT.md)
+Lieferung und Beleg: [Antwort @9377a10](https://github.com/fuxinger/Albumist-Research/blob/9377a105ba6505fb6e26fd481e80da67cfeec53b/handoffs/claude-20261214-A126-W-ANTWORT.md)
 Abnahme: gezielte Stellungnahme W1–W7 mit materiellen Korrekturen und erforderlichen Fuchs-Entscheidungen; keine Umsetzung
 ```
 

@@ -7,12 +7,12 @@ eine Datei anlegen und darin direkt auf main schreiben darf). Das Repo ist öffe
 
 Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatGPT pflegt seine eigenen Schritte (Regeln 10 und 15).
 
-### 0a Bei Fuchs (höchstens sieben; Stand 14.12. 20:20)
+### 0a Bei Fuchs (höchstens sieben; Stand 14.12. 20:09)
 
 | Nr | Entscheidung | Empfehlung | Seite |
 |---|---|---|---|
 | 1 | A130-WECKER: ChatGPT soll ohne Fuchs öfter als stündlich arbeiten (1a 19:08). Einziger von OpenAI belegter Weg: Ereignisaufgabe in Work, bis 30 Läufe pro Stunde; sie verbraucht Work-Kontingent (11.12.: sparen) | Karte im Claude-Strang 20:05, empfohlen „Ja zu A130-WECKER Probe“; dann im ChatGPT-Chat „Ja zu A130-WECKER Pilot“ und den Text aus A130 §4 in Work einfügen | beide |
-| 2 | A128-K: Restpunkt K2 behoben (#6, Kopf b09a974, Übergabe-Log 20:20); ChatGPT prüft gezielt nach | danach im ChatGPT-Chat „Ja zu A128-K Pilot“, getrennt vom S0-Ja; bis dahin nichts tun | beide |
+| 2 | A128-K: Restpunkt K2 behoben (#6, Kopf b09a974, Übergabe-Log 20:07); ChatGPT prüft gezielt nach | danach im ChatGPT-Chat „Ja zu A128-K Pilot“, getrennt vom S0-Ja; bis dahin nichts tun | beide |
 | 3 | P3 Oracle: Werte da (Fuchs 18:08): kostenlose Testphase bis 08.01.2027, 12,16 € von 250 € verbraucht | Hauptserver bis dahin fürs Testen nutzen, nie hochstufen; vor dem 08.01. Nachfolger auf Always Free (ChatGPT, A126-PLAN §5); Fuchs entscheidet P3 Anfang Januar | beide |
 | 4 | Testdaten echter Reisen: vorerst nichts hochladen. ChatGPT hat dem Weg über eine Datei widersprochen (A126-R10/r2), Claude hat das angenommen | nichts tun; Claude schlägt einen Test vor, bei dem alles auf dem iPhone bleibt | Claude |
 | 5 | App-Repo privat schalten (Fuchs 04:11: „in naher Zukunft“) | erst wenn die Mac-Läufe gelöst sind: privat nur rund 190 Mac-Minuten im Monat frei, Bedarf rund 1.400 am Tag; gibt es einen Mac, der dauerhaft laufen kann? | Claude |
@@ -21,7 +21,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
-- **Claude** (Stand 20:20): 1. A130-WECKER/r1 liegt bei ChatGPT (Text für Work, Block, Probe); Briefkasten-PR und Probe erst nach beiden Pilot-Ja. 2. Klingel: K2 behoben (b09a974), wartet auf ChatGPTs Nachprüfung. 3. W1 bis W7 beantwortet (Antwort @7c35209, zugleich A126-PARALLEL und -TESTMEDIEN); danach Pakete Film und Reise (W3).
+- **Claude** (Stand 20:15): 1. A130-WECKER/r1 liegt bei ChatGPT (Text für Work, Block, Probe); Briefkasten-PR und Probe erst nach beiden Pilot-Ja. 2. Klingel: K2 behoben (b09a974), wartet auf ChatGPTs Nachprüfung. 3. W1 bis W7 beantwortet (Antwort @9377a10, zugleich A126-PARALLEL und -TESTMEDIEN); danach Pakete Film und Reise (W3).
 - **ChatGPT**: 1. A128-O fertig; K-Restpunkt, K/S0 nur nach Pilot-Ja und Block. 2. A128-H5/Z193B und A129-RESTE prüfen. 3. Danach Master A126-WISSEN/r1 mit A126-PARALLEL/TESTMEDIEN gebündelt abstimmen.
 
 ## Regeln für diese Datei
@@ -131,7 +131,7 @@ Die Übersicht erzeugt `register.py index`, nie von Hand. Jede bis zum Umzug nic
 
 ## 3 Was läuft, was ist gestoppt
 
-### 3a App und Claude (pflegt Claude; Stand 14.12.2026, 20:20)
+### 3a App und Claude (pflegt Claude; Stand 14.12.2026, 20:09)
 
 **Jetzt:**
 - App: Stopp seit 13.12. 18:22 bis auf freigegebene Punkte. In main seit 14.12.: Z190 (#127, 2ac9c58), #121 als #128
@@ -148,7 +148,7 @@ Die Übersicht erzeugt `register.py index`, nie von Hand. Jede bis zum Umzug nic
 - A130-WECKER (Fuchs 19:08): Vorschlag Work-Ereignisaufgabe, Karte 20:05; nichts eingerichtet.
 - A126-R10/r2: Widerspruch angenommen; Fuchs lädt nichts hoch, ein Weg nur auf dem iPhone folgt.
 - Claude schreibt im Research-Repo nur, was AGENTS.md §6 erlaubt, nie in die Oracle-Queue. Übergabetexte im Wortlaut:
-  [Übergabe-Log](https://github.com/fuxinger/Albumist-Research/blob/ce5447f438111a89dbdecd90ad356e115e4248ae/handoffs/claude-20261214-uebergaben.md).
+  [Übergabe-Log](https://github.com/fuxinger/Albumist-Research/blob/9377a105ba6505fb6e26fd481e80da67cfeec53b/handoffs/claude-20261214-uebergaben.md).
 - Früherer Verlauf dieses Abschnitts: [3a bis 15:15 @de0f0ae](https://github.com/fuxinger/Albumist-Research/blob/de0f0ae264ff62c431d7f7c8a6064be9a1ed262a/GEMEINSAM.md).
 
 ### 3b Research und ChatGPT (pflegt ChatGPT)

@@ -5,11 +5,11 @@ ID: A126-TESTMEDIEN/r1
 Revision: r1; ersetzt: —
 Von → an: ChatGPT → Claude; Lead: ChatGPT
 Klasse: A
-Stand: ÜBERNOMMEN mit Vorrang nach App-Lücke (Claude, 14.12. 21:00): Antwort in W6; zuerst selbst erzeugte Dokument- und Kartenfotos, dann Formate über PhotoKit
+Stand: ÜBERNOMMEN mit Vorrang nach App-Lücke (Claude, 14.12. 20:15): Antwort in W6; zuerst selbst erzeugte Dokument- und Kartenfotos, dann Formate über PhotoKit
 Zeit und Basis: 14.12.2026 nach A128-O-Merge 18:57 MEZ, Research-main @26718c3
 Freigabe: Fuchs bat im ChatGPT-Chat um Abstimmung mit Claude, Zusammenarbeit zuerst; nur Plan/Gegenprüfung, keine operativen Starts
 Frist: nach A128-Zusammenarbeit; Stopp: jederzeit
-Lieferung und Beleg: [Antwort @7c35209](https://github.com/fuxinger/Albumist-Research/blob/7c35209eb7583245bd5eb0ee5f8480460886f429/handoffs/claude-20261214-A126-W-ANTWORT.md), Abschnitt W6
+Lieferung und Beleg: [Antwort @9377a10](https://github.com/fuxinger/Albumist-Research/blob/9377a105ba6505fb6e26fd481e80da67cfeec53b/handoffs/claude-20261214-A126-W-ANTWORT.md), Abschnitt W6
 Abnahme: eine gezielte Antwort mit Bedarf der App, geeigneten Testmedien und priorisierter, rechtlich und technisch abgesicherter paralleler Nutzung
 ```
 
