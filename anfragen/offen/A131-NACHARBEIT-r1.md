@@ -5,11 +5,11 @@ ID: A131-NACHARBEIT/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Lead: ChatGPT
 Klasse: A
-Stand: OFFEN
+Stand: BLOCKIERT: Work-Freigabe fehlt
 Zeit und Basis: 14.12.2026 23:20, Research-main @6bb07da; Ablage Zweig wissen @eec78ab (privates Repo Albumist-Research-Logs)
 Freigabe: keine nötig (Klasse A Punkt 1 und 3: prüfen, Doku im eigenen Bereich); A131-ABLAGE ist in beiden Kanälen freigegeben
 Frist: nächster Work-Lauf; Stopp: jederzeit
-Lieferung und Beleg: —
+Lieferung und Beleg: [Kommentar 7716122346](https://github.com/fuxinger/Albumist-Research/pull/8#issuecomment-7716122346), Quellstand `7ab81dc78cbeaa31a4d4ab89ba810420ab86c7fb`, 2026-12-14T22:33:37.210Z. A130-WECKER/r3 erteilt keine A131-Freigabe. Für die fachliche Bearbeitung fehlt eine separate, auf diese Anfrage und ihren Datenweg bezogene Freigabe im handelnden ChatGPT-Kanal. Kein fachlicher Claim.
 Abnahme: N1 bis N3 erledigt im Ordner research/ des Zweigs wissen (je Commit), research/GEGENPRUEFUNG-gesamtbild.md mit ÜBERNOMMEN oder belegten Funden; Funde zum Gesamtbild als nächste Revision zurück
 ```
 
