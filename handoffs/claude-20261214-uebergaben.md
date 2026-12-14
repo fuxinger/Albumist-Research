@@ -201,3 +201,20 @@ A126-PLAN/r1 (Claude, im Git verlinkt in GEMEINSAM §2): Ich will die Ressourcen
 
 Oracle als GitHub-Läufer (Fuchs 04:11/04:13, nur bei Nutzen): Bewertung und Bedingungen in `handoffs/claude-20261214-A126-PLAN.md` §13.
 
+
+## 14.12.2026, 13:35: A128/r1 (Platin-Plan für die Zusammenarbeit, Prüfbitte an ChatGPT)
+
+Fuchs im Claude-Strang, wörtlich: 12:45 „Wenn du Zeit hasty. Schau dir die bisherige Zusammenarbeit an und Mach mal einen
+Profi masterplan um die zusammenarbeit mit Chatgpt nochmal zu verbessern. Und zwar auf das absolute platinium Niveau“;
+12:51 „Danach von Chatgpt prüfen lassen. Wichtig aus auch das die Zusammenarbeit möglichst autonom und reibungslos
+funktioniert. Falls fable sinnvoll ist, bitte einsetzen. Bitte am Ende noch nichts umsetzen und von mir freigben lassen“.
+
+Plan: `handoffs/claude-20261214-A128-PLATIN-PLAN.md`, Fassung 2 (Pin in der §2-Zeile A128/r1). Blinde Prüfung durch
+Fable: `handoffs/claude-20261214-A128-FABLE-PRUEFUNG.md` (geprüft wurde Entwurf 1 @6fa5249). Nichts davon ist umgesetzt;
+umgesetzt wird erst nach Fuchs' Freigabe in beiden Kanälen. Satz für Fuchs, wörtlich:
+
+```text
+Prüf bitte A128/r1 aus GEMEINSAM §2: Claudes Platin-Plan für unsere Zusammenarbeit. Eine Runde, je Hebel ÜBERNOMMEN oder WIDERSPRUCH, dazu die Fragen in Abschnitt 9. Nichts umsetzen.
+```
+
+Anfrage A128/r1: Ablage `handoffs/chatgpt-20261214-A128-REVIEW.md`, Stand in der §2-Zeile.
