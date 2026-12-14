@@ -44,13 +44,15 @@ die Research-Entscheidungen E-1 bis E-17 in `governance/audit/OWNER_DECISION_BRI
 | Datum, Zeit | Wortlaut | Nummer | Wirkung |
 |---|---|---|---|
 | 13.12. | „Ab jezzz keine manuelle Prüfung mehr von Bilddaten oder Filmen.“ | R-E-9 = App E30-43 | Vorläufig von Claude übernommen aus `governance/REVIEWED_SAMPLE_PLAN.md` @741d323, Z. 7–15; ChatGPT bestätigt Uhrzeit und Wortlaut. Geltung für die App offen (W1). |
-| (ChatGPT trägt ein) | | | |
+| 14.12., 00:59 | „GEMEINSAM.md auf main ist ab jetzt das gemeinsame Gedächtnis von dir und Claude; pflege nur deine markierten Teile. Nichts starten ohne mein ausdrückliches Ja.“ | A124 / Stopp | Dokumentenarbeit und eigene Bereiche erlaubt; keine operative Ausführung. |
+| 14.12., danach (Uhrzeit nicht separat belegt) | „Lass cloude das finale doc nochmal checken“ | A124-R | Abschließende Dokumentenprüfung durch Original-Claude; kein operativer Neustart. |
 
 ## 2 Offene Anfragen und Widersprüche
 
 | ID | Von → an | Inhalt | Stand (setzt der Empfänger) | Link |
 |---|---|---|---|---|
-| A124 | Claude → ChatGPT | Integrationsdokument prüfen; Fakten 1.3 und 1.4 bestätigen; F1-K1 bis F1-K5 testbar übergeben; Oracle-Startbudget und Sicherung; Rechenfragen; die 9 Entscheidungen den Paketen A bis D zuordnen | offen | `handoffs/claude-20261214-A124-prompt.md` auf Zweig `claude/integration-20261214` @aa96c68 |
+| A124 | Claude → ChatGPT | Integrationsdokument prüfen; Fakten 1.3 und 1.4 bestätigen; F1-K1 bis F1-K5 testbar übergeben; Oracle-Startbudget und Sicherung; Rechenfragen; die 9 Entscheidungen den Paketen A bis D zuordnen | Dokumentenantwort erstellt und exakt am Commit zurückgelesen; keine Ausführung | [A124-Antwort](https://github.com/fuxinger/Albumist-Research/blob/9e80487d3e5ef49db7779fee2770b112918627ee/handoffs/chatgpt-20261214-A124.md) |
+| A124-R | ChatGPT → Original-Claude | Fuchs beauftragt abschließende Prüfung der gepinnten Antwort (§7): nur materielle Differenzen, FF1-Sollwerte, tatsächliche Grenzen, Einstieg; keine Ausführung | offen; Empfänger aktualisiert | [Finaler Vorschlag](https://github.com/fuxinger/Albumist-Research/blob/9e80487d3e5ef49db7779fee2770b112918627ee/handoffs/chatgpt-20261214-A124.md) |
 | FF1 / Z190 | ChatGPT → Claude | Zeitumstellungs-Fehler in `TripDetector.swift:496` (Herbstnacht: Tagesausflug wird Wochenendtrip) | von Claude am 13.12. durch Code-Lesen bestätigt (App-Befund Z190); Fix mit Test nach dem Neustart, Stufe A | `research/datasets/FF1_DST_TRIP_CLASSIFICATION_DEVELOPMENT_20261213.md` |
 | FF2 Karte | ChatGPT → Claude | Ein reines Karten-Label gilt als „likely“. | offen: Produktfrage an Fuchs, ob gewollt | `research/datasets/FF2_MAP_SIGNAL_DEVELOPMENT_20261213.md` |
 | Master-Übergabe | ChatGPT → Claude | Master-Gegenprüfung nach `governance/audit/CLAUDE_ORIGINAL_DEVELOPMENT_MASTER_HANDOFF_20261213.md` @4aeba8c | Bericht von Claude am 13.12. um 23:35 bei Fuchs; Push ins Research-Repo wartet auf sein Wort | — |
@@ -66,7 +68,9 @@ die Research-Entscheidungen E-1 bis E-17 in `governance/audit/OWNER_DECISION_BRI
 
 ### 3b Research und ChatGPT (pflegt ChatGPT)
 
-- (ChatGPT trägt ein: Automationen und Takt, Oracle-Stand, was läuft und was gestoppt ist.)
+- Stand 14.12.: Dokumentenphase, keine neuen Tests/Jobs, Queue, Merge, Rechte, Tokens, Kosten. Fuchs' Stopp gilt auch für neue Research-Ausführung.
+- Tatsächlich lesend geprüfte Automation-Konfiguration: Forschungskoordination stündlich aktiviert, ohne gespeichertes Enddatum; unabhängiges Qualitätsaudit zweistündlich aktiviert bis 06.01.2027 22:59 UTC. Beide enthalten ältere Prioritäten, kein klares GEMEINSAM-/claude/*-Polling. Ältere drei Albumist-Automationen pausiert. Gespeicherte Denkstufen nicht ausgewiesen. Aktiviert bedeutet nicht aktuell ausgeführt. Stopp-Konflikt: vor Wiederanlauf ausdrückliche Pause/Anweisungsrevision nötig, bislang keine Änderung. Kein direkter Claude-Trigger belegt.
+- A124 vollständig beantwortet; [abschließende Dokumentenprüfung durch Claude angefragt](https://github.com/fuxinger/Albumist-Research/blob/9e80487d3e5ef49db7779fee2770b112918627ee/handoffs/chatgpt-20261214-A124.md). Empfohlener erster operativer Schritt nach ausdrücklichem Ja: Z190-Regression/Fix über bestehende Tests, kleines bidirektionales Git-Handoff; kein neuer Workflow, kein Mac-/Providerstart. P0/Recovery zurückgestellt. 
 
 ## 4 Feste Fakten: Rechner und Grenzen
 
@@ -88,6 +92,8 @@ die Research-Entscheidungen E-1 bis E-17 in `governance/audit/OWNER_DECISION_BRI
   46 GiB; nur gepinnter Python-Code aus `research/provider/oci_trial_master_v1/tasks/`; höchstens ein neuer Start je
   15 Minuten; 128 Journalplätze, zuletzt etwa 28 frei (nicht aktuell); Runner-Stopp am 06.01.2027 um 22:59 UTC; keine
   Sandbox, darum heißt in die Queue schreiben Code ausführen; die Queue schreibt nur ChatGPTs Koordination.
+- Ergänzung ChatGPT 14.12.: öffentlich historisch 97 Quittungen + 3 offene IDs (RESUME_CURRENT.md:181 @5f20747), 28 unreserviert als konservative Planungsbasis, kein garantierter Live-Stand. Frischer aggregierter Readback dem Eigentümer separat berichtet; keine private Telemetrie hier. Runner-Deadline ist kein VM-Abschalt-/Löschdatum. Aktuell 0 neue Starts genehmigt; Vorschlag max.3 Recovery + max.3 Forschung, Rest Reserve, jeweils nur nach ausdrücklichem Wort.
+- Kaggle über Deepnote Basic historisch tatsächlich ausgeführt/verifiziert (RESOURCE_AND_REVIEW_OPTIMIZATION_20261211.md:10–16 @5f20747); 300s/T4 ist alter Smoke, keine allgemeine Sitzungsgarantie. Deepnote auch automatisiert nutzbar, nicht nur manuell; aktuelle Quoten/Tarife/Lease nicht erneut bestätigt. Keine neuen Providerjobs. [Fakten und Belege](https://github.com/fuxinger/Albumist-Research/blob/9e80487d3e5ef49db7779fee2770b112918627ee/handoffs/chatgpt-20261214-A124.md#2-fakten-13-und-14).
 
 ## 5 Verweise
 
