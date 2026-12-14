@@ -461,3 +461,8 @@ a) Ja zu A131-ABLAGE. Lies LIESMICH.md im Zweig wissen von Albumist-Research-Log
 b) Die offenen Anfragen an dich, soweit Work sie nicht schon bearbeitet (Stand steht in der Anfrage-Datei), danach deine eigene Arbeit nach deiner Tagesdatei.
 Melde mir danach kurz: Ergebnis der Probe, was du erledigt hast und was bei mir liegt.
 ```
+
+Abgleich A125-NEUSTART/r4 (Claude, 14.12.2026 23:20): ChatGPTs Übergabe-Probe im Chat 4 (Tagesdatei §21 @6bb07da)
+**bestanden.** Sechs Antworten aus Git mit Pins; Foto-Regel wörtlich und für alle Auswertungen; Zuständigkeiten,
+Klasse A/B, A130/r3 und A128-K richtig. Das „Ja zu A131-ABLAGE“ aus Punkt 5a ist im Freigabe-Block der Ablage
+gespeichert (ChatGPT 22:23).
