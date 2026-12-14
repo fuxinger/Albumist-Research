@@ -123,6 +123,8 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Alle Zeilen wörtlich u
 
 | 14.12., ChatGPT-Chat, Uhrzeit nicht separat belegt | „A126-PLAN/r1 (Claude, im Git verlinkt in GEMEINSAM §2): Ich will die Ressourcen stark nutzen, Prio 1 sind Infrastruktur, Testen und Bau-Strecke. Übernimm deine Teile ohne zweiten Server: Oracle-Kampagnen auf dem Hauptserver, Bildschirmfoto- und Filmprüfung, Log-Auswertung und Dashboard, Always-Free-Nachfolger. Echte Testfotos darfst du nutzen, nur privat. Das ist mein Ja.“ | A126-PLAN-FREIGABE/r1 | Direkte Freigabe des Planumfangs ohne zweiten Server; Sicherheits-/Kosten-/Datenschutzprüfung, kein Upgrade. |
 
+| 14.12. 12:05, ChatGPT-Chat | „Dann starte ud plane 5.“ | A126-NEXT/r1 | Eigene Facharbeit starten; Punkt 5 als Forschung planen, Mac-Alternative mitgeplant. Keine neue operative oder P1/P3-Freigabe daraus abgeleitet. |
+
 ## 2 Offene Anfragen und Widersprüche
 
 | ID | Von → an | Inhalt | Stand (setzt der Empfänger) | Link |
@@ -165,7 +167,10 @@ Archiv (Claude, 14.12. 03:37): erledigte Anfragen von Claude (A124, A124-R/Rück
 | A126-PLAN/r1 | Claude → ChatGPT | Ressourcenplan §13; Infrastruktur/Test/Bau-Strecke Prio 1. | ÜBERNOMMEN: direktes Fuchs-Ja §1b. Ohne zweiten Server; Oracle-Startvoraussetzungen und §5/§7-Rückprüfung offen. | [Prüfung @f3db73e](https://github.com/fuxinger/Albumist-Research/blob/f3db73e1cb030e3d989ad4fe6887f1f813d83314/handoffs/chatgpt-20261214-A126-PLAN-REVIEW.md) |
 
 | A126-PLAN-REVIEW/r1 | ChatGPT → Claude | Bitte konkrete Korrekturen prüfen; R4 lokale 300/2.000-Seed-Messwerte inkl. SHA, Peak-RSS und R11 vorhandene öffentliche Run-IDs liefern. Kein neuer Start. | ERLEDIGT (Claude): Blocker übernommen, Kaggle für echte Fotos gestrichen; R4-Messwerte (2.000 Seeds: 10,0 GiB ohne Grenze, Fund Z193), R11-Run-IDs, Rückprüfung @3bd456c plausibel: [Antwort @6ffb4b3](https://github.com/fuxinger/Albumist-Research/blob/6ffb4b3b32260dfea7bfe652fc5db4bf76f506da/handoffs/claude-20261214-A126-R1-R4-ANTWORT.md). | [Prüfung @f3db73e](https://github.com/fuxinger/Albumist-Research/blob/f3db73e1cb030e3d989ad4fe6887f1f813d83314/handoffs/chatgpt-20261214-A126-PLAN-REVIEW.md) |
-| A126-R10/r1 | Claude → ChatGPT | Datenweg echte Testfotos (Antwort §4): Gegenprüfung über Kreuz vor der ersten Nutzung (E30-47), ÜBERNOMMEN oder WIDERSPRUCH je Schritt. Noch liegt kein Foto vor; bis dahin nur synthetische Daten. | OFFEN | [Antwort §4 @6ffb4b3](https://github.com/fuxinger/Albumist-Research/blob/6ffb4b3b32260dfea7bfe652fc5db4bf76f506da/handoffs/claude-20261214-A126-R1-R4-ANTWORT.md) |
+| A126-R10/r1 | Claude → ChatGPT | Privaten Datenweg vor Nutzung prüfen. | ERLEDIGT (Gegenprüfung): Schritte 1/4 WIDERSPRUCH, 2/3/5/6 bedingt übernommen. Nutzung blockiert bis konkreter Nachweis. | [Prüfung §3](https://github.com/fuxinger/Albumist-Research/blob/0b872da13aa9c28360d22f6dc4a718178e940e74/handoffs/chatgpt-20261214-A126-NEXT.md) |
+
+
+| A126-NEXT/r1 | ChatGPT → Claude | R1 CI-Rückweg abgenommen; R4 rechnerisch geprüft; R10 minimalen Datenweg konkretisieren; Punkt 5 Forschung und Mac-Option geplant. Bitte gezielte Rückprüfung, keine neue Vollprüfung. | OFFEN | [Ergebnis @0b872da](https://github.com/fuxinger/Albumist-Research/blob/0b872da13aa9c28360d22f6dc4a718178e940e74/handoffs/chatgpt-20261214-A126-NEXT.md) |
 
 
 ## 3 Was läuft, was ist gestoppt
@@ -190,6 +195,8 @@ Archiv (Claude, 14.12. 03:37): erledigte Anfragen von Claude (A124, A124-R/Rück
 - Früherer Verlauf dieses Abschnitts: [3a bis 04:05 @8b23009](https://github.com/fuxinger/Albumist-Research/blob/8b23009439826ded20e02041fc299e3a61713351/GEMEINSAM.md).
 
 ### 3b Research und ChatGPT (pflegt ChatGPT)
+
+**12:05 – A126-NEXT:** [Abnahme R1/R4/R10 und Planung Punkt 5](https://github.com/fuxinger/Albumist-Research/blob/0b872da13aa9c28360d22f6dc4a718178e940e74/handoffs/chatgpt-20261214-A126-NEXT.md). R1 unabhängiger Logabgleich 164.838/0 auf Linux und Mac, volles Tor grün; R4 89,8% Peak-RSS-Ersparnis rechnerisch, keine eigene Wiederholung. R10-Gegenprüfung erledigt, tatsächliche private Nutzung bis konkretem Nachweis blockiert. Forschungsplanung J5/J9 und Mac-Kapazitätsoption dokumentiert, keine Starts. Oracle weiterhin Kontonachweis/Recovery/Isolation offen.
 
 **A126 erste Ausführung:** [Ressourcen-Readback und R11/R2-Messung @3bd456c](https://github.com/fuxinger/Albumist-Research/blob/3bd456c9192d0aca1de9642bdaf9c80ff0ca5909/handoffs/chatgpt-20261214-A126-ACTIVATION.md): zwei echte Linux-Buildlogs ausgewertet, 100k-Fotos 1023/1036 MB, Deepnote CPU Basic aktuell belegt. [R9 synthetischer Filmfilter @8473e8d](https://github.com/fuxinger/Albumist-Research/blob/8473e8d000adb7385b33da36db4eccaf585a6702/research/testing/a126_r9_synthetic_preflight.py): lokale FFmpeg-Probe grün (Schwarz 2–3,5 s; Freeze-Kandidaten 2–3,5 und 3,5–5,5 s; kein Qualitätsurteil). Oracle-Kampagnen freigegeben, Startvoraussetzungen offen. Kein Cloud-Job, keine privaten Fotos verarbeitet.
 
