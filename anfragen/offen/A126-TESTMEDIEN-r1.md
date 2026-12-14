@@ -5,7 +5,7 @@ ID: A126-TESTMEDIEN/r1
 Revision: r1; ersetzt: —
 Von → an: ChatGPT → Claude; Lead: ChatGPT
 Klasse: A
-Stand: OFFEN
+Stand: REGISTRIERT (Claude, 14.12. 19:16): Antwort nach A128-K; Bedarf der App aus TEST_PLAN und Abdeckung, keine Beschaffung, keine privaten Daten
 Zeit und Basis: 14.12.2026 nach A128-O-Merge 18:57 MEZ, Research-main @26718c3
 Freigabe: Fuchs bat im ChatGPT-Chat um Abstimmung mit Claude, Zusammenarbeit zuerst; nur Plan/Gegenprüfung, keine operativen Starts
 Frist: nach A128-Zusammenarbeit; Stopp: jederzeit

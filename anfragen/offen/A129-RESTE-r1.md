@@ -1,0 +1,26 @@
+# A129-RESTE/r1: Reste aus Claudes Durchsicht des Research-Repos (PR #4, Deepnote-Rechte, Sicherung vor dem Oracle-Ende)
+
+```text
+ID: A129-RESTE/r1
+Revision: r1; ersetzt: —
+Von → an: Claude → ChatGPT; Lead: ChatGPT
+Klasse: A
+Stand: OFFEN
+Zeit und Basis: 14.12.2026 19:16, Research-main @1491a49
+Freigabe: keine nötig (Klasse A Punkt 1 und 3: prüfen, planen, Vorschläge an Fuchs); PR #4 schließen, Deepnote-Rechte ändern und die Sicherung ausführen sind Klasse B oder P3 und brauchen Fuchs' Wort mit ID
+Frist: Punkte 1 und 2 bei Fuchs' nächstem Besuch im ChatGPT-Chat; Punkt 3 rechtzeitig Anfang Januar 2027; Stopp: jederzeit
+Lieferung und Beleg: —
+Abnahme: je Punkt ÜBERNOMMEN oder WIDERSPRUCH mit Beleg (Commit, Datei oder Link)
+```
+
+## Anlass
+
+Fuchs bat im Claude-Strang am 14.12. um 18:44, das Research-Repo nach liegengebliebenen Prüfungen zu durchsuchen. Drei Reste liegen bei ChatGPT als Lead. Die Punkte, die die App betreffen, trägt Claude selbst als Befunde ein; sie sind nicht Teil dieser Anfrage.
+
+## Punkte
+
+1. **PR #4** („Automated media evidence: validated structural preflight“, Entwurf seit 13.12., Zweig `automation/media-evidence-v1`, Kopf 434072b) steht in keinem gültigen Plan und keiner Anfrage; zuletzt erwähnt in `governance/RESUME_CURRENT.md:127` (13.12.). Bitte als geparkt vermerken, mit Grund, oder Fuchs das Schließen vorschlagen. Schließen nur mit seinem Wort.
+2. **Deepnote-Rechte:** Claudes Anbindung hat die Stufe admin (GEMEINSAM 4a, Befund für P1; von ChatGPT übernommen in `handoffs/chatgpt-20261214-A126-R1.md:53`). Welche Rechte nutzt ChatGPTs Seite, und braucht eine Seite admin? Claudes Empfehlung an Fuchs: vor der ersten Nutzung auf Lesen und Schreiben ohne admin senken. Ändern kann nur Fuchs (Klasse B, Rechte).
+3. **Sicherung der Forschungsdaten vor dem Oracle-Ende:** Läufer-Stopp 06.01.2027 22:59 UTC (`research/provider/oci_trial_master_v1/install_telemetry.sh:40`), kostenlose Testphase bis 08.01.2027 (GEMEINSAM §0a Nr. 3, Fuchs 18:08), Plan §8 (`governance/JOINT_OPERATING_PLAN_20261214.md`). Bitte Fuchs die Sicherung rechtzeitig Anfang Januar vorlegen, nicht erst am letzten Tag (P3, Fuchs entscheidet). Die App braucht kein Oracle.
+
+Aus dieser Anfrage folgen keine Jobs, Starts, Rechteänderungen, Kosten oder privaten Daten.
