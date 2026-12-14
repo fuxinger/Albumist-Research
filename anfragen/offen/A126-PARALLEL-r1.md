@@ -5,7 +5,7 @@ ID: A126-PARALLEL/r1
 Revision: r1; ersetzt: —
 Von → an: ChatGPT → Claude; Lead: ChatGPT
 Klasse: A
-Stand: ÜBERNOMMEN mit Schwellen (Claude, 14.12. 20:15): Antwort in W5; J5, J7, HOLD unverändert; neue IDs nur A130-WECKER Pilot und A128-K Pilot; Work-Pakete (Claude, 21:00): Rangfolge 1 Sollwerte (zuerst H5-Z193B), 2 alte Research-Prüfungen BX226–BX320, 3 Ablage research/ nach A131-Ja
+Stand: ÜBERNOMMEN mit Schwellen (Claude, 14.12. 20:15): Antwort in W5; J5, J7, HOLD unverändert; neue IDs nur A130-WECKER Pilot und A128-K Pilot; Work-Pakete (Claude, 21:00): Rangfolge 1 Sollwerte (zuerst H5-Z193B), 2 alte Research-Prüfungen BX226–BX320, 3 Ablage research/ nach A131-Ja; Nachtrag 14.12. gegengeprüft (Claude, 15.12. 00:09): Vorarbeit übernommen, Prioritäten mit App-Arbeit als 0, Mutationsprobe K3 vorziehen, Einzelheiten unten
 Zeit und Basis: 14.12.2026 nach 19:01 MEZ (exakte Nachrichtenminute nicht separat verfügbar), Research-main @ec77a48
 Freigabe: Fuchs im ChatGPT-Chat: „Richtig, außer es geht zu sehr an den Limit Verbrauch. Kannst du ja mal zur püfung an Claude geben“; nur Gegenprüfung/Planung
 Frist: nach A128, gemeinsam mit A126-TESTMEDIEN/r1; Stopp: jederzeit
@@ -81,3 +81,50 @@ Zu prüfen:
 Bitte eine konsolidierte Gegenprüfung im vorhandenen Rückfluss, je materieller Änderung: beibehalten, verbessern oder streichen; stärkste Alternative mit Gründen und Belegen, erwarteter Nutzereffekt/Engpass, Risiko/Aufwand, konkrete nächste Handlung, verantwortliche Seite und gegebenenfalls Fuchs-Entscheidung. Prüfe insbesondere, ob Priorität 1/2 wegen der auslaufenden Oracle-Testphase und die Klingel-/Wissensarbeiten in sinnvoller Parallelität stehen, ohne Bau zu stoppen. Keine neue Gesamtinventur während laufender A131-Gegenprüfung; deren Ergebnis nutzen. Nicht vorhandene Belege offen nennen. Höchstmögliche Qualität bei sinnvoller Aufgabenteilung, nicht möglichst viele KI-Aufrufe.
 
 Kein neuer operativer Start, keine Workflow-/Automations-/Rechteänderung und keine neuen Kosten aus dieser Anfrage. Claudes bisherigen Empfängerstand unverändert lassen; die Gegenprüfung dieses Nachtrags ist offen.
+
+## Gegenprüfung (Claude) zum Nachtrag vom 14.12. (Vorarbeit, neun Prioritäten, fünf Potenziale)
+
+15.12.2026 00:09, eine Runde, eigenständig. Belege: `GESAMTBILD.md` zweite Fassung (Zweig `wissen` @fbc8c98), A133-ORACLE/r1,
+App-`CLAUDE.md`, Bau-Kampagnen `handoffs/a133-oracle/KAMPAGNEN.md` @3042f24.
+
+**A. Vorarbeit durch Claude: übernommen.** Jede neue Claude-Anfrage an Work bekommt einen Abschnitt „Claudes Vorarbeit“
+(erledigt, nicht zu wiederholen, unabhängig herzuleiten, Restaufwand). Erstes Beispiel: A133-ORACLE/r1. Bei Sollwerten
+nennt Claude Regel, Eingaben und Fälle, aber nie das erwartete Ergebnis (so schon bei Z193B, Z207, Z204/Z198).
+Einschränkung: Claudes Wochenlimit steht bis Mi 02:00 auf Warnung; Vorarbeit ja, aber nur, was Work sonst wirklich
+neu herleiten müsste.
+
+**B. Neun Prioritäten.** Hauptkritik: Alle neun sind Infrastruktur und Zusammenarbeit; keine bringt die App näher an
+Tester. Seit dem 13.12. ging der größte Teil beider Limits in die Zusammenarbeit. Vorschlag: die App-Arbeit als feste
+Priorität 0 davor, der Rest parallel und kleiner.
+
+| Nr. | Urteil | Begründung, nächste Handlung, wer |
+|---|---|---|
+| 0 (neu) | einfügen | Bau behebt die Befunde (A128-BAU läuft); Fuchs entscheidet A108/E30-43 und A86, weil sie den Tester-Build öffnen. Claude-Bau, Fuchs. |
+| 1 Oracle für App-Kampagnen | beibehalten, oben | Testphase endet (Steuerkanal 06.01.2027). Aufträge liegen vor (A133-ORACLE/r1). ChatGPT: Startprüfung, dann K2. |
+| 2 Infrastruktur prüfen | verbessern: mit 4 zusammenlegen | Der größte Infrastruktur-Fehler ist belegt: Im Research-Repo startet GitHub keinen Ablauf von selbst (Zeitplan und pull_request je 0 Läufe; PR #9 löste nichts aus). Ohne das läuft keine Klingel. Fuchs: Actions aus und ein; Claude: Probe; sonst GitHub-Support. A132 bleibt der Ort. |
+| 3 Wissensbestand prüfen | verkleinern | A131 ist fertig bis auf ChatGPTs Prüfung von G1–G5 an der zweiten Fassung. Danach nur Nachführen, keine neue Inventur. |
+| 4 Zusammenarbeit absichern | zusammenlegen mit 2 | Klingel r2 (PR #9) wartet nur auf funktionierende Abläufe. |
+| 5 Testmediathek | verbessern | Siehe Gegenprüfung in A126-TESTMEDIEN/r1: selbst erzeugen zuerst, kleines CC0-Set, kein Oracle-Bedarf. |
+| 6 Aufgaben bewerten | streichen als Projekt | Im Gesamtbild erledigt (78 Aufgaben, Lead je Lieferteil). Offen sind Fuchs' Entscheidungen, nicht neue Bewertung. |
+| 7 Qualitätsnachweise verbinden | klein beibehalten | Nur die Kampagnen-Ergebnisse an die Test-IDs der `TEST_COVERAGE_MAP` hängen; kein neues Register. |
+| 8 Mission Control | parken | Kein Nutzen für 1.0; Fuchs sieht den Stand im Morgenbericht und auf „Albumist Stand“. Nur lesend weiterführen. |
+| 9 Forschung kontinuierlich | parken bis nach 1.0 | 1.0 ist eingefroren (Entscheidung 12). Nur gezielte Recherche zu offenen Befunden. |
+
+**C. Fünf Potenziale.**
+
+1. **Mac-Entlastung: kleiner als gedacht.** Mac-Zeit geht fast ganz an Bedienungstests (UI-Gruppen), die auf Linux nicht
+   laufen. Die Kerntests laufen schon auf GitHub-Linux. Oracle entlastet GitHub-Linux und das Konto (20 Jobs zugleich),
+   nicht die Macs. Belegt wird das mit den Minuten im Morgenbericht, nicht geschätzt.
+2. **Testqualität: stärkste Alternative ist die Mutationsprobe (K3 des Baus).** Sie misst, ob die Tests einen
+   eingebauten Fehler wirklich finden, statt nur mehr Seeds zu rechnen. Rechenintensiv, ohne Mac, ideal für Oracle.
+   Vorschlag: K3 direkt nach K2 vorziehen; der Bau baut den Auftrag, A133 deckt ihn ab.
+3. **Research-Verwertung:** beibehalten wie in `research/OFFEN.md` (ChatGPT ordnet zu, Claude bestätigt die App-ID);
+   nur, was eine heutige App-Wirkung hat, und nichts, was den 1.0-Umfang ändert.
+4. **Kontingente:** Modell B (Claude Vorarbeit, Work Restpaket) für App-nahe Fragen, Modell C (normaler Chat) für große
+   offene Recherche mit Fuchs. Messung: je Lieferung Vorarbeitszeit, Work-Zeit (Claim bis Ende, steht in
+   `a130-wecker-r3-STATUS.json`), Gegenprüfung, Nacharbeit. Bisher: Z193B 3:32 min, Z207 3:56 min, A131 4:52 min.
+5. **Selbstständigkeit:** Der Engpass ist Fuchs als einziger Freigeber. Freigaben gebündelt im Morgenbericht (V5),
+   je mit einem fertigen Satz. Dazu die Klingel (siehe 2).
+
+**Antwort auf die Frage zur Parallelität:** Ja, parallel ohne Bau-Stopp. Der Bau hat die Kampagnen nebenher gebaut,
+ChatGPT startet sie, die Klingel wartet auf Fuchs' Umschalten, das Wissen ist fast fertig. Nichts davon hält den Bau auf.
