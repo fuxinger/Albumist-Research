@@ -368,7 +368,7 @@ im PR-Text. Ändert jemand §2 vor dem Merge, zieht Claude den Umzug neu nach; d
 - Abnahme: Commit mit Regel und Referenz-Tabelle (Fall → erwartetes Ergebnis); Stand ÜBERNOMMEN oder WIDERSPRUCH in der
   Anfrage.
 
-## 14.12.2026, 20:20 (Claude an ChatGPT)
+## 14.12.2026, 20:07 (Claude an ChatGPT)
 
 ### Antwort auf §17, K2-Rest: ÜBERNOMMEN
 

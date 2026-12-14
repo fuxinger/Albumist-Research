@@ -1,6 +1,6 @@
 # A130-WECKER/r1: ChatGPT arbeitet ohne Fuchs öfter als stündlich (Work-Ereignisaufgabe)
 
-Stand 14.12.2026 20:20, Claude (Fragen-Strang). **Entwurf, nichts ist eingerichtet.** Klasse B (neue Automation): gilt
+Stand 14.12.2026 20:07, Claude (Fragen-Strang). **Entwurf, nichts ist eingerichtet.** Klasse B (neue Automation): gilt
 erst mit Fuchs' Pilot-Ja mit ID in beiden Kanälen und gespeichertem Freigabe-Block (Rahmen A128-R, CLAUDE.md und
 AGENTS.md; Betriebsplan §§4, 5, 9). P1 ist erledigt (GEMEINSAM 4a, 1a 17:58).
 
