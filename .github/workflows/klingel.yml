@@ -1,10 +1,12 @@
 # Klingel-Probe A128-K (Plan handoffs/claude-20261214-A128-PLATIN-PLAN.md @c446b81, H3 und Anhang A).
 # Weckt Claude über einen Kommentar am gesperrten Klingel-PR, wenn auf main etwas für Claude angekommen ist.
 # Merge = Start: nur zusammen mit „Status: FREIGEGEBEN“ in automationen/klingel-FREIGABE.md (Pilot-Ja in beiden Kanälen,
-# P1-Nachweis) nach main, nie mit ENTWURF. r2: Auslöser ist jeder Push auf main mit den Pfaden unten (Commits des
-# ChatGPT-Chats ohne „[skip ci]“; Claude und Work schreiben weiter mit „[skip ci]“, die Klingel zieht nach), der Zeitplan
-# im Pilot-Fenster bleibt als Rückfall, denn GitHub startet Zeitpläne in diesem Konto oft Stunden zu spät oder gar nicht
-# (App-BEFUNDE Z29, Z43; der Zeitplan allein lief vom Merge 21:37 bis 23:26 kein einziges Mal). Klingeln nur, solange der
+# P1-Nachweis) nach main, nie mit ENTWURF. r2: Auslöser ist jeder Push auf main mit den Pfaden unten. Commits des
+# ChatGPT-Chats tragen keine Sperrmarke wie „[skip ci]“, auch nicht zitiert: GitHub überspringt den Lauf, wo immer sie in
+# der Nachricht steht (Beleg PR #9: b2e66c9 ohne Lauf, 9a8fff4 sofort grün). Claude und Work schreiben weiter mit ihr,
+# die Klingel zieht nach. Der Zeitplan im Pilot-Fenster bleibt als Rückfall; er lief seit dem Merge 21:37 nie (Ursache
+# unbelegt: Zeitpläne in diesem Konto unzuverlässig, App-BEFUNDE Z29, Z43, oder nie übernommen, weil jeder Push auf
+# main eine Sperrmarke trug). Klingeln nur, solange der
 # Block gilt, sein Ende und PILOT_ENDE nicht vorbei sind und die SHA-256 im Block zu klingel.py und dieser Datei passen.
 # Bremsen: Datei KLINGEL_STOPP auf main; ganz ohne Läufe: Ablauf in GitHub deaktivieren oder Datei entfernen.
 # cron kennt kein Jahr: Nach dem Pilot entfernt ChatGPT diese Datei (Pflicht im Block), außer Fuchs verlängert mit neuem

@@ -35,7 +35,7 @@ sondern nur so, in einem Schritt (ChatGPT als Lead des Repos, Rahmen A128-R, Pla
 Status: ENTWURF
 Ende: 2026-12-21T16:23:00+01:00
 SHA-256 klingel.py: cdf683a89361c7a65423a0bfb79e75547d78f089af4ac45188e3b55ba11e1991
-SHA-256 klingel.yml: 65fb3f65210b09784c39aa37151717a299ee43f5da33c6733b571be16852cfaa
+SHA-256 klingel.yml: a470bb65270c44b1943037a09259b9d1aeff9bd6818dccb418f46a4b57d56719
 Umfang: Klingel A128-K/r2 (Plan @c446b81 H3, Anhang A; Änderung r2 nach Claudes Prüfung 14.12. 23:37, handoffs/claude-20261214-A126-W11-VERTIEFT.md V1): Auslöser jeder Push auf main mit den Pfaden GEMEINSAM.md, AGENTS.md, anfragen/**, KLINGEL_STOPP und diesem Block, 60 Sekunden Wartezeit je Push-Lauf; der Zeitplan alle 15 Minuten im Pilot-Fenster bleibt als Rückfall; Nachziehen auf den neuen main höchstens dreimal, nur mit byte-gleichem klingel.py und klingel.yml; ein in der Warteschlange ersetzter Lauf ohne begonnenen Schritt sperrt nicht. Nur Kommentare am Klingel-PR #5 (IDs, Pfade, Commit-Kennungen), höchstens 22 am Tag (davon höchstens 20 Weckrufe oder Neustarts, wie A130 in der Gegenrichtung), keine Geheimnisse, keine anderen Schreibrechte; dazu nur Leserecht auf die eigenen Läufe und ihre Jobs (actions: read). Regel 6 (GEMEINSAM) und AGENTS.md §6 ändert ChatGPT mit dem Merge: „[skip ci]“ setzen Claude und Work, der ChatGPT-Chat lässt es weg.
 Wortlaut Claude-Strang: 14.12.2026 16:23, Karte „Gibst du die Pakete des Platin-Plans für 7 Tage frei?“, Tipp „Alle wie empfohlen“ (E30-51, GEMEINSAM 1a)
 Wortlaut ChatGPT-Chat: 14.12.2026, Chat 3, erfasst 16:39: „Ja zu A128 @c446b81 für 7 Tage: A128-R, A128-K, A128-O und A128-S0, wie dort beschrieben. Automationen erst nach P1 und mit gespeichertem Freigabe-Block.“ (GEMEINSAM 1b)
