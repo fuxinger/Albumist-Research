@@ -1,0 +1,53 @@
+# Klingel-Probe A128-K (Plan handoffs/claude-20261214-A128-PLATIN-PLAN.md @c446b81, H3 und Anhang A).
+# Weckt Claude über einen Kommentar am gesperrten Klingel-PR, wenn auf main etwas für Claude angekommen ist.
+# Merge = Start: nur zusammen mit „Status: FREIGEGEBEN“ in automationen/klingel-FREIGABE.md (Pilot-Ja in beiden Kanälen,
+# P1-Nachweis) nach main, nie mit ENTWURF. Danach läuft der Zeitplan nur im Pilot-Fenster (unten, UTC) und klingelt nur,
+# solange der Block gilt, sein Ende und PILOT_ENDE nicht vorbei sind und die SHA-256 im Block zu klingel.py und dieser
+# Datei passen. Bremsen: Datei KLINGEL_STOPP auf main; ganz ohne Läufe: Ablauf in GitHub deaktivieren oder Datei entfernen.
+# cron kennt kein Jahr: Nach dem Pilot entfernt ChatGPT diese Datei (Pflicht im Block), außer Fuchs verlängert mit neuem
+# Block. Nur Zeitplan, kein Push-Auslöser („[skip ci]“ bleibt). Jeder Start von Hand ist Klasse B (Fuchs' Wort mit ID).
+# Jeder nicht grüne Lauf (rot, abgebrochen, Zeitlimit) sperrt alle automatischen Kommentare, bis ein Neustart von Hand
+# grün endet; ein Re-run ohne Neustart sendet nie und endet rot. Dafür liest die Klingel die eigenen Läufe (actions: read).
+name: Klingel A128-K
+on:
+  schedule:
+    # Pilot-Fenster bis 21.12.2026, 16:23 deutscher Zeit (= 15:23 UTC): letzter geplanter Lauf 21.12. 15:22 UTC.
+    - cron: '7,22,37,52 * 14-20 12 *'
+    - cron: '7,22,37,52 0-14 21 12 *'
+    - cron: '7,22 15 21 12 *'
+  workflow_dispatch:               # nur für den Neustart nach einer Störung (Klasse B); trocken ist Standard
+    inputs:
+      neustart:
+        description: 'Nur nach einer Störung: volle Commit-Kennung als neuer Merkpunkt (Klasse B)'
+        required: false
+        default: ''
+      trocken:
+        description: 'Nichts senden, nur ins Log schreiben (alle Prüfungen laufen trotzdem)'
+        type: boolean
+        required: false
+        default: true
+permissions:
+  contents: read
+  pull-requests: write
+  actions: read                    # nur lesen: eigene Läufe, Sperre nach jedem nicht grünen Lauf (§17)
+concurrency:
+  group: klingel
+  cancel-in-progress: false        # Läufe stehen hintereinander an, keiner bricht einen anderen ab
+jobs:
+  klingel:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Prüfen und, wenn etwas für Claude da ist, klingeln
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KLINGEL_PR: '5'
+          PILOT_ENDE: '2026-12-21T16:23:00+01:00'
+          KLINGEL_NEUSTART: ${{ inputs.neustart }}
+          KLINGEL_TROCKEN: ${{ inputs.trocken && '1' || '0' }}
+        run: python3 .github/scripts/klingel.py

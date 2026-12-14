@@ -5,11 +5,11 @@ ID: A128-UMSETZUNG/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Lead: Claude
 Klasse: B
-Stand: WIDERSPRUCH nur K: O fertig; K2 Historie behoben, frische Main-Prüfung nach Historie fehlt; bedingtes Pilot-Ja nicht wirksam.
+Stand: ÜBERNOMMEN: O fertig; K2b bestanden, Pilot freigegeben; Live-Probe und Startpunkt ausstehend.
 Zeit und Basis: 14.12.2026 18:53 (Umzug A128-O), Research-main @81b0230
 Freigabe: Fuchs' Satz im ChatGPT-Chat (1b, erfasst 16:39) nennt A128-O und A128-K; A128-K zusätzlich erst nach P1 und mit gespeichertem Freigabe-Block samt Pilot-Ja
 Frist: Fuchs' nächster Besuch im ChatGPT-Chat; Stopp: jederzeit
-Lieferung und Beleg: [Nachprüfung §19](../../handoffs/chatgpt-20261214-DAILY.md#19-a128-k-gezielte-nachprüfung-b09a974); [Merge O](https://github.com/fuxinger/Albumist-Research/commit/26718c37972b37bf71bcab698c46d2f0f5319cf7)
+Lieferung und Beleg: [Nachprüfung §20](../../handoffs/chatgpt-20261214-DAILY.md#20-a128-k-pilot-freigabe-und-aktivierung); [Freigabe-Block](../../automationen/klingel-FREIGABE.md); [geprüfter Zweig @6eac2d6](https://github.com/fuxinger/Albumist-Research/commit/6eac2d693437a9f71e759e5491898f8c65761eea); [Merge O](https://github.com/fuxinger/Albumist-Research/commit/26718c37972b37bf71bcab698c46d2f0f5319cf7)
 Abnahme: A128-O gemergt; A128-K nach P1 gemergt und Freigabe-Block gespeichert; je Teil ÜBERNOMMEN oder WIDERSPRUCH
 ```
 
