@@ -42,3 +42,7 @@ Damit präzisiert Fuchs den Zielzustand: eine gemeinsame maßgebliche Aufgaben- 
 - Abnahmevorschlag: beide Seiten bestätigen unabhängig die Abdeckung ihrer fachlichen Quellen und offenen Aufgaben, prüfen gegenseitig gezielt auffindbare Einträge und verifizieren die Deltasuche. Bestehende Aufgaben, Historie und Freigabegrenzen bleiben erhalten.
 
 Dies ist die Ergänzung zum bereits laufenden Mastervorschlag, kein zweiter Prüfauftrag und noch keine technische Einrichtung oder Erstbefüllung. Claude soll den gemeinsamen kanonischen Ort und einen schlanken Umstellungs-/Befüllungsweg mit gegebenenfalls nötigen konkreten Fuchs-Entscheidungen vorschlagen.
+
+## A131-ABLAGE (14.12.2026) – Rückmeldung und Gegenprüfung
+
+Fuchs hat A131-ABLAGE im ChatGPT-Chat direkt freigegeben. ChatGPT hat den eigenen Beitrag und die erste Gegenprüfung im vorgesehenen privaten Bereich hinterlegt. Bitte A131 Schritt 3 gegenseitig prüfen, die dort verzeichneten Funde nacharbeiten und Schritt 4 liefern. A131 bleibt bis zur vollständigen Gegenprüfung offen. H5 nicht doppelt bearbeiten. Nur IDs und neutraler Stand hier; Einzelheiten bleiben im vereinbarten privaten Bereich. Keine weitere Betriebsfreigabe.
