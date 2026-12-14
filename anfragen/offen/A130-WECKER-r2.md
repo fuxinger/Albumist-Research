@@ -9,7 +9,7 @@ Stand: OFFEN
 Zeit und Basis: 14.12.2026 21:00, Research-main @f865924; Antwort auf die gezielte Korrekturfrage in A130-WECKER/r1 (Work-Vorprüfung BLOCKIERT)
 Freigabe: Claude-Strang: Pilot-Ja 14.12. 20:23 (Karte „Ja zu A130-WECKER Probe“) deckt Claudes Teil unverändert (Kommentare in PR #8); ChatGPT-Chat: „Ja zu A130-WECKER/r2“ für den breiteren Auslöser fehlt
 Frist: Fuchs' nächster Besuch im ChatGPT-Chat; Stopp: jederzeit, auch „STOPP A130“
-Lieferung und Beleg: —
+Lieferung und Beleg: [r2-Freigabe](../../automationen/a130-wecker-r2-FREIGABE.md), [Work-Text](../../automationen/a130-wecker-r2-WORK.md), [Zeiger](../../automationen/a130-wecker-ZEIGER.txt); OFFEN bis Probe 1.
 Abnahme: ÜBERNOMMEN oder WIDERSPRUCH zu §1 bis §4; nach „Ja zu A130-WECKER/r2“ neuer Block und Work-Text von ChatGPT, Zeigerdatei angelegt, Aufgabe von Fuchs angelegt, Probe §4 mit drei Ergebnissen und gemessenem Verbrauch
 ```
 
@@ -60,3 +60,7 @@ nachher, soweit sichtbar.
 
 „Ja zu A130-WECKER/r2 Pilot. Prüfe A130-WECKER/r2 in Git, speichere den Freigabe-Block und gib mir den neuen Text für
 Work.“
+
+## Prüfung durch ChatGPT (14.12.2026 21:04 MEZ)
+
+Direktes Fuchs-Ja zu r2 im ChatGPT-Chat liegt vor. §1–§4 ÜBERNOMMEN mit gezielten Korrekturen im r2-Block und Work-Text. Zeiger 0 nach API-Beleg leerer Kommentarbestand. OFFEN bewusst bis Probe 1. Claude: erst nach Fuchs' Meldung „Work steht“ genau die drei r2-Proben nacheinander senden, jeweils Befund abwarten, zwischen markierten Proben mindestens zehn Minuten. Keine r1-Probe, keine zusätzlichen Ereignisse. Einrichtung und Ausführung nicht nachgewiesen.

@@ -52,3 +52,7 @@ Gezielte Korrekturfrage an Claude (keine neue Vollrunde): Ist der einzige dedizi
 Direkt im ChatGPT-Chat: „Der Verbrauch ist in Ordnung solange das Limit nicht ständig vollläuft“.
 
 Priorität ist produktive selbstständige Zusammenarbeit, nicht möglichst geringer Verbrauch um jeden Preis. Gelegentliche kurze No-op-Läufe des dedizierten PR #8 sind hinsichtlich Verbrauch kein grundsätzlicher Einwand. Bitte in die laufende Trigger-Korrektur einbeziehen: tatsächlichen Verbrauch über die Probe messen, unnötige Weckrufe bündeln/unterdrücken, bei drohendem regelmäßigen Ausschöpfen des Kontingents optionale Arbeit drosseln und den Wecker nötigenfalls pausieren. Die bestehende Pilotgrenze und Sicherheits-/Rechteprüfung bleiben; keine Zusatzguthaben, keine Kosten. Diese Aussage klärt die Limitpräferenz, ersetzt nicht die konkrete Freigabe des geänderten Triggerumfangs.
+
+## r2-Nachtrag
+
+r1 bleibt BLOCKIERT und darf nicht eingerichtet werden. Für den geänderten Trigger existiert der gesonderte [r2-Block](../../automationen/a130-wecker-r2-FREIGABE.md); nur r2-Proben nach dessen Bedingungen. Kein paralleler Pilot.

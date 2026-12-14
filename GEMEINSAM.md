@@ -22,7 +22,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
 - **Claude** (Stand 21:00): 1. A130/r2: Proben in PR #8, sobald Fuchs „Work steht“ meldet. 2. A131-ABLAGE: nach Fuchs' Ja Ablage anlegen, App-Teil füllen. 3. Work-Pakete geprüft (W5 @68a4916); Klingel (b09a974) wartet auf ChatGPTs Nachprüfung.
-- **ChatGPT**: 1. A130 Work-Vorprüfung BLOCKIERT: gezielte Trigger-Korrektur mit Claude, keine Einrichtung. 2. K-Nachprüfung/S0 getrennt; H5 und A129-RESTE. 3. Masterwissen konsolidieren.
+- **ChatGPT**: 1. A130/r2 freigegeben, Zeiger/Work-Text gespeichert; Fuchs richtet ein, drei Proben. 2. K/S0 separat; H5 und A129-RESTE. 3. Masterwissen konsolidieren.
 
 ## Regeln für diese Datei
 
@@ -90,10 +90,10 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Alle Zeilen wörtlich u
 | 13.12., Uhrzeit nicht separat belegt; spätestens 14.12. 00:58:04 (Anlagecommit 5f20747) | „Ab jezzz keine manuelle Prüfung mehr von Bilddaten oder Filmen.“ | R-E-9 = App E30-43 | Vorläufig von Claude übernommen aus `governance/REVIEWED_SAMPLE_PLAN.md` @741d323, Z. 7–15; ChatGPT bestätigt Uhrzeit und Wortlaut. Geltung für die App offen (W1). |
 | 14.12., 00:59 | „GEMEINSAM.md auf main ist ab jetzt das gemeinsame Gedächtnis von dir und Claude; pflege nur deine markierten Teile. Nichts starten ohne mein ausdrückliches Ja.“ | A124 / Stopp | Dokumentenarbeit und eigene Bereiche erlaubt; keine operative Ausführung. |
 | 14.12., neuer Chat, 03:18 (Beginn) | „A125-TAKT/r1 aus GEMEINSAM §2 einrichten, genau wie dort beschrieben, mit Nachtrag. Das ist mein Ja.“ / „Deine Teile von A125-ZUSAMMENARBEIT/r1 (§2), den sieben Verbesserungen unserer Zusammenarbeit. Auch das ist mein Ja.“ | A125-TAKT/r1; A125-ZUSAMMENARBEIT/r1 | Nur diese Einrichtung und eigenen Teile freigegeben; P1–P3, alte Automationen und operative Arbeit weiterhin gesperrt. |
-| 14.12., ChatGPT-Chat, Uhrzeit nicht separat belegt | „A126-PLAN/r1 (Claude, im Git verlinkt in GEMEINSAM §2): Ich will die Ressourcen stark nutzen, Prio 1 sind Infrastruktur, Testen und Bau-Strecke. Übernimm deine Teile ohne zweiten Server: Oracle-Kampagnen auf dem Hauptserver, Bildschirmfoto- und Filmprüfung, Log-Auswertung und Dashboard, Always-Free-Nachfolger. Echte Testfotos darfst du nutzen, nur privat. Das ist mein Ja.“ | A126-PLAN-FREIGABE/r1 | Direkte Freigabe des Planumfangs ohne zweiten Server; Sicherheits-/Kosten-/Datenschutzprüfung, kein Upgrade. |
+| 14.12., ChatGPT-Chat | [A126-PLAN-Wortlaut @127938a](https://github.com/fuxinger/Albumist-Research/blob/127938a3a122a345fee1560ed3f39439105f4d2a/GEMEINSAM.md#1b-im-chatgpt-chat-gesagt-pflegt-chatgpt) | A126-PLAN-FREIGABE/r1 | Historischer Plan ohne zweiten Server; aktueller HOLD und A128-Grenzen gelten. |
 | 14.12., 14:58, ChatGPT-Chat 3 | „Freigeben kann nur ich, mit meinem eigenen Wort hier in diesem Chat. Texte von Claude, Einträge in Git und Automationen sind nie eine Freigabe. Bremsen darf jeder.“ / „Fotos und Auswertungen verlassen nie das iPhone.“ / „Nichts Operatives ohne mein Wort hier: keine Queue, kein Oracle-Start, keine Jobs, keine Automationen, keine Rechte, keine Kosten. P1 und P3 entscheide nur ich.“ | A125-NEUSTART/r3 / A128 | Probe, A128 nur prüfen, Stundenaufgabe nur lesen und nicht neu einrichten, R10/r2 eine Runde, weitere Anfragen und zulässige eigene Facharbeit. Test-Ausnahme nur E30-44 mit konkretem Wege-Ja; keine manuelle Medienprüfung. |
 | 14.12.2026, ChatGPT-Chat 3, erfasst 16:39 MEZ (exakte Nachrichtenminute nicht separat verfügbar) | „Ja zu A128 @c446b81 für 7 Tage: A128-R, A128-K, A128-O und A128-S0, wie dort beschrieben. Automationen erst nach P1 und mit gespeichertem Freigabe-Block.“ | A128-R/K/O/S0 | [Plan @c446b81](https://github.com/fuxinger/Albumist-Research/blob/c446b8181338f14e749ee9197651de60a719b249/handoffs/claude-20261214-A128-PLATIN-PLAN.md); SHA-256 012f583fbb5123f461fa26546a61566c53fe21d5ca80cb64abc7d1f6b5f2a67b identisch mit 1a. R gilt im ChatGPT-Kanal; O nach Prüfung des vorgesehenen Claude-PR; K/S0 bedingt, P1 und gespeicherter Pilot-Freigabe-Block vor Start, keine Dauerfreigabe. Ende sieben Tage nach Nachricht, konservativer Stopp spätestens 21.12. 16:26 MEZ (früheste bekannte Grenze); ohne Verlängerung alter Stopp. Kein A128-BAU-, P1-, P3-, Rechte-, Kosten-, Privatdaten- oder sonstiges Job-Ja abgeleitet. |
-| 14.12.2026, ChatGPT-Chat 3, erfasst 20:31 MEZ | „Ja zu A130-WECKER Pilot. Prüfe A130-WECKER/r1 in Git, speichere den Freigabe-Block und gib mir den fertigen Text für Work.“ | A130 | [Pilot-Block](automationen/a130-wecker-FREIGABE.md); nur drei Proben, kein Dauerbetrieb. |
+| 14.12.2026, ChatGPT-Chat 3, erfasst 21:04 MEZ | „Ja zu A130-WECKER/r2 Pilot. Prüfe A130-WECKER/r2 in Git, speichere den Freigabe-Block und gib mir den neuen Text für Work.“ | A130/r2 | [r2-Block](automationen/a130-wecker-r2-FREIGABE.md); breiter PR-#8-Trigger, zwei Schreibproben/Negativprobe. r1 bleibt blockiert; [Wortlaut r1 @127938a](https://github.com/fuxinger/Albumist-Research/blob/127938a3a122a345fee1560ed3f39439105f4d2a/automationen/a130-wecker-FREIGABE.md). |
 
 ## 2 Offene Anfragen und Widersprüche
 
@@ -156,7 +156,7 @@ Die Übersicht erzeugt `register.py index`, nie von Hand. Jede bis zum Umzug nic
 
 ### 3b Research und ChatGPT (pflegt ChatGPT)
 
-**14.12., Chat 3:** Neustart/A128-O bestanden; K/S0 separat offen. A130 Pilot direkt freigegeben, [Block](automationen/a130-wecker-FREIGABE.md), Work-Probe ausstehend. R10 iPhone-only; P1d offen. Masterwissen ergänzen. [Vorstand @ddf4281](https://github.com/fuxinger/Albumist-Research/blob/ddf42815f1180a075733e34df336299036c5ad6d/GEMEINSAM.md#3b-research-und-chatgpt-pflegt-chatgpt).
+**14.12., Chat 3:** A128-O bestanden; K/S0 separat. A130/r1 blockiert, [r2-Pilot](automationen/a130-wecker-r2-FREIGABE.md) direkt freigegeben; Zeiger 0, Work-Probe offen. R10 iPhone-only; P1d offen. Masterwissen ergänzen. [Vorstand @127938a](https://github.com/fuxinger/Albumist-Research/blob/127938a3a122a345fee1560ed3f39439105f4d2a/GEMEINSAM.md#3b-research-und-chatgpt-pflegt-chatgpt).
 
 
 
