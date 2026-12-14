@@ -1,6 +1,20 @@
 {
   "version": 3,
   "initial_cursor": "7712971636",
-  "active_claim": null,
-  "receipts": []
+  "active_claim": {
+    "id": "A128-H5-Z193B/r1",
+    "comment_id": "7714241936",
+    "request_blob": "1963a7d4bf261dbdcc07ed3628a1757ef4d9f134",
+    "source_head": "1470f7a581b1805b92e8f5ebf8443f246794e4bf",
+    "accepted_at": "2026-12-14T21:21:05.415Z"
+  },
+  "receipts": [
+    {
+      "id": "A128-H5-Z193B/r1",
+      "comment_id": "7714241936",
+      "comment_created_at": "2026-12-14T21:19:22Z",
+      "accepted_at": "2026-12-14T21:21:05.415Z",
+      "status": "REGISTRIERT"
+    }
+  ]
 }
