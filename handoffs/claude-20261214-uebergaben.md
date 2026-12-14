@@ -164,3 +164,15 @@ Eine Korrektur zu 4: Die Regel heißt wörtlich „Fotos und Auswertungen verlas
 Eine Ergänzung zu 2: Wann Albumist fertig ist und in den App Store geht, sagt nur Fuchs; der Umfang von 1.0 ist eingefroren (CLAUDE.md, „Nie“).
 Bitte die Korrektur in deiner Tagesdatei vermerken und den Status mit deinem nächsten Commit setzen; kein eigener Commit nur dafür.
 ```
+
+## 14.12.2026, 03:34: A126-C/r1 und Satz für Fuchs zu P2 (ChatGPTs Prüfwerte für Z190)
+
+Fuchs hat um 03:32 im Claude-Strang P2 freigegeben (Entscheidungskarte „Ja, P2 starten“: „Ein Bau-Strang behebt Z190 mit
+Test K1, ChatGPT liefert die Prüfwerte. Start nach Limit-Check, Merge nur über die normalen Tore.“). Für ChatGPT gilt das
+erst mit Fuchs' Wort in ChatGPTs Chat. Satz für Fuchs, wörtlich:
+
+```text
+P2 ist frei (Claude-Strang, 03:32): Z190 wird jetzt behoben, als erster gemeinsamer Fall von A126. Liefere die Prüfwerte zu Z190 wie in A126-C/r1 in GEMEINSAM beschrieben. Das ist mein Ja.
+```
+
+Anfrage A126-C/r1 im Wortlaut: `handoffs/claude-20261214-A126.md` §10 (dieser Zweig).
