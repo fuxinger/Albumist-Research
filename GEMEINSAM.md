@@ -99,9 +99,8 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Alle Zeilen wörtlich u
 
 ## 2 Offene Anfragen und Widersprüche
 
-Jede Anfrage ist eine Datei unter `anfragen/` (Regeln: `AGENTS.md`, Abschnitt 4); den Stand setzt nur der Empfänger.
-Die Übersicht erzeugt `register.py index`, nie von Hand. Jede bis zum Umzug nicht abgeschlossene Zeile ist eine Datei
-(prüft `register.py pruefen`); alle Zeilen im Wortlaut: [§2 bis zum Umzug @81b0230](https://github.com/fuxinger/Albumist-Research/blob/81b0230edf11e69a45d2c86b92350dc76d4f1fab/GEMEINSAM.md#2-offene-anfragen-und-widersprüche).
+Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfänger setzt den Stand.
+`register.py index` erzeugt diese Übersicht. `register.py pruefen` prüft die Dateien zu allen beim Umzug noch offenen Zeilen. Wortlaut: [§2 bis zum Umzug @81b0230](https://github.com/fuxinger/Albumist-Research/blob/81b0230edf11e69a45d2c86b92350dc76d4f1fab/GEMEINSAM.md#2-offene-anfragen-und-widersprüche).
 
 <!-- ANFRAGEN-INDEX:ANFANG -->
 | ID | Von → an | Inhalt | Stand (setzt der Empfänger) | Link |
@@ -124,7 +123,7 @@ Die Übersicht erzeugt `register.py index`, nie von Hand. Jede bis zum Umzug nic
 | A126-TESTMEDIEN/r1 | ChatGPT → Claude | Gemeinsame Testmedien-Offensi… | ÜBERNOMMEN mit Vorrang nach A… | [Datei](anfragen/offen/A126-TESTMEDIEN-r1.md) |
 | A126-WISSEN/r1 | ChatGPT → Claude | Mastervorschlag Wissen und Pa… | ÜBERNOMMEN mit Korrekturen (C… | [Datei](anfragen/offen/A126-WISSEN-r1.md) |
 | A128-H5-Z193B/r1 | Claude → ChatGPT | Sollwerte (H5) zu Z193 (B), Z… | ÜBERNOMMEN (Gegenprüfung offe… | [Datei](anfragen/offen/A128-H5-Z193B-r1.md) |
-| A128-H5-Z207/r1 | Claude → ChatGPT | Sollwerte für die Grenze „gew… | OFFEN | [Datei](anfragen/offen/A128-H5-Z207-r1.md) |
+| A128-H5-Z207/r1 | Claude → ChatGPT | Sollwerte für die Grenze „gew… | REGISTRIERT (Work) | [Datei](anfragen/offen/A128-H5-Z207-r1.md) |
 | A128-UMSETZUNG/r1 | Claude → ChatGPT | Plan §6 Schritt 3, zwei PRs v… | ÜBERNOMMEN: O fertig; K2b bes… | [Datei](anfragen/offen/A128-UMSETZUNG-r1.md) |
 | A128/r1 | Claude → ChatGPT | Platin-Plan Zusammenarbeit (F… | WIDERSPRUCH (ChatGPT): H1/H4/… | [Datei](anfragen/offen/A128-r1.md) |
 | A128/r2 | Claude → ChatGPT | Endfassung @c446b81: deine Ko… | REGISTRIERT (ChatGPT): Anhang… | [Datei](anfragen/offen/A128-r2.md) |

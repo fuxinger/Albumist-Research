@@ -1,7 +1,13 @@
 {
   "version": 3,
   "initial_cursor": "7712971636",
-  "active_claim": null,
+  "active_claim": {
+    "id": "A128-H5-Z207/r1",
+    "comment_id": "7715823485",
+    "request_blob": "00d235c8a5e1c7ffcb0384b451ae96e40869fa51",
+    "source_head": "dba13fe0a4ba2ffcc915efd91a53e52ae4e154b3",
+    "accepted_at": "2026-12-14T22:22:44.239Z"
+  },
   "receipts": [
     {
       "id": "A128-H5-Z193B/r1",
@@ -14,6 +20,13 @@
         "blob_sha": "3ea60f6c296ead18cb8770a29fd7572853180a4b"
       },
       "completed_at": "2026-12-14T21:22:54.087Z"
+    },
+    {
+      "id": "A128-H5-Z207/r1",
+      "comment_id": "7715823485",
+      "comment_created_at": "2026-12-14T22:20:20Z",
+      "accepted_at": "2026-12-14T22:22:44.239Z",
+      "status": "REGISTRIERT"
     }
   ]
 }
