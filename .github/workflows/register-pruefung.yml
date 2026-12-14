@@ -1,0 +1,31 @@
+# Register-Prüfung A128-O (Plan @c446b81, H4): meldet Verstöße rot. Kein Tor: Sie sperrt nichts und ersetzt keine
+# Prüfung. Auf main schreiben beide mit „[skip ci]“; dort prüft, wer schreibt, vorher selbst:
+#   python3 .github/scripts/register.py index && python3 .github/scripts/register.py pruefen
+name: Register-Prüfung A128-O
+on:
+  pull_request:
+    paths:
+      - 'GEMEINSAM.md'
+      - 'AGENTS.md'
+      - 'anfragen/**'
+      - '.github/scripts/**'
+      - '.github/workflows/klingel.yml'
+      - '.github/workflows/register-pruefung.yml'
+permissions:
+  contents: read
+concurrency:
+  group: register-pruefung-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  pruefen:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Tests der Skripte (echte Commits, grüner und roter Fall)
+        run: python3 -m unittest discover -s .github/scripts/tests
+      - name: Register prüfen
+        run: python3 .github/scripts/register.py pruefen
