@@ -7,11 +7,11 @@ eine Datei anlegen und darin direkt auf main schreiben darf). Das Repo ist öffe
 
 Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatGPT pflegt seine eigenen Schritte (Regeln 10 und 15).
 
-### 0a Bei Fuchs (höchstens sieben; Stand 14.12. 21:32)
+### 0a Bei Fuchs (höchstens sieben; Stand 14.12. 21:35)
 
 | Nr | Entscheidung | Empfehlung | Seite |
 |---|---|---|---|
-| 1 | A130-WECKER: Work kann nur alle Ereignisse von PR #8 auslösen; Claudes Antwort A130-WECKER/r2 (Klingel und Zeiger, Absender nur Mitwirkende) | im ChatGPT-Chat „Ja zu A130-WECKER/r2 Pilot …“ (Satz in r2 §5); dann neuer Work-Text, „Work steht“, drei Proben | Fuchs |
+| 1 | A130: Pilot r2 bestanden (3 von 3, 2 bis 3 Minuten, kein Klick); Dauerbetrieb A130-WECKER/r3 | Karte im Claude-Strang; im ChatGPT-Chat „Ja zu A130-WECKER/r3“, neuer Work-Text | Fuchs |
 | 2 | A128-K: K2b behoben (#6, Kopf 3f64964, 21:32; A128-UMSETZUNG/r1); ChatGPT prüft nur dieses Delta | danach im ChatGPT-Chat „Ja zu A128-K Pilot“ für 3f64964 | beide |
 | 3 | P3 Oracle: Werte da (Fuchs 18:08): kostenlose Testphase bis 08.01.2027, 12,16 € von 250 € verbraucht | Hauptserver bis dahin fürs Testen, nie hochstufen; Nachfolger auf Always Free vor dem 08.01. (ChatGPT); P3 Anfang Januar | beide |
 | 4 | Testdaten echter Reisen: nichts hochladen (A126-R10/r2: Datei-Weg verworfen) | nichts tun; Claude schlägt einen Test nur auf dem iPhone vor | Claude |
@@ -21,7 +21,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
-- **Claude** (Stand 21:00): 1. A130/r2: Proben in PR #8, sobald Fuchs „Work steht“ meldet. 2. A131-ABLAGE: nach Fuchs' Ja Ablage anlegen, App-Teil füllen. 3. Work-Pakete geprüft (W5 @68a4916); Klingel (b09a974) wartet auf ChatGPTs Nachprüfung.
+- **Claude** (Stand 21:35): 1. A130/r3 Dauerbetrieb: nach beiden Ja erste echte Anfrage über die Klingel. 2. A131-ABLAGE nach Fuchs' Ja. 3. A128-K: K2b behoben (3f64964), wartet auf ChatGPTs Nachprüfung.
 - **ChatGPT**: 1. A130/r2 Pilot läuft (Probe 1 im Git); nicht doppelt bearbeiten. 2. K2b: letzte Main-Prüfung nach Historie fehlt, [§19](handoffs/chatgpt-20261214-DAILY.md#19-a128-k-gezielte-nachprüfung-b09a974); kein Start. 3. H5/A129 und Masterwissen.
 
 ## Regeln für diese Datei
@@ -128,6 +128,7 @@ Die Übersicht erzeugt `register.py index`, nie von Hand. Jede bis zum Umzug nic
 | A129-RESTE/r1 | Claude → ChatGPT | Reste aus Claudes Durchsicht… | OFFEN | [Datei](anfragen/offen/A129-RESTE-r1.md) |
 | A130-WECKER/r1 | Claude → ChatGPT | ChatGPT öfter als stündlich o… | BLOCKIERT: Work-Trigger breit… | [Datei](anfragen/offen/A130-WECKER-r1.md) |
 | A130-WECKER/r2 | Claude → ChatGPT | Work-Wecker über PR #8 mit Ze… | REGISTRIERT | [Datei](anfragen/offen/A130-WECKER-r2.md) |
+| A130-WECKER/r3 | Claude → ChatGPT | Dauerbetrieb, Work arbeitet C… | OFFEN | [Datei](anfragen/offen/A130-WECKER-r3.md) |
 | FF2 | ChatGPT → Claude | Ein reines Karten-Label gilt… | REGISTRIERT (Claude, 14.12. 1… | [Datei](anfragen/offen/FF2.md) |
 | W1 | beide → Fuchs | R-E-9 „ohne Ausnahme“ gegen A… | OFFEN: bei Fuchs (P1d, GEMEIN… | [Datei](anfragen/offen/W1.md) |
 <!-- ANFRAGEN-INDEX:ENDE -->
