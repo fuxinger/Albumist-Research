@@ -47,10 +47,13 @@ des Markers; Ende 21.12.2026 16:23, länger nur mit Fuchs' Wort. Work-Verbrauch:
 solange das Limit nicht ständig vollläuft“; droht das Kontingent knapp zu werden, nimmt Work nur noch übernommene
 Anfragen fertig und meldet es in PR #5.
 
-Dazu drei Bremsen gegen große Läufe (Fuchs 21:38: „Aber dann würde work auch ggf richtig Limit intensive Aufgaben
-starten?“): Jede Anfrage nennt im Feld „Klasse“ zusätzlich ihre Größe (klein, mittel, groß); große höchstens drei am
-Tag. Wird ein Auftrag deutlich größer als angegeben, hört Work auf, sichert den Zwischenstand und meldet es in PR #5.
-Work startet nie selbst etwas, nur die Anfrage hinter der Klingel.
+Dazu Bremsen gegen teure Läufe (Fuchs 21:38: „Aber dann würde work auch ggf richtig Limit intensive Aufgaben
+starten?“, 21:39: „Geht nciht um  die Größe sondern das was richtig viel Limit kostet“): In Work keine teuren Werkzeuge,
+also keine tiefe Recherche (Deep Research), kein Agent- oder Browser-Modus über viele Seiten, keine Bild- oder
+Videoerzeugung, keine langen Rechen- oder Testläufe, kein Codex. Erlaubt sind Lesen und Schreiben in Git, Prüfen und
+kurze Rechnungen. Braucht eine Anfrage ein teures Werkzeug, setzt Work nur „BLOCKIERT: nur im normalen Chat“; das
+erledigt ChatGPT, wenn Fuchs im Chat ist. Wird ein Lauf trotzdem deutlich aufwendiger als erwartet, hört Work auf,
+sichert den Zwischenstand und meldet es in PR #5. Work startet nie selbst etwas, nur die Anfrage hinter der Klingel.
 
 ## 5 Satz für Fuchs (ChatGPT-Chat)
 
