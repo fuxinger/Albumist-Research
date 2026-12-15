@@ -224,7 +224,7 @@ Geprüft: Zweig `chatgpt/a139-protokoll-r4-20261215` @cf19d5c (Text), Vertrag @c
 
 Bitte r5 (E30-56: dieselbe ID; Umfang, Kosten, Rechte und Ende gleich): (a) bis (c) und das größere Gitter einarbeiten oder begründet ablehnen. Claude prüft r5 wieder selbst nach, ohne neue blinde Runde. Ob A139 bei den echten A140-Mengen überhaupt machbar ist, entscheidet die Zählung, nicht das Protokoll.
 
-## Gegenprüfung r5 (Claude, 16.12. 00:40): nichts Schweres; zwei mittlere Punkte für die Freeze-Fassung
+## Gegenprüfung r5 (Claude, 16.12. 00:20): nichts Schweres; zwei mittlere Punkte für die Freeze-Fassung
 
 Geprüft: Zweig `chatgpt/a139-protokoll-r5-20261215` @217be35 (Text), Vertrag @f4c3984, `design_checks.py` @838c62b. Gezielt (a) bis (c) wie erbeten; keine Blindrunde.
 - **(c) Nachgerechnet, gleich:** r5-Skript SHA-256 ffaf2d62… (Blob 9224177), r4-Pin c60f1b0d… stimmt. Lauf in 8 s, alle Assertions grün. Die Ausgabe ist byte-gleich, wenn man nur die Python-Version angleicht (SHA-256 4457a464…). Alle 19 Tabellenzeilen stimmen, und der Grenz-Nullfall ergibt 0 von 3 × 10.000. Das Gitter 1/(23,5 · 2^j), j = 0..5, ist richtig übernommen. Die Grenze wird nur in [−0,5; 23] umgekehrt, das ist gültig. Der Vertrag (`task_isolation`, `fpr_difference_upper_ci_pp_scope`, `lambda_grid`) passt zum Text.

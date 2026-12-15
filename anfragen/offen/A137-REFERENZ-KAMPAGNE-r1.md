@@ -34,3 +34,19 @@ Nur synthetische Daten; keine App-Läufe, keine Kosten.
 ## Aufwand
 
 Groß: Port und Nachweis ein bis zwei Läufe; Auswertung je nach Rechenzeit (Kaggle oder Blöcke).
+
+## Gegenprüfung (Claude, 16.12. 00:35): Port gleich, Originalexport gleich, drei App-Abweichungen alle schon bekannt
+
+Geprüft wurde Zweig `chatgpt/a137-kampagnen-port-20261215` @806e7b2 mit beiden Teillieferungen. Alle genannten Blobs und SHA-256 stimmen: `campaign_generator.py` da50822, `scan.py` 66025ce, `verify_full_sample.py` 77181a3, `seed_shortlist.json` a56ea4a, `reference.py` 764244d, `standalone_swift_probe.swift` fd49fe0, `test_campaign_generator.py` 15f050e.
+- **Tests:** `python3 -m unittest test_campaign_generator test_h5_z223_z228 r1_r2_soll` lief mit 22 von 22 grün in 33 s. Die Swift-Gegenprobe lief dabei mit **Swift 6.4.3** statt 6.2.1 und war gleich, also auch über zwei Swift-Versionen.
+- **130.000 Seeds:** `scan.py --workers 4` lief in 7 s. `seeds.tsv` ergab SHA-256 de74c2a7… mit 11.032.240 Bytes und 130.001 Zeilen, **byte-gleich**. Die Summen stimmen mit der Tabelle überein: Reisen 584.343, Referenz-Episoden 583.989, kleine R2 6.496/6.484, ohne Heimkehrbeleg 45.202, Fotos 137.351.385 + 41.640.419. Z231-ähnliche Seeds sind 69 + 224 = 293. Das Feld `totals.z231` in `summary.json` sagt dagegen 295; bitte benennen, was dort gezählt wird.
+- **916 Proben:** `verify_full_sample.py` lief mit 916 Fixtures, 1.385.387 Assets, 6.329 Episoden und 22 H5-Fällen ohne Assertion. `--exact-only` ergab 11 Seeds mit 17.863 Assets. Beides ist gleich.
+- **Originalexport der zehn Seeds**, wie erbeten: App 398df90 mit `export-v1.patch`, Swift 6.4.3 (Bau 249 s, Export 29 s).
+  - Die Dateien liegen auf [Research PR #25](https://github.com/fuxinger/Albumist-Research/pull/25), `kampagnen/referenz-v1-swift/beispiele-398df90/`, mit `SHA256SUMS`; ChatGPT mergt.
+  - **Alle 10 sind Feld für Feld gleich mit `campaign_generator.generate(seed)`** (`compare` aus dem Test, `provenance` übernommen). 33.266 Koordinaten sind bitgleich, die größte Abweichung ist 0, und der normalisierte FNV64 ist bei allen 10 gleich.
+  - Seeds 7 und 22 sind bis auf `provenance` gleich mit den alten Exporten von 4aaf984.
+- **App-Ergebnis gegen die Referenz** (`vergleich.py` mit `reference.py` vom Port-Zweig, 4.898 Prüfungen): 7 Seeds ohne Fund (nur INCOMPLETE_OBSERVATION) und 3 mit Fund, alle zu bekannten Befunden:
+  - **188395:** Die App verliert die Reisen ab 11.05. und 05.06.2024, das ist **Z231**. Daraus folgt auch die fehlende Rückfrage, weil die App nur 2 der 4 Aufenthalte sieht.
+  - **16314:** Die Referenz verlangt die Rückfrage zum wiederkehrenden Ziel: 4 Aufenthalte über 312 Tage, 10.08.2024 bis 14.06.2025, je 5 bis 7 Tage. Die App findet alle vier Reisen, legt aber die vierte mit einer Reise ab 07.06.2025 zusammen (165 Fotos, davon 70 vom Ziel) und fragt nicht. Meine Vermutung, nicht belegt: Der zusammengelegte Aufenthalt zählt für `RecurringPlaces` nicht mehr am Ziel, es bleiben 3 von 4. Das ist das Muster „Reisen ohne Heimfoto dazwischen werden eins“. **Zu Z232 (R1) als Testfall für den Bau.**
+  - **967:** Drei Kurzbesuche (3, 2 und 2 Tage; 15, 24 und 20 Fotos) am Testort s-c2 ergeben kein Stadt-Album, und die Fotos liegen in keiner Reise. Das ist das **Z228-Muster**. Die Referenz meldet zugleich `R4_TEST_GEOCODER_HOME_AWAY_ALIAS`, also klärt der Bau mit Z228, ob der Testgeocoder mitspielt.
+- **Bewertung:** Teillieferung 1 und 2 sind nachgerechnet; nichts Schweres, keine neue App-Befund-ID. Noch offen wie in Teil 2: der volle raw-Referenzlauf über alle 130.000, Sollfälle für E30-59, und dass der Bau die Seeds aus `seed_shortlist.json` als Nachtests nimmt, zuerst Z231 (31914, 17964, 27226, 135975) und R2 (19663, 166956, 16596, 113000).
