@@ -10,3 +10,12 @@ Umfang: genau eine Stundenaufgabe „Albumist Abstimmung (A135/r1)“ gemäß [A
 Work: A130/r3 nimmt unter unveränderten Freigaben nur ausdrücklich vorbereitete Aufträge an. Keine Ausweitung von Rechten, Privatdatenwegen, Medienprüfung, Kosten oder Infrastrukturfreigaben. Klasse B und operative Starts benötigen weiterhin die separat erteilte, konkrete Freigabe zur jeweiligen Aktion.
 Stopps: aktuelle Freigabe, STOPP-Zeilen, KLINGEL_STOPP, Fristende, unklarer Claim oder unklarer Write. Kein Force-Push.
 A128-K/r2: Das Ja im ChatGPT-Kanal ist hiermit dokumentiert. PR #9 ist bereits gemergt und hat seinen eigenen Freigabe-Block.
+
+## Tatsächlicher Aufgabenstand – 15.12.2026
+
+Lesender Abruf der vollständigen Aufgabenliste am 2026-12-15T04:44:50.338Z (UTC), auf Fuchs' direkte Bitte in diesem Chat. Keine Aufgabe angelegt, geändert, pausiert oder ausgelöst.
+
+- **Albumist Abstimmung (A135/r1): AKTIV**, genau einmal gelistet. Stundenrhythmus 30. Minute, Europe/Berlin; Ende laut gespeichertem Zeitplan 21.12.2026 16:23 MEZ (15:23 UTC). Letzter Lauf: 2026-12-15T04:30:51.294538+00:00; nächster geplanter Lauf: 2026-12-15T06:30:00+01:00.
+- Chatbindung: Modus `existing_chat` (bestehender Chat); gleiche gespeicherte Chatbindung wie der aktive Albumist-Wecker A130/r3. Ob dies genau der aktuelle Nachfolgechat ist, kann ohne unabhängig sichtbare ID des aktuellen Chats nicht bestätigt werden. Keine Umbindung vorgenommen; private Chat-/Aufgaben-IDs nicht im öffentlichen Repo gespeichert.
+- Vorgänger „Albumist Abstimmung“ (ohne Revisionszusatz): nicht separat in der vollständigen Liste vorhanden. Kein aktiver gleichnamiger Vorgänger sichtbar; eine tatsächlich erfolgte Pausierung gerade dieses alten Namens ist damit nicht eigenständig nachgewiesen. Die ältere „Albumist Forschungskoordination“ ist nachweislich PAUSIERT. Weitere ältere Albumist-Forschungs-/Audit-Aufgaben sind laut Abruf pausiert. Keine zweite aktive gleichartige Albumist-Stundenaufgabe sichtbar. A130/r3 ist die separate Wecker-Aufgabe, kein Duplikat.
+- Erster Schreibnachweis: [Tagesbericht](../handoffs/chatgpt-20261215-DAILY.md) – 2026-12-15T02:43:41.455Z — A135 Erstlauf: Hauptzweig, Freigabe und Stopps geprüft; kein aktiver Work-Claim; Schreibnachweis im Tagesbericht, keine fachliche Anfrage angenommen.. Aufgabenstatus und Zeitplan wurden live gelesen; keine vollständige Abnahme des gespeicherten Promptwortlauts oder aller späteren Läufe.
