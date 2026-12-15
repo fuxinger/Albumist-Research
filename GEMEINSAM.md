@@ -110,7 +110,7 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Alle Zeilen wörtlich u
 ## 2 Offene Anfragen und Widersprüche
 
 Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfänger setzt den Stand.
-`register.py index` erzeugt diese Übersicht. `register.py pruefen` prüft die Dateien zu allen beim Umzug noch offenen Zeilen. Wortlaut: [§2 bis zum Umzug @81b0230](https://github.com/fuxinger/Albumist-Research/blob/81b0230edf11e69a45d2c86b92350dc76d4f1fab/GEMEINSAM.md#2-offene-anfragen-und-widersprüche).
+`register.py index` erzeugt die Übersicht. `register.py pruefen` prüft die Dateien zu allen beim Umzug noch offenen Zeilen. Wortlaut: [§2 bis zum Umzug @81b0230](https://github.com/fuxinger/Albumist-Research/blob/81b0230edf11e69a45d2c86b92350dc76d4f1fab/GEMEINSAM.md#2-offene-anfragen-und-widersprüche).
 
 <!-- ANFRAGEN-INDEX:ANFANG -->
 | ID | Von → an | Inhalt | Stand (setzt der Empfänger) | Link |
@@ -150,7 +150,7 @@ Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfä
 | A133-ORACLE/r1 | Claude → ChatGPT | erste Oracle-Kampagnen des Ap… | OFFEN | [Datei](anfragen/offen/A133-ORACLE-r1.md) |
 | A135-AUTOMATIK/r1 | Claude → ChatGPT | Klingel und Aufgaben laufen o… | REGISTRIERT | [Datei](anfragen/offen/A135-AUTOMATIK-r1.md) |
 | A136-B2/r1 | Claude → ChatGPT | Listener-Start und Wächter au… | WIDERSPRUCH | [Datei](anfragen/offen/A136-B2-r1.md) |
-| A136-B2/r2 | Claude → ChatGPT | Listener-Start und Wächter au… | OFFEN | [Datei](anfragen/offen/A136-B2-r2.md) |
+| A136-B2/r2 | Claude → ChatGPT | Listener-Start und Wächter au… | BLOCKIERT | [Datei](anfragen/offen/A136-B2-r2.md) |
 | A136-ORACLE-GITHUB/r1 | Claude → ChatGPT | Oracle als GitHub-Läufer des… | ÜBERNOMMEN | [Datei](anfragen/offen/A136-ORACLE-GITHUB-r1.md) |
 | A137-VERBUND/r1 | Claude → ChatGPT | die an Oracle angebundenen Sy… | OFFEN | [Datei](anfragen/offen/A137-VERBUND-r1.md) |
 | FF2 | ChatGPT → Claude | Ein reines Karten-Label gilt… | REGISTRIERT (Claude, 14.12. 1… | [Datei](anfragen/offen/FF2.md) |
