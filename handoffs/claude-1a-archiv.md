@@ -1,0 +1,11 @@
+# Archiv von GEMEINSAM 1a (Fuchs' Wortlaut im Claude-Strang)
+
+Ältere Fassungen von §1a mit allen Zeilen wörtlich und vollständig. Neuere zuerst; die jeweils letzte Fassung von
+GEMEINSAM.md auf main enthält nur, was für offene Arbeit gilt.
+
+- [1a @b1bf3bf](https://github.com/fuxinger/Albumist-Research/blob/b1bf3bf/GEMEINSAM.md#1a-im-claude-strang-gesagt-pflegt-claude) (15.12. bis 05:41, mit 04:54 A137 und den langen Zeilen 13.12./14.12.),
+- [1a @db1e52b](https://github.com/fuxinger/Albumist-Research/blob/db1e52b/GEMEINSAM.md#1a-im-claude-strang-gesagt-pflegt-claude),
+- [1a @d68c8f9](https://github.com/fuxinger/Albumist-Research/blob/d68c8f9/GEMEINSAM.md#1a-im-claude-strang-gesagt-pflegt-claude),
+- älter [@338adc0](https://github.com/fuxinger/Albumist-Research/blob/338adc0/GEMEINSAM.md#1a-im-claude-strang-gesagt-pflegt-claude) (mit 00:55, 02:07, 02:51, 03:10, 03:32, 10:05, 12:04) und [1a @cee4b36](https://github.com/fuxinger/Albumist-Research/blob/cee4b3626648c4bd57dfb26dcddeeb4f0b35404c/GEMEINSAM.md#1a-im-claude-strang-gesagt-pflegt-claude) (bis 17:58),
+- [1a @605345d](https://github.com/fuxinger/Albumist-Research/blob/605345d39d48a80581ffd769d1dd9f41a2bfec16/GEMEINSAM.md#1a-im-claude-strang-gesagt-pflegt-claude) (mit 17:54 P1, 18:44 A129, 18:54/19:08 A130),
+- [@1e7f408](https://github.com/fuxinger/Albumist-Research/blob/1e7f408/GEMEINSAM.md#1a-im-claude-strang-gesagt-pflegt-claude) (mit 18:08 Z193-B, 20:23 A130).
