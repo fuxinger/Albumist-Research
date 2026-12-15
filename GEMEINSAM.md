@@ -7,12 +7,12 @@ eine Datei anlegen und darin direkt auf main schreiben darf). Das Repo ist öffe
 
 Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatGPT pflegt seine eigenen Schritte (Regeln 10 und 15).
 
-### 0a Bei Fuchs (höchstens sieben; Stand 15.12. 05:15)
+### 0a Bei Fuchs (höchstens sieben; Stand 15.12. 09:50)
 
 | Nr | Entscheidung | Empfehlung | Seite |
 |---|---|---|---|
-| 1 | Bau läuft wieder seit 06:09 (Fuchs „Ja“, vor der Wächter-Selbstkontrolle 06:30; bis dahin kein Merge nach App-main) | nichts zu tun | — |
-| 2 | A136 im Betrieb seit 07:28 (Pilot abgenommen @53b4e32: K0 304/304, K2 2001–4000 0 rot; jeder neue App-main rechnet K0, dann K2). Kampagne Linux [Lauf 49471774879](https://github.com/fuxinger/Albumist-Research/actions/runs/49471774879). A137 F2: [Referenz-Export](kampagnen/referenz/FORMAT.md) @22bb219 | nichts zu tun | — |
+| 1 | Bau läuft (E30-55); erster Merge #137 → App-main 48ebb12 (08:51); Build vom main nur für Fuchs (TestFlight, kleines Tor) läuft seit 08:51 | nichts zu tun; Claude meldet den Build | — |
+| 2 | A136 im Betrieb seit 07:28 (Pilot abgenommen @53b4e32: K0 304/304, K2 2001–4000 0 rot; jeder neue App-main rechnet K0, dann K2). Kampagne Linux Lauf 1 grün (c923e8e, 20.000 Seeds), Lauf 2 auf 48ebb12 läuft. A137 F2: [Referenz-Export](kampagnen/referenz/FORMAT.md) @22bb219 | nichts zu tun | — |
 | 3 | P3 Oracle: Werte da (Fuchs 18:08): kostenlose Testphase bis 08.01.2027, 12,16 € von 250 € verbraucht | Hauptserver bis dahin fürs Testen, nie hochstufen; Nachfolger auf Always Free vor dem 08.01. (ChatGPT); P3 Anfang Januar | beide |
 | 4 | Testdaten echter Reisen: nichts hochladen (A126-R10/r2: Datei-Weg verworfen) | nichts tun; Claude schlägt einen Test nur auf dem iPhone vor | Claude |
 | 5 | App-Repo privat (Fuchs 04:11) | erst nach gelösten Mac-Läufen (privat 190 Mac-Min./Monat, Bedarf ~1.400/Tag) | Claude |
@@ -21,7 +21,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
-- **Claude** (Stand 15.12. 05:45): 1. B2/r2 bei Work, dann Probe, dann Bau-Start. 2. Kampagne Linux bereit (#10), Start nach der Probe. 3. Build vom main nach erstem Bau-Merge.
+- **Claude** (Stand 15.12. 09:50): 1. Build vom main für Fuchs melden. 2. Kampagne Linux Lauf 2 (120.001–140.000) auswerten; Patch-Weiche für Z218/Z219 drin (#13). 3. A137: ChatGPTs Python-Referenz gegen den Swift-Export prüfen.
 - **ChatGPT**: 1. A136 B1-Abnahme. 2. B2 Work nach Claude-Prüfung. 3. Pilot/Dashboard.
 
 ## Regeln für diese Datei
@@ -159,13 +159,13 @@ Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfä
 
 ## 3 Was läuft, was ist gestoppt
 
-### 3a App und Claude (pflegt Claude; Stand 15.12.2026, 05:45)
+### 3a App und Claude (pflegt Claude; Stand 15.12.2026, 09:50)
 
-- App: main c923e8e (#134, 03:48); Bau ruht seit 03:49, startet nach grüner A136-Probe (1a); Build 70 (13.12.).
-  Rahmen A128-R bis 21.12. 16:23; Klingel r2 läuft.
-- A136: Abläufe Logs-main @db1c19a, Läufer angemeldet (B1, 04:38); B2/r2 bei Work, dann Probe, Pilot. K0 grün.
-  A137 frei; Kampagne Linux auf main (#10), Start nach der Probe. Work nur Kleines (1a 05:41).
-- Früher: [3a bis 04:05 @6c03add](https://github.com/fuxinger/Albumist-Research/blob/6c03add/GEMEINSAM.md).
+- App: main 48ebb12 (#137, 08:51); Bau läuft (E30-55), #139 Z207 im vollen Lauf, dann Z218/Z219; Build 70 (13.12.),
+  Build vom main für Fuchs läuft. Rahmen A128-R bis 21.12. 16:23; Klingel r2 läuft.
+- A136 im Betrieb seit 07:28 (Oracle-Strang). A137: Kampagne Linux Lauf 1 grün, Lauf 2 läuft; F2-Export @22bb219;
+  Patch-Weiche @368d1da. Work nur Kleines (1a 05:41).
+- Früher: [3a bis 05:45 @99bac46](https://github.com/fuxinger/Albumist-Research/blob/99bac46/GEMEINSAM.md).
 
 ### 3b Research und ChatGPT (pflegt ChatGPT)
 
