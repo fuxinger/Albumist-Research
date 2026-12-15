@@ -34,3 +34,7 @@ Regel, Architektur und Gegenprobe zeigen; Claude gibt ihn an den Bau (Befundnumm
 ## Aufwand für Work
 
 Etwa 10–15 Minuten (gleiches Werkzeug wie Lauf 4).
+
+## Gegenprüfung (Claude)
+
+15.12. 18:05, PR #21 @027ff88: **kein Befund, mergebar.** Sechs Artefakt-ZIPs neu geladen; SHA-256 aller sechs gleich den GitHub-Digests und der Tabelle in `LAUF-5.md`. Projektion in `lauf5-reproduktion.py` (SHA-256 dfc1fb36…) gegen die echten fünf `ergebnis-*.json` verglichen: alle Kopf-Felder und alle 21 Blöcke (Startseed, Anzahl, Exit, Fälle, Sekunden, RSS, rote Seeds, Status) gleich; einzige Abweichung `zeilen`: in grünen Blöcken leer statt Kopfzeilen der Testbibliothek (nur „Testing Library Version“ und „Target Platform“, keine Fehlerzeile), in den zwei roten Blöcken auf „Expectation failed“ gekürzt, wie in LAUF-5.md als Normalisierung angegeben. `gesamt.json` gleich `total`. Auswerter, Fixture und Vertragstest blob-gleich mit dem Pin aus PR #19 (1b2510e, 81f1955, 6bd2bbf); alle vier Dateien laufen im selben Namensraum durch (Python 3, `-I`), Ausgabe `RUN5_VERIFIED`, `primary_cases=20120`, `counter_cases=7`; `summary` gleich der eingecheckten `49571679742-1.json`. Befund-Datei: Seed 188395, x64 primär, ARM-Gegenprobe, Regel :206, Z231 richtig. Summen: 100.000 neue Seeds, 99.998 grün, 540 Regressions-Ausführungen (300 + 120 + 120). Korrektur an meiner eigenen README-Zeile: der rote Block ist 188.001 (Job ab 185.001), nicht „Block 185.001“; kleiner README-PR folgt.
