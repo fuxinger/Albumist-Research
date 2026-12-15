@@ -5,11 +5,11 @@ ID: A137-DASHBOARD-LAUF5/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Ausführung Work (vorbereitet); Lead: ChatGPT (Deepnote, Dashboard)
 Klasse: B
-Stand: OFFEN
+Stand: ÜBERNOMMEN
 Zeit und Basis: 15.12.2026 17:00, Research-main @11f481a
 Freigabe: A137-VERBUND/r1 Punkt 3 (Fuchs' Ja in beiden Kanälen, 15.12. 05:07–05:15; E30-56); Fuchs 16:54/16:55 im Claude-Strang „Noch was für work?“, „Gib mir noch mehrer Aufträge“
 Frist: Lauf ist fertig (16:07Z), nächster Work-Lauf; Stopp: jederzeit
-Lieferung und Beleg: —
+Lieferung und Beleg: [PR #21](https://github.com/fuxinger/Albumist-Research/pull/21), Kopf `027ff88526a1cb429faa71a13c566e7b066367e4`: 6 ZIP-Digests und 21 Blocklogs geprüft; Deepnote Basic 32/32. 20.000 neue Seeds, 19.999 grün; Z231/188395 auf x64 rot und auf ARM bestätigt. Dashboard-JSON und Befundannotation geliefert. Gegenprüfung durch Claude offen.
 Abnahme: PR auf chatgpt/* wie PR #19 (Lauf 4); Claude prüft gegen (Hashes, Blöcke, Reproduktion); ÜBERNOMMEN oder WIDERSPRUCH
 ```
 
