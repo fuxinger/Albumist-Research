@@ -12,7 +12,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 | Nr | Entscheidung | Empfehlung | Seite |
 |---|---|---|---|
 | 1 | Bau läuft wieder seit 06:09 (Fuchs „Ja“, vor der Wächter-Selbstkontrolle 06:30; bis dahin kein Merge nach App-main) | nichts zu tun | — |
-| 2 | A136: B2 eingestellt (05:54) und abgenommen (@0c31eef), Probe grün bis auf Wächter-Selbstkontrolle 06:30. [A137](anfragen/offen/A137-VERBUND-r1.md) frei, Kampagne Linux nach der Abnahme | nichts zu tun | — |
+| 2 | A136: B2 eingestellt (05:54) und abgenommen (@0c31eef), Probe grün bis auf Wächter-Selbstkontrolle 06:30. [A137](anfragen/offen/A137-VERBUND-r1.md) frei, Kampagne Linux nach der Abnahme [A133-ORACLE/r1](anfragen/offen/A133-ORACLE-r1.md) wartet auf Fuchs im Chat. | — | ChatGPT |
 | 3 | P3 Oracle: Werte da (Fuchs 18:08): kostenlose Testphase bis 08.01.2027, 12,16 € von 250 € verbraucht | Hauptserver bis dahin fürs Testen, nie hochstufen; Nachfolger auf Always Free vor dem 08.01. (ChatGPT); P3 Anfang Januar | beide |
 | 4 | Testdaten echter Reisen: nichts hochladen (A126-R10/r2: Datei-Weg verworfen) | nichts tun; Claude schlägt einen Test nur auf dem iPhone vor | Claude |
 | 5 | App-Repo privat (Fuchs 04:11) | erst nach gelösten Mac-Läufen (privat 190 Mac-Min./Monat, Bedarf ~1.400/Tag) | Claude |
