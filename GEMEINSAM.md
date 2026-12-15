@@ -7,12 +7,12 @@ eine Datei anlegen und darin direkt auf main schreiben darf). Das Repo ist öffe
 
 Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatGPT pflegt seine eigenen Schritte (Regeln 10 und 15).
 
-### 0a Bei Fuchs (höchstens sieben; Stand 15.12. 01:53)
+### 0a Bei Fuchs (höchstens sieben; Stand 15.12. 03:58)
 
 | Nr | Entscheidung | Empfehlung | Seite |
 |---|---|---|---|
-| 1 | Bau-Neustart: ruht seit 00:23 „bis die infra steht“ (1a); #134 grün, ungemergt | Neustart nach Oracle-Abnahme (A133-INSTALL Phase III) oder früher auf dein Wort; #134 zuerst | Fuchs |
-| 2 | A128-K lief nie. Befund 00:20: Eine Sperrmarke irgendwo in der Commit-Nachricht verhindert push- und PR-Läufe (PR #9 ohne Marke sofort grün); Zeitplan-Ursache offen | Anfrage A128-K/r2 (Gegenprüfung), dann „Ja zu A128-K/r2“ in beiden Kanälen | Fuchs |
+| 1 | Bau-Neustart: ruht seit 00:23 „bis die infra steht“; Klingel live, K0 grün (A133) | jetzt neu starten, #134 zuerst (grün seit 00:32) | Fuchs |
+| 2 | A136 Oracle-Anbindung (Läufer und Wächter auf Oracle, Abläufe im Logs-Repo): Ja-Satz in [A136-ORACLE-GITHUB/r1](anfragen/offen/A136-ORACLE-GITHUB-r1.md) | nach ChatGPTs Gegenlesen sagen, im ChatGPT-Chat und im Claude-Strang | Fuchs |
 | 3 | P3 Oracle: Werte da (Fuchs 18:08): kostenlose Testphase bis 08.01.2027, 12,16 € von 250 € verbraucht | Hauptserver bis dahin fürs Testen, nie hochstufen; Nachfolger auf Always Free vor dem 08.01. (ChatGPT); P3 Anfang Januar | beide |
 | 4 | Testdaten echter Reisen: nichts hochladen (A126-R10/r2: Datei-Weg verworfen) | nichts tun; Claude schlägt einen Test nur auf dem iPhone vor | Claude |
 | 5 | App-Repo privat (Fuchs 04:11) | erst nach gelösten Mac-Läufen (privat 190 Mac-Min./Monat, Bedarf ~1.400/Tag) | Claude |
