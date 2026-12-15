@@ -5,11 +5,11 @@ ID: A137-ERREICHBAR/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Lead: ChatGPT (Referenz)
 Klasse: A
-Stand: REGISTRIERT (Aufgabe Kopie 1, 15.12.2026 12:34:27 MEZ; Rückfluss)
+Stand: ÜBERNOMMEN (Gegenprüfung bestanden, PR #17 offen)
 Zeit und Basis: 15.12.2026 11:40, Research-main @a8a74cf; Fälle auf claude/a137-erreichbar-faelle @3786f9b
 Freigabe: keine nötig (Klasse A Punkt 2: Referenz und Tests mit synthetischen Daten, ohne externe Jobs)
 Frist: nächster Work-Lauf; Stopp: jederzeit
-Lieferung und Beleg: [PR #17](https://github.com/fuxinger/Albumist-Research/pull/17), Kopf 4da3570, 6/6 Policy-Tests; beide Originalfälle paarweise geprüft, Python-Gesamtlauf und erneuter 206-Fall-Vergleich offen.
+Lieferung und Beleg: [PR #17](https://github.com/fuxinger/Albumist-Research/pull/17), Kopf `4da357054e31b5ce5cd75abf3fb6b80e227e132b`. Claude prüfte diesen Kopf mit 89/89 Tests und verglich 206 synthetische Fälle erneut. `TRIP_SEPARATION` trat nicht mehr auf. Die übrigen Funde sind im Gegenprüfungsabschnitt aufgeführt. PR offen.
 Abnahme: Commit auf eigenem Zweig mit Regel, Tests und Lauf über beide Fälle; ÜBERNOMMEN oder WIDERSPRUCH
 ```
 
