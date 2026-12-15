@@ -1,0 +1,44 @@
+{
+  "status": "PROTOCOL_R2_REVIEW_REQUIRED",
+  "review_addressed": [
+    "S1",
+    "S2",
+    "S3",
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6",
+    "Klein"
+  ],
+  "checks": [
+    "S1 false positives 2450",
+    "S1 precision 28.99%",
+    "S1 +1pp gives 490 additional false photos",
+    "0.1pp gives 49 additional false photos",
+    "300 negatives insufficient with no events",
+    "2995 minimum unadjusted",
+    "exact minimum boundary",
+    "18-comparison minimum",
+    "216-comparison example",
+    "undefined precision remains unknown",
+    "50 taxonomy IDs disjoint",
+    "18 primary labels",
+    "8 arms",
+    "freeze deliberately absent",
+    "FPR margin not old 1pp"
+  ],
+  "limits": "Design/arithmetic and taxonomy checks only, no statistical estimator run, no model or browser or provider run.",
+  "examples": {
+    "zero_event_300_pp": 0.9936081944457711,
+    "minimum_unadjusted": 2995,
+    "minimum_18": 5884,
+    "minimum_216": 8367,
+    "false_album": {
+      "true_positive": 1000,
+      "false_positive": 2450,
+      "precision": 0.28985507246376807
+    }
+  }
+}

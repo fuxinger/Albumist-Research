@@ -1,0 +1,159 @@
+{
+  "schema": "a139-preregistration/2",
+  "status": "REVIEW_REQUIRED_NOT_FROZEN_NOT_RUNNABLE",
+  "request": "A139-MODELLE-1-0/r1",
+  "review_commit": "11f481a95122cea4b6a401452692ef81354b841b",
+  "app_source": "9d9197d",
+  "taxonomy_blob": "702a01dca893fc8423cbf995144b836146186968",
+  "primary_labels": [
+    "vehicle.car",
+    "vehicle.bicycle",
+    "vehicle.airplane",
+    "vehicle.train",
+    "vehicle.boat",
+    "animal.dog",
+    "animal.cat",
+    "animal.bird",
+    "animal.horse",
+    "food.dish",
+    "food.drink",
+    "nature.mountain",
+    "nature.lake",
+    "nature.sea",
+    "nature.forest",
+    "nature.flower",
+    "home.furniture",
+    "home.garden"
+  ],
+  "parent_labels": [
+    "vehicle",
+    "animal",
+    "food",
+    "nature",
+    "sport",
+    "home",
+    "work",
+    "misc"
+  ],
+  "other_leaf_labels": [
+    "vehicle.motorcycle",
+    "animal.wildlife",
+    "food.restaurant",
+    "nature.sunset",
+    "nature.landscape",
+    "sport.football",
+    "sport.fitness",
+    "sport.hiking",
+    "sport.winter",
+    "sport.motorsport",
+    "home.interior",
+    "home.renovation",
+    "home.realEstate",
+    "work.construction",
+    "work.tools",
+    "work.documentation",
+    "misc.clothing",
+    "misc.shopping",
+    "misc.technology",
+    "misc.event",
+    "misc.architecture",
+    "misc.landmark",
+    "misc.art",
+    "misc.collection"
+  ],
+  "arms": [
+    {
+      "id": "A1",
+      "name": "Apple Vision current app"
+    },
+    {
+      "id": "A2",
+      "name": "Apple Vision calibrated to A1"
+    },
+    {
+      "id": "A3",
+      "name": "SystemLanguageModel image, local only",
+      "availability": "conditional"
+    },
+    {
+      "id": "B1",
+      "name": "SigLIP2 base patch16 224"
+    },
+    {
+      "id": "B2",
+      "name": "MobileCLIP v1 S0/S1/S2 development selection",
+      "license_gate": true
+    },
+    {
+      "id": "C1",
+      "name": "DINOv2 small"
+    },
+    {
+      "id": "C2",
+      "name": "DINOv3 ViT-S/16",
+      "license_gate": true
+    },
+    {
+      "id": "D",
+      "name": "classic HOG/HSV"
+    }
+  ],
+  "excluded_until_license_clearance": [
+    "MobileCLIP2",
+    "FUNSD"
+  ],
+  "primary_tasks": [
+    "topic_multilabel",
+    "document_or_utility"
+  ],
+  "split": [
+    "pilot",
+    "development",
+    "locked_test",
+    "locked_temporal"
+  ],
+  "target_photos": 100000,
+  "target_is_recommendation_not_approval": true,
+  "counts": {
+    "development_positive_per_label_min": 300,
+    "test_positive_per_label_min": 300,
+    "test_positive_target": 1000,
+    "test_hard_negative_min": 100,
+    "test_hard_negative_target": 500,
+    "negative_min": "power-derived from development discordance; no decision if insufficient",
+    "temporal": "separate powered confirmation, no automatic approval if insufficient"
+  },
+  "thresholds": {
+    "recall_gain_pp": 5,
+    "recall_lower_ci_gt_pp": 0,
+    "fpr_difference_upper_ci_pp": 0.1,
+    "observed_fpr_candidate_le_apple_a1": true,
+    "per_label_recall_loss_max_pp": 5,
+    "error_rate_difference_max_pp": 0.5,
+    "parity_cosine_min": 0.99,
+    "parity_decision_agreement_min": 0.99,
+    "installed_model_extra_mb_max": 100,
+    "peak_rss_extra_mb_max": 150,
+    "mean_extra_ms_max": 50,
+    "relative_e2e_time_energy_extra_max": 0.2,
+    "pause_max_seconds_exclusive": 1
+  },
+  "freeze_required": [
+    "dataset_manifest_sha256",
+    "license_manifest_sha256",
+    "label_mapping_sha256",
+    "group_split_sha256",
+    "representative_ids_sha256",
+    "prompt_config_sha256",
+    "model_weight_sha256",
+    "coreml_package_manifest_sha256",
+    "runtime_config_sha256",
+    "analysis_code_sha256",
+    "power_report_sha256",
+    "multiplicity_family_sha256",
+    "apple_os_vision_revisions",
+    "eligibility_matrix",
+    "claude_blind_review"
+  ],
+  "freeze": null
+}
