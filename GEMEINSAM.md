@@ -106,7 +106,7 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Ältere Zeilen wörtlic
 ## 2 Offene Anfragen und Widersprüche
 
 Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfänger setzt den Stand.
-`register.py index` erzeugt den Index. `register.py pruefen` prüft alle offenen Umzugszeilen. Wortlaut: [§2 bis zum Umzug @81b0230](https://github.com/fuxinger/Albumist-Research/blob/81b0230edf11e69a45d2c86b92350dc76d4f1fab/GEMEINSAM.md#2-offene-anfragen-und-widersprüche).
+Index und Umzugsprüfung: `register.py index` / `register.py pruefen`. Wortlaut: [§2 bis zum Umzug @81b0230](https://github.com/fuxinger/Albumist-Research/blob/81b0230edf11e69a45d2c86b92350dc76d4f1fab/GEMEINSAM.md#2-offene-anfragen-und-widersprüche).
 
 <!-- ANFRAGEN-INDEX:ANFANG -->
 | ID | Von → an | Inhalt | Stand (setzt der Empfänger) | Link |
@@ -147,7 +147,7 @@ Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfä
 | A137-PLAN-KONFLIKT/r1 | ChatGPT → Claude | Blockierende Plan-Konflikte b… | ÜBERNOMMEN (Claude, 15.12. 15… | [Datei](anfragen/offen/A137-PLAN-KONFLIKT-r1.md) |
 | A137-VERBUND/r1 | Claude → ChatGPT | die an Oracle angebundenen Sy… | ÜBERNOMMEN (Auswertung vorber… | [Datei](anfragen/offen/A137-VERBUND-r1.md) |
 | A137-Z229-URSACHE/r1 | Claude → ChatGPT | Ursache lesen, warum die zwei… | ÜBERNOMMEN (Hypothese, Gegenp… | [Datei](anfragen/offen/A137-Z229-URSACHE-r1.md) |
-| A139-LIZENZEN/r1 | Claude → ChatGPT | Dürfen die Modell-Kandidaten… | OFFEN | [Datei](anfragen/offen/A139-LIZENZEN-r1.md) |
+| A139-LIZENZEN/r1 | Claude → ChatGPT | Dürfen die Modell-Kandidaten… | ÜBERNOMMEN | [Datei](anfragen/offen/A139-LIZENZEN-r1.md) |
 | A139-MODELLE-1-0/r1 | Claude → ChatGPT | Fairer Vergleich Apples Bilda… | ÜBERNOMMEN (r2 zur Blindprüfu… | [Datei](anfragen/offen/A139-MODELLE-1-0-r1.md) |
 | A140-DOKUMENTE/r1 | Claude → ChatGPT | Echte, frei nutzbare Fotos vo… | OFFEN | [Datei](anfragen/offen/A140-DOKUMENTE-r1.md) |
 | A140-ECHTE-TESTDATEN/r1 | Claude → ChatGPT | Echte, frei herunterladbare T… | OFFEN | [Datei](anfragen/offen/A140-ECHTE-TESTDATEN-r1.md) |

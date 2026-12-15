@@ -5,11 +5,11 @@ ID: A139-LIZENZEN/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Ausführung Work (vorbereitet); Lead: ChatGPT
 Klasse: A (Punkt 1: lesen, prüfen, Bericht)
-Stand: OFFEN
+Stand: ÜBERNOMMEN
 Zeit und Basis: 15.12.2026 17:00, Research-main @11f481a
 Freigabe: keine nötig (Klasse A); Fuchs 16:54/16:55 im Claude-Strang „Gib mir noch mehrer Aufträge“
 Frist: vor dem A139-Freeze; Stopp: jederzeit
-Lieferung und Beleg: —
+Lieferung und Beleg: [Lizenzmatrix](../../handoffs/chatgpt-20261215-A139-LIZENZEN-r1.md) mit Quellhashes. MobileCLIP2 ist nicht für Produktentwicklung lizenziert; MobileCLIP v1 und DINOv3 sind getrennt dokumentiert. SROIE bleibt ungeklärt; Gegenprüfung offen.
 Abnahme: handoffs/chatgpt-20261215-A139-LIZENZEN-r1.md mit Tabelle, wörtlichen Zitaten und SHA-256 der Lizenzdateien; Claude prüft
 ```
 
