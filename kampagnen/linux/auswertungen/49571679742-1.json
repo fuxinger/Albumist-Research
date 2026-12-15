@@ -1,0 +1,121 @@
+{
+  "aggregate_check": {
+    "counter_count_matches": true,
+    "finding_set_matches": true,
+    "primary_count_matches": true,
+    "upstream_app_befund": true,
+    "upstream_rechnerfehler": false
+  },
+  "app_commit": "398df90a321d01e622640f4dcf0b2e09e34871c5",
+  "attempt": "1",
+  "counterprobe_only_findings": [],
+  "data_class": "campaign_artifacts",
+  "duplicate_files": 0,
+  "expected_primary_jobs": 4,
+  "findings": [
+    {
+      "arch": "x64",
+      "regression": false,
+      "seed": 188395,
+      "stufe": "bestätigt"
+    }
+  ],
+  "generator": {
+    "Sources/AlbumistTestSupport/Fixtures.swift": "920f7ee239e1a90404411409f08f933f2ddf47c4",
+    "Tests/AlbumistEngineTests/LoadTests.swift": "2de6fb2b0e3760a9a0a277739cfb0b0fcd0324af",
+    "Tests/AlbumistEngineTests/RandomLibraryTests.swift": "7d0a97b61b8c4b35c7fb3d5204f425da44807ca0"
+  },
+  "input_sha256": [
+    "0a61c17c68400876793ac0c1f183ff0e474d5c32217a2677e47bfeec68d4d671",
+    "6a0eeef1b2387f74b8ae6efa4c45d31911edc6c2e42b073eba07fe52b030752a",
+    "952b64d19d0107d5208450ff052405292b87d8adcfb880ac32e70ac0b41a9fe1",
+    "ab20bdd43f0d9549f999d5153b3c0fc46a4ac001293925182304bd47a8046b4f",
+    "b1f9c23d3e73d2bfdd9ef55c4d4d7be886a4bf99c36ad2f59343d9a87dc6f697"
+  ],
+  "lanes": {
+    "arm": {
+      "attempted_seeds": 10000,
+      "attempted_unresolved": 0,
+      "block_status": {
+        "gruen": 10
+      },
+      "blocks_missing_case_count": 0,
+      "compute_seconds": 3538.9,
+      "counter_block_status": {
+        "rot": 1
+      },
+      "counter_jobs": 1,
+      "counter_seconds": 5.0,
+      "error_categories": {},
+      "green_new_seeds": 10000,
+      "incomplete_blocks": 0,
+      "jobs_observed": 2,
+      "max_child_rss_mb": 172,
+      "median_complete_block_seeds_per_second": 2.8349,
+      "planned_seeds": 10000,
+      "queue_wait_seconds": null,
+      "red_new_seeds": 0,
+      "regression_green": 6,
+      "regression_red": 0,
+      "regression_unique_observed": 6,
+      "reported_swift_cases": 10060,
+      "resolved_new_per_compute_second": 2.8257,
+      "resolved_new_seeds": 10000,
+      "seeds_in_received_ranges": 10000,
+      "unattempted_received_or_planned": 0
+    },
+    "x64": {
+      "attempted_seeds": 10000,
+      "attempted_unresolved": 0,
+      "block_status": {
+        "gruen": 9,
+        "rot": 1
+      },
+      "blocks_missing_case_count": 0,
+      "compute_seconds": 4484.8,
+      "counter_block_status": {},
+      "counter_jobs": 0,
+      "counter_seconds": 0.0,
+      "error_categories": {
+        "expectation": 1
+      },
+      "green_new_seeds": 9999,
+      "incomplete_blocks": 0,
+      "jobs_observed": 2,
+      "max_child_rss_mb": 178,
+      "median_complete_block_seeds_per_second": 2.2969,
+      "planned_seeds": 10000,
+      "queue_wait_seconds": null,
+      "red_new_seeds": 1,
+      "regression_green": 6,
+      "regression_red": 0,
+      "regression_unique_observed": 6,
+      "reported_swift_cases": 10060,
+      "resolved_new_per_compute_second": 2.2298,
+      "resolved_new_seeds": 10000,
+      "seeds_in_received_ranges": 10000,
+      "unattempted_received_or_planned": 0
+    }
+  },
+  "limitations": [
+    "No live status or native iOS acceptance.",
+    "No overall green without verified expected matrix and complete usable blocks.",
+    "Rule IDs and seed features not structured in /1; error categories are line counts, not violations.",
+    "RSS is cumulative child maximum within each job, not per-block memory or server RAM.",
+    "Queue wait requires separate matching Actions metadata; compute time excludes build and queue.",
+    "Confirmed across architectures is not Oracle reference or product acceptance.",
+    "Numerical projection of digest-verified public artifacts; normalized failure category and no raw logs. Patch skipped. Counterprobe separate from primary totals."
+  ],
+  "missing_primary_jobs": 0,
+  "patch_sha256": "d8a1852763a78533406a26c8b5971f1892ba02b864c43f18130cf443a4b93f2e",
+  "regression_seeds": [
+    230,
+    582,
+    967,
+    1667,
+    1830,
+    16314
+  ],
+  "run": "49571679742",
+  "schema": "a137-deepnote-summary/1"
+}
