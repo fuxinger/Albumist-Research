@@ -95,9 +95,7 @@ def expectation(d):
     question='NOT_REQUIRED_BY_H5'
     if len(trips)>=4:
         question='REQUIRED_BY_E30_53'
-        # Candidate band under discussion for R1, not a 28-day product rule.
-        if (date.fromisoformat(episodes[-1]['start'])-date.fromisoformat(episodes[0]['start'])).days<28:
-            question='R1_PENDING_LT28_DAY_SPAN'
+        # A137 R1 (Fuchs 15.12.): no minimum span for four separate stays.
     return dict(trips=trips,city=city if routine else None,city_members=cm,forbidden=[members[i] for i in sorted(routine)],
                 question=question,home_days=len(home_dates),separators=gaps,planned=len(episodes))
 
@@ -135,8 +133,6 @@ def result(d, raw):
         m=sorted(k for group in e['trips'] for k in group)
         questions.append(dict(members=m))
         rule('E30-53','question_required',m,detail='at least one question for recurring destination')
-    elif e['question']=='R1_PENDING_LT28_DAY_SPAN':
-        unknowns.append('R1_PENDING_LT28_DAY_SPAN')
     else:
         unknowns.append('H5_OTHER_QUESTION_POLICY_UNSPECIFIED')
     if e['separators']<e['planned']-1 and len(trips)>1:
