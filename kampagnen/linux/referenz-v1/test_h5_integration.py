@@ -2,8 +2,8 @@
 import json
 import unittest
 from pathlib import Path
-from h5_z223_z228 import grid, expectation
-from reference import reference, load
+from h5_z223_z228 import grid, expectation, result
+from reference import reference, load, compare
 
 class H5Integration(unittest.TestCase):
     def check_fixture(self, raw):
@@ -24,5 +24,18 @@ class H5Integration(unittest.TestCase):
         root=Path(__file__).resolve().parents[2]/'referenz-v1-swift'/'beispiele'
         for i in range(6):
             with self.subTest(i=i):self.check_fixture((root/f'z207-stratified-{i}.library.json').read_bytes())
+
+    def test_targeted_projection_comparator(self):
+        for name,d in grid():
+            with self.subTest(name=name):
+                raw=json.dumps(d,sort_keys=True).encode(); e=result(load(raw),raw)
+                observed=dict(e,producer='swift',constraints=[],unknowns=[])
+                self.assertEqual(compare(raw,json.dumps(observed).encode(),expected=e)['findings'],[])
+                if e['trips']:
+                    observed['trips']=[]
+                    self.assertTrue(compare(raw,json.dumps(observed).encode(),expected=e)['findings'])
+                elif e['city_albums']:
+                    observed['city_albums']=[]
+                    self.assertTrue(compare(raw,json.dumps(observed).encode(),expected=e)['findings'])
 
 if __name__=='__main__':unittest.main()

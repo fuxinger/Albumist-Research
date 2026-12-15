@@ -354,8 +354,10 @@ def reference(raw):
                 constraints=sorted(requirements,key=lambda x:(x['kind'],x['key'] or '',x['members'],x['rule'])), unknowns=sorted(unknowns))
 
 
-def compare(raw, observed_raw):
-    d=load(raw); expected=reference(raw); o=strict_json(observed_raw)
+def compare(raw, observed_raw, *, expected=None):
+    d=load(raw); expected=reference(raw) if expected is None else expected
+    need(expected['schema']=='a137-result/1' and expected['producer']=='reference' and expected['data_class']=='synthetic' and expected['fixture_sha256']==hashlib.sha256(raw).hexdigest(), 'invalid reference projection')
+    o=strict_json(observed_raw)
     obj(o,'schema data_class producer fixture_sha256 trips city_albums month_albums questions counts constraints unknowns')
     need(o['schema']=='a137-result/1' and o['data_class']=='synthetic' and o['producer']=='swift' and o['fixture_sha256']==expected['fixture_sha256'] and o['constraints']==[], 'wrong result provenance')
     need(type(o['unknowns']) is list and all(type(x) is str for x in o['unknowns']), 'invalid unknowns')

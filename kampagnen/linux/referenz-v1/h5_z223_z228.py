@@ -5,6 +5,7 @@ import json
 import hashlib
 from pathlib import Path
 
+COUNTS = 'assets photos videos scoped_assets excluded ignored ring_total ring_sorted ring_unsorted trip_count city_album_count month_album_count original_changes'.split()
 START = date(2024, 1, 1)
 APP_PIN = '4aaf9847f964f9c07fed11130d91f83a61e4b55f'
 
@@ -63,8 +64,10 @@ def expectation(d):
     """
     if d['schema']!='a137-library/1' or d['data_class']!='synthetic':
         raise ValueError('not a synthetic v1 library')
-    if not d['settings']['trips'] or not d['settings']['cities']:
-        raise ValueError('H5 needs trips and cities enabled')
+    if not d['settings']['trips'] or not d['settings']['cities'] or d['settings']['months'] or d['settings']['scope_year'] is not None:
+        raise ValueError('H5 needs trips/cities enabled, months off and all years')
+    if any(a['offset_minutes']!=0 or a['ignored'] or a['excluded'] or a['captured_at'] is None for a in d['assets']):
+        raise ValueError('H5 isolates UTC clean unfiltered assets')
     episodes=sorted(d['truth']['episodes'],key=lambda x:x['start'])
     if not episodes: raise ValueError('empty H5 episodes')
     assets={a['id']:a for a in d['assets']}
@@ -74,6 +77,8 @@ def expectation(d):
         raise ValueError('outside H5 same-place/year domain')
     if any(a['end']>=b['start'] for a,b in zip(episodes,episodes[1:])):raise ValueError('overlap')
     if len({k for e in episodes for k in e['members']})!=sum(len(e['members']) for e in episodes):raise ValueError('overlapping members')
+    if any(any(not e['start'] <= assets[k]['captured_at'][:10] <= e['end'] or assets[k]['location'] is None for k in e['members']) for e in episodes):
+        raise ValueError('missing episode evidence')
     if any(len(e['members'])<10 or any(assets[k]['excluded'] or assets[k]['ignored'] or assets[k]['kind']!='photo' or assets[k]['subtypes'] for k in e['members']) for e in episodes):
         raise ValueError('H5 isolates clean media, R2 not tested')
     home_dates={assets[k]['captured_at'][:10] for k in d['truth']['home_assets'] if assets[k]['captured_at'] is not None and assets[k]['location'] is not None and not assets[k]['excluded'] and not assets[k]['ignored'] and assets[k]['kind']=='photo' and not assets[k]['subtypes']}
@@ -102,6 +107,47 @@ def response_effect(answer):
     if answer=='home':return {'ordinary_home_trip':False,'vacation_trip':None,'repeat_question':None}
     if answer=='travel':return {'ordinary_home_trip':None,'vacation_trip':True,'repeat_question':None}
     raise ValueError('unknown response')
+
+
+def result(d, raw):
+    """Project a validated library to the A137 result contract."""
+    e = expectation(d)
+    assets = d['assets']
+    trips = []
+    cities = []
+    questions = []
+    constraints = []
+    unknowns = ['H5_GENERAL_SEGMENTATION_UNSPECIFIED', 'H5_OTHER_CITY_ALBUM_COMPLETENESS_UNSPECIFIED',
+                'H5_RING_NOT_SPECIFIED', 'H5_LOCAL_CLOCK_NOT_TESTED']
+    def rule(name, kind, members=(), key=None, detail=''):
+        constraints.append(dict(rule=name,kind=kind,members=sorted(members),key=key,detail=detail))
+    ep = {frozenset(x['members']):x for x in d['truth']['episodes']}
+    for members in e['trips']:
+        x=ep[frozenset(members)]
+        trips.append(dict(members=members,start=x['start'],end=x['end']))
+        rule('E30-52/53','trip_contains',members,detail='vacation must remain visible independent of home photo density')
+    if e['city'] is not None:
+        cities.append(dict(key=e['city'],members=e['city_members']))
+        rule('E30-50','city_contains',e['city_members'],e['city'], 'routine short stays must be visible in city album')
+    for members in e['forbidden']:
+        rule('E30-50' if e['city'] is not None else 'H5-Z207','trip_forbidden',members,detail='short routine or explicitly confirmed ordinary home')
+    if e['question']=='REQUIRED_BY_E30_53':
+        m=sorted(k for group in e['trips'] for k in group)
+        questions.append(dict(members=m))
+        rule('E30-53','question_required',m,detail='at least one question for recurring destination')
+    elif e['question']=='R1_PENDING_LT28_DAY_SPAN':
+        unknowns.append('R1_PENDING_LT28_DAY_SPAN')
+    else:
+        unknowns.append('H5_OTHER_QUESTION_POLICY_UNSPECIFIED')
+    if e['separators']<e['planned']-1 and len(trips)>1:
+        unknowns.append('R3_TRIP_SEPARATION_NOT_OBSERVED')
+    rule('DECISIONS-18','month_forbidden',detail='month area disabled in H5 fixture')
+    counts=dict.fromkeys(COUNTS)
+    counts.update(assets=len(assets),photos=sum(a['kind']=='photo' for a in assets),videos=sum(a['kind']=='video' for a in assets),
+                  scoped_assets=len(assets),excluded=0,ignored=0,month_album_count=0,original_changes=0)
+    return dict(schema='a137-result/1',data_class='synthetic',producer='reference',fixture_sha256=hashlib.sha256(raw).hexdigest(),
+                trips=trips,city_albums=cities,month_albums=[],questions=questions,counts=counts,
+                constraints=sorted(constraints,key=lambda x:(x['kind'],x['key'] or '',x['members'],x['rule'])),unknowns=sorted(unknowns))
 
 
 def main():
