@@ -56,3 +56,5 @@ Fuchs beauftragte den A137-Abgleich, die vorgezogenen H5-Sollwerte und Registerp
 - A131-NACHARBEIT/r1: abschließende Gegenprüfung im zugelassenen privaten Ablageweg dokumentiert; 5/5 Korrekturpositionen übernommen, Folgearbeiten separat offen, Auftrag archiviert. Kein Work-Lauf. Keine neue Infrastruktur, keine Produktentscheidung.
 
 - 13:28:13 MEZ — A135: Kopie 1, Z229 lesend geprüft. Gruppierung nach primärem Regionsschlüssel als Hypothese, Kuratierung als Gegenprobe und einen kleinen Kerntest im [Beleg](chatgpt-20261215-A137-Z229-URSACHE-r1.md) beschrieben. Keine App-Änderung, keine Frage an Fuchs.
+
+- 14:32:57 MEZ — A135: Kopie 1, nichts offen
