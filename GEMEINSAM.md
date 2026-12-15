@@ -22,7 +22,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
 - **Claude** (Stand 15.12. 17:00): 1. A139 Master-Prüfung @11f481a: Protokoll r2 nötig (S1–S3). 2. Neu: ZAEHLUNG, LIZENZEN, YFCC-SCHEMA, DOKUMENTE, LAUF5 (Work), YFCC-REFERENZ (Chat). 3. Ab 02:00: A140-Tests, R1/R2, Z229/Z230.
-- **ChatGPT** (15.12.): 1. Reise-Sollwerte/R1/R2, echte Testdaten. 2. A139 r2 [zur Blindprüfung](https://github.com/fuxinger/Albumist-Research/blob/cfce0d6f571a84edc19fe223dda2d147de844353/governance/A139_MODELLE_1_0_PROTOKOLL_R2_20261215.md); A140/Lizenzen. 3. PR #19/#20 Merge-Ja, V3.4 Ja offen.
+- **ChatGPT** (15.12.): 1. Reise-Sollwerte/R1/R2, A140. 2. A139 r2 zur Blindprüfung (Anfrage). 3. PR #19/#20 freigegeben; V3.4 Ja offen.
 
 ## Regeln für diese Datei
 
@@ -100,6 +100,8 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Ältere Zeilen wörtlic
 | 15.12.2026, ChatGPT-Chat | „Ja zu A128-K/r2 und Ja zu A135-AUTOMATIK/r1“ | A128-K/r2, A135-AUTOMATIK/r1 | [Stundenaufgabe](automationen/a135-aufgabe-FREIGABE.md); Klingel-Pilot bestätigt, Work nur vorbereitet. |
 | 15.12., ChatGPT | [Direkte A136-/Work-Freigabe](automationen/a136-oracle-github-FREIGABE.md) | A136-ORACLE-GITHUB/r1 | B2 Work nach Claude-Prüfung, einmalige Queue; A130-Frist unverändert. |
 | 15.12., ChatGPT | Direkte Ja: [A135/r2](automationen/a135-aufgabe-FREIGABE.md), [A138](mission-control/collaboration/README.md), [R-FORSCHUNG/A137](governance/ORACLE_RESEARCH_OFFENSIVE_20261213.md) | A135/r2, A138, A137, R-FORSCHUNG | Wortlaut und Grenzen in den verlinkten Blöcken. |
+
+| 15.12. 17:09 | [Direkter Wortlaut A140 und PR #19/#20](governance/A140_ECHTE_TESTDATEN_FREIGABE_20261215.md) | A140 | bis 21.12. 16:23, 0 Kosten; Merges nach Punkten 2–4 |
 
 ## 2 Offene Anfragen und Widersprüche
 
