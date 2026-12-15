@@ -1,0 +1,29 @@
+{
+  "checks": 723,
+  "findings": [
+    {
+      "detail": "separate planned visits merged despite observed home return",
+      "rule": "TRIP_SEPARATION"
+    },
+    {
+      "detail": "separate planned visits merged despite observed home return",
+      "rule": "TRIP_SEPARATION"
+    }
+  ],
+  "fixture_sha256": "5e1f7c7cee23e84246b2477bc7a751e137701b11c13e807a6ca9d5d3022fd1ab",
+  "not_a_gate": true,
+  "schema": "a137-diff/1",
+  "status": "FINDING",
+  "unknowns": [
+    "CITY_ALBUM_COMPLETENESS_UNSPECIFIED",
+    "CITY_MINIMUM_PHOTOS_UNSPECIFIED",
+    "GENERAL_TRIP_SEGMENTATION_AND_HOME_HEURISTIC_UNSPECIFIED",
+    "MONTH_DATE_OR_MEDIA_POLICY_UNKNOWN",
+    "R3_TRIP_SEPARATION_NOT_OBSERVED",
+    "R4_TEST_GEOCODER_HOME_AWAY_ALIAS",
+    "RING_MEMBERSHIP_AND_COMPLETION_NOT_FULLY_SPECIFIED"
+  ],
+  "unmeasured": [
+    "original_changes"
+  ]
+}
