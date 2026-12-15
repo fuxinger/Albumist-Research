@@ -1,0 +1,316 @@
+{
+  "city_albums": [],
+  "constraints": [
+    {
+      "detail": "home city; home album is a separate category",
+      "key": "s-H",
+      "kind": "city_forbidden",
+      "members": [],
+      "rule": "E30-23"
+    },
+    {
+      "detail": "at least one question for this repeated unconfirmed destination",
+      "key": null,
+      "kind": "question_required",
+      "members": [
+        "s-p0",
+        "s-p1",
+        "s-p10",
+        "s-p11",
+        "s-p12",
+        "s-p13",
+        "s-p14",
+        "s-p15",
+        "s-p16",
+        "s-p17",
+        "s-p18",
+        "s-p19",
+        "s-p2",
+        "s-p20",
+        "s-p21",
+        "s-p22",
+        "s-p23",
+        "s-p24",
+        "s-p25",
+        "s-p26",
+        "s-p27",
+        "s-p28",
+        "s-p29",
+        "s-p3",
+        "s-p30",
+        "s-p31",
+        "s-p4",
+        "s-p5",
+        "s-p6",
+        "s-p7",
+        "s-p8",
+        "s-p9"
+      ],
+      "rule": "E30-53"
+    },
+    {
+      "detail": "planned travel; repeat count alone never hides it",
+      "key": null,
+      "kind": "trip_contains",
+      "members": [
+        "s-p0",
+        "s-p1",
+        "s-p2",
+        "s-p3",
+        "s-p4",
+        "s-p5",
+        "s-p6",
+        "s-p7"
+      ],
+      "rule": "E30-52/53"
+    },
+    {
+      "detail": "planned travel; repeat count alone never hides it",
+      "key": null,
+      "kind": "trip_contains",
+      "members": [
+        "s-p10",
+        "s-p11",
+        "s-p12",
+        "s-p13",
+        "s-p14",
+        "s-p15",
+        "s-p8",
+        "s-p9"
+      ],
+      "rule": "E30-52/53"
+    },
+    {
+      "detail": "planned travel; repeat count alone never hides it",
+      "key": null,
+      "kind": "trip_contains",
+      "members": [
+        "s-p16",
+        "s-p17",
+        "s-p18",
+        "s-p19",
+        "s-p20",
+        "s-p21",
+        "s-p22",
+        "s-p23"
+      ],
+      "rule": "E30-52/53"
+    },
+    {
+      "detail": "planned travel; repeat count alone never hides it",
+      "key": null,
+      "kind": "trip_contains",
+      "members": [
+        "s-p24",
+        "s-p25",
+        "s-p26",
+        "s-p27",
+        "s-p28",
+        "s-p29",
+        "s-p30",
+        "s-p31"
+      ],
+      "rule": "E30-52/53"
+    },
+    {
+      "detail": "explicitly confirmed ordinary home",
+      "key": null,
+      "kind": "trip_forbidden",
+      "members": [
+        "s-p32",
+        "s-p33"
+      ],
+      "rule": "H5-Z193B"
+    }
+  ],
+  "counts": {
+    "assets": 36,
+    "city_album_count": null,
+    "excluded": 0,
+    "ignored": 0,
+    "month_album_count": null,
+    "original_changes": 0,
+    "photos": 36,
+    "ring_sorted": null,
+    "ring_total": null,
+    "ring_unsorted": null,
+    "scoped_assets": 36,
+    "trip_count": null,
+    "videos": 0
+  },
+  "data_class": "synthetic",
+  "fixture_sha256": "1a573875958beefa0000b4965e6bf7d923e3d96a08f08e5b2a59817cbc323481",
+  "month_albums": [
+    {
+      "key": "2024-01",
+      "members": [
+        "s-p0",
+        "s-p1",
+        "s-p2",
+        "s-p3",
+        "s-p32",
+        "s-p4",
+        "s-p5",
+        "s-p6",
+        "s-p7"
+      ]
+    },
+    {
+      "key": "2024-02",
+      "members": [
+        "s-p34"
+      ]
+    },
+    {
+      "key": "2024-03",
+      "members": [
+        "s-p10",
+        "s-p11",
+        "s-p12",
+        "s-p13",
+        "s-p14",
+        "s-p15",
+        "s-p8",
+        "s-p9"
+      ]
+    },
+    {
+      "key": "2024-06",
+      "members": [
+        "s-p16",
+        "s-p17",
+        "s-p18",
+        "s-p19",
+        "s-p20",
+        "s-p21",
+        "s-p22",
+        "s-p23"
+      ]
+    },
+    {
+      "key": "2024-09",
+      "members": [
+        "s-p24",
+        "s-p25",
+        "s-p26",
+        "s-p27",
+        "s-p28",
+        "s-p29",
+        "s-p30",
+        "s-p31"
+      ]
+    },
+    {
+      "key": "2024-10",
+      "members": [
+        "s-p33"
+      ]
+    }
+  ],
+  "producer": "reference",
+  "questions": [
+    {
+      "members": [
+        "s-p0",
+        "s-p1",
+        "s-p10",
+        "s-p11",
+        "s-p12",
+        "s-p13",
+        "s-p14",
+        "s-p15",
+        "s-p16",
+        "s-p17",
+        "s-p18",
+        "s-p19",
+        "s-p2",
+        "s-p20",
+        "s-p21",
+        "s-p22",
+        "s-p23",
+        "s-p24",
+        "s-p25",
+        "s-p26",
+        "s-p27",
+        "s-p28",
+        "s-p29",
+        "s-p3",
+        "s-p30",
+        "s-p31",
+        "s-p4",
+        "s-p5",
+        "s-p6",
+        "s-p7",
+        "s-p8",
+        "s-p9"
+      ]
+    }
+  ],
+  "schema": "a137-result/1",
+  "trips": [
+    {
+      "end": "2024-01-09",
+      "members": [
+        "s-p0",
+        "s-p1",
+        "s-p2",
+        "s-p3",
+        "s-p4",
+        "s-p5",
+        "s-p6",
+        "s-p7"
+      ],
+      "start": "2024-01-06"
+    },
+    {
+      "end": "2024-03-29",
+      "members": [
+        "s-p10",
+        "s-p11",
+        "s-p12",
+        "s-p13",
+        "s-p14",
+        "s-p15",
+        "s-p8",
+        "s-p9"
+      ],
+      "start": "2024-03-26"
+    },
+    {
+      "end": "2024-06-17",
+      "members": [
+        "s-p16",
+        "s-p17",
+        "s-p18",
+        "s-p19",
+        "s-p20",
+        "s-p21",
+        "s-p22",
+        "s-p23"
+      ],
+      "start": "2024-06-14"
+    },
+    {
+      "end": "2024-09-05",
+      "members": [
+        "s-p24",
+        "s-p25",
+        "s-p26",
+        "s-p27",
+        "s-p28",
+        "s-p29",
+        "s-p30",
+        "s-p31"
+      ],
+      "start": "2024-09-02"
+    }
+  ],
+  "unknowns": [
+    "CITY_ALBUM_COMPLETENESS_UNSPECIFIED",
+    "CITY_MINIMUM_PHOTOS_UNSPECIFIED",
+    "GENERAL_TRIP_SEGMENTATION_AND_HOME_HEURISTIC_UNSPECIFIED",
+    "MONTH_DATE_OR_MEDIA_POLICY_UNKNOWN",
+    "MONTH_MINIMUM_AND_COMPLETENESS_UNSPECIFIED",
+    "RING_MEMBERSHIP_AND_COMPLETION_NOT_FULLY_SPECIFIED"
+  ]
+}
