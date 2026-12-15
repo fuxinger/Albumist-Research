@@ -45,3 +45,15 @@ Die Tests sind 2/2 grün.
   Health-Meldungen und `publish()` öfter, und der Bericht braucht den Abschluss-Auftrag (Queue-Platz).
 - Empfehlung: In `publish()` und in der Telemetrie bis zu 120 s auf die Sperre warten, statt aufzugeben. Für r2 im
   alten 15-Minuten-Takt reicht das so.
+
+## F1/F2 — direkte Freigabe und unveränderte Übernahme
+
+Fuchs direkt im ChatGPT-Chat am 15.12.2026: „Claudes r2-Prüfung steht (e1a78c9): F1 Datei unlesbar, F2 Manifest-Link. Übernimm Claudes Korrektur @e2b3d73 unverändert mit Pins und starte r2 ohne neue Claude-Runde. Den 2-Minuten-Takt erst nach K0, mit Warten auf die Sperre (L4).“ Ergänzung: vollständiges Qualitätsniveau wieder einhalten. Eigener F1-Fehler: alter r2-Kandidat vor Eintragung nicht kompiliert; gesperrt. Keine Behauptung eigener Python-Testausführung. Unabhängiger Claude-Nachweis @e1a78c9: 18/18 Worker-Tests, 10/10 Adapter-Tests, Manifest-Link mit clang.cfg praktisch geprüft; OL9-Live-Abhängigkeiten offen. Korrekturquellstand @e2b3d73ce17a67888df8af014e5fd1d5366773e2, tatsächlicher Worker-Quellcommit @eef727c3d2316aa0b39c72281d24392c7d548bf1 (Adapterpin). Die sechs exakten Git-Blobs übernommen, keine Texttransformation:
+- `tasks/a133_lean_install_v2.py`: a0691bceaaa7b67c32daede9cac556c0aa78f54e
+- `tasks/test_a133_lean_install_v2.py`: d6832100e1d780fa09194bb60e3004caf3183c52
+- `tasks/a133_lean_stop_v2.py`: d7140f391a7f52f722714d3ec120e232bc71fe6c
+- `tasks/a133_lean_finish_v2.py`: 62dff038464cb10a21044746c1b4a8fdeb04bc9d
+- `a133_result_v2.py`: e3cbf86062a4fcd4be26faf2894336ce98e1b7ed
+- `test_a133_result_v2.py`: dc3e9a2ebf3c6dd4c591cb9947864e9853f86ba2
+
+Operativ ausschließlich neue ID `a133-lean-install-v2`, Commit eef727c3d2316aa0b39c72281d24392c7d548bf1, Blob a0691bceaaa7b67c32daede9cac556c0aa78f54e, App-Pin 98e4a1d746bef8b2b8e71fe4a56e12f55cfda111, 304 Fälle. Alte Quelle @9375cc2/5271cb64 ausdrücklich nicht starten. Stop/Finish nur bei Bedarf. Noch kein Startbeleg aus diesem Commit; danach private Health/Terminal-/Queue-/Journal-/Fristprüfung und einmaliger CAS-Dispatch. Keine neue Claude-Runde für exakt diese Bytes. L4 vor späterer Taktumstellung: begrenztes Warten auf telemetry.lock bei publish und Telemetrie, bis zu 120 s; Zeitbudgets einschließlich äußerem Timeout prüfen, keine Änderung im aktuellen r2. Erst nach K0 grün und geprüftem L4-Delta Runner/Taktwechsel; Verbindungsprobe ebenfalls erst danach. Keine neue Automation, keine App-Änderung, kein Bau-Start.

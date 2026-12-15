@@ -303,3 +303,7 @@ K0-Smoke blockiert; privater Terminalrückfluss nachgewiesen. governance/A133_GI
 ### 23.13 Adaptive Oracle-Kapazität und Testdaten
 
 [Lokale Medien-Ergänzung und Kapazitätsplanung](../research/testing/a126_visual_fixtures/README.md): zwei reproduzierbare Läufe je 24 synthetische PNGs, 22 bestehende Filmfotos inventarisiert. Startumfang K2/K6/K5 nach Claude, K0 kalibriert 6 parallele Fälle; kein neuer externer Lauf. R2-Gegenprüfung und Bau-Stopp unverändert.
+
+### 23.14 r2 F1/F2 übernommen
+
+Fuchs direkt: exakt @e2b3d73, Worker @eef727c/a0691bce, Adapter und Stop/Finish pinidentisch. [Freigabe/Belege](../governance/A133_ORACLE_R2_20261215.md). Alte Quelle gesperrt. Claude 18/18 + 10/10, eigene Python-Ausführung nicht behauptet. K0 zuerst; L4 (begrenztes Sperrwarten) vor 2-Minuten-Takt; keine Probe vor K0. Dispatch separat mit G0.

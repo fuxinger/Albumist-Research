@@ -42,3 +42,7 @@ Minimaler Anschluss: separater manueller Workflow ausschließlich im privaten Lo
 ## Reihenfolge r2
 
 [Neuer Paket-Fix und Journal-/Taktänderung](A133_ORACLE_R2_20261215.md). Queue bereinigt, Journal erhalten. Verbindungsprobe erst nach K0 grün; Linkadapter dann auf r2-Receipt/Terminal und 1024er Journal einstellen. Keine Aktivierung aus dieser Meldung.
+
+## F1/F2 und L4
+
+r2-Quelle korrigiert: @eef727c/a0691bce, Adapter @e2b3d73. [Freigabe und Reihenfolge](A133_ORACLE_R2_20261215.md). K0 vor Linkprobe und Taktwechsel, L4 vor Migration. Kein Live-Workflow.

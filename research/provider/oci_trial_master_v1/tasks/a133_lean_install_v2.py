@@ -218,6 +218,16 @@ def package_paths(text):
         need(p.is_absolute() and '..' not in p.parts and len(p.parts)>1
              and p.parts[1]=='usr','RPM_PATH')
 
+def write_clang_cfg(bindir,prefix):
+    # SwiftPM compiles and links Package.swift without -Xswiftc/-Xlinker flags. A clang.cfg next to the
+    # toolchain's clang reaches every link, the manifest included (Claude F2): lld from the toolchain instead of
+    # the missing /usr/bin/ld.gold, crtbeginS.o and libgcc from the extracted GCC prefix.
+    cfg=bindir/'clang.cfg'
+    need(not cfg.exists() and not cfg.is_symlink(),'CLANG_CFG_EXISTS')
+    cfg.write_text('-fuse-ld=lld\n--gcc-toolchain='+str(prefix/'usr')+'\n')
+    return cfg
+
+
 def prepare_rpms(job,run,report,check):
     tools={x:shutil.which(x,path=PATH) for x in ('rpm','rpm2cpio','dnf','ld.gold','cpio')}
     report['rpm_tools']={k:bool(v) for k,v in tools.items()}
@@ -246,212 +256,7 @@ def prepare_rpms(job,run,report,check):
         archive=packages/(tag+'.rpm')
         sha=get(url,archive,256*1024**2,check)
         signature=run(tag+'_signature',[rpm,'-Kv',archive],secs=30).read_text()
-        need(re.search(r'(?im)^\s*.*Signature.*:\s*OK\s*
-    os.umask(0o077)
-    # Four brakes: the outer timeout, inherited OOM preference, idle scheduling,
-    # and irreversible (for this process tree) NPROC soft+hard cap.
-    Path('/proc/self/oom_score_adj').write_text('1000')
-    os.sched_setscheduler(0,os.SCHED_IDLE,os.sched_param(0))
-    resource.setrlimit(resource.RLIMIT_NPROC,(limit,limit))
-    need(Path('/proc/self/oom_score_adj').read_text().strip()=='1000' and os.sched_getscheduler(0)==os.SCHED_IDLE and resource.getrlimit(resource.RLIMIT_NPROC)==(limit,limit),'BRAKE_READBACK')
-    start=time.monotonic()
-    def check():
-        need(time.monotonic()-start<HARD-30,'TIME_LIMIT'); headroom(job)
-    home=job/'home'; home.mkdir(mode=0o700)
-    env={'HOME':str(home),'PATH':PATH,'LC_ALL':'C.UTF-8','TZ':'UTC','GIT_CONFIG_NOSYSTEM':'1','GIT_CONFIG_GLOBAL':'/dev/null','GIT_TERMINAL_PROMPT':'0','GIT_ASKPASS':'/bin/false'}
-    report={'schema':'albumist-a133-lean-work-v1','app_commit':APP,'source_blob':blob(Path(__file__)),'scope':'trusted public pinned code, synthetic K0 only; no sandbox or hard group RAM limit','status':'BLOCKED','utc':stamp(),'brakes':{'oom_score_adj':1000,'scheduler':'SCHED_IDLE','nproc_uid_total':limit,'wall_seconds':HARD},'steps':{}}
-    def run(name,args,cwd=job,secs=600,extra=None):
-        check(); t=time.monotonic(); log=job/(name+'.log')
-        with log.open('xb') as f:
-            p=subprocess.Popen([str(x) for x in args],cwd=cwd,env={**env,**(extra or {})},stdin=subprocess.DEVNULL,stdout=f,stderr=subprocess.STDOUT,close_fds=True)
-            try:
-                while p.poll() is None:
-                    if time.monotonic()-t>secs or log.stat().st_size>8*1024**2:
-                        raise Blocked('STEP_LIMIT_'+name.upper())
-                    check(); time.sleep(.5)
-            finally:
-                if p.poll() is None:
-                    p.terminate()
-                    try:p.wait(timeout=5)
-                    except subprocess.TimeoutExpired:p.kill();p.wait(timeout=5)
-            report['steps'][name]={'exit':p.returncode,'seconds':round(time.monotonic()-t,3),'log_sha256':digest(log),'max_child_rss_kib_so_far':resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss}
-            if name=='k0': report['k0']=result_summary(log)
-            if p.returncode!=0: report['error_log']={'step':name,'tail':error_tail(log)}
-            need(p.returncode==0,'STEP_FAILED_'+name.upper())
-        return log
-    try:
-        # Package availability is diagnostic only (C2); successful Swift smoke is decisive.
-        rpm=shutil.which('rpm',path=PATH)
-        if rpm:
-            report['rpm_present']={}
-            for x in PACKAGES:
-                try:report['rpm_present'][x]=subprocess.run([rpm,'-q','--quiet',x],env=env,stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=4).returncode==0
-                except (OSError,subprocess.TimeoutExpired):report['rpm_present'][x]=None
-        report['psi_present']=Path('/proc/pressure/memory').is_file()
-        try:report['swap_active']=len(Path('/proc/swaps').read_text().splitlines())>1
-        except OSError:report['swap_active']=None
-        old=root()/'a133-lean-install-v1'
-        tarpath=old/'swift.tar.gz'; sig=old/'swift.sig'; key=old/'swift.asc'
-        need(all(p.is_file() and not p.is_symlink() and p.stat().st_uid==os.getuid() for p in (tarpath,sig,key)),'SWIFT_CACHE_MISSING')
-        report['swift_archive_sha256']=digest(tarpath)
-        # Reverify the cached archive with the original pinned release key below.
-        gpg=shutil.which('gpg',path=PATH); need(gpg,'GPG_MISSING')
-        ghome=job/'gnupg'; ghome.mkdir(mode=0o700)
-        args=[gpg,'--no-options','--batch','--no-autostart','--homedir',str(ghome)]
-        run('key_import',args+['--import',key],secs=30)
-        keys=run('key_fingerprint',args+['--with-colons','--fingerprint','--list-keys'],secs=30).read_text()
-        need(any(line.split(':')[9]==KEY for line in keys.splitlines() if line.startswith('fpr:') and len(line.split(':'))>9),'SWIFT_KEY_PIN')
-        verify_signature(run('signature',args+['--status-fd','1','--verify',sig,tarpath],secs=180).read_text())
-        report['swift_signature_verified']=True
-        dest=job/'swift-staging'; dest.mkdir(mode=0o700)
-        with tarfile.open(tarpath,'r:gz') as tar: top=archive_ok(tar,dest,check)
-        with tarfile.open(tarpath,'r:gz') as tar:
-            for m in tar: check(); tar.extract(m,dest,filter='data')
-        installed=job/'swift'; (dest/top).rename(installed)
-        swift=installed/'usr/bin/swift'; need(swift.is_file(),'SWIFT_MISSING')
-        env['PATH']=str(swift.parent)+':'+PATH
-        swift_version(run('version',[swift,'--version'],secs=30).read_text())
-        flags=prepare_rpms(job,run,report,check)
-        smoke=job/'smoke'; smoke.mkdir(); (smoke/'Tests'/'SmokeTests').mkdir(parents=True); (smoke/'Sources'/'CSQLite').mkdir(parents=True)
-        (smoke/'Package.swift').write_text('// swift-tools-version: 6.0\nimport PackageDescription\nlet package = Package(name:"Smoke", targets:[.systemLibrary(name:"CSQLite"), .testTarget(name:"SmokeTests",dependencies:["CSQLite"])])\n')
-        (smoke/'Sources'/'CSQLite'/'module.modulemap').write_text('module CSQLite [system] { header "shim.h" link "sqlite3" export * }\n')
-        (smoke/'Sources'/'CSQLite'/'shim.h').write_text('#include <sqlite3.h>\n')
-        (smoke/'Tests'/'SmokeTests'/'Smoke.swift').write_text('import Testing\nimport Foundation\nimport CSQLite\n@Test func smoke() { #expect(sqlite3_libversion_number() > 0); let t = TimeZone(identifier:"Europe/Berlin")!; #expect(t.secondsFromGMT(for:Date(timeIntervalSince1970:0)) == 3600) }\n')
-        smoke_text=run('smoke',[swift,'test','--jobs','4',*flags],cwd=smoke,secs=240).read_text()
-        need(re.search(r'Test run with 1 test .*passed',smoke_text) and '✘' not in smoke_text,'SMOKE_MARKER')
-        report['swift_smoke_passed']=True
-        git=shutil.which('git',path=PATH) or str(root()/'research-conda/bin/git')
-        need(Path(git).is_file(),'GIT_MISSING')
-        app=job/'app'; app.mkdir()
-        run('git_init',[git,'init','--quiet'],cwd=app,secs=30)
-        run('git_fetch',[git,'-c','core.hooksPath=/dev/null','fetch','--no-tags','--depth=1','https://github.com/fuxinger/albumist-ios.git',APP],cwd=app,secs=180)
-        run('git_checkout',[git,'-c','core.hooksPath=/dev/null','checkout','--detach','FETCH_HEAD'],cwd=app,secs=90)
-        need(run('git_pin',[git,'rev-parse','HEAD'],cwd=app,secs=15).read_text().strip()==APP,'APP_PIN')
-        report['generator_blobs']={p:blob(app/p) for p in GEN}
-        run('build',[swift,'build','--build-tests','--jobs','4',*flags],cwd=app,secs=1200)
-        klog=run('k0',[swift,'test','--skip-build','--filter','RandomLibraryTests',*flags],cwd=app,secs=600,extra={'ALBUMIST_STRESS_SEEDS':'300','SWT_EXPERIMENTAL_MAXIMUM_PARALLELIZATION_WIDTH':'4'})
-        report['k0']=result_summary(klog)
-        need(report['k0']['summary_passed'] and report['k0']['seed_count_proven'] and report['k0']['failed_markers']==0,'K0_EVIDENCE_INCOMPLETE')
-        report['status']='K0_PASSED'
-    except Blocked as e:
-        report['reason']=str(e)
-    except (OSError,ValueError,subprocess.SubprocessError,tarfile.TarError) as e:
-        report['reason']='WORK_'+type(e).__name__.upper()
-    if report['status']!='K0_PASSED' and 'error_log' not in report:
-        logs=sorted((p for p in job.glob('*.log') if p.name not in ('supervisor.log','worker.log')),key=lambda p:p.stat().st_mtime_ns)
-        if logs:
-            last=logs[-1];report['error_log']={'step':last.stem,'tail':error_tail(last)}
-    report['utc']=stamp()
-    atomic(job/'work-result.json',report)
-    return 0 if report['status']=='K0_PASSED' else 75
-
-
-def publish(job,report,already_locked=False):
-    r=root(); sys.path.insert(0,str(r)); import telemetry as t
-    from dulwich import porcelain
-    from dulwich.client import get_transport_and_path
-    need(t.REMOTE=='ssh://git@ssh.github.com:443/fuxinger/Albumist-Research-Logs.git','REMOTE_SCOPE')
-    ref=('refs/heads/oracle-'+ID+'-terminal').encode()
-    with (r/'telemetry.lock').open('a') as lock:
-        if not already_locked:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        client,path=get_transport_and_path(t.REMOTE,ssh_command=t.SSH)
-        need(ref not in client.get_refs(path),'TERMINAL_EXISTS')
-        with tempfile.TemporaryDirectory(prefix='a133-result-',dir=r) as tmp:
-            repo=Path(tmp)/'repo'; x=porcelain.clone(t.REMOTE,str(repo),branch='main',ssh_command=t.SSH); x.close()
-            dest=repo/('oracle-'+ID+'.json')
-            with dest.open('x') as out: json.dump(report,out,sort_keys=True,indent=2); out.write('\n')
-            porcelain.add(str(repo),paths=[str(dest)])
-            ident=b'Albumist Oracle Master <oracle-master@users.noreply.github.com>'
-            commit=porcelain.commit(str(repo),message=b'A133 lean Swift K0 terminal',author=ident,committer=ident)
-            porcelain.push(str(repo),t.REMOTE,refspecs=[t.BRANCH+b':'+ref],ssh_command=t.SSH)
-            need(client.get_refs(path).get(ref)==commit,'REPORT_READBACK')
-
-
-def supervise(job,limit):
-    # GNU timeout is a separate session/group leader; all trusted work inherits it.
-    # Control/telemetry retain normal scheduling and are outside this group.
-    with (job/'worker.lock').open('x') as lock:
-        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        with (job/'worker.log').open('xb') as log:
-            p=subprocess.Popen(['/usr/bin/timeout','--kill-after=10',str(HARD),sys.executable,str(job/'worker.py'),'--work',str(limit)],cwd=job,stdin=subprocess.DEVNULL,stdout=log,stderr=log,start_new_session=True,close_fds=True)
-            identity=process(p.pid)
-            need(identity is not None and identity['pgrp']==p.pid and identity['session']==p.pid,'GROUP_IDENTITY')
-            atomic(job/'lease.json',{'group':identity,'source_blob':blob(job/'worker.py'),'boot_id':Path('/proc/sys/kernel/random/boot_id').read_text().strip(),'utc':stamp()})
-            stop=False; started=time.monotonic()
-            while p.poll() is None:
-                if (job/'stop.request').exists() or time.monotonic()-started>HARD+15 or memavailable()<RAM or shutil.disk_usage(job).free<DISK or os.fstat(log.fileno()).st_size>1024**2:
-                    stop=True; os.killpg(p.pid,signal.SIGTERM)
-                    try:p.wait(timeout=10)
-                    except subprocess.TimeoutExpired:os.killpg(p.pid,signal.SIGKILL);p.wait(timeout=5)
-                    break
-                time.sleep(1)
-            empty=not group_members(p.pid)
-            if not empty:
-                live=process(p.pid)
-                need(live is None or live==identity,'GROUP_IDENTITY_CHANGED')
-                try: os.killpg(p.pid,signal.SIGKILL)
-                except ProcessLookupError: pass  # group emptied in the meantime (R3)
-                for _ in range(15):  # processes in disk I/O can take a moment after SIGKILL (R3)
-                    time.sleep(1); empty=not group_members(p.pid)
-                    if empty: break
-            result=job/'work-result.json'
-            report=json.loads(result.read_text()) if result.is_file() and result.stat().st_size<=65536 else {'status':'UNKNOWN','reason':'NO_WORK_TERMINAL','app_commit':APP,'source_blob':blob(job/'worker.py')}
-            report.update(utc=stamp(),worker_exit=p.returncode,group_empty=empty,stopped=stop,full_isolation=False)
-            if not empty or stop or p.returncode!=0:
-                report['status']='STOPPED' if stop and empty else ('BLOCKED' if empty and report['status']=='BLOCKED' else 'UNKNOWN')
-            atomic(job/'terminal.json',report)
-    # Local terminal survives a Git failure; no restart. Reserved finish task may publish.
-    try: publish(job,report)
-    except Exception: return 75
-    return 0 if report['status']=='K0_PASSED' else 75
-
-
-def control(mode):
-    job=root()/ID; lease=json.loads((job/'lease.json').read_text())
-    need(lease['source_blob']==blob(job/'worker.py'),'WORKER_PIN')
-    need(lease['boot_id']==Path('/proc/sys/kernel/random/boot_id').read_text().strip(),'BOOT_CHANGED')
-    if mode=='stop':
-        need(not (job/'terminal.json').exists(),'ALREADY_TERMINAL')
-        x=lease['group']; need(process(x['pid'])==x,'GROUP_IDENTITY_CHANGED')
-        with (job/'stop.request').open('x') as out:out.write(stamp()+'\n')
-        return 0  # request only, not terminal confirmation
-    need(mode=='finish','ARGS')
-    with (job/'worker.lock').open('rb') as lock:
-        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        need(not group_members(lease['group']['pid']),'GROUP_NOT_EMPTY')
-        report=json.loads((job/'terminal.json').read_text()); need(report['source_blob']==lease['source_blob'] and report['group_empty'] is True,'TERMINAL_PIN')
-        publish(job,report,already_locked=True)
-    return 0
-
-
-def launch():
-    os.umask(0o077); r=root(); job=r/ID
-    gate(os.getuid(),os.uname().machine,{t:shutil.which(t,path=PATH) for t in BRAKES},memavailable(),min(shutil.disk_usage(r).free,shutil.disk_usage('/').free))
-    # Existing owner approval expires before the server control-channel deadline.
-    need(dt.datetime.now(dt.timezone.utc)+dt.timedelta(seconds=HARD+180)<dt.datetime(2026,12,21,15,23,tzinfo=dt.timezone.utc),'DEADLINE')
-    count=own_threads_and_workers(); limit=nproc_limit(count,*resource.getrlimit(resource.RLIMIT_NPROC))
-    job.mkdir(mode=0o700)  # exclusive, no retry or reuse
-    shutil.copyfile(__file__,job/'worker.py'); (job/'worker.py').chmod(0o600)
-    need(blob(job/'worker.py')==blob(Path(__file__)),'WORKER_PIN')
-    with (job/'supervisor.log').open('xb') as out:
-        p=subprocess.Popen(['/usr/bin/timeout','--kill-after=10',str(HARD+150),sys.executable,str(job/'worker.py'),'--supervise',str(limit)],cwd=job,stdin=subprocess.DEVNULL,stdout=out,stderr=out,start_new_session=True,close_fds=True)
-    for _ in range(20):
-        if (job/'lease.json').is_file(): break
-        need(p.poll() is None,'LAUNCH_FAILED'); time.sleep(.25)
-    need((job/'lease.json').is_file(),'LAUNCH_UNCONFIRMED')
-    print('A133_LEAN_WORKER_LAUNCHED_NOT_COMPLETED',flush=True)
-    return 0
-
-if __name__=='__main__':
-    try:
-        if len(sys.argv)==3 and sys.argv[1] in ('--work','--supervise'):
-            job=root()/ID
-            need(Path(__file__).resolve()==job/'worker.py','WORKER_SCOPE')
-            sys.exit((work if sys.argv[1]=='--work' else supervise)(job,int(sys.argv[2])))
-        need(len(sys.argv)==1,'ARGS'); sys.exit(launch())
-    except Blocked as e:
-        print('A133_BLOCKED',str(e),file=sys.stderr); sys.exit(75)
-,signature)
+        need(re.search(r'(?im)^\s*.*Signature.*:\s*OK\s*$',signature)
              and not re.search(r'(?i)NOKEY|NOT OK|BAD|NOTTRUSTED',signature),'RPM_SIGNATURE')
         identity=run(tag+'_identity',[rpm,'-qp','--qf','%{NAME} %{VERSION}-%{RELEASE}.%{ARCH}\n',archive],secs=20).read_text().strip()
         need(identity==name+' '+version,'RPM_IDENTITY')
@@ -542,6 +347,7 @@ def work(job, limit):
                     except subprocess.TimeoutExpired:p.kill();p.wait(timeout=5)
             report['steps'][name]={'exit':p.returncode,'seconds':round(time.monotonic()-t,3),'log_sha256':digest(log),'max_child_rss_kib_so_far':resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss}
             if name=='k0': report['k0']=result_summary(log)
+            if p.returncode!=0: report['error_log']={'step':name,'tail':error_tail(log)}
             need(p.returncode==0,'STEP_FAILED_'+name.upper())
         return log
     try:
@@ -555,9 +361,11 @@ def work(job, limit):
         report['psi_present']=Path('/proc/pressure/memory').is_file()
         try:report['swap_active']=len(Path('/proc/swaps').read_text().splitlines())>1
         except OSError:report['swap_active']=None
-        tarpath=job/'swift.tar.gz'; sig=job/'swift.sig'; key=job/'swift.asc'
-        report['swift_archive_sha256']=get(URL,tarpath,2*GIB,check)
-        get(URL+'.sig',sig,65536,check); get(KEY_URL,key,1024*1024,check)
+        old=root()/'a133-lean-install-v1'
+        tarpath=old/'swift.tar.gz'; sig=old/'swift.sig'; key=old/'swift.asc'
+        need(all(p.is_file() and not p.is_symlink() and p.stat().st_uid==os.getuid() for p in (tarpath,sig,key)),'SWIFT_CACHE_MISSING')
+        report['swift_archive_sha256']=digest(tarpath)
+        # Reverify the cached archive with the original pinned release key below.
         gpg=shutil.which('gpg',path=PATH); need(gpg,'GPG_MISSING')
         ghome=job/'gnupg'; ghome.mkdir(mode=0o700)
         args=[gpg,'--no-options','--batch','--no-autostart','--homedir',str(ghome)]
@@ -574,12 +382,14 @@ def work(job, limit):
         swift=installed/'usr/bin/swift'; need(swift.is_file(),'SWIFT_MISSING')
         env['PATH']=str(swift.parent)+':'+PATH
         swift_version(run('version',[swift,'--version'],secs=30).read_text())
+        flags=prepare_rpms(job,run,report,check)
+        write_clang_cfg(swift.parent,job/'rpm-prefix'); report['clang_cfg']=True
         smoke=job/'smoke'; smoke.mkdir(); (smoke/'Tests'/'SmokeTests').mkdir(parents=True); (smoke/'Sources'/'CSQLite').mkdir(parents=True)
         (smoke/'Package.swift').write_text('// swift-tools-version: 6.0\nimport PackageDescription\nlet package = Package(name:"Smoke", targets:[.systemLibrary(name:"CSQLite"), .testTarget(name:"SmokeTests",dependencies:["CSQLite"])])\n')
         (smoke/'Sources'/'CSQLite'/'module.modulemap').write_text('module CSQLite [system] { header "shim.h" link "sqlite3" export * }\n')
         (smoke/'Sources'/'CSQLite'/'shim.h').write_text('#include <sqlite3.h>\n')
         (smoke/'Tests'/'SmokeTests'/'Smoke.swift').write_text('import Testing\nimport Foundation\nimport CSQLite\n@Test func smoke() { #expect(sqlite3_libversion_number() > 0); let t = TimeZone(identifier:"Europe/Berlin")!; #expect(t.secondsFromGMT(for:Date(timeIntervalSince1970:0)) == 3600) }\n')
-        smoke_text=run('smoke',[swift,'test','--jobs','4'],cwd=smoke,secs=240).read_text()
+        smoke_text=run('smoke',[swift,'test','--jobs','4',*flags],cwd=smoke,secs=240).read_text()
         need(re.search(r'Test run with 1 test .*passed',smoke_text) and '✘' not in smoke_text,'SMOKE_MARKER')
         report['swift_smoke_passed']=True
         git=shutil.which('git',path=PATH) or str(root()/'research-conda/bin/git')
@@ -590,8 +400,8 @@ def work(job, limit):
         run('git_checkout',[git,'-c','core.hooksPath=/dev/null','checkout','--detach','FETCH_HEAD'],cwd=app,secs=90)
         need(run('git_pin',[git,'rev-parse','HEAD'],cwd=app,secs=15).read_text().strip()==APP,'APP_PIN')
         report['generator_blobs']={p:blob(app/p) for p in GEN}
-        run('build',[swift,'build','--build-tests','--jobs','4'],cwd=app,secs=1200)
-        klog=run('k0',[swift,'test','--skip-build','--filter','RandomLibraryTests'],cwd=app,secs=600,extra={'ALBUMIST_STRESS_SEEDS':'300','SWT_EXPERIMENTAL_MAXIMUM_PARALLELIZATION_WIDTH':'4'})
+        run('build',[swift,'build','--build-tests','--jobs','4',*flags],cwd=app,secs=1200)
+        klog=run('k0',[swift,'test','--skip-build','--filter','RandomLibraryTests',*flags],cwd=app,secs=600,extra={'ALBUMIST_STRESS_SEEDS':'300','SWT_EXPERIMENTAL_MAXIMUM_PARALLELIZATION_WIDTH':'4'})
         report['k0']=result_summary(klog)
         need(report['k0']['summary_passed'] and report['k0']['seed_count_proven'] and report['k0']['failed_markers']==0,'K0_EVIDENCE_INCOMPLETE')
         report['status']='K0_PASSED'
@@ -599,6 +409,10 @@ def work(job, limit):
         report['reason']=str(e)
     except (OSError,ValueError,subprocess.SubprocessError,tarfile.TarError) as e:
         report['reason']='WORK_'+type(e).__name__.upper()
+    if report['status']!='K0_PASSED' and 'error_log' not in report:
+        logs=sorted((p for p in job.glob('*.log') if p.name not in ('supervisor.log','worker.log')),key=lambda p:p.stat().st_mtime_ns)
+        if logs:
+            last=logs[-1];report['error_log']={'step':last.stem,'tail':error_tail(last)}
     report['utc']=stamp()
     atomic(job/'work-result.json',report)
     return 0 if report['status']=='K0_PASSED' else 75

@@ -6,7 +6,7 @@ from pathlib import Path
 import pwd
 import sys
 
-PIN = '5271cb640cbf2bfda135acd980df5f64c52b8846'
+PIN = 'a0691bceaaa7b67c32daede9cac556c0aa78f54e'
 if __name__ == '__main__':
     if os.getuid() == 0: sys.exit(75)
     job = Path(pwd.getpwuid(os.getuid()).pw_dir)/'.albumist-oci'/'a133-lean-install-v2'
