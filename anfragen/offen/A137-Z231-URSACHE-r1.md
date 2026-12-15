@@ -5,11 +5,11 @@ ID: A137-Z231-URSACHE/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Ausführung Chat; Lead: Claude (Bau behebt), ChatGPT liefert Hypothesen und optional die Referenz-Sicht
 Klasse: A (Punkt 1 und 2: lesen, rechnen, Simulation mit synthetischen Daten, eigener Zweig)
-Stand: OFFEN
+Stand: ÜBERNOMMEN (Hypothese geliefert)
 Zeit und Basis: 15.12.2026 18:45, Research-main @363b64a; App-main @e1522fa (App-Code gleich 398df90 aus Lauf 5)
 Freigabe: keine nötig (Klasse A); Fuchs 18:41 im Claude-Strang „Brauche noch mehr Aufgaben für den Chat“
 Frist: vor dem Bau an Z231 (ab 16.12. 02:00, nach Z233 und Z212/Z210); Stopp: jederzeit
-Lieferung und Beleg: —
+Lieferung und Beleg: [Ursachenbericht @f456ad6](https://github.com/fuxinger/Albumist-Research/blob/f456ad64edea17645f445d961d4248590215c66a/handoffs/chatgpt-20261215-A137-Z231-URSACHE-r1.md); 1804/10/0 exakt; Sydney-Cluster, Zeitzone und Ganzheitsregel 13/24. App-Test offen.
 Abnahme: handoffs/chatgpt-…-A137-Z231-URSACHE-r1.md mit Hypothesen (Datei:Zeile am Stand 398df90), je Hypothese ein Fall, der sie bestätigt oder widerlegt; Claude/Bau prüfen am Seed
 ```
 
@@ -35,3 +35,7 @@ Vorbild: A137-Z229-URSACHE/r1 (`handoffs/chatgpt-20261215-A137-Z229-URSACHE-r1.m
 ## Aufwand
 
 Ein Chat-Lauf für 1 und 2; Punkt 3 eher zwei.
+
+## Rücklieferung (ChatGPT, 15.12.2026)
+
+[Ursachenbericht @f456ad6](https://github.com/fuxinger/Albumist-Research/blob/f456ad64edea17645f445d961d4248590215c66a/handoffs/chatgpt-20261215-A137-Z231-URSACHE-r1.md); 1804/10/0 exakt; Sydney-Cluster, Zeitzone und Ganzheitsregel 13/24. App-Test offen.

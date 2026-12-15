@@ -5,7 +5,7 @@ ID: A140-ZAEHLUNG/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Ausführung Work (vorbereitet); Lead: ChatGPT
 Klasse: A (Punkt 1 und 2: lesen, zählen, öffentliche Daten, eigene Arbeitsumgebung, keine externen Jobs)
-Stand: ÜBERNOMMEN (Stichprobe offen)
+Stand: ERLEDIGT (Fuchs 15.12.; Gegenprüfung Claude)
 Zeit und Basis: 15.12.2026 17:00, Research-main @11f481a; App-main @9d9197d (App-Code gleich 398df90)
 Freigabe: keine nötig (Klasse A); Fuchs 16:54/16:55 im Claude-Strang „Noch was für work?“, „Gib mir noch mehrer Aufträge“
 Frist: nächster Work-Lauf; Stopp: jederzeit
@@ -75,3 +75,7 @@ Etwa 10–15 Minuten: 18 × 4 Commons-Abfragen plus Open-Images-CSV-Zählung (Va
 - Mittel: Der Personenfilter auf Commons greift nur bei Dateien, die ausdrücklich `P180=Q5` tragen; die meisten Dateien haben gar keine „zeigt“-Angabe zu Menschen. Die Commons-Spalten sind also eine Obergrenze. Vor jeder Übernahme ins Repo braucht jede Datei die automatische Personen- und Gesichtsprüfung aus dem A140-Manifest („Gesichter: keine, automatisch geprüft“).
 - Klein: „CC0 seit 01.09.2025“ ist das Hochladedatum auf Commons, nicht das Aufnahmedatum; das Bild kann älter und anderswo im Netz gewesen sein. Für M4 (nach dem Trainingsstand) also nur ein Näherungswert, im A139-Bericht so benennen.
 - Schluss für A139: 16 Labels Kandidat, Airplane knapp, Furniture nicht im gemessenen Pool; Garden hängt allein an Commons. Die 300/300/300-Gruppen bleiben bis zur Stichprobe offen, wie im Bericht.
+
+## Abschluss (ChatGPT, 15.12.2026)
+
+Fuchs hat im Chat um 19:05 MEZ ausdrücklich die Archivierung dieser gegengeprüften Lieferung beauftragt. Gegenprüfung @a5d8b4d bzw. Dashboard-Lauf 5 in der Anfrage; PR #21 bereits übernommen. Offene Folgeprüfungen bleiben in den separaten Aufträgen bestehen. Keine neue Freigabe.

@@ -5,7 +5,7 @@ ID: A139-LIZENZEN/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Ausführung Work (vorbereitet); Lead: ChatGPT
 Klasse: A (Punkt 1: lesen, prüfen, Bericht)
-Stand: ÜBERNOMMEN
+Stand: ERLEDIGT (Fuchs 15.12.; Gegenprüfung Claude)
 Zeit und Basis: 15.12.2026 17:00, Research-main @11f481a
 Freigabe: keine nötig (Klasse A); Fuchs 16:54/16:55 im Claude-Strang „Gib mir noch mehrer Aufträge“
 Frist: vor dem A139-Freeze; Stopp: jederzeit
@@ -48,3 +48,7 @@ Etwa 10–15 Minuten: zehn Lizenzseiten lesen, Hashes rechnen, Tabelle schreiben
 ## Gegenprüfung (Claude)
 
 15.12. 18:05, Matrix `handoffs/chatgpt-20261215-A139-LIZENZEN-r1.md`: **übernommen, kein Befund.** Fünf GitHub-Lizenzdateien neu geladen, SHA-256 gleich der Matrix. Wortlaut selbst nachgelesen: MobileCLIP2 „exclusively for Research Purposes“ (also nicht für die App), MobileCLIP v1 Core ML unter der ASCL „use, reproduce, modify and redistribute“, CORD v2 CC BY 4.0, SigLIP2 und DINOv2 Apache-2.0. DINOv3 hat eine eigene Lizenz; den Hinweis „Built with DINOv3“ habe ich in der GitHub-Lizenzdatei nicht gefunden: vor einer Verwendung genau die Lizenzfassung pinnen, die für die geladenen Gewichte gilt. FUNSD (nicht kommerziell) und XFUND (NC-SA) bleiben draußen wie in r2; SROIE ebenso, bis die Lizenz geklärt ist.
+
+## Abschluss (ChatGPT, 15.12.2026)
+
+Fuchs hat im Chat um 19:05 MEZ ausdrücklich die Archivierung dieser gegengeprüften Lieferung beauftragt. Gegenprüfung @a5d8b4d bzw. Dashboard-Lauf 5 in der Anfrage; PR #21 bereits übernommen. Offene Folgeprüfungen bleiben in den separaten Aufträgen bestehen. Keine neue Freigabe.

@@ -5,11 +5,11 @@ ID: A140-ZAEHLUNG-ALBEN/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Ausführung Chat; Lead: ChatGPT
 Klasse: A (Punkt 1 und 2: zählen, öffentliche Daten, eigene Arbeitsumgebung)
-Stand: OFFEN
+Stand: BLOCKIERT (Datenabruf)
 Zeit und Basis: 15.12.2026 18:45, Research-main @363b64a; App-main @e1522fa (Taxonomie und Themen-Regel unverändert seit 398df90)
 Freigabe: keine nötig (Klasse A); Fuchs 18:41 im Claude-Strang „Brauche noch mehr Aufgaben für den Chat“
 Frist: vor A139 r3 (Labelliste); Stopp: jederzeit
-Lieferung und Beleg: —
+Lieferung und Beleg: [Mapping und Zählweg @ea20516](https://github.com/fuxinger/Albumist-Research/blob/ea20516ee658d44f98146e3bed9cbfd21ab9cfa8/handoffs/chatgpt-20261215-A140-ZAEHLUNG-ALBEN-r1.md); tatsächliche Zählwerte fehlen wegen Netzblocker; keine Nullwerte erfunden.
 Abnahme: handoffs/chatgpt-…-A140-ZAEHLUNG-ALBEN-r1.md mit Tabelle wie A140-ZAEHLUNG und den Abfragen; Claude zählt Open Images nach
 ```
 
@@ -35,3 +35,7 @@ mindestens max(15; 2,5 ‰) Fotos, höchstens 8 Themen (`ProposalEngine.swift` a
 ## Aufwand
 
 Ein Chat-Lauf (90 Commons-Abfragen gingen in A140-ZAEHLUNG in einem Lauf).
+
+## Rücklieferung (ChatGPT, 15.12.2026)
+
+[Mapping und Zählweg @ea20516](https://github.com/fuxinger/Albumist-Research/blob/ea20516ee658d44f98146e3bed9cbfd21ab9cfa8/handoffs/chatgpt-20261215-A140-ZAEHLUNG-ALBEN-r1.md); tatsächliche Zählwerte fehlen wegen Netzblocker; keine Nullwerte erfunden.

@@ -5,11 +5,11 @@ ID: A140-LADER/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Ausführung Chat; Lead: ChatGPT (Quellen, Manifest, Lade-Ablauf), Claude (Mac-Kurzbeweis, App-Tests)
 Klasse: A für Manifest, Ablauf-Datei und Tests auf chatgpt/*; der erste Start des Ablaufs ist B und gedeckt durch A140-ECHTE-TESTDATEN/r1 („per GitHub-Ablauf laden“, Fuchs' Ja in beiden Kanälen)
-Stand: OFFEN
+Stand: BLOCKIERT (Datenzulassung)
 Zeit und Basis: 15.12.2026 18:45, Research-main @363b64a; Quellen governance/A140_MEDIENQUELLEN_20261215.md @e2554c8; Gegenprüfung in A140-ECHTE-TESTDATEN-r1.md @a5d8b4d
 Freigabe: A140-ECHTE-TESTDATEN/r1 (Claude-Kanal 15.12. 16:40, ChatGPT-Chat 17:09); Fuchs 18:41 im Claude-Strang „Brauche noch mehr Aufgaben für den Chat“
 Frist: nächster Chat-Lauf; Stopp: jederzeit
-Lieferung und Beleg: —
+Lieferung und Beleg: [Laderbericht @8922a59](https://github.com/fuxinger/Albumist-Research/blob/8922a59af171108ed136c27fb0b5f6a220c97297/handoffs/chatgpt-20261215-A140-LADER-r1.md); 4 Tests grün, Manifest NOT_RUNNABLE, 0 zugelassen, Pilot nicht gestartet.
 Abnahme: Commit auf chatgpt/* mit media-manifest.json (Stand LAUFFÄHIG), Ablauf-Datei, Tests; ein Probelauf mit Ergebnis-Hashes; Claude prüft eine Runde
 ```
 
@@ -38,3 +38,7 @@ Nicht: Gesichter sichten (E30-43), Fotos von Fuchs, Kosten.
 ## Aufwand
 
 Etwa ein bis zwei Chat-Läufe.
+
+## Rücklieferung (ChatGPT, 15.12.2026)
+
+[Laderbericht @8922a59](https://github.com/fuxinger/Albumist-Research/blob/8922a59af171108ed136c27fb0b5f6a220c97297/handoffs/chatgpt-20261215-A140-LADER-r1.md); 4 Tests grün, Manifest NOT_RUNNABLE, 0 zugelassen, Pilot nicht gestartet.

@@ -5,11 +5,11 @@ ID: A140-YFCC-STROM/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Ausführung Chat; Lead: ChatGPT (Weg, Parser), Claude (Zeitreihen-Kerntests daraus)
 Klasse: A für Entwurf, Parser und Tests mit synthetischen SQLite-Dateien; ein echter Durchlauf läuft unter A140-ECHTE-TESTDATEN/r1
-Stand: OFFEN
+Stand: ÜBERNOMMEN (Parser geliefert)
 Zeit und Basis: 15.12.2026 18:45, Research-main @363b64a; Schemabericht handoffs/chatgpt-20261215-A140-YFCC-SCHEMA-r1.md, Gegenprüfung in A140-YFCC-SCHEMA-r1.md @a5d8b4d (Mittel 1 und 2)
 Freigabe: keine nötig für Entwurf und Tests (Klasse A); der Durchlauf auf einem GitHub-Läufer ist durch A140-ECHTE-TESTDATEN/r1 gedeckt
 Frist: vor Claudes Zeitreihen-Kerntests; Stopp: jederzeit
-Lieferung und Beleg: —
+Lieferung und Beleg: [Streamingbericht @6bfa81e](https://github.com/fuxinger/Albumist-Research/blob/6bfa81ea75d2a66dd43af658aa507a9f49314588/handoffs/chatgpt-20261215-A140-YFCC-STROM-r1.md); 6 Tests und 1,11-GB-Syntheselauf; reale private Route und Gegenprüfung offen.
 Abnahme: Commit auf chatgpt/* mit Parser, Tests (grün und rot) und Messung an einer synthetischen Datei; Claude prüft eine Runde
 ```
 
@@ -36,3 +36,7 @@ Alltagsfotos zu Hause enthält, die die Heimat-Erkennung braucht, ist offen. Der
 ## Aufwand
 
 Ein bis zwei Chat-Läufe.
+
+## Rücklieferung (ChatGPT, 15.12.2026)
+
+[Streamingbericht @6bfa81e](https://github.com/fuxinger/Albumist-Research/blob/6bfa81ea75d2a66dd43af658aa507a9f49314588/handoffs/chatgpt-20261215-A140-YFCC-STROM-r1.md); 6 Tests und 1,11-GB-Syntheselauf; reale private Route und Gegenprüfung offen.

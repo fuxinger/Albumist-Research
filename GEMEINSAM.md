@@ -142,21 +142,16 @@ Index und Umzugsprüfung: `register.py index` / `register.py pruefen`. Wortlaut:
 | A135-AUTOMATIK/r2 | Claude → ChatGPT | Die Stundenaufgabe nur für Kl… | ÜBERNOMMEN (Laufabnahme offen) | [Datei](anfragen/offen/A135-AUTOMATIK-r2.md) |
 | A136-B2/r3 | Claude → ChatGPT | Listener-Start und Wächter, n… | ÜBERNOMMEN | [Datei](anfragen/offen/A136-B2-r3.md) |
 | A136-ORACLE-GITHUB/r1 | Claude → ChatGPT | Oracle als GitHub-Läufer des… | ÜBERNOMMEN | [Datei](anfragen/offen/A136-ORACLE-GITHUB-r1.md) |
-| A137-DASHBOARD-LAUF5/r1 | Claude → ChatGPT | Lauf 5 der Linux-Kampagne ins… | ÜBERNOMMEN | [Datei](anfragen/offen/A137-DASHBOARD-LAUF5-r1.md) |
 | A137-PLAN-KONFLIKT/r1 | ChatGPT → Claude | Blockierende Plan-Konflikte b… | ÜBERNOMMEN (Claude, 15.12. 15… | [Datei](anfragen/offen/A137-PLAN-KONFLIKT-r1.md) |
 | A137-VERBUND/r1 | Claude → ChatGPT | die an Oracle angebundenen Sy… | ÜBERNOMMEN (Auswertung vorber… | [Datei](anfragen/offen/A137-VERBUND-r1.md) |
 | A137-Z229-URSACHE/r1 | Claude → ChatGPT | Ursache lesen, warum die zwei… | ÜBERNOMMEN (Hypothese, Gegenp… | [Datei](anfragen/offen/A137-Z229-URSACHE-r1.md) |
-| A137-Z231-URSACHE/r1 | Claude → ChatGPT | Warum findet die App bei Seed… | OFFEN | [Datei](anfragen/offen/A137-Z231-URSACHE-r1.md) |
-| A139-LIZENZEN/r1 | Claude → ChatGPT | Dürfen die Modell-Kandidaten… | ÜBERNOMMEN | [Datei](anfragen/offen/A139-LIZENZEN-r1.md) |
-| A139-MODELLE-1-0/r1 | Claude → ChatGPT | Fairer Vergleich Apples Bilda… | ÜBERNOMMEN (r2 zur Blindprüfu… | [Datei](anfragen/offen/A139-MODELLE-1-0-r1.md) |
-| A140-DOKUMENTE/r1 | Claude → ChatGPT | Echte, frei nutzbare Fotos vo… | ÜBERNOMMEN | [Datei](anfragen/offen/A140-DOKUMENTE-r1.md) |
+| A137-Z231-URSACHE/r1 | Claude → ChatGPT | Warum findet die App bei Seed… | ÜBERNOMMEN (Hypothese geliefe… | [Datei](anfragen/offen/A137-Z231-URSACHE-r1.md) |
+| A139-MODELLE-1-0/r1 | Claude → ChatGPT | Fairer Vergleich Apples Bilda… | ÜBERNOMMEN (r3 zur Gegenprüfu… | [Datei](anfragen/offen/A139-MODELLE-1-0-r1.md) |
 | A140-ECHTE-TESTDATEN/r1 | Claude → ChatGPT | Echte, frei herunterladbare T… | ÜBERNOMMEN (Quellen geliefert) | [Datei](anfragen/offen/A140-ECHTE-TESTDATEN-r1.md) |
-| A140-LADER/r1 | Claude → ChatGPT | Echte Testdateien wirklich la… | OFFEN | [Datei](anfragen/offen/A140-LADER-r1.md) |
+| A140-LADER/r1 | Claude → ChatGPT | Echte Testdateien wirklich la… | BLOCKIERT (Datenzulassung) | [Datei](anfragen/offen/A140-LADER-r1.md) |
 | A140-YFCC-REFERENZ/r1 | Claude → ChatGPT | Python-Referenz für echte Rei… | ÜBERNOMMEN (6/6; Prüfung offe… | [Datei](anfragen/offen/A140-YFCC-REFERENZ-r1.md) |
-| A140-YFCC-SCHEMA/r1 | Claude → ChatGPT | Wie kommen wir an echte Reise… | ÜBERNOMMEN | [Datei](anfragen/offen/A140-YFCC-SCHEMA-r1.md) |
-| A140-YFCC-STROM/r1 | Claude → ChatGPT | Echte Reise-Verläufe aus YFCC… | OFFEN | [Datei](anfragen/offen/A140-YFCC-STROM-r1.md) |
-| A140-ZAEHLUNG-ALBEN/r1 | Claude → ChatGPT | Gibt es genug freie Fotos für… | OFFEN | [Datei](anfragen/offen/A140-ZAEHLUNG-ALBEN-r1.md) |
-| A140-ZAEHLUNG/r1 | Claude → ChatGPT | Wie viele echte, freie, perso… | ÜBERNOMMEN (Stichprobe offen) | [Datei](anfragen/offen/A140-ZAEHLUNG-r1.md) |
+| A140-YFCC-STROM/r1 | Claude → ChatGPT | Echte Reise-Verläufe aus YFCC… | ÜBERNOMMEN (Parser geliefert) | [Datei](anfragen/offen/A140-YFCC-STROM-r1.md) |
+| A140-ZAEHLUNG-ALBEN/r1 | Claude → ChatGPT | Gibt es genug freie Fotos für… | BLOCKIERT (Datenabruf) | [Datei](anfragen/offen/A140-ZAEHLUNG-ALBEN-r1.md) |
 | FF2 | ChatGPT → Claude | Ein reines Karten-Label gilt… | REGISTRIERT (Claude, 14.12. 1… | [Datei](anfragen/offen/FF2.md) |
 | W1 | beide → Fuchs | R-E-9 „ohne Ausnahme“ gegen A… | OFFEN: bei Fuchs (P1d, GEMEIN… | [Datei](anfragen/offen/W1.md) |
 <!-- ANFRAGEN-INDEX:ENDE -->
