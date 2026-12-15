@@ -83,6 +83,7 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Ältere Zeilen wörtlic
 | 15.12. 06:50 | Tipp „Beide Regeln übernehmen“: „Bau läuft immer“, „Ein Ja pro Ziel“ (Wortlaut App-PR #138) | E30-55, E30-56 | Bau stoppt nie wegen Infra; ein Ja gilt für alle Fassungen einer ID bei gleichem Umfang, Kosten, Rechten, Ende; ChatGPT-Kanal braucht Fuchs’ Satz dort |
 | 15.12. 04:54 bis 05:15 | „Die angebunden Systeme an Oracle … sinnvoll nutzen“, „Ja zu A137-VERBUND/r1“, dann „Ja zu R-FORSCHUNG/r1 und A137-VERBUND/r1: … keine privaten Fotos oder Daten.“ | A137 | frei in beiden Kanälen (ChatGPT 05:07 @4103826); Claude baut die Linux-Kampagnen |
 | 15.12. 04:12 | „Ja zu A136-ORACLE-GITHUB/r1 mit Pilot-Ja: …; gilt bis 06.01.2027, 23:59 Uhr.“ | A136 | Claude-Kanal bestätigt (ChatGPT-Chat: Block @7b20afd) |
+| 15.12. 16:20 / 16:22 | „Nein das soll alles noch nach 1.0“; Karten-Tipp „Auch eigene KI-Modelle prüfen“ (Option: Apples Bildanalyse fair gegen SigLIP2/DINOv2, nur bei klarem Vorteil Ausnahme als Entwurf) | E30-57, A139 | [A139-MODELLE-1-0/r1](anfragen/offen/A139-MODELLE-1-0-r1.md); 1.0-Umfang unverändert |
 
 ### 1b Im ChatGPT-Chat gesagt (pflegt ChatGPT)
 
@@ -148,6 +149,7 @@ Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfä
 | A137-PLAN-KONFLIKT/r1 | ChatGPT → Claude | Blockierende Plan-Konflikte b… | ÜBERNOMMEN (Claude, 15.12. 15… | [Datei](anfragen/offen/A137-PLAN-KONFLIKT-r1.md) |
 | A137-VERBUND/r1 | Claude → ChatGPT | die an Oracle angebundenen Sy… | ÜBERNOMMEN (Auswertung vorber… | [Datei](anfragen/offen/A137-VERBUND-r1.md) |
 | A137-Z229-URSACHE/r1 | Claude → ChatGPT | Ursache lesen, warum die zwei… | ÜBERNOMMEN (Hypothese, Gegenp… | [Datei](anfragen/offen/A137-Z229-URSACHE-r1.md) |
+| A139-MODELLE-1-0/r1 | Claude → ChatGPT | Fairer Vergleich Apples Bilda… | OFFEN | [Datei](anfragen/offen/A139-MODELLE-1-0-r1.md) |
 | FF2 | ChatGPT → Claude | Ein reines Karten-Label gilt… | REGISTRIERT (Claude, 14.12. 1… | [Datei](anfragen/offen/FF2.md) |
 | W1 | beide → Fuchs | R-E-9 „ohne Ausnahme“ gegen A… | OFFEN: bei Fuchs (P1d, GEMEIN… | [Datei](anfragen/offen/W1.md) |
 <!-- ANFRAGEN-INDEX:ENDE -->
