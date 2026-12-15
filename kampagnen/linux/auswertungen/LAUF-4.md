@@ -9,7 +9,7 @@ Sechs Original-ZIPs vollständig gegen GitHub-SHA256 und CRC geprüft, 21 Blockl
 | x64 | 10000 | 10000 | 0 | 4234,8 | 2,3614 | 179 |
 | ARM | 10000 | 9999 | 1 | 3538,6 | 2,8260 | 174 |
 
-20.000 neue Seeds, 120 wiederholte Regression-Ausführungen, 20.120 Primärfälle. Gegenprobe x64: Seed 175182 + sechs Regressionen, 7 Fälle in 4,6 s; derselbe rote Seed und dieselbe Regel, zweiter Lauf erzeugt andere Vorschlags-IDs (RandomLibraryTests.swift:213). Keine zusätzliche neue Seed-Zählung. Der Befund ist auf zwei Architekturen bestätigt; Ursachenanalyse, Oracle-Gegenprobe und App-Korrektur nicht Teil dieser Auswertung. Claude meldet den Fund beim Bau. Über Läufe 1–4 kumulativ 80.000 neue Seeds, 79.999 grün, 1 bestätigt rot, 420 wiederholte Regression-Ausführungen in Primärläufen. Verschiedene App-Pins, keine Aussage zum Gesamtprodukt.
+20.000 neue Seeds, 120 wiederholte Regression-Ausführungen, 20.120 Primärfälle. Gegenprobe x64: Seed 175182 + sechs Regressionen, 7 Fälle in 4,6 s; derselbe rote Seed und dieselbe Regel, zweiter Lauf erzeugt andere Vorschlags-IDs (RandomLibraryTests.swift:213). Keine zusätzliche neue Seed-Zählung. Der Befund ist auf zwei Architekturen bestätigt; Ursachenanalyse, Oracle-Gegenprobe und App-Korrektur nicht Teil dieser Auswertung. Claude ordnet den Fund **Z229** zu (A137-DASHBOARD-LAUF4/r1). Regel „zweite Analyse gleich“, primär ARM, Gegenprobe x64. [Befundannotation für die Anzeige](49525308357-1-befunde.json), getrennt von der unveränderten Deepnote-Ausgabe. Über Läufe 1–4 kumulativ 80.000 neue Seeds, 79.999 grün, 1 bestätigt rot, 420 wiederholte Regression-Ausführungen in Primärläufen. Verschiedene App-Pins, keine Aussage zum Gesamtprodukt.
 
 ## Korrektur des Auswertungsvertrags
 

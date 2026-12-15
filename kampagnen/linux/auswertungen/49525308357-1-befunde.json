@@ -1,0 +1,27 @@
+{
+  "schema": "a137-finding-annotations/1",
+  "run": "49525308357",
+  "attempt": "1",
+  "app_commit": "398df90a321d01e622640f4dcf0b2e09e34871c5",
+  "summary_blob": "5b5463da2c104f6b71d87fb0523ab46f4f982b59",
+  "findings": [
+    {
+      "seed": 175182,
+      "primary_arch": "arm",
+      "counter_arch": "x64",
+      "stage": "bestätigt",
+      "rule_label": "zweite Analyse gleich",
+      "source_location": "Tests/AlbumistEngineTests/RandomLibraryTests.swift:213",
+      "app_finding_id": "Z229",
+      "app_status": "beim Bau; Ursache/Behebung nicht abgenommen",
+      "annotation_source": "anfragen/offen/A137-DASHBOARD-LAUF4-r1.md",
+      "annotation_source_commit": "ceee4f0953b56946845ce50b1328a672a2474107"
+    }
+  ],
+  "limits": [
+    "Dated annotation, not live issue status",
+    "No Oracle or product acceptance",
+    "Counterprobe not a new primary seed",
+    "Separate companion; verified Deepnote summary unchanged"
+  ]
+}
