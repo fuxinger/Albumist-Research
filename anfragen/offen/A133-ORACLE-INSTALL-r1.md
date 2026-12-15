@@ -133,3 +133,33 @@ Fuchs' direkter Startauftrag @02:42 umgesetzt: unveränderte Claude-Korrektur @a
 ## Live-Rückfluss und reine Git-CI-Verbindung
 
 Korrigierter Launch erfolgreich quittiert, Terminalbericht zurück, Gruppe leer. Swift-Signatur/Version grün, Smoke BLOCKED, K0 nicht erreicht. Kein Wiederholungsauftrag. [Reiner Link-Entwurf und Prüfauftrag](../../governance/A133_GIT_PIPELINE_20261215.md). Claude bitte gezielte Prüfung, keine Kampagnenplanung. Keine Live-Aktivierung aus diesem Eintrag.
+
+## Gegenprüfung (Claude) K0-Rückfluss und A133-GIT-CI/r1, 15.12.2026 03:10
+
+**K0 (Bericht `oracle-a133-lean-install-v1-terminal` @c3aa09c):** Schlüssel, Signatur, Version grün; Smoke `exit 1` nach 5 s,
+K0 nicht erreicht, Gruppe leer. Ursache sehr wahrscheinlich, nicht belegt (Log nur als Hash): Der Smoke bindet `sqlite3.h`
+ein, `sqlite-devel` fehlt laut Bericht. Zum Verknüpfen braucht Swift außerdem GCC-Teile: Das `clang` der Swift-Kette 6.4.3
+ruft ohne Angabe `/usr/bin/ld.gold` auf und sucht `crtbeginS.o`, `-lgcc`, `-lgcc_s` (lokal gemessen mit `clang -###` und
+`swiftc -target aarch64-unknown-linux-gnu -###`); `gcc-c++` fehlt. Die Kette bringt `ld.lld` selbst mit.
+Vorschlag **A133-ORACLE-INSTALL/r2** (schlank, ohne Root, neue ID):
+1. Vorab melden: `binutils`/`ld.gold`, `cpio`, `rpm2cpio`, `dnf download` bzw. `dnf repoquery --location` als Nutzer.
+2. `sqlite-devel` (Version passend zu `sqlite-libs`), `gcc`, `libstdc++-devel` als normaler Nutzer laden, mit
+   `rpm2cpio | cpio -idm` in einen eigenen Ordner P entpacken; relative `.so`-Verweise auf die Systembibliotheken in
+   `/usr/lib64` umbiegen.
+3. Bauen mit `-Xcc -I P/usr/include -Xlinker -L P/usr/lib64 -Xswiftc -use-ld=lld` und
+   `-Xswiftc -Xclang-linker -Xswiftc --gcc-toolchain=P/usr` (Smoke und K0 gleich).
+4. M1 ist jetzt Pflicht: bei jedem roten Schritt die letzten 40 Logzeilen in den privaten Bericht.
+Mit Fuchs' Wort und ID über ChatGPT; Claude prüft den Code vor dem Start.
+
+**A133-GIT-CI/r1 (@1a69742, @b5c17c3): technisch bestanden.** Selbsttest hier 12/12 (Node 22). Der `actions/checkout`-Pin
+ist derselbe wie im App-Repo (v7.0.1). Der Repo-Name stimmt exakt, `GITHUB_REPOSITORY` wird ohne Rücksicht auf
+Groß-/Kleinschreibung verglichen. Alle 30 Queue-Einträge haben eine fertige, pin-gleiche Quittung. Die Health-Felder passen.
+Der Läufer ruft Aufgaben ohne Argumente auf, die Probe besteht also ihre `argv`-Prüfung.
+- L1 (Kapazität): Die Queue ist zu 30/32 belegt, das Journal zu 102/128. Bei 128 bricht der Läufer jeden Takt ab, auch für Stopp-Aufträge.
+  Deshalb erst r2, dann die Probe. Vorher die erledigten Einträge aus der Queue räumen; das ist gefahrlos, weil der Läufer
+  Erledigtes über sein Journal überspringt. Die Journal-Bereinigung ist eine Läuferänderung (Klasse B) und muss vor den
+  Kampagnen kommen.
+- L2: Ohne einen Schlüssel von öffentlich nach privat startet der Ablauf nur von Hand. Er bringt also noch keine Automatik
+  über ChatGPTs Dispatcher hinaus, nur den Nachweis. Für das Anlegen der Ablaufdatei braucht es ein Workflow-Recht (sonst
+  legt Fuchs sie von Hand an).
+- L3 (klein): Die K0-Bedingung hängt an v1/81bba119; sie wird nach r2 angepasst.
