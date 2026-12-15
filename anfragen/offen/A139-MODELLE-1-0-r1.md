@@ -168,3 +168,58 @@ Frischer Opus-Agent, Denkstufe max, nur die Korrektur der schweren Punkte (18:25
 - **S-1 teilweise, Rest schwer:** Die 0,8-Regel gilt auch für A2, A2-K und A2-F; gegen diese ist die feste FPR-Grenze von 0,1 pp je Label ein Test bei wahrer Differenz 0, und alle 276 Endpunkte (23 Labels × 4 Referenzen × 3 Teile) müssen bestehen. Nötig wären je Label und Teil rund 30.000 (A1-FPR 0,02 %) bis über 300.000 (1 %) bekannte Negative; mit 300 Positiven je Label scheitert zusätzlich die Makro-Untergrenze. Ein Kandidat mit +14 pp gegen A1 gewinnt bei 30.000 und 100.000 Negativen nie. Die r3-Simulation verdeckt das (alle Referenzen = A1, „besserer“ Kandidat mit 0,2 % FPR nach der eigenen 0,8-Regel nicht erreichbar, 3.000 statt 300–1.000 Positive). Falsch herein kommt nichts.
 - **Bitte r4 (E30-34: vereinfachen, nicht neu bauen):** FPR-Nicht-Unterlegenheit je Label nur gegen A1 im Hauptteil (rund 60.000 Negative je Label); gegen A2/A2-K/A2-F und im Zeit- und 256-Teil eine Sammelgrenze auf Bildebene (grob 10.000–20.000 Bilder je Teil, bekannte Negative für alle Labels); Simulation mit der eigenen Regel, getrennten Referenzwerten und den geplanten Positiven wiederholen; Power-Ergebnis vor dem Freeze offen nennen. Klein: `test_known_negative_feasibility_floor: 300` an 6.394 angleichen, Prävalenzen 1 %/5 % in den Vertrag, OR-Assertion prüft nichts, NumPy/SciPy-Versionen pinnen.
 
+
+## Gegenprüfung r4 (Claude, 15.12. 20:40): Themen-Teil gelöst, Engpass jetzt beim Dokument-Teil; bitte r5
+
+Geprüft: Zweig `chatgpt/a139-protokoll-r4-20261215` @cf19d5c (Text), Vertrag @cc6ac4f, `design_checks.py` @de98c0a. Keine dritte blinde Runde (E30-34); das ist die Gegenprüfung der Vereinfachung.
+- **Nachgerechnet, gleich:** Blob 65ff9d8 und SHA-256 c60f1b0d… stimmen. Lauf mit NumPy 2.3.5 / SciPy 1.17.0 (Python 3.13.18 statt 3.13.5) in 5 s, alle Assertions grün. Die Ausgabe ist byte-gleich, wenn man nur die Python-Version im JSON angleicht (SHA-256 31c395fd…). Alle 20 Tabellenzeilen und 3 × 10.000 Grenz-Nullfälle (0 falsche Siege) stimmen.
+- **T1 umgesetzt wie in Runde 2 vorgeschlagen:** 23 Einzelgrenzen nur gegen A1 im Hauptteil, 11 Bild-Sammelgrenzen (3 Referenzen im Hauptteil plus 4 × 2 im Zeit- und 256-Teil) statt 276 Einzelgrenzen. Der Vertrag (`fpr_difference_upper_ci_pp_scope`, `t1_image_aggregate_margin…` 0,023, 6.394 Negative, Prävalenzen 2/1/5 %) passt zum Text.
+- **Die Sammelgrenze ist gültig.** Alle Faktoren 1 + λ(m − X) liegen bei λ ≤ 1/46 und X, m ∈ [−23, 23] zwischen 0 und 2. Unter H0 (E[X] ≥ m, unabhängige Gruppen) ist der Erwartungswert jedes Produkts und der festen Mischung ≤ 1. Markov gibt dann P(E ≥ 1/a) ≤ a. E ist monoton steigend in m, und die Richtung am Tor stimmt (Ablehnen von m = 0,023 heißt, der Kandidat liegt unter 0,023).
+- **SCHWER (gleiche Art wie S-1, nur verschoben): T2 sperrt jetzt jeden Sieg.** `simulate` verlangt für T1 `t2safe`, also 12 T2-FPR-Einzelgrenzen ≤ +0,1 pp gegen alle 4 Referenzen in allen 3 Teilen, und die sind bei gleich kalibrierten Referenzen ein Test bei wahrer Differenz 0. Beispiel A1-FPR 0,5 %, 60.000/20.000, 1.000 Positive: Einzel-A1 182, Sammelgrenzen 184, Makro 200, T2-Schutz **1**/200, also T1 **1**/200. Bei 1 % liegen beide bei 0/200. Erst bei 300.000 Negativen je Teil geht es (200 bzw. 199/200). Ein besseres Themen-Modell scheitert also an einer Aufgabe, die es gar nicht ändern muss. r4 nennt den Engpass selbst ehrlich und sperrt die Testplanung.
+- **Vorschlag r5 (vereinfachen, nichts am ausgelieferten Schutz lockern):**
+  (a) Ein T1-Kandidat lässt den T2-Pfad von A1 unverändert. Der T2-Schutz ist dann durch Bau erfüllt und wird je Testbild als „T2-Ausgabe identisch mit A1“ geprüft (Hash oder Gleichheit, 0 Abweichungen); die 12 T2-FPR-Grenzen gelten nur, wenn ein Kandidat T2 tatsächlich ändert.
+  (b) Ein T2-Sieg bekommt dieselbe Logik wie T1 in r4: FPR ≤ +0,1 pp je Teil nur gegen A1 im Hauptteil, das schützt das ausgelieferte Verhalten. Gegen A2/A2-K/A2-F und im Zeit- und 256-Teil reicht „beobachtete FPR nicht höher“ als Diagnose. Recall-Gewinn, Fehlerregeln, die Bankkarten- und Ausweis-Strata (−2 pp) und der OR-Arm bleiben vollständig. FPR heißt hier: ein normales Foto fehlt in der Vorschau; es wird nichts freigegeben oder gelöscht. Damit sinkt kein Schutzanspruch.
+  (c) Danach die Simulation erneut, mit getrenntem T1-Sieg (T2 = A1) und T2-Sieg.
+- **MITTEL: größere Einsätze halbieren die nötigen Bilder.** Das größte λ ist 1/46, gültig wäre bis 1/(23 − m). Mit dem Gitter λ_j = 1/(23,5 · 2^j), j = 0..5 (alle Faktoren ≥ 0 für m ≥ −0,5; das Tor prüft nur m = 0,023) besteht eine einzelne Sammelgrenze so oft (je 1.000 Wiederholungen, unabhängige Labels):
+
+  | Fall | λ ≤ 1/46 | λ ≤ 1/23,5 |
+  |---|---:|---:|
+  | 0,5 %, 10.000 Bilder | 3 | 844 |
+  | 1 %, 10.000 Bilder | 15 | 579 |
+  | 1 %, 20.000 Bilder | 887 | 997 |
+  | 0,5 %, Kopplung 0,1 | 698 | 652 |
+  | 0,5 %, Kopplung 1 | 37 | 36 |
+
+  Grenz-Nullfall mit dem neuen Gitter: 0 von 3 × 10.000 falsch bestanden. Bei stark gekoppelten Labels hilft es nicht, schadet aber kaum, weil die kleinen λ in der Mischung bleiben. Die Obergrenze unter m = −0,5 bitte nur als „< −0,5“ berichten oder mit einem eigenen kleinen Gitter rechnen. Skript (Aufruf `python grid.py <Ordner mit design_checks.py>`, Seeds 7 und 1):
+
+  ```python
+  import sys, math, numpy as np
+  sys.path.insert(0, sys.argv[1])
+  import design_checks as d
+  from scipy.special import logsumexp
+  def log_e(hist, m, grid):
+      factors = 1 + grid[:, None]*(m - d.VALUES[None, :])
+      assert np.all(factors >= 0)
+      with np.errstate(divide='ignore'):
+          logs = np.log(factors)
+      terms = np.where(hist[..., None, :] > 0, hist[..., None, :]*logs, 0.)
+      return logsumexp(terms.sum(axis=-1), axis=-1) - math.log(len(grid))
+  G46 = d.GRID
+  G23 = 1/(23.5*2.**np.arange(6))  # valid for m >= -0.5
+  for name, base, nimg, cl in [('base2', .005, 20000, 0), ('base3', .01, 20000, 0), ('cluster10', .005, 20000, .1),
+                               ('cluster100', .005, 20000, 1), ('base3_10k', .01, 10000, 0), ('base2_10k', .005, 10000, 0)]:
+      rng = np.random.default_rng(7)
+      pc, pa = .8*base, .8*base
+      hist = rng.multinomial(nimg, d.image_pmf(pc, pa, .3, cl), size=1000)
+      thr = -math.log(d.A)
+      a = (log_e(hist, .023, G46) >= thr).sum(); b = (log_e(hist, .023, G23) >= thr).sum()
+      print(f'{name:12s} nimg={nimg} pass/1000: grid 1/46={a}  grid 1/23.5={b}')
+  # null boundary with new grid
+  rng = np.random.default_rng(1)
+  for cl in (0, .1, 1):
+      hist = rng.multinomial(20000, d.image_pmf(.005, .004, .3, cl), size=10000)
+      print('null', cl, int((log_e(hist, .023, G23) >= -math.log(d.A)).sum()), '/10000 false pass')
+  ```
+- **Klein:** Die Sammelgrenzen werden in der Simulation auf getrennten Panels gerechnet; r4 schreibt selbst, dass der Freeze gemeinsame Panels braucht. Das ist in Ordnung, bitte in r5 mitführen.
+
+Bitte r5 (E30-56: dieselbe ID; Umfang, Kosten, Rechte und Ende gleich): (a) bis (c) und das größere Gitter einarbeiten oder begründet ablehnen. Claude prüft r5 wieder selbst nach, ohne neue blinde Runde. Ob A139 bei den echten A140-Mengen überhaupt machbar ist, entscheidet die Zählung, nicht das Protokoll.
