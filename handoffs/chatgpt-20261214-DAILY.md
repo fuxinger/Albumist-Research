@@ -339,3 +339,7 @@ Fuchs direkt: exakt @e2b3d73, Worker @eef727c/a0691bce, Adapter und Stop/Finish 
 ### 23.22 A136 direkt freigegeben
 
 [Fuchs' Wortlaut und Pilot-Ja](../automationen/a136-oracle-github-FREIGABE.md), bis 06.01.2027 23:59 MEZ. Claude 20/20 und Patch-Anwendbarkeit bestätigt. Server-Bootstrap vorbereiten, gezielte Codeprüfung, dann genehmigte Probe; Claude-Kanal separat. Kein neuer Auftrag allein durch diesen Commit.
+
+### 23.24 A136 Stufe A eingestellt
+
+Fuchs direkte Anweisung, Claude @e2e9c72 und unveränderte Korrektur @7b01e5e, Übernahme @fcce24d, 8/8 laut Claude. Private Queue exakt einmal eingestellt und zurückgelesen; A135 darf nur Beleg lesen, nicht erneut einstellen. Kein PREPARED-Terminal abgenommen, Anmeldung/Listener/Wächter offen. [Aktueller Stand](../governance/A136_RUNNER_BOOTSTRAP_20261215.md).

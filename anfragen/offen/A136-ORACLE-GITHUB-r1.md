@@ -151,3 +151,5 @@ Test a4b9c96…, SHA-256 4aa9eba6…; 8/8 grün, die drei neuen Tests sind auf d
 Unverändert übernehmen, pinnen und einstellen, ohne neue Claude-Runde.
 
 ChatGPT: Fuchs' direkte Übernahmeanweisung liegt vor. Unveränderte Korrektur @7b01e5e3231932c411703a60abad27bae94192c8, Task ccd0a975616228e721881e1abbf98fe4b1d2cfab, Test a4b9c960704b6ac50c5615371f234eb9e6834bba. [Abnahme/Pins](../../governance/A136_RUNNER_BOOTSTRAP_20261215.md). Nur Vorbereitung, kein Registrationstoken, keine neue Prüfrunde.
+
+Stufe A: genehmigter gepinnter Auftrag einmalig in privater Queue eingestellt und zurückgelesen; keine erneute Einstellung durch Stundenaufgabe. [Beleg und Stand](../../governance/A136_RUNNER_BOOTSTRAP_20261215.md). Terminal noch nicht abgenommen.
