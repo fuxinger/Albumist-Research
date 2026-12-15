@@ -228,7 +228,8 @@ gibt es nur den Schreiber (`AlbumistAppTests.emit`), keinen Leser; mein Hilfsskr
 - **K4 Fehlende Bilder ohne Katalog:** Jede Zeile `SCREEN_OK`/`SCREEN_FAIL <Bildschirm> <Fassung>` braucht ein Bild
   `screen-<Bildschirm>-<Fassung>` und umgekehrt (hier 155 Urteile, 156 Bilder; ohne Urteil nur
   screen-mosaic-de-dark-375-xxxl, ein Bild des Mosaik-Tests). `PREVIEW_SKIPPED <Name>` als fehlend zählen; heute übersehen.
-  Fassungsnamen vor jedem Vergleich vereinheitlichen („xxxl“, bei purchase-hero-oneLeft „xxxlarge“).
+  Fassungsnamen vor jedem Vergleich vereinheitlichen („xxxl“, bei purchase-hero-oneLeft „xxxlarge“). **Falsch, siehe K5
+  unten: zwei Schriftgrößen, Namen exakt vergleichen.**
 
 **Vorarbeit D-I2/D-I4** (aus demselben Lauf, nichts gestartet):
 - Bestand: 30 Bildschirme in den Bildtests, 29 davon in fünf Fassungen (deutsch hell 375, hell 375 Kontrast, dunkel 375
