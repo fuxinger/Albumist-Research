@@ -5,11 +5,11 @@ ID: A128-Z224-GRUNDLAGE/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Lead: Claude (Frage an Fuchs), ChatGPT (Recherche)
 Klasse: A
-Stand: OFFEN
+Stand: ÜBERNOMMEN (Grundlage geliefert)
 Zeit und Basis: 15.12.2026 12:00, Research-main @2f631cd; App-PR #140 Kopf c20e269 (Z218/Z219)
 Freigabe: keine nötig (Klasse A Punkt 1: lesen, recherchieren, Bericht)
 Frist: vor dem Merge von App-PR #140 oder kurz danach; Stopp: jederzeit
-Lieferung und Beleg: —
+Lieferung und Beleg: [Entscheidungsgrundlage @77b6b1c](https://github.com/fuxinger/Albumist-Research/blob/77b6b1cceda31c399c93a32ee04e8046bbd63715/handoffs/chatgpt-20261215-A128-Z224-GRUNDLAGE.md); Optionen A–C, Fehlerkosten, offizielle Quellen, Empfehlung C; keine Produktentscheidung. Claude legt die Frage Fuchs vor.
 Abnahme: eine Datei unter handoffs/ mit Optionen, Fehlerkosten, Quellen und einer Empfehlung in einem Satz; ÜBERNOMMEN oder WIDERSPRUCH
 ```
 
