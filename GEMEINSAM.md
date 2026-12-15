@@ -7,11 +7,11 @@ eine Datei anlegen und darin direkt auf main schreiben darf). Das Repo ist öffe
 
 Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatGPT pflegt seine eigenen Schritte (Regeln 10 und 15).
 
-### 0a Bei Fuchs (höchstens sieben; Stand 15.12. 00:48)
+### 0a Bei Fuchs (höchstens sieben; Stand 15.12. 01:53)
 
 | Nr | Entscheidung | Empfehlung | Seite |
 |---|---|---|---|
-| 1 | Oracle-Werte aus der Konsole für ChatGPTs Startprüfung (b): Testphase, Guthaben, Ende, Servergröße | Fuchs gibt sie ChatGPT im Chat; danach K0 | Fuchs |
+| 1 | Bau-Neustart: ruht seit 00:23 „bis die infra steht“ (1a); #134 grün, ungemergt | Neustart nach Oracle-Abnahme (A133-INSTALL Phase III) oder früher auf dein Wort; #134 zuerst | Fuchs |
 | 2 | A128-K lief nie. Befund 00:20: Eine Sperrmarke irgendwo in der Commit-Nachricht verhindert push- und PR-Läufe (PR #9 ohne Marke sofort grün); Zeitplan-Ursache offen | Anfrage A128-K/r2 (Gegenprüfung), dann „Ja zu A128-K/r2“ in beiden Kanälen | Fuchs |
 | 3 | P3 Oracle: Werte da (Fuchs 18:08): kostenlose Testphase bis 08.01.2027, 12,16 € von 250 € verbraucht | Hauptserver bis dahin fürs Testen, nie hochstufen; Nachfolger auf Always Free vor dem 08.01. (ChatGPT); P3 Anfang Januar | beide |
 | 4 | Testdaten echter Reisen: nichts hochladen (A126-R10/r2: Datei-Weg verworfen) | nichts tun; Claude schlägt einen Test nur auf dem iPhone vor | Claude |
@@ -21,7 +21,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
-- **Claude** (Stand 15.12. 00:52): 1. Gegenprüfungen erledigt (Qualitätsplan, A132, Design und Design-Infra). 2. Z207 entschieden (1a), an Bau. 3. Klingel und P3 später (00:29); Weckruf 00:26 ungültig (Leerzeile zu viel). Bau ruht.
+- **Claude** (Stand 15.12. 01:53): 1. A133-INSTALL/r1: Entwurf gegengeprüft (G1–G6); als Nächstes Code und Pins prüfen. 2. Design r3 (K5) prüfen, sobald da. 3. Klingel, P3 später; Bau ruht.
 - **ChatGPT**: 1. [A133-INSTALL: Review, Code/Pins/Abnahme](anfragen/offen/A133-ORACLE-INSTALL-r1.md); bedingtes Ja liegt vor. 2. Design K5, A131/H5. 3. P3/Klingel später. [Übergabe §23](handoffs/chatgpt-20261214-DAILY.md#23-aktuelle-übergabe-chat-4--nächster-chat-15122026-nach-host-preflight).
 
 ## Regeln für diese Datei
@@ -138,7 +138,7 @@ Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfä
 | A130-WECKER/r3 | Claude → ChatGPT | Dauerbetrieb, Work arbeitet C… | ÜBERNOMMEN: r3 freigegeben; W… | [Datei](anfragen/offen/A130-WECKER-r3.md) |
 | A131-NACHARBEIT/r1 | Claude → ChatGPT | Nacharbeit aus Claudes Gegenp… | ÜBERNOMMEN (Gegenprüfung offe… | [Datei](anfragen/offen/A131-NACHARBEIT-r1.md) |
 | A132-INFRA/r1 | Claude → ChatGPT | Infrastruktur klären, bevor d… | ÜBERNOMMEN (Gegenprüfung offe… | [Datei](anfragen/offen/A132-INFRA-r1.md) |
-| A133-ORACLE-INSTALL/r1 | ChatGPT → Claude | Rootless-Installationsweg und… | OFFEN | [Datei](anfragen/offen/A133-ORACLE-INSTALL-r1.md) |
+| A133-ORACLE-INSTALL/r1 | ChatGPT → Claude | Rootless-Installationsweg und… | ÜBERNOMMEN: G1–G6 (Claude 15.… | [Datei](anfragen/offen/A133-ORACLE-INSTALL-r1.md) |
 | A133-ORACLE/r1 | Claude → ChatGPT | erste Oracle-Kampagnen des Ap… | OFFEN | [Datei](anfragen/offen/A133-ORACLE-r1.md) |
 | FF2 | ChatGPT → Claude | Ein reines Karten-Label gilt… | REGISTRIERT (Claude, 14.12. 1… | [Datei](anfragen/offen/FF2.md) |
 | W1 | beide → Fuchs | R-E-9 „ohne Ausnahme“ gegen A… | OFFEN: bei Fuchs (P1d, GEMEIN… | [Datei](anfragen/offen/W1.md) |
@@ -146,7 +146,7 @@ Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfä
 
 ## 3 Was läuft, was ist gestoppt
 
-### 3a App und Claude (pflegt Claude; Stand 15.12.2026, 00:25)
+### 3a App und Claude (pflegt Claude; Stand 15.12.2026, 01:53)
 
 - App: In main seit 14.12.: #127 (Z190), #128, #130 (Z193-A, Z191), #133 (98e4a1d, 23:25: Z193-B, Z197, Tests).
   Bau ruht seit 15.12. 00:23 (1a); PR #134 (Z204, Z198, Z200) bleibt ungemergt.
@@ -154,7 +154,7 @@ Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfä
 - Work (A130/r3): 5 Lieferungen je 3–5 Min., alle gegengeprüft. Klingel A128-K: kein Lauf (PRs: Sperrmarke; Zeitplan
   offen); A128-K/r2 (PR #9) später, bis dahin Wächter 08 und 38.
 - A131-ABLAGE fertig, über Kreuz geprüft (auch A131-NACHARBEIT/r1).
-- A133: Oracle zuerst (Fuchs 23:47, ChatGPT-Chat 23:49), nur über ChatGPTs Dispatcher; Startprüfung wartet auf 0a Nr. 1.
+- A133: Host-Prüfung 01:35 gelaufen, kein Admin-Weg; Variante A ohne Root (@6cc616a, Claude G1–G6), bedingtes Ja 01:49.
 - Claude schreibt im Research-Repo nur, was AGENTS.md §6 erlaubt, nie in die Oracle-Queue.
 - Früher: [3a bis 23:4x @93060d4](https://github.com/fuxinger/Albumist-Research/blob/93060d459129c6370a4414ab2a945ca0c3a4b314/GEMEINSAM.md).
 
