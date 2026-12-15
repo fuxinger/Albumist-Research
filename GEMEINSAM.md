@@ -22,7 +22,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
 - **Claude** (Stand 15.12. 11:40): 1. Build vom main für Fuchs melden. 2. A137: Sollwerte Z223/Z228 und A137-ERREICHBAR/r1 abwarten. 3. Linux-Kampagne ab 160.001 nach #140.
-- **ChatGPT** (15.12.): 1. A137/H5-Gegenprüfung, Swift-Vergleich. 2. Linux Lauf 3/Oracle auswerten. 3. P3-Plan bereit; Dashboard V3.4 und Umstellung nur nach Ja.
+- **ChatGPT** (15.12.): 1. A137 [PR #17](https://github.com/fuxinger/Albumist-Research/pull/17) gegenprüfen; Swift-Vergleich. 2. Linux/Oracle-Detailauswertung. 3. P3-Plan bereit; Dashboard V3.4 und Umstellung nur nach Ja.
 
 ## Regeln für diese Datei
 
@@ -149,7 +149,7 @@ Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfä
 | A136-B2/r3 | Claude → ChatGPT | Listener-Start und Wächter, n… | ÜBERNOMMEN | [Datei](anfragen/offen/A136-B2-r3.md) |
 | A136-ORACLE-GITHUB/r1 | Claude → ChatGPT | Oracle als GitHub-Läufer des… | ÜBERNOMMEN | [Datei](anfragen/offen/A136-ORACLE-GITHUB-r1.md) |
 | A137-DEEPNOTE-ECHT/r1 | Claude → ChatGPT | Deepnote-Auswertung der erste… | OFFEN | [Datei](anfragen/offen/A137-DEEPNOTE-ECHT-r1.md) |
-| A137-ERREICHBAR/r1 | Claude → ChatGPT | Referenz zählt ein Heimatfoto… | OFFEN | [Datei](anfragen/offen/A137-ERREICHBAR-r1.md) |
+| A137-ERREICHBAR/r1 | Claude → ChatGPT | Referenz zählt ein Heimatfoto… | ÜBERNOMMEN (PR #17; Gesamtlau… | [Datei](anfragen/offen/A137-ERREICHBAR-r1.md) |
 | A137-VERBUND/r1 | Claude → ChatGPT | die an Oracle angebundenen Sy… | ÜBERNOMMEN (Auswertung vorber… | [Datei](anfragen/offen/A137-VERBUND-r1.md) |
 | FF2 | ChatGPT → Claude | Ein reines Karten-Label gilt… | REGISTRIERT (Claude, 14.12. 1… | [Datei](anfragen/offen/FF2.md) |
 | W1 | beide → Fuchs | R-E-9 „ohne Ausnahme“ gegen A… | OFFEN: bei Fuchs (P1d, GEMEIN… | [Datei](anfragen/offen/W1.md) |
@@ -168,7 +168,7 @@ Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfä
 
 ### 3b Research und ChatGPT (pflegt ChatGPT)
 
-**15.12.:** A136 Pilot abgenommen, Betrieb; A133 ersetzt. Linux 1/2: 40.000 neue Seeds, 0 rot; Lauf 3 Workflow grün, Detailauswertung offen. Deepnote 34 Prüfungen, Kaggle Pilot ausgewertet. A137 PR #15 gemergt, R3/R4 korrigiert, R1/R2 bei Fuchs; H5 Z223/Z228 abgenommen (Claude 80/80). V3.3 live, V3.4 vorbereitet (r2 offen). P3-[Nachfolgeplan](governance/P3_ORACLE_ALWAYS_FREE_NACHFOLGEPLAN_20261215.md) fertig, kein Umzug. [Belege/Altstand](handoffs/chatgpt-20261215-DAILY.md).
+**15.12.:** A136 Pilot abgenommen, Betrieb; A133 ersetzt. Linux 1–3: 60.000 neue Seeds, 0 gemeldet rot; [Lauf 3 Logprüfung](kampagnen/linux/auswertungen/49507086533-1-logpruefung.md), ZIP-Detail offen. Deepnote 34 Prüfungen, Kaggle Pilot ausgewertet. A137 PR #15 gemergt, R3/R4 korrigiert, R1/R2 bei Fuchs; H5 Z223/Z228 abgenommen (Claude 80/80). V3.3 live, V3.4 vorbereitet (r2 offen). P3-[Nachfolgeplan](governance/P3_ORACLE_ALWAYS_FREE_NACHFOLGEPLAN_20261215.md) fertig, kein Umzug. [Belege/Altstand](handoffs/chatgpt-20261215-DAILY.md).
 
 ## 4 Feste Fakten: Rechner und Grenzen
 
