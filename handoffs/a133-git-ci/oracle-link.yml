@@ -1,0 +1,43 @@
+# DRAFT: destination private Logs repo .github/workflows/oracle-link.yml.
+# Not active here. Copy oracle-link.mjs to .github/scripts/oracle-link.mjs.
+name: Oracle transport pilot
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Send exactly one harmless probe, or read its Git receipt
+        type: choice
+        options: [read, send]
+        default: read
+permissions: {}
+concurrency:
+  group: a133-git-ci-transport
+  cancel-in-progress: false
+jobs:
+  send:
+    if: github.repository == 'fuxinger/Albumist-Research-Logs' && github.ref == 'refs/heads/main' && inputs.mode == 'send'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: node .github/scripts/oracle-link.mjs selftest
+      - run: node .github/scripts/oracle-link.mjs send
+        env:
+          GH_TOKEN: ${{ github.token }}
+  read:
+    if: github.repository == 'fuxinger/Albumist-Research-Logs' && github.ref == 'refs/heads/main' && inputs.mode == 'read'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: node .github/scripts/oracle-link.mjs read
+        env:
+          GH_TOKEN: ${{ github.token }}
