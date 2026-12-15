@@ -78,6 +78,7 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Ältere Zeilen wörtlic
 | 15.12. 16:37, 16:40 | „Und ich will echte Testfälle also echte Testdaten. …“; „Ja zu A140-ECHTE-TESTDATEN/r1: … keine Kosten; bis 21.12.2026, 16:23.“ | A140 | Claude-Kanal frei; [Anfrage](anfragen/offen/A140-ECHTE-TESTDATEN-r1.md) |
 | 15.12. 18:13 (Karte) | „Ja, so in die App“ (R1/R2, Wortlaut 1b 17:55) | E30-58 | Bau: Z232; App-PR #142 |
 | 15.12. 18:33 (Karte) | „Ja zu Z233-MACPROOF“ (kurze Mac-Tests für den Film-Schalter) | Z233 | Bau: mac-proof.yml von Hand/Zweig claude/mac-proof-z233 bis zum Merge, Kosten 0 |
+| 15.12. 20:16 (Karte) | „„Nein“ sichtbar und änderbar“ (Umzug an einen „Nein“-Ort; Umzugsfrage → 1.1) | E30-59 | Bau: Z224; App-PR #143 |
 
 ### 1b Im ChatGPT-Chat gesagt (pflegt ChatGPT)
 
