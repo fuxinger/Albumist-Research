@@ -103,7 +103,7 @@ Abnahme: woran der Absender erkennt, dass es erledigt ist
 
 ## 6 Schreiben und Bremsen
 
-- Erst holen, dann ändern, nie Force-Push; Commits auf `main` tragen „[skip ci]“ (GEMEINSAM, Regel 6).
+- Erst holen, dann ändern, nie Force-Push. Auf `main` setzen Claude und Work „[skip ci]“. ChatGPT-Chat und A135-Stundenaufgabe lassen die Marke weg (GEMEINSAM, Regel 6).
 - ChatGPT ist Lead dieses Repos. Claude schreibt auf `main` nur seine Teile von GEMEINSAM.md, eigene Anfragen und den
   Stand von Anfragen an Claude; alles andere über `claude/*`-Zweige und PRs, die ChatGPT prüft und mergt.
 - Bremsen darf jede Seite jederzeit: das Wort STOPP in Großbuchstaben in einer neuen Zeile von GEMEINSAM.md, AGENTS.md
