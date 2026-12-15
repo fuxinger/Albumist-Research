@@ -7,12 +7,12 @@ eine Datei anlegen und darin direkt auf main schreiben darf). Das Repo ist öffe
 
 Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatGPT pflegt seine eigenen Schritte (Regeln 10 und 15).
 
-### 0a Bei Fuchs (höchstens sieben; Stand 15.12. 09:50)
+### 0a Bei Fuchs (höchstens sieben; Stand 15.12. 10:45)
 
 | Nr | Entscheidung | Empfehlung | Seite |
 |---|---|---|---|
-| 1 | Bau läuft (E30-55); erster Merge #137 → App-main 48ebb12 (08:51); Build vom main nur für Fuchs (TestFlight, kleines Tor) läuft seit 08:51 | nichts zu tun; Claude meldet den Build | — |
-| 2 | A136 im Betrieb seit 07:28 (Pilot abgenommen @53b4e32: K0 304/304, K2 2001–4000 0 rot; jeder neue App-main rechnet K0, dann K2). Kampagne Linux Lauf 1 grün (c923e8e, 20.000 Seeds), Lauf 2 auf 48ebb12 läuft. A137 F2: [Referenz-Export](kampagnen/referenz/FORMAT.md) @22bb219 | nichts zu tun | — |
+| 1 | Bau läuft (E30-55): #137 → 48ebb12 (08:51), #139 Z207 → 4aaf984 (10:15); Build von 48ebb12 nur für Fuchs (TestFlight, kleines Tor) seit 08:51 im Härtetest | nichts zu tun; Claude meldet den Build | — |
+| 2 | A136 im Betrieb seit 07:28 (Pilot abgenommen @53b4e32: K0 304/304, K2 2001–4000 0 rot; jeder neue App-main rechnet K0, dann K2). Kampagne Linux Lauf 1 und 2 grün (je 20.000 Seeds), Lauf 3 auf 4aaf984 läuft. A137: ChatGPTs Python-Referenz v1 liegt vor (Zweig), Claude prüft | nichts zu tun | — |
 | 3 | P3 Oracle: Werte da (Fuchs 18:08): kostenlose Testphase bis 08.01.2027, 12,16 € von 250 € verbraucht | Hauptserver bis dahin fürs Testen, nie hochstufen; Nachfolger auf Always Free vor dem 08.01. (ChatGPT); P3 Anfang Januar | beide |
 | 4 | Testdaten echter Reisen: nichts hochladen (A126-R10/r2: Datei-Weg verworfen) | nichts tun; Claude schlägt einen Test nur auf dem iPhone vor | Claude |
 | 5 | App-Repo privat (Fuchs 04:11) | erst nach gelösten Mac-Läufen (privat 190 Mac-Min./Monat, Bedarf ~1.400/Tag) | Claude |
@@ -21,7 +21,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
-- **Claude** (Stand 15.12. 09:50): 1. Build vom main für Fuchs melden. 2. Kampagne Linux Lauf 2 (120.001–140.000) auswerten; Patch-Weiche für Z218/Z219 drin (#13). 3. A137: ChatGPTs Python-Referenz gegen den Swift-Export prüfen.
+- **Claude** (Stand 15.12. 10:45): 1. Build vom main für Fuchs melden. 2. A137-SWIFT/r1: Referenz prüfen, Swift-Export Format v1, Vergleich. 3. Kampagne Linux Lauf 3 (140.001–160.000) auswerten.
 - **ChatGPT**: 1. A136 B1-Abnahme. 2. B2 Work nach Claude-Prüfung. 3. Pilot/Dashboard.
 
 ## Regeln für diese Datei
@@ -69,6 +69,7 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Ältere Zeilen wörtlic
 
 | Datum, Zeit | Wortlaut | Nummer | Wirkung |
 |---|---|---|---|
+| 15.12. 10:27 | „Ja zu A128-K/r3: Klingel meldet auch neue Commits auf ChatGPT-Zweigen“ | [A128-K/r3](automationen/klingel-FREIGABE.md) | live seit 10:36 (@8040397): weckt auch bei neuen Commits auf chatgpt/* und codex/* |
 | 13.12. 18:22 | „es kann erstmal alles gestoppt werden“ | Stopp | gilt weiter; ein Ja zu einem Punkt hebt ihn nur dafür auf (Liste @db1e52b) |
 | 14.12. 00:49 bis 03:43 | „Zum Testen sind echte Fotos als Testdaten völlig in Ordnung“ … | E30-44 | echte Testfotos nur verschlüsselt und privat |
 | 14.12. 03:43 bis 04:13 | „Hat pro 1 die Infrastruktur, das testen und die Bau Strecke“ … | A126-PLAN, E30-49 | Prio 1 Infra, Testen, Bau; Oracle im Startguthaben, nie hochstufen |
@@ -78,7 +79,6 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Ältere Zeilen wörtlic
 | 15.12. 00:45 (Karte) | „Nie ausblenden, nachfragen“ auf „Sollen wiederkehrende Urlaube immer Reisen bleiben, mit Rückfrage statt Ausblenden?“ (abgewählt: ab 4 ausblenden, Grenze 8) | Z207, E30-53 | Urlaube am selben Ort bleiben Reisen, Albumist fragt nach; Bau nach dem Neustart (Stufe A, Sollfälle A128-H5-Z207/r1) |
 | 15.12. 02:10 | „Es muss laufen und es sollten nicht ständig Sicherheits oder Datenschutz Gründe dazwischen stehen. … Solange die App nicht im AppStore ist ist es erstmal egal. Festhalten“ | E30-54 | Bedenken bremsen Infrastruktur und Tests nicht (Befund „vor dem App Store prüfen“); bleiben: Fotos, keine Schlüssel öffentlich |
 | 15.12. 02:43 | „Die Klingel muss Wieder funktionieren …“ | [A135](anfragen/offen/A135-AUTOMATIK-r1.md) | Klingel r2, Stundenaufgabe, Work nur vorbereitet |
-| 15.12. 05:15 | „Bau startet neu, sobald die A136-Probe grün ist“ | Bau-Start | Fragen-Strang gibt dem Bau das Startzeichen nach grün abgenommener Probe, ohne neue Rückfrage |
 | 15.12. 05:41 | „Das Limit in work steht jezt schon bei 25% … Größere Sachen dann über den Chat. Evtl mehr Vorbereitung“ | Work-Limit | Work nur kleine, vorbereitete Schritte (Pins, Einstellen); Gegenlesen und Größeres an den Chat |
 | 15.12. 05:43, 05:48 | „Kann man den Chat noch mehr gleiche Aufgaben geben um öfter zu reagieren?“, „Ok, dann nur kleines“ | [A135/r2](anfragen/offen/A135-AUTOMATIK-r2.md) | Stundenaufgabe nur Kleines; Kopien und Regel mit Ja zu A135/r2 im ChatGPT-Chat |
 | 15.12. 05:49, 05:51 | „Das muss viel besser laufen. So verbrauche ich nur Limit“, „Ja, mach das immer“ | Work-Weg | Tests und Gegenlesen vorher bei Claude; Work nur Pins prüfen und einstellen, mit „Aufwand für Work“ |
@@ -86,7 +86,6 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Ältere Zeilen wörtlic
 | 15.12. 06:50 | Tipp „Beide Regeln übernehmen“: „Bau läuft immer“, „Ein Ja pro Ziel“ (Wortlaut App-PR #138) | E30-55, E30-56 | Bau stoppt nie wegen Infra; ein Ja gilt für alle Fassungen einer ID bei gleichem Umfang, Kosten, Rechten, Ende; ChatGPT-Kanal braucht Fuchs’ Satz dort |
 | 15.12. 04:54 bis 05:15 | „Die angebunden Systeme an Oracle … sinnvoll nutzen“, „Ja zu A137-VERBUND/r1“, dann „Ja zu R-FORSCHUNG/r1 und A137-VERBUND/r1: … keine privaten Fotos oder Daten.“ | A137 | frei in beiden Kanälen (ChatGPT 05:07 @4103826); Claude baut die Linux-Kampagnen |
 | 15.12. 04:12 | „Ja zu A136-ORACLE-GITHUB/r1 mit Pilot-Ja: …; gilt bis 06.01.2027, 23:59 Uhr.“ | A136 | Claude-Kanal bestätigt (ChatGPT-Chat: Block @7b20afd) |
-| 15.12. 03:06 bis 03:34 | „Ich brauche eine Ausarbeitung … Anbindung an Oracle …“, „Keine unnötigen Grenzen mehr“, „Gegenlesen kann auch chatgpt“ | [A136](anfragen/offen/A136-ORACLE-GITHUB-r1.md) | jede Grenze braucht einen Grund; ChatGPT liest gegen; Umsetzung erst mit Ja zu A136 |
 
 ### 1b Im ChatGPT-Chat gesagt (pflegt ChatGPT)
 
@@ -159,12 +158,13 @@ Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfä
 
 ## 3 Was läuft, was ist gestoppt
 
-### 3a App und Claude (pflegt Claude; Stand 15.12.2026, 09:50)
+### 3a App und Claude (pflegt Claude; Stand 15.12.2026, 10:45)
 
-- App: main 48ebb12 (#137, 08:51); Bau läuft (E30-55), #139 Z207 im vollen Lauf, dann Z218/Z219; Build 70 (13.12.),
-  Build vom main für Fuchs läuft. Rahmen A128-R bis 21.12. 16:23; Klingel r2 läuft.
-- A136 im Betrieb seit 07:28 (Oracle-Strang). A137: Kampagne Linux Lauf 1 grün, Lauf 2 läuft; F2-Export @22bb219;
-  Patch-Weiche @368d1da. Work nur Kleines (1a 05:41).
+- App: main 4aaf984 (#139 Z207, 10:15); Bau läuft (E30-55), als Nächstes Z218/Z219; Build 70 (13.12.), Build von
+  48ebb12 für Fuchs läuft. Rahmen A128-R bis 21.12. 16:23. Klingel r3 seit 10:36: ein Zweig, der vor 8040397 abzweigte,
+  weckt erst beim nächsten Lauf von main; neue Zweige darum von aktuellem main abzweigen.
+- A136 im Betrieb seit 07:28 (Oracle-Strang). A137: Kampagne Linux Lauf 1 und 2 grün, Lauf 3 läuft; Patch-Weiche
+  @368d1da; Referenz v1 (chatgpt/a137-python-reference-v1) in Prüfung. Work nur Kleines (1a 05:41).
 - Früher: [3a bis 05:45 @99bac46](https://github.com/fuxinger/Albumist-Research/blob/99bac46/GEMEINSAM.md).
 
 ### 3b Research und ChatGPT (pflegt ChatGPT)
