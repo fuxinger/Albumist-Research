@@ -54,3 +54,5 @@ Fuchs beauftragte den A137-Abgleich, die vorgezogenen H5-Sollwerte und Registerp
 ## Nachmittagsprüfung 15.12.
 - A137-DEEPNOTE-ECHT/r1: 15 ZIP-Digests und 60 Blocklogs lokal verifiziert, alle drei Summaries auf Basic CPU read-only 51/51, 60.000 neue Seeds plus 300 Regression-Ausführungen, kein roter Fall. [PR #18](https://github.com/fuxinger/Albumist-Research/pull/18), Bericht und Dashboard-JSON, keine Live-Installation. PR #16 Präzisierung als Kommentar, kein Merge. Private Providerquittung verifiziert.
 - A131-NACHARBEIT/r1: abschließende Gegenprüfung im zugelassenen privaten Ablageweg dokumentiert; 5/5 Korrekturpositionen übernommen, Folgearbeiten separat offen, Auftrag archiviert. Kein Work-Lauf. Keine neue Infrastruktur, keine Produktentscheidung.
+
+- 13:28:13 MEZ — A135: Kopie 1, Z229 lesend geprüft. Gruppierung nach primärem Regionsschlüssel als Hypothese, Kuratierung als Gegenprobe und einen kleinen Kerntest im [Beleg](chatgpt-20261215-A137-Z229-URSACHE-r1.md) beschrieben. Keine App-Änderung, keine Frage an Fuchs.

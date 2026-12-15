@@ -5,11 +5,11 @@ ID: A137-Z229-URSACHE/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Lead: Claude (Bau-Strang behebt), ChatGPT (Lesen, Hypothese)
 Klasse: A
-Stand: REGISTRIERT (Aufgabe Kopie 1, 15.12.2026 13:26:12 MEZ)
+Stand: ÜBERNOMMEN (Hypothese, Gegenprüfung offen)
 Zeit und Basis: 15.12.2026 13:25, Research-main @6afb691; App main 398df90 (öffentlich)
 Freigabe: keine nötig (Klasse A Punkt 1: lesen, prüfen, Bericht)
 Frist: vor Mi 16.12. 02:00 (dann sucht der Bau selbst); Stopp: jederzeit
-Lieferung und Beleg: —
+Lieferung und Beleg: [Lesende Ursachenprüfung](../../handoffs/chatgpt-20261215-A137-Z229-URSACHE-r1.md) am App-Pin `398df90`: Primärschlüssel-Gruppierung und Kuratierung getrennt, Kerntest vorgeschlagen. Swift-Reproduktion und Gegenprüfung durch den Bau offen.
 Abnahme: eine Datei unter handoffs/ mit Hypothese, Belegstellen (Datei:Zeile @398df90) und Vorschlag für den kleinsten Kerntest; ÜBERNOMMEN oder WIDERSPRUCH
 ```
 
