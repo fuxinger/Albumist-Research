@@ -19,3 +19,7 @@ Aus GEMEINSAM 1a archiviert 15.12. 16:50 (erledigt oder überholt; Work-Limit in
 |---|---|---|---|
 | 15.12. 05:41 | „Das Limit in work steht jezt schon bei 25% … Größere Sachen dann über den Chat. Evtl mehr Vorbereitung“ | Work-Limit | Work nur kleine, vorbereitete Schritte (Pins, Einstellen); Gegenlesen und Größeres an den Chat |
 | 15.12. 06:00, 06:09 | „Noch irgenwas längeres für den Chat“; „Ja“ (Bau schon vor 06:30 starten) | A137, Bau | Chat baut die Python-Referenz (A137 Punkt 2, Format v1 zuerst); Bau-Go 06:10 |
+| 14.12. 00:49 bis 03:43 | „Zum Testen sind echte Fotos als Testdaten völlig in Ordnung“ … | E30-44 | echte Testfotos nur verschlüsselt und privat |
+| 14.12. 03:43 bis 04:13 | „Hat pro 1 die Infrastruktur, das testen und die Bau Strecke“ … | A126-PLAN, E30-49 | Prio 1 Infra, Testen, Bau; Oracle im Startguthaben, nie hochstufen |
+| 14.12. 18:08 | „Free Version - Ende 08.01. - bisher 12,16€ von 250€ verbraucht“ | P3 | Oracle-Testphase bis 08.01.2027 (4a, §0a Nr. 3) |
+| 15.12. 05:49, 05:51 | „Das muss viel besser laufen. So verbrauche ich nur Limit“, „Ja, mach das immer“ | Work-Weg | Tests und Gegenlesen vorher bei Claude; Work nur Pins prüfen und einstellen, mit „Aufwand für Work“ |

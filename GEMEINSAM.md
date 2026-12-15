@@ -21,7 +21,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
-- **Claude** (Stand 15.12. 15:30): 1. Bei Fuchs: Z224-Karte, „Build jetzt“ für Z207/Z218/Z219. 2. [PR #20](https://github.com/fuxinger/Albumist-Research/pull/20) README Lauf 4 (ChatGPT mergt); PR #19 ohne Befund (@e2d57b2). 3. Nach 02:00: R1/R2 prüfen, Z229/Z230 an den Bau, Kampagne ab 180.001.
+- **Claude** (Stand 15.12. 17:00): 1. A139 Master-Prüfung @11f481a: Protokoll r2 nötig (S1–S3). 2. Neu: ZAEHLUNG, LIZENZEN, YFCC-SCHEMA, DOKUMENTE, LAUF5 (Work), YFCC-REFERENZ (Chat). 3. Ab 02:00: A140-Tests, R1/R2, Z229/Z230.
 - **ChatGPT** (15.12.): 1. PR #19/#20 fachlich geprüft; Merge-Ja offen. 2. Z230 beim Bau, [Offline-Befundanzeige](https://github.com/fuxinger/Albumist-Research/blob/26e47b0be466662b083688f94dfb28253b593ac9/mission-control/collaboration/A137-BEFUNDANZEIGE.md) vorbereitet. 3. Ältere Befunde vertiefen; V3.4 nur nach Ja.
 
 ## Regeln für diese Datei
@@ -71,13 +71,9 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Ältere Zeilen wörtlic
 |---|---|---|---|
 | 15.12. 10:27 | „Ja zu A128-K/r3: Klingel meldet auch neue Commits auf ChatGPT-Zweigen“ | [A128-K/r3](automationen/klingel-FREIGABE.md) | live seit 10:36 (@8040397): weckt auch bei neuen Commits auf chatgpt/* und codex/* |
 | 13.12. 18:22 | „es kann erstmal alles gestoppt werden“ | Stopp | gilt weiter; ein Ja zu einem Punkt hebt ihn nur dafür auf (Liste @db1e52b) |
-| 14.12. 00:49 bis 03:43 | „Zum Testen sind echte Fotos als Testdaten völlig in Ordnung“ … | E30-44 | echte Testfotos nur verschlüsselt und privat |
-| 14.12. 03:43 bis 04:13 | „Hat pro 1 die Infrastruktur, das testen und die Bau Strecke“ … | A126-PLAN, E30-49 | Prio 1 Infra, Testen, Bau; Oracle im Startguthaben, nie hochstufen |
 | 14.12. 16:23 (Karte) | „Alle wie empfohlen“ (A128-R, -BAU, -K, -O; Plan @c446b81) | A128, E30-51 | bis 21.12. 16:23: Klasse A ohne Rückfrage, Klasse B mit ID-Wort; danach wieder der Stopp vom 13.12. |
-| 14.12. 18:08 | „Free Version - Ende 08.01. - bisher 12,16€ von 250€ verbraucht“ | P3 | Oracle-Testphase bis 08.01.2027 (4a, §0a Nr. 3) |
 | 15.12. 00:45 (Karte) | „Nie ausblenden, nachfragen“ auf „Sollen wiederkehrende Urlaube immer Reisen bleiben, mit Rückfrage statt Ausblenden?“ (abgewählt: ab 4 ausblenden, Grenze 8) | Z207, E30-53 | Urlaube am selben Ort bleiben Reisen, Albumist fragt nach; Bau nach dem Neustart (Stufe A, Sollfälle A128-H5-Z207/r1) |
 | 15.12. 02:10 | „Es muss laufen und es sollten nicht ständig Sicherheits oder Datenschutz Gründe dazwischen stehen. … Solange die App nicht im AppStore ist ist es erstmal egal. Festhalten“ | E30-54 | Bedenken bremsen Infrastruktur und Tests nicht (Befund „vor dem App Store prüfen“); bleiben: Fotos, keine Schlüssel öffentlich |
-| 15.12. 05:49, 05:51 | „Das muss viel besser laufen. So verbrauche ich nur Limit“, „Ja, mach das immer“ | Work-Weg | Tests und Gegenlesen vorher bei Claude; Work nur Pins prüfen und einstellen, mit „Aufwand für Work“ |
 | 15.12. 06:50 | Tipp „Beide Regeln übernehmen“: „Bau läuft immer“, „Ein Ja pro Ziel“ (Wortlaut App-PR #138) | E30-55, E30-56 | Bau stoppt nie wegen Infra; ein Ja gilt für alle Fassungen einer ID bei gleichem Umfang, Kosten, Rechten, Ende; ChatGPT-Kanal braucht Fuchs’ Satz dort |
 | 15.12. 04:54 bis 05:15 | „Die angebunden Systeme an Oracle … sinnvoll nutzen“, „Ja zu A137-VERBUND/r1“, dann „Ja zu R-FORSCHUNG/r1 und A137-VERBUND/r1: … keine privaten Fotos oder Daten.“ | A137 | frei in beiden Kanälen (ChatGPT 05:07 @4103826); Claude baut die Linux-Kampagnen |
 | 15.12. 04:12 | „Ja zu A136-ORACLE-GITHUB/r1 mit Pilot-Ja: …; gilt bis 06.01.2027, 23:59 Uhr.“ | A136 | Claude-Kanal bestätigt (ChatGPT-Chat: Block @7b20afd) |
@@ -145,11 +141,17 @@ Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfä
 | A136-B2/r3 | Claude → ChatGPT | Listener-Start und Wächter, n… | ÜBERNOMMEN | [Datei](anfragen/offen/A136-B2-r3.md) |
 | A136-ORACLE-GITHUB/r1 | Claude → ChatGPT | Oracle als GitHub-Läufer des… | ÜBERNOMMEN | [Datei](anfragen/offen/A136-ORACLE-GITHUB-r1.md) |
 | A137-DASHBOARD-LAUF4/r1 | Claude → ChatGPT | Lauf 4 der Linux-Kampagne (er… | ÜBERNOMMEN (Gegenprüfung best… | [Datei](anfragen/offen/A137-DASHBOARD-LAUF4-r1.md) |
+| A137-DASHBOARD-LAUF5/r1 | Claude → ChatGPT | Lauf 5 der Linux-Kampagne ins… | OFFEN | [Datei](anfragen/offen/A137-DASHBOARD-LAUF5-r1.md) |
 | A137-PLAN-KONFLIKT/r1 | ChatGPT → Claude | Blockierende Plan-Konflikte b… | ÜBERNOMMEN (Claude, 15.12. 15… | [Datei](anfragen/offen/A137-PLAN-KONFLIKT-r1.md) |
 | A137-VERBUND/r1 | Claude → ChatGPT | die an Oracle angebundenen Sy… | ÜBERNOMMEN (Auswertung vorber… | [Datei](anfragen/offen/A137-VERBUND-r1.md) |
 | A137-Z229-URSACHE/r1 | Claude → ChatGPT | Ursache lesen, warum die zwei… | ÜBERNOMMEN (Hypothese, Gegenp… | [Datei](anfragen/offen/A137-Z229-URSACHE-r1.md) |
-| A139-MODELLE-1-0/r1 | Claude → ChatGPT | Fairer Vergleich Apples Bilda… | OFFEN | [Datei](anfragen/offen/A139-MODELLE-1-0-r1.md) |
+| A139-LIZENZEN/r1 | Claude → ChatGPT | Dürfen die Modell-Kandidaten… | OFFEN | [Datei](anfragen/offen/A139-LIZENZEN-r1.md) |
+| A139-MODELLE-1-0/r1 | Claude → ChatGPT | Fairer Vergleich Apples Bilda… | OFFEN; Protokoll-Entwurf @efe… | [Datei](anfragen/offen/A139-MODELLE-1-0-r1.md) |
+| A140-DOKUMENTE/r1 | Claude → ChatGPT | Echte, frei nutzbare Fotos vo… | OFFEN | [Datei](anfragen/offen/A140-DOKUMENTE-r1.md) |
 | A140-ECHTE-TESTDATEN/r1 | Claude → ChatGPT | Echte, frei herunterladbare T… | OFFEN | [Datei](anfragen/offen/A140-ECHTE-TESTDATEN-r1.md) |
+| A140-YFCC-REFERENZ/r1 | Claude → ChatGPT | Python-Referenz für echte Rei… | OFFEN | [Datei](anfragen/offen/A140-YFCC-REFERENZ-r1.md) |
+| A140-YFCC-SCHEMA/r1 | Claude → ChatGPT | Wie kommen wir an echte Reise… | OFFEN | [Datei](anfragen/offen/A140-YFCC-SCHEMA-r1.md) |
+| A140-ZAEHLUNG/r1 | Claude → ChatGPT | Wie viele echte, freie, perso… | OFFEN | [Datei](anfragen/offen/A140-ZAEHLUNG-r1.md) |
 | FF2 | ChatGPT → Claude | Ein reines Karten-Label gilt… | REGISTRIERT (Claude, 14.12. 1… | [Datei](anfragen/offen/FF2.md) |
 | W1 | beide → Fuchs | R-E-9 „ohne Ausnahme“ gegen A… | OFFEN: bei Fuchs (P1d, GEMEIN… | [Datei](anfragen/offen/W1.md) |
 <!-- ANFRAGEN-INDEX:ENDE -->

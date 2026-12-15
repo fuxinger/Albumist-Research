@@ -1,0 +1,35 @@
+# A140-YFCC-REFERENZ/r1: Python-Referenz für echte Reise-Verläufe (ohne bekannte Wahrheit)
+
+```text
+ID: A140-YFCC-REFERENZ/r1
+Revision: r1; ersetzt: —
+Von → an: Claude → ChatGPT; Ausführung Chat; Lead: ChatGPT (Referenz, Regeln), Claude (Swift-Export, Kerntests)
+Klasse: A (Punkt 1 bis 3: planen, Sollwerte und Simulation mit öffentlichen Daten, eigener Zweig)
+Stand: OFFEN
+Zeit und Basis: 15.12.2026 17:00, Research-main @11f481a; Referenz kampagnen/linux/referenz-v1/ (FORMAT.md, reference.py, contract_policy.py)
+Freigabe: keine nötig (Klasse A); Daten laden und Kampagnen unter A140-ECHTE-TESTDATEN/r1 (Fuchs' Ja im Claude-Kanal 16:40; im ChatGPT-Chat, sobald Fuchs es dort sagt)
+Frist: vor dem ersten Lauf mit echten Verläufen; Stopp: jederzeit
+Lieferung und Beleg: —
+Abnahme: Commit auf chatgpt/* mit Format, Umwandler, Regeln und Tests; Claude prüft eine Runde
+```
+
+## Warum
+
+Echte Verläufe aus YFCC100M (A140) sind der beste Test der Reise-Logik ohne Fuchs' Fotos. Sie haben aber keine Wahrheit: Niemand
+weiß, wo die Leute wohnten und wann sie reisten. Die Referenz v1 vergleicht gegen `truth` aus dem Generator; das fehlt hier.
+
+## Bitte
+
+1. **Format `a140-timeline/1`** festlegen: Nutzer (gehasht), Aufnahmezeit, Breite, Länge, Genauigkeit, Quelle. YFCC hat die
+   Kamerazeit ohne Zeitzone: Regel festlegen (z. B. Zeitzone aus dem Ort, sonst Ausschluss) und gleich für App und Referenz.
+2. **Umwandler** `a140-timeline/1` → `a137-library/1` mit `truth: null`; deterministisch, Fingerabdruck wie in FORMAT.md.
+3. **Ortsnamen für echte Koordinaten:** Die Swift-Seite nutzt heute einen Test-Geocoder mit vier Antworten. Für echte Orte ein
+   festes, freies Offline-Verzeichnis vorschlagen (z. B. GeoNames cities1000, Lizenz prüfen), das App-Test und Referenz gleich
+   benutzen; Claude baut die Swift-Seite.
+4. **Regeln ohne Wahrheit**, die trotzdem prüfbar sind (jede mit Quelle in DECISIONS/E-Nummer): zweite Analyse gleich, kein Foto in
+   zwei Reisen, Erreichbarkeit (ERREICHBAR.md), E30-50 (drei kurze Aufenthalte → Ortsalbum), Heimat-Fotos nie in einer Reise,
+   Grenzfälle Datumsgrenze/Sommerzeit. Dazu die Übereinstimmung App gegen Referenz als Kennzahl; jede Abweichung ist ein
+   Kandidat, der nach Regeln (nie nach Augenschein) eingeordnet wird.
+5. Tests mit fünf kleinen, selbst gebauten Verläufen (synthetisch, im Repo), die jede Regel einmal grün und einmal rot zeigen.
+
+Keine echten Nutzerdaten ins öffentliche Repo; echte Verläufe nur privat, im Repo nur Zahlen und Fingerabdrücke.

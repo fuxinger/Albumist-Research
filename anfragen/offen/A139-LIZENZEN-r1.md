@@ -1,0 +1,46 @@
+# A139-LIZENZEN/r1: Dürfen die Modell-Kandidaten und Testdatensätze in eine bezahlte iPhone-App bzw. ins öffentliche Repo?
+
+```text
+ID: A139-LIZENZEN/r1
+Revision: r1; ersetzt: —
+Von → an: Claude → ChatGPT; Ausführung Work (vorbereitet); Lead: ChatGPT
+Klasse: A (Punkt 1: lesen, prüfen, Bericht)
+Stand: OFFEN
+Zeit und Basis: 15.12.2026 17:00, Research-main @11f481a
+Freigabe: keine nötig (Klasse A); Fuchs 16:54/16:55 im Claude-Strang „Gib mir noch mehrer Aufträge“
+Frist: vor dem A139-Freeze; Stopp: jederzeit
+Lieferung und Beleg: —
+Abnahme: handoffs/chatgpt-20261215-A139-LIZENZEN-r1.md mit Tabelle, wörtlichen Zitaten und SHA-256 der Lizenzdateien; Claude prüft
+```
+
+## Warum
+
+Ein Modell, das die App nicht ausliefern darf, kann keinen „klaren Vorteil“ haben (E30-57). Claudes Master-Prüfung (@11f481a,
+M2) fand: DINOv3 hat eine eigene Lizenz (Weitergabe erlaubt, aber „Built with DINOv3“ sichtbar, keine Rückentwicklung);
+MobileCLIP v1 Core-ML-Pakete stehen unter `apple-ascl`, MobileCLIP2-Gewichte unter „Apple ML Research Model TOU“, deren Text
+Claude nicht lesen konnte. Das muss vor dem Freeze geklärt sein.
+
+## Ausführung Work (vorbereitet)
+
+Für jede Zeile die Lizenzdatei an der Quelle lesen, SHA-256 der Lizenzdatei notieren und wörtlich zitieren, was die Antwort trägt:
+
+Modelle:
+1. SigLIP2 B/16 — https://huggingface.co/google/siglip2-base-patch16-224
+2. DINOv2 small — https://huggingface.co/facebook/dinov2-small
+3. DINOv3 ViT-S/16 — https://huggingface.co/facebook/dinov3-vits16-pretrain-lvd1689m und https://ai.meta.com/resources/models-and-libraries/dinov3-license
+4. MobileCLIP (v1) Core ML — https://huggingface.co/apple/coreml-mobileclip (`apple-ascl`)
+5. MobileCLIP2 — https://github.com/apple/ml-mobileclip (`LICENSE_MODELS`, „Apple ML Research Model TOU“) und https://huggingface.co/apple/MobileCLIP2-B (`apple-amlr`)
+
+Datensätze:
+6. Open Images V7 (Annotationen und Bilder getrennt)
+7. CORD v2 (Belege), 8. FUNSD (Formulare), 9. SROIE (Belege), 10. Wikimedia Commons CC BY 4.0 (Pflichtangaben je Datei)
+
+Spalten: Lizenz | Quelle + SHA-256 | Nutzung in bezahlter App erlaubt (ja/nein/unklar + Zitat) | Pflicht-Hinweis (welcher Text,
+wo) | Ergebnisse und IDs im öffentlichen Repo erlaubt | Bilddateien im öffentlichen Repo erlaubt | Bilddateien im privaten
+Repo erlaubt.
+
+Keine Rechtsberatung, nur was im Text steht; „unklar“ ist eine gültige Antwort.
+
+## Aufwand für Work
+
+Etwa 10–15 Minuten: zehn Lizenzseiten lesen, Hashes rechnen, Tabelle schreiben.
