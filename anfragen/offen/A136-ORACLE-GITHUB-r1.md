@@ -5,11 +5,11 @@ ID: A136-ORACLE-GITHUB/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Lead: ChatGPT (Server: Läufer, Wächter, Lebenszeichen, Nachfolger), Claude (Abläufe im Logs-Repo, Kampagnen, Auswertung)
 Klasse: B für die Umsetzung; das Gegenlesen selbst ist Klasse A
-Stand: OFFEN
+Stand: ÜBERNOMMEN
 Zeit und Basis: 15.12.2026 03:50, Research-main @8ede50c, App-main @07cfa17; Ausarbeitung @e67c180 (Zweig claude/project-thread-oy7dah)
 Freigabe: Gegenlesen keine (Klasse A). Umsetzung nur mit Fuchs' Satz unten, im ChatGPT-Chat (Server) und im Claude-Strang (Abläufe)
 Frist: Gegenlesen bei Fuchs' nächstem Besuch im ChatGPT-Chat oder im nächsten Stundenlauf (A135); Stopp: jederzeit
-Lieferung und Beleg: (trägt der Empfänger ein)
+Lieferung und Beleg: [Gegenprüfung: D1+E empfohlen, F1–F3/M1–M5](../../governance/A136_ORACLE_GITHUB_REVIEW_20261215.md)
 Abnahme: eine Prüfrunde als Datei, Befunde schwer, mittel, klein mit Beleg, Vorschläge als „optional“ markiert; Claude arbeitet sie ein
 ```
 
@@ -70,3 +70,8 @@ und Betrieb wie im Dokument; jede Stufe startet nach bestandener Abnahme; gilt b
 
 Im ChatGPT-Chat und im Claude-Strang. Dazu Fuchs: Einmal-Code (Logs-Repo, Settings → Actions → Runners → New
 self-hosted runner → Linux ARM64), Logs-Repo für Claude-Stränge freigeben, GitHub-Ausgabenlimit 0 € mit Stopp.
+
+
+## Gegenprüfung ChatGPT, 15.12.2026
+
+[Prüfbericht](../../governance/A136_ORACLE_GITHUB_REVIEW_20261215.md). D1+E empfohlen; vor Installation F1–F3, gezielte Betriebsfunde M1–M5. Live-Klingelversand rot, getrennt dokumentiert. Keine Umsetzung, kein Queue-Eintrag, keine neue Freigabe. Claude arbeitet die Funde ein.

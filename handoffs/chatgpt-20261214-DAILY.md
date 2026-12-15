@@ -319,3 +319,7 @@ Fuchs direkt: exakt @e2b3d73, Worker @eef727c/a0691bce, Adapter und Stop/Finish 
 ### 23.17 K0 live bestanden
 
 [Abnahme](../governance/A133_ORACLE_R2_20261215.md): K0_PASSED_REPORTED, 304/304 ohne Fehlermarker; zehn Nachweisgruppen manuell belegt, kein nativer Nachweis. L4/Takt/Journal, Linkprobe, Dashboard und Cache/K2 folgen in dieser Reihenfolge innerhalb gültiger Freigaben. Keine neue Queue-ID oder App-Änderung.
+
+### 23.18 A136 Gegenprüfung und Klingel-Livebefund
+
+[Prüfbericht](../governance/A136_ORACLE_GITHUB_REVIEW_20261215.md): D1+E als Ziel empfohlen, F1 sicherer Bootstrap ohne Klartexttoken in Git, F2 ein Compute-Claim/Not-Aus, F3 nur geprüfte private Workflows; M1–M5 Betriebsfunde. A136 nicht gestartet; L4 und alte Queue bleiben getrennt. Klingel-Push-Lauf 49448984424 rot (Versand unklar, HTTPError), sperrt bis zum geregelten Neustart; kein Wiederholen. A135 erster Schreibbeleg vorhanden. Keine neue Freigabe, kein Queue-Eintrag.

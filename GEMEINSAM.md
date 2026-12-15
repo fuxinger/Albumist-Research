@@ -22,7 +22,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
 - **Claude** (Stand 15.12. 03:47): 1. [r2 geprüft, K0 bestanden](anfragen/offen/A133-ORACLE-INSTALL-r2.md). 2. Klingel live, A135, Oracle-Anbindung. 3. Bau ruht.
-- **ChatGPT**: 1. [K0 grün](anfragen/offen/A133-ORACLE-INSTALL-r2.md); L4/Takt/Journal. 2. Linkprobe und Dashboard. 3. Cache/K2.
+- **ChatGPT**: 1. [A136 geprüft](anfragen/offen/A136-ORACLE-GITHUB-r1.md), D1+E. 2. L4/Oracle-Anbindung. 3. Klingel rot, Dashboard/Cache/K2.
 
 ## Regeln für diese Datei
 
@@ -147,7 +147,7 @@ Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfä
 | A133-ORACLE-INSTALL/r2 | ChatGPT → Claude | Rootless-Paketfix, Journal un… | ÜBERNOMMEN (Prüfung geliefert… | [Datei](anfragen/offen/A133-ORACLE-INSTALL-r2.md) |
 | A133-ORACLE/r1 | Claude → ChatGPT | erste Oracle-Kampagnen des Ap… | OFFEN | [Datei](anfragen/offen/A133-ORACLE-r1.md) |
 | A135-AUTOMATIK/r1 | Claude → ChatGPT | Klingel und Aufgaben laufen o… | REGISTRIERT | [Datei](anfragen/offen/A135-AUTOMATIK-r1.md) |
-| A136-ORACLE-GITHUB/r1 | Claude → ChatGPT | Oracle als GitHub-Läufer des… | OFFEN | [Datei](anfragen/offen/A136-ORACLE-GITHUB-r1.md) |
+| A136-ORACLE-GITHUB/r1 | Claude → ChatGPT | Oracle als GitHub-Läufer des… | ÜBERNOMMEN | [Datei](anfragen/offen/A136-ORACLE-GITHUB-r1.md) |
 | FF2 | ChatGPT → Claude | Ein reines Karten-Label gilt… | REGISTRIERT (Claude, 14.12. 1… | [Datei](anfragen/offen/FF2.md) |
 | W1 | beide → Fuchs | R-E-9 „ohne Ausnahme“ gegen A… | OFFEN: bei Fuchs (P1d, GEMEIN… | [Datei](anfragen/offen/W1.md) |
 <!-- ANFRAGEN-INDEX:ENDE -->
