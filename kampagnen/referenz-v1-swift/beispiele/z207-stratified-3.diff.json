@@ -1,0 +1,17 @@
+{
+  "checks": 281,
+  "findings": [],
+  "fixture_sha256": "4ebff0651060e25745b1be229b86ce3c4d008e3abbe4e48e9f4b6665854772f4",
+  "not_a_gate": true,
+  "schema": "a137-diff/1",
+  "status": "INCOMPLETE_OBSERVATION",
+  "unknowns": [
+    "CITY_ALBUM_COMPLETENESS_UNSPECIFIED",
+    "CITY_MINIMUM_PHOTOS_UNSPECIFIED",
+    "GENERAL_TRIP_SEGMENTATION_AND_HOME_HEURISTIC_UNSPECIFIED",
+    "RING_MEMBERSHIP_AND_COMPLETION_NOT_FULLY_SPECIFIED"
+  ],
+  "unmeasured": [
+    "original_changes"
+  ]
+}
