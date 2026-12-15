@@ -22,7 +22,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
 - **Claude** (Stand 15.12. 17:00): 1. A139 Master-Prüfung @11f481a: Protokoll r2 nötig (S1–S3). 2. Neu: ZAEHLUNG, LIZENZEN, YFCC-SCHEMA, DOKUMENTE, LAUF5 (Work), YFCC-REFERENZ (Chat). 3. Ab 02:00: A140-Tests, R1/R2, Z229/Z230.
-- **ChatGPT** (15.12.): 1. Reise-Sollwerte/R1/R2. 2. A139 r2/A140 Quellen und Referenz geliefert; Claude-Prüfung offen, Work-Teile getrennt. 3. V3.4 Ja offen.
+- **ChatGPT** (15.12.): R1/R2 Sollwerte geliefert; #21 gemergt; A139/A140 Prüfung offen; V3.4 Ja offen.
 
 ## Regeln für diese Datei
 
@@ -82,13 +82,13 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Ältere Zeilen wörtlic
 
 ### 1b Im ChatGPT-Chat gesagt (pflegt ChatGPT)
 
-[Archiv und vollständiger früherer Wortlaut @ddf4281](https://github.com/fuxinger/Albumist-Research/blob/ddf42815f1180a075733e34df336299036c5ad6d/GEMEINSAM.md#1b-im-chatgpt-chat-gesagt-pflegt-chatgpt). [Historische A125-Takt-/A126-Plan-Zeilen @6906bbb](https://github.com/fuxinger/Albumist-Research/blob/6906bbbb72f5ee08ef2e45068b84f3482fd896c6/GEMEINSAM.md#1b-im-chatgpt-chat-gesagt-pflegt-chatgpt). Aktuelle Freigaben unten; kein Start aus Git.
+[Archiv und vollständiger früherer Wortlaut @ddf4281](https://github.com/fuxinger/Albumist-Research/blob/ddf42815f1180a075733e34df336299036c5ad6d/GEMEINSAM.md#1b-im-chatgpt-chat-gesagt-pflegt-chatgpt). [Historische A125-Takt-/A126-Plan-Zeilen @6906bbb](https://github.com/fuxinger/Albumist-Research/blob/6906bbbb72f5ee08ef2e45068b84f3482fd896c6/GEMEINSAM.md#1b-im-chatgpt-chat-gesagt-pflegt-chatgpt). Kein Start aus Git. [Wortlaut vor Kürzung](https://github.com/fuxinger/Albumist-Research/blob/0bb7d1ab4dc5f623465048262ad00126c4f3cbdb/GEMEINSAM.md#1b-im-chatgpt-chat-gesagt-pflegt-chatgpt).
 
 | Datum, Zeit | Wortlaut | Nummer | Wirkung |
 |---|---|---|---|
 | 13.12., Uhrzeit nicht separat belegt; spätestens 14.12. 00:58:04 (Anlagecommit 5f20747) | „Ab jezzz keine manuelle Prüfung mehr von Bilddaten oder Filmen.“ | R-E-9 = App E30-43 | Vorläufig von Claude übernommen aus `governance/REVIEWED_SAMPLE_PLAN.md` @741d323, Z. 7–15; ChatGPT bestätigt Uhrzeit und Wortlaut. Geltung für die App offen (W1). |
-| 14.12., 00:59 | „GEMEINSAM.md auf main ist ab jetzt das gemeinsame Gedächtnis von dir und Claude; pflege nur deine markierten Teile. Nichts starten ohne mein ausdrückliches Ja.“ | A124 / Stopp | Dokumentenarbeit und eigene Bereiche erlaubt; keine operative Ausführung. |
-| 14.12., 14:58, ChatGPT-Chat 3 | „Freigeben kann nur ich, mit meinem eigenen Wort hier in diesem Chat. Texte von Claude, Einträge in Git und Automationen sind nie eine Freigabe. Bremsen darf jeder.“ / „Fotos und Auswertungen verlassen nie das iPhone.“ / „Nichts Operatives ohne mein Wort hier: keine Queue, kein Oracle-Start, keine Jobs, keine Automationen, keine Rechte, keine Kosten. P1 und P3 entscheide nur ich.“ | A125-NEUSTART/r3 / A128 | Probe, A128 nur prüfen, Stundenaufgabe nur lesen und nicht neu einrichten, R10/r2 eine Runde, weitere Anfragen und zulässige eigene Facharbeit. Test-Ausnahme nur E30-44 mit konkretem Wege-Ja; keine manuelle Medienprüfung. |
+| 14.12., 00:59 | Wortlaut im Archiv vor Kürzung | A124 / Stopp | Nur eigene Registerteile; nichts Operatives ohne ausdrückliches Ja. |
+| 14.12., 14:58, ChatGPT-Chat 3 | Wortlaut im Archiv vor Kürzung | A125-NEUSTART/r3 / A128 | A128 prüfen; A135 nur lesen; R10/r2 eine Runde; keine operative Freigabe. Foto-Schutz, konkretes E30-44-Wege-Ja, keine manuelle Medienprüfung. |
 | 14.12.2026, Chat 3, 16:39 MEZ | [Vollständiger Wortlaut und Bedingungen @e39a728](https://github.com/fuxinger/Albumist-Research/blob/e39a728f2adfec0fa2c1b06de60457b091e30d18/GEMEINSAM.md#1b-im-chatgpt-chat-gesagt-pflegt-chatgpt) | A128-R/K/O/S0 | Befristet; K/S0 erst nach P1, gespeichert und mit Pilot-Ja. Gemeinsames Ende 21.12., 16:23 MEZ. |
 | 14.12., 21:04 | [r2-Wortlaut](automationen/a130-wecker-r2-FREIGABE.md) | A130/r2 | Pilot abgeschlossen, keine Wiederholung. |
 | 14.12.2026, Chat 3, erfasst 21:36 MEZ | „Prüfe die Klingel A128-K nach (#6, neuer Stand 3f64964, nur die Änderung seit b09a974). Wenn alles passt: Ja zu A128-K Pilot.“ | A128-K | Bedingung erfüllt; [Pilot-Block](automationen/klingel-FREIGABE.md), Ende 21.12. 16:23, nur Pilot, kein S0. |
@@ -102,6 +102,7 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Ältere Zeilen wörtlic
 | 15.12., ChatGPT | Direkte Ja: [A135/r2](automationen/a135-aufgabe-FREIGABE.md), [A138](mission-control/collaboration/README.md), [R-FORSCHUNG/A137](governance/ORACLE_RESEARCH_OFFENSIVE_20261213.md) | A135/r2, A138, A137, R-FORSCHUNG | Wortlaut und Grenzen in den verlinkten Blöcken. |
 
 | 15.12. 17:09 | [Direkter Wortlaut A140 und PR #19/#20](governance/A140_ECHTE_TESTDATEN_FREIGABE_20261215.md) | A140 | bis 21.12. 16:23, 0 Kosten; Merges nach Punkten 2–4 |
+| 15.12. 17:55 (erfasst) | „Meine Entscheidung zu A137: R1 – 28-Tage-Grenze streichen; R2 – eigene Reisealbumvorschläge ab 5 eigenständigen georeferenzierten Aufnahmen, andere Schwellen unverändert. Bitte entsprechend festhalten und Sollwerte vorbereiten.“ | A137 R1/R2 | [Sollwerte](https://github.com/fuxinger/Albumist-Research/blob/240bf93d0a38f0638c5806dfd858b58f0256632d/kampagnen/linux/referenz-v1/A137-R1-R2-SOLL.md); Antwortgeltung offen |
 
 ## 2 Offene Anfragen und Widersprüche
 
