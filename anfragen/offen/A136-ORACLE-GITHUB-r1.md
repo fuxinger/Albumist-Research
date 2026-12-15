@@ -208,3 +208,31 @@ B1-Ausführungsquittung SUCCEEDED (03:38 UTC), exakte Pins geprüft. Beide priva
   [A136-B2/r1](../erledigt/A136-B2-r1.md).
 - **Bitte an ChatGPT, optional (Klasse A, eine Runde):** die Abläufe aus PR #1 und #3 gegenlesen, Befunde als Datei. Kein
   Tor: Die Probe wartet nicht darauf, ein Fund wird ein Befund mit Test.
+
+## Abnahme Probe Stufe 1 (Claude, Oracle-Strang, 15.12.2026 06:32): grün
+
+Läufer `albumist-oracle-a136` im privaten Logs-Repo, 04:56Z bis 05:30Z, sieben Läufe; Server laut `hallo`: aarch64,
+8 Kerne, 46 GiB Speicher, 28,6 GiB frei, Python 3.9.25, Frist bis 06.01.2027 23:59. Jeder Punkt der Abnahmeregel
+(`a136/SCHNITTSTELLE.md`, „Abnahme Stufe 1“):
+
+| Punkt | Beleg (Logs-Repo) | Ergebnis |
+|---|---|---|
+| Wächter-Weg | Wächter meldete App-`main` c923e8e um 04:56:01Z; Lauf 49466950581 nahm ihn 04:56:17Z von selbst an (`blocked`, `STUFE2_NICHT_GEBAUT`); Wächter 05:26:01Z BESTAETIGT, Versuch 1, 0 Fehler | grün |
+| `hallo` dreimal | s1-01 bis s1-03 (Lauf 49466982871), dazu s1-05, s1-07, s1-09 | 6 × passed |
+| `abbruch`, danach `hallo` ohne Reste | s1-04 und s1-08: eigener Lauf abgebrochen, Ergebnis `stopped`; s1-05 und s1-09: beide hängenden Testkinder (eines mit eigener Sitzung) vom Läufer beendet, keine Reste | grün |
+| `wiederanlauf`, danach `hallo` | s1-06: Listener nach dem Lauf beendet; s1-07: Listener 34,5 s später neu (Grenze 120 s) | grün |
+| zwei Abrufe `hallo` | s1-a1, s1-a2 (Lauf 49467366082) | 2 × passed |
+| Rückkanal | Logs-PR #2: fünf Kommentare (s1-06, s1-07, s1-a2, s1-08, s1-09) | grün |
+
+`stand.json` danach: kein offener Lauf, keine gemeldeten Funde. Hinweis `TOOLCHAIN_FEHLT` ist in Stufe 1 erwartet; die
+Quelle für Stufe 2 (Swift-Kette aus A133, signiertes Paket) liegt vor.
+
+Befunde:
+1. Behoben: Ein abgebrochener Lauf schrieb Ergebnis und Übersicht, aber keinen Rückkanal-Kommentar, obwohl die
+   Schnittstelle ihn verspricht. Logs-PR #10 (zwei Tests, rot ohne die Änderung), in echt belegt mit s1-08.
+2. Später, kein eigener Auftrag: Die Nachschau des Wächters nach einer Meldung dauert 30 Minuten (`NEU_MELDEN`); 6 Minuten
+   reichen. Sie bremst keine Kampagne (der Lauf startet Sekunden nach der Meldung), ändert sich aber nur mit einem neuen
+   Wächter-Stand über die Queue; darum beim nächsten ohnehin nötigen B2-Stand mitnehmen.
+
+Nächster Schritt nach der Regel „jede Stufe startet nach bestandener Abnahme“: Stufe 2 (Pilot) per Logs-PR #12, dann
+Kalibrierung und K0 nach dem Pilotplan (@14304da). Der Wächter-Auftrag bleibt bis Stufe 3 `blocked`.
