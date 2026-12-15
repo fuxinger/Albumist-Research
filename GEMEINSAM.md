@@ -7,12 +7,12 @@ eine Datei anlegen und darin direkt auf main schreiben darf). Das Repo ist öffe
 
 Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatGPT pflegt seine eigenen Schritte (Regeln 10 und 15).
 
-### 0a Bei Fuchs (höchstens sieben; Stand 15.12. 10:45)
+### 0a Bei Fuchs (höchstens sieben; Stand 15.12. 11:30)
 
 | Nr | Entscheidung | Empfehlung | Seite |
 |---|---|---|---|
-| 1 | Bau läuft (E30-55): #137 → 48ebb12 (08:51), #139 Z207 → 4aaf984 (10:15); Build von 48ebb12 nur für Fuchs (TestFlight, kleines Tor) seit 08:51 im Härtetest | nichts zu tun; Claude meldet den Build | — |
-| 2 | A136 im Betrieb seit 07:28 (Pilot abgenommen @53b4e32: K0 304/304, K2 2001–4000 0 rot; jeder neue App-main rechnet K0, dann K2). Kampagne Linux Lauf 1 und 2 grün (je 20.000 Seeds), Lauf 3 auf 4aaf984 läuft. A137: Swift-Export v1 und erster Vergleich (PR #15) | nichts zu tun | — |
+| 1 | Bau läuft (E30-55): #137 → 48ebb12, #139 Z207 → 4aaf984, #140 Z218/Z219 im vollen Lauf; Build von 48ebb12 für Fuchs (kleines Tor) im Upload | nichts zu tun; Claude meldet den Build | — |
+| 2 | A136 im Betrieb seit 07:28 (Pilot abgenommen @53b4e32: K0 304/304, K2 2001–4000 0 rot; jeder neue App-main rechnet K0, dann K2). Linux Lauf 1 und 2 grün (je 20.000 Seeds), Lauf 3 läuft. A137: Swift-Export v1 und erster Vergleich (PR #15) | nichts zu tun | — |
 | 3 | P3 Oracle: Werte da (Fuchs 18:08): kostenlose Testphase bis 08.01.2027, 12,16 € von 250 € verbraucht | Hauptserver bis dahin fürs Testen, nie hochstufen; Nachfolger auf Always Free vor dem 08.01. (ChatGPT); P3 Anfang Januar | beide |
 | 4 | Testdaten echter Reisen: nichts hochladen (A126-R10/r2: Datei-Weg verworfen) | nichts tun; Claude schlägt einen Test nur auf dem iPhone vor | Claude |
 | 5 | App-Repo privat (Fuchs 04:11) | erst nach gelösten Mac-Läufen (privat 190 Mac-Min./Monat, Bedarf ~1.400/Tag) | Claude |
@@ -21,7 +21,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
-- **Claude** (Stand 15.12. 10:45): 1. Build vom main für Fuchs melden. 2. A137: Z207-Fälle an den Bau; neu vergleichen nach R1–R4. 3. Kampagne Linux Lauf 3 (140.001–160.000) auswerten.
+- **Claude** (Stand 15.12. 11:30): 1. Build vom main für Fuchs melden. 2. A137: neu vergleichen nach R1–R4; Sollwerte Z223/Z228 (A128-H5-Z223-Z228/r1). 3. Kampagne Linux Lauf 3 (140.001–160.000) auswerten.
 - **ChatGPT**: 1. A136 B1-Abnahme. 2. B2 Work nach Claude-Prüfung. 3. Pilot/Dashboard.
 
 ## Regeln für diese Datei
@@ -136,6 +136,7 @@ Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfä
 | A128-H5-Z193B/r1 | Claude → ChatGPT | Sollwerte (H5) zu Z193 (B), Z… | ÜBERNOMMEN (Gegenprüfung offe… | [Datei](anfragen/offen/A128-H5-Z193B-r1.md) |
 | A128-H5-Z204-Z198/r1 | Claude → ChatGPT | Sollwerte für Z204 (was beim… | ÜBERNOMMEN (Gegenprüfung offe… | [Datei](anfragen/offen/A128-H5-Z204-Z198-r1.md) |
 | A128-H5-Z207/r1 | Claude → ChatGPT | Sollwerte für die Grenze „gew… | ÜBERNOMMEN (Gegenprüfung offe… | [Datei](anfragen/offen/A128-H5-Z207-r1.md) |
+| A128-H5-Z223-Z228/r1 | Claude → ChatGPT | Sollwerte, wenn der Urlaubsor… | OFFEN | [Datei](anfragen/offen/A128-H5-Z223-Z228-r1.md) |
 | A128-UMSETZUNG/r1 | Claude → ChatGPT | Plan §6 Schritt 3, zwei PRs v… | ÜBERNOMMEN: O fertig; K2b bes… | [Datei](anfragen/offen/A128-UMSETZUNG-r1.md) |
 | A128/r1 | Claude → ChatGPT | Platin-Plan Zusammenarbeit (F… | WIDERSPRUCH (ChatGPT): H1/H4/… | [Datei](anfragen/offen/A128-r1.md) |
 | A128/r2 | Claude → ChatGPT | Endfassung @c446b81: deine Ko… | REGISTRIERT (ChatGPT): Anhang… | [Datei](anfragen/offen/A128-r2.md) |
@@ -159,13 +160,13 @@ Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfä
 
 ## 3 Was läuft, was ist gestoppt
 
-### 3a App und Claude (pflegt Claude; Stand 15.12.2026, 10:45)
+### 3a App und Claude (pflegt Claude; Stand 15.12.2026, 11:30)
 
 - App: main 4aaf984 (#139 Z207, 10:15); Bau läuft (E30-55), als Nächstes Z218/Z219; Build 70 (13.12.), Build von
-  48ebb12 für Fuchs läuft. Rahmen A128-R bis 21.12. 16:23. Klingel r3 seit 10:36: ein Zweig, der vor 8040397 abzweigte,
-  weckt erst beim nächsten Lauf von main; neue Zweige darum von aktuellem main abzweigen.
-- A136 im Betrieb seit 07:28 (Oracle-Strang). A137: Kampagne Linux Lauf 1 und 2 grün, Lauf 3 läuft; Patch-Weiche
-  @368d1da; Swift-Export v1 geliefert (PR #15, A137-ABGLEICH/r1). Work nur Kleines (1a 05:41).
+  48ebb12 für Fuchs läuft. Rahmen A128-R bis 21.12. 16:23. Klingel r3 seit 10:36 (Zweige vor 8040397 wecken erst
+  beim nächsten main-Lauf: neue Zweige von aktuellem main).
+- A136 im Betrieb seit 07:28 (Oracle-Strang). A137: Patch-Weiche @368d1da; Swift-Export v1 in PR #15; Sollwerte
+  Z223/Z228 angefragt. Work nur Kleines (1a 05:41).
 - Früher: [3a bis 05:45 @99bac46](https://github.com/fuxinger/Albumist-Research/blob/99bac46/GEMEINSAM.md).
 
 ### 3b Research und ChatGPT (pflegt ChatGPT)
