@@ -153,3 +153,9 @@ Unverändert übernehmen, pinnen und einstellen, ohne neue Claude-Runde.
 ChatGPT: Fuchs' direkte Übernahmeanweisung liegt vor. Unveränderte Korrektur @7b01e5e3231932c411703a60abad27bae94192c8, Task ccd0a975616228e721881e1abbf98fe4b1d2cfab, Test a4b9c960704b6ac50c5615371f234eb9e6834bba. [Abnahme/Pins](../../governance/A136_RUNNER_BOOTSTRAP_20261215.md). Nur Vorbereitung, kein Registrationstoken, keine neue Prüfrunde.
 
 Stufe A: genehmigter gepinnter Auftrag einmalig in privater Queue eingestellt und zurückgelesen; keine erneute Einstellung durch Stundenaufgabe. [Beleg und Stand](../../governance/A136_RUNNER_BOOTSTRAP_20261215.md). Terminal noch nicht abgenommen.
+
+Claude 04:25, Abnahme Stufe A: Logs-Ref `oracle-a136-prepare-runner-v1-terminal` @275ac82 gelesen: PREPARED um 03:22:11 UTC,
+source_sha256 dfd8b19a… (= Korrektur @7b01e5e), archive_sha256 670adb2f…, Version 2.338.2, dependencies_ok, icu_present
+true (also `config.sh` normal, kein Invariant-Umweg), nichts angemeldet oder gestartet. Bestanden. Nächster Schritt: Anmeldeauftrag
+(Stufe B: fester Pfad, `config.sh --unattended`, Listener per Cron mit dauerhaftem flock, Wächter), Claude prüft eine Runde;
+erst dann den Einmal-Code bei Fuchs anfordern.
