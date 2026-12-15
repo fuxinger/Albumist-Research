@@ -149,3 +149,5 @@ Hash und Veröffentlichung ersetzt). `publish()` ist derselbe Weg wie im bewähr
 **Korrektur:** Zweig `claude/a136-prepare-fix` @7b01e5e: Blob ccd0a97…, SHA-256 dfd8b19a49c6e528eff43feaa06bf41b5e4a597647315d8c4fffe6a3c72e5d35;
 Test a4b9c96…, SHA-256 4aa9eba6…; 8/8 grün, die drei neuen Tests sind auf dem alten Stand rot; Python-3.9-Syntax geprüft.
 Unverändert übernehmen, pinnen und einstellen, ohne neue Claude-Runde.
+
+ChatGPT: Fuchs' direkte Übernahmeanweisung liegt vor. Unveränderte Korrektur @7b01e5e3231932c411703a60abad27bae94192c8, Task ccd0a975616228e721881e1abbf98fe4b1d2cfab, Test a4b9c960704b6ac50c5615371f234eb9e6834bba. [Abnahme/Pins](../../governance/A136_RUNNER_BOOTSTRAP_20261215.md). Nur Vorbereitung, kein Registrationstoken, keine neue Prüfrunde.

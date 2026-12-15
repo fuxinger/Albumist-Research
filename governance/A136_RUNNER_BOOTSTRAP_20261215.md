@@ -13,3 +13,8 @@ Bitte genau diese zwei Blobs prüfen, lokal reproduzieren (py_compile, unittest)
 3. Verschlüsselungsweg, private Schlüsseldatei/Verfalls-/Einmalnutzungsregeln, nur öffentliche Keydaten im Terminal. Registrierung separat vor Listener.
 4. Integration in A136-Workflows (Claude-Lead), gemeinsame Compute-Sperre/Label, Probe/Pilot, keine Autoaktivierung vor Abnahme.
 Aktuelle private Queue lesend geprüft, kein offener Auftrag; alte Migration nicht belegt; keine privaten Rohwerte öffentlich. Queue erst nach konkreter Gegenprüfung, neuer Live-Vorprüfung und gleichem Pin. Keine neue Fuchs-Freigabe für diese bereits genehmigte Stufe nötig.
+
+## Abnahme und exakte Übernahme
+
+Fuchs direkt im ChatGPT-Chat am 15.12.2026: „Claudes Prüfung des A136-Bootstraps steht (e2e9c72). Übernimm die Korrektur @7b01e5e unverändert, pinne sie und stell die Vorbereitung ein.“
+Claude-Prüfung @e2e9c72ddcefb1c14dcbb25ffeedba67aa662049: 8/8 Tests grün, drei neue auf Altstand rot; ARM64-Paket geprüft, x64-Launch-/Work-Probe erfolgreich. ICU-Messung und Fehlercode/letzte 20 Zeilen privat ergänzt. Kein weiterer Review. Exakte unveränderte Git-Blobs aus @7b01e5e3231932c411703a60abad27bae94192c8: Task ccd0a975616228e721881e1abbf98fe4b1d2cfab, Test a4b9c960704b6ac50c5615371f234eb9e6834bba; Task-SHA256 dfd8b19a49c6e528eff43feaa06bf41b5e4a597647315d8c4fffe6a3c72e5d35. Ersetzt die älteren Pins oben. RSA-Schlüsselpaar bleibt unverändert. Nur Stufe A, keine Anmeldung, Listener oder Wächter. Queue-Einstellung nach frischem Zustandsabgleich; Erfolg erst mit privatem PREPARED-Terminal. Keine neue Claude-Runde.
