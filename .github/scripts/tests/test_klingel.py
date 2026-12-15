@@ -55,10 +55,12 @@ class Uhr:
         return self.jetzt
 
 
-def lauf_eintrag(nr, ergebnis="success", status="completed", lauf_id=None):
-    """Ein Lauf, wie ihn die API in workflow_runs liefert (nur die Felder, die die Klingel liest)."""
+def lauf_eintrag(nr, ergebnis="success", status="completed", lauf_id=None, begann=True):
+    """Ein Lauf, wie ihn die API in workflow_runs liefert (nur die Felder, die die Klingel liest). begann=False: GitHub
+    brach ihn in der Warteschlange ab, seine Jobs haben keine Schritte (r2; die Attrappe liest das Feld „_begann“)."""
     return {"id": lauf_id or 5000 + nr, "run_number": nr, "status": status, "event": "schedule",
-            "conclusion": ergebnis if status == "completed" else None, "created_at": "2026-12-15T09:00:00Z"}
+            "conclusion": ergebnis if status == "completed" else None, "created_at": "2026-12-15T09:00:00Z",
+            "_begann": begann}
 
 
 def neustart_kommentar(lauf_id, sha="a" * 40):
@@ -128,12 +130,21 @@ class EchteDateien(unittest.TestCase):
         self.assertGreaterEqual(laeufe[-1], ende - dt.timedelta(minutes=15))
         self.assertEqual({x.day for x in laeufe}, set(range(14, 22)))
 
-    def test_nur_zeitplan_und_start_von_hand(self):
+    def test_ausloeser_push_auf_main_zeitplan_und_start_von_hand(self):
+        # r2: Push nur auf main und nur mit den Pfaden, die klingel.py liest; kein PR-Auslöser (fremder Code).
         ablauf = self.lies(".github/workflows/klingel.yml")
         kopf = ablauf.split("\npermissions:")[0]
-        self.assertNotIn("push:", kopf)
+        push = re.search(r"^  push:.*\n((?:    .*\n|      .*\n)+)", kopf, flags=re.M).group(1)
+        self.assertIn("branches: [main]", push)
+        pfade = re.findall(r"^      - '([^']+)'", push, flags=re.M)
+        self.assertEqual(pfade, ["GEMEINSAM.md", "AGENTS.md", "anfragen/**", klingel.STOPP_DATEI, klingel.FREIGABE_DATEI])
         self.assertNotIn("pull_request", kopf)
+        self.assertNotIn("issue_comment", kopf)
         self.assertIn("default: true", kopf)        # Start von Hand ist trocken, wenn niemand es ändert
+        self.assertIn("if: github.ref == 'refs/heads/main'", ablauf)
+        warten = ablauf.index("sleep 60")
+        self.assertLess(warten, ablauf.index("python3 .github/scripts/klingel.py"))
+        self.assertIn("if: github.event_name == 'push'", ablauf[:warten])
 
     def test_rechte_nur_kommentare_und_eigene_laeufe_lesen(self):
         # §17: einziges neues Recht ist das Lesen der eigenen Läufe (actions: read); kein weiteres Schreibrecht
@@ -142,6 +153,11 @@ class EchteDateien(unittest.TestCase):
         rechte = dict(re.findall(r"^  ([a-z-]+): ([a-z]+)", block, flags=re.M))
         self.assertEqual(rechte, {"contents": "read", "pull-requests": "write", "actions": "read"})
         self.assertEqual(ablauf.count("permissions:"), 1)    # keine Rechte auf Job-Ebene
+
+    def test_budget_r2_zwanzig_weckrufe_wie_a130(self):
+        # r2: Push-Läufe wecken öfter als der Zeitplan; 20 Weckrufe am Tag wie A130 in der Gegenrichtung, 2 für Störungen.
+        self.assertEqual((klingel.BUDGET_JE_TAG, klingel.RESERVE_STOERUNG), (22, 2))
+        self.assertEqual(klingel.NACHZIEHEN_MAX, 3)
 
     def test_block_ende_gleich_pilot_ende_und_hashes_passen(self):
         ablauf = self.lies(".github/workflows/klingel.yml")
@@ -380,6 +396,11 @@ class Paginierung(unittest.TestCase):
 
         def anfrage(methode, pfad, daten=None):
             self.assertEqual(methode, "GET")
+            jobs = re.fullmatch(r"/actions/runs/(\d+)/jobs\?per_page=100", pfad)
+            if jobs:                                  # r2: Schritte der Jobs eines abgebrochenen Laufs
+                aufrufe.append(f"jobs {jobs.group(1)}")
+                lauf = next(r for r in laeufe if str(r["id"]) == jobs.group(1))
+                return {"total_count": 1, "jobs": [{"steps": [{"name": "Set up job"}] if lauf["_begann"] else []}]}
             self.assertTrue(pfad.startswith(f"/actions/workflows/{klingel.ABLAUF_DATEI}/runs?per_page=100&page="), pfad)
             seite = int(pfad.rsplit("page=", 1)[1])
             aufrufe.append(seite)
@@ -407,6 +428,8 @@ class Paginierung(unittest.TestCase):
         self.assertEqual(self.historie(laeufe, neustart), (None, [1]))
         laeufe[5] = lauf_eintrag(245, "cancelled")                       # nach dem Neustart: sperrt
         self.assertIn("Lauf #245 endete mit „cancelled“", self.historie(laeufe, neustart)[0])
+        laeufe[5] = lauf_eintrag(245, "cancelled", begann=False)         # r2: in der Warteschlange ersetzt
+        self.assertEqual(self.historie(laeufe, neustart), (None, [1, "jobs 5245"]))
         laeufe[5], laeufe[10] = lauf_eintrag(245), lauf_eintrag(240, "failure")   # Neustart-Lauf selbst rot
         self.assertIn("Neustart aus Lauf #240 nicht bestätigt (failure)", self.historie(laeufe, neustart)[0])
         alle_gruen = [lauf_eintrag(250 - i) for i in range(250)]
@@ -433,6 +456,7 @@ class FakeGitHub:
         self.laeufe_liste = list(laeufe or [])
         self.lauf_nr = max((r["run_number"] for r in self.laeufe_liste), default=0)
         self.laeufe_fehler, self.beim_laeufe, self.laeufe_lesungen = laeufe_fehler, beim_laeufe, 0
+        self.jobs_fehler = None
 
     def laeufe(self):
         self.laeufe_lesungen += 1
@@ -441,6 +465,11 @@ class FakeGitHub:
         if self.laeufe_fehler:
             raise self.laeufe_fehler
         return sorted(self.laeufe_liste, key=lambda r: r["run_number"], reverse=True)
+
+    def lauf_begann(self, lauf_id):
+        if self.jobs_fehler:
+            raise self.jobs_fehler
+        return next(r for r in self.laeufe_liste if str(r["id"]) == str(lauf_id))["_begann"]
 
     def main_kopf(self):
         if self.bewegt:
@@ -735,7 +764,8 @@ class EinSendeweg(RepoBasis):
         gh = self.fake()
         gh.bewegt = True
         self.assertIn("main hat sich bewegt", klingel.neustart_setzen(gh, 1, self.start, cwd=self.d, jetzt=JETZT))
-        voll = [{"body": "Hinweis", "created_at": "2026-12-15T07:00:00Z", "user": {"login": klingel.BOT}}] * 10
+        voll = [{"body": "Hinweis", "created_at": "2026-12-15T07:00:00Z", "user": {"login": klingel.BOT}}] * (
+            klingel.BUDGET_JE_TAG - klingel.RESERVE_STOERUNG)
         gh2 = self.fake(kommentare=voll)
         self.assertIn("Budget", klingel.neustart_setzen(gh2, 1, self.start, cwd=self.d, jetzt=JETZT))
         uhr, ende = Uhr(JETZT), JETZT + dt.timedelta(minutes=5)
@@ -837,11 +867,12 @@ class DauerhafteSperre(RepoBasis):
         self.assertIn("gesperrt: Lauf #1", zeile)
 
     def test_auch_bei_erschoepftem_budget_gesperrt(self):
-        # Störungsmeldung als zwölfter eigener Kommentar des Tages, Rücklesen passt nicht; für den Vermerk reicht das
-        # Budget nicht mehr. Am nächsten Tag ist Budget da, die Störung besteht weiter: gesperrt.
+        # Störungsmeldung als letzter eigener Kommentar des Tages (BUDGET_JE_TAG), Rücklesen passt nicht; für den
+        # Vermerk reicht das Budget nicht mehr. Am nächsten Tag ist Budget da, die Störung besteht weiter: gesperrt.
         alt = [{"body": f"klingel-stand: {'f' * 40}", "created_at": "2026-12-15T07:00:00Z",
                 "user": {"login": klingel.BOT}}]
-        alt += [{"body": "Hinweis", "created_at": "2026-12-15T07:01:00Z", "user": {"login": klingel.BOT}}] * 10
+        alt += [{"body": "Hinweis", "created_at": "2026-12-15T07:01:00Z", "user": {"login": klingel.BOT}}] * (
+            klingel.BUDGET_JE_TAG - 2)
         gh = self.fake(kommentare=alt, falsch_zurueck={1})
         rueckgabe, zeile = self.laufen(gh)
         self.assertEqual(rueckgabe, 1, zeile)
@@ -903,6 +934,24 @@ class DauerhafteSperre(RepoBasis):
         gh = self.fake(f"klingel-start: {self.start}", laeufe=[lauf_eintrag(1), lauf_eintrag(2, "skipped")])
         self.assertIn("gesendet", self.laufen(gh)[1])           # grün und übersprungen sperren nicht
 
+    def test_ersetzter_wartender_lauf_sperrt_nicht(self):
+        # r2: Ein jüngerer Push ersetzt einen wartenden Lauf derselben concurrency-Gruppe; GitHub meldet ihn als
+        # „cancelled“, aber seine Jobs haben keinen Schritt begonnen. Er hat nichts getan und sperrt nicht. Hat er
+        # begonnen, sperrt er wie bisher; sind seine Jobs nicht lesbar, geht in diesem Lauf nichts.
+        self.liefere()
+        gh = self.fake(f"klingel-start: {self.start}", laeufe=[lauf_eintrag(1), lauf_eintrag(2, "cancelled", begann=True)])
+        self.assertIn("gesperrt: Lauf #2 endete mit „cancelled“", self.laufen(gh)[1])
+        gh = self.fake(f"klingel-start: {self.start}", laeufe=[lauf_eintrag(1), lauf_eintrag(2, "cancelled", begann=False)])
+        gh.jobs_fehler = urllib.error.HTTPError("https://example.invalid", 502, "Bad Gateway", None, None)
+        rueckgabe, zeile = self.laufen(gh)
+        self.assertEqual((rueckgabe, gh.gesendet), (0, []))
+        self.assertIn("Lauf-Historie nicht lesbar (HTTPError): kein Versand in diesem Lauf", zeile)
+        gh.jobs_fehler = None
+        self.assertIn("gesendet", self.laufen(gh)[1])
+        for ergebnis in ("failure", "timed_out"):                # nur „cancelled“ ohne Schritte ist ausgenommen
+            gh = self.fake(f"klingel-start: {self.start}", laeufe=[lauf_eintrag(1), lauf_eintrag(2, ergebnis, begann=False)])
+            self.assertIn(f"gesperrt: Lauf #2 endete mit „{ergebnis}“", self.laufen(gh)[1])
+
     def test_aelterer_lauf_laut_github_noch_nicht_fertig(self):
         # Die API führt den vorigen Lauf noch als laufend: in diesem Lauf nichts senden, ohne dauerhafte Sperre. Der
         # eigene Lauf (laufend) und ein Lauf, der hinter ihm wartet, halten nichts auf.
@@ -935,12 +984,13 @@ class DauerhafteSperre(RepoBasis):
         self.liefere()
         vorher = dt.datetime(2026, 12, 15, 22, 59, 55, tzinfo=dt.timezone.utc)       # 15.12. 23:59:55
         uhr = Uhr(vorher)
-        neuer_tag = [{"body": "Hinweis", "created_at": "2026-12-15T23:00:01Z", "user": {"login": klingel.BOT}}] * 10
+        grenze = klingel.BUDGET_JE_TAG - klingel.RESERVE_STOERUNG
+        neuer_tag = [{"body": "Hinweis", "created_at": "2026-12-15T23:00:01Z", "user": {"login": klingel.BOT}}] * grenze
         gh = self.fake(f"klingel-start: {self.start}", kommentare=neuer_tag,
                        beim_laeufe=lambda n: setattr(uhr, "jetzt", vorher + dt.timedelta(seconds=10)))
         rueckgabe, zeile = self.laufen(gh, uhr=uhr)
         self.assertEqual((rueckgabe, gh.gesendet), (0, []))
-        self.assertIn("Budget erschöpft (10 eigene Kommentare heute, Grenze 10 für weckruf)", zeile)
+        self.assertIn(f"Budget erschöpft ({grenze} eigene Kommentare heute, Grenze {grenze} für weckruf)", zeile)
 
     def test_wiederholter_lauf_sendet_nicht_und_bleibt_rot(self):
         self.liefere()
@@ -1052,3 +1102,90 @@ class KopfNachHistorie(RepoBasis):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Nachziehen(RepoBasis):
+    """r2, Schritt 8: Claude und Work schreiben mit „[skip ci]“, ihre Commits starten keinen eigenen Lauf. Kommt so ein
+    Commit, während der Lauf einer Lieferung des ChatGPT-Chats noch prüft, entscheidet dieser Lauf am neuen main neu,
+    statt die Lieferung liegen zu lassen; nie mit geändertem klingel.py oder klingel.yml."""
+
+    def lauf_im_klon(self, nachher, lauf_nr=1):
+        """Der Runner hat den Push-Commit ausgecheckt (Klon mit origin = Testrepo); danach kommt `nachher()` auf main."""
+        ablage = tempfile.TemporaryDirectory()
+        self.addCleanup(ablage.cleanup)
+        klon = os.path.join(ablage.name, "lauf")
+        subprocess.run(["git", "clone", "-q", self.d, klon], check=True, capture_output=True)
+        subprocess.run(["git", "checkout", "-q", "--detach", "HEAD"], cwd=klon, check=True, capture_output=True)
+        nachher()
+        gh = FakeGitHub(f"klingel-start: {self.start}", cwd=self.d)
+        werte = {"GITHUB_RUN_ID": str(5000 + lauf_nr), "GITHUB_RUN_NUMBER": str(lauf_nr), "GITHUB_RUN_ATTEMPT": "1"}
+        with mock.patch.dict(os.environ, werte):
+            rueckgabe, zeile = klingel.ausfuehren(gh, 1, cwd=klon, uhr=Uhr(JETZT))
+        return gh, rueckgabe, zeile, klon
+
+    def liefere(self):
+        self.schreibe("anfragen/offen/A400.md", anfrage("A400", "ChatGPT", "Claude"))
+        return self.commit("Lieferung aus dem ChatGPT-Chat", CHATGPT)
+
+    def test_claudes_commit_waehrend_des_laufs_wird_nachgezogen(self):
+        self.liefere()
+
+        def claude_schreibt():
+            self.schreibe("anfragen/offen/A401.md", anfrage("A401", "Claude", "ChatGPT"))
+            self.commit("[skip ci] eigene Anfrage", CLAUDE)
+        gh, rueckgabe, zeile, klon = self.lauf_im_klon(claude_schreibt)
+        neu = self.git("rev-parse", "HEAD").strip()
+        self.assertEqual(rueckgabe, 0, zeile)
+        self.assertEqual(zeile, f"Weckruf für {neu[:7]} gesendet (zurückgelesen)")
+        self.assertEqual(len(gh.gesendet), 1)
+        self.assertIn(f"klingel-stand: {neu}", gh.gesendet[0])
+        self.assertIn("A400", gh.gesendet[0])
+        self.assertEqual(subprocess.run(["git", "rev-parse", "HEAD"], cwd=klon, capture_output=True,
+                                        text=True).stdout.strip(), neu)
+
+    def test_kein_nachziehen_bei_geaendertem_skript(self):
+        self.liefere()
+
+        def skript_aendert_sich():
+            self.schreibe(".github/scripts/klingel.py", SKRIPT + "# anders\n")
+            self.commit("Skript geändert", CHATGPT)
+        gh, rueckgabe, zeile, _ = self.lauf_im_klon(skript_aendert_sich)
+        self.assertEqual((rueckgabe, gh.gesendet), (0, []))
+        self.assertIn(klingel.BEWEGT, zeile)
+        self.assertIn("nicht nachgezogen: .github/scripts/klingel.py ist auf dem neuen main anders", zeile)
+
+    def test_ohne_origin_kein_nachziehen(self):
+        self.liefere()
+        lauf_dir = os.path.join(self.d, "..", os.path.basename(self.d) + "-ohne")
+        self.addCleanup(lambda: subprocess.run(["rm", "-rf", lauf_dir]))
+        self.git("worktree", "add", "-q", "--detach", lauf_dir, "HEAD")
+        self.schreibe("NOTIZ.md", "neu\n")
+        self.commit("[skip ci] Notiz", CLAUDE)
+        gh = FakeGitHub(f"klingel-start: {self.start}", cwd=self.d)
+        rueckgabe, zeile = klingel.ausfuehren(gh, 1, cwd=lauf_dir, uhr=Uhr(JETZT))
+        self.assertEqual((rueckgabe, gh.gesendet), (0, []))
+        self.assertIn("nicht nachgezogen: main ließ sich nicht holen", zeile)
+
+    def test_hoechstens_nachziehen_max(self):
+        # main bewegt sich bei jeder Abfrage: nach NACHZIEHEN_MAX neuen Entscheidungen ist Schluss, nichts geht raus.
+        self.liefere()
+        zaehler = []
+
+        def immer_neu(n):
+            self.schreibe("NOTIZ.md", f"{n}\n")
+            self.commit(f"[skip ci] Notiz {n}", CLAUDE)
+            zaehler.append(n)
+        ablage = tempfile.TemporaryDirectory()
+        self.addCleanup(ablage.cleanup)
+        klon = os.path.join(ablage.name, "lauf2")
+        subprocess.run(["git", "clone", "-q", self.d, klon], check=True, capture_output=True)
+        self.schreibe("anfragen/offen/A402.md", anfrage("A402", "ChatGPT", "Claude"))
+        self.commit("zweite Lieferung", CHATGPT)
+        subprocess.run(["git", "pull", "-q", "--ff-only"], cwd=klon, check=True, capture_output=True)
+        gh2 = FakeGitHub(f"klingel-start: {self.start}", cwd=self.d, beim_laeufe=immer_neu)
+        with mock.patch.dict(os.environ, {"GITHUB_RUN_ID": "5009", "GITHUB_RUN_NUMBER": "9", "GITHUB_RUN_ATTEMPT": "1"}):
+            rueckgabe, zeile = klingel.ausfuehren(gh2, 1, cwd=klon, uhr=Uhr(JETZT))
+        self.assertEqual((rueckgabe, gh2.gesendet), (0, []))
+        self.assertIn(klingel.BEWEGT, zeile)
+        self.assertEqual(len(zaehler), klingel.NACHZIEHEN_MAX + 1)
+

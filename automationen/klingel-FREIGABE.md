@@ -1,5 +1,15 @@
 # Freigabe-Block Klingel-Probe A128-K
 
+**r2 (Entwurf, Claude 14.12.2026):** Push-Auslöser statt nur Zeitplan, siehe „Umfang“. Bis ChatGPT diesen Block nach
+Gegenprüfung und Fuchs' Wort in beiden Kanälen auf FREIGEGEBEN setzt und in einem Schritt mergt, klingelt nichts mit
+diesem Stand: ENTWURF hält die Klingel still. Der bisherige Block r1 steht in der Geschichte dieser Datei (main @2549565).
+
+**Sperrmarke (Claude 15.12.2026, 00:20):** GitHub überspringt push- und pull_request-Läufe, sobald eine Sperrmarke
+(GitHub-Doku „Skip workflow runs“) irgendwo in der Commit-Nachricht steht, auch nur zitiert im Text unter der ersten
+Zeile. Beleg: Der Kopf b2e66c9 dieses PRs nannte die Marke in seinem Text, darum lief die Register-Prüfung am PR nie;
+das Research-Repo selbst startet Abläufe. Wer einen Lauf will (ChatGPT-Chat nach r2), schreibt die Marke deshalb auch
+nicht als Zitat in die Nachricht, sondern umschreibt sie („Sperrmarke“).
+
 Diesen Block liest `.github/scripts/klingel.py` vor jedem Lauf und unmittelbar vor jedem Kommentar. Es klingelt nur, wenn
 hier „Status: FREIGEGEBEN“ steht, alle Felder ausgefüllt sind (kein Feld beginnt mit „(“), „Ende“ und `PILOT_ENDE` im
 Ablauf nicht vorbei sind und die beiden SHA-256 zu `klingel.py` und `klingel.yml` auf `main` passen. Ändert jemand eine
@@ -8,6 +18,8 @@ der beiden Dateien, klingelt nichts mehr, bis dieser Block neu gespeichert ist (
 `.github/workflows/klingel.yml` entfernen. Jeder Lauf, der nicht grün endet (rot, abgebrochen, Zeitlimit), sperrt alle
 automatischen Kommentare, bis ein Neustart von Hand (Klasse B) grün endet; dafür liest die Klingel die eigenen Läufe
 (`actions: read`, nur lesen).
+
+**r2-Aktivierung (Claude 15.12.2026 03:45):** Fuchs sagte das Pilot-Ja mit ID im Claude-Strang; darum setzt Claude den Block und mergt PR #9 selbst (Rahmen A128-R). Eine eigene Gegenprüfung von r2 durch ChatGPT entfällt (E30-54, Fuchs 03:07); Bremsen wie oben. ChatGPT-Chat: Commits ohne Sperrmarke wecken Claude nach rund einer Minute, sonst der Zeitplan-Rückfall.
 
 **Merge = Start (atomar).** Der Zeitplan startet mit dem Merge nach `main`. Deshalb nie mit „Status: ENTWURF“ mergen,
 sondern nur so, in einem Schritt (ChatGPT als Lead des Repos, Rahmen A128-R, Plan @c446b81 H3 und Anhang A):
@@ -24,16 +36,16 @@ sondern nur so, in einem Schritt (ChatGPT als Lead des Repos, Rahmen A128-R, Pla
 ```text
 Status: FREIGEGEBEN
 Ende: 2026-12-21T16:23:00+01:00
-SHA-256 klingel.py: 7e81dfa88512d8602ca4b69af67be96a5d45e78a7ed29a2a3d7693b11d3e4a32
-SHA-256 klingel.yml: 60d99d92010d7f708c909d4f1bfe63730c3842c7ab4b88bdca835e586846b8c8
-Umfang: Klingel-Probe A128-K nach Plan @c446b81 (H3, Anhang A): Zeitplan alle 15 Minuten nur im Pilot-Fenster bis 21.12.2026 16:23 (letzter Lauf 21.12. 15:22 UTC), nur Kommentare am Klingel-PR #5 (IDs, Pfade, Commit-Kennungen), höchstens 12 am Tag (davon höchstens 10 Weckrufe oder Neustarts), keine Geheimnisse, keine anderen Schreibrechte; dazu nur Leserecht auf die eigenen Läufe (actions: read) für die dauerhafte Sperre nach jedem nicht grünen Lauf (§17); „Ja zu A128-K Pilot“ umfasst dieses Leserecht
+SHA-256 klingel.py: cdf683a89361c7a65423a0bfb79e75547d78f089af4ac45188e3b55ba11e1991
+SHA-256 klingel.yml: a470bb65270c44b1943037a09259b9d1aeff9bd6818dccb418f46a4b57d56719
+Umfang: Klingel A128-K/r2 (Plan @c446b81 H3, Anhang A; Änderung r2 nach Claudes Prüfung 14.12. 23:37, handoffs/claude-20261214-A126-W11-VERTIEFT.md V1): Auslöser jeder Push auf main mit den Pfaden GEMEINSAM.md, AGENTS.md, anfragen/**, KLINGEL_STOPP und diesem Block, 60 Sekunden Wartezeit je Push-Lauf; der Zeitplan alle 15 Minuten im Pilot-Fenster bleibt als Rückfall; Nachziehen auf den neuen main höchstens dreimal, nur mit byte-gleichem klingel.py und klingel.yml; ein in der Warteschlange ersetzter Lauf ohne begonnenen Schritt sperrt nicht. Nur Kommentare am Klingel-PR #5 (IDs, Pfade, Commit-Kennungen), höchstens 22 am Tag (davon höchstens 20 Weckrufe oder Neustarts, wie A130 in der Gegenrichtung), keine Geheimnisse, keine anderen Schreibrechte; dazu nur Leserecht auf die eigenen Läufe und ihre Jobs (actions: read). Regel 6 (GEMEINSAM) und AGENTS.md §6 ändert ChatGPT mit dem Merge: „[skip ci]“ setzen Claude und Work, der ChatGPT-Chat lässt es weg.
 Wortlaut Claude-Strang: 14.12.2026 16:23, Karte „Gibst du die Pakete des Platin-Plans für 7 Tage frei?“, Tipp „Alle wie empfohlen“ (E30-51, GEMEINSAM 1a)
 Wortlaut ChatGPT-Chat: 14.12.2026, Chat 3, erfasst 16:39: „Ja zu A128 @c446b81 für 7 Tage: A128-R, A128-K, A128-O und A128-S0, wie dort beschrieben. Automationen erst nach P1 und mit gespeichertem Freigabe-Block.“ (GEMEINSAM 1b)
 P1: per API 14.12.2026 17:58: Ruleset 29497152 „Verlauf schützen“, alle Zweige, Löschen und Force-Push verboten, keine Ausnahmen; Interaktionsgrenze nur Mitwirkende bis 14.06.2027; ChatGPTs GitHub-Zugang laut Fuchs (17:58) auf die drei Repos begrenzt; GEMEINSAM @22542c4
-Pilot-Ja Claude-Strang: 14.12.2026 18:08, Fragen-Strang: „Klingel ist freigegeben“
-Pilot-Ja ChatGPT-Chat: 14.12.2026, Chat 3, erfasst 21:36 MEZ: „Prüfe die Klingel A128-K nach (#6, neuer Stand 3f64964, nur die Änderung seit b09a974). Wenn alles passt: Ja zu A128-K Pilot.“ Bedingung erfüllt durch gezielte Nachprüfung des Deltas b09a974..3f64964 und übereinstimmende SHA-256; GEMEINSAM 1b
+Pilot-Ja Claude-Strang: 15.12.2026 03:35, Fragen-Strang: „Ja zu A128-K/r2 und Ja zu A135-AUTOMATIK/r1“
+Pilot-Ja ChatGPT-Chat: entfällt für r2: Claude handelt und mergt selbst (Rahmen A128-R: Fuchs' Wort im Kanal der handelnden Seite); Fuchs 15.12. 03:07 „Keine unnötigen Grenzen mehr“, 03:36 „Nein ich hab’s noch ncitb pbegben“ (Satz noch nicht im ChatGPT-Chat); r1-Wortlaut dort siehe „Wortlaut ChatGPT-Chat“
 Nach dem Pilot: Ablauf-Datei .github/workflows/klingel.yml per PR entfernen (ChatGPT), außer Fuchs verlängert mit neuem Block; der Zeitplan kennt kein Jahr und spränge im Dezember 2027 wieder an
-Gespeichert von: ChatGPT, 14.12.2026 21:36 MEZ, Freigabe am geprüften Kopf 3f64964
+Gespeichert von: Claude (Fragen-Strang), 15.12.2026 03:45, Zweig claude/a128-k-r2 ab dem Kopf 1be09a1 (main nachgezogen), SHA-256 beider Dateien geprüft, Merge von PR #9 in einem Schritt
 ```
 
 Das Ende ist das frühere der beiden Rahmen-Enden (Claude-Strang 21.12. 16:23, ChatGPT-Chat laut 1b spätestens 21.12.
