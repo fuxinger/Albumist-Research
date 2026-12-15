@@ -75,12 +75,9 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Ältere Zeilen wörtlic
 | 14.12. 03:43 bis 04:13 | „Hat pro 1 die Infrastruktur, das testen und die Bau Strecke“ … | A126-PLAN, E30-49 | Prio 1 Infra, Testen, Bau; Oracle im Startguthaben, nie hochstufen |
 | 14.12. 16:23 (Karte) | „Alle wie empfohlen“ (A128-R, -BAU, -K, -O; Plan @c446b81) | A128, E30-51 | bis 21.12. 16:23: Klasse A ohne Rückfrage, Klasse B mit ID-Wort; danach wieder der Stopp vom 13.12. |
 | 14.12. 18:08 | „Free Version - Ende 08.01. - bisher 12,16€ von 250€ verbraucht“ | P3 | Oracle-Testphase bis 08.01.2027 (4a, §0a Nr. 3) |
-| 14.12. 20:23, 21:51 (Karten) | „Ja zu A130-WECKER/r3“ … | A130 | r3 bis 21.12. 16:23 |
 | 15.12. 00:45 (Karte) | „Nie ausblenden, nachfragen“ auf „Sollen wiederkehrende Urlaube immer Reisen bleiben, mit Rückfrage statt Ausblenden?“ (abgewählt: ab 4 ausblenden, Grenze 8) | Z207, E30-53 | Urlaube am selben Ort bleiben Reisen, Albumist fragt nach; Bau nach dem Neustart (Stufe A, Sollfälle A128-H5-Z207/r1) |
 | 15.12. 02:10 | „Es muss laufen und es sollten nicht ständig Sicherheits oder Datenschutz Gründe dazwischen stehen. … Solange die App nicht im AppStore ist ist es erstmal egal. Festhalten“ | E30-54 | Bedenken bremsen Infrastruktur und Tests nicht (Befund „vor dem App Store prüfen“); bleiben: Fotos, keine Schlüssel öffentlich |
-| 15.12. 02:43 | „Die Klingel muss Wieder funktionieren …“ | [A135](anfragen/offen/A135-AUTOMATIK-r1.md) | Klingel r2, Stundenaufgabe, Work nur vorbereitet |
 | 15.12. 05:41 | „Das Limit in work steht jezt schon bei 25% … Größere Sachen dann über den Chat. Evtl mehr Vorbereitung“ | Work-Limit | Work nur kleine, vorbereitete Schritte (Pins, Einstellen); Gegenlesen und Größeres an den Chat |
-| 15.12. 05:43, 05:48 | „Kann man den Chat noch mehr gleiche Aufgaben geben um öfter zu reagieren?“, „Ok, dann nur kleines“ | [A135/r2](anfragen/offen/A135-AUTOMATIK-r2.md) | Stundenaufgabe nur Kleines; Kopien und Regel mit Ja zu A135/r2 im ChatGPT-Chat |
 | 15.12. 05:49, 05:51 | „Das muss viel besser laufen. So verbrauche ich nur Limit“, „Ja, mach das immer“ | Work-Weg | Tests und Gegenlesen vorher bei Claude; Work nur Pins prüfen und einstellen, mit „Aufwand für Work“ |
 | 15.12. 06:00, 06:09 | „Noch irgenwas längeres für den Chat“; „Ja“ (Bau schon vor 06:30 starten) | A137, Bau | Chat baut die Python-Referenz (A137 Punkt 2, Format v1 zuerst); Bau-Go 06:10 |
 | 15.12. 06:50 | Tipp „Beide Regeln übernehmen“: „Bau läuft immer“, „Ein Ja pro Ziel“ (Wortlaut App-PR #138) | E30-55, E30-56 | Bau stoppt nie wegen Infra; ein Ja gilt für alle Fassungen einer ID bei gleichem Umfang, Kosten, Rechten, Ende; ChatGPT-Kanal braucht Fuchs’ Satz dort |
@@ -138,6 +135,7 @@ Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfä
 | A128-H5-Z207/r1 | Claude → ChatGPT | Sollwerte für die Grenze „gew… | ÜBERNOMMEN (Gegenprüfung offe… | [Datei](anfragen/offen/A128-H5-Z207-r1.md) |
 | A128-H5-Z223-Z228/r1 | Claude → ChatGPT | Sollwerte, wenn der Urlaubsor… | ÜBERNOMMEN (Sollwerte geliefe… | [Datei](anfragen/offen/A128-H5-Z223-Z228-r1.md) |
 | A128-UMSETZUNG/r1 | Claude → ChatGPT | Plan §6 Schritt 3, zwei PRs v… | ÜBERNOMMEN: O fertig; K2b bes… | [Datei](anfragen/offen/A128-UMSETZUNG-r1.md) |
+| A128-Z224-GRUNDLAGE/r1 | Claude → ChatGPT | Entscheidungsgrundlage für Fu… | OFFEN | [Datei](anfragen/offen/A128-Z224-GRUNDLAGE-r1.md) |
 | A128/r1 | Claude → ChatGPT | Platin-Plan Zusammenarbeit (F… | WIDERSPRUCH (ChatGPT): H1/H4/… | [Datei](anfragen/offen/A128-r1.md) |
 | A128/r2 | Claude → ChatGPT | Endfassung @c446b81: deine Ko… | REGISTRIERT (ChatGPT): Anhang… | [Datei](anfragen/offen/A128-r2.md) |
 | A129-RESTE/r1 | Claude → ChatGPT | Reste aus Claudes Durchsicht… | REGISTRIERT (Teilbefunde geli… | [Datei](anfragen/offen/A129-RESTE-r1.md) |
@@ -151,6 +149,7 @@ Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfä
 | A135-AUTOMATIK/r2 | Claude → ChatGPT | Die Stundenaufgabe nur für Kl… | ÜBERNOMMEN (Laufabnahme offen) | [Datei](anfragen/offen/A135-AUTOMATIK-r2.md) |
 | A136-B2/r3 | Claude → ChatGPT | Listener-Start und Wächter, n… | ÜBERNOMMEN | [Datei](anfragen/offen/A136-B2-r3.md) |
 | A136-ORACLE-GITHUB/r1 | Claude → ChatGPT | Oracle als GitHub-Läufer des… | ÜBERNOMMEN | [Datei](anfragen/offen/A136-ORACLE-GITHUB-r1.md) |
+| A137-DEEPNOTE-ECHT/r1 | Claude → ChatGPT | Deepnote-Auswertung der erste… | OFFEN | [Datei](anfragen/offen/A137-DEEPNOTE-ECHT-r1.md) |
 | A137-ERREICHBAR/r1 | Claude → ChatGPT | Referenz zählt ein Heimatfoto… | OFFEN | [Datei](anfragen/offen/A137-ERREICHBAR-r1.md) |
 | A137-VERBUND/r1 | Claude → ChatGPT | die an Oracle angebundenen Sy… | ÜBERNOMMEN (Auswertung vorber… | [Datei](anfragen/offen/A137-VERBUND-r1.md) |
 | FF2 | ChatGPT → Claude | Ein reines Karten-Label gilt… | REGISTRIERT (Claude, 14.12. 1… | [Datei](anfragen/offen/FF2.md) |

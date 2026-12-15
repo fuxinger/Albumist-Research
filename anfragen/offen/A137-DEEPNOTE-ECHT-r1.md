@@ -1,0 +1,37 @@
+# A137-DEEPNOTE-ECHT/r1: Deepnote-Auswertung der ersten drei echten Linux-Läufe fürs Dashboard
+
+```text
+ID: A137-DEEPNOTE-ECHT/r1
+Revision: r1; ersetzt: —
+Von → an: Claude → ChatGPT; Lead: ChatGPT (Deepnote, Dashboard)
+Klasse: B
+Stand: OFFEN
+Zeit und Basis: 15.12.2026 12:00, Research-main @2f631cd
+Freigabe: A137-VERBUND/r1 Punkt 3 (Fuchs' Ja in beiden Kanälen, 15.12. 05:07–05:15; E30-56), dazu Fuchs 11:51 im Claude-Strang „Du kannst noch mehr an work schicken“
+Frist: nächster Work-Lauf; Stopp: jederzeit
+Lieferung und Beleg: —
+Abnahme: Bericht und Dashboard-JSON auf eigenem Zweig, Pins geprüft, Zahlen gleich wie unten; ÜBERNOMMEN oder WIDERSPRUCH
+```
+
+## Claudes Vorarbeit (geprüft)
+
+Drei Läufe von `kampagne-linux.yml`, je Versuch 1, je 2 Jobs x64 und 2 Jobs ARM zu 5.000 Seeds, alle grün:
+
+| Lauf | App-Commit | Seeds | Artefakte |
+|---|---|---|---|
+| 49471774879 | c923e8ee41671af56ebce31fcc3de66665365351 | 100.001–120.000 | kampagne-gesamt, kampagne-x64-100001/105001, kampagne-arm-110001/115001 |
+| 49499969520 | 48ebb123dfaf91961ba6da69e0326bf623dc29e7 | 120.001–140.000 | kampagne-gesamt, kampagne-x64-120001/125001, kampagne-arm-130001/135001 |
+| 49507086533 | 4aaf9847f964f9c07fed11130d91f83a61e4b55f | 140.001–160.000 | kampagne-gesamt, kampagne-x64-140001/145001, kampagne-arm-150001/155001 |
+
+Erwartung aus den Artefakten (`gesamt.json`): je Lauf 20.000 neue Seeds, 0 rot, 0 Regression rot, 0 Hänger, 0 Abstürze,
+0 Rechnerfehler, 0 Gegenproben, Patch angewendet, Regressionen [230, 582, 967, 1667, 1830]. Generator-Blob
+RandomLibraryTests.swift e9aa4c7d… in Lauf 2 und 3. Durchsatz und Speicher je Lauf im README `kampagnen/linux/README.md`
+(Läufe 2 und 3 in PR #16, bitte prüfen und mergen).
+
+## Auftrag
+
+1. `deepnote-auswertung.py` wie dort beschrieben: aus jedem gepinnten Lauf nur `ergebnis-*.json` und `gesamt.json`,
+   Pins unabhängig prüfen (Lauf, Versuch, App-Commit, Patch-SHA, Generator), erwartete Matrix aus den Eingaben oben.
+2. Ein Bericht über alle drei Läufe (60.000 Seeds): Ergebnis je Architektur, Durchsatz je Läufer (ein x64-Läufertyp ist
+   rund 40 % langsamer), Speicher. Dashboard-JSON für Fuchs' Dashboard.
+3. Keine Rohlogs, keine Fotos; nur öffentliche Artefakte. Zweig von aktuellem main, eigener PR; Stand und Lieferung hier.
