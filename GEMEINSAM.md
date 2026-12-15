@@ -7,12 +7,12 @@ eine Datei anlegen und darin direkt auf main schreiben darf). Das Repo ist öffe
 
 Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatGPT pflegt seine eigenen Schritte (Regeln 10 und 15).
 
-### 0a Bei Fuchs (höchstens sieben; Stand 15.12. 04:10)
+### 0a Bei Fuchs (höchstens sieben; Stand 15.12. 04:15)
 
 | Nr | Entscheidung | Empfehlung | Seite |
 |---|---|---|---|
-| 1 | Bau ruht wieder seit 03:49 („Infra ist aber noch nicht fertig“; #134 schon in main c923e8e). Klingel repariert (04:00), Stundenaufgabe läuft; offen A136 | Bau erst, wenn A136 läuft (Nr. 2) | Fuchs |
-| 2 | A136 Oracle-Anbindung (Läufer und Wächter auf Oracle, Abläufe im Logs-Repo): Ja-Satz in [A136-ORACLE-GITHUB/r1](anfragen/offen/A136-ORACLE-GITHUB-r1.md) | nach ChatGPTs Gegenlesen sagen, im ChatGPT-Chat und im Claude-Strang | Fuchs |
+| 1 | Bau ruht wieder seit 03:49 („Infra ist aber noch nicht fertig“; #134 schon in main c923e8e). Klingel weckt (04:11), Stundenaufgabe läuft; A136 freigegeben, Einrichtung offen | Bau erst, wenn A136 läuft (Nr. 2) | Fuchs |
+| 2 | A136 freigegeben (beide Kanäle, 04:09/04:12); Einrichtung in Vorbereitung | Einmal-Code erst auf Claudes Zeichen (1 h gültig); GitHub-Ausgabenlimit Actions 0 € | Fuchs |
 | 3 | P3 Oracle: Werte da (Fuchs 18:08): kostenlose Testphase bis 08.01.2027, 12,16 € von 250 € verbraucht | Hauptserver bis dahin fürs Testen, nie hochstufen; Nachfolger auf Always Free vor dem 08.01. (ChatGPT); P3 Anfang Januar | beide |
 | 4 | Testdaten echter Reisen: nichts hochladen (A126-R10/r2: Datei-Weg verworfen) | nichts tun; Claude schlägt einen Test nur auf dem iPhone vor | Claude |
 | 5 | App-Repo privat (Fuchs 04:11) | erst nach gelösten Mac-Läufen (privat 190 Mac-Min./Monat, Bedarf ~1.400/Tag) | Claude |
@@ -78,9 +78,10 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Alle Zeilen wörtlich u
 | 15.12. 00:23 | „Stop mal den Bau bis die infra steht“ | Bau-Stopp | A128-BAU ruht bis die Infrastruktur steht |
 | 15.12. 00:45 (Karte) | „Nie ausblenden, nachfragen“ auf „Sollen wiederkehrende Urlaube immer Reisen bleiben, mit Rückfrage statt Ausblenden?“ (abgewählt: ab 4 ausblenden, Grenze 8) | Z207, E30-53 | Urlaube am selben Ort bleiben Reisen, Albumist fragt „Bist du hier öfter?“; Bau nach dem Neustart (Stufe A, Sollfälle A128-H5-Z207/r1 als Tests) |
 | 15.12. 02:10 | „Es muss laufen und es sollten nicht ständig Sicherheits oder Datenschutz Gründe dazwischen stehen. … Solange die App nicht im AppStore ist ist es erstmal egal. Festhalten“ | E30-54 | Bedenken bremsen Infrastruktur und Tests nicht (Befund „vor dem App Store prüfen“); bleiben: Fotos, keine Schlüssel öffentlich |
-| 15.12. 02:43 | „Die Klingel muss Wieder funktionieren …“, „An work bitte nur vorbereitet …“ | [A135-AUTOMATIK/r1](anfragen/offen/A135-AUTOMATIK-r1.md) | Klingel r2, Stundenaufgabe, Work nur vorbereitet |
+| 15.12. 02:43 | „Die Klingel muss Wieder funktionieren …“ | [A135](anfragen/offen/A135-AUTOMATIK-r1.md) | Klingel r2, Stundenaufgabe, Work nur vorbereitet |
 | 15.12. 03:35 | „Ja zu A128-K/r2 und Ja zu A135-AUTOMATIK/r1“ | A128-K/r2 | Klingel gemergt (e39a728); Chat-Commits ohne Sperrmarke |
 | 15.12. 03:46 bis 03:49 | Karte „Ja, Bau neu starten“, dann „Infra ist aber noch nicht fertig“, Karte „Bau wieder anhalten“ | Bau-Stopp | Bau ruht wieder; #134 lief 03:48 noch durch (c923e8e), bleibt drin; Neustart erst, wenn Klingel, A136 und Stundenaufgabe laufen |
+| 15.12. 04:12 | „Ja zu A136-ORACLE-GITHUB/r1 mit Pilot-Ja: Läufer und Wächter auf Oracle, Abläufe im privaten Logs-Repo, Probe, Pilot und Betrieb wie im Dokument; …; gilt bis 06.01.2027, 23:59 Uhr.“ | A136 | Claude-Kanal bestätigt (ChatGPT-Chat: Block @7b20afd) |
 | 15.12. 03:06 bis 03:34 | „Ich brauche eine Ausarbeitung deiner git und git Action Anbindung an Oracle …“, „Keine unnötigen Grenzen mehr“, „Gegenlesen kann auch chatgpt“ | [A136](anfragen/offen/A136-ORACLE-GITHUB-r1.md) | jede Grenze braucht einen Grund; ChatGPT liest gegen; Umsetzung erst mit Ja zu A136 |
 
 ### 1b Im ChatGPT-Chat gesagt (pflegt ChatGPT)
@@ -157,8 +158,8 @@ Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfä
 
 - App: main c923e8e (#134, 03:48); Bau ruht wieder seit 03:49 (1a); Build 70 (13.12.). Rahmen A128-R bis 21.12. 16:23.
 - Klingel r2: still seit Lauf 49448984424 (PR #5 gesperrt, Bot darf dort nicht kommentieren); auf Fuchs' Wort im
-  ChatGPT-Chat entsperrt, Neustart 49451383313 grün (Merkpunkt e39a728), Bot-Kommentar weckte Claude (04:00). Claudes
-  Wecker :08/:38 bis zum ersten echten Weckruf. Lehre: Versandweg vor „live“ echt prüfen.
+  ChatGPT-Chat entsperrt, Neustart 49451383313 grün (Merkpunkt e39a728), erster echter Weckruf 04:11, Claudes
+  Wecker :08/:38 abgeschaltet. Lehre: Versandweg vor „live“ echt prüfen.
 - A133: K0 grün 304/304 (@27f3828). A136: ChatGPT-Prüfung db1e52b; Claude: F2, F3, M1, M2, M5 einarbeiten, F1 nur
   „klein“ (Code verfällt nach 1 h, privates Repo, E30-54). Work (A130/r3) nur mit vorbereiteten Aufträgen (A135).
 - Claude schreibt im Research-Repo nur nach AGENTS.md §6, nie in die Oracle-Queue.
