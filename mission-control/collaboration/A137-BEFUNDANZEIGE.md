@@ -24,3 +24,6 @@
 - full HTML script syntax
 - no new network request
 - no raw HTML sinks for annotations
+
+## Ergänzende Importprüfung
+Am unveränderten Modulblob 448fcbb5044154e0f089b70b64c7d19593e0333b in einer JS-Umgebung mit DOM- und WebCrypto-Testdoppeln: 10/10 Kontrollen, darunter tatsächliche Lauf-4-JSON und Companion, Anzeige Seed 175182 ohne und mit Z229/Gegenprobe x64, falscher Hash erhält die letzte gültige Ansicht, Wechsel auf Lauf 3 entfernt die Befunde, Reset verwirft verspäteten Dateiimport. Drei Aufrufe des Digest-Doubles erhielten bytegenau den erwarteten Git-Blob-Präfix plus unveränderte UTF-8-Daten. Digest selbst vom Double geliefert, kein realer WebCrypto-/Node- oder Browserlauf. Damit insgesamt 21 Projektions-/Syntax- plus 10 DOM-Doppelprüfungen, keine Live-Abnahme.
