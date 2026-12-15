@@ -1,0 +1,159 @@
+# App-Testkampagnen auf GitHub-Linux (A137-VERBUND/r1; Fuchs 15.12.2026: ChatGPT-Chat 05:07, Claude-Strang 05:11/05:15;
+# gilt bis 06.01.2027, 23:59 Uhr). Rechnet RandomLibraryTests der App für neue Seed-Bereiche ab 100.001 auf x64 und ARM,
+# rechnet jeden roten Seed auf der anderen Architektur nach und stuft ein (ChatGPT-Gegenprüfung F1 @0b30249).
+# Kein Tor: Ein Fund geht an den Bau-Strang. Nur künstliche Daten, öffentliche Logs mit Seeds, Zahlen und Fehlertexten.
+# Grenzen: höchstens 4 Kampagnen-Jobs gleichzeitig (max-parallel und eine Gruppe; die 20 Linux-Plätze des Kontos teilt
+# die Bau-Strecke, sie hat Vorrang), 0 Macs, Kosten 0 (öffentliches Repo, Standard-Läufer).
+# Start nur von Hand (Claude, Fragen-Strang), nach der A136-Probe (Bedingung der Anfrage A137).
+name: Kampagne Linux (A137)
+on:
+  workflow_dispatch:
+    inputs:
+      app_commit:
+        description: App-Commit (volle SHA von fuxinger/albumist-ios)
+        required: true
+        default: c923e8ee41671af56ebce31fcc3de66665365351
+      erster_seed:
+        description: Erster Seed (ab 100001; Oracle rechnet 2001 bis ~32000)
+        required: true
+        default: '100001'
+      seeds_je_job:
+        description: Seeds je Job (Blöcke zu 1000, höchstens 10000)
+        required: true
+        default: '5000'
+      jobs_je_architektur:
+        description: Jobs je Architektur (1 bis 4)
+        required: true
+        default: '2'
+      architekturen:
+        description: Architekturen
+        type: choice
+        options: [beide, x64, arm]
+        default: beide
+permissions:
+  contents: read
+concurrency:
+  group: kampagne-linux
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Bereiche planen
+        id: plan
+        env:
+          APP_COMMIT: ${{ inputs.app_commit }}
+          ERSTER: ${{ inputs.erster_seed }}
+          JE_JOB: ${{ inputs.seeds_je_job }}
+          JOBS: ${{ inputs.jobs_je_architektur }}
+          ARCHS: ${{ inputs.architekturen }}
+        run: |
+          set -euo pipefail
+          [[ "$APP_COMMIT" =~ ^[0-9a-f]{40}$ ]] || { echo "App-Commit muss eine volle SHA sein"; exit 1; }
+          python3 .github/scripts/kampagne_linux.py plan --erster "$ERSTER" --je-job "$JE_JOB" \
+            --jobs-je-arch "$JOBS" --architekturen "$ARCHS"
+
+  rechnen:
+    needs: plan
+    name: Rechnen ${{ matrix.arch }} ab ${{ matrix.erster }}
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    runs-on: ${{ matrix.runner }}
+    container: swift:6.4-noble
+    # Bau 5-7 min, je Block von 1000 Seeds rund 9 min (Nachtlauf: 300 Seeds in 152 s); Hänger nennt der Wächter je Block.
+    timeout-minutes: 150
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: research
+          persist-credentials: false
+      - uses: ./research/.github/actions/kampagne-lauf
+        with:
+          app_commit: ${{ inputs.app_commit }}
+          arch: ${{ matrix.arch }}
+          erster: ${{ matrix.erster }}
+          anzahl: ${{ matrix.anzahl }}
+          artefakt: kampagne-${{ matrix.arch }}-${{ matrix.erster }}
+
+  auswerten:
+    needs: rechnen
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      gegenprobe: ${{ steps.auswerten.outputs.gegenprobe }}
+      hat_gegenprobe: ${{ steps.auswerten.outputs.hat_gegenprobe }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: kampagne-*
+          path: alle
+      - name: Rote Seeds für die Gegenprobe
+        id: auswerten
+        run: python3 .github/scripts/kampagne_linux.py auswerten --verzeichnis alle
+
+  gegenprobe:
+    needs: auswerten
+    if: ${{ !cancelled() && needs.auswerten.outputs.hat_gegenprobe == 'ja' }}
+    name: Gegenprobe ${{ matrix.arch }}
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include: ${{ fromJSON(needs.auswerten.outputs.gegenprobe) }}
+    runs-on: ${{ matrix.runner }}
+    container: swift:6.4-noble
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: research
+          persist-credentials: false
+      - uses: ./research/.github/actions/kampagne-lauf
+        with:
+          app_commit: ${{ inputs.app_commit }}
+          arch: ${{ matrix.arch }}
+          erster: '0'
+          anzahl: '0'
+          liste: ${{ matrix.liste }}
+          artefakt: gegenprobe-${{ matrix.arch }}
+
+  befund:
+    needs: [rechnen, auswerten, gegenprobe]
+    if: ${{ !cancelled() && needs.auswerten.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: alle
+      - name: Einstufen (rot = Befund oder Rechnerfehler, nie ein Tor)
+        run: python3 .github/scripts/kampagne_linux.py befund --verzeichnis alle --aus gesamt.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: kampagne-gesamt
+          path: gesamt.json
+          retention-days: 90
+          if-no-files-found: warn

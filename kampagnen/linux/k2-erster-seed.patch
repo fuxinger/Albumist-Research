@@ -1,0 +1,19 @@
+diff --git a/Tests/AlbumistEngineTests/RandomLibraryTests.swift b/Tests/AlbumistEngineTests/RandomLibraryTests.swift
+index 7b09db5..e9aa4c7 100644
+--- a/Tests/AlbumistEngineTests/RandomLibraryTests.swift
++++ b/Tests/AlbumistEngineTests/RandomLibraryTests.swift
+@@ -146,8 +146,12 @@ struct RandomLibraryTests {
+     /// was a trip (Z193, 14.12.2026).
+     static let regressions = [230, 582, 967, 1667, 1830]
+     static let seeds: [Int] = {
+-        let count = ProcessInfo.processInfo.environment["ALBUMIST_STRESS_SEEDS"].flatMap(Int.init) ?? 16
+-        return Array(1...count) + regressions.filter { $0 > count }
++        let env = ProcessInfo.processInfo.environment
++        let count = env["ALBUMIST_STRESS_SEEDS"].flatMap(Int.init) ?? 16
++        // Campaigns run blocks of new seeds (ALBUMIST_STRESS_FIRST_SEED=2001 ALBUMIST_STRESS_SEEDS=1000, A133).
++        let first = env["ALBUMIST_STRESS_FIRST_SEED"].flatMap(Int.init) ?? 1
++        let range = first..<(first + count)
++        return Array(range) + regressions.filter { !range.contains($0) }
+     }()
+ 
+     @Test(arguments: seeds)

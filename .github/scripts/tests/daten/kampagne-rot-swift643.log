@@ -1,0 +1,41 @@
+◇ Test run started.
+↳ Testing Library Version: 6.4.3 (ba0861fb203553c)
+↳ Target Platform: x86_64-unknown-linux-gnu
+◇ Suite "Random libraries (final stress test)" started.
+◇ Test everyRuleHoldsForARandomLibrary(seed:) started.
+◇ Test case passing 1 argument seed → 100001 to everyRuleHoldsForARandomLibrary(seed:) started.
+◇ Test case passing 1 argument seed → 100003 to everyRuleHoldsForARandomLibrary(seed:) started.
+◇ Test case passing 1 argument seed → 100004 to everyRuleHoldsForARandomLibrary(seed:) started.
+◇ Test case passing 1 argument seed → 100002 to everyRuleHoldsForARandomLibrary(seed:) started.
+◇ Test case passing 1 argument seed → 100006 to everyRuleHoldsForARandomLibrary(seed:) started.
+◇ Test case passing 1 argument seed → 100007 to everyRuleHoldsForARandomLibrary(seed:) started.
+◇ Test case passing 1 argument seed → 100005 to everyRuleHoldsForARandomLibrary(seed:) started.
+◇ Test case passing 1 argument seed → 100008 to everyRuleHoldsForARandomLibrary(seed:) started.
+✘ Test everyRuleHoldsForARandomLibrary(seed:) recorded an issue with 1 argument seed → 100005 at RandomLibraryTests.swift:168:9: Expectation failed: seed != 100005 && seed != 582
+↳ A137-Probe: künstlich rot
+↳ seed != 100005 && seed != 582 → false
+↳   seed != 100005 → false
+↳   seed != 582 → <not evaluated>
+◇ Test case passing 1 argument seed → 100009 to everyRuleHoldsForARandomLibrary(seed:) started.
+◇ Test case passing 1 argument seed → 100010 to everyRuleHoldsForARandomLibrary(seed:) started.
+◇ Test case passing 1 argument seed → 230 to everyRuleHoldsForARandomLibrary(seed:) started.
+◇ Test case passing 1 argument seed → 582 to everyRuleHoldsForARandomLibrary(seed:) started.
+◇ Test case passing 1 argument seed → 967 to everyRuleHoldsForARandomLibrary(seed:) started.
+◇ Test case passing 1 argument seed → 1667 to everyRuleHoldsForARandomLibrary(seed:) started.
+◇ Test case passing 1 argument seed → 1830 to everyRuleHoldsForARandomLibrary(seed:) started.
+✘ Test everyRuleHoldsForARandomLibrary(seed:) recorded an issue with 1 argument seed → 582 at RandomLibraryTests.swift:168:9: Expectation failed: seed != 100005 && seed != 582
+↳ A137-Probe: künstlich rot
+↳ seed != 100005 && seed != 582 → false
+↳   seed != 100005 → true
+↳   seed != 582 → false
+✘ Test everyRuleHoldsForARandomLibrary(seed:) with 15 test cases failed after 4.766 seconds with 2 issues.
+✘ Suite "Random libraries (final stress test)" failed after 4.767 seconds with 2 issues.
+↳ /// Final stress test: many different, randomly built photo libraries (different homes,
+↳ /// sparse or busy everyday photos, 0 to 12 trips, some back to back, photos without place, screenshots,
+↳ /// existing albums) go through the whole cycle. Rules that must hold for every library:
+↳ /// suggestions only contain real photos, trips never share photos, every real trip is found,
+↳ /// a second analysis gives the same result, applying never touches a photo, every applied
+↳ /// suggestion ends up complete in its album, and undo restores the user's albums.
+✘ Test run with 1 test in 1 suite failed after 4.767 seconds with 2 issues.
+Note: Some test targets reported failures:
+  - AlbumistEngineTests (Swift Testing)
