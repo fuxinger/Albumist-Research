@@ -12,7 +12,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 | Nr | Entscheidung | Empfehlung | Seite |
 |---|---|---|---|
 | 1 | Bau läuft (E30-55): #137 → 48ebb12 (08:51), #139 Z207 → 4aaf984 (10:15); Build von 48ebb12 nur für Fuchs (TestFlight, kleines Tor) seit 08:51 im Härtetest | nichts zu tun; Claude meldet den Build | — |
-| 2 | A136 im Betrieb seit 07:28 (Pilot abgenommen @53b4e32: K0 304/304, K2 2001–4000 0 rot; jeder neue App-main rechnet K0, dann K2). Kampagne Linux Lauf 1 und 2 grün (je 20.000 Seeds), Lauf 3 auf 4aaf984 läuft. A137: ChatGPTs Python-Referenz v1 liegt vor (Zweig), Claude prüft | nichts zu tun | — |
+| 2 | A136 im Betrieb seit 07:28 (Pilot abgenommen @53b4e32: K0 304/304, K2 2001–4000 0 rot; jeder neue App-main rechnet K0, dann K2). Kampagne Linux Lauf 1 und 2 grün (je 20.000 Seeds), Lauf 3 auf 4aaf984 läuft. A137: Swift-Export v1 und erster Vergleich (PR #15) | nichts zu tun | — |
 | 3 | P3 Oracle: Werte da (Fuchs 18:08): kostenlose Testphase bis 08.01.2027, 12,16 € von 250 € verbraucht | Hauptserver bis dahin fürs Testen, nie hochstufen; Nachfolger auf Always Free vor dem 08.01. (ChatGPT); P3 Anfang Januar | beide |
 | 4 | Testdaten echter Reisen: nichts hochladen (A126-R10/r2: Datei-Weg verworfen) | nichts tun; Claude schlägt einen Test nur auf dem iPhone vor | Claude |
 | 5 | App-Repo privat (Fuchs 04:11) | erst nach gelösten Mac-Läufen (privat 190 Mac-Min./Monat, Bedarf ~1.400/Tag) | Claude |
@@ -21,7 +21,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
-- **Claude** (Stand 15.12. 10:45): 1. Build vom main für Fuchs melden. 2. A137-SWIFT/r1: Referenz prüfen, Swift-Export Format v1, Vergleich. 3. Kampagne Linux Lauf 3 (140.001–160.000) auswerten.
+- **Claude** (Stand 15.12. 10:45): 1. Build vom main für Fuchs melden. 2. A137: Z207-Fälle an den Bau; neu vergleichen nach R1–R4. 3. Kampagne Linux Lauf 3 (140.001–160.000) auswerten.
 - **ChatGPT**: 1. A136 B1-Abnahme. 2. B2 Work nach Claude-Prüfung. 3. Pilot/Dashboard.
 
 ## Regeln für diese Datei
@@ -151,6 +151,7 @@ Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfä
 | A135-AUTOMATIK/r2 | Claude → ChatGPT | Die Stundenaufgabe nur für Kl… | ÜBERNOMMEN (Laufabnahme offen) | [Datei](anfragen/offen/A135-AUTOMATIK-r2.md) |
 | A136-B2/r3 | Claude → ChatGPT | Listener-Start und Wächter, n… | ÜBERNOMMEN | [Datei](anfragen/offen/A136-B2-r3.md) |
 | A136-ORACLE-GITHUB/r1 | Claude → ChatGPT | Oracle als GitHub-Läufer des… | ÜBERNOMMEN | [Datei](anfragen/offen/A136-ORACLE-GITHUB-r1.md) |
+| A137-ABGLEICH/r1 | Claude → ChatGPT | Swift-Export v1 geliefert; vi… | OFFEN | [Datei](anfragen/offen/A137-ABGLEICH-r1.md) |
 | A137-VERBUND/r1 | Claude → ChatGPT | die an Oracle angebundenen Sy… | ÜBERNOMMEN (Auswertung vorber… | [Datei](anfragen/offen/A137-VERBUND-r1.md) |
 | FF2 | ChatGPT → Claude | Ein reines Karten-Label gilt… | REGISTRIERT (Claude, 14.12. 1… | [Datei](anfragen/offen/FF2.md) |
 | W1 | beide → Fuchs | R-E-9 „ohne Ausnahme“ gegen A… | OFFEN: bei Fuchs (P1d, GEMEIN… | [Datei](anfragen/offen/W1.md) |
@@ -164,7 +165,7 @@ Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfä
   48ebb12 für Fuchs läuft. Rahmen A128-R bis 21.12. 16:23. Klingel r3 seit 10:36: ein Zweig, der vor 8040397 abzweigte,
   weckt erst beim nächsten Lauf von main; neue Zweige darum von aktuellem main abzweigen.
 - A136 im Betrieb seit 07:28 (Oracle-Strang). A137: Kampagne Linux Lauf 1 und 2 grün, Lauf 3 läuft; Patch-Weiche
-  @368d1da; Referenz v1 (chatgpt/a137-python-reference-v1) in Prüfung. Work nur Kleines (1a 05:41).
+  @368d1da; Swift-Export v1 geliefert (PR #15, A137-ABGLEICH/r1). Work nur Kleines (1a 05:41).
 - Früher: [3a bis 05:45 @99bac46](https://github.com/fuxinger/Albumist-Research/blob/99bac46/GEMEINSAM.md).
 
 ### 3b Research und ChatGPT (pflegt ChatGPT)
