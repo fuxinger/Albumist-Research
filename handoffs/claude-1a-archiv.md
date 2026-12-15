@@ -23,3 +23,4 @@ Aus GEMEINSAM 1a archiviert 15.12. 16:50 (erledigt oder überholt; Work-Limit in
 | 14.12. 03:43 bis 04:13 | „Hat pro 1 die Infrastruktur, das testen und die Bau Strecke“ … | A126-PLAN, E30-49 | Prio 1 Infra, Testen, Bau; Oracle im Startguthaben, nie hochstufen |
 | 14.12. 18:08 | „Free Version - Ende 08.01. - bisher 12,16€ von 250€ verbraucht“ | P3 | Oracle-Testphase bis 08.01.2027 (4a, §0a Nr. 3) |
 | 15.12. 05:49, 05:51 | „Das muss viel besser laufen. So verbrauche ich nur Limit“, „Ja, mach das immer“ | Work-Weg | Tests und Gegenlesen vorher bei Claude; Work nur Pins prüfen und einstellen, mit „Aufwand für Work“ |
+| 15.12. 00:45 (Karte) | „Nie ausblenden, nachfragen“ auf „Sollen wiederkehrende Urlaube immer Reisen bleiben, mit Rückfrage statt Ausblenden?“ (abgewählt: ab 4 ausblenden, Grenze 8) | Z207, E30-53 | Urlaube am selben Ort bleiben Reisen, Albumist fragt nach; Bau nach dem Neustart (Stufe A, Sollfälle A128-H5-Z207/r1) |
