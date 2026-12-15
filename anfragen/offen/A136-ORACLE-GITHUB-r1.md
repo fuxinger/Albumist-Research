@@ -252,7 +252,12 @@ Lauf 49471882098 im Logs-Repo, 05:33Z bis 06:00Z, App c923e8e, Pilotplan @14304d
 Gewählte Breite: 6. Sie ist schon die Standardbreite (Kerne − 1, höchstens 6), also keine Änderung nötig. Ein Prozess
 Breite 6 schlägt zwei Prozesse 4+2 um 51 %. Breite 6 rechnet 3,4-mal so schnell wie Breite 1; mehr Breite lohnt kaum.
 
-Nächster Schritt: Stufe 3 (Betrieb) per Logs-PR #15. Dann rechnet jeder neue App-`main` vom Wächter K0 (rund 2 Minuten
+**Korrektur 07:06:** Das Dokument verlangt für die Pilot-Abnahme außerdem einen K2-Block mit 1.000 Seeds und einen
+Probe-Fund, der Claude über den Rückkanal in unter 5 Minuten erreicht. Beides fehlte oben. Stufe 3 war darum zu früh an
+(06:02:24Z bis 06:05:19Z, ohne Wirkung, kein neuer App-Stand) und ist per Logs-PR #18 wieder auf Stufe 2. Beide Belege
+folgen hier; erst dann kommt Stufe 3, zusammen mit dem Kampagnenplan nach K0 („nachts läuft fort, was offen ist“).
+
+Ursprünglich geplant: Stufe 3 (Betrieb) per Logs-PR #15. Dann rechnet jeder neue App-`main` vom Wächter K0 (rund 2 Minuten
 Test plus Bau). Erste Betriebs-Kampagne K2 ab Seed 2001 auf App c923e8e: Blöcke zu 1.000 Seeds, rund 7 Minuten je Block,
 Ziel 30.000. Ein neuer App-Stand hat zwischen zwei Blöcken Vorrang. Rote Seeds gelten als Befund „unbestätigt“ (A137 F1)
 und sind nie ein Tor.
