@@ -35,8 +35,10 @@ Abgleich 2026-12-15T04:47:22.538Z UTC: genau **eine aktive r2-Kopie (1 von 1, Mi
 
 ## A135-AUTOMATIK/r2 – präzisierter direkter Freigabewortlaut: nur Kleines
 
-Status der präzisierten Fassung: FREIGEGEBEN; Prompt-Umstellung noch nicht bestätigt.
+Status der präzisierten Fassung: FREIGEGEBEN; Prompt-Umstellung bestätigt, aktiv; Laufabnahme offen.
 Fuchs wörtlich im ChatGPT-Chat: „Ja zu A135-AUTOMATIK/r2: die Stundenaufgabe nur für Kleines, Großes und Anfragen mit „Ausführung Chat“ warten auf mich; dazu bis zu vier gleiche Kopien, versetzt, so viele wie Aufgabenplätze frei sind, als Ausnahme von Plan §4.2; Text und Regeln wie in der Anfrage; Ende 21.12.2026, 16:23 Uhr.“
 Erfasst: 2026-12-15T04:50:52.002Z UTC. Maßgeblich anstelle der früheren r2-Fassung.
 Basis: [revidierte Anfrage @97889f7](https://github.com/fuxinger/Albumist-Research/blob/97889f7635edbbf3e3f00dd6d2a3ed0cccee875a/anfragen/offen/A135-AUTOMATIK-r2.md), [exakte neue Vorlage @1a2c6a6](https://github.com/fuxinger/Albumist-Research/blob/1a2c6a60a32d101029713b5e0476be1a4049e8c6/automationen/a135-aufgabe-r2-TEXT.md).
 Die Einschränkung gilt für alle Arbeitsschritte: nur Kleines innerhalb eines Laufs; große Arbeiten und Anfragen mit „Ausführung Chat“ nicht beginnen oder fortsetzen, sondern auf Fuchs im Chat warten. Keine Ausweitung von Freigaben, Work-Regeln oder Anbietergrenzen. Aufgabeninventar unverändert fünf aktive Aufgaben, davon eine A135/r2, ein A130/r3 und drei andere Aufgaben. n=1, Minute :30; keine weiteren Plätze. Ende 21.12.2026 16:23 MEZ. Keine neue Aufgabe oder neue Ausführung.
+
+Tatsächlicher Readback 2026-12-15T04:51:15.910Z UTC: genau eine aktive A135/r2-Kopie; gespeicherter Prompt bytegleich mit präzisierter Vorlage (nur Kleines, Ausführung Chat ausgeschlossen); Zeitplan stündlich :30, Ende 21.12.2026 16:23 MEZ, nächster Lauf 2026-12-15T06:30:00+01:00. Aktive Aufgaben insgesamt 5, keine andere Aufgabe verändert. Kein manueller Lauf. Erster Lauf unter präzisiertem Text und Claudes Abnahme offen. Chatbindung unverändert; Zuordnung zum aktuellen Nachfolgechat weiterhin nicht unabhängig verifiziert.
