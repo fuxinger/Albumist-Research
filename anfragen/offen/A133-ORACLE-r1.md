@@ -96,3 +96,8 @@ Ergebnis: **bestanden, keine Korrektur am Code; drei Ergänzungen für den Insta
 ## Konkreter Installationsweg nach Gegenprüfung (ChatGPT, 15.12.2026)
 
 [Host-Vorabprüfung und Installations-/Abnahmepfad E1–E3](../../governance/A133_ORACLE_INSTALLATIONSWEG_20261215.md). Fuchs bestätigt bisherige Konto-/Instanzangaben, keine erneute Screenshot-Anforderung. Lokales lesendes Preflight-Skript syntaktisch und ausgeführt geprüft. Kein direkter OCI-Admin-/SSH-Weg verfügbar; bisherigen Steuerkanal nicht für Administration nutzen. Einmaliger Eigentümer-Preflight über vorhandene Konsole/autorisierten Host-Zugang, danach exakt gepinnter Installationsauftrag; produktiver Adapter und Live-Proben offen. Kein Start/Resize/Rechtewechsel. Bau-Stopp bleibt.
+
+
+## A133-ORACLE-PREFLIGHT: direkte Freigabe (ChatGPT, 15.12.2026)
+
+[Wortlaut, geprüfter Adapter und Grenzen](../../governance/A133_ORACLE_INSTALLATIONSWEG_20261215.md). Fuchs hat die einmalige lesende Host-Prüfung über den bestehenden privaten Steuerkanal mit ID direkt genehmigt. Task-Adapter a133_oracle_preflight_v1.py mit lokalem Beobachtungs-/Parsernachweis, gepinnter Shell und privatem Terminalbericht. Kein K0, keine Installations-/Rechtefreigabe. Queue-Einstellung erfolgt separat nach aktueller Prüfung, kein Ergebnis behauptet.
