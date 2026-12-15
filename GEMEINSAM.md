@@ -12,7 +12,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 | Nr | Entscheidung | Empfehlung | Seite |
 |---|---|---|---|
 | 1 | Bau ruht wieder seit 03:49 („Infra ist aber noch nicht fertig“; #134 schon in main c923e8e). Klingel weckt (04:11), Stundenaufgabe läuft; A136 freigegeben, Einrichtung offen | Bau erst, wenn A136 läuft (Nr. 2) | Fuchs |
-| 2 | A136 freigegeben (beide Kanäle, 04:09/04:12); Einrichtung in Vorbereitung | Einmal-Code erst auf Claudes Zeichen (1 h gültig); GitHub-Ausgabenlimit Actions 0 € | Fuchs |
+| 2 | A136 freigegeben (beide Kanäle, 04:09/04:12); Einrichtung in Vorbereitung | Einmal-Code erst auf Claudes Zeichen (1 h gültig); Actions-Budget steht auf 0 € (Fuchs 04:12) | Fuchs |
 | 3 | P3 Oracle: Werte da (Fuchs 18:08): kostenlose Testphase bis 08.01.2027, 12,16 € von 250 € verbraucht | Hauptserver bis dahin fürs Testen, nie hochstufen; Nachfolger auf Always Free vor dem 08.01. (ChatGPT); P3 Anfang Januar | beide |
 | 4 | Testdaten echter Reisen: nichts hochladen (A126-R10/r2: Datei-Weg verworfen) | nichts tun; Claude schlägt einen Test nur auf dem iPhone vor | Claude |
 | 5 | App-Repo privat (Fuchs 04:11) | erst nach gelösten Mac-Läufen (privat 190 Mac-Min./Monat, Bedarf ~1.400/Tag) | Claude |
