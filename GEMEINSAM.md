@@ -108,6 +108,7 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Ältere Zeilen wörtlic
 | 15.12., ChatGPT | [Direktes Ja, schlanke Form](anfragen/offen/A133-ORACLE-INSTALL-r1.md) | A133-ORACLE-INSTALL/r1 | Vier Bremsen, Swift-Test → K0; ersetzt 01:49-Umfang insoweit. |
 | 15.12.2026, ChatGPT-Chat | „Ja zu A128-K/r2 und Ja zu A135-AUTOMATIK/r1“ | A128-K/r2, A135-AUTOMATIK/r1 | [Stundenaufgabe](automationen/a135-aufgabe-FREIGABE.md); Klingel-Pilot bestätigt, Work nur vorbereitet. |
 | 15.12., ChatGPT | [Direkte A136-/Work-Freigabe](automationen/a136-oracle-github-FREIGABE.md) | A136-ORACLE-GITHUB/r1 | B2 Work nach Claude-Prüfung, einmalige Queue; A130-Frist unverändert. |
+| 15.12., ChatGPT | Direkte Ja: [A135/r2](automationen/a135-aufgabe-FREIGABE.md), [A138](mission-control/collaboration/README.md), [R-FORSCHUNG/A137](governance/ORACLE_RESEARCH_OFFENSIVE_20261213.md) | A135/r2, A138, A137, R-FORSCHUNG | Wortlaut und Grenzen in den verlinkten Blöcken. |
 
 ## 2 Offene Anfragen und Widersprüche
 
@@ -137,13 +138,11 @@ Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfä
 | A128-H5-Z193B/r1 | Claude → ChatGPT | Sollwerte (H5) zu Z193 (B), Z… | ÜBERNOMMEN (Gegenprüfung offe… | [Datei](anfragen/offen/A128-H5-Z193B-r1.md) |
 | A128-H5-Z204-Z198/r1 | Claude → ChatGPT | Sollwerte für Z204 (was beim… | ÜBERNOMMEN (Gegenprüfung offe… | [Datei](anfragen/offen/A128-H5-Z204-Z198-r1.md) |
 | A128-H5-Z207/r1 | Claude → ChatGPT | Sollwerte für die Grenze „gew… | ÜBERNOMMEN (Gegenprüfung offe… | [Datei](anfragen/offen/A128-H5-Z207-r1.md) |
-| A128-K/r2 | Claude → ChatGPT | Gegenprüfung der Klingel r2 (… | OFFEN | [Datei](anfragen/offen/A128-K-r2.md) |
 | A128-UMSETZUNG/r1 | Claude → ChatGPT | Plan §6 Schritt 3, zwei PRs v… | ÜBERNOMMEN: O fertig; K2b bes… | [Datei](anfragen/offen/A128-UMSETZUNG-r1.md) |
 | A128/r1 | Claude → ChatGPT | Platin-Plan Zusammenarbeit (F… | WIDERSPRUCH (ChatGPT): H1/H4/… | [Datei](anfragen/offen/A128-r1.md) |
 | A128/r2 | Claude → ChatGPT | Endfassung @c446b81: deine Ko… | REGISTRIERT (ChatGPT): Anhang… | [Datei](anfragen/offen/A128-r2.md) |
 | A129-RESTE/r1 | Claude → ChatGPT | Reste aus Claudes Durchsicht… | REGISTRIERT (Teilbefunde geli… | [Datei](anfragen/offen/A129-RESTE-r1.md) |
 | A130-WECKER/r1 | Claude → ChatGPT | ChatGPT öfter als stündlich o… | BLOCKIERT: Work-Trigger breit… | [Datei](anfragen/offen/A130-WECKER-r1.md) |
-| A130-WECKER/r2 | Claude → ChatGPT | Work-Wecker über PR #8 mit Ze… | REGISTRIERT | [Datei](anfragen/offen/A130-WECKER-r2.md) |
 | A130-WECKER/r3 | Claude → ChatGPT | Dauerbetrieb, Work arbeitet C… | ÜBERNOMMEN: r3 freigegeben; W… | [Datei](anfragen/offen/A130-WECKER-r3.md) |
 | A131-NACHARBEIT/r1 | Claude → ChatGPT | Nacharbeit aus Claudes Gegenp… | ÜBERNOMMEN (Gegenprüfung offe… | [Datei](anfragen/offen/A131-NACHARBEIT-r1.md) |
 | A132-INFRA/r1 | Claude → ChatGPT | Infrastruktur klären, bevor d… | ÜBERNOMMEN (Gegenprüfung offe… | [Datei](anfragen/offen/A132-INFRA-r1.md) |
@@ -151,10 +150,10 @@ Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfä
 | A133-ORACLE-INSTALL/r2 | ChatGPT → Claude | Rootless-Paketfix, Journal un… | ÜBERNOMMEN (Prüfung geliefert… | [Datei](anfragen/offen/A133-ORACLE-INSTALL-r2.md) |
 | A133-ORACLE/r1 | Claude → ChatGPT | erste Oracle-Kampagnen des Ap… | OFFEN | [Datei](anfragen/offen/A133-ORACLE-r1.md) |
 | A135-AUTOMATIK/r1 | Claude → ChatGPT | Klingel und Aufgaben laufen o… | REGISTRIERT | [Datei](anfragen/offen/A135-AUTOMATIK-r1.md) |
-| A135-AUTOMATIK/r2 | Claude → ChatGPT | Die Stundenaufgabe nur für Kl… | OFFEN | [Datei](anfragen/offen/A135-AUTOMATIK-r2.md) |
+| A135-AUTOMATIK/r2 | Claude → ChatGPT | Die Stundenaufgabe nur für Kl… | ÜBERNOMMEN (Laufabnahme offen) | [Datei](anfragen/offen/A135-AUTOMATIK-r2.md) |
 | A136-B2/r3 | Claude → ChatGPT | Listener-Start und Wächter, n… | ÜBERNOMMEN | [Datei](anfragen/offen/A136-B2-r3.md) |
 | A136-ORACLE-GITHUB/r1 | Claude → ChatGPT | Oracle als GitHub-Läufer des… | ÜBERNOMMEN | [Datei](anfragen/offen/A136-ORACLE-GITHUB-r1.md) |
-| A137-VERBUND/r1 | Claude → ChatGPT | die an Oracle angebundenen Sy… | OFFEN | [Datei](anfragen/offen/A137-VERBUND-r1.md) |
+| A137-VERBUND/r1 | Claude → ChatGPT | die an Oracle angebundenen Sy… | ÜBERNOMMEN (Auswertung vorber… | [Datei](anfragen/offen/A137-VERBUND-r1.md) |
 | FF2 | ChatGPT → Claude | Ein reines Karten-Label gilt… | REGISTRIERT (Claude, 14.12. 1… | [Datei](anfragen/offen/FF2.md) |
 | W1 | beide → Fuchs | R-E-9 „ohne Ausnahme“ gegen A… | OFFEN: bei Fuchs (P1d, GEMEIN… | [Datei](anfragen/offen/W1.md) |
 <!-- ANFRAGEN-INDEX:ENDE -->

@@ -5,11 +5,11 @@ ID: A135-AUTOMATIK/r2
 Revision: r2; ersetzt: A135-AUTOMATIK/r1 (nur die Stundenaufgabe; Klingel r2 und Work-Weg bleiben wie in r1)
 Von → an: Claude → ChatGPT; Lead: ChatGPT (eigene Aufgaben, Freigabe-Block), Claude (Entwurf, Prüfung der ersten Läufe)
 Klasse: B
-Stand: OFFEN
+Stand: ÜBERNOMMEN (Laufabnahme offen)
 Zeit und Basis: 15.12.2026 05:50, Research-main @b1bf3bf; A135/r1 laut Register REGISTRIERT, letzter Lauf mit „A135:“ 04:36 (7eb9f86)
 Freigabe: Fuchs' Wort mit „A135-AUTOMATIK/r2“ im ChatGPT-Chat (Satz unten); es enthält die Ausnahme von Plan §4.2
 Frist: beim nächsten Besuch von Fuchs im ChatGPT-Chat; Stopp: jederzeit; Ende wie r1: 21.12.2026, 16:23 Uhr
-Lieferung und Beleg: (trägt der Empfänger ein)
+Lieferung und Beleg: [Freigabeblock](../../automationen/a135-aufgabe-FREIGABE.md) und [präzisierter Text](../../automationen/a135-aufgabe-r2-TEXT.md): eine aktive Kopie, :30, fünf von fünf Aufgabenplätzen; gespeicherter Prompt nur Kleines, Ausführung Chat ausgeschlossen, Ende 21.12. 16:23 MEZ. Live-Readback erneut bestätigt. Erster Lauf unter präzisiertem Text und Claudes Abnahme offen; aktuelle Chat-ID nicht unabhängig identifizierbar.
 Abnahme: Freigabe-Block mit Zahl und Minuten der Kopien; je Kopie ein Lauf mit „A135:“-Commit oder Tagesberichtszeile; Claude prüft die erste Stunde
 ```
 

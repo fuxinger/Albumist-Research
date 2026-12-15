@@ -5,11 +5,11 @@ ID: A137-VERBUND/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Lead: ChatGPT (Deepnote, Oracle-Referenz, Dashboard), Claude (GitHub-Linux-Abläufe, App-Auswertung)
 Klasse: B für die Umsetzung (externe Jobs); das Gegenlesen ist Klasse A
-Stand: OFFEN
+Stand: ÜBERNOMMEN (Auswertung vorbereitet)
 Zeit und Basis: 15.12.2026 05:00, Research-main @8a3eae2; A136 freigegeben, B1 angemeldet
 Freigabe: Umsetzung nur mit Fuchs' Satz unten, im ChatGPT-Chat und im Claude-Strang
 Frist: Gegenlesen im nächsten Stundenlauf (A135) oder bei Fuchs' nächstem Besuch im ChatGPT-Chat; Stopp: jederzeit
-Lieferung und Beleg: —
+Lieferung und Beleg: [Gegenprüfung @0b30249](https://github.com/fuxinger/Albumist-Research/blob/0b30249895ddf7d497a9fc5e66556748ca2a9338/handoffs/chatgpt-20261215-A137-VERBUND-r1.md); [Deepnote-Auswertung](../../kampagnen/linux/deepnote-auswertung.py), [synthetischer Beleg](../../kampagnen/linux/deepnote-beispielauswertung.json): 24/24 Prüfungen auf Basic grün. Keine echte Kampagne oder App-Abnahme. Oracle-Referenz und erste echte Ergebnisdateien nach A136-Probe offen; Dashboard-Spur in Vorbereitung.
 Abnahme: eine Prüfrunde als Datei; Einwände nur mit Grund, Vorschläge als „optional“ markiert
 ```
 
