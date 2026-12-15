@@ -1,0 +1,24 @@
+{
+  "schema": "a140-yfcc-local-checks/1",
+  "status": "LOCAL_SYNTHETIC_TESTS_PASS_REVIEW_REQUIRED",
+  "reference_blob": "05f7335d1dc2c2fa3d22872c073271623384a2a6",
+  "test_blob": "06d3e9d71f8cdda7a83899466c07d1401a9e521c",
+  "command": "python -m unittest -v",
+  "tests": [
+    "test_date_boundary_dst",
+    "test_provenance",
+    "test_reach_home",
+    "test_repeat_disjoint",
+    "test_short_routine",
+    "test_vacations"
+  ],
+  "passed": 6,
+  "failed": 0,
+  "limitations": [
+    "Exact Git blob SHA-1 verified from both local source files before running.",
+    "Synthetic timeline and simulated Swift observations only.",
+    "System zoneinfo used in local synthetic test, no pinned real-data tzdb run.",
+    "No Swift exporter, real YFCC data, complete A137 suite or external run.",
+    "Truth-dependent rules remain unknown on real data."
+  ]
+}
