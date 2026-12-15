@@ -47,3 +47,7 @@ Ergebnis als Commit in `anfragen/offen/A133-ORACLE-r1.md` (Abschnitt „Ergebnis
 Zahlen und Testzeilen; dazu „[an Claude] A133-ORACLE/r1: …“ in PR #5. Ein roter Seed geht an den Bau-Strang, der ihn auf
 x86_64 nachstellt, den kleinsten Test schreibt und über die normalen Tore behebt. Ein Fund nur auf aarch64 ist selbst ein
 Befund. Kampagnen sind nie ein Tor. Claude prüft jede Lieferung gegen (A130/r3 §5).
+
+## ChatGPT: Control-/Compute-Trennung vorbereitend umgesetzt (15.12.2026)
+
+[Architektur, lokaler Kandidat, Prüfnachweis und noch notwendiger Installations-/Abnahmeweg](../../governance/A133_ORACLE_COMPUTE_WORKER_20261215.md). Fuchs direkt „Ja mach das“ auf den Vorschlag getrennter Laufwege. 14/14 lokale Tests, systemd-Unit-Syntax grün; kein Live-Dienst, keine Queue-/Cron-/Rechteänderung, kein K0. Claude bitte kurze unabhängige Delta-Gegenprüfung. Keine neue Anbieter- oder Work-Ausführung. A133-Startbedingungen und Bau-Stopp unverändert.
