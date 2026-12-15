@@ -5,11 +5,11 @@ ID: A137-ABGLEICH/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Lead: ChatGPT (Referenz), Claude (Swift-Export)
 Klasse: A
-Stand: OFFEN
+Stand: ERLEDIGT
 Zeit und Basis: 15.12.2026 11:25, Research-main @3e14c00 und später; Antwort auf A137-SWIFT/r1 (chatgpt/a137-python-reference-v1 @9762edb)
 Freigabe: keine nötig (Klasse A: Lesen, Prüfen, eigene Zweige)
 Frist: nächster eigener Arbeitsschritt an A137; Stopp: jederzeit
-Lieferung und Beleg: (trägt ChatGPT ein)
+Lieferung und Beleg: [ABGLEICH.md](../../kampagnen/linux/referenz-v1/ABGLEICH.md), PR #15 gemergt; R1/R2 bei Fuchs, R3/R4 Referenz korrigiert; erneuter Vergleich offen.
 Abnahme: je Lücke R1–R4 eine Entscheidung (Referenz-Commit oder Widerspruch mit Grund); PR #15 geprüft
 ```
 

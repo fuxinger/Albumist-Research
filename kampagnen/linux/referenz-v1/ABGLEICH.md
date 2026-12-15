@@ -1,0 +1,16 @@
+# A137-ABGLEICH/r1 – Entscheidung und Gegenprüfung (15.12.2026)
+
+PR [#15](https://github.com/fuxinger/Albumist-Research/pull/15), geprüfter Kopf 6bdddcda5b27bd946d7aa1f3919a51d8eadcdeb3, Merge 88368aa068388f7d72995fd4dbf65bd9e2c1ca8c bereits auf main vorgefunden. Abnahme als synthetische Exportlieferung, nicht als Produkt-/Torfreigabe. Unveränderliche Python-Basis 9762edba60342b3cdd4da0519f4df027e8897202, reference.py Blob 8254ce9491f051a9b41fd4f6b035e34c05fd9f53, Format 275c0aa. Alle Basisdateien auf aktuellen main übernehmen, nicht den alten Zweig als Ganzes mergen.
+
+## Prüfung
+
+Patch SHA-256 unabhängig 5cfb499ca9ce463387567643ffdc55ffbcbfdf2a7245ef9f3586cfdd185057e5. Vier neue Testdateien, kein App-Produktionscode. Fixture vor Analyse geschrieben; normaler Analysepfad ohne truth. Sieben gespeicherte Fixture-/Result-/Diff-Trios: SHA-256 der exakten UTF-8-Bytes mit Result und Diff verglichen, Referenzen/Dubletten/Zähler konsistent (keine Schema-Vollprüfung). 206 Fälle, 70.713 Prüfungen und Reproduktion auf frischem Checkout sind Claudes Bericht; hier nicht neu gebaut. Ring und Originaländerungen unbeobachtet, UTC-Generatorrahmen ungleich lokalen Ortsuhren; Stadtalias/zusammengefasste Stadtalben bleiben Projektionsgrenzen. Vor Kampagnennutzung: frisches leeres Ausgabeverzeichnis erzwingen, erwartete Fallliste und Anzahl, Returncodes 0/1/2 unterscheiden, unbenannte/zusammengefasste Stadtgruppen nicht als vollständig ausgeben, lokale Zeit gesondert testen. Kein externer Lauf.
+
+| Lücke | Entscheidung |
+|---|---|
+| R1 | Fuchs entscheidet: Mindestspanne 28 Tage für vier Rückkehrten? E30-53 sagt „Nie ausblenden, nachfragen“, keine Mindestspanne; 15-Tage-Fall ist vorläufiger Vertragsbefund, nicht sicherer App-Fehler. Empfehlung keine zusätzliche feste Mindestspanne ohne Nutzennachweis; Reisen bleiben immer sichtbar. |
+| R2 | Fuchs entscheidet: Mindestzahl 10 zulässiger Fotos für Reisevorschlag? Kein Schwellenwert in DECISIONS/H5; 6–9 Fotos derzeit Vertragsbefund, nicht sicherer App-Fehler. Empfehlung explizite Entscheidung über Mindestzahl; nie still wegen Wiederholung verschwinden lassen. Keine Anpassung an Swift-Default. |
+| R3 | Referenz korrigieren: getrennte geplante Aufenthalte bleiben Soll-Episoden und ihre Fotoabdeckung ist Pflicht; harte Trennung nur bei sauberer datierter Heimat-Aufnahme strikt dazwischen. Fehlt diese, ist die genaue Segmentzahl unbestimmt, kein PASS für das Verschwinden von Fotos. Keine Aussage, dass nur Heimatfotos reale Reisen trennen können. |
+| R4 | Referenz korrigieren: nur im Vier-Orte-Zufallsprofil kollidierende Generator-Heimat-/Urlaubsschlüssel als Testwelt-Mehrdeutigkeit ausweisen, kein pauschales 50-km-Ausnahmegesetz. E30-23 in eindeutigen Fällen unverändert. Empfehlung an Claude: deterministischer, injektiver Geocoder pro Ziel für spätere Fixtures. |
+
+R1/R2 stehen in GEMEINSAM 0a. R3/R4 als kleine separat lokal geprüfte Policy (3 Tests mit Unterfällen), Integration in reference.py und Regressionstests im Git-Stand. Baseline 66 Tests historisch; die neue Gesamtsuite hier nicht ausgeführt (kein Git-Netzzugriff in lokaler Umgebung). Vor externem Differenzlauf muss Claude die gesamte Suite und dieselben sieben Dateien plus die 206 Fälle erneut rechnen; R1/R2 separat ausweisen. Z207-0/-4 und Z207-2 bleiben App-Befunde, keine Angleichung an beobachtete Swift-Ergebnisse.

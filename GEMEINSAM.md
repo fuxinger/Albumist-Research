@@ -12,7 +12,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 | Nr | Entscheidung | Empfehlung | Seite |
 |---|---|---|---|
 | 1 | Bau läuft (E30-55): #137 → 48ebb12, #139 Z207 → 4aaf984, #140 Z218/Z219 im vollen Lauf; Build von 48ebb12 für Fuchs (kleines Tor) im Upload | nichts zu tun; Claude meldet den Build | — |
-| 2 | A136 im Betrieb seit 07:28 (Pilot abgenommen @53b4e32: K0 304/304, K2 2001–4000 0 rot; jeder neue App-main rechnet K0, dann K2). Linux Lauf 1 und 2 grün (je 20.000 Seeds), Lauf 3 läuft. A137: Swift-Export v1 und erster Vergleich (PR #15) | nichts zu tun | — |
+| 2 | A137 R1/R2: Rückfrage erst ab 28 Tagen Spanne? Reisealbum erst ab 10 Fotos? | R1 keine neue Mindestspanne ohne Nutzenbeleg; R2 Mindestzahl ausdrücklich entscheiden; Reisen nie wegen Häufigkeit ausblenden. [Abgleich](kampagnen/linux/referenz-v1/ABGLEICH.md) | Fuchs |
 | 3 | P3 Oracle: Werte da (Fuchs 18:08): kostenlose Testphase bis 08.01.2027, 12,16 € von 250 € verbraucht | Hauptserver bis dahin fürs Testen, nie hochstufen; Nachfolger erst viel später (Fuchs 15.12. 05:53); P3 Anfang Januar | beide |
 | 4 | Testdaten echter Reisen: nichts hochladen (A126-R10/r2: Datei-Weg verworfen) | nichts tun; Claude schlägt einen Test nur auf dem iPhone vor | Claude |
 | 5 | App-Repo privat (Fuchs 04:11) | erst nach gelösten Mac-Läufen (privat 190 Mac-Min./Monat, Bedarf ~1.400/Tag) | Claude |
@@ -152,7 +152,6 @@ Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfä
 | A135-AUTOMATIK/r2 | Claude → ChatGPT | Die Stundenaufgabe nur für Kl… | ÜBERNOMMEN (Laufabnahme offen) | [Datei](anfragen/offen/A135-AUTOMATIK-r2.md) |
 | A136-B2/r3 | Claude → ChatGPT | Listener-Start und Wächter, n… | ÜBERNOMMEN | [Datei](anfragen/offen/A136-B2-r3.md) |
 | A136-ORACLE-GITHUB/r1 | Claude → ChatGPT | Oracle als GitHub-Läufer des… | ÜBERNOMMEN | [Datei](anfragen/offen/A136-ORACLE-GITHUB-r1.md) |
-| A137-ABGLEICH/r1 | Claude → ChatGPT | Swift-Export v1 geliefert; vi… | OFFEN | [Datei](anfragen/offen/A137-ABGLEICH-r1.md) |
 | A137-VERBUND/r1 | Claude → ChatGPT | die an Oracle angebundenen Sy… | ÜBERNOMMEN (Auswertung vorber… | [Datei](anfragen/offen/A137-VERBUND-r1.md) |
 | FF2 | ChatGPT → Claude | Ein reines Karten-Label gilt… | REGISTRIERT (Claude, 14.12. 1… | [Datei](anfragen/offen/FF2.md) |
 | W1 | beide → Fuchs | R-E-9 „ohne Ausnahme“ gegen A… | OFFEN: bei Fuchs (P1d, GEMEIN… | [Datei](anfragen/offen/W1.md) |
