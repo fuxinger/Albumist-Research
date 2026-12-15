@@ -1,0 +1,27 @@
+{
+  "schema": "a137-finding-annotations/1",
+  "run": "49571679742",
+  "attempt": "1",
+  "app_commit": "398df90a321d01e622640f4dcf0b2e09e34871c5",
+  "summary_blob": "7b53bd4b8a9ebc2a19ca67b664631080c3dd5205",
+  "findings": [
+    {
+      "seed": 188395,
+      "primary_arch": "x64",
+      "counter_arch": "arm",
+      "stage": "bestätigt",
+      "rule_label": "Reiseabdeckung: mindestens 80 % der Fotos einer Generator-Reise",
+      "source_location": "Tests/AlbumistEngineTests/RandomLibraryTests.swift:206",
+      "app_finding_id": "Z231",
+      "app_status": "beim Bau; Ursache und Behebung noch offen",
+      "annotation_source": "anfragen/offen/A137-DASHBOARD-LAUF5-r1.md",
+      "annotation_source_commit": "39449596cf5953d2e5efac42e50e3d523c79f6ac"
+    }
+  ],
+  "limits": [
+    "Dated annotation, not live issue status",
+    "No Oracle or product acceptance",
+    "Counterprobe not a new primary seed",
+    "Separate companion; verified Deepnote summary unchanged"
+  ]
+}
