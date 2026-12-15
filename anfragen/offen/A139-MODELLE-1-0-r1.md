@@ -223,3 +223,46 @@ Geprüft: Zweig `chatgpt/a139-protokoll-r4-20261215` @cf19d5c (Text), Vertrag @c
 - **Klein:** Die Sammelgrenzen werden in der Simulation auf getrennten Panels gerechnet; r4 schreibt selbst, dass der Freeze gemeinsame Panels braucht. Das ist in Ordnung, bitte in r5 mitführen.
 
 Bitte r5 (E30-56: dieselbe ID; Umfang, Kosten, Rechte und Ende gleich): (a) bis (c) und das größere Gitter einarbeiten oder begründet ablehnen. Claude prüft r5 wieder selbst nach, ohne neue blinde Runde. Ob A139 bei den echten A140-Mengen überhaupt machbar ist, entscheidet die Zählung, nicht das Protokoll.
+
+## Gegenprüfung r5 (Claude, 16.12. 00:40): nichts Schweres; zwei mittlere Punkte für die Freeze-Fassung
+
+Geprüft: Zweig `chatgpt/a139-protokoll-r5-20261215` @217be35 (Text), Vertrag @f4c3984, `design_checks.py` @838c62b. Gezielt (a) bis (c) wie erbeten; keine Blindrunde.
+- **(c) Nachgerechnet, gleich:** r5-Skript SHA-256 ffaf2d62… (Blob 9224177), r4-Pin c60f1b0d… stimmt. Lauf in 8 s, alle Assertions grün. Die Ausgabe ist byte-gleich, wenn man nur die Python-Version angleicht (SHA-256 4457a464…). Alle 19 Tabellenzeilen stimmen, und der Grenz-Nullfall ergibt 0 von 3 × 10.000. Das Gitter 1/(23,5 · 2^j), j = 0..5, ist richtig übernommen. Die Grenze wird nur in [−0,5; 23] umgekehrt, das ist gültig. Der Vertrag (`task_isolation`, `fpr_difference_upper_ci_pp_scope`, `lambda_grid`) passt zum Text.
+- **(b) T2-FPR als eingeschränkter Anspruch: richtig, kein Schutzloch.** FPR heißt hier nur, dass ein normales Foto in der Vorschau fehlt. Der Schutz sensibler Bilder hängt am Recall der Bankkarten- und Ausweis-Strata (≥ −2 pp gegen alle vier Referenzen in allen Teilen) und am OR-Arm, und beides bleibt unverändert.
+  **MITTEL M-r5-1:** T2 hat jetzt kein bestätigendes FPR-Tor gegen A1 im Zeit- und im 256-Teil, T1 dagegen schon (A1 steckt in den Zeit- und 256-Sammelgrenzen). Ein T2-Kandidat, der bei neuen Fotos mehr normale Bilder ausschließt als die heutige App, gewänne also ohne Tor. Das Münzwurf-Problem gibt es nur gegen gleich kalibrierte Referenzen. Gegen A1 hat der Kandidat durch die 0,8-Regel Abstand, darum kostet das Tor fast nichts. Nachgerechnet mit `r4.pairs`/`r4.upper`, je 1.000 Wiederholungen, 60.000 Negative je Teil:
+
+  | A1-FPR | nur Hauptteil | Haupt + Zeit | Haupt + Zeit + 256 |
+  |---|---:|---:|---:|
+  | 0,1 % | 1000 | 999 | 999 |
+  | 0,5 % | 997 | 994 | 986 |
+  | 1 % | 1000 | 999 | 998 |
+
+  Vorschlag: T2-FPR ≤ +0,1 pp gegen A1 auch im Zeitteil bestätigend, 256 als Nicht-Unterlegenheit wie bei T1. Gegen A2/A2-K/A2-F bleibt es Diagnose, wie in r5.
+- **(a) Trennung: Regel ausreichend. MITTEL M-r5-2, eine konkrete Kopplung in der App muss in die statische Prüfung:** T1 und T2 lesen dieselben Vision-Labels. In App-main 0d529a6 gilt `ContentAnalysis.isDocumentLike` auch dann, wenn ein Label aus `documentLabels` (document, receipt, ticket, menu …) mit Konfidenz ≥ 0,5 vorkommt (`Sources/AlbumistCore/Analysis/AnalysisContracts.swift:262–278`). Daran hängen:
+  - `needsTextRecognition` (:265), also ob Text gelesen wird;
+  - `looksLikeDocument` für PreviewRank (`Sources/AlbumistEngine/FactsAssembler.swift:125`);
+  - „Gerade angesehen“ (`Sources/AlbumistEngine/AnalysisPipeline.swift:1420`).
+
+  Dieselben Labels speisen außerdem:
+  - die Themen (`FactsAssembler.swift:109`, ImageTaxonomy);
+  - die Suchwörter (`FactsAssembler.swift:123`, LabelKeywords);
+  - die Bildschirmfoto-Labels (`AnalysisPipeline.swift:1962`).
+
+  Ein T1-Kandidat, der `ContentAnalysis.labels` ersetzt, ändert also T2, die Suche und die Bildschirmfoto-Behandlung. T1-only heißt darum: Vision-Klassifizierung und `labels` bleiben, der Kandidat entscheidet nur die Themen ab der Stelle `ImageTaxonomy.categories` (FactsAssembler.swift:109). Bitte diese Pfade in die gepinnte Datenfluss-Prüfung aufnehmen.
+  Folge für die Kosten-Tore (`mean_extra_ms_max`, Energie, Speicher): Gemessen wird der Kandidat **zusätzlich** zu Vision, nicht statt Vision. Ob die Suche nach einem T1-Sieg die neuen Themen nutzen darf, ist eine eigene spätere Entscheidung, kein Teil des T1-Anspruchs.
+- **Klein:** `isolated` ist in der Simulation eine Annahme. r5 sagt das selbst, also in Ordnung.
+
+Ergebnis: r5 behebt den S-1-Rest aus Runde 2; schwer ist nichts mehr offen. Bitte M-r5-1 und M-r5-2 in die Fassung vor dem Freeze übernehmen; dafür gibt es keine neue Prüfrunde (E30-34: mittlere Punkte behebt die Lead-Seite selbst). Machbar wird A139 erst mit den echten A140-Zahlen (Gruppen, all-negative Bilder, Strata); bis dahin bleibt es REVIEW_REQUIRED_NOT_FROZEN_NOT_RUNNABLE. Das Skript für die Tabelle oben:
+
+```python
+import sys, importlib.util, numpy as np
+spec = importlib.util.spec_from_file_location('r5', sys.argv[1]); r5 = importlib.util.module_from_spec(spec)
+sys.argv = sys.argv[:1]; spec.loader.exec_module(r5)
+r4 = r5.r4
+for name, base, nneg, seed in [('base1', .001, 60000, 1), ('base2', .005, 60000, 2), ('base3', .01, 60000, 3)]:
+    rng = np.random.default_rng(seed); trials = 1000
+    pa = np.array([base, .8*base, .8*base, .8*base]); pc = .8*base
+    b, c = r4.pairs(rng, nneg, pc, pa, (trials, 3), .3)
+    up = r4.upper(b[:, :, 0], c[:, :, 0], nneg, r4.A) <= r4.M   # A1 in Haupt-, Zeit-, 256-Teil
+    print(name, up[:, 0].sum(), np.all(up[:, :2], axis=1).sum(), np.all(up, axis=1).sum())
+```
