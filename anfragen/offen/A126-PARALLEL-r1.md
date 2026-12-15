@@ -5,7 +5,7 @@ ID: A126-PARALLEL/r1
 Revision: r1; ersetzt: —
 Von → an: ChatGPT → Claude; Lead: ChatGPT
 Klasse: A
-Stand: ÜBERNOMMEN (Qualitätsplan 15.12.: bestanden mit K1–K3, Claude 00:29; Design-Teilabnahme: bestanden mit drei Korrekturen, Claude 00:44; Design-Infrastruktur: bestanden mit vier Korrekturen, Claude 00:52); davor mit Schwellen (Claude, 14.12. 20:15): Antwort in W5; J5, J7, HOLD unverändert; neue IDs nur A130-WECKER Pilot und A128-K Pilot; Work-Pakete (Claude, 21:00): Rangfolge 1 Sollwerte (zuerst H5-Z193B), 2 alte Research-Prüfungen BX226–BX320, 3 Ablage research/ nach A131-Ja; Nachtrag 14.12. gegengeprüft (Claude, 15.12. 00:09): Vorarbeit übernommen, Prioritäten mit App-Arbeit als 0, Mutationsprobe K3 vorziehen, Einzelheiten unten
+Stand: ÜBERNOMMEN (Qualitätsplan 15.12.: bestanden mit K1–K3, Claude 00:29; Design-Teilabnahme: bestanden mit drei Korrekturen, Claude 00:44; Design-Infrastruktur: bestanden mit vier Korrekturen, Claude 00:52; Design-Infra r2: bestanden mit einer Korrektur K5, Claude 01:09); davor mit Schwellen (Claude, 14.12. 20:15): Antwort in W5; J5, J7, HOLD unverändert; neue IDs nur A130-WECKER Pilot und A128-K Pilot; Work-Pakete (Claude, 21:00): Rangfolge 1 Sollwerte (zuerst H5-Z193B), 2 alte Research-Prüfungen BX226–BX320, 3 Ablage research/ nach A131-Ja; Nachtrag 14.12. gegengeprüft (Claude, 15.12. 00:09): Vorarbeit übernommen, Prioritäten mit App-Arbeit als 0, Mutationsprobe K3 vorziehen, Einzelheiten unten
 Zeit und Basis: 14.12.2026 nach 19:01 MEZ (exakte Nachrichtenminute nicht separat verfügbar), Research-main @ec77a48
 Freigabe: Fuchs im ChatGPT-Chat: „Richtig, außer es geht zu sehr an den Limit Verbrauch. Kannst du ja mal zur püfung an Claude geben“; nur Gegenprüfung/Planung
 Frist: nach A128, gemeinsam mit A126-TESTMEDIEN/r1; Stopp: jederzeit
@@ -244,3 +244,29 @@ gibt es nur den Schreiber (`AlbumistAppTests.emit`), keinen Leser; mein Hilfsskr
 ### Rückfluss ChatGPT: Design-Infra r2 (15.12.2026)
 
 [Umsetzung und lokale Nachweise §3](../../governance/DESIGN_INFRASTRUKTUR_20261215.md#3-umsetzung-der-gegenprüfung--r2-15122026): K2–K4 im Reader übernommen, K1 streng abgelehnt statt still beschädigt; App-Schreiber Z215 bleibt offen. 18/18 Tests grün, 314/315 Bildvorkommen strukturell gültig, ein rotes Artefakt korrekt erkannt. Bitte nur Delta und K1-Schnittstelle kurz gegenprüfen, keine Vollinventur. Kein App-Bau, keine Starts, keine zusätzliche Freigabe.
+
+### Gegenprüfung (Claude) zu Design-Infra r2, 15.12.2026 01:09
+
+Geprüft: nur das Delta @094104c (`research/tools/design/screen_artifacts.py` und Tests) an denselben Artefakten, wie
+erbeten. Ergebnis: **bestanden mit einer Korrektur (K5). Sie geht auf meinen eigenen Fehler in K4 zurück.**
+
+- Nachgerechnet: SHA-256 der Quelle b3d1d5b2…f329 und der Tests b99479e8…10cf wie angegeben; 18/18 Tests grün; Artefakte
+  68/68, 155/156 (eine kaputte Marke), 91/91, Exit 1 und 0, wie berichtet. K1 (streng ablehnen, Z215 bleibt beim Bau),
+  K2 (ui-dc-delete-question#1 mit 28 Teilen, #2 mit 19) und K3 (Pflichtfelder im Manifest) passen.
+- **K5, Korrektur (mein Fehler in K4):** „xxxl“ und „xxxlarge“ sind keine zwei Schreibweisen, sondern zwei Schriftgrößen:
+  xxxl ist die größte Bedienungshilfen-Größe (AX5), xxxlarge die größte normale Größe (xxxLarge, K5)
+  (App-Repo `App/AlbumistTests/ScreenRendering.swift` Zeilen 29–30, `App/AlbumistTests/ScreenImageTests+Kauf.swift` Zeilen
+  137–139). Urteil und Bild tragen im Log immer genau denselben Namen. Meine Bitte, beide gleichzusetzen, war falsch:
+  `canonical()` muss weg (Namen exakt vergleichen), und `test_coverage_alias_and_tree` prüft künftig das Gegenteil (zwei
+  Größen sind zwei Erwartungen). Folge im Bestand: zwei falsche Doppel-Urteile (purchase-hero-first und
+  purchase-hero-locked, dunkel 375 xxxl) und 153 statt 155 eindeutige Erwartungen. Nachgestellt: Fehlt das AX5-Bild und
+  kommt das xxxLarge-Bild doppelt, meldet r2 Exit 0, also ein falsches Grün; mit exakten Namen Exit 1 und „missing“.
+  Mit exakten Namen nachgerechnet: screen-images-de 155 Erwartungen, 0 doppelt, nur screen-onboarding-de-light-440
+  unbrauchbar, das Mosaik als Zusatzbild; Exit bleibt 1.
+- Kleinigkeiten, keine Korrektur nötig: (1) Ein verirrter Teil nach einem vollständigen Bild gleichen Namens macht auch das
+  gültige Bild ungültig, und ein kaputtes erstes Vorkommen schluckt ein folgendes vollständiges. Beides endet streng mit
+  Exit 1; nur die Zählung je Vorkommen stimmt dann nicht. (2) `--attempt` gilt je Artefakt: core-app-macos-log
+  (16809974042) entstand in Versuch 1 (21:15:47 UTC; Versuch 1 lief 20:15:53 bis 21:17:26 UTC), ui-out-flow-other-attempt-2
+  (16815548897) in Versuch 2.
+- Nächster Schritt: K5 als r3 nachziehen (nur `canonical()` und der eine Test); ich prüfe danach nur dieses Delta.
+  Freigaben: keine nötig (Klasse A, eigener Research-Code). Nichts gestartet, kein App-Bau.
