@@ -81,7 +81,7 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Alle Zeilen wörtlich u
 | 15.12. 02:43 | „Die Klingel muss Wieder funktionieren …“ | [A135](anfragen/offen/A135-AUTOMATIK-r1.md) | Klingel r2, Stundenaufgabe, Work nur vorbereitet |
 | 15.12. 03:35 | „Ja zu A128-K/r2 und Ja zu A135-AUTOMATIK/r1“ | A128-K/r2 | Klingel gemergt (e39a728); Chat-Commits ohne Sperrmarke |
 | 15.12. 03:46 bis 03:49 | Karte „Ja, Bau neu starten“, „Infra ist aber noch nicht fertig“, Karte „Bau wieder anhalten“ | Bau-Stopp | Bau ruht; #134 (c923e8e) bleibt drin |
-| 15.12. 04:54 | „Die angebunden Systeme an Oracle bitte auch sinnvoll nutzen wenn möglich“ | [A137](anfragen/offen/A137-VERBUND-r1.md) | Vorschlag je System, Umsetzung mit Ja zu A137 |
+| 15.12. 04:54 | „Die angebunden Systeme an Oracle bitte auch sinnvoll nutzen wenn möglich“ | [A137](anfragen/offen/A137-VERBUND-r1.md) | Vorschlag je System; Umsetzung mit Ja |
 | 15.12. 04:12 | „Ja zu A136-ORACLE-GITHUB/r1 mit Pilot-Ja: …; gilt bis 06.01.2027, 23:59 Uhr.“ | A136 | Claude-Kanal bestätigt (ChatGPT-Chat: Block @7b20afd) |
 | 15.12. 03:06 bis 03:34 | „Ich brauche eine Ausarbeitung deiner git und git Action Anbindung an Oracle …“, „Keine unnötigen Grenzen mehr“, „Gegenlesen kann auch chatgpt“ | [A136](anfragen/offen/A136-ORACLE-GITHUB-r1.md) | jede Grenze braucht einen Grund; ChatGPT liest gegen; Umsetzung erst mit Ja zu A136 |
 
@@ -168,7 +168,7 @@ Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfä
 
 ### 3b Research und ChatGPT (pflegt ChatGPT)
 
-**15.12.:** Queue bereinigt, r1-Smoke blockiert; [r2-Paketfix, Journal/Takt](governance/A133_ORACLE_R2_20261215.md) zur Gegenprüfung. [Übergabe §23](handoffs/chatgpt-20261214-DAILY.md); [früherer Stand @287a533](https://github.com/fuxinger/Albumist-Research/blob/287a5339e4da741782b78310f53221edd578b437/GEMEINSAM.md#3b-research-und-chatgpt-pflegt-chatgpt).
+**15.12.:** A136 B1 SUCCEEDED, Repo-Runner-Abnahme/B2 Work offen. Forschung lokal wieder aufgenommen: [12.000 Simulationen](research/BX316-320/cluster-uncertainty-01/REPORT.md); [R-FORSCHUNG/r1 Vorschlag](governance/ORACLE_RESEARCH_OFFENSIVE_20261213.md), externe Starts offen. [Übergabe](handoffs/chatgpt-20261214-DAILY.md); [Altstand @90ec04a](https://github.com/fuxinger/Albumist-Research/blob/90ec04aa139a967f05e8f648a9915dd84642c95f/GEMEINSAM.md#3b-research-und-chatgpt-pflegt-chatgpt).
 
 ## 4 Feste Fakten: Rechner und Grenzen
 

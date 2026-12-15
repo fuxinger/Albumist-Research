@@ -351,3 +351,7 @@ Fuchs direkte Anweisung, Claude @e1853c4/@2b858ca 6/6. RSA-OAEP lokal, original 
 ### A136-B2 Work-Freigabe
 
 Direktes Ja für Work dokumentiert in A136- und A130-Freigabeblock, [Übergabebedingungen](../handoffs/a136-bootstrap/WORK-B2.md). Bestehende Weck- und Stundenaufgaben bleiben unverändert. B2 wartet auf konkrete Claude-Vorgabe, B1-/Workflow-Abnahme und Codeprüfung; danach einmalige Queue. Kein weiterer Fuchs-Entscheid im gleichen Umfang nötig, keine neue Frist.
+
+### Forschung wieder aufgenommen, 15.12.
+
+BX316–320 cluster-uncertainty-01 @8a3eae2: 12.000 Simulationen, 24.001 Assertions, identischer Replay. [Bericht](../research/BX316-320/cluster-uncertainty-01/REPORT.md). [R-FORSCHUNG/r1 Freigabevorschlag](../governance/ORACLE_RESEARCH_OFFENSIVE_20261213.md): gebündelte Provider-Nutzung, noch kein ID-Ja oder externer Start. A136 B2 Work-Zuständigkeit unverändert.
