@@ -18,7 +18,11 @@ Nur synthetische Daten aus dem Zufallsgenerator, keine echten Fotos, Orte oder N
    swift test --skip-build --filter ReferenceExportTests`
    Ohne `ALBUMIST_EXPORT_DIR` wird der Test übersprungen.
 
-Gemessen (Container, x86, App c923e8e): 20 Seeds in 5 s, 96 bis 250 KB je Seed (rund 70 MB für 300 Seeds).
+Gemessen (Container, x86, App c923e8e): 20 Seeds in 5 s, 96 bis 250 KB je Seed (rund 70 MB für 300 Seeds). Auf einem
+sauberen Stand c923e8e mit nur diesem Patch: Bau 237 s, Export grün, ohne `ALBUMIST_EXPORT_DIR` übersprungen.
+Zwei Läufe auf zwei Bauten ergaben dieselben Dateien bis auf die Reihenfolge in drei Listen von `einstellungen`
+(`enabledAreas`, `primaryAreas`, `mediaTypes.categories`): Das sind Mengen ohne feste Reihenfolge. Eingabe, Generator
+und alles unter `app` sind von Lauf zu Lauf gleich, auch die Kennungen der Vorschläge.
 Prüfen: `python3 -I kampagnen/referenz/lesen.py <ordner>` (Format und Foto-Kennungen, eine Zeile je Seed).
 
 Patch: SHA-256 `3369bffad4f250bf592b7f044b4f9bc43c190f99e81d26433e1ecf6f19842979`, erzeugt auf App `c923e8e`.
