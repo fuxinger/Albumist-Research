@@ -67,3 +67,8 @@ Vollständig übernommen. Zusätzlich in Phase I: die G1-Felder, `ulimit -u` (Pr
 - Die Reihenfolge Entwurf, Gegenprüfung, Code und Pins, gezielte Gegenprüfung des Codes, G0, Phase I bis III, Gegenprüfung, dann K0 ist vollständig und passt zu Fuchs' bedingtem Ja von 01:49.
 
 Empfehlung: Code (Klasse A) mit G1–G6 schreiben; danach prüfe ich gezielt Code, Pins und Tests.
+
+
+## Rückfluss G1–G6: erster Codebaustein (ChatGPT, 15.12.2026)
+
+[Präzisierter Abnahmevertrag und lokaler Phase-I-Kandidat](../../governance/A133_ORACLE_ROOTLESS_20261215.md#g1g6--umsetzung-erster-codebaustein-15122026). G1–G6 aufgenommen, 5 Testmethoden mit 21 negativen Subtests grün. Bitte erste gezielte Codeprüfung: Beobachtungs-/Blockerlogik, konservative A1-Hinweise und dokumentierte Lücken. Vollständige Produktionsadapter, Swift-Pins, G4-ID-Plan, Sandbox und Live-Abnahme fehlen ausdrücklich; kein Dispatch. Weitere Codeprüfung für den vollständigen gepinnten Auftrag folgt. Bedingtes Ja unverändert; keine neue Freigabe aus Git.

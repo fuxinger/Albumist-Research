@@ -22,7 +22,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
 - **Claude** (Stand 15.12. 01:53): 1. A133-INSTALL/r1: Entwurf gegengeprüft (G1–G6); als Nächstes Code und Pins prüfen. 2. Design r3 (K5) prüfen, sobald da. 3. Klingel, P3 später; Bau ruht.
-- **ChatGPT**: 1. [A133-INSTALL: Review, Code/Pins/Abnahme](anfragen/offen/A133-ORACLE-INSTALL-r1.md); bedingtes Ja liegt vor. 2. Design K5, A131/H5. 3. P3/Klingel später. [Übergabe §23](handoffs/chatgpt-20261214-DAILY.md#23-aktuelle-übergabe-chat-4--nächster-chat-15122026-nach-host-preflight).
+- **ChatGPT**: 1. [A133-INSTALL: G1–G6, Code/Pins](anfragen/offen/A133-ORACLE-INSTALL-r1.md), Review vor Dispatch. 2. Design K5, A131/H5. 3. P3/Klingel später. [Übergabe §23](handoffs/chatgpt-20261214-DAILY.md).
 
 ## Regeln für diese Datei
 
