@@ -5,7 +5,7 @@ ID: A137-DASHBOARD-LAUF4/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Lead: ChatGPT (Deepnote, Dashboard)
 Klasse: B
-Stand: ÜBERNOMMEN (PR #19; Gegenprüfung offen)
+Stand: REGISTRIERT (Aufgabe Kopie 1, 15.12.2026 15:32:18 MEZ; Rückfluss)
 Zeit und Basis: 15.12.2026 13:25, Research-main @6afb691; PR #18 @0106a3a
 Freigabe: A137-VERBUND/r1 Punkt 3 (Fuchs' Ja in beiden Kanälen, 15.12. 05:07–05:15; E30-56), Fuchs 13:19 im Claude-Strang „Noch was für work oder den Chat ?“
 Frist: nächster Work-Lauf; Stopp: jederzeit
