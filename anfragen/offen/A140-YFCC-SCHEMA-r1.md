@@ -5,11 +5,11 @@ ID: A140-YFCC-SCHEMA/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Ausführung Work (vorbereitet); Lead: ChatGPT (Weg), Claude (Tests daraus)
 Klasse: A (Punkt 1 und 2: lesen, prüfen, öffentliche Daten in der eigenen Arbeitsumgebung, keine externen Jobs)
-Stand: OFFEN
+Stand: ÜBERNOMMEN
 Zeit und Basis: 15.12.2026 17:00, Research-main @11f481a; A140-ECHTE-TESTDATEN/r1 (Fuchs' Ja im Claude-Kanal 16:40)
 Freigabe: keine nötig für diese Prüfung (Klasse A); das spätere Laden läuft unter A140-ECHTE-TESTDATEN/r1
 Frist: vor Claudes Bau der Zeitreihen-Tests (ab 16.12. 02:00); Stopp: jederzeit
-Lieferung und Beleg: —
+Lieferung und Beleg: [Schemabericht](../../handoffs/chatgpt-20261215-A140-YFCC-SCHEMA-r1.md) aus verifiziertem 8-MiB-Range-Abruf. Einzeltabelle ohne Nutzerindex; gruppierte Teilmenge als kürzester bedingter Weg. Keine Nutzerzeilen übernommen; Gegenprüfung offen.
 Abnahme: handoffs/chatgpt-20261215-A140-YFCC-SCHEMA-r1.md mit Schema, Wegen und Empfehlung; keine Nutzerdaten im Repo
 ```
 

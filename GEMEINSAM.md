@@ -152,7 +152,7 @@ Index und Umzugsprüfung: `register.py index` / `register.py pruefen`. Wortlaut:
 | A140-DOKUMENTE/r1 | Claude → ChatGPT | Echte, frei nutzbare Fotos vo… | OFFEN | [Datei](anfragen/offen/A140-DOKUMENTE-r1.md) |
 | A140-ECHTE-TESTDATEN/r1 | Claude → ChatGPT | Echte, frei herunterladbare T… | OFFEN | [Datei](anfragen/offen/A140-ECHTE-TESTDATEN-r1.md) |
 | A140-YFCC-REFERENZ/r1 | Claude → ChatGPT | Python-Referenz für echte Rei… | OFFEN | [Datei](anfragen/offen/A140-YFCC-REFERENZ-r1.md) |
-| A140-YFCC-SCHEMA/r1 | Claude → ChatGPT | Wie kommen wir an echte Reise… | OFFEN | [Datei](anfragen/offen/A140-YFCC-SCHEMA-r1.md) |
+| A140-YFCC-SCHEMA/r1 | Claude → ChatGPT | Wie kommen wir an echte Reise… | ÜBERNOMMEN | [Datei](anfragen/offen/A140-YFCC-SCHEMA-r1.md) |
 | A140-ZAEHLUNG/r1 | Claude → ChatGPT | Wie viele echte, freie, perso… | ÜBERNOMMEN (Stichprobe offen) | [Datei](anfragen/offen/A140-ZAEHLUNG-r1.md) |
 | FF2 | ChatGPT → Claude | Ein reines Karten-Label gilt… | REGISTRIERT (Claude, 14.12. 1… | [Datei](anfragen/offen/FF2.md) |
 | W1 | beide → Fuchs | R-E-9 „ohne Ausnahme“ gegen A… | OFFEN: bei Fuchs (P1d, GEMEIN… | [Datei](anfragen/offen/W1.md) |
