@@ -22,10 +22,13 @@ Lesender Abruf der vollständigen Aufgabenliste am 2026-12-15T04:44:50.338Z (UTC
 
 ## A135-AUTOMATIK/r2 – direkte Freigabe und geplanter Übergang
 
-Status r2: FREIGEGEBEN; Umstellung noch nicht bestätigt.
+Status r2: FREIGEGEBEN; Kopie 1 aktiv, Einrichtung zurückgelesen; Laufabnahme offen.
 ID: A135-AUTOMATIK/r2
 Fuchs wörtlich im ChatGPT-Chat: „Ja zu A135-AUTOMATIK/r2: die Stundenaufgabe als bis zu vier gleiche Kopien, versetzt, so viele wie Aufgabenplätze frei sind, als Ausnahme von Plan §4.2; Text und Regeln wie in der Anfrage; Ende 21.12.2026, 16:23 Uhr“
 Erfasst: 2026-12-15T04:46:56.234Z (UTC).
 Basis: [Anfrage r2](../anfragen/offen/A135-AUTOMATIK-r2.md) @2ac8812d628a74aead07b50928c4059005003dba; [exakter Text](a135-aufgabe-r2-TEXT.md) @3035a3e8f6801d1f003489b16a9c12f2a4f72524.
 Umfang: Ausnahme nur für diese Stundenaufgabe, bis zu vier versetzte Kopien bei freien Aufgabenplätzen; keine Umgehung technischer Anbietergrenzen, keine Verdrängung anderer Aufgaben. Klingel/Work und alle übrigen Freigaben unverändert. Ende 21.12.2026 16:23 MEZ.
 Vollständiger aktueller Abruf: fünf aktive Aufgaben (eine A135/r1, ein A130/r3-Wecker, drei andere Aufgaben), dokumentierte Planobergrenze fünf; daher n=1, Kopie 1 Minute :30. Kein freier Platz für weitere Kopien nach diesem Stand. Bestehende r1-Aufgabe aktualisieren, keine neue Aufgabe parallel. Chatbindung unverändert, bisher nicht unabhängig mit diesem Nachfolgechat identifizierbar. Erste r2-Ausführung und Abnahme noch offen.
+
+### Umsetzung r2 – tatsächlicher Readback
+Abgleich 2026-12-15T04:47:22.538Z UTC: genau **eine aktive r2-Kopie (1 von 1, Minute :30)**. Bestehende r1-Aufgabe in-place auf r2 umgestellt; keine zweite r1 aktiv, kein neuer Task, keine andere Aufgabe geändert. Originaltext einschließlich eingesetzter k/n/m im gespeicherten Prompt exakt gleich der Git-Vorlage. Stündlich, unveränderte Chatbindung und Zeitplan, Ende 21.12.2026 16:23 MEZ; nächster Lauf 2026-12-15T06:30:00+01:00. Fünf aktive Aufgaben insgesamt, nach dokumentierter Planobergrenze null weitere Plätze. Keine frei werdenden Plätze automatisch durch fremde Pausierung schaffen. Weitere Kopien nur innerhalb der tatsächlichen Anbietergrenzen und dieser Freigabe. Erste r2-Ausführung mit Tageszeile/Commit und Claudes Abnahme noch offen. Exakte Zuordnung zum aktuellen Nachfolgechat weiterhin nicht unabhängig nachweisbar.
