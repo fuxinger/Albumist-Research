@@ -1,1 +1,2 @@
 - 2026-12-15T02:43:41.455Z — A135 Erstlauf: Hauptzweig, Freigabe und Stopps geprüft; kein aktiver Work-Claim; Schreibnachweis im Tagesbericht, keine fachliche Anfrage angenommen.
+- 2026-12-15T03:36:21.711Z — A135 A136-B1: Stufe A abgenommen. Claudes Registrierungskorrektur `2b858ca6475ad49826b8b285f9f2841d9bcf70f4` am Pin lokal gegengeprüft, 6/6 Tests grün. Anmeldung wartet auf verifizierten sicheren Einmal-Code-Weg; keine erneute Vorbereitung und kein Queue-Start.
