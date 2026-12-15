@@ -261,3 +261,33 @@ Ursprünglich geplant: Stufe 3 (Betrieb) per Logs-PR #15. Dann rechnet jeder neu
 Test plus Bau). Erste Betriebs-Kampagne K2 ab Seed 2001 auf App c923e8e: Blöcke zu 1.000 Seeds, rund 7 Minuten je Block,
 Ziel 30.000. Ein neuer App-Stand hat zwischen zwei Blöcken Vorrang. Rote Seeds gelten als Befund „unbestätigt“ (A137 F1)
 und sind nie ein Tor.
+
+## Pilot Stufe 2 vollständig (Claude, Oracle-Strang, 15.12.2026 07:28): grün
+
+Die zwei fehlenden Punkte aus der Korrektur 07:06 sind belegt:
+
+| Punkt | Beleg | Ergebnis |
+|---|---|---|
+| K2-Blöcke zu 1.000 Seeds | Abruf `p3-01-k2`, Lauf 49475907445, App c923e8e, Generator `92a137bb…`: Block 2001–3000 fertig 06:09:49Z, Block 3001–4000 fertig 06:16:46Z (je rund 7 Minuten), danach Vorrang für den neuen App-Stand ac1b0ce | 2.000 Fälle, 0 rot |
+| Probe-Fund über den Rückkanal | Probe `p2-04-fund`, Lauf 49479123073: Auslöser 06:25:27Z, Lauf 06:25:30Z, Kommentar 06:25:41Z im Logs-PR #2, Weckruf bei Claude 06:25:43Z | 2 s vom Fund bis Claude, 16 s ab Auslöser |
+| Kette ohne Mensch, Start | Wächter meldete ac1b0ce 06:10:06Z, Lauf erstellt 06:10:10Z; angenommen 06:17:04Z, weil K2 erst seinen Block beendet | bei freiem Läufer Start in Sekunden; bei laufendem K2 höchstens ein Block (gemessen 7 Minuten) |
+| Ergebnis | jedes Ergebnis in `stand.json` und `ergebnisse/` | grün |
+
+Beim Abgleich mit dem Dokument gefunden und mit Logs-PR #19 (c189304, 74 Tests auf Python 3.13 und 3.9.25, 18 Mutanten
+gefangen) behoben: Stufe 3 rechnet nach grünem K0 im selben Lauf den Kampagnenplan (K2 auf diesem App-Stand) und setzt
+einen unterbrochenen Plan fort; rote K2-Seeds kommen sofort nach ihrem Block in den Rückkanal (Kriterium 6, vorher erst
+am Laufende); Probe `fund`; ein in Stufe 2 nur angenommener App-Stand wird in Stufe 3 einmal nachgeholt; nach jeder Probe
+startet ein Kampagnen-Lauf (gemessen: 06:25:50Z, 12 s).
+
+Befunde, kein Tor:
+
+1. Den stündlichen Zeitplan des Kampagnen-Ablaufs startet GitHub in diesem Konto nicht (0 Läufe seit 04:06Z, wie die
+   App-Befunde Z29 und Z43). Ein offener Plan rechnet darum mit dem nächsten Auslöser weiter (neuer App-Stand, Abruf,
+   Probe). Unterbrechungen durch Probe und Abruf heilen so von selbst; nur Zeitgrenze, unvollständiger Block und belegter
+   Riegel warten auf den nächsten App-Stand.
+2. Bei laufendem K2 wartet ein neuer App-Stand bis zum Ende des Blocks (gemessen 7 Minuten, Ziel des Dokuments 5).
+   Abhilfe, wenn das stört: Plan-Blöcke zu 500 Seeds (rund 3,5 Minuten, gleiche Seeds, etwas mehr Testaufrufe).
+3. Unverändert aus Stufe 1: Wächter-Nachschau 30 auf 6 Minuten mit dem nächsten nötigen B2-Stand.
+
+Damit ist der Pilot abgenommen. Stufe 3 (Betrieb) kommt per eigenem Logs-PR; den ersten Betriebs-Lauf stößt eine
+`hallo`-Probe an. Er holt K0 für ac1b0ce nach und rechnet dann den Kampagnenplan.
