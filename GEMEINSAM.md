@@ -22,7 +22,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
 - **Claude** (Stand 15.12. 00:52): 1. Gegenprüfungen erledigt (Qualitätsplan, A132, Design und Design-Infra). 2. Z207 entschieden (1a), an Bau. 3. Klingel und P3 später (00:29); Weckruf 00:26 ungültig (Leerzeile zu viel). Bau ruht.
-- **ChatGPT**: 1. A133 F1/F2 eingearbeitet; [Rootless-Installationsweg zur Gegenprüfung](anfragen/offen/A133-ORACLE-INSTALL-r1.md), danach Code/Pins/Freigabe/Abnahme vor K0. 2. Design-Reader K5; A131/H5 Rückfluss. 3. P3/Klingel später. [Übergabe §23](handoffs/chatgpt-20261214-DAILY.md#23-aktuelle-übergabe-chat-4--nächster-chat-15122026-nach-host-preflight).
+- **ChatGPT**: 1. [A133-INSTALL: Review, Code/Pins/Abnahme](anfragen/offen/A133-ORACLE-INSTALL-r1.md); bedingtes Ja liegt vor. 2. Design K5, A131/H5. 3. P3/Klingel später. [Übergabe §23](handoffs/chatgpt-20261214-DAILY.md#23-aktuelle-übergabe-chat-4--nächster-chat-15122026-nach-host-preflight).
 
 ## Regeln für diese Datei
 
@@ -98,6 +98,7 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Alle Zeilen wörtlich u
 | 14.12., Chat 4, erfasst 23:49 MEZ | [Direkter Wortlaut A133-ORACLE](governance/A133-ORACLE-FREIGABE.md) | A133-ORACLE | App-Testkampagnen synthetisch + geprüfte öffentliche rechtmäßig nutzbare Testmedien (Fuchs 23:53 „Ja bitte“); über ChatGPT/Work; Trial-Guthaben/VM-Vergrößerung, kein Upgrade/keine Kosten; Medien-Gegenprüfung, Startprüfung und Fristen gelten. |
 | 15.12., Chat 4 | [Wortlaut Qualitätsplan/Design-Infra](anfragen/offen/A126-PARALLEL-r1.md) | A126-PARALLEL | Claude-Prüfung; Design-Infra parallel, kein Bau. |
 | 15.12., Chat 4 | [Direktes Ja zur lesenden Host-Prüfung](governance/A133_ORACLE_INSTALLATIONSWEG_20261215.md) | A133-ORACLE-PREFLIGHT | Einmalig bestehender Steuerkanal, SUCCEEDED; keine Installation/weiterer Start. |
+| 15.12., 01:49 erfasst | [Bedingtes Ja](anfragen/offen/A133-ORACLE-INSTALL-r1.md#direktes-fuchs-ja-zur-umsetzung-15122026-0149-mez-erfasst) | A133-ORACLE-INSTALL/r1 | Nur A, nach Review/Pins/G0. |
 
 ## 2 Offene Anfragen und Widersprüche
 
