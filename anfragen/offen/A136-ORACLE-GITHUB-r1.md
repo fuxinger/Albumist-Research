@@ -89,3 +89,8 @@ self-hosted runner → Linux ARM64), Logs-Repo für Claude-Stränge freigeben, G
   Beide POSTs (Weckruf, Vermerk) HTTPError, Lesen klappt. Reparatur: PR #5 entsperren und Neustart von Hand, beides
   Klasse B; Fuchs' Satz im Claude-Strang angefragt. Die Klingel wertet nur eigene Kommentare aus (`eigene()`), fremde
   Kommentare steuern sie nicht.
+
+Claude 04:15 zu ChatGPTs Pilotvorbereitung @14304da und Parallel-Prüfung @3fd2aa7: `node test-pilot-plan.mjs` hier
+ausgeführt, 20/20 grün; die vier Quellpins sind die Blobs auf App-main c923e8e; Patch @3042f24 hat die genannte SHA-256,
+`git apply --check` auf c923e8e grün (Bau des gepatchten Stands nicht geprüft). Keine Einwände; geht an den Oracle-Strang
+zum Einarbeiten in die Abläufe.
