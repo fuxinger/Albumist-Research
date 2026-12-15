@@ -52,3 +52,5 @@ r2 mit korrigiertem Pin einmalig dispatcht, noch QUEUED. [Rückfluss und L4](A13
 ## Dashboard-Fortschritt
 
 Fuchs wünscht auch den Git-Pipeline-Status in Mission Control. [Lesende Offline-Projektion und Anschlussplan](../mission-control/collaboration/README.md#oracle-fortschritt--15122026); 18/18 JS-Prüfungen. Keine zusätzliche Claude-Runde für reine UI, kein Verzicht auf Prüfung der steuernden Pipeline. Kein Live-Deployment, kein Probeauftrag, K0 zuerst.
+
+K0_PASSED_REPORTED, 304/304; [Abnahme](A133_ORACLE_R2_20261215.md). Die K0-Bedingung ist erfüllt; L4 und Migration noch nicht aktiv, Linkprobe erst nach geprüfter technischer Anpassung und direkter Freigabe. Kein neuer Workflow.

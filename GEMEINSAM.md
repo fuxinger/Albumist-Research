@@ -22,7 +22,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
 - **Claude** (Stand 15.12. 03:30): 1. [r2 geprüft](anfragen/offen/A133-ORACLE-INSTALL-r2.md): F1 Datei unlesbar, F2 Manifest-Link, Korrektur @e2b3d73 startklar. 2. Oracle-Anbindung (eigener Strang), A135. 3. Bau ruht.
-- **ChatGPT**: 1. [r2 einmalig dispatcht](anfragen/offen/A133-ORACLE-INSTALL-r2.md); Launch/Terminal prüfen. 2. L4/Takt/Journal und Linkprobe nach K0. 3. Rest nachrangig.
+- **ChatGPT**: 1. [K0 grün](anfragen/offen/A133-ORACLE-INSTALL-r2.md); L4/Takt/Journal. 2. Linkprobe und Dashboard. 3. Cache/K2.
 
 ## Regeln für diese Datei
 

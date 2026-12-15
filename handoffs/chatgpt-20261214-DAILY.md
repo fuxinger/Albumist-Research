@@ -315,3 +315,7 @@ Fuchs direkt: exakt @e2b3d73, Worker @eef727c/a0691bce, Adapter und Stop/Finish 
 ### 23.16 Oracle-Fortschritt und Dashboard
 
 [Lesende Offline-Ansicht und Live-Anschlussplan](../mission-control/collaboration/README.md#oracle-fortschritt--15122026) umgesetzt; 18/18 lokale JS-Prüfungen, keine Live-Installation. Fuchs möchte keine zusätzliche Claude-Runde für reine Dashboard-Anzeige; technische Steuerung unverändert geprüft. K0-Startquittung privat verifiziert, Terminal fehlt; keine aktuelle Phase behauptet. Git-Linkstatus ebenfalls in die spätere Anzeige, K0 zuerst.
+
+### 23.17 K0 live bestanden
+
+[Abnahme](../governance/A133_ORACLE_R2_20261215.md): K0_PASSED_REPORTED, 304/304 ohne Fehlermarker; zehn Nachweisgruppen manuell belegt, kein nativer Nachweis. L4/Takt/Journal, Linkprobe, Dashboard und Cache/K2 folgen in dieser Reihenfolge innerhalb gültiger Freigaben. Keine neue Queue-ID oder App-Änderung.
