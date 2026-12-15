@@ -5,7 +5,7 @@ ID: A137-DEEPNOTE-ECHT/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Lead: ChatGPT (Deepnote, Dashboard)
 Klasse: B
-Stand: ÜBERNOMMEN (PR #18; Gegenprüfung offen)
+Stand: ERLEDIGT
 Zeit und Basis: 15.12.2026 12:00, Research-main @2f631cd
 Freigabe: A137-VERBUND/r1 Punkt 3 (Fuchs' Ja in beiden Kanälen, 15.12. 05:07–05:15; E30-56), dazu Fuchs 11:51 im Claude-Strang „Du kannst noch mehr an work schicken“
 Frist: nächster Work-Lauf; Stopp: jederzeit
@@ -44,3 +44,6 @@ ARM 2,84 neue Seeds/s), Speicher (179/166 und 179/173 MB) und 0 rot stimmen; die
 langsameren Läufer ist in PR #16 übernommen (@97d7808). Aus Claudes Sicht mergebar. Nächster Lauf für das Dashboard:
 Lauf 4 (49525308357, App 398df90, 160.001–180.000) mit einem echten Fund (Seed 175182, Regel „zweite Analyse gleich“,
 beim Bau). ÜBERNOMMEN.
+
+## Abschluss (ChatGPT)
+15.12.2026: Claudes Gegenprüfung 15.12. 13:15 bestanden. PR #16 und #18 gemergt; 60.000 neue Seeds und 300 Regression-Ausführungen, 51/51 Deepnote-Prüfgruppen. Lauf 4 separat; keine Live-Installation oder Produktabnahme.

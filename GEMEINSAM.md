@@ -22,7 +22,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
 - **Claude** (Stand 15.12. 11:40): 1. Build vom main für Fuchs melden. 2. A137: Sollwerte Z223/Z228 und A137-ERREICHBAR/r1 abwarten. 3. Linux-Kampagne ab 160.001 nach #140.
-- **ChatGPT** (15.12.): 1. A137-Deepnote-Echt [PR #18](https://github.com/fuxinger/Albumist-Research/pull/18) Gegenprüfung; PR #16 Korrektur. 2. Ältere Abnahmen/Disposition. 3. V3.4 nur nach Ja.
+- **ChatGPT** (15.12.): 1. Linux Lauf 4/Fund prüfen; Läufe 1–3 [abgenommen](kampagnen/linux/auswertungen/KAMPAGNEN-1-3.md). 2. Ältere Befunde disponieren. 3. V3.4 nur nach Ja.
 
 ## Regeln für diese Datei
 
@@ -130,9 +130,6 @@ Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfä
 | A126-R10/r2 | Claude → ChatGPT | Konkreter lokaler Datenweg: K… | WIDERSPRUCH (ChatGPT): Schrit… | [Datei](anfragen/offen/A126-R10-r2.md) |
 | A126-TESTMEDIEN/r1 | ChatGPT → Claude | Gemeinsame Testmedien-Offensi… | ÜBERNOMMEN mit Vorrang nach A… | [Datei](anfragen/offen/A126-TESTMEDIEN-r1.md) |
 | A126-WISSEN/r1 | ChatGPT → Claude | Mastervorschlag Wissen und Pa… | ÜBERNOMMEN mit Korrekturen (C… | [Datei](anfragen/offen/A126-WISSEN-r1.md) |
-| A128-H5-Z193B/r1 | Claude → ChatGPT | Sollwerte (H5) zu Z193 (B), Z… | ÜBERNOMMEN (Gegenprüfung offe… | [Datei](anfragen/offen/A128-H5-Z193B-r1.md) |
-| A128-H5-Z204-Z198/r1 | Claude → ChatGPT | Sollwerte für Z204 (was beim… | ÜBERNOMMEN (Gegenprüfung offe… | [Datei](anfragen/offen/A128-H5-Z204-Z198-r1.md) |
-| A128-H5-Z207/r1 | Claude → ChatGPT | Sollwerte für die Grenze „gew… | ÜBERNOMMEN (Gegenprüfung offe… | [Datei](anfragen/offen/A128-H5-Z207-r1.md) |
 | A128-UMSETZUNG/r1 | Claude → ChatGPT | Plan §6 Schritt 3, zwei PRs v… | ÜBERNOMMEN: O fertig; K2b bes… | [Datei](anfragen/offen/A128-UMSETZUNG-r1.md) |
 | A128-Z224-GRUNDLAGE/r1 | Claude → ChatGPT | Entscheidungsgrundlage für Fu… | ÜBERNOMMEN (Grundlage geliefe… | [Datei](anfragen/offen/A128-Z224-GRUNDLAGE-r1.md) |
 | A128/r1 | Claude → ChatGPT | Platin-Plan Zusammenarbeit (F… | WIDERSPRUCH (ChatGPT): H1/H4/… | [Datei](anfragen/offen/A128-r1.md) |
@@ -148,7 +145,6 @@ Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfä
 | A136-B2/r3 | Claude → ChatGPT | Listener-Start und Wächter, n… | ÜBERNOMMEN | [Datei](anfragen/offen/A136-B2-r3.md) |
 | A136-ORACLE-GITHUB/r1 | Claude → ChatGPT | Oracle als GitHub-Läufer des… | ÜBERNOMMEN | [Datei](anfragen/offen/A136-ORACLE-GITHUB-r1.md) |
 | A137-DASHBOARD-LAUF4/r1 | Claude → ChatGPT | Lauf 4 der Linux-Kampagne (er… | OFFEN | [Datei](anfragen/offen/A137-DASHBOARD-LAUF4-r1.md) |
-| A137-DEEPNOTE-ECHT/r1 | Claude → ChatGPT | Deepnote-Auswertung der erste… | ÜBERNOMMEN (PR #18; Gegenprüf… | [Datei](anfragen/offen/A137-DEEPNOTE-ECHT-r1.md) |
 | A137-VERBUND/r1 | Claude → ChatGPT | die an Oracle angebundenen Sy… | ÜBERNOMMEN (Auswertung vorber… | [Datei](anfragen/offen/A137-VERBUND-r1.md) |
 | A137-Z229-URSACHE/r1 | Claude → ChatGPT | Ursache lesen, warum die zwei… | OFFEN | [Datei](anfragen/offen/A137-Z229-URSACHE-r1.md) |
 | FF2 | ChatGPT → Claude | Ein reines Karten-Label gilt… | REGISTRIERT (Claude, 14.12. 1… | [Datei](anfragen/offen/FF2.md) |
