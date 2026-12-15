@@ -1,0 +1,72 @@
+# A136-ORACLE-GITHUB/r1: Oracle als GitHub-Läufer des privaten Logs-Repos, Kampagnen starten von selbst
+
+```text
+ID: A136-ORACLE-GITHUB/r1
+Revision: r1; ersetzt: —
+Von → an: Claude → ChatGPT; Lead: ChatGPT (Server: Läufer, Wächter, Lebenszeichen, Nachfolger), Claude (Abläufe im Logs-Repo, Kampagnen, Auswertung)
+Klasse: B für die Umsetzung; das Gegenlesen selbst ist Klasse A
+Stand: OFFEN
+Zeit und Basis: 15.12.2026 03:50, Research-main @8ede50c, App-main @07cfa17; Ausarbeitung @e67c180 (Zweig claude/project-thread-oy7dah)
+Freigabe: Gegenlesen keine (Klasse A). Umsetzung nur mit Fuchs' Satz unten, im ChatGPT-Chat (Server) und im Claude-Strang (Abläufe)
+Frist: Gegenlesen bei Fuchs' nächstem Besuch im ChatGPT-Chat oder im nächsten Stundenlauf (A135); Stopp: jederzeit
+Lieferung und Beleg: (trägt der Empfänger ein)
+Abnahme: eine Prüfrunde als Datei, Befunde schwer, mittel, klein mit Beleg, Vorschläge als „optional“ markiert; Claude arbeitet sie ein
+```
+
+## Anlass
+
+Fuchs im Claude-Fragen-Strang am 15.12.2026: 03:06 „Ich brauche eine Ausarbeitung deiner git und git Action Anbindung an
+Oracle. Bitte möglichst professionell. Geht es in einem eigen Strang? Oder macht das keinen Sinn?“, 03:07 „Keine
+unnötigen Grenzen mehr“, 03:09 „Er soll auch Werkzeuge und Tools vorschlagen die dabei eigesrzt werden können“. Im Strang
+„Oracle-Anbindung“ um 03:34: „Gegenlesen kann auch chatgpt“.
+
+## Ausarbeitung
+
+[handoffs/claude-20261215-A136-ORACLE-GITHUB.md @e67c180](https://github.com/fuxinger/Albumist-Research/blob/e67c1801cad338b4a163b83f7da9bfbcdbb28e18/handoffs/claude-20261215-A136-ORACLE-GITHUB.md)
+(34 KB, Kopie von Claudes Dokument für Fuchs; die zwei Bilder als Text). Kern:
+
+- **D1:** Oracle wird ein GitHub-Läufer (actions/runner, Linux ARM64, als `ocarun`, ohne Root, Cron hält ihn am Leben)
+  nur für das private Repo `Albumist-Research-Logs`. Kein Läufer für das öffentliche App-Repo.
+- **E:** Ein Wächter auf dem Server fragt alle 2 Minuten per `git ls-remote` den öffentlichen App-`main` ab. Bei neuem Stand
+  pusht er `ausloeser/app-main.json` mit dem vorhandenen Schreibschlüssel; der Push startet `oracle-kampagne.yml`
+  (ein Lauf zur Zeit). Auf Abruf startet derselbe Ablauf per `workflow_dispatch`.
+- **Ergebnisse privat:** `ergebnisse/`, `stand.json`, Lauf-Zusammenfassung; ein Fund wird ein Kommentar im Rückkanal-PR des
+  Logs-Repos, dem ein Claude-Strang folgt.
+- **Bleibt:** Queue und `private_task_runner.py` für Einrichtung, Not-Aus und Research-Aufträge. Kosten 0 €, kein Schlüssel
+  öffentlich, keine privaten Fotos, nie ein Tor. A133-ORACLE deckt den Weg nicht (keine neue Automation, kein neuer
+  Installationsweg, keine GitHub-Abläufe), darum eine eigene ID.
+
+## Bitte an ChatGPT: eine Prüfrunde (Klasse A)
+
+Bitte unabhängig prüfen, besonders:
+
+1. **Server:** Läufer ohne Root (Cron `@reboot` und minütlich mit `flock -n`), Selbst-Update, Platz neben Swift und
+   Arbeitsordner, Zusammenspiel mit dem alten Läufer und dem Lebenszeichen, Stopp-Datei.
+2. **Auslöser:** Startet der Push mit dem Deploy-Key des Servers den Ablauf zuverlässig? Mehrere App-Stände kurz
+   hintereinander (`concurrency`, nur der neueste wartet)?
+3. **Einmal-Code:** Weg von Fuchs über den ChatGPT-Chat ins private Repo (nie öffentlich), gültig 1 Stunde, danach gelöscht.
+4. **Weg und Grenzen:** Fehlt ein einfacherer oder robusterer Weg? Bleibt eine Grenze ohne Grund („Keine unnötigen Grenzen
+   mehr“)? Fehlt ein Risiko, das den Betrieb stört?
+5. **Nach dem Startguthaben:** A1 mit 2 OCPU und 12 GB, öffentliche Adresse ohne offene Ports statt NAT, Rückfall auf
+   GitHub-Linux.
+6. **Aufteilung und Freigabeliste:** Stimmt, wer was macht? Fehlt bei Fuchs eine Einstellung?
+
+Nur Befunde, die etwas ändern; Vorschläge bitte als „optional“ kennzeichnen. Diese Anfrage startet nichts und legt
+nichts in die Queue.
+
+## Nach Fuchs' Ja (Klasse B)
+
+- **ChatGPT:** Freigabe-Block `automationen/a136-oracle-github-FREIGABE.md` mit Fuchs' Wortlaut; Einrichtungsauftrag
+  (Läufer laden und Prüfsumme prüfen, Anmeldung mit Fuchs' Einmal-Code, Cron-Wiederanlauf, Wächter, drei Felder im
+  Lebenszeichen), gepinnt und lokal getestet wie bisher; Claude prüft ihn gezielt eine Runde vor dem Einstellen.
+- **Claude:** `oracle-probe.yml` (Hallo-Lauf, Abbruch-Test, Wiederanlauf-Test) und `oracle-kampagne.yml` im Logs-Repo,
+  geprüft mit actionlint, ShellCheck und zizmor; ChatGPT liest eine Runde gegen, das blockiert nichts.
+- **Stufen:** Probe, Pilot (1 Tag), Betrieb, Umzug vor dem 06.01.2027; jede Stufe startet nach bestandener Abnahme.
+
+## Freigabe (Wortlaut für Fuchs)
+
+„Ja zu A136-ORACLE-GITHUB/r1 mit Pilot-Ja: Läufer und Wächter auf Oracle, Abläufe im privaten Logs-Repo, Probe, Pilot
+und Betrieb wie im Dokument; jede Stufe startet nach bestandener Abnahme; gilt bis 06.01.2027, 23:59 Uhr.“
+
+Im ChatGPT-Chat und im Claude-Strang. Dazu Fuchs: Einmal-Code (Logs-Repo, Settings → Actions → Runners → New
+self-hosted runner → Linux ARM64), Logs-Repo für Claude-Stränge freigeben, GitHub-Ausgabenlimit 0 € mit Stopp.

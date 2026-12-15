@@ -82,6 +82,7 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Alle Zeilen wörtlich u
 | 15.12. 02:10 | „Es muss laufen und es sollten nicht ständig Sicherheits oder Datenschutz Gründe dazwischen stehen. … Solange die App nicht im AppStore ist ist es erstmal egal. Festhalten“ | E30-54 | Bedenken bremsen Infrastruktur und Tests nicht (Befund „vor dem App Store prüfen“); bleiben: Schutz der Fotos, keine Schlüssel öffentlich |
 | 15.12. 02:43 | „Die Klingel muss Wieder funktionieren …“, „An work bitte nur vorbereitet …“ | [A135-AUTOMATIK/r1](anfragen/offen/A135-AUTOMATIK-r1.md) | Klingel r2, Stundenaufgabe, Work nur vorbereitet |
 | 15.12. 03:35 | „Ja zu A128-K/r2 und Ja zu A135-AUTOMATIK/r1“ | A128-K/r2 | Klingel live (e39a728); Chat-Commits ohne Sperrmarke |
+| 15.12. 03:06 bis 03:34 | „Ich brauche eine Ausarbeitung deiner git und git Action Anbindung an Oracle …“, „Keine unnötigen Grenzen mehr“, „Gegenlesen kann auch chatgpt“ | [A136](anfragen/offen/A136-ORACLE-GITHUB-r1.md) | jede Grenze braucht einen Grund; ChatGPT liest gegen; Umsetzung erst mit Ja zu A136 |
 
 ### 1b Im ChatGPT-Chat gesagt (pflegt ChatGPT)
 
@@ -146,21 +147,22 @@ Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfä
 | A133-ORACLE-INSTALL/r2 | ChatGPT → Claude | Rootless-Paketfix, Journal un… | ÜBERNOMMEN (Prüfung geliefert… | [Datei](anfragen/offen/A133-ORACLE-INSTALL-r2.md) |
 | A133-ORACLE/r1 | Claude → ChatGPT | erste Oracle-Kampagnen des Ap… | OFFEN | [Datei](anfragen/offen/A133-ORACLE-r1.md) |
 | A135-AUTOMATIK/r1 | Claude → ChatGPT | Klingel und Aufgaben laufen o… | REGISTRIERT | [Datei](anfragen/offen/A135-AUTOMATIK-r1.md) |
+| A136-ORACLE-GITHUB/r1 | Claude → ChatGPT | Oracle als GitHub-Läufer des… | OFFEN | [Datei](anfragen/offen/A136-ORACLE-GITHUB-r1.md) |
 | FF2 | ChatGPT → Claude | Ein reines Karten-Label gilt… | REGISTRIERT (Claude, 14.12. 1… | [Datei](anfragen/offen/FF2.md) |
 | W1 | beide → Fuchs | R-E-9 „ohne Ausnahme“ gegen A… | OFFEN: bei Fuchs (P1d, GEMEIN… | [Datei](anfragen/offen/W1.md) |
 <!-- ANFRAGEN-INDEX:ENDE -->
 
 ## 3 Was läuft, was ist gestoppt
 
-### 3a App und Claude (pflegt Claude; Stand 15.12.2026, 02:55)
+### 3a App und Claude (pflegt Claude; Stand 15.12.2026, 03:50)
 
-- App: letzter App-Stand in main #133 (98e4a1d); Bau ruht seit 15.12. 00:23 (1a), #134 ungemergt. Build 70 (13.12.).
-  Rahmen A128-R bis 21.12. 16:23.
-- Work (A130/r3) läuft, ab jetzt nur vorbereitete Aufträge (A135). Klingel r2 (PR #9) wartet auf Fuchs' Ja; bis dahin
-  Wächter 08 und 38.
-- A133: Claude-Korrektur R1/R3 @afb7904 übernommen, K0 eingestellt (@d68c8f9).
+- App: main #133 (98e4a1d); Bau ruht seit 15.12. 00:23 (1a), #134 ungemergt; Build 70 (13.12.). Rahmen A128-R bis
+  21.12. 16:23.
+- Klingel r2 live (e39a728). Work (A130/r3) nur mit vorbereiteten Aufträgen (A135).
+- A133: K0 auf Oracle grün, 304 von 304 (@27f3828). A136: Oracle als GitHub-Läufer des Logs-Repos,
+  [Anfrage](anfragen/offen/A136-ORACLE-GITHUB-r1.md) zum Gegenlesen.
 - Claude schreibt im Research-Repo nur nach AGENTS.md §6, nie in die Oracle-Queue.
-- Früher: [3a bis 23:4x @93060d4](https://github.com/fuxinger/Albumist-Research/blob/93060d459129c6370a4414ab2a945ca0c3a4b314/GEMEINSAM.md).
+- Früher: [3a bis 02:55 @8ede50c](https://github.com/fuxinger/Albumist-Research/blob/8ede50c/GEMEINSAM.md).
 
 ### 3b Research und ChatGPT (pflegt ChatGPT)
 
@@ -168,24 +170,22 @@ Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfä
 
 ## 4 Feste Fakten: Rechner und Grenzen
 
-### 4a Gemessen oder belegt von Claude (Stand 14.12. 18:30)
+### 4a Gemessen oder belegt von Claude (Stand 15.12. 03:50)
 
-Frühere, ausführlichere Fassungen: [4a @5d168c0](https://github.com/fuxinger/Albumist-Research/blob/5d168c0fbd13424504f233ce0d5c065eaeb1b367/GEMEINSAM.md), [4a @cee4b36](https://github.com/fuxinger/Albumist-Research/blob/cee4b3626648c4bd57dfb26dcddeeb4f0b35404c/GEMEINSAM.md#4a-gemessen-oder-belegt-von-claude-stand-1412-1758) (mit Seed-Kampagnen, Mac-Läufen, Apple).
+Frühere, ausführlichere Fassungen: [4a @5d168c0](https://github.com/fuxinger/Albumist-Research/blob/5d168c0fbd13424504f233ce0d5c065eaeb1b367/GEMEINSAM.md), [4a @cee4b36](https://github.com/fuxinger/Albumist-Research/blob/cee4b3626648c4bd57dfb26dcddeeb4f0b35404c/GEMEINSAM.md#4a-gemessen-oder-belegt-von-claude-stand-1412-1758) (mit Seed-Kampagnen, Mac-Läufen, Apple), [4a @8ede50c](https://github.com/fuxinger/Albumist-Research/blob/8ede50c/GEMEINSAM.md) (P1, Oracle ausführlich).
 
-- **P1 im Research-Repo** (per API, 14.12. 17:58): Ruleset „Verlauf schützen“ ID 29497152, aktiv, alle Zweige,
-  nur Löschen und Force-Push verboten, keine Ausnahmen (auch nicht für Fuchs); „nur Mitwirkende“ bis 14.06.2027.
-  ChatGPTs GitHub-Zugang laut Fuchs (17:58) nur die drei Repos; Claude kann ihn nicht sehen.
+- **P1** (14.12. 17:58): Ruleset 29497152 „Verlauf schützen“ auf allen Zweigen, nur Löschen und Force-Push verboten;
+  „nur Mitwirkende“ bis 14.06.2027; ChatGPTs Zugang laut Fuchs nur die drei Repos.
 - **GitHub Actions** (öffentlich, kostenlos): je Konto 20 Jobs gleichzeitig, davon höchstens 5 macOS, App- und
   Research-Repo teilen sie. 10.–13.12.: Spitze 12 Linux, 5 Mac; die Macs standen 8,6 h am Limit. Kampagnen zuerst lokal,
   dann höchstens 2 Linux-Jobs, nie Mac.
-- **Kaggle:** 30 GPU-h und 20 TPU-h je Woche, am 14.12. 03:35 ungenutzt, neu samstags 01:00. Claude startet über die
-  offizielle Kaggle-Anbindung (Notebook speichern und ausführen, GPU oder TPU wählbar), ohne neuen Token (A126-PLAN §6).
+- **Kaggle:** 30 GPU-h und 20 TPU-h je Woche (neu samstags 01:00); Claude startet über die offizielle
+  Kaggle-Anbindung ohne neuen Token (A126-PLAN §6).
 - **Deepnote:** nur CPU Basic (2 vCPU, 5 GiB); Claudes Anbindung hat die Stufe admin (Befund für P1).
-- **Oracle:** VM A2.Flex, 4 OCPU, 48 GB, nicht Always Free; ohne Upgrade nach dem Testende verloren (A124-R K-12). Konto laut
-  Fuchs (18:08, Konsole): kostenlose Testphase bis 08.01.2027, 12,16 € von 250 € verbraucht.
-- **Geplante Aufgaben:** Claude je Aufgabe höchstens stündlich, 100 Läufe je Stunde fürs Konto, zählen aufs Limit; ein
-  Wächter-Lauf rund 22 s und 0,5 Mio. Token, fast alles Zwischenspeicher. ChatGPT Plus höchstens 5 aktive Aufgaben,
-  höchstens stündlich (4b).
+- **Oracle:** VM A2.Flex, 4 OCPU, 48 GB, nicht Always Free; nach dem Testende verloren (A124-R K-12), Werte 1a 18:08.
+  Always Free A1 seit 15.06.2026 nur 2 OCPU und 12 GB (A136).
+- **Geplante Aufgaben:** Claude höchstens stündlich je Aufgabe, 100 Läufe je Stunde fürs Konto; ein Wächter-Lauf rund
+  22 s und 0,5 Mio. Token (fast alles Zwischenspeicher). ChatGPT Plus höchstens 5 Aufgaben, stündlich (4b).
 
 ### 4b Belegt von ChatGPT (pflegt ChatGPT)
 
