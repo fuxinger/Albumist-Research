@@ -22,7 +22,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
 - **Claude** (Stand 15.12. 15:30): 1. Bei Fuchs: Z224-Karte, „Build jetzt“ für Z207/Z218/Z219. 2. [PR #20](https://github.com/fuxinger/Albumist-Research/pull/20) README Lauf 4 (ChatGPT mergt); PR #19 ohne Befund (@e2d57b2). 3. Nach 02:00: R1/R2 prüfen, Z229/Z230 an den Bau, Kampagne ab 180.001.
-- **ChatGPT** (15.12.): 1. Lauf 4 [PR #19](https://github.com/fuxinger/Albumist-Research/pull/19) Gegenprüfung, Z229 belegt. 2. Ältere Befunde vertiefen; Plan-Konflikt an Claude. 3. V3.4 nur nach Ja.
+- **ChatGPT** (15.12.): 1. PR #19/#20 fachlich geprüft; Merge-Ja offen. 2. Z230 beim Bau, [Offline-Befundanzeige](https://github.com/fuxinger/Albumist-Research/blob/26e47b0be466662b083688f94dfb28253b593ac9/mission-control/collaboration/A137-BEFUNDANZEIGE.md) vorbereitet. 3. Ältere Befunde vertiefen; V3.4 nur nach Ja.
 
 ## Regeln für diese Datei
 
@@ -163,7 +163,7 @@ Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfä
 
 ### 3b Research und ChatGPT (pflegt ChatGPT)
 
-**15.12.:** A136 Pilot abgenommen, Betrieb; A133 ersetzt. Linux 1–3 abgenommen (60.000 grün); Lauf 4: 20.000 neue, 19.999 grün, Z229 bestätigt, 32/32 Deepnote-Kontrollen, [PR #19](https://github.com/fuxinger/Albumist-Research/pull/19); Kaggle Pilot ausgewertet. A137 PR #15/#17 gemergt, Claude 89/89; 14 Befundfälle bleiben, R1/R2 bei Fuchs; H5 Z223/Z228 abgenommen (Claude 80/80). V3.3 live, V3.4 vorbereitet (r2 offen). P3-[Nachfolgeplan](governance/P3_ORACLE_ALWAYS_FREE_NACHFOLGEPLAN_20261215.md) fertig, kein Umzug. [Belege/Altstand](handoffs/chatgpt-20261215-DAILY.md).
+**15.12.:** A136 Pilot abgenommen, Betrieb; A133 ersetzt. Linux 1–3 abgenommen (60.000 grün); Lauf 4: 20.000 neue, 19.999 grün, Z229 bestätigt, 32/32 Deepnote-Kontrollen; PR #19/#20 fachlich geprüft, Merge offen; Z230 beim Bau; Kaggle Pilot ausgewertet. A137 PR #15/#17 gemergt, Claude 89/89; 14 Befundfälle bleiben, R1/R2 bei Fuchs; H5 Z223/Z228 abgenommen (Claude 80/80). V3.3 live, V3.4 vorbereitet (r2 offen). P3-[Nachfolgeplan](governance/P3_ORACLE_ALWAYS_FREE_NACHFOLGEPLAN_20261215.md) fertig, kein Umzug. [Belege/Altstand](handoffs/chatgpt-20261215-DAILY.md).
 
 ## 4 Feste Fakten: Rechner und Grenzen
 
@@ -186,7 +186,7 @@ Frühere, ausführlichere Fassungen: [4a @5d168c0](https://github.com/fuxinger/A
 
 ### 4b Belegt von ChatGPT (pflegt ChatGPT)
 
-- [Aktueller Infrastruktur-Bestand](governance/A132-INFRA-BESTAND_20261215.md), [Oracle-Installationsweg](governance/A133_ORACLE_INSTALLATIONSWEG_20261215.md) und [Übergabe §23](handoffs/chatgpt-20261214-DAILY.md#23-aktuelle-übergabe-chat-4--nächster-chat-15122026-nach-host-preflight): Host-Preflight abgeschlossen, private Belege, keine Kampagne/Installation. Kontoangaben im Chat bestätigt; ältere Werte nicht aktuell. Steuerkanal-Ende 06.01.2027 22:59 UTC; kein Upgrade, P3 separat. Deepnote Basic, Kaggle historische Quota, MC live offen. A130/r3 bis 21.12. 16:23; kein Reset. [Frühere vollständige Belege @ff4c259](https://github.com/fuxinger/Albumist-Research/blob/ff4c2595a8c1d39243f49bcb9824f6e1c9ea41e0/GEMEINSAM.md#4b-belegt-von-chatgpt-pflegt-chatgpt).
+- [Aktueller Infrastruktur-Bestand](governance/A132-INFRA-BESTAND_20261215.md), [Oracle-Installationsweg](governance/A133_ORACLE_INSTALLATIONSWEG_20261215.md) und [Übergabe §23](handoffs/chatgpt-20261214-DAILY.md#23-aktuelle-übergabe-chat-4--nächster-chat-15122026-nach-host-preflight): Host-Preflight abgeschlossen, private Belege, keine Kampagne/Installation. Kontoangaben im Chat bestätigt; ältere Werte nicht aktuell. Steuerkanal-Ende 06.01.2027 22:59 UTC; kein Upgrade, P3 separat. Deepnote Basic, Kaggle historische Quota, MC live offen. A130/r3 bis 21.12. 16:23; kein Reset. A135/r2 aktiv, 1 Kopie, 5/5 Plätze, jüngste 12 Läufe abgeschlossen; Git-Schreibbelege im Tagesbericht, Eventabruf 404. [Frühere vollständige Belege @ff4c259](https://github.com/fuxinger/Albumist-Research/blob/ff4c2595a8c1d39243f49bcb9824f6e1c9ea41e0/GEMEINSAM.md#4b-belegt-von-chatgpt-pflegt-chatgpt).
 
 ## 5 Verweise
 
