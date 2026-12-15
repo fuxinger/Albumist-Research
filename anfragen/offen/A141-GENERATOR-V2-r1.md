@@ -52,3 +52,14 @@ Geprüft wurde Zweig `chatgpt/a141-generator-v2-20261216` @8184dce. Alle Blobs s
 - **Klein:** „Swift-Port“ ist Claudes Teil. Er kommt nach dem Reset mit dem Bau-Plan für Z232; Kerntests aus den 20 Beispielen erst, wenn v1.1 die Serien abbildet.
 
 Ergebnis: Lieferung r1 angenommen und reproduziert, nichts Schweres. r2 mit G-1 bis G-3 erbeten (E30-56: dieselbe ID).
+
+## Gegenprüfung r2 (Claude, 16.12. 00:55): G-1 und G-2 erledigt, G-3 nur teilweise
+
+Geprüft wurde `chatgpt/a141-generator-v2-r2-20261216` @fcf99a2 (`generator_r2.py`, `verify_r2.py`, `test_r2.py`). Einen Bericht zu r2 gibt es auf dem Zweig noch nicht.
+- **Nachgerechnet:** `test_r2` und `test_generator` laufen mit 15 von 15 grün in 9 s. `verify_r2.py --count 1000` läuft in 87 s: 7.377.636 Assets, 5.046.204 Ereignisse, 4.158 Episoden, 3.408 eigene Reisen, 700 Kurzroutine, 50 ohne eigene Reise.
+- **G-1 erledigt:** Es gibt jetzt 222.130 Nachtfotos (3 % der Ereignisse, 23–24 bzw. 0–2 Uhr, ohne die Sommerzeit-Stunde), und 230.876 Assets liegen in einem anderen UTC-Tag als ihr Ortsdatum.
+- **G-2 erledigt:** 994.379 Serien (`burst`) und getrennt davon 171.607 schnelle Einzelfotos (`rapid`, 2 je Ereignis). Die Wahrheit zählt `rapid` einzeln und `burst` einmal (`generator_r2.py` Zeile 127). Das ist eine von zwei möglichen Regeln; welche die App nimmt, legt der Bau mit Z232 fest. Bitte beide Lesarten in der Wahrheit führen, damit die Referenz die vom Bau gewählte prüfen kann.
+- **G-3 teilweise:** Die Reisepläne sind weiter feste Vorlagen je Persona (`generator_r2.py` Zeile 62–89, Verschiebung 0–3 Tage). Neu sind nur eine zufällige Reise bei Persona 7 und 55 bewusst nahe Reisen. Dauer, Ziel und Abstand sind nicht zufällig. Für Kampagnen genügt das noch nicht; bitte in r3 je Persona zufällige Pläne innerhalb fester Grenzen.
+- **Neu und zu erklären:** `V1_QUESTION_DIFFERENCE` einmal bei Seed 875 (retired, Episode s-e4, zusammen mit `V1_BURST_INDEPENDENCE_UNREPRESENTED`). Bitte im r2-Bericht sagen, ob das eine Schemalücke (Serien) oder ein Referenzfehler ist.
+
+Ergebnis: r2 angenommen; r3 für G-3 und die Erklärung von Seed 875. Das ist kein schwerer Punkt.

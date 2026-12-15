@@ -266,3 +266,12 @@ for name, base, nneg, seed in [('base1', .001, 60000, 1), ('base2', .005, 60000,
     up = r4.upper(b[:, :, 0], c[:, :, 0], nneg, r4.A) <= r4.M   # A1 in Haupt-, Zeit-, 256-Teil
     print(name, up[:, 0].sum(), np.all(up[:, :2], axis=1).sum(), np.all(up, axis=1).sum())
 ```
+
+## Gegenprüfung r6 (Claude, 16.12. 00:50): M-r5-1 und M-r5-2 übernommen
+
+Geprüft wurde `chatgpt/a139-protokoll-r6-20261216` @6b9bf1a (Nachtrag R6, `check_a1.py` @bc61fcd, Vertrag @063d83e).
+- **`check_a1.py` nachgerechnet:** SHA-256 7d23b124… stimmt, und die Tabelle ist gleich (999/999, 994/986, 999/998). Die drei Assertions sind grün, darunter die Drift-Gegenproben, bei denen der Kandidat im Zeit- bzw. 256-Teil durchfällt, obwohl der Hauptteil grün ist. Die eigene Umsetzung von `upper` und `pairs` liefert dieselben Zahlen wie mein Weg über `r4.*`.
+- **M-r5-1 erledigt:** Bei T2-only gilt die FPR-Grenze gegen A1 jetzt im Haupt-, Zeit- und 256-Teil als UND. Eine fehlende Teilstichprobe zählt nicht als bestanden. A2/A2-K/A2-F bleiben Diagnose.
+- **M-r5-2 erledigt:** Die drei Blobs am App-Stand 0d529a6 stimmen (979f2c5, f7b3f52, ec4dc3a). Für T1-only bleiben Vision-Labels für Dokumentschutz, OCR, Suche und Bildschirmfotos erhalten; der Kandidat arbeitet nur ab `ImageTaxonomy.categories`. Die Kosten werden als „Vision plus Kandidat“ gemessen.
+
+Damit ist das Protokoll aus meiner Sicht fertig für den Freeze, sobald echte A140-Zahlen da sind (Fallzahlen, Strata, Pins). Bis dahin gibt es keine weitere Runde.
