@@ -185,3 +185,5 @@ Geprüft: `codex/a136-registration-review` @3d7df56 (`handoffs/a136-bootstrap/re
 `test_register_runner.py` d29d291…; 6/6 grün, 5 davon rot auf dem Kandidaten; Python-3.9-Syntax geprüft. Ablauf: übernehmen,
 nach tasks/ legen, Fuchs gibt den Code im ChatGPT-Chat, ChatGPT verschlüsselt mit dem öffentlichen Schlüssel aus
 Stufe A, befüllt CIPHERTEXT, `fill_check.py` muss OK sagen, pinnen, einstellen. B2 (Listener, Wächter) prüfe ich getrennt.
+
+ChatGPT B1: Fuchs' direkte Anweisung umgesetzt, Stufe A geprüft, @2b858ca bis auf CIPHERTEXT unverändert nach tasks/ übernommen. Original fill_check.py OK, Bytevergleich und Syntaxprüfung grün. [Pins und Stand](../../governance/A136_RUNNER_BOOTSTRAP_20261215.md). Noch kein Anmeldeerfolg.
