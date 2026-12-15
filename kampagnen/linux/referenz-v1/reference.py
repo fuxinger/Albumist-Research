@@ -6,7 +6,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from contract_policy import home_days, separated, aliased_home_keys
+from contract_policy import home_observations, separated, aliased_home_keys
 
 MAX_BYTES = 16 * 1024 * 1024
 KEY = re.compile(r's-[a-zA-Z0-9_-]{1,63}\Z')
@@ -340,9 +340,9 @@ def reference(raw):
     for c in requirements:
         if c['kind'] in ('trip_contains','trip_forbidden'):
             known.update(c['members'])
-    observed_home = home_days(d, dates, eligible)
+    observed_home = home_observations(d, dates, eligible)
     ordered_trips = sorted(trips, key=lambda x: (x['start'], x['end']))
-    if any(not separated(a,b,observed_home) for a,b in zip(ordered_trips,ordered_trips[1:])):
+    if any(not separated(a,b,observed_home,assets) for a,b in zip(ordered_trips,ordered_trips[1:])):
         unknowns.add('R3_TRIP_SEPARATION_NOT_OBSERVED')
     if s['trips'] and not uncertain_scope and in_scope==eligible and known==eligible and not any(u.startswith(('EPISODE_', 'E30-50_OR_53_', 'EVERYDAY_', 'ROUTINE_', 'R3_')) for u in unknowns):
         counts['trip_count']=len(trips)
@@ -405,8 +405,9 @@ def compare(raw, observed_raw, *, expected=None):
     if counts['ring_total'] is not None and all(counts[k] is not None for k in ('scoped_assets','excluded','ignored')):
         check('RING_EXCLUSIONS',counts['ring_total']<=counts['scoped_assets']-counts['excluded']-counts['ignored'],'ring includes ineligible assets')
     assigned=defaultdict(list)
+    comparison_unknowns=set(expected['unknowns'])
     eligible={k for k,a in assets.items() if not a['excluded'] and not a['ignored'] and (d['settings']['scope_year'] is None or dates[k] is not None and dates[k].year==d['settings']['scope_year'])}
-    observed_home=home_days(d,dates,eligible)
+    observed_home=home_observations(d,dates,eligible)
     episode_by_members={frozenset(e['members']):e for e in d['truth']['episodes']}
     for c in expected['constraints']:
         m=set(c['members']);k=c['key']; kind=c['kind']; rule=c['rule']
@@ -416,15 +417,17 @@ def compare(raw, observed_raw, *, expected=None):
             if len(matches)==1:
                 episode=episode_by_members[frozenset(m)]
                 for prior in assigned[matches[0]]:
-                    if separated(prior,episode,observed_home):
-                        check('TRIP_SEPARATION',False,'separate planned visits merged despite observed home return')
+                    if separated(prior,episode,observed_home,assets):
+                        check('TRIP_SEPARATION',False,'separate planned visits merged despite model-feasible observed home return')
+                    else:
+                        comparison_unknowns.add('R3_TRIP_SEPARATION_NOT_OBSERVED')
                 assigned[matches[0]].append(episode)
         elif kind=='trip_forbidden':check(rule,not m&seen,'forbidden home/routine photo in trip')
         elif kind=='city_contains':check(rule,m<=groups['city_albums'].get(k,set()),'routine city album missing members')
         elif kind=='city_forbidden':check(rule,not groups['city_albums'] if k is None else k not in groups['city_albums'],'forbidden new city album')
         elif kind=='month_forbidden':check(rule,not groups['month_albums'],'month proposals disabled')
         elif kind=='question_required':check(rule,any(q&m for q in questions),'no corrective question for recurring visit')
-    return dict(schema='a137-diff/1',fixture_sha256=expected['fixture_sha256'],status='FINDING' if findings else ('INCOMPLETE_OBSERVATION' if unmeasured else 'NO_SPECIFIED_DIFFERENCE'),checks=checks,findings=findings,unmeasured=sorted(unmeasured),unknowns=expected['unknowns'],not_a_gate=True)
+    return dict(schema='a137-diff/1',fixture_sha256=expected['fixture_sha256'],status='FINDING' if findings else ('INCOMPLETE_OBSERVATION' if unmeasured else 'NO_SPECIFIED_DIFFERENCE'),checks=checks,findings=findings,unmeasured=sorted(unmeasured),unknowns=sorted(comparison_unknowns),not_a_gate=True)
 
 
 def main():
