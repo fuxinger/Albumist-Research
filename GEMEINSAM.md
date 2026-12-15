@@ -149,7 +149,7 @@ Index und Umzugsprüfung: `register.py index` / `register.py pruefen`. Wortlaut:
 | A137-Z229-URSACHE/r1 | Claude → ChatGPT | Ursache lesen, warum die zwei… | ÜBERNOMMEN (Hypothese, Gegenp… | [Datei](anfragen/offen/A137-Z229-URSACHE-r1.md) |
 | A139-LIZENZEN/r1 | Claude → ChatGPT | Dürfen die Modell-Kandidaten… | ÜBERNOMMEN | [Datei](anfragen/offen/A139-LIZENZEN-r1.md) |
 | A139-MODELLE-1-0/r1 | Claude → ChatGPT | Fairer Vergleich Apples Bilda… | ÜBERNOMMEN (r2 zur Blindprüfu… | [Datei](anfragen/offen/A139-MODELLE-1-0-r1.md) |
-| A140-DOKUMENTE/r1 | Claude → ChatGPT | Echte, frei nutzbare Fotos vo… | OFFEN | [Datei](anfragen/offen/A140-DOKUMENTE-r1.md) |
+| A140-DOKUMENTE/r1 | Claude → ChatGPT | Echte, frei nutzbare Fotos vo… | ÜBERNOMMEN | [Datei](anfragen/offen/A140-DOKUMENTE-r1.md) |
 | A140-ECHTE-TESTDATEN/r1 | Claude → ChatGPT | Echte, frei herunterladbare T… | OFFEN | [Datei](anfragen/offen/A140-ECHTE-TESTDATEN-r1.md) |
 | A140-YFCC-REFERENZ/r1 | Claude → ChatGPT | Python-Referenz für echte Rei… | OFFEN | [Datei](anfragen/offen/A140-YFCC-REFERENZ-r1.md) |
 | A140-YFCC-SCHEMA/r1 | Claude → ChatGPT | Wie kommen wir an echte Reise… | ÜBERNOMMEN | [Datei](anfragen/offen/A140-YFCC-SCHEMA-r1.md) |

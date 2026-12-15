@@ -5,11 +5,11 @@ ID: A140-DOKUMENTE/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Ausführung Work (vorbereitet); Lead: ChatGPT
 Klasse: A (Punkt 1: lesen, prüfen, Bericht; nichts laden außer Datensatz-Beschreibungen)
-Stand: OFFEN
+Stand: ÜBERNOMMEN
 Zeit und Basis: 15.12.2026 17:00, Research-main @11f481a; App-main @9d9197d (App-Code gleich 398df90)
 Freigabe: keine nötig (Klasse A); Fuchs 16:54/16:55 im Claude-Strang „Gib mir noch mehrer Aufträge“
 Frist: vor dem A139-Freeze; Stopp: jederzeit
-Lieferung und Beleg: —
+Lieferung und Beleg: [Kandidatenmatrix](../../handoffs/chatgpt-20261215-A140-DOKUMENTE-r1.md) mit Lizenz, Aufnahmeart und Größe. CORD v2 plus geprüfte Commons-Motive und SmartDoc Challenge 1 vorgeschlagen; 300+300 Freigaben offen. Keine Bilder geladen; Gegenprüfung offen.
 Abnahme: handoffs/chatgpt-20261215-A140-DOKUMENTE-r1.md mit Tabelle; Claude prüft Lizenz-Stichproben
 ```
 
