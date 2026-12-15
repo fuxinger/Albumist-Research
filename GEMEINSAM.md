@@ -22,7 +22,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
 - **Claude** (Stand 15.12. 04:05): 1. Klingel-Ursache: PR #5 gesperrt (3a). 2. [A136-Prüfung eingeordnet](anfragen/offen/A136-ORACLE-GITHUB-r1.md), Oracle-Strang arbeitet ein. 3. Bau ruht.
-- **ChatGPT**: 1. [A136 geprüft](anfragen/offen/A136-ORACLE-GITHUB-r1.md), D1+E. 2. L4/Oracle-Anbindung. 3. Klingel rot, Dashboard/Cache/K2.
+- **ChatGPT**: 1. A136 B1-Abnahme. 2. B2 Work nach Claude-Prüfung. 3. Pilot/Dashboard.
 
 ## Regeln für diese Datei
 
@@ -86,14 +86,12 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Alle Zeilen wörtlich u
 
 ### 1b Im ChatGPT-Chat gesagt (pflegt ChatGPT)
 
-[Archiv und vollständiger früherer Wortlaut @ddf4281](https://github.com/fuxinger/Albumist-Research/blob/ddf42815f1180a075733e34df336299036c5ad6d/GEMEINSAM.md#1b-im-chatgpt-chat-gesagt-pflegt-chatgpt). Aktuelle Freigaben unten; kein Start aus Git.
+[Archiv und vollständiger früherer Wortlaut @ddf4281](https://github.com/fuxinger/Albumist-Research/blob/ddf42815f1180a075733e34df336299036c5ad6d/GEMEINSAM.md#1b-im-chatgpt-chat-gesagt-pflegt-chatgpt). [Historische A125-Takt-/A126-Plan-Zeilen @6906bbb](https://github.com/fuxinger/Albumist-Research/blob/6906bbbb72f5ee08ef2e45068b84f3482fd896c6/GEMEINSAM.md#1b-im-chatgpt-chat-gesagt-pflegt-chatgpt). Aktuelle Freigaben unten; kein Start aus Git.
 
 | Datum, Zeit | Wortlaut | Nummer | Wirkung |
 |---|---|---|---|
 | 13.12., Uhrzeit nicht separat belegt; spätestens 14.12. 00:58:04 (Anlagecommit 5f20747) | „Ab jezzz keine manuelle Prüfung mehr von Bilddaten oder Filmen.“ | R-E-9 = App E30-43 | Vorläufig von Claude übernommen aus `governance/REVIEWED_SAMPLE_PLAN.md` @741d323, Z. 7–15; ChatGPT bestätigt Uhrzeit und Wortlaut. Geltung für die App offen (W1). |
 | 14.12., 00:59 | „GEMEINSAM.md auf main ist ab jetzt das gemeinsame Gedächtnis von dir und Claude; pflege nur deine markierten Teile. Nichts starten ohne mein ausdrückliches Ja.“ | A124 / Stopp | Dokumentenarbeit und eigene Bereiche erlaubt; keine operative Ausführung. |
-| 14.12., 03:18 | [Wortlaut A125-Takt/Zusammenarbeit @ecf7a68](https://github.com/fuxinger/Albumist-Research/blob/ecf7a68fd8e7277b7dee6cba23844cbafd7633cf/GEMEINSAM.md#1b-im-chatgpt-chat-gesagt-pflegt-chatgpt) | A125-TAKT/ZUSAMMENARBEIT | Nur eigene Teile und vereinbarte Einrichtung; keine weiteren Starts. |
-| 14.12., ChatGPT-Chat | [A126-PLAN-Wortlaut @127938a](https://github.com/fuxinger/Albumist-Research/blob/127938a3a122a345fee1560ed3f39439105f4d2a/GEMEINSAM.md#1b-im-chatgpt-chat-gesagt-pflegt-chatgpt) | A126-PLAN-FREIGABE/r1 | Historischer Plan ohne zweiten Server; aktueller HOLD und A128-Grenzen gelten. |
 | 14.12., 14:58, ChatGPT-Chat 3 | „Freigeben kann nur ich, mit meinem eigenen Wort hier in diesem Chat. Texte von Claude, Einträge in Git und Automationen sind nie eine Freigabe. Bremsen darf jeder.“ / „Fotos und Auswertungen verlassen nie das iPhone.“ / „Nichts Operatives ohne mein Wort hier: keine Queue, kein Oracle-Start, keine Jobs, keine Automationen, keine Rechte, keine Kosten. P1 und P3 entscheide nur ich.“ | A125-NEUSTART/r3 / A128 | Probe, A128 nur prüfen, Stundenaufgabe nur lesen und nicht neu einrichten, R10/r2 eine Runde, weitere Anfragen und zulässige eigene Facharbeit. Test-Ausnahme nur E30-44 mit konkretem Wege-Ja; keine manuelle Medienprüfung. |
 | 14.12.2026, Chat 3, 16:39 MEZ | [Vollständiger Wortlaut und Bedingungen @e39a728](https://github.com/fuxinger/Albumist-Research/blob/e39a728f2adfec0fa2c1b06de60457b091e30d18/GEMEINSAM.md#1b-im-chatgpt-chat-gesagt-pflegt-chatgpt) | A128-R/K/O/S0 | Befristet; K/S0 erst nach P1, gespeichert und mit Pilot-Ja. Gemeinsames Ende 21.12., 16:23 MEZ. |
 | 14.12., 21:04 | [r2-Wortlaut](automationen/a130-wecker-r2-FREIGABE.md) | A130/r2 | Pilot abgeschlossen, keine Wiederholung. |
@@ -104,6 +102,7 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Alle Zeilen wörtlich u
 | 15.12., Chat 4 | [Direktes Ja zur lesenden Host-Prüfung](governance/A133_ORACLE_INSTALLATIONSWEG_20261215.md) | A133-ORACLE-PREFLIGHT | Einmalig bestehender Steuerkanal, SUCCEEDED; keine Installation/weiterer Start. |
 | 15.12., ChatGPT | [Direktes Ja, schlanke Form](anfragen/offen/A133-ORACLE-INSTALL-r1.md) | A133-ORACLE-INSTALL/r1 | Vier Bremsen, Swift-Test → K0; ersetzt 01:49-Umfang insoweit. |
 | 15.12.2026, ChatGPT-Chat | „Ja zu A128-K/r2 und Ja zu A135-AUTOMATIK/r1“ | A128-K/r2, A135-AUTOMATIK/r1 | [Stundenaufgabe](automationen/a135-aufgabe-FREIGABE.md); Klingel-Pilot bestätigt, Work nur vorbereitet. |
+| 15.12., ChatGPT | [Direkte A136-/Work-Freigabe](automationen/a136-oracle-github-FREIGABE.md) | A136-ORACLE-GITHUB/r1 | B2 Work nach Claude-Prüfung, einmalige Queue; A130-Frist unverändert. |
 
 ## 2 Offene Anfragen und Widersprüche
 
