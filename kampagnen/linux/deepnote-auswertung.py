@@ -36,8 +36,22 @@ def load_dir(root):
     totals=sorted(root.rglob("gesamt.json"))
     need(len(totals)<=1,"multiple aggregate files")
     return results,read(totals[0]) if totals else None
-def parse_result(e):
+def checked_regressions(regression_seeds=None):
+    if regression_seeds is None:
+        return set(REG)
+    need(isinstance(regression_seeds, (list, tuple, set, frozenset))
+         and 1 <= len(regression_seeds) <= 1000
+         and all(integer(s,1,10**12) for s in regression_seeds)
+         and len(set(regression_seeds)) == len(regression_seeds), "invalid independently pinned regression set")
+    return set(regression_seeds)
+def parse_result(e, regression_seeds=None):
+    reg=checked_regressions(regression_seeds)
     need(isinstance(e,dict) and e.get("schema")==SCHEMA and e.get("art") in ("bereich","gegenprobe"),"result schema")
+    declaration=e.get("regressionen")
+    if declaration is None:
+        need(reg==REG and regression_seeds is None,"new regression contract requires declaration")
+    else:
+        need(isinstance(declaration,list) and checked_regressions(declaration)==reg,"declared regression set differs from pinned expectation")
     arch=e.get("arch");need(arch in ARCHES and e.get("maschine") in ARCHES[arch],"architecture identity")
     need(pin(e.get("app_commit"),40) and e.get("patch_sha256")==PATCH,"app/patch pin")
     g=e.get("generator");need(isinstance(g,dict) and set(g)==GEN and all(pin(v,40) for v in g.values()),"generator pins")
@@ -47,9 +61,9 @@ def parse_result(e):
     need(isinstance(lst,list),"seed list")
     if art=="bereich":
         need(integer(first,100001,10**12) and integer(n,1,10000) and not lst,"range")
-        planned=set(range(first,first+n))
+        planned=set(range(first,first+n));need(not planned&reg,"regression overlaps primary new seeds")
     else:
-        need(first is None and integer(n,1,20) and len(lst)==n and all(integer(s,1,10**12) and (s>=100001 or s in REG) for s in lst) and len(set(lst))==n,"counter list")
+        need(first is None and integer(n,1,20) and len(lst)==n and all(integer(s,1,10**12) and (s>=100001 or s in reg) for s in lst) and len(set(lst))==n,"counter list")
         planned=set(lst)
     blocks=e.get("bloecke");need(isinstance(blocks,list) and len(blocks)<=n,"blocks")
     seen=set();parsed=[];last_rss=0
@@ -59,7 +73,7 @@ def parse_result(e):
         need(integer(start,1,10**12) and integer(size,1,10000) and (art=="bereich" or size==1),"block interval")
         target=set(range(start,start+size))
         need(target<=planned and not seen&target,"overlap/outside planned interval");seen|=target
-        expected=target|REG
+        expected=target|reg
         seconds=b.get("sekunden");rss=b.get("max_rss_mb_bisher");count=b.get("faelle");reds=b.get("rote_seeds")
         need(number(seconds,0,100000) and integer(rss,0,10**7) and rss>=last_rss,"runtime/RSS");last_rss=rss
         need(count is None or integer(count,0,len(expected)),"reported case count")
@@ -74,12 +88,13 @@ def parse_result(e):
                            complete=complete,seconds=seconds,rss=rss,count=count,
                            lines=b["zeilen"],first=start,size=size))
     return planned,parsed
-def summarize(results,*,matrix=None,gesamt=None,synthetic,job_meta=None):
+def summarize(results,*,matrix=None,gesamt=None,synthetic,job_meta=None,regression_seeds=None):
+    reg=checked_regressions(regression_seeds)
     need(type(synthetic) is bool,"explicit data class")
     need(isinstance(results,list) and len(results)<=MAX_DOCS,"result count")
     result_map={};pins=None;run=None;attempt=None;duplicates=0
     for e in results:
-        planned,blocks=parse_result(e)
+        planned,blocks=parse_result(e,regression_seeds)
         ident=(e["lauf"],e["versuch"],e["app_commit"],e["patch_sha256"],tuple(sorted(e["generator"].items())))
         need(pins is None or pins==ident,"mixed run/attempt or generator; analyze separately")
         pins=ident;run,attempt=ident[:2]
@@ -101,7 +116,7 @@ def summarize(results,*,matrix=None,gesamt=None,synthetic,job_meta=None):
         for row in matrix:
             a=row.get("arch");s=row.get("erster");n=row.get("anzahl")
             need(a in ARCHES and integer(s,100001,10**12) and integer(n,1,10000) and row.get("liste")=="","matrix entry")
-            target=set(range(s,s+n));need(not all_expected&target,"overlapping planned seeds");all_expected|=target
+            target=set(range(s,s+n));need(not target&reg and not all_expected&target,"overlapping planned or regression seeds");all_expected|=target
             expected_jobs.add((a,s,n));by_arch[a]["planned"]|=target
     actual_jobs=set()
     for e,planned,blocks in result_map.values():
@@ -119,8 +134,8 @@ def summarize(results,*,matrix=None,gesamt=None,synthetic,job_meta=None):
             z["rss"]=max(z["rss"] or 0,b["rss"])
             if primary:
                 z["attempted"]|=target;z["seconds"]+=b["seconds"];z["states"][b["state"]]+=1
-                z["red"]|=red-REG;z["reg_red"]|=red&REG
-                z["green"]|=good&target;z["reg_green"]|=good&REG
+                z["red"]|=red-reg;z["reg_red"]|=red&reg
+                z["green"]|=good&target;z["reg_green"]|=good&reg
                 if b["count"] is None:z["missing_counts"]+=1
                 else:z["reported"]+=b["count"]
                 if not b["complete"]:z["incomplete"]+=1
@@ -141,12 +156,12 @@ def summarize(results,*,matrix=None,gesamt=None,synthetic,job_meta=None):
         opp_green=(opposite["green"]|opposite["reg_green"]|opposite["counter_green"])-opp_red
         for s in sorted(z["red"]|z["reg_red"]):
             stage="bestätigt" if s in opp_red else ("nur "+a if s in opp_green else "unbestätigt")
-            findings.append(dict(seed=s,arch=a,stufe=stage,regression=s in REG))
+            findings.append(dict(seed=s,arch=a,stufe=stage,regression=s in reg))
     counter_only=[]
     for a,z in by_arch.items():
         primary_all=z["red"]|z["reg_red"]|by_arch[OTHER[a]]["red"]|by_arch[OTHER[a]]["reg_red"]
         for s in sorted(z["counter_red"]-primary_all):
-            counter_only.append(dict(seed=s,arch=a,stufe="unbestätigt",regression=s in REG))
+            counter_only.append(dict(seed=s,arch=a,stufe="unbestätigt",regression=s in reg))
     # Seed+architecture is the unit; regressions repeat in every block, count distinct only.
     lanes={}
     for a,z in by_arch.items():
@@ -196,7 +211,7 @@ def summarize(results,*,matrix=None,gesamt=None,synthetic,job_meta=None):
                    "counter_count_matches":gesamt.get("gegenproben")==sum(z["counter_jobs"] for z in lanes.values()),
                    "upstream_app_befund":gesamt.get("app_befund") is True,
                    "upstream_rechnerfehler":gesamt.get("rechnerfehler") is True}
-    return dict(schema=OUTPUT,data_class="synthetic_example" if synthetic else "campaign_artifacts",
+    return dict(**({"regression_seeds": sorted(reg)} if regression_seeds is not None else {}), schema=OUTPUT,data_class="synthetic_example" if synthetic else "campaign_artifacts",
                 run=run,attempt=attempt,app_commit=pins[2] if pins else None,
                 patch_sha256=pins[3] if pins else None,generator=dict(pins[4]) if pins else None,
                 input_sha256=sorted(digest(e) for e,_,_ in result_map.values()),

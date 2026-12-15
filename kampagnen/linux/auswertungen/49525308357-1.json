@@ -1,0 +1,121 @@
+{
+  "aggregate_check": {
+    "counter_count_matches": true,
+    "finding_set_matches": true,
+    "primary_count_matches": true,
+    "upstream_app_befund": true,
+    "upstream_rechnerfehler": false
+  },
+  "app_commit": "398df90a321d01e622640f4dcf0b2e09e34871c5",
+  "attempt": "1",
+  "counterprobe_only_findings": [],
+  "data_class": "campaign_artifacts",
+  "duplicate_files": 0,
+  "expected_primary_jobs": 4,
+  "findings": [
+    {
+      "arch": "arm",
+      "regression": false,
+      "seed": 175182,
+      "stufe": "bestätigt"
+    }
+  ],
+  "generator": {
+    "Sources/AlbumistTestSupport/Fixtures.swift": "920f7ee239e1a90404411409f08f933f2ddf47c4",
+    "Tests/AlbumistEngineTests/LoadTests.swift": "2de6fb2b0e3760a9a0a277739cfb0b0fcd0324af",
+    "Tests/AlbumistEngineTests/RandomLibraryTests.swift": "7d0a97b61b8c4b35c7fb3d5204f425da44807ca0"
+  },
+  "input_sha256": [
+    "16c6921883f02a6c36b9739f76c00cb252e5b99af9ebade93e2c2f9348691a0b",
+    "6543dba1d09ddae1dbc3e0a881d01506e2c1b78f49a84d646d0dac70cb749edf",
+    "6857538f5857935573924793a1439f9191d5d7ca15f16fdd0000ddb9e544eb6e",
+    "b7978dbc2d3f3d819b4ff9016b261ff60ef4c6fc7d2873ac52b70cdab38f4673",
+    "de5b6e43d13a2ba2a68648df58bb998f179f4af423f1eacaf65148b6664594b7"
+  ],
+  "lanes": {
+    "arm": {
+      "attempted_seeds": 10000,
+      "attempted_unresolved": 0,
+      "block_status": {
+        "gruen": 9,
+        "rot": 1
+      },
+      "blocks_missing_case_count": 0,
+      "compute_seconds": 3538.6,
+      "counter_block_status": {},
+      "counter_jobs": 0,
+      "counter_seconds": 0,
+      "error_categories": {
+        "expectation": 1
+      },
+      "green_new_seeds": 9999,
+      "incomplete_blocks": 0,
+      "jobs_observed": 2,
+      "max_child_rss_mb": 174,
+      "median_complete_block_seeds_per_second": 2.8433,
+      "planned_seeds": 10000,
+      "queue_wait_seconds": null,
+      "red_new_seeds": 1,
+      "regression_green": 6,
+      "regression_red": 0,
+      "regression_unique_observed": 6,
+      "reported_swift_cases": 10060,
+      "resolved_new_per_compute_second": 2.826,
+      "resolved_new_seeds": 10000,
+      "seeds_in_received_ranges": 10000,
+      "unattempted_received_or_planned": 0
+    },
+    "x64": {
+      "attempted_seeds": 10000,
+      "attempted_unresolved": 0,
+      "block_status": {
+        "gruen": 10
+      },
+      "blocks_missing_case_count": 0,
+      "compute_seconds": 4234.8,
+      "counter_block_status": {
+        "rot": 1
+      },
+      "counter_jobs": 1,
+      "counter_seconds": 4.6,
+      "error_categories": {},
+      "green_new_seeds": 10000,
+      "incomplete_blocks": 0,
+      "jobs_observed": 2,
+      "max_child_rss_mb": 179,
+      "median_complete_block_seeds_per_second": 2.5092,
+      "planned_seeds": 10000,
+      "queue_wait_seconds": null,
+      "red_new_seeds": 0,
+      "regression_green": 6,
+      "regression_red": 0,
+      "regression_unique_observed": 6,
+      "reported_swift_cases": 10060,
+      "resolved_new_per_compute_second": 2.3614,
+      "resolved_new_seeds": 10000,
+      "seeds_in_received_ranges": 10000,
+      "unattempted_received_or_planned": 0
+    }
+  },
+  "limitations": [
+    "No live status or native iOS acceptance.",
+    "No overall green without verified expected matrix and complete usable blocks.",
+    "Rule IDs and seed features not structured in /1; error categories are line counts, not violations.",
+    "RSS is cumulative child maximum within each job, not per-block memory or server RAM.",
+    "Queue wait requires separate matching Actions metadata; compute time excludes build and queue.",
+    "Confirmed across architectures is not Oracle reference or product acceptance.",
+    "Numerical projection of six digest-verified public artifacts; fixed failure category only, no raw logs. Six regressions independently pinned in app source. Patch status reported skipped. Counterprobe separate from primary totals."
+  ],
+  "missing_primary_jobs": 0,
+  "patch_sha256": "d8a1852763a78533406a26c8b5971f1892ba02b864c43f18130cf443a4b93f2e",
+  "regression_seeds": [
+    230,
+    582,
+    967,
+    1667,
+    1830,
+    16314
+  ],
+  "run": "49525308357",
+  "schema": "a137-deepnote-summary/1"
+}
