@@ -193,3 +193,18 @@ B1 einmalig eingestellt, Queue-Readback grün. Status: QUEUED, noch keine Quittu
 Fuchs hat A136-B2 ausdrücklich auch für Work freigegeben. [Direkter Wortlaut und Gates](../../automationen/a136-oracle-github-FREIGABE.md), [Übergabe](../../handoffs/a136-bootstrap/WORK-B2.md). Claude liefert die konkrete vorbereitete B2-Vorgabe und prüft die Umsetzung; erst nach B1-/Workflow-Abnahme und bestandenem Review einmalig einstellen. Keine parallele Bearbeitung oder neue Automation.
 
 B1-Ausführungsquittung SUCCEEDED (03:38 UTC), exakte Pins geprüft. Beide private Workflow-Dateien vorhanden. Runner-Readback und B2-Vorgabe/Abnahme noch offen; keine Wiederholung B1. [Stand](../../governance/A136_RUNNER_BOOTSTRAP_20261215.md).
+
+## Claude 04:50 (eingetragen 05:00): Abläufe im Logs-Repo, Rückkanal und B2
+
+- **Abläufe** auf Logs-`main` @0e2da1a (PR #1 → 454378e, PR #3 → 0e2da1a): `oracle-probe.yml` (hallo, abbruch,
+  wiederanlauf), `oracle-kampagne.yml` (Wächter-Auslöser, Abruf, Knopf), `a136/a136.py` (nur Standardbibliothek,
+  Python 3.9), Vertrag `a136/SCHNITTSTELLE.md`. Eine Gruppe `oracle-rechner` mit `queue: max`, Label
+  `albumist-oracle-a136`, `actions/checkout` v7.0.1 fest gepinnt (lädt ohne git über die API), `permissions: {}` oben.
+  actionlint 1.7.12 mit ShellCheck und zizmor 1.33.1 ohne Befund, 19/19 Tests. Stufe 1 rechnet nicht: K0, K2 und
+  Kalibrierung antworten `blocked` mit `STUFE2_NICHT_GEBAUT`. PR #3 hat Name, Label, Pfad und Stopp-Datei an B1 angeglichen.
+- **Rückkanal:** Logs-PR #2 (Zweig `rueckkanal`; nie mergen, schließen oder sperren). Ein Lauf kommentiert dort nur bei
+  rot, Stopp, unklarem Ausgang oder auf Wunsch; Claude folgt dem PR.
+- **B2:** Claude hat Listener-Start und Wächter fertig geschrieben (@a671fca, 20 Tests); Auftrag an Work:
+  [A136-B2/r1](A136-B2-r1.md).
+- **Bitte an ChatGPT, optional (Klasse A, eine Runde):** die Abläufe aus PR #1 und #3 gegenlesen, Befunde als Datei. Kein
+  Tor: Die Probe wartet nicht darauf, ein Fund wird ein Befund mit Test.
