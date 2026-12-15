@@ -1,0 +1,168 @@
+{
+  "schema": "a141-example-hashes/2",
+  "data_class": "synthetic",
+  "generator_blob": "5d8e72af4b8f7763c13a988333005d4cba90faaa",
+  "spec_pin": "4f32339ec7d3a34d9cf645af496dc149411125c3",
+  "examples": [
+    {
+      "seed": 0,
+      "persona": "sparse",
+      "library_sha256": "53ccbb924b99a9e91a8e0ab5c9ece0a5445a3dd8ae0c8937f28ad3d4908231a9",
+      "truth_sha256": "c13a9cdaf11bbaf9b32a604ddc6c447ca4ed85ae3568b022df687a4f33d92bef",
+      "observations_sha256": "0cc95f547f576fdce48bbc7d309db4ce7646caee366b3b49fcf97cc521d3e107",
+      "assets": 173
+    },
+    {
+      "seed": 1,
+      "persona": "commuter",
+      "library_sha256": "dc4eefc86211d9798dd7b7a5804937e387cfd79feb69f3364e2d7a63c4e73b6b",
+      "truth_sha256": "ff4dc3476b634bd9ccb6eb4e2578039849520a37d03fe279d65824adff3c1324",
+      "observations_sha256": "9550b53f24bfe23451a77c00b283e91140da4f7690a6130e2a9a823099d8a3cb",
+      "assets": 997
+    },
+    {
+      "seed": 2,
+      "persona": "family",
+      "library_sha256": "f62af4a6fc9c860ca1bf975a5a436ef792800e5ee8e45cc93ee6e3b759303a0f",
+      "truth_sha256": "6b89da800907711450fa9721fb5a9ee77c1c94b0482eabcb3bfabda95bedff40",
+      "observations_sha256": "289a0c95ec94ac29504a3d9009794f573bd5ea9933a52f392519c375c9ab1ca9",
+      "assets": 2639
+    },
+    {
+      "seed": 3,
+      "persona": "world",
+      "library_sha256": "2ee37a46e4e17285fb7a7f2f25be4dc55fe48f7a12ed3fe463fbff21081c7451",
+      "truth_sha256": "3d5651a067522cfde9f19921673b180226b2678449cf817492400e4db86a35cb",
+      "observations_sha256": "f2f3233a762a8abe7f3e70e8a30ab7bca37ba873dc827773f8e7274cf7107af6",
+      "assets": 2546
+    },
+    {
+      "seed": 4,
+      "persona": "semester",
+      "library_sha256": "ac07aa8d2088c92a27718802264ce77f95283ca4e60a96878c07bcaa4c65d232",
+      "truth_sha256": "e065b0a78fa0e9131ca6f026ab40d31c3909764dbeecdc4146e2935d13935dd6",
+      "observations_sha256": "fb90839927125aa04b4dc53fe4cf459081055be4d6fa372eb39521f4c9e4f81f",
+      "assets": 1079
+    },
+    {
+      "seed": 5,
+      "persona": "retired",
+      "library_sha256": "8c0dbfcb55c9d7aeb7d1e5c73fbdb544bfde3dbfb683427a3afb3d28698ee907",
+      "truth_sha256": "21f27d674dd89bcc8c127cbca38c02db748f9cd641f06a24eef6c28b97f0e479",
+      "observations_sha256": "4bf306e82c8a938d756c730dd5b1d328350571d8b099e3e715003237073aa0c5",
+      "assets": 1241
+    },
+    {
+      "seed": 6,
+      "persona": "move",
+      "library_sha256": "d2d9a40ab85d8e83afab9de03362d662c90764a89c63a4f4abb1fdbf563e8837",
+      "truth_sha256": "9ccfef84cdd5282c10c0fd990c7dde1bd9ca253e1cb690d40deb845cc53b0047",
+      "observations_sha256": "2a5b53bf56ea29df520331978f07eb0fc9eb27f8cccee1e8d91aa7cf6b36d23f",
+      "assets": 1395
+    },
+    {
+      "seed": 7,
+      "persona": "archive",
+      "library_sha256": "1ed49a15f2ac815c7e7a02ee38f6d1c14a155834f0a48f01f37cbfcf3582c78d",
+      "truth_sha256": "4b0183eb8ce55a6e0b8b2f6cae97ec1b18cc891f6320d21b17d7cb4535b704e8",
+      "observations_sha256": "03fca4a8634ae8f5c382cdbfe7e4749b9002feec7d8c9a9d5227ea0ba330d04a",
+      "assets": 2633
+    },
+    {
+      "seed": 8,
+      "persona": "large",
+      "library_sha256": "b003fd3ddcec98d67cb75e42adad76d40edf118a8afeb2e2be011e94d47738ea",
+      "truth_sha256": "d14bd2af1f61d6c6aa2374dbf6d97697d8615c15281d8b64c90f99483c0ef70d",
+      "observations_sha256": "c18ca5ac822fbde08084f620b9bddb4a7fc765fc2e2b2924c826c9bf11b52575",
+      "assets": 59540
+    },
+    {
+      "seed": 9,
+      "persona": "repeat",
+      "library_sha256": "1dce32d55ff85d70971ac31b6140175701ab529c7980deaacb210b3c98cf6024",
+      "truth_sha256": "f0ab29007920f607ac197563429e1bfb049419ce07579adf147d6de30c81c0fd",
+      "observations_sha256": "214ba9430f2559c65cca2fd290d2ed760444b647c5d319572cf36151e8fe886e",
+      "assets": 1253
+    },
+    {
+      "seed": 10,
+      "persona": "sparse",
+      "library_sha256": "0e1effbefdddc8916074f21be08dbf8fb696aa1bd94fe3a0dd7b06bbd811ef07",
+      "truth_sha256": "7705cf02bd07e5b1eea98f02660943772a3fff384211752b1e38681bca56bee2",
+      "observations_sha256": "0522afa06b74ad52a53d41599bbc86d5247bfbbf27e9f2554f893f84035dbb8c",
+      "assets": 171
+    },
+    {
+      "seed": 11,
+      "persona": "commuter",
+      "library_sha256": "c14f378286c4eb2c60b6b46d6740d1e12d9c1b9b70efbef338624779b4469a13",
+      "truth_sha256": "8a65c7c2e19ab034e047ed4d9ff1e4a2f3fb8aeacd499118f1dfd89c14ed7d78",
+      "observations_sha256": "5ef8573017387e06a86df3ec2dd1c300abd3de00d176ef04c923693826b9a0ac",
+      "assets": 999
+    },
+    {
+      "seed": 12,
+      "persona": "family",
+      "library_sha256": "753e9c55b3f7f4f2e978bd0c61b3d0ed9c5c65773c86d6a7b34421098cfc22a6",
+      "truth_sha256": "bf69f2e8cb72e31b138753a0989540826758356699b30fdb0561eaee3553401c",
+      "observations_sha256": "c2684c313ecad4db1a0ce47076c24fe39327096cdd031db4c68067f2b10ec53e",
+      "assets": 2594
+    },
+    {
+      "seed": 13,
+      "persona": "world",
+      "library_sha256": "50a2a4cd713765f4eaef04fd69bfdda29d0ae8ae8061ff827d1734aafe9a571b",
+      "truth_sha256": "3a06fb78ba851a1ab3bc6baf9ff766a82c9228ab84bc55520312451501e0acfe",
+      "observations_sha256": "7adf50e0d11fc43a9cec0d9c3d381cb9b0fecba36c7904dee2312e273f640ac6",
+      "assets": 2495
+    },
+    {
+      "seed": 14,
+      "persona": "semester",
+      "library_sha256": "f264218a1a2da4c8859ca57ba63cd53257b05ab4cbc9244507e5ed29d14964f5",
+      "truth_sha256": "48f98a5134918153713410884056209837a7c0a955bc70f7992acc8840261ed3",
+      "observations_sha256": "754fe51eb1fbf25e40fa0b283e02f5f3d944d5456ab69af96df14549927595cc",
+      "assets": 1011
+    },
+    {
+      "seed": 15,
+      "persona": "retired",
+      "library_sha256": "4fc8e8b3495730d2be5f18720d92f86c745824c19198f97da20ea559104c415a",
+      "truth_sha256": "1f6d71f772a0ca22e3aa89a2e0e50973d8ea095cabcf127459bb8c158c500da7",
+      "observations_sha256": "fa719c8d84e1f4eeee9bb2501c0c6ea9595c3bc3807798704ad4d539084bde93",
+      "assets": 1216
+    },
+    {
+      "seed": 16,
+      "persona": "move",
+      "library_sha256": "c8fd421287a77e5065702f9fafc884ccb8c55509e766d24bb3dae2430fa3bf57",
+      "truth_sha256": "f8d1c781f0865673a11e13746bc53f9e0d0d9208632588dfef45489522ce6eca",
+      "observations_sha256": "1fafc6f084c9c957bab33de0bef1c05d638e07c8882e9cb4adb35577ce9a8f0e",
+      "assets": 1460
+    },
+    {
+      "seed": 17,
+      "persona": "archive",
+      "library_sha256": "458f8d04bdce96bf1cb2573637088436c492916f4e7eac5a476f385f32c4cfbb",
+      "truth_sha256": "64bc5d15b93a693038e8552f9e4ce031259fc5b11e83cd98f1792e72bd28a420",
+      "observations_sha256": "fda14689e495b21bc2485e247a9e4beb650cb4f80eda545dd335a367f8dd7e14",
+      "assets": 2688
+    },
+    {
+      "seed": 18,
+      "persona": "large",
+      "library_sha256": "a07247ca5c840e3adc495a923a33a39d0c61f5269c8729b58961ce3b3f115ab8",
+      "truth_sha256": "479e196c7ce3c3199a15a7a3e746aa994f98de91eb5dd0a28c86bdc66ec1521f",
+      "observations_sha256": "fb9497e6139225de2da674e374ea1041b2b5809e4957bdaf389a583397527840",
+      "assets": 60260
+    },
+    {
+      "seed": 19,
+      "persona": "repeat",
+      "library_sha256": "5a561cbba22be9cede4d05774742b63efe2f7ec76c9518d948965efd3358756f",
+      "truth_sha256": "173931892c7e79f791d79d703790876e8ca9124cf2ea99d2c59003f0a3e86612",
+      "observations_sha256": "93ff9c6b4d1c2a31a521cee5c2c79c6db1daa3e7e76a2f73fa7b58658af70842",
+      "assets": 1223
+    }
+  ]
+}
