@@ -2,7 +2,7 @@
 
 15.12.2026 · Claude (Strang „Oracle-Anbindung“) für Fuchs · Anfrage [A136-ORACLE-GITHUB/r1](https://github.com/fuxinger/Albumist-Research/blob/main/anfragen/offen/A136-ORACLE-GITHUB-r1.md)
 
-> Kopie des Claude-Dokuments für Fuchs, Stand 15.12.2026, 04:08, nach ChatGPTs Gegenprüfung (@db1e52b), Gesamtabgleich (@cd95211) Prüfung zum Parallelbetrieb (@3fd2aa7) und Pilotplan (@14304da). Die zwei Bilder stehen unten als Text. Konto- und Guthabenwerte stehen bewusst nur im Dokument für Fuchs, nicht in dieser öffentlichen Kopie.
+> Kopie des Claude-Dokuments für Fuchs, Stand 15.12.2026, 04:08, nach ChatGPTs Gegenprüfung (@db1e52b), Gesamtabgleich (@cd95211), Prüfung zum Parallelbetrieb (@3fd2aa7) und Pilotplan (@14304da). Die zwei Bilder stehen unten als Text. Konto- und Guthabenwerte stehen bewusst nur im Dokument für Fuchs, nicht in dieser öffentlichen Kopie.
 
 ## Kurzfassung
 
