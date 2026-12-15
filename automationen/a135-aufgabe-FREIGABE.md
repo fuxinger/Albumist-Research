@@ -19,3 +19,13 @@ Lesender Abruf der vollständigen Aufgabenliste am 2026-12-15T04:44:50.338Z (UTC
 - Chatbindung: Modus `existing_chat` (bestehender Chat); gleiche gespeicherte Chatbindung wie der aktive Albumist-Wecker A130/r3. Ob dies genau der aktuelle Nachfolgechat ist, kann ohne unabhängig sichtbare ID des aktuellen Chats nicht bestätigt werden. Keine Umbindung vorgenommen; private Chat-/Aufgaben-IDs nicht im öffentlichen Repo gespeichert.
 - Vorgänger „Albumist Abstimmung“ (ohne Revisionszusatz): nicht separat in der vollständigen Liste vorhanden. Kein aktiver gleichnamiger Vorgänger sichtbar; eine tatsächlich erfolgte Pausierung gerade dieses alten Namens ist damit nicht eigenständig nachgewiesen. Die ältere „Albumist Forschungskoordination“ ist nachweislich PAUSIERT. Weitere ältere Albumist-Forschungs-/Audit-Aufgaben sind laut Abruf pausiert. Keine zweite aktive gleichartige Albumist-Stundenaufgabe sichtbar. A130/r3 ist die separate Wecker-Aufgabe, kein Duplikat.
 - Erster Schreibnachweis: [Tagesbericht](../handoffs/chatgpt-20261215-DAILY.md) – 2026-12-15T02:43:41.455Z — A135 Erstlauf: Hauptzweig, Freigabe und Stopps geprüft; kein aktiver Work-Claim; Schreibnachweis im Tagesbericht, keine fachliche Anfrage angenommen.. Aufgabenstatus und Zeitplan wurden live gelesen; keine vollständige Abnahme des gespeicherten Promptwortlauts oder aller späteren Läufe.
+
+## A135-AUTOMATIK/r2 – direkte Freigabe und geplanter Übergang
+
+Status r2: FREIGEGEBEN; Umstellung noch nicht bestätigt.
+ID: A135-AUTOMATIK/r2
+Fuchs wörtlich im ChatGPT-Chat: „Ja zu A135-AUTOMATIK/r2: die Stundenaufgabe als bis zu vier gleiche Kopien, versetzt, so viele wie Aufgabenplätze frei sind, als Ausnahme von Plan §4.2; Text und Regeln wie in der Anfrage; Ende 21.12.2026, 16:23 Uhr“
+Erfasst: 2026-12-15T04:46:56.234Z (UTC).
+Basis: [Anfrage r2](../anfragen/offen/A135-AUTOMATIK-r2.md) @2ac8812d628a74aead07b50928c4059005003dba; [exakter Text](a135-aufgabe-r2-TEXT.md) @3035a3e8f6801d1f003489b16a9c12f2a4f72524.
+Umfang: Ausnahme nur für diese Stundenaufgabe, bis zu vier versetzte Kopien bei freien Aufgabenplätzen; keine Umgehung technischer Anbietergrenzen, keine Verdrängung anderer Aufgaben. Klingel/Work und alle übrigen Freigaben unverändert. Ende 21.12.2026 16:23 MEZ.
+Vollständiger aktueller Abruf: fünf aktive Aufgaben (eine A135/r1, ein A130/r3-Wecker, drei andere Aufgaben), dokumentierte Planobergrenze fünf; daher n=1, Kopie 1 Minute :30. Kein freier Platz für weitere Kopien nach diesem Stand. Bestehende r1-Aufgabe aktualisieren, keine neue Aufgabe parallel. Chatbindung unverändert, bisher nicht unabhängig mit diesem Nachfolgechat identifizierbar. Erste r2-Ausführung und Abnahme noch offen.
