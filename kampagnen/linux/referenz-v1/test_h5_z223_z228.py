@@ -30,7 +30,7 @@ class H5Tests(unittest.TestCase):
         e=response_effect('travel');self.assertTrue(e['vacation_trip']);self.assertIsNone(e['repeat_question'])
     def test_close_arrivals(self):
         e=expectation(make_case([10,15,20,25],4,1))
-        self.assertEqual(len(e['trips']),4);self.assertEqual(e['question'],'R1_PENDING_LT28_DAY_SPAN')
+        self.assertEqual(len(e['trips']),4);self.assertEqual(e['question'],'REQUIRED_BY_E30_53')
     def test_no_home_photos_no_disappearance(self):
         d=make_case([10,80,150,220],8,30);home=set(d['truth']['home_assets']);d['assets']=[a for a in d['assets'] if a['id'] not in home];d['truth']['home_assets']=[]
         e=expectation(d);self.assertEqual(len(e['trips']),4);self.assertEqual(e['separators'],0)
@@ -54,7 +54,7 @@ class H5Tests(unittest.TestCase):
         self.assertEqual(len([c for c in r['constraints'] if c['kind']=='trip_forbidden']),3)
     def test_v1_projection_r1(self):
         d=make_case([10,15,20,25],4,1);r=result(d,b'synthetic-test')
-        self.assertEqual(len(r['trips']),4);self.assertEqual(r['questions'],[]);self.assertIn('R1_PENDING_LT28_DAY_SPAN',r['unknowns'])
+        self.assertEqual(len(r['trips']),4);self.assertEqual(len(r['questions']),1);self.assertNotIn('R1_PENDING_LT28_DAY_SPAN',r['unknowns']);self.assertTrue(any(c['kind']=='question_required' for c in r['constraints']))
     def test_utc_and_filters_fail_closed(self):
         for key,val in [('offset_minutes',60),('ignored',True),('excluded',True),('captured_at',None)]:
             d=make_case([10,130],2,30);d['assets'][0][key]=val
