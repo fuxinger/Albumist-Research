@@ -33,7 +33,10 @@ runs:
         path: app
         # Der getestete Code sieht nie ein Token in .git/config.
         persist-credentials: false
+    # Ab dem Bau-PR Z218/Z219 hat die App den Schalter ALBUMIST_STRESS_FIRST_SEED selbst; dann passt der Patch nicht
+    # mehr und wird übersprungen (gleiche Regel wie Oracle A136, Logs @d9492e2). Das Ergebnis vermerkt es.
     - name: Test-Patch prüfen und anwenden (nur Tests, nie committet)
+      id: patch
       shell: bash
       env:
         PATCH_SHA256: d8a1852763a78533406a26c8b5971f1892ba02b864c43f18130cf443a4b93f2e
@@ -41,8 +44,17 @@ runs:
       run: |
         set -euo pipefail
         echo "$PATCH_SHA256  research/kampagnen/linux/k2-erster-seed.patch" | sha256sum -c -
-        git -C app apply --check ../research/kampagnen/linux/k2-erster-seed.patch
-        git -C app apply ../research/kampagnen/linux/k2-erster-seed.patch
+        if grep -q '"ALBUMIST_STRESS_FIRST_SEED"' app/Tests/AlbumistEngineTests/RandomLibraryTests.swift; then
+          echo "Startwert schon in der App, Patch übersprungen"
+          echo "patch=uebersprungen" >> "$GITHUB_OUTPUT"
+        else
+          if ! git -C app apply --check ../research/kampagnen/linux/k2-erster-seed.patch; then
+            echo "::error::Patch passt nicht auf $APP_COMMIT und die App hat den Schalter nicht"
+            exit 1
+          fi
+          git -C app apply ../research/kampagnen/linux/k2-erster-seed.patch
+          echo "patch=angewendet" >> "$GITHUB_OUTPUT"
+        fi
         test "$(git -C app rev-parse HEAD)" = "$APP_COMMIT"
     - name: SQLite-Header und Python
       shell: bash
@@ -59,10 +71,11 @@ runs:
         ERSTER: ${{ inputs.erster }}
         ANZAHL: ${{ inputs.anzahl }}
         LISTE: ${{ inputs.liste }}
+        PATCH: ${{ steps.patch.outputs.patch }}
       run: |
         python3 research/.github/scripts/kampagne_linux.py rechnen --app app --aus ergebnis \
           --arch "$ARCH" --app-commit "$APP_COMMIT" \
-          --patch-sha256 d8a1852763a78533406a26c8b5971f1892ba02b864c43f18130cf443a4b93f2e \
+          --patch-sha256 d8a1852763a78533406a26c8b5971f1892ba02b864c43f18130cf443a4b93f2e --patch "$PATCH" \
           --erster "$ERSTER" --anzahl "$ANZAHL" --liste "$LISTE"
     - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       if: always()

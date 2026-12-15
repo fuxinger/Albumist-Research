@@ -13,7 +13,9 @@ Befehle (der Ablauf `.github/workflows/kampagne-linux.yml` ruft sie auf):
               rot auf einer Architektur = Befund „unbestätigt“, rot auf beiden = „bestätigt“, nur eine rot = „nur <arch>“
               (Architektur-Befund, nie verworfen). Rechnerfehler (Bau, Absturz der Maschine, kein Ergebnis) getrennt.
 
-Die fünf Regressions-Seeds laufen in jedem Block mit (Patch k2-erster-seed); sie zählen je Architektur nur einmal.
+Die Regressions-Seeds der App laufen in jedem Block mit (Schalter ALBUMIST_STRESS_FIRST_SEED, bis zum Bau-PR Z218/Z219
+über den Patch k2-erster-seed, danach in der App selbst); sie zählen je Architektur nur einmal. `rechnen` liest die Liste
+aus dem geprüften App-Stand und vermerkt sie im Ergebnis, weil der Bau sie erweitert (16314 mit Z218/Z219).
 """
 from __future__ import annotations
 
@@ -30,7 +32,8 @@ from pathlib import Path
 
 SCHEMA = "a137-kampagne-linux/1"
 ERSTER_ERLAUBT = 100_001  # GitHub-Linux getrennt von Oracle-K2 (2.001 bis ~32.000) und dem A136-Pilot (2.001 bis 2.300)
-REGRESSIONEN = (230, 582, 967, 1667, 1830)
+REGRESSIONEN = (230, 582, 967, 1667, 1830)  # Stand c923e8e; nur Ersatz für Ergebnisse ohne eigene Liste
+REGRESSIONEN_ZEILE = re.compile(r"static let regressions(?:\s*:\s*\[Int\])?\s*=\s*\[(?P<liste>[^\]]*)\]")
 LAEUFER = {"x64": "ubuntu-24.04", "arm": "ubuntu-24.04-arm"}
 ANDERE = {"x64": "arm", "arm": "x64"}
 MAX_JE_JOB = 10_000
@@ -98,6 +101,23 @@ def lies_block(text: str, exit_code: int) -> dict:
             "zeilen": zeilen}
 
 
+def app_regressionen(app: Path) -> list[int] | None:
+    """Die Regressions-Seeds, wie sie im geprüften App-Stand stehen; None, wenn die Zeile nicht zu finden ist."""
+    try:
+        text = (app / GENERATOR[0]).read_text(encoding="utf-8")
+    except OSError:
+        return None
+    m = REGRESSIONEN_ZEILE.search(text)
+    if not m:
+        return None
+    ohne_kommentar = "\n".join(z.split("//", 1)[0] for z in m.group("liste").splitlines())
+    return [int(s) for s in re.findall(r"\d+", ohne_kommentar)]
+
+
+def regressionen(e: dict) -> set[int]:
+    return set(e.get("regressionen") or REGRESSIONEN)
+
+
 def git_blob(app: Path, pfad: str) -> str | None:
     r = subprocess.run(["git", "hash-object", pfad], cwd=app, capture_output=True, text=True)
     return r.stdout.strip() if r.returncode == 0 else None
@@ -114,7 +134,8 @@ def rechnen(args) -> int:
     watch = app / ".github" / "scripts" / "swift_test_watch.py"
     ergebnis = {
         "schema": SCHEMA, "art": "gegenprobe" if liste else "bereich", "arch": args.arch, "maschine": platform.machine(),
-        "kerne": os.cpu_count(), "app_commit": args.app_commit, "patch_sha256": args.patch_sha256,
+        "kerne": os.cpu_count(), "app_commit": args.app_commit, "patch_sha256": args.patch_sha256, "patch": args.patch,
+        "regressionen": app_regressionen(app),
         "generator": {p: git_blob(app, p) for p in GENERATOR}, "breite": args.breite,
         "erster": None if liste else args.erster, "anzahl": len(liste) if liste else args.anzahl, "liste": liste,
         "lauf": os.environ.get("GITHUB_RUN_ID"), "versuch": os.environ.get("GITHUB_RUN_ATTEMPT"), "bloecke": [],
@@ -161,7 +182,7 @@ def zusammenfassen(ergebnisse: list[dict]) -> dict:
             a["sekunden"] += b["sekunden"]
             a["max_rss_mb"] = max(a["max_rss_mb"], b["max_rss_mb_bisher"])
             for s in b["rote_seeds"]:
-                (a["regression_rot"] if s in REGRESSIONEN and s not in neue else a["rot"]).add(s)
+                (a["regression_rot"] if s in regressionen(e) and s not in neue else a["rot"]).add(s)
             if b["status"] in ("gruen", "rot"):  # verwertbares Ergebnis: jeder nicht rote neue Seed ist grün geprüft
                 a["neue_seeds_gruen_geprueft"] += len([x for x in neue if x not in b["rote_seeds"]])
             else:
@@ -203,10 +224,11 @@ def befund(args) -> int:
         for b in e["bloecke"]:
             if b["status"] in ("gruen", "rot"):  # nur ein verwertbares Ergebnis zählt als geprüft
                 rot.update(b["rote_seeds"])
-                geprueft.update({b["erster"], *REGRESSIONEN})
+                geprueft.update({b["erster"], *regressionen(e)})
     for arch in gegen_gruen:
         gegen_gruen[arch] -= gegen_rot[arch]
     funde = []
+    alle_regressionen = set().union(*(regressionen(e) for e in lade(verzeichnis, "bereich") + gegen))
     for arch, a in sorted(je_arch.items()):
         andere = ANDERE[arch]
         for s in a["rot"] + a["regression_rot"]:
@@ -216,11 +238,14 @@ def befund(args) -> int:
                 stufe = f"nur {arch}"
             else:
                 stufe = "unbestätigt"
-            funde.append({"seed": s, "arch": arch, "stufe": stufe, "regression": s in REGRESSIONEN})
+            funde.append({"seed": s, "arch": arch, "stufe": stufe, "regression": s in alle_regressionen})
     app_befund = bool(funde) or any(a["haenger"] or a["absturz"] for a in je_arch.values())
     rechner = any(a["rechnerfehler"] for a in je_arch.values()) or not je_arch
+    # Ergebnisse vor dem Feld „patch“ hatten den Patch immer angewendet.
+    patch = sorted({e.get("patch") or "angewendet" for e in lade(verzeichnis, "bereich") + gegen})
     gesamt = {"schema": SCHEMA, "je_arch": je_arch, "funde": funde, "app_befund": app_befund,
-              "rechnerfehler": rechner, "ergebnisse": len(lade(verzeichnis, "bereich")), "gegenproben": len(gegen)}
+              "rechnerfehler": rechner, "ergebnisse": len(lade(verzeichnis, "bereich")), "gegenproben": len(gegen),
+              "patch": patch}
     Path(args.aus).write_text(json.dumps(gesamt, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     zeilen = ["## A137 Kampagne Linux (RandomLibraryTests)", "",
               "| Architektur | neue Seeds | davon grün geprüft | rot | Regression rot | Hänger | Absturz | "
@@ -230,6 +255,7 @@ def befund(args) -> int:
                       f"{a['regression_rot'] or '—'} | {a['haenger'] or '—'} | {a['absturz'] or '—'} | "
                       f"{a['rechnerfehler'] or '—'} | {a['sekunden']} | {a['faelle_je_sekunde']} | {a['max_rss_mb']} |")
     zeilen += ["", "Funde: " + (", ".join(f"Seed {f['seed']} ({f['arch']}, {f['stufe']})" for f in funde) or "keine")]
+    zeilen.append("Startwert-Patch: " + (", ".join(patch) or "—"))
     zeilen.append("Urteil: " + ("BEFUND für den Bau-Strang" if app_befund else
                                 "RECHNERFEHLER, kein Urteil über die App" if rechner else "grün"))
     text = "\n".join(zeilen) + "\n"
@@ -254,6 +280,8 @@ def main(argv=None) -> int:
     r.add_argument("--arch", choices=sorted(LAEUFER), required=True)
     r.add_argument("--app-commit", required=True)
     r.add_argument("--patch-sha256", required=True)
+    r.add_argument("--patch", choices=("angewendet", "uebersprungen"), required=True,
+                   help="ob der Lauf den Startwert-Patch anwandte oder die App den Schalter schon hatte")
     r.add_argument("--erster", type=int, default=0)
     r.add_argument("--anzahl", type=int, default=0)
     r.add_argument("--liste", default="")
