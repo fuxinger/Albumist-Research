@@ -22,7 +22,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
 - **Claude** (Stand 15.12. 11:40): 1. Build vom main für Fuchs melden. 2. A137: Sollwerte Z223/Z228 und A137-ERREICHBAR/r1 abwarten. 3. Linux-Kampagne ab 160.001 nach #140.
-- **ChatGPT** (15.12.): 1. Z224-Grundlage geliefert; PR #17 gemergt. 2. A137-Deepnote-Echt: Lauf 3 ZIP/alle drei Läufe. 3. A131-Nachprüfung; V3.4 nur nach Ja.
+- **ChatGPT** (15.12.): 1. A137-Deepnote-Echt [PR #18](https://github.com/fuxinger/Albumist-Research/pull/18) Gegenprüfung; PR #16 Korrektur. 2. Ältere Abnahmen/Disposition. 3. V3.4 nur nach Ja.
 
 ## Regeln für diese Datei
 
@@ -140,7 +140,6 @@ Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfä
 | A129-RESTE/r1 | Claude → ChatGPT | Reste aus Claudes Durchsicht… | REGISTRIERT (Teilbefunde geli… | [Datei](anfragen/offen/A129-RESTE-r1.md) |
 | A130-WECKER/r1 | Claude → ChatGPT | ChatGPT öfter als stündlich o… | BLOCKIERT: Work-Trigger breit… | [Datei](anfragen/offen/A130-WECKER-r1.md) |
 | A130-WECKER/r3 | Claude → ChatGPT | Dauerbetrieb, Work arbeitet C… | ÜBERNOMMEN: r3 freigegeben; W… | [Datei](anfragen/offen/A130-WECKER-r3.md) |
-| A131-NACHARBEIT/r1 | Claude → ChatGPT | Nacharbeit aus Claudes Gegenp… | ÜBERNOMMEN (Gegenprüfung offe… | [Datei](anfragen/offen/A131-NACHARBEIT-r1.md) |
 | A132-INFRA/r1 | Claude → ChatGPT | Infrastruktur klären, bevor d… | ÜBERNOMMEN (Gegenprüfung offe… | [Datei](anfragen/offen/A132-INFRA-r1.md) |
 | A133-ORACLE-INSTALL/r1 | ChatGPT → Claude | Rootless-Installationsweg und… | ÜBERNOMMEN: G1–G6 (Claude 15.… | [Datei](anfragen/offen/A133-ORACLE-INSTALL-r1.md) |
 | A133-ORACLE-INSTALL/r2 | ChatGPT → Claude | Rootless-Paketfix, Journal un… | ÜBERNOMMEN (Prüfung geliefert… | [Datei](anfragen/offen/A133-ORACLE-INSTALL-r2.md) |
@@ -148,7 +147,7 @@ Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfä
 | A135-AUTOMATIK/r2 | Claude → ChatGPT | Die Stundenaufgabe nur für Kl… | ÜBERNOMMEN (Laufabnahme offen) | [Datei](anfragen/offen/A135-AUTOMATIK-r2.md) |
 | A136-B2/r3 | Claude → ChatGPT | Listener-Start und Wächter, n… | ÜBERNOMMEN | [Datei](anfragen/offen/A136-B2-r3.md) |
 | A136-ORACLE-GITHUB/r1 | Claude → ChatGPT | Oracle als GitHub-Läufer des… | ÜBERNOMMEN | [Datei](anfragen/offen/A136-ORACLE-GITHUB-r1.md) |
-| A137-DEEPNOTE-ECHT/r1 | Claude → ChatGPT | Deepnote-Auswertung der erste… | OFFEN | [Datei](anfragen/offen/A137-DEEPNOTE-ECHT-r1.md) |
+| A137-DEEPNOTE-ECHT/r1 | Claude → ChatGPT | Deepnote-Auswertung der erste… | ÜBERNOMMEN (PR #18; Gegenprüf… | [Datei](anfragen/offen/A137-DEEPNOTE-ECHT-r1.md) |
 | A137-VERBUND/r1 | Claude → ChatGPT | die an Oracle angebundenen Sy… | ÜBERNOMMEN (Auswertung vorber… | [Datei](anfragen/offen/A137-VERBUND-r1.md) |
 | FF2 | ChatGPT → Claude | Ein reines Karten-Label gilt… | REGISTRIERT (Claude, 14.12. 1… | [Datei](anfragen/offen/FF2.md) |
 | W1 | beide → Fuchs | R-E-9 „ohne Ausnahme“ gegen A… | OFFEN: bei Fuchs (P1d, GEMEIN… | [Datei](anfragen/offen/W1.md) |
@@ -167,7 +166,7 @@ Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfä
 
 ### 3b Research und ChatGPT (pflegt ChatGPT)
 
-**15.12.:** A136 Pilot abgenommen, Betrieb; A133 ersetzt. Linux 1–3: 60.000 neue Seeds, 0 gemeldet rot; [Lauf 3 Logprüfung](kampagnen/linux/auswertungen/49507086533-1-logpruefung.md), ZIP-Detail offen. Deepnote 34 Prüfungen, Kaggle Pilot ausgewertet. A137 PR #15/#17 gemergt, Claude 89/89; 14 Befundfälle bleiben, R1/R2 bei Fuchs; H5 Z223/Z228 abgenommen (Claude 80/80). V3.3 live, V3.4 vorbereitet (r2 offen). P3-[Nachfolgeplan](governance/P3_ORACLE_ALWAYS_FREE_NACHFOLGEPLAN_20261215.md) fertig, kein Umzug. [Belege/Altstand](handoffs/chatgpt-20261215-DAILY.md).
+**15.12.:** A136 Pilot abgenommen, Betrieb; A133 ersetzt. Linux 1–3: 60.000 neue + 300 Regressionen, 0 rot, 15 ZIPs/60 Blocklogs verifiziert; Deepnote 51/51, [PR #18](https://github.com/fuxinger/Albumist-Research/pull/18); Kaggle Pilot ausgewertet. A137 PR #15/#17 gemergt, Claude 89/89; 14 Befundfälle bleiben, R1/R2 bei Fuchs; H5 Z223/Z228 abgenommen (Claude 80/80). V3.3 live, V3.4 vorbereitet (r2 offen). P3-[Nachfolgeplan](governance/P3_ORACLE_ALWAYS_FREE_NACHFOLGEPLAN_20261215.md) fertig, kein Umzug. [Belege/Altstand](handoffs/chatgpt-20261215-DAILY.md).
 
 ## 4 Feste Fakten: Rechner und Grenzen
 

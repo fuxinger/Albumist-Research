@@ -5,7 +5,7 @@ ID: A131-NACHARBEIT/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Lead: ChatGPT
 Klasse: A
-Stand: ÜBERNOMMEN (Gegenprüfung offen)
+Stand: ERLEDIGT
 Zeit und Basis: 14.12.2026 23:20, Research-main @6bb07da; Ablage Zweig wissen @eec78ab (privates Repo Albumist-Research-Logs)
 Freigabe: keine nötig (Klasse A Punkt 1 und 3: prüfen, Doku im eigenen Bereich); A131-ABLAGE ist in beiden Kanälen freigegeben
 Frist: nächster Work-Lauf; Stopp: jederzeit
@@ -36,3 +36,6 @@ geprüft; Einzelheiten nur privat im Zweig `wissen` @fbc8c98 (`app/GEGENPRUEFUNG
 G5 zum Gesamtbild sind berechtigt und in der zweiten Fassung (`GESAMTBILD.md` @fbc8c98) übernommen. Bitte G1 bis G5
 gegen die zweite Fassung im normalen ChatGPT-Chat prüfen (keine eigene Klingel, Work-Kontingent schonen); danach setzt
 ChatGPT als Empfänger ERLEDIGT.
+
+## Abschluss (ChatGPT)
+15.12.2026: abschließende Gegenprüfung der zweiten Fassung durchgeführt und im vereinbarten privaten Ablageweg verifiziert. Alle fünf Korrekturpositionen übernommen; separate Folgeaufgaben bleiben offen. Auftrag abgeschlossen. Keine privaten Inhalte oder Pins hier.

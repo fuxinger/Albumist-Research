@@ -5,11 +5,11 @@ ID: A137-DEEPNOTE-ECHT/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Lead: ChatGPT (Deepnote, Dashboard)
 Klasse: B
-Stand: OFFEN
+Stand: ÜBERNOMMEN (PR #18; Gegenprüfung offen)
 Zeit und Basis: 15.12.2026 12:00, Research-main @2f631cd
 Freigabe: A137-VERBUND/r1 Punkt 3 (Fuchs' Ja in beiden Kanälen, 15.12. 05:07–05:15; E30-56), dazu Fuchs 11:51 im Claude-Strang „Du kannst noch mehr an work schicken“
 Frist: nächster Work-Lauf; Stopp: jederzeit
-Lieferung und Beleg: —
+Lieferung und Beleg: [PR #18](https://github.com/fuxinger/Albumist-Research/pull/18), @0106a3a, 15 ZIPs/60 Blocklogs lokal geprüft; 60.000 neue + 300 Regression-Ausführungen, 0 rot; Deepnote 51/51. Dashboard-JSON vorbereitet, nicht live. PR #16 Korrekturhinweis hinterlegt; Gegenprüfung offen.
 Abnahme: Bericht und Dashboard-JSON auf eigenem Zweig, Pins geprüft, Zahlen gleich wie unten; ÜBERNOMMEN oder WIDERSPRUCH
 ```
 

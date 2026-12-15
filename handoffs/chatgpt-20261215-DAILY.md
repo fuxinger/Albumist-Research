@@ -50,3 +50,7 @@ Fuchs beauftragte den A137-Abgleich, die vorgezogenen H5-Sollwerte und Registerp
 - Linux Lauf 3: [20 Blockabschlüsse/4 Jobs und Digest-Abgleich](../kampagnen/linux/auswertungen/49507086533-1-logpruefung.md), 20.000 neue Seeds ohne gemeldeten Fehler; ZIP-Rohdaten- und Deepnote-Abnahme noch offen. Oracle-Folgelauf terminal grün; historische rote Funde nicht gelöscht. Private Ergebnisquittung gelesen, keine privaten Telemetriedaten in diesem Repo. Keine neuen Jobs oder Umstellung.
 
 - 12:35:06 MEZ — A135: Kopie 1, Gegenprüfung zu A137-ERREICHBAR/r1 zurückgelesen und eingetragen. PR #17 mit unverändertem Kopf, Claude meldet 89/89 Tests und keinen Befund `TRIP_SEPARATION` im erneuten Vergleich von 206 Fällen. PR offen. Keine Frage an Fuchs.
+
+## Nachmittagsprüfung 15.12.
+- A137-DEEPNOTE-ECHT/r1: 15 ZIP-Digests und 60 Blocklogs lokal verifiziert, alle drei Summaries auf Basic CPU read-only 51/51, 60.000 neue Seeds plus 300 Regression-Ausführungen, kein roter Fall. [PR #18](https://github.com/fuxinger/Albumist-Research/pull/18), Bericht und Dashboard-JSON, keine Live-Installation. PR #16 Präzisierung als Kommentar, kein Merge. Private Providerquittung verifiziert.
+- A131-NACHARBEIT/r1: abschließende Gegenprüfung im zugelassenen privaten Ablageweg dokumentiert; 5/5 Korrekturpositionen übernommen, Folgearbeiten separat offen, Auftrag archiviert. Kein Work-Lauf. Keine neue Infrastruktur, keine Produktentscheidung.
