@@ -88,7 +88,7 @@ def summarize(results,*,matrix=None,gesamt=None,synthetic,job_meta=None):
             need(digest(result_map[key][0])==digest(e),"conflicting duplicate")
             duplicates+=1;continue
         result_map[key]=(e,planned,blocks)
-    by_arch={a:{"planned":set(),"attempted":set(),"green":set(),"red":set(),"reg_green":set(),"reg_red":set(),
+    by_arch={a:{"planned":set(),"received":set(),"attempted":set(),"green":set(),"red":set(),"reg_green":set(),"reg_red":set(),
                 "counter_green":set(),"counter_red":set(),"seconds":0.0,"counter_seconds":0.0,
                 "reported":0,"missing_counts":0,"incomplete":0,"rss":None,"states":Counter(),
                 "counter_states":Counter(),"rates":[],"groups":set(),"counter_groups":set(),"rules":Counter()}
@@ -110,7 +110,7 @@ def summarize(results,*,matrix=None,gesamt=None,synthetic,job_meta=None):
             job=(a,e["erster"],e["anzahl"])
             need(not primary_seen&planned,"overlapping primary ranges");primary_seen|=planned
             if expected_jobs is not None:need(job in expected_jobs,"unexpected primary job")
-            actual_jobs.add(job);z["planned"]|=planned;z["groups"].add(job)
+            actual_jobs.add(job);z["planned"]|=planned;z["received"]|=planned;z["groups"].add(job)
         else:z["counter_groups"].add(tuple(e["liste"]))
         for b in blocks:
             target=b["target"];red=b["red"]
@@ -142,6 +142,11 @@ def summarize(results,*,matrix=None,gesamt=None,synthetic,job_meta=None):
         for s in sorted(z["red"]|z["reg_red"]):
             stage="bestätigt" if s in opp_red else ("nur "+a if s in opp_green else "unbestätigt")
             findings.append(dict(seed=s,arch=a,stufe=stage,regression=s in REG))
+    counter_only=[]
+    for a,z in by_arch.items():
+        primary_all=z["red"]|z["reg_red"]|by_arch[OTHER[a]]["red"]|by_arch[OTHER[a]]["reg_red"]
+        for s in sorted(z["counter_red"]-primary_all):
+            counter_only.append(dict(seed=s,arch=a,stufe="unbestätigt",regression=s in REG))
     # Seed+architecture is the unit; regressions repeat in every block, count distinct only.
     lanes={}
     for a,z in by_arch.items():
@@ -150,7 +155,7 @@ def summarize(results,*,matrix=None,gesamt=None,synthetic,job_meta=None):
         missing=z["planned"]-z["attempted"]
         n=len(red)+len(green);sec=z["seconds"]
         lanes[a]=dict(jobs_observed=len(z["groups"]),planned_seeds=len(z["planned"]) if matrix is not None else None,
-                      seeds_in_received_ranges=len(z["planned"]),attempted_seeds=len(z["attempted"]),
+                      seeds_in_received_ranges=len(z["received"]),attempted_seeds=len(z["attempted"]),
                       resolved_new_seeds=n,green_new_seeds=len(green),red_new_seeds=len(red),
                       attempted_unresolved=len(unknown),unattempted_received_or_planned=len(missing),
                       regression_red=len(z["reg_red"]),regression_green=len(z["reg_green"]-z["reg_red"]),
@@ -196,7 +201,7 @@ def summarize(results,*,matrix=None,gesamt=None,synthetic,job_meta=None):
                 patch_sha256=pins[3] if pins else None,generator=dict(pins[4]) if pins else None,
                 input_sha256=sorted(digest(e) for e,_,_ in result_map.values()),
                 duplicate_files=duplicates,expected_primary_jobs=len(expected_jobs) if expected_jobs is not None else None,
-                missing_primary_jobs=missing_jobs,lanes=lanes,findings=findings,aggregate_check=aggregate,
+                missing_primary_jobs=missing_jobs,lanes=lanes,findings=findings,counterprobe_only_findings=counter_only,aggregate_check=aggregate,
                 limitations=["No live status or native iOS acceptance.",
                              "No overall green without verified expected matrix and complete usable blocks.",
                              "Rule IDs and seed features not structured in /1; error categories are line counts, not violations.",
