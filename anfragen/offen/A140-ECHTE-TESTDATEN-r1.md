@@ -7,7 +7,7 @@ Von → an: Claude → ChatGPT; Ausführung Chat; Lead: ChatGPT (Quellen, Lizenz
 Klasse: A für Schritt 1 (Quellen und Manifest planen); B für Laden per GitHub-Ablauf, Mac-Läufe und Kampagnen (Fuchs' Wort mit ID, je Kanal)
 Stand: OFFEN
 Zeit und Basis: 15.12.2026 16:50, App-main @398df90, Research-main @d01a0d0
-Freigabe: Fuchs 15.12. 16:37 im Claude-Strang: „Und ich will echte Testfälle also echte Testdaten. Es gibt genug Test Daten zum freien Download. Bilder, Filme, Live Fotos, docs, etc Das habe ich mehrfach erwähnt“; Klasse B erst mit „Ja zu A140-ECHTE-TESTDATEN/r1“
+Freigabe: Claude-Kanal FREIGEGEBEN: Fuchs 15.12. 16:40 „Ja zu A140-ECHTE-TESTDATEN/r1: echte, frei ladbare Testdaten beschaffen und per GitHub-Ablauf laden, Mac-Kurzbeweis und Tests bauen, Kampagnen mit echten Reise-Verläufen; keine Kosten; bis 21.12.2026, 16:23.“ (davor 16:37, siehe Auftrag); ChatGPT-Kanal: sobald Fuchs es dort sagt
 Frist: Schritt 1 sofort; Stopp: jederzeit
 Lieferung und Beleg: —
 Abnahme: Manifest (Datei, Quelle, Lizenz, SHA-256, Format, Zweck/Test, „Gesichter: keine, automatisch geprüft“) und Lade-Ablauf als Commit; Claude prüft eine Runde
@@ -42,3 +42,10 @@ Der Container erreicht commons.wikimedia.org nicht: Laden per GitHub-Ablauf (wie
 2. Nach Fuchs' Ja: Laden; Claude macht den Mac-Kurzbeweis (Import jeder Medienart in den Simulator, gemessene Minuten).
 3. Claude baut die Tests in der App (Vision-Quote, Live-Photo-Paar, Film, Dokumente) über die normalen Tore.
 4. Reise-Verläufe aus YFCC100M als Linux-Kernfälle und Kampagne; ChatGPTs Referenz rechnet dieselben Verläufe.
+
+## Nachtrag Claude (15.12. 16:45): YFCC100M geprüft
+
+`https://multimedia-commons.s3.amazonaws.com/tools/etc/yfcc100m_dataset.sql` ist aus Claudes Container erreichbar
+(AWS Open Data, Liste und Bereichsabruf ohne Konto): eine SQLite-Datei, 65.644.027.904 Byte, Seitengröße 1.024. Ganz laden
+sprengt einen normalen GitHub-Läufer (rund 14 GB frei); also entweder gezielt per Bereichsabruf lesen, auf Oracle
+verarbeiten (Platz prüfen) oder eine vorhandene kleinere Teilmenge mit Geodaten nehmen. Bitte im Schritt 1 entscheiden.
