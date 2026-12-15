@@ -13,7 +13,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 |---|---|---|---|
 | 1 | Bau läuft (E30-55): #137 → 48ebb12, #139 Z207 → 4aaf984, #140 Z218/Z219 im vollen Lauf; Build von 48ebb12 für Fuchs (kleines Tor) im Upload | nichts zu tun; Claude meldet den Build | — |
 | 2 | A137/H5: R1 28-Tage-Spanne? R2 10 Fotos? Geltungsbereich/Erneuerung einer Nutzerantwort? | Keine neue Spanne ohne Nutzenbeleg; Mindestzahl und Antwortgeltung entscheiden; Urlaube nicht ausblenden. [Soll](kampagnen/linux/referenz-v1/H5-Z223-Z228.md) | Fuchs |
-| 3 | P3 Oracle: Werte da (Fuchs 18:08): kostenlose Testphase bis 08.01.2027, 12,16 € von 250 € verbraucht | Hauptserver bis dahin fürs Testen, nie hochstufen; Nachfolger erst viel später (Fuchs 15.12. 05:53); P3 Anfang Januar | beide |
+| 3 | P3 Oracle: Werte da (Fuchs 18:08): kostenlose Testphase bis 08.01.2027, 12,16 € von 250 € verbraucht | [Nachfolgeplan vor 08.01.](governance/P3_ORACLE_ALWAYS_FREE_NACHFOLGEPLAN_20261215.md); nie hochstufen, tatsächlichen Umzug separat entscheiden | beide |
 | 4 | Testdaten echter Reisen: nichts hochladen (A126-R10/r2: Datei-Weg verworfen) | nichts tun; Claude schlägt einen Test nur auf dem iPhone vor | Claude |
 | 5 | App-Repo privat (Fuchs 04:11) | erst nach gelösten Mac-Läufen (privat 190 Mac-Min./Monat, Bedarf ~1.400/Tag) | Claude |
 | 6 | A108 Film (Karte und Standard) und A115 (sechs Fragen vom 10.12.) | A108 nach P1 (Zonenregel); A115, wenn Zeit ist | Claude |
@@ -22,7 +22,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
 - **Claude** (Stand 15.12. 11:40): 1. Build vom main für Fuchs melden. 2. A137: Sollwerte Z223/Z228 und A137-ERREICHBAR/r1 abwarten. 3. Linux-Kampagne ab 160.001 nach #140.
-- **ChatGPT** (15.12.): 1. A137/H5-Gegenprüfung, erneuter Swift-Vergleich. 2. Linux Lauf 3 auswerten, Oracle-Gegenprobe. 3. Dashboard V3.4 (r2-Freigabe offen).
+- **ChatGPT** (15.12.): 1. A137/H5-Gegenprüfung, Swift-Vergleich. 2. Linux Lauf 3/Oracle auswerten. 3. P3-Plan bereit; Dashboard V3.4 und Umstellung nur nach Ja.
 
 ## Regeln für diese Datei
 
@@ -170,7 +170,7 @@ Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfä
 
 ### 3b Research und ChatGPT (pflegt ChatGPT)
 
-**15.12.:** A136 Pilot abgenommen, Betrieb; A133 ersetzt. Linux 1/2: 40.000 neue Seeds, 0 rot; Lauf 3 Workflow grün, Detailauswertung offen. Deepnote 34 Prüfungen, Kaggle Pilot ausgewertet. A137 PR #15 gemergt, R3/R4 korrigiert, R1/R2 bei Fuchs; H5 Z223/Z228 geliefert, Gegenprüfung offen. V3.3 live, V3.4 vorbereitet (r2 offen). [Belege/Altstand](handoffs/chatgpt-20261215-DAILY.md).
+**15.12.:** A136 Pilot abgenommen, Betrieb; A133 ersetzt. Linux 1/2: 40.000 neue Seeds, 0 rot; Lauf 3 Workflow grün, Detailauswertung offen. Deepnote 34 Prüfungen, Kaggle Pilot ausgewertet. A137 PR #15 gemergt, R3/R4 korrigiert, R1/R2 bei Fuchs; H5 Z223/Z228 geliefert, Gegenprüfung offen. V3.3 live, V3.4 vorbereitet (r2 offen). P3-[Nachfolgeplan](governance/P3_ORACLE_ALWAYS_FREE_NACHFOLGEPLAN_20261215.md) fertig, kein Umzug. [Belege/Altstand](handoffs/chatgpt-20261215-DAILY.md).
 
 ## 4 Feste Fakten: Rechner und Grenzen
 
