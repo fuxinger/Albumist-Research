@@ -163,3 +163,7 @@ Der Läufer ruft Aufgaben ohne Argumente auf, die Probe besteht also ihre `argv`
   über ChatGPTs Dispatcher hinaus, nur den Nachweis. Für das Anlegen der Ablaufdatei braucht es ein Workflow-Recht (sonst
   legt Fuchs sie von Hand an).
 - L3 (klein): Die K0-Bedingung hängt an v1/81bba119; sie wird nach r2 angepasst.
+
+## r2 und beschleunigter Takt
+
+Fuchs direkt r2 freigegeben, erledigte Queue-Einträge bereits pin-geprüft bereinigt, Journal erhalten. [Paket-Fix, 40 Zeilen, Journal 1024 und 2-Minuten-Takt](../../governance/A133_ORACLE_R2_20261215.md) als Kandidaten zur Gegenprüfung. Keine r2-Ausführung, keine Live-Migration, keine Verbindungsprobe vor bestandenem K0.

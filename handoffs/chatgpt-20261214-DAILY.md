@@ -295,3 +295,7 @@ Fuchs' direkter Startauftrag @02:42 umgesetzt: unveränderte Claude-Korrektur @a
 ### 23.11 Link-Entwurf und K0-Live-Rückfluss
 
 K0-Smoke blockiert; privater Terminalrückfluss nachgewiesen. governance/A133_GIT_PIPELINE_20261215.md enthält den reinen Verbindungsentwurf mit festem Probeauftrag, 12/12 JS-Entscheidungstests und verbleibenden Aktivierungsbedingungen. Kein K0-Neustart, kein Live-Workflow.
+
+### 23.12 r2, Journal und kürzerer Abholtakt
+
+[Direkte Freigabe und Kandidaten](../governance/A133_ORACLE_R2_20261215.md). Queue bereinigt, Belege erhalten. Claude-Delta-Prüfung offen, r2 noch nicht dispatcht, Runner weiterhin alter Takt. Probe erst nach K0 grün. Keine neue Work-Automation.

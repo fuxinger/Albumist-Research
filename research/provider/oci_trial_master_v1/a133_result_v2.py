@@ -90,17 +90,17 @@ def project(queue, receipts, terminal=None):
     return dict(out,status='K0_PASSED_REPORTED',passed=True,observed_cases=304,
                 seconds=round(seconds,3),evidence_scope='Pinned trusted worker report; not native iOS or independent replay')
 
-def read(path):
+def read(path,limit=131072):
     p=Path(path)
-    if not p.is_file() or p.is_symlink() or p.stat().st_size>131072:
+    if not p.is_file() or p.is_symlink() or p.stat().st_size>limit:
         raise ValueError('INPUT_BOUND')
     return json.loads(p.read_bytes())
 
 if __name__ == '__main__':
     if len(sys.argv) not in (3,4):
-        sys.exit('Usage: a133_result.py QUEUE RECEIPTS [TERMINAL]')
+        sys.exit('Usage: a133_result_v2.py QUEUE RECEIPTS [TERMINAL]')
     try:
-        result=project(read(sys.argv[1]),read(sys.argv[2]),read(sys.argv[3]) if len(sys.argv)==4 else None)
+        result=project(read(sys.argv[1]),read(sys.argv[2],1048576),read(sys.argv[3]) if len(sys.argv)==4 else None)
     except (OSError,ValueError,TypeError):
         result={'schema':'albumist-a133-k0-projection-v1','status':'INVALID_INPUT','passed':False,'ci_gate':False}
     print(json.dumps(result,sort_keys=True,allow_nan=False))

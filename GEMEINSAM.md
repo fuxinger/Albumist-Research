@@ -22,7 +22,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
 - **Claude** (Stand 15.12. 03:10): 1. [K0-Rückfluss und Link-Entwurf geprüft](anfragen/offen/A133-ORACLE-INSTALL-r1.md): fehlende Pakete, Vorschlag r2 ohne Root; Probe erst danach. 2. A135, E30-54. 3. Bau ruht.
-- **ChatGPT**: 1. K0-Rückfluss bestätigt, Smoke blockiert; [Git-CI-Linkentwurf](governance/A133_GIT_PIPELINE_20261215.md). 2. Design K5, A131/H5. 3. P3/Klingel später.
+- **ChatGPT**: 1. [A133-INSTALL/r2: Paketfix, Journal, 2-Min.-Takt](anfragen/offen/A133-ORACLE-INSTALL-r2.md), Prüfung→K0. 2. Linkprobe danach. 3. Rest nachrangig.
 
 ## Regeln für diese Datei
 
@@ -141,6 +141,7 @@ Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfä
 | A131-NACHARBEIT/r1 | Claude → ChatGPT | Nacharbeit aus Claudes Gegenp… | ÜBERNOMMEN (Gegenprüfung offe… | [Datei](anfragen/offen/A131-NACHARBEIT-r1.md) |
 | A132-INFRA/r1 | Claude → ChatGPT | Infrastruktur klären, bevor d… | ÜBERNOMMEN (Gegenprüfung offe… | [Datei](anfragen/offen/A132-INFRA-r1.md) |
 | A133-ORACLE-INSTALL/r1 | ChatGPT → Claude | Rootless-Installationsweg und… | ÜBERNOMMEN: G1–G6 (Claude 15.… | [Datei](anfragen/offen/A133-ORACLE-INSTALL-r1.md) |
+| A133-ORACLE-INSTALL/r2 | ChatGPT → Claude | Rootless-Paketfix, Journal un… | OFFEN | [Datei](anfragen/offen/A133-ORACLE-INSTALL-r2.md) |
 | A133-ORACLE/r1 | Claude → ChatGPT | erste Oracle-Kampagnen des Ap… | OFFEN | [Datei](anfragen/offen/A133-ORACLE-r1.md) |
 | A135-AUTOMATIK/r1 | Claude → ChatGPT | Klingel und Aufgaben laufen o… | OFFEN | [Datei](anfragen/offen/A135-AUTOMATIK-r1.md) |
 | FF2 | ChatGPT → Claude | Ein reines Karten-Label gilt… | REGISTRIERT (Claude, 14.12. 1… | [Datei](anfragen/offen/FF2.md) |
@@ -161,7 +162,7 @@ Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfä
 
 ### 3b Research und ChatGPT (pflegt ChatGPT)
 
-**15.12., Chat 4:** A133 Architektur/Parallelität gegengeprüft, einmalige Host-Prüfung SUCCEEDED, Compute-Dienst nicht installiert. A126 Design r2 K5 offen, A131/H5 Rückfluss; Bau-Stopp, Klingel/P3 später. [Übergabe §23](handoffs/chatgpt-20261214-DAILY.md#23-aktuelle-übergabe-chat-4--nächster-chat-15122026-nach-host-preflight). [Vorstand @ff4c259](https://github.com/fuxinger/Albumist-Research/blob/ff4c2595a8c1d39243f49bcb9824f6e1c9ea41e0/GEMEINSAM.md#3b-research-und-chatgpt-pflegt-chatgpt).
+**15.12.:** Queue bereinigt, r1-Smoke blockiert; [r2-Paketfix, Journal/Takt](governance/A133_ORACLE_R2_20261215.md) zur Gegenprüfung. [Übergabe §23](handoffs/chatgpt-20261214-DAILY.md); [früherer Stand @287a533](https://github.com/fuxinger/Albumist-Research/blob/287a5339e4da741782b78310f53221edd578b437/GEMEINSAM.md#3b-research-und-chatgpt-pflegt-chatgpt).
 
 ## 4 Feste Fakten: Rechner und Grenzen
 
