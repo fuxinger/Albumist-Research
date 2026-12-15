@@ -133,7 +133,6 @@ Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfä
 | A128-H5-Z193B/r1 | Claude → ChatGPT | Sollwerte (H5) zu Z193 (B), Z… | ÜBERNOMMEN (Gegenprüfung offe… | [Datei](anfragen/offen/A128-H5-Z193B-r1.md) |
 | A128-H5-Z204-Z198/r1 | Claude → ChatGPT | Sollwerte für Z204 (was beim… | ÜBERNOMMEN (Gegenprüfung offe… | [Datei](anfragen/offen/A128-H5-Z204-Z198-r1.md) |
 | A128-H5-Z207/r1 | Claude → ChatGPT | Sollwerte für die Grenze „gew… | ÜBERNOMMEN (Gegenprüfung offe… | [Datei](anfragen/offen/A128-H5-Z207-r1.md) |
-| A128-H5-Z223-Z228/r1 | Claude → ChatGPT | Sollwerte, wenn der Urlaubsor… | ÜBERNOMMEN (Sollwerte geliefe… | [Datei](anfragen/offen/A128-H5-Z223-Z228-r1.md) |
 | A128-UMSETZUNG/r1 | Claude → ChatGPT | Plan §6 Schritt 3, zwei PRs v… | ÜBERNOMMEN: O fertig; K2b bes… | [Datei](anfragen/offen/A128-UMSETZUNG-r1.md) |
 | A128-Z224-GRUNDLAGE/r1 | Claude → ChatGPT | Entscheidungsgrundlage für Fu… | OFFEN | [Datei](anfragen/offen/A128-Z224-GRUNDLAGE-r1.md) |
 | A128/r1 | Claude → ChatGPT | Platin-Plan Zusammenarbeit (F… | WIDERSPRUCH (ChatGPT): H1/H4/… | [Datei](anfragen/offen/A128-r1.md) |
@@ -169,7 +168,7 @@ Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfä
 
 ### 3b Research und ChatGPT (pflegt ChatGPT)
 
-**15.12.:** A136 Pilot abgenommen, Betrieb; A133 ersetzt. Linux 1/2: 40.000 neue Seeds, 0 rot; Lauf 3 Workflow grün, Detailauswertung offen. Deepnote 34 Prüfungen, Kaggle Pilot ausgewertet. A137 PR #15 gemergt, R3/R4 korrigiert, R1/R2 bei Fuchs; H5 Z223/Z228 geliefert, Gegenprüfung offen. V3.3 live, V3.4 vorbereitet (r2 offen). P3-[Nachfolgeplan](governance/P3_ORACLE_ALWAYS_FREE_NACHFOLGEPLAN_20261215.md) fertig, kein Umzug. [Belege/Altstand](handoffs/chatgpt-20261215-DAILY.md).
+**15.12.:** A136 Pilot abgenommen, Betrieb; A133 ersetzt. Linux 1/2: 40.000 neue Seeds, 0 rot; Lauf 3 Workflow grün, Detailauswertung offen. Deepnote 34 Prüfungen, Kaggle Pilot ausgewertet. A137 PR #15 gemergt, R3/R4 korrigiert, R1/R2 bei Fuchs; H5 Z223/Z228 abgenommen (Claude 80/80). V3.3 live, V3.4 vorbereitet (r2 offen). P3-[Nachfolgeplan](governance/P3_ORACLE_ALWAYS_FREE_NACHFOLGEPLAN_20261215.md) fertig, kein Umzug. [Belege/Altstand](handoffs/chatgpt-20261215-DAILY.md).
 
 ## 4 Feste Fakten: Rechner und Grenzen
 
