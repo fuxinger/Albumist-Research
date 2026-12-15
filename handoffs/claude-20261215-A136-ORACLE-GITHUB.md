@@ -2,11 +2,11 @@
 
 15.12.2026 · Claude (Strang „Oracle-Anbindung“) für Fuchs · Anfrage [A136-ORACLE-GITHUB/r1](https://github.com/fuxinger/Albumist-Research/blob/main/anfragen/offen/A136-ORACLE-GITHUB-r1.md)
 
-> Kopie des Claude-Dokuments für Fuchs (Stand 15.12.2026, 04:00). Die zwei Bilder sind unten als Text beschrieben. Fuchs liest die Fassung mit Bildern; diese Kopie ist für ChatGPTs Gegenlesen (Fuchs 15.12. 03:34: „Gegenlesen kann auch chatgpt“).
+> Kopie des Claude-Dokuments für Fuchs, Stand 15.12.2026, 04:04, nach ChatGPTs Gegenprüfung (@db1e52b) und Gesamtabgleich (@cd95211). Die zwei Bilder stehen unten als Text. Konto- und Guthabenwerte stehen bewusst nur im Dokument für Fuchs, nicht in dieser öffentlichen Kopie.
 
 ## Kurzfassung
 
-Empfehlung: Oracle wird ein eigener GitHub-Läufer des privaten Repos `Albumist-Research-Logs`, und ein Wächter auf dem Server holt jeden neuen App-Stand selbst ab. Kampagnen starten so ohne Fuchs und ohne ChatGPT wenige Minuten nach jedem Merge; Ergebnisse kommen privat zurück und wecken Claude bei einem Fund. Das kostet 0 €, braucht keinen neuen Schlüssel in einem öffentlichen Repo und keine echten Fotos.
+Empfehlung: Oracle wird ein eigener GitHub-Läufer des privaten Repos `Albumist-Research-Logs`, und ein Wächter auf dem Server holt jeden neuen App-Stand selbst ab. Kampagnen starten so ohne Fuchs und ohne ChatGPT wenige Minuten nach jedem Merge; Ergebnisse kommen privat zurück und wecken Claude bei einem Fund. Das kostet 0 €, braucht keinen neuen Schlüssel in einem öffentlichen Repo und keine privaten Fotos. ChatGPT hat den Plan gegengelesen und denselben Weg empfohlen; seine Funde sind eingearbeitet.
 
 - **Fällt weg:** für Kampagnen die 180-Sekunden-Grenze, der 15-Minuten-Takt, die 32 Queue-Plätze, der Handstart und die Abhängigkeit von ChatGPTs Dispatcher.
 - **Bleibt, mit Grund:** ein Lauf zur Zeit (8 Kerne), vier Bremsen, keine privaten Fotos, kein Läufer für das öffentliche App-Repo, nie ein Tor.
@@ -24,9 +24,9 @@ ChatGPT stellt heute als Einziger Aufträge ein; der Server holt sie alle 15 Min
 
 | Baustein | Was er heute tut | Grenze heute |
 | --- | --- | --- |
-| Oracle-Server (VM A2.Flex, Frankfurt) | 8 Kerne, 48 GB Speicher, 100 GB Platte, Oracle Linux 9 auf ARM | kein Zugang von außen, kein Root; nach außen nur HTTPS (Port 443); bezahlt aus dem Startguthaben |
+| Oracle-Server (VM A2.Flex) | 8 Kerne, 48 GB Speicher, 100 GB Platte, Oracle Linux 9 auf ARM | kein Zugang von außen, kein Root; nach außen nur HTTPS (Port 443); bezahlt aus dem Startguthaben |
 | Läufer `private_task_runner.py` | holt per Zeitplan des Servers (Cron) alle 15 Minuten den Briefkasten, führt den nächsten neuen Auftrag aus, schreibt die Quittung zurück | ein Auftrag je Takt, 180 Sekunden je Auftrag, jeder Auftrag nur einmal |
-| Briefkasten `Albumist-Research-Logs` (privat) | Auftragsliste, Quittungen, Lebenszeichen alle 15 Minuten | höchstens 32 Aufträge; Gedächtnis 128 Plätze, 102 belegt; bei 128 stoppt der Läufer ganz |
+| Briefkasten `Albumist-Research-Logs` (privat) | Auftragsliste, Quittungen, Lebenszeichen alle 15 Minuten | höchstens 32 Aufträge; Gedächtnis 128 Plätze; bei 128 stoppt der Läufer ganz |
 | Auftragscode im öffentlichen Research-Repo | jeder Auftrag ist ein Python-Skript, festgelegt auf Commit und Prüfsumme | nur ChatGPTs Dispatcher stellt Aufträge ein |
 | Lange Läufe (Muster K0) | starten losgelöst mit Aufsicht und vier Bremsen, melden sich über einen eigenen Zweig zurück | je Lauf ein neuer Auftrag; Ergebnis nur privat |
 | App-CI (öffentliches App-Repo) | Linux- und Mac-Läufe von GitHub, kostenlos | kein Anschluss an Oracle; GitHub-Zeitpläne starten in diesem Konto Stunden zu spät oder gar nicht (Befunde Z29, Z43) |
@@ -35,7 +35,7 @@ ChatGPT stellt heute als Einziger Aufträge ein; der Server holt sie alle 15 Min
 
 **In Arbeit, noch nicht aktiv:** Als Nächstes stellt ChatGPT den Takt auf 2 Minuten statt 15 (Fuchs: „15 min ist übrigens zu viel“) und das Gedächtnis auf 1.024 statt 128 Plätze. ChatGPTs Link-Entwurf A133-GIT-CI/r1 ist ein von Hand gestarteter Ablauf im privaten Repo: Er stellt einen festen Probeauftrag ein und liest die Quittung.
 
-**Frist:** Das Oracle-Konto ist in der kostenlosen Testphase bis 08.01.2027 (14.12.: 12,16 € von 250 € verbraucht). Die Läufer stoppen am 06.01.2027 um 23:59 Uhr deutscher Zeit. Die VM A2.Flex gehört nicht zum dauerhaft kostenlosen Angebot von Oracle.
+**Frist:** Das Oracle-Konto ist in der kostenlosen Testphase bis Anfang Januar 2027. Die Läufer stoppen am 06.01.2027 um 23:59 Uhr deutscher Zeit. Die VM A2.Flex gehört nicht zum dauerhaft kostenlosen Angebot von Oracle.
 
 ## Anforderungen
 
@@ -43,12 +43,12 @@ Die Anbindung muss Testaufträge von selbst zum Server bringen, Ergebnisse von s
 
 | Nr | Anforderung | Prüfbar an |
 | --- | --- | --- |
-| 1 | Startet von selbst bei jedem neuen App-`main` | Zeit vom Merge bis zum Start, Ziel unter 5 Minuten |
+| 1 | Startet von selbst bei jedem neuen App-`main` | Zeit vom Merge bis zum Start, Messziel unter 5 Minuten, wenn der Läufer frei ist |
 | 2 | Startet auf Abruf durch Claude, ChatGPT oder Fuchs | Start per Knopf oder Schnittstelle mit Kampagne und App-Stand, ohne neues Python-Skript |
 | 3 | Lange Läufe ohne künstliches Zeitlimit | Grenze je Kampagne nur aus gemessener Dauer, nicht 180 Sekunden |
 | 4 | Ergebnisse zurück: privat in Git, in Mission Control, im Morgenbericht und beim Bau-Strang | jede Kampagne liefert eine Ergebnisdatei und eine Zeile im Morgenbericht |
 | 5 | Nie ein Tor | kein App-Merge wartet auf Oracle |
-| 6 | Funde wecken Claude | roter Seed führt in unter 5 Minuten zu einer Nachricht an Claude |
+| 6 | Funde wecken Claude | roter Seed führt in unter 5 Minuten nach Ende seines Blocks zu einer Nachricht an Claude |
 | 7 | Not-Aus und Überwachung | Abbruch wirkt in unter 1 Minute, kein Prozess bleibt übrig; ein ausgefallener Läufer fällt in unter 30 Minuten auf |
 | 8 | Kosten 0 € | keine bezahlte Größe, kein Hochstufen, keine bezahlten GitHub-Minuten |
 | 9 | Schutz der Fotos | künstliche Testdaten aus Seeds oder geprüfte öffentliche Testmedien (A133); kein privates Foto, keine Auswertung vom iPhone |
@@ -84,34 +84,34 @@ Oracle bekommt einen GitHub-Läufer für das private Repo `Albumist-Research-Log
 ```text
 App-Repo, öffentlich (App-CI unverändert)
   --neuer App-Stand--> Wächter auf Oracle (Cron alle 2 Minuten, git ls-remote auf App-main)
-Wächter --1 Auslöser--> privates Logs-Repo: ausloeser/app-main.json (Push mit dem vorhandenen Schreibschlüssel)
-Auslöser-Datei --2 Start--> Ablauf oracle-kampagne.yml (ein Lauf zur Zeit, Protokoll und Verlauf, Abbruch-Knopf)
-Start auf Abruf (Claude, ChatGPT, Fuchs) --Knopf oder REST--> derselbe Ablauf
-Ablauf --3 Arbeit--> GitHub-Läufer auf Oracle als ocarun (Swift, K0, Kampagnen, vier Bremsen, räumt jeden Lauf auf)
-GitHub-Läufer --4 Ergebnis--> ergebnisse/, stand.json; bei Fund Kommentar im Rückkanal-PR (weckt Claude)
+Wächter --1 Auslöser--> privates Logs-Repo: Auslöser-Datei im Ordner ausloeser/ (Push mit dem vorhandenen Schreibschlüssel)
+Start auf Abruf: Claude oder ChatGPT --Auftragsdatei--> Ordner ausloeser/; Fuchs --Knopf--> Kampagnen-Ablauf
+Auslöser-Datei --2 Start--> Kampagnen-Ablauf oracle-kampagne.yml (ein Lauf zur Zeit, Protokoll und Verlauf, Abbruch-Knopf)
+Kampagnen-Ablauf --3 Arbeit--> GitHub-Läufer auf Oracle als ocarun (Swift, K0, Kampagnen, vier Bremsen, räumt jeden Lauf auf)
+GitHub-Läufer --4 Ergebnis--> stand.json und ergebnisse/; bei einem Fund ein Kommentar im Rückkanal-PR (weckt Claude)
 Ergebnisse --lesen--> Claude (Bau-Strang), Mission Control, Morgenbericht
 Queue und alter Läufer bleiben als Notweg.
 ```
 
-Der Wächter meldet jeden neuen App-Stand ins private Repo, GitHub startet den Lauf auf dem Läufer, und die Ergebnisse gehen privat an Claude, Mission Control und den Morgenbericht. Auf Abruf startet derselbe Ablauf per Knopf; die Nummern entsprechen den Schritten im Ablauf darunter.
+Der Wächter meldet jeden neuen App-Stand ins private Repo, GitHub startet den Lauf auf dem Läufer, und die Ergebnisse gehen privat an Claude, Mission Control und den Morgenbericht. Auf Abruf legen Claude oder ChatGPT eine Auftragsdatei in denselben Ordner, oder Fuchs nimmt den Knopf; die Nummern entsprechen den Schritten im Ablauf darunter.
 
 ### Ablauf
 
-1. **Auslöser:** Der Wächter fragt alle 2 Minuten öffentlich nach dem neuesten App-`main`, ohne Schlüssel. Ist der Stand neu, legt er die Datei `ausloeser/app-main.json` mit dem Commit ins private Repo; dafür nutzt er den vorhandenen Schreibschlüssel des Servers für genau dieses Repo.
-2. **Start:** Dieser Push startet den Ablauf `oracle-kampagne.yml` im privaten Repo. Auf Abruf startet derselbe Ablauf per Knopf oder Schnittstelle mit Kampagne und App-Stand. Es läuft immer nur ein Lauf; kommen mehrere neue App-Stände, wartet nur der neueste.
-3. **Arbeit:** Der Läufer auf Oracle holt den App-Stand, baut die Tests mit Swift 6.4.3 und rechnet die Kampagnen-Blöcke mit den vier Bremsen: Zeitgrenze, niedrigste Rechenpriorität, Speicherschutz und Prozessgrenze. Jeder Block misst Wandzeit und Spitzenspeicher.
-4. **Ergebnis:** Der Lauf schreibt je Kampagne eine Ergebnisdatei nach `ergebnisse/` und die Übersicht `stand.json` ins private Repo, dazu eine lesbare Zusammenfassung auf der Lauf-Seite. Mission Control und der Morgenbericht lesen `stand.json`.
-5. **Funde:** Ein roter Seed erzeugt einen Kommentar an einem festen Pull Request im privaten Repo, dem Rückkanal. Ein Claude-Strang folgt diesem Pull Request, wird so geweckt, stellt den Fund auf x86\_64 nach und behebt ihn über die normalen Tore.
-6. **Aufräumen:** Am Ende jedes Laufs beendet der GitHub-Läufer alle Prozesse, die der Lauf gestartet hat. Der Arbeitsordner wird geleert, die Swift-Installation bleibt.
+1. **Auslöser:** Der Wächter fragt alle 2 Minuten öffentlich nach dem neuesten App-`main`, ohne Schlüssel. Ist der Stand neu, legt er `ausloeser/app-main.json` mit dem vollen Commit und einer Versuchsnummer ins private Repo, mit dem vorhandenen Schreibschlüssel des Servers und ohne Sperrmarke wie „\[skip ci\]“ im Commit-Text, sonst startet GitHub nichts. Angenommen ist der Stand erst, wenn der Lauf ihn in `stand.json` bestätigt; sonst meldet der Wächter ihn begrenzt neu, ohne doppelt zu rechnen.
+2. **Start:** Ein Push in den Ordner `ausloeser/` auf `main` startet den Ablauf `oracle-kampagne.yml`. Auf Abruf legen Claude oder ChatGPT dort eine Auftragsdatei mit Kampagne und App-Stand ab; Fuchs kann auch den Knopf „Run workflow“ nehmen. Der Läufer rechnet immer nur einen Lauf. Von automatischen Läufen wartet nur der neueste, Abruf-Aufträge gehen nicht verloren.
+3. **Arbeit:** Der Läufer holt den App-Stand, baut die Tests mit Swift 6.4.3 und rechnet die Kampagnen-Blöcke mit den vier Bremsen: Zeitgrenze, niedrigste Rechenpriorität, Speicherschutz und Prozessgrenze. Dazu kommen ein gemeinsamer Rechen-Riegel mit dem alten Läufer, damit nie beide gleichzeitig rechnen, ein Speicherwächter, der unter 8 GB freiem Arbeitsspeicher abbricht, und zwischen den Blöcken ein Blick auf Stopp-Datei und Frist. Gebaut wird einmal je App-Stand. Den Bau-Zwischenspeicher nutzt der Lauf nur, wenn App-Stand, Swift und Bau-Einstellungen genau passen, damit nie alter Code getestet wird; zwei Bauten zugleich gibt es nicht. Jeder Block misst Wandzeit und Spitzenspeicher.
+4. **Ergebnis:** Der Lauf schreibt je Kampagne eine Ergebnisdatei nach `ergebnisse/` und die Übersicht `stand.json`, mit dem kurzlebigen Schlüssel des Laufs selbst; dieser Push startet keinen neuen Lauf. Jede Ergebnisdatei folgt dem gemeinsamen Ergebnisvertrag aus ChatGPTs Gesamtabgleich: Kampagne, App- und Ablauf-Stand, Swift- und Generator-Stand, Seed-Bereich, Rechenort, Lauf und Versuch, Zeitpunkte von Auftrag, Start und Ende, Zustand (wartet, angenommen, läuft, bestanden, rot, gestoppt, unklar), erwartete und gezählte Fälle, Zahl der Funde, Dauer, Exit, Spitzenspeicher und Beleg; bei Rot dazu der kleinste nachstellbare Fall. Bauzeit und Testzeit stehen getrennt, ebenso der Status des GitHub-Laufs und das Testergebnis. Fehlt das Ende, gilt der Lauf als unklar (UNKNOWN), nie als grün.
+5. **Funde:** Ein roter Seed erzeugt einen Kommentar an einem festen Pull Request im privaten Repo, dem Rückkanal, einmal je Fund. Ein Claude-Strang folgt diesem Pull Request, wird so geweckt, stellt den Fund auf x86\_64 nach und behebt ihn über die normalen Tore.
+6. **Aufräumen:** Jede Kampagne läuft in einer eigenen Prozessgruppe. Bei Abbruch, Stopp oder Ende wird die Gruppe beendet und nachgewiesen leer; zusätzlich beendet der GitHub-Läufer alle Prozesse, die der Lauf gestartet hat. Der Arbeitsordner wird geleert, Swift und der Bau-Zwischenspeicher bleiben.
 
 Je neuem App-Stand läuft zuerst K0 als Gesundheitsprüfung (304 Fälle, lokal rund 6 Minuten), dann der Kampagnenplan in seiner Reihenfolge: K2, K6 nach dem Merge von #134, K5. Was ein Lauf nicht schafft, setzt der nächste fort.
 
-Die Queue und der heutige Läufer bleiben unverändert. Sie dienen weiter für Einrichtung, Not-Aus und ChatGPTs Research-Aufträge.
+Die Queue und der heutige Läufer bleiben, aber nur für Einrichtung, Not-Aus und kurze Aufträge; lange Rechenläufe gehen nur noch über den GitHub-Läufer. Die Probe von A136 ersetzt die geplante Verbindungsprobe A133-GIT-CI.
 
 ### Warum dieser Weg
 
 - **Ohne Menschen:** Den Takt gibt der Server, den Start GitHub. Es braucht weder Handstart noch ChatGPTs Stundenaufgabe noch die unzuverlässigen GitHub-Zeitpläne.
-- **Bewährtes Werkzeug statt Eigenbau:** Warteschlange, Live-Protokoll, Abbruch-Knopf, Zeitgrenzen, Verlauf und Aufräumen liefert GitHub fertig. Heute baut ChatGPT das selbst (Journal, Stopp- und Abschluss-Aufträge); die Prüfung am 15.12. fand darin zwei schwere Fehler (R1, R3).
+- **Bewährtes Werkzeug statt Eigenbau:** Warteschlange, Live-Protokoll, Abbruch-Knopf, Zeitgrenzen, Verlauf und Aufräumen liefert GitHub fertig; das sichere Beenden der Prozessgruppe ergänzt die Kampagne selbst. Heute baut ChatGPT das selbst (Journal, Stopp- und Abschluss-Aufträge); die Prüfung am 15.12. fand darin zwei schwere Fehler (R1, R3).
 - **Keine Grenze ohne Grund:** 180 Sekunden und 32 Plätze fallen für Kampagnen weg. Ein Lauf auf einem eigenen Läufer darf bis zu 5 Tage dauern ([GitHub: Grenzen](https://docs.github.com/en/actions/reference/limits)).
 - **Kein neuer Schlüssel öffentlich:** Der Server nutzt seinen vorhandenen Schlüssel für das private Repo. Das öffentliche App-Repo bleibt unberührt.
 - **0 €:** Eigene Läufer sind bei GitHub kostenlos ([GitHub: Abrechnung](https://docs.github.com/en/actions/concepts/billing-and-usage)). Es entsteht keine neue Oracle-Ressource.
@@ -121,13 +121,13 @@ Die Queue und der heutige Läufer bleiben unverändert. Sie dienen weiter für E
 
 | Ebene | Wer löst aus | Wirkung |
 | --- | --- | --- |
-| Lauf abbrechen | Claude, ChatGPT oder Fuchs, per Knopf oder Schnittstelle | GitHub stoppt den Lauf, der Läufer beendet alle seine Prozesse |
+| Lauf abbrechen | Claude, ChatGPT oder Fuchs, per Knopf oder Schnittstelle | GitHub stoppt den Lauf; die Kampagne beendet ihre Prozessgruppe und weist nach, dass sie leer ist |
 | Automatik aus | Claude, ChatGPT oder Fuchs, Ablauf abschalten | kein neuer Start; ein laufender Lauf endet normal oder wird abgebrochen |
-| Stopp-Datei | ChatGPT über einen Stopp-Auftrag in der Queue | Wächter und Läufer starten nichts mehr, auch wenn GitHub nicht erreichbar ist |
+| Stopp-Datei | ChatGPT über einen Stopp-Auftrag in der Queue | Wächter und Läufer starten nichts mehr, auch wenn GitHub nicht erreichbar ist; eine laufende Kampagne hält nach dem aktuellen Block an |
 | Server aus | Fuchs in der Oracle-Konsole | alles steht |
-| Automatisch | der Läufer selbst | Zeitgrenze je Kampagne, Speicherschutz, kein Start unter 15 GB freier Platte, Ende am 06.01.2027 |
+| Automatisch | der Läufer selbst | Zeitgrenze je Kampagne, Abbruch unter 8 GB freiem Arbeitsspeicher, kein Start unter 15 GB freier Platte; kein Lauf reicht über den 06.01.2027, 23:59 Uhr |
 
-Das vorhandene Lebenszeichen alle 15 Minuten meldet zusätzlich, ob der Läufer lebt, seine Version und den letzten Lauf. Stirbt der Läufer, startet ihn der Zeitplan des Servers binnen einer Minute neu. Mission Control und der Morgenbericht zeigen Rot, wenn das Lebenszeichen älter als 30 Minuten ist oder ein Lauf ohne Ergebnis endet.
+Das vorhandene Lebenszeichen alle 15 Minuten meldet zusätzlich, ob der Läufer wirklich bereitsteht oder arbeitet (nicht nur, ob Cron ihn gestartet hat), seine Version und den letzten Lauf. Stirbt der Läufer, startet ihn der Zeitplan des Servers binnen einer Minute neu. Mission Control und der Morgenbericht zeigen Rot, wenn das Lebenszeichen älter als 30 Minuten ist oder ein Lauf ohne Ergebnis endet. Fortschritt zeigen sie nur gemessen, nie geschätzt.
 
 ## Werkzeuge
 
@@ -150,29 +150,31 @@ Die Anbindung braucht nur Standardwerkzeuge, alle kostenlos: das Läufer-Program
 | Oracle Monitoring und Notifications | Mail an Fuchs, wenn der Server ausfällt; im Always-Free-Rahmen 1.000 Mails im Monat | ChatGPT, optional |
 | Terraform (vorhandenes `main.tf`) | Nachfolger-Server nachvollziehbar anlegen, erst als Plan | ChatGPT |
 
+**Läufer einrichten ohne Root:** gepinnte Release-Datei mit der offiziellen Prüfsumme; eine Probe mit `ldd` und Versionsaufruf als `ocarun`; fehlt die Bibliothek ICU, läuft er mit `DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1`; Git aus dem Nutzerverzeichnis über einen festen Pfad, weil System-Git fehlt; kein `sudo` und kein `installdependencies.sh`. Cron startet höchstens einen Läufer und hält dafür `flock` über seine ganze Laufzeit. Protokolle rotieren, nach der Frist startet nichts mehr, die alten Cron-Einträge bleiben unverändert.
+
 **Nicht empfohlen:** Container-Läufe von GitHub brauchen Docker und damit Root, also laufen alle Schritte direkt auf dem Server. Der Actions Runner Controller braucht Kubernetes und ist für einen Server zu groß. Bezahlte Läufer-Dienste scheiden aus.
 
 ## Schlüssel, Schutz der Fotos und Restrisiken
 
-Die Anbindung braucht keinen neuen Schlüssel in einem öffentlichen Repo und keine echten Fotos. Was an Restrisiko bleibt, kommt nach E30-54 als Befund „vor dem App Store prüfen“ auf die Liste und bremst nichts.
+Die Anbindung braucht keinen neuen Schlüssel in einem öffentlichen Repo und keine privaten Fotos. Was an Restrisiko bleibt, kommt nach E30-54 als Befund „vor dem App Store prüfen“ auf die Liste und bremst nichts.
 
 | Was | Wo es liegt | Wer es nutzt |
 | --- | --- | --- |
 | Schreibschlüssel des Servers für das private Repo (gibt es schon) | nur auf dem Server | Wächter, Läufer, Kampagnen |
 | Anmeldedaten des GitHub-Läufers (entstehen bei der Anmeldung) | nur auf dem Server | Läufer |
-| Einmal-Code für die Anmeldung, 1 Stunde gültig ([GitHub](https://docs.github.com/en/rest/actions/self-hosted-runners)) | von Fuchs über ChatGPT ins private Repo, danach gelöscht | einmaliger Einrichtungsauftrag |
+| Einmal-Code für die Anmeldung, 1 Stunde gültig ([GitHub](https://docs.github.com/en/rest/actions/self-hosted-runners)) | von Fuchs über den ChatGPT-Chat in den privaten Einrichtungsauftrag; nie öffentlich, nie im Protokoll, nach der Anmeldung gelöscht und nach 1 Stunde wertlos | einmaliger Einrichtungsauftrag |
 | Testdaten | entstehen im Test aus Seeds; dazu geprüfte öffentliche Testmedien (A133) | Kampagnen |
 | Ergebnisse und Lauf-Protokolle | privates Repo und seine Lauf-Seiten | Fuchs, Claude, ChatGPT |
 
 **Schutz der Fotos:** Auf Oracle laufen künstliche Mediatheken aus Seeds und, wo ein Test sie braucht, geprüfte öffentliche Testmedien (Erweiterung von A133); nie private Fotos oder Auswertungen vom iPhone. Die App selbst ändert sich nicht: Sie spricht nie mit Oracle, und Fotos verlassen nie das iPhone.
 
-**Fremder Code:** Auf Abruf nimmt der Ablauf nur App-Stände an, die auf `main` oder einem Zweig des App-Repos selbst liegen, nie Stände aus fremden Pull Requests. Der Grund ist praktisch: Fremder Code könnte das Startguthaben aufbrauchen oder das Oracle-Konto sperren lassen.
+**Regeln für die Abläufe:** Der Läufer trägt ein eigenes Label und nimmt nur die zwei geprüften Abläufe von `main` des privaten Repos: Start per Push in `ausloeser/` oder per Knopf, nie `pull_request` oder `pull_request_target`. Die Kampagne kommt aus einer festen Auswahl, der App-Stand muss ein voller Commit auf App-`main` sein; ein eigener App-Zweig nur nach ausdrücklicher Prüfung, nie Code aus fremden Pull Requests und nie freier Befehlstext. Eingaben gehen nur über Umgebungsvariablen in die Skripte, Checkout ohne gespeicherte Zugangsdaten, jeder Job nur mit den Rechten, die er braucht. Der Grund ist praktisch: Fremder Code könnte das Startguthaben aufbrauchen oder das Oracle-Konto sperren lassen.
 
 **Befunde „vor dem App Store prüfen“ (E30-54):**
 
 - Kampagnen laufen als derselbe Nutzer, der den Schreibschlüssel hält; ein Ablauf im privaten Repo könnte ihn lesen.
-- Der Läufer führt jeden Ablauf des privaten Repos aus; dort schreiben nur Fuchs und die Zugänge von Claude und ChatGPT.
-- Der Läufer kann nicht als eigener Nutzer laufen, weil das Root braucht.
+- Der Läufer führt jeden Ablauf aus, der ihn im privaten Repo anfordert, auch von anderen Zweigen; dort schreiben nur Fuchs und die Zugänge von Claude und ChatGPT. Label und feste Regeln helfen, ersetzen aber keine Abschottung.
+- Der Läufer kann nicht als eigener Nutzer laufen, weil das Root braucht; aus demselben Grund gibt es keinen harten Speicherdeckel, der Speicherwächter ersetzt ihn.
 
 ## Kosten, Grenzen und die Zeit nach dem Startguthaben
 
@@ -182,9 +184,9 @@ Die Anbindung kostet 0 €. Für Kampagnen fallen sechs heutige Grenzen weg; die
 
 | Posten | Kosten für Fuchs | Beleg |
 | --- | --- | --- |
-| Oracle-Server A2 | 0 €, aus dem Startguthaben (14.12.: 12,16 € von 250 € verbraucht) | Oracle-Konsole, Fuchs |
+| Oracle-Server A2 | 0 €, aus dem Startguthaben | Oracle-Konsole, Fuchs |
 | GitHub-Läufer auf Oracle | 0 €, eigene Läufer sind kostenlos | [GitHub: Abrechnung](https://docs.github.com/en/actions/concepts/billing-and-usage) |
-| GitHub-Minuten im privaten Repo | 0 €, alle Schritte laufen auf Oracle statt auf GitHub-Rechnern | Aufbau |
+| GitHub-Minuten im privaten Repo | 0 €, alle Schritte laufen auf Oracle statt auf GitHub-Rechnern; keine Artefakte und kein GitHub-Cache, weil der Speicher privater Repos begrenzt ist, und kein automatischer Rückfall auf GitHub-Rechner | Aufbau |
 | Werkzeuge | 0 €, alle frei verfügbar | Abschnitt Werkzeuge |
 
 GitHub hatte für eigene Läufer ab März 2026 eine Gebühr von 0,002 $ je Minute angekündigt und sie im Dezember 2025 auf unbestimmte Zeit verschoben ([GitHub](https://github.com/resources/insights/2026-pricing-changes-for-github-actions)). Öffentliche Repos sollten danach frei bleiben. Zur Sicherung setzt Fuchs in GitHub ein Ausgabenlimit von 0 € mit Stopp; dann hält GitHub an, bevor Kosten entstehen.
@@ -216,7 +218,7 @@ GitHub hatte für eigene Läufer ab März 2026 eine Gebühr von 0,002 $ je Minut
 
 ### Nach dem Startguthaben
 
-Die Testphase endet am 08.01.2027 oder früher, wenn die 250 € verbraucht sind. Laut Oracle laufen bezahlte Ressourcen danach höchstens 30 Tage weiter und werden dann eingezogen ([Oracle](https://docs.oracle.com/iaas/Content/GSG/Tasks/signingup_topic-What_Happens_When_the_Promotion_Expires.htm)); die FAQ spricht von wenigen Tagen. Geplant wird darum mit dem 06.01.2027 als letztem sicheren Tag.
+Die Testphase endet Anfang Januar 2027 oder früher, wenn das Startguthaben verbraucht ist. Laut Oracle laufen bezahlte Ressourcen danach höchstens 30 Tage weiter und werden dann eingezogen ([Oracle](https://docs.oracle.com/iaas/Content/GSG/Tasks/signingup_topic-What_Happens_When_the_Promotion_Expires.htm)); die FAQ spricht von wenigen Tagen. Geplant wird darum mit dem 06.01.2027 als letztem sicheren Tag.
 
 Seit 15.06.2026 umfasst Always Free bei Ampere A1 nur noch 2 OCPU und 12 GB, vorher 4 und 24 ([Oracle](https://docs.oracle.com/en-us/iaas/Content/FreeTier/resourceref.htm), [InfoQ](https://infoq.com/news/2026/07/oracle-cloud-free-tier-limits/)). Oracle zieht kostenlose Server ein, die 7 Tage fast ruhen: Rechenlast im 95. Perzentil, Netz und Speicher je unter 20 %. Ein NAT-Gateway gibt es im kostenlosen Konto nach Nutzerberichten nicht; das ist nicht offiziell belegt.
 
@@ -226,7 +228,7 @@ Seit 15.06.2026 umfasst Always Free bei Ampere A1 nur noch 2 OCPU und 12 GB, vor
 | Oracle A1, Always Free | 2 Kerne, 12 GB | ab dem Umzug, dauerhaft; tägliche Kampagnen halten ihn über der Ruhe-Grenze |
 | GitHub-Linux im öffentlichen App-Repo | 4 Kerne, 16 GB, auch ARM ([GitHub](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)) | Rückfall; teilt die 20 gleichzeitigen Jobs mit der Bau-Strecke, darum höchstens 2 |
 
-Der Ablauf bekommt dazu einen Schalter für den Ort. Der Nachfolger braucht eine öffentliche Adresse ohne offene Ports, weil ihm das NAT-Gateway fehlt; eingehend bleibt alles zu. Ob K5 mit 400.000 Fotos dort in 12 GB passt, zeigt K5 vorher auf A2; bei 100.000 Fotos maß GitHub rund 1,1 GB.
+Der Ablauf bekommt dazu einen Schalter für den Ort. Den Netzweg des Nachfolgers prüft ChatGPT vorher in der Konsole: NAT-Gateway, falls es kostenlos ist, sonst eine öffentliche Adresse ohne offene Ports; eingehend bleibt alles zu. Der Umzug gehört nicht zu diesem Ja, er ist Teil von P3. Ob K5 mit 400.000 Fotos dort in 12 GB passt, zeigt K5 vorher auf A2; bei 100.000 Fotos maß GitHub rund 1,1 GB.
 
 ## Wer macht was
 
@@ -237,7 +239,7 @@ ChatGPT baut alles, was auf dem Server läuft; Claude baut alles, was in GitHub 
 | Läufer auf dem Server einrichten | ChatGPT | einmaliger gepinnter Auftrag über die Queue: Programm laden und prüfen, mit Fuchs' Einmal-Code anmelden, Wiederanlauf per Cron; nach dem Ja zuerst der Freigabe-Block mit Fuchs' Wortlaut unter automationen/ | Claude, eine gezielte Runde vor dem Start |
 | Wächter für neue App-Stände | ChatGPT | Cron alle 2 Minuten, öffentliche Abfrage, Auslöser-Datei mit dem vorhandenen Schlüssel | Claude, in derselben Runde |
 | Swift 6.4.3 und K0 grün | ChatGPT | Paket r2; K0 am 15.12. grün, 304 von 304 | Claude (A133-ORACLE-INSTALL/r2) |
-| Lebenszeichen und Stopp-Datei | ChatGPT | drei neue Felder im Lebenszeichen, Stopp-Datei im Stopp-Auftrag | — |
+| Lebenszeichen und Stopp-Datei | ChatGPT | drei neue Felder im Lebenszeichen, Stopp-Datei im Stopp-Auftrag; gemeinsamer Rechen-Riegel im alten Läufer; L4 mit kurzer Sperre auch für den Ergebnis-Push | — |
 | Abläufe im privaten Repo | Claude | `oracle-kampagne.yml` mit Start, Kampagnen, Bremsen, Ergebnis und Rückkanal; `oracle-probe.yml` für Hallo-Lauf und Abbruch-Test | ChatGPT, eine Runde, blockiert nichts |
 | Kampagnen-Skripte und Ergebnisformat | Claude | K0, K2, K6, K5 mit Messung; Leser getestet gegen den echten K0-Bericht | — |
 | Funde auswerten und beheben | Claude (Bau-Strang) | folgt dem Rückkanal, stellt nach, behebt über die normalen Tore | wie jede App-Änderung |
@@ -252,23 +254,39 @@ Die Anbindung geht in vier Stufen in Betrieb; jede startet von selbst, sobald di
 | Stufe | Was passiert | Abnahme, prüfbar | Dauer (Schätzung) |
 | --- | --- | --- | --- |
 | 0 Voraussetzung | Swift 6.4.3 läuft auf Oracle (Paket r2), K0 ist grün (beides erledigt 15.12.); die Queue ist geräumt; im Gedächtnis des alten Läufers ist Platz für den Einrichtungsauftrag | K0 304 von 304 Fällen grün (erfüllt) | erledigt |
-| 1 Probe | Fuchs erzeugt den Einmal-Code, ChatGPTs Auftrag meldet den Läufer an; Claudes `oracle-probe.yml` macht einen Hallo-Lauf, einen Abbruch-Test und einen Wiederanlauf-Test | 3 grüne Hallo-Läufe mit Architektur, Kernen, Swift-Version und freiem Platz; Abbruch wirkt in unter 1 Minute ohne Reste; Wiederanlauf in unter 2 Minuten | wenige Minuten Serverzeit |
+| 1 Probe | Fuchs erzeugt den Einmal-Code, ChatGPTs Auftrag meldet den Läufer an; Claudes `oracle-probe.yml` macht einen Hallo-Lauf, einen Abbruch-Test mit hängendem Kindprozess, einen Ausfall- und Wiederanlauf-Test, einen Auslöser-Push und einen Probe-Kommentar im Rückkanal | 3 grüne Hallo-Läufe mit Architektur, Kernen, Swift-Version und freiem Platz; Abbruch wirkt in unter 1 Minute ohne Reste; Wiederanlauf in unter 2 Minuten; der Auslöser-Push startet genau einen Lauf, keine doppelte Annahme, UNKNOWN nie grün; ersetzt die Verbindungsprobe A133-GIT-CI | wenige Minuten Serverzeit |
 | 2 Pilot | Wächter an; sein Merkstand wird einmal geleert, damit er den aktuellen App-`main` neu meldet (der Bau ruht gerade); K0 und ein K2-Block mit 1.000 Seeds laufen von selbst; ein Probe-Fund testet den Rückkanal | Kette ohne Mensch, Start unter 5 Minuten; Ergebnis in `stand.json` und Morgenbericht; Probe-Fund erreicht Claude in unter 5 Minuten | 1 Tag |
 | 3 Betrieb | jeder neue App-`main` startet K0 und den Kampagnenplan; nachts läuft fort, was offen ist | wöchentliche Kennzahl: Läufe, Läufe ohne echtes Ergebnis (höchstens 1 von 10), Zeit vom Merge bis zum Ergebnis, Funde | dauerhaft |
 | 4 Umzug | ChatGPT richtet vor dem 06.01.2027 den Always-Free-Nachfolger mit demselben Läufer und Wächter ein; der Ablauf schaltet den Ort um | K0 auf dem Nachfolger grün, A2 danach ohne Läufer | wann Fuchs P3 entscheidet |
 
 Von Fuchs' Ja bis zum Pilot rechnet Claude mit frühestens einem halben Tag, wahrscheinlich 1 bis 2 und spätestens 4 Tagen. Es hängt an ChatGPTs Gegenlesen, an der Prüfrunde für den Einrichtungsauftrag, an ChatGPTs Takt und daran, wann Fuchs den Einmal-Code erzeugt.
 
+## Gegenprüfung durch ChatGPT
+
+ChatGPT hat den Plan am 15.12. in einer Runde unabhängig gegengelesen und denselben Weg D1 und E empfohlen ([Prüfbericht](https://github.com/fuxinger/Albumist-Research/blob/db1e52b41f6c2193f2a7e8461363165a315ebc98/governance/A136_ORACLE_GITHUB_REVIEW_20261215.md)). Alle Funde sind eingearbeitet; keiner hält die Freigabe auf. Danach hat ChatGPT die übrige Infrastruktur auf diesen Weg abgestimmt ([Gesamtabgleich](https://github.com/fuxinger/Albumist-Research/blob/cd952117957d20d8b01741220a08809e69a3c6cd/governance/A136_INFRA_GESAMTABGLEICH_20261215.md)); Ergebnisvertrag und Bau-Zwischenspeicher im Ablauf folgen ihm.
+
+| Fund | Worum es geht | So steht es jetzt im Plan |
+| --- | --- | --- |
+| F1 (klein) | Einmal-Code für die Anmeldung des Läufers | nie öffentlich, nie im Protokoll, nach der Anmeldung gelöscht, nach 1 Stunde wertlos; kein Hindernis |
+| F2 | nie zwei Rechenwege zugleich, echter Not-Aus, genug freier Speicher | gemeinsamer Rechen-Riegel mit dem alten Läufer; Stopp-Datei und Frist zwischen den Blöcken; Prozessgruppe nachgewiesen leer; Abbruch unter 8 GB freiem Speicher; kurze Sperren auch beim Ergebnis-Push |
+| F3 | der Läufer ist keine abgeschottete Umgebung | eigenes Label; nur die zwei geprüften Abläufe von `main` des privaten Repos; nie Läufe aus fremden Pull Requests; feste Kampagnenwahl, volle Commits, kleinste Rechte |
+| M1 | ein Auslöser zählt erst, wenn er angenommen ist | Versuchsnummer und Bestätigung in `stand.json`; begrenzte Neumeldung; Abruf-Aufträge gehen nie verloren |
+| M2 | Einrichtung ohne Root | geprüfte Release-Datei mit Prüfsumme, Probe vor dem Start, Ersatz für fehlende Bibliotheken, Git aus dem Nutzerverzeichnis |
+| M3 | fester Ergebnisvertrag | feste Felder je Ergebnis; Bau- und Testzeit getrennt; fehlt das Ende, gilt der Lauf als unklar, nie als grün; ein Kommentar je Fund |
+| M4 | Kosten bleiben 0 | keine Artefakte, kein GitHub-Cache, kein Rückfall auf GitHub-Rechner; Netzweg des Nachfolgers vorher in der Konsole prüfen; Umzug nicht Teil dieses Ja |
+| M5 | Reihenfolge der Stufen | die Probe von A136 ersetzt die Verbindungsprobe A133-GIT-CI; erst Anmeldung, dann Stopp und Neustart, dann eine kurze Kampagne, dann alle |
+| Klein | keine Konto- und Guthabenwerte öffentlich | diese Kopie nennt sie nicht; sie stehen nur im Dokument für Fuchs |
+
 ## Freigabeliste für Fuchs
 
-Für den ganzen Weg bis zum Betrieb braucht es ein Ja mit der ID A136-ORACLE-GITHUB/r1 in beiden Kanälen, einen Einmal-Code und zwei Einstellungen. Den Rest machen ChatGPT und Claude. Vorher liest ChatGPT das Dokument einmal gegen, und Claude arbeitet die Funde ein. Das Ja darf auch schon vorher kommen, denn jede Stufe startet erst nach ihrer Abnahme.
+Für den ganzen Weg bis zum Betrieb braucht es ein Ja mit der ID A136-ORACLE-GITHUB/r1 in beiden Kanälen, einen Einmal-Code und zwei Einstellungen. Den Rest machen ChatGPT und Claude. ChatGPTs Gegenprüfung ist eingearbeitet; jede Stufe startet erst nach ihrer Abnahme.
 
 - [ ] **Ja im Claude-Strang** (dieser Strang oder der Fragen-Strang), wörtlich:
 
   „Ja zu A136-ORACLE-GITHUB/r1 mit Pilot-Ja: Läufer und Wächter auf Oracle, Abläufe im privaten Logs-Repo, Probe, Pilot und Betrieb wie im Dokument; jede Stufe startet nach bestandener Abnahme; gilt bis 06.01.2027, 23:59 Uhr.“
 - [ ] **Derselbe Satz im ChatGPT-Chat.** Dort handelt ChatGPT auf dem Server; ein Ja gilt nur im Kanal der Seite, die handelt.
 - [ ] **Einmal-Code erzeugen**, sobald ChatGPT „bereit“ meldet: GitHub → `Albumist-Research-Logs` → Settings → Actions → Runners → New self-hosted runner → Linux, ARM64. Den Code aus der Zeile `./config.sh … --token …` in den ChatGPT-Chat kopieren; er gilt 1 Stunde.
-- [ ] **Logs-Repo für alle Claude-Stränge freigeben:** Projekt-Einstellungen → Repositories → `fuxinger/Albumist-Research-Logs` hinzufügen. Dann lesen Claude-Stränge Ergebnisse und folgen dem Rückkanal.
+- [ ] **Logs-Repo für alle Claude-Stränge freigeben:** Projekt-Einstellungen → Repositories → `fuxinger/Albumist-Research-Logs` hinzufügen. Dann lesen Claude-Stränge Ergebnisse und folgen dem Rückkanal; die Abläufe ändert nur der Strang „Oracle-Anbindung“.
 - [ ] **Ausgabenlimit prüfen:** GitHub → Einstellungen → Abrechnung → Budgets: für Actions 0 € mit Stopp, falls noch nicht gesetzt.
 - [ ] **Später (P3):** Nachfolger auf Always Free und Umzug vor dem 06.01.2027; den Zeitpunkt bestimmt Fuchs.
 
@@ -276,7 +294,7 @@ Für den ganzen Weg bis zum Betrieb braucht es ein Ja mit der ID A136-ORACLE-GIT
 
 ## Quellen
 
-Abgerufen am 15.12.2026; K0-Abnahme von ChatGPT in Research-main @27f3828; Repo-Stände Research-`main` @a4d5e08 und App-`main` @07cfa17.
+Abgerufen am 15.12.2026; K0-Abnahme von ChatGPT in Research-main @27f3828, Gegenprüfung @db1e52b, Gesamtabgleich @cd95211; Repo-Stände Research-`main` @a4d5e08 und App-`main` @07cfa17.
 
 **GitHub**
 
