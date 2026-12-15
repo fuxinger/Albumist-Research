@@ -323,3 +323,7 @@ Fuchs direkt: exakt @e2b3d73, Worker @eef727c/a0691bce, Adapter und Stop/Finish 
 ### 23.18 A136 Gegenprüfung und Klingel-Livebefund
 
 [Prüfbericht](../governance/A136_ORACLE_GITHUB_REVIEW_20261215.md): D1+E als Ziel empfohlen, F1 sicherer Bootstrap ohne Klartexttoken in Git, F2 ein Compute-Claim/Not-Aus, F3 nur geprüfte private Workflows; M1–M5 Betriebsfunde. A136 nicht gestartet; L4 und alte Queue bleiben getrennt. Klingel-Push-Lauf 49448984424 rot (Versand unklar, HTTPError), sperrt bis zum geregelten Neustart; kein Wiederholen. A135 erster Schreibbeleg vorhanden. Keine neue Freigabe, kein Queue-Eintrag.
+
+### 23.19 A136 Infrastruktur-Gesamtabgleich und Klingel
+
+[Gesamtabgleich](../governance/A136_INFRA_GESAMTABGLEICH_20261215.md): ein privater Runner für Kampagnen, alte Queue Notweg, A133-Linkprobe nach erfolgreichem A136-Transport ersetzen. A130/A135 fachlich behalten, MC read-only, Apple nativ, Spezialanbieter nur nach Bedarf. A136 nicht freigegeben/aktiviert. Fuchs direkt A128-K/r2 Entsperrung/Neustart freigegeben; PR #5 entsperrt (success:true), echter Neustart mangels workflow_dispatch-Tool noch offen; manueller Start mit altem Startpunkt, trocken=false, danach Bot- und Laufbeleg. Keine Wiederholung des roten Laufs. Bestehende Fristen/Bau-Stopp unverändert.

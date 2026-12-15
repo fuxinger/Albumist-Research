@@ -55,3 +55,7 @@ Das Ende ist das frühere der beiden Rahmen-Enden (Claude-Strang 21.12. 16:23, C
 ## Abnahme K2b
 
 Gezielte Nachprüfung 14.12.2026 21:36 MEZ: letzte Remote-main-Abfrage nach Lauf-Historie, danach frische Uhr und lokale Prüfungen; bei Kopfwechsel kein POST. Beide SHA-256 aus den abgerufenen Dateien unabhängig berechnet, stimmen. Fünf neue Regressionstests gelesen (74 grün und fünf Mutationen rot laut Claude, nicht selbst ausgeführt). PR #5 offen, Entwurf, gesperrt; ein A130/r2-Rückmeldekommentar von fuxinger, kein Bot-Merkpunkt; Startpunkt weiterhin durch Claude nach Merge. Live-Wake und tatsächlicher Ressourcenverbrauch offen; Takt bleibt parallel. Kein manueller Workflow-Start, kein S0, kein Dauerbetrieb. Entfernen der Zeitplandatei nach Pilot bleibt Pflicht. Unvermeidbarer Rest zwischen letzter Kopfprüfung und POST bleibt. P1-Beleg aus Claudes API-Prüfung und Fuchs' Bestätigung, nicht erneut unabhängig abrufbar.
+
+## Wiederanlauf 15.12.2026 — direkte Freigabe und Teilerfolg
+
+Fuchs im ChatGPT-Chat: „Ja zu A128-K/r2: PR #5 entsperren und Klingel neu starten“. Entsperraktion PR #5 von GitHub erfolgreich bestätigt, Neustart noch nicht ausgeführt: Connector bietet keinen neuen workflow_dispatch mit Eingaben; ein Re-run ist nach geprüftem Code ausdrücklich ungeeignet. [Ausführung, Wiederanlaufpunkt und Abnahme](../governance/A136_INFRA_GESAMTABGLEICH_20261215.md#6-a128-kr2--ausgeführte-reparatur-und-verbleibender-neustart). Kein Ablaufcode/Hash/Frist-Wechsel.
