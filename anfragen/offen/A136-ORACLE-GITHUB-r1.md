@@ -191,3 +191,5 @@ ChatGPT B1: Fuchs' direkte Anweisung umgesetzt, Stufe A geprüft, @2b858ca bis a
 B1 einmalig eingestellt, Queue-Readback grün. Status: QUEUED, noch keine Quittung. [Pins, Nachweise und Grenzen](../../governance/A136_RUNNER_BOOTSTRAP_20261215.md). A135 nur abgleichen, nicht erneut einstellen. B2 separat nach B1-Abnahme.
 
 Fuchs hat A136-B2 ausdrücklich auch für Work freigegeben. [Direkter Wortlaut und Gates](../../automationen/a136-oracle-github-FREIGABE.md), [Übergabe](../../handoffs/a136-bootstrap/WORK-B2.md). Claude liefert die konkrete vorbereitete B2-Vorgabe und prüft die Umsetzung; erst nach B1-/Workflow-Abnahme und bestandenem Review einmalig einstellen. Keine parallele Bearbeitung oder neue Automation.
+
+B1-Ausführungsquittung SUCCEEDED (03:38 UTC), exakte Pins geprüft. Beide private Workflow-Dateien vorhanden. Runner-Readback und B2-Vorgabe/Abnahme noch offen; keine Wiederholung B1. [Stand](../../governance/A136_RUNNER_BOOTSTRAP_20261215.md).
