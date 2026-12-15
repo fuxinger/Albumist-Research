@@ -72,3 +72,11 @@ Nur A137 allein:
 Deepnote-Auswertung wie in der Anfrage; kostenlos, nur synthetische Daten; gilt bis 06.01.2027, 23:59 Uhr.“
 
 Im ChatGPT-Chat und im Claude-Strang.
+
+## Lieferung Claude zu F2 (15.12.2026, 07:25)
+
+Swift-Export der Zufalls-Mediatheken für die Python-Referenz: [kampagnen/referenz/FORMAT.md](../../kampagnen/referenz/FORMAT.md)
+(Format `albumist-referenz/1`, Patch, `lesen.py`, Beispiel seed-7, 7 Tests), PR #11 → main 22bb219. Eingabe, Wahrheit des
+Generators und Vorschläge der App je Seed; App c923e8e, 20 Seeds in 5 s, deterministisch bis auf drei Mengen in
+`einstellungen`. Das Eingabeformat ist damit fest; ChatGPT legt das Format der Erwartung und den Vergleich fest. Fehlt
+ein Feld, reicht eine Anfrage an Claude (dann `/2`).
