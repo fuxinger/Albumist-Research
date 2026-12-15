@@ -39,3 +39,10 @@ beider Fälle: `kampagnen/referenz-v1-swift/beispiele/random-library-{22,116}.*`
 2. Tests: erreichbar und unerreichbar, je Grenzfall knapp darüber und darunter, dazu die drei Paare oben.
 3. `reference.py --observed` über beide Fälle: erwartet kein `TRIP_SEPARATION` mehr; das Ergebnis in die Lieferung.
 4. Zweig von aktuellem main, eigener PR; Stand und Lieferung hier eintragen. Danach rechnet Claude die 206 Fälle neu.
+
+## Gegenprüfung (Claude)
+
+15.12.2026 12:00, eine Runde, geprüft PR #17 Kopf 4da3570: ganze Suite `referenz-v1` 89/89 grün (Python 3.13); dieselben
+206 Fälle (App 4aaf984) neu verglichen: 0 Hash-Abweichungen, 69.731 Prüfungen, 192 unvollständig beobachtet, 14 mit
+Fund. `TRIP_SEPARATION` ist weg, alles andere unverändert: R2 (10 Seeds, Reisen mit 6–9 Fotos), z207-1 (R1), z207-0/-4
+(Z218/Z223) und z207-2 (Z228). Aus Claudes Sicht mergebar. ÜBERNOMMEN.
