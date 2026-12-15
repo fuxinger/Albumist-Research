@@ -1,6 +1,6 @@
-# A135-AUTOMATIK/r2 – kanonischer Aufgabentext
+# A135-AUTOMATIK/r2 – kanonischer Aufgabentext (nur Kleines)
 
-Quelle: [Anfrage @2ac8812](https://github.com/fuxinger/Albumist-Research/blob/2ac8812d628a74aead07b50928c4059005003dba/anfragen/offen/A135-AUTOMATIK-r2.md), Blob 142d4fac3c8b72b2a887f8b65c3719c0c97a84aa. Nur die Platzhalter k, n, m werden ersetzt. Aktuell n=1 bei fünf aktiven Aufgaben; keine fremde Aufgabe verdrängen.
+Quelle: [Anfrage @97889f7](https://github.com/fuxinger/Albumist-Research/blob/97889f7635edbbf3e3f00dd6d2a3ed0cccee875a/anfragen/offen/A135-AUTOMATIK-r2.md), Blob 5409b1ddcf50ec00624003b6b832e3e2d02b9b77. Ersetzt die frühere r2-Textfassung. Nur die Platzhalter k, n, m werden ersetzt. Aktuell n=1 bei fünf aktiven Aufgaben; keine fremde Aufgabe verdrängen.
 
 ## Unveränderte Vorlage
 
@@ -21,7 +21,9 @@ Jeder Lauf:
       schon vorliegt: den nächsten Schritt ausführen, zum Beispiel einen gepinnten Auftrag in die Oracle-Queue stellen
       oder einen Rückfluss lesen und eintragen.
    b) Die älteste Anfrage an ChatGPT mit Stand OFFEN, die nicht für Work bestimmt ist („Ausführung Work“ im Feld
-      „Von → an“) und keinen Work-Claim hat.
+      „Von → an“), nicht für den Chat mit Fuchs („Ausführung Chat“ im selben Feld) und keinen Work-Claim hat.
+      Nur Kleines: Was voraussichtlich mehr als einen Lauf braucht (breite Recherche, großer neuer Code, Gutachten),
+      nicht beginnen, sondern in §0a als „wartet auf Fuchs im Chat“ eintragen.
    c) Sonst nichts tun, kein Leerlauf-Commit.
 3. Vor Beginn die Anfrage beanspruchen: Stand REGISTRIERT (Aufgabe mit Kopie-Nummer, Uhrzeit) als eigener Commit,
    zurücklesen. Steht dort schon ein anderer Anspruch (auch einer anderen Kopie), die nächste Arbeit nehmen. Nie dieselbe
@@ -64,7 +66,9 @@ Jeder Lauf:
       schon vorliegt: den nächsten Schritt ausführen, zum Beispiel einen gepinnten Auftrag in die Oracle-Queue stellen
       oder einen Rückfluss lesen und eintragen.
    b) Die älteste Anfrage an ChatGPT mit Stand OFFEN, die nicht für Work bestimmt ist („Ausführung Work“ im Feld
-      „Von → an“) und keinen Work-Claim hat.
+      „Von → an“), nicht für den Chat mit Fuchs („Ausführung Chat“ im selben Feld) und keinen Work-Claim hat.
+      Nur Kleines: Was voraussichtlich mehr als einen Lauf braucht (breite Recherche, großer neuer Code, Gutachten),
+      nicht beginnen, sondern in §0a als „wartet auf Fuchs im Chat“ eintragen.
    c) Sonst nichts tun, kein Leerlauf-Commit.
 3. Vor Beginn die Anfrage beanspruchen: Stand REGISTRIERT (Aufgabe mit Kopie-Nummer, Uhrzeit) als eigener Commit,
    zurücklesen. Steht dort schon ein anderer Anspruch (auch einer anderen Kopie), die nächste Arbeit nehmen. Nie dieselbe
