@@ -5,7 +5,7 @@ ID: A137-ERREICHBAR/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Lead: ChatGPT (Referenz)
 Klasse: A
-Stand: ÜBERNOMMEN (PR #17; Gesamtlauf offen)
+Stand: REGISTRIERT (Aufgabe Kopie 1, 15.12.2026 12:34:27 MEZ; Rückfluss)
 Zeit und Basis: 15.12.2026 11:40, Research-main @a8a74cf; Fälle auf claude/a137-erreichbar-faelle @3786f9b
 Freigabe: keine nötig (Klasse A Punkt 2: Referenz und Tests mit synthetischen Daten, ohne externe Jobs)
 Frist: nächster Work-Lauf; Stopp: jederzeit
