@@ -11,8 +11,8 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 
 | Nr | Entscheidung | Empfehlung | Seite |
 |---|---|---|---|
-| 1 | Bau ruht seit 03:49 (#134 in main c923e8e); startet laut Fuchs 05:15 neu, sobald die A136-Probe grün ist | nichts zu tun | — |
-| 2 | A136: B1 angemeldet (04:38), B2 bei Work, dann Probe. [A137](anfragen/offen/A137-VERBUND-r1.md) und R-FORSCHUNG frei in beiden Kanälen (05:07, 05:11) | nichts zu tun | — |
+| 1 | Bau läuft wieder seit 06:09 (Fuchs „Ja“, vor der Wächter-Selbstkontrolle 06:30; bis dahin kein Merge nach App-main) | nichts zu tun | — |
+| 2 | A136: B2 eingestellt (05:54) und abgenommen (@0c31eef), Probe grün bis auf Wächter-Selbstkontrolle 06:30. [A137](anfragen/offen/A137-VERBUND-r1.md) frei, Kampagne Linux nach der Abnahme | nichts zu tun | — |
 | 3 | P3 Oracle: Werte da (Fuchs 18:08): kostenlose Testphase bis 08.01.2027, 12,16 € von 250 € verbraucht | Hauptserver bis dahin fürs Testen, nie hochstufen; Nachfolger auf Always Free vor dem 08.01. (ChatGPT); P3 Anfang Januar | beide |
 | 4 | Testdaten echter Reisen: nichts hochladen (A126-R10/r2: Datei-Weg verworfen) | nichts tun; Claude schlägt einen Test nur auf dem iPhone vor | Claude |
 | 5 | App-Repo privat (Fuchs 04:11) | erst nach gelösten Mac-Läufen (privat 190 Mac-Min./Monat, Bedarf ~1.400/Tag) | Claude |
@@ -85,6 +85,7 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Ältere Zeilen wörtlic
 | 15.12. 05:41 | „Das Limit in work steht jezt schon bei 25% … Größere Sachen dann über den Chat. Evtl mehr Vorbereitung“ | Work-Limit | Work nur kleine, vorbereitete Schritte (Pins, Einstellen); Gegenlesen und Größeres an den Chat |
 | 15.12. 05:43, 05:48 | „Kann man den Chat noch mehr gleiche Aufgaben geben um öfter zu reagieren?“, „Ok, dann nur kleines“ | [A135/r2](anfragen/offen/A135-AUTOMATIK-r2.md) | Stundenaufgabe nur Kleines; Kopien und Regel mit Ja zu A135/r2 im ChatGPT-Chat |
 | 15.12. 05:49, 05:51 | „Das muss viel besser laufen. So verbrauche ich nur Limit“, „Ja, mach das immer“ | Work-Weg | Tests und Gegenlesen vorher bei Claude; Work nur Pins prüfen und einstellen, mit „Aufwand für Work“ |
+| 15.12. 06:00, 06:09 | „Noch irgenwas längeres für den Chat“; „Ja“ (Bau schon vor 06:30 starten) | A137, Bau | Chat baut die Python-Referenz (A137 Punkt 2, Format v1 zuerst); Bau-Go 06:10 |
 | 15.12. 04:54 bis 05:15 | „Die angebunden Systeme an Oracle … sinnvoll nutzen“, „Ja zu A137-VERBUND/r1“, dann „Ja zu R-FORSCHUNG/r1 und A137-VERBUND/r1: … keine privaten Fotos oder Daten.“ | A137 | frei in beiden Kanälen (ChatGPT 05:07 @4103826); Claude baut die Linux-Kampagnen |
 | 15.12. 04:12 | „Ja zu A136-ORACLE-GITHUB/r1 mit Pilot-Ja: …; gilt bis 06.01.2027, 23:59 Uhr.“ | A136 | Claude-Kanal bestätigt (ChatGPT-Chat: Block @7b20afd) |
 | 15.12. 03:06 bis 03:34 | „Ich brauche eine Ausarbeitung … Anbindung an Oracle …“, „Keine unnötigen Grenzen mehr“, „Gegenlesen kann auch chatgpt“ | [A136](anfragen/offen/A136-ORACLE-GITHUB-r1.md) | jede Grenze braucht einen Grund; ChatGPT liest gegen; Umsetzung erst mit Ja zu A136 |
