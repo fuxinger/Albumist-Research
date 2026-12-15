@@ -144,5 +144,15 @@ class RpmTests(unittest.TestCase):
         a.package_paths('/usr/include/sqlite3.h\n/usr/lib64/libsqlite3.so')
         for name in ['../bad','/usr/../bad','/etc/passwd','usr/lib']:
             with self.assertRaises(a.Blocked):a.package_paths(name)
+    def test_clang_cfg_reaches_manifest_link(self):
+        # F2: SwiftPM links Package.swift without -X flags; the config next to clang carries lld and the GCC prefix.
+        with tempfile.TemporaryDirectory() as d:
+            b=pathlib.Path(d)/'bin';b.mkdir();prefix=pathlib.Path(d)/'rpm-prefix'
+            cfg=a.write_clang_cfg(b,prefix)
+            self.assertEqual(cfg.read_text().splitlines(),['-fuse-ld=lld','--gcc-toolchain='+str(prefix/'usr')])
+            with self.assertRaises(a.Blocked):a.write_clang_cfg(b,prefix)
+    def test_source_compiles(self):
+        # F1: the r2 candidate @9375cc2 did not parse (line 249); guard the whole file.
+        import ast;ast.parse(pathlib.Path(a.__file__).read_text())
 if __name__=='__main__':unittest.main()
 
