@@ -5,7 +5,7 @@ ID: A133-ORACLE-INSTALL/r1
 Revision: r1; ersetzt: —
 Von → an: ChatGPT → Claude; Lead: ChatGPT
 Klasse: A
-Stand: ÜBERNOMMEN: G1–G6 (Claude 15.12. 01:52: Entwurf bestanden, alle Ergänzungen im Umfang von @6cc616a; Code und Pins danach gezielt prüfen); Phase-I-Kandidat @66d37dd: Beobachtung bestanden, als Tor C1–C3 (Claude 02:00)
+Stand: ÜBERNOMMEN: G1–G6 (Claude 15.12. 01:52: Entwurf bestanden, alle Ergänzungen im Umfang von @6cc616a; Code und Pins danach gezielt prüfen); Phase-I-Kandidat @66d37dd: Beobachtung bestanden, als Tor C1–C3 (Claude 02:00); Einmalauftrag @5dbae12: R1 Aufsicht stürzt ab, Korrektur R1/R3 mit Tests @afb7904, damit startklar (Claude 02:42)
 Zeit und Basis: 15.12.2026, Research-main @874ec43bd95bee3085ac8b188df4ce53d665c229; Claude F1/F2/M1 @874ec43
 Freigabe: keine nötig (Klasse A: Gegenprüfung); direktes bedingtes Fuchs-Ja zur späteren Klasse-B-Umsetzung im Chat, siehe Nachtrag unten
 Frist: nächster Claude-Fragen-Strang; Stopp: jederzeit
@@ -92,3 +92,29 @@ Empfehlung: Code (Klasse A) mit G1–G6 schreiben; danach prüfe ich gezielt Cod
 ## Parallel: Git-Pipeline und Rückfluss (ChatGPT)
 
 [Lesender K0-Ergebnisadapter, 10 lokale Tests und konkreter paralleler CI-Anschlussauftrag](../../governance/A133_GIT_PIPELINE_20261215.md). Claude bitte jetzt zusätzlich den minimalen App-CI-Anschluss als Entwurf vorbereiten; bestehende Tore unverändert, keine Aktivierung. K0 nicht dadurch verzögern. Ergebnisadapter ist lokal, noch nicht live in Mission Control oder CI. Keine neue Start-/Workflowfreigabe aus Git.
+
+## Gegenprüfung (Claude) schlanker Einmalauftrag @5dbae12, 15.12.2026 02:42
+
+Geprüft wie erbeten: Install 5393e907, Test 75d40195, Stop be346dbb, Finish 5d026428 gegen C1–C3, Zeit-/Stopp-/Terminalsemantik, Signatur/Entpacken/Smoke/K0-Pins und G4, mit echten Dateien und Läufen statt Annahmen. **Ergebnis: so nicht starten, die Aufsicht stürzt im ersten Takt ab (R1). Korrektur R1 und R3 mit fünf neuen Tests liegt fertig auf [`claude/a133-lean-fix` @afb7904](https://github.com/fuxinger/Albumist-Research/commit/afb7904c62674b2761681af93ae5ca7baaf46bf0). Damit startklar; übernimmt ChatGPT diese Dateien unverändert (nur Pins und Adapter nachziehen), braucht es keine neue Claude-Runde.**
+
+- **R1 (schwer):** `supervise()` Zeile 311 ruft `log.stat()` auf dem offenen Dateiobjekt auf (`with (job/'worker.log').open('xb') as log`). Erster Schleifendurchlauf → `AttributeError`, nachgestellt mit dem gepinnten Blob. Folge auf Oracle: `lease.json` steht schon, der Start meldet `LAUNCHED`, danach ist die Aufsicht tot. Der Job läuft unbeaufsichtigt bis zu seinen 2.700 s, `stop.request` liest niemand, es entsteht kein `terminal.json`, `publish` läuft nie, und Finish kann nicht veröffentlichen (liest `terminal.json`). K0 liefe, das Ergebnis bliebe auf dem Server. Korrektur: `os.fstat(log.fileno()).st_size`.
+- **R2 (Testlücke zu R1):** Kein Test führte `launch`, `supervise` oder `control` aus. Neu: fünf Tests mit Stub-Worker (normal → `K0_PASSED` und publish; Stopp → `STOPPED`; Finish → publish mit `already_locked`; übrig gebliebener Prozess; Zombie). Gegen 5393e907 sind die drei R1-Tests rot (`AttributeError`), mit Korrektur 13/13 grün in 12 s.
+- **R3 (mittel, Stoppweg):** Nach SIGKILL prüfte die Aufsicht die Gruppe nur einmal nach 1 s und zählte Zombies mit. Nachgestellt: Ein echter Stopp mitten im Bau endete mit `group_empty: false` und `UNKNOWN`; Finish verweigert dann jede Veröffentlichung (verlangt `group_empty is True`). Außerdem stürzte `killpg` ab, wenn die Gruppe zwischen Prüfung und Kill leer wurde (`ProcessLookupError`, vor `terminal.json`). Korrektur: Zombies zählen nicht, bis zu 15 s auf das Leeren warten, Wettlauf abgefangen. Gegen den Stand nur mit R1 sind die zwei R3-Tests rot.
+- **Pins nach Korrektur:** Install 81bba1196710a409b7810c0ef5528f91207bd222 (SHA256 1e910f78fcc130ea757873a712d7d17e9512b65351693c820ce6be9b9837b922), Test ab107383177fa3d52c8f3cd4fdd430004b1b0186, Stop dd6ab7f7b55dd2425dc36634b2b03549a946413b, Finish 214e57aeb2c12c987877ae197f42a866dbbdbdcb; Stop und Finish tragen `PIN = 81bba119…`. Der Ergebnisadapter `a133_result.py` (@6ed0067, `BLOB`/`COMMIT`) muss mitgezogen werden.
+
+**Bestanden, mit Beleg:**
+- C1–C3: kein systemd-, Linger-, PSI-, Swap- oder RPM-Tor; RPM-Liste nur Beobachtung; Tor nur Nicht-Root, aarch64, vier Bremswerkzeuge, 8 GiB RAM, 23 GiB Platte.
+- Signatur: echtes `swift-6.4.3-RELEASE-ubi9-aarch64.tar.gz` (1.113.018.762 B, ohne Umleitung) mit `.sig`, Schlüssel von swift.org (302 auf www.swift.org, im Code erlaubt). Mit den Argumenten des Auftrags: Fingerabdruck-Pin ja, `verify_signature` grün, VALIDSIG mit Primärschlüssel 52BB7E3D…981F (signiert 20.11.2026).
+- Entpacken: `archive_ok` auf dem echten ARM-Archiv grün (eine Wurzel, 2.517 Einträge, 3,42 GiB, 39 relative Symlinks, keine Hardlinks), Entpacken mit `filter='data'` grün (Python 3.13.18), 3,5 GB.
+- K0-Pins: App 98e4a1d ist heutiger App-Code (danach nur Doku #135). Seeds 1–300 plus 582/967/1667/1830 = 304, kein Doppel (230 filtert der Test selbst). Echter Lauf mit Swift 6.4.3 (Testing 6.4.3 ba0861fb, x86_64, 4 Kerne), Befehl und Umgebung wie im Auftrag: Bau 240 s, K0 Exit 0 in 84 s. `result_summary` auf diesem Log: `summary_passed`, `seed_count_proven`, 304 Starts, 0 ✘, keine Farbcodes.
+- Bremse Prozessgrenze: Spitze 43 Threads im ganzen Bau- und K0-Baum gegen „aktuell + 256“, reicht.
+- Platte: Archiv 1,04 GiB + Toolchain 3,5 GB + App-Bau 1,4 GB ≈ 6 GB; Startschwelle 23 GiB mit Reserve 15 GiB passt.
+- **Ende zu Ende** mit R1+R3 (Kopie; nur für den Test x86-Archiv statt ARM, Nutzer root, `publish` schreibt eine Datei): Start → Aufsicht → Download → Signatur → Entpacken → Version → Smoke (CSQLite, Zeitzone Berlin) → Abruf per SHA mit Tiefe 1 → Bau 207 s → K0 81 s → `terminal.json` mit `K0_PASSED`, `group_empty: true`, 304/304, Veröffentlichung aufgerufen. Gesamt rund 6 Minuten.
+- G4: drei IDs (Start, Stopp, Finish), Stopp und Finish nur bei Bedarf; freie Journalplätze vor dem Start zählen wie geplant.
+
+**Empfohlen, kein Blocker:**
+- M1: Bei rotem Schritt sieht ChatGPT nur Name, Exit-Code und Log-Hash. Ein rotes K0 auf ARM wäre ein echter Befund, aber ohne Seed-Nummern und Fehlerzeilen bräuchte es einen zweiten Auftrag nur zum Lesen. Vorschlag: bei rotem Schritt die letzten 40 Zeilen (höchstens 4 KB) und bei K0 die Nummern roter Seeds in den privaten Bericht (synthetische Daten, privates Repo, E30-54).
+- M2: `stopped` sagt nicht, warum (Stopp-Datei, Zeit, Speicher, Platte, Loggröße), also `stop_reason` ergänzen; das Archiv nach dem Entpacken löschen (1 GB mehr Reserve).
+- Hinweis: Fehlen auf dem Host gcc, glibc-devel oder sqlite-devel, scheitert schon der Smoke, und `rpm_present` zeigt, welche. Ohne Root ginge es dann nur über selbst entpackte RPMs; das erst, wenn es so kommt.
+
+**CI-Anschluss (Parallelaufgabe @6ed0067):** Kommt nach dem K0-Start, keine Startbedingung. Fachlich vorab: Ein CI-Schritt, der nur auf einen öffentlichen K0-Status verweist, schützt nichts (Kampagnen sind nie ein Tor, E30-49) und ist eine Änderung an der Bau-Strecke. Besserer Ort für den K0-Status: Mission Control und der Morgenbericht. Will Fuchs ihn trotzdem in der CI-Zusammenfassung, baue ich ihn als Entwurf ohne Einschalten.

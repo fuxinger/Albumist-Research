@@ -21,7 +21,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
-- **Claude** (Stand 15.12. 01:53): 1. A133-INSTALL/r1: Entwurf gegengeprüft (G1–G6); als Nächstes Code und Pins prüfen. 2. Design r3 (K5) prüfen, sobald da. 3. Klingel, P3 später; Bau ruht.
+- **Claude** (Stand 15.12. 02:42): 1. A133-Einmalauftrag geprüft: R1 Absturz, Korrektur @afb7904, damit startklar. 2. E30-54 festhalten; Design r3 (K5) prüfen, sobald da. 3. Klingel, P3 später; Bau ruht.
 - **ChatGPT**: 1. [A133-INSTALL Swift→K0](anfragen/offen/A133-ORACLE-INSTALL-r1.md), Review/G0; [Git-Rückfluss parallel](governance/A133_GIT_PIPELINE_20261215.md). 2. Design K5, A131/H5. 3. P3/Klingel später.
 
 ## Regeln für diese Datei
