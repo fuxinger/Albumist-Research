@@ -1,0 +1,144 @@
+{
+  "aggregate_check": {
+    "counter_count_matches": true,
+    "finding_set_matches": true,
+    "primary_count_matches": true,
+    "upstream_app_befund": true,
+    "upstream_rechnerfehler": true
+  },
+  "app_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "attempt": "1",
+  "counterprobe_only_findings": [
+    {
+      "arch": "arm",
+      "regression": true,
+      "seed": 230,
+      "stufe": "unbestätigt"
+    }
+  ],
+  "data_class": "synthetic_example",
+  "duplicate_files": 1,
+  "expected_primary_jobs": 3,
+  "findings": [
+    {
+      "arch": "x64",
+      "regression": true,
+      "seed": 582,
+      "stufe": "nur x64"
+    },
+    {
+      "arch": "x64",
+      "regression": false,
+      "seed": 100001,
+      "stufe": "bestätigt"
+    },
+    {
+      "arch": "x64",
+      "regression": false,
+      "seed": 100002,
+      "stufe": "nur x64"
+    },
+    {
+      "arch": "x64",
+      "regression": false,
+      "seed": 100003,
+      "stufe": "unbestätigt"
+    }
+  ],
+  "generator": {
+    "Sources/AlbumistTestSupport/Fixtures.swift": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "Tests/AlbumistEngineTests/LoadTests.swift": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "Tests/AlbumistEngineTests/RandomLibraryTests.swift": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "input_sha256": [
+    "0370234f39d08328d199d92a532b8e39d3a1172dbef851a0ce4c23314caf77ed",
+    "392ee2d4289c93a58772fed6824c7634014e3ae35acfc072527db13502083c7a",
+    "b437915df0b31ff3e1e80ef38d5e6400bd230b1426f4c79191eb82f794d0b5d8"
+  ],
+  "lanes": {
+    "arm": {
+      "attempted_seeds": 8,
+      "attempted_unresolved": 4,
+      "block_status": {
+        "gruen": 1,
+        "rechnerfehler": 1
+      },
+      "blocks_missing_case_count": 1,
+      "compute_seconds": 6,
+      "counter_block_status": {
+        "gruen": 1,
+        "rechnerfehler": 1,
+        "rot": 1
+      },
+      "counter_jobs": 1,
+      "counter_seconds": 5,
+      "error_categories": {},
+      "green_new_seeds": 4,
+      "incomplete_blocks": 1,
+      "jobs_observed": 1,
+      "max_child_rss_mb": 90,
+      "median_complete_block_seeds_per_second": 1,
+      "planned_seeds": 12,
+      "queue_wait_seconds": null,
+      "red_new_seeds": 0,
+      "regression_green": 5,
+      "regression_red": 0,
+      "regression_unique_observed": 5,
+      "reported_swift_cases": 9,
+      "resolved_new_per_compute_second": 0.6667,
+      "resolved_new_seeds": 4,
+      "seeds_in_received_ranges": 8,
+      "unattempted_received_or_planned": 4
+    },
+    "x64": {
+      "attempted_seeds": 12,
+      "attempted_unresolved": 8,
+      "block_status": {
+        "gruen": 1,
+        "haenger": 1,
+        "rot": 1
+      },
+      "blocks_missing_case_count": 1,
+      "compute_seconds": 22,
+      "counter_block_status": {},
+      "counter_jobs": 0,
+      "counter_seconds": 0,
+      "error_categories": {
+        "expectation": 1
+      },
+      "green_new_seeds": 1,
+      "incomplete_blocks": 2,
+      "jobs_observed": 1,
+      "max_child_rss_mb": 120,
+      "median_complete_block_seeds_per_second": 0.5,
+      "planned_seeds": 12,
+      "queue_wait_seconds": {
+        "jobs": 1,
+        "max": 7,
+        "median": 7,
+        "min": 7
+      },
+      "red_new_seeds": 3,
+      "regression_green": 4,
+      "regression_red": 1,
+      "regression_unique_observed": 5,
+      "reported_swift_cases": 14,
+      "resolved_new_per_compute_second": 0.1818,
+      "resolved_new_seeds": 4,
+      "seeds_in_received_ranges": 12,
+      "unattempted_received_or_planned": 0
+    }
+  },
+  "limitations": [
+    "No live status or native iOS acceptance.",
+    "No overall green without verified expected matrix and complete usable blocks.",
+    "Rule IDs and seed features not structured in /1; error categories are line counts, not violations.",
+    "RSS is cumulative child maximum within each job, not per-block memory or server RAM.",
+    "Queue wait requires separate matching Actions metadata; compute time excludes build and queue.",
+    "Confirmed across architectures is not Oracle reference or product acceptance."
+  ],
+  "missing_primary_jobs": 1,
+  "patch_sha256": "d8a1852763a78533406a26c8b5971f1892ba02b864c43f18130cf443a4b93f2e",
+  "run": "1000000000",
+  "schema": "a137-deepnote-summary/1"
+}
