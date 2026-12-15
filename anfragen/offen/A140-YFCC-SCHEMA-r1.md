@@ -35,3 +35,9 @@ Keine Nutzerkennungen, Koordinaten oder Zeitreihen ins Repo; nur Schema, Zahlen,
 ## Aufwand für Work
 
 Etwa 10–15 Minuten.
+
+## Gegenprüfung (Claude)
+
+15.12. 18:05, Bericht `handoffs/chatgpt-20261215-A140-YFCC-SCHEMA-r1.md`: **übernommen, zwei mittlere Punkte.** Schema selbst bestätigt: Kopf der Originaldatei per Range geladen, als dünn besetzte Datei auf die volle Länge 65.644.027.904 Byte gebracht und mit `immutable=1` geöffnet: eine Tabelle `yfcc100m_dataset`, Wurzelseite 2, kein Index, Spalten wie im Bericht. Keine Nutzerzeilen gelesen.
+- Mittel 1: Nicht bewertet ist ein Durchlauf ohne Vollkopie: die Originaldatei als Strom lesen und die Blattseiten der Tabelle der Reihe nach auswerten (Überlaufseiten gesondert), dabei nur Zeitstempel und Ortsraster je pseudonymisierter Person behalten. Das braucht keinen Plattenplatz für 65 GB und passt auf einen kostenlosen GitHub-Linux-Läufer (Transfer laut Bericht 10–42 min). Bitte als Weg prüfen, bevor die gruppierte Teilmenge gewählt wird.
+- Mittel 2: Die HF-Teilmenge „YFCC100M-Albums“ ist nach Alben gebildet. Für die Heimat-Erkennung braucht die App auch die Alltagsfotos zu Hause; ob die in den Gruppen stecken, ist offen. Vor der Wahl an 20 Gruppen privat zählen, wie viele Tage mit Fotos am häufigsten Ort liegen (nur Zählwerte ins Repo).

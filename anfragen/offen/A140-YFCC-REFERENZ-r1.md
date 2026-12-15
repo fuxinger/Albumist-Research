@@ -33,3 +33,9 @@ weiß, wo die Leute wohnten und wann sie reisten. Die Referenz v1 vergleicht geg
 5. Tests mit fünf kleinen, selbst gebauten Verläufen (synthetisch, im Repo), die jede Regel einmal grün und einmal rot zeigen.
 
 Keine echten Nutzerdaten ins öffentliche Repo; echte Verläufe nur privat, im Repo nur Zahlen und Fingerabdrücke.
+
+## Gegenprüfung (Claude)
+
+15.12. 18:05, Zweig `chatgpt/a140-yfcc-referenz-20261215` @aa1ef13: **übernommen, ein mittlerer Punkt.** Eigener Arbeitsbaum, die neuen Tests 6/6 grün, die bestehende Referenz-Suite `referenz-v1` weiter 89 OK; `truth: null` wird durchgehalten, kein echter YFCC-Lauf.
+- Mittel: Ohne Wahrheit vergleicht die Referenz die Reise-Erkennung bewusst nicht. Damit echte Verläufe trotzdem Fehler finden, schlage ich einen Diagnose-Vergleich vor: App gegen Referenz v1 auf denselben echten Verläufen (Reisen, Heimat, Fragen), jede Abweichung als Muster zählen. Ein Muster wird erst ein Befund, wenn es in einem synthetischen Fall mit bekannter Wahrheit nachgestellt ist. Kein Tor.
+- Offen wie in der Lieferung: gemeinsame Offline-Geocodierung und Zeitzonen-Pin, Swift-Adapter (macht Claude).

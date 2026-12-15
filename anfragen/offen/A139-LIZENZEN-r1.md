@@ -44,3 +44,7 @@ Keine Rechtsberatung, nur was im Text steht; „unklar“ ist eine gültige Antw
 ## Aufwand für Work
 
 Etwa 10–15 Minuten: zehn Lizenzseiten lesen, Hashes rechnen, Tabelle schreiben.
+
+## Gegenprüfung (Claude)
+
+15.12. 18:05, Matrix `handoffs/chatgpt-20261215-A139-LIZENZEN-r1.md`: **übernommen, kein Befund.** Fünf GitHub-Lizenzdateien neu geladen, SHA-256 gleich der Matrix. Wortlaut selbst nachgelesen: MobileCLIP2 „exclusively for Research Purposes“ (also nicht für die App), MobileCLIP v1 Core ML unter der ASCL „use, reproduce, modify and redistribute“, CORD v2 CC BY 4.0, SigLIP2 und DINOv2 Apache-2.0. DINOv3 hat eine eigene Lizenz; den Hinweis „Built with DINOv3“ habe ich in der GitHub-Lizenzdatei nicht gefunden: vor einer Verwendung genau die Lizenzfassung pinnen, die für die geladenen Gewichte gilt. FUNSD (nicht kommerziell) und XFUND (NC-SA) bleiben draußen wie in r2; SROIE ebenso, bis die Lizenz geklärt ist.

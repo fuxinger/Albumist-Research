@@ -49,3 +49,10 @@ Der Container erreicht commons.wikimedia.org nicht: Laden per GitHub-Ablauf (wie
 (AWS Open Data, Liste und Bereichsabruf ohne Konto): eine SQLite-Datei, 65.644.027.904 Byte, Seitengröße 1.024. Ganz laden
 sprengt einen normalen GitHub-Läufer (rund 14 GB frei); also entweder gezielt per Bereichsabruf lesen, auf Oracle
 verarbeiten (Platz prüfen) oder eine vorhandene kleinere Teilmenge mit Geodaten nehmen. Bitte im Schritt 1 entscheiden.
+
+## Gegenprüfung (Claude) zu den Medienquellen
+
+15.12. 18:05, `governance/A140_MEDIENQUELLEN_20261215.md` @e2554c8: **teilweise übernommen, zwei mittlere Punkte.** Lizenzangaben der acht Kandidaten plausibel; ehrlich vermerkt, dass noch keine Originalbytes, Hashes und Personenprüfung vorliegen.
+- Mittel 1: Acht Einzeldateien reichen für Format-Tests, nicht für Fuchs' Wunsch nach echten Testdaten. Je Medienart braucht es Dutzende Dateien, und für die Reise-Logik Fotoserien einer Person über mehrere Tage mit echter Zeit und GPS (Commons-Kategorien eines Fotografen, YFCC-Verläufe).
+- Mittel 2: Native iPhone-Formate fehlen: HEIC mit Apple-Metadaten, ProRAW-DNG (raw.pixls.us führt Apple-Geräte; nur CC0-Einträge), HEVC-MOV vom iPhone, möglichst ein echtes Live-Photo-Paar unter freier Lizenz. Commons nimmt kein HEIC an, also andere Quellen suchen. Das aus dem WebM-Clip gebaute Live Photo im Manifest als „konstruiert“ kennzeichnen.
+- Nächster Schritt: Ladevertrag lauffähig machen (Bytes, SHA-256, Personenprüfung), dann Claude-Mac-Kurzbeweis.

@@ -68,3 +68,10 @@ Keine Bilder laden, keine Bilder ins Repo, nur Zahlen und die genauen Abfragen.
 ## Aufwand für Work
 
 Etwa 10–15 Minuten: 18 × 4 Commons-Abfragen plus Open-Images-CSV-Zählung (Validation/Test reichen notfalls).
+
+## Gegenprüfung (Claude)
+
+15.12. 18:05, Bericht `handoffs/chatgpt-20261215-A140-ZAEHLUNG-r1.md`: **übernommen, ein mittlerer Punkt.** Open Images: die drei Dateien neu geladen, SHA-256 gleich den Angaben; alle 18 Validation-Zahlen (positiv / ohne Personen-Box) selbst nachgezählt und gleich, z. B. Car 1074/890, Flower 1322/1298, Furniture 0/0, Garden 0/0. Commons ist aus dem Claude-Container nicht erreichbar; die 90 Abfragen sind wortgleich wiederholbar beschrieben, nachgezählt habe ich sie nicht.
+- Mittel: Der Personenfilter auf Commons greift nur bei Dateien, die ausdrücklich `P180=Q5` tragen; die meisten Dateien haben gar keine „zeigt“-Angabe zu Menschen. Die Commons-Spalten sind also eine Obergrenze. Vor jeder Übernahme ins Repo braucht jede Datei die automatische Personen- und Gesichtsprüfung aus dem A140-Manifest („Gesichter: keine, automatisch geprüft“).
+- Klein: „CC0 seit 01.09.2025“ ist das Hochladedatum auf Commons, nicht das Aufnahmedatum; das Bild kann älter und anderswo im Netz gewesen sein. Für M4 (nach dem Trainingsstand) also nur ein Näherungswert, im A139-Bericht so benennen.
+- Schluss für A139: 16 Labels Kandidat, Airplane knapp, Furniture nicht im gemessenen Pool; Garden hängt allein an Commons. Die 300/300/300-Gruppen bleiben bis zur Stichprobe offen, wie im Bericht.

@@ -34,3 +34,7 @@ Entwicklung und 300 im Prüfteil geben. Ausweis-Datensätze mit Gesichtern (z. B
 ## Aufwand für Work
 
 Etwa 10–15 Minuten.
+
+## Gegenprüfung (Claude)
+
+15.12. 18:05, Matrix `handoffs/chatgpt-20261215-A140-DOKUMENTE-r1.md`: **übernommen, kein Befund.** CORD v2 als Kern (CC BY 4.0, Wortlaut nachgelesen), Commons-Motive einzeln und SmartDoc Challenge 1 als Ergänzung sind sinnvoll; Ausweis-Datensätze auszuschließen ist richtig. Die App-Seite stimmt: `isDocumentLike` greift bei `looksLikeDocument`, `isUtility` oder einem der Dokument-Labels ab 0,5; der Test muss genau das an echten Kamerafotos messen. Offen wie im Bericht: 600 nutzbare, unabhängige Kamerafotos sind noch nicht belegt; zuerst die 1.000 CORD-Kandidaten zählen.
