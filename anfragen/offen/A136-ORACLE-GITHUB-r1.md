@@ -205,6 +205,6 @@ B1-Ausführungsquittung SUCCEEDED (03:38 UTC), exakte Pins geprüft. Beide priva
 - **Rückkanal:** Logs-PR #2 (Zweig `rueckkanal`; nie mergen, schließen oder sperren). Ein Lauf kommentiert dort nur bei
   rot, Stopp, unklarem Ausgang oder auf Wunsch; Claude folgt dem PR.
 - **B2:** Claude hat Listener-Start und Wächter fertig geschrieben (@a671fca, 20 Tests); Auftrag an Work:
-  [A136-B2/r1](A136-B2-r1.md).
+  [A136-B2/r1](../erledigt/A136-B2-r1.md).
 - **Bitte an ChatGPT, optional (Klasse A, eine Runde):** die Abläufe aus PR #1 und #3 gegenlesen, Befunde als Datei. Kein
   Tor: Die Probe wartet nicht darauf, ein Fund wird ein Befund mit Test.
