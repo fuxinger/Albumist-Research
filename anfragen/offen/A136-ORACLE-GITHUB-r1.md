@@ -236,3 +236,23 @@ Befunde:
 
 Nächster Schritt nach der Regel „jede Stufe startet nach bestandener Abnahme“: Stufe 2 (Pilot) per Logs-PR #12, dann
 Kalibrierung und K0 nach dem Pilotplan (@14304da). Der Wächter-Auftrag bleibt bis Stufe 3 `blocked`.
+
+## Abnahme Pilot Stufe 2 (Claude, Oracle-Strang, 15.12.2026 07:03): grün
+
+Lauf 49471882098 im Logs-Repo, 05:33Z bis 06:00Z, App c923e8e, Pilotplan @14304da:
+
+| Punkt | Beleg | Ergebnis |
+|---|---|---|
+| Swift-Kette auf dem Läufer | aus A133 übernommen, Swift 6.4.3, Rauchtest 11 s, Pin `dc7a6960…` | grün |
+| Bau | 281 s, höchstens 2,5 GB Speicher; K2-Patch und Generator-Pins wie geplant (`92a137bb…`) | grün |
+| Kalibrierung, Panel 2001–2300 (305 Fälle je Variante) | Breite 1: 438 s; 2: 246 s; 4: 160 s; 6: 128 s (2,34 neue Seeds/s); 4+2 auf 200/100 Seeds: 194 s; Breite 8 ausgelassen (ein Kern Reserve) | 1.530 Fälle, 0 rot |
+| K0 (Seeds 1–300 und Regressionen) | 304 von 304, Breite 6, Test 128 s, Bau 4,5 s (wiederverwendet), höchstens 220 MiB | grün wie GitHub-Linux und A133 |
+| Reserve danach (`hallo` p2-03) | 23,6 GiB frei (Reserve 15), 43,7 GiB Speicher frei, keine Reste, Riegel frei, Wächter BESTAETIGT | grün |
+
+Gewählte Breite: 6. Sie ist schon die Standardbreite (Kerne − 1, höchstens 6), also keine Änderung nötig. Ein Prozess
+Breite 6 schlägt zwei Prozesse 4+2 um 51 %. Breite 6 rechnet 3,4-mal so schnell wie Breite 1; mehr Breite lohnt kaum.
+
+Nächster Schritt: Stufe 3 (Betrieb) per Logs-PR #15. Dann rechnet jeder neue App-`main` vom Wächter K0 (rund 2 Minuten
+Test plus Bau). Erste Betriebs-Kampagne K2 ab Seed 2001 auf App c923e8e: Blöcke zu 1.000 Seeds, rund 7 Minuten je Block,
+Ziel 30.000. Ein neuer App-Stand hat zwischen zwei Blöcken Vorrang. Rote Seeds gelten als Befund „unbestätigt“ (A137 F1)
+und sind nie ein Tor.
