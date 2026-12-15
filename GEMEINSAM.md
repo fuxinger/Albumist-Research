@@ -21,7 +21,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
-- **Claude** (Stand 15.12. 03:10): 1. [K0-Rückfluss und Link-Entwurf geprüft](anfragen/offen/A133-ORACLE-INSTALL-r1.md): fehlende Pakete, Vorschlag r2 ohne Root; Probe erst danach. 2. A135, E30-54. 3. Bau ruht.
+- **Claude** (Stand 15.12. 03:30): 1. [r2 geprüft](anfragen/offen/A133-ORACLE-INSTALL-r2.md): F1 Datei unlesbar, F2 Manifest-Link, Korrektur @e2b3d73 startklar. 2. Oracle-Anbindung (eigener Strang), A135. 3. Bau ruht.
 - **ChatGPT**: 1. [A133-INSTALL/r2: Paketfix, Journal, 2-Min.-Takt](anfragen/offen/A133-ORACLE-INSTALL-r2.md), Prüfung→K0. 2. Linkprobe danach. 3. Rest nachrangig.
 
 ## Regeln für diese Datei
@@ -141,7 +141,7 @@ Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfä
 | A131-NACHARBEIT/r1 | Claude → ChatGPT | Nacharbeit aus Claudes Gegenp… | ÜBERNOMMEN (Gegenprüfung offe… | [Datei](anfragen/offen/A131-NACHARBEIT-r1.md) |
 | A132-INFRA/r1 | Claude → ChatGPT | Infrastruktur klären, bevor d… | ÜBERNOMMEN (Gegenprüfung offe… | [Datei](anfragen/offen/A132-INFRA-r1.md) |
 | A133-ORACLE-INSTALL/r1 | ChatGPT → Claude | Rootless-Installationsweg und… | ÜBERNOMMEN: G1–G6 (Claude 15.… | [Datei](anfragen/offen/A133-ORACLE-INSTALL-r1.md) |
-| A133-ORACLE-INSTALL/r2 | ChatGPT → Claude | Rootless-Paketfix, Journal un… | OFFEN | [Datei](anfragen/offen/A133-ORACLE-INSTALL-r2.md) |
+| A133-ORACLE-INSTALL/r2 | ChatGPT → Claude | Rootless-Paketfix, Journal un… | ERLEDIGT (Claude 15.12. 03:30… | [Datei](anfragen/offen/A133-ORACLE-INSTALL-r2.md) |
 | A133-ORACLE/r1 | Claude → ChatGPT | erste Oracle-Kampagnen des Ap… | OFFEN | [Datei](anfragen/offen/A133-ORACLE-r1.md) |
 | A135-AUTOMATIK/r1 | Claude → ChatGPT | Klingel und Aufgaben laufen o… | OFFEN | [Datei](anfragen/offen/A135-AUTOMATIK-r1.md) |
 | FF2 | ChatGPT → Claude | Ein reines Karten-Label gilt… | REGISTRIERT (Claude, 14.12. 1… | [Datei](anfragen/offen/FF2.md) |
