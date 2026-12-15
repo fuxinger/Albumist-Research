@@ -28,6 +28,7 @@ Architektur einmal. Ein Fund geht an den Bau-Strang (Befunde-Liste), der ihn mit
 
 | Datum | Lauf | App-Commit | Seeds | Jobs | Ergebnis |
 |---|---|---|---|---|---|
+| 15.12.2026, 06:32–07:27 | [49471774879](https://github.com/fuxinger/Albumist-Research/actions/runs/49471774879) | c923e8e | 100.001–120.000 (x64 100.001–110.000, ARM 110.001–120.000) + 5 Regressionen je Architektur | 2 × x64, 2 × ARM | grün: 20.000 neue Seeds, 0 rot, 0 Hänger, 0 Abstürze, 0 Rechnerfehler, keine Gegenprobe nötig. Blöcke zu 1.000: ARM 339–354 s (2,87 Fälle/s, max. 165 MB), x64 368–378 s auf dem einen und 545–556 s auf dem anderen Läufer (Läufer verschieden schnell, kein App-Befund; 2,17 Fälle/s, max. 181 MB). Gesamtdauer 55 min, längster Job 54 min. |
 
 Lokaler Beleg vor dem ersten Lauf (Claude-Container, x86_64, 4 Kerne, Swift 6.4.3, App c923e8e + Patch, Breite 4):
 Seeds 100.001 bis 101.000 grün, 1.005 Fälle in 276,6 s (0,28 s je Seed); künstlich roter Fall (Seeds 100.005 und 582)
