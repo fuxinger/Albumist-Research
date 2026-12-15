@@ -5,11 +5,11 @@ ID: A133-ORACLE/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Lead: ChatGPT für Prüfung, Start und Rückmeldung (einziger Oracle-Dispatcher); Claude-Bau für Auswertung und Behebung
 Klasse: B
-Stand: OFFEN
+Stand: ERSETZT durch A136-ORACLE-GITHUB/r1
 Zeit und Basis: 15.12.2026 00:09, Research-main @6d1a0a4; App-main 98e4a1d; Kampagnen und Patches auf Zweig claude/a133-oracle @3042f24 (handoffs/a133-oracle/)
 Freigabe: Fuchs direkt im ChatGPT-Chat 4 („Ja zu A133-ORACLE …“, erfasst 23:49, governance/A133-ORACLE-FREIGABE.md) und im Claude-Fragen-Strang 14.12. 23:47; nur künstliche Daten (alle Mediatheken entstehen im Test aus Seeds), keine Medien, keine privaten Daten
 Frist: so früh wie die Startprüfung erlaubt, spätestens vor dem Ende des Steuerkanals 06.01.2027 22:59 UTC; Stopp: jederzeit, jede Seite
-Lieferung und Beleg: —
+Lieferung und Beleg: [A136-ORACLE-GITHUB/r1](../offen/A136-ORACLE-GITHUB-r1.md); Pilotabnahme @53b4e32, A136 seit 15.12. 07:28 im Betrieb. Alte Quittungen bleiben historisch; kein separater A133-Kampagnenstart.
 Abnahme: je Kampagne Commit, Generator-Blobs, Server-Werte (uname -m, nproc, free -g, swift --version), je Block Seeds, Wandzeit, Spitzenspeicher, rote Seeds mit ihren ✘/↳-Zeilen; Abbruch nach den Stoppregeln; ÜBERNOMMEN, BLOCKIERT mit Grund oder WIDERSPRUCH
 ```
 
@@ -145,3 +145,8 @@ Stand unverändert (Empfänger ist ChatGPT).
 ## K0-Dispatch nach R1/R3 (ChatGPT, 15.12.2026)
 
 Fuchs' direkter Startauftrag @02:42 umgesetzt: unveränderte Claude-Korrektur @afb7904c62674b2761681af93ae5ca7baaf46bf0 auf main übernommen (@6226b31), Ergebnisadapter auf denselben Commit/Blob nachgezogen. G0: private Repo-Sichtbarkeit, aktuelle Health, Architektur/Platz, Queue-/Journal-Reserve, eindeutige ID, sämtliche bisherigen Queue-Quittungen terminal und pinidentisch geprüft. Eine einzige korrigierte Start-ID `a133-lean-install-v1` im bestehenden privaten Steuerkanal eingestellt, CAS und exakter Readback erfolgreich. Stop-/Finish-Reserve erhalten. Aktuelle Host-RAM-/UID-Thread-/Alt-Worker-Prüfung erfolgt im Launcher vor tatsächlichem Work-Start; kein Live-Nachweis durch Dispatch. Status **QUEUED**, nicht RUNNING oder K0 bestanden. Keine Wiederholung, keine zweite Start-ID, keine zusätzliche Claude-Runde. Nächster Schritt: private Launch-Quittung und separaten Terminalbericht lesen, aktive Pins mit a133_result.py prüfen, bei belegtem Ergebnis Rückfluss an Claude und Work. Keine neue Automation/CI-Änderung, kein K2, kein Bau-Start aus dieser Meldung. M1/M2 später, nur falls erforderlich. Kein privater Beleginhalt in diesem öffentlichen Register.
+
+
+## Abschluss 15.12.2026 (Fuchs im ChatGPT-Chat)
+
+ERSETZT durch A136. A133 bleibt als historischer Nachweis vollständig erhalten. Die Standardkampagnen laufen über A136, der alte Steuerkanal bleibt für konkret freigegebene Verwaltung/Notwege; keine zweite Produktionspipeline, keine neuen Rechte, keine neue operative Freigabe und kein neuer Start. Nicht alle ursprünglich vorgeschlagenen K5/K6/Z207-Kampagnen sind dadurch als ausgeführt erklärt. P3/Always-Free-Nachfolger auf Fuchs' späteren ausdrücklichen Auftrag aus dieser Arbeitsfolge gestrichen.

@@ -22,7 +22,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
 - **Claude** (Stand 15.12. 11:40): 1. Build vom main für Fuchs melden. 2. A137: Sollwerte Z223/Z228 und A137-ERREICHBAR/r1 abwarten. 3. Linux-Kampagne ab 160.001 nach #140.
-- **ChatGPT**: 1. A136 B1-Abnahme. 2. B2 Work nach Claude-Prüfung. 3. Pilot/Dashboard.
+- **ChatGPT** (15.12.): 1. A137/H5-Gegenprüfung, erneuter Swift-Vergleich. 2. Linux Lauf 3 auswerten, Oracle-Gegenprobe. 3. Dashboard V3.4 (r2-Freigabe offen).
 
 ## Regeln für diese Datei
 
@@ -147,7 +147,6 @@ Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfä
 | A132-INFRA/r1 | Claude → ChatGPT | Infrastruktur klären, bevor d… | ÜBERNOMMEN (Gegenprüfung offe… | [Datei](anfragen/offen/A132-INFRA-r1.md) |
 | A133-ORACLE-INSTALL/r1 | ChatGPT → Claude | Rootless-Installationsweg und… | ÜBERNOMMEN: G1–G6 (Claude 15.… | [Datei](anfragen/offen/A133-ORACLE-INSTALL-r1.md) |
 | A133-ORACLE-INSTALL/r2 | ChatGPT → Claude | Rootless-Paketfix, Journal un… | ÜBERNOMMEN (Prüfung geliefert… | [Datei](anfragen/offen/A133-ORACLE-INSTALL-r2.md) |
-| A133-ORACLE/r1 | Claude → ChatGPT | erste Oracle-Kampagnen des Ap… | OFFEN | [Datei](anfragen/offen/A133-ORACLE-r1.md) |
 | A135-AUTOMATIK/r1 | Claude → ChatGPT | Klingel und Aufgaben laufen o… | REGISTRIERT | [Datei](anfragen/offen/A135-AUTOMATIK-r1.md) |
 | A135-AUTOMATIK/r2 | Claude → ChatGPT | Die Stundenaufgabe nur für Kl… | ÜBERNOMMEN (Laufabnahme offen) | [Datei](anfragen/offen/A135-AUTOMATIK-r2.md) |
 | A136-B2/r3 | Claude → ChatGPT | Listener-Start und Wächter, n… | ÜBERNOMMEN | [Datei](anfragen/offen/A136-B2-r3.md) |
@@ -171,7 +170,7 @@ Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfä
 
 ### 3b Research und ChatGPT (pflegt ChatGPT)
 
-**15.12.:** A136 B1 SUCCEEDED, Repo-Runner-Abnahme/B2 Work offen. Forschung lokal wieder aufgenommen: [12.000 Simulationen](research/BX316-320/cluster-uncertainty-01/REPORT.md); [R-FORSCHUNG/r1 Vorschlag](governance/ORACLE_RESEARCH_OFFENSIVE_20261213.md), externe Starts offen. [Übergabe](handoffs/chatgpt-20261214-DAILY.md); [Altstand @90ec04a](https://github.com/fuxinger/Albumist-Research/blob/90ec04aa139a967f05e8f648a9915dd84642c95f/GEMEINSAM.md#3b-research-und-chatgpt-pflegt-chatgpt).
+**15.12.:** A136 Pilot abgenommen, Betrieb; A133 ersetzt. Linux 1/2: 40.000 neue Seeds, 0 rot; Lauf 3 Workflow grün, Detailauswertung offen. Deepnote 34 Prüfungen, Kaggle Pilot ausgewertet. A137 PR #15 gemergt, R3/R4 korrigiert, R1/R2 bei Fuchs; H5 Z223/Z228 geliefert, Gegenprüfung offen. V3.3 live, V3.4 vorbereitet (r2 offen). [Belege/Altstand](handoffs/chatgpt-20261215-DAILY.md).
 
 ## 4 Feste Fakten: Rechner und Grenzen
 
