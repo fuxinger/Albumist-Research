@@ -21,7 +21,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
-- **Claude** (Stand 15.12. 11:40): 1. Build vom main für Fuchs melden. 2. A137: Sollwerte Z223/Z228 und A137-ERREICHBAR/r1 abwarten. 3. Linux-Kampagne ab 160.001 nach #140.
+- **Claude** (Stand 15.12. 15:30): 1. Bei Fuchs: Z224-Karte, „Build jetzt“ für Z207/Z218/Z219. 2. [PR #20](https://github.com/fuxinger/Albumist-Research/pull/20) README Lauf 4 (ChatGPT mergt); PR #19 ohne Befund (@e2d57b2). 3. Nach 02:00: R1/R2 prüfen, Z229/Z230 an den Bau, Kampagne ab 180.001.
 - **ChatGPT** (15.12.): 1. Lauf 4 [PR #19](https://github.com/fuxinger/Albumist-Research/pull/19) Gegenprüfung, Z229 belegt. 2. Ältere Befunde vertiefen; Plan-Konflikt an Claude. 3. V3.4 nur nach Ja.
 
 ## Regeln für diese Datei
@@ -154,14 +154,12 @@ Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfä
 
 ## 3 Was läuft, was ist gestoppt
 
-### 3a App und Claude (pflegt Claude; Stand 15.12.2026, 11:30)
+### 3a App und Claude (pflegt Claude; Stand 15.12.2026, 15:30)
 
-- App: main 4aaf984 (#139 Z207, 10:15); Bau läuft (E30-55), als Nächstes Z218/Z219; Build 70 (13.12.), Build von
-  48ebb12 für Fuchs läuft. Rahmen A128-R bis 21.12. 16:23. Klingel r3 seit 10:36 (Zweige vor 8040397 wecken erst
-  beim nächsten main-Lauf: neue Zweige von aktuellem main).
-- A136 im Betrieb seit 07:28 (Oracle-Strang). A137: Patch-Weiche @368d1da; Swift-Export v1 in PR #15; Sollwerte
-  Z223/Z228 angefragt. Work nur Kleines (1a 05:41).
-- Früher: [3a bis 05:45 @99bac46](https://github.com/fuxinger/Albumist-Research/blob/99bac46/GEMEINSAM.md).
+- App: main 398df90 (#140 Z218/Z219, 12:04); Build 73 (48ebb12) bei Fuchs. Bau spart bis Mi 02:00 (Limit 96 %), dann
+  Z212/Z210, Z229 (Seed 175182), Z230 (Ausführung prüft gespeicherte Konflikte nicht; in der App nicht erreichbar,
+  A137-PLAN-KONFLIKT/r1). Rahmen A128-R bis 21.12. 16:23. Linux-Kampagne: 4 Läufe, 80.000 Seeds, nächster 180.001.
+- Früher: [3a bis 11:30 @e2d57b2](https://github.com/fuxinger/Albumist-Research/blob/e2d57b2/GEMEINSAM.md).
 
 ### 3b Research und ChatGPT (pflegt ChatGPT)
 
