@@ -1,15 +1,15 @@
 """A138-DASHBOARD/r1: exact private V3.3 HTML-only upgrade.
-No service restart, backend, cron, network or rights change. Run once after A136 priority release.
+No service restart, backend, cron, network or rights change. Run once after A136 transport acceptance; control lane only, no compute.
 """
-import datetime as dt, hashlib, json, os, signal, stat, sys, tempfile, urllib.request, urllib.error
+import datetime as dt, hashlib, json, os, signal, shutil, sys, tempfile, urllib.request, urllib.error
 from pathlib import Path
 R=Path.home()/".albumist-oci"
 D=R/"mission-control-v1"
 OLD="71f8251e4c7e37294e1e07b92d80f601c4c58e1f"
-NEW="8b7fd1125b8a45a4ec253e0a2ada32fffcd5d1f6"
+NEW="028b37553bff2572ca881a70a34093afac1b94db"
 SERVER="45b1a6943f6079d33142636f48c3ebddda89c3ff"
-CANDIDATE="e4b07d23a4cad14f3d9c51ae876d33d33a50cf7f"
-CANDIDATE_BRANCH="chatgpt/mission-control-v33"
+CANDIDATE="79d207b1ee0d0f498bc3168f3ef8c3c4fd391beb"
+CANDIDATE_BRANCH="chatgpt/mission-control-v33-linux"
 DEADLINE=dt.datetime(2026,12,21,15,23,tzinfo=dt.timezone.utc)
 sys.path.insert(0,str(R))
 import telemetry as t
@@ -18,6 +18,10 @@ from dulwich.client import get_transport_and_path
 def need(ok,msg):
     if not ok:raise ValueError(msg)
 def blob(b):return hashlib.sha1(("blob %d"%len(b)).encode()+b"\0"+b).hexdigest()
+def reserve():
+    mem = dict((line.split(":",1)[0], int(line.split(":",1)[1].split()[0])) for line in Path("/proc/meminfo").read_text().splitlines() if line.startswith("MemAvailable:"))
+    need(mem.get("MemAvailable", 0) >= 8 * 1024**2, "RAM reserve")
+    need(shutil.disk_usage(D).free >= 15 * 1024**3, "disk reserve")
 def gate():
     need(dt.datetime.now(dt.timezone.utc)+dt.timedelta(seconds=180)<min(DEADLINE,t.DEADLINE),"deadline")
     need(not any((R/n).exists() or (R/n).is_symlink() for n in ("a136.stop","a138.stop")),"stop")
@@ -61,7 +65,7 @@ def publish(out):
         need(client.get_refs(path).get(ref)==commit,"report readback")
 def main():
     need(os.getuid()!=0 and D.is_dir() and not D.is_symlink(),"scope")
-    gate()
+    gate();reserve()
     os.umask(0o077)
     p=D/"index.html";server=D/"server.py"
     need(p.is_file() and not p.is_symlink() and server.is_file() and not server.is_symlink(),"installed paths")
@@ -75,8 +79,8 @@ def main():
         src=repo/"mission-control"/"index-v32.html"
         need(src.is_file() and not src.is_symlink() and src.stat().st_size<100000,"source bounds")
         new=owned_file(src)
-        need(blob(new)==NEW and b"/api/overview" in new and b"desktop-map" in new and b"mobile-map" in new and b'id="collaboration"' in new and b"github_pat_" not in new and b"api.github.com" not in new,"source integrity")
-    gate()
+        need(blob(new)==NEW and b"/api/overview" in new and b"desktop-map" in new and b"mobile-map" in new and b'id="collaboration"' in new and b'id="a137-panel"' in new and b"github_pat_" not in new and b"api.github.com" not in new,"source integrity")
+    gate();reserve()
     need(blob(owned_file(p))==OLD and blob(owned_file(server))==SERVER,"installed source changed")
     backup=D/"visual-v33-backup";backup.mkdir(mode=0o700)
     atomic(backup/"index-v32.html",old)
@@ -84,16 +88,16 @@ def main():
     def interrupted(*_):raise InterruptedError("task interrupted")
     prior=signal.signal(signal.SIGTERM,interrupted)
     try:
-        gate()
+        gate();reserve()
         atomic(p,new);checks+=check(NEW)
         need(blob(owned_file(server))==SERVER,"backend changed")
-        gate()
+        gate();reserve()
     except BaseException:
         if blob(owned_file(p))==NEW:
             atomic(p,old);check(OLD)
         else:need(blob(owned_file(p))==OLD,"unexpected HTML during rollback; backup retained")
         raise
     finally:signal.signal(signal.SIGTERM,prior)
-    publish(dict(schema="albumist-mission-control-visual-v33",status="VISUAL_V33_HTTP_VERIFIED",utc=dt.datetime.now(dt.timezone.utc).isoformat(),source_blob=NEW,checks=checks,previous_html_backup=True,web_service_restarted=False,server_restarted=False,backend_unchanged=True,public_exposure=False,read_only=True))
+    publish(dict(schema="albumist-mission-control-visual-v33",status="VISUAL_V33_HTTP_VERIFIED",utc=dt.datetime.now(dt.timezone.utc).isoformat(),source_blob=NEW,candidate_commit=CANDIDATE,previous_source_blob=OLD,server_blob=SERVER,resource_reserve_checked=True,checks=checks,previous_html_backup=True,web_service_restarted=False,server_restarted=False,backend_unchanged=True,public_exposure=False,read_only=True))
     print("MISSION_CONTROL_VISUAL_V33_HTTP_VERIFIED")
 if __name__=="__main__":main()
