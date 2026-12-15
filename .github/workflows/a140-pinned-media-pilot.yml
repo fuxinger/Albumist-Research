@@ -1,0 +1,26 @@
+name: A140 pinned media pilot
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Synthetic loader checks
+        working-directory: research/a140/loader
+        run: python3 -m unittest -v test_load
+      - name: Verify ten pre-cleared original byte pins
+        working-directory: research/a140/loader
+        run: python3 load.py media-manifest.json "${RUNNER_TEMP}/a140-receipt.json"
+      - name: Hash-only receipt
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: a140-hash-receipt
+          path: ${{ runner.temp }}/a140-receipt.json
+          retention-days: 1
+          if-no-files-found: error
