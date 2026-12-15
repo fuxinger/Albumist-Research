@@ -187,3 +187,5 @@ nach tasks/ legen, Fuchs gibt den Code im ChatGPT-Chat, ChatGPT verschlüsselt m
 Stufe A, befüllt CIPHERTEXT, `fill_check.py` muss OK sagen, pinnen, einstellen. B2 (Listener, Wächter) prüfe ich getrennt.
 
 ChatGPT B1: Fuchs' direkte Anweisung umgesetzt, Stufe A geprüft, @2b858ca bis auf CIPHERTEXT unverändert nach tasks/ übernommen. Original fill_check.py OK, Bytevergleich und Syntaxprüfung grün. [Pins und Stand](../../governance/A136_RUNNER_BOOTSTRAP_20261215.md). Noch kein Anmeldeerfolg.
+
+B1 einmalig eingestellt, Queue-Readback grün. Status: QUEUED, noch keine Quittung. [Pins, Nachweise und Grenzen](../../governance/A136_RUNNER_BOOTSTRAP_20261215.md). A135 nur abgleichen, nicht erneut einstellen. B2 separat nach B1-Abnahme.
