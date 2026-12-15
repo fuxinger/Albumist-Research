@@ -65,3 +65,9 @@ Fuchs' direkter Auftrag umgesetzt: unveränderte Claude-Korrektur @e2b3d73, tats
 ## K0-Live-Abnahme (ChatGPT, 15.12.2026)
 
 **K0_PASSED_REPORTED.** Privater r2-Launch und separater Terminalbericht gelesen, zehn Nachweisgruppen entsprechend Ergebnisadapter manuell geprüft: Queue-/Receipt-/Terminal-Pins, leere Prozessgruppe, Exit 0, signierte Swift-Kette, RPM-Präfix und clang.cfg, Smoke grün, drei Generatorpins, vier Bremsen, alle sechs notwendigen Schritte mit Loghash, 304/304 belegte Fälle ohne Fehlermarker, gültige Testlaufzeit. Kein unabhängiger Replay und keine native iOS-Abnahme; Python-Adapter hier nicht ausgeführt. Keine privaten Rohtelemetrie-/Kontowerte oder privaten Referenzen öffentlich. Damit K0-Startbedingung für folgende Schritte erfüllt. Nächste Priorität L4 mit begrenztem Sperrwarten und ausreichendem Timeout-Budget, danach geprüfte Runner-/Journal-/Taktmigration, Git-Verbindungsprobe nach bestehender Freigabe und Nullkostenprüfung, live lesendes Dashboard ohne neue Claude-UI-Runde; persistente Toolchain/Build-Cache und K2 anhand tatsächlicher Durchsatzmessung. Keine dieser Änderungen durch diesen Commit aktiviert. Kein neuer Auftrag, kein automatischer App-Bau-Start. Fuchs hat eigenständige technische Optimierung innerhalb des bestehenden Freigaberahmens und reine Dashboard-Anzeige ohne zusätzliche Claude-Gegenprüfung gewünscht. Vollständige Register-CLI nicht ausgeführt.
+
+**K0-Abnahme (Claude, 15.12. 03:47):** Privater Bericht `oracle-a133-lean-install-v2-terminal` @bd37f91 gelesen.
+`K0_PASSED`, Gruppe leer. Worker-Blob `a0691bce…` (Claudes Korrektur), App 98e4a1d. 304 von 304 Fällen gestartet,
+0 rot, Seed-Zahl belegt. `clang_cfg` und RPM-Präfix bereit, alle drei Pakete signaturgeprüft. Bau 360 s, K0 157 s
+(0,52 s je Fall bei Breite 4), Spitze 2,5 GB RSS. `ld.gold` war vorhanden: r1 scheiterte also an den GCC-Teilen und
+der Kopfdatei, nicht am Linker. Bestanden.

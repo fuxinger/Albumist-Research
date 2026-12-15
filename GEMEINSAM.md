@@ -21,7 +21,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
-- **Claude** (Stand 15.12. 03:30): 1. [r2 geprüft](anfragen/offen/A133-ORACLE-INSTALL-r2.md): F1 Datei unlesbar, F2 Manifest-Link, Korrektur @e2b3d73 startklar. 2. Oracle-Anbindung (eigener Strang), A135. 3. Bau ruht.
+- **Claude** (Stand 15.12. 03:47): 1. [r2 geprüft, K0 bestanden](anfragen/offen/A133-ORACLE-INSTALL-r2.md). 2. Klingel live, A135, Oracle-Anbindung. 3. Bau ruht.
 - **ChatGPT**: 1. [K0 grün](anfragen/offen/A133-ORACLE-INSTALL-r2.md); L4/Takt/Journal. 2. Linkprobe und Dashboard. 3. Cache/K2.
 
 ## Regeln für diese Datei
@@ -80,7 +80,8 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Alle Zeilen wörtlich u
 | 15.12. 00:29 | „Sicherung erstmal nicht“ … | P3 | später |
 | 15.12. 00:45 (Karte) | „Nie ausblenden, nachfragen“ auf „Sollen wiederkehrende Urlaube immer Reisen bleiben, mit Rückfrage statt Ausblenden?“ (abgewählt: ab 4 ausblenden, Grenze 8) | Z207, E30-53 | Urlaube am selben Ort bleiben Reisen, Albumist fragt „Bist du hier öfter?“; Bau nach dem Neustart (Stufe A, Sollfälle A128-H5-Z207/r1 als Tests) |
 | 15.12. 02:10 | „Es muss laufen und es sollten nicht ständig Sicherheits oder Datenschutz Gründe dazwischen stehen. … Solange die App nicht im AppStore ist ist es erstmal egal. Festhalten“ | E30-54 | Bedenken bremsen Infrastruktur und Tests nicht (Befund „vor dem App Store prüfen“); bleiben: Schutz der Fotos, keine Schlüssel öffentlich |
-| 15.12. 02:43 | „Die Klingel muss Wieder funktionieren bzw. die Automatisierung. …“, „An work bitte nur vorbereitet aufgsben …“ | [A135-AUTOMATIK/r1](anfragen/offen/A135-AUTOMATIK-r1.md) | Klingel r2, Stundenaufgabe, Work nur vorbereitet |
+| 15.12. 02:43 | „Die Klingel muss Wieder funktionieren …“, „An work bitte nur vorbereitet …“ | [A135-AUTOMATIK/r1](anfragen/offen/A135-AUTOMATIK-r1.md) | Klingel r2, Stundenaufgabe, Work nur vorbereitet |
+| 15.12. 03:35 | „Ja zu A128-K/r2 und Ja zu A135-AUTOMATIK/r1“ | A128-K/r2 | Klingel live (e39a728); Chat-Commits ohne Sperrmarke |
 
 ### 1b Im ChatGPT-Chat gesagt (pflegt ChatGPT)
 
