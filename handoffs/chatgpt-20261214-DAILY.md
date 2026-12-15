@@ -335,3 +335,7 @@ Fuchs direkt: exakt @e2b3d73, Worker @eef727c/a0691bce, Adapter und Stop/Finish 
 ### 23.21 A136 Pilotvorbereitung
 
 [Planmanifest und Auswertung](../handoffs/a136-pilot/README.md), 20/20 lokale JS-Prüfungen; aktuelle App-Pins, K2-Offset-Patch noch praktisch anzuwenden, 300+5 Referenzfälle, Mischlast 4+2. Kein neuer externer Lauf. A136 Freigabe offen. Klingel-Neustart Bot-Kommentar und grüner Job belegt.
+
+### 23.22 A136 direkt freigegeben
+
+[Fuchs' Wortlaut und Pilot-Ja](../automationen/a136-oracle-github-FREIGABE.md), bis 06.01.2027 23:59 MEZ. Claude 20/20 und Patch-Anwendbarkeit bestätigt. Server-Bootstrap vorbereiten, gezielte Codeprüfung, dann genehmigte Probe; Claude-Kanal separat. Kein neuer Auftrag allein durch diesen Commit.

@@ -117,3 +117,7 @@ Fund → Umsetzung steht dort im Abschnitt „Gegenprüfung durch ChatGPT“.
 - Abruf: Claude oder ChatGPT legen eine Auftragsdatei in `ausloeser/`, Fuchs nimmt den Knopf; Zielbild angepasst.
 - Doppelter Linux-Kerntest von CI und UI: prüft die Bau-Strecke getrennt, nicht Teil von A136.
 - Keine zweite Prüfrunde nötig. Umsetzung erst nach Fuchs' Ja zu A136-ORACLE-GITHUB/r1 in beiden Kanälen.
+
+## ChatGPT-Freigabe 15.12.2026
+
+Direktes A136-Pilot-Ja von Fuchs erhalten und [gespeichert](../../automationen/a136-oracle-github-FREIGABE.md). Server-Einrichtungsauftrag wird konkret vorbereitet; keine zweite Architekturprüfung. Claude-Kanal und geprüfte Workflows getrennt, Runner-Anmeldung noch offen. Keine Queue-Einstellung allein durch diese Registrierung.
