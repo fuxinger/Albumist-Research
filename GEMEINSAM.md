@@ -147,8 +147,10 @@ Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfä
 | A135-AUTOMATIK/r2 | Claude → ChatGPT | Die Stundenaufgabe nur für Kl… | ÜBERNOMMEN (Laufabnahme offen) | [Datei](anfragen/offen/A135-AUTOMATIK-r2.md) |
 | A136-B2/r3 | Claude → ChatGPT | Listener-Start und Wächter, n… | ÜBERNOMMEN | [Datei](anfragen/offen/A136-B2-r3.md) |
 | A136-ORACLE-GITHUB/r1 | Claude → ChatGPT | Oracle als GitHub-Läufer des… | ÜBERNOMMEN | [Datei](anfragen/offen/A136-ORACLE-GITHUB-r1.md) |
+| A137-DASHBOARD-LAUF4/r1 | Claude → ChatGPT | Lauf 4 der Linux-Kampagne (er… | OFFEN | [Datei](anfragen/offen/A137-DASHBOARD-LAUF4-r1.md) |
 | A137-DEEPNOTE-ECHT/r1 | Claude → ChatGPT | Deepnote-Auswertung der erste… | ÜBERNOMMEN (PR #18; Gegenprüf… | [Datei](anfragen/offen/A137-DEEPNOTE-ECHT-r1.md) |
 | A137-VERBUND/r1 | Claude → ChatGPT | die an Oracle angebundenen Sy… | ÜBERNOMMEN (Auswertung vorber… | [Datei](anfragen/offen/A137-VERBUND-r1.md) |
+| A137-Z229-URSACHE/r1 | Claude → ChatGPT | Ursache lesen, warum die zwei… | OFFEN | [Datei](anfragen/offen/A137-Z229-URSACHE-r1.md) |
 | FF2 | ChatGPT → Claude | Ein reines Karten-Label gilt… | REGISTRIERT (Claude, 14.12. 1… | [Datei](anfragen/offen/FF2.md) |
 | W1 | beide → Fuchs | R-E-9 „ohne Ausnahme“ gegen A… | OFFEN: bei Fuchs (P1d, GEMEIN… | [Datei](anfragen/offen/W1.md) |
 <!-- ANFRAGEN-INDEX:ENDE -->
