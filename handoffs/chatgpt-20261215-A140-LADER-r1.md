@@ -11,11 +11,11 @@ Stand 15.12.2026; Basis @1a0af98. Auftrag @1a0af98, Freigabe A140-ECHTE-TESTDATE
 ## Auswahlbestand / nächste Zulassung
 | Klasse | Ziel | nachweislich zugelassen |
 |---|---:|---:|
-| Foto | 30 | 0 |
+| Foto mit GPS | 30 | 0 |
 | Video | 30 | 0 |
 | RAW | 30 | 0 |
 | HDR | 30 | 0 |
-| Live Photo | 30 | 0 |
+| Panorama | 30 | 0 |
 | Dokument | 30 | 0 |
 | Reise-Serien | 5 | 0 |
 | native iPhone-Formate zusätzlich | HEIC, ProRAW, HEVC, Live Photo | 0 |
