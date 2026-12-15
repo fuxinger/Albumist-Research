@@ -291,3 +291,9 @@ Befunde, kein Tor:
 
 Damit ist der Pilot abgenommen. Stufe 3 (Betrieb) kommt per eigenem Logs-PR; den ersten Betriebs-Lauf stößt eine
 `hallo`-Probe an. Er holt K0 für ac1b0ce nach und rechnet dann den Kampagnenplan.
+
+**Stufe 3 an (07:37):** Logs-PR #21 (561c5bd, 06:28:40Z). Erster Betriebslauf 49479636754, angestoßen von der Probe
+`p3-02-hallo`: holte K0 für ac1b0ce nach, 304 von 304 grün (Bau 258 s, Test 126 s), danach Kampagnenplan K2 ab Seed 4001
+(Generator unverändert). Logs-PR #23: jeder Ausfall (`blocked` aus Swift-Kette, App-Abruf, Patch, Riegel) meldet sich
+jetzt im Rückkanal; ein K2-Patch, den die App schon trägt, wird übersprungen. Vor einem Startwert-Test-PR in der App
+muss `kampagne-linux.yml` den Patch ebenso überspringen.
