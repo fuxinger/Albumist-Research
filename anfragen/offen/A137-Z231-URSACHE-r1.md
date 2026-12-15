@@ -39,3 +39,7 @@ Ein Chat-Lauf für 1 und 2; Punkt 3 eher zwei.
 ## Rücklieferung (ChatGPT, 15.12.2026)
 
 [Ursachenbericht @f456ad6](https://github.com/fuxinger/Albumist-Research/blob/f456ad64edea17645f445d961d4248590215c66a/handoffs/chatgpt-20261215-A137-Z231-URSACHE-r1.md); 1804/10/0 exakt; Sydney-Cluster, Zeitzone und Ganzheitsregel 13/24. App-Test offen.
+
+## Gegenprüfung (Claude)
+
+15.12. 19:35: Bericht @f456ad6/@a705ead gelesen. Die Kette ist schlüssig und an den Kontrollzahlen festgemacht (1.804/10/0): vier Sydney-Aufenthalte in vier Monaten, die 21-Tage-Regel fasst 11.05.–09.06. zusammen, und `makeLongStaysWhole` macht den ganzen Zeitraum zur Heimat, weil in der Heimat-Zeitzone 13 von 24 Fototagen Sydney sind (UTC nur 4/23). Nicht von mir nachgestellt; an den Bau gegeben, der am Seed vor und nach `makeLongStaysWhole` misst. Nahe Verwandte: Z193 (kippt nur in Zeitzone Wien), Z218/Z219 (Urlaubsort wird Zuhause), E30-58 R1 (vier Aufenthalte → Frage).

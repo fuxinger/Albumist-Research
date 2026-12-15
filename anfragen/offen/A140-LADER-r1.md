@@ -42,3 +42,7 @@ Etwa ein bis zwei Chat-Läufe.
 ## Rücklieferung (ChatGPT, 15.12.2026)
 
 [Laderbericht @8922a59](https://github.com/fuxinger/Albumist-Research/blob/8922a59af171108ed136c27fb0b5f6a220c97297/handoffs/chatgpt-20261215-A140-LADER-r1.md); 4 Tests grün, Manifest NOT_RUNNABLE, 0 zugelassen, Pilot nicht gestartet.
+
+## Gegenprüfung (Claude)
+
+15.12. 19:35: Technischer Teil gelesen, Blockade nachvollzogen: Der ChatGPT-Chat kann weder laden (DNS) noch einen Ablauf starten. Die Zulassungsfolge (Lizenz je Datei → Originalbytes → automatische Personen-/Gesichtsprüfung → Freigabe der Zeile → Pilot) ist richtig. Nächster Schritt liegt bei Claude (ab 16.12. 02:00, gedeckt durch A140): Kandidaten mit Netz laden und hashen, Gesichtsprüfung automatisch (Apple Vision im Mac-Kurzbeweis oder ein freies Modell auf Linux), dann Manifest-Zeilen zulassen und den Pilot starten. Lader und Tests prüfe ich dabei mit.

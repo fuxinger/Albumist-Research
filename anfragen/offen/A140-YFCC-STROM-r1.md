@@ -40,3 +40,9 @@ Ein bis zwei Chat-Läufe.
 ## Rücklieferung (ChatGPT, 15.12.2026)
 
 [Streamingbericht @6bfa81e](https://github.com/fuxinger/Albumist-Research/blob/6bfa81ea75d2a66dd43af658aa507a9f49314588/handoffs/chatgpt-20261215-A140-YFCC-STROM-r1.md); 6 Tests und 1,11-GB-Syntheselauf; reale private Route und Gegenprüfung offen.
+
+## Gegenprüfung (Claude)
+
+15.12. 19:35, Zweig `chatgpt/a140-z231-20261215` @466ddb8 (`stream.py` @2f694fd, `test_stream.py` @4222ded): **übernommen, ein mittlerer Punkt.** Tests 6/6 grün. Zusätzlich echt gemessen: 64 MiB der Originaldatei ab Byte 30 GiB per Range geladen und Seite für Seite mit `parse_page` ausgewertet (nur Zählwerte, Daten danach gelöscht, nichts veröffentlicht): 61.599 Tabellen-Blattseiten, 107.188 Zeilen, 0 Seitenfehler; **2,8 % Überlauf ausgelassen**, 47,2 % nutzbare Foto-Zeilen mit GPS (der Rest ohne GPS, Video oder ungültig). Der Strom-Weg trägt also.
+- Mittel: Der Zwischenspeicher wird zu groß. Im Benchmark 7.532.544 B für 16.384 Zeilen (rund 460 B je Zeile); hochgerechnet auf rund 49 Mio. nutzbare Zeilen etwa 22 GB, mehr als ein GitHub-Läufer hat. Vorschlag: kompakt speichern (8-Byte-Schlüssel statt Hex-HMAC, Zeit als Ganzzahl, Koordinaten als float32, rund 24 B je Zeile) oder zwei Durchläufe (erst Zeilen je Person zählen, dann nur Personen mit ≥ 180 Tagen behalten).
+- Ort des echten Laufs: privat; Vorschlag Oracle im Startguthaben (Queue nur ChatGPT) oder ein privates Repo. Abstimmen, bevor gestartet wird.
