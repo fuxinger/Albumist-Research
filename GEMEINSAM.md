@@ -81,7 +81,7 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Ältere Zeilen wörtlic
 | 15.12. 06:50 | Tipp „Beide Regeln übernehmen“: „Bau läuft immer“, „Ein Ja pro Ziel“ (Wortlaut App-PR #138) | E30-55, E30-56 | Bau stoppt nie wegen Infra; ein Ja gilt für alle Fassungen einer ID bei gleichem Umfang, Kosten, Rechten, Ende; ChatGPT-Kanal braucht Fuchs’ Satz dort |
 | 15.12. 04:54 bis 05:15 | „Die angebunden Systeme an Oracle … sinnvoll nutzen“, „Ja zu A137-VERBUND/r1“, dann „Ja zu R-FORSCHUNG/r1 und A137-VERBUND/r1: … keine privaten Fotos oder Daten.“ | A137 | frei in beiden Kanälen (ChatGPT 05:07 @4103826); Claude baut die Linux-Kampagnen |
 | 15.12. 04:12 | „Ja zu A136-ORACLE-GITHUB/r1 mit Pilot-Ja: …; gilt bis 06.01.2027, 23:59 Uhr.“ | A136 | Claude-Kanal bestätigt (ChatGPT-Chat: Block @7b20afd) |
-| 15.12. 16:20 / 16:22 | „Nein das soll alles noch nach 1.0“; Karten-Tipp „Auch eigene KI-Modelle prüfen“ (Option: Apples Bildanalyse fair gegen SigLIP2/DINOv2, nur bei klarem Vorteil Ausnahme als Entwurf) | E30-57, A139 | [A139-MODELLE-1-0/r1](anfragen/offen/A139-MODELLE-1-0-r1.md); 1.0-Umfang unverändert |
+| 15.12. 16:20 / 16:22 | „Nein das soll alles noch nach 1.0“; Karten-Tipp „Auch eigene KI-Modelle prüfen“ (Option: Apples Bildanalyse fair gegen SigLIP2/DINOv2, nur bei klarem Vorteil Ausnahme als Entwurf) | E30-57, A139 | [A139-MODELLE-1-0/r1](anfragen/offen/A139-MODELLE-1-0-r1.md); 16:42 „Prüfen a139 genau und gründlich“ |
 | 15.12. 16:37, 16:40 | „Und ich will echte Testfälle also echte Testdaten. …“; „Ja zu A140-ECHTE-TESTDATEN/r1: … keine Kosten; bis 21.12.2026, 16:23.“ | A140 | Claude-Kanal frei; [Anfrage](anfragen/offen/A140-ECHTE-TESTDATEN-r1.md) |
 
 ### 1b Im ChatGPT-Chat gesagt (pflegt ChatGPT)
