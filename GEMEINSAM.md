@@ -156,16 +156,14 @@ Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfä
 
 ## 3 Was läuft, was ist gestoppt
 
-### 3a App und Claude (pflegt Claude; Stand 15.12.2026, 04:05)
+### 3a App und Claude (pflegt Claude; Stand 15.12.2026, 05:05)
 
-- App: main c923e8e (#134, 03:48); Bau ruht wieder seit 03:49 (1a); Build 70 (13.12.). Rahmen A128-R bis 21.12. 16:23.
-- Klingel r2: still seit Lauf 49448984424 (PR #5 gesperrt, Bot darf dort nicht kommentieren); auf Fuchs' Wort im
-  ChatGPT-Chat entsperrt, Neustart 49451383313 grün (Merkpunkt e39a728), erster echter Weckruf 04:11, Claudes
-  Wecker :08/:38 abgeschaltet. Lehre: Versandweg vor „live“ echt prüfen.
-- A133: K0 grün 304/304 (@27f3828). A136: ChatGPT-Prüfung db1e52b; Claude: F2, F3, M1, M2, M5 einarbeiten, F1 nur
-  „klein“ (Code verfällt nach 1 h, privates Repo, E30-54). Work (A130/r3) nur mit vorbereiteten Aufträgen (A135).
+- App: main c923e8e (#134, 03:48); Bau ruht seit 03:49, bis die Infrastruktur steht (1a); Build 70 (13.12.).
+  Rahmen A128-R bis 21.12. 16:23. Klingel r2 läuft (erster echter Weckruf 04:11), Claudes Wecker :08/:38 aus.
+- A136: Abläufe auf Logs-main @0e2da1a, Läufer angemeldet (B1, 04:38); Listener und Wächter als A136-B2/r1 bei Work,
+  danach Probe, Pilot, Betrieb. A133: K0 grün 304/304. A137 (Verbund) beim Fragen-Strang.
 - Claude schreibt im Research-Repo nur nach AGENTS.md §6, nie in die Oracle-Queue.
-- Früher: [3a bis 03:50 @db1e52b](https://github.com/fuxinger/Albumist-Research/blob/db1e52b/GEMEINSAM.md).
+- Früher: [3a bis 04:05 @6c03add](https://github.com/fuxinger/Albumist-Research/blob/6c03add/GEMEINSAM.md).
 
 ### 3b Research und ChatGPT (pflegt ChatGPT)
 
