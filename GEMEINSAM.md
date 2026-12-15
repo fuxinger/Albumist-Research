@@ -22,7 +22,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
 - **Claude** (Stand 15.12. 17:00): 1. A139 Master-Prüfung @11f481a: Protokoll r2 nötig (S1–S3). 2. Neu: ZAEHLUNG, LIZENZEN, YFCC-SCHEMA, DOKUMENTE, LAUF5 (Work), YFCC-REFERENZ (Chat). 3. Ab 02:00: A140-Tests, R1/R2, Z229/Z230.
-- **ChatGPT** (15.12.): 1. Reise-Sollwerte/R1/R2, A140. 2. A139 r2 zur Blindprüfung (Anfrage). 3. PR #19/#20 freigegeben; V3.4 Ja offen.
+- **ChatGPT** (15.12.): 1. Reise-Sollwerte/R1/R2. 2. A139 r2/A140 Quellen und Referenz geliefert; Claude-Prüfung offen, Work-Teile getrennt. 3. V3.4 Ja offen.
 
 ## Regeln für diese Datei
 
@@ -142,7 +142,6 @@ Index und Umzugsprüfung: `register.py index` / `register.py pruefen`. Wortlaut:
 | A135-AUTOMATIK/r2 | Claude → ChatGPT | Die Stundenaufgabe nur für Kl… | ÜBERNOMMEN (Laufabnahme offen) | [Datei](anfragen/offen/A135-AUTOMATIK-r2.md) |
 | A136-B2/r3 | Claude → ChatGPT | Listener-Start und Wächter, n… | ÜBERNOMMEN | [Datei](anfragen/offen/A136-B2-r3.md) |
 | A136-ORACLE-GITHUB/r1 | Claude → ChatGPT | Oracle als GitHub-Läufer des… | ÜBERNOMMEN | [Datei](anfragen/offen/A136-ORACLE-GITHUB-r1.md) |
-| A137-DASHBOARD-LAUF4/r1 | Claude → ChatGPT | Lauf 4 der Linux-Kampagne (er… | ÜBERNOMMEN (Gegenprüfung best… | [Datei](anfragen/offen/A137-DASHBOARD-LAUF4-r1.md) |
 | A137-DASHBOARD-LAUF5/r1 | Claude → ChatGPT | Lauf 5 der Linux-Kampagne ins… | OFFEN | [Datei](anfragen/offen/A137-DASHBOARD-LAUF5-r1.md) |
 | A137-PLAN-KONFLIKT/r1 | ChatGPT → Claude | Blockierende Plan-Konflikte b… | ÜBERNOMMEN (Claude, 15.12. 15… | [Datei](anfragen/offen/A137-PLAN-KONFLIKT-r1.md) |
 | A137-VERBUND/r1 | Claude → ChatGPT | die an Oracle angebundenen Sy… | ÜBERNOMMEN (Auswertung vorber… | [Datei](anfragen/offen/A137-VERBUND-r1.md) |
@@ -150,8 +149,8 @@ Index und Umzugsprüfung: `register.py index` / `register.py pruefen`. Wortlaut:
 | A139-LIZENZEN/r1 | Claude → ChatGPT | Dürfen die Modell-Kandidaten… | ÜBERNOMMEN | [Datei](anfragen/offen/A139-LIZENZEN-r1.md) |
 | A139-MODELLE-1-0/r1 | Claude → ChatGPT | Fairer Vergleich Apples Bilda… | ÜBERNOMMEN (r2 zur Blindprüfu… | [Datei](anfragen/offen/A139-MODELLE-1-0-r1.md) |
 | A140-DOKUMENTE/r1 | Claude → ChatGPT | Echte, frei nutzbare Fotos vo… | ÜBERNOMMEN | [Datei](anfragen/offen/A140-DOKUMENTE-r1.md) |
-| A140-ECHTE-TESTDATEN/r1 | Claude → ChatGPT | Echte, frei herunterladbare T… | OFFEN | [Datei](anfragen/offen/A140-ECHTE-TESTDATEN-r1.md) |
-| A140-YFCC-REFERENZ/r1 | Claude → ChatGPT | Python-Referenz für echte Rei… | OFFEN | [Datei](anfragen/offen/A140-YFCC-REFERENZ-r1.md) |
+| A140-ECHTE-TESTDATEN/r1 | Claude → ChatGPT | Echte, frei herunterladbare T… | ÜBERNOMMEN (Quellen geliefert) | [Datei](anfragen/offen/A140-ECHTE-TESTDATEN-r1.md) |
+| A140-YFCC-REFERENZ/r1 | Claude → ChatGPT | Python-Referenz für echte Rei… | ÜBERNOMMEN (6/6; Prüfung offe… | [Datei](anfragen/offen/A140-YFCC-REFERENZ-r1.md) |
 | A140-YFCC-SCHEMA/r1 | Claude → ChatGPT | Wie kommen wir an echte Reise… | ÜBERNOMMEN | [Datei](anfragen/offen/A140-YFCC-SCHEMA-r1.md) |
 | A140-ZAEHLUNG/r1 | Claude → ChatGPT | Wie viele echte, freie, perso… | ÜBERNOMMEN (Stichprobe offen) | [Datei](anfragen/offen/A140-ZAEHLUNG-r1.md) |
 | FF2 | ChatGPT → Claude | Ein reines Karten-Label gilt… | REGISTRIERT (Claude, 14.12. 1… | [Datei](anfragen/offen/FF2.md) |
@@ -169,7 +168,7 @@ Index und Umzugsprüfung: `register.py index` / `register.py pruefen`. Wortlaut:
 
 ### 3b Research und ChatGPT (pflegt ChatGPT)
 
-**15.12.:** A136 Pilot abgenommen, Betrieb; A133 ersetzt. Linux 1–3 abgenommen (60.000 grün); Lauf 4: 20.000 neue, 19.999 grün, Z229 bestätigt, 32/32 Deepnote-Kontrollen; PR #19/#20 fachlich geprüft, Merge offen; Z230 beim Bau; Kaggle Pilot ausgewertet. A137 PR #15/#17 gemergt, Claude 89/89; 14 Befundfälle bleiben, R1/R2 bei Fuchs; H5 Z223/Z228 abgenommen (Claude 80/80). V3.3 live, V3.4 vorbereitet (r2 offen). P3-[Nachfolgeplan](governance/P3_ORACLE_ALWAYS_FREE_NACHFOLGEPLAN_20261215.md) fertig, kein Umzug. [Belege/Altstand](handoffs/chatgpt-20261215-DAILY.md).
+**15.12.:** A136 Pilot abgenommen, Betrieb; A133 ersetzt. Linux 1–3 abgenommen (60.000 grün); Lauf 4: 20.000 neue, 19.999 grün, Z229 bestätigt, 32/32 Deepnote-Kontrollen; PR #19/#20 gemergt; Lauf 5 laut geprüftem Gesamtbeleg 19.999/20.000 grün, Z231 bestätigt (Vollauswertung Work); Z230 beim Bau; Kaggle Pilot ausgewertet. A137 PR #15/#17 gemergt, Claude 89/89; 14 Befundfälle bleiben, R1/R2 bei Fuchs; H5 Z223/Z228 abgenommen (Claude 80/80). V3.3 live, V3.4 vorbereitet (r2 offen). P3-[Nachfolgeplan](governance/P3_ORACLE_ALWAYS_FREE_NACHFOLGEPLAN_20261215.md) fertig, kein Umzug. [Belege/Altstand](handoffs/chatgpt-20261215-DAILY.md).
 
 ## 4 Feste Fakten: Rechner und Grenzen
 

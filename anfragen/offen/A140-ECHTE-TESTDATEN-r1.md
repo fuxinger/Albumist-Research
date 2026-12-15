@@ -5,11 +5,11 @@ ID: A140-ECHTE-TESTDATEN/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Ausführung Chat; Lead: ChatGPT (Quellen, Lizenzen, Manifest, Lade-Ablauf), Claude (App-Tests, Mac, Kerntests)
 Klasse: A für Schritt 1 (Quellen und Manifest planen); B für Laden per GitHub-Ablauf, Mac-Läufe und Kampagnen (Fuchs' Wort mit ID, je Kanal)
-Stand: OFFEN
+Stand: ÜBERNOMMEN (Quellen geliefert)
 Zeit und Basis: 15.12.2026 16:50, App-main @398df90, Research-main @d01a0d0
 Freigabe: Claude-Kanal FREIGEGEBEN: Fuchs 15.12. 16:40 „Ja zu A140-ECHTE-TESTDATEN/r1: echte, frei ladbare Testdaten beschaffen und per GitHub-Ablauf laden, Mac-Kurzbeweis und Tests bauen, Kampagnen mit echten Reise-Verläufen; keine Kosten; bis 21.12.2026, 16:23.“ (davor 16:37, siehe Auftrag); ChatGPT-Kanal: sobald Fuchs es dort sagt
 Frist: Schritt 1 sofort; Stopp: jederzeit
-Lieferung und Beleg: —
+Lieferung und Beleg: [Medienquellen und Ladevertrag @e2554c8](https://github.com/fuxinger/Albumist-Research/blob/e2554c8d5d0b6988f8486a5027bd5e2045614582/governance/A140_MEDIENQUELLEN_20261215.md): 8 Kandidaten/Quellen, Foto/GPS/Zeit, RAW, Video, HEIC/HDR, Panorama, Live-Paar. Lizenzseiten geprüft; Originaldateien/Hash/automatische Personenprüfung und lauffähiger Lade-Ablauf offen. Fuchs' direktes Chat-Ja 17:09 im [Block](../../governance/A140_ECHTE_TESTDATEN_FREIGABE_20261215.md); Work übernimmt Zählung, Modell-Lizenzen, Belege und YFCC-Weg. Claude-Gegenprüfung offen; kein Start.
 Abnahme: Manifest (Datei, Quelle, Lizenz, SHA-256, Format, Zweck/Test, „Gesichter: keine, automatisch geprüft“) und Lade-Ablauf als Commit; Claude prüft eine Runde
 ```
 

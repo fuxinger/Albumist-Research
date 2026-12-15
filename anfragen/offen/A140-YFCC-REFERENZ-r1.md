@@ -5,11 +5,11 @@ ID: A140-YFCC-REFERENZ/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Ausführung Chat; Lead: ChatGPT (Referenz, Regeln), Claude (Swift-Export, Kerntests)
 Klasse: A (Punkt 1 bis 3: planen, Sollwerte und Simulation mit öffentlichen Daten, eigener Zweig)
-Stand: OFFEN
+Stand: ÜBERNOMMEN (6/6; Prüfung offen)
 Zeit und Basis: 15.12.2026 17:00, Research-main @11f481a; Referenz kampagnen/linux/referenz-v1/ (FORMAT.md, reference.py, contract_policy.py)
 Freigabe: keine nötig (Klasse A); Daten laden und Kampagnen unter A140-ECHTE-TESTDATEN/r1 (Fuchs' Ja im Claude-Kanal 16:40; im ChatGPT-Chat, sobald Fuchs es dort sagt)
 Frist: vor dem ersten Lauf mit echten Verläufen; Stopp: jederzeit
-Lieferung und Beleg: —
+Lieferung und Beleg: [Format, Python-Referenz und Tests @aa1ef13](https://github.com/fuxinger/Albumist-Research/blob/aa1ef131ef2a3f23f71e99ca65a0bba5d40a6f2a/kampagnen/linux/referenz-v1/yfcc/FORMAT.md); 6/6 lokal bestanden, exakte Git-Blobs abgeglichen. Fünf synthetische Verläufe und Provenienztest; truth:null, unbekannte echte Heimat/Urlaubsabsicht bleibt unbekannt. Gemeinsame Offline-Geocodierung/Zeitzonen-Pin, Swift-Adapter und Claude-Gegenprüfung offen. Kein echter YFCC-Lauf.
 Abnahme: Commit auf chatgpt/* mit Format, Umwandler, Regeln und Tests; Claude prüft eine Runde
 ```
 
