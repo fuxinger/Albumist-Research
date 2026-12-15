@@ -1,0 +1,416 @@
+{
+  "schema": "a139-preregistration/6",
+  "status": "REVIEW_REQUIRED_NOT_FROZEN_NOT_RUNNABLE",
+  "request": "A139-MODELLE-1-0/r1",
+  "review_commit": "e075e9ad7fca2faf7999a2dc89336d6291691e57",
+  "app_source": "9d9197d",
+  "taxonomy_blob": "702a01dca893fc8423cbf995144b836146186968",
+  "primary_labels": [
+    "animal.bird",
+    "animal.cat",
+    "animal.dog",
+    "animal.horse",
+    "animal.wildlife",
+    "food.dish",
+    "home.renovation",
+    "misc.architecture",
+    "misc.art",
+    "misc.landmark",
+    "nature.flower",
+    "nature.forest",
+    "nature.lake",
+    "nature.mountain",
+    "nature.sea",
+    "nature.sunset",
+    "vehicle.airplane",
+    "vehicle.bicycle",
+    "vehicle.boat",
+    "vehicle.car",
+    "vehicle.motorcycle",
+    "vehicle.train",
+    "work.construction"
+  ],
+  "parent_labels": [
+    "vehicle",
+    "animal",
+    "food",
+    "nature",
+    "sport",
+    "home",
+    "work",
+    "misc"
+  ],
+  "other_leaf_labels": [
+    "misc.clothing",
+    "home.furniture",
+    "home.interior",
+    "home.realEstate",
+    "home.garden",
+    "misc.technology",
+    "misc.shopping",
+    "misc.collection",
+    "work.tools",
+    "work.documentation",
+    "nature.landscape",
+    "food.drink",
+    "sport.football",
+    "sport.fitness",
+    "sport.hiking",
+    "sport.winter",
+    "sport.motorsport",
+    "food.restaurant",
+    "misc.event"
+  ],
+  "arms": [
+    {
+      "id": "A1",
+      "name": "Apple Vision current app"
+    },
+    {
+      "id": "A2",
+      "name": "Apple Vision calibrated to A1"
+    },
+    {
+      "id": "A3",
+      "name": "SystemLanguageModel image, local only",
+      "availability": "conditional",
+      "role": "exploratory; no broad Apple 27 claim if unavailable"
+    },
+    {
+      "id": "B1",
+      "name": "SigLIP2 base patch16 224"
+    },
+    {
+      "id": "B2",
+      "name": "MobileCLIP v1 S0/S1/S2 development selection",
+      "license_gate": true
+    },
+    {
+      "id": "C1",
+      "name": "DINOv2 small"
+    },
+    {
+      "id": "C2",
+      "name": "DINOv3 ViT-S/16",
+      "license_gate": true
+    },
+    {
+      "id": "D",
+      "name": "classic HOG/HSV"
+    },
+    {
+      "id": "A2-K",
+      "name": "full supported Apple Vision label vector + same L2 head"
+    },
+    {
+      "id": "A2-F",
+      "name": "Apple public FeaturePrint + same L2 head"
+    }
+  ],
+  "excluded_until_license_clearance": [
+    "MobileCLIP2",
+    "FUNSD",
+    "XFUND",
+    "SROIE"
+  ],
+  "primary_tasks": [
+    "topic_multilabel",
+    "document_or_utility"
+  ],
+  "split": [
+    "pilot",
+    "development",
+    "locked_test",
+    "locked_temporal"
+  ],
+  "target_photos": 100000,
+  "target_is_recommendation_not_approval": true,
+  "counts": {
+    "development_positive_per_label_min": 300,
+    "test_positive_per_label_min": 300,
+    "test_positive_target": 1000,
+    "test_hard_negative_min": 100,
+    "test_hard_negative_target": 500,
+    "negative_min": "paired net bound, stratified power-derived; no decision if insufficient",
+    "temporal": "separate powered confirmation, no automatic approval if insufficient",
+    "test_known_negative_feasibility_floor": 6394,
+    "sensitive": "power-derived per subtype and part",
+    "test_known_negative_floor_condition": "illustrative a=.005, zero discordance, main A1 per label (not power or start gate); recompute ceil(log(a/3)/log(1-.001)) at frozen K and strata",
+    "complete_negative_image_count": "power-derived representative independent groups with all 23 known negative labels, not missing labels; separate temporal and paired 256; no assumed sufficiency"
+  },
+  "thresholds": {
+    "recall_gain_pp": 5,
+    "recall_lower_ci_gt_pp": 0,
+    "fpr_difference_upper_ci_pp": 0.1,
+    "observed_fpr_candidate_le_apple_a1": false,
+    "per_label_recall_loss_max_pp": 5,
+    "error_rate_difference_max_pp": 0.5,
+    "parity_cosine_min": 0.99,
+    "parity_decision_agreement_min": 0.99,
+    "installed_model_extra_mb_max": 100,
+    "peak_rss_extra_mb_max": 150,
+    "mean_extra_ms_max": 50,
+    "relative_e2e_time_energy_extra_max": 0.2,
+    "pause_max_seconds_exclusive": 1,
+    "observed_fpr_per_label_gate": false,
+    "observed_aggregate_t1_main_vs_a1_nonincrease": true,
+    "sensitive_recall_lower_ci_pp": -2,
+    "utility_request_failure_unmeasurable_above": 0.01,
+    "iphone_quality_parity_min": 0.99,
+    "iphone_quality_development_target": 1000,
+    "robustness_recall_loss_max_pp": 5,
+    "fpr_difference_upper_ci_pp_scope": "T1 individual labels only main A1, other T1 parts as r5; T2 changed pipeline vs A1 in main, temporal and 256px: each paired net upper <=.001; vs A2/A2-K/A2-F diagnostic only. All other r5 protection/recall/error gates unchanged",
+    "t1_image_aggregate_margin_false_assignments_per_image": 0.023,
+    "t1_main_standardized_prevalences": [
+      0.02,
+      0.01,
+      0.05
+    ],
+    "t1_main_standardized_primary_prevalence": 0.02
+  },
+  "freeze_required": [
+    "dataset_manifest_sha256",
+    "license_manifest_sha256",
+    "label_mapping_sha256",
+    "group_split_sha256",
+    "representative_ids_sha256",
+    "prompt_config_sha256",
+    "model_weight_sha256",
+    "coreml_package_manifest_sha256",
+    "runtime_config_sha256",
+    "analysis_code_sha256",
+    "power_report_sha256",
+    "multiplicity_family_sha256",
+    "apple_os_vision_revisions",
+    "eligibility_matrix",
+    "claude_blind_review",
+    "selection_provenance_sha256",
+    "independent_person_filter_sha256",
+    "sensitive_stratum_manifest_sha256",
+    "apple_feature_head_fold_sha256",
+    "paired_bound_code_sha256",
+    "joint_power_simulation_sha256",
+    "or_pipeline_config_sha256",
+    "actual_claim_family_K",
+    "source_stratum_weights",
+    "reference_availability",
+    "complete_negative_image_group_manifest_sha256",
+    "image_aggregate_method_code_sha256",
+    "actual_python_numpy_scipy_versions",
+    "paired_resolution_and_joint_power_report_sha256",
+    "task_isolation_callgraph_and_trace_contract_sha256",
+    "task_isolation_exact_trace_test_sha256",
+    "task_specific_claim_pipelines_sha256",
+    "t2_other_reference_and_part_fpr_diagnostics_plan_sha256",
+    "vision_label_preservation_and_search_screenshot_trace_sha256",
+    "incremental_full_pipeline_cost_measurement_plan_sha256",
+    "r6_joint_power_all_a1_parts_sha256"
+  ],
+  "freeze": null,
+  "inherits": "217be35be4a167ad0d6c5f3e7bb025afa8b14f96",
+  "search_only_labels": [
+    "misc.clothing",
+    "home.furniture",
+    "home.interior",
+    "home.realEstate",
+    "home.garden",
+    "misc.technology",
+    "misc.shopping",
+    "misc.collection",
+    "work.tools",
+    "work.documentation",
+    "nature.landscape",
+    "food.drink"
+  ],
+  "nonconfirmatory_leaf_labels": [
+    "sport.football",
+    "sport.fitness",
+    "sport.hiking",
+    "sport.winter",
+    "sport.motorsport",
+    "food.restaurant",
+    "misc.event"
+  ],
+  "required_references": [
+    "A1",
+    "A2",
+    "A2-K",
+    "A2-F"
+  ],
+  "a1_topic": {
+    "mapped_raw_min": 0.8,
+    "reliability": "likely",
+    "leaf_only": true,
+    "exclude_screenshots": true,
+    "minimum_days": 5,
+    "minimum_shots": 15,
+    "scaled_per_mille": 2.5,
+    "maximum_albums": 8,
+    "incidental_excluded": true
+  },
+  "head": {
+    "arms": [
+      "A2-K",
+      "A2-F",
+      "C1",
+      "C2",
+      "D"
+    ],
+    "cv_group_folds": 5,
+    "l2_C": [
+      0.01,
+      0.1,
+      1,
+      10
+    ],
+    "fold_fit_standardizer": true,
+    "tie": "smaller C"
+  },
+  "development_threshold": {
+    "reference": "A1",
+    "fpr_multiplier": 0.8,
+    "zero_fpr": "zero observed FP or abstain; extreme-score sensitivity, no test changes",
+    "objective": "max recall; ties higher threshold then simpler"
+  },
+  "endpoints": {
+    "T1": "23 fixed album leaves; main and temporal gain; 256 noninferiority. Main A1 23 individual FPR bounds + one observed standardized 50000-photo aggregate for primary T1 claim only. Other main refs and all temporal/256 refs paired sum on fully known negative image groups. Per-label recall loss unchanged.",
+    "T2": "separate T2 changed pipeline; main and temporal recall gain vs all required refs, 256 noninferiority; A1 paired net FPR upper <=.001 in main, temporal and 256 separately; other refs FPR estimates, paired bounds and observed nonincrease descriptive; all S5 protection and errors unchanged",
+    "fpr": "T1 unchanged from r5; T2 vs A1 inferential FPR in all three parts, vs A2/A2-K/A2-F descriptive only; no noninferiority claim for those other refs",
+    "sensitive": [
+      "bank_card_like",
+      "identity_card_like"
+    ],
+    "secondary": {
+      "title_pair_preference_gain_pp": 5,
+      "title_utility_diff_upper_pp": 0.1,
+      "similar_recall_at5_gain_pp": 5,
+      "similar_fpr_max": 0.01,
+      "similar_fpr_diff_upper_pp": 0.5
+    }
+  },
+  "inference": {
+    "family_alpha": 0.05,
+    "claim_alpha": "0.05/K for frozen OR family arm-task-pipeline claims; IUT within claim",
+    "K": null,
+    "paired_bound": "discordance q CP lower/upper and conditional p CP upper alpha/3 each; U=(2PU-1)*(QU if PU>=0.5 else QL); L=-U(c,b)",
+    "macro_lower": "average lower bounds each with a/23",
+    "strata": "a/S and fixed pre-score weights; no iid claim on heterogeneous pooled groups",
+    "zero_discordance": "1-(a/3)^(1/n)",
+    "bootstrap": {
+      "role": "diagnostic",
+      "min": 10000,
+      "seed": 139,
+      "extreme_quantile_min": "max(100000,ceil(100/alpha_adjusted))"
+    },
+    "split_seed": "A139-r3",
+    "power_target": 0.9,
+    "minimum_effect_alternative": "strictly above observed 5 pp gain floor, per isolated task claim; real jointly paired power incl required protection and identity, no diagnostic signs as gates",
+    "image_aggregate": {
+      "x": "sum over 23 labels(candidate FP - reference FP), one representative per independent all-known-negative group, [-23,23]",
+      "margin": 0.023,
+      "method": "fixed mixture E(m)=mean over lambda grid of product_i(1+lambda*(m-X_i)); reject H0 mean>=m when E(m)>=1/a; monotone inverse upper bound restricted to [-.5,23], if lower endpoint rejects report <=-.5 conservatively, if no rejection upper=23; fixed n, no test-score tuning",
+      "lambda_grid": "1/(23.5*2^j), j=0..5; valid m in [-.5,23]; inversion censored below -.5; no adaptive grid",
+      "strata": "separate monotone inversions with a/S, fixed weights; no pooling heterogeneity",
+      "main_A1": "excluded from this 11-gate family; retains individual net bound and primary observed aggregate",
+      "hard": "separate full-known-negative hard group robustness same aggregate; label-specific diagnostics, insufficient coverage blocks unqualified claim"
+    },
+    "split_seed_note": "retain r3 seed; no reselection",
+    "diagnostic_environment": {
+      "python": "3.13.5",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "script_blob": "9224177efb1c561e33be10e83fc49f02de381120",
+      "script_sha256": "ffaf2d626c8600a3bc5940a44b44725c6b291e3f8d0a585602523dd23d5a7459",
+      "results_sha256": "4457a46467073e72bb1b255b1f591636361959c8d2424bb8155a8e5b114fae72",
+      "illustrative_K": 10
+    },
+    "r6_a1_diagnostic": {
+      "script": "research/a139/r6/check_a1.py",
+      "blob": "f35b0c2ef2404a116f15d911ba61945736c62fb6",
+      "sha256": "7d23b1241d524ba9a3ac063c02d4d3f75fe4edf63554cb25c663e0fcda70dc5a",
+      "trials": 1000,
+      "negative_per_part": 60000,
+      "illustrative_alpha": 0.005,
+      "results": [
+        [
+          0.001,
+          1000,
+          999,
+          999
+        ],
+        [
+          0.005,
+          997,
+          994,
+          986
+        ],
+        [
+          0.01,
+          1000,
+          999,
+          998
+        ]
+      ],
+      "scope": "single gate family diagnostic, not overall r6 power; previous r5 joint results historical"
+    }
+  },
+  "or_variant": {
+    "id": "A1_OR_K",
+    "separate_claim": true,
+    "retain_A1_final_exclusion_unknown_error_protection": true,
+    "no_new_exposure_vs_A1": true,
+    "missing_sensitive_strata": "diagnosis only; no replacement/integration"
+  },
+  "search_provenance": {
+    "prohibit_compared_arms_and_related_families": true,
+    "prohibit_unknown_provenance_confirmatory": true,
+    "independent_automatic_person_and_face_filter_required": true,
+    "open_images_classifier_proposed_negatives": "hard only; unknown proposer family blocks confirmatory",
+    "required_fields": [
+      "search_query",
+      "search_api",
+      "source_revision",
+      "selection_method",
+      "selection_seed",
+      "model_family",
+      "model_version",
+      "proposal_model_provenance",
+      "label_provenance",
+      "negative_pool",
+      "filter_revision",
+      "dedup_revision",
+      "time_evidence",
+      "exclusion_reason",
+      "input_hash"
+    ],
+    "unknown_labels": "unknown not TN",
+    "open_images_classifier_proposed_positives": "unknown/related proposer blocks confirmatory; counts only inventory"
+  },
+  "temporal": {
+    "cutoff": "latest candidate training cutoff or conservative exact weight release proxy",
+    "capture_and_first_publication": true,
+    "no_exception_without_confirmation": true
+  },
+  "score_contract": "a139-score/2 inherited with r3/r4 arms, known-negative completeness, aggregate group and downstream sensitivity fields; schema extension before freeze",
+  "task_isolation": {
+    "T1_only": {
+      "T2": "A1 unchanged structurally; exact keyed per-image/context T2 trace identity for all expected entries, zero mismatches; final sensitive exclusion/unknown/error on all surfaces must remain enforced; no new exposure; missing/duplicate/unavailable rows block claim",
+      "scope": "topic only, no T2 replacement or shared configuration change",
+      "app_pin": "0d529a68c2c38e22ca71e916e54c50ec7cdba555",
+      "required_boundary": "retain Vision ContentAnalysis.labels, utility/document/unknown/failure, OCR, screenshot and LabelKeywords paths; candidate may supply only separate thematic categories at FactsAssembler.swift:109 ImageTaxonomy.categories; do not overwrite labels or silently change search/other consumers; static dataflow plus complete trace across all consumers and surfaces. Search using new themes is outside claim and requires separate decision.",
+      "pinned_paths": [
+        "Sources/AlbumistCore/Analysis/AnalysisContracts.swift:245-278",
+        "Sources/AlbumistEngine/FactsAssembler.swift:109-128",
+        "Sources/AlbumistEngine/AnalysisPipeline.swift:1415-1424",
+        "Sources/AlbumistEngine/AnalysisPipeline.swift:1954-1963"
+      ],
+      "cost_measurement": "candidate plus unchanged Vision in complete same-device paired A1 comparison, including decode/cache, latency/energy/memory; not candidate instead of Vision"
+    },
+    "T2_only": {
+      "T1": "A1 topic classification/mapping/ranking/proposal path unchanged; exact trace on unaffected inputs; document/sensitive exclusion effects on downstream album/preview/film explicitly tested and quantified; if other T1 behavior changes no isolated claim, retain r4 T1 safety gates for coupled design under separate review",
+      "scope": "document/utility only, no topic model replacement"
+    },
+    "coupled": "not evaluated by this diagnostic; no simultaneous replacement permission; separate pre-freeze design/review if needed",
+    "shared": "static call/dataflow proof + actual complete trace and contextual regression tests required; cannot infer identity from same model name or hashes alone"
+  }
+}
