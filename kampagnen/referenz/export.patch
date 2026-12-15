@@ -1,0 +1,217 @@
+diff --git a/Tests/AlbumistEngineTests/ReferenceExportTests.swift b/Tests/AlbumistEngineTests/ReferenceExportTests.swift
+new file mode 100644
+index 0000000..c080445
+--- /dev/null
++++ b/Tests/AlbumistEngineTests/ReferenceExportTests.swift
+@@ -0,0 +1,211 @@
++import Foundation
++import Testing
++@testable import AlbumistEngine
++import AlbumistCore
++import AlbumistStore
++import AlbumistTestSupport
++
++/// Export for the independent Python reference (A137, research repo `kampagnen/referenz/FORMAT.md`).
++/// Runs only with `ALBUMIST_EXPORT_DIR` set: for each seed it writes `seed-<n>.json` with the library the random
++/// generator of `RandomLibraryTests` builds (input), what the generator meant (truth) and what the app suggests after
++/// one analysis (output). Synthetic data only, nothing from a real library.
++@Suite("Reference export (A137)")
++struct ReferenceExportTests {
++    static let directory = ProcessInfo.processInfo.environment["ALBUMIST_EXPORT_DIR"]
++    static let seeds: [Int] = {
++        let env = ProcessInfo.processInfo.environment
++        let first = env["ALBUMIST_EXPORT_FIRST_SEED"].flatMap(Int.init) ?? 1
++        let count = env["ALBUMIST_EXPORT_SEEDS"].flatMap(Int.init) ?? 1
++        return Array(first..<(first + max(1, count)))
++    }()
++
++    struct Coordinate: Encodable {
++        let lat: Double
++        let lon: Double
++        init(_ c: GeoCoordinate) { lat = c.latitude; lon = c.longitude }
++    }
++
++    struct Photo: Encodable {
++        let id: String
++        let zeit: Date?
++        let ort: Coordinate?
++        let genauigkeitMeter: Double?
++        let art: String
++        let bildschirmfoto: Bool
++        init(_ a: AssetSnapshot) {
++            id = a.id.rawValue
++            zeit = a.creationDate
++            ort = a.location.map(Coordinate.init)
++            genauigkeitMeter = a.locationAccuracy
++            art = "\(a.kind)"
++            bildschirmfoto = a.subtypes.contains(.screenshot)
++        }
++        /// Unknown values are written as `null`, never left out.
++        func encode(to encoder: any Encoder) throws {
++            var c = encoder.container(keyedBy: CodingKeys.self)
++            try c.encode(id, forKey: .id)
++            try c.encode(zeit, forKey: .zeit)
++            try c.encode(ort, forKey: .ort)
++            try c.encode(genauigkeitMeter, forKey: .genauigkeitMeter)
++            try c.encode(art, forKey: .art)
++            try c.encode(bildschirmfoto, forKey: .bildschirmfoto)
++        }
++        enum CodingKeys: String, CodingKey { case id, zeit, ort, genauigkeitMeter, art, bildschirmfoto }
++    }
++
++    struct Album: Encodable {
++        let id: String
++        let titel: String
++        let fotos: [String]
++        init(_ c: CollectionSnapshot) { id = c.id.rawValue; titel = c.title; fotos = c.assetIDs.map(\.rawValue).sorted() }
++    }
++
++    struct Trip: Encodable {
++        let start: String
++        let tage: Int
++        let ziel: Coordinate
++        let fotos: [String]
++    }
++
++    struct Proposal: Encodable {
++        let id: String
++        let art: ProposalKind
++        let titel: String
++        let ordner: [String]
++        let fotos: [String]
++        let optionaleFotos: [String]
++        let von: Date?
++        let bis: Date?
++        let orte: [String]
++        let ausReisen: Bool?
++        init(_ p: AlbumProposal) {
++            id = p.id.rawValue
++            art = p.kind
++            titel = p.title
++            ordner = p.folderPath
++            fotos = p.assetIDs.map(\.rawValue).sorted()
++            optionaleFotos = p.optionalAssetIDs.map(\.rawValue).sorted()
++            von = p.dateRange?.start
++            bis = p.dateRange?.end
++            orte = p.placeKeys.map(\.description)
++            ausReisen = p.madeOfTrips
++        }
++        func encode(to encoder: any Encoder) throws {
++            var c = encoder.container(keyedBy: CodingKeys.self)
++            try c.encode(id, forKey: .id)
++            try c.encode(art, forKey: .art)
++            try c.encode(titel, forKey: .titel)
++            try c.encode(ordner, forKey: .ordner)
++            try c.encode(fotos, forKey: .fotos)
++            try c.encode(optionaleFotos, forKey: .optionaleFotos)
++            try c.encode(von, forKey: .von)
++            try c.encode(bis, forKey: .bis)
++            try c.encode(orte, forKey: .orte)
++            try c.encode(ausReisen, forKey: .ausReisen)
++        }
++        enum CodingKeys: String, CodingKey { case id, art, titel, ordner, fotos, optionaleFotos, von, bis, orte, ausReisen }
++    }
++
++    struct StandInExport: Encodable {
++        let bereich: String
++        let vorschlag: String
++        let ersetzt: String?
++        let grund: String
++        let fotos: [String]
++        init(_ s: StandIn) {
++            bereich = s.area.rawValue
++            vorschlag = s.suggestion.rawValue
++            ersetzt = s.dropped?.rawValue
++            grund = s.reason.rawValue
++            fotos = s.assetIDs.map(\.rawValue).sorted()
++        }
++        func encode(to encoder: any Encoder) throws {
++            var c = encoder.container(keyedBy: CodingKeys.self)
++            try c.encode(bereich, forKey: .bereich)
++            try c.encode(vorschlag, forKey: .vorschlag)
++            try c.encode(ersetzt, forKey: .ersetzt)
++            try c.encode(grund, forKey: .grund)
++            try c.encode(fotos, forKey: .fotos)
++        }
++        enum CodingKeys: String, CodingKey { case bereich, vorschlag, ersetzt, grund, fotos }
++    }
++
++    struct Input: Encodable {
++        let fotos: [Photo]
++        let alben: [Album]
++    }
++
++    struct Truth: Encodable {
++        let heimat: Coordinate
++        let reisen: [Trip]
++        let beschreibung: String
++    }
++
++    struct Output: Encodable {
++        let vorschlaege: [Proposal]
++        let zurueckgehalten: [Proposal]
++        let abgelehnt: [Proposal]
++        let stellvertreter: [StandInExport]
++        let heimatOrte: [String]
++    }
++
++    struct Export: Encodable {
++        let schema = "albumist-referenz/1"
++        let seed: Int
++        let appCommit: String
++        let zeitzone: String
++        let einstellungen: OrganizationSettings
++        let eingabe: Input
++        let generator: Truth
++        let app: Output
++    }
++
++    /// The home `RandomLibraryTests.library(seed:)` draws first from the same generator.
++    static func home(seed: Int) -> GeoCoordinate {
++        var rng = RandomLibraryTests.Seeded(state: UInt64(seed) &* 0x2545F4914F6CDD1D)
++        return RandomLibraryTests.homes[Int.random(in: 0..<RandomLibraryTests.homes.count, using: &rng)]
++    }
++
++    static func export(seed: Int, library: RandomLibraryTests.Library, settings: OrganizationSettings,
++                       snapshot: ProposalSnapshot) -> Export {
++        let trips = library.trips.map {
++            Trip(start: RandomLibraryTests.iso($0.start), tage: $0.days, ziel: Coordinate($0.destination),
++                 fotos: $0.photos.map(\.rawValue))
++        }
++        let output = Output(
++            vorschlaege: snapshot.proposals.map(Proposal.init).sorted { $0.id < $1.id },
++            zurueckgehalten: snapshot.withheld.map(Proposal.init).sorted { $0.id < $1.id },
++            abgelehnt: snapshot.dismissed.map(Proposal.init).sorted { $0.id < $1.id },
++            stellvertreter: snapshot.standIns.map(StandInExport.init),
++            heimatOrte: snapshot.homePlaces.map(\.rawValue).sorted()
++        )
++        return Export(
++            seed: seed, appCommit: ProcessInfo.processInfo.environment["ALBUMIST_EXPORT_APP_COMMIT"] ?? "unbekannt",
++            zeitzone: Fixture.calendar.timeZone.identifier, einstellungen: settings,
++            eingabe: Input(fotos: library.assets.map(Photo.init), alben: library.albums.map(Album.init)),
++            generator: Truth(heimat: Coordinate(home(seed: seed)), reisen: trips, beschreibung: library.description),
++            app: output
++        )
++    }
++
++    @Test(.enabled(if: directory != nil), arguments: seeds)
++    func exportLibrary(seed: Int) async throws {
++        let directory = try #require(Self.directory)
++        let library = RandomLibraryTests.library(seed: seed)
++        let store = try AlbumistStore(url: nil)
++        let reader = InMemoryLibraryReader(assets: library.assets, inventory: CollectionInventory(library.albums))
++        let pipeline = RandomLibraryTests().pipeline(library, store: store, reader: reader)
++        _ = try await pipeline.run()
++        let snapshot = try #require(try await pipeline.latestProposals(), Comment(rawValue: library.description))
++        var settings = OrganizationSettings()
++        settings.titleLanguage = .german
++
++        let encoder = JSONEncoder()
++        encoder.outputFormatting = [.sortedKeys]
++        encoder.dateEncodingStrategy = .iso8601
++        let data = try encoder.encode(Self.export(seed: seed, library: library, settings: settings, snapshot: snapshot))
++        let url = URL(fileURLWithPath: directory).appendingPathComponent("seed-\(seed).json")
++        try FileManager.default.createDirectory(atPath: directory, withIntermediateDirectories: true)
++        try data.write(to: url, options: .atomic)
++    }
++}
