@@ -12,7 +12,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 | Nr | Entscheidung | Empfehlung | Seite |
 |---|---|---|---|
 | 1 | Bau läuft (E30-55): #137 → 48ebb12, #139 Z207 → 4aaf984, #140 Z218/Z219 im vollen Lauf; Build von 48ebb12 für Fuchs (kleines Tor) im Upload | nichts zu tun; Claude meldet den Build | — |
-| 2 | A137 R1/R2: Rückfrage erst ab 28 Tagen Spanne? Reisealbum erst ab 10 Fotos? | R1 keine neue Mindestspanne ohne Nutzenbeleg; R2 Mindestzahl ausdrücklich entscheiden; Reisen nie wegen Häufigkeit ausblenden. [Abgleich](kampagnen/linux/referenz-v1/ABGLEICH.md) | Fuchs |
+| 2 | A137 R1/R2: Rückfrage erst ab 28 Tagen Spanne? Reisealbum erst ab 10 Fotos? | R1 keine neue Mindestspanne ohne Nutzenbeleg; R2 Mindestzahl ausdrücklich entscheiden; Reisen nie wegen Häufigkeit ausblenden. [Abgleich](kampagnen/linux/referenz-v1/ABGLEICH.md) [A128-H5-Z223-Z228/r1](anfragen/offen/A128-H5-Z223-Z228-r1.md) wartet auf Fuchs im Chat. | Fuchs |
 | 3 | P3 Oracle: Werte da (Fuchs 18:08): kostenlose Testphase bis 08.01.2027, 12,16 € von 250 € verbraucht | Hauptserver bis dahin fürs Testen, nie hochstufen; Nachfolger erst viel später (Fuchs 15.12. 05:53); P3 Anfang Januar | beide |
 | 4 | Testdaten echter Reisen: nichts hochladen (A126-R10/r2: Datei-Weg verworfen) | nichts tun; Claude schlägt einen Test nur auf dem iPhone vor | Claude |
 | 5 | App-Repo privat (Fuchs 04:11) | erst nach gelösten Mac-Läufen (privat 190 Mac-Min./Monat, Bedarf ~1.400/Tag) | Claude |
