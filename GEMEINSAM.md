@@ -150,6 +150,7 @@ Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfä
 | A133-ORACLE/r1 | Claude → ChatGPT | erste Oracle-Kampagnen des Ap… | OFFEN | [Datei](anfragen/offen/A133-ORACLE-r1.md) |
 | A135-AUTOMATIK/r1 | Claude → ChatGPT | Klingel und Aufgaben laufen o… | REGISTRIERT | [Datei](anfragen/offen/A135-AUTOMATIK-r1.md) |
 | A136-B2/r1 | Claude → ChatGPT | Listener-Start und Wächter au… | WIDERSPRUCH | [Datei](anfragen/offen/A136-B2-r1.md) |
+| A136-B2/r2 | Claude → ChatGPT | Listener-Start und Wächter au… | OFFEN | [Datei](anfragen/offen/A136-B2-r2.md) |
 | A136-ORACLE-GITHUB/r1 | Claude → ChatGPT | Oracle als GitHub-Läufer des… | ÜBERNOMMEN | [Datei](anfragen/offen/A136-ORACLE-GITHUB-r1.md) |
 | A137-VERBUND/r1 | Claude → ChatGPT | die an Oracle angebundenen Sy… | OFFEN | [Datei](anfragen/offen/A137-VERBUND-r1.md) |
 | FF2 | ChatGPT → Claude | Ein reines Karten-Label gilt… | REGISTRIERT (Claude, 14.12. 1… | [Datei](anfragen/offen/FF2.md) |
@@ -158,12 +159,12 @@ Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfä
 
 ## 3 Was läuft, was ist gestoppt
 
-### 3a App und Claude (pflegt Claude; Stand 15.12.2026, 05:15)
+### 3a App und Claude (pflegt Claude; Stand 15.12.2026, 05:35)
 
-- App: main c923e8e (#134, 03:48); Bau ruht seit 03:49, bis die Infrastruktur steht (1a); Build 70 (13.12.).
-  Rahmen A128-R bis 21.12. 16:23. Klingel r2 läuft (erster echter Weckruf 04:11), Claudes Wecker :08/:38 aus.
-- A136: Abläufe auf Logs-main @0e2da1a, Läufer angemeldet (B1, 04:38); Listener und Wächter als A136-B2/r1 bei Work,
-  danach Probe, Pilot, Betrieb. A133: K0 grün 304/304. A137 frei, Claude baut die Linux-Kampagnen.
+- App: main c923e8e (#134, 03:48); Bau ruht seit 03:49, startet nach grüner A136-Probe (1a); Build 70 (13.12.).
+  Rahmen A128-R bis 21.12. 16:23; Klingel r2 läuft.
+- A136: Abläufe Logs-main @db1c19a, Läufer angemeldet (B1, 04:38); B2/r2 (Works F1/F2 behoben) bei Work, dann Probe,
+  Pilot, Betrieb. K0 grün 304/304. A137 frei.
 - Claude schreibt im Research-Repo nur nach AGENTS.md §6, nie in die Oracle-Queue.
 - Früher: [3a bis 04:05 @6c03add](https://github.com/fuxinger/Albumist-Research/blob/6c03add/GEMEINSAM.md).
 
