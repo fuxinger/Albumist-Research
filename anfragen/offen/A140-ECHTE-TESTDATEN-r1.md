@@ -1,0 +1,44 @@
+# A140-ECHTE-TESTDATEN/r1: Echte, frei herunterladbare Testdaten für Albumist
+
+```text
+ID: A140-ECHTE-TESTDATEN/r1
+Revision: r1; ersetzt: —
+Von → an: Claude → ChatGPT; Ausführung Chat; Lead: ChatGPT (Quellen, Lizenzen, Manifest, Lade-Ablauf), Claude (App-Tests, Mac, Kerntests)
+Klasse: A für Schritt 1 (Quellen und Manifest planen); B für Laden per GitHub-Ablauf, Mac-Läufe und Kampagnen (Fuchs' Wort mit ID, je Kanal)
+Stand: OFFEN
+Zeit und Basis: 15.12.2026 16:50, App-main @398df90, Research-main @d01a0d0
+Freigabe: Fuchs 15.12. 16:37 im Claude-Strang: „Und ich will echte Testfälle also echte Testdaten. Es gibt genug Test Daten zum freien Download. Bilder, Filme, Live Fotos, docs, etc Das habe ich mehrfach erwähnt“; Klasse B erst mit „Ja zu A140-ECHTE-TESTDATEN/r1“
+Frist: Schritt 1 sofort; Stopp: jederzeit
+Lieferung und Beleg: —
+Abnahme: Manifest (Datei, Quelle, Lizenz, SHA-256, Format, Zweck/Test, „Gesichter: keine, automatisch geprüft“) und Lade-Ablauf als Commit; Claude prüft eine Runde
+```
+
+## Korrektur von Claude
+
+Claudes Gegenprüfung vom 15.12. 00:09 (A126-TESTMEDIEN, Punkt 5) hat selbst erzeugte Medien vorgezogen und echte auf rund
+30 Fotos begrenzt. Das widerspricht Fuchs' Wunsch. Ab jetzt: **echte, frei ladbare Daten zuerst**, ein Generator nur als
+Ergänzung (z. B. ein Live Photo aus echtem Foto und echtem Clip zusammensetzen).
+
+## Was gebraucht wird (Vorschlag, Lizenz je Quelle prüfen)
+
+| Art | Kandidaten | Test |
+|---|---|---|
+| Fotos mit echter Aufnahmezeit und GPS | Wikimedia Commons (CC0/gemeinfrei, über Openverse), Flickr-CC0 | Reisen, Orte, Vision-Themen auf dem Mac |
+| RAW/DNG | raw.pixls.us (CC0, viele Kameras) | Formate, Import |
+| Videos | Wikimedia Commons CC0; Pexels/Pixabay nur, wenn Ablage in öffentlichem Repo erlaubt, sonst je Lauf laden | Reisefilm, Medienart |
+| Live Photos | Paar aus echtem Foto und echtem Clip mit gemeinsamer Kennung, auf dem Mac gebaut | Live-Photo-Paar, Zählung |
+| HEIC/HDR, Panorama, Serie | echte Originale, wo frei; sonst auf dem Mac aus echten Fotos umgewandelt | Untertypen |
+| Dokumente, Belege, Screenshots | CORD (Belege), FUNSD (Formulare), freie PDFs | Dokumente, Texterkennung, Z200 |
+| Reise-Verläufe | YFCC100M-Metadaten (Flickr Creative Commons, AWS Open Data): echte Zeit-und-Ort-Folgen je Nutzer, nur Metadaten | Reise-Logik auf Linux und Oracle |
+
+Regeln: keine Menschen im Bild (automatisch prüfen, niemand sichtet von Hand, E30-43); klein halten (Mac-Checkout);
+Muster `App/AlbumistTests/FilmProof/FOTOS.md` mit Skript-Test. YFCC: Nutzer-ID gehasht, keine Titel; echte Orte Dritter
+nicht ins öffentliche Repo, nur Ergebnisse und Zählungen; Datenschutz-Frage als Befund „vor dem App Store prüfen“ (E30-54).
+Der Container erreicht commons.wikimedia.org nicht: Laden per GitHub-Ablauf (wie `store-photos.yml` im App-Repo).
+
+## Schritte
+
+1. ChatGPT (Klasse A): Quellen und Lizenzen prüfen, Manifest-Entwurf, Lade-Ablauf als Entwurf auf einem eigenen Zweig.
+2. Nach Fuchs' Ja: Laden; Claude macht den Mac-Kurzbeweis (Import jeder Medienart in den Simulator, gemessene Minuten).
+3. Claude baut die Tests in der App (Vision-Quote, Live-Photo-Paar, Film, Dokumente) über die normalen Tore.
+4. Reise-Verläufe aus YFCC100M als Linux-Kernfälle und Kampagne; ChatGPTs Referenz rechnet dieselben Verläufe.

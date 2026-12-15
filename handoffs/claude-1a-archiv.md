@@ -12,3 +12,10 @@ GEMEINSAM.md auf main enthält nur, was für offene Arbeit gilt.
 - [1a @605345d](https://github.com/fuxinger/Albumist-Research/blob/605345d39d48a80581ffd769d1dd9f41a2bfec16/GEMEINSAM.md#1a-im-claude-strang-gesagt-pflegt-claude) (mit 17:54 P1, 18:44 A129, 18:54/19:08 A130),
 - [@1e7f408](https://github.com/fuxinger/Albumist-Research/blob/1e7f408/GEMEINSAM.md#1a-im-claude-strang-gesagt-pflegt-claude) (mit 18:08 Z193-B, 20:23 A130).
 - [1a @2f631cd](https://github.com/fuxinger/Albumist-Research/blob/2f631cd/GEMEINSAM.md#1a-im-claude-strang-gesagt-pflegt-claude) (mit 14.12. 20:23/21:51 A130-WECKER/r3, 15.12. 02:43 A135, 05:43/05:48 A135/r2).
+
+Aus GEMEINSAM 1a archiviert 15.12. 16:50 (erledigt oder überholt; Work-Limit inzwischen zurückgesetzt):
+
+| Datum, Zeit | Wortlaut | Nummer | Wirkung |
+|---|---|---|---|
+| 15.12. 05:41 | „Das Limit in work steht jezt schon bei 25% … Größere Sachen dann über den Chat. Evtl mehr Vorbereitung“ | Work-Limit | Work nur kleine, vorbereitete Schritte (Pins, Einstellen); Gegenlesen und Größeres an den Chat |
+| 15.12. 06:00, 06:09 | „Noch irgenwas längeres für den Chat“; „Ja“ (Bau schon vor 06:30 starten) | A137, Bau | Chat baut die Python-Referenz (A137 Punkt 2, Format v1 zuerst); Bau-Go 06:10 |

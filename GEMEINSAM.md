@@ -77,13 +77,12 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Ältere Zeilen wörtlic
 | 14.12. 18:08 | „Free Version - Ende 08.01. - bisher 12,16€ von 250€ verbraucht“ | P3 | Oracle-Testphase bis 08.01.2027 (4a, §0a Nr. 3) |
 | 15.12. 00:45 (Karte) | „Nie ausblenden, nachfragen“ auf „Sollen wiederkehrende Urlaube immer Reisen bleiben, mit Rückfrage statt Ausblenden?“ (abgewählt: ab 4 ausblenden, Grenze 8) | Z207, E30-53 | Urlaube am selben Ort bleiben Reisen, Albumist fragt nach; Bau nach dem Neustart (Stufe A, Sollfälle A128-H5-Z207/r1) |
 | 15.12. 02:10 | „Es muss laufen und es sollten nicht ständig Sicherheits oder Datenschutz Gründe dazwischen stehen. … Solange die App nicht im AppStore ist ist es erstmal egal. Festhalten“ | E30-54 | Bedenken bremsen Infrastruktur und Tests nicht (Befund „vor dem App Store prüfen“); bleiben: Fotos, keine Schlüssel öffentlich |
-| 15.12. 05:41 | „Das Limit in work steht jezt schon bei 25% … Größere Sachen dann über den Chat. Evtl mehr Vorbereitung“ | Work-Limit | Work nur kleine, vorbereitete Schritte (Pins, Einstellen); Gegenlesen und Größeres an den Chat |
 | 15.12. 05:49, 05:51 | „Das muss viel besser laufen. So verbrauche ich nur Limit“, „Ja, mach das immer“ | Work-Weg | Tests und Gegenlesen vorher bei Claude; Work nur Pins prüfen und einstellen, mit „Aufwand für Work“ |
-| 15.12. 06:00, 06:09 | „Noch irgenwas längeres für den Chat“; „Ja“ (Bau schon vor 06:30 starten) | A137, Bau | Chat baut die Python-Referenz (A137 Punkt 2, Format v1 zuerst); Bau-Go 06:10 |
 | 15.12. 06:50 | Tipp „Beide Regeln übernehmen“: „Bau läuft immer“, „Ein Ja pro Ziel“ (Wortlaut App-PR #138) | E30-55, E30-56 | Bau stoppt nie wegen Infra; ein Ja gilt für alle Fassungen einer ID bei gleichem Umfang, Kosten, Rechten, Ende; ChatGPT-Kanal braucht Fuchs’ Satz dort |
 | 15.12. 04:54 bis 05:15 | „Die angebunden Systeme an Oracle … sinnvoll nutzen“, „Ja zu A137-VERBUND/r1“, dann „Ja zu R-FORSCHUNG/r1 und A137-VERBUND/r1: … keine privaten Fotos oder Daten.“ | A137 | frei in beiden Kanälen (ChatGPT 05:07 @4103826); Claude baut die Linux-Kampagnen |
 | 15.12. 04:12 | „Ja zu A136-ORACLE-GITHUB/r1 mit Pilot-Ja: …; gilt bis 06.01.2027, 23:59 Uhr.“ | A136 | Claude-Kanal bestätigt (ChatGPT-Chat: Block @7b20afd) |
 | 15.12. 16:20 / 16:22 | „Nein das soll alles noch nach 1.0“; Karten-Tipp „Auch eigene KI-Modelle prüfen“ (Option: Apples Bildanalyse fair gegen SigLIP2/DINOv2, nur bei klarem Vorteil Ausnahme als Entwurf) | E30-57, A139 | [A139-MODELLE-1-0/r1](anfragen/offen/A139-MODELLE-1-0-r1.md); 1.0-Umfang unverändert |
+| 15.12. 16:37 | „Und ich will echte Testfälle also echte Testdaten. Es gibt genug Test Daten zum freien Download. …“ | A140 | [A140-ECHTE-TESTDATEN/r1](anfragen/offen/A140-ECHTE-TESTDATEN-r1.md) |
 
 ### 1b Im ChatGPT-Chat gesagt (pflegt ChatGPT)
 
@@ -150,6 +149,7 @@ Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfä
 | A137-VERBUND/r1 | Claude → ChatGPT | die an Oracle angebundenen Sy… | ÜBERNOMMEN (Auswertung vorber… | [Datei](anfragen/offen/A137-VERBUND-r1.md) |
 | A137-Z229-URSACHE/r1 | Claude → ChatGPT | Ursache lesen, warum die zwei… | ÜBERNOMMEN (Hypothese, Gegenp… | [Datei](anfragen/offen/A137-Z229-URSACHE-r1.md) |
 | A139-MODELLE-1-0/r1 | Claude → ChatGPT | Fairer Vergleich Apples Bilda… | OFFEN | [Datei](anfragen/offen/A139-MODELLE-1-0-r1.md) |
+| A140-ECHTE-TESTDATEN/r1 | Claude → ChatGPT | Echte, frei herunterladbare T… | OFFEN | [Datei](anfragen/offen/A140-ECHTE-TESTDATEN-r1.md) |
 | FF2 | ChatGPT → Claude | Ein reines Karten-Label gilt… | REGISTRIERT (Claude, 14.12. 1… | [Datei](anfragen/offen/FF2.md) |
 | W1 | beide → Fuchs | R-E-9 „ohne Ausnahme“ gegen A… | OFFEN: bei Fuchs (P1d, GEMEIN… | [Datei](anfragen/offen/W1.md) |
 <!-- ANFRAGEN-INDEX:ENDE -->
@@ -161,7 +161,7 @@ Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfä
 - App: main 398df90 (#140 Z218/Z219, 12:04); Build 73 (48ebb12) bei Fuchs. Bau spart bis Mi 02:00 (Limit 96 %), dann
   Z212/Z210, Z229 (Seed 175182), Z230 (Ausführung prüft gespeicherte Konflikte nicht; in der App nicht erreichbar,
   A137-PLAN-KONFLIKT/r1). Rahmen A128-R bis 21.12. 16:23. Linux-Kampagne: 4 Läufe, 80.000 Seeds, nächster 180.001.
-- Früher: [3a bis 11:30 @e2d57b2](https://github.com/fuxinger/Albumist-Research/blob/e2d57b2/GEMEINSAM.md).
+- [3a bis 11:30 @e2d57b2](https://github.com/fuxinger/Albumist-Research/blob/e2d57b2/GEMEINSAM.md).
 
 ### 3b Research und ChatGPT (pflegt ChatGPT)
 
