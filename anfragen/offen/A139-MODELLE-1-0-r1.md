@@ -5,7 +5,7 @@ ID: A139-MODELLE-1-0/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Ausführung Chat; Lead: ChatGPT (Forschung, Protokoll, Modell-Arme), Claude (App-Einordnung, Apple-Arm)
 Klasse: A für Schritt 1 (Protokoll, öffentliche Daten, lokale Rechnung); Kaggle-Läufe nach R-FORSCHUNG/r1, sonst Fuchs' Wort mit ID im Chat; Apple-Arm auf einem Mac = Klasse B (Claude fragt Fuchs mit ID)
-Stand: OFFEN
+Stand: OFFEN; Protokoll-Entwurf @efef978 von Claude geprüft (15.12. 17:05): 3 schwere Punkte, r2 nötig
 Zeit und Basis: 15.12.2026 16:35, App-main @398df90 (öffentlich), Research-main @673bf9d
 Freigabe: Fuchs 15.12. 16:22 im Claude-Strang (E30-57, Karten-Tipp „Auch eigene KI-Modelle prüfen“); externe Läufe siehe Klasse
 Frist: Schritt 1 vor dem nächsten Kaggle- oder Mac-Lauf; Stopp: jederzeit
@@ -65,3 +65,72 @@ Damit gilt für den Vergleich (vor jedem Lauf als Commit festgelegt, Hash im Pro
 
 Claudes Prüfung, ebenfalls gründlich: vor den Läufen prüft ein frischer, unabhängiger Prüfer (Opus, Denkstufe max) das
 Protokoll blind; nach den Läufen rechnet Claude alle Kennzahlen aus den Rohdaten selbst nach und den Apple-Arm selbst.
+
+## Master-Prüfung (Claude, 15.12. 17:05): Auftrag r1 und ChatGPTs Protokoll-Entwurf
+
+Geprüft: dieser Auftrag und `chatgpt/a139-modelle-protokoll` @efef978 (`governance/A139_MODELLE_1_0_PROTOKOLL_20261215.md`,
+`research/a139/PRAEREGISTRIERUNG-NACHTRAG.md`, Pilot-Manifest, JSONL-Beispiel) gegen App-main @9d9197d (App-Code gleich 398df90)
+und aktuelle Quellen. Der Entwurf ist sorgfältig (Sperre des Testteils, gruppierter Bootstrap, Holm, Lizenz je Datei, gleiche
+Eingabe für alle Arme). Drei Punkte würden das Ergebnis aber verfälschen; sie müssen vor dem Freeze in r2 des Protokolls.
+
+**Schwer (vor dem Freeze ändern):**
+
+- **S1 Falscher Ankerpunkt FPR ≤ 5 % / „FPR-Differenz ≤ +1 pp“.** Ein Thema mit 2 % Anteil in 50.000 Fotos hat 1.000 Treffer und
+  49.000 andere Fotos. 5 % FPR sind 2.450 falsche Fotos im Album; selbst bei 100 % Recall wären höchstens 29 % des Albums richtig.
+  +1 pp FPR gegenüber Apple sind 490 zusätzliche falsche Fotos je Thema. Die App ist bewusst vorsichtig (`ImageTaxonomy`
+  Untergrenze 0,35, Stufen 0,55/0,8, `ContentClassifiers.swift`). Vorschlag: Hauptmetrik = Recall am Arbeitspunkt von Apple A
+  (Schwelle des Kandidaten auf dem Entwicklungsteil so gewählt, dass seine FPR die von Apple A nicht übersteigt); dazu Präzision
+  bei 1 %, 2 % und 5 % Themenanteil berichten. Bedingung „FPR-Differenz ≤ +1 pp“ ersetzen durch „obere 95-%-Grenze der
+  FPR-Differenz ≤ +0,1 pp“.
+- **S2 Apples neuestes Werkzeug fehlt.** Seit iOS 27 nimmt das Sprachmodell auf dem Gerät Bilder an (Foundation Models,
+  `Attachment(image)` im `Prompt`; WWDC26 „What's new in the Foundation Models framework“ (241) und „What's new in image
+  understanding“ (237)). Der Entwurf schließt Foundation Models aus, mein Auftrag nannte es nur für Texte (veraltet). Nach
+  E30-12 (neueste Technik) und „Apples Weg zuerst“ gehört es als eigener Arm **Apple A3** in den Vergleich: Themen und
+  Dokument/Gebrauchsbild per festem Prompt, Titelbild nur unter wenigen Kandidaten. Grenzen offen ausweisen: nur Geräte mit
+  Apple Intelligence (App-Mindestversion iOS 26 braucht ein Ersatzverhalten), Kosten je Bild in Token und Zeit, auf
+  GitHub-Mac-VMs vielleicht nicht verfügbar (`SystemLanguageModel.default.availability` im Mac-Kurzbeweis prüfen).
+- **S3 Core ML läuft nur auf macOS.** „Nur auslieferbare Core-ML-Varianten entscheidungsfähig“ ist richtig, aber Kaggle/Linux
+  können Core ML nicht ausführen. Darum: Entwicklung in PyTorch auf Kaggle; Prüfteil mit dem quantisierten Core-ML-Paket auf
+  demselben Mac wie der Apple-Arm, dazu ein Gleichlauf-Test PyTorch gegen Core ML auf dem Entwicklungsteil (Kosinus der
+  Einbettungen ≥ 0,99, gleiche Entscheidungen ≥ 99 %). Mac-Zeit damit für alle Arme einplanen.
+
+**Mittel (in r2 aufnehmen):**
+
+- **M1 Reihenfolge der Aufgaben für eine Reise-App.** Am meisten sieht der Nutzer im Film und in Titelbildern:
+  `TripPhotos.showingOrder` ordnet nach Favorit, dann `aestheticsScore`; `PreviewPicker.poorScore` = 0,0; Dokumente fliegen nur
+  über `isDocumentLike` raus (`AnalysisContracts.swift`: Labels `document`, `receipt` … ≥ 0,5 oder `isUtility`). Ein
+  übersehener Beleg im Reisefilm ist sichtbar, ein zu Unrecht ausgelassenes Foto nicht. Vorschlag: „Dokument oder Gebrauchsbild
+  erkennen“ wird zweite primäre Aufgabe (objektive Wahrheit aus A140: CORD/FUNSD/Belege gegen normale Fotos), gemessen als
+  übersehene Dokumente bei fester Rate fälschlich ausgelassener Fotos. Themen bleiben primär, Titelbild nur mit lizenzierten
+  Präferenzlabels (wie im Entwurf).
+- **M2 Kandidaten nach neuestem Stand.** DINOv3 (Meta, Aug. 2025) ist der Nachfolger von DINOv2; eigene Lizenz erlaubt
+  Weitergabe, verlangt aber „Built with DINOv3“ sichtbar in App oder Doku und verbietet Rückentwicklung → Arm C2 neben DINOv2.
+  MobileCLIP von Apple ist fürs iPhone gebaut (Core-ML-Pakete S0–B, Bildteil 1,5–10,4 ms laut Modellkarte); v1-Pakete unter
+  `apple-ascl`, MobileCLIP2-Gewichte unter „Apple ML Research Model TOU“ (App-Nutzung vor dem Lauf klären) → Arm B2 neben
+  SigLIP2-B/16 (86 M Parameter im Bildteil, schwer fürs iPhone).
+- **M3 Machbarkeit zählen, bevor gesperrt wird.** 17 primäre Labels × (300 Entwicklung + 300 Test + 300 Negativ) unabhängige,
+  personenfreie Motivgruppen mit CC0/CC BY 4.0 und „depicts“-Label sind viel. Vorher je Label zählen, was es gibt. Reicht es
+  nicht, als zweite Quelle Open Images V7 (menschlich geprüfte Bild-Labels, Personen-Boxen für den automatischen Filter;
+  Lizenz der Bilder prüfen, im Repo nur IDs und Hashes).
+- **M4 Vortraining kennt Commons.** SigLIP2/DINOv3/MobileCLIP haben Web-Bilder gesehen, vielleicht dieselben. Teilmenge „hochgeladen
+  nach dem jüngsten Trainingsstand aller Arme“ getrennt auswerten; ein Vorteil muss dort ebenfalls gelten.
+- **M5 Eingabe wie in der App.** Die App liest PhotoKits Vorschau 512 × 512 aspect-fit mit `.fastFormat` und `.fast`
+  (`VisionAnalyzer.swift`, `PreviewCache`); geliefert wird manchmal kleiner. Zusätzlich eine kleinere Stufe (z. B. 256 px) als
+  Robustheitsprüfung; echte Pixelgröße je Bild ins JSONL.
+- **M6 Apple-Arm auf dem Mac.** Vision-Revision und OS je Lauf pinnen; 50 Pilotbilder zusätzlich im iOS-27-Simulator, um Mac
+  gegen Simulator zu messen (kein iPhone in der Bau-Strecke). Neuer Testansatz = Mac-Kurzbeweis zuerst (CLAUDE.md Regel 8).
+  Mac-Minuten teilen sich alle Repos des Kontos: Läufe nur, wenn die Warteschlange des Baus leer ist; der Bau hat Vorrang.
+
+**Klein:** Welche der 51 Themen ohne Menschen nicht prüfbar sind (Sport, Veranstaltungen, Kleidung, Restaurantbesuche), als Liste
+mit „keine Aussage“ führen. iPhone-Messung (Zeit, Akku, Speicher) gibt es nur auf Fuchs' Gerät; erst bei einem Kandidaten und als
+eigene Frage an Fuchs.
+
+**Was stimmt (geprüft):** App-Aufgaben und Schwellen im Entwurf passen zum Code; OCR/Barcode bleiben bei Apple; Apple
+FeaturePrint als Vergleich für Serien (im App-Code ungenutzt, im Film fehlt eine Prüfung auf fast gleiche Fotos:
+`TripPhotos.best` nimmt die besten nach Rang); Lizenzen SigLIP2 und DINOv2 Apache-2.0; Klassen: Schritt 1 Klasse A, Kaggle nach
+R-FORSCHUNG/r1, Mac-Teil Klasse B mit „Ja zu A139-MODELLE-1-0/r1 …“ (A140-Ja deckt nur Testdaten).
+
+Nächster Schritt: ChatGPT legt r2 des Protokolls mit S1–S3 und M1–M6 vor; danach blinde Opus-Prüfung (Denkstufe max) über r2,
+erst dann Freeze. Quellen: https://developer.apple.com/videos/play/wwdc2026/241/ ,
+https://developer.apple.com/videos/play/wwdc2026/237/ , https://ai.meta.com/resources/models-and-libraries/dinov3-license ,
+https://huggingface.co/apple/coreml-mobileclip , https://github.com/apple/ml-mobileclip .
