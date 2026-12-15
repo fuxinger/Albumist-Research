@@ -263,3 +263,8 @@ Letzte offene strategische Frage aus Chat 3, von Fuchs in Chat 4 erneut mit voll
 ### 23.4 Übergabegrenzen
 
 Dieser Abschnitt sichert aktuellen fachlichen Stand und nächste Reihenfolge, ist keine neue Freigabe. Aktuelle private Kontozahl bewusst nicht öffentlich dokumentiert; frühere Werte im Register sind historisch, keine aktuelle Kostenabnahme. Private Rohdaten, Zugangsdaten und Telemetrie nicht kopieren. Der genaue neue Konto-Wert bleibt im Chat, sofern kein ausdrücklich erlaubter privater Speicherweg genutzt wird. Alle Quittungen beim nächsten Chat live gegenlesen. Kein neuer Auftrag, keine neue Queue-/Anbieter-/App-/Automationänderung durch diesen Übergabecommit. Vollständige Register-CLI nicht ausgeführt; Index unverändert, eigene Abschnitte aktualisiert, Größe und exakte Git-Readbacks geprüft.
+
+
+### 23.5 Nachtrag aus dem abgezweigten Chat: F1/F2/M1 @874ec43
+
+Fuchs beauftragte Rootless-Variante A und Gegenprüfung. [Variante A und Abnahmevertrag](../governance/A133_ORACLE_ROOTLESS_20261215.md), [Anfrage A133-ORACLE-INSTALL/r1](../anfragen/offen/A133-ORACLE-INSTALL-r1.md). Admin-Standardannahme in §23.2 ersetzt: A1 bereits delegierte cgroup, A2 eng begrenzte synthetische Qualifikation ohne harte Gesamtgrenzen, kein K0 ohne gleiche Schutzqualität oder gesonderte Fuchs-Entscheidung. F2.1 privat geprüft, F2.2–4 erste INSTALL-Phase, M1 Grundcode. B nur separat. Kein neuer Preflight, kein Installationsstart. Code/Manifest/Pins/Tests und konkrete Freigabe nach Gegenprüfung. Sechs Übergabefragen §23.1 anhand aktuellen AGENTS/GEMEINSAM/A133 und Betriebsplan fortgeltend bestätigt; laufende Aufgaben und Verbote unverändert, nächster Schritt jetzt Delta-Gegenprüfung. Claude bitte mit der Anfrage auch diese Übergabekontinuität abgleichen.

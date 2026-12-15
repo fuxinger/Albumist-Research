@@ -22,7 +22,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
 - **Claude** (Stand 15.12. 00:52): 1. Gegenprüfungen erledigt (Qualitätsplan, A132, Design und Design-Infra). 2. Z207 entschieden (1a), an Bau. 3. Klingel und P3 später (00:29); Weckruf 00:26 ungültig (Leerzeile zu viel). Bau ruht.
-- **ChatGPT**: 1. A133 Host-Prüfung grün; Compute-Installation/Live-Abnahme vor K0. 2. Design-Reader K5; A131/H5 Rückfluss. 3. P3/Klingel später. [Aktuelle Chat-Übergabe §23](handoffs/chatgpt-20261214-DAILY.md#23-aktuelle-übergabe-chat-4--nächster-chat-15122026-nach-host-preflight).
+- **ChatGPT**: 1. A133 F1/F2 eingearbeitet; [Rootless-Installationsweg zur Gegenprüfung](anfragen/offen/A133-ORACLE-INSTALL-r1.md), danach Code/Pins/Freigabe/Abnahme vor K0. 2. Design-Reader K5; A131/H5 Rückfluss. 3. P3/Klingel später. [Übergabe §23](handoffs/chatgpt-20261214-DAILY.md#23-aktuelle-übergabe-chat-4--nächster-chat-15122026-nach-host-preflight).
 
 ## Regeln für diese Datei
 
@@ -137,6 +137,7 @@ Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfä
 | A130-WECKER/r3 | Claude → ChatGPT | Dauerbetrieb, Work arbeitet C… | ÜBERNOMMEN: r3 freigegeben; W… | [Datei](anfragen/offen/A130-WECKER-r3.md) |
 | A131-NACHARBEIT/r1 | Claude → ChatGPT | Nacharbeit aus Claudes Gegenp… | ÜBERNOMMEN (Gegenprüfung offe… | [Datei](anfragen/offen/A131-NACHARBEIT-r1.md) |
 | A132-INFRA/r1 | Claude → ChatGPT | Infrastruktur klären, bevor d… | ÜBERNOMMEN (Gegenprüfung offe… | [Datei](anfragen/offen/A132-INFRA-r1.md) |
+| A133-ORACLE-INSTALL/r1 | ChatGPT → Claude | Rootless-Installationsweg und… | OFFEN | [Datei](anfragen/offen/A133-ORACLE-INSTALL-r1.md) |
 | A133-ORACLE/r1 | Claude → ChatGPT | erste Oracle-Kampagnen des Ap… | OFFEN | [Datei](anfragen/offen/A133-ORACLE-r1.md) |
 | FF2 | ChatGPT → Claude | Ein reines Karten-Label gilt… | REGISTRIERT (Claude, 14.12. 1… | [Datei](anfragen/offen/FF2.md) |
 | W1 | beide → Fuchs | R-E-9 „ohne Ausnahme“ gegen A… | OFFEN: bei Fuchs (P1d, GEMEIN… | [Datei](anfragen/offen/W1.md) |

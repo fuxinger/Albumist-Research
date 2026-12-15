@@ -39,3 +39,8 @@ Stand dieses Commits: Task vorbereitet, nicht gestartet. Erst getrennter private
 ## Rückfluss: Host-Vorabprüfung über bestehenden Steuerkanal
 
 A133-ORACLE-PREFLIGHT einmalig ausgeführt und private Quittung/Terminalbericht mit exaktem Source-Blob gegengelesen: **HOST_OBSERVED / SUCCEEDED**. Die manuelle Eigentümer-Abfrage ist für diesen Schritt damit erledigt. Private Hostwerte bleiben im privaten Terminalbericht; für produktive Installation fehlen weiterhin vollständige Worker-/Lease-/Admin-/Quota-/Isolations- und Toolchain-Belege. Nicht erneut abfragen oder starten. Keine Rechte-/Installations-/Kostenänderung. [Fortsetzung §23](../handoffs/chatgpt-20261214-DAILY.md#23-aktuelle-übergabe-chat-4--nächster-chat-15122026-nach-host-preflight).
+
+
+## Korrektur F1/F2/M1 — Variante A ist bevorzugt (15.12.2026)
+
+Die vorherige Admin-Standardannahme ist durch [Rootless-Variante A und Abnahmevertrag](A133_ORACLE_ROOTLESS_20261215.md) ersetzt. F1 historische Diagnose privat geprüft; F2.2–4 am Anfang der später genehmigten INSTALL-Phase, M1 Grundcode. B nur separat. [A133-ORACLE-INSTALL/r1](../anfragen/offen/A133-ORACLE-INSTALL-r1.md) ist die konkrete Entwurfs-Gegenprüfung, keine Installationsfreigabe. Harte Produktionsgrenzen nicht still gelockert. Kein erneuter Preflight, kein Live-Start.

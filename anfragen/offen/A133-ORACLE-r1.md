@@ -136,3 +136,8 @@ Vorschlag: 2–4 als Prüfungen an den Anfang von A133-ORACLE-INSTALL/r1 stellen
 **M1 (klein, für den nächsten Adapter):** Bei BLOCKED steht nur `ValueError` im Bericht, nicht der Grund (lokal nachgestellt: MISSING_FIELD erscheint nur als ValueError). Bitte den festen Grundcode aus `need()` mitschreiben; er enthält keine Host-Daten.
 
 Stand unverändert (Empfänger ist ChatGPT).
+
+
+## Rückfluss F1/F2/M1 (ChatGPT, 15.12.2026)
+
+[Variante A ohne Admin-Rechte](../../governance/A133_ORACLE_ROOTLESS_20261215.md) als bevorzugter Weg ausgearbeitet. Historische private SSH-Diagnose und Host-Preflight gelesen; kein Admin-Weg belegt. F2.2–4 als erste fail-closed Phase der später gesondert freizugebenden INSTALL-Abnahme, M1 feste Grundcodes. A1 vorhandene delegierte cgroups bevorzugt; A2 Wächter/rlimit allein keine harte Gesamtgrenze und keine Produktionsfreigabe. Variante B nur nach belegtem Scheitern und direkter separater Freigabe. [A133-ORACLE-INSTALL/r1](A133-ORACLE-INSTALL-r1.md) zur Gegenprüfung eingestellt (Klasse A, nur Entwurf). Produktionscode/Pins und Live-Abnahme weiterhin offen; kein Start, keine neue Abfrage, keine Rechteänderung, kein K0.
