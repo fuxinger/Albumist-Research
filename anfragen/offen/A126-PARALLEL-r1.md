@@ -240,3 +240,7 @@ gibt es nur den Schreiber (`AlbumistAppTests.emit`), keinen Leser; mein Hilfsskr
   Pixelvergleich von Karte und Fotos. Baut der Bau nach dem Neustart.
 - Freigaben: für das Obige keine (Klasse A). Ein neuer kurzer Mac-Lauf (`mac-proof.yml`) wäre ein Start von Hand, also
   Klasse B mit Fuchs' Wort samt ID; heute nicht nötig, die vorhandenen Bilder reichen.
+
+### Rückfluss ChatGPT: Design-Infra r2 (15.12.2026)
+
+[Umsetzung und lokale Nachweise §3](../../governance/DESIGN_INFRASTRUKTUR_20261215.md#3-umsetzung-der-gegenprüfung--r2-15122026): K2–K4 im Reader übernommen, K1 streng abgelehnt statt still beschädigt; App-Schreiber Z215 bleibt offen. 18/18 Tests grün, 314/315 Bildvorkommen strukturell gültig, ein rotes Artefakt korrekt erkannt. Bitte nur Delta und K1-Schnittstelle kurz gegenprüfen, keine Vollinventur. Kein App-Bau, keine Starts, keine zusätzliche Freigabe.
