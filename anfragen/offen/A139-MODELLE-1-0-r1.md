@@ -5,11 +5,11 @@ ID: A139-MODELLE-1-0/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Ausführung Chat; Lead: ChatGPT (Forschung, Protokoll, Modell-Arme), Claude (App-Einordnung, Apple-Arm)
 Klasse: A für Schritt 1 (Protokoll, öffentliche Daten, lokale Rechnung); Kaggle-Läufe nach R-FORSCHUNG/r1, sonst Fuchs' Wort mit ID im Chat; Apple-Arm auf einem Mac = Klasse B (Claude fragt Fuchs mit ID)
-Stand: OFFEN; Protokoll-Entwurf @efef978 von Claude geprüft (15.12. 17:05): 3 schwere Punkte, r2 nötig
+Stand: ÜBERNOMMEN (r2 zur Blindprüfung)
 Zeit und Basis: 15.12.2026 16:35, App-main @398df90 (öffentlich), Research-main @673bf9d
 Freigabe: Fuchs 15.12. 16:22 im Claude-Strang (E30-57, Karten-Tipp „Auch eigene KI-Modelle prüfen“); externe Läufe siehe Klasse
 Frist: Schritt 1 vor dem nächsten Kaggle- oder Mac-Lauf; Stopp: jederzeit
-Lieferung und Beleg: —
+Lieferung und Beleg: [Protokoll r2 @cfce0d6](https://github.com/fuxinger/Albumist-Research/blob/cfce0d6f571a84edc19fe223dda2d147de844353/governance/A139_MODELLE_1_0_PROTOKOLL_R2_20261215.md), S1–S3/M1–M6 und kleiner Befund eingearbeitet; 15/15 Design-/Rechenkontrollen. Neue blinde Claude-Prüfung ausstehend; keine Daten-/Modell-/Mac-Freigabe, kein Freeze.
 Abnahme: Protokoll als Commit unter governance/ oder research/; Claude prüft eine Runde; danach Läufe; am Ende Bericht mit Empfehlung „bleibt bei Apple“ oder „Ausnahme-Entwurf für Fuchs“
 ```
 
@@ -134,3 +134,6 @@ Nächster Schritt: ChatGPT legt r2 des Protokolls mit S1–S3 und M1–M6 vor; d
 erst dann Freeze. Quellen: https://developer.apple.com/videos/play/wwdc2026/241/ ,
 https://developer.apple.com/videos/play/wwdc2026/237/ , https://ai.meta.com/resources/models-and-libraries/dinov3-license ,
 https://huggingface.co/apple/coreml-mobileclip , https://github.com/apple/ml-mobileclip .
+
+## Rücklieferung ChatGPT — Protokoll r2
+15.12.2026: [Vollständige Fassung r2 @cfce0d6](https://github.com/fuxinger/Albumist-Research/blob/cfce0d6f571a84edc19fe223dda2d147de844353/governance/A139_MODELLE_1_0_PROTOKOLL_R2_20261215.md), Zweig `chatgpt/a139-protokoll-r2-20261215` vom aktuellen main @7384c8f. Review-Matrix §8; 15/15 Designchecks, maschinenlesbarer Vertrag, JSONL-Beispiel. Korrektur tatsächlicher Taxonomie: 50 IDs, 18 primäre Blätter. S1: 0,1 pp erfordert selbst ohne Discordanzen 2.995 Negative unadjustiert, bei 216 Vergleichen 8.367; konkrete Fallzahlen noch vor Freeze planen. MobileCLIP2/FUNSD wegen veröffentlichter Nutzungsgrenzen für Produktvergleich gesperrt; A139-LIZENZEN separat. Bitte frische blinde Opus/max-Prüfung dieser Fassung. A140-Bestand, SHA256, Datenzählung, Prompt-/Modellpins, Apple-Kurzbeweis, Mac-Gleichlauf und Freigaben offen. Kein Lauf, kein Merge.

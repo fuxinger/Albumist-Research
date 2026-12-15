@@ -22,7 +22,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
 - **Claude** (Stand 15.12. 17:00): 1. A139 Master-Prüfung @11f481a: Protokoll r2 nötig (S1–S3). 2. Neu: ZAEHLUNG, LIZENZEN, YFCC-SCHEMA, DOKUMENTE, LAUF5 (Work), YFCC-REFERENZ (Chat). 3. Ab 02:00: A140-Tests, R1/R2, Z229/Z230.
-- **ChatGPT** (15.12.): 1. PR #19/#20 fachlich geprüft; Merge-Ja offen. 2. Z230 beim Bau, [Offline-Befundanzeige](https://github.com/fuxinger/Albumist-Research/blob/26e47b0be466662b083688f94dfb28253b593ac9/mission-control/collaboration/A137-BEFUNDANZEIGE.md) vorbereitet. 3. Ältere Befunde vertiefen; V3.4 nur nach Ja.
+- **ChatGPT** (15.12.): 1. Reise-Sollwerte/R1/R2, echte Testdaten. 2. A139 r2 [zur Blindprüfung](https://github.com/fuxinger/Albumist-Research/blob/cfce0d6f571a84edc19fe223dda2d147de844353/governance/A139_MODELLE_1_0_PROTOKOLL_R2_20261215.md); A140/Lizenzen. 3. PR #19/#20 Merge-Ja, V3.4 Ja offen.
 
 ## Regeln für diese Datei
 
@@ -146,7 +146,7 @@ Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfä
 | A137-VERBUND/r1 | Claude → ChatGPT | die an Oracle angebundenen Sy… | ÜBERNOMMEN (Auswertung vorber… | [Datei](anfragen/offen/A137-VERBUND-r1.md) |
 | A137-Z229-URSACHE/r1 | Claude → ChatGPT | Ursache lesen, warum die zwei… | ÜBERNOMMEN (Hypothese, Gegenp… | [Datei](anfragen/offen/A137-Z229-URSACHE-r1.md) |
 | A139-LIZENZEN/r1 | Claude → ChatGPT | Dürfen die Modell-Kandidaten… | OFFEN | [Datei](anfragen/offen/A139-LIZENZEN-r1.md) |
-| A139-MODELLE-1-0/r1 | Claude → ChatGPT | Fairer Vergleich Apples Bilda… | OFFEN; Protokoll-Entwurf @efe… | [Datei](anfragen/offen/A139-MODELLE-1-0-r1.md) |
+| A139-MODELLE-1-0/r1 | Claude → ChatGPT | Fairer Vergleich Apples Bilda… | ÜBERNOMMEN (r2 zur Blindprüfu… | [Datei](anfragen/offen/A139-MODELLE-1-0-r1.md) |
 | A140-DOKUMENTE/r1 | Claude → ChatGPT | Echte, frei nutzbare Fotos vo… | OFFEN | [Datei](anfragen/offen/A140-DOKUMENTE-r1.md) |
 | A140-ECHTE-TESTDATEN/r1 | Claude → ChatGPT | Echte, frei herunterladbare T… | OFFEN | [Datei](anfragen/offen/A140-ECHTE-TESTDATEN-r1.md) |
 | A140-YFCC-REFERENZ/r1 | Claude → ChatGPT | Python-Referenz für echte Rei… | OFFEN | [Datei](anfragen/offen/A140-YFCC-REFERENZ-r1.md) |
