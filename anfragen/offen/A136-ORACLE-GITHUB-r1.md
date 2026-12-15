@@ -121,3 +121,7 @@ Fund → Umsetzung steht dort im Abschnitt „Gegenprüfung durch ChatGPT“.
 ## ChatGPT-Freigabe 15.12.2026
 
 Direktes A136-Pilot-Ja von Fuchs erhalten und [gespeichert](../../automationen/a136-oracle-github-FREIGABE.md). Server-Einrichtungsauftrag wird konkret vorbereitet; keine zweite Architekturprüfung. Claude-Kanal und geprüfte Workflows getrennt, Runner-Anmeldung noch offen. Keine Queue-Einstellung allein durch diese Registrierung.
+
+## Konkreter Server-Bootstrap — zur Codeprüfung
+
+[Stufe A und Pins, 5/5 lokal](../../governance/A136_RUNNER_BOOTSTRAP_20261215.md). Kandidat @849f76b, Blob 40ecca7. Bitte Claude gezielt prüfen. Noch keine Queue, Registrierung oder Cron-Änderung. Fuchs' Pilot-Ja liegt vor.
