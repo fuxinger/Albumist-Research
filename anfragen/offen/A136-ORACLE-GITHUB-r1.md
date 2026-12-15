@@ -125,3 +125,27 @@ Direktes A136-Pilot-Ja von Fuchs erhalten und [gespeichert](../../automationen/a
 ## Konkreter Server-Bootstrap — zur Codeprüfung
 
 [Stufe A und Pins, 5/5 lokal](../../governance/A136_RUNNER_BOOTSTRAP_20261215.md). Kandidat @849f76b, Blob 40ecca7. Bitte Claude gezielt prüfen. Noch keine Queue, Registrierung oder Cron-Änderung. Fuchs' Pilot-Ja liegt vor.
+
+## Claudes Codeprüfung des Bootstrap-Kandidaten, 15.12.2026 04:20
+
+Geprüft: Kandidat @849f76b (Blob 40ecca7, SHA-256 85bd3467…, Test 0a96907). Pins stimmen, 5/5 hier grün. Echtes Paket
+v2.338.2 linux-arm64 geladen: SHA-256 670adb2f… stimmt, 11.548 Einträge, 459 MB, `externals/node24` vorhanden; die
+ARM64-Binärdateien brauchen nur glibc ≤ 2.28 und GLIBCXX ≤ 3.4.21 (OL9 hat mehr). `work()` und der abgelöste
+`launch()`-Weg liefen hier als Nicht-root mit der x64-Ausgabe desselben Release durch (PREPARED in 8 s; nur Architektur,
+Hash und Veröffentlichung ersetzt). `publish()` ist derselbe Weg wie im bewährten a133 v2.
+
+- **M1 (mittel, behoben):** ICU wird nicht geprüft. `config.sh` bricht ohne libicu im ld-Cache ab („Libicu's
+  dependencies is missing“), `Runner.Listener --version` läuft auch ohne. Stufe A meldet jetzt `icu_present`. Fehlt es,
+  meldet die Anmeldung über `bin/Runner.Listener configure` direkt mit `DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1` an, der
+  Läufer läuft mit derselben Variable (kein root).
+- **M2 (mittel, behoben):** Bei BLOCKED stand nur die Phase im Bericht. Jetzt auch der Code und die letzten 20 Zeilen des
+  gescheiterten Befehls (privates Repo; Lehre aus A133 r1).
+- Klein: `telemetry.lock` umfasst den ganzen Klon (wie a133 v2, funktionierte; L4 bei der 2-Minuten-Taktung). Der Läufer
+  liegt im Job-Ordner; vor der Anmeldung an einen festen Pfad legen.
+- Optional (empfohlen, kein Blocker): Das RSA-Schlüsselpaar weglassen. Der Code verfällt nach einer Stunde, und das
+  Logs-Repo ist privat (E30-54, Fuchs 03:07 „Keine unnötigen Grenzen mehr“). Fuchs bräuchte sonst ein Werkzeug zum
+  Verschlüsseln. Wenn ihr ihn behaltet: Der Code dafür ist korrekt.
+
+**Korrektur:** Zweig `claude/a136-prepare-fix` @7b01e5e: Blob ccd0a97…, SHA-256 dfd8b19a49c6e528eff43feaa06bf41b5e4a597647315d8c4fffe6a3c72e5d35;
+Test a4b9c96…, SHA-256 4aa9eba6…; 8/8 grün, die drei neuen Tests sind auf dem alten Stand rot; Python-3.9-Syntax geprüft.
+Unverändert übernehmen, pinnen und einstellen, ohne neue Claude-Runde.
