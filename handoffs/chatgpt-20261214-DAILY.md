@@ -280,3 +280,11 @@ Claude @2e504bb bestand Entwurf mit G1–G6; Fuchs hat bedingtes Installations-J
 ### 23.8 Git-Pipeline parallel vorgezogen
 
 [Ergebnisadapter/10 Tests und CI-Anschlussauftrag](../governance/A133_GIT_PIPELINE_20261215.md). Fuchs will sofort alle Anschlüsse; App-CI bleibt im Claude-Strang, kein Live-Workflow-Ja aus der Sammelmeldung. K0-v1-Projektion fertig und lokal getestet, noch keine Live-MC-/CI-Integration. K0 selbst wartet nicht auf diese Arbeiten, nur auf kurze Code-Gegenprüfung/G0.
+
+### 23.9 K0-Korrektur und Startauftrag
+
+## R1/R3 — verbindlicher korrigierter Ausführungspin (15.12.2026, 02:42 MEZ)
+
+Fuchs direkt: „Claudes Codeprüfung steht (1cd1ae1). R1 lässt die Aufsicht abstürzen, so nicht starten. Übernimm Claudes Korrektur @afb7904 unverändert, zieh Pins und Ergebnisadapter nach und starte dann K0 ohne neue Claude-Runde.“
+
+Der alte Startpin @5dbae12 / 5393e907 ist **gesperrt**. Operative Quelle ausschließlich der vollständige Korrekturcommit afb7904c62674b2761681af93ae5ca7baaf46bf0 (unveränderte Dateien auch auf Research-main übernommen). Task-ID und Pfade unverändert. Install 81bba1196710a409b7810c0ef5528f91207bd222 (SHA256 1e910f78fcc130ea757873a712d7d17e9512b65351693c820ce6be9b9837b922), Test ab107383177fa3d52c8f3cd4fdd430004b1b0186, Stop dd6ab7f7b55dd2425dc36634b2b03549a946413b, Finish 214e57aeb2c12c987877ae197f42a866dbbdbdcb. Stop/Finish verwenden den neuen Install-Blob. Ergebnisadapter COMMIT/BLOB auf den Korrekturcommit nachgezogen, übrige Logik und Testdatei unverändert. App-Pin 98e4a1d746bef8b2b8e71fe4a56e12f55cfda111, 304 Fälle, vier Bremsen, Swift→K0 unverändert. Claude @1cd1ae1: 13/13 Tests, echte ARM-Archivsignatur und Entpacken geprüft, x86_64-E2E erfolgreich. Keine neue Claude-Runde; M1/M2 nur spätere Empfehlungen. Keine eigenen neuen Python-Laufnachweise behauptet. Keine neue Freigabe. Start nach aktuellem G0, genau eine Launch-ID, Stop/Finish reserviert. Noch keine Live-Ausführung durch diesen Commit.

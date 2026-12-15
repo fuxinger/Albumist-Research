@@ -18,3 +18,7 @@ Innerhalb A133-ORACLE-INSTALL/r1 als Class-A-Entwurf: bitte parallel zur letzten
 ## Mission Control
 
 Existierender lesender JSON-/Cache-Pfad und Collaboration-Ansicht (mission-control/collaboration/README.md) bleiben erhalten. Ergebnisadapter liefert eine kleine feste JSON-Projektion, die ein autorisierter privater Reader nach erfolgreichem K0 mit Quellen-Commit/Beobachtungszeit/Aktualität als eigene K0-Zeile anzeigen kann. Kein neuer Datenbankdienst, keine Live-Installation/Anzeige behauptet. Live-MC-Endpunkt und Zugriff müssen vor Integration tatsächlich belegt werden; kein dritter Queue-Auftrag auf Kosten des Stoppwegs. App-CI- und MC-Vorbereitung sind keine K0-Startbedingung. Nach bestandener bereits angeforderter Codeprüfung und G0 direkt den bestehenden Einmalauftrag dispatchen, nicht auf CI/MC warten. Bei materiellem Review-Fund nur den Fund beheben, nicht die Architektur wiederholen.
+
+## Aktiver Pin: @afb7904
+
+R1/R3-Korrektur nach Claude @1cd1ae1, Fuchs direkt 02:42. Vorige K0-v1-Quellpins ersetzt: COMMIT afb7904c62674b2761681af93ae5ca7baaf46bf0, BLOB 81bba1196710a409b7810c0ef5528f91207bd222. Ergebnisadapter nur in diesen beiden Konstanten aktualisiert; Testdatei unverändert. Keine neuen Python-Läufe behauptet. [Verbindliche Details](A133_ORACLE_ROOTLESS_20261215.md#r1r3--verbindlicher-korrigierter-ausführungspin-15122026-0242-mez). Keine weitere Claude-Runde vor K0.

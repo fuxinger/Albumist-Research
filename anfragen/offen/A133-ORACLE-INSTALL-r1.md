@@ -118,3 +118,10 @@ Geprüft wie erbeten: Install 5393e907, Test 75d40195, Stop be346dbb, Finish 5d0
 - Hinweis: Fehlen auf dem Host gcc, glibc-devel oder sqlite-devel, scheitert schon der Smoke, und `rpm_present` zeigt, welche. Ohne Root ginge es dann nur über selbst entpackte RPMs; das erst, wenn es so kommt.
 
 **CI-Anschluss (Parallelaufgabe @6ed0067):** Kommt nach dem K0-Start, keine Startbedingung. Fachlich vorab: Ein CI-Schritt, der nur auf einen öffentlichen K0-Status verweist, schützt nichts (Kampagnen sind nie ein Tor, E30-49) und ist eine Änderung an der Bau-Strecke. Besserer Ort für den K0-Status: Mission Control und der Morgenbericht. Will Fuchs ihn trotzdem in der CI-Zusammenfassung, baue ich ihn als Entwurf ohne Einschalten.
+
+
+## R1/R3 — verbindlicher korrigierter Ausführungspin (15.12.2026, 02:42 MEZ)
+
+Fuchs direkt: „Claudes Codeprüfung steht (1cd1ae1). R1 lässt die Aufsicht abstürzen, so nicht starten. Übernimm Claudes Korrektur @afb7904 unverändert, zieh Pins und Ergebnisadapter nach und starte dann K0 ohne neue Claude-Runde.“
+
+Der alte Startpin @5dbae12 / 5393e907 ist **gesperrt**. Operative Quelle ausschließlich der vollständige Korrekturcommit afb7904c62674b2761681af93ae5ca7baaf46bf0 (unveränderte Dateien auch auf Research-main übernommen). Task-ID und Pfade unverändert. Install 81bba1196710a409b7810c0ef5528f91207bd222 (SHA256 1e910f78fcc130ea757873a712d7d17e9512b65351693c820ce6be9b9837b922), Test ab107383177fa3d52c8f3cd4fdd430004b1b0186, Stop dd6ab7f7b55dd2425dc36634b2b03549a946413b, Finish 214e57aeb2c12c987877ae197f42a866dbbdbdcb. Stop/Finish verwenden den neuen Install-Blob. Ergebnisadapter COMMIT/BLOB auf den Korrekturcommit nachgezogen, übrige Logik und Testdatei unverändert. App-Pin 98e4a1d746bef8b2b8e71fe4a56e12f55cfda111, 304 Fälle, vier Bremsen, Swift→K0 unverändert. Claude @1cd1ae1: 13/13 Tests, echte ARM-Archivsignatur und Entpacken geprüft, x86_64-E2E erfolgreich. Keine neue Claude-Runde; M1/M2 nur spätere Empfehlungen. Keine eigenen neuen Python-Laufnachweise behauptet. Keine neue Freigabe. Start nach aktuellem G0, genau eine Launch-ID, Stop/Finish reserviert. Noch keine Live-Ausführung durch diesen Commit.

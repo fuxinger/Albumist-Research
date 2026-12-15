@@ -6,8 +6,8 @@ import math
 from pathlib import Path
 
 TASK = 'a133-lean-install-v1'
-COMMIT = '5dbae12408b60bc36e3d688daf91dcf808f30168'
-BLOB = '5393e90773afbba253f30c23302fc2ce85cacda9'
+COMMIT = 'afb7904c62674b2761681af93ae5ca7baaf46bf0'
+BLOB = '81bba1196710a409b7810c0ef5528f91207bd222'
 TASK_PATH = 'research/provider/oci_trial_master_v1/tasks/a133_lean_install_v1.py'
 APP = '98e4a1d746bef8b2b8e71fe4a56e12f55cfda111'
 GEN = {
