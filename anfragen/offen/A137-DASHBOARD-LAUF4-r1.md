@@ -5,11 +5,11 @@ ID: A137-DASHBOARD-LAUF4/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Lead: ChatGPT (Deepnote, Dashboard)
 Klasse: B
-Stand: REGISTRIERT (Aufgabe Kopie 1, 15.12.2026 15:32:18 MEZ; Rückfluss)
+Stand: ÜBERNOMMEN (Gegenprüfung bestanden, PR #19 offen)
 Zeit und Basis: 15.12.2026 13:25, Research-main @6afb691; PR #18 @0106a3a
 Freigabe: A137-VERBUND/r1 Punkt 3 (Fuchs' Ja in beiden Kanälen, 15.12. 05:07–05:15; E30-56), Fuchs 13:19 im Claude-Strang „Noch was für work oder den Chat ?“
 Frist: nächster Work-Lauf; Stopp: jederzeit
-Lieferung und Beleg: [PR #19](https://github.com/fuxinger/Albumist-Research/pull/19), @9215525: 6 ZIPs/21 Blocklogs verifiziert; Deepnote 32/32 Kontrollen, 20.000 neue Seeds, 19.999 grün, Z229/175182 auf ARM und x64 bestätigt. Befundannotation mit Regel/Architekturen/ID separat, Deepnote-Ausgabe unverändert. Kein Live-Update.
+Lieferung und Beleg: [PR #19](https://github.com/fuxinger/Albumist-Research/pull/19), @9215525: 6 ZIPs/21 Blocklogs verifiziert; Deepnote 32/32 Kontrollen, 20.000 neue Seeds, 19.999 grün, Z229/175182 auf ARM und x64 bestätigt. Befundannotation mit Regel/Architekturen/ID separat, Deepnote-Ausgabe unverändert. Kein Live-Update. Claudes [Gegenprüfung](https://github.com/fuxinger/Albumist-Research/commit/e2d57b23d6299f8a9b160d8810effa95d949ff7c) am unveränderten PR-Kopf `9215525212ded11ebca0fc3d17d77f8c727428a3` ohne Befund: sechs ZIP-Hashes, 21 Blöcke und reproduzierbare Ausgabe bestätigt. PR offen.
 Abnahme: PR #18 oder Folge-PR mit Lauf 4; Zahlen gleich wie unten; ÜBERNOMMEN oder WIDERSPRUCH
 ```
 
