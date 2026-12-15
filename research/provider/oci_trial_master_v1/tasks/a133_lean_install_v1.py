@@ -125,12 +125,17 @@ def process(pid):
         return {'pid':pid,'pgrp':int(s[2]),'session':int(s[3]),'start':int(s[19])}
     except (OSError,ValueError,IndexError): return None
 
+def zombie(pid):
+    try: return Path('/proc',str(pid),'stat').read_text().rsplit(')',1)[1].split()[0]=='Z'
+    except (OSError,IndexError): return False
+
 def group_members(group):
+    # Zombies (state Z) are dead and only wait for their reaper; they do not count (R3).
     out=[]
     for p in Path('/proc').iterdir():
         if p.name.isdigit():
             x=process(int(p.name))
-            if x and x['pgrp']==group and x['session']==group: out.append(x)
+            if x and x['pgrp']==group and x['session']==group and not zombie(x['pid']): out.append(x)
     return out
 
 def get(url,path,limit,check):
@@ -308,7 +313,7 @@ def supervise(job,limit):
             atomic(job/'lease.json',{'group':identity,'source_blob':blob(job/'worker.py'),'boot_id':Path('/proc/sys/kernel/random/boot_id').read_text().strip(),'utc':stamp()})
             stop=False; started=time.monotonic()
             while p.poll() is None:
-                if (job/'stop.request').exists() or time.monotonic()-started>HARD+15 or memavailable()<RAM or shutil.disk_usage(job).free<DISK or log.stat().st_size>1024**2:
+                if (job/'stop.request').exists() or time.monotonic()-started>HARD+15 or memavailable()<RAM or shutil.disk_usage(job).free<DISK or os.fstat(log.fileno()).st_size>1024**2:
                     stop=True; os.killpg(p.pid,signal.SIGTERM)
                     try:p.wait(timeout=10)
                     except subprocess.TimeoutExpired:os.killpg(p.pid,signal.SIGKILL);p.wait(timeout=5)
@@ -318,7 +323,11 @@ def supervise(job,limit):
             if not empty:
                 live=process(p.pid)
                 need(live is None or live==identity,'GROUP_IDENTITY_CHANGED')
-                os.killpg(p.pid,signal.SIGKILL); time.sleep(1); empty=not group_members(p.pid)
+                try: os.killpg(p.pid,signal.SIGKILL)
+                except ProcessLookupError: pass  # group emptied in the meantime (R3)
+                for _ in range(15):  # processes in disk I/O can take a moment after SIGKILL (R3)
+                    time.sleep(1); empty=not group_members(p.pid)
+                    if empty: break
             result=job/'work-result.json'
             report=json.loads(result.read_text()) if result.is_file() and result.stat().st_size<=65536 else {'status':'UNKNOWN','reason':'NO_WORK_TERMINAL','app_commit':APP,'source_blob':blob(job/'worker.py')}
             report.update(utc=stamp(),worker_exit=p.returncode,group_empty=empty,stopped=stop,full_isolation=False)
