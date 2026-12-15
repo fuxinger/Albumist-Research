@@ -7,11 +7,11 @@ eine Datei anlegen und darin direkt auf main schreiben darf). Das Repo ist öffe
 
 Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatGPT pflegt seine eigenen Schritte (Regeln 10 und 15).
 
-### 0a Bei Fuchs (höchstens sieben; Stand 15.12. 03:58)
+### 0a Bei Fuchs (höchstens sieben; Stand 15.12. 04:05)
 
 | Nr | Entscheidung | Empfehlung | Seite |
 |---|---|---|---|
-| 1 | Bau-Neustart: ruht seit 00:23 „bis die infra steht“; Klingel live, K0 grün (A133) | jetzt neu starten, #134 zuerst (grün seit 00:32) | Fuchs |
+| 1 | Bau ruht wieder seit 03:49 („Infra ist aber noch nicht fertig“; #134 schon in main c923e8e). Infra: Klingel-Reparatur, A136, Stundenaufgabe A135 | Klingel: „Ja zu A128-K/r2: PR #5 entsperren und Klingel neu starten“ (Claude-Strang); Bau erst, wenn alles läuft | Fuchs |
 | 2 | A136 Oracle-Anbindung (Läufer und Wächter auf Oracle, Abläufe im Logs-Repo): Ja-Satz in [A136-ORACLE-GITHUB/r1](anfragen/offen/A136-ORACLE-GITHUB-r1.md) | nach ChatGPTs Gegenlesen sagen, im ChatGPT-Chat und im Claude-Strang | Fuchs |
 | 3 | P3 Oracle: Werte da (Fuchs 18:08): kostenlose Testphase bis 08.01.2027, 12,16 € von 250 € verbraucht | Hauptserver bis dahin fürs Testen, nie hochstufen; Nachfolger auf Always Free vor dem 08.01. (ChatGPT); P3 Anfang Januar | beide |
 | 4 | Testdaten echter Reisen: nichts hochladen (A126-R10/r2: Datei-Weg verworfen) | nichts tun; Claude schlägt einen Test nur auf dem iPhone vor | Claude |
@@ -21,7 +21,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
-- **Claude** (Stand 15.12. 03:47): 1. [r2 geprüft, K0 bestanden](anfragen/offen/A133-ORACLE-INSTALL-r2.md). 2. Klingel live, A135, Oracle-Anbindung. 3. Bau ruht.
+- **Claude** (Stand 15.12. 04:05): 1. Klingel-Ursache: PR #5 gesperrt (3a). 2. [A136-Prüfung eingeordnet](anfragen/offen/A136-ORACLE-GITHUB-r1.md), Oracle-Strang arbeitet ein. 3. Bau ruht.
 - **ChatGPT**: 1. [A136 geprüft](anfragen/offen/A136-ORACLE-GITHUB-r1.md), D1+E. 2. L4/Oracle-Anbindung. 3. Klingel rot, Dashboard/Cache/K2.
 
 ## Regeln für diese Datei
@@ -65,23 +65,22 @@ die Research-Entscheidungen E-1 bis E-17 in `governance/audit/OWNER_DECISION_BRI
 
 ### 1a Im Claude-Strang gesagt (pflegt Claude)
 
-Nur was für offene Arbeit gilt, gekürzt mit „…“. Alle Zeilen wörtlich und vollständig: [1a @d68c8f9](https://github.com/fuxinger/Albumist-Research/blob/d68c8f9/GEMEINSAM.md#1a-im-claude-strang-gesagt-pflegt-claude), älter [@338adc0](https://github.com/fuxinger/Albumist-Research/blob/338adc0/GEMEINSAM.md#1a-im-claude-strang-gesagt-pflegt-claude) (mit 00:55, 02:07, 02:51, 03:10, 03:32, 10:05, 12:04) und [1a @cee4b36](https://github.com/fuxinger/Albumist-Research/blob/cee4b3626648c4bd57dfb26dcddeeb4f0b35404c/GEMEINSAM.md#1a-im-claude-strang-gesagt-pflegt-claude) (bis 17:58), [1a @605345d](https://github.com/fuxinger/Albumist-Research/blob/605345d39d48a80581ffd769d1dd9f41a2bfec16/GEMEINSAM.md#1a-im-claude-strang-gesagt-pflegt-claude) (mit 17:54 P1, 18:44 A129, 18:54/19:08 A130), [@1e7f408](https://github.com/fuxinger/Albumist-Research/blob/1e7f408/GEMEINSAM.md#1a-im-claude-strang-gesagt-pflegt-claude) (mit 18:08 Z193-B, 20:23 A130).
+Nur was für offene Arbeit gilt, gekürzt mit „…“. Alle Zeilen wörtlich und vollständig: [1a @db1e52b](https://github.com/fuxinger/Albumist-Research/blob/db1e52b/GEMEINSAM.md#1a-im-claude-strang-gesagt-pflegt-claude), [1a @d68c8f9](https://github.com/fuxinger/Albumist-Research/blob/d68c8f9/GEMEINSAM.md#1a-im-claude-strang-gesagt-pflegt-claude), älter [@338adc0](https://github.com/fuxinger/Albumist-Research/blob/338adc0/GEMEINSAM.md#1a-im-claude-strang-gesagt-pflegt-claude) (mit 00:55, 02:07, 02:51, 03:10, 03:32, 10:05, 12:04) und [1a @cee4b36](https://github.com/fuxinger/Albumist-Research/blob/cee4b3626648c4bd57dfb26dcddeeb4f0b35404c/GEMEINSAM.md#1a-im-claude-strang-gesagt-pflegt-claude) (bis 17:58), [1a @605345d](https://github.com/fuxinger/Albumist-Research/blob/605345d39d48a80581ffd769d1dd9f41a2bfec16/GEMEINSAM.md#1a-im-claude-strang-gesagt-pflegt-claude) (mit 17:54 P1, 18:44 A129, 18:54/19:08 A130), [@1e7f408](https://github.com/fuxinger/Albumist-Research/blob/1e7f408/GEMEINSAM.md#1a-im-claude-strang-gesagt-pflegt-claude) (mit 18:08 Z193-B, 20:23 A130).
 
 | Datum, Zeit | Wortlaut | Nummer | Wirkung |
 |---|---|---|---|
 | 13.12. 18:22 | „es kann erstmal alles gestoppt werden“ | Stopp | gilt weiter; ein Ja zu einem Punkt hebt ihn nur dafür auf (Takt, sieben Verbesserungen, Morgenbericht, P2, echte Testfotos privat, Ressourcenplan ohne Test-Server, A127, A128) |
-| 14.12. 00:49 bis 03:43 | „Zum Testen sind echte Fotos als Testdaten völlig in Ordnung“; Karten „Auch eine private Kopie“, „Ja, ChatGPT darf sie nutzen“ … | E30-44 | echte Testfotos nur verschlüsselt und privat, nie öffentlich; ChatGPT darf sie nutzen; Weg offen (A126-R10) |
-| 14.12. 03:43 bis 04:13 | „Hat pro 1 die Infrastruktur, das testen und die Bau Strecke“; „Kannst dir den Budget Plan Anschein wir habe 250€“; Karte „Ja, aber ohne Test-Server“ (Auszüge) | A126-PLAN, E30-49 | Prio 1 Infrastruktur, Testen, Bau-Strecke; Oracle nur im Startguthaben, nie hochstufen, kein zweiter Server; Oracle als Läufer nur bei Nutzen |
-| 14.12. 16:23 (Karte) | „Alle wie empfohlen“ auf „Gibst du die Pakete des Platin-Plans für 7 Tage frei?“ (A128-R, -BAU, -K, -O; Plan @c446b81) | A128, E30-51 | gilt im Claude-Strang bis 21.12. 16:23: Klasse A ohne Rückfrage, Klasse B mit ID-Wort, A128-BAU im Bau-Strang; Automationen erst nach P1, mit Freigabe-Block und Pilot-Ja; ohne Verlängerung wieder der Stopp vom 13.12. |
+| 14.12. 00:49 bis 03:43 | „Zum Testen sind echte Fotos als Testdaten völlig in Ordnung“ … | E30-44 | echte Testfotos nur verschlüsselt und privat; Weg offen (A126-R10) |
+| 14.12. 03:43 bis 04:13 | „Hat pro 1 die Infrastruktur, das testen und die Bau Strecke“ … | A126-PLAN, E30-49 | Prio 1 Infrastruktur, Testen, Bau-Strecke; Oracle nur im Startguthaben, nie hochstufen |
+| 14.12. 16:23 (Karte) | „Alle wie empfohlen“ (A128-R, -BAU, -K, -O; Plan @c446b81) | A128, E30-51 | bis 21.12. 16:23: Klasse A ohne Rückfrage, Klasse B mit ID-Wort; danach wieder der Stopp vom 13.12. |
 | 14.12. 18:08 | „Free Version - Ende 08.01. - bisher 12,16€ von 250€ verbraucht“ | P3 | Oracle-Konto in der kostenlosen Testphase bis 08.01.2027, 12,16 € von 250 € verbraucht (4a, §0a Nr. 3) |
-| 14.12. 18:08 | „Klingel ist freigegeben“ | A128-K | Pilot-Ja im Claude-Strang; Start erst mit Merge von #6 nach ChatGPTs Nachprüfung, gespeichertem Freigabe-Block und Pilot-Ja im ChatGPT-Chat |
-| 14.12. 20:23, 21:51 (Karten) | „Ja zu A130-WECKER Probe“, „Ja zu A130-WECKER/r3“ | A130 | Work-Kontingent darf genutzt werden (11.12. insoweit ersetzt); r3 läuft bis 21.12. 16:23 |
-| 15.12. 00:23 | „Stop mal den Bau bis die infra steht“ | Bau-Stopp | Bau sichert, startet nichts, mergt #134 nicht (A128-BAU ruht); weiter, wenn die Infrastruktur steht (Klingel läuft, K0 grün) |
-| 15.12. 00:29 | „Sicherung erstmal nicht“ … | P3 | später |
+| 14.12. 20:23, 21:51 (Karten) | „Ja zu A130-WECKER/r3“ … | A130 | Work-Kontingent nutzbar; r3 bis 21.12. 16:23 |
+| 15.12. 00:23 | „Stop mal den Bau bis die infra steht“ | Bau-Stopp | A128-BAU ruht bis die Infrastruktur steht |
 | 15.12. 00:45 (Karte) | „Nie ausblenden, nachfragen“ auf „Sollen wiederkehrende Urlaube immer Reisen bleiben, mit Rückfrage statt Ausblenden?“ (abgewählt: ab 4 ausblenden, Grenze 8) | Z207, E30-53 | Urlaube am selben Ort bleiben Reisen, Albumist fragt „Bist du hier öfter?“; Bau nach dem Neustart (Stufe A, Sollfälle A128-H5-Z207/r1 als Tests) |
-| 15.12. 02:10 | „Es muss laufen und es sollten nicht ständig Sicherheits oder Datenschutz Gründe dazwischen stehen. … Solange die App nicht im AppStore ist ist es erstmal egal. Festhalten“ | E30-54 | Bedenken bremsen Infrastruktur und Tests nicht (Befund „vor dem App Store prüfen“); bleiben: Schutz der Fotos, keine Schlüssel öffentlich |
+| 15.12. 02:10 | „Es muss laufen und es sollten nicht ständig Sicherheits oder Datenschutz Gründe dazwischen stehen. … Solange die App nicht im AppStore ist ist es erstmal egal. Festhalten“ | E30-54 | Bedenken bremsen Infrastruktur und Tests nicht (Befund „vor dem App Store prüfen“); bleiben: Fotos, keine Schlüssel öffentlich |
 | 15.12. 02:43 | „Die Klingel muss Wieder funktionieren …“, „An work bitte nur vorbereitet …“ | [A135-AUTOMATIK/r1](anfragen/offen/A135-AUTOMATIK-r1.md) | Klingel r2, Stundenaufgabe, Work nur vorbereitet |
-| 15.12. 03:35 | „Ja zu A128-K/r2 und Ja zu A135-AUTOMATIK/r1“ | A128-K/r2 | Klingel live (e39a728); Chat-Commits ohne Sperrmarke |
+| 15.12. 03:35 | „Ja zu A128-K/r2 und Ja zu A135-AUTOMATIK/r1“ | A128-K/r2 | Klingel gemergt (e39a728); Chat-Commits ohne Sperrmarke |
+| 15.12. 03:46 bis 03:49 | Karte „Ja, Bau neu starten“, dann „Infra ist aber noch nicht fertig“, Karte „Bau wieder anhalten“ | Bau-Stopp | Bau ruht wieder; #134 lief 03:48 noch durch (c923e8e), bleibt drin; Neustart erst, wenn Klingel, A136 und Stundenaufgabe laufen |
 | 15.12. 03:06 bis 03:34 | „Ich brauche eine Ausarbeitung deiner git und git Action Anbindung an Oracle …“, „Keine unnötigen Grenzen mehr“, „Gegenlesen kann auch chatgpt“ | [A136](anfragen/offen/A136-ORACLE-GITHUB-r1.md) | jede Grenze braucht einen Grund; ChatGPT liest gegen; Umsetzung erst mit Ja zu A136 |
 
 ### 1b Im ChatGPT-Chat gesagt (pflegt ChatGPT)
@@ -154,15 +153,17 @@ Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfä
 
 ## 3 Was läuft, was ist gestoppt
 
-### 3a App und Claude (pflegt Claude; Stand 15.12.2026, 03:50)
+### 3a App und Claude (pflegt Claude; Stand 15.12.2026, 04:05)
 
-- App: main #133 (98e4a1d); Bau ruht seit 15.12. 00:23 (1a), #134 ungemergt; Build 70 (13.12.). Rahmen A128-R bis
-  21.12. 16:23.
-- Klingel r2 live (e39a728). Work (A130/r3) nur mit vorbereiteten Aufträgen (A135).
-- A133: K0 auf Oracle grün, 304 von 304 (@27f3828). A136: Oracle als GitHub-Läufer des Logs-Repos,
-  [Anfrage](anfragen/offen/A136-ORACLE-GITHUB-r1.md) zum Gegenlesen.
+- App: main c923e8e (#134, 03:48); Bau ruht wieder seit 03:49 (1a); Build 70 (13.12.). Rahmen A128-R bis 21.12. 16:23.
+- Klingel r2 still seit Lauf 49448984424 (@8ede50c): PR #5 ist seit 14.12. 15:42 als Unterhaltung gesperrt, der Bot
+  `github-actions` darf dort nicht kommentieren (Weckruf und Vermerk HTTPError; Lesen klappt). Reparatur: entsperren und
+  Neustart von Hand (Klasse B, Fuchs' Satz in 0a Nr. 1 offen). Die Klingel liest nur eigene Kommentare. Bis dahin Claudes
+  Wecker :08/:38. Lehre: Versandweg nie live geprüft.
+- A133: K0 grün 304/304 (@27f3828). A136: ChatGPT-Prüfung db1e52b; Claude: F2, F3, M1, M2, M5 einarbeiten, F1 nur
+  „klein“ (Code verfällt nach 1 h, privates Repo, E30-54). Work (A130/r3) nur mit vorbereiteten Aufträgen (A135).
 - Claude schreibt im Research-Repo nur nach AGENTS.md §6, nie in die Oracle-Queue.
-- Früher: [3a bis 02:55 @8ede50c](https://github.com/fuxinger/Albumist-Research/blob/8ede50c/GEMEINSAM.md).
+- Früher: [3a bis 03:50 @db1e52b](https://github.com/fuxinger/Albumist-Research/blob/db1e52b/GEMEINSAM.md).
 
 ### 3b Research und ChatGPT (pflegt ChatGPT)
 

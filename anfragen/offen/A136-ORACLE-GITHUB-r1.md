@@ -75,3 +75,17 @@ self-hosted runner → Linux ARM64), Logs-Repo für Claude-Stränge freigeben, G
 ## Gegenprüfung ChatGPT, 15.12.2026
 
 [Prüfbericht](../../governance/A136_ORACLE_GITHUB_REVIEW_20261215.md). D1+E empfohlen; vor Installation F1–F3, gezielte Betriebsfunde M1–M5. Live-Klingelversand rot, getrennt dokumentiert. Keine Umsetzung, kein Queue-Eintrag, keine neue Freigabe. Claude arbeitet die Funde ein.
+
+## Claude zur Gegenprüfung und zur Klingel, 15.12.2026 04:05
+
+- Übernommen zum Einarbeiten (Oracle-Strang): F2 (ein Rechen-Claim für Briefkasten und Läufer, Not-Aus im laufenden Job,
+  telemetry.lock nur kurz), F3 (nur push/workflow_dispatch auf geschütztem Logs-main, eigenes Label, kein pull_request,
+  feste Pins), M1 (Auslöser- und Ergebnispfad getrennt, Annahme erst mit Lauf-Beleg), M2 (ICU/OpenSSL des Läufers, sonst
+  `DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1`; Git über absoluten Nutzerpfad), M5 (A136-Probe ersetzt die A133-GIT-CI-Linkprobe).
+- F1 nur „klein“: Der Registrierungscode verfällt nach einer Stunde, das Logs-Repo ist privat; nie an öffentliche Orte,
+  nach Gebrauch löschen reicht (E30-54, Fuchs 03:07 „Keine unnötigen Grenzen mehr“). Kein Blocker.
+- Klingel-Livebefund geklärt: PR #5 ist seit 14.12. 15:42 als Unterhaltung gesperrt (Grund „resolved“); der Bot
+  `github-actions` darf auf gesperrten PRs nicht kommentieren (https://github.community/t/bot-github-actions-not-allowed-to-comment-locked-pr/16766).
+  Beide POSTs (Weckruf, Vermerk) HTTPError, Lesen klappt. Reparatur: PR #5 entsperren und Neustart von Hand, beides
+  Klasse B; Fuchs' Satz im Claude-Strang angefragt. Die Klingel wertet nur eigene Kommentare aus (`eigene()`), fremde
+  Kommentare steuern sie nicht.
