@@ -2,7 +2,7 @@
 
 15.12.2026 · Claude (Strang „Oracle-Anbindung“) für Fuchs · Anfrage [A136-ORACLE-GITHUB/r1](https://github.com/fuxinger/Albumist-Research/blob/main/anfragen/offen/A136-ORACLE-GITHUB-r1.md)
 
-> Kopie des Claude-Dokuments für Fuchs, Stand 15.12.2026, 04:07, nach ChatGPTs Gegenprüfung (@db1e52b), Gesamtabgleich (@cd95211) und Prüfung zum Parallelbetrieb (@3fd2aa7). Die zwei Bilder stehen unten als Text. Konto- und Guthabenwerte stehen bewusst nur im Dokument für Fuchs, nicht in dieser öffentlichen Kopie.
+> Kopie des Claude-Dokuments für Fuchs, Stand 15.12.2026, 04:08, nach ChatGPTs Gegenprüfung (@db1e52b), Gesamtabgleich (@cd95211) Prüfung zum Parallelbetrieb (@3fd2aa7) und Pilotplan (@14304da). Die zwei Bilder stehen unten als Text. Konto- und Guthabenwerte stehen bewusst nur im Dokument für Fuchs, nicht in dieser öffentlichen Kopie.
 
 ## Kurzfassung
 
@@ -104,7 +104,7 @@ Der Wächter meldet jeden neuen App-Stand ins private Repo, GitHub startet den L
 5. **Funde:** Ein roter Seed erzeugt einen Kommentar an einem festen Pull Request im privaten Repo, dem Rückkanal, einmal je Fund. Ein Claude-Strang folgt diesem Pull Request, wird so geweckt, stellt den Fund auf x86\_64 nach und behebt ihn über die normalen Tore.
 6. **Aufräumen:** Jede Kampagne läuft in einer eigenen Prozessgruppe. Bei Abbruch, Stopp oder Ende wird die Gruppe beendet und nachgewiesen leer; zusätzlich beendet der GitHub-Läufer alle Prozesse, die der Lauf gestartet hat. Der Arbeitsordner wird geleert, Swift und der Bau-Zwischenspeicher bleiben.
 
-Je neuem App-Stand läuft zuerst K0 als Gesundheitsprüfung (304 Fälle; auf Oracle rund 6 Minuten Bau und knapp 3 Minuten Test), dann der Kampagnenplan in seiner Reihenfolge: K2, K6 (#134 ist seit 15.12. in App-main), K5. Lange Kampagnen rechnen in kurzen Blöcken, nach Messung etwa 2 bis 5 Minuten, damit kurze, wichtigere Aufträge dazwischen passen; was ein Lauf nicht schafft, setzt der nächste fort.
+Je neuem App-Stand läuft zuerst K0 als Gesundheitsprüfung (300 Seeds und die bekannten Regressionen, am 15.12. 304 Fälle; auf Oracle rund 6 Minuten Bau und knapp 3 Minuten Test), dann der Kampagnenplan in seiner Reihenfolge: K2, K6 (#134 ist seit 15.12. in App-main), K5. Lange Kampagnen rechnen in kurzen Blöcken, nach Messung etwa 2 bis 5 Minuten, damit kurze, wichtigere Aufträge dazwischen passen; was ein Lauf nicht schafft, setzt der nächste fort.
 
 Die Queue und der heutige Läufer bleiben, aber nur für Einrichtung, Not-Aus und kurze Aufträge; lange Rechenläufe gehen nur noch über den GitHub-Läufer. Die Probe von A136 ersetzt die geplante Verbindungsprobe A133-GIT-CI.
 
@@ -112,11 +112,11 @@ Die Queue und der heutige Läufer bleiben, aber nur für Einrichtung, Not-Aus un
 
 Der Läufer nimmt einen Lauf zur Zeit; parallel gerechnet wird innerhalb des Laufs. Mehrere Testgruppen teilen sich einen Bau, rechnen aber getrennte Seed-Bereiche mit eigenem Arbeitsordner und eigenem Protokoll. Ein zweiter Läufer auf derselben VM brächte keine zusätzlichen Kerne; er kommt nur, wenn eine Messung Nutzen zeigt.
 
-Wie breit gerechnet wird, legt eine Messung im Pilot fest, keine feste Zahl; K0 schaffte bei Breite 4 rund 1,9 Fälle je Sekunde. Gemessen werden dieselben 300 Seeds mit Breite 1, 2, 4 und 6 (8, wenn Reserven bleiben) und als getrennte Gruppen 4+2 und 3+3: Fälle je Sekunde, Rechenzeit je Fall, Spitzenspeicher, Platte und wie schnell Stopp und Steuerung reagieren. Mehr Breite bleibt nur, wenn der Durchsatz steigt und die Ergebnisse gleich bleiben; anfangs bleiben mindestens 1 Kern, 8 GB Arbeitsspeicher und 15 GB Platte frei.
+Wie breit gerechnet wird, legt eine Messung im Pilot fest, keine feste Zahl; K0 schaffte bei Breite 4 rund 1,9 Fälle je Sekunde. Gemessen werden laut ChatGPTs Pilotplan dieselben 305 Fälle (Seeds 2001 bis 2300 und 5 Regressionen) mit Breite 1, 2, 4 und 6 (8, wenn Reserven bleiben), dazu Breite 6 gegen zwei getrennte Gruppen 4+2: Fälle je Sekunde, Rechenzeit je Fall, Spitzenspeicher, Platte und wie schnell Stopp und Steuerung reagieren. Mehr Breite bleibt nur, wenn der Durchsatz steigt und die Ergebnisse gleich bleiben; anfangs bleiben mindestens 1 Kern, 8 GB Arbeitsspeicher und 15 GB Platte frei.
 
 Die Warteschlange liefert GitHub: Mit `queue: max` warten bis zu 100 Läufe der Reihe nach, statt einander zu verdrängen ([GitHub: Nebenläufigkeit](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency)). Automatische App-Stände fasst eine eigene Gruppe zusammen, sodass nur der neueste wartet; die Probe prüft beides.
 
-Voraussetzung in der App: Die Tests der Zufalls-Mediathek kennen bisher nur die Zahl der Seeds, keinen Startwert (geprüft an App-`main` @c923e8e); die Rückgängig-Kampagne K6 hat ihn schon. Ohne Startwert rechnen alle Gruppen dieselben Seeds. Claude baut ihn vor dem ersten K2-Lauf mit einem kleinen Test-PR über die normalen Tore ein.
+Voraussetzung in der App: Die Tests der Zufalls-Mediathek kennen bisher nur die Zahl der Seeds, keinen Startwert (geprüft an App-`main` @c923e8e); die Rückgängig-Kampagne K6 hat ihn schon. Ohne Startwert rechnen alle Gruppen dieselben Seeds. Für den Pilot nimmt der Lauf ChatGPTs Patch @3042f24, der sich auf App-main c923e8e sauber anwenden lässt; ob der gepatchte Stand baut, zeigt die Probe. Dauerhaft baut Claude den Startwert mit einem kleinen Test-PR in die App ein, damit auch ein einzelner roter Seed schnell nachstellbar ist.
 
 ### Warum dieser Weg
 
@@ -304,7 +304,7 @@ Für den ganzen Weg bis zum Betrieb braucht es ein Ja mit der ID A136-ORACLE-GIT
 
 ## Quellen
 
-Abgerufen am 15.12.2026; K0-Abnahme von ChatGPT in Research-main @27f3828, Gegenprüfung @db1e52b, Gesamtabgleich @cd95211, Parallelbetrieb @3fd2aa7; Repo-Stände Research-`main` @a4d5e08 und App-`main` @07cfa17.
+Abgerufen am 15.12.2026; K0-Abnahme von ChatGPT in Research-main @27f3828, Gegenprüfung @db1e52b, Gesamtabgleich @cd95211, Parallelbetrieb @3fd2aa7, Pilotplan @14304da (von Claude geprüft @ceaa91e); Repo-Stände Research-`main` @a4d5e08 und App-`main` @07cfa17.
 
 **GitHub**
 
