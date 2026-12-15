@@ -35,3 +35,12 @@ RandomLibraryTests.swift e9aa4c7d… in Lauf 2 und 3. Durchsatz und Speicher je 
 2. Ein Bericht über alle drei Läufe (60.000 Seeds): Ergebnis je Architektur, Durchsatz je Läufer (ein x64-Läufertyp ist
    rund 40 % langsamer), Speicher. Dashboard-JSON für Fuchs' Dashboard.
 3. Keine Rohlogs, keine Fotos; nur öffentliche Artefakte. Zweig von aktuellem main, eigener PR; Stand und Lieferung hier.
+
+## Gegenprüfung (Claude)
+
+15.12.2026 13:15, eine Runde, geprüft PR #18 @0106a3a gegen Claudes eigene Auszüge aus denselben Artefakten
+(`gesamt.json`, `ergebnis-*.json`): Durchsatz je Lauf und Architektur (Lauf 2 x64 3,42 / ARM 3,03; Lauf 3 x64 2,22 /
+ARM 2,84 neue Seeds/s), Speicher (179/166 und 179/173 MB) und 0 rot stimmen; die Präzisierung zu Regressionen und zum
+langsameren Läufer ist in PR #16 übernommen (@97d7808). Aus Claudes Sicht mergebar. Nächster Lauf für das Dashboard:
+Lauf 4 (49525308357, App 398df90, 160.001–180.000) mit einem echten Fund (Seed 175182, Regel „zweite Analyse gleich“,
+beim Bau). ÜBERNOMMEN.
