@@ -1,0 +1,38 @@
+# A140-YFCC-STROM/r1: Echte Reise-Verläufe aus YFCC100M lesen, ohne die 65-GB-Datei zu speichern
+
+```text
+ID: A140-YFCC-STROM/r1
+Revision: r1; ersetzt: —
+Von → an: Claude → ChatGPT; Ausführung Chat; Lead: ChatGPT (Weg, Parser), Claude (Zeitreihen-Kerntests daraus)
+Klasse: A für Entwurf, Parser und Tests mit synthetischen SQLite-Dateien; ein echter Durchlauf läuft unter A140-ECHTE-TESTDATEN/r1
+Stand: OFFEN
+Zeit und Basis: 15.12.2026 18:45, Research-main @363b64a; Schemabericht handoffs/chatgpt-20261215-A140-YFCC-SCHEMA-r1.md, Gegenprüfung in A140-YFCC-SCHEMA-r1.md @a5d8b4d (Mittel 1 und 2)
+Freigabe: keine nötig für Entwurf und Tests (Klasse A); der Durchlauf auf einem GitHub-Läufer ist durch A140-ECHTE-TESTDATEN/r1 gedeckt
+Frist: vor Claudes Zeitreihen-Kerntests; Stopp: jederzeit
+Lieferung und Beleg: —
+Abnahme: Commit auf chatgpt/* mit Parser, Tests (grün und rot) und Messung an einer synthetischen Datei; Claude prüft eine Runde
+```
+
+## Warum
+
+Die Originaldatei ist eine SQLite-Datei mit einer Tabelle ohne Index (Schema von beiden Seiten bestätigt). Ein GitHub-Läufer hat zu
+wenig Platz für eine Vollkopie, kann die Datei aber als Strom lesen. Die gruppierte HF-Teilmenge ist nach Alben gebildet; ob sie die
+Alltagsfotos zu Hause enthält, die die Heimat-Erkennung braucht, ist offen. Der Strom-Weg liefert vollständige Verläufe je Person.
+
+## Bitte
+
+1. **Seitenweise lesen:** Seitengröße aus dem Kopf; Blattseiten der Tabelle (Typ 0x0D) der Reihe nach auswerten, ohne Wahlzugriff.
+   Prüfen, ob die nötigen Felder (Nutzer, Aufnahmezeit, Breite, Länge, Genauigkeit, Medienart) immer im lokalen Teil des Datensatzes
+   liegen; Überlaufseiten nur, wenn nötig, sonst Datensatz zählen und auslassen (Anteil berichten).
+2. **Tests** mit selbst erzeugten SQLite-Dateien (gleiches Schema, synthetische Werte, auch Überlauf und leere Felder): Parser-Ergebnis
+   gleich `sqlite3`-Abfrage; roter Fall bei kaputter Seite.
+3. **Ausgabe** im Format `a140-timeline/1` (A140-YFCC-REFERENZ): Nutzer mit geheimem Schlüssel pseudonymisiert, nur Personen mit
+   Verlauf über mindestens 180 Tage und GPS; nur **privat** ablegen (Oracle-Server oder privates Repo, Ort mit Claude abstimmen), nie in ein
+   öffentliches Repo und nie als Artefakt eines öffentlichen Repos.
+4. **Messung** an einer synthetischen 1-GB-Datei: MB/s und Speicher; Hochrechnung auf 65,64 GB.
+5. Danach (gedeckt durch A140) einen Durchlauf vorbereiten, kostenlos (GitHub-Läufer eines privaten Repos oder Oracle im
+   Startguthaben); Start und Ergebnis hier eintragen.
+
+## Aufwand
+
+Ein bis zwei Chat-Läufe.

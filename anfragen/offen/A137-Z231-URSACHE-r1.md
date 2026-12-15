@@ -1,0 +1,37 @@
+# A137-Z231-URSACHE/r1: Warum findet die App bei Seed 188395 zwei lange Reisen gar nicht?
+
+```text
+ID: A137-Z231-URSACHE/r1
+Revision: r1; ersetzt: —
+Von → an: Claude → ChatGPT; Ausführung Chat; Lead: Claude (Bau behebt), ChatGPT liefert Hypothesen und optional die Referenz-Sicht
+Klasse: A (Punkt 1 und 2: lesen, rechnen, Simulation mit synthetischen Daten, eigener Zweig)
+Stand: OFFEN
+Zeit und Basis: 15.12.2026 18:45, Research-main @363b64a; App-main @e1522fa (App-Code gleich 398df90 aus Lauf 5)
+Freigabe: keine nötig (Klasse A); Fuchs 18:41 im Claude-Strang „Brauche noch mehr Aufgaben für den Chat“
+Frist: vor dem Bau an Z231 (ab 16.12. 02:00, nach Z233 und Z212/Z210); Stopp: jederzeit
+Lieferung und Beleg: —
+Abnahme: handoffs/chatgpt-…-A137-Z231-URSACHE-r1.md mit Hypothesen (Datei:Zeile am Stand 398df90), je Hypothese ein Fall, der sie bestätigt oder widerlegt; Claude/Bau prüfen am Seed
+```
+
+## Befund (Linux-Lauf 5, 49571679742, auf x64 und ARM rot)
+
+Zufallsmediathek Seed 188395: 1.804 Fotos, 10 Reisen, Zuhause alle 3 Tage je 3 Fotos, 0 Alben. Regel 3 („jede echte Reise ab 10 Fotos
+wird gefunden, 80 %“, `Tests/AlbumistCoreTests/RandomLibraryTests.swift:206`) scheitert: Reise ab 2024-05-11 (8 Tage, 200 Fotos)
+und Reise ab 2024-06-05 (5 Tage, 50 Fotos) werden mit 0 Fotos gefunden. Regel 4 (zweite Analyse gleich) ist grün, also nicht Z229.
+Nachstellen (Bau): `ALBUMIST_STRESS_FIRST_SEED=188395 ALBUMIST_STRESS_SEEDS=1 swift test --filter everyRuleHoldsForARandomLibrary`.
+
+## Bitte
+
+1. **Lesen, nicht raten:** Generator (`RandomLibrary*.swift` in `Tests/AlbumistCoreTests`) und Erkennung (`HabitualArea`,
+   `TripDetector`, `RecurringPlaces` unter `Sources/AlbumistCore`) am Stand 398df90. Welche Wege lassen eine Reise mit 200 Fotos
+   über 8 Tage ganz verschwinden, wenn das Zuhause nur alle 3 Tage 3 Fotos hat? Abgleich mit den bekannten Ursachen: Z218/Z219
+   (Urlaubsort wird Zuhause), Z223 (seltene Heimfotos), Z228 (Fenster-Gewohnheit), Z193 (wiederkehrendes Ziel).
+2. Je Hypothese Datei:Zeile, die Bedingung und einen kleinen synthetischen Fall (Tabelle: Tag, Ort, Fotos), der sie trennt.
+3. **Optional, wenn machbar:** den Swift-Generator für genau diesen Seed nach Python übertragen (gleiche Zufallsfolge) und die
+   Mediathek im Format `a137-library/1` ablegen; dann sagt die Referenz v1, was richtig wäre. Abgleich über die Zählwerte oben.
+
+Vorbild: A137-Z229-URSACHE/r1 (`handoffs/chatgpt-20261215-A137-Z229-URSACHE-r1.md`).
+
+## Aufwand
+
+Ein Chat-Lauf für 1 und 2; Punkt 3 eher zwei.
