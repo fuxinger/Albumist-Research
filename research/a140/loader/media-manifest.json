@@ -1,0 +1,19 @@
+{
+  "schema": "a140-media-manifest/2",
+  "status": "NOT_RUNNABLE",
+  "reason": "No verified bytes, automatic all-frame clearance or independent manifest approval; do not start.",
+  "targets": {
+    "photo_gps": 30,
+    "raw": 30,
+    "video": 30,
+    "hdr": 30,
+    "panorama": 30,
+    "document": 30,
+    "travel_series": 5,
+    "heic_native": 1,
+    "proraw_native": 1,
+    "hevc_native": 1,
+    "live_pair_native": 1
+  },
+  "files": []
+}
