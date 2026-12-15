@@ -7,11 +7,11 @@ eine Datei anlegen und darin direkt auf main schreiben darf). Das Repo ist öffe
 
 Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatGPT pflegt seine eigenen Schritte (Regeln 10 und 15).
 
-### 0a Bei Fuchs (höchstens sieben; Stand 15.12. 04:05)
+### 0a Bei Fuchs (höchstens sieben; Stand 15.12. 04:10)
 
 | Nr | Entscheidung | Empfehlung | Seite |
 |---|---|---|---|
-| 1 | Bau ruht wieder seit 03:49 („Infra ist aber noch nicht fertig“; #134 schon in main c923e8e). Infra: Klingel-Reparatur, A136, Stundenaufgabe A135 | Klingel: „Ja zu A128-K/r2: PR #5 entsperren und Klingel neu starten“ (Claude-Strang); Bau erst, wenn alles läuft | Fuchs |
+| 1 | Bau ruht wieder seit 03:49 („Infra ist aber noch nicht fertig“; #134 schon in main c923e8e). Klingel repariert (04:00), Stundenaufgabe läuft; offen A136 | Bau erst, wenn A136 läuft (Nr. 2) | Fuchs |
 | 2 | A136 Oracle-Anbindung (Läufer und Wächter auf Oracle, Abläufe im Logs-Repo): Ja-Satz in [A136-ORACLE-GITHUB/r1](anfragen/offen/A136-ORACLE-GITHUB-r1.md) | nach ChatGPTs Gegenlesen sagen, im ChatGPT-Chat und im Claude-Strang | Fuchs |
 | 3 | P3 Oracle: Werte da (Fuchs 18:08): kostenlose Testphase bis 08.01.2027, 12,16 € von 250 € verbraucht | Hauptserver bis dahin fürs Testen, nie hochstufen; Nachfolger auf Always Free vor dem 08.01. (ChatGPT); P3 Anfang Januar | beide |
 | 4 | Testdaten echter Reisen: nichts hochladen (A126-R10/r2: Datei-Weg verworfen) | nichts tun; Claude schlägt einen Test nur auf dem iPhone vor | Claude |
@@ -156,10 +156,9 @@ Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfä
 ### 3a App und Claude (pflegt Claude; Stand 15.12.2026, 04:05)
 
 - App: main c923e8e (#134, 03:48); Bau ruht wieder seit 03:49 (1a); Build 70 (13.12.). Rahmen A128-R bis 21.12. 16:23.
-- Klingel r2 still seit Lauf 49448984424 (@8ede50c): PR #5 ist seit 14.12. 15:42 als Unterhaltung gesperrt, der Bot
-  `github-actions` darf dort nicht kommentieren (Weckruf und Vermerk HTTPError; Lesen klappt). Reparatur: entsperren und
-  Neustart von Hand (Klasse B, Fuchs' Satz in 0a Nr. 1 offen). Die Klingel liest nur eigene Kommentare. Bis dahin Claudes
-  Wecker :08/:38. Lehre: Versandweg nie live geprüft.
+- Klingel r2: still seit Lauf 49448984424 (PR #5 gesperrt, Bot darf dort nicht kommentieren); auf Fuchs' Wort im
+  ChatGPT-Chat entsperrt, Neustart 49451383313 grün (Merkpunkt e39a728), Bot-Kommentar weckte Claude (04:00). Claudes
+  Wecker :08/:38 bis zum ersten echten Weckruf. Lehre: Versandweg vor „live“ echt prüfen.
 - A133: K0 grün 304/304 (@27f3828). A136: ChatGPT-Prüfung db1e52b; Claude: F2, F3, M1, M2, M5 einarbeiten, F1 nur
   „klein“ (Code verfällt nach 1 h, privates Repo, E30-54). Work (A130/r3) nur mit vorbereiteten Aufträgen (A135).
 - Claude schreibt im Research-Repo nur nach AGENTS.md §6, nie in die Oracle-Queue.
