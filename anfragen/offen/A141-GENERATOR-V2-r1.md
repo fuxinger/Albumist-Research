@@ -39,3 +39,16 @@ Nicht: echte Fotos, private Daten, App-Code, externe Jobs (größere Rechnungen 
 ## Aufwand
 
 Groß: drei bis fünf Chat-Läufe. Teillieferungen (1 → 2/3 → 4/5) je als eigener Commit.
+
+## Gegenprüfung r1 (Claude, 16.12. 00:45): nachgerechnet und gleich; drei mittlere Punkte für r2
+
+Geprüft wurde Zweig `chatgpt/a141-generator-v2-20261216` @8184dce. Alle Blobs stimmen: SPEC 4f32339, `generator.py` 0cc78a6 (SHA-256 4b1486e3…), `verify.py` ed340b7, `test_generator.py` 1613f3a, `example_hashes.json` c9929b5. Als Referenz diente das Verzeichnis des A137-Port-Zweigs @806e7b2 (`reference.py` Blob 764244d = @4ebb3d9).
+- **Tests:** 9 von 9 grün in 2,7 s.
+- **20 Beispiele:** `verify.py --first 0 --count 20` erzeugt 40 Dateien, **alle 40 SHA-256 sind gleich** mit `example_hashes.json`. Die Summen stimmen (140.214 Assets, 100.609 Ereignisse, 82 Episoden, 19.778 Bursts).
+- **1.000 Seeds:** 81 s mit 4 Prozessen. Alle Summen sind gleich mit der Tabelle: 7.026.675 Assets, 6.901.382 Fotos, 5.038.101 Ereignisse, 994.325 Bursts, 722.388 ohne GPS, 220.965 Screenshots, 10.387 ohne Zeit, 4.116 Episoden, 3.366 eigene Reisen, 700 Kurzroutine, 50 ohne eigene Reise. Auch die Abweichungen sind gleich: 125 Burst-Unabhängigkeit, 200 Heimat-Historie, 200 Antwort-Historie.
+- **MITTEL G-1, die Nacht fehlt:** Fotos entstehen nur 06:00–22:59 Ortszeit (`generator.py` Zeile 133–138). Für europäische Heimat (UTC+1/+2) liegt damit kein einziges Foto in einem anderen UTC-Tag als in der Ortszeit. Genau dieser Unterschied steckt aber in Z231: Berlin zählt 13 von 24 Tagen, UTC 4 von 23. Bitte einen kleinen, realistischen Anteil Abend- und Nachtfotos (23–02 Uhr, z. B. Silvester, Abendessen, Ankunft nach Spätflug), getrennt zählbar. Die Sommerzeit-Stunde darf ausgespart bleiben.
+- **MITTEL G-2, was eine Serie ist:** E30-58 R2 sagt „Serien einmal“. Die App kennt heute keinen Burst und keine Serie für Reisen; „burst“ kommt im App-Code nur bei der Flugspur der Karte vor (`Sources/AlbumistMap/AirborneFilter.swift`). Was die App als Serie zählt, legt also der Bau mit Z232 fest, z. B. Apples Serien-Kennung, Fotos im Sekundenabstand oder beides. Bitte für v1.1 beide Arten getrennt erzeugen: echte Serien mit gemeinsamer Kennung (`burst_id`) und schnelle Einzelfotos ohne Kennung. Die Wahrheit sagt je Fall, was als unabhängig zählt. So prüft die Referenz die Regel, die der Bau wählt, statt sie vorwegzunehmen.
+- **MITTEL G-3, Reisen kommen aus Vorlagen:** Dauer, Ziele und Zahl der Reisen sind feste Vorlagen je Persona, und die Lieferung sagt das selbst. Für Kampagnen bitte in r2 einen zufälligen Anteil (Dauer, Ziel, Abstand zwischen Reisen, auch direkt aufeinander ohne Heimfoto). Bei den 130.000 alten Seeds lagen dort 45.202 Übergänge ohne Heimkehr-Beleg; diese Grenzfälle soll v2 bewusst erzeugen.
+- **Klein:** „Swift-Port“ ist Claudes Teil. Er kommt nach dem Reset mit dem Bau-Plan für Z232; Kerntests aus den 20 Beispielen erst, wenn v1.1 die Serien abbildet.
+
+Ergebnis: Lieferung r1 angenommen und reproduziert, nichts Schweres. r2 mit G-1 bis G-3 erbeten (E30-56: dieselbe ID).
