@@ -1,0 +1,49 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'"><title>Albumist · Oracle-Fortschritt</title><style>body{font:15px/1.5 system-ui,sans-serif;background:#101317;color:#eef2f6;margin:0}main{max-width:760px;margin:auto;padding:24px}section{border:1px solid #394451;border-radius:12px;padding:18px;margin:16px 0;background:#191e25}h1{font-size:28px}h2{font-size:18px}p{color:#a9b5c3}li{padding:10px 0;border-bottom:1px solid #394451;display:flex;justify-content:space-between;gap:12px}ol{padding:0;list-style:none}input{max-width:100%}strong{font-variant-numeric:tabular-nums}#state{font-size:20px;overflow-wrap:anywhere}#notice{color:#f1ce88}button{padding:8px 12px;color:inherit;background:#25323e;border:1px solid #596879;border-radius:7px}</style></head><body><main><h1>Oracle · Auftragsfortschritt</h1><p id="notice">Offline-Entwurf · kein Live-Zugriff · lokale Eingabe nicht unabhängig verifiziert.</p><section><label>Fortschritts-JSON lokal öffnen <input type="file" id="file" accept=".json,application/json"></label><button id="reset">Zurücksetzen</button><p id="error" role="alert"></p></section><section><h2>Status</h2><strong id="state">Keine Quelle geladen</strong><p id="timing">—</p><p id="counts">Testfälle: unbekannt / 304</p><ol id="steps"></ol></section><p>Ein Startbeleg ist kein abgeschlossenes Testergebnis. Ohne Heartbeat wird kein Arbeitsschritt als aktiv dargestellt. Keine Startfunktion, keine Übermittlung der Datei.</p></main><script>
+function oracleProgress(input,now){
+  const task="a133-lean-install-v2",commit="eef727c3d2316aa0b39c72281d24392c7d548bf1",blob="a0691bceaaa7b67c32daede9cac556c0aa78f54e",app="98e4a1d746bef8b2b8e71fe4a56e12f55cfda111";
+  const names=["toolchain","packages","smoke","checkout","build","k0","publish"],labels=["Swift vorbereiten","Entwicklerpakete","Swift-Funktionstest","App-Quellcode","Kompilierung","K0 – 304 Fälle","Ergebnisrückfluss"];
+  const obj=x=>x!==null&&typeof x==="object"&&!Array.isArray(x);
+  const ts=x=>typeof x==="string"&&x.length<=40&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,6})?(?:Z|\+00:00)$/.test(x)?Date.parse(x):NaN;
+  const num=(x,min,max)=>typeof x==="number"&&Number.isFinite(x)&&x>=min&&x<=max;
+  const out={state:"UNKNOWN",task,app,elapsed:null,age:null,count:null,stage:null,steps:names.map((id,i)=>({id,label:labels[i],state:"UNKNOWN",seconds:null}))};
+  const state=s=>({...out,state:s});
+  if(!obj(input)||input.schema!=="albumist-oracle-progress-input-v1"||!Number.isFinite(now))return out;
+  const r=input.receipt,b=input.heartbeat,t=input.result;
+  if(!obj(r))return state("NO_RECEIPT");
+  if(r.commit!==commit||r.blob!==blob)return state("PIN_MISMATCH");
+  const launch=ts(r.utc);
+  if(!Number.isFinite(launch)||launch>now)return state("INVALID_TIME");
+  out.elapsed=Math.floor((now-launch)/1000);
+  if(r.status!=="SUCCEEDED"||r.exit_code!==0)return state(r.status==="STARTED"?"LAUNCH_STARTED":"LAUNCH_UNCONFIRMED");
+  if(t!==undefined&&t!==null){
+    if(!obj(t)||t.schema!=="albumist-a133-k0-projection-v1"||t.app_commit!==app||t.campaign!=="K0"||t.expected_cases!==304)return state("INVALID_TERMINAL");
+    if(t.status==="K0_PASSED_REPORTED"&&t.passed===true&&t.observed_cases===304&&num(t.seconds,.001,600)){out.count=304;out.steps[5]={...out.steps[5],state:"DONE",seconds:t.seconds};out.steps[6]={...out.steps[6],state:"REPORTED"};return state(t.status)}
+    if(["BLOCKED","STOPPED","UNKNOWN"].includes(t.status)&&t.passed===false)return state(t.status);
+    if(t.status!=="LAUNCH_CONFIRMED_TERMINAL_PENDING")return state("UNVERIFIED_TERMINAL");
+  }
+  if(b===undefined||b===null)return state(out.elapsed>2850?"TERMINAL_OVERDUE":"LAUNCH_CONFIRMED_TERMINAL_PENDING");
+  if(!obj(b)||b.schema!=="albumist-oracle-heartbeat-v1"||b.task!==task||b.commit!==commit||b.blob!==blob||b.app_commit!==app)return state("HEARTBEAT_PIN_MISMATCH");
+  const observed=ts(b.utc),started=ts(b.stage_started_utc),i=names.indexOf(b.stage);
+  if(i<0||!Number.isFinite(observed)||!Number.isFinite(started)||started<launch-5000||observed<started||observed>now||!Number.isInteger(b.sequence)||b.sequence<1||!obj(b.completed))return state("INVALID_HEARTBEAT");
+  if(Object.keys(b.completed).length!==i||!names.slice(0,i).every(k=>num(b.completed[k],0,2700)))return state("INVALID_HEARTBEAT");
+  if(b.observed_cases!==undefined&&(i!==5||!Number.isInteger(b.observed_cases)||b.observed_cases<0||b.observed_cases>304))return state("INVALID_HEARTBEAT");
+  out.age=Math.floor((now-observed)/1000);out.stage=b.stage;
+  out.steps=out.steps.map((x,j)=>j<i?{...x,state:"DONE",seconds:b.completed[x.id]}:j===i?{...x,state:out.age>120?"LAST_OBSERVED":"ACTIVE_REPORTED",seconds:Math.floor((observed-started)/1000)}:{...x,state:"PENDING"});
+  if(i===5&&Number.isInteger(b.observed_cases))out.count=b.observed_cases;
+  return state(out.elapsed>2850?"TERMINAL_OVERDUE":out.age>120?"STALE_HEARTBEAT":"PROGRESS_REPORTED");
+}
+
+let input=null;
+const el=id=>document.getElementById(id);
+const labels={UNKNOWN:"Unbekannt",NO_RECEIPT:"Kein Startbeleg",LAUNCH_CONFIRMED_TERMINAL_PENDING:"Start bestätigt · Abschluss ausstehend",LAUNCH_STARTED:"Start begonnen",LAUNCH_UNCONFIRMED:"Start unbestätigt",PROGRESS_REPORTED:"Fortschritt gemeldet",STALE_HEARTBEAT:"Letzte Meldung veraltet",TERMINAL_OVERDUE:"Abschluss überfällig · Zustand unklar",K0_PASSED_REPORTED:"K0 bestanden gemeldet",BLOCKED:"Blockiert",STOPPED:"Gestoppt",DONE:"Abgeschlossen gemeldet",ACTIVE_REPORTED:"Aktiv gemeldet",LAST_OBSERVED:"Zuletzt beobachtet",PENDING:"Ausstehend",REPORTED:"Gemeldet"};
+function draw(){
+ const p=oracleProgress(input,Date.now());
+ el("state").textContent=input===null?"Keine Quelle geladen":labels[p.state]||p.state;
+ el("timing").textContent=p.elapsed===null?"Laufzeit unbekannt":"Seit Start: "+p.elapsed+" s"+(p.age===null?" · kein Heartbeat":" · letzte Beobachtung: vor "+p.age+" s");
+ el("counts").textContent="Testfälle: "+(p.count===null?"unbekannt":p.count)+" / 304";
+ el("steps").replaceChildren(...p.steps.map(s=>{const li=document.createElement("li"),a=document.createElement("span"),b=document.createElement("strong");a.textContent=s.label;b.textContent=(labels[s.state]||s.state)+(s.seconds===null?"":" · "+s.seconds+" s");li.append(a,b);return li}));
+}
+el("file").addEventListener("change",async e=>{try{const f=e.target.files[0];if(!f||f.size>1048576)throw Error("Datei zu groß oder fehlt");const next=JSON.parse(await f.text());if(!next||next.schema!=="albumist-oracle-progress-input-v1")throw Error("Falsches Schema");input=next;el("error").textContent="";draw()}catch(e){el("error").textContent="Import abgelehnt; vorherige Ansicht bleibt erhalten."}});
+el("reset").addEventListener("click",()=>{input=null;el("file").value="";el("error").textContent="";draw()});
+draw();setInterval(draw,1000);
+</script></body></html>

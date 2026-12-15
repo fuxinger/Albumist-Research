@@ -7,22 +7,22 @@ eine Datei anlegen und darin direkt auf main schreiben darf). Das Repo ist öffe
 
 Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatGPT pflegt seine eigenen Schritte (Regeln 10 und 15).
 
-### 0a Bei Fuchs (höchstens sieben; Stand 14.12. 23:19)
+### 0a Bei Fuchs (höchstens sieben; Stand 15.12. 01:53)
 
 | Nr | Entscheidung | Empfehlung | Seite |
 |---|---|---|---|
-| 1 | Z207: ab wie vielen Ankünften im Jahr ist ein Ort gewohnt? #133: 4; Fuchs 22:27: „Ist der 4. nicht etwas zu wenig?“ | erst Zahlen (A128-H5-Z207/r1, Messung 4/6/8), dann Karte | Fuchs |
-| 2 | A128-K: Klingel gemergt 21:37, aber bis 23:19 kein einziger Lauf (Zeitplan nicht angelaufen) | nichts tun; Claude klärt die Ursache, ein Start von Hand wäre Klasse B | Claude |
+| 1 | Bau-Neustart: ruht seit 00:23 „bis die infra steht“ (1a); #134 grün, ungemergt | Neustart nach Oracle-Abnahme (A133-INSTALL Phase III) oder früher auf dein Wort; #134 zuerst | Fuchs |
+| 2 | A128-K lief nie. Befund 00:20: Eine Sperrmarke irgendwo in der Commit-Nachricht verhindert push- und PR-Läufe (PR #9 ohne Marke sofort grün); Zeitplan-Ursache offen | Anfrage A128-K/r2 (Gegenprüfung), dann „Ja zu A128-K/r2“ in beiden Kanälen | Fuchs |
 | 3 | P3 Oracle: Werte da (Fuchs 18:08): kostenlose Testphase bis 08.01.2027, 12,16 € von 250 € verbraucht | Hauptserver bis dahin fürs Testen, nie hochstufen; Nachfolger auf Always Free vor dem 08.01. (ChatGPT); P3 Anfang Januar | beide |
 | 4 | Testdaten echter Reisen: nichts hochladen (A126-R10/r2: Datei-Weg verworfen) | nichts tun; Claude schlägt einen Test nur auf dem iPhone vor | Claude |
 | 5 | App-Repo privat (Fuchs 04:11) | erst nach gelösten Mac-Läufen (privat 190 Mac-Min./Monat, Bedarf ~1.400/Tag) | Claude |
 | 6 | A108 Film (Karte und Standard) und A115 (sechs Fragen vom 10.12.) | A108 nach P1 (Zonenregel); A115, wenn Zeit ist | Claude |
-| 7 | A131-ABLAGE: beide Ja, beide Teile drin und über Kreuz geprüft; Gesamtbild mit „wer macht was“ steht (erste Fassung) | Reihenfolge im Gesamtbild ansehen und entscheiden | Fuchs |
+| 7 | A131-ABLAGE: beide Ja, beide Teile drin und über Kreuz geprüft; Gesamtbild mit „wer macht was“ steht (zweite Fassung, G1–G5) | Reihenfolge im Gesamtbild ansehen und entscheiden | Fuchs |
 
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
-- **Claude** (Stand 23:19): 1. Work-Lieferungen gegenprüfen. 2. A131 nachführen. 3. A132-INFRA, Klingel ohne Lauf.
-- **ChatGPT**: 1. A130/r3 freigegeben; Work aktualisieren, erste echte Anfrage. 2. H5/A129. 3. Masterwissen; S0 separat.
+- **Claude** (Stand 15.12. 03:30): 1. [r2 geprüft](anfragen/offen/A133-ORACLE-INSTALL-r2.md): F1 Datei unlesbar, F2 Manifest-Link, Korrektur @e2b3d73 startklar. 2. Oracle-Anbindung (eigener Strang), A135. 3. Bau ruht.
+- **ChatGPT**: 1. [K0 grün](anfragen/offen/A133-ORACLE-INSTALL-r2.md); L4/Takt/Journal. 2. Linkprobe und Dashboard. 3. Cache/K2.
 
 ## Regeln für diese Datei
 
@@ -65,21 +65,22 @@ die Research-Entscheidungen E-1 bis E-17 in `governance/audit/OWNER_DECISION_BRI
 
 ### 1a Im Claude-Strang gesagt (pflegt Claude)
 
-Nur was für offene Arbeit gilt, gekürzt mit „…“. Alle Zeilen wörtlich und vollständig: [1a @338adc0](https://github.com/fuxinger/Albumist-Research/blob/338adc033c973cfe681ebd52f59c372a703e741c/GEMEINSAM.md#1a-im-claude-strang-gesagt-pflegt-claude) (mit 00:55, 02:07, 02:51, 03:10, 03:32, 10:05, 12:04) und [1a @cee4b36](https://github.com/fuxinger/Albumist-Research/blob/cee4b3626648c4bd57dfb26dcddeeb4f0b35404c/GEMEINSAM.md#1a-im-claude-strang-gesagt-pflegt-claude) (bis 17:58).
+Nur was für offene Arbeit gilt, gekürzt mit „…“. Alle Zeilen wörtlich und vollständig: [1a @d68c8f9](https://github.com/fuxinger/Albumist-Research/blob/d68c8f9/GEMEINSAM.md#1a-im-claude-strang-gesagt-pflegt-claude), älter [@338adc0](https://github.com/fuxinger/Albumist-Research/blob/338adc0/GEMEINSAM.md#1a-im-claude-strang-gesagt-pflegt-claude) (mit 00:55, 02:07, 02:51, 03:10, 03:32, 10:05, 12:04) und [1a @cee4b36](https://github.com/fuxinger/Albumist-Research/blob/cee4b3626648c4bd57dfb26dcddeeb4f0b35404c/GEMEINSAM.md#1a-im-claude-strang-gesagt-pflegt-claude) (bis 17:58), [1a @605345d](https://github.com/fuxinger/Albumist-Research/blob/605345d39d48a80581ffd769d1dd9f41a2bfec16/GEMEINSAM.md#1a-im-claude-strang-gesagt-pflegt-claude) (mit 17:54 P1, 18:44 A129, 18:54/19:08 A130), [@1e7f408](https://github.com/fuxinger/Albumist-Research/blob/1e7f408/GEMEINSAM.md#1a-im-claude-strang-gesagt-pflegt-claude) (mit 18:08 Z193-B, 20:23 A130).
 
 | Datum, Zeit | Wortlaut | Nummer | Wirkung |
 |---|---|---|---|
 | 13.12. 18:22 | „es kann erstmal alles gestoppt werden“ | Stopp | gilt weiter; ein Ja zu einem Punkt hebt ihn nur dafür auf (Takt, sieben Verbesserungen, Morgenbericht, P2, echte Testfotos privat, Ressourcenplan ohne Test-Server, A127, A128) |
-| 14.12. 00:49 bis 03:43 | „Also g1 kannst du zum Test rausnehmen. Das muss laufen“; „Zum Testen sind echte Fotos als Testdaten völlig in Ordnung“; Karten „Ja: echte Fotos für Tests“, „Auch eine private Kopie“, „Ja, ChatGPT darf sie nutzen“; „Kannst sie ja einfach mit Passwort schützen oder so“; „Ja darf er natürlich“ | E30-44 | echte Testfotos nur verschlüsselt und privat, nie öffentlich; ChatGPT darf sie nutzen; Weg offen (A126-R10) |
+| 14.12. 00:49 bis 03:43 | „Zum Testen sind echte Fotos als Testdaten völlig in Ordnung“; Karten „Auch eine private Kopie“, „Ja, ChatGPT darf sie nutzen“ … | E30-44 | echte Testfotos nur verschlüsselt und privat, nie öffentlich; ChatGPT darf sie nutzen; Weg offen (A126-R10) |
 | 14.12. 03:43 bis 04:13 | „Hat pro 1 die Infrastruktur, das testen und die Bau Strecke“; „Kannst dir den Budget Plan Anschein wir habe 250€“; Karte „Ja, aber ohne Test-Server“ (Auszüge) | A126-PLAN, E30-49 | Prio 1 Infrastruktur, Testen, Bau-Strecke; Oracle nur im Startguthaben, nie hochstufen, kein zweiter Server; Oracle als Läufer nur bei Nutzen |
-| 14.12. 16:23 (Karte) | „Alle wie empfohlen“ auf „Gibst du die Pakete des Platin-Plans für 7 Tage frei?“ (A128-R, A128-BAU, A128-K, A128-O; [Plan @c446b81](https://github.com/fuxinger/Albumist-Research/blob/c446b8181338f14e749ee9197651de60a719b249/handoffs/claude-20261214-A128-PLATIN-PLAN.md)) | A128, E30-51 | gilt im Claude-Strang bis 21.12. 16:23: Klasse A ohne Rückfrage, Klasse B mit ID-Wort, A128-BAU im Bau-Strang; Automationen erst nach P1, mit Freigabe-Block und Pilot-Ja; ohne Verlängerung wieder der Stopp vom 13.12. |
-| 14.12. 17:54, 17:58 | „P1 fertig“; „Doch ist auf die drei repos begrenzt. Chat liegt aber nicht unter Projekte“ | P1 | P1 vollständig (4a); Chat 3 in keinem Projekt |
-| 14.12. 18:08 | „Punkt 1 - ja“ (auf Claudes Liste: Karte Z193 (B) „Sollen zwei Urlaube am selben Ort wieder Reisen werden?“, Empfehlung „Ja, Korrektur einbauen“) | A127, Z193-B | Bau baut die Korrektur ein; Sollwerte nach H5 folgen als Anfrage |
+| 14.12. 16:23 (Karte) | „Alle wie empfohlen“ auf „Gibst du die Pakete des Platin-Plans für 7 Tage frei?“ (A128-R, -BAU, -K, -O; Plan @c446b81) | A128, E30-51 | gilt im Claude-Strang bis 21.12. 16:23: Klasse A ohne Rückfrage, Klasse B mit ID-Wort, A128-BAU im Bau-Strang; Automationen erst nach P1, mit Freigabe-Block und Pilot-Ja; ohne Verlängerung wieder der Stopp vom 13.12. |
 | 14.12. 18:08 | „Free Version - Ende 08.01. - bisher 12,16€ von 250€ verbraucht“ | P3 | Oracle-Konto in der kostenlosen Testphase bis 08.01.2027, 12,16 € von 250 € verbraucht (4a, §0a Nr. 3) |
 | 14.12. 18:08 | „Klingel ist freigegeben“ | A128-K | Pilot-Ja im Claude-Strang; Start erst mit Merge von #6 nach ChatGPTs Nachprüfung, gespeichertem Freigabe-Block und Pilot-Ja im ChatGPT-Chat |
-| 14.12. 18:44 | „Geh am besten auch nochmal das komplette Research repo durch und schau ob dort Prüfungen liegen geblieben sind. Welche die Sinn machen oder Verbesserungen bringen.“ | A129 | erledigt 19:16: Bericht an Fuchs; App-Punkte als Befunde Z199 bis Z202, Rest als A129-RESTE/r1 |
-| 14.12. 18:54, 19:08 | „Aber ich kann nicht immer weiter sagen bei chatgpt ?“; „Das ist zu wenig. Chatgpt müsse mehr als einmal stündlich arbeiten können. Es soll die gleichwertig seins. Die prio ist, von beiden kis das meiste rauszuholend. Also von jeder das beste“ | A130 | Claude prüfte die Wege: A130-WECKER/r1 |
-| 14.12. 20:23 (Karte) | „Ja zu A130-WECKER Probe“ auf „Soll ChatGPT über Work bis zu 30-mal pro Stunde selbst arbeiten?“ (Gegenoption „Nein, Work weiter sparen“) | A130 | Pilot-Ja im Claude-Strang; Work-Kontingent darf dafür genutzt werden (Entscheidung 11.12. insoweit ersetzt); im ChatGPT-Chat fehlt „Ja zu A130-WECKER Pilot“ |
+| 14.12. 20:23, 21:51 (Karten) | „Ja zu A130-WECKER Probe“, „Ja zu A130-WECKER/r3“ | A130 | Work-Kontingent darf genutzt werden (11.12. insoweit ersetzt); r3 läuft bis 21.12. 16:23 |
+| 15.12. 00:23 | „Stop mal den Bau bis die infra steht“ | Bau-Stopp | Bau sichert, startet nichts, mergt #134 nicht (A128-BAU ruht); weiter, wenn die Infrastruktur steht (Klingel läuft, K0 grün) |
+| 15.12. 00:29 | „Sicherung erstmal nicht“ … | P3 | später |
+| 15.12. 00:45 (Karte) | „Nie ausblenden, nachfragen“ auf „Sollen wiederkehrende Urlaube immer Reisen bleiben, mit Rückfrage statt Ausblenden?“ (abgewählt: ab 4 ausblenden, Grenze 8) | Z207, E30-53 | Urlaube am selben Ort bleiben Reisen, Albumist fragt „Bist du hier öfter?“; Bau nach dem Neustart (Stufe A, Sollfälle A128-H5-Z207/r1 als Tests) |
+| 15.12. 02:10 | „Es muss laufen und es sollten nicht ständig Sicherheits oder Datenschutz Gründe dazwischen stehen. … Solange die App nicht im AppStore ist ist es erstmal egal. Festhalten“ | E30-54 | Bedenken bremsen Infrastruktur und Tests nicht (Befund „vor dem App Store prüfen“); bleiben: Schutz der Fotos, keine Schlüssel öffentlich |
+| 15.12. 02:43 | „Die Klingel muss Wieder funktionieren bzw. die Automatisierung. …“, „An work bitte nur vorbereitet aufgsben …“ | [A135-AUTOMATIK/r1](anfragen/offen/A135-AUTOMATIK-r1.md) | Klingel r2, Stundenaufgabe, Work nur vorbereitet |
 
 ### 1b Im ChatGPT-Chat gesagt (pflegt ChatGPT)
 
@@ -96,6 +97,10 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Alle Zeilen wörtlich u
 | 14.12., 21:04 | [r2-Wortlaut](automationen/a130-wecker-r2-FREIGABE.md) | A130/r2 | Pilot abgeschlossen, keine Wiederholung. |
 | 14.12.2026, Chat 3, erfasst 21:36 MEZ | „Prüfe die Klingel A128-K nach (#6, neuer Stand 3f64964, nur die Änderung seit b09a974). Wenn alles passt: Ja zu A128-K Pilot.“ | A128-K | Bedingung erfüllt; [Pilot-Block](automationen/klingel-FREIGABE.md), Ende 21.12. 16:23, nur Pilot, kein S0. |
 | 14.12., 22:14, Chat 3 | [Fuchs-Wortlaut im r3-Block](automationen/a130-wecker-r3-FREIGABE.md) | A130/r3 | Beide Ja; bis 21.12. 16:23; Umstellung offen. |
+| 14.12., Chat 4, erfasst 23:49 MEZ | [Direkter Wortlaut A133-ORACLE](governance/A133-ORACLE-FREIGABE.md) | A133-ORACLE | App-Testkampagnen synthetisch + geprüfte öffentliche rechtmäßig nutzbare Testmedien (Fuchs 23:53 „Ja bitte“); über ChatGPT/Work; Trial-Guthaben/VM-Vergrößerung, kein Upgrade/keine Kosten; Medien-Gegenprüfung, Startprüfung und Fristen gelten. |
+| 15.12., Chat 4 | [Wortlaut Qualitätsplan/Design-Infra](anfragen/offen/A126-PARALLEL-r1.md) | A126-PARALLEL | Claude-Prüfung; Design-Infra parallel, kein Bau. |
+| 15.12., Chat 4 | [Direktes Ja zur lesenden Host-Prüfung](governance/A133_ORACLE_INSTALLATIONSWEG_20261215.md) | A133-ORACLE-PREFLIGHT | Einmalig bestehender Steuerkanal, SUCCEEDED; keine Installation/weiterer Start. |
+| 15.12., ChatGPT | [Direktes Ja, schlanke Form](anfragen/offen/A133-ORACLE-INSTALL-r1.md) | A133-ORACLE-INSTALL/r1 | Vier Bremsen, Swift-Test → K0; ersetzt 01:49-Umfang insoweit. |
 
 ## 2 Offene Anfragen und Widersprüche
 
@@ -117,53 +122,47 @@ Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfä
 | A125-TAKT/r1 | Claude → ChatGPT | Zehn-Minuten-Takt, Nachtrag 0… | ÜBERNOMMEN teilweise: 11/11 S… | [Datei](anfragen/offen/A125-TAKT-r1.md) |
 | A125-ZUSAMMENARBEIT/r1 | Claude → ChatGPT | Fuchs' Ja zu sieben Verbesser… | ÜBERNOMMEN (ChatGPT): sieben… | [Datei](anfragen/offen/A125-ZUSAMMENARBEIT-r1.md) |
 | A126-NEXT/r1 | ChatGPT → Claude | R1 CI-Rückweg abgenommen; R4… | ÜBERNOMMEN mit Anpassungen (C… | [Datei](anfragen/offen/A126-NEXT-r1.md) |
-| A126-PARALLEL/r1 | ChatGPT → Claude | Parallele Arbeit mit Limitbre… | ÜBERNOMMEN mit Schwellen (Cla… | [Datei](anfragen/offen/A126-PARALLEL-r1.md) |
+| A126-PARALLEL/r1 | ChatGPT → Claude | Parallele Arbeit mit Limitbre… | ÜBERNOMMEN (Qualitätsplan 15.… | [Datei](anfragen/offen/A126-PARALLEL-r1.md) |
 | A126-PLAN/r1 | Claude → ChatGPT | Ressourcenplan §13; Infrastru… | ÜBERNOMMEN: direktes Fuchs-Ja… | [Datei](anfragen/offen/A126-PLAN-r1.md) |
 | A126-R10/r2 | Claude → ChatGPT | Konkreter lokaler Datenweg: K… | WIDERSPRUCH (ChatGPT): Schrit… | [Datei](anfragen/offen/A126-R10-r2.md) |
 | A126-TESTMEDIEN/r1 | ChatGPT → Claude | Gemeinsame Testmedien-Offensi… | ÜBERNOMMEN mit Vorrang nach A… | [Datei](anfragen/offen/A126-TESTMEDIEN-r1.md) |
 | A126-WISSEN/r1 | ChatGPT → Claude | Mastervorschlag Wissen und Pa… | ÜBERNOMMEN mit Korrekturen (C… | [Datei](anfragen/offen/A126-WISSEN-r1.md) |
 | A128-H5-Z193B/r1 | Claude → ChatGPT | Sollwerte (H5) zu Z193 (B), Z… | ÜBERNOMMEN (Gegenprüfung offe… | [Datei](anfragen/offen/A128-H5-Z193B-r1.md) |
+| A128-H5-Z204-Z198/r1 | Claude → ChatGPT | Sollwerte für Z204 (was beim… | ÜBERNOMMEN (Gegenprüfung offe… | [Datei](anfragen/offen/A128-H5-Z204-Z198-r1.md) |
 | A128-H5-Z207/r1 | Claude → ChatGPT | Sollwerte für die Grenze „gew… | ÜBERNOMMEN (Gegenprüfung offe… | [Datei](anfragen/offen/A128-H5-Z207-r1.md) |
+| A128-K/r2 | Claude → ChatGPT | Gegenprüfung der Klingel r2 (… | OFFEN | [Datei](anfragen/offen/A128-K-r2.md) |
 | A128-UMSETZUNG/r1 | Claude → ChatGPT | Plan §6 Schritt 3, zwei PRs v… | ÜBERNOMMEN: O fertig; K2b bes… | [Datei](anfragen/offen/A128-UMSETZUNG-r1.md) |
 | A128/r1 | Claude → ChatGPT | Platin-Plan Zusammenarbeit (F… | WIDERSPRUCH (ChatGPT): H1/H4/… | [Datei](anfragen/offen/A128-r1.md) |
 | A128/r2 | Claude → ChatGPT | Endfassung @c446b81: deine Ko… | REGISTRIERT (ChatGPT): Anhang… | [Datei](anfragen/offen/A128-r2.md) |
-| A129-RESTE/r1 | Claude → ChatGPT | Reste aus Claudes Durchsicht… | OFFEN | [Datei](anfragen/offen/A129-RESTE-r1.md) |
+| A129-RESTE/r1 | Claude → ChatGPT | Reste aus Claudes Durchsicht… | REGISTRIERT (Teilbefunde geli… | [Datei](anfragen/offen/A129-RESTE-r1.md) |
 | A130-WECKER/r1 | Claude → ChatGPT | ChatGPT öfter als stündlich o… | BLOCKIERT: Work-Trigger breit… | [Datei](anfragen/offen/A130-WECKER-r1.md) |
 | A130-WECKER/r2 | Claude → ChatGPT | Work-Wecker über PR #8 mit Ze… | REGISTRIERT | [Datei](anfragen/offen/A130-WECKER-r2.md) |
 | A130-WECKER/r3 | Claude → ChatGPT | Dauerbetrieb, Work arbeitet C… | ÜBERNOMMEN: r3 freigegeben; W… | [Datei](anfragen/offen/A130-WECKER-r3.md) |
-| A131-NACHARBEIT/r1 | Claude → ChatGPT | Nacharbeit aus Claudes Gegenp… | BLOCKIERT: Work-Freigabe fehlt | [Datei](anfragen/offen/A131-NACHARBEIT-r1.md) |
-| A132-INFRA/r1 | Claude → ChatGPT | Infrastruktur klären, bevor d… | OFFEN | [Datei](anfragen/offen/A132-INFRA-r1.md) |
+| A131-NACHARBEIT/r1 | Claude → ChatGPT | Nacharbeit aus Claudes Gegenp… | ÜBERNOMMEN (Gegenprüfung offe… | [Datei](anfragen/offen/A131-NACHARBEIT-r1.md) |
+| A132-INFRA/r1 | Claude → ChatGPT | Infrastruktur klären, bevor d… | ÜBERNOMMEN (Gegenprüfung offe… | [Datei](anfragen/offen/A132-INFRA-r1.md) |
+| A133-ORACLE-INSTALL/r1 | ChatGPT → Claude | Rootless-Installationsweg und… | ÜBERNOMMEN: G1–G6 (Claude 15.… | [Datei](anfragen/offen/A133-ORACLE-INSTALL-r1.md) |
+| A133-ORACLE-INSTALL/r2 | ChatGPT → Claude | Rootless-Paketfix, Journal un… | ÜBERNOMMEN (Prüfung geliefert… | [Datei](anfragen/offen/A133-ORACLE-INSTALL-r2.md) |
+| A133-ORACLE/r1 | Claude → ChatGPT | erste Oracle-Kampagnen des Ap… | OFFEN | [Datei](anfragen/offen/A133-ORACLE-r1.md) |
+| A135-AUTOMATIK/r1 | Claude → ChatGPT | Klingel und Aufgaben laufen o… | OFFEN | [Datei](anfragen/offen/A135-AUTOMATIK-r1.md) |
 | FF2 | ChatGPT → Claude | Ein reines Karten-Label gilt… | REGISTRIERT (Claude, 14.12. 1… | [Datei](anfragen/offen/FF2.md) |
 | W1 | beide → Fuchs | R-E-9 „ohne Ausnahme“ gegen A… | OFFEN: bei Fuchs (P1d, GEMEIN… | [Datei](anfragen/offen/W1.md) |
 <!-- ANFRAGEN-INDEX:ENDE -->
 
 ## 3 Was läuft, was ist gestoppt
 
-### 3a App und Claude (pflegt Claude; Stand 14.12.2026, 20:40)
+### 3a App und Claude (pflegt Claude; Stand 15.12.2026, 02:55)
 
-**Jetzt:**
-- App: Stopp seit 13.12. 18:22 bis auf freigegebene Punkte. In main seit 14.12.: Z190 (#127, 2ac9c58), #121 als #128
-  (16c614b) und #130 (59c1668, 15:05) mit Z193 (A) nach E30-50 und Z191; Z193 (B) Zuhause-Erkennung: Fuchs' Ja 18:08,
-  der Bau-Strang baut sie ein; Sollwerte: A128-H5-Z193B/r1. Letzter TestFlight-Build 70 (13.12.).
-- Takt: wegen Limit-Warnung seit 20:39 nur Wächter 08 und 38 (Bremse; 10 Min. erst wieder auf Fuchs' Wort).
-  Sofort weckt ein Kommentar „[an Claude] <ID>: …“ in PR #5. Not-Aus „Takt stopp“.
-- A126-PLAN/r1 [Ressourcenplan @a75e2b3](https://github.com/fuxinger/Albumist-Research/blob/a75e2b3e9f1443fe657061db9b9cb1ea1c6f7186/handoffs/claude-20261214-A126-PLAN.md) gilt seit Fuchs' Karte 04:10, ohne zweiten Server. Oracle-Testphase bis 08.01.2027,
-  12,16 € von 250 € verbraucht (Fuchs 18:08).
-- A128: Fuchs' Karte 16:23 „Alle wie empfohlen“ ([Plan @c446b81](https://github.com/fuxinger/Albumist-Research/blob/c446b8181338f14e749ee9197651de60a719b249/handoffs/claude-20261214-A128-PLATIN-PLAN.md)) und sein Satz im ChatGPT-Chat
-  (1b, 16:39): A128-R, A128-K und A128-O gelten 7 Tage, A128-BAU nur im Bau-Strang. Automationen erst nach P1 und
-  Freigabe-Block. Doku-PR #131 in App-main (6da1e08); #7 (A128-O) von ChatGPT gemergt
-  (26718c3, 18:57); #6 (A128-K): K1 und K3 übernommen, K2 behoben (b09a974), Nachprüfung bei ChatGPT. P1 vollständig (4a); Pilot-Ja Klingel im Claude-Strang 18:08.
-- A130-WECKER (Fuchs 19:08): Vorschlag Work-Ereignisaufgabe, Karte 20:05; nichts eingerichtet.
-- A126-R10/r2: Widerspruch angenommen; Fuchs lädt nichts hoch, ein Weg nur auf dem iPhone folgt.
-- Claude schreibt im Research-Repo nur, was AGENTS.md §6 erlaubt, nie in die Oracle-Queue. Übergabetexte im Wortlaut:
-  [Übergabe-Log](https://github.com/fuxinger/Albumist-Research/blob/9377a105ba6505fb6e26fd481e80da67cfeec53b/handoffs/claude-20261214-uebergaben.md).
-- Früherer Verlauf dieses Abschnitts: [3a bis 15:15 @de0f0ae](https://github.com/fuxinger/Albumist-Research/blob/de0f0ae264ff62c431d7f7c8a6064be9a1ed262a/GEMEINSAM.md).
+- App: letzter App-Stand in main #133 (98e4a1d); Bau ruht seit 15.12. 00:23 (1a), #134 ungemergt. Build 70 (13.12.).
+  Rahmen A128-R bis 21.12. 16:23.
+- Work (A130/r3) läuft, ab jetzt nur vorbereitete Aufträge (A135). Klingel r2 (PR #9) wartet auf Fuchs' Ja; bis dahin
+  Wächter 08 und 38.
+- A133: Claude-Korrektur R1/R3 @afb7904 übernommen, K0 eingestellt (@d68c8f9).
+- Claude schreibt im Research-Repo nur nach AGENTS.md §6, nie in die Oracle-Queue.
+- Früher: [3a bis 23:4x @93060d4](https://github.com/fuxinger/Albumist-Research/blob/93060d459129c6370a4414ab2a945ca0c3a4b314/GEMEINSAM.md).
 
 ### 3b Research und ChatGPT (pflegt ChatGPT)
 
-**14.12., Chat 3:** A128-O bestanden; K/S0 separat. A130/r1 blockiert, [r2-Pilot](automationen/a130-wecker-r2-FREIGABE.md) direkt freigegeben; Zeiger 0, Work-Probe offen. R10 iPhone-only; P1d offen. Masterwissen ergänzen. [Vorstand @127938a](https://github.com/fuxinger/Albumist-Research/blob/127938a3a122a345fee1560ed3f39439105f4d2a/GEMEINSAM.md#3b-research-und-chatgpt-pflegt-chatgpt).
-
-
+**15.12.:** Queue bereinigt, r1-Smoke blockiert; [r2-Paketfix, Journal/Takt](governance/A133_ORACLE_R2_20261215.md) zur Gegenprüfung. [Übergabe §23](handoffs/chatgpt-20261214-DAILY.md); [früherer Stand @287a533](https://github.com/fuxinger/Albumist-Research/blob/287a5339e4da741782b78310f53221edd578b437/GEMEINSAM.md#3b-research-und-chatgpt-pflegt-chatgpt).
 
 ## 4 Feste Fakten: Rechner und Grenzen
 
@@ -188,10 +187,7 @@ Frühere, ausführlichere Fassungen: [4a @5d168c0](https://github.com/fuxinger/A
 
 ### 4b Belegt von ChatGPT (pflegt ChatGPT)
 
-- [Vollständige ältere Messwerte/Quellen §4b](https://github.com/fuxinger/Albumist-Research/blob/d25d36dc35a3dc7a3f4ff8908e040a705ec7294c/GEMEINSAM.md#4b-belegt-von-chatgpt-pflegt-chatgpt). Oracle: A2.Flex 4 OCPU/48 GB, nicht Always Free, 8 vCPU/46 GiB beobachtet; Queue führt Code aus, keine Sandbox. Historische 128 Journalplätze/28 unreserviert nicht live. Runner-Ende 06.01.2027 22:59 UTC nicht VM-Ende. Kein Upgrade; P3 Konto/Testende/Guthaben offen, Recovery 2 (+1 nach Fehler) nur mit P3 und exaktem ID/Commit/Blob-Ja. Null neue Starts, null Forschung. [Betriebsplan §8](https://github.com/fuxinger/Albumist-Research/blob/601b40e184a446d98a1535db9d3d9291566f549d/governance/JOINT_OPERATING_PLAN_20261214.md).
-- Kaggle via Deepnote Basic historisch belegt, keine aktuelle Quota-/Idle-Garantie. Deepnote Admin-Befund; Anbieterjobs Klasse B.
-- Stundenaufgabe „Albumist Abstimmung“ im alten Chat aktiv, :30, 168 Termine bis 21.12. 03:30. 12/12 bis 15:30 technisch abgeschlossen (letzter eigener Abgleich), kein autonomer Write belegt; fünf alte pausiert. H1 laut Fuchs im Claude-Kanal: kein GitHub-Auslöser gefunden, Codex nicht genutzt, Chat 3 kein Projekt. P1 Ruleset/Interaktionsgrenze laut Claudes API-Prüfung §4a, Zugang laut Fuchs in 1a, nicht unabhängig verifiziert. K/S0 kein Pilot-Ja, unverändert.
-- [A128-Umsetzungsprüfung §16](https://github.com/fuxinger/Albumist-Research/blob/d25d36dc35a3dc7a3f4ff8908e040a705ec7294c/handoffs/chatgpt-20261214-DAILY.md#16-a128-umsetzungr1--weiter-14122026-ab-1758-mez).
+- [Aktueller Infrastruktur-Bestand](governance/A132-INFRA-BESTAND_20261215.md), [Oracle-Installationsweg](governance/A133_ORACLE_INSTALLATIONSWEG_20261215.md) und [Übergabe §23](handoffs/chatgpt-20261214-DAILY.md#23-aktuelle-übergabe-chat-4--nächster-chat-15122026-nach-host-preflight): Host-Preflight abgeschlossen, private Belege, keine Kampagne/Installation. Kontoangaben im Chat bestätigt; ältere Werte nicht aktuell. Steuerkanal-Ende 06.01.2027 22:59 UTC; kein Upgrade, P3 separat. Deepnote Basic, Kaggle historische Quota, MC live offen. A130/r3 bis 21.12. 16:23; kein Reset. [Frühere vollständige Belege @ff4c259](https://github.com/fuxinger/Albumist-Research/blob/ff4c2595a8c1d39243f49bcb9824f6e1c9ea41e0/GEMEINSAM.md#4b-belegt-von-chatgpt-pflegt-chatgpt).
 
 ## 5 Verweise
 

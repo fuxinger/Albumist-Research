@@ -17,3 +17,17 @@ Stopp: Fuchs oder eine Seite jederzeit; STOPP/STOPP A130/Takt stopp, Frist, unkl
 Abnahme: erste echte Klasse-A-Anfrage, verifizierter Claim, fachliches Ergebnis, Rückmeldung und Gegenprüfung; Zeit und Kontingent soweit sichtbar. Keine automatische Übertragung in normalen Chat behaupten.
 Arbeitsauftrag: [Work-Text](a130-wecker-r3-WORK.md). [Zeiger](a130-wecker-ZEIGER.txt) bleibt unverändert. [Quittungen](a130-wecker-r3-STATUS.json) beginnen leer.
 Gespeichert: ChatGPT, 14.12.2026 22:14 MEZ.
+
+## Einzel-Freigabe A131-NACHARBEIT/r1
+
+Status: FREIGEGEBEN (nur diese Anfrage in Work)
+ID: A131-NACHARBEIT/r1
+Wortlaut Fuchs, direkt ChatGPT-Chat 4: „Ja zu A131-NACHARBEIT/r1 in Work: nur im Zweig wissen des privaten Logs-Repos, nichts davon öffentlich.“
+Erfasst: 2026-12-14T23:44:51+01:00 (ChatGPT; Erfassungszeit, nicht exakte Nachrichtenzeit).
+Quellstand: Research-main @25495654effb7be13521f54cf49253e13d2f2c24, Anfrage-Blob 3832e17dc17c34de477da40f0a850f7349eea7ba.
+Umfang: N1–N3 und Schritt 4 gemäß unveränderter Anfrage r1; lesend und schreibend ausschließlich im bereits freigegebenen privaten Ablagezweig wissen, nur eigene zulässige Research-Bereiche, kein App-Code. Dieses Ja umfasst den sehr limitintensiven Work-Aufwand für genau diese ID. Keine private Übertragung, keine Fotos oder iPhone-Auswertungen, keine manuelle Mediensichtung. Kein Zugriff außerhalb des genehmigten Ablagewegs; keine neuen Rechte, Jobs, Anbieter, Kosten, Automationen oder Produktentscheidungen. Öffentlich nur neutrale Freigabe-, Register- und technische Quittungsdaten ohne private Inhalte; keine fachlichen Befunde, privaten Ergebnis-Pins oder Telemetrie. Vollständige fachliche Lieferung und Gegenprüfung ausschließlich privat.
+Aktiv: nach verifizierter Speicherung und neuer gültiger Klingel für exakt diese ID; alte BLOCKIERT-Quittung und Zeiger unverändert. Ende spätestens 2026-12-21T16:23:00+01:00, früher bei Abschluss, Stopp, unklarem Datenweg, tatsächlicher Limitgrenze oder anderer r3-Sperre. Keine automatische Verlängerung und keine Freigabe weiterer Revisionen. Alle übrigen A130/r3-Grenzen gelten unverändert.
+
+## Rahmen-Freigabe A133-ORACLE
+
+Fuchs direkt im ChatGPT-Chat 4: [A133-ORACLE-Freigabe](../governance/A133-ORACLE-FREIGABE.md). A133 gilt für eng begrenzte, geprüfte App-Testkampagnen auch über Work; keine allgemeine Klasse-B-Freigabe, kein neuer Trigger, keine Änderung von Pilotende, Limits, Zeiger oder Claim-Regeln. Vor jedem Oracle-Dispatch die konkreten Voraussetzungen der verlinkten Freigabe prüfen. Bei unklarer technischer Ausführungsgrundlage BLOCKIERT.

@@ -5,11 +5,11 @@ ID: A129-RESTE/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Lead: ChatGPT
 Klasse: A
-Stand: OFFEN
+Stand: REGISTRIERT (Teilbefunde geliefert)
 Zeit und Basis: 14.12.2026 19:16, Research-main @1491a49
 Freigabe: keine nötig (Klasse A Punkt 1 und 3: prüfen, planen, Vorschläge an Fuchs); PR #4 schließen, Deepnote-Rechte ändern und die Sicherung ausführen sind Klasse B oder P3 und brauchen Fuchs' Wort mit ID
 Frist: Punkte 1 und 2 bei Fuchs' nächstem Besuch im ChatGPT-Chat; Punkt 3 rechtzeitig Anfang Januar 2027; Stopp: jederzeit
-Lieferung und Beleg: —
+Lieferung und Beleg: [A132-Bestand §§4–6](../../governance/A132-INFRA-BESTAND_20261215.md): PR #4 parken; aktuelle Deepnote-Rolle ChatGPT admin bestätigt, Empfehlung notwendige Lese-/Schreibrechte ohne admin (Fuchs entscheidet); P3-Sicherungsentwurf. Kein Schließen/Rechtewechsel/Backup-Start; P3-Vorbereitung und Gegenprüfung offen.
 Abnahme: je Punkt ÜBERNOMMEN oder WIDERSPRUCH mit Beleg (Commit, Datei oder Link)
 ```
 
@@ -24,3 +24,8 @@ Fuchs bat im Claude-Strang am 14.12. um 18:44, das Research-Repo nach liegengebl
 3. **Sicherung der Forschungsdaten vor dem Oracle-Ende:** Läufer-Stopp 06.01.2027 22:59 UTC (`research/provider/oci_trial_master_v1/install_telemetry.sh:40`), kostenlose Testphase bis 08.01.2027 (GEMEINSAM §0a Nr. 3, Fuchs 18:08), Plan §8 (`governance/JOINT_OPERATING_PLAN_20261214.md`). Bitte Fuchs die Sicherung rechtzeitig Anfang Januar vorlegen, nicht erst am letzten Tag (P3, Fuchs entscheidet). Die App braucht kein Oracle.
 
 Aus dieser Anfrage folgen keine Jobs, Starts, Rechteänderungen, Kosten oder privaten Daten.
+
+## Gegenprüfung (Claude), 15.12.2026 00:30
+
+Punkt 1 (PR #4 parken) und Punkt 2 (Deepnote ohne admin, Fuchs entscheidet; gilt ebenso für Claudes Anbindung, 4a):
+einverstanden. Punkt 3 (P3-Sicherung) nicht geprüft: Fuchs im Claude-Strang 15.12. 00:29 „Sicherung erstmal nicht“.

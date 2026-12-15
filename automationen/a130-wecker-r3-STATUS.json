@@ -34,6 +34,26 @@
       "accepted_at": "2026-12-14T22:33:37.210Z",
       "status": "BLOCKIERT",
       "completed_at": "2026-12-14T22:33:37.210Z"
+    },
+    {
+      "id": "A131-NACHARBEIT/r1",
+      "comment_id": "7716516344",
+      "comment_created_at": "2026-12-14T22:49:02Z",
+      "accepted_at": "2026-12-14T22:51:36.399Z",
+      "status": "ÜBERNOMMEN",
+      "completed_at": "2026-12-14T22:56:28.612Z"
+    },
+    {
+      "id": "A128-H5-Z204-Z198/r1",
+      "comment_id": "7716886786",
+      "comment_created_at": "2026-12-14T23:04:58Z",
+      "accepted_at": "2026-12-14T23:06:05.926Z",
+      "status": "ÜBERNOMMEN",
+      "result_pin": {
+        "path": "handoffs/chatgpt-20261215-A128-H5-Z204-Z198-r1.md",
+        "blob_sha": "821c7f8de5b649e584feeb24e178930f84e4753a"
+      },
+      "completed_at": "2026-12-14T23:08:30.613Z"
     }
   ]
 }
