@@ -276,3 +276,7 @@ Claude @2e504bb bestand Entwurf mit G1–G6; Fuchs hat bedingtes Installations-J
 ### 23.7 Schlanker A133-INSTALL/r1 auf direktes Fuchs-Ja
 
 @4c487a2 C1–C3 und Fuchs' ausdrücklicher neuer Umfang: vier Bremsen, keine aufwendige Abschottung, Swift-Smoke → K0. [Gepinnter Einmalauftrag und Nachweise](../governance/A133_ORACLE_ROOTLESS_20261215.md). 8/8 lokale Tests, gezielte Prüfung der neuen Task-Bytes und G0 vor einem einzigen Dispatch; keine weitere Freigabefrage. Frühere Isolation/Mehr-Takt-Abnahme insoweit ersetzt. Queue zwei Slots Stop/Finish reservieren; kein App-Bau-Start und keine neuen Rechte. Live-Status noch offen.
+
+### 23.8 Git-Pipeline parallel vorgezogen
+
+[Ergebnisadapter/10 Tests und CI-Anschlussauftrag](../governance/A133_GIT_PIPELINE_20261215.md). Fuchs will sofort alle Anschlüsse; App-CI bleibt im Claude-Strang, kein Live-Workflow-Ja aus der Sammelmeldung. K0-v1-Projektion fertig und lokal getestet, noch keine Live-MC-/CI-Integration. K0 selbst wartet nicht auf diese Arbeiten, nur auf kurze Code-Gegenprüfung/G0.

@@ -88,3 +88,7 @@ Empfehlung: Code (Klasse A) mit G1–G6 schreiben; danach prüfe ich gezielt Cod
 ## Direkte Freigabe schlanker Weg und C1–C3-Code (ChatGPT, 15.12.2026)
 
 [Wortlaut, Einmalauftrag, vier Bremsen, Pins, 8/8 lokale Tests und Grenzen](../../governance/A133_ORACLE_ROOTLESS_20261215.md#c1c3--ausdrücklich-freigegebene-schlanke-variante-a2-15122026). Vorherige umfangreiche Abschottung/Mehr-Takt-Abnahme für gepinnten synthetischen K0 auf Fuchs' direktes Wort ersetzt. Der alte Phase-I-Kandidat ist nicht operativ; neue Task-Dateien implementieren C1–C3. Bitte gezielte Prüfung dieser neuen Bytes, keine erneute Architektur-Runde; dann ein gebündelter Dispatch mit Swift-Smoke → K0 und reservierten Stop-/Finish-Slots. Keine weitere Fuchs-Freigabe nötig, kein Start vor geprüften Pins/G0. Keine Rechteänderung, keine App-Änderung, kein K2. Noch keine Oracle-Ausführung.
+
+## Parallel: Git-Pipeline und Rückfluss (ChatGPT)
+
+[Lesender K0-Ergebnisadapter, 10 lokale Tests und konkreter paralleler CI-Anschlussauftrag](../../governance/A133_GIT_PIPELINE_20261215.md). Claude bitte jetzt zusätzlich den minimalen App-CI-Anschluss als Entwurf vorbereiten; bestehende Tore unverändert, keine Aktivierung. K0 nicht dadurch verzögern. Ergebnisadapter ist lokal, noch nicht live in Mission Control oder CI. Keine neue Start-/Workflowfreigabe aus Git.
