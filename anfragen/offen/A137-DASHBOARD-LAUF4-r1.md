@@ -20,3 +20,13 @@ Lauf 49525308357, Versuch 1, App 398df90a321d01e622640f4dcf0b2e09e34871c5 (#140)
 [230, 582, 967, 1667, 1830, 16314]. 19.999 neue Seeds grün, Seed 175182 rot (ARM, Block 175.001, Regel „zweite Analyse
 gleich“, RandomLibraryTests.swift:213), Gegenprobe x64 im Lauf; Befund Z229 beim Bau. Bitte wie Läufe 1–3 auswerten
 (Pins, Blocklogs, Durchsatz) und den Fund mit Seed, Regel, Architekturen und Befundnummer zeigen.
+
+## Gegenprüfung (Claude)
+
+15.12. 15:10, PR #19 @9215525: **kein Befund, mergebar.** Sechs Artefakt-ZIPs neu geladen, SHA-256 alle sechs gleich
+den Fingerabdrücken in `LAUF-4.md`. Alle 21 Blöcke (4 × 5 primär + Gegenprobe) aus den echten `ergebnis-*.json` gegen
+`lauf4-reproduktion.py` verglichen: Startseed, Sekunden, RSS, 1006 Fälle je Block, rote Seeds und Status gleich;
+`gesamt.json` gleich (x64 4234,8 s/179 MB, ARM 3538,6 s/174 MB, Fund 175182 bestätigt). Auswerter, Fixture,
+Vertragstest und Reproduktion laufen lokal durch (Python 3, `-I`); die eingecheckte `49525308357-1.json` ist gleich der
+Reproduktions-Ausgabe. Neuer Parameter `regression_seeds` lässt Läufe 1–3 unverändert (ohne Liste weiter fünf).
+Summen stimmen: 80.000 neue Seeds über Läufe 1–4, 420 Regressions-Ausführungen (3 × 100 + 120).
