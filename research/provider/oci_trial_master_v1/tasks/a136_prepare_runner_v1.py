@@ -68,8 +68,24 @@ def atomic(path, value):
         if os.path.exists(tmp): os.unlink(tmp)
 
 
+LAST = {}
+
+
 def command(args, cwd, seconds, env):
-    return subprocess.run(args, cwd=cwd, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=seconds, check=False)
+    LAST.clear(); LAST['args'] = [Path(str(x)).name if i == 0 else str(x) for i, x in enumerate(args[:2])]
+    p = subprocess.run(args, cwd=cwd, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=seconds, check=False)
+    LAST['returncode'] = p.returncode
+    LAST['tail'] = p.stdout.decode('utf-8', 'replace').splitlines()[-20:]
+    return p
+
+
+def icu_present(env):
+    """config.sh bricht ohne libicu im ld-Cache ab; --version läuft auch ohne. Darum hier messen, nicht raten."""
+    tool = next((x for x in ('/sbin/ldconfig', '/usr/sbin/ldconfig') if os.path.exists(x)), None)
+    if not tool:
+        return None
+    p = subprocess.run([tool, '-p'], env=env, stdin=subprocess.DEVNULL, capture_output=True, timeout=10, check=False)
+    return p.returncode == 0 and b'libicuuc.so' in p.stdout
 
 
 def make_key(job, env):
@@ -134,12 +150,13 @@ def work(r, job):
             need(path.is_file(),'BINARY_MISSING')
             p=command(['/usr/bin/ldd',str(path)],dest,10,env)
             need(p.returncode==0 and b'not found' not in p.stdout,'DEPENDENCIES')
+        report['icu_present']=icu_present(env)
         phase='VERSION'; p=command([str(dest/'bin/Runner.Listener'),'--version'],dest,20,env)
         need(p.returncode==0 and VERSION.encode() in p.stdout.splitlines(),'VERSION')
         phase='KEY'; pub=make_key(job,env)
         report.update(status='PREPARED',public_key_spki_b64=pub,dependencies_ok=True)
-    except Exception:
-        report.update(reason=phase)
+    except Exception as e:
+        report.update(reason=phase, code=str(e)[:80] if isinstance(e, ValueError) else type(e).__name__, last_command=dict(LAST))
     report['utc']=dt.datetime.now(dt.timezone.utc).isoformat()
     atomic(job/'terminal.json',report)
     publish(r,report)

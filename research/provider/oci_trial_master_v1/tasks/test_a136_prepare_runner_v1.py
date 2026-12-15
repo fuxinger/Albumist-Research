@@ -52,4 +52,25 @@ class PrepareTests(unittest.TestCase):
         self.assertEqual(p,b'SYNTHETIC-TEST-TOKEN')
         with self.assertRaises(ValueError): a.make_key(self.d,os.environ.copy())
 
+    def test_failure_report_has_code_and_tail(self):
+        r=self.d/'r'; r.mkdir(); job=r/'job'; job.mkdir()
+        old=(a.gate,a.publish,a.command); seen=[]
+        def fake(args,cwd,seconds,env):
+            a.LAST.clear(); a.LAST.update(args=['curl','--proto'],returncode=6,tail=['curl: (6) Could not resolve host'])
+            return subprocess.CompletedProcess(args,6,b'curl: (6) Could not resolve host\n')
+        a.gate=lambda r: None; a.publish=lambda r,rep: seen.append(rep); a.command=fake
+        try: rc=a.work(r,job)
+        finally: a.gate,a.publish,a.command=old
+        self.assertEqual(rc,75); rep=seen[0]
+        self.assertEqual((rep['status'],rep['reason'],rep['code']),('BLOCKED','DOWNLOAD','DOWNLOAD'))
+        self.assertEqual(rep['last_command']['tail'],['curl: (6) Could not resolve host'])
+
+    def test_icu_probe_reports_bool_or_none(self):
+        v=a.icu_present({'PATH':'/usr/bin:/bin'})
+        self.assertIn(v,(True,False,None))
+
+    def test_command_keeps_tail(self):
+        a.command(['/bin/sh','-c','for i in $(seq 1 30); do echo line$i; done; exit 3'],self.d,10,{'PATH':'/usr/bin:/bin'})
+        self.assertEqual((a.LAST['returncode'],len(a.LAST['tail']),a.LAST['tail'][-1]),(3,20,'line30'))
+
 if __name__=='__main__': unittest.main()
