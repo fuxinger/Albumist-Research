@@ -1,4 +1,4 @@
-# A135-AUTOMATIK/r2: Die Stundenaufgabe als versetzte Kopien, damit der ChatGPT-Chat öfter reagiert
+# A135-AUTOMATIK/r2: Die Stundenaufgabe nur für Kleines, wahlweise als versetzte Kopien
 
 ```text
 ID: A135-AUTOMATIK/r2
@@ -16,7 +16,8 @@ Abnahme: Freigabe-Block mit Zahl und Minuten der Kopien; je Kopie ein Lauf mit �
 ## Anlass
 
 Fuchs im Claude-Fragen-Strang, 15.12.2026 05:43: „Kann man den Chat noch mehr gleiche Aufgaben geben um öfter zu
-reagieren?“ Dazu 03:07 „Keine unnötigen Grenzen mehr“ und 05:41: Work-Limit bei 25 %, „Größere Sachen dann über den
+reagieren?“, und 05:48 nach Claudes Einschätzung, dass die Aufgabe schwächer arbeitet als der Chat mit ihm: „Ok, dann
+nur kleines“. Dazu 03:07 „Keine unnötigen Grenzen mehr“ und 05:41: Work-Limit bei 25 %, „Größere Sachen dann über den
 Chat“. Eine ChatGPT-Aufgabe läuft höchstens stündlich; mehrere gleiche Aufgaben, versetzt, verkürzen die Reaktionszeit.
 
 ## Was dagegen stand und warum es jetzt geht
@@ -59,7 +60,9 @@ Jeder Lauf:
       schon vorliegt: den nächsten Schritt ausführen, zum Beispiel einen gepinnten Auftrag in die Oracle-Queue stellen
       oder einen Rückfluss lesen und eintragen.
    b) Die älteste Anfrage an ChatGPT mit Stand OFFEN, die nicht für Work bestimmt ist („Ausführung Work“ im Feld
-      „Von → an“) und keinen Work-Claim hat.
+      „Von → an“), nicht für den Chat mit Fuchs („Ausführung Chat“ im selben Feld) und keinen Work-Claim hat.
+      Nur Kleines: Was voraussichtlich mehr als einen Lauf braucht (breite Recherche, großer neuer Code, Gutachten),
+      nicht beginnen, sondern in §0a als „wartet auf Fuchs im Chat“ eintragen.
    c) Sonst nichts tun, kein Leerlauf-Commit.
 3. Vor Beginn die Anfrage beanspruchen: Stand REGISTRIERT (Aufgabe mit Kopie-Nummer, Uhrzeit) als eigener Commit,
    zurücklesen. Steht dort schon ein anderer Anspruch (auch einer anderen Kopie), die nächste Arbeit nehmen. Nie dieselbe
@@ -85,5 +88,8 @@ Jeder Lauf:
 
 ## Freigabe (Wortlaut für Fuchs, nur im ChatGPT-Chat)
 
-„Ja zu A135-AUTOMATIK/r2: die Stundenaufgabe als bis zu vier gleiche Kopien, versetzt, so viele wie Aufgabenplätze frei
-sind, als Ausnahme von Plan §4.2; Text und Regeln wie in der Anfrage; Ende 21.12.2026, 16:23 Uhr.“
+„Ja zu A135-AUTOMATIK/r2: die Stundenaufgabe nur für Kleines, Großes und Anfragen mit „Ausführung Chat“ warten auf mich;
+dazu bis zu vier gleiche Kopien, versetzt, so viele wie Aufgabenplätze frei sind, als Ausnahme von Plan §4.2; Text und
+Regeln wie in der Anfrage; Ende 21.12.2026, 16:23 Uhr.“
+
+Ohne Kopien (nur „Kleines“): denselben Satz ohne den Teil „dazu bis zu vier … §4.2;“; dann n = 1.
