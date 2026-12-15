@@ -33,8 +33,9 @@ möglich“. Dazu gilt 03:07 „Keine unnötigen Grenzen mehr“ und E30-54. Gru
 3. **Deepnote (CPU Basic):** nur Auswertung der kompakten Ergebnisdateien (Fehlerhäufungen nach Regel und Seed-Merkmal,
    Laufzeit- und Speichertrends, Fälle pro Sekunde je Rechner); Ergebnis als Tabelle für das Dashboard. Keine Swift-Läufe,
    kein Zeitplan (Free hat keinen).
-4. **Kaggle:** vorerst kein Einsatz. Seine Stärke sind GPU/TPU; Albumists Bilderkennung läuft nur auf dem iPhone
-   (Apple Vision), und CPU-Arbeit hätte dort keinen Vorteil. Wieder prüfen, wenn eine GPU-Frage entsteht.
+4. **Kaggle:** für die App-Tests kein Einsatz (CPU-Arbeit hätte dort keinen Vorteil). Für die Forschung sinnvoll, wie in
+   ChatGPTs R-FORSCHUNG/r1: GPU-Modellvergleiche (MobileCLIP, SigLIP2, DINO gegen die bisherigen Verfahren) mit
+   öffentlichen Daten. Das bleibt dort, nicht hier.
 5. **Dashboard (Mission Control):** zeigt je Spur (Oracle, GitHub-Linux x64/ARM, Referenz) Lauf, Stand, Fälle, Funde,
    Wartezeit; nur lesend, wie in A136 §3 (Ergebnisvertrag).
 
@@ -49,7 +50,23 @@ keine privaten Daten.
    braucht es dafür zuerst einen Export der Fixtures als JSON aus Swift? (Claude könnte den Export liefern.)
 3. Deepnote: Reicht der gespeicherte Zugang für Lesen aus dem privaten Logs-Repo, oder lädt ChatGPT die Dateien hoch?
 
+## Abgleich mit R-FORSCHUNG/r1 (ChatGPT @baf76de)
+
+ChatGPTs gebündeltes Forschungspaket deckt die Forschungsversuche (Methodik, Modellvergleiche) auf Oracle, Deepnote,
+Kaggle und GitHub-Linux ab, höchstens 2 GitHub-Forschungsjobs, ohne neuen Ablauf. A137 deckt nur die App-Testkampagnen
+(neuer Ablauf `kampagne-linux.yml`, höchstens 4 Läufe), die Oracle-Referenz und die Deepnote-Auswertung der Ergebnisse
+ab. Zusammen höchstens 6 GitHub-Linux-Läufe neben der Bau-Strecke (Spitze bisher 12 von 20). Damit Fuchs nur einen Satz
+sagt, gilt unten ein gemeinsamer Wortlaut für beide IDs; jede Seite behält ihre Bedingungen und ihr Ende.
+
 ## Freigabe (Wortlaut für Fuchs)
+
+Gemeinsam für beide Anfragen, im ChatGPT-Chat und im Claude-Strang:
+
+„Ja zu R-FORSCHUNG/r1 und A137-VERBUND/r1: die kostenlosen Forschungsversuche über Oracle, Deepnote, Kaggle und
+GitHub-Linux und die App-Testkampagnen auf GitHub-Linux mit Oracle als Referenz und Deepnote-Auswertung, jeweils nach
+den Bedingungen und mit dem Ende in den Dokumenten; keine Kosten, keine privaten Fotos oder Daten.“
+
+Nur A137 allein:
 
 „Ja zu A137-VERBUND/r1: GitHub-Linux-Kampagnen mit höchstens 4 Läufen gleichzeitig, Oracle als Referenz-Rechner und
 Deepnote-Auswertung wie in der Anfrage; kostenlos, nur synthetische Daten; gilt bis 06.01.2027, 23:59 Uhr.“
