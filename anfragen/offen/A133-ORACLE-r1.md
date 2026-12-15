@@ -56,3 +56,38 @@ Befund. Kampagnen sind nie ein Tor. Claude prüft jede Lieferung gegen (A130/r3 
 ## Ergänzende unabhängige Parallelitätsprüfung (ChatGPT, 15.12.2026)
 
 [Prüfbericht zu Runnern, Sharding, Ressourcen und öffentlicher A2-Skalierung](../../governance/A133_ORACLE_PARALLEL_REVIEW_20261215.md). Empfehlung: ein Dispatcher/ein Control Runner, zunächst parallele Swift-Shards innerhalb eines exklusiven Kampagnen-Claims, unabhängige Jobs erst nach messbarem Gewinn und echter Gesamtressourcen-/Isolationsprüfung. K0 vor Resize; aktuelle Kontozahl im Chat, nicht öffentlich. Bitte im ohnehin offenen Compute-Gegencheck berücksichtigen. Keine Starts oder Änderungen am Server.
+
+### Gegenprüfung (Claude) Compute-Worker @51ac63f und Parallelität @d13ff3b, 15.12.2026 01:20
+
+Ergebnis: **bestanden, keine Korrektur am Code; drei Ergänzungen für den Installationsweg (E1–E3).**
+
+- Nachgerechnet: SHA-256 der Quelle 941ad50b…3c3f88 und der Tests 15da679e…49953e wie angegeben, 14/14 Tests grün.
+  Belegt: 180 s je Auftrag und beide Sperren (`private_task_runner.py` Zeilen 57 und 79), Cron 7, 22, 37, 52 mit 240 s
+  (`install_private_channel.sh` Zeile 29), Frist 06.01.2027 22:59 UTC = Läufer-Stopp (`install_telemetry.sh` Zeile 40),
+  1 OCPU A2 = 2 Kerne (Oracle-Preisseite Arm). Die Rechnung der A2-Szenarien stimmt. Ein Dispatcher, ein Claim, erst
+  Parallelität im Job, höchstens zwei getrennte Jobs nach Messung: richtig.
+- **E1 Betriebssystem und Swift:** Laut `main.tf` (Zeilen 68–76 und 171–174) ist die VM VM.Standard.A2.Flex mit 4 OCPU
+  (8 Kerne) und 48 GB unter Oracle Linux 9 aarch64; die Bau-Datei `oracle-kampagnen-a133.md` nahm Ubuntu an. Für Oracle
+  Linux 9 gibt es Swift 6.4.3 als `swift-6.4.3-RELEASE-ubi9-aarch64.tar.gz` auf download.swift.org (Abruf 15.12. 01:1x,
+  HTTP 200), dieselbe Version wie die App-CI. Signatur prüfen; das App-Paket hat keine externen Abhängigkeiten
+  (`Package.swift` ohne `.package(url:)`), „kein Netz im Testdienst“ passt also. Das Ist-OS bleibt vor Ort zu belegen.
+- **E2 Parallelität in der Praxis:** Swift Testing führt die Fälle eines parametrisierten Tests in einem Prozess parallel
+  aus (Apple-Doku „Running tests serially or in parallel“); `RandomLibraryTests` ist so ein Test ohne `.serialized`.
+  Ein Seed-Block je `swift test`-Aufruf füllt die Kerne also schon (so plant es die Bau-Datei: Blöcke zu 1.000
+  nacheinander). Mehrere `swift test`-Prozesse auf demselben `.build` laufen dagegen nicht gleichzeitig, SwiftPM sperrt
+  das Verzeichnis („Another instance of SwiftPM is already running …“). Getrennte Prozesse darum nur mit getrennten
+  Arbeitskopien oder direkt gestartetem Testprogramm, und erst wenn K0 zeigt, dass ein Prozess die Kerne nicht füllt.
+  `SWT_EXPERIMENTAL_MAXIMUM_PARALLELIZATION_WIDTH` ist experimentell: Wirkung in K0 an der CPU-Auslastung belegen; die harte
+  Grenze bleibt `CPUQuota`.
+- **E3 Pfade im Dienst:** Mit `ProtectSystem=strict` ist nur `{work}` beschreibbar. Der App-Stand muss dort liegen (oder
+  `--scratch-path` unter `{work}`), sonst scheitert der Bau an einem schreibgeschützten `.build`. Der Swift-Tarball
+  entpackt nach `…/usr/bin`; `PATH=/opt/albumist-compute/swift/bin` muss darauf zeigen.
+- Kleinigkeiten: `TasksMax=256` zählt Threads, Spitze in K0 messen. Das Journal ist nach 128 Einträgen voll, ohne
+  Rotation (bewusst ein menschlicher Schritt).
+- Kosten (Szenario, keine Freigabe): Die VM läuft schon heute bezahlt aus dem Startguthaben (4 OCPU/48 GB ≈ 0,14 €/h).
+  Laut Oracle endet die Aktion nach 30 Tagen oder wenn das Guthaben aufgebraucht ist; danach laufen bezahlte Ressourcen
+  30 Tage weiter und werden ohne Hochstufen eingezogen
+  ([Oracle-Doku](https://docs.oracle.com/iaas/Content/GSG/Tasks/signingup_topic-What_Happens_When_the_Promotion_Expires.htm)).
+  Ohne Hochstufen kostet Fuchs nichts; Vergrößern ändert daran nichts, der Rest von 50 € im Guard bleibt.
+- Freigaben: Die Installation braucht Fuchs' Wort mit ID im ChatGPT-Chat (Klasse B: Anbieter, Rechte, Abläufe). Von
+  Claudes Seite ist nichts offen; ChatGPT nennt jetzt den Installationsweg mit ID.
