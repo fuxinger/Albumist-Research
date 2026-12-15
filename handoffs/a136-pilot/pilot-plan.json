@@ -1,0 +1,128 @@
+{
+  "schema": "albumist-a136-pilot-plan-v1",
+  "mode": "PLAN_ONLY",
+  "app_commit": "c923e8ee41671af56ebce31fcc3de66665365351",
+  "source_pins": {
+    "Sources/AlbumistTestSupport/Fixtures.swift": "920f7ee239e1a90404411409f08f933f2ddf47c4",
+    "Tests/AlbumistEngineTests/RandomLibraryTests.swift": "7b09db51a3e38a856431bc15dea4af33b54b3dfc",
+    "Tests/AlbumistEngineTests/LoadTests.swift": "2de6fb2b0e3760a9a0a277739cfb0b0fcd0324af",
+    "Tests/AlbumistEngineTests/UndoCampaignTests.swift": "69fd16160343c38cb7ccbac01e2bd48e4290ace2"
+  },
+  "patch": {
+    "source": "3042f24",
+    "path": "handoffs/a133-oracle/k2-erster-seed.patch",
+    "sha256": "d8a1852763a78533406a26c8b5971f1892ba02b864c43f18130cf443a4b93f2e",
+    "apply_check_required": true,
+    "post_patch_pin_required": true
+  },
+  "regressions": [
+    230,
+    582,
+    967,
+    1667,
+    1830
+  ],
+  "calibration": [
+    {
+      "id": "width-1",
+      "conditional": false,
+      "shards": [
+        {
+          "first": 2001,
+          "count": 300,
+          "width": 1,
+          "expected_cases": 305
+        }
+      ]
+    },
+    {
+      "id": "width-2",
+      "conditional": false,
+      "shards": [
+        {
+          "first": 2001,
+          "count": 300,
+          "width": 2,
+          "expected_cases": 305
+        }
+      ]
+    },
+    {
+      "id": "width-4",
+      "conditional": false,
+      "shards": [
+        {
+          "first": 2001,
+          "count": 300,
+          "width": 4,
+          "expected_cases": 305
+        }
+      ]
+    },
+    {
+      "id": "width-6",
+      "conditional": false,
+      "shards": [
+        {
+          "first": 2001,
+          "count": 300,
+          "width": 6,
+          "expected_cases": 305
+        }
+      ]
+    },
+    {
+      "id": "width-8",
+      "conditional": true,
+      "shards": [
+        {
+          "first": 2001,
+          "count": 300,
+          "width": 8,
+          "expected_cases": 305
+        }
+      ]
+    }
+  ],
+  "mixed": [
+    {
+      "id": "single-6",
+      "shards": [
+        {
+          "first": 2001,
+          "count": 300,
+          "width": 6,
+          "expected_cases": 305
+        }
+      ]
+    },
+    {
+      "id": "split-4-2",
+      "shards": [
+        {
+          "first": 2001,
+          "count": 200,
+          "width": 4,
+          "expected_cases": 205
+        },
+        {
+          "first": 2201,
+          "count": 100,
+          "width": 2,
+          "expected_cases": 105
+        }
+      ]
+    }
+  ],
+  "reserves": {
+    "cpu_capacity": 1,
+    "available_ram_gib": 8,
+    "free_disk_gib": 15
+  },
+  "notes": [
+    "all calibration repeats are intentional, not new coverage",
+    "width 8 only after reserve and responsive control proven",
+    "K6 mix after exact campaign pin/acceptance",
+    "no dispatch or shell execution"
+  ]
+}

@@ -31,3 +31,7 @@ https://docs.github.com/en/actions/reference/limits
 https://docs.github.com/en/actions/concepts/billing-and-usage
 https://docs.oracle.com/en-us/iaas/Content/Compute/References/computeshapes.htm
 App-Quellen am oben genannten Pin, A133-K0-Abnahme und Kampagnenplan. Lesende Git-/K0-/Dokumentationsprüfung plus Rechenmodell, keine neue Live-Lastmessung, keine gestarteten Tests/Jobs, kein App-Write, keine Registeränderung. Live-Setup, optimale Parallelität und tatsächliche Quotas noch nicht abgenommen.
+
+## Konkrete Pilotvorbereitung
+
+[Manifest, Auswertung und 20 lokale Prüfungen](../handoffs/a136-pilot/README.md). Kalibrierung und Mischlast mit festen aktuellen Quellpins und getrennt gezählten Regressionen. Keine Live-Ausführung. Klingel-Neustart durch Bot-Kommentar und grünen Job bestätigt.
