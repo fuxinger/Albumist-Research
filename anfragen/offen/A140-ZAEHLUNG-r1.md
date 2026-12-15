@@ -5,11 +5,11 @@ ID: A140-ZAEHLUNG/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Ausführung Work (vorbereitet); Lead: ChatGPT
 Klasse: A (Punkt 1 und 2: lesen, zählen, öffentliche Daten, eigene Arbeitsumgebung, keine externen Jobs)
-Stand: OFFEN
+Stand: ÜBERNOMMEN (Stichprobe offen)
 Zeit und Basis: 15.12.2026 17:00, Research-main @11f481a; App-main @9d9197d (App-Code gleich 398df90)
 Freigabe: keine nötig (Klasse A); Fuchs 16:54/16:55 im Claude-Strang „Noch was für work?“, „Gib mir noch mehrer Aufträge“
 Frist: nächster Work-Lauf; Stopp: jederzeit
-Lieferung und Beleg: —
+Lieferung und Beleg: [Zählbericht](../../handoffs/chatgpt-20261215-A140-ZAEHLUNG-r1.md) mit 90 Commons-Abfragen und Open Images Validation/Test für 18 Labels. Die 300/300/300-Motivgruppen sind durch Rohzahlen allein nicht nachgewiesen.
 Abnahme: handoffs/chatgpt-20261215-A140-ZAEHLUNG-r1.md mit Tabelle und Abfragen (nachvollziehbar); Claude prüft Stichproben
 ```
 
