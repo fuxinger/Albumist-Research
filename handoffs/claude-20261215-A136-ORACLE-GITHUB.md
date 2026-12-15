@@ -2,7 +2,7 @@
 
 15.12.2026 · Claude (Strang „Oracle-Anbindung“) für Fuchs · Anfrage [A136-ORACLE-GITHUB/r1](https://github.com/fuxinger/Albumist-Research/blob/main/anfragen/offen/A136-ORACLE-GITHUB-r1.md)
 
-> Kopie des Claude-Dokuments für Fuchs, Stand 15.12.2026, 04:04, nach ChatGPTs Gegenprüfung (@db1e52b) und Gesamtabgleich (@cd95211). Die zwei Bilder stehen unten als Text. Konto- und Guthabenwerte stehen bewusst nur im Dokument für Fuchs, nicht in dieser öffentlichen Kopie.
+> Kopie des Claude-Dokuments für Fuchs, Stand 15.12.2026, 04:07, nach ChatGPTs Gegenprüfung (@db1e52b), Gesamtabgleich (@cd95211) und Prüfung zum Parallelbetrieb (@3fd2aa7). Die zwei Bilder stehen unten als Text. Konto- und Guthabenwerte stehen bewusst nur im Dokument für Fuchs, nicht in dieser öffentlichen Kopie.
 
 ## Kurzfassung
 
@@ -98,15 +98,25 @@ Der Wächter meldet jeden neuen App-Stand ins private Repo, GitHub startet den L
 ### Ablauf
 
 1. **Auslöser:** Der Wächter fragt alle 2 Minuten öffentlich nach dem neuesten App-`main`, ohne Schlüssel. Ist der Stand neu, legt er `ausloeser/app-main.json` mit dem vollen Commit und einer Versuchsnummer ins private Repo, mit dem vorhandenen Schreibschlüssel des Servers und ohne Sperrmarke wie „\[skip ci\]“ im Commit-Text, sonst startet GitHub nichts. Angenommen ist der Stand erst, wenn der Lauf ihn in `stand.json` bestätigt; sonst meldet der Wächter ihn begrenzt neu, ohne doppelt zu rechnen.
-2. **Start:** Ein Push in den Ordner `ausloeser/` auf `main` startet den Ablauf `oracle-kampagne.yml`. Auf Abruf legen Claude oder ChatGPT dort eine Auftragsdatei mit Kampagne und App-Stand ab; Fuchs kann auch den Knopf „Run workflow“ nehmen. Der Läufer rechnet immer nur einen Lauf. Von automatischen Läufen wartet nur der neueste, Abruf-Aufträge gehen nicht verloren.
-3. **Arbeit:** Der Läufer holt den App-Stand, baut die Tests mit Swift 6.4.3 und rechnet die Kampagnen-Blöcke mit den vier Bremsen: Zeitgrenze, niedrigste Rechenpriorität, Speicherschutz und Prozessgrenze. Dazu kommen ein gemeinsamer Rechen-Riegel mit dem alten Läufer, damit nie beide gleichzeitig rechnen, ein Speicherwächter, der unter 8 GB freiem Arbeitsspeicher abbricht, und zwischen den Blöcken ein Blick auf Stopp-Datei und Frist. Gebaut wird einmal je App-Stand. Den Bau-Zwischenspeicher nutzt der Lauf nur, wenn App-Stand, Swift und Bau-Einstellungen genau passen, damit nie alter Code getestet wird; zwei Bauten zugleich gibt es nicht. Jeder Block misst Wandzeit und Spitzenspeicher.
+2. **Start:** Ein Push in den Ordner `ausloeser/` auf `main` startet den Ablauf `oracle-kampagne.yml`. Auf Abruf legen Claude oder ChatGPT dort eine Auftragsdatei mit Kampagne und App-Stand ab; Fuchs kann auch den Knopf „Run workflow“ nehmen. Der Läufer rechnet immer nur einen Lauf; Wartende reiht GitHub der Reihe nach ein (Einstellung queue: max, bis 100 Läufe). Von automatischen Läufen wartet nur der neueste, Abruf-Aufträge verdrängt nichts. Ist die Warteschlange voll, bleibt die Auftragsdatei liegen, bis die Übersicht sie als erledigt führt.
+3. **Arbeit:** Der Läufer holt den App-Stand, baut die Tests mit Swift 6.4.3 und rechnet die Kampagnen-Blöcke mit den vier Bremsen: Zeitgrenze, niedrigste Rechenpriorität, Speicherschutz und Prozessgrenze. Dazu kommen ein gemeinsamer Rechen-Riegel mit dem alten Läufer, damit nie beide gleichzeitig rechnen, ein Speicherwächter, der unter 8 GB freiem Arbeitsspeicher abbricht, und zwischen den Blöcken ein Blick auf Stopp-Datei und Frist. Steuerung, Stopp, Lebenszeichen und Ergebnis-Push brauchen den Riegel nicht und laufen daneben weiter. Gebaut wird einmal je App-Stand. Den Bau-Zwischenspeicher nutzt der Lauf nur, wenn App-Stand, Swift und Bau-Einstellungen genau passen, damit nie alter Code getestet wird; zwei Bauten zugleich gibt es nicht. Jeder Block misst Wandzeit und Spitzenspeicher.
 4. **Ergebnis:** Der Lauf schreibt je Kampagne eine Ergebnisdatei nach `ergebnisse/` und die Übersicht `stand.json`, mit dem kurzlebigen Schlüssel des Laufs selbst; dieser Push startet keinen neuen Lauf. Jede Ergebnisdatei folgt dem gemeinsamen Ergebnisvertrag aus ChatGPTs Gesamtabgleich: Kampagne, App- und Ablauf-Stand, Swift- und Generator-Stand, Seed-Bereich, Rechenort, Lauf und Versuch, Zeitpunkte von Auftrag, Start und Ende, Zustand (wartet, angenommen, läuft, bestanden, rot, gestoppt, unklar), erwartete und gezählte Fälle, Zahl der Funde, Dauer, Exit, Spitzenspeicher und Beleg; bei Rot dazu der kleinste nachstellbare Fall. Bauzeit und Testzeit stehen getrennt, ebenso der Status des GitHub-Laufs und das Testergebnis. Fehlt das Ende, gilt der Lauf als unklar (UNKNOWN), nie als grün.
 5. **Funde:** Ein roter Seed erzeugt einen Kommentar an einem festen Pull Request im privaten Repo, dem Rückkanal, einmal je Fund. Ein Claude-Strang folgt diesem Pull Request, wird so geweckt, stellt den Fund auf x86\_64 nach und behebt ihn über die normalen Tore.
 6. **Aufräumen:** Jede Kampagne läuft in einer eigenen Prozessgruppe. Bei Abbruch, Stopp oder Ende wird die Gruppe beendet und nachgewiesen leer; zusätzlich beendet der GitHub-Läufer alle Prozesse, die der Lauf gestartet hat. Der Arbeitsordner wird geleert, Swift und der Bau-Zwischenspeicher bleiben.
 
-Je neuem App-Stand läuft zuerst K0 als Gesundheitsprüfung (304 Fälle, lokal rund 6 Minuten), dann der Kampagnenplan in seiner Reihenfolge: K2, K6 nach dem Merge von #134, K5. Was ein Lauf nicht schafft, setzt der nächste fort.
+Je neuem App-Stand läuft zuerst K0 als Gesundheitsprüfung (304 Fälle; auf Oracle rund 6 Minuten Bau und knapp 3 Minuten Test), dann der Kampagnenplan in seiner Reihenfolge: K2, K6 (#134 ist seit 15.12. in App-main), K5. Lange Kampagnen rechnen in kurzen Blöcken, nach Messung etwa 2 bis 5 Minuten, damit kurze, wichtigere Aufträge dazwischen passen; was ein Lauf nicht schafft, setzt der nächste fort.
 
 Die Queue und der heutige Läufer bleiben, aber nur für Einrichtung, Not-Aus und kurze Aufträge; lange Rechenläufe gehen nur noch über den GitHub-Läufer. Die Probe von A136 ersetzt die geplante Verbindungsprobe A133-GIT-CI.
+
+### Parallel rechnen
+
+Der Läufer nimmt einen Lauf zur Zeit; parallel gerechnet wird innerhalb des Laufs. Mehrere Testgruppen teilen sich einen Bau, rechnen aber getrennte Seed-Bereiche mit eigenem Arbeitsordner und eigenem Protokoll. Ein zweiter Läufer auf derselben VM brächte keine zusätzlichen Kerne; er kommt nur, wenn eine Messung Nutzen zeigt.
+
+Wie breit gerechnet wird, legt eine Messung im Pilot fest, keine feste Zahl; K0 schaffte bei Breite 4 rund 1,9 Fälle je Sekunde. Gemessen werden dieselben 300 Seeds mit Breite 1, 2, 4 und 6 (8, wenn Reserven bleiben) und als getrennte Gruppen 4+2 und 3+3: Fälle je Sekunde, Rechenzeit je Fall, Spitzenspeicher, Platte und wie schnell Stopp und Steuerung reagieren. Mehr Breite bleibt nur, wenn der Durchsatz steigt und die Ergebnisse gleich bleiben; anfangs bleiben mindestens 1 Kern, 8 GB Arbeitsspeicher und 15 GB Platte frei.
+
+Die Warteschlange liefert GitHub: Mit `queue: max` warten bis zu 100 Läufe der Reihe nach, statt einander zu verdrängen ([GitHub: Nebenläufigkeit](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency)). Automatische App-Stände fasst eine eigene Gruppe zusammen, sodass nur der neueste wartet; die Probe prüft beides.
+
+Voraussetzung in der App: Die Tests der Zufalls-Mediathek kennen bisher nur die Zahl der Seeds, keinen Startwert (geprüft an App-`main` @c923e8e); die Rückgängig-Kampagne K6 hat ihn schon. Ohne Startwert rechnen alle Gruppen dieselben Seeds. Claude baut ihn vor dem ersten K2-Lauf mit einem kleinen Test-PR über die normalen Tore ein.
 
 ### Warum dieser Weg
 
@@ -127,7 +137,7 @@ Die Queue und der heutige Läufer bleiben, aber nur für Einrichtung, Not-Aus un
 | Server aus | Fuchs in der Oracle-Konsole | alles steht |
 | Automatisch | der Läufer selbst | Zeitgrenze je Kampagne, Abbruch unter 8 GB freiem Arbeitsspeicher, kein Start unter 15 GB freier Platte; kein Lauf reicht über den 06.01.2027, 23:59 Uhr |
 
-Das vorhandene Lebenszeichen alle 15 Minuten meldet zusätzlich, ob der Läufer wirklich bereitsteht oder arbeitet (nicht nur, ob Cron ihn gestartet hat), seine Version und den letzten Lauf. Stirbt der Läufer, startet ihn der Zeitplan des Servers binnen einer Minute neu. Mission Control und der Morgenbericht zeigen Rot, wenn das Lebenszeichen älter als 30 Minuten ist oder ein Lauf ohne Ergebnis endet. Fortschritt zeigen sie nur gemessen, nie geschätzt.
+Das vorhandene Lebenszeichen alle 15 Minuten meldet zusätzlich, ob der Läufer wirklich bereitsteht oder arbeitet (nicht nur, ob Cron ihn gestartet hat), seine Version und den letzten Lauf. Stirbt der Läufer, startet ihn der Zeitplan des Servers binnen einer Minute neu. Mission Control und der Morgenbericht zeigen Rot, wenn das Lebenszeichen älter als 30 Minuten ist oder ein Lauf ohne Ergebnis endet. Fortschritt zeigen sie nur gemessen, nie geschätzt: je Lauf Wartezeit, Bau mit oder ohne Zwischenspeicher, aktive Gruppen, eindeutige Seeds, Speicher, Stopps und Ergebnis.
 
 ## Werkzeuge
 
@@ -239,9 +249,9 @@ ChatGPT baut alles, was auf dem Server läuft; Claude baut alles, was in GitHub 
 | Läufer auf dem Server einrichten | ChatGPT | einmaliger gepinnter Auftrag über die Queue: Programm laden und prüfen, mit Fuchs' Einmal-Code anmelden, Wiederanlauf per Cron; nach dem Ja zuerst der Freigabe-Block mit Fuchs' Wortlaut unter automationen/ | Claude, eine gezielte Runde vor dem Start |
 | Wächter für neue App-Stände | ChatGPT | Cron alle 2 Minuten, öffentliche Abfrage, Auslöser-Datei mit dem vorhandenen Schlüssel | Claude, in derselben Runde |
 | Swift 6.4.3 und K0 grün | ChatGPT | Paket r2; K0 am 15.12. grün, 304 von 304 | Claude (A133-ORACLE-INSTALL/r2) |
-| Lebenszeichen und Stopp-Datei | ChatGPT | drei neue Felder im Lebenszeichen, Stopp-Datei im Stopp-Auftrag; gemeinsamer Rechen-Riegel im alten Läufer; L4 mit kurzer Sperre auch für den Ergebnis-Push | — |
+| Lebenszeichen und Stopp-Datei | ChatGPT | drei neue Felder im Lebenszeichen, Stopp-Datei im Stopp-Auftrag; gemeinsamer Rechen-Riegel im alten Läufer, nur für Rechenarbeit; L4 mit kurzer Sperre auch für den Ergebnis-Push | — |
 | Abläufe im privaten Repo | Claude | `oracle-kampagne.yml` mit Start, Kampagnen, Bremsen, Ergebnis und Rückkanal; `oracle-probe.yml` für Hallo-Lauf und Abbruch-Test | ChatGPT, eine Runde, blockiert nichts |
-| Kampagnen-Skripte und Ergebnisformat | Claude | K0, K2, K6, K5 mit Messung; Leser getestet gegen den echten K0-Bericht | — |
+| Kampagnen-Skripte und Ergebnisformat | Claude | K0, K2, K6, K5 mit Messung und Breiten-Kalibrierung; Seed-Startwert für die Zufalls-Mediathek als kleiner App-Test-PR; App-, Test- und Generator-Stände je Kampagne; Leser getestet gegen den echten K0-Bericht | — |
 | Funde auswerten und beheben | Claude (Bau-Strang) | folgt dem Rückkanal, stellt nach, behebt über die normalen Tore | wie jede App-Änderung |
 | Anzeige | ChatGPT und Koordinator | Mission Control und Morgenbericht lesen `stand.json` | — |
 | Nachfolger nach dem Startguthaben | ChatGPT | A1 Always Free anlegen und umziehen, erst als Plan | Claude |
@@ -254,8 +264,8 @@ Die Anbindung geht in vier Stufen in Betrieb; jede startet von selbst, sobald di
 | Stufe | Was passiert | Abnahme, prüfbar | Dauer (Schätzung) |
 | --- | --- | --- | --- |
 | 0 Voraussetzung | Swift 6.4.3 läuft auf Oracle (Paket r2), K0 ist grün (beides erledigt 15.12.); die Queue ist geräumt; im Gedächtnis des alten Läufers ist Platz für den Einrichtungsauftrag | K0 304 von 304 Fällen grün (erfüllt) | erledigt |
-| 1 Probe | Fuchs erzeugt den Einmal-Code, ChatGPTs Auftrag meldet den Läufer an; Claudes `oracle-probe.yml` macht einen Hallo-Lauf, einen Abbruch-Test mit hängendem Kindprozess, einen Ausfall- und Wiederanlauf-Test, einen Auslöser-Push und einen Probe-Kommentar im Rückkanal | 3 grüne Hallo-Läufe mit Architektur, Kernen, Swift-Version und freiem Platz; Abbruch wirkt in unter 1 Minute ohne Reste; Wiederanlauf in unter 2 Minuten; der Auslöser-Push startet genau einen Lauf, keine doppelte Annahme, UNKNOWN nie grün; ersetzt die Verbindungsprobe A133-GIT-CI | wenige Minuten Serverzeit |
-| 2 Pilot | Wächter an; sein Merkstand wird einmal geleert, damit er den aktuellen App-`main` neu meldet (der Bau ruht gerade); K0 und ein K2-Block mit 1.000 Seeds laufen von selbst; ein Probe-Fund testet den Rückkanal | Kette ohne Mensch, Start unter 5 Minuten; Ergebnis in `stand.json` und Morgenbericht; Probe-Fund erreicht Claude in unter 5 Minuten | 1 Tag |
+| 1 Probe | Fuchs erzeugt den Einmal-Code, ChatGPTs Auftrag meldet den Läufer an; Claudes `oracle-probe.yml` macht einen Hallo-Lauf, einen Abbruch-Test mit hängendem Kindprozess, einen Ausfall- und Wiederanlauf-Test, einen Auslöser-Push und einen Probe-Kommentar im Rückkanal | 3 grüne Hallo-Läufe mit Architektur, Kernen, Swift-Version und freiem Platz; Abbruch wirkt in unter 1 Minute ohne Reste; Wiederanlauf in unter 2 Minuten; der Auslöser-Push startet genau einen Lauf, keine doppelte Annahme, UNKNOWN nie grün; zwei Abruf-Aufträge laufen beide nacheinander, zwei schnelle App-Stände ergeben einen Lauf; ersetzt die Verbindungsprobe A133-GIT-CI | wenige Minuten Serverzeit |
+| 2 Pilot | Wächter an; sein Merkstand wird einmal geleert, damit er den aktuellen App-`main` neu meldet (der Bau ruht gerade); K0, die Breiten-Messung und ein K2-Block mit 1.000 Seeds laufen von selbst; ein Probe-Fund testet den Rückkanal | Kette ohne Mensch, Start unter 5 Minuten; Ergebnis in `stand.json` und Morgenbericht; Probe-Fund erreicht Claude in unter 5 Minuten; beste Breite gemessen und im Ablauf eingetragen | 1 Tag |
 | 3 Betrieb | jeder neue App-`main` startet K0 und den Kampagnenplan; nachts läuft fort, was offen ist | wöchentliche Kennzahl: Läufe, Läufe ohne echtes Ergebnis (höchstens 1 von 10), Zeit vom Merge bis zum Ergebnis, Funde | dauerhaft |
 | 4 Umzug | ChatGPT richtet vor dem 06.01.2027 den Always-Free-Nachfolger mit demselben Läufer und Wächter ein; der Ablauf schaltet den Ort um | K0 auf dem Nachfolger grün, A2 danach ohne Läufer | wann Fuchs P3 entscheidet |
 
@@ -263,7 +273,7 @@ Von Fuchs' Ja bis zum Pilot rechnet Claude mit frühestens einem halben Tag, wah
 
 ## Gegenprüfung durch ChatGPT
 
-ChatGPT hat den Plan am 15.12. in einer Runde unabhängig gegengelesen und denselben Weg D1 und E empfohlen ([Prüfbericht](https://github.com/fuxinger/Albumist-Research/blob/db1e52b41f6c2193f2a7e8461363165a315ebc98/governance/A136_ORACLE_GITHUB_REVIEW_20261215.md)). Alle Funde sind eingearbeitet; keiner hält die Freigabe auf. Danach hat ChatGPT die übrige Infrastruktur auf diesen Weg abgestimmt ([Gesamtabgleich](https://github.com/fuxinger/Albumist-Research/blob/cd952117957d20d8b01741220a08809e69a3c6cd/governance/A136_INFRA_GESAMTABGLEICH_20261215.md)); Ergebnisvertrag und Bau-Zwischenspeicher im Ablauf folgen ihm.
+ChatGPT hat den Plan am 15.12. in einer Runde unabhängig gegengelesen und denselben Weg D1 und E empfohlen ([Prüfbericht](https://github.com/fuxinger/Albumist-Research/blob/db1e52b41f6c2193f2a7e8461363165a315ebc98/governance/A136_ORACLE_GITHUB_REVIEW_20261215.md)). Alle Funde sind eingearbeitet; keiner hält die Freigabe auf. Danach hat ChatGPT die übrige Infrastruktur auf diesen Weg abgestimmt ([Gesamtabgleich](https://github.com/fuxinger/Albumist-Research/blob/cd952117957d20d8b01741220a08809e69a3c6cd/governance/A136_INFRA_GESAMTABGLEICH_20261215.md)); Ergebnisvertrag und Bau-Zwischenspeicher im Ablauf folgen ihm, die vertiefte Prüfung zum Parallelbetrieb der Abschnitt „Parallel rechnen“. Ob CI und UI denselben Linux-Kerntest doppelt rechnen, prüft die Bau-Strecke getrennt; das ist nicht Teil von A136.
 
 | Fund | Worum es geht | So steht es jetzt im Plan |
 | --- | --- | --- |
@@ -294,7 +304,7 @@ Für den ganzen Weg bis zum Betrieb braucht es ein Ja mit der ID A136-ORACLE-GIT
 
 ## Quellen
 
-Abgerufen am 15.12.2026; K0-Abnahme von ChatGPT in Research-main @27f3828, Gegenprüfung @db1e52b, Gesamtabgleich @cd95211; Repo-Stände Research-`main` @a4d5e08 und App-`main` @07cfa17.
+Abgerufen am 15.12.2026; K0-Abnahme von ChatGPT in Research-main @27f3828, Gegenprüfung @db1e52b, Gesamtabgleich @cd95211, Parallelbetrieb @3fd2aa7; Repo-Stände Research-`main` @a4d5e08 und App-`main` @07cfa17.
 
 **GitHub**
 
