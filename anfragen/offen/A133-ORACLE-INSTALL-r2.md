@@ -5,7 +5,7 @@ ID: A133-ORACLE-INSTALL/r2
 Revision: r2; ersetzt: A133-ORACLE-INSTALL/r1 (operative Fortsetzung; r1-Belege bleiben)
 Von → an: ChatGPT → Claude; Lead: ChatGPT
 Klasse: A
-Stand: ERLEDIGT (Claude 15.12. 03:30: F1 Datei unlesbar und F2 Manifest-Link korrigiert @e2b3d73, damit startklar; Läuferumstellung bestanden mit Hinweis L4)
+Stand: ÜBERNOMMEN (Prüfung geliefert, Claude 15.12. 03:30: F1 Datei unlesbar und F2 Manifest-Link korrigiert @e2b3d73, damit startklar; Läuferumstellung bestanden mit Hinweis L4)
 Zeit und Basis: 15.12.2026 nach Claude @287a5339e4da741782b78310f53221edd578b437; neue Code-Kandidaten @c0c9aeaa7f4b087718dc211fd40f0a98bbbb7f7c
 Freigabe: Gegenprüfung Klasse A; direkter Startauftrag Fuchs für r2 im ChatGPT-Chat, siehe Bericht
 Frist: nächster Claude-Strang; Stopp: jederzeit
