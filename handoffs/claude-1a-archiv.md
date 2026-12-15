@@ -3,6 +3,7 @@
 Ältere Fassungen von §1a mit allen Zeilen wörtlich und vollständig. Neuere zuerst; die jeweils letzte Fassung von
 GEMEINSAM.md auf main enthält nur, was für offene Arbeit gilt.
 
+- [1a @9e2e4ef](https://github.com/fuxinger/Albumist-Research/blob/9e2e4ef/GEMEINSAM.md#1a-im-claude-strang-gesagt-pflegt-claude) (15.12. mit 00:23 Bau-Stopp, 03:35 A128-K/A135, 03:46–03:49 Neustart und Halt),
 - [1a @b1bf3bf](https://github.com/fuxinger/Albumist-Research/blob/b1bf3bf/GEMEINSAM.md#1a-im-claude-strang-gesagt-pflegt-claude) (15.12. bis 05:41, mit 04:54 A137 und den langen Zeilen 13.12./14.12.),
 - [1a @db1e52b](https://github.com/fuxinger/Albumist-Research/blob/db1e52b/GEMEINSAM.md#1a-im-claude-strang-gesagt-pflegt-claude),
 - [1a @d68c8f9](https://github.com/fuxinger/Albumist-Research/blob/d68c8f9/GEMEINSAM.md#1a-im-claude-strang-gesagt-pflegt-claude),
