@@ -18,6 +18,9 @@ ARCHIVE = "670adb2f268fe21dcbb58b3db0e0aa9d5b3bddfe2c651481336e561ff86de945"
 REPO = "https://github.com/fuxinger/Albumist-Research-Logs"
 NAME = "albumist-oracle-a136"
 LABEL = "albumist-oracle-a136"
+# Die Steuerung startet Aufgaben ohne stdin und lädt sie aus dem öffentlichen Research-Repo. Darum steht hier nur der mit
+# dem Host-Schlüssel (Stufe A) verschlüsselte Code. Beim Befüllen ändert sich nur diese Zeile (fill_check.py prüft das).
+CIPHERTEXT = ""
 EXPECTED = {"status": "PREPARED", "registered": False, "listener_started": False,
             "watcher_started": False, "dependencies_ok": True, "icu_present": True,
             "version": "2.338.2", "source_sha256": SOURCE, "archive_sha256": ARCHIVE}
@@ -28,11 +31,18 @@ def require(condition, reason):
         raise ValueError(reason)
 
 
-def private_path(path, kind):
+def private_path(path, kind, mask=0o077):
     meta = path.lstat()
     require(kind(meta.st_mode) and meta.st_uid == os.getuid()
-            and meta.st_mode & 0o077 == 0, "UNEXPECTED_FILE_PERMISSIONS")
+            and meta.st_mode & mask == 0, "UNEXPECTED_FILE_PERMISSIONS")
     return meta
+
+
+def redacted_tail(output, secret):
+    text = output.decode("utf-8", "replace")
+    if secret:
+        text = text.replace(secret, "***")
+    return [line for line in text.splitlines() if line.strip()][-20:]
 
 
 def decode(ciphertext):
@@ -60,7 +70,7 @@ def live_gate(root):
 
 def register(root, ciphertext):
     os.umask(0o077)
-    private_path(root, stat.S_ISDIR)
+    private_path(root, stat.S_ISDIR, 0o022)    # Wurzel: nur nicht fremd beschreibbar; Stufe A setzte keinen Modus
     with (root / "a136-registration.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         live_gate(root)
@@ -93,19 +103,27 @@ def register(root, ciphertext):
             journal.flush()
             os.fsync(journal.fileno())
         source.rename(destination)
-        key.unlink()
-        env["ACTIONS_RUNNER_INPUT_TOKEN"] = decrypt.stdout.decode("ascii")
+        token = decrypt.stdout.decode("ascii")
+        env["ACTIONS_RUNNER_INPUT_TOKEN"] = token
         try:
+            # Ohne --disableupdate: Der Läufer aktualisiert sich zwischen Jobs selbst; GitHub nimmt sonst 30 Tage nach
+            # einer neuen Version keine Jobs mehr an, und eine Regel für Handupdates gibt es nicht.
             result = subprocess.run(
                 ["./config.sh", "--unattended", "--url", REPO, "--name", NAME,
-                 "--labels", LABEL, "--work", "_work", "--disableupdate"],
-                cwd=destination, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
-                stderr=subprocess.DEVNULL, timeout=100, check=False,
+                 "--labels", LABEL, "--work", "_work"],
+                cwd=destination, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT, timeout=100, check=False,
             )
         finally:
             env.pop("ACTIONS_RUNNER_INPUT_TOKEN", None)
-        require(result.returncode == 0 and (destination / ".runner").is_file(),
-                "REGISTRATION_UNCLEAR_RECONCILE")
+        ok = result.returncode == 0 and (destination / ".runner").is_file()
+        report = {"status": "CONFIGURED" if ok else "REGISTRATION_UNCLEAR_RECONCILE", "returncode": result.returncode,
+                  "tail": redacted_tail(result.stdout, token),
+                  "utc": dt.datetime.now(dt.timezone.utc).isoformat()}
+        (root / "a136-registration.json").write_text(json.dumps(report, sort_keys=True) + "\n")
+        print(json.dumps(report, sort_keys=True))   # Quittung im privaten Logs-Repo; der Code ist geschwärzt
+        require(ok, "REGISTRATION_UNCLEAR_RECONCILE")
+        key.unlink()   # erst nach Erfolg: so bleibt ein bewusster zweiter Versuch innerhalb der Stunde möglich
         print("A136_CONFIGURATION_REPORTED_SUCCESS_VERIFY_REPO")
 
 
@@ -116,7 +134,7 @@ def main():
             and os.uname().machine == "aarch64", "UNEXPECTED_HOST")
     root = Path(account.pw_dir) / ".albumist-oci"
     require(root.resolve() == root, "UNEXPECTED_HOST_PATH")
-    register(root, sys.stdin.buffer.read(1025))
+    register(root, CIPHERTEXT)
 
 
 if __name__ == "__main__":
