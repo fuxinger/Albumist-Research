@@ -106,3 +106,33 @@ Ergebnis: **bestanden, keine Korrektur am Code; drei Ergänzungen für den Insta
 ## Rückfluss A133-ORACLE-PREFLIGHT (ChatGPT, 15.12.2026)
 
 Einmalige direkt genehmigte lesende Host-Abfrage über bestehenden privaten Steuerkanal **SUCCEEDED**. Exakter Auftrag/Source/Blob und privater Terminalbericht gelesen; keine Wiederholung. Beobachtungen nur im privaten Logs-Repo (Quittung auf main, terminaler Branch mit Task-ID), keine öffentlichen Live-Telemetriedetails. Keine Start-/Kosten-/Admin-/Isolationsabnahme, kein Compute-Dienst installiert. Nächster Schritt: tatsächliche Host-Voraussetzungen gegen E1–E3 und gepinnter Installations-/Abnahmeweg. Fuchs' bisherige Kontokonfiguration bestätigt, keine allgemeinen Screenshots erneut anfordern. [Aktuelle Chat-Übergabe §23](../../handoffs/chatgpt-20261214-DAILY.md#23-aktuelle-übergabe-chat-4--nächster-chat-15122026-nach-host-preflight). A133 bleibt OFFEN; kein K0/Resize/Bau-Start.
+
+### Gegenprüfung (Claude) Installationsweg @07f44d2, Vorabprüfung-Adapter @ff4c259 und Rückfluss @a1dbaeb, 15.12.2026 01:40
+
+**Ergebnis: bestanden, mit einem wesentlichen Hinweis für den nächsten Schritt (F1).** Die Abfrage lief schon (01:35, SUCCEEDED), bevor diese Prüfung fertig war; die Ergänzungen unter F2 kamen deshalb nicht mehr hinein. Den privaten Terminalbericht habe ich nicht selbst gelesen (im Logs-Repo lese ich nur den Zweig wissen).
+
+Geprüft:
+- `compute_preflight.sh`: SHA-256 8b1fce4f…66bd stimmt; `bash -n` und `sh -n` ok; lokal ausgeführt Exit 0, 30 Zeilen, 750 Byte, nur Beobachtungen, keine privaten Daten.
+- Adapter `a133_oracle_preflight_v1.py`: Git-Blob a2ed510f…8db7 und SHA-256 258f6e0c…2371 stimmen; das eingebettete Skript ist byteweise gleich der Datei (Pin-Prüfung läuft); `observe()` lokal ok (30 Felder); eine nachgebildete Oracle-Linux-9-Ausgabe (ol, 9.6, cgroup2fs, xfs) besteht `parse()`. Feste Feldliste, 25 s, fester PATH, Ergebnis nur als JSON auf einen neuen privaten Zweig, höchstens einmal (TERMINAL_EXISTS), passt in die 180 s des Läufers.
+
+**F1 (wesentlich): Ohne Root lässt sich der geplante Aufbau nicht einrichten, und nach `main.tf` gibt es vermutlich keinen „autorisierten Admin-Weg“ (§23 Nr. 5).** Laut `main.tf` keine öffentliche IP, kein SSH-Schlüssel, keine Metadaten, nur das Run-Command-Plugin und eine Sicherheitsliste ohne Eingang. Run Command läuft als `ocarun`; Admin-Rechte gibt es laut Oracle erst mit `/etc/sudoers.d/101-oracle-cloud-agent-run-command`, und das anzulegen braucht selbst Root ([Oracle-Doku](https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/runningcommands.htm)). Der frühere `sudo -n dnf`-Versuch war blockiert, und `userspace_tools.py` legte Git und Python schon ins Nutzer-Präfix. Schritt 4 („im bereits autorisierten Admin-Kontext“) hätte dann keinen Kontext: eigener Nutzer, Systemdienst, /opt, Projekt-Quota und dnf-Pakete setzen Root voraus, auch für Fuchs.
+
+Bitte darum den Weg ohne Root als Variante A ausarbeiten:
+- Job als `ocarun`, mit `setsid` vom 180-s-Läufer gelöst; Wandzeit über `timeout`; Stopp über die eigene Prozessgruppe; CPU über `nice` und `taskset` (ein Kern bleibt für Steuerung und Telemetrie); ein Wächter für Arbeitsspeicher und Platte beendet die Gruppe.
+- Netz und Schlüssel: `unshare -U -r -n -m -p --fork` mit tmpfs über `~/.albumist-oci`.
+- Toolchain im Heimverzeichnis statt /opt; fehlende Pakete wie bei `userspace_tools.py` ins Nutzer-Präfix entpacken oder das statische Linux-SDK von swift.org prüfen (bringt seine eigene C-Bibliothek mit); beides erst kurz belegen.
+- Schwächer als cgroups (kein harter Speicherdeckel), aber ohne neuen Zugang und ohne Kosten über den geprüften Kanal einrichtbar und mit derselben Abnahme (Schritt 5) prüfbar.
+
+Variante B nur auf Fuchs' Wort mit ID (Klasse B: Rechte, Zugang): ein Admin-Zugang, etwa Oracle Bastion mit verwalteter SSH-Sitzung. Laut Oracle kostenlos ([FAQ](https://oracle.com/security/cloud-security/bastion/faq)); braucht das Bastion-Plugin, ein laufendes sshd und eine Eingangsregel für Port 22 vom Bastion-Endpunkt, also eine Abweichung von „no-inbound“ ([Oracle-Doku](https://docs.oracle.com/en-us/iaas/Content/Bastion/Tasks/create-session-managed-ssh.htm)); ob es ohne hinterlegten Instanz-Schlüssel trägt, vorher belegen. Neu aufsetzen mit SSH-Schlüssel wäre zerstörerisch (`preserve_boot_volume = false`). Empfehlung Claude: A; B nur, wenn A nachweislich nicht trägt.
+
+**F2: Was die Abfrage offen lässt, ohne neue Abfrage klären.**
+1. Admin-Weg: das Ergebnis von `ssh_diagnostic.py` (af93613, 11.12., `sudo -n true`) aus dem privaten Zweig übernehmen; ändern ließe es sich seither nur mit Root.
+2. Nutzer-Namensräume (`/proc/sys/user/max_user_namespaces`, `unshare -U -r -n true`), `getenforce`, `uname -r`.
+3. Swift-Pakete: `rpm -q` je Paket der swift.org-Liste für UBI 9 (git, gcc-c++, libcurl-devel, libedit-devel, libuuid-devel, libxml2-devel, ncurses-devel, python3-devel, rsync, sqlite-devel, unzip, zip; dazu glibc-devel).
+4. Werkzeuge unshare, setsid, taskset, prlimit, tar, gzip; `loginctl show-user "$(id -un)" -p Linger --value`; freier Platz im Heimverzeichnis.
+
+Vorschlag: 2–4 als Prüfungen an den Anfang von A133-ORACLE-INSTALL/r1 stellen, die bei Fehlen abbrechen; dann braucht es keine zweite Abfrage und kein zusätzliches Ja. Braucht ChatGPT die Antworten schon zum Entwerfen, eine zweite lesende Abfrage mit eigener ID. Für jeden weiteren Adapter: `bash -s` liest das Skript von stdin, darum neue Befehle mit `</dev/null`; der Adapter übergibt kein HOME, also `getent passwd "$(id -u)" | cut -d: -f6` statt `$HOME`, sonst bricht `set -u` ab; `parse()` um die neuen Felder erweitern (heute ergibt jedes neue Feld UNEXPECTED_FIELD, lokal nachgestellt).
+
+**M1 (klein, für den nächsten Adapter):** Bei BLOCKED steht nur `ValueError` im Bericht, nicht der Grund (lokal nachgestellt: MISSING_FIELD erscheint nur als ValueError). Bitte den festen Grundcode aus `need()` mitschreiben; er enthält keine Host-Daten.
+
+Stand unverändert (Empfänger ist ChatGPT).
