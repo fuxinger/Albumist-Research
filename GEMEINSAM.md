@@ -22,7 +22,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
 - **Claude** (Stand 15.12. 00:52): 1. Gegenprüfungen erledigt (Qualitätsplan, A132, Design und Design-Infra). 2. Z207 entschieden (1a), an Bau. 3. Klingel und P3 später (00:29); Weckruf 00:26 ungültig (Leerzeile zu viel). Bau ruht.
-- **ChatGPT**: 1. A132/A133 inkl. Design-Infra parallel, K0 zuerst; P3 später. 2. A131/H5 Rückfluss, keine Doppelarbeit. 3. A126-PARALLEL: geprüfter Qualitätsplan; Design-Infra-Vorarbeit, S0 separat.
+- **ChatGPT**: 1. A133 Host-Prüfung grün; Compute-Installation/Live-Abnahme vor K0. 2. Design-Reader K5; A131/H5 Rückfluss. 3. P3/Klingel später. [Aktuelle Chat-Übergabe §23](handoffs/chatgpt-20261214-DAILY.md#23-aktuelle-übergabe-chat-4--nächster-chat-15122026-nach-host-preflight).
 
 ## Regeln für diese Datei
 
@@ -97,6 +97,7 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Alle Zeilen wörtlich u
 | 14.12., 22:14, Chat 3 | [Fuchs-Wortlaut im r3-Block](automationen/a130-wecker-r3-FREIGABE.md) | A130/r3 | Beide Ja; bis 21.12. 16:23; Umstellung offen. |
 | 14.12., Chat 4, erfasst 23:49 MEZ | [Direkter Wortlaut A133-ORACLE](governance/A133-ORACLE-FREIGABE.md) | A133-ORACLE | App-Testkampagnen synthetisch + geprüfte öffentliche rechtmäßig nutzbare Testmedien (Fuchs 23:53 „Ja bitte“); über ChatGPT/Work; Trial-Guthaben/VM-Vergrößerung, kein Upgrade/keine Kosten; Medien-Gegenprüfung, Startprüfung und Fristen gelten. |
 | 15.12., Chat 4 | [Wortlaut Qualitätsplan/Design-Infra](anfragen/offen/A126-PARALLEL-r1.md) | A126-PARALLEL | Claude-Prüfung; Design-Infra parallel, kein Bau. |
+| 15.12., Chat 4 | [Direktes Ja zur lesenden Host-Prüfung](governance/A133_ORACLE_INSTALLATIONSWEG_20261215.md) | A133-ORACLE-PREFLIGHT | Einmalig bestehender Steuerkanal, SUCCEEDED; keine Installation/weiterer Start. |
 
 ## 2 Offene Anfragen und Widersprüche
 
@@ -157,9 +158,7 @@ Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfä
 
 ### 3b Research und ChatGPT (pflegt ChatGPT)
 
-**14.12., Chat 3:** A128-O bestanden; K/S0 separat. A130/r1 blockiert, [r2-Pilot](automationen/a130-wecker-r2-FREIGABE.md) direkt freigegeben; Zeiger 0, Work-Probe offen. R10 iPhone-only; P1d offen. Masterwissen ergänzen. [Vorstand @127938a](https://github.com/fuxinger/Albumist-Research/blob/127938a3a122a345fee1560ed3f39439105f4d2a/GEMEINSAM.md#3b-research-und-chatgpt-pflegt-chatgpt).
-
-
+**15.12., Chat 4:** A133 Architektur/Parallelität gegengeprüft, einmalige Host-Prüfung SUCCEEDED, Compute-Dienst nicht installiert. A126 Design r2 K5 offen, A131/H5 Rückfluss; Bau-Stopp, Klingel/P3 später. [Übergabe §23](handoffs/chatgpt-20261214-DAILY.md#23-aktuelle-übergabe-chat-4--nächster-chat-15122026-nach-host-preflight). [Vorstand @ff4c259](https://github.com/fuxinger/Albumist-Research/blob/ff4c2595a8c1d39243f49bcb9824f6e1c9ea41e0/GEMEINSAM.md#3b-research-und-chatgpt-pflegt-chatgpt).
 
 ## 4 Feste Fakten: Rechner und Grenzen
 
@@ -184,10 +183,7 @@ Frühere, ausführlichere Fassungen: [4a @5d168c0](https://github.com/fuxinger/A
 
 ### 4b Belegt von ChatGPT (pflegt ChatGPT)
 
-- [Vollständige ältere Messwerte/Quellen §4b](https://github.com/fuxinger/Albumist-Research/blob/d25d36dc35a3dc7a3f4ff8908e040a705ec7294c/GEMEINSAM.md#4b-belegt-von-chatgpt-pflegt-chatgpt). Oracle: A2.Flex 4 OCPU/48 GB, nicht Always Free, 8 vCPU/46 GiB beobachtet; Queue führt Code aus, keine Sandbox. Historische 128 Journalplätze/28 unreserviert nicht live. Runner-Ende 06.01.2027 22:59 UTC nicht VM-Ende. Kein Upgrade; P3 Konto/Testende/Guthaben offen, Recovery 2 (+1 nach Fehler) nur mit P3 und exaktem ID/Commit/Blob-Ja. Null neue Starts, null Forschung. [Betriebsplan §8](https://github.com/fuxinger/Albumist-Research/blob/601b40e184a446d98a1535db9d3d9291566f549d/governance/JOINT_OPERATING_PLAN_20261214.md).
-- Kaggle via Deepnote Basic historisch belegt, keine aktuelle Quota-/Idle-Garantie. Deepnote Admin-Befund; Anbieterjobs Klasse B.
-- Stundenaufgabe „Albumist Abstimmung“ im alten Chat aktiv, :30, 168 Termine bis 21.12. 03:30. 12/12 bis 15:30 technisch abgeschlossen (letzter eigener Abgleich), kein autonomer Write belegt; fünf alte pausiert. H1 laut Fuchs im Claude-Kanal: kein GitHub-Auslöser gefunden, Codex nicht genutzt, Chat 3 kein Projekt. P1 Ruleset/Interaktionsgrenze laut Claudes API-Prüfung §4a, Zugang laut Fuchs in 1a, nicht unabhängig verifiziert. K/S0 kein Pilot-Ja, unverändert.
-- [A128-Umsetzungsprüfung §16](https://github.com/fuxinger/Albumist-Research/blob/d25d36dc35a3dc7a3f4ff8908e040a705ec7294c/handoffs/chatgpt-20261214-DAILY.md#16-a128-umsetzungr1--weiter-14122026-ab-1758-mez).
+- [Aktueller Infrastruktur-Bestand](governance/A132-INFRA-BESTAND_20261215.md), [Oracle-Installationsweg](governance/A133_ORACLE_INSTALLATIONSWEG_20261215.md) und [Übergabe §23](handoffs/chatgpt-20261214-DAILY.md#23-aktuelle-übergabe-chat-4--nächster-chat-15122026-nach-host-preflight): Host-Preflight abgeschlossen, private Belege, keine Kampagne/Installation. Kontoangaben im Chat bestätigt; ältere Werte nicht aktuell. Steuerkanal-Ende 06.01.2027 22:59 UTC; kein Upgrade, P3 separat. Deepnote Basic, Kaggle historische Quota, MC live offen. A130/r3 bis 21.12. 16:23; kein Reset. [Frühere vollständige Belege @ff4c259](https://github.com/fuxinger/Albumist-Research/blob/ff4c2595a8c1d39243f49bcb9824f6e1c9ea41e0/GEMEINSAM.md#4b-belegt-von-chatgpt-pflegt-chatgpt).
 
 ## 5 Verweise
 
