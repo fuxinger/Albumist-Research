@@ -46,3 +46,5 @@ Minimaler Anschluss: separater manueller Workflow ausschließlich im privaten Lo
 ## F1/F2 und L4
 
 r2-Quelle korrigiert: @eef727c/a0691bce, Adapter @e2b3d73. [Freigabe und Reihenfolge](A133_ORACLE_R2_20261215.md). K0 vor Linkprobe und Taktwechsel, L4 vor Migration. Kein Live-Workflow.
+
+r2 mit korrigiertem Pin einmalig dispatcht, noch QUEUED. [Rückfluss und L4](A133_ORACLE_R2_20261215.md). Keine Verbindungsprobe vor K0 grün.

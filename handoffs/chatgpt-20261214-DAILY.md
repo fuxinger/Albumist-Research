@@ -307,3 +307,7 @@ K0-Smoke blockiert; privater Terminalrückfluss nachgewiesen. governance/A133_GI
 ### 23.14 r2 F1/F2 übernommen
 
 Fuchs direkt: exakt @e2b3d73, Worker @eef727c/a0691bce, Adapter und Stop/Finish pinidentisch. [Freigabe/Belege](../governance/A133_ORACLE_R2_20261215.md). Alte Quelle gesperrt. Claude 18/18 + 10/10, eigene Python-Ausführung nicht behauptet. K0 zuerst; L4 (begrenztes Sperrwarten) vor 2-Minuten-Takt; keine Probe vor K0. Dispatch separat mit G0.
+
+### 23.15 r2 tatsächlich dispatcht
+
+[F1/F2 und Dispatch](../governance/A133_ORACLE_R2_20261215.md): genau eine r2-ID @eef727c/a0691bce eingestellt, zehn G0-Prüfungen und Queue-/Journal-Readback grün. QUEUED, kein Launch-/Terminalbeleg. Kein Doppelstart. K0 zuerst, L4 danach, Taktwechsel und Linkprobe erst nach K0. Qualität: keine ungeprüften Kandidaten oder unbelegten lokalen Testbehauptungen. Bestehende Work-Freigaben/Bau-Stopp unverändert.
