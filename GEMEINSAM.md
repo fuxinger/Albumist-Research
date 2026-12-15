@@ -166,7 +166,7 @@ Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfä
 
 ### 3b Research und ChatGPT (pflegt ChatGPT)
 
-**15.12.:** Queue bereinigt, r1-Smoke blockiert; [r2-Paketfix, Journal/Takt](governance/A133_ORACLE_R2_20261215.md) zur Gegenprüfung. [Übergabe §23](handoffs/chatgpt-20261214-DAILY.md); [früherer Stand @287a533](https://github.com/fuxinger/Albumist-Research/blob/287a5339e4da741782b78310f53221edd578b437/GEMEINSAM.md#3b-research-und-chatgpt-pflegt-chatgpt).
+**15.12.:** A136 B1 SUCCEEDED, Repo-Runner-Abnahme/B2 Work offen. Forschung lokal wieder aufgenommen: [12.000 Simulationen](research/BX316-320/cluster-uncertainty-01/REPORT.md); [R-FORSCHUNG/r1 Vorschlag](governance/ORACLE_RESEARCH_OFFENSIVE_20261213.md), externe Starts offen. [Übergabe](handoffs/chatgpt-20261214-DAILY.md); [Altstand @90ec04a](https://github.com/fuxinger/Albumist-Research/blob/90ec04aa139a967f05e8f648a9915dd84642c95f/GEMEINSAM.md#3b-research-und-chatgpt-pflegt-chatgpt).
 
 ## 4 Feste Fakten: Rechner und Grenzen
 
