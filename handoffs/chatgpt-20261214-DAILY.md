@@ -327,3 +327,7 @@ Fuchs direkt: exakt @e2b3d73, Worker @eef727c/a0691bce, Adapter und Stop/Finish 
 ### 23.19 A136 Infrastruktur-Gesamtabgleich und Klingel
 
 [Gesamtabgleich](../governance/A136_INFRA_GESAMTABGLEICH_20261215.md): ein privater Runner für Kampagnen, alte Queue Notweg, A133-Linkprobe nach erfolgreichem A136-Transport ersetzen. A130/A135 fachlich behalten, MC read-only, Apple nativ, Spezialanbieter nur nach Bedarf. A136 nicht freigegeben/aktiviert. Fuchs direkt A128-K/r2 Entsperrung/Neustart freigegeben; PR #5 entsperrt (success:true), echter Neustart mangels workflow_dispatch-Tool noch offen; manueller Start mit altem Startpunkt, trocken=false, danach Bot- und Laufbeleg. Keine Wiederholung des roten Laufs. Bestehende Fristen/Bau-Stopp unverändert.
+
+### 23.20 A136 Parallelbetrieb
+
+[Vertiefte Prüfung](../governance/A136_PARALLEL_PIPELINE_REVIEW_20261215.md): K0-Durchsatz, gemessene Kalibrierung statt starrem Limit, K2-Offset/Seed-Pins, getrennte Forschungs-/CI-Spuren, queue:max und CI/UI-Doppeltests. Keine neue operative Freigabe oder Live-Messung.

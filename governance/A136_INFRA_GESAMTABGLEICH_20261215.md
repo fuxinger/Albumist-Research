@@ -111,3 +111,7 @@ veröffentlicht. Keine neue Installation, kein Provider-Start, kein A136-Pilot, 
 keine eigenen neuen Ausführungstests, kein Vollregisterlauf. Einzige operative Änderung ist autorisierte
 Entsperrung PR #5. A136-Pflichtbefunde siehe [Gegenprüfung](A136_ORACLE_GITHUB_REVIEW_20261215.md).
 Weitere Arbeit als gemeinsamer Plan-Delta, keine neue Pflichtprüfrunde für reine Dashboard-UI.
+
+## Ergänzung Parallelbetrieb
+
+[Vertiefte Prüfung](A136_PARALLEL_PIPELINE_REVIEW_20261215.md): mehrere budgetierte Testgruppen, Kalibrierung 1/2/4/6/8, K2-Offset am aktuellen Pin fehlt, K6 getrennt, K5 allein, Research parallel, queue:max und CI/UI-Nachweiswiederverwendung prüfen. Kein neuer Start.
