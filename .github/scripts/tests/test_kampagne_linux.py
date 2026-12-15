@@ -2,6 +2,7 @@
 
 Start: python3 -m unittest discover -s .github/scripts/tests
 """
+import hashlib
 import json
 import os
 import subprocess
@@ -16,6 +17,17 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 import kampagne_linux as k  # noqa: E402
 
 DATEN = Path(__file__).parent / "daten"
+REPO = Path(__file__).resolve().parents[3]
+PATCH = REPO / "kampagnen" / "linux" / "k2-erster-seed.patch"
+
+
+def hunk_seite(zeichen: str) -> str:
+    """Vorher- oder Nachher-Seite des Patch-Abschnitts als Datei (git apply findet ihn über seinen Kontext)."""
+    zeilen = PATCH.read_text(encoding="utf-8").split("@@", 2)[2].split("\n")[1:]
+    return "".join(z[1:] + "\n" for z in zeilen if z[:1] in (" ", zeichen))
+
+
+VOR_DEM_PATCH, NACH_DEM_PATCH = hunk_seite("-"), hunk_seite("+")
 GRUEN = (DATEN / "kampagne-gruen-swift643.log").read_text(encoding="utf-8")
 ROT = (DATEN / "kampagne-rot-swift643.log").read_text(encoding="utf-8")
 
@@ -92,11 +104,17 @@ class Rechnen(unittest.TestCase):
                 open(log, "w").write(open(quelle).read())
                 sys.exit(1 if rot else 0)
             """), encoding="utf-8")
+            generator = app / k.GENERATOR[0]
+            generator.parent.mkdir(parents=True)
+            generator.write_text(NACH_DEM_PATCH.replace("[230, 582, 967, 1667, 1830]",
+                                                        "[230, 582, 967, 1667, 1830, 16314]"), encoding="utf-8")
             argv = ["rechnen", "--app", str(app), "--aus", str(aus), "--arch", "x64", "--app-commit", "c" * 40,
-                    "--patch-sha256", "d" * 64, "--erster", "100001", "--anzahl", "12", "--block", "5"]
+                    "--patch-sha256", "d" * 64, "--patch", "uebersprungen", "--erster", "100001", "--anzahl", "12",
+                    "--block", "5"]
             with mock.patch("sys.stdout"):
                 self.assertEqual(k.main(argv), 0)
             e = json.loads((aus / "ergebnis-x64-100001.json").read_text(encoding="utf-8"))
+            self.assertEqual((e["patch"], e["regressionen"]), ("uebersprungen", [230, 582, 967, 1667, 1830, 16314]))
             self.assertEqual([(b["erster"], b["anzahl"], b["status"]) for b in e["bloecke"]],
                              [(100_001, 5, "gruen"), (100_006, 5, "rot"), (100_011, 2, "gruen")])
             self.assertEqual(e["schema"], k.SCHEMA)
@@ -105,7 +123,35 @@ class Rechnen(unittest.TestCase):
     def test_unter_100001_abgelehnt(self):
         with self.assertRaises(SystemExit):
             k.main(["rechnen", "--app", ".", "--aus", ".", "--arch", "x64", "--app-commit", "c", "--patch-sha256",
-                    "d", "--erster", "2001", "--anzahl", "10"])
+                    "d", "--patch", "angewendet", "--erster", "2001", "--anzahl", "10"])
+
+    def test_patch_angabe_pflicht(self):
+        with self.assertRaises(SystemExit), mock.patch("sys.stderr"):
+            k.main(["rechnen", "--app", ".", "--aus", ".", "--arch", "x64", "--app-commit", "c", "--patch-sha256",
+                    "d", "--patch", "", "--erster", "100001", "--anzahl", "10"])
+
+
+class Regressionen(unittest.TestCase):
+    """Die Liste kommt aus dem geprüften App-Stand, weil der Bau sie erweitert (16314 mit Z218/Z219)."""
+
+    def lies(self, text):
+        with tempfile.TemporaryDirectory() as tmp:
+            datei = Path(tmp) / k.GENERATOR[0]
+            datei.parent.mkdir(parents=True)
+            datei.write_text(text, encoding="utf-8")
+            return k.app_regressionen(Path(tmp))
+
+    def test_stand_c923e8e_und_nach_dem_patch(self):
+        self.assertEqual(self.lies(VOR_DEM_PATCH), [230, 582, 967, 1667, 1830])
+        self.assertEqual(self.lies(NACH_DEM_PATCH), [230, 582, 967, 1667, 1830])
+
+    def test_mehrzeilig_mit_kommentar_und_typ(self):
+        text = "static let regressions: [Int] = [\n    230, 582, // Z193 Barcelona 2026\n    16314, // Z218\n]\n"
+        self.assertEqual(self.lies(text), [230, 582, 16314])
+
+    def test_fehlt(self):
+        self.assertIsNone(self.lies("struct RandomLibraryTests {}\n"))
+        self.assertIsNone(k.app_regressionen(Path("/gibt/es/nicht")))
 
 
 class Einstufen(unittest.TestCase):
@@ -143,6 +189,26 @@ class Einstufen(unittest.TestCase):
             self.assertEqual((a["rot"], a["regression_rot"], a["neue_seeds_gruen_geprueft"]), ([], [582], 2000))
             self.assertEqual([f["seed"] for f in g["funde"]], [582])
 
+    def test_neue_regression_aus_dem_ergebnis(self):
+        """16314 ist ab Z218/Z219 Regression der App: rot zählt als Regression, nicht als neuer Seed."""
+        with tempfile.TemporaryDirectory() as tmp:
+            ergebnis(tmp, "x64", "bereich", [block(100_001, 1000, "rot", [16_314])], "a")
+            pfad = Path(tmp) / "a" / "ergebnis-x64-a.json"
+            e = json.loads(pfad.read_text(encoding="utf-8"))
+            e.update(regressionen=[230, 582, 967, 1667, 1830, 16_314], patch="uebersprungen")
+            pfad.write_text(json.dumps(e), encoding="utf-8")
+            code, g = self.befund(tmp)
+            a = g["je_arch"]["x64"]
+            self.assertEqual((a["rot"], a["regression_rot"]), ([], [16_314]))
+            self.assertEqual([(f["seed"], f["regression"]) for f in g["funde"]], [(16_314, True)])
+            self.assertEqual(g["patch"], ["uebersprungen"])
+
+    def test_altes_ergebnis_ohne_felder(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ergebnis(tmp, "x64", "bereich", [block(100_001, 1000, "rot", [582])], "a")
+            code, g = self.befund(tmp)
+            self.assertEqual((g["je_arch"]["x64"]["regression_rot"], g["patch"]), ([582], ["angewendet"]))
+
     def test_rechnerfehler_ist_kein_app_urteil(self):
         with tempfile.TemporaryDirectory() as tmp:
             ergebnis(tmp, "x64", "bereich", [block(100_001, 1000, "rechnerfehler")], "a")
@@ -165,6 +231,62 @@ class Einstufen(unittest.TestCase):
             self.assertEqual(zeilen["hat_gegenprobe"], "ja")
             self.assertEqual(json.loads(zeilen["gegenprobe"]),
                              [{"arch": "x64", "runner": "ubuntu-24.04", "erster": 0, "anzahl": 0, "liste": "110500"}])
+
+
+def patch_schritt() -> str:
+    """Das Skript des Schritts „Test-Patch prüfen und anwenden“, so wie es im Ablauf steht."""
+    zeilen = (REPO / ".github" / "actions" / "kampagne-lauf" / "action.yml").read_text(encoding="utf-8").splitlines()
+    start = zeilen.index("      id: patch")
+    run = next(i for i in range(start, len(zeilen)) if zeilen[i] == "      run: |")
+    skript = []
+    for z in zeilen[run + 1:]:
+        if z and not z.startswith("        "):
+            break
+        skript.append(z[8:])
+    return "\n".join(skript) + "\n"
+
+
+class PatchSchritt(unittest.TestCase):
+    """Der echte Schritt aus action.yml mit bash gegen drei App-Stände: ohne Schalter, mit Schalter, unpassend."""
+
+    def lauf(self, inhalt):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            ziel = tmp / "research" / "kampagnen" / "linux" / "k2-erster-seed.patch"
+            ziel.parent.mkdir(parents=True)
+            ziel.write_bytes(PATCH.read_bytes())
+            app = tmp / "app"
+            datei = app / k.GENERATOR[0]
+            datei.parent.mkdir(parents=True)
+            datei.write_text(inhalt, encoding="utf-8")
+            git = ["git", "-C", str(app), "-c", "user.name=t", "-c", "user.email=t@t"]
+            subprocess.run(["git", "init", "-q", str(app)], check=True)
+            subprocess.run(git + ["add", "."], check=True)
+            subprocess.run(git + ["commit", "-q", "-m", "app"], check=True)
+            commit = subprocess.run(git + ["rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout
+            out = tmp / "out.txt"
+            env = dict(os.environ, GITHUB_OUTPUT=str(out), APP_COMMIT=commit.strip(),
+                       PATCH_SHA256=hashlib.sha256(PATCH.read_bytes()).hexdigest())
+            r = subprocess.run(["bash", "-c", patch_schritt()], cwd=tmp, env=env, capture_output=True, text=True)
+            ausgabe = out.read_text(encoding="utf-8") if out.exists() else ""
+            return r.returncode, ausgabe, r.stdout + r.stderr, datei.read_text(encoding="utf-8")
+
+    def test_ohne_schalter_wird_angewendet(self):
+        code, ausgabe, log, danach = self.lauf(VOR_DEM_PATCH)
+        self.assertEqual((code, ausgabe), (0, "patch=angewendet\n"), log)
+        self.assertEqual(danach, NACH_DEM_PATCH)
+
+    def test_mit_schalter_uebersprungen(self):
+        mit_16314 = NACH_DEM_PATCH.replace("1667, 1830]", "1667, 1830, 16314]")
+        code, ausgabe, log, danach = self.lauf(mit_16314)
+        self.assertEqual((code, ausgabe), (0, "patch=uebersprungen\n"), log)
+        self.assertIn("Patch übersprungen", log)
+        self.assertEqual(danach, mit_16314)
+
+    def test_unpassend_bricht_ab(self):
+        code, ausgabe, log, _ = self.lauf("struct RandomLibraryTests {}\n")
+        self.assertEqual((code, ausgabe), (1, ""))
+        self.assertIn("Patch passt nicht", log)
 
 
 class Ablauf(unittest.TestCase):

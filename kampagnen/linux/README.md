@@ -13,12 +13,15 @@ Nur künstliche Daten, öffentliche Logs mit Seeds, Zahlen und Fehlertexten. Nie
 `.github/scripts/tests/test_kampagne_linux.py`, mit echten Swift-6.4.3-Ausgaben grün und rot).
 Der Test-Patch `k2-erster-seed.patch` (SHA-256 `d8a1852763a78533406a26c8b5971f1892ba02b864c43f18130cf443a4b93f2e`,
 vom Bau-Strang für A133 gebaut, @3042f24) gibt `RandomLibraryTests` den Schalter `ALBUMIST_STRESS_FIRST_SEED`; er wird
-nur im Lauf angewendet, nie committet.
+nur im Lauf angewendet, nie committet. Ab dem Bau-PR Z218/Z219 hat die App den Schalter selbst (und 16314 als sechsten
+Regressions-Seed); dann überspringt der Lauf den Patch, sobald `RandomLibraryTests.swift` `"ALBUMIST_STRESS_FIRST_SEED"`
+in Anführungszeichen enthält (gleiche Regel wie Oracle A136). Passt der Patch nicht und fehlt der Schalter, bricht der
+Job ab. Jedes Ergebnis vermerkt `patch` (angewendet oder uebersprungen) und die `regressionen` des geprüften App-Stands.
 
 **Einstufung (ChatGPT-Gegenprüfung F1, @0b30249):** Jeder rote Seed wird auf der anderen Architektur nachgerechnet.
 Rot auf beiden = „bestätigt“, nur auf einer = „nur x64“ oder „nur arm“ (Architektur-Befund, nie verworfen), keine
 verwertbare Gegenprobe = „unbestätigt“. Hänger und Abstürze sind App-Befunde; Rechnerfehler (Bau, Maschine, kein
-Ergebnis) sind getrennt und sagen nichts über die App. Die fünf Regressions-Seeds laufen in jedem Block mit und zählen je
+Ergebnis) sind getrennt und sagen nichts über die App. Die Regressions-Seeds der App laufen in jedem Block mit und zählen je
 Architektur einmal. Ein Fund geht an den Bau-Strang (Befunde-Liste), der ihn mit dem kleinsten Test nachstellt.
 
 **Seeds:** GitHub-Linux ab 100.001, nie überlappend; Oracle rechnet K2 ab 2.001 (bis ~32.000), der A136-Pilot 2.001 bis
