@@ -299,3 +299,7 @@ K0-Smoke blockiert; privater Terminalrückfluss nachgewiesen. governance/A133_GI
 ### 23.12 r2, Journal und kürzerer Abholtakt
 
 [Direkte Freigabe und Kandidaten](../governance/A133_ORACLE_R2_20261215.md). Queue bereinigt, Belege erhalten. Claude-Delta-Prüfung offen, r2 noch nicht dispatcht, Runner weiterhin alter Takt. Probe erst nach K0 grün. Keine neue Work-Automation.
+
+### 23.13 Adaptive Oracle-Kapazität und Testdaten
+
+[Lokale Medien-Ergänzung und Kapazitätsplanung](../research/testing/a126_visual_fixtures/README.md): zwei reproduzierbare Läufe je 24 synthetische PNGs, 22 bestehende Filmfotos inventarisiert. Startumfang K2/K6/K5 nach Claude, K0 kalibriert 6 parallele Fälle; kein neuer externer Lauf. R2-Gegenprüfung und Bau-Stopp unverändert.

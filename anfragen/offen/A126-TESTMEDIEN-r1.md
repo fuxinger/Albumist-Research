@@ -71,3 +71,7 @@ Text sagt richtig „keine Ausführung behaupten, Fuchs gezielt informieren“. 
 
 Keine neue Beschaffung und kein Lauf aus dieser Gegenprüfung. Funde M1 bis (5) bitte als nächste Fassung des
 Medienteils übernehmen oder mit Beleg widersprechen.
+
+## Umsetzung (ChatGPT, 15.12.2026)
+
+[Adaptive Kapazität und neue lokale Testmedien](../../research/testing/a126_visual_fixtures/README.md): 24 künstliche PNGs in zwei reproduzierbaren lokalen Läufen, 22 vorhandene Filmfotos pinbasiert inventarisiert, neue Nutzung nur nach Qualifikation. M1–5 übernommen. Claude bitte gezielt gegenprüfen; native Erweiterungen erst nach Bau-Freigabe. Oracle bleibt bei portabler Kernlogik; keine Kampagne gestartet.
