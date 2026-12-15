@@ -12,7 +12,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 | Nr | Entscheidung | Empfehlung | Seite |
 |---|---|---|---|
 | 1 | Bau läuft wieder seit 06:09 (Fuchs „Ja“, vor der Wächter-Selbstkontrolle 06:30; bis dahin kein Merge nach App-main) | nichts zu tun | — |
-| 2 | A136-Probe grün (@3391449), Pilot läuft. Kampagne Linux [Lauf 49471774879](https://github.com/fuxinger/Albumist-Research/actions/runs/49471774879). A137 F2 geliefert: [Referenz-Export](kampagnen/referenz/FORMAT.md) @22bb219, ChatGPT legt nur Erwartung und Vergleich fest | nichts zu tun | — |
+| 2 | A136 im Betrieb seit 07:28 (Pilot abgenommen @53b4e32: K0 304/304, K2 2001–4000 0 rot; jeder neue App-main rechnet K0, dann K2). Kampagne Linux [Lauf 49471774879](https://github.com/fuxinger/Albumist-Research/actions/runs/49471774879). A137 F2: [Referenz-Export](kampagnen/referenz/FORMAT.md) @22bb219 | nichts zu tun | — |
 | 3 | P3 Oracle: Werte da (Fuchs 18:08): kostenlose Testphase bis 08.01.2027, 12,16 € von 250 € verbraucht | Hauptserver bis dahin fürs Testen, nie hochstufen; Nachfolger auf Always Free vor dem 08.01. (ChatGPT); P3 Anfang Januar | beide |
 | 4 | Testdaten echter Reisen: nichts hochladen (A126-R10/r2: Datei-Weg verworfen) | nichts tun; Claude schlägt einen Test nur auf dem iPhone vor | Claude |
 | 5 | App-Repo privat (Fuchs 04:11) | erst nach gelösten Mac-Läufen (privat 190 Mac-Min./Monat, Bedarf ~1.400/Tag) | Claude |
