@@ -25,13 +25,13 @@ Sources/AlbumistCore/Trips/TripDetector.swift:
 - :722–736 makeLongStaysWhole zählt **alle Fototage im Intervall**, nicht nur Sydney-Tage, und setzt den ganzen Aufenthalt als habitual, wenn >= Hälfte der Tage den Sydney-Cluster in homesByDay haben. 
 - :1051–1064 / :169–208: Distanz zu nächstem habitual center wird für GPS-Fotos verwendet. Sydney-Fotos gelten als zuhause, kommen nie in away-Segment.
 
-Eigenständige Tageszählung aus Generator (Tagesort entspricht dem Ort mit meisten Fotos; 37 Minuten Abstand, Start 09:00 UTC, Heimfotos 18:00; keine relevante Tageskonkurrenz). Bei 25 Fotos endet Sydney-Tag 23:48 UTC, in Europe/Berlin zwei Fotos auf Folgetag. 19.05. zusätzlicher Sydney-Fototag. Insgesamt 27 Sydney-Fototage statt 26. Im zusammengefassten Zeitraum:
+Eigenständige Tageszählung aus Generator (Tagesort entspricht dem Ort mit meisten Fotos; 37 Minuten Abstand, Start 09:00 UTC, Heimfotos 18:00; keine relevante Tageskonkurrenz). Bei 25 Fotos endet Sydney-Tag 23:48 UTC, in Europe/Berlin drei Fotos auf Folgetag (22:34, 23:11, 23:48 UTC). 19.05. zusätzlicher Sydney-Fototag. Insgesamt 27 Sydney-Fototage statt 26. Im zusammengefassten Zeitraum:
 | Kalender | Sydney-Tage | Rom | München | Gesamt | Sydney habitual in Fenster vor Ganzheitsregel |
 |---|---:|---:|---:|---:|---:|
 | UTC |13|5|5|23|4/23|
 | Europe/Berlin |14|5|5|24|13/24|
 
-Berlin: 11.–21.05. Schwelle 28–29, 27 Sydney-Tage unterschreiten; 22.05.–07.06. Schwelle 27 und 08.–09.06. 26, daher 13 der 24 Fototage habitual. 13*2>=24, Ganzheitsregel setzt Sydney auch 11.–19.05. habitual. UTC: 26 Sydney-Tage, erst 06.–09.06. habitual, 4*2<23; Ganzheitsregel entfernt Sydney. **Exakte Plausibilitätskette, noch kein echter App-Test.** Die Pipeline-Kalenderzone, Sojourn-Liste und homesByDay vor/nach makeLongStaysWhole am Originalseed prüfen; bei anderer Zone oder vorheriger Sojourn-Korrektur neu zählen. Möglicherweise auch Randverschiebung durch DST-Sekundenfenster. 
+Berlin: 11.–21.05. Schwelle 28–29, 27 Sydney-Tage unterschreiten; 22.05.–07.06. Schwelle 27 und 08.–09.06. 26, daher 13 der 24 Fototage habitual. 13*2>=24, Ganzheitsregel setzt Sydney auch 11.–19.05. habitual. UTC: 26 Sydney-Tage, erst 06.–09.06. habitual, 4*2<23; Ganzheitsregel entfernt Sydney. **Exakte Plausibilitätskette, noch kein echter App-Test.** Die Pipeline-Kalenderzone, Sojourn-Liste und homesByDay vor/nach makeLongStaysWhole am Originalseed prüfen; bei anderer Zone oder vorheriger Sojourn-Korrektur neu zählen. Zusatzprüfung mit lokalen Mitternachts-Zeitstempeln und dem exakten +/-120*86400-Sekundenfenster ergibt unverändert 4/23 bzw. 13/24. 
 
 ## H2 – alternative Stufenhypothesen, gezielte Gegenproben
 - Fragmentierung: TripDetector.swift:169–228, 238–248; eine bloße Teilung erklärt bei 25/10 GPS-Fotos pro Tag nicht Null, außer alle Teile zu klein oder später unterdrückt. Prüfe IDs nach Rohsegmenten, TripDetector-Ausgabe, nach :1573–1577 und :1622–1630 AnalysisPipeline.swift (Speicherung), dann vor/nach ProposalEngine.swift:311–316. 
