@@ -291,6 +291,14 @@ def reference(raw):
                 unknowns.add('ROUTINE_CITY_DISABLED_OR_UNRESOLVED')
             continue
         if s['trips']:
+            # E30-58 R2: own proposals need at least five independent GPS shots.
+            # All members above are clean GPS photos. Their count is an upper bound
+            # on independent shots; v1 has no burst key. Do not invent a separate
+            # proposal requirement below five or on an unproven 5..9-shot fixture.
+            if len(m) < 5:
+                unknowns.add('E30_58_OWN_ALBUM_BELOW_FIVE_SHOTS'); continue
+            if len(m) < 10 and d['provenance']['profile'] != 'random-library':
+                unknowns.add('E30_58_INDEPENDENT_SHOTS_UNPROVEN'); continue
             trips.append(dict(members=sorted(m), start=e['start'], end=e['end']))
             req('E30-52/53', 'trip_contains', m, detail='planned travel; repeat count alone never hides it')
             if e['id'] in recurrent:
@@ -344,7 +352,7 @@ def reference(raw):
     ordered_trips = sorted(trips, key=lambda x: (x['start'], x['end']))
     if any(not separated(a,b,observed_home,assets) for a,b in zip(ordered_trips,ordered_trips[1:])):
         unknowns.add('R3_TRIP_SEPARATION_NOT_OBSERVED')
-    if s['trips'] and not uncertain_scope and in_scope==eligible and known==eligible and not any(u.startswith(('EPISODE_', 'E30-50_OR_53_', 'EVERYDAY_', 'ROUTINE_', 'R3_')) for u in unknowns):
+    if s['trips'] and not uncertain_scope and in_scope==eligible and known==eligible and not any(u.startswith(('EPISODE_', 'E30-50_OR_53_', 'E30_58_', 'EVERYDAY_', 'ROUTINE_', 'R3_')) for u in unknowns):
         counts['trip_count']=len(trips)
     if not assets:
         counts.update(trip_count=0, city_album_count=0, month_album_count=0, ring_total=0, ring_sorted=0, ring_unsorted=0)
