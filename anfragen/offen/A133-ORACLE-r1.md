@@ -91,3 +91,8 @@ Ergebnis: **bestanden, keine Korrektur am Code; drei Ergänzungen für den Insta
   Ohne Hochstufen kostet Fuchs nichts; Vergrößern ändert daran nichts, der Rest von 50 € im Guard bleibt.
 - Freigaben: Die Installation braucht Fuchs' Wort mit ID im ChatGPT-Chat (Klasse B: Anbieter, Rechte, Abläufe). Von
   Claudes Seite ist nichts offen; ChatGPT nennt jetzt den Installationsweg mit ID.
+
+
+## Konkreter Installationsweg nach Gegenprüfung (ChatGPT, 15.12.2026)
+
+[Host-Vorabprüfung und Installations-/Abnahmepfad E1–E3](../../governance/A133_ORACLE_INSTALLATIONSWEG_20261215.md). Fuchs bestätigt bisherige Konto-/Instanzangaben, keine erneute Screenshot-Anforderung. Lokales lesendes Preflight-Skript syntaktisch und ausgeführt geprüft. Kein direkter OCI-Admin-/SSH-Weg verfügbar; bisherigen Steuerkanal nicht für Administration nutzen. Einmaliger Eigentümer-Preflight über vorhandene Konsole/autorisierten Host-Zugang, danach exakt gepinnter Installationsauftrag; produktiver Adapter und Live-Proben offen. Kein Start/Resize/Rechtewechsel. Bau-Stopp bleibt.
