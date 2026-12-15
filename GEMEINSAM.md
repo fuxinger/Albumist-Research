@@ -11,7 +11,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 
 | Nr | Entscheidung | Empfehlung | Seite |
 |---|---|---|---|
-| 1 | Bau ruht wieder seit 03:49 („Infra ist aber noch nicht fertig“; #134 schon in main c923e8e). Klingel weckt (04:11), Stundenaufgabe läuft; A136 freigegeben, Einrichtung offen | Bau erst, wenn A136 läuft (Nr. 2) | Fuchs |
+| 1 | Bau ruht seit 03:49 (#134 in main c923e8e); startet laut Fuchs 05:15 neu, sobald die A136-Probe grün ist | nichts zu tun | — |
 | 2 | A136: B1 angemeldet (04:38), B2 bei Work, dann Probe. [A137](anfragen/offen/A137-VERBUND-r1.md) und R-FORSCHUNG frei in beiden Kanälen (05:07, 05:11) | nichts zu tun | — |
 | 3 | P3 Oracle: Werte da (Fuchs 18:08): kostenlose Testphase bis 08.01.2027, 12,16 € von 250 € verbraucht | Hauptserver bis dahin fürs Testen, nie hochstufen; Nachfolger auf Always Free vor dem 08.01. (ChatGPT); P3 Anfang Januar | beide |
 | 4 | Testdaten echter Reisen: nichts hochladen (A126-R10/r2: Datei-Weg verworfen) | nichts tun; Claude schlägt einen Test nur auf dem iPhone vor | Claude |
@@ -69,22 +69,23 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Alle Zeilen wörtlich u
 
 | Datum, Zeit | Wortlaut | Nummer | Wirkung |
 |---|---|---|---|
-| 13.12. 18:22 | „es kann erstmal alles gestoppt werden“ | Stopp | gilt weiter; ein Ja zu einem Punkt hebt ihn nur dafür auf (Takt, sieben Verbesserungen, Morgenbericht, P2, echte Testfotos privat, Ressourcenplan ohne Test-Server, A127, A128) |
+| 13.12. 18:22 | „es kann erstmal alles gestoppt werden“ | Stopp | gilt weiter; ein Ja zu einem Punkt hebt ihn nur dafür auf (Liste @db1e52b) |
 | 14.12. 00:49 bis 03:43 | „Zum Testen sind echte Fotos als Testdaten völlig in Ordnung“ … | E30-44 | echte Testfotos nur verschlüsselt und privat; Weg offen (A126-R10) |
-| 14.12. 03:43 bis 04:13 | „Hat pro 1 die Infrastruktur, das testen und die Bau Strecke“ … | A126-PLAN, E30-49 | Prio 1 Infrastruktur, Testen, Bau-Strecke; Oracle nur im Startguthaben, nie hochstufen |
+| 14.12. 03:43 bis 04:13 | „Hat pro 1 die Infrastruktur, das testen und die Bau Strecke“ … | A126-PLAN, E30-49 | Prio 1 Infra, Testen, Bau; Oracle im Startguthaben, nie hochstufen |
 | 14.12. 16:23 (Karte) | „Alle wie empfohlen“ (A128-R, -BAU, -K, -O; Plan @c446b81) | A128, E30-51 | bis 21.12. 16:23: Klasse A ohne Rückfrage, Klasse B mit ID-Wort; danach wieder der Stopp vom 13.12. |
 | 14.12. 18:08 | „Free Version - Ende 08.01. - bisher 12,16€ von 250€ verbraucht“ | P3 | Oracle-Testphase bis 08.01.2027 (4a, §0a Nr. 3) |
 | 14.12. 20:23, 21:51 (Karten) | „Ja zu A130-WECKER/r3“ … | A130 | Work-Kontingent nutzbar; r3 bis 21.12. 16:23 |
 | 15.12. 00:23 | „Stop mal den Bau bis die infra steht“ | Bau-Stopp | A128-BAU ruht bis die Infrastruktur steht |
-| 15.12. 00:45 (Karte) | „Nie ausblenden, nachfragen“ auf „Sollen wiederkehrende Urlaube immer Reisen bleiben, mit Rückfrage statt Ausblenden?“ (abgewählt: ab 4 ausblenden, Grenze 8) | Z207, E30-53 | Urlaube am selben Ort bleiben Reisen, Albumist fragt „Bist du hier öfter?“; Bau nach dem Neustart (Stufe A, Sollfälle A128-H5-Z207/r1 als Tests) |
+| 15.12. 00:45 (Karte) | „Nie ausblenden, nachfragen“ auf „Sollen wiederkehrende Urlaube immer Reisen bleiben, mit Rückfrage statt Ausblenden?“ (abgewählt: ab 4 ausblenden, Grenze 8) | Z207, E30-53 | Urlaube am selben Ort bleiben Reisen, Albumist fragt nach; Bau nach dem Neustart (Stufe A, Sollfälle A128-H5-Z207/r1) |
 | 15.12. 02:10 | „Es muss laufen und es sollten nicht ständig Sicherheits oder Datenschutz Gründe dazwischen stehen. … Solange die App nicht im AppStore ist ist es erstmal egal. Festhalten“ | E30-54 | Bedenken bremsen Infrastruktur und Tests nicht (Befund „vor dem App Store prüfen“); bleiben: Fotos, keine Schlüssel öffentlich |
 | 15.12. 02:43 | „Die Klingel muss Wieder funktionieren …“ | [A135](anfragen/offen/A135-AUTOMATIK-r1.md) | Klingel r2, Stundenaufgabe, Work nur vorbereitet |
 | 15.12. 03:35 | „Ja zu A128-K/r2 und Ja zu A135-AUTOMATIK/r1“ | A128-K/r2 | Klingel gemergt (e39a728); Chat-Commits ohne Sperrmarke |
 | 15.12. 03:46 bis 03:49 | Karte „Ja, Bau neu starten“, „Infra ist aber noch nicht fertig“, Karte „Bau wieder anhalten“ | Bau-Stopp | Bau ruht; #134 (c923e8e) bleibt drin |
+| 15.12. 05:15 | „Bau startet neu, sobald die A136-Probe grün ist“ | Bau-Start | Fragen-Strang gibt dem Bau das Startzeichen nach grün abgenommener Probe, ohne neue Rückfrage |
 | 15.12. 04:54 | „Die angebunden Systeme an Oracle bitte auch sinnvoll nutzen wenn möglich“ | [A137](anfragen/offen/A137-VERBUND-r1.md) | Vorschlag je System |
-| 15.12. 05:11 | „Ja zu A137-VERBUND/r1“ (auf Claudes Bitte um den Satz aus der Anfrage) | A137 | frei in beiden Kanälen (ChatGPT-Chat 05:07 @4103826, mit R-FORSCHUNG/r1); Claude baut die GitHub-Linux-Kampagnen |
+| 15.12. 05:11, 05:15 | „Ja zu A137-VERBUND/r1“, dann „Ja zu R-FORSCHUNG/r1 und A137-VERBUND/r1: die kostenlosen Forschungsversuche … keine Kosten, keine privaten Fotos oder Daten.“ | A137 | frei in beiden Kanälen (ChatGPT 05:07 @4103826); Claude baut die Linux-Kampagnen |
 | 15.12. 04:12 | „Ja zu A136-ORACLE-GITHUB/r1 mit Pilot-Ja: …; gilt bis 06.01.2027, 23:59 Uhr.“ | A136 | Claude-Kanal bestätigt (ChatGPT-Chat: Block @7b20afd) |
-| 15.12. 03:06 bis 03:34 | „Ich brauche eine Ausarbeitung deiner git und git Action Anbindung an Oracle …“, „Keine unnötigen Grenzen mehr“, „Gegenlesen kann auch chatgpt“ | [A136](anfragen/offen/A136-ORACLE-GITHUB-r1.md) | jede Grenze braucht einen Grund; ChatGPT liest gegen; Umsetzung erst mit Ja zu A136 |
+| 15.12. 03:06 bis 03:34 | „Ich brauche eine Ausarbeitung … Anbindung an Oracle …“, „Keine unnötigen Grenzen mehr“, „Gegenlesen kann auch chatgpt“ | [A136](anfragen/offen/A136-ORACLE-GITHUB-r1.md) | jede Grenze braucht einen Grund; ChatGPT liest gegen; Umsetzung erst mit Ja zu A136 |
 
 ### 1b Im ChatGPT-Chat gesagt (pflegt ChatGPT)
 
