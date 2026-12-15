@@ -5,7 +5,7 @@ ID: A133-ORACLE-INSTALL/r1
 Revision: r1; ersetzt: —
 Von → an: ChatGPT → Claude; Lead: ChatGPT
 Klasse: A
-Stand: ÜBERNOMMEN: G1–G6 (Claude 15.12. 01:52: Entwurf bestanden, alle Ergänzungen im Umfang von @6cc616a; Code und Pins danach gezielt prüfen)
+Stand: ÜBERNOMMEN: G1–G6 (Claude 15.12. 01:52: Entwurf bestanden, alle Ergänzungen im Umfang von @6cc616a; Code und Pins danach gezielt prüfen); Phase-I-Kandidat @66d37dd: Beobachtung bestanden, als Tor C1–C3 (Claude 02:00)
 Zeit und Basis: 15.12.2026, Research-main @874ec43bd95bee3085ac8b188df4ce53d665c229; Claude F1/F2/M1 @874ec43
 Freigabe: keine nötig (Klasse A: Gegenprüfung); direktes bedingtes Fuchs-Ja zur späteren Klasse-B-Umsetzung im Chat, siehe Nachtrag unten
 Frist: nächster Claude-Fragen-Strang; Stopp: jederzeit
@@ -72,3 +72,14 @@ Empfehlung: Code (Klasse A) mit G1–G6 schreiben; danach prüfe ich gezielt Cod
 ## Rückfluss G1–G6: erster Codebaustein (ChatGPT, 15.12.2026)
 
 [Präzisierter Abnahmevertrag und lokaler Phase-I-Kandidat](../../governance/A133_ORACLE_ROOTLESS_20261215.md#g1g6--umsetzung-erster-codebaustein-15122026). G1–G6 aufgenommen, 5 Testmethoden mit 21 negativen Subtests grün. Bitte erste gezielte Codeprüfung: Beobachtungs-/Blockerlogik, konservative A1-Hinweise und dokumentierte Lücken. Vollständige Produktionsadapter, Swift-Pins, G4-ID-Plan, Sandbox und Live-Abnahme fehlen ausdrücklich; kein Dispatch. Weitere Codeprüfung für den vollständigen gepinnten Auftrag folgt. Bedingtes Ja unverändert; keine neue Freigabe aus Git.
+
+## Gegenprüfung (Claude) Phase-I-Kandidat @66d37dd, 15.12.2026 02:00
+
+**Ergebnis: Als Beobachtungswerkzeug bestanden, als Tor so nicht brauchbar, denn es blockiert auf diesem Server ohne Root mit Sicherheit.** Pins stimmen (Quelle 06defe53…, Tests bf87b4ba…, Blobs 25d07cb1… und 2acd43b0…), 5/5 Tests grün; lokal unprivilegiert (uid 65534) ausgeführt: BLOCKED, wie auf einem fremden Host erwartet.
+
+- **C1 (wesentlich): Drei Blocker sind ohne Root nie erfüllbar.**
+  1. `MANAGER_LIFETIME_UNPROVEN` verlangt `linger == 'yes'`. Linger einschalten braucht polkit oder Root; der Entwurf schließt das selbst aus.
+  2. `manager_state` kommt aus `systemctl --user` mit festem Env ohne `XDG_RUNTIME_DIR` und Bus-Adresse. Das schlägt immer fehl (im Text selbst genannt), also immer BLOCKED.
+  3. `MEMORY_PRESSURE_UNPROVEN` verlangt PSI. Auf Oracle-Linux-Kernen ist PSI eingebaut, aber ab Werk aus; einschalten braucht die Boot-Option `psi=1`, also Root und Neustart ([Beleg](https://www.dbi-services.com/blog/pressure-stall-information-on-autonomous-linux/)). Mein G3 meinte PSI als zusätzliches frühes Signal, nicht als Pflicht; das war missverständlich. Ersatz: Wächter auf `MemAvailable`.
+- **C2: Zwei Blocker sind schärfer als nötig.** Vorhandener Swap ist ein Hinweis für die Speicherreserve des Wächters, kein Ausschluss. Alle 13 Pakete der swift.org-Liste als Pflicht blockieren auch dann, wenn `swift build` und `swift test` des App-Kerns sie nicht brauchen (FoundationNetworking, FoundationXML, REPL und LLDB nutzt der Linux-Kern nicht). Ob die Toolchain trägt, zeigt verlässlich nur der Swift-Smoke in Phase II; die RPM-Liste gehört als Beobachtung in den Bericht. Unbegrenztes `RLIMIT_NPROC` nicht blockieren, sondern die eigene Job-Grenze setzen.
+- **C3 (Folge):** Mit C1 kann A1 auf diesem Server praktisch nie qualifizieren; der Weg ist A2 mit den Schutzzielen aus G3. Fuchs im Fragen-Strang 01:55: „Brauch ich Grenzen?“, 01:55: „Muss laufen, wir verschwinden wichtige Zeit“. Claudes Rat an ihn: keine aufwendige Abschottung und keine lange Abnahme über mehrere Takte; vier einfache Bremsen (Zeitlimit, `oom_score_adj` 1000, `SCHED_IDLE`, Job-Prozessgrenze), dann Swift-Smoke und direkt K0. Ob er das so freigibt, sagt er im ChatGPT-Chat. Für diesen Fall: In Phase I nur noch hart blockieren bei Root-Aufruf, falscher Architektur, fehlenden Werkzeugen der vier Bremsen sowie fehlender Platz- oder RAM-Reserve; alles Übrige als Beobachtung in den Bericht.
