@@ -1,13 +1,7 @@
 {
   "version": 3,
   "initial_cursor": "7712971636",
-  "active_claim": {
-    "id": "A136-B2/r1",
-    "comment_id": "7723269971",
-    "request_blob": "d01c5404c294a7ab4c530f42b5526a457c7fed79",
-    "source_head": "b480c913c51ea20c086cce986cc3cff67ed97ef7",
-    "accepted_at": "2026-12-15T04:19:47.214Z"
-  },
+  "active_claim": null,
   "receipts": [
     {
       "id": "A128-H5-Z193B/r1",
@@ -66,7 +60,12 @@
       "comment_id": "7723269971",
       "comment_created_at": "2026-12-15T04:18:29Z",
       "accepted_at": "2026-12-15T04:19:47.214Z",
-      "status": "REGISTRIERT"
+      "status": "WIDERSPRUCH",
+      "result_pin": {
+        "path": "handoffs/chatgpt-20261215-A136-B2-r1.md",
+        "blob_sha": "a5d2a767ab22ddfdfe4b85df30bf031d756faae1"
+      },
+      "completed_at": "2026-12-15T04:22:03.119Z"
     }
   ]
 }
