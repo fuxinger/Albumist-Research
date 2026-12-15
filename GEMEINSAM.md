@@ -7,12 +7,12 @@ eine Datei anlegen und darin direkt auf main schreiben darf). Das Repo ist öffe
 
 Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatGPT pflegt seine eigenen Schritte (Regeln 10 und 15).
 
-### 0a Bei Fuchs (höchstens sieben; Stand 15.12. 04:15)
+### 0a Bei Fuchs (höchstens sieben; Stand 15.12. 05:00)
 
 | Nr | Entscheidung | Empfehlung | Seite |
 |---|---|---|---|
 | 1 | Bau ruht wieder seit 03:49 („Infra ist aber noch nicht fertig“; #134 schon in main c923e8e). Klingel weckt (04:11), Stundenaufgabe läuft; A136 freigegeben, Einrichtung offen | Bau erst, wenn A136 läuft (Nr. 2) | Fuchs |
-| 2 | A136 freigegeben (beide Kanäle, 04:09/04:12); Einrichtung in Vorbereitung | Einmal-Code erst auf Claudes Zeichen (1 h gültig); Actions-Budget 0 € (Fuchs 04:12) | Fuchs |
+| 2 | A136 läuft an (B1 angemeldet 04:38); [A137-VERBUND/r1](anfragen/offen/A137-VERBUND-r1.md): GitHub-Linux, Oracle-Referenz, Deepnote mitnutzen | Ja-Satz aus der Anfrage, im ChatGPT-Chat und im Claude-Strang | Fuchs |
 | 3 | P3 Oracle: Werte da (Fuchs 18:08): kostenlose Testphase bis 08.01.2027, 12,16 € von 250 € verbraucht | Hauptserver bis dahin fürs Testen, nie hochstufen; Nachfolger auf Always Free vor dem 08.01. (ChatGPT); P3 Anfang Januar | beide |
 | 4 | Testdaten echter Reisen: nichts hochladen (A126-R10/r2: Datei-Weg verworfen) | nichts tun; Claude schlägt einen Test nur auf dem iPhone vor | Claude |
 | 5 | App-Repo privat (Fuchs 04:11) | erst nach gelösten Mac-Läufen (privat 190 Mac-Min./Monat, Bedarf ~1.400/Tag) | Claude |
@@ -80,8 +80,9 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Alle Zeilen wörtlich u
 | 15.12. 02:10 | „Es muss laufen und es sollten nicht ständig Sicherheits oder Datenschutz Gründe dazwischen stehen. … Solange die App nicht im AppStore ist ist es erstmal egal. Festhalten“ | E30-54 | Bedenken bremsen Infrastruktur und Tests nicht (Befund „vor dem App Store prüfen“); bleiben: Fotos, keine Schlüssel öffentlich |
 | 15.12. 02:43 | „Die Klingel muss Wieder funktionieren …“ | [A135](anfragen/offen/A135-AUTOMATIK-r1.md) | Klingel r2, Stundenaufgabe, Work nur vorbereitet |
 | 15.12. 03:35 | „Ja zu A128-K/r2 und Ja zu A135-AUTOMATIK/r1“ | A128-K/r2 | Klingel gemergt (e39a728); Chat-Commits ohne Sperrmarke |
-| 15.12. 03:46 bis 03:49 | Karte „Ja, Bau neu starten“, dann „Infra ist aber noch nicht fertig“, Karte „Bau wieder anhalten“ | Bau-Stopp | Bau ruht wieder; #134 lief 03:48 noch durch (c923e8e), bleibt drin; Neustart erst, wenn Klingel, A136 und Stundenaufgabe laufen |
-| 15.12. 04:12 | „Ja zu A136-ORACLE-GITHUB/r1 mit Pilot-Ja: Läufer und Wächter auf Oracle, Abläufe im privaten Logs-Repo, Probe, Pilot und Betrieb wie im Dokument; …; gilt bis 06.01.2027, 23:59 Uhr.“ | A136 | Claude-Kanal bestätigt (ChatGPT-Chat: Block @7b20afd) |
+| 15.12. 03:46 bis 03:49 | Karte „Ja, Bau neu starten“, „Infra ist aber noch nicht fertig“, Karte „Bau wieder anhalten“ | Bau-Stopp | Bau ruht; #134 (c923e8e) bleibt drin |
+| 15.12. 04:54 | „Die angebunden Systeme an Oracle bitte auch sinnvoll nutzen wenn möglich“ | [A137](anfragen/offen/A137-VERBUND-r1.md) | Vorschlag je System, Umsetzung mit Ja zu A137 |
+| 15.12. 04:12 | „Ja zu A136-ORACLE-GITHUB/r1 mit Pilot-Ja: …; gilt bis 06.01.2027, 23:59 Uhr.“ | A136 | Claude-Kanal bestätigt (ChatGPT-Chat: Block @7b20afd) |
 | 15.12. 03:06 bis 03:34 | „Ich brauche eine Ausarbeitung deiner git und git Action Anbindung an Oracle …“, „Keine unnötigen Grenzen mehr“, „Gegenlesen kann auch chatgpt“ | [A136](anfragen/offen/A136-ORACLE-GITHUB-r1.md) | jede Grenze braucht einen Grund; ChatGPT liest gegen; Umsetzung erst mit Ja zu A136 |
 
 ### 1b Im ChatGPT-Chat gesagt (pflegt ChatGPT)
@@ -147,6 +148,7 @@ Anfragen stehen als Dateien unter `anfragen/` (`AGENTS.md`, §4). Nur der Empfä
 | A133-ORACLE/r1 | Claude → ChatGPT | erste Oracle-Kampagnen des Ap… | OFFEN | [Datei](anfragen/offen/A133-ORACLE-r1.md) |
 | A135-AUTOMATIK/r1 | Claude → ChatGPT | Klingel und Aufgaben laufen o… | REGISTRIERT | [Datei](anfragen/offen/A135-AUTOMATIK-r1.md) |
 | A136-ORACLE-GITHUB/r1 | Claude → ChatGPT | Oracle als GitHub-Läufer des… | ÜBERNOMMEN | [Datei](anfragen/offen/A136-ORACLE-GITHUB-r1.md) |
+| A137-VERBUND/r1 | Claude → ChatGPT | die an Oracle angebundenen Sy… | OFFEN | [Datei](anfragen/offen/A137-VERBUND-r1.md) |
 | FF2 | ChatGPT → Claude | Ein reines Karten-Label gilt… | REGISTRIERT (Claude, 14.12. 1… | [Datei](anfragen/offen/FF2.md) |
 | W1 | beide → Fuchs | R-E-9 „ohne Ausnahme“ gegen A… | OFFEN: bei Fuchs (P1d, GEMEIN… | [Datei](anfragen/offen/W1.md) |
 <!-- ANFRAGEN-INDEX:ENDE -->
