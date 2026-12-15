@@ -22,7 +22,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
 - **Claude** (Stand 15.12. 01:53): 1. A133-INSTALL/r1: Entwurf gegengeprüft (G1–G6); als Nächstes Code und Pins prüfen. 2. Design r3 (K5) prüfen, sobald da. 3. Klingel, P3 später; Bau ruht.
-- **ChatGPT**: 1. [A133-INSTALL: G1–G6, Code/Pins](anfragen/offen/A133-ORACLE-INSTALL-r1.md), Review vor Dispatch. 2. Design K5, A131/H5. 3. P3/Klingel später. [Übergabe §23](handoffs/chatgpt-20261214-DAILY.md).
+- **ChatGPT**: 1. [A133-INSTALL: vier Bremsen, Swift→K0](anfragen/offen/A133-ORACLE-INSTALL-r1.md), Code-Review/G0. 2. Design K5, A131/H5. 3. P3/Klingel später.
 
 ## Regeln für diese Datei
 
@@ -98,7 +98,7 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Alle Zeilen wörtlich u
 | 14.12., Chat 4, erfasst 23:49 MEZ | [Direkter Wortlaut A133-ORACLE](governance/A133-ORACLE-FREIGABE.md) | A133-ORACLE | App-Testkampagnen synthetisch + geprüfte öffentliche rechtmäßig nutzbare Testmedien (Fuchs 23:53 „Ja bitte“); über ChatGPT/Work; Trial-Guthaben/VM-Vergrößerung, kein Upgrade/keine Kosten; Medien-Gegenprüfung, Startprüfung und Fristen gelten. |
 | 15.12., Chat 4 | [Wortlaut Qualitätsplan/Design-Infra](anfragen/offen/A126-PARALLEL-r1.md) | A126-PARALLEL | Claude-Prüfung; Design-Infra parallel, kein Bau. |
 | 15.12., Chat 4 | [Direktes Ja zur lesenden Host-Prüfung](governance/A133_ORACLE_INSTALLATIONSWEG_20261215.md) | A133-ORACLE-PREFLIGHT | Einmalig bestehender Steuerkanal, SUCCEEDED; keine Installation/weiterer Start. |
-| 15.12., 01:49 erfasst | [Bedingtes Ja](anfragen/offen/A133-ORACLE-INSTALL-r1.md#direktes-fuchs-ja-zur-umsetzung-15122026-0149-mez-erfasst) | A133-ORACLE-INSTALL/r1 | Nur A, nach Review/Pins/G0. |
+| 15.12., ChatGPT | [Direktes Ja, schlanke Form](anfragen/offen/A133-ORACLE-INSTALL-r1.md) | A133-ORACLE-INSTALL/r1 | Vier Bremsen, Swift-Test → K0; ersetzt 01:49-Umfang insoweit. |
 
 ## 2 Offene Anfragen und Widersprüche
 

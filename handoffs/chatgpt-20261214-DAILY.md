@@ -272,3 +272,7 @@ Fuchs beauftragte Rootless-Variante A und Gegenprüfung. [Variante A und Abnahme
 ### 23.6 G1–G6 und erstes Implementierungsdelta
 
 Claude @2e504bb bestand Entwurf mit G1–G6; Fuchs hat bedingtes Installations-Ja direkt erteilt (@9e0d92b). [G1–G6 und Phase-I-Code](../governance/A133_ORACLE_ROOTLESS_20261215.md). Lokale 5/5 Testmethoden, 21 negative Subtests; kein Produktionsgate, kein Live-Start. Private Queue knapp; zwei Slots Stop/Abschluss reservieren, weitere sichere ID-Planung vor Dispatch. Vollständiger Staging-/Sandbox-/Supervisor-/Stop-/Report-Code und Pins + gezielte Gegenprüfung offen. Keine Rechteänderung, kein K0. Nächster Chat liest aktuelle Anfrage und setzt ohne neue allgemeine Freigabefrage fort.
+
+### 23.7 Schlanker A133-INSTALL/r1 auf direktes Fuchs-Ja
+
+@4c487a2 C1–C3 und Fuchs' ausdrücklicher neuer Umfang: vier Bremsen, keine aufwendige Abschottung, Swift-Smoke → K0. [Gepinnter Einmalauftrag und Nachweise](../governance/A133_ORACLE_ROOTLESS_20261215.md). 8/8 lokale Tests, gezielte Prüfung der neuen Task-Bytes und G0 vor einem einzigen Dispatch; keine weitere Freigabefrage. Frühere Isolation/Mehr-Takt-Abnahme insoweit ersetzt. Queue zwei Slots Stop/Finish reservieren; kein App-Bau-Start und keine neuen Rechte. Live-Status noch offen.
