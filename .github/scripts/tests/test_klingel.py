@@ -131,17 +131,21 @@ class EchteDateien(unittest.TestCase):
         self.assertEqual({x.day for x in laeufe}, set(range(14, 22)))
 
     def test_ausloeser_push_auf_main_zeitplan_und_start_von_hand(self):
-        # r2: Push nur auf main und nur mit den Pfaden, die klingel.py liest; kein PR-Auslöser (fremder Code).
+        # r3: Push auf main und auf die Zweige chatgpt/** und codex/**, ohne Pfadfilter (eine Lieferung auf einem Zweig
+        # kann jede Datei betreffen); kein PR-Auslöser (fremder Code). Der Lauf holt immer main und rechnet mit dessen Code.
         ablauf = self.lies(".github/workflows/klingel.yml")
         kopf = ablauf.split("\npermissions:")[0]
         push = re.search(r"^  push:.*\n((?:    .*\n|      .*\n)+)", kopf, flags=re.M).group(1)
-        self.assertIn("branches: [main]", push)
-        pfade = re.findall(r"^      - '([^']+)'", push, flags=re.M)
-        self.assertEqual(pfade, ["GEMEINSAM.md", "AGENTS.md", "anfragen/**", klingel.STOPP_DATEI, klingel.FREIGABE_DATEI])
+        self.assertIn("branches: [main, 'chatgpt/**', 'codex/**']", push)
+        self.assertNotIn("paths", push)
         self.assertNotIn("pull_request", kopf)
         self.assertNotIn("issue_comment", kopf)
         self.assertIn("default: true", kopf)        # Start von Hand ist trocken, wenn niemand es ändert
-        self.assertIn("if: github.ref == 'refs/heads/main'", ablauf)
+        self.assertIn("if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/chatgpt/') || "
+                      "startsWith(github.ref, 'refs/heads/codex/')", ablauf)
+        checkout = ablauf.split("actions/checkout@")[1].split("- name:")[0]
+        self.assertIn("ref: main", checkout)
+        self.assertIn("fetch-depth: 0", checkout)    # bringt alle Zweige als origin/* mit
         warten = ablauf.index("sleep 60")
         self.assertLess(warten, ablauf.index("python3 .github/scripts/klingel.py"))
         self.assertIn("if: github.event_name == 'push'", ablauf[:warten])
@@ -664,6 +668,88 @@ class Lauf(RepoBasis):
             werte = dict(umgebung) if ende is None else dict(umgebung, PILOT_ENDE=ende)
             with mock.patch.dict(os.environ, werte, clear=True), mock.patch("builtins.print"):
                 self.assertEqual(klingel.main(), 1)
+
+
+class Zweige(RepoBasis):
+    """r3 (Fuchs 15.12.2026 10:27): neue Commits auf ChatGPT-Zweigen wecken Claude, auch ohne Änderung auf main."""
+
+    def fake(self, *args, **kwargs):
+        return FakeGitHub(*args, cwd=self.d, **kwargs)
+
+    def zweig(self, name, datum="2026-12-15T10:30:00+01:00", basis="main", datei="research/x.md"):
+        """Commit auf einem Zweig, dann als origin/<name> sichtbar wie nach dem Checkout mit voller Geschichte."""
+        self.git("checkout", "-q", "-B", name, basis)
+        self.schreibe(datei, f"{name} {datum}\n")
+        sha = self.commit(f"Lieferung auf {name}", CHATGPT, datum=datum)
+        self.git("update-ref", f"refs/remotes/origin/{name}", sha)
+        self.git("checkout", "-q", "main")
+        return sha
+
+    def test_neuer_zweig_weckt_und_traegt_die_koepfe(self):
+        sha = self.zweig("chatgpt/a137-ref")
+        gh = self.fake(f"klingel-start: {self.start}")
+        self.assertIn("gesendet", klingel.lauf(gh, 1, cwd=self.d, jetzt=JETZT))
+        text = gh.gesendet[0]
+        self.assertIn(f"- Zweig chatgpt/a137-ref: 1 Commit(s) nicht auf main, Kopf @{sha[:7]}", text)
+        self.assertIn(f"klingel-zweige: chatgpt/a137-ref={sha}", text)
+        self.assertTrue(text.endswith(f"klingel-stand: {self.start}"))
+        self.assertEqual(klingel.merkpunkt(gh.liste, ""), self.start)       # Merkpunkt von main bleibt lesbar
+        self.assertIn("nichts für Claude", klingel.lauf(gh, 1, cwd=self.d, jetzt=JETZT))
+        self.assertEqual(len(gh.gesendet), 1)
+
+    def test_bewegter_zweig_weckt_wieder_aber_nicht_sofort(self):
+        self.zweig("codex/a136")
+        gh = self.fake(f"klingel-start: {self.start}")
+        klingel.lauf(gh, 1, cwd=self.d, jetzt=JETZT)
+        neu = self.zweig("codex/a136", datum="2026-12-15T10:45:00+01:00", basis="codex/a136", datei="research/y.md")
+        self.assertIn("nur Zweige neu", klingel.lauf(gh, 1, cwd=self.d, jetzt=JETZT))
+        spaeter = JETZT + dt.timedelta(minutes=11)
+        self.assertIn("gesendet", klingel.lauf(gh, 1, cwd=self.d, jetzt=spaeter))
+        self.assertIn(f"- Zweig codex/a136: 1 Commit(s) nicht auf main, Kopf @{neu[:7]}", gh.gesendet[-1])
+        self.assertEqual(len(gh.gesendet), 2)
+
+    def test_erster_lauf_nach_r3_meldet_keine_alten_zweige(self):
+        self.zweig("chatgpt/alt", datum="2026-12-15T08:30:00+01:00")       # älter als der Merkpunkt (09:00)
+        gh = self.fake(f"klingel-start: {self.start}")
+        self.assertIn("nichts für Claude", klingel.lauf(gh, 1, cwd=self.d, jetzt=JETZT))
+        self.assertEqual(gh.gesendet, [])
+
+    def test_zweig_schon_auf_main_und_fremde_zweige_wecken_nicht(self):
+        sha = self.zweig("chatgpt/fertig")
+        self.git("merge", "-q", "--ff-only", sha)
+        self.zweig("feature/fremd")
+        gh = self.fake(f"klingel-start: {sha}")
+        self.assertIn("nichts für Claude", klingel.lauf(gh, 1, cwd=self.d, jetzt=JETZT))
+        self.assertEqual(klingel.zweig_koepfe(self.d), {"chatgpt/fertig": sha})
+
+    def test_main_und_zweig_in_einem_weckruf(self):
+        self.schreibe("anfragen/offen/A301.md", anfrage("A301", "ChatGPT", "Claude"))
+        kopf = self.commit("Anfrage", CHATGPT, datum="2026-12-15T10:10:00+01:00")
+        sha = self.zweig("chatgpt/teil", datum="2026-12-15T10:20:00+01:00")
+        gh = self.fake(f"klingel-start: {self.start}")
+        self.assertIn("gesendet", klingel.lauf(gh, 1, cwd=self.d, jetzt=JETZT))
+        text = gh.gesendet[0]
+        self.assertIn("Klingel: 2 Lieferung(en)", text)
+        self.assertLess(text.index("A301"), text.index("chatgpt/teil"))     # älteste zuerst
+        self.assertIn(f"klingel-zweige: chatgpt/teil={sha}", text)
+        self.assertTrue(text.endswith(f"klingel-stand: {kopf}"))
+
+    def test_gleicher_main_kopf_aber_neuer_zweig_ist_kein_doppel(self):
+        sha = self.zweig("chatgpt/neu")
+        alt = [{"body": f"Klingel: 1 Lieferung(en)\nklingel-zweige: -\nklingel-stand: {self.start}",
+                "created_at": "2026-12-15T07:00:00Z", "user": {"login": klingel.BOT}}]
+        gh = self.fake(kommentare=alt)
+        self.assertIn("gesendet", klingel.lauf(gh, 1, cwd=self.d, jetzt=JETZT))
+        self.assertIn(f"chatgpt/neu={sha}", gh.gesendet[0])
+
+    def test_zeilen_lesen(self):
+        k = [{"body": "klingel-zweige: chatgpt/a=" + "1" * 40 + " codex/b=" + "2" * 40 + " kaputt=3",
+              "created_at": "2026-12-15T07:00:00Z", "user": {"login": klingel.BOT}},
+             {"body": "klingel-zweige: chatgpt/x=" + "4" * 40, "created_at": "2026-12-15T07:00:00Z",
+              "user": {"login": "fuxinger"}}]
+        self.assertEqual(klingel.zweige_bekannt(k), {"chatgpt/a": "1" * 40, "codex/b": "2" * 40})
+        self.assertIsNone(klingel.zweige_bekannt([]))
+        self.assertEqual(klingel.zweige_zeile({}), "klingel-zweige: -")
 
 
 class EinSendeweg(RepoBasis):

@@ -9,6 +9,10 @@
 # main eine Sperrmarke trug). Klingeln nur, solange der
 # Block gilt, sein Ende und PILOT_ENDE nicht vorbei sind und die SHA-256 im Block zu klingel.py und dieser Datei passen.
 # Bremsen: Datei KLINGEL_STOPP auf main; ganz ohne Läufe: Ablauf in GitHub deaktivieren oder Datei entfernen.
+# r3 (Fuchs 15.12.2026 10:27 im Claude-Strang: „Ja zu A128-K/r3: Klingel meldet auch neue Commits auf ChatGPT-Zweigen“):
+# Auslöser auch jeder Push auf chatgpt/** und codex/**, ohne Pfadfilter. GitHub nimmt bei einem Push die Ablauf-Datei des
+# gepushten Zweigs: Zweige, die vor r3 abzweigten, wecken erst beim nächsten Lauf von main (jeder Push auf main ohne
+# Sperrmarke, auch die Stundenaufgabe des ChatGPT-Chats). Der Lauf holt immer main und rechnet nur mit dessen Code.
 # cron kennt kein Jahr: Nach dem Pilot entfernt ChatGPT diese Datei (Pflicht im Block), außer Fuchs verlängert mit neuem
 # Block. Jeder Start von Hand ist Klasse B (Fuchs' Wort mit ID). Ein Push-Lauf wartet erst 60 Sekunden, damit mehrere
 # Commits einer Sitzung zusammen ankommen; ein dabei ersetzter wartender Lauf sperrt nicht (klingel.py, Schritt 7).
@@ -16,14 +20,8 @@
 # grün endet; ein Re-run ohne Neustart sendet nie und endet rot. Dafür liest die Klingel die eigenen Läufe (actions: read).
 name: Klingel A128-K
 on:
-  push:                            # r2: Ereignis statt Zeitplan; nur main und nur, was klingel.py liest
-    branches: [main]
-    paths:
-      - 'GEMEINSAM.md'
-      - 'AGENTS.md'
-      - 'anfragen/**'
-      - 'KLINGEL_STOPP'
-      - 'automationen/klingel-FREIGABE.md'
+  push:                            # r3: main und die Zweige von ChatGPT und Work, jede Datei
+    branches: [main, 'chatgpt/**', 'codex/**']
   schedule:                        # Rückfall, falls ein Push-Lauf ausbleibt
     # Pilot-Fenster bis 21.12.2026, 16:23 deutscher Zeit (= 15:23 UTC): letzter geplanter Lauf 21.12. 15:22 UTC.
     - cron: '7,22,37,52 * 14-20 12 *'
@@ -49,7 +47,7 @@ concurrency:
   cancel-in-progress: false        # Läufe stehen hintereinander an, keiner bricht einen anderen ab
 jobs:
   klingel:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/chatgpt/') || startsWith(github.ref, 'refs/heads/codex/')
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -58,7 +56,8 @@ jobs:
         run: sleep 60
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0
+          ref: main                    # r3: auch bei einem Push auf einen Zweig nur der Code von main
+          fetch-depth: 0               # volle Geschichte, alle Zweige als origin/*
           persist-credentials: false
       - name: Prüfen und, wenn etwas für Claude da ist, klingeln
         env:

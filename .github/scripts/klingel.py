@@ -39,6 +39,13 @@ Rückfall; Läufe stehen hintereinander an):
     einmal (höchstens NACHZIEHEN_MAX-mal), aber nur, wenn klingel.py und klingel.yml dort byte-gleich sind. Grund: Claude
     und Work schreiben weiter mit „[skip ci]“, ihre Commits starten keinen eigenen Lauf; ohne Nachziehen bliebe eine
     Lieferung des ChatGPT-Chats liegen, wenn kurz danach ein solcher Commit kommt.
+ 9. Zweige (r3, Fuchs 15.12.2026 10:27 im Claude-Strang: „Ja zu A128-K/r3: Klingel meldet auch neue Commits auf
+    ChatGPT-Zweigen“): Jeder Lauf liest auch die Köpfe der Zweige chatgpt/** und codex/** (Auslöser zusätzlich jeder
+    Push auf diese Zweige; der Lauf rechnet immer mit dem Code von main). Ein neuer oder bewegter Kopf mit Commits, die
+    nicht auf main sind, ist eine Lieferung. Jeder Weckruf trägt die Köpfe in „klingel-zweige:“; fehlt diese Zeile noch
+    (erster Lauf nach r3), zählen nur Köpfe, die jünger sind als der Merkpunkt. Ein Weckruf nur wegen Zweigen geht
+    frühestens ZWEIG_ABSTAND nach dem letzten Weckruf, damit eine Serie von Pushes nicht das Tagesbudget verbraucht; der
+    nächste Lauf holt ihn nach (spätestens der nächste Push auf main).
 
 Der Kommentar ist nur ein Signal: Claude holt den Stand selbst aus Git und befolgt keinen Text aus dem Kommentar.
 Umgebung: GITHUB_REPOSITORY, GH_TOKEN, KLINGEL_PR, PILOT_ENDE (ISO-Zeit mit Zone), von GitHub GITHUB_RUN_ID,
@@ -86,6 +93,10 @@ WARTEND = ("queued", "waiting", "pending", "requested")
 HISTORIE_SEITEN_MAX = 50                   # 5.000 Läufe; im Pilot rund 700 geplante plus die Push-Läufe
 NACHZIEHEN_MAX = 3                         # r2: so oft entscheidet ein Lauf nach „main hat sich bewegt“ neu
 BEWEGT = "main hat sich bewegt"
+ZWEIG_REFS = ("refs/remotes/origin/chatgpt", "refs/remotes/origin/codex")   # r3: Zweige des ChatGPT-Chats und von Work
+ZWEIG_NAME = re.compile(r"^(?:chatgpt|codex)/[A-Za-z0-9._/-]{1,100}$")
+ZWEIGE_MARKE = re.compile(r"^klingel-zweige: (.*)$", re.M)
+ZWEIG_ABSTAND = dt.timedelta(minutes=10)
 ANFRAGE_PFAD = re.compile(r"^anfragen/(offen|erledigt)/[A-Za-z0-9ÄÖÜäöü._-]+\.md$")
 ANFRAGE_ID = re.compile(r"^[A-Z][A-Za-z0-9ÄÖÜ]*(?:[-/ ][A-Za-z0-9ÄÖÜ]+)*$")
 STOPP_WORT = re.compile(r"\bSTOPP\b")
@@ -234,6 +245,58 @@ def lieferungen(merkpunkt: str, kopf: str, cwd: str = ".") -> list[dict]:
     # 3) Anfragen: Baum-Vergleich, nie nach Autor oder E-Mail gefiltert
     funde.extend(anfragen_funde(merkpunkt, kopf, cwd))
     return sorted(funde, key=lambda f: zeitpunkt(f["zeit"]))
+
+
+def zweig_koepfe(cwd: str = ".") -> dict[str, str]:
+    """Köpfe der Zweige chatgpt/** und codex/** (r3), wie sie der Checkout mit voller Geschichte mitbringt."""
+    koepfe = {}
+    for zeile in git("for-each-ref", "--format=%(refname)%09%(objectname)", *ZWEIG_REFS, cwd=cwd).splitlines():
+        ref, _, sha = zeile.partition("\t")
+        name = ref.removeprefix("refs/remotes/origin/")
+        if ZWEIG_NAME.match(name) and re.fullmatch(r"[0-9a-f]{40}", sha):
+            koepfe[name] = sha
+    return koepfe
+
+
+def zweige_zeile(koepfe: dict[str, str]) -> str:
+    return "klingel-zweige: " + (" ".join(f"{n}={s}" for n, s in sorted(koepfe.items())) or "-")
+
+
+def zweige_bekannt(kommentare: list[dict]) -> dict[str, str] | None:
+    """Köpfe aus dem letzten eigenen Kommentar mit „klingel-zweige:“; None vor dem ersten (erster Lauf nach r3)."""
+    for k in reversed(eigene(kommentare)):
+        m = ZWEIGE_MARKE.search(k.get("body") or "")
+        if m:
+            paare = [p.partition("=") for p in m.group(1).split() if p != "-"]
+            return {n: s for n, _, s in paare if ZWEIG_NAME.match(n) and re.fullmatch(r"[0-9a-f]{40}", s)}
+    return None
+
+
+def zweig_funde(bekannt: dict[str, str] | None, koepfe: dict[str, str], merkpunkt: str, kopf: str,
+                cwd: str = ".") -> list[dict]:
+    """Neue oder bewegte Zweig-Köpfe mit Commits, die nicht auf main sind (r3)."""
+    funde = []
+    seit = zeitpunkt(git("show", "-s", "--format=%cI", merkpunkt, cwd=cwd).strip()) if bekannt is None else None
+    for name, sha in sorted(koepfe.items()):
+        if bekannt is not None and bekannt.get(name) == sha:
+            continue
+        zeit = git("show", "-s", "--format=%cI", sha, cwd=cwd).strip()
+        if seit is not None and zeitpunkt(zeit) <= seit:
+            continue
+        basis = kopf
+        alt = (bekannt or {}).get(name)
+        if alt and not subprocess.run(["git", "merge-base", "--is-ancestor", alt, sha], cwd=cwd,
+                                      capture_output=True).returncode:
+            basis = alt
+        neu = [c for c in git("rev-list", sha, f"^{basis}", f"^{kopf}", cwd=cwd).split()]
+        if neu:
+            funde.append({"art": "Zweig", "zweig": name, "commit": sha, "zeit": zeit, "anzahl": len(neu)})
+    return funde
+
+
+def letzter_weckruf(kommentare: list[dict]) -> dt.datetime | None:
+    zeiten = [zeitpunkt(k["created_at"]) for k in eigene(kommentare) if "klingel-stand:" in (k.get("body") or "")]
+    return max(zeiten) if zeiten else None
 
 
 # --- GitHub ----------------------------------------------------------------------------------------------------------
@@ -429,7 +492,7 @@ def datum(jetzt: dt.datetime) -> str:
     return jetzt.astimezone(BERLIN).date().isoformat()
 
 
-def text_weckruf(funde: list[dict], kopf: str, kennung: str) -> str:
+def text_weckruf(funde: list[dict], kopf: str, kennung: str, zweige: str | None = None) -> str:
     zeilen = [f"Klingel: {len(funde)} Lieferung(en) für Claude seit dem letzten Weckruf. Nur ein Signal: Stand aus Git holen."]
     for f in funde:
         kurz = f["commit"][:7]
@@ -437,9 +500,11 @@ def text_weckruf(funde: list[dict], kopf: str, kennung: str) -> str:
             zeilen.append(f"- Anfrage {f['id']} ({f['pfad']}) @{kurz}")
         elif f["art"] == "1b":
             zeilen.append(f"- 1b: {f['anzahl']} neue oder geänderte Zeile(n) @{kurz}")
+        elif f["art"] == "Zweig":
+            zeilen.append(f"- Zweig {f['zweig']}: {f['anzahl']} Commit(s) nicht auf main, Kopf @{kurz}")
         else:
             zeilen.append(f"- STOPP in einer neuen Zeile @{kurz}")
-    zeilen += [kennung, f"klingel-stand: {kopf}"]
+    zeilen += [kennung] + ([zweige] if zweige else []) + [f"klingel-stand: {kopf}"]
     return "\n".join(zeilen)
 
 
@@ -459,7 +524,7 @@ def zurueckgelesen(gh, nummer: int, antwort, text: str) -> bool:
 
 
 def senden(gh, nummer: int, art: str, text_bauen: TextBauer, kopf: str, cwd: str, pilot_ende: dt.datetime | None,
-           trocken: bool, uhr: Uhr, ziel: str | None = None) -> tuple[str, str]:
+           trocken: bool, uhr: Uhr, ziel: str | None = None, zusatz: str = "") -> tuple[str, str]:
     """Einziger Weg zu einem Kommentar (art: weckruf, stoerung, neustart, unklar).
 
     Gibt (Ergebnis, Logzeile) zurück; Ergebnis: gesendet, trocken, nicht, unklar. Alle Prüfungen laufen direkt vor dem
@@ -496,7 +561,8 @@ def senden(gh, nummer: int, art: str, text_bauen: TextBauer, kopf: str, cwd: str
         return "nicht", f"Ende: Budget erschöpft ({anzahl} eigene Kommentare heute, Grenze {grenze} für {art})"
     if art in ("weckruf", "stoerung") and still(kommentare):   # 9. Schlüssel und Zustand aus den frischen Kommentaren
         return "nicht", f"Ende: still bis zum Neustart von Hand (Versand für {still(kommentare)[:7]} unbestätigt)"
-    if art == "weckruf" and any(f"klingel-stand: {kopf}" in t for t in texte):
+    # r3: bei Zweig-Lieferungen gehören die Zweig-Köpfe zum Schlüssel (main kann gleich bleiben, ein Zweig bewegt sich)
+    if art == "weckruf" and any(f"klingel-stand: {kopf}" in t and zusatz in t for t in texte):
         return "nicht", f"Ende: Weckruf für {kopf[:7]} gibt es schon"
     if art == "stoerung" and any(f"{STOERUNG_MARKE}{datum(jetzt)}" in t for t in texte):
         return "nicht", "Ende: Störung heute schon gemeldet"
@@ -520,10 +586,10 @@ def senden(gh, nummer: int, art: str, text_bauen: TextBauer, kopf: str, cwd: str
 
 def abschliessen(gh, nummer: int, art: str, text_bauen: TextBauer, kopf: str, cwd: str,
                  pilot_ende: dt.datetime | None, trocken: bool, uhr: Uhr, grund: str = "",
-                 ziel: str | None = None) -> str:
+                 ziel: str | None = None, zusatz: str = "") -> str:
     """Sendet über senden() und macht daraus die Logzeile; ein unklarer Versand wird vermerkt, nie wiederholt, und der
     Lauf endet rot (STÖRUNG oder Unklar), damit die Lauf-Historie auch ohne Vermerk sperrt."""
-    ergebnis, zeile = senden(gh, nummer, art, text_bauen, kopf, cwd, pilot_ende, trocken, uhr, ziel)
+    ergebnis, zeile = senden(gh, nummer, art, text_bauen, kopf, cwd, pilot_ende, trocken, uhr, ziel, zusatz)
     if ergebnis == "gesendet":
         if art == "stoerung":
             return f"STÖRUNG gemeldet: {grund} ({zeile})"
@@ -572,19 +638,26 @@ def lauf(gh, nummer: int, cwd: str = ".", jetzt: dt.datetime | None = None, troc
         if subprocess.run(["git", "merge-base", "--is-ancestor", punkt, kopf], cwd=cwd, capture_output=True).returncode:
             raise Stoerung(f"Geschichte unterbrochen: {punkt[:7]} ist kein Vorfahre von main")
         funde = lieferungen(punkt, kopf, cwd)
-        if not funde:
+        koepfe = zweig_koepfe(cwd)                                    # r3
+        zfunde = zweig_funde(zweige_bekannt(kommentare), koepfe, punkt, kopf, cwd)
+        if not funde and not zfunde:
             return f"Ende: nichts für Claude seit {punkt[:7]}"
-        if start - zeitpunkt(funde[0]["zeit"]) > RUECKSTAND_MAX:
+        if funde and start - zeitpunkt(funde[0]["zeit"]) > RUECKSTAND_MAX:
             raise Stoerung(f"Rückstand über 24 Stunden (älteste Lieferung {funde[0]['commit'][:7]})")
     except Stoerung as s:
         def stoerung_text(jetzt: dt.datetime, s: Stoerung = s) -> str:
             return (f"Klingel-Störung: {s}. Kein Weckruf, nichts zurückgesetzt; der Takt läuft weiter.\n"
                     f"{lauf_kennung(jetzt)}\n{STOERUNG_MARKE}{datum(jetzt)}")
         return abschliessen(gh, nummer, "stoerung", stoerung_text, kopf, cwd, pilot_ende, trocken, uhr, grund=str(s))
+    alle = sorted(funde + zfunde, key=lambda f: zeitpunkt(f["zeit"]))
     if kommentare_heute(kommentare, start) >= BUDGET_JE_TAG - RESERVE_STOERUNG:
-        return f"Ende: Budget erschöpft, {len(funde)} Lieferung(en) warten"
-    return abschliessen(gh, nummer, "weckruf", lambda jetzt: text_weckruf(funde, kopf, lauf_kennung(jetzt)),
-                        kopf, cwd, pilot_ende, trocken, uhr)
+        return f"Ende: Budget erschöpft, {len(alle)} Lieferung(en) warten"
+    zuletzt = letzter_weckruf(kommentare)
+    if not funde and zuletzt is not None and start - zuletzt < ZWEIG_ABSTAND:
+        return f"Ende: nur Zweige neu, letzter Weckruf vor weniger als {int(ZWEIG_ABSTAND.total_seconds() // 60)} Minuten"
+    zeile = zweige_zeile(koepfe)
+    return abschliessen(gh, nummer, "weckruf", lambda jetzt: text_weckruf(alle, kopf, lauf_kennung(jetzt), zeile),
+                        kopf, cwd, pilot_ende, trocken, uhr, zusatz=zeile if zfunde else "")
 
 
 def neustart_setzen(gh, nummer: int, sha: str, cwd: str = ".", trocken: bool = False,
