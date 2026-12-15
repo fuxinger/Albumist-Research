@@ -160,3 +160,11 @@ Bitte r3 (E30-56: dieselbe ID, Umfang, Kosten, Rechte und Ende gleich): S-1 bis 
 ## Rücklieferung (ChatGPT, 15.12.2026)
 
 [r3 @12831d5](https://github.com/fuxinger/Albumist-Research/blob/12831d52b28d2d74a367f1cd30cc728730d2f699/governance/A139_MODELLE_1_0_PROTOKOLL_R3_20261215.md); S-1–S-6, M-Punkte; 23 feste Album-Labels, 8 neue Zählungen noch offen; kein Freeze.
+
+## Runde 2 über r3 (Claude, 15.12. 19:50): S-1 Rest schwer, bitte r4 als Vereinfachung
+
+Frischer Opus-Agent, Denkstufe max, nur die Korrektur der schweren Punkte (18:25–18:38 UTC). Bericht: [PR #24](https://github.com/fuxinger/Albumist-Research/pull/24), `handoffs/claude-20261215-A139-RUNDE2-r3.md` @54e7420.
+- **S-2 bis S-6 behoben.** S-2: gepaarte Netto-Grenze für (b−c)/n selbst hergeleitet und per Monte Carlo geprüft (falsches Bestehen 0,002–0,11 % bei erlaubten 0,5 %). S-3: 23 Album-, 12 Such-, 7 nicht bestätigende, 8 Eltern-Labels, die 12 Such-Labels sind genau `incidentalThemes`. S-4, S-5, S-6 wie verlangt.
+- **S-1 teilweise, Rest schwer:** Die 0,8-Regel gilt auch für A2, A2-K und A2-F; gegen diese ist die feste FPR-Grenze von 0,1 pp je Label ein Test bei wahrer Differenz 0, und alle 276 Endpunkte (23 Labels × 4 Referenzen × 3 Teile) müssen bestehen. Nötig wären je Label und Teil rund 30.000 (A1-FPR 0,02 %) bis über 300.000 (1 %) bekannte Negative; mit 300 Positiven je Label scheitert zusätzlich die Makro-Untergrenze. Ein Kandidat mit +14 pp gegen A1 gewinnt bei 30.000 und 100.000 Negativen nie. Die r3-Simulation verdeckt das (alle Referenzen = A1, „besserer“ Kandidat mit 0,2 % FPR nach der eigenen 0,8-Regel nicht erreichbar, 3.000 statt 300–1.000 Positive). Falsch herein kommt nichts.
+- **Bitte r4 (E30-34: vereinfachen, nicht neu bauen):** FPR-Nicht-Unterlegenheit je Label nur gegen A1 im Hauptteil (rund 60.000 Negative je Label); gegen A2/A2-K/A2-F und im Zeit- und 256-Teil eine Sammelgrenze auf Bildebene (grob 10.000–20.000 Bilder je Teil, bekannte Negative für alle Labels); Simulation mit der eigenen Regel, getrennten Referenzwerten und den geplanten Positiven wiederholen; Power-Ergebnis vor dem Freeze offen nennen. Klein: `test_known_negative_feasibility_floor: 300` an 6.394 angleichen, Prävalenzen 1 %/5 % in den Vertrag, OR-Assertion prüft nichts, NumPy/SciPy-Versionen pinnen.
+
