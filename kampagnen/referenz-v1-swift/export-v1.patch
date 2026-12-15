@@ -1,0 +1,625 @@
+diff --git a/Tests/AlbumistEngineTests/ReferenceExportV1+Format.swift b/Tests/AlbumistEngineTests/ReferenceExportV1+Format.swift
+new file mode 100644
+index 0000000..b0fde95
+--- /dev/null
++++ b/Tests/AlbumistEngineTests/ReferenceExportV1+Format.swift
+@@ -0,0 +1,180 @@
++import Foundation
++@testable import AlbumistEngine
++import AlbumistCore
++import AlbumistTestSupport
++
++/// A JSON value written exactly as the exchange format v1 wants it: every field present, an unknown value as `null`
++/// (never left out), keys sorted. For the export of the independent reference (A137) only.
++enum ExportJSON: Encodable {
++    case null
++    case bool(Bool)
++    case int(Int)
++    case number(Double)
++    case string(String)
++    case array([ExportJSON])
++    case object([String: ExportJSON])
++
++    static func text(_ value: String?) -> ExportJSON { value.map(ExportJSON.string) ?? .null }
++    static func strings<S: Sequence>(_ values: S) -> ExportJSON where S.Element == String { .array(values.sorted().map(ExportJSON.string)) }
++    static func count(_ value: Int?) -> ExportJSON { value.map(ExportJSON.int) ?? .null }
++
++    struct Key: CodingKey {
++        let stringValue: String
++        var intValue: Int? { nil }
++        init(stringValue: String) { self.stringValue = stringValue }
++        init?(intValue: Int) { nil }
++    }
++
++    func encode(to encoder: any Encoder) throws {
++        switch self {
++        case .array(let values):
++            var c = encoder.unkeyedContainer()
++            for value in values { try c.encode(value) }
++        case .object(let fields):
++            var c = encoder.container(keyedBy: Key.self)
++            for (key, value) in fields { try c.encode(value, forKey: Key(stringValue: key)) }
++        default:
++            var c = encoder.singleValueContainer()
++            switch self {
++            case .bool(let value): try c.encode(value)
++            case .int(let value): try c.encode(value)
++            case .number(let value): try c.encode(value)
++            case .string(let value): try c.encode(value)
++            default: try c.encodeNil()
++            }
++        }
++    }
++
++    /// The bytes the fingerprint is taken of: sorted keys, no escaped slashes, no pretty printing.
++    func bytes() throws -> Data {
++        let encoder = JSONEncoder()
++        encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
++        return try encoder.encode(self)
++    }
++}
++
++/// Synthetic names for everything that leaves the test: photos `s-a…`, albums `s-u…`, planned stays `s-e…`, towns
++/// `s-c…` and countries `s-l…`. Towns and countries are the answers of the test geocoder (`FakeGeocoder`: four fixed
++/// places, the nearest one answers), asked for the photo's own coordinate before any analysis.
++struct ExportNames {
++    private(set) var assets: [AssetID: String] = [:]
++    private let answers = FakeGeocoder.defaultAnswers
++    /// Each answer's town by country code and town name as a place key spells them, to read the town albums the app
++    /// suggests: their key has the region from the offline map between the two (`it/latium/rom`), not the geocoder's.
++    private let towns: [String: String]
++
++    init(assets: [AssetSnapshot]) {
++        for (index, asset) in assets.enumerated() { self.assets[asset.id] = "s-a\(index)" }
++        var towns: [String: String] = [:]
++        for (index, answer) in answers.enumerated() {
++            if let code = answer.1.isoCountryCode, let town = answer.1.locality {
++                towns["\(code.lowercased())/\(PlaceKey.normalize(town))"] = "s-c\(index + 1)"
++            }
++        }
++        self.towns = towns
++    }
++
++    /// The synthetic town of a town album's place key, if it is one of the test geocoder's towns.
++    func town(_ key: PlaceKey) -> String? {
++        let parts = key.path.split(separator: "/")
++        guard key.level == .locality, let first = parts.first, let last = parts.last else { return nil }
++        return towns["\(first)/\(last)"]
++    }
++
++    func asset(_ id: AssetID) -> String { assets[id] ?? "s-unbekannt" }
++    func assets<S: Sequence>(_ ids: S) -> ExportJSON where S.Element == AssetID { .strings(ids.map(asset)) }
++
++    private func answer(_ c: GeoCoordinate) -> (index: Int, place: PlaceComponents)? {
++        answers.enumerated().min { GeoMath.distance(c, $0.element.0) < GeoMath.distance(c, $1.element.0) }.map { ($0.offset, $0.element.1) }
++    }
++
++    func town(_ c: GeoCoordinate) -> String? {
++        answer(c).flatMap { $0.place.locality == nil ? nil : "s-c\($0.index + 1)" }
++    }
++
++    func country(_ c: GeoCoordinate) -> String? {
++        answer(c)?.place.isoCountryCode.map { "s-l\($0.lowercased())" }
++    }
++
++    func location(_ c: GeoCoordinate) -> ExportJSON {
++        .object(["lat": .number(c.latitude), "lon": .number(c.longitude), "city": .text(town(c)), "country": .text(country(c))])
++    }
++}
++
++/// Pins of what made a fixture (40 hex digits each), from the environment the export script sets.
++struct ExportPins {
++    var appCommit: String
++    var generatorBlob: String
++    var fixtureBlob: String
++
++    static func read(_ env: [String: String], generator: String) throws -> ExportPins {
++        func pin(_ name: String) throws -> String {
++            guard let value = env[name], value.count == 40, value.allSatisfy({ $0.isHexDigit && !$0.isUppercase }) else {
++                throw ExportError.missingPin(name)
++            }
++            return value
++        }
++        return ExportPins(appCommit: try pin("ALBUMIST_EXPORT_APP_COMMIT"), generatorBlob: try pin(generator),
++                          fixtureBlob: try pin("ALBUMIST_EXPORT_FIXTURE_BLOB"))
++    }
++}
++
++enum ExportError: Error {
++    case missingPin(String)
++    case unsupportedKind(AssetID)
++}
++
++enum ExportDates {
++    static func instant(_ date: Date) -> String {
++        let f = ISO8601DateFormatter()
++        f.timeZone = Fixture.utc
++        f.formatOptions = [.withInternetDateTime]
++        return f.string(from: date)
++    }
++
++    /// The day in the fixture's frame: UTC, the frame the generators plan in (`RandomLibraryTests.iso`).
++    static func day(_ date: Date) -> String { RandomLibraryTests.iso(date) }
++}
++
++/// SHA-256 (FIPS 180-4) of the exact bytes of a fixture; Foundation on Linux has none. The same code as
++/// `TestSHA256` of the core tests, checked there against the standard vectors.
++enum ExportSHA256 {
++    static func hex(_ message: [UInt8]) -> String {
++        var hash: [UInt32] = [0x6a09_e667, 0xbb67_ae85, 0x3c6e_f372, 0xa54f_f53a, 0x510e_527f, 0x9b05_688c, 0x1f83_d9ab, 0x5be0_cd19]
++        var data = message + [0x80]
++        while data.count % 64 != 56 { data.append(0) }
++        let bits = UInt64(message.count) * 8
++        data += stride(from: 56, through: 0, by: -8).map { UInt8(truncatingIfNeeded: bits >> UInt64($0)) }
++        for chunk in stride(from: 0, to: data.count, by: 64) {
++            var words = (0..<16).map { i in (0..<4).reduce(UInt32(0)) { $0 << 8 | UInt32(data[chunk + i * 4 + $1]) } }
++            for i in 16..<64 {
++                let s0 = rotate(words[i - 15], 7) ^ rotate(words[i - 15], 18) ^ (words[i - 15] >> 3)
++                let s1 = rotate(words[i - 2], 17) ^ rotate(words[i - 2], 19) ^ (words[i - 2] >> 10)
++                words.append(words[i - 16] &+ s0 &+ words[i - 7] &+ s1)
++            }
++            var v = hash
++            for i in 0..<64 {
++                let s1 = rotate(v[4], 6) ^ rotate(v[4], 11) ^ rotate(v[4], 25)
++                let t1 = v[7] &+ s1 &+ ((v[4] & v[5]) ^ (~v[4] & v[6])) &+ rounds[i] &+ words[i]
++                let s0 = rotate(v[0], 2) ^ rotate(v[0], 13) ^ rotate(v[0], 22)
++                let t2 = s0 &+ ((v[0] & v[1]) ^ (v[0] & v[2]) ^ (v[1] & v[2]))
++                v = [t1 &+ t2, v[0], v[1], v[2], v[3] &+ t1, v[4], v[5], v[6]]
++            }
++            hash = zip(hash, v).map { $0 &+ $1 }
++        }
++        return hash.map { String(format: "%08x", $0) }.joined()
++    }
++
++    private static func rotate(_ x: UInt32, _ n: UInt32) -> UInt32 { x >> n | x << (32 - n) }
++
++    private static let rounds: [UInt32] = [
++        0x428a_2f98, 0x7137_4491, 0xb5c0_fbcf, 0xe9b5_dba5, 0x3956_c25b, 0x59f1_11f1, 0x923f_82a4, 0xab1c_5ed5,
++        0xd807_aa98, 0x1283_5b01, 0x2431_85be, 0x550c_7dc3, 0x72be_5d74, 0x80de_b1fe, 0x9bdc_06a7, 0xc19b_f174,
++        0xe49b_69c1, 0xefbe_4786, 0x0fc1_9dc6, 0x240c_a1cc, 0x2de9_2c6f, 0x4a74_84aa, 0x5cb0_a9dc, 0x76f9_88da,
++        0x983e_5152, 0xa831_c66d, 0xb003_27c8, 0xbf59_7fc7, 0xc6e0_0bf3, 0xd5a7_9147, 0x06ca_6351, 0x1429_2967,
++        0x27b7_0a85, 0x2e1b_2138, 0x4d2c_6dfc, 0x5338_0d13, 0x650a_7354, 0x766a_0abb, 0x81c2_c92e, 0x9272_2c85,
++        0xa2bf_e8a1, 0xa81a_664b, 0xc24b_8b70, 0xc76c_51a3, 0xd192_e819, 0xd699_0624, 0xf40e_3585, 0x106a_a070,
++        0x19a4_c116, 0x1e37_6c08, 0x2748_774c, 0x34b0_bcb5, 0x391c_0cb3, 0x4ed8_aa4a, 0x5b9c_ca4f, 0x682e_6ff3,
++        0x748f_82ee, 0x78a5_636f, 0x84c8_7814, 0x8cc7_0208, 0x90be_fffa, 0xa450_6ceb, 0xbef9_a3f7, 0xc671_78f2,
++    ]
++}
+diff --git a/Tests/AlbumistEngineTests/ReferenceExportV1+Result.swift b/Tests/AlbumistEngineTests/ReferenceExportV1+Result.swift
+new file mode 100644
+index 0000000..7986c71
+--- /dev/null
++++ b/Tests/AlbumistEngineTests/ReferenceExportV1+Result.swift
+@@ -0,0 +1,124 @@
++import Foundation
++@testable import AlbumistEngine
++import AlbumistCore
++import AlbumistTestSupport
++
++/// What one analysis left: the suggestions, the facts, the recurring places and the user's overrides.
++struct Observed {
++    var snapshot: ProposalSnapshot
++    var facts: [AssetFacts]
++    var report: RecurringPlaceReport?
++    var overrides: [UserOverride]
++    /// The home the analysis found by itself (for the diagnosis only).
++    var home: DetectedHome?
++}
++
++/// `a137-result/1` from what the app really suggests after one analysis (`producer: swift`, no constraints).
++/// Trips are the visible trip suggestions; town albums the suggested albums of a town (`placeCollection` at the
++/// town level), read by the town key of the test geocoder; questions are "Bist du hier öfter?" as the app shows
++/// it on trip-like suggestions (`AppModel.recurringPlaceQuestion`). What v1 does not collect is `null`.
++struct ExportResult {
++    let names: ExportNames
++    let observed: Observed
++    let fingerprint: String
++    let trips: [AlbumProposal]
++    private(set) var towns: [String: Set<AssetID>] = [:]
++    /// The place keys of town albums whose key is none of the test geocoder's towns (for the diagnosis).
++    private(set) var unnamedTowns: [String] = []
++    private(set) var mergedTowns = 0
++    private(set) var months: [String: Set<AssetID>] = [:]
++    private(set) var questions: [AlbumistID: (candidate: RecurringPlaceCandidate, members: Set<AssetID>)] = [:]
++
++    init(names: ExportNames, observed: Observed, fingerprint: String) {
++        self.names = names
++        self.observed = observed
++        self.fingerprint = fingerprint
++        let proposals = observed.snapshot.proposals
++        trips = proposals.filter { $0.kind == .trip }
++        for proposal in proposals {
++            switch proposal.kind {
++            case .placeCollection(.locality):
++                guard let key = proposal.placeKeys.lazy.compactMap(names.town).first else {
++                    unnamedTowns.append(proposal.placeKeys.map(\.description).joined(separator: " "))
++                    continue
++                }
++                if towns[key] != nil { mergedTowns += 1 }
++                towns[key, default: []].formUnion(proposal.assetIDs)
++            case .chronology(.month):
++                let keys = proposal.assetIDs.compactMap { id in observed.facts.first { $0.id == id }?.asset.creationDate }
++                    .map { String(ExportDates.day($0).prefix(7)) }
++                if let key = Dictionary(grouping: keys, by: { $0 }).max(by: { ($0.value.count, $1.key) < ($1.value.count, $0.key) })?.key {
++                    months[key, default: []].formUnion(proposal.assetIDs)
++                }
++            default:
++                break
++            }
++        }
++        questions = Self.shownQuestions(proposals, observed: observed)
++    }
++
++    /// The questions as the app shows them: on a trip, or on an album that gathers trips to one place.
++    static func shownQuestions(_ proposals: [AlbumProposal], observed: Observed)
++        -> [AlbumistID: (candidate: RecurringPlaceCandidate, members: Set<AssetID>)] {
++        guard let report = observed.report else { return [:] }
++        let tripOf = Dictionary(observed.facts.compactMap { f in f.tripID.map { (f.id, $0) } }, uniquingKeysWith: { first, _ in first })
++        let tripFolder = Labels(ReferenceExportV1Tests.settings().titleLanguage).folder(for: .trips)
++        var shown: [AlbumistID: (candidate: RecurringPlaceCandidate, members: Set<AssetID>)] = [:]
++        for proposal in proposals where proposal.kind == .trip || proposal.isMadeOfTrips(legacyTripFolder: tripFolder) {
++            guard let question = report.question(for: proposal, tripOf: { tripOf[$0] }) else { continue }
++            shown[question.id, default: (question, [])].members.formUnion(proposal.assetIDs)
++        }
++        return shown
++    }
++
++    func json() -> ExportJSON {
++        let facts = observed.facts
++        let byID = Dictionary(facts.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
++        let tripsJSON = trips.map { trip -> ExportJSON in
++            let dates = trip.assetIDs.map { byID[$0]?.asset.creationDate }
++            let known = dates.compactMap { $0 }
++            let complete = known.count == dates.count && !known.isEmpty
++            return .object([
++                "members": names.assets(trip.assetIDs),
++                "start": complete ? .string(ExportDates.day(known.min()!)) : .null,
++                "end": complete ? .string(ExportDates.day(known.max()!)) : .null,
++            ])
++        }
++        let excluded = overridden(.excludeFromAnalysis)
++        let counts: [String: ExportJSON] = [
++            "assets": .int(facts.count), "photos": .int(facts.filter { $0.asset.kind == .image }.count),
++            "videos": .int(facts.filter { $0.asset.kind == .video }.count),
++            "scoped_assets": .int(facts.filter { OrganizationScope.all.includes($0, calendar: Fixture.calendar) }.count),
++            "excluded": .int(excluded.count), "ignored": .int(overridden(.ignoreAsset).subtracting(excluded).count),
++            "ring_total": .null, "ring_sorted": .null, "ring_unsorted": .null,
++            "trip_count": .int(trips.count), "city_album_count": .int(towns.count), "month_album_count": .int(months.count),
++            "original_changes": .null,
++        ]
++        return .object([
++            "schema": .string("a137-result/1"), "data_class": .string("synthetic"), "producer": .string("swift"),
++            "fixture_sha256": .string(fingerprint), "trips": .array(tripsJSON),
++            "city_albums": .array(towns.keys.sorted().map { .object(["key": .string($0), "members": names.assets(towns[$0]!)]) }),
++            "month_albums": .array(months.keys.sorted().map { .object(["key": .string($0), "members": names.assets(months[$0]!)]) }),
++            "questions": .array(questions.keys.sorted { $0.rawValue < $1.rawValue }.map { .object(["members": names.assets(questions[$0]!.members)]) }),
++            "counts": .object(counts), "constraints": .array([]), "unknowns": .strings(unknowns()),
++        ])
++    }
++
++    private func overridden(_ decision: UserOverride.Decision) -> Set<AssetID> {
++        Set(observed.overrides.compactMap { o -> AssetID? in
++            guard o.decision == decision, case .asset(let id) = o.scope else { return nil }
++            return id
++        })
++    }
++
++    func unknowns() -> [String] {
++        var result = [
++            "SWIFT_RING_COUNTS_NOT_COLLECTED_IN_V1", "SWIFT_ORIGINAL_CHANGES_NOT_MEASURED_ANALYSIS_ONLY",
++            "SWIFT_TRIPS_ARE_VISIBLE_SUGGESTIONS_ONLY", "SWIFT_TOWN_KEYS_FROM_TEST_GEOCODER",
++            "SWIFT_FIXTURE_FRAME_UTC_APP_READS_PLACE_CLOCKS",
++        ]
++        if !unnamedTowns.isEmpty { result.append("SWIFT_TOWN_ALBUMS_WITHOUT_TOWN_KEY_\(unnamedTowns.count)") }
++        if mergedTowns > 0 { result.append("SWIFT_TOWN_ALBUMS_SAME_KEY_MERGED_\(mergedTowns)") }
++        return result
++    }
++}
+diff --git a/Tests/AlbumistEngineTests/ReferenceExportV1+Z207.swift b/Tests/AlbumistEngineTests/ReferenceExportV1+Z207.swift
+new file mode 100644
+index 0000000..0dda8cf
+--- /dev/null
++++ b/Tests/AlbumistEngineTests/ReferenceExportV1+Z207.swift
+@@ -0,0 +1,115 @@
++import Foundation
++@testable import AlbumistEngine
++import AlbumistCore
++import AlbumistTestSupport
++
++/// The targeted profile `z207-stratified` (research repo `kampagnen/linux/referenz-v1/Z207-GENERATOR.md`): one home,
++/// one holiday place more than 400 km away, built by hand so that each case surely happens. The seed is the number
++/// of the case. Kept apart from the seeds of `RandomLibraryTests`, which never reach these cases (E30-53).
++enum ReferenceExportZ207 {
++    struct Stratum {
++        var name: String
++        /// Days after 1 January 2024 the stays begin.
++        var starts: [Int]
++        var days: Int
++        /// Photos at home every day (as the random libraries have them), or only two short blocks a year.
++        var homeEveryDay: Bool
++        /// Photos at home on the days between two stays (the way home is in the photos).
++        var homeBetween: Bool
++    }
++
++    static let strata: [Stratum] = [
++        // ChatGPT's smallest case: four 4-day holidays from days 5, 85, 165, 245; 8 photos a day; home only in blocks.
++        Stratum(name: "vier-urlaube-spaerliche-heimat", starts: [5, 85, 165, 245], days: 4, homeEveryDay: false, homeBetween: false),
++        // The same four holidays within 15 days, home in between: four arrivals within a year, starts 15 days apart.
++        Stratum(name: "vier-urlaube-in-15-tagen", starts: [5, 10, 15, 20], days: 4, homeEveryDay: false, homeBetween: true),
++        // Controls: three 2-day visits (E30-50), four holidays with daily photos at home, eight holidays with sparse home.
++        Stratum(name: "drei-kurze-besuche", starts: [5, 85, 165], days: 2, homeEveryDay: false, homeBetween: false),
++        Stratum(name: "vier-urlaube-dichte-heimat", starts: [5, 85, 165, 245], days: 4, homeEveryDay: true, homeBetween: false),
++        Stratum(name: "acht-urlaube-spaerliche-heimat", starts: [5, 45, 85, 125, 165, 205, 245, 285], days: 5, homeEveryDay: false,
++                homeBetween: false),
++        // Control of case 2: the same three short visits with daily photos at home.
++        Stratum(name: "drei-kurze-besuche-dichte-heimat", starts: [5, 85, 165], days: 2, homeEveryDay: true, homeBetween: false),
++    ]
++
++    static let home = Fixture.Places.munichHome
++    /// Rome: about 700 km from home; the test geocoder answers it with its own town.
++    static let place = Fixture.Places.rome
++    static let photosPerDay = 8
++
++    static func day(_ offset: Int) -> Date { RandomLibraryTests.day("2024-01-01", plus: offset) }
++
++    static func build(_ index: Int) -> ReferenceExportV1Tests.Case {
++        let stratum = strata[index]
++        var lib = LibraryBuilder()
++        let iso = RandomLibraryTests.iso
++        let away = stratum.starts.map { (iso(day($0)), iso(day($0 + stratum.days - 1))) }
++        var atHome: [AssetID] = []
++        if stratum.homeEveryDay {
++            atHome += lib.daily(from: "2023-06-01", to: "2025-03-31", at: home, perDay: 2, hour: 18, skipping: away)
++        } else {
++            for (from, to) in [("2023-12-10", "2023-12-12"), ("2024-07-01", "2024-07-03"), ("2024-12-10", "2024-12-12")] {
++                atHome += lib.daily(from: from, to: to, at: home, perDay: 2, hour: 18, skipping: away)
++            }
++        }
++        if stratum.homeBetween {
++            for (first, next) in zip(stratum.starts, stratum.starts.dropFirst()) where first + stratum.days < next {
++                atHome += lib.daily(from: iso(day(first + stratum.days)), to: iso(day(next - 1)), at: home, perDay: 2, hour: 18)
++            }
++        }
++        let stays = stratum.starts.map { start in
++            let photos = lib.daily(from: iso(day(start)), to: iso(day(start + stratum.days - 1)), at: place, perDay: photosPerDay, hour: 9)
++            return ReferenceExportV1Tests.Stay(start: day(start), days: stratum.days, destination: place, photos: photos)
++        }
++        return ReferenceExportV1Tests.Case(
++            profile: "z207-stratified", seed: index, generatorPin: "ALBUMIST_EXPORT_GENERATOR_BLOB_Z207", assets: lib.assets,
++            albums: [], home: home, homeAssets: atHome, stays: stays)
++    }
++}
++
++extension ExportResult {
++    /// What the app decided on the way (not part of the format; for the proof which paths a case reached): photos
++    /// whose day on their place's clock is not their UTC day, home places, trips held back, routine visits, every
++    /// "Bist du hier öfter?" candidate (shown or not) and, per planned stay, where its photos ended up.
++    func diagnosis(_ c: ReferenceExportV1Tests.Case) -> ExportJSON {
++        let snapshot = observed.snapshot
++        let utc = Fixture.utc
++        let shifted = observed.facts.filter { f in
++            guard let date = f.asset.creationDate, let wall = f.wallClock(or: utc) else { return false }
++            return ExportDates.day(date) != ExportDates.day(wall)
++        }.count
++        let withheld = snapshot.withheld.filter { $0.kind == .trip }
++        let candidates = (observed.report?.candidates ?? []).map { candidate in
++            ExportJSON.object([
++                "aufenthalte": .int(candidate.stayCount), "erster_besuch": .string(ExportDates.day(candidate.firstVisit)),
++                "letzter_besuch": .string(ExportDates.day(candidate.lastVisit)), "reisen": .int(candidate.tripIDs.count),
++                "gezeigt": .bool(questions[candidate.id] != nil),
++            ])
++        }
++        let townMembers = towns.values.reduce(into: Set<AssetID>()) { $0.formUnion($1) }
++        let asked = questions.values.reduce(into: Set<AssetID>()) { $0.formUnion($1.members) }
++        let stays = c.stays.enumerated().map { index, stay -> ExportJSON in
++            let photos = Set(stay.photos)
++            func best(_ groups: [AlbumProposal]) -> Int { groups.map { $0.assetIDs.intersection(photos).count }.max() ?? 0 }
++            return .object([
++                "id": .string("s-e\(index)"), "fotos": .int(photos.count), "in_einer_reise": .int(best(trips)),
++                "in_zurueckgehaltener_reise": .int(best(withheld)), "im_ortsalbum": .int(photos.intersection(townMembers).count),
++                "mit_frage": .bool(!photos.isDisjoint(with: asked)),
++            ])
++        }
++        let home: ExportJSON = observed.home.map { found in
++            .object([
++                "ort": .text(names.town(found.center)), "fototage": .int(found.photoDays),
++                "km_vom_zuhause_des_generators": .int(Int((GeoMath.distance(found.center, c.home) / 1_000).rounded())),
++            ])
++        } ?? .null
++        return .object([
++            "schema": .string("a137-swift-diagnose/0"), "fixture_sha256": .string(fingerprint), "profile": .string(c.profile),
++            "seed": .string(String(c.seed)), "gefundenes_zuhause": home, "fotos_anderer_ortstag": .int(shifted),
++            "heimatorte": .int(snapshot.homePlaces.count), "ortsalben_ohne_ortsschluessel": .strings(unnamedTowns),
++            "reisen_sichtbar": .int(trips.count), "reisen_zurueckgehalten": .array(withheld.map { .int($0.assetIDs.count) }),
++            "routinebesuche": .int(snapshot.standIns.filter { $0.reason == .routineVisit }.count),
++            "kandidaten": .array(candidates), "aufenthalte": .array(stays),
++        ])
++    }
++}
+diff --git a/Tests/AlbumistEngineTests/ReferenceExportV1Tests.swift b/Tests/AlbumistEngineTests/ReferenceExportV1Tests.swift
+new file mode 100644
+index 0000000..1757408
+--- /dev/null
++++ b/Tests/AlbumistEngineTests/ReferenceExportV1Tests.swift
+@@ -0,0 +1,182 @@
++import Foundation
++import Testing
++@testable import AlbumistEngine
++import AlbumistCore
++import AlbumistStore
++import AlbumistTestSupport
++
++/// Export in the exchange format v1 of the independent Python reference (A137; research repo
++/// `kampagnen/linux/referenz-v1/FORMAT.md`, format commit 275c0aa). Runs only with `ALBUMIST_EXPORT_DIR` set.
++/// For each case it writes three files: `<profile>-<seed>.library.json` (`a137-library/1`) before the analysis,
++/// `<profile>-<seed>.result.json` (`a137-result/1`, what the app suggests, with the SHA-256 of the exact bytes of the
++/// first file) and `<profile>-<seed>.diagnose.json` (what the app decided on the way; not part of the format).
++/// The analysis gets only the photos, the albums and the settings, never what the generator meant (`truth`).
++/// Synthetic data only.
++@Suite("Reference export v1 (A137)")
++struct ReferenceExportV1Tests {
++    static let environment = ProcessInfo.processInfo.environment
++    static let directory = environment["ALBUMIST_EXPORT_DIR"]
++    static let seeds: [Int] = {
++        let first = environment["ALBUMIST_EXPORT_FIRST_SEED"].flatMap(Int.init) ?? 1
++        let count = environment["ALBUMIST_EXPORT_SEEDS"].flatMap(Int.init) ?? 0
++        return Array(first..<(first + max(0, count)))
++    }()
++    static let strata: [Int] = environment["ALBUMIST_EXPORT_Z207"] == "1" ? Array(ReferenceExportZ207.strata.indices) : []
++
++    /// One library before the analysis: what the app reads, and what its generator meant.
++    struct Case {
++        var profile: String
++        var seed: Int
++        var generatorPin: String
++        var assets: [AssetSnapshot]
++        var albums: [CollectionSnapshot]
++        var home: GeoCoordinate
++        /// The photos the generator took at home (`truth.home_assets`).
++        var homeAssets: [AssetID]
++        var stays: [Stay]
++    }
++
++    /// A stay away the generator planned: a holiday, `days` days from `start` (days in UTC, as the generators plan).
++    struct Stay {
++        var start: Date
++        var days: Int
++        var destination: GeoCoordinate
++        var photos: [AssetID]
++    }
++
++    /// The home `RandomLibraryTests.library(seed:)` draws first from the same generator.
++    static func randomHome(seed: Int) -> GeoCoordinate {
++        var rng = RandomLibraryTests.Seeded(state: UInt64(seed) &* 0x2545F4914F6CDD1D)
++        return RandomLibraryTests.homes[Int.random(in: 0..<RandomLibraryTests.homes.count, using: &rng)]
++    }
++
++    /// The random library of `RandomLibraryTests`, unchanged. Its home photos are the ones `lib.daily` took at home:
++    /// the only photos with a place within a kilometre of it (every trip goes 80 km or more away).
++    static func randomCase(seed: Int) -> Case {
++        let library = RandomLibraryTests.library(seed: seed)
++        let home = randomHome(seed: seed)
++        let onTrips = Set(library.trips.flatMap(\.photos))
++        let atHome = library.assets.filter { asset in
++            !onTrips.contains(asset.id) && asset.location.map { GeoMath.distance($0, home) <= 1_000 } == true
++        }
++        return Case(profile: "random-library", seed: seed, generatorPin: "ALBUMIST_EXPORT_GENERATOR_BLOB_RANDOM",
++                    assets: library.assets, albums: library.albums, home: home, homeAssets: atHome.map(\.id),
++                    stays: library.trips.map { Stay(start: $0.start, days: $0.days, destination: $0.destination, photos: $0.photos) })
++    }
++
++    @Test(.enabled(if: directory != nil && !seeds.isEmpty), arguments: seeds)
++    func exportRandomLibrary(seed: Int) async throws {
++        try await Self.export(Self.randomCase(seed: seed))
++    }
++
++    @Test(.enabled(if: directory != nil && !strata.isEmpty), arguments: strata)
++    func exportZ207(stratum: Int) async throws {
++        try await Self.export(ReferenceExportZ207.build(stratum))
++    }
++
++    static func settings() -> OrganizationSettings {
++        var settings = OrganizationSettings()
++        settings.titleLanguage = .german
++        return settings
++    }
++
++    static func export(_ c: Case) async throws {
++        let directory = try #require(Self.directory)
++        let pins = try ExportPins.read(environment, generator: c.generatorPin)
++        let names = ExportNames(assets: c.assets)
++        let settings = Self.settings()
++        let base = URL(fileURLWithPath: directory).appendingPathComponent("\(c.profile)-\(c.seed)")
++        try FileManager.default.createDirectory(atPath: directory, withIntermediateDirectories: true)
++
++        // 1. The fixture, written before the analysis; the fingerprint is taken of exactly these bytes.
++        let fixture = try library(c, names: names, pins: pins, settings: settings).bytes()
++        try fixture.write(to: URL(fileURLWithPath: base.path + ".library.json"), options: .atomic)
++        let fingerprint = ExportSHA256.hex(Array(fixture))
++
++        // 2. The analysis sees the photos, the albums and the settings, nothing else.
++        let store = try AlbumistStore(url: nil)
++        let reader = InMemoryLibraryReader(assets: c.assets, inventory: CollectionInventory(c.albums))
++        let pipeline = AnalysisPipeline(
++            store: store, reader: reader, analyzer: FakeContentAnalyzer(labels: { _ in [] }, text: { _ in "" }),
++            geocoder: FakeGeocoder(), map: DecisionLifecycleTests.map, conditions: FakeConditions(pauseAfterChecks: nil),
++            settings: settings, calendar: Fixture.calendar, time: ManualTime().source, batchSize: 200
++        )
++        _ = try await pipeline.run()
++        let observed = Observed(
++            snapshot: try #require(try await pipeline.latestProposals()), facts: try await pipeline.currentFacts(),
++            report: try await pipeline.recurringPlaceReport(), overrides: try await store.overrides(),
++            home: try await pipeline.detectedHome())
++
++        // 3. What the app suggests, and what it decided on the way.
++        let result = ExportResult(names: names, observed: observed, fingerprint: fingerprint)
++        try result.json().bytes().write(to: URL(fileURLWithPath: base.path + ".result.json"), options: .atomic)
++        try result.diagnosis(c).bytes().write(to: URL(fileURLWithPath: base.path + ".diagnose.json"), options: .atomic)
++    }
++
++    /// `a137-library/1`. Times are UTC instants with offset 0: the frame the generators plan in. The app reads each
++    /// photo on the clock of its place; where that moves a day, the diagnosis counts it (`lokaler_tag_anders`).
++    static func library(_ c: Case, names: ExportNames, pins: ExportPins, settings: OrganizationSettings) throws -> ExportJSON {
++        var assets: [ExportJSON] = []
++        for asset in c.assets {
++            guard asset.kind == .image || asset.kind == .video else { throw ExportError.unsupportedKind(asset.id) }
++            var subtypes: [String] = []
++            var rest = asset.subtypes
++            for (flag, name) in [(MediaSubtypes.screenshot, "screenshot"), (.livePhoto, "live"), (.screenRecording, "screen_recording")]
++            where rest.contains(flag) {
++                subtypes.append(name)
++                rest.remove(flag)
++            }
++            if !rest.isEmpty { subtypes.append("other") }
++            assets.append(.object([
++                "id": .string(names.asset(asset.id)), "kind": .string(asset.kind == .image ? "photo" : "video"),
++                "subtypes": .strings(subtypes), "captured_at": .text(asset.creationDate.map(ExportDates.instant)),
++                "offset_minutes": asset.creationDate == nil ? .null : .int(0),
++                "location": asset.location.map(names.location) ?? .null, "ignored": .bool(false), "excluded": .bool(false),
++            ]))
++        }
++        let albums = c.albums.sorted { $0.id.rawValue < $1.id.rawValue }.enumerated().map { index, album in
++            ExportJSON.object(["id": .string("s-u\(index)"), "owner": .string("user"), "members": names.assets(album.assetIDs)])
++        }
++        return .object([
++            "schema": .string("a137-library/1"), "data_class": .string("synthetic"), "calendar": .string("gregorian"),
++            "provenance": .object([
++                "seed": .string(String(c.seed)), "app_commit": .string(pins.appCommit), "generator_blob": .string(pins.generatorBlob),
++                "fixture_blob": .string(pins.fixtureBlob), "profile": .string(c.profile),
++            ]),
++            "settings": settingsJSON(settings), "assets": .array(assets), "albums": .array(albums), "truth": truth(c, names: names),
++        ])
++    }
++
++    static func truth(_ c: Case, names: ExportNames) -> ExportJSON {
++        let stays = c.stays.enumerated().map { index, stay in
++            ExportJSON.object([
++                "id": .string("s-e\(index)"), "start": .string(ExportDates.day(stay.start)),
++                "end": .string(ExportDates.day(RandomLibraryTests.day(ExportDates.day(stay.start), plus: stay.days - 1))),
++                "destination": names.location(stay.destination), "members": names.assets(stay.photos),
++                // The generators plan holidays; nobody answered anything in these libraries.
++                "purpose": .string("vacation"), "answer": .string("none"),
++            ])
++        }
++        return .object([
++            "home_assets": names.assets(c.homeAssets), "home_cities": .strings([names.town(c.home)].compactMap { $0 }),
++            "home_country": .text(names.country(c.home)), "confirmed_home_assets": .array([]), "episodes": .array(stays),
++        ])
++    }
++
++    static func settingsJSON(_ s: OrganizationSettings) -> ExportJSON {
++        func area(_ a: OrganizationArea) -> String {
++            switch a {
++            case .trips: "trips"
++            case .places: "cities"
++            case .chronology: "months"
++            default: "other"
++            }
++        }
++        return .object([
++            "scope_year": .null, "trips": .bool(s.enabledAreas.contains(.trips)),
++            "cities": .bool(s.enabledAreas.contains(.places) && s.places.includesCities),
++            "months": .bool(s.enabledAreas.contains(.chronology) && s.chronology.levels.contains(.month)),
++            "home_album": .bool(s.frequentPlaces.suggestHome), "main_areas": .strings(Set(s.primaryAreas.map(area))),
++        ])
++    }
++}

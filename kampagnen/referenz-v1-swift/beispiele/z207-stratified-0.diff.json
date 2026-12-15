@@ -1,0 +1,38 @@
+{
+  "checks": 17,
+  "findings": [
+    {
+      "detail": "no corrective question for recurring visit",
+      "rule": "E30-53"
+    },
+    {
+      "detail": "missing or split required travel episode s-a100,s-a101,s-a102,s-a103,s-a104,s-a105,s-a106,s-a107,s-a108,s-a109,s-a110,s-a111,s-a112,s-a113,s-a82,s-a83,s-a84,s-a85,s-a86,s-a87,s-a88,s-a89,s-a90,s-a91,s-a92,s-a93,s-a94,s-a95,s-a96,s-a97,s-a98,s-a99",
+      "rule": "E30-52/53"
+    },
+    {
+      "detail": "missing or split required travel episode s-a114,s-a115,s-a116,s-a117,s-a118,s-a119,s-a120,s-a121,s-a122,s-a123,s-a124,s-a125,s-a126,s-a127,s-a128,s-a129,s-a130,s-a131,s-a132,s-a133,s-a134,s-a135,s-a136,s-a137,s-a138,s-a139,s-a140,s-a141,s-a142,s-a143,s-a144,s-a145",
+      "rule": "E30-52/53"
+    },
+    {
+      "detail": "missing or split required travel episode s-a18,s-a19,s-a20,s-a21,s-a22,s-a23,s-a24,s-a25,s-a26,s-a27,s-a28,s-a29,s-a30,s-a31,s-a32,s-a33,s-a34,s-a35,s-a36,s-a37,s-a38,s-a39,s-a40,s-a41,s-a42,s-a43,s-a44,s-a45,s-a46,s-a47,s-a48,s-a49",
+      "rule": "E30-52/53"
+    },
+    {
+      "detail": "missing or split required travel episode s-a50,s-a51,s-a52,s-a53,s-a54,s-a55,s-a56,s-a57,s-a58,s-a59,s-a60,s-a61,s-a62,s-a63,s-a64,s-a65,s-a66,s-a67,s-a68,s-a69,s-a70,s-a71,s-a72,s-a73,s-a74,s-a75,s-a76,s-a77,s-a78,s-a79,s-a80,s-a81",
+      "rule": "E30-52/53"
+    }
+  ],
+  "fixture_sha256": "bf559ce38b0a9443de055a7a696e9cc6ac45c1986887c120eea39210845fae1f",
+  "not_a_gate": true,
+  "schema": "a137-diff/1",
+  "status": "FINDING",
+  "unknowns": [
+    "CITY_ALBUM_COMPLETENESS_UNSPECIFIED",
+    "CITY_MINIMUM_PHOTOS_UNSPECIFIED",
+    "GENERAL_TRIP_SEGMENTATION_AND_HOME_HEURISTIC_UNSPECIFIED",
+    "RING_MEMBERSHIP_AND_COMPLETION_NOT_FULLY_SPECIFIED"
+  ],
+  "unmeasured": [
+    "original_changes"
+  ]
+}

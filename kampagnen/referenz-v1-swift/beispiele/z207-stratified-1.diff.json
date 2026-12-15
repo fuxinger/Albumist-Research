@@ -1,0 +1,22 @@
+{
+  "checks": 281,
+  "findings": [
+    {
+      "detail": "no corrective question for recurring visit",
+      "rule": "E30-53"
+    }
+  ],
+  "fixture_sha256": "9e015ed74be4d7003630948a49960150cff8ca52528b36e6c37734a8d8699aea",
+  "not_a_gate": true,
+  "schema": "a137-diff/1",
+  "status": "FINDING",
+  "unknowns": [
+    "CITY_ALBUM_COMPLETENESS_UNSPECIFIED",
+    "CITY_MINIMUM_PHOTOS_UNSPECIFIED",
+    "GENERAL_TRIP_SEGMENTATION_AND_HOME_HEURISTIC_UNSPECIFIED",
+    "RING_MEMBERSHIP_AND_COMPLETION_NOT_FULLY_SPECIFIED"
+  ],
+  "unmeasured": [
+    "original_changes"
+  ]
+}

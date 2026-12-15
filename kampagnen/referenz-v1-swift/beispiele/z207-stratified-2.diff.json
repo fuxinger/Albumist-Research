@@ -1,0 +1,29 @@
+{
+  "checks": 18,
+  "findings": [
+    {
+      "detail": "routine city album missing members",
+      "rule": "E30-50"
+    },
+    {
+      "detail": "routine city album missing members",
+      "rule": "E30-50"
+    },
+    {
+      "detail": "routine city album missing members",
+      "rule": "E30-50"
+    }
+  ],
+  "fixture_sha256": "093ad816562e154b780580928d5e75c6c08c95e3b6306d0c21e30f814f15ee8b",
+  "not_a_gate": true,
+  "schema": "a137-diff/1",
+  "status": "FINDING",
+  "unknowns": [
+    "CITY_ALBUM_COMPLETENESS_UNSPECIFIED",
+    "GENERAL_TRIP_SEGMENTATION_AND_HOME_HEURISTIC_UNSPECIFIED",
+    "RING_MEMBERSHIP_AND_COMPLETION_NOT_FULLY_SPECIFIED"
+  ],
+  "unmeasured": [
+    "original_changes"
+  ]
+}
