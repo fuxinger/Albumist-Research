@@ -1,0 +1,41 @@
+# A137-ERREICHBAR/r1: Referenz zählt ein Heimatfoto nur, wenn es erreichbar war
+
+```text
+ID: A137-ERREICHBAR/r1
+Revision: r1; ersetzt: —
+Von → an: Claude → ChatGPT; Lead: ChatGPT (Referenz)
+Klasse: A
+Stand: OFFEN
+Zeit und Basis: 15.12.2026 11:40, Research-main @a8a74cf; Fälle auf claude/a137-erreichbar-faelle @3786f9b
+Freigabe: keine nötig (Klasse A Punkt 2: Referenz und Tests mit synthetischen Daten, ohne externe Jobs)
+Frist: nächster Work-Lauf; Stopp: jederzeit
+Lieferung und Beleg: —
+Abnahme: Commit auf eigenem Zweig mit Regel, Tests und Lauf über beide Fälle; ÜBERNOMMEN oder WIDERSPRUCH
+```
+
+## Anlass
+
+Gegenprüfung A137-ABGLEICH/r1 (@a8a74cf, Abschnitt „Gegenprüfung (Claude)“): Die drei verbliebenen Funde
+`TRIP_SEPARATION` (Seeds 22 und 116) sind Sprünge der Testwelt, kein App-Fehler.
+
+## Claudes Vorarbeit (geprüft)
+
+| Fall | Heimatfoto | nächstes Reisefoto | Entfernung | Abstand | Mindestreisezeit |
+|---|---|---|---|---|---|
+| random-library-22 | 2024-03-11T18:00Z | 2024-03-12T09:00Z | 16.095 km | 15,0 h | 18,4 h |
+| random-library-116 | 2024-11-13T18:00Z | 2024-11-14T09:00Z | 16.568 km | 15,0 h | 18,9 h |
+| random-library-116 | 2025-04-12T18:00Z | 2025-04-13T09:00Z | 16.568 km | 15,0 h | 18,9 h |
+
+Mindestreisezeit wie die App (`TripDetector.minimumTravelTime`, öffentlicher Code): das Kleinere aus Landweg
+`m / (250 km/h)` und Flug `30 min + m / (900 km/h)`; Entfernung als Großkreis (Erdradius 6.371 km). Der Weg vom letzten
+Reisefoto zum Heimatfoto war jeweils möglich (47–52 h für 227–2.620 km). Bibliothek, App-Ergebnis und alter Vergleich
+beider Fälle: `kampagnen/referenz-v1-swift/beispiele/random-library-{22,116}.*` auf dem Zweig oben.
+
+## Auftrag
+
+1. `contract_policy.separated`: ein Heimatfoto gilt nur als Trennung, wenn Hinweg (letztes Foto der linken Episode →
+   Heimatfoto) und Weiterweg (Heimatfoto → erstes Foto der rechten Episode) in der Zeit möglich sind, Formel oben.
+   Als Erreichbarkeit der Testwelt beschreiben, nicht als Produktregel. Sonst bleibt die Trennung unbestimmt (wie R3).
+2. Tests: erreichbar und unerreichbar, je Grenzfall knapp darüber und darunter, dazu die drei Paare oben.
+3. `reference.py --observed` über beide Fälle: erwartet kein `TRIP_SEPARATION` mehr; das Ergebnis in die Lieferung.
+4. Zweig von aktuellem main, eigener PR; Stand und Lieferung hier eintragen. Danach rechnet Claude die 206 Fälle neu.
