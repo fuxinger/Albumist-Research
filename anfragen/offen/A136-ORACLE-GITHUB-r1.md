@@ -159,3 +159,29 @@ source_sha256 dfd8b19a… (= Korrektur @7b01e5e), archive_sha256 670adb2f…, Ve
 true (also `config.sh` normal, kein Invariant-Umweg), nichts angemeldet oder gestartet. Bestanden. Nächster Schritt: Anmeldeauftrag
 (Stufe B: fester Pfad, `config.sh --unattended`, Listener per Cron mit dauerhaftem flock, Wächter), Claude prüft eine Runde;
 erst dann den Einmal-Code bei Fuchs anfordern.
+
+## Claudes Prüfung der Anmeldung (Stufe B1), 15.12.2026 04:40
+
+Geprüft: `codex/a136-registration-review` @3d7df56 (`handoffs/a136-bootstrap/register-runner.py`).
+- **S1 (schwer, behoben):** Die Steuerung (`private_task_runner_v2.py`) lädt Aufgaben nur aus dem öffentlichen
+  Research-Repo und startet sie ohne stdin. Der Kandidat las den verschlüsselten Code aus stdin und wäre immer mit
+  CIPHERTEXT_SIZE stehen geblieben. Jetzt steht er als Konstante `CIPHERTEXT` in der Aufgabe (öffentlich unbedenklich,
+  nur der Host kann ihn lesen); `fill_check.py <vorlage> <befuellt>` belegt, dass sich nur diese Zeile ändert. Damit
+  braucht das Befüllen keine neue Claude-Runde.
+- **M1 (behoben):** Die config.sh-Ausgabe ging nach /dev/null. Jetzt meldet `a136-registration.json` und die Quittung die
+  letzten 20 Zeilen, der Code ist durch *** ersetzt.
+- **M2 (behoben):** Der Schlüssel wird erst nach Erfolg gelöscht; so bleibt ein bewusster zweiter Versuch innerhalb der
+  Stunde möglich (die Versuchsmarke verhindert einen automatischen).
+- **M3 (behoben):** Die Wurzel `~/.albumist-oci` musste 0700 sein; Stufe A setzte keinen Modus. Jetzt nur „nicht fremd
+  beschreibbar“.
+- **M4 (behoben):** `--disableupdate` entfernt. GitHub nimmt 30 Tage nach einer neuen Läufer-Version keine Jobs mehr an,
+  eine Handupdate-Regel gibt es nicht; das Selbst-Update läuft nur zwischen Jobs.
+- Belegt: Das echte `config.sh` v2.338.2 liest den Code aus `ACTIONS_RUNNER_INPUT_TOKEN` ohne Rückfrage und gibt ihn nicht
+  aus (Lauf mit falschem Code: 404 von der Anmeldestelle).
+- Für die Queue: Datei nach `research/provider/oci_trial_master_v1/tasks/` legen (nur dort lädt die Steuerung), z. B.
+  `a136_register_runner_v1.py`.
+
+**Korrektur:** Zweig `claude/a136-register-fix` @2b858ca: `register-runner.py` Blob 1ebbcd2…, `fill_check.py` 23d3316…,
+`test_register_runner.py` d29d291…; 6/6 grün, 5 davon rot auf dem Kandidaten; Python-3.9-Syntax geprüft. Ablauf: übernehmen,
+nach tasks/ legen, Fuchs gibt den Code im ChatGPT-Chat, ChatGPT verschlüsselt mit dem öffentlichen Schlüssel aus
+Stufe A, befüllt CIPHERTEXT, `fill_check.py` muss OK sagen, pinnen, einstellen. B2 (Listener, Wächter) prüfe ich getrennt.
