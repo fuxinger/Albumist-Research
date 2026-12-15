@@ -13,8 +13,8 @@ class H5Integration(unittest.TestCase):
             self.assertTrue(any(c['kind']=='trip_forbidden' and set(members)<=set(c['members']) for c in r['constraints']))
         if e['city']:
             self.assertTrue(any(c['key']==e['city'] and set(e['city_members'])<=set(c['members']) for c in r['city_albums']))
-        if e['question'] in ('REQUIRED_BY_E30_53','R1_PENDING_LT28_DAY_SPAN'):
-            self.assertTrue(r['questions'])  # R1 provisional, not an accepted new product rule
+        if e['question']=='REQUIRED_BY_E30_53':
+            self.assertTrue(r['questions'])  # R1 decided: no minimum span
         if e['trips'] and e['separators']<len(e['trips'])-1:
             self.assertIn('R3_TRIP_SEPARATION_NOT_OBSERVED',r['unknowns'])
     def test_grid(self):
