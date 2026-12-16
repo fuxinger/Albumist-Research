@@ -31,19 +31,26 @@ def load_plan(root, expected_sha):
     root=Path(root);ref.pin(expected_sha,64);raw=read(root/'manifest.json')
     ref.need(digest(raw)==expected_sha,'manifest pin mismatch')
     m=ref.obj(ref.strict_json(raw),'schema data_class app_commit generator_blob spec_blob cases not_a_gate')
-    ref.need(m['schema']=='a141-boundary-manifest/1' and m['data_class']=='synthetic' and m['not_a_gate'] is True,'manifest schema')
+    ref.need(m['schema'] in ('a141-boundary-manifest/1','a141-variant-manifest/1') and m['data_class']=='synthetic' and m['not_a_gate'] is True,'manifest schema')
     for key in ('app_commit','generator_blob','spec_blob'):ref.pin(m[key],40)
-    rows=ref.seq(m['cases']);ref.need(len(rows)==len(panel.CASES),'panel size mismatch')
+    rows=ref.seq(m['cases']);variant=m['schema']=='a141-variant-manifest/1'
+    if variant:
+        import r4_variants
+        ref.need(len(rows)==1 and type(rows[0]) is dict and rows[0].get('case') in r4_variants.PROFILES,'variant profile mismatch')
+        cases=(rows[0]['case'],);verify=r4_variants.verify
+    else:
+        cases=panel.CASES;verify=panel.verify
+    ref.need(len(rows)==len(cases),'panel size mismatch')
     out=[]
-    for case,row in zip(panel.CASES,rows):
+    for case,row in zip(cases,rows):
         ref.obj(row,'case seed assets episodes travel travel_checks actions exact_groups fixture_sha256 truth_sha256 input_sha256 actions_sha256')
-        ref.need(row['case']==case and row['seed']==str(panel.CASES.index(case)),'case or seed mismatch')
+        ref.need(row['case']==case and (variant or row['seed']==str(panel.CASES.index(case))),'case or seed mismatch');ag.seed_key(row['seed'])
         blobs={}
         for folder,key in FIELDS.items():
             ref.pin(row[key],64);b=read(root/folder/(case+'.json'));ref.need(digest(b)==row[key],'panel file pin mismatch');blobs[folder]=b
         d=ref.load(blobs['reference']);prov=d['provenance']
         ref.need(prov['seed']==row['seed'] and prov['app_commit']==m['app_commit'] and prov['generator_blob']==m['generator_blob'] and prov['fixture_blob']==m['spec_blob'],'fixture provenance')
-        stats=panel.verify(blobs['reference'],blobs['truth'])
+        stats=verify(blobs['reference'],blobs['truth'])
         ref.need(all(row[k]==v for k,v in stats.items()),'panel statistics mismatch')
         out.append((row,blobs))
     return m,out
@@ -82,7 +89,7 @@ def evaluate(raw,truth,o,app,flags):
         if home:check(code,scope and groups is not None,groups is not None and not any(g&home for g in groups))
     expected=t['expected_core_trips']
     if expected is not None:
-        check('CORE_FOUR_FIVE_BOUNDARY',common and flags['core_scope_complete'] and flags['core_config_five'] and core is not None,
+        check('CORE_MINIMUM_BOUNDARY' if t['schema']=='a141-variant-truth/1' else 'CORE_FOUR_FIVE_BOUNDARY',common and flags['core_scope_complete'] and flags['core_config_five'] and core is not None,
               core is not None and sorted(map(sorted,core))==sorted(map(sorted,expected)))
     expected=t['expected_trip_proposals']
     if expected is not None:
@@ -120,7 +127,7 @@ def compare_panel(root,observations,contexts,*,manifest_sha256,comparison_commit
         r['evidence_kind']=c['evidence_kind']
         rows.append(dict(r,**evaluate(blobs['reference'],blobs['truth'],o,m['app_commit'],c['flags'])))
     summary=dict(schema='a148-boundary-summary/1',data_class='synthetic',not_a_gate=True,
-                 manifest_sha256=manifest_sha256,app_commit=m['app_commit'],comparison_commit=comparison_commit,
+                 manifest_sha256=manifest_sha256,panel_schema=m['schema'],app_commit=m['app_commit'],comparison_commit=comparison_commit,
                  planned=len(plan),statuses=dict(Counter(r['status'] for r in rows)),
                  evidence_kinds=dict(Counter(r['evidence_kind'] or 'unattested' for r in rows)),
                  checks=sum(r.get('checks',0) for r in rows),findings=dict(Counter(k for r in rows for k in r.get('findings',[]))),
