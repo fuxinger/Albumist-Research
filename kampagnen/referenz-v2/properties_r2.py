@@ -119,13 +119,17 @@ def rm7(raw,o,*,app,context):
     if albums is None:return verdict('R-M7',unknown=['TRIP_PROPOSALS_NOT_MEASURED'])
     t=d['truth']; A={a['id']:a for a in d['assets']}; dates={k:ref.local_day(v) for k,v in A.items()}
     es=sorted(t['episodes'],key=lambda x:(x['start'],x['end'],x['id']))
-    if any(len(e['members'])<5 or min(dates[k] for k in e['members'])!=ref.day(e['start']) or
+    if any(min(dates[k] for k in e['members'])!=ref.day(e['start']) or
            max(dates[k] for k in e['members'])!=ref.day(e['end']) for e in es):
         return verdict('R-M7',unknown=['SHOT_THRESHOLD_OR_BOUNDARY_UNPROVEN'])
+    # Isolate R2's four/five boundary; small visits in a multi-trip world may be covered by another trip.
+    if any(len(e['members'])<5 for e in es):
+        if len(es)!=1:return verdict('R-M7',unknown=['SMALL_VISIT_MERGE_UNPROVEN'])
+        return verdict('R-M7',['OWN_PROPOSAL_BELOW_FIVE'] if albums else [],checks=1)
     short,edge=ref.group_candidates(es,True)
     if edge or any(e['id'] in short and e['destination']['city'] is not None for e in es):
         return verdict('R-M7',unknown=['NAMED_ROUTINE_OR_DISTANCE_BOUNDARY'])
-    if len({v['offset_minutes'] for v in A.values()})>1:
+    if len(es)>1 and len({v['offset_minutes'] for v in A.values()})>1:
         return verdict('R-M7',unknown=['GAP_CALENDAR_UNCONTROLLED'])
     home=home_observations(d,dates,set(A)); expected=[]; prev=None
     for e in es:
