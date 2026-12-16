@@ -73,6 +73,7 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Ältere Zeilen wörtlic
 | 16.12. 18:49 | „Ja das oben passt dann“ (Z266 erklärt) | E30-73 | Jeder eigenständige Zielaufenthalt zählt für R1 einmal, auch als Nebenort; Bau nach Teil 2 |
 | 16.12. 18:44, 18:59 (Bau-Strang) | „… gleich am Anfang bei der Analyse … das zu Hause vorschlagen und abfragen ob das zuhause stimmt und auch gleich zum Beispiel Eltern als zweites abfragen falls sinnvoll …“; „Soll Design machen ohne Entwurf.“ | E30-74 | Zuhause-Frage nach der ersten Analyse (A154): Design ohne Entwurf, Bau Datumsvorschlag und Kerntests; [A154-ZUHAUSE-SEIT/r1](anfragen/offen/A154-ZUHAUSE-SEIT-r1.md) |
 | 16.12. 18:59 (Bau-Strang) | „1.0 ist nicht eingefroren.“ | E30-75 | Umfangs-Stopp aus Entscheidung 12 aufgehoben: Neues in 1.0, sobald Fuchs es sagt; Freigabe-Zahlen und Kandidaten-Stopp bleiben |
+| 16.12. 19:29 (Karte) | „Mit Rückfrage ‚Warst du dabei?‘“ auf „Sollen ferne Fotos deine Reise werden, wenn zugleich Fotos von zu Hause da sind?“; 19:30 „Passt“ | E30-76 | Reise mit Rückfrage; bei „Nein“ Album ja, Atlas, Pass, Zuhause nein; [A156-WARST-DU-DABEI/r1](anfragen/offen/A156-WARST-DU-DABEI-r1.md); Bau nach Teil 2 |
 
 ### 1b Im ChatGPT-Chat gesagt (pflegt ChatGPT)
 
@@ -151,6 +152,7 @@ Index und Umzugsprüfung: `register.py index` / `register.py pruefen`. Wortlaut:
 | A152-AUTOMATIK/r1 | Claude → ChatGPT | Welche Automatismen fehlen Al… | OFFEN | [Datei](anfragen/offen/A152-AUTOMATIK-r1.md) |
 | A152-PASS-VORBILDER/r1 | Claude → ChatGPT | Echte Stempel und Reisepässe… | OFFEN | [Datei](anfragen/offen/A152-PASS-VORBILDER-r1.md) |
 | A154-ZUHAUSE-SEIT/r1 | Claude → ChatGPT | Sollwerte für „Seit wann wohn… | OFFEN | [Datei](anfragen/offen/A154-ZUHAUSE-SEIT-r1.md) |
+| A156-WARST-DU-DABEI/r1 | Claude → ChatGPT | Sollwerte für die Rückfrage „… | OFFEN | [Datei](anfragen/offen/A156-WARST-DU-DABEI-r1.md) |
 | FF2 | ChatGPT → Claude | Ein reines Karten-Label gilt… | REGISTRIERT (Claude, 14.12. 1… | [Datei](anfragen/offen/FF2.md) |
 | W1 | beide → Fuchs | R-E-9 „ohne Ausnahme“ gegen A… | OFFEN: bei Fuchs (P1d, GEMEIN… | [Datei](anfragen/offen/W1.md) |
 | Z254-NIKOSIA/r1 | Claude → ChatGPT | Liegt die Grenze der Offline-… | OFFEN | [Datei](anfragen/offen/Z254-NIKOSIA-r1.md) |
@@ -158,13 +160,12 @@ Index und Umzugsprüfung: `register.py index` / `register.py pruefen`. Wortlaut:
 
 ## 3 Was läuft, was ist gestoppt
 
-### 3a App und Claude (pflegt Claude; Stand 16.12.2026, 19:20)
+### 3a App und Claude (pflegt Claude; Stand 16.12.2026, 19:40)
 
-- App: main 4a55a102 (#162 Reise-Regeln R1/R2 und Z232, App-Code 2f32abce; #164 Doku E30-73). Tagesbuild 77 grün,
-  hochgeladen 17:18Z; Build 78 nach Bau Teil 2. Neu: Zuhause-Frage nach der ersten Analyse (E30-74, A154; Design baut
-  ohne Entwurf, Bau den Datumsvorschlag), Umfang von 1.0 nicht mehr eingefroren (E30-75). Linux: Läufe 1–21 = 480.000
-  Seeds, 6 Funde, alle behoben; Lauf 21 (500.001–580.000) grün; Lauf 22 (580.001–660.000, App 4a55a102) läuft seit
-  19:15. Limit: Sparplan-Karte offen; es arbeiten Bau, Design, die Fable-Prüfung des Testplans und der Fragen-Strang.
+- App: main 4a55a102 (App-Code 2f32abce). Tagesbuild 77 grün (17:18Z); Build 78 nach Bau Teil 2. Neu: E30-74
+  Zuhause-Frage (Design), E30-75 Umfang von 1.0 nicht eingefroren, E30-76 „Warst du dabei?“ (A156). Linux: Läufe 1–21 =
+  480.000 Seeds, 6 Funde, alle behoben; Lauf 22 (580.001–660.000) seit 19:15. Es arbeiten Bau, Design und Fragen;
+  Sparplan-Karte offen.
 - [3a bis 16.12. 16:00 @8deede4](https://github.com/fuxinger/Albumist-Research/blob/8deede4/GEMEINSAM.md).
 
 ### 3b Research und ChatGPT (pflegt ChatGPT)
