@@ -306,5 +306,139 @@ class Ablauf(unittest.TestCase):
         self.assertIn("persist-credentials: false", aktion)
 
 
+# A148-Regeln (B4): echtes Swift-Testing-Format aus den gespeicherten Logs, nur der Testname getauscht.
+A148_GRUEN = GRUEN.replace("everyRuleHoldsForARandomLibrary", "twoStagesGiveWhatOneGives")
+A148_ROT = ROT.replace("everyRuleHoldsForARandomLibrary", "twoStagesGiveWhatOneGives")
+
+
+def a148(erster, anzahl, bloecke):
+    return {"erster": erster, "anzahl": anzahl, "schrumpfen_sekunden": 20, "minuten_gesamt": 45,
+            "abgebrochen_bei": None, "bloecke": bloecke}
+
+
+def a148_block(erster, anzahl, status, rote=(), sekunden=5.0):
+    return {"erster": erster, "anzahl": anzahl, "sekunden": sekunden, "status": status, "exit": 0, "faelle": anzahl * 10,
+            "tests": [], "rote": [{"test": t, "seed": s} for t, s in rote], "haenger": [], "zeilen": []}
+
+
+class LiesA148(unittest.TestCase):
+    def test_gruen_und_rot(self):
+        g = k.lies_a148(A148_GRUEN, 0)
+        self.assertEqual((g["status"], g["faelle"], g["tests"], g["rote"]),
+                         ("gruen", 25, ["twoStagesGiveWhatOneGives"], []))
+        r = k.lies_a148(A148_ROT, 1)
+        self.assertEqual((r["status"], r["faelle"]), ("rot", 15))
+        self.assertEqual(r["rote"], [{"test": "twoStagesGiveWhatOneGives", "seed": 582},
+                                     {"test": "twoStagesGiveWhatOneGives", "seed": 100_005}])
+
+    def test_nie_gruen_ohne_faelle_oder_abschlusszeile(self):
+        self.assertEqual(k.lies_a148("✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.\n", 0)["status"],
+                         "rechnerfehler")
+        ohne = "\n".join(z for z in A148_GRUEN.splitlines() if "Test run with" not in z)
+        self.assertEqual(k.lies_a148(ohne, 0)["status"], "rechnerfehler")
+        self.assertEqual(k.lies_a148(A148_GRUEN, 1)["status"], "rechnerfehler")
+        self.assertEqual(k.lies_a148(A148_GRUEN, 124)["status"], "haenger")
+        self.assertEqual(k.lies_a148("\nFatal error: Index out of range\n", 132)["status"], "absturz")
+
+    def test_muster_nennt_jeden_test_mit_namen(self):
+        self.assertEqual(k.lies_a148(ROT, 1)["rote"], [{"test": "everyRuleHoldsForARandomLibrary", "seed": 582},
+                                                        {"test": "everyRuleHoldsForARandomLibrary", "seed": 100_005}])
+
+
+class RechnenA148(unittest.TestCase):
+    def test_a148_nach_dem_bereich(self):
+        """Erst der Bereich, dann die ersten N Seeds durch die A148-Regeln, mit Schrumpf-Zeit und Fundordner."""
+        with tempfile.TemporaryDirectory() as tmp:
+            app, aus = Path(tmp) / "app", Path(tmp) / "aus"
+            (app / ".github" / "scripts").mkdir(parents=True)
+            subprocess.run(["git", "init", "-q", str(app)], check=True)
+            (app / ".github" / "scripts" / "swift_test_watch.py").write_text(textwrap.dedent(f"""
+                import os, sys
+                log = sys.argv[sys.argv.index("--log") + 1]
+                if "ALBUMIST_PROPERTY_FIRST_SEED" in os.environ:
+                    assert sys.argv[-1] == "LibraryPropertyTests|LibraryRuleTests", sys.argv
+                    assert os.environ["ALBUMIST_PROPERTY_SHRINK_SECONDS"] == "20"
+                    assert os.environ["ALBUMIST_PROPERTY_FINDINGS"].endswith("a148-funde-arm")
+                    rot = os.environ["ALBUMIST_PROPERTY_FIRST_SEED"] == "100004"
+                    text = open({str(DATEN / "kampagne-rot-swift643.log")!r} if rot else
+                                {str(DATEN / "kampagne-gruen-swift643.log")!r}).read()
+                    open(log, "w").write(text.replace("everyRuleHoldsForARandomLibrary", "everyPhotoLandsOnce"))
+                    sys.exit(1 if rot else 0)
+                assert sys.argv[-1] == "RandomLibraryTests", sys.argv
+                open(log, "w").write(open({str(DATEN / "kampagne-gruen-swift643.log")!r}).read())
+            """), encoding="utf-8")
+            argv = ["rechnen", "--app", str(app), "--aus", str(aus), "--arch", "arm", "--app-commit", "c" * 40,
+                    "--patch-sha256", "d" * 64, "--patch", "uebersprungen", "--erster", "100001", "--anzahl", "10",
+                    "--block", "5", "--a148", "5", "--a148-block", "3"]
+            with mock.patch("sys.stdout"):
+                self.assertEqual(k.main(argv), 0)
+            e = json.loads((aus / "ergebnis-arm-100001.json").read_text(encoding="utf-8"))
+            self.assertEqual([b["status"] for b in e["bloecke"]], ["gruen", "gruen"])
+            self.assertEqual([(b["erster"], b["anzahl"], b["status"]) for b in e["a148"]["bloecke"]],
+                             [(100_001, 3, "gruen"), (100_004, 2, "rot")])
+            self.assertEqual(e["a148"]["bloecke"][1]["rote"][0], {"test": "everyPhotoLandsOnce", "seed": 582})
+
+    def test_ohne_a148_und_grenze(self):
+        with self.assertRaises(SystemExit):
+            k.main(["rechnen", "--app", ".", "--aus", ".", "--arch", "x64", "--app-commit", "c", "--patch-sha256",
+                    "d", "--patch", "angewendet", "--erster", "100001", "--anzahl", "10", "--a148", "2001"])
+
+
+class EinstufenA148(unittest.TestCase):
+    def befund(self, verzeichnis):
+        aus, zusammenfassung = Path(verzeichnis) / "gesamt.json", Path(verzeichnis) / "summary.md"
+        with mock.patch("sys.stdout"), mock.patch.dict(os.environ, {"GITHUB_STEP_SUMMARY": str(zusammenfassung)}):
+            code = k.main(["befund", "--verzeichnis", str(verzeichnis), "--aus", str(aus)])
+        return code, json.loads(aus.read_text(encoding="utf-8")), zusammenfassung.read_text(encoding="utf-8")
+
+    def schreibe(self, tmp, a148_teil):
+        ergebnis(tmp, "x64", "bereich", [block(660_001, 1000, "gruen")], "a")
+        p = Path(tmp) / "a" / "ergebnis-x64-a.json"
+        e = json.loads(p.read_text(encoding="utf-8"))
+        e["a148"] = a148_teil
+        p.write_text(json.dumps(e), encoding="utf-8")
+
+    def test_gruen_mit_a148(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.schreibe(tmp, a148(660_001, 50, [a148_block(660_001, 25, "gruen"), a148_block(660_026, 25, "gruen")]))
+            code, g, text = self.befund(tmp)
+            self.assertEqual((code, g["app_befund"], g["a148_funde"], g["a148_luecke"]), (0, False, [], False))
+            self.assertIn("A148-Funde: keine", text)
+            self.assertTrue(text.rstrip().endswith("Urteil: grün"))
+
+    def test_a148_rot_ist_befund(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.schreibe(tmp, a148(660_001, 25, [a148_block(660_001, 25, "rot",
+                                                             [("twoStagesGiveWhatOneGives", 660_007)])]))
+            code, g, text = self.befund(tmp)
+            self.assertEqual((code, g["app_befund"]), (1, True))
+            self.assertEqual(g["a148_funde"], [{"fall": "twoStagesGiveWhatOneGives@660007", "arch": "x64"}])
+            self.assertIn("Urteil: BEFUND für den Bau-Strang", text)
+
+    def test_a148_ohne_ergebnis_ist_kein_app_urteil_aber_nie_einfach_gruen(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.schreibe(tmp, a148(660_001, 50, [a148_block(660_001, 25, "gruen"),
+                                                  a148_block(660_026, 25, "rechnerfehler")]))
+            code, g, text = self.befund(tmp)
+            self.assertEqual((code, g["app_befund"], g["rechnerfehler"], g["a148_luecke"]), (0, False, False, True))
+            self.assertIn("Urteil: grün; A148 nicht vollständig geprüft", text)
+            self.assertIn("['660026+25']", text)
+
+    def test_altes_ergebnis_ohne_a148(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ergebnis(tmp, "x64", "bereich", [block(100_001, 1000, "gruen")], "a")
+            code, g, text = self.befund(tmp)
+            self.assertEqual((code, g["a148_funde"], g["a148_luecke"]), (0, [], False))
+            self.assertNotIn("A148", text)
+
+    def test_ablauf_reicht_a148_durch(self):
+        repo = Path(__file__).resolve().parents[3]
+        ablauf = (repo / ".github" / "workflows" / "kampagne-linux.yml").read_text(encoding="utf-8")
+        aktion = (repo / ".github" / "actions" / "kampagne-lauf" / "action.yml").read_text(encoding="utf-8")
+        self.assertIn("a148: ${{ inputs.a148_je_job }}", ablauf)
+        self.assertIn("default: '0'", ablauf.split("a148_je_job:")[1].split("permissions:")[0])
+        self.assertIn('--a148 "$A148"', aktion)
+
+
 if __name__ == "__main__":
     unittest.main()

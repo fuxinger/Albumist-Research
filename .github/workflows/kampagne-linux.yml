@@ -30,6 +30,10 @@ on:
         type: choice
         options: [beide, x64, arm]
         default: beide
+      a148_je_job:
+        description: Seeds je Job zusätzlich durch die A148-Regeln (0 = aus, höchstens 2000; Teil höchstens 45 min)
+        required: false
+        default: '0'
 permissions:
   contents: read
 concurrency:
@@ -70,6 +74,7 @@ jobs:
     runs-on: ${{ matrix.runner }}
     container: swift:6.4-noble
     # Bau 5-7 min, je Block von 1000 Seeds rund 9 min (Nachtlauf: 300 Seeds in 152 s); Hänger nennt der Wächter je Block.
+    # Der A148-Teil (a148_je_job) hat im Skript eine eigene Zeitgrenze von 45 min.
     timeout-minutes: 150
     defaults:
       run:
@@ -86,6 +91,7 @@ jobs:
           erster: ${{ matrix.erster }}
           anzahl: ${{ matrix.anzahl }}
           artefakt: kampagne-${{ matrix.arch }}-${{ matrix.erster }}
+          a148: ${{ inputs.a148_je_job }}
 
   auswerten:
     needs: rechnen
