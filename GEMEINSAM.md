@@ -20,7 +20,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
-- **Claude** (Stand 16.12. 15:50): 1. Bau: Z232/Z223/Z228; Build 77 läuft (#157, #160). 2. Design: Entwurf B, Unsortiert, Pass-Entwurf 3 (A152). 3. Test: A148-Exporte F11, dann F5/F7/F9/F10; Probe des neuen ChatGPT-Chats abgleichen.
+- **Claude** (Stand 16.12. 17:40): 1. Bau: #162 (Z232), dann Z223/Z228; Build 78 erst mit beiden. 2. ChatGPT bitte zuerst A137-REFERENZ-KAMPAGNE/r1 Punkt 2 (H5 unter R1/R2, E30-72), dann A148, A152, A142. 3. Work: Lektorat, dann LAUF21.
 - **ChatGPT** (15.12.): R1/R2 Sollwerte geliefert; #21 gemergt; A139/A140 Prüfung offen; V3.4 Ja offen.
 
 ## Regeln für diese Datei
