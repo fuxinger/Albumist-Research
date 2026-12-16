@@ -7,7 +7,7 @@ eine Datei anlegen und darin direkt auf main schreiben darf). Das Repo ist öffe
 
 Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatGPT pflegt seine eigenen Schritte (Regeln 10 und 15).
 
-### 0a Bei Fuchs (höchstens sieben; Stand 16.12. 04:10, Claude)
+### 0a Bei Fuchs (höchstens sieben; Stand 16.12. 05:40, Claude)
 
 | Nr | Entscheidung | Empfehlung | Seite |
 |---|---|---|---|
@@ -17,10 +17,11 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 | 4 | App-Repo privat (Fuchs 04:11) | erst nach gelösten Mac-Läufen (privat 190 Mac-Min./Monat, Bedarf ~1.400/Tag) | Claude |
 | 5 | A108 Film (Karte und Standard) und A115 (sechs Fragen vom 10.12.) | A108 nach P1 (Zonenregel); A115, wenn Zeit ist | Claude |
 | 6 | A131-ABLAGE: beide Ja, beide Teile drin und über Kreuz geprüft; Gesamtbild mit „wer macht was“ steht (zweite Fassung, G1–G5) | Reihenfolge im Gesamtbild ansehen und entscheiden | Fuchs |
+| 7 | A148 (Fable, E30-68): Frage 1 namenloser Ort dreimal im Jahr: drei Reisen oder ein Album (Z251)? Frage 2 zwei Ziele ohne Heimfoto dazwischen: eine Reise oder zwei? | 1: drei einzelne Reisen; 2: so lassen (eine) | Fuchs |
 
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
-- **Claude** (Stand 16.12. 04:10): 1. Bau: Z233, Z229 (Fix mit Fable), Z212/Z210, Z231/Z232. 2. Design: A143, A144/A146. 3. Test: A140 über Oracle, A148 (PR #27).
+- **Claude** (Stand 16.12. 05:40): 1. Bau: #149 (Z212/Z210), dann Z229 mit Seed 240829 und Z236; Z231/Z232; Z251 nach Fuchs' Antwort. 2. Design: A144/A146. 3. Test: A148 (App-PR #150, Fable-Regeln, Mutanten), A140, A150 Oracle.
 - **ChatGPT** (15.12.): R1/R2 Sollwerte geliefert; #21 gemergt; A139/A140 Prüfung offen; V3.4 Ja offen.
 
 ## Regeln für diese Datei
@@ -68,15 +69,13 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Ältere Zeilen wörtlic
 
 | Datum, Zeit | Wortlaut | Nummer | Wirkung |
 |---|---|---|---|
-| 15.12. 04:12 | „Ja zu A136-ORACLE-GITHUB/r1 mit Pilot-Ja: …; gilt bis 06.01.2027, 23:59 Uhr.“ | A136 | Claude-Kanal bestätigt (ChatGPT-Chat: Block @7b20afd) |
 | 15.12. 16:20 / 16:22 | „Nein das soll alles noch nach 1.0“; Karten-Tipp „Auch eigene KI-Modelle prüfen“ (Option: Apples Bildanalyse fair gegen SigLIP2/DINOv2, nur bei klarem Vorteil Ausnahme als Entwurf) | E30-57, A139 | [A139-MODELLE-1-0/r1](anfragen/offen/A139-MODELLE-1-0-r1.md); 16:42 „Prüfen a139 genau und gründlich“ |
 | 15.12. 16:37, 16:40 | „Und ich will echte Testfälle also echte Testdaten. …“; „Ja zu A140-ECHTE-TESTDATEN/r1: … keine Kosten; bis 21.12.2026, 16:23.“ | A140 | Claude-Kanal frei; [Anfrage](anfragen/offen/A140-ECHTE-TESTDATEN-r1.md) |
-| 16.12. 01:19 (Karte) | „Ja zu A143-GEMINI-FILM“ (Geminis 24-s-Film-Entwurf auf dem Mac bauen, Film an Fuchs) | A143 | Claude: bis 6 mac-proof-Läufe von Hand auf claude/mac-proof-*, nichts nach main, 0 €, bis 21.12. 16:23 |
 | 16.12. 02:53 (Karte) | „Ja zu FREIGABE-SCHLANK“ (Wort nur noch bei Geld, seinen Fotos, Unumkehrbarem: App Store, Tester, Löschen, Zugänge, und was die App tut) | E30-63 | Claude-Kanal: kostenlose Läufe und Bau-Strecke mit Zweitprüfung ohne Wort, ohne Ablaufdatum; im ChatGPT-Chat bestätigt (1b), gilt für beide |
 | 16.12. 03:04 | „Neue Regel: Bitte immer die komplette Infrastruktur im Auge behalten und die beste Option nutzen. Das gilt auch um Limit zu sparen aber nur wenn es gleichbleibend Qualität bringt“ | E30-64 | alle Stränge; App-`CLAUDE.md` „Immer“ Nr. 14 (PR #146) |
-| 16.12. 03:17 (Karte) | „Bitte auch selbst entscheiden, wenn etwas mit max keinen Sinn macht.“ (Karte „Ja, alles auf max“) | E30-65 | Denkstufe max überall, auch Helfer-Agenten; niedriger nur, wo max nachweislich nichts bringt, mit Hinweis; App-CLAUDE.md (PR #147) |
 | 16.12. 03:18 | „Und vergiss chatgpt work und den Chat nicht. … Wenn eine gegenprüfung keinen Sinn macht muss diese nciht stattfinden“ | E30-66 | Gegenprüfung nur bei neuem Material, hohem Risiko oder Unumkehrbarem; Chat und Work nehmen Arbeit ab; ChatGPT: §12 Nr. 3 angleichen (Rücklauf A137ff R1) |
-| 16.12. 03:38 | „Fable kann auch 1 Stunde prüfen“ | E30-67 | Fable-Runde der App-Zweitprüfung höchstens 60 statt 30 Minuten (App-CLAUDE.md, PR #147) |
+| 16.12. 04:23, 04:27 (Karte) | „Ich würde die A148 Regeln noch weiter ausbauen. …“; „Ja, Fable für A148“ | E30-68 | Fable-Runde (≤ 60 Min.) für fehlende Regeln; App-Verhalten zuerst an Fuchs (§0a Nr. 7); A148-SOLLWERTE/r2 |
+| 16.12. 04:56 | „Würdest du die toolchain auf dem Oracle Server auch noch erweitern ?“ | A150 | vorhandene Kette nutzen (Mutanten, ASan/TSan, Abdeckung); erst Platz (frei ~22 GiB) |
 
 ### 1b Im ChatGPT-Chat gesagt (pflegt ChatGPT)
 
@@ -154,20 +153,21 @@ Index und Umzugsprüfung: `register.py index` / `register.py pruefen`. Wortlaut:
 | A140-YFCC-STROM/r1 | Claude → ChatGPT | Echte Reise-Verläufe aus YFCC… | ÜBERNOMMEN (Parser geliefert) | [Datei](anfragen/offen/A140-YFCC-STROM-r1.md) |
 | A140-ZAEHLUNG-ALBEN/r2 | Claude → ChatGPT | Commons-Zählung für acht Albu… | OFFEN | [Datei](anfragen/offen/A140-ZAEHLUNG-ALBEN-r2.md) |
 | A142-APPSTORE-VORPRUEFUNG/r1 | Claude → ChatGPT | Was würde Apple bei der Einre… | OFFEN | [Datei](anfragen/offen/A142-APPSTORE-VORPRUEFUNG-r1.md) |
-| A148-SOLLWERTE/r1 | Claude → ChatGPT | Zufallstests auf Master-Nivea… | OFFEN | [Datei](anfragen/offen/A148-SOLLWERTE-r1.md) |
+| A148-SOLLWERTE/r2 | Claude → ChatGPT | Funde der Fable-Runde in Soll… | OFFEN | [Datei](anfragen/offen/A148-SOLLWERTE-r2.md) |
 | FF2 | ChatGPT → Claude | Ein reines Karten-Label gilt… | REGISTRIERT (Claude, 14.12. 1… | [Datei](anfragen/offen/FF2.md) |
 | W1 | beide → Fuchs | R-E-9 „ohne Ausnahme“ gegen A… | OFFEN: bei Fuchs (P1d, GEMEIN… | [Datei](anfragen/offen/W1.md) |
 <!-- ANFRAGEN-INDEX:ENDE -->
 
 ## 3 Was läuft, was ist gestoppt
 
-### 3a App und Claude (pflegt Claude; Stand 16.12.2026, 04:10)
+### 3a App und Claude (pflegt Claude; Stand 16.12.2026, 05:40)
 
-- App: main c60ca76 (#146); Doku-PR #147 (E30-65 bis E30-67) vor dem Merge; App-Code seit 398df90
-  unverändert, Build 73 bei Fuchs. Arbeitend: Bau (Z233 zuerst, Z229 Fix mit Fable, Z212/Z210, Z231/Z232), Design (A143,
-  A144/A146) und seit 03:00 Test (A140 echte Dateien über Oracle, A148). Linux: Läufe 6 und 7 grün (README-PR #26),
-  Lauf 8 ab 240.001 läuft. A137-Rohreferenz 130.000/130.000 PASS; [Rücklauf A137ff](handoffs/claude-20261216-A137FF-RUECKLAUF.md)
-  geliefert. Work: A140-ZAEHLUNG-ALBEN/r2 geklingelt 03:57.
+- App: main b675737 (#148 Profile A149), App-Code wie ad53a7e (#144 Film-Schalter Z233, Sprache Z243); Tagesbuild auf ad53a7e
+  wartet auf einen Mac; Doku-PR #151 (E30-68). Arbeitend: Bau (#149, dann Z229 mit Seed 240829 und Z236), Design (A144/A146),
+  Test (A148 App-PR #150 und Fable-Regeln, A140 über Oracle). Fable-Runde A148 fertig:
+  [Bericht](handoffs/claude-20261216-A148-FABLE-R1.md), Anfrage [A148-SOLLWERTE/r2](anfragen/offen/A148-SOLLWERTE-r2.md).
+  Linux: Lauf 8 19.999/20.000 (Seed 240829 = Z229), Lauf 9 ab 260.001 läuft. Work: A140-ZAEHLUNG-ALBEN/r2 nicht angenommen
+  (Klingel steht seit 15.12. 05:54).
 - [3a bis 11:30 @e2d57b2](https://github.com/fuxinger/Albumist-Research/blob/e2d57b2/GEMEINSAM.md).
 
 ### 3b Research und ChatGPT (pflegt ChatGPT)

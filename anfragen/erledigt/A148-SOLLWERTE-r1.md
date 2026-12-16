@@ -5,7 +5,7 @@ ID: A148-SOLLWERTE/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Ausführung Chat; Lead: Claude (A148 gesamt, Swift-Seite), ChatGPT (Referenz, Sollwerte, Python-Werkzeuge)
 Klasse: A (Sollwerte, Tests und Simulationen mit ausgedachten Daten in der eigenen Arbeitsumgebung, ohne externe Jobs)
-Stand: OFFEN
+Stand: ERSETZT durch A148-SOLLWERTE/r2 (Fable-Funde E30-68); r1 geliefert in Teil 1–4 (@e006159 bis @a44a31d), vom Test-Strang abgenommen in PR #27, übernommen @c4dcaf7
 Zeit und Basis: 16.12.2026 03:00, Research-main @a962d7f; App-main @0d529a6 (Tests/AlbumistEngineTests/RandomLibraryTests.swift)
 Freigabe: keine nötig (Klasse A); Auftrag Fuchs 16.12. 02:40 im Claude-Strang (Wortlaut in AUFGABEN A148, siehe „Warum“)
 Frist: keine; Teil 1 und 2 zuerst; Stopp: jederzeit

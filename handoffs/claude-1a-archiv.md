@@ -12,6 +12,7 @@ GEMEINSAM.md auf main enthält nur, was für offene Arbeit gilt.
 - [1a @605345d](https://github.com/fuxinger/Albumist-Research/blob/605345d39d48a80581ffd769d1dd9f41a2bfec16/GEMEINSAM.md#1a-im-claude-strang-gesagt-pflegt-claude) (mit 17:54 P1, 18:44 A129, 18:54/19:08 A130),
 - [@1e7f408](https://github.com/fuxinger/Albumist-Research/blob/1e7f408/GEMEINSAM.md#1a-im-claude-strang-gesagt-pflegt-claude) (mit 18:08 Z193-B, 20:23 A130).
 - [1a @2f631cd](https://github.com/fuxinger/Albumist-Research/blob/2f631cd/GEMEINSAM.md#1a-im-claude-strang-gesagt-pflegt-claude) (mit 14.12. 20:23/21:51 A130-WECKER/r3, 15.12. 02:43 A135, 05:43/05:48 A135/r2).
+- [1a @180ab32](https://github.com/fuxinger/Albumist-Research/blob/180ab32/GEMEINSAM.md#1a-im-claude-strang-gesagt-pflegt-claude) (16.12. bis 03:38, mit A136-Ja, A143, E30-65, E30-67)
 - [1a @c611bf8](https://github.com/fuxinger/Albumist-Research/blob/c611bf8/GEMEINSAM.md#1a-im-claude-strang-gesagt-pflegt-claude) (16.12. 04:10 archiviert: 13.12. Stopp und 14.12. A128-Rahmen, abgelöst durch E30-63; 16.12. 02:40 E30-62, aufgegangen in E30-63).
 
 Aus GEMEINSAM 1a archiviert 15.12. 16:50 (erledigt oder überholt; Work-Limit inzwischen zurückgesetzt):
@@ -38,3 +39,7 @@ Aus GEMEINSAM 1a archiviert 15.12. 16:50 (erledigt oder überholt; Work-Limit in
 | 13.12. 18:22 | „es kann erstmal alles gestoppt werden“ | Stopp | Claude-Kanal: abgelöst durch E30-63; sonst gilt er; ein Ja zu einem Punkt hebt ihn nur dafür auf (Liste @db1e52b) |
 | 14.12. 16:23 (Karte) | „Alle wie empfohlen“ (A128-R, -BAU, -K, -O; Plan @c446b81) | A128, E30-51 | bis 21.12. 16:23: Klasse A ohne Rückfrage, Klasse B mit ID-Wort; danach wieder der Stopp vom 13.12. |
 | 16.12. 02:40 | „Braucht aber mein Wort nciht“ (Linux-Zufallstests) | E30-62 | Linux-Testläufe ohne Einzel-Wort; aufgegangen in E30-63 |
+| 16.12. 01:19 (Karte) | „Ja zu A143-GEMINI-FILM“ (Geminis 24-s-Film-Entwurf auf dem Mac bauen, Film an Fuchs) | A143 | Claude: bis 6 mac-proof-Läufe von Hand auf claude/mac-proof-*, nichts nach main, 0 €, bis 21.12. 16:23 |
+| 16.12. 03:17 (Karte) | „Bitte auch selbst entscheiden, wenn etwas mit max keinen Sinn macht.“ (Karte „Ja, alles auf max“) | E30-65 | Denkstufe max überall, auch Helfer-Agenten; niedriger nur, wo max nachweislich nichts bringt, mit Hinweis; App-CLAUDE.md (PR #147) |
+| 16.12. 03:38 | „Fable kann auch 1 Stunde prüfen“ | E30-67 | Fable-Runde der App-Zweitprüfung höchstens 60 statt 30 Minuten (App-CLAUDE.md, PR #147) |
+| 15.12. 04:12 | „Ja zu A136-ORACLE-GITHUB/r1 mit Pilot-Ja: …; gilt bis 06.01.2027, 23:59 Uhr.“ | A136 | Claude-Kanal bestätigt (ChatGPT-Chat: Block @7b20afd) |
