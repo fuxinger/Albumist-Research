@@ -1,0 +1,350 @@
+[
+ {
+  "id": "M01",
+  "what": "R2: eine Reise schon ab 4 statt 5 GPS-Fotos (TripDetector.Configuration.minPhotos)",
+  "file": "Sources/AlbumistCore/Trips/TripDetector.swift",
+  "stellen": 1,
+  "bauen": {
+   "rc": 0,
+   "s": 84.2
+  },
+  "testen": {
+   "rc": 1,
+   "s": 181.5
+  },
+  "tests": [
+   "aTripNeedsFivePhotosAway(photos:trips:)",
+   "aTripNeedsFivePhotosAway(photos:trips:) with 2 test cases",
+   "run with 2345 tests in 284 suites"
+  ],
+  "files": [
+   "TripTests.swift"
+  ],
+  "xctest": [],
+  "summary": [
+   "✔ Test run with 754 tests in 73 suites passed after 26.986 seconds.",
+   "━ Test run with 734 tests in 115 suites passed after 110.432 seconds with 4 known issues.",
+   "✔ Test run with 4 tests in 1 suite passed after 0.009 seconds.",
+   "✘ Test run with 2345 tests in 284 suites failed after 34.497 seconds with 3 issues (including 2 known issues)."
+  ],
+  "zufallstests": "ÜBERLEBT",
+  "alle_schnellen_tests": "GEFANGEN",
+  "status": "GEMESSEN",
+  "patch_sha256": "d263efa124fa6fa14d904f1e42d77d7e577c0329855df91e50705fb458df257f"
+ },
+ {
+  "id": "M02",
+  "what": "R2: eine Reise erst ab 6 statt 5 GPS-Fotos (TripDetector.Configuration.minPhotos)",
+  "file": "Sources/AlbumistCore/Trips/TripDetector.swift",
+  "stellen": 1,
+  "bauen": {
+   "rc": 0,
+   "s": 82.7
+  },
+  "testen": {
+   "rc": 1,
+   "s": 173.7
+  },
+  "tests": [
+   "aTripNeedsFivePhotosAway(photos:trips:)",
+   "aTripNeedsFivePhotosAway(photos:trips:) with 2 test cases",
+   "aTripOverTheDateLineCountsInItsDestinationOnEveryIPhone()",
+   "run with 2345 tests in 284 suites",
+   "run with 734 tests in 115 suites",
+   "tripWithoutHomeIsStored()"
+  ],
+  "files": [
+   "AnalysisCoverageTests.swift",
+   "TripClockChangeTests.swift",
+   "TripTests.swift"
+  ],
+  "xctest": [],
+  "summary": [
+   "✔ Test run with 754 tests in 73 suites passed after 26.074 seconds.",
+   "✘ Test run with 734 tests in 115 suites failed after 104.397 seconds with 5 issues (including 4 known issues).",
+   "✔ Test run with 4 tests in 1 suite passed after 0.008 seconds.",
+   "✘ Test run with 2345 tests in 284 suites failed after 32.778 seconds with 27 issues (including 2 known issues)."
+  ],
+  "zufallstests": "ÜBERLEBT",
+  "alle_schnellen_tests": "GEFANGEN",
+  "status": "GEMESSEN",
+  "patch_sha256": "26c61068ad58299f36217661338fad4c722202dc06163a1cb0c520cc62db26f3"
+ },
+ {
+  "id": "M03",
+  "what": "R1: Frage erst ab 5 statt 4 getrennten Aufenthalten (RecurringPlaces.minimumStays)",
+  "file": "Sources/AlbumistCore/Trips/RecurringPlaces.swift",
+  "stellen": 1,
+  "bauen": {
+   "rc": 0,
+   "s": 86.2
+  },
+  "testen": {
+   "rc": 1,
+   "s": 288.7
+  },
+  "tests": [
+   "aHundredRandomHolidayLibrariesCounted()",
+   "aMoveToThePlaceAnsweredNoKeepsItsStaysTrips()",
+   "everyHolidayInOneTownIsATripAndFromTheFourthAlbumistAsks(holidays:)",
+   "everyHolidayInOneTownIsATripAndFromTheFourthAlbumistAsks(holidays:) with 4 test cases",
+   "everyRandomHolidayAtOnePlaceIsATrip(seed:)",
+   "everyRandomHolidayAtOnePlaceIsATrip(seed:) with 4 test cases",
+   "holidaysAreTripsWhetherHomeHasMoreOrFewerPhotoDays(homeEvery:)",
+   "holidaysAreTripsWhetherHomeHasMoreOrFewerPhotoDays(homeEvery:) with 2 test cases",
+   "recurrenceNeedsFourStaysWithinAYear()",
+   "run with 2345 tests in 284 suites",
+   "run with 734 tests in 115 suites",
+   "theAnalysisMatchesTheReference(_:)",
+   "theAnalysisMatchesTheReference(_:) with 17 test cases"
+  ],
+  "files": [
+   "LifePatternTripTests.swift",
+   "RecurringHolidayReferenceTests.swift",
+   "TripShortStaysAwayTests+Answers.swift",
+   "TripShortStaysAwayTests.swift"
+  ],
+  "xctest": [],
+  "summary": [
+   "✔ Test run with 754 tests in 73 suites passed after 44.829 seconds.",
+   "✘ Test run with 734 tests in 115 suites failed after 180.916 seconds with 8 issues (including 3 known issues).",
+   "✔ Test run with 4 tests in 1 suite passed after 0.012 seconds.",
+   "✘ Test run with 2345 tests in 284 suites failed after 52.551 seconds with 7 issues (including 2 known issues)."
+  ],
+  "zufallstests": "ÜBERLEBT",
+  "alle_schnellen_tests": "GEFANGEN",
+  "status": "GEMESSEN",
+  "patch_sha256": "fe5608940d842bcc4107749bfa7f3e607d7484738691e3bbc44054f64e9ded46"
+ },
+ {
+  "id": "M05",
+  "what": "Reiserand: Datumsbereich eines Reise-Vorschlags endet einen Tag zu spät (ProposalEngine, Reise-Vorschlag)",
+  "file": "Sources/AlbumistCore/Proposals/ProposalEngine.swift",
+  "stellen": 1,
+  "bauen": {
+   "rc": 0,
+   "s": 73.1
+  },
+  "testen": {
+   "rc": 1,
+   "s": 316.9
+  },
+  "tests": [
+   "run with 734 tests in 115 suites",
+   "theSuggestionsKeepTheirRules(seed:)",
+   "theSuggestionsKeepTheirRules(seed:) with 4 test cases"
+  ],
+  "files": [
+   "LibraryPropertyTests+Shrinking.swift"
+  ],
+  "xctest": [],
+  "summary": [
+   "✔ Test run with 754 tests in 73 suites passed after 47.999 seconds.",
+   "✘ Test run with 734 tests in 115 suites failed after 204.173 seconds with 7 issues (including 4 known issues).",
+   "✔ Test run with 4 tests in 1 suite passed after 0.016 seconds.",
+   "━ Test run with 2345 tests in 284 suites passed after 51.997 seconds with 2 known issues."
+  ],
+  "zufallstests": "GEFANGEN",
+  "alle_schnellen_tests": "GEFANGEN",
+  "status": "GEMESSEN",
+  "patch_sha256": "7b39e74c2ae6b8d808eb6f08f79d88825837717089749c41f5435f76c5440367"
+ },
+ {
+  "id": "M06",
+  "what": "Bestätigte Heimat: das vom Nutzer gewählte Zuhause wird übergangen (HomeReference.referenceCenters)",
+  "file": "Sources/AlbumistCore/Trips/TripDetector.swift",
+  "stellen": 1,
+  "bauen": {
+   "rc": 0,
+   "s": 15.9
+  },
+  "testen": {
+   "rc": 1,
+   "s": 188.1
+  },
+  "tests": [
+   "aConfirmedHomeWithOneArrivalAndFewPhotosStaysHome()",
+   "aHomeWithFewerPhotoDaysThanAPlaceVisitedMonthlyIsAskedAbout()",
+   "aMoveToThePlaceAnsweredNoKeepsItsStaysTrips()",
+   "confirmingAfterAMoveChangesNothing()",
+   "confirmingFromTheDetectedSinceWouldMakeTheLastWeeksATrip()",
+   "formerHomeBringsBackTheTripBeforeTheMove()",
+   "manyHolidaysAndAHomePhotographedEveryThreeWeeksAreStillHidden()",
+   "ringCountsTheHomeTheUserChose()",
+   "run with 2345 tests in 284 suites",
+   "run with 734 tests in 115 suites",
+   "theAnswerNoDoesNotYetKeepTheNewestHolidaysWhereHomeIsRarelyHabitual()",
+   "theAnswerNoForThePlaceTheUserIsMostAtChangesNothing()",
+   "tripsAreJudgedAgainstTheHomeOfTheirTime()"
+  ],
+  "files": [
+   "HomeConfirmationTests.swift",
+   "HomePipelineTests.swift",
+   "HomeTests.swift",
+   "RecurringHolidayReferenceTests.swift",
+   "TripShortStaysAwayTests+Answers.swift",
+   "TripShortStaysAwayTests.swift"
+  ],
+  "xctest": [],
+  "summary": [
+   "✔ Test run with 754 tests in 73 suites passed after 32.473 seconds.",
+   "✘ Test run with 734 tests in 115 suites failed after 111.125 seconds with 7 issues (including 4 known issues).",
+   "✔ Test run with 4 tests in 1 suite passed after 0.009 seconds.",
+   "✘ Test run with 2345 tests in 284 suites failed after 33.258 seconds with 13 issues (including 2 known issues)."
+  ],
+  "zufallstests": "ÜBERLEBT",
+  "alle_schnellen_tests": "GEFANGEN",
+  "status": "GEMESSEN",
+  "patch_sha256": "d15ef92c72fc8823d4d3962b871533c4b6c718f5ef042026e35816da252c48d4"
+ },
+ {
+  "id": "M07",
+  "what": "Reihenfolge: GPS-Fotos werden vor dem Gruppieren nicht nach Zeit sortiert (TripDetector.located)",
+  "file": "Sources/AlbumistCore/Trips/TripDetector.swift",
+  "stellen": 1,
+  "bauen": {
+   "rc": 0,
+   "s": 13.9
+  },
+  "testen": {
+   "rc": 1,
+   "s": 156.2
+  },
+  "tests": [
+   "aHundredRandomHolidayLibrariesCounted()",
+   "run with 734 tests in 115 suites"
+  ],
+  "files": [
+   "RecurringHolidayReferenceTests.swift"
+  ],
+  "xctest": [],
+  "summary": [
+   "✔ Test run with 130 tests in 17 suites passed after 9.633 seconds.",
+   "✔ Test run with 754 tests in 73 suites passed after 27.790 seconds.",
+   "✘ Test run with 734 tests in 115 suites failed after 107.716 seconds with 5 issues (including 4 known issues).",
+   "✔ Test run with 4 tests in 1 suite passed after 0.008 seconds."
+  ],
+  "zufallstests": "ÜBERLEBT",
+  "alle_schnellen_tests": "GEFANGEN",
+  "status": "GEMESSEN",
+  "patch_sha256": "3c56ad10d3a89386a29c2ed227dfe6b86f8ebc9152d55e7902b02079a1862f38"
+ },
+ {
+  "id": "M08",
+  "what": "Etappe: eine weitergeführte Reise behält nur ihre alten Fotos, neue werden nicht nachgetragen (TripIdentity.carryOver)",
+  "file": "Sources/AlbumistCore/Trips/TripIdentity.swift",
+  "stellen": 1,
+  "bauen": {
+   "rc": 0,
+   "s": 15.8
+  },
+  "testen": {
+   "rc": 1,
+   "s": 244.3
+  },
+  "tests": [
+   "aHeldSuggestionIsNotLetGoWhilePhotosAreSetAside()",
+   "deletedTripStaysSuppressedAfterEarlierPhotoImport()",
+   "run with 734 tests in 115 suites",
+   "twoStagesGiveWhatOneGives(seed:)",
+   "twoStagesGiveWhatOneGives(seed:) with 4 test cases"
+  ],
+  "files": [
+   "IncrementalAnalysisTests.swift",
+   "LibraryPropertyTests+Shrinking.swift",
+   "SelectedPhotosTests.swift"
+  ],
+  "xctest": [],
+  "summary": [
+   "✔ Test run with 754 tests in 73 suites passed after 28.303 seconds.",
+   "✘ Test run with 734 tests in 115 suites failed after 164.384 seconds with 11 issues (including 4 known issues).",
+   "✔ Test run with 4 tests in 1 suite passed after 0.011 seconds.",
+   "━ Test run with 2345 tests in 284 suites passed after 40.083 seconds with 2 known issues."
+  ],
+  "zufallstests": "GEFANGEN",
+  "alle_schnellen_tests": "GEFANGEN",
+  "status": "GEMESSEN",
+  "patch_sha256": "b544e47c6f0dec5d61bd10406d8f962999874aa7f4b58802a45bcc4bf9d07320"
+ },
+ {
+  "id": "M09",
+  "what": "Kalender statt Dauer: R1 zählt Aufenthalte je Kalenderjahr statt in 365 Tagen (RecurringPlaces.isRecurring)",
+  "file": "Sources/AlbumistCore/Trips/RecurringPlaces.swift",
+  "stellen": 1,
+  "bauen": {
+   "rc": 0,
+   "s": 14.5
+  },
+  "testen": {
+   "rc": 1,
+   "s": 186.1
+  },
+  "tests": [
+   "aHundredRandomHolidayLibrariesCounted()",
+   "everyRandomHolidayAtOnePlaceIsATrip(seed:)",
+   "everyRandomHolidayAtOnePlaceIsATrip(seed:) with 4 test cases",
+   "run with 734 tests in 115 suites",
+   "theAnalysisMatchesTheReference(_:)",
+   "theAnalysisMatchesTheReference(_:) with 17 test cases"
+  ],
+  "files": [
+   "RecurringHolidayReferenceTests.swift"
+  ],
+  "xctest": [],
+  "summary": [
+   "✔ Test run with 754 tests in 73 suites passed after 37.384 seconds.",
+   "✘ Test run with 734 tests in 115 suites failed after 105.441 seconds with 7 issues (including 4 known issues).",
+   "✔ Test run with 4 tests in 1 suite passed after 0.011 seconds.",
+   "━ Test run with 2345 tests in 284 suites passed after 32.331 seconds with 2 known issues."
+  ],
+  "zufallstests": "ÜBERLEBT",
+  "alle_schnellen_tests": "GEFANGEN",
+  "status": "GEMESSEN",
+  "patch_sha256": "9c2c041f3670d09f23fc20d3c07b6c025e882366bf8e30d1408835b9c651d11f"
+ },
+ {
+  "id": "M10",
+  "what": "Zählung: ein Foto gilt als sortiert, sobald irgendein Hauptbereich sortiert ist, statt alle (OrganizationStatusResolver.overall)",
+  "file": "Sources/AlbumistCore/Status/OrganizationStatusResolver.swift",
+  "stellen": 1,
+  "bauen": {
+   "rc": 0,
+   "s": 13.1
+  },
+  "testen": {
+   "rc": 1,
+   "s": 168.3
+  },
+  "tests": [
+   "\"Scenario M: in a year album but missing the wanted trip assignment = partially organized\"",
+   "aPhotoWithASuggestionStaysInUnsorted()",
+   "everyUnsortedPhotoHasItsAreasAndASortedOneNone()",
+   "homePhotosAreNotUnsortedJustBecauseTheyAreNoTrip()",
+   "onlyAFallFromTheLabelsIsHeldAndALowerEndIsSaid()",
+   "run with 2345 tests in 284 suites",
+   "run with 734 tests in 115 suites",
+   "theRingHoldsItsCountWhileTheLabelsComeIn()",
+   "withCountryAlbumsTheTripAlbumsArePartsOfTheirCountry()"
+  ],
+  "files": [
+   "LabelsHoldFollowUpTests.swift",
+   "LabelsLaterTests.swift",
+   "PhotoStatusReasonTests.swift",
+   "SortedCountTests.swift",
+   "StatusAndDecisionTests.swift",
+   "StatusAndRuleTests.swift",
+   "UnsortedTabTests.swift"
+  ],
+  "xctest": [],
+  "summary": [
+   "✔ Test run with 754 tests in 73 suites passed after 25.988 seconds.",
+   "✘ Test run with 734 tests in 115 suites failed after 100.441 seconds with 144 issues (including 4 known issues).",
+   "✔ Test run with 4 tests in 1 suite passed after 0.009 seconds.",
+   "✘ Test run with 2345 tests in 284 suites failed after 31.906 seconds with 6 issues (including 2 known issues)."
+  ],
+  "zufallstests": "ÜBERLEBT",
+  "alle_schnellen_tests": "GEFANGEN",
+  "status": "GEMESSEN",
+  "patch_sha256": "3dac9f9e33c24b392bbfdd0a961550e83622aae1169cdf5ab20dfe521dba184c"
+ }
+]

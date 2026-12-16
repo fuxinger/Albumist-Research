@@ -1,0 +1,9 @@
+--- a/Sources/AlbumistCore/Proposals/ProposalEngine.swift
++++ b/Sources/AlbumistCore/Proposals/ProposalEngine.swift
+@@ -352,5 +352,5 @@
+                 reasons: [.photosInPlaceDuringPeriod(count: d.trip.geotaggedAssetIDs.count, place: visited, start: d.trip.start, end: d.trip.end)]
+                     + (d.trip.inferredAssetIDs.isEmpty ? [] : [.inferredWithoutLocation(count: d.trip.inferredAssetIDs.count)]),
+-                dateRange: DateInterval(start: d.trip.start, end: d.trip.end),
++                dateRange: DateInterval(start: d.trip.start, end: d.trip.end.addingTimeInterval(86_400)),
+                 placeKeys: d.key.map { [$0] } ?? []
+             )
