@@ -69,7 +69,6 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Ältere Zeilen wörtlic
 
 | Datum, Zeit | Wortlaut | Nummer | Wirkung |
 |---|---|---|---|
-| 15.12. 10:27 | „Ja zu A128-K/r3: Klingel meldet auch neue Commits auf ChatGPT-Zweigen“ | [A128-K/r3](automationen/klingel-FREIGABE.md) | live seit 10:36 (@8040397): weckt auch bei neuen Commits auf chatgpt/* und codex/* |
 | 13.12. 18:22 | „es kann erstmal alles gestoppt werden“ | Stopp | gilt weiter; ein Ja zu einem Punkt hebt ihn nur dafür auf (Liste @db1e52b) |
 | 14.12. 16:23 (Karte) | „Alle wie empfohlen“ (A128-R, -BAU, -K, -O; Plan @c446b81) | A128, E30-51 | bis 21.12. 16:23: Klasse A ohne Rückfrage, Klasse B mit ID-Wort; danach wieder der Stopp vom 13.12. |
 | 15.12. 04:54 bis 05:15 | „Die angebunden Systeme an Oracle … sinnvoll nutzen“, „Ja zu A137-VERBUND/r1“, dann „Ja zu R-FORSCHUNG/r1 und A137-VERBUND/r1: … keine privaten Fotos oder Daten.“ | A137 | frei in beiden Kanälen (ChatGPT 05:07 @4103826); Claude baut die Linux-Kampagnen |
