@@ -8,9 +8,10 @@ import re
 
 MAX_SEEDS = 20000
 MAX_LINE = 65536
-MAX_MANIFEST = 4 * 1024 * 1024
+MAX_MANIFEST = 6 * 1024 * 1024
 HEX = re.compile(r'[0-9a-f]+\Z')
-CODE = re.compile(r'[A-Za-z0-9_:.\-]{1,128}\Z')
+CODE = re.compile(r'[A-Za-z0-9_:./\-]{1,128}\Z')
+SEED = re.compile(r'0|[1-9][0-9]{0,19}')
 FAILURES = {'MISSING_EXPORT', 'INVALID_EXPORT', 'TIMEOUT', 'EXECUTION_ERROR', 'RESOURCE_LIMIT'}
 
 
@@ -31,6 +32,12 @@ def pin(x, n):
 
 def nat(x, low=0, high=10**12):
     need(type(x) is int and low <= x <= high, 'invalid integer')
+    return x
+
+
+def seed_key(x):
+    # Match the v1 fixture and v2 diff contract exactly, including UInt64 range.
+    need(type(x) is str and SEED.fullmatch(x) and int(x) <= 2**64-1, 'invalid seed')
     return x
 
 
@@ -72,7 +79,7 @@ def manifest(raw):
     expected = {}
     for c in m['cases']:
         obj(c, 'seed fixture_sha256 truth_canonical_sha256')
-        seed = nat(c['seed'], 0, 2**64-1)
+        seed = seed_key(c['seed'])
         need(seed not in expected, 'duplicate planned seed')
         pin(c['fixture_sha256'], 64)
         if c['truth_canonical_sha256'] is not None:
@@ -90,7 +97,7 @@ def aggregate(plan_raw, lines, *, comparison_commit):
     for raw in lines:
         row = parse(raw, MAX_LINE)
         need(type(row) is dict, 'invalid record')
-        seed = nat(row.get('seed'), 0, 2**64-1)
+        seed = seed_key(row.get('seed'))
         need(seed in expected and seed not in observed, 'foreign or duplicate seed')
         c = expected[seed]
         need(row.get('app_commit') == m['app_commit'] and row.get('fixture_sha256') == c['fixture_sha256'], 'case pin mismatch')
@@ -114,7 +121,7 @@ def aggregate(plan_raw, lines, *, comparison_commit):
             findings.update(f); unknown.update(u)
         statuses[status] += 1
         observed[seed] = sha256(canonical(row)).hexdigest()
-    missing = sorted(expected.keys() - observed.keys())
+    missing = sorted(expected.keys() - observed.keys(), key=int)
     complete = not missing and not failures
     return dict(schema='a148-block-summary/1', data_class='synthetic', not_a_gate=True,
                 plan_sha256=sha256(plan_raw).hexdigest(), app_commit=m['app_commit'],
@@ -123,7 +130,7 @@ def aggregate(plan_raw, lines, *, comparison_commit):
                 transport_complete=complete, missing_seeds=missing,
                 statuses=dict(sorted(statuses.items())), findings=dict(sorted(findings.items())),
                 unknown=dict(sorted(unknown.items())), failures=dict(sorted(failures.items())),
-                record_set_sha256=sha256(canonical([[k, observed[k]] for k in sorted(observed)])).hexdigest())
+                record_set_sha256=sha256(canonical([[k, observed[k]] for k in sorted(observed, key=int)])).hexdigest())
 
 
 def main():
