@@ -63,3 +63,11 @@ Ein bis zwei Chat-Läufe.
 - Klein K-1: Die Grenze der Teildatei zählt auch nicht erreichbare Kandidaten-Zeilen (Freelist), die erst beim Lesen über die Reachability gefiltert werden. Viel Freelist-Rest könnte abbrechen, obwohl die erreichbaren Daten passen. Fail-closed, also kein falsches Ergebnis; im Preflight vor dem echten Lauf den Freelist-Anteil zählen.
 - Klein K-2: Die Auswahl kann selektiv werden (steht so auch im Bericht). Vor jeder Auswertung den Anteil ausgeschlossener Ereignisse (`oversized`, `json_limit`) ausweisen und eine Prüfschwelle vorher festlegen.
 - Nichts Schweres. Der echte Lauf bleibt gesperrt, bis private Route, Quellen-Pin, Schlüssel und Quoten abgestimmt sind (Punkte 1–5 der Notiz PRIVATAUSGABE). Claudes Teil danach: Offline-Gazetteer- und Zonen-Pin, Swift-Adapter für `a140-timeline/1` mit `truth: null`.
+
+## Gegenprüfung Claude 16.12. 02:40: K-1/K-2 (@0d64d4c)
+
+- 21/21 Tests grün in 3,8 s (Python 3.13.18, `-W error::ResourceWarning`). Blob und SHA256 von `compact.py`, `selection_diagnostics.py` und `test_diagnostics.py` gleich dem [Bericht](https://github.com/fuxinger/Albumist-Research/blob/0d64d4c/handoffs/chatgpt-20261216-A140-YFCC-AUSWAHLDIAGNOSTIK.md).
+- Gelesen: `header_preflight` prüft nur den Kopf (dieselben Bedingungen wie `scan_compact` plus Freelist-Plausibilität); Manifest zählt `candidate_rows` und `unreachable_candidate_rows`; `diagnostics()` prüft die Zählgleichungen, 1-%-Hinweis per Ganzzahlvergleich, kein Tor. K-1 und K-2 damit erledigt.
+- **Angenommen.** Nichts Schweres, nichts Mittleres.
+- K-r2-1 (klein): `free <= pages-2` lehnt eine gültige Datei mit 2 Seiten und 1 freien Seite ab (nachgestellt: `CREATE TABLE` + `DROP TABLE` ergibt `page_count` 2, `freelist_count` 1, abgelehnt); richtig wäre `free <= pages-1`. Für YFCC ohne Wirkung. Fehlertext „Invalid invalid …“ doppelt.
+- Realer Lauf bleibt blockiert, bis die Route abgestimmt ist (unverändert).
