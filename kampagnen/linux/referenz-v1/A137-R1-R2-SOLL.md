@@ -48,3 +48,23 @@ Drei Dateien aus Git lesend übernommen und vor Ausführung per Git-Blob-SHA-1 b
 Zusätzlicher unabhängiger Policy-Gegencheck gegen die alten Schwellen: R1=28 Tage hätte die drei positiven Fälle four-15, four-27 und sliding verfehlt; R2=10 hätte die fünf Fälle five, six, nine, four-plus-burst und five-plus-no-gps verfehlt. Damit reagieren die Sollfälle auf beide beabsichtigten Änderungen. Das ist keine Swift-Fehlerreproduktion; übrige Fälle bleiben bei der isolierten Schwellenänderung gleich.
 
 Lokaler Git-DNS-Abruf weiterhin nicht möglich. Vollständige v1-Integrationssuite mit sechs Originalexporten, Registerprüfung und Claude-Gegenprüfung bleiben offen. Kein App-Code, kein Job, keine Kosten. Keine neuen A139/A140-Gegenbefunde auf main beim Abruf.
+
+
+## Z266 – Abgrenzung Aufenthalt und Reisealbum (16.12.2026, Auftrag A137-Z266-SOLLWERT/r1)
+
+**Entscheidung offen, Empfehlung, noch kein ausführbarer Sollwert.** Grundlage: E30-58 (vier getrennte Aufenthalte am selben Ziel, 365 Tage, keine Mindestspanne), E30-69 (zwei weit entfernte Ziele bei höchstens drei fotofreien Tagen ohne möglichen Heimbeleg eine Reise), E30-72 (Urlaube nicht still ausblenden). [Auftrag](../../../anfragen/offen/A137-Z266-SOLLWERT-r1.md), Blob 5f7d9c379e6efb52677f3837225f975b5628a080. Die R1-Regel definiert nicht eindeutig, ob ein Aufenthalt am Nebenort einer zusammengelegten Reise unabhängig von ihrem Hauptort zählt. E30-69 entscheidet die Reisegruppierung, nicht ausdrücklich diese Zählung.
+
+Empfehlung: je tatsächlich unterscheidbarem Aufenthalt am Ziel einmal zählen, unabhängig davon, ob sein Album eigenständig oder mit einem anderen Ziel zusammengelegt ist. Kein künstliches Hochzählen bloßer Teilstücke desselben Aufenthalts. Seed 16314: drei frühere Barcelona-Aufenthalte, vierter in einer zusammengelegten Tokio/Barcelona-Reise; alle Fotos bereits sichtbar, Rückfrage fehlt laut Auftrag. Für die folgenden synthetischen Kontrollen: drei frühere qualifizierende Aufenthalte in B innerhalb 365 Tagen, neue Aufenthalte A und B an weit entfernten Orten, alle übrigen R1-Bedingungen erfüllt, keine Nutzerantwort. Der Heimbeleg muss zeitlich und räumlich möglich sein.
+
+| Heimtage zwischen A und B (physische Wahrheit) | Möglicher Heimfoto-Beleg | Reisegruppierung nach E30-69 | Empfohlene B-Zählung / R1 |
+|---:|---|---|---|
+| 0 | nein | eine Reise | 4 / Frage |
+| 0 | ja, Heimkehr am selben Tag mit plausibler Chronologie | E30-69-Zusammenlegepflicht entfällt; getrennt prüfen | 4 / Frage |
+| 1 | nein | eine Reise | 4 / Frage |
+| 1 | ja | Zusammenlegepflicht entfällt; getrennt prüfen | 4 / Frage |
+| 2 | nein | eine Reise (Z266) | 4 / Frage |
+| 2 | ja | Zusammenlegepflicht entfällt; getrennt prüfen | 4 / Frage |
+
+Bei 0 vollen Heimtagen ist ein Foto am Rückkehr-/Abreisetag nur bei möglicher Reisezeit gültig; unmögliche Chronologie ist kein positiver Zeuge. Aus der Ausnahme in E30-69 folgt allein keine allgemeine Pflicht zur Trennung. Negativkontrollen: drei statt vier tatsächlich getrennte B-Aufenthalte; vier B-Fotogruppen eines einzigen Aufenthalts; vierte Ankunft außerhalb des 365-Tage-Fensters; bereits beantwortetes Ziel. Keine R1-Pflichtfrage in diesen Fällen (übrige Bedingungen unverändert). Keine neue Schwelle, kein neuer Distanzwert. Vor Fuchs' Entscheidung wird die Referenz nicht auf diese Empfehlung umgestellt.
+
+**Frage an Fuchs:** Soll jeder eigenständig unterscheidbare Aufenthalt an einem Ziel für „Bist du hier öfter?“ einmal zählen, auch wenn dieses Ziel nur Teil eines gemeinsamen Reisealbums mit anderen Zielen ist? Empfehlung: Ja. So bleiben die von E30-69 gewünschte Reisegruppierung und die R1-Rückfrage unabhängig. Danach die sechs Fälle und Negativkontrollen in die Referenz übernehmen; Claude setzt Kerntest und Fix um. Kein App-Code, keine Kampagne, kein Testlauf behauptet.
