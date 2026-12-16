@@ -34,8 +34,11 @@ Zweig `chatgpt/a148-vertrag-sollwerte-20261216`, Lieferungen @09e684f und @4e7d2
   „Sortiert“ (`LibraryBuckets`), nicht aus dem Ring; das ist F8 (f), bisher in keinem Swift-Test. Passt zu F8 (b).
 - **Abgleich Ordner:** `AlbumProposal.folderPath` sind Ordnertitel von oben nach unten, `[]` = Wurzel;
   `CollectionInventory.path(of:)` liefert dasselbe für ein Album (ohne das Album selbst); Ordnerpfad = `path(of:)` + eigener
-  Titel. In Fotos sind gleichnamige Geschwisterordner möglich; der Vertrag schließt sie aus. Der Export setzt dann
-  `inventory_complete = false` statt zu raten.
+  Titel. Neue Alben legt die App unter `[rootFolderTitle] + folderPath` an (`OrganizationPlanner`); in der App ist der
+  Wurzeltitel leer (`OrganizationSettings`), der Testhelfer `DecisionLifecycleTests` nimmt aber „Albumist“. Der Export
+  nutzt den Planer wie die App und schreibt als `folder` eines Vorschlags den vollen Pfad, sonst meldeten
+  F6_EXACT_NEW_ALBUMS und F6_EXACT_FOLDER_CHANGES einen Scheinfund. In Fotos sind gleichnamige Geschwisterordner
+  möglich; der Vertrag schließt sie aus. Der Export setzt dann `inventory_complete = false` statt zu raten.
 - Keine Abweichung gefunden, die den Vertrag ändern müsste.
 
 ## 3. Weiter bei Claude
