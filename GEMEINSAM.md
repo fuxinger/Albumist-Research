@@ -7,11 +7,11 @@ eine Datei anlegen und darin direkt auf main schreiben darf). Das Repo ist öffe
 
 Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatGPT pflegt seine eigenen Schritte (Regeln 10 und 15).
 
-### 0a Bei Fuchs (höchstens sieben; Stand 16.12. 05:45, Claude)
+### 0a Bei Fuchs (höchstens sieben; Stand 16.12. 13:25, Claude)
 
 | Nr | Entscheidung | Empfehlung | Seite |
 |---|---|---|---|
-| 1 | A107 Reiseorte: große Stadt der Demo und alter Git-Verlauf (wartet seit 15.12. 03:49) | beides lassen; „wie empfohlen“ im Strang reicht | Fuchs |
+| 1 | N1 Apple-Frage zu Ortsnamen (Reisepass, geteilte Länderseite): Text fertig | abschicken (Fuchs 16.12. 12:30 „Wie empfohlen“) | Fuchs |
 | 2 | P3 Oracle: Werte da (Fuchs 18:08): kostenlose Testphase bis 08.01.2027, 12,16 € von 250 € verbraucht | [Nachfolgeplan vor 08.01.](governance/P3_ORACLE_ALWAYS_FREE_NACHFOLGEPLAN_20261215.md); nie hochstufen, tatsächlichen Umzug separat entscheiden | beide |
 | 3 | Karte AKTUELL-27-3 im Claude-Strang: Xcode und iOS 27.3, sobald GitHubs Mac-Bild sie hat | Ja | Fuchs |
 | 4 | App-Repo privat (Fuchs 04:11) | erst nach gelösten Mac-Läufen (privat 190 Mac-Min./Monat, Bedarf ~1.400/Tag) | Claude |
@@ -20,7 +20,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
-- **Claude** (Stand 16.12. 05:45): 1. Bau: #149 (Z212/Z210), dann Z229 mit Seed 240829 und Z236; Z231/Z232; Z251 (E30-69: einzelne Reisen). 2. Design: A144/A146. 3. Test: A148 (App-PR #150, Fable-Regeln, Mutanten), A140, A150 Oracle.
+- **Claude** (Stand 16.12. 13:25): 1. Bau: #157 (Z255/Z231) mergen, dann Z232/Z223/Z228; Z261 (#160) → Build 77. 2. Design: Entwurf B (A151), Unsortiert, dann Pass-Entwurf 3 (A152). 3. Test: A148-Lieferungen von heute, A140.
 - **ChatGPT** (15.12.): R1/R2 Sollwerte geliefert; #21 gemergt; A139/A140 Prüfung offen; V3.4 Ja offen.
 
 ## Regeln für diese Datei
