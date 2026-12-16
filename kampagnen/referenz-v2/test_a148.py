@@ -21,13 +21,16 @@ def observed(raw):
 
 class Tests(unittest.TestCase):
     def setUp(self):self.d=fixture();self.raw=canonical(self.d);self.o=observed(self.raw)
-    def ext(self,o):return compare_extensions(self.raw,o,expected_app_commit=PIN)
+    def ext(self,o):return compare_extensions(self.raw,o,expected_app_commit=PIN,default_tree=True)
     def test_exact_and_missing(self):
         a=self.ext(self.o);self.assertEqual(a['findings'],{});self.assertIn('RING_IDS_NOT_MEASURED',a['unknown']);self.assertGreaterEqual(a['checks'],5)
         o=copy.deepcopy(self.o);o['trip_details']=None;o['country_folders']=None;a=self.ext(o);self.assertIn('COUNTRY_FOLDERS_NOT_MEASURED',a['unknown'])
     def test_wrong_boundary_destination_title_folder(self):
         o=copy.deepcopy(self.o);o['base']['trips'][0]['start']='2024-06-03';o['trip_details'][0].update(city='s-wrong',country='s-de',title_year=2023);o['country_folders'][0]['key']='s-de'
         self.assertEqual(set(self.ext(o)['findings']),{'V2_LOCAL_BOUNDARY','V2_DESTINATION_CITY','V2_DESTINATION_COUNTRY','V2_DEFAULT_TITLE_TOKEN','V2_COUNTRY_FOLDER'})
+    def test_default_mode_is_not_inferred(self):
+        o=copy.deepcopy(self.o);o['country_folders'][0]['key']='s-de';o['trip_details'][0]['title_year']=2023
+        d=compare_extensions(self.raw,o,expected_app_commit=PIN);self.assertNotIn('V2_COUNTRY_FOLDER',d['findings']);self.assertNotIn('V2_DEFAULT_TITLE_TOKEN',d['findings']);self.assertIn('COUNTRY_FOLDER_MODE_UNRESOLVED',d['unknown'])
     def test_bad_pin_duplicate_detail(self):
         o=copy.deepcopy(self.o);o['app_commit']='b'*40
         with self.assertRaises(ValueError):self.ext(o)
@@ -75,6 +78,28 @@ class Tests(unittest.TestCase):
         v=compare_a141(raw,o,t,expected_app_commit=PIN);self.assertGreaterEqual(v['findings']['V2_R2_BELOW_FIVE_UPPER_BOUND'],1)
         t=copy.deepcopy(t);t['library_sha256']='0'*64
         with self.assertRaises(AssertionError):compare_a141(raw,o,t,expected_app_commit=PIN)
+    def test_a141_small_required_trip(self):
+        import verify_r3
+        d,t=verify_r3.g.generate(10,verify_r3.SPEC);raw=verify_r3.g.canonical(d);b=ref.reference(raw);b['producer']='swift';b['constraints']=[];b['unknowns']=[]
+        e=next(x for x in t['expected'] if x['episode']=='s-e1');self.assertEqual(len(e['required_clean_members']),5)
+        o=dict(schema='a148-observation/2',data_class='synthetic',app_commit=PIN,base=b,trip_details=None,question_details=None,country_folders=None,ring_ids=None)
+        v=compare_a141(raw,o,t,expected_app_commit=PIN);self.assertGreaterEqual(v['findings']['V2_R2_REQUIRED_SMALL_TRIP_COVERAGE'],1)
+        ep=next(x for x in t['episodes'] if x['id']==e['episode']);b['trips'].append(dict(members=e['required_clean_members'],start=ep['start'],end=ep['end']));b['counts']['trip_count']=len(b['trips'])
+        w=compare_a141(raw,o,t,expected_app_commit=PIN);self.assertEqual(w['findings'].get('V2_R2_REQUIRED_SMALL_TRIP_COVERAGE',0),v['findings']['V2_R2_REQUIRED_SMALL_TRIP_COVERAGE']-1)
+    def test_question_pair(self):
+        from datetime import timedelta
+        d=copy.deepcopy(self.d);original=d['truth']['episodes'][0];assets=d['assets'][2:]
+        for i in range(1,4):
+            e=copy.deepcopy(original);e['id']=f's-e{i+1}';e['members']=[]
+            for k in ('start','end'):e[k]=(ref.day(e[k])+timedelta(days=14*i)).isoformat()
+            for a in assets:
+                x=copy.deepcopy(a);x['id']=f's-extra{i}-{a["id"]}';x['captured_at']=(ref.timestamp(x['captured_at'])+timedelta(days=14*i)).isoformat().replace('+00:00','Z');d['assets'].append(x);e['members'].append(x['id'])
+            d['truth']['episodes'].append(e)
+        # Four 2-day stays would be routine: extend each to four observed days.
+        for e in d['truth']['episodes']:e['end']=(ref.day(e['start'])+timedelta(days=3)).isoformat()
+        raw=canonical(d);b=ref.reference(raw);b['producer']='swift';b['constraints']=[];b['unknowns']=[];self.assertTrue(b['questions'])
+        q=b['questions'][0];key=member_key(q['members']);o=dict(schema='a148-observation/2',data_class='synthetic',app_commit=PIN,base=b,trip_details=None,question_details=[dict(question_key=key,city='s-away',country='s-it')],country_folders=None,ring_ids=None)
+        self.assertNotIn('V2_QUESTION_TARGET_PAIR',compare_extensions(raw,o,expected_app_commit=PIN)['findings']);o['question_details'][0]['country']='s-de';self.assertIn('V2_QUESTION_TARGET_PAIR',compare_extensions(raw,o,expected_app_commit=PIN)['findings'])
     def test_adapter_requires_v1(self):
         class Double:
             reference=staticmethod(ref.reference)
