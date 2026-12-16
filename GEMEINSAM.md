@@ -21,7 +21,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
-- **Claude** (Stand 16.12. 01:35): 1. Ab 02:10 Design-Strang (Fuchs: große Design-Initiative mit starken Prüfern, Basis Masterkonzept §13) und A143 Gemini-Film dort. 2. Bau Z233, Z212/Z210, Reisen Z229–Z232. 3. Fragen-Strang: A140 echte Testdaten nebenbei, Gegenprüfungen.
+- **Claude** (Stand 16.12. 02:15): 1. Design-Strang seit 02:10 (A144/A145, Basis Masterkonzept §13; A143 Gemini-Film zuerst; A146 Stufe 2 frei). 2. Bau Z233, Z212/Z210, Reisen Z229–Z232. 3. Fragen-Strang: A140 echte Testdaten nebenbei, Gegenprüfungen.
 - **ChatGPT** (15.12.): R1/R2 Sollwerte geliefert; #21 gemergt; A139/A140 Prüfung offen; V3.4 Ja offen.
 
 ## Regeln für diese Datei
@@ -75,11 +75,11 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Ältere Zeilen wörtlic
 | 15.12. 04:12 | „Ja zu A136-ORACLE-GITHUB/r1 mit Pilot-Ja: …; gilt bis 06.01.2027, 23:59 Uhr.“ | A136 | Claude-Kanal bestätigt (ChatGPT-Chat: Block @7b20afd) |
 | 15.12. 16:20 / 16:22 | „Nein das soll alles noch nach 1.0“; Karten-Tipp „Auch eigene KI-Modelle prüfen“ (Option: Apples Bildanalyse fair gegen SigLIP2/DINOv2, nur bei klarem Vorteil Ausnahme als Entwurf) | E30-57, A139 | [A139-MODELLE-1-0/r1](anfragen/offen/A139-MODELLE-1-0-r1.md); 16:42 „Prüfen a139 genau und gründlich“ |
 | 15.12. 16:37, 16:40 | „Und ich will echte Testfälle also echte Testdaten. …“; „Ja zu A140-ECHTE-TESTDATEN/r1: … keine Kosten; bis 21.12.2026, 16:23.“ | A140 | Claude-Kanal frei; [Anfrage](anfragen/offen/A140-ECHTE-TESTDATEN-r1.md) |
-| 15.12. 18:13 (Karte) | „Ja, so in die App“ (R1/R2, Wortlaut 1b 17:55) | E30-58 | Bau: Z232; App-PR #142 |
 | 15.12. 18:33 (Karte) | „Ja zu Z233-MACPROOF“ (kurze Mac-Tests für den Film-Schalter) | Z233 | Bau: mac-proof.yml von Hand/Zweig claude/mac-proof-z233 bis zum Merge, Kosten 0 |
-| 15.12. 20:16 (Karte) | „„Nein“ sichtbar und änderbar“ (Umzug an einen „Nein“-Ort; Umzugsfrage → 1.1) | E30-59 | Bau: Z224; App-PR #143 |
 | 16.12. 01:19 (Karte) | „Ja zu A143-GEMINI-FILM“ (Geminis 24-s-Film-Entwurf auf dem Mac bauen, Film an Fuchs) | A143 | Claude: bis 6 mac-proof-Läufe von Hand auf claude/mac-proof-*, nichts nach main, 0 €, bis 21.12. 16:23 |
 | 16.12. 01:26 | „Fable will ich da auch“ (Design-Initiative A144) | E30-60 | Fable als fünfter Prüfer und blinde Kritik der großen Entwürfe, ≤30 min je Runde; sonst E30-19 |
+| 16.12. 02:01 (Karte), 02:09 | „Folgt dem iPhone“ (Hell und Dunkel), bestätigt „Apple Vorgaben“ | E30-61 | kein eigener Schalter in Albumist; Dunkelmodus schöner über A145 |
+| 16.12. 02:12 (Karte) | „Ja zu A146-DESIGN-STRECKE“ (Stufe 2: neue Prüfungen zuerst nur meldend, bis 6 Mac-Kurzbeweise je Woche von Hand für Entwürfe) | A146 | Design-Strang: Abläufe nach Plan, 0 €, bis 21.12. 16:23 |
 
 ### 1b Im ChatGPT-Chat gesagt (pflegt ChatGPT)
 
@@ -163,11 +163,11 @@ Index und Umzugsprüfung: `register.py index` / `register.py pruefen`. Wortlaut:
 
 ## 3 Was läuft, was ist gestoppt
 
-### 3a App und Claude (pflegt Claude; Stand 16.12.2026, 01:35)
+### 3a App und Claude (pflegt Claude; Stand 16.12.2026, 02:15)
 
 - App: main 0d529a6 (Doku E30-58/59, #142/#143); Build 73 (48ebb12) bei Fuchs. Ab Reset 02:00 alle Stränge wieder auf max
-  nach Vorgaben (Fuchs 01:21). Arbeitend: Bau (Z233 Film-Schalter zuerst, dann Z212/Z210, Z229–Z232) und Design (ab
-  02:10, mit A143). Linux-Kampagne: 5 Läufe, 100.000 Seeds, nächster 200.001. Rahmen A128-R bis 21.12. 16:23.
+  nach Vorgaben (Fuchs 01:21). Arbeitend: Bau (Z233 Film-Schalter zuerst, dann Z212/Z210, Z229–Z232) und Design (seit
+  02:10, A143 zuerst, A146). Linux-Kampagne: 5 Läufe, 100.000 Seeds, nächster 200.001. Rahmen A128-R bis 21.12. 16:23.
 - [3a bis 11:30 @e2d57b2](https://github.com/fuxinger/Albumist-Research/blob/e2d57b2/GEMEINSAM.md).
 
 ### 3b Research und ChatGPT (pflegt ChatGPT)
