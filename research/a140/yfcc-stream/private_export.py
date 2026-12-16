@@ -5,7 +5,7 @@ private encrypted filesystem is required for real data. No individual IDs in log
 import hashlib, hmac, json, os, re, shutil, stat, tempfile
 from pathlib import Path
 from itertools import groupby
-from compact import ROW, U32, BUCKET_CAP, DEFAULT_CAP, Limit, marked, unpack_row, scan_compact
+from compact import ROW, U32, BUCKET_CAP, DEFAULT_CAP, Limit, marked, unpack_row, scan_compact, selection_counts, select_group
 from stream import require
 
 SEAL_MAX=65536
@@ -77,8 +77,8 @@ def sealed_groups(directory,key,source_sha256,bucket_cap):
         raw=read_private(directory/name,limit);require(body['files'][name]=={'size':len(raw),'sha256':sha(raw)});return raw
     meta=json.loads(checked('manifest.json',SEAL_MAX));require(meta['input_sha256']==source_sha256 and meta['bytes']==body['source_bytes'] and meta['row_bytes']==ROW.size)
     pages=meta['bytes']//meta['page_size'];bits=checked('reachable.bin',(pages+8)//8);require(len(bits)==(pages+8)//8)
+    counts=selection_counts()
     def groups():
-        count=0
         for i in range(256):
             raw=checked(f'u{i:02x}.bin',min(bucket_cap,meta['bucket_cap']));require(len(raw)%ROW.size==0)
             rows=[]
@@ -87,12 +87,11 @@ def sealed_groups(directory,key,source_sha256,bucket_cap):
                 if marked(bits,p):rows.append((uid,us,eid,p,lat,lon,acc))
             rows.sort()
             for uid,group in groupby(rows,key=lambda x:x[0]):
-                vals=list(group);count+=len(vals)
-                if vals[-1][1]-vals[0][1]<180*86400*1000000:continue
-                require(len(vals)<=100000)
+                vals=list(group)
+                if select_group(len(vals),vals[-1][1]-vals[0][1],counts)!='exported':continue
                 yield uid.hex(),[unpack_row(ROW.pack(p,u,e,t,lat,lon,a))[1] for u,t,e,p,lat,lon,a in vals]
-        require(count==meta['eligible'])
-    return body['data_class'],groups()
+        require(counts['eligible_events']==meta['eligible'])
+    return body['data_class'],groups(),counts
 
 
 def validate_pins(pins,settings):
@@ -117,7 +116,7 @@ def export(directory,target,key,source_sha256,pins,settings,*,output_cap,bucket_
     stage=None
     try:
         require(not os.path.lexists(target));stage=Path(tempfile.mkdtemp(prefix='.a140-stage-',dir=parent))
-        data_class,groups=sealed_groups(directory,key,source_sha256,bucket_cap);src='synthetic' if data_class=='synthetic' else 'yfcc100m'
+        data_class,groups,counts=sealed_groups(directory,key,source_sha256,bucket_cap);src='synthetic' if data_class=='synthetic' else 'yfcc100m'
         used=events=count=0;idx=hashlib.sha256()
         def charge(n):
             nonlocal used
@@ -126,14 +125,18 @@ def export(directory,target,key,source_sha256,pins,settings,*,output_cap,bucket_
         with os.fdopen(os.open(stage/'receipts.jsonl',os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600),'wb') as receipts:
             for uid,group in groups:
                 ev=[dict(id=i,camera_time=t,lat=lat,lon=lon,accuracy=a,source=src,timezone=None,city=None,country=None) for _,i,t,lat,lon,a in group]
-                raw=encode(dict(schema='a140-timeline/1',data_class=data_class,user=uid,source=src,settings=settings,events=ev,**pins));require(len(raw)<=MAX_JSON)
+                raw=encode(dict(schema='a140-timeline/1',data_class=data_class,user=uid,source=src,settings=settings,events=ev,**pins))
+                if len(raw)>MAX_JSON:
+                    counts['exported_groups']-=1;counts['exported_events']-=len(ev)
+                    counts['json_limit_groups']+=1;counts['json_limit_events']+=len(ev)
+                    continue
                 name=f'group-{count:08d}.json';line=encode(dict(name=name,size=len(raw),sha256=sha(raw)))
                 charge(len(raw)+len(line));write_new(stage/name,raw);require(receipts.write(line)==len(line));idx.update(line)
                 count+=1;events+=len(ev)
-        body=dict(schema='a140-export-receipt/1',source_sha256=source_sha256,data_class=data_class,groups=count,events=events,receipts_sha256=idx.hexdigest(),payload_bytes=used)
-        complete=signed(body,key,b'export-v1');charge(len(complete));write_new(stage/'COMPLETE.json',complete)
+        body=dict(schema='a140-export-receipt/2',selection=counts,source_sha256=source_sha256,data_class=data_class,groups=count,events=events,receipts_sha256=idx.hexdigest(),payload_bytes=used)
+        complete=signed(body,key,b'export-v2');charge(len(complete));write_new(stage/'COMPLETE.json',complete)
         require(not os.path.lexists(target));os.rename(stage,target);stage=None
-        return dict(groups=count,events=events,output_bytes=used)
+        return dict(groups=count,events=events,output_bytes=used,selection=counts)
     finally:
         if stage is not None:shutil.rmtree(stage)
         lock.unlink()
@@ -142,8 +145,8 @@ def export(directory,target,key,source_sha256,pins,settings,*,output_cap,bucket_
 def verify_export(directory,key,source_sha256,*,output_cap):
     """Independent readback of all private bytes; no partial success on corruption."""
     directory=private_dir(directory);require(hexpin(source_sha256) and type(output_cap) is int and output_cap>0)
-    complete=read_private(directory/'COMPLETE.json',SEAL_MAX);body=authenticate(complete,key,b'export-v1')
-    require(body['schema']=='a140-export-receipt/1' and body['source_sha256']==source_sha256)
+    complete=read_private(directory/'COMPLETE.json',SEAL_MAX);body=authenticate(complete,key,b'export-v2')
+    require(body['schema']=='a140-export-receipt/2' and body['source_sha256']==source_sha256)
     count=events=payload=0;digest=hashlib.sha256()
     with os.fdopen(os.open(directory/'receipts.jsonl',os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK),'rb') as f:
         s=os.fstat(f.fileno());require(stat.S_ISREG(s.st_mode) and s.st_uid==os.getuid() and s.st_mode&0o077==0 and s.st_nlink==1 and s.st_size<=output_cap)
@@ -157,4 +160,7 @@ def verify_export(directory,key,source_sha256,*,output_cap):
     require(sum(1 for _ in directory.iterdir())==count+2)
     require((count,events,payload,digest.hexdigest())==(body['groups'],body['events'],body['payload_bytes'],body['receipts_sha256']))
     require(payload+len(complete)<=output_cap)
-    return dict(groups=count,events=events,output_bytes=payload+len(complete))
+    counts=body['selection'];require(set(counts)==set(selection_counts()) and all(type(v) is int and v>=0 for v in counts.values()))
+    require(counts['exported_groups']==count and counts['exported_events']==events)
+    require(counts['eligible_events']==counts['short_events']+counts['oversized_events']+counts['json_limit_events']+events)
+    return dict(groups=count,events=events,output_bytes=payload+len(complete),selection=counts)
