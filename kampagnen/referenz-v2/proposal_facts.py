@@ -105,7 +105,7 @@ def compare(plan_raw,obs_raw,context_raw,*,expected_plan_sha256,comparison_commi
         trip_n+=1;countries=Counter(A[x]['country'] for x in m if A[x]['country'] is not None)
         dominant=countries.most_common(2);unique_max=bool(dominant) and (len(dominant)==1 or dominant[0][1]>dominant[1][1])
         # Only assert a unique winner in the independently controlled all-known country subset.
-        check('F12_TRIP_ROOT',ready,bool(folder) and folder[0]==root,k)
+        check('F12_TRIP_ROOT',ready,len(folder)==2 and folder[0]==root,k)
         measured=ready and f['geo_truth_controlled'] and unique_max and sum(countries.values())==len(m)
         check('F12_TRIP_COUNTRY_FOLDER',measured,measured and folder==(root,dominant[0][0]),k)
         times=[A[x]['utc_us'] for x in m];measured=ready and f['exact_trip_dates'] and bool(times) and None not in times and dates is not None
