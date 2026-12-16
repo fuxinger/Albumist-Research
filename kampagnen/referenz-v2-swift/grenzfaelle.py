@@ -101,8 +101,8 @@ def kontext(zeile: dict, commit: str, beobachtung: bytes, eingabe: dict, aktione
         'input_replayed': True,
         'clock_geocoder_controlled': heimuhr_utc(eingabe, aktionen),
         'home_context_controlled': len(aktionen.get('confirmed_home_locations') or []) <= 1,
-        'classification_complete': True,
-        'core_scope_complete': True,
+        'classification_complete': bau_ok,
+        'core_scope_complete': bau_ok,
         'core_config_five': app['kern_fuenf'],
         # Vorschläge exportiert der Test nicht (null); R2 hat die App noch nicht; Akteure kennt die App nicht.
         'proposal_scope_complete': False,
@@ -128,6 +128,37 @@ def swift(app: Path, logs: Path, umgebung: dict) -> dict:
     return erg
 
 
+def app_vorbedingung(app: dict) -> None:
+    if not app['kopf_gleich'] or not app['sauber']:
+        raise Abbruch('APP_PIN_ODER_BAUM')
+    if not app['export_test']:
+        raise Abbruch('EXPORT_TEST_FEHLT')
+
+
+def swift_ok(laeufe: dict) -> bool:
+    # Presence of an export record does not mean the export succeeded.
+    return all(type(laeufe.get(k, {}).get('rc')) is int and laeufe[k]['rc'] == 0
+               for k in ('bau', 'export'))
+
+
+def bericht_vollstaendig(bericht: dict, m: dict, manifest_sha: str, comparison_commit: str) -> bool:
+    # Transport, not a product gate: FINDING and measured UNMEASURED are allowed.
+    try:
+        s, rows = bericht['summary'], bericht['records']
+        expected = [r['case'] for r in m['cases']]
+        if (s['schema'] != 'a148-boundary-summary/1' or s['not_a_gate'] is not True
+                or s['manifest_sha256'] != manifest_sha or s['comparison_commit'] != comparison_commit
+                or s['app_commit'] != m['app_commit'] or s['planned'] != len(expected)
+                or [r['case'] for r in rows] != expected):
+            return False
+        return all(r['status'] in ('PASS', 'FINDING', 'UNMEASURED')
+                   and r['evidence_kind'] == 'native_reported'
+                   and HEX64_RE.fullmatch(r['observation_sha256'])
+                   and HEX64_RE.fullmatch(r['context_sha256']) for r in rows)
+    except (KeyError, TypeError, AttributeError):
+        return False
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--app', type=Path, required=True)
@@ -138,25 +169,29 @@ def main(argv=None) -> int:
     p.add_argument('--referenz', type=Path, required=True, help='Ordner mit reference.py und contract_policy.py (Pins)')
     p.add_argument('--comparison-commit', required=True)
     a = p.parse_args(argv)
+    for key in ('app', 'panel', 'out', 'vergleich', 'referenz'):
+        setattr(a, key, getattr(a, key).resolve())
     a.out.mkdir(parents=True)  # neu, nie überschreiben
     m = satz_pruefen(a.panel, a.manifest_sha256)
     commit = m['app_commit']
     app = app_pruefen(a.app, commit)
-    if not app['export_test']:
-        raise Abbruch('EXPORT_TEST_FEHLT')
+    app_vorbedingung(app)
     nur_eingabe(a.panel, a.out / 'eingabe')
+    satz_pruefen(a.out / 'eingabe', a.manifest_sha256)
     for ordner in ('beobachtungen', 'kontexte', 'logs'):
         (a.out / ordner).mkdir()
     umgebung = dict(os.environ, ALBUMIST_BOUNDARY_PANEL=str(a.out / 'eingabe'),
                     ALBUMIST_BOUNDARY_OUT=str(a.out / 'beobachtungen'), ALBUMIST_BOUNDARY_APP_COMMIT=app['kopf'])
     laeufe = swift(a.app, a.out / 'logs', umgebung)
-    bau_ok = laeufe['bau']['rc'] == 0 and 'export' in laeufe
+    app_nachher = app_pruefen(a.app, commit)
+    satz_pruefen(a.out / 'eingabe', a.manifest_sha256)
+    bau_ok = swift_ok(laeufe) and app_nachher == app
     for zeile in m['cases']:
         datei = a.out / 'beobachtungen' / (zeile['case'] + '.json')
         if not datei.is_file():
             continue  # fehlt: der Vergleich zählt MISSING_EXPORT
-        eingabe = json.loads((a.panel / 'input' / (zeile['case'] + '.json')).read_bytes())
-        aktionen = json.loads((a.panel / 'actions' / (zeile['case'] + '.json')).read_bytes())
+        eingabe = json.loads((a.out / 'eingabe' / 'input' / (zeile['case'] + '.json')).read_bytes())
+        aktionen = json.loads((a.out / 'eingabe' / 'actions' / (zeile['case'] + '.json')).read_bytes())
         k = kontext(zeile, commit, datei.read_bytes(), eingabe, aktionen, app, bau_ok)
         (a.out / 'kontexte' / (zeile['case'] + '.json')).write_bytes(kanonisch(k) + b'\n')
     pfad = os.pathsep.join([str(a.referenz), str(a.vergleich)])
@@ -170,7 +205,13 @@ def main(argv=None) -> int:
             'vergleich_rc': vergleich.returncode, 'vergleich_fehler': vergleich.stderr[-2000:]}
     (a.out / 'lauf.json').write_bytes(kanonisch(lauf) + b'\n')
     print(vergleich.stdout.strip() or vergleich.stderr[-2000:])
-    return 0 if vergleich.returncode == 0 and bau_ok else 1
+    if vergleich.returncode != 0 or not bau_ok:
+        return 1
+    try:
+        bericht = json.loads((a.out / 'bericht.json').read_bytes())
+    except (OSError, ValueError):
+        return 1
+    return 0 if bericht_vollstaendig(bericht, m, a.manifest_sha256, a.comparison_commit) else 1
 
 
 if __name__ == '__main__':
