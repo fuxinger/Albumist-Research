@@ -91,7 +91,7 @@ def header_preflight(first, expected_bytes=None):
     require(512<=ps<=65536 and ps&(ps-1)==0 and first[18:20]==b'\1\1' and u32(first,56)==1 and u32(first,52)==0)
     require(u32(first,24)==u32(first,92) and ps-first[20]>=480)
     pages=u32(first,28); free=u32(first,36); trunk=u32(first,32)
-    require(pages>=2 and free<=pages-2 and ((free==0 and trunk==0) or (free>0 and 2<=trunk<=pages)))
+    require(pages>=2 and free<=pages-1 and ((free==0 and trunk==0) or (free>0 and 2<=trunk<=pages)))
     if expected_bytes is not None: require(pages*ps==expected_bytes)
     return dict(page_size=ps,pages=pages,source_bytes=pages*ps,freelist_pages=free,
                 freelist_bytes=free*ps,freelist_fraction=free/pages,
