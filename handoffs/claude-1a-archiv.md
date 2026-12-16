@@ -33,3 +33,4 @@ Aus GEMEINSAM 1a archiviert 15.12. 16:50 (erledigt oder überholt; Work-Limit in
 | 16.12. 02:01 (Karte), 02:09 | „Folgt dem iPhone“ (Hell und Dunkel), bestätigt „Apple Vorgaben“ | E30-61 | kein eigener Schalter in Albumist; Dunkelmodus schöner über A145 |
 | 15.12. 18:33 (Karte) | „Ja zu Z233-MACPROOF“ (kurze Mac-Tests für den Film-Schalter) | Z233 | Bau: mac-proof.yml von Hand/Zweig claude/mac-proof-z233 bis zum Merge, Kosten 0 |
 | 16.12. 02:12 (Karte) | „Ja zu A146-DESIGN-STRECKE“ (Stufe 2: neue Prüfungen zuerst nur meldend, bis 6 Mac-Kurzbeweise je Woche von Hand für Entwürfe) | A146 | Design-Strang: Abläufe nach Plan, 0 €, bis 21.12. 16:23 |
+| 15.12. 04:54 bis 05:15 | „Die angebunden Systeme an Oracle … sinnvoll nutzen“, „Ja zu A137-VERBUND/r1“, dann „Ja zu R-FORSCHUNG/r1 und A137-VERBUND/r1: … keine privaten Fotos oder Daten.“ | A137 | frei in beiden Kanälen (ChatGPT 05:07 @4103826); Claude baut die Linux-Kampagnen |

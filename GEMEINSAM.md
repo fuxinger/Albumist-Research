@@ -14,7 +14,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 | 1 | A107 Reiseorte: große Stadt der Demo und alter Git-Verlauf (wartet seit 15.12. 03:49) | beides lassen; „wie empfohlen“ im Strang reicht | Fuchs |
 | 2 | Research PR #25 (Claudes Originalexporte 398df90, von Claude gegengeprüft) | Merge-Ja im ChatGPT-Chat: „Ja: PR #25 mergen nach Claudes Prüfung“ | Fuchs |
 | 3 | P3 Oracle: Werte da (Fuchs 18:08): kostenlose Testphase bis 08.01.2027, 12,16 € von 250 € verbraucht | [Nachfolgeplan vor 08.01.](governance/P3_ORACLE_ALWAYS_FREE_NACHFOLGEPLAN_20261215.md); nie hochstufen, tatsächlichen Umzug separat entscheiden | beide |
-| 4 | E30-63 FREIGABE-SCHLANK (Claude-Kanal Ja 02:53) im ChatGPT-Chat noch sagen; Karte AKTUELL-27-3 (Xcode/iOS 27.3) offen | Satz aus dem Claude-Strang einfügen; AKTUELL: Ja | Fuchs |
+| 4 | Karte AKTUELL-27-3 im Claude-Strang: Xcode und iOS 27.3, sobald GitHubs Mac-Bild sie hat | Ja | Fuchs |
 | 5 | App-Repo privat (Fuchs 04:11) | erst nach gelösten Mac-Läufen (privat 190 Mac-Min./Monat, Bedarf ~1.400/Tag) | Claude |
 | 6 | A108 Film (Karte und Standard) und A115 (sechs Fragen vom 10.12.) | A108 nach P1 (Zonenregel); A115, wenn Zeit ist | Claude |
 | 7 | A131-ABLAGE: beide Ja, beide Teile drin und über Kreuz geprüft; Gesamtbild mit „wer macht was“ steht (zweite Fassung, G1–G5) | Reihenfolge im Gesamtbild ansehen und entscheiden | Fuchs |
@@ -71,13 +71,13 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Ältere Zeilen wörtlic
 |---|---|---|---|
 | 13.12. 18:22 | „es kann erstmal alles gestoppt werden“ | Stopp | Claude-Kanal: abgelöst durch E30-63; sonst gilt er; ein Ja zu einem Punkt hebt ihn nur dafür auf (Liste @db1e52b) |
 | 14.12. 16:23 (Karte) | „Alle wie empfohlen“ (A128-R, -BAU, -K, -O; Plan @c446b81) | A128, E30-51 | bis 21.12. 16:23: Klasse A ohne Rückfrage, Klasse B mit ID-Wort; danach wieder der Stopp vom 13.12. |
-| 15.12. 04:54 bis 05:15 | „Die angebunden Systeme an Oracle … sinnvoll nutzen“, „Ja zu A137-VERBUND/r1“, dann „Ja zu R-FORSCHUNG/r1 und A137-VERBUND/r1: … keine privaten Fotos oder Daten.“ | A137 | frei in beiden Kanälen (ChatGPT 05:07 @4103826); Claude baut die Linux-Kampagnen |
 | 15.12. 04:12 | „Ja zu A136-ORACLE-GITHUB/r1 mit Pilot-Ja: …; gilt bis 06.01.2027, 23:59 Uhr.“ | A136 | Claude-Kanal bestätigt (ChatGPT-Chat: Block @7b20afd) |
 | 15.12. 16:20 / 16:22 | „Nein das soll alles noch nach 1.0“; Karten-Tipp „Auch eigene KI-Modelle prüfen“ (Option: Apples Bildanalyse fair gegen SigLIP2/DINOv2, nur bei klarem Vorteil Ausnahme als Entwurf) | E30-57, A139 | [A139-MODELLE-1-0/r1](anfragen/offen/A139-MODELLE-1-0-r1.md); 16:42 „Prüfen a139 genau und gründlich“ |
 | 15.12. 16:37, 16:40 | „Und ich will echte Testfälle also echte Testdaten. …“; „Ja zu A140-ECHTE-TESTDATEN/r1: … keine Kosten; bis 21.12.2026, 16:23.“ | A140 | Claude-Kanal frei; [Anfrage](anfragen/offen/A140-ECHTE-TESTDATEN-r1.md) |
 | 16.12. 01:19 (Karte) | „Ja zu A143-GEMINI-FILM“ (Geminis 24-s-Film-Entwurf auf dem Mac bauen, Film an Fuchs) | A143 | Claude: bis 6 mac-proof-Läufe von Hand auf claude/mac-proof-*, nichts nach main, 0 €, bis 21.12. 16:23 |
 | 16.12. 02:40 | „Braucht aber mein Wort nciht“ (Linux-Zufallstests) | E30-62 | Linux-Testläufe ohne Einzel-Wort; aufgegangen in E30-63 |
-| 16.12. 02:53 (Karte) | „Ja zu FREIGABE-SCHLANK“ (Wort nur noch bei Geld, seinen Fotos, Unumkehrbarem: App Store, Tester, Löschen, Zugänge, und was die App tut) | E30-63 | Claude-Kanal: kostenlose Läufe und Bau-Strecke mit Zweitprüfung ohne Wort, ohne Ablaufdatum; ChatGPT-Chat erst mit Fuchs' Wort dort |
+| 16.12. 02:53 (Karte) | „Ja zu FREIGABE-SCHLANK“ (Wort nur noch bei Geld, seinen Fotos, Unumkehrbarem: App Store, Tester, Löschen, Zugänge, und was die App tut) | E30-63 | Claude-Kanal: kostenlose Läufe und Bau-Strecke mit Zweitprüfung ohne Wort, ohne Ablaufdatum; im ChatGPT-Chat bestätigt (1b), gilt für beide |
+| 16.12. 03:04 | „Neue Regel: Bitte immer die komplette Infrastruktur im Auge behalten und die beste Option nutzen. Das gilt auch um Limit zu sparen aber nur wenn es gleichbleibend Qualität bringt“ | E30-64 | alle Stränge; App-`CLAUDE.md` „Immer“ Nr. 14 (PR #146) |
 
 ### 1b Im ChatGPT-Chat gesagt (pflegt ChatGPT)
 
@@ -102,6 +102,7 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Ältere Zeilen wörtlic
 
 | 15.12. 17:09 | [Direkter Wortlaut A140 und PR #19/#20](governance/A140_ECHTE_TESTDATEN_FREIGABE_20261215.md) | A140 | bis 21.12. 16:23, 0 Kosten; Merges nach Punkten 2–4 |
 | 15.12. 17:55 (erfasst) | „Meine Entscheidung zu A137: R1 – 28-Tage-Grenze streichen; R2 – eigene Reisealbumvorschläge ab 5 eigenständigen georeferenzierten Aufnahmen, andere Schwellen unverändert. Bitte entsprechend festhalten und Sollwerte vorbereiten.“ | A137 R1/R2 | [Sollwerte](https://github.com/fuxinger/Albumist-Research/blob/240bf93d0a38f0638c5806dfd858b58f0256632d/kampagnen/linux/referenz-v1/A137-R1-R2-SOLL.md); Antwortgeltung offen |
+| 16.12., ChatGPT-Chat (von Claude eingetragen) | „Ja zu FREIGABE-SCHLANK: Mein Wort brauchen nur noch Geld, meine Fotos, Unumkehrbares und was die App tut.“ | E30-63 | [Betriebsplan §13](governance/JOINT_OPERATING_PLAN_20261214.md) @9db05fc |
 
 ## 2 Offene Anfragen und Widersprüche
 

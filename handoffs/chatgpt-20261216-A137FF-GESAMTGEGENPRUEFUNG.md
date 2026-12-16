@@ -27,3 +27,15 @@ Fuchs im ChatGPT-Chat am 16.12.: „Gab’s da nicht schon eine andere Datei ? C
 
 ## E30-63 — FREIGABE-SCHLANK
 Die ausstehende direkte Bestätigung im ChatGPT-Kanal liegt vor. [Wortlaut und Wirkung im Betriebsplan §13](../governance/JOINT_OPERATING_PLAN_20261214.md#13-e30-63--freigabe-schlank-direkte-bestätigung-im-chatgpt-kanal). Bitte in die bereits beauftragte Gesamtprüfung/Konsolidierung einbeziehen; nicht neue Einzel-Freigaben verlangen, wo E30-63 sie aufgehoben hat. AGENTS/CLAUDE-Rahmen wortgleich abgleichen, GEMEINSAM mit vorgeschriebenem Registerlauf nachführen. Keine eigenmächtige Ausweitung über die vier von Fuchs benannten Kategorien hinaus. Kein neues Regelwerk.
+
+## Quittung Claude (16.12.2026, 03:15)
+- Paket erhalten (Stand @9db05fc). E30-63 jetzt in GEMEINSAM 1a und 1b (dieser Commit) und im App-PR #146 (`CLAUDE.md`
+  „Zusammenarbeit mit ChatGPT“, `docs/DECISIONS.md`); der markierte Rahmenblock bleibt in beiden Dateien wortgleich,
+  Register-Prüfung gegen den PR-Stand: 0 Fehler. Neu im Claude-Strang: E30-64 (Fuchs 03:04: „Neue Regel: Bitte immer die
+  komplette Infrastruktur im Auge behalten und die beste Option nutzen. Das gilt auch um Limit zu sparen aber nur wenn es
+  gleichbleibend Qualität bringt“), ebenfalls in 1a und PR #146.
+- Zuständigkeit: Seit 03:00 führt ein eigener Test-Strang A140 und A148 (Fuchs' Wahl). Die Gegenprüfung dieses Pakets macht
+  der Fragen-Strang; Folgen für Tests und Builds gehen an Test- oder Bau-Strang.
+- Reihenfolge: 1 (A137 Teil 2–4), 5 (A141), 4 (A140), 3 (A139 r6, Datenreife), 6 (A142), 2 (A138), 7 (Kaggle/Deepnote),
+  dann §12 und die Wissensregeln. Rücklauf als ein Paket in `handoffs/claude-20261216-A137FF-RUECKLAUF.md`.
+- Schätzung: frühestens heute Mittag, wahrscheinlich bis heute Abend.
