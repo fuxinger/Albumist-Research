@@ -54,6 +54,21 @@ class Facts(unittest.TestCase):
     def test_cover_and_reason(self):
         p,o=sample();o['proposals'][0].update(cover='s-a5',primary_count=4,inferred_count=0);self.assertTrue({'F12_COVER_MEMBER','F12_TRIP_REASON_COUNT','F12_INFERRED_REASON_COUNT'}<=codes(run(p,o)))
 
+    def test_inferred_reason_absence_is_not_missing_projection(self):
+        code='F12_INFERRED_REASON_COUNT'
+        p,o=sample();o['proposals'][1]['inferred_count']=None
+        r=run(p,o);self.assertEqual((r['status'],r['checks']),('PASS',23))
+        o['proposals'][1]['inferred_count']=1
+        self.assertIn(code,codes(run(p,o)))
+        p,o=sample();o['proposals'][0]['inferred_count']=None
+        r=run(p,o);self.assertIn(code,codes(r,'unknown'));self.assertNotIn(code,codes(r))
+        p,o=sample();o['proposals'][1].update(optional=None,inferred_count=None)
+        r=run(p,o);self.assertIn(code,codes(r,'unknown'));self.assertNotIn(code,codes(r))
+        for flag in ('reason_projection_complete','optional_projection_complete'):
+            p,o=sample();o['proposals'][1]['inferred_count']=None
+            flags=dict.fromkeys(f.FLAGS,True);flags[flag]=False
+            r=run(p,o,flags=flags);self.assertIn(code,codes(r,'unknown'));self.assertNotIn(code,codes(r))
+
     def test_optional_screenshot_and_duplicate(self):
         p,o=sample();o['proposals'][1].update(optional=['s-a5','s-a6'],inferred_count=2);self.assertTrue({'F12_OPTIONAL_NO_SCREENSHOT','F12_NO_GPS_AT_MOST_ONE_TRIP'}<=codes(run(p,o)))
 
