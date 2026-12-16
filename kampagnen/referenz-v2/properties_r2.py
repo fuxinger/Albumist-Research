@@ -20,7 +20,7 @@ def verdict(code, findings=(), unknown=(), checks=0):
 def observed(raw, o, app):
     d=ref.load(raw); ids={a['id'] for a in d['assets']}
     ref.pin(app,40)
-    ref.obj(o,'schema data_class app_commit fixture_sha256 core_trips home_ids travel_albums trip_proposals')
+    ref.obj(o,'schema data_class app_commit fixture_sha256 core_trips home_ids place_proposals trip_proposals')
     require(o['schema']=='a148-core-observation/1' and o['data_class']=='synthetic' and
             o['app_commit']==app and o['fixture_sha256']==sha256(raw).hexdigest(),'observation binding')
     def groups(v):
@@ -29,9 +29,9 @@ def observed(raw, o, app):
         for g in ref.seq(v):
             m=ref.unique(g,ids);require(m,'empty group');out.append(frozenset(m))
         return out
-    core=groups(o['core_trips']); albums=groups(o['travel_albums'])
+    core=groups(o['core_trips']); places=groups(o['place_proposals'])
     homes=None if o['home_ids'] is None else ref.unique(o['home_ids'],ids)
-    return d,core,homes,albums,groups(o['trip_proposals'])
+    return d,core,homes,places,groups(o['trip_proposals'])
 
 
 def controls(context, keys):
@@ -89,7 +89,7 @@ def rm4b(raw1,raw2,o1,o2,hours,*,app,context):
 
 
 def rm6(raw,o,*,app,context):
-    d,_,homes,albums,_=observed(raw,o,app)
+    d,_,homes,places,trips=observed(raw,o,app)
     if not controls(context,('truth_independent','classification_complete')) or not clean(d):
         return verdict('R-M6',unknown=['HOME_OR_TRAVEL_TRUTH_UNCONTROLLED'])
     away={k for e in d['truth']['episodes'] for k in e['members']}; home=set(d['truth']['home_assets'])
@@ -98,10 +98,11 @@ def rm6(raw,o,*,app,context):
     else:
         n+=1
         if homes&away:bad.append('TRAVEL_PHOTO_CLASSIFIED_HOME')
-    if albums is None:missing.append('TRAVEL_ALBUM_MEMBERS_NOT_MEASURED')
-    else:
-        n+=1
-        if any(home&m for m in albums):bad.append('HOME_PHOTO_IN_TRAVEL_ALBUM')
+    for field,groups in (('TRIP',trips),('PLACE',places)):
+        if groups is None:missing.append(field+'_ALBUM_MEMBERS_NOT_MEASURED')
+        else:
+            n+=1
+            if any(home&m for m in groups):bad.append('HOME_PHOTO_IN_'+field+'_ALBUM')
     return verdict('R-M6',bad,missing,n)
 
 
@@ -112,7 +113,7 @@ def rm7(raw,o,*,app,context):
     A short gap without possible home evidence between different targets is E30-69.
     Ambiguous same-target short gaps and infeasible home witnesses remain unmeasured.
     """
-    d,_,_,_,albums=observed(raw,o,app)
+    d,_,_,places,albums=observed(raw,o,app)
     if not controls(context,('truth_independent','independent_shots','travel_feasible','home_evidence_complete','proposal_scope_complete')) or not clean(d):
         return verdict('R-M7',unknown=['EXACT_WORLD_UNCONTROLLED'])
     if albums is None:return verdict('R-M7',unknown=['TRIP_PROPOSALS_NOT_MEASURED'])
@@ -144,7 +145,15 @@ def rm7(raw,o,*,app,context):
                 expected[-1].update(e['members'])
             else:expected.append(set(e['members']))
         prev=e
-    return verdict('R-M7',[] if sorted(map(sorted,expected))==sorted(map(sorted,albums)) else ['EXACT_TRAVEL_PROPOSALS_DIFFER'],checks=1)
+    bad=[] if sorted(map(sorted,expected))==sorted(map(sorted,albums)) else ['EXACT_TRAVEL_PROPOSALS_DIFFER']
+    missing=[]; n=1
+    unnamed={k for e in es if e['destination']['city'] is None for k in e['members']}
+    if unnamed:
+        if places is None:missing.append('UNNAMED_PLACE_ALBUMS_NOT_MEASURED')
+        else:
+            n+=1
+            if any(unnamed&m for m in places):bad.append('UNNAMED_PLACE_ALBUM')
+    return verdict('R-M7',bad,missing,n)
 
 
 def variant(raw,kind,episode=None):
