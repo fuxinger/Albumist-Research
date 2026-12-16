@@ -80,6 +80,7 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Ältere Zeilen wörtlic
 | 15.12. 18:33 (Karte) | „Ja zu Z233-MACPROOF“ (kurze Mac-Tests für den Film-Schalter) | Z233 | Bau: mac-proof.yml von Hand/Zweig claude/mac-proof-z233 bis zum Merge, Kosten 0 |
 | 15.12. 20:16 (Karte) | „„Nein“ sichtbar und änderbar“ (Umzug an einen „Nein“-Ort; Umzugsfrage → 1.1) | E30-59 | Bau: Z224; App-PR #143 |
 | 16.12. 01:19 (Karte) | „Ja zu A143-GEMINI-FILM“ (Geminis 24-s-Film-Entwurf auf dem Mac bauen, Film an Fuchs) | A143 | Claude: bis 6 mac-proof-Läufe von Hand auf claude/mac-proof-*, nichts nach main, 0 €, bis 21.12. 16:23 |
+| 16.12. 01:26 | „Fable will ich da auch“ (Design-Initiative A144) | E30-60 | Fable als fünfter Prüfer und blinde Kritik der großen Entwürfe, ≤30 min je Runde; sonst E30-19 |
 
 ### 1b Im ChatGPT-Chat gesagt (pflegt ChatGPT)
 
