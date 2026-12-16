@@ -71,7 +71,7 @@ def gate(t, op=None):
     now=dt.datetime.now(UTC)
     need(now+dt.timedelta(seconds=180)<min(DEADLINE,t.DEADLINE),'deadline')
     need(time.monotonic()-START<95,'insufficient rollback time')
-    need(not any(os.path.lexists(R/n) for n in ('a136.stop','a138.stop','a138-v36.stop')),'stop')
+    need(not any(os.path.lexists(R/n) for n in ('a136.stop','a138.stop','a138-v36.stop','a138-v37.stop')),'stop')
     health_gate(t.read_status(),now)
     mem=next((int(s.split()[1]) for s in Path('/proc/meminfo').read_text().splitlines() if s.startswith('MemAvailable:')),0)
     need(mem>=8*1024**2 and shutil.disk_usage(D).free>=15*1024**3,'reserve')
@@ -214,12 +214,12 @@ def main():
         finally:signal.signal(signal.SIGTERM,prior)
         # Separate terminal evidence; failed publication means UNKNOWN, never auto-retry.
         dest=repo/'oracle-mission-control-v37.json';need(not dest.is_symlink(),'receipt path')
-        dest.write_text(json.dumps(dict(schema='albumist-mission-control-v36',status='V37_HTTP_VERIFIED',utc=dt.datetime.now(UTC).isoformat(),candidate=COMMIT,blobs=PINS,read_only=True,backup=True,web_service_restarted=True,server_restarted=False),sort_keys=True)+'\n')
+        dest.write_text(json.dumps(dict(schema='albumist-mission-control-v37',status='V37_HTTP_VERIFIED',utc=dt.datetime.now(UTC).isoformat(),candidate=COMMIT,blobs=PINS,read_only=True,backup=True,web_service_restarted=True,server_restarted=False),sort_keys=True)+'\n')
         porcelain.add(str(repo),paths=[str(dest)]);ident=b'Albumist Oracle Master <oracle-master@users.noreply.github.com>'
         commit=porcelain.commit(str(repo),message=b'Mission Control V3.7 terminal',author=ident,committer=ident)
         ref=b'refs/heads/oracle-mission-control-v37';porcelain.push(str(repo),t.REMOTE,refspecs=[t.BRANCH+b':'+ref],ssh_command=t.SSH)
         client,path=get_transport_and_path(t.REMOTE,ssh_command=t.SSH);need(client.get_refs(path).get(ref)==commit,'terminal readback')
-    print('MISSION_CONTROL_V36_HTTP_VERIFIED')
+    print('MISSION_CONTROL_V37_HTTP_VERIFIED')
 
 
 if __name__=='__main__':main()
