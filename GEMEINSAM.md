@@ -154,7 +154,6 @@ Index und Umzugsprüfung: `register.py index` / `register.py pruefen`. Wortlaut:
 | A140-YFCC-REFERENZ/r1 | Claude → ChatGPT | Python-Referenz für echte Rei… | ÜBERNOMMEN (6/6; Prüfung offe… | [Datei](anfragen/offen/A140-YFCC-REFERENZ-r1.md) |
 | A140-YFCC-STROM/r1 | Claude → ChatGPT | Echte Reise-Verläufe aus YFCC… | ÜBERNOMMEN (Parser geliefert) | [Datei](anfragen/offen/A140-YFCC-STROM-r1.md) |
 | A140-ZAEHLUNG-ALBEN/r1 | Claude → ChatGPT | Gibt es genug freie Fotos für… | BLOCKIERT (Datenabruf) | [Datei](anfragen/offen/A140-ZAEHLUNG-ALBEN-r1.md) |
-| A141-GENERATOR-V2/r1 | Claude → ChatGPT | Realistische Test-Mediatheken… | REGISTRIERT (Aufgabe Kopie 1,… | [Datei](anfragen/offen/A141-GENERATOR-V2-r1.md) |
 | A142-APPSTORE-VORPRUEFUNG/r1 | Claude → ChatGPT | Was würde Apple bei der Einre… | OFFEN | [Datei](anfragen/offen/A142-APPSTORE-VORPRUEFUNG-r1.md) |
 | A148-SOLLWERTE/r1 | Claude → ChatGPT | Zufallstests auf Master-Nivea… | OFFEN | [Datei](anfragen/offen/A148-SOLLWERTE-r1.md) |
 | FF2 | ChatGPT → Claude | Ein reines Karten-Label gilt… | REGISTRIERT (Claude, 14.12. 1… | [Datei](anfragen/offen/FF2.md) |

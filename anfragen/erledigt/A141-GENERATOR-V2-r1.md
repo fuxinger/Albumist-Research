@@ -5,11 +5,11 @@ ID: A141-GENERATOR-V2/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Ausführung Chat; Lead: ChatGPT (Modell, Python, Wahrheit), Claude (Swift-Port für die Linux-Kampagne, Kerntests)
 Klasse: A (Punkt 1 bis 3: planen, Simulation mit synthetischen und öffentlichen Daten, eigener Zweig)
-Stand: REGISTRIERT (Aufgabe Kopie 1, 03:26:25 MEZ)
+Stand: ERLEDIGT
 Zeit und Basis: 15.12.2026 20:35, Research-main @16f6fbb; Referenz kampagnen/linux/referenz-v1/ (FORMAT.md, reference.py, contract_policy.py); App-main @e1522fa
 Freigabe: keine nötig (Klasse A); Fuchs 20:24 im Claude-Strang „Gibt es noch mehr für den Chat? Größere?“; Ziel aus E30-57 („realistischere Testdaten“) und Fuchs 16:19 „Machen wir die richtigen Tests?“
 Frist: keine; mehrere Chat-Läufe; Stopp: jederzeit
-Lieferung und Beleg: Abschluss nach bestandener Claude-Gegenprüfung r3; Claim Kopie 1, 03:26:25 MEZ
+Lieferung und Beleg: r3-Bericht @b710436; Claude-Gegenprüfung r3 vom 16.12.2026 01:35 bestanden, keine r4; Abschluss Kopie 1, 03:26:25 MEZ
 Abnahme: Commit auf chatgpt/* mit Spezifikation, Python-Generator, Tests und 20 Beispiel-Mediatheken mit SHA-256; Claude prüft eine Runde
 ```
 
