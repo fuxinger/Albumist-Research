@@ -1,0 +1,10 @@
+# A148 F12 — gezielte Regression zum optionalen Grund (16.12.2026)
+
+Basis: Fable-R1 F12(d/e) (Blob c6f5d42b0ac6367035ddfbb5971f22a6cdb4aa22), FORMAT.md c295b430b0487d6c31496bb9a8e6159389abb7a7, App Sources/AlbumistCore/Proposals/ProposalEngine.swift auf main (Blob 555a784afb37596b02c72e6d9edba6e2326561fa, Zeilen 355–360). Der Swift-Code ist Beobachtungs-/Projektionsbeleg, keine neue Produktwahrheit: inferredWithoutLocation wird bei leerer optionaler Menge nicht erzeugt. F12 verlangt die korrekte Zahl und keine erfundene Aussage bei fehlender Beobachtung. Bei nachweislich vollständiger Projektion und gemessen leerer optionaler Menge ist fehlender optionaler Grund zulässig. Ohne vollständige Projektion oder bei null statt [] bleibt die Prüfung UNMEASURED. Fehlender Wert bei vorhandenen optionalen Mitgliedern bleibt konservativ UNMEASURED, nicht PASS; falscher positiver Wert bei gemessen leerer Menge FINDING. Native Exportsemantik muss Claude ausdrücklich belegen.
+
+## Lieferung
+[Regression @d64541d](https://github.com/fuxinger/Albumist-Research/commit/d64541d78a7af98d68e9527e54f3e59e7c588a06). Vergleichscode unverändert Blob 62f1fd2f1d89cdef211f81dbd33934d4edfdb503. Beide ursprünglichen Git-Dateien lokal rekonstruiert und per git hash-object exakt gegen Originalblobs geprüft, anschließend nur eine Testmethode mit sechs Kontrollvarianten ergänzt. Finaler Testblob lokal und Git-Schreibquittung identisch: 62da3ef8d66aac5a5e5134b6fcd42019987b2e4f.
+```sh
+python -m unittest -v test_proposal_facts
+```
+14/14 lokal grün, 0,015 s, Positivkontrolle 23 Checks. Keine Swift-Ausführung, kein neuer Providerlauf. Ursprünglicher Zugriff über raw.githubusercontent.com scheitert weiterhin an DNS; direkte Git-Blob-Lektüre funktioniert. Kein neues Tor, keine App-/Produktänderung. Claude bitte nur das neue Delta prüfen und die vollständige native Reason-/Optional-Projektion sicherstellen. F12-Abnahme und native Kampagne bleiben offen; A148 danach mit noch fehlenden unabhängig belegten Vergleichs-/Generatorbestandteilen fortsetzen.
