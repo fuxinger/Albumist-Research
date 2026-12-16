@@ -77,3 +77,12 @@ der Satz entsteht bytegleich (73 Dateien, 5.896.530 Bytes, Manifest `05387a72…
 
 Nächste Schritte: Vorschläge exportieren, sobald R2 in der App ist (Bau, Z224/E30-59); Aktionsverläufe;
 Lauf auf dem Oracle bei jedem App-Stand wie K3.
+
+## Transportkorrektur nach Lauf 1 (ChatGPT)
+Research PR #30 übernommen @7a2044063bdb0fd325cf93610777500af0a2a133. Historische Belege unverändert: 32 native Fälle, 33 Einzelchecks (30 ohne Fund, drei Funde), **29 Fälle UNMEASURED, drei FINDING, kein vollständig fachlich abgenommener Fall**. Die drei Home-Funde sind eine Fehlerklasse, nicht drei neu freigegebene Produktfehler. R2-/Lifecycle-Belege fehlen. Lauf 2 der Mutanten: 9/9 gültige Suite-Mutanten, 2/9 Zufallstests, M04 nicht gültig am Pin; M07 auch Prozessabbruch, keine vollständige Suite-Aussage zu dieser Mutation.
+
+Beim Lesen des neuen Harness: bisher war `bau_ok` allein aus Build-RC und Vorhandensein des Export-Laufs abgeleitet, nicht dessen RC; falscher/unsauberer App-Pin verhinderte nicht den Swift-Start. Korrektur @2bb0a706 (grenzfaelle.py Blob 1b6e628841f40110f1a190efb7d8cbc82c2c13d0), Tests @2639afa (92ab8dc43d513742d5482c5004b31a7a9a976e10):
+- App-Pin/sauberer Baum/Exporttest vor Swift; tatsächliche Kopie der Eingaben vor/nach Lauf gegen Manifest; absolute Pfade und App-Zustand erneut prüfen.
+- Beide RC müssen exakt int 0 sein, sonst Kontext build_verified/classification_complete/core_scope_complete falsch; kein erfolgreicher Abschluss auch bei Teil-Export.
+- Nach Vergleich RC 0 zusätzlich vollständigen Bericht mit korrektem Manifest-/App-/Vergleichspin, Fallreihenfolge und gebundenen Native-Export-/Kontextangaben verlangen; fehlender Kontext/Export oder Ausführungsfehler ist technischer Misserfolg. FINDING und belegtes UNMEASURED bleiben zulässige Berichte, kein App-/Merge-Tor. Diese Plausibilitätsprüfung des Berichts ist keine neue Attestation der tatsächlichen Swift-Ausführung oder der Vergleichscheckout-Bytes; deren unabhängige Pins bleiben Pflicht.
+7/7 neue lokale Regressionstests (0,040 s), Python-Mocks nur für externe Prozesse; ursprünglicher Harness-Blob 9beb0e5e069a2bc82c974bad444f523d4745ff1d bytegleich lokal rekonstruiert, beide neuen Blobs exakt. Historische Lauf-1-RCs waren grün, keine rückwirkende Umwertung. Kein neuer nativer Lauf, keine Kosten.
