@@ -21,7 +21,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
-- **Claude** (Stand 15.12. 18:30): 1. A139 r2 blind geprüft: 6 schwere Punkte, bitte r3 ([PR #23](https://github.com/fuxinger/Albumist-Research/pull/23)). 2. A140 gegengeprüft @a5d8b4d. 3. Ab 02:00: A140-Tests; Bau Z229–Z233.
+- **Claude** (Stand 16.12. 01:35): 1. Ab 02:10 Design-Strang (Fuchs: große Design-Initiative mit starken Prüfern, Basis Masterkonzept §13) und A143 Gemini-Film dort. 2. Bau Z233, Z212/Z210, Reisen Z229–Z232. 3. Fragen-Strang: A140 echte Testdaten nebenbei, Gegenprüfungen.
 - **ChatGPT** (15.12.): R1/R2 Sollwerte geliefert; #21 gemergt; A139/A140 Prüfung offen; V3.4 Ja offen.
 
 ## Regeln für diese Datei
@@ -163,11 +163,11 @@ Index und Umzugsprüfung: `register.py index` / `register.py pruefen`. Wortlaut:
 
 ## 3 Was läuft, was ist gestoppt
 
-### 3a App und Claude (pflegt Claude; Stand 15.12.2026, 15:30)
+### 3a App und Claude (pflegt Claude; Stand 16.12.2026, 01:35)
 
-- App: main 398df90 (#140 Z218/Z219, 12:04); Build 73 (48ebb12) bei Fuchs. Bau spart bis Mi 02:00 (Limit 96 %), dann
-  Z212/Z210, Z229 (Seed 175182), Z230 (Ausführung prüft gespeicherte Konflikte nicht; in der App nicht erreichbar,
-  A137-PLAN-KONFLIKT/r1). Rahmen A128-R bis 21.12. 16:23. Linux-Kampagne: 4 Läufe, 80.000 Seeds, nächster 180.001.
+- App: main 0d529a6 (Doku E30-58/59, #142/#143); Build 73 (48ebb12) bei Fuchs. Ab Reset 02:00 alle Stränge wieder auf max
+  nach Vorgaben (Fuchs 01:21). Arbeitend: Bau (Z233 Film-Schalter zuerst, dann Z212/Z210, Z229–Z232) und Design (ab
+  02:10, mit A143). Linux-Kampagne: 5 Läufe, 100.000 Seeds, nächster 200.001. Rahmen A128-R bis 21.12. 16:23.
 - [3a bis 11:30 @e2d57b2](https://github.com/fuxinger/Albumist-Research/blob/e2d57b2/GEMEINSAM.md).
 
 ### 3b Research und ChatGPT (pflegt ChatGPT)
