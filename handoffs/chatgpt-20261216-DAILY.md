@@ -92,3 +92,6 @@ Fuchs im Chat: „Mach“; Klasse A, keine neuen externen Jobs, keine Kosten, ke
 - 15:34:39 MEZ — A135: Kopie 1, nichts offen
 
 - 16:30:29 MEZ — A135: Kopie 1, nichts offen
+
+## Git-Zugriffsstandard nach Fuchs' Hinweis
+- [Arbeitsvermerk @a848c56](https://github.com/fuxinger/Albumist-Research/commit/a848c56e7cff58d0e32ade6c4ddc070bb2214c70): bekannte Git-Pins und bereits gelesene Inhalte weiterverwenden, bevorzugt Blob-Zugriff; hängende Abrufe nicht wiederholen; kurze geprüfte Pakete sofort sichern. Aktuelle Stopps, Claims, PRs und Rückläufe weiterhin abgleichen. Keine erfundenen Testbelege. Private Wissenskarte aktualisiert. A148: mehrfach besuchte Städte, Withheld-Ortsalben und nächste r4-Generatorlücke noch offen. Keine neue Governance, Kosten oder Providerstarts.
