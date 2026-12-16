@@ -73,8 +73,8 @@ def pair(raw1, raw2, a, b, *, mode, expected_app_commit, context):
     if type(context) is not dict or set(context) != fields or any(type(v) is not bool for v in context.values()):
         raise ValueError('invalid independent context evidence')
     # Full base and extension validation, no fake comparator or app-derived truth.
-    compare(raw1, a, expected_app_commit=expected_app_commit)
-    compare(raw2, b, expected_app_commit=expected_app_commit)
+    diffs = [compare(raw1, a, expected_app_commit=expected_app_commit),
+             compare(raw2, b, expected_app_commit=expected_app_commit)]
     if mode == 'R-M2':
         base = rm2(raw1, raw2, a['base'], b['base'], **context)
     else:
@@ -86,4 +86,6 @@ def pair(raw1, raw2, a, b, *, mode, expected_app_commit, context):
     return dict(schema='a148-detail-pair/1', data_class='synthetic', not_a_gate=True,
                 mode=mode, app_commit=expected_app_commit,
                 fixture_sha256=[sha256(raw1).hexdigest(), sha256(raw2).hexdigest()],
-                base=base, details=details)
+                observation_canonical_sha256=[d['observation_canonical_sha256'] for d in diffs],
+                seed_diff_statuses=[d['status'] for d in diffs],
+                context=dict(sorted(context.items())), base=base, details=details)
