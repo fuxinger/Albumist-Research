@@ -145,7 +145,8 @@ def compare_a141(raw,obs,truth,*,expected_app_commit,reference_impl=ref,default_
     d=ref.load(raw);ref.need(truth['schema']=='a141-truth/4' and truth['data_class']=='synthetic','wrong A141 truth schema')
     verify_r3.check_truth(d,truth)
     bursts=verify_r3.g.observations(d,truth)['burst_ids']
-    out=compare(raw,obs,expected_app_commit=expected_app_commit,reference_impl=reference_impl,default_tree=default_tree){a['id']:a for a in d['assets']}
+    out=compare(raw,obs,expected_app_commit=expected_app_commit,reference_impl=reference_impl,default_tree=default_tree)
+    A={a['id']:a for a in d['assets']}
     for t in obs['base']['trips']:
         # Generous upper bound: even live, videos, unknown time and other media count
         # if georeferenced and not excluded/ignored; known native burst counts once.
