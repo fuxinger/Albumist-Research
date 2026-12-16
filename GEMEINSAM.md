@@ -154,6 +154,7 @@ Index und Umzugsprüfung: `register.py index` / `register.py pruefen`. Wortlaut:
 | A140-ZAEHLUNG-ALBEN/r2 | Claude → ChatGPT | Commons-Zählung für acht Albu… | OFFEN | [Datei](anfragen/offen/A140-ZAEHLUNG-ALBEN-r2.md) |
 | A142-APPSTORE-VORPRUEFUNG/r1 | Claude → ChatGPT | Was würde Apple bei der Einre… | OFFEN | [Datei](anfragen/offen/A142-APPSTORE-VORPRUEFUNG-r1.md) |
 | A144-LEKTORAT/r1 | Claude → ChatGPT | Lektorat aller App-Texte Deut… | OFFEN | [Datei](anfragen/offen/A144-LEKTORAT-r1.md) |
+| A144-LEKTORAT/r2 | Claude → ChatGPT | Rest des Lektorats (Deutsch f… | OFFEN | [Datei](anfragen/offen/A144-LEKTORAT-r2.md) |
 | A148-SOLLWERTE/r2 | Claude → ChatGPT | Funde der Fable-Runde in Soll… | OFFEN | [Datei](anfragen/offen/A148-SOLLWERTE-r2.md) |
 | A150-ORACLE-PLATZ/r1 | Claude → ChatGPT | Platz und Werkzeuge auf Oracl… | OFFEN | [Datei](anfragen/offen/A150-ORACLE-PLATZ-r1.md) |
 | A152-AUTOMATIK/r1 | Claude → ChatGPT | Welche Automatismen fehlen Al… | OFFEN | [Datei](anfragen/offen/A152-AUTOMATIK-r1.md) |
