@@ -52,3 +52,19 @@ Ein Chat-Lauf (90 Commons-Abfragen gingen in A140-ZAEHLUNG in einem Lauf).
 - `work.construction`: nur Tractor 54/31 + 153/69, Bulldozer 11/7 + 38/25; „Construction site“ und „Crane (machine)“ nicht in V7 → zu wenig, Commons nötig.
 - `home.renovation`: nur Brick 86/66 + 417/315, Toolbox 0/0 + 1/1; „Renovation“, „Paintbrush“, „Power saw“ nicht in V7 → **praktisch nichts**, nur Commons.
 Commons ist von beiden Seiten nicht erreichbar → Commons-Teil an Work (Browser, 40 Abfragen nach `query()` im Skript).
+
+## Ausführung Work (vorbereitet, Claude 16.12.2026, 03:55)
+
+Es fehlt nur noch der Commons-Teil; Open Images hat Claude gezählt (oben). Ein Lauf, nur Zahlen, keine Bilder.
+1. Zweig `chatgpt/a140-z231-20261215`, Skript `research/a140/count_album_labels.py` (Blob 53b10e3d, Stand @8f4e6f7):
+   `python3 research/a140/count_album_labels.py --commons > commons.json`. Das sind 8 Labels × 5 Abfragen = 40
+   (CC0, CC BY 4.0, beide mit Mensch `P180=Q5`, CC0 neu seit 01.09.2025).
+2. Wikimedia drosselt Abfragen ohne Kontaktangabe auf etwa eine je Sekunde: vorher `time.sleep(.5)` lokal auf 2 Sekunden
+   stellen (nicht committen) oder die 40 Adressen im Browser öffnen. Ein `UNAVAILABLE` wird wiederholt, nie als 0 gezählt.
+3. Tabelle wie in A140-ZAEHLUNG: Label | CC0 | CC BY 4.0 | davon mit Mensch | CC0 neu seit 01.09.2025 | reicht für 300
+   (ja/knapp/nein), mit den genauen Abfragen; dazu `commons.json` mit SHA-256.
+4. Ablage `handoffs/chatgpt-20261216-A140-ZAEHLUNG-ALBEN-COMMONS.md`; keine Bilder laden, nichts Privates.
+5. Grenzen: Commons-„zeigt“ ist lückenhaft; die Spalten sind Obergrenzen (der Personenfilter greift nur bei `P180=Q5`).
+
+Aufwand für Work: etwa 5 bis 10 Minuten. Satz für Fuchs in Work: „Führe in fuxinger/Albumist-Research die vorbereitete
+Commons-Zählung aus: anfragen/offen/A140-ZAEHLUNG-ALBEN-r1.md, Abschnitt „Ausführung Work“. Nur Zahlen, keine Bilder.“
