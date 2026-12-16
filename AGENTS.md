@@ -32,6 +32,8 @@ diesem Weg. Dieses Repo ist öffentlich: keine Fotos, Orte, Namen, Konto- oder a
 
 ## 3 Freigabe-Rahmen A128-R (wortgleich mit CLAUDE.md im App-Repo)
 
+**Aktueller Eigentümerbeschluss E30-63:** [FREIGABE-SCHLANK, Betriebsplan §13](governance/JOINT_OPERATING_PLAN_20261214.md#13-e30-63--freigabe-schlank-direkte-bestätigung-im-chatgpt-kanal) ist am 16.12.2026 auch im ChatGPT-Kanal ausdrücklich bestätigt und hat Vorrang vor den insoweit überholten Einzel-Ja-/Befristungsregeln unten. Der alte markierte Block bleibt bis zum abgestimmten wortgleichen Abgleich mit CLAUDE.md erhalten. Keine Änderung der Schutz-/Kosten-/Produktgrenzen oder fachlichen Prüfungen.
+
 Gültigkeit und Ende je Kanal: GEMEINSAM 1a (Claude-Strang) und 1b (ChatGPT-Chat).
 
 <!-- A128-RAHMEN:ANFANG -->

@@ -55,3 +55,6 @@ Fuchs im Chat: „Mach“; Klasse A, keine neuen externen Jobs, keine Kosten, ke
 
 ## Fuchs: verbindliche Daueraufgabe
 „Ok, das muss aber Vorgabe sein“: [Betriebsplan §12](../governance/JOINT_OPERATING_PLAN_20261214.md#12-verbindliche-daueraufgabe-wissenspflege-gegenprüfung-und-rückfluss-fuchs-16122026) als verbindlicher Arbeitsstandard für Wissen, Gegenprüfung, Test-/Build-Rückfluss und sinnvolle Ressourcennutzung. AGENTS-Einstieg verlinkt; Claude-Übernahme im bestehenden Gesamtprüfauftrag angefordert, noch nicht quittiert. Keine Änderung des A128-R-Blocks, keine Freigabeverlängerung, keine App-/Automation-/Registeränderung.
+
+## E30-63: FREIGABE-SCHLANK auch im ChatGPT-Kanal bestätigt
+[Direktes Eigentümerwort und Wirkung, Betriebsplan §13](../governance/JOINT_OPERATING_PLAN_20261214.md#13-e30-63--freigabe-schlank-direkte-bestätigung-im-chatgpt-kanal), AGENTS-Einstieg und Claude-Gesamtprüfauftrag ergänzt. Keine weitere allgemeine Einzelfreigabe für zulässige kostenlose reversible Arbeit; Fuchs entscheidet Geld, seine Fotos, Unumkehrbares und App-Verhalten. Bestehende Schutz-/Qualitätsregeln und technische Providergrenzen unverändert. Claude-Regelabgleich und Registerpflege offen, keine neue operative Aktion.
