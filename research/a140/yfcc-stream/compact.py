@@ -84,6 +84,20 @@ def bucket_files(directory, prefix, stack):
     return [stack.enter_context(newfile(directory / f'{prefix}{i:02x}.bin')) for i in range(256)]
 
 
+def header_preflight(first, expected_bytes=None):
+    """Header-only diagnostic; no user rows, not validation of the whole snapshot."""
+    require(len(first)==100 and first[:16]==b'SQLite format 3\0')
+    ps=u16(first,16); ps=65536 if ps==1 else ps
+    require(512<=ps<=65536 and ps&(ps-1)==0 and first[18:20]==b'\1\1' and u32(first,56)==1 and u32(first,52)==0)
+    require(u32(first,24)==u32(first,92) and ps-first[20]>=480)
+    pages=u32(first,28); free=u32(first,36); trunk=u32(first,32)
+    require(pages>=2 and free<=pages-2 and ((free==0 and trunk==0) or (free>0 and 2<=trunk<=pages)))
+    if expected_bytes is not None: require(pages*ps==expected_bytes)
+    return dict(page_size=ps,pages=pages,source_bytes=pages*ps,freelist_pages=free,
+                freelist_bytes=free*ps,freelist_fraction=free/pages,
+                minimum_index_bytes=8*(pages+1)+(pages+8)//8)
+
+
 def scan_compact(source, directory, key, photo_marker, expected_sha256=None,
                  expected_bytes=None, cap=DEFAULT_CAP, bucket_cap=BUCKET_CAP):
     """One forward source read; bounded disk spool. On failure remove only own directory.
@@ -101,6 +115,7 @@ def scan_compact(source, directory, key, photo_marker, expected_sha256=None,
     pages = u32(first, 28); require(pages >= 2)
     if expected_bytes is not None:
         require(pages * ps == expected_bytes)
+    preflight = header_preflight(first, expected_bytes)
     budget = Budget(cap)
     # map: 0 invalid/unparsed, 1 leaf, >=2 offset into children file plus 2
     map_size = 8 * (pages + 1)
@@ -116,6 +131,7 @@ def scan_compact(source, directory, key, photo_marker, expected_sha256=None,
             leaf = stack.enter_context(newfile(directory / 'leaf.bin'))
             edges = stack.enter_context(newfile(directory / 'edges.bin'))
             buckets = bucket_files(directory, 'u', stack)
+            candidate_count = 0
             h.update(exact(source, ps - 100))
             for page in range(2, pages + 1):
                 buf = exact(source, ps); h.update(buf)
@@ -134,6 +150,7 @@ def scan_compact(source, directory, key, photo_marker, expected_sha256=None,
                     for row in rows:
                         raw = pack_row(page, row)
                         budget.write(buckets[raw[4]], raw, bucket_cap)
+                        candidate_count += 1
             require(not source.read(1))
             digest = h.hexdigest()
             if expected_sha256 is not None:
@@ -185,6 +202,9 @@ def scan_compact(source, directory, key, photo_marker, expected_sha256=None,
         stats = dict(bytes=pages * ps, page_size=ps, rows=total, overflow_needed=skipped,
                      filtered=filtered, eligible=count, input_sha256=digest, row_bytes=ROW.size,
                      peak_logical_spool_bytes=budget.peak, bucket_cap=bucket_cap)
+        require(candidate_count >= count)
+        stats.update(freelist_pages=preflight['freelist_pages'], pages=pages,
+                     candidate_rows=candidate_count, unreachable_candidate_rows=candidate_count-count)
         stats['retained_data_bytes'] = sum(p.stat().st_size for p in directory.iterdir())
         with newfile(directory / 'manifest.json') as f:
             budget.write(f, json.dumps(stats, sort_keys=True).encode())
