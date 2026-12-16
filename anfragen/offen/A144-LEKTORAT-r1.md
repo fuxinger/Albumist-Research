@@ -89,3 +89,12 @@ Hier blieben Prüfer oder Fuchs hängen:
 ## Aufwand für Work
 
 Groß: etwa 60 bis 120 Minuten, in Teilen erlaubt.
+
+## Gegenprüfung (Claude)
+
+16.12. 18:50, PR #35 @a3aeead: **kein Befund, übernehmbar als Teillieferung.** 40 Zeilen aus `Localizable.xcstrings`: alle
+Schlüssel gibt es bei `fbc679f4`, `de_alt` und `en_alt` sind wortgleich mit dem Katalog, und in allen Vorschlägen und
+Alternativen bleiben die Platzhalter (`%@`, `%lld` …) unverändert. Zwei Zeilen sind die Paketbeispiele aus dem Auftrag.
+Keine App-Dateien geändert; Datenschutz-Abgleich sauber. Hinweis: 10 Zeilen betreffen Texte, die r1 als „in Arbeit“
+ausnahm (Aufhol-Überschrift, Unsortiert-Filter, Ignorieren, Animation überspringen, Deine Welt); der Design-Strang nimmt
+sie nur als Anregung für seine Entwürfe. Die Wortwahl prüft der Design-Strang beim Übernehmen mit Stichproben.

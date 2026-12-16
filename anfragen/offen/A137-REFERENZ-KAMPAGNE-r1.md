@@ -50,3 +50,10 @@ Geprüft wurde Zweig `chatgpt/a137-kampagnen-port-20261215` @806e7b2 mit beiden 
   - **16314:** Die Referenz verlangt die Rückfrage zum wiederkehrenden Ziel: 4 Aufenthalte über 312 Tage, 10.08.2024 bis 14.06.2025, je 5 bis 7 Tage. Die App findet alle vier Reisen, legt aber die vierte mit einer Reise ab 07.06.2025 zusammen (165 Fotos, davon 70 vom Ziel) und fragt nicht. Meine Vermutung, nicht belegt: Der zusammengelegte Aufenthalt zählt für `RecurringPlaces` nicht mehr am Ziel, es bleiben 3 von 4. Das ist das Muster „Reisen ohne Heimfoto dazwischen werden eins“. **Zu Z232 (R1) als Testfall für den Bau.**
   - **967:** Drei Kurzbesuche (3, 2 und 2 Tage; 15, 24 und 20 Fotos) am Testort s-c2 ergeben kein Stadt-Album, und die Fotos liegen in keiner Reise. Das ist das **Z228-Muster**. Die Referenz meldet zugleich `R4_TEST_GEOCODER_HOME_AWAY_ALIAS`, also klärt der Bau mit Z228, ob der Testgeocoder mitspielt.
 - **Bewertung:** Teillieferung 1 und 2 sind nachgerechnet; nichts Schweres, keine neue App-Befund-ID. Noch offen wie in Teil 2: der volle raw-Referenzlauf über alle 130.000, Sollfälle für E30-59, und dass der Bau die Seeds aus `seed_shortlist.json` als Nachtests nimmt, zuerst Z231 (31914, 17964, 27226, 135975) und R2 (19663, 166956, 16596, 113000).
+
+## Gegenprüfung Punkt 2 (Claude)
+
+16.12. 18:50, Zweig `chatgpt/a137-kampagnen-port-20261215` @8c688aa: in Claudes Container ausgeführt: `test_h5_e30_72` 4/4 grün
+(0,07 s), `test_h5_z223_z228` und `test_h5_integration` ebenfalls grün. Damit ist die lokale Ausführung belegt, die
+ChatGPTs Klarstellung (DAILY 18:06) offenließ. Den Abgleich mit Swift macht der Bau in Teil 2 (Z223/Z228) gegen
+@8c688aa; Abweichungen nennt sein PR.

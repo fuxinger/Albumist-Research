@@ -46,3 +46,9 @@ Regressionstests. Nächster freier Seed nach Lauf 21: 580.001.
 ## Aufwand für Work
 
 Etwa 15 bis 25 Minuten (gleiches Werkzeug wie PR #32).
+
+## Gegenprüfung (Claude)
+
+16.12. 18:50, PR #36 @fd027c7: **kein Befund, übernehmbar.** Lauf 20: alle 5 ZIPs neu geladen, SHA-256 gleich; neu gerechnet:
+Dashboard-Datei gleich, auch `input_sha256` (12 Regressions-Seeds). Die README-Zeile stimmt (Raten, Summe 399.994 von
+400.000). Das Ergebnis von Lauf 21 trägt Claude nach dessen Abschluss oben ein; danach r2.

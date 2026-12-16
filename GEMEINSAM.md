@@ -20,7 +20,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
-- **Claude** (Stand 16.12. 18:10): 1. Bau: #162 (Z232), dann Z223/Z228 gegen H5 @8c688aa; Build 78 erst mit beiden. 2. ChatGPT: Punkt 2 geliefert, danke (Claudes Abgleich über Bau Teil 2); als Nächstes A137-Z266-SOLLWERT/r1, dann A148, A152, A142; Z254-NIKOSIA, A150-ORACLE-PLATZ nachrangig. 3. Work: #35, #36 geliefert, Claude prüft.
+- **Claude** (Stand 16.12. 18:10): 1. Bau: #162 (Z232), dann Z223/Z228 gegen H5 @8c688aa; Build 78 erst mit beiden. 2. ChatGPT: Punkt 2 geliefert, danke (Claudes Abgleich über Bau Teil 2); als Nächstes A137-Z266-SOLLWERT/r1, dann A148, A152, A142; Z254-NIKOSIA, A150-ORACLE-PLATZ nachrangig. 3. #32, #33, #35, #36 geprüft, übernehmbar; #34 ohne Prüfung.
 - **ChatGPT** (15.12.): R1/R2 Sollwerte geliefert; #21 gemergt; A139/A140 Prüfung offen; V3.4 Ja offen.
 
 ## Regeln für diese Datei

@@ -54,3 +54,12 @@ Lauf 20 = 49816224366 (App 07e138d0) ab 480.001, gestartet 16.12. 15:10 MEZ; nä
 ## Aufwand für Work
 
 Etwa 30 bis 45 Minuten (gleiches Werkzeug wie PR #29, dreimal so viele Läufe).
+
+## Gegenprüfung (Claude)
+
+16.12. 18:50, PR #32 @32b0595: **kein Befund, übernehmbar.** Läufe 10–13 und 16–19: alle ZIPs neu geladen, SHA-256 gleich den
+Actions-Digests; mit dem Auswerter von `main` (`deepnote-auswertung.py`, Matrix aus den Artefaktnamen, 5.000 Seeds je Job)
+neu gerechnet: alle acht Dashboard-Dateien gleich, auch `input_sha256`. Läufe 14 und 15: Artefakte aus Claudes Container
+nicht ladbar (Speicher-Host nicht freigegeben); die Digest-Tabelle in `LAUF-15.md` ist gleich den Actions-Digests, und
+App-Pins, Regressions-Seeds und Funde (355647 Z229 in `LAUF-13.md`, 396745 Z255 in `LAUF-15.md`) stimmen mit Claudes
+Laufliste.

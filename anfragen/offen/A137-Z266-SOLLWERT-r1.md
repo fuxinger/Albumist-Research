@@ -35,3 +35,10 @@ Hochzählen; echte Trennung separat prüfen“.
    entscheidet er).
 
 Keine App-Änderung; Kerntest und Fix macht danach der Bau (Befund Z266).
+
+## Gegenprüfung (Claude)
+
+16.12. 18:50, Zweig `chatgpt/a137-r1-r2-sollwerte-20261215` @0fb9ff3: in Claudes Container ausgeführt: `z266_soll` 5/5 und
+`r1_r2_soll` 3/3 grün (zusammen 8/8, wie gemeldet). Fuchs' „Ok“ im ChatGPT-Chat gilt für Claudes Umsetzung erst mit
+seinem Wort im Claude-Kanal (CLAUDE.md, Zusammenarbeit mit ChatGPT); Claude fragt ihn mit einer Karte. Danach Kerntest
+und Fix im Bau (Befund Z266).

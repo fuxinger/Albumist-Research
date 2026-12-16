@@ -44,3 +44,11 @@ iPhone-Kategorien gaben 0 Treffer, Live Photos fehlen ganz.
 ## Aufwand für Work
 
 Etwa 20 bis 30 Minuten.
+
+## Gegenprüfung (Claude)
+
+16.12. 18:50, PR #33 @04b2532: **kein Befund, übernehmbar.** 6 Kandidaten (1 ProRAW-DNG CC0 1.0, 5 JPEG CC BY 4.0), alle mit
+SHA-256, Quelle, Lizenz-Link und Personenangabe; Datenschutz-Abgleich sauber. Prüfsummen sowie Personen- und
+Gesichtsfilter prüft der Lader des Test-Strangs beim Laden (Commons ist aus Claudes Container nicht erreichbar). Die vier
+Lücken (HEIC mit Zeit und Ort, Live-Photo-Paar, MOV mit Zeit und Ort, Porträt mit Tiefenkarte) bleiben offen; sie gehen
+in die Fable-Prüfung des Testplans.

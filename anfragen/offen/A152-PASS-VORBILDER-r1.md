@@ -37,3 +37,8 @@ Pässen; „erst entwerfen, dann neben die Vorbilder legen“. Deshalb zwei getr
 ## Aufwand für Work
 
 Etwa 20 bis 30 Minuten.
+
+## Gegenprüfung (Claude)
+
+16.12. 18:50, PR #34 @0a2878f: keine Gegenprüfung nötig (E30-66). Ideenquelle für den Design-Strang, der sie beim Entwurf mit den
+Regeln des Auftrags prüft; Datenschutz-Abgleich sauber; übernehmbar.
