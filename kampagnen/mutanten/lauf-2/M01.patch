@@ -1,0 +1,9 @@
+--- a/Sources/AlbumistCore/Trips/TripDetector.swift
++++ b/Sources/AlbumistCore/Trips/TripDetector.swift
+@@ -54,5 +54,5 @@
+         /// photo at home they can have taken on their own way home (`minimumTravelTime`).
+         public var homeInterludeTolerance: TimeInterval = 10 * 3_600
+-        public var minPhotos: Int = 5
++        public var minPhotos: Int = 4
+         /// Window around the trip in which non-GPS photos may be proposed.
+         public var inferenceTolerance: TimeInterval = 2 * 3_600

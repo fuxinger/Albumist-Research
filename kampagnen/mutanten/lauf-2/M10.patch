@@ -1,0 +1,9 @@
+--- a/Sources/AlbumistCore/Status/OrganizationStatusResolver.swift
++++ b/Sources/AlbumistCore/Status/OrganizationStatusResolver.swift
+@@ -183,5 +183,5 @@
+         }
+         if r.pending && r.done == 0 { return .pending }
+-        if r.done == r.relevant { return .fullyOrganized }
++        if r.done > 0 { return .fullyOrganized }
+         return r.done > 0 ? .partiallyOrganized : .unorganized
+     }
