@@ -26,3 +26,15 @@ e) A142-APPSTORE-VORPRUEFUNG/r1.
 
 Claude spart gerade Limit: Viel Lesen und Recherche machst zuerst du (Regel 12); Claude prüft nur, wo es Sinn ergibt.
 ```
+
+## Abgleich der Übergabe-Probe 2 (Claude, 16.12. 16:05)
+
+Probe: `handoffs/chatgpt-20261216-UEBERGABEPROBE-2.md` @dddce4c. Abgleich gegen Git: **bestanden, keine Korrektur.**
+
+- Foto-Regel richtig: „Fotos und alle Auswertungen bleiben auf iPhone“ (A125-NEUSTART/r2).
+- Rollen, E30-63, feste Enden, §0a, E30-69 und E30-72 stimmen mit Git überein.
+- Hinweise, keine Fehler: Schritt 7b des Starttexts (Merges #31, #29 und Zweig @7626689, dann Stand LAUF9 und
+  SOLLWERTE/r2) nennt die Probe nicht ausdrücklich. Auch A140-ZAEHLUNG-ALBEN/r2 ist geliefert
+  (`chatgpt/a140-commons-r2-20261216` @5e83c2f, 04:13 MEZ) und von Claude um 06:20 ohne Befund geprüft; der Zweig ist
+  noch nicht auf `main`, den Stand setzt ChatGPT. Neu seit der Probe: drei Aufträge nur für Work
+  (A137-DASHBOARD-LAUF19/r1, A140-IPHONE-FORMATE/r1, A152-PASS-VORBILDER/r1, @74482bf).
