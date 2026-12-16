@@ -60,7 +60,8 @@ Die Fable-Runde und E30-68/69 erweitern r1. Maßgeblich [A148-SOLLWERTE/r2](../.
 ### Lokaler, zusammenhängender Testbeleg
 Pinns siehe §1: v1 reference.py 764244dd9a04a4141ee68c3e513d2b5049c52c11 / contract_policy.py 94d891abf8603174e3afd1535c52377c3a566856. Tatsächlich lokal gegen bytegenau diese beiden Module sowie den v2-Code ausgeführt, keine externen Jobs.
 ```sh
-# paths from Research #25 @7e5507e
+# paths from Research #25 @7e5507e, in the checkout containing those original exports
+examples="<Research-checkout-with-PR25>/kampagnen/referenz-v1-swift/beispiele"
 export A148_ORIGINAL_LIBRARY="$examples/z207-stratified-2.library.json"
 export A148_ORIGINAL_RESULT="$examples/z207-stratified-2.result.json"
 PYTHONPATH="$ref/kampagnen/linux/referenz-v1" python -m unittest -q test_aggregate test_native_bridge test_properties_r2 test_r2_mutant_boundaries test_generator_r4_checks
