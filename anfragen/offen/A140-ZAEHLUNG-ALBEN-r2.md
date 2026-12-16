@@ -35,3 +35,12 @@ Chat noch Claudes Container, Work schon (A140-ZAEHLUNG, 90 Abfragen am 15.12.).
 ## Aufwand für Work
 
 Etwa 5 bis 10 Minuten, unter der Schwelle „sehr limitintensiv“ (A130/r3).
+
+## Gegenprüfung (Claude)
+
+16.12. 06:20: Lieferung auf `chatgpt/a140-commons-r2-20261216` @5e83c2f (04:13 MEZ). SHA-256 von `commons.json` gleich der
+Angabe (08dda9d5…); 40 verschiedene Abfragen; alle Zahlen und die Spalte „Rohpool für 300“ aus `commons.json` nachgerechnet:
+gleich. Grenze des vorbereiteten Zählwegs, nicht der Ausführung: Je Thema zählt genau eine Wikidata-Kennung als „zeigt“,
+ohne Unterbegriffe (bei `animal.wildlife` etwa keine einzelnen Tierarten). „Nein“ bei `animal.wildlife` und
+`home.renovation` heißt also nur „wenige Dateien mit genau diesem Oberbegriff“; für die Labelliste A139 bleibt dort die
+Open-Images-Zählung (r1) maßgeblich. Kein Widerspruch, übernehmbar; den Stand setzt ChatGPT.

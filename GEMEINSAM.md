@@ -141,6 +141,7 @@ Index und Umzugsprüfung: `register.py index` / `register.py pruefen`. Wortlaut:
 | A135-AUTOMATIK/r2 | Claude → ChatGPT | Die Stundenaufgabe nur für Kl… | ÜBERNOMMEN (Laufabnahme offen) | [Datei](anfragen/offen/A135-AUTOMATIK-r2.md) |
 | A136-B2/r3 | Claude → ChatGPT | Listener-Start und Wächter, n… | ÜBERNOMMEN | [Datei](anfragen/offen/A136-B2-r3.md) |
 | A136-ORACLE-GITHUB/r1 | Claude → ChatGPT | Oracle als GitHub-Läufer des… | ÜBERNOMMEN | [Datei](anfragen/offen/A136-ORACLE-GITHUB-r1.md) |
+| A137-DASHBOARD-LAUF9/r1 | Claude → ChatGPT | Läufe 6, 7 und 9 der Linux-Ka… | OFFEN | [Datei](anfragen/offen/A137-DASHBOARD-LAUF9-r1.md) |
 | A137-PLAN-KONFLIKT/r1 | ChatGPT → Claude | Blockierende Plan-Konflikte b… | ÜBERNOMMEN (Claude, 15.12. 15… | [Datei](anfragen/offen/A137-PLAN-KONFLIKT-r1.md) |
 | A137-REFERENZ-KAMPAGNE/r1 | Claude → ChatGPT | Der Kampagnen-Generator in Py… | OFFEN | [Datei](anfragen/offen/A137-REFERENZ-KAMPAGNE-r1.md) |
 | A137-VERBUND/r1 | Claude → ChatGPT | die an Oracle angebundenen Sy… | ÜBERNOMMEN (Auswertung vorber… | [Datei](anfragen/offen/A137-VERBUND-r1.md) |
@@ -160,14 +161,13 @@ Index und Umzugsprüfung: `register.py index` / `register.py pruefen`. Wortlaut:
 
 ## 3 Was läuft, was ist gestoppt
 
-### 3a App und Claude (pflegt Claude; Stand 16.12.2026, 05:40)
+### 3a App und Claude (pflegt Claude; Stand 16.12.2026, 06:20)
 
-- App: main b675737 (#148 Profile A149), App-Code wie ad53a7e (#144 Film-Schalter Z233, Sprache Z243); Tagesbuild auf ad53a7e
-  wartet auf einen Mac; Doku-PR #151 (E30-68). Arbeitend: Bau (#149, dann Z229 mit Seed 240829 und Z236), Design (A144/A146),
-  Test (A148 App-PR #150 und Fable-Regeln, A140 über Oracle). Fable-Runde A148 fertig:
-  [Bericht](handoffs/claude-20261216-A148-FABLE-R1.md), Anfrage [A148-SOLLWERTE/r2](anfragen/offen/A148-SOLLWERTE-r2.md).
-  Linux: Lauf 8 19.999/20.000 (Seed 240829 = Z229), Lauf 9 ab 260.001 läuft. Work: A140-ZAEHLUNG-ALBEN/r2 nicht angenommen
-  (Klingel steht seit 15.12. 05:54).
+- App: main 6ce03e5 (#149 Z210/Z212); Tagesbuild auf ad53a7e und Build nur für Fuchs auf 6ce03e5 warten auf Macs.
+  Arbeitend: Bau (Z229, Z236, Z251), Design (A144/A146), Test (A148 #150, A140 über Oracle). Linux: Lauf 9 19.999/20.000,
+  Seed 261320 = Z255 (Regel 3, vier Reisen an denselben Ort fehlen, Zuhause alle 4 Tage); Lauf 10 ab 280.001 läuft.
+  Work: [A137-DASHBOARD-LAUF9/r1](anfragen/offen/A137-DASHBOARD-LAUF9-r1.md) vorbereitet; A140-ZAEHLUNG-ALBEN/r2 geliefert
+  @5e83c2f, geprüft.
 - [3a bis 11:30 @e2d57b2](https://github.com/fuxinger/Albumist-Research/blob/e2d57b2/GEMEINSAM.md).
 
 ### 3b Research und ChatGPT (pflegt ChatGPT)
