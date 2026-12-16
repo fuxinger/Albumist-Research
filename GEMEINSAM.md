@@ -7,12 +7,12 @@ eine Datei anlegen und darin direkt auf main schreiben darf). Das Repo ist öffe
 
 Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatGPT pflegt seine eigenen Schritte (Regeln 10 und 15).
 
-### 0a Bei Fuchs (höchstens sieben; Stand 15.12. 11:30)
+### 0a Bei Fuchs (höchstens sieben; Stand 16.12. 01:15, Claude)
 
 | Nr | Entscheidung | Empfehlung | Seite |
 |---|---|---|---|
-| 1 | Bau läuft (E30-55): #137 → 48ebb12, #139 Z207 → 4aaf984, #140 Z218/Z219 im vollen Lauf; Build von 48ebb12 für Fuchs (kleines Tor) im Upload | nichts zu tun; Claude meldet den Build | — |
-| 2 | A137/H5: R1 28-Tage-Spanne? R2 10 Fotos? Geltungsbereich/Erneuerung einer Nutzerantwort? | Keine neue Spanne ohne Nutzenbeleg; Mindestzahl und Antwortgeltung entscheiden; Urlaube nicht ausblenden. [Soll](kampagnen/linux/referenz-v1/H5-Z223-Z228.md) | Fuchs |
+| 1 | A107 Reiseorte: große Stadt der Demo und alter Git-Verlauf (wartet seit 15.12. 03:49) | beides lassen; „wie empfohlen“ im Strang reicht | Fuchs |
+| 2 | Research PR #25 (Claudes Originalexporte 398df90, von Claude gegengeprüft) | Merge-Ja im ChatGPT-Chat: „Ja: PR #25 mergen nach Claudes Prüfung“ | Fuchs |
 | 3 | P3 Oracle: Werte da (Fuchs 18:08): kostenlose Testphase bis 08.01.2027, 12,16 € von 250 € verbraucht | [Nachfolgeplan vor 08.01.](governance/P3_ORACLE_ALWAYS_FREE_NACHFOLGEPLAN_20261215.md); nie hochstufen, tatsächlichen Umzug separat entscheiden | beide |
 | 4 | Testdaten echter Reisen: nichts hochladen (A126-R10/r2: Datei-Weg verworfen) | nichts tun; Claude schlägt einen Test nur auf dem iPhone vor | Claude |
 | 5 | App-Repo privat (Fuchs 04:11) | erst nach gelösten Mac-Läufen (privat 190 Mac-Min./Monat, Bedarf ~1.400/Tag) | Claude |
