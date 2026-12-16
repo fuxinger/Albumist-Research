@@ -1,0 +1,218 @@
+"""One-shot, reversible dashboard deployment candidate. Not a queue submission.
+Only existing unprivileged private web service; no runner or cron writes.
+"""
+import datetime as dt
+import fcntl
+import hashlib
+import importlib.util
+import json
+import os
+import shutil
+import signal
+import stat
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+UTC = dt.timezone.utc
+R = Path.home()/'.albumist-oci'
+D = R/'mission-control-v1'
+DEADLINE = dt.datetime(2026,12,21,15,23,tzinfo=UTC)
+BRANCH = 'chatgpt/mission-control-v36-release-candidate'
+COMMIT = '131cae329dcea5c18b0618912eba3797d7b482d9'
+PINS = {'index.html':'27e16c756fa66efe69d4f2f24511522b1c86ca89',
+        'server.py':'99efcbe47a439c313d2bafb7557e97a593f5d9e8',
+        'oracle_pipeline.py':'720eca52277ef088421cd9c7605f0904ddd60caa'}
+OLD = {'index.html':'028b37553bff2572ca881a70a34093afac1b94db',
+       'server.py':'45b1a6943f6079d33142636f48c3ebddda89c3ff'}
+LIMIT = 262144
+CACHE = 'overview-cache.json'
+START = time.monotonic()
+
+
+def need(ok, reason):
+    if not ok:
+        raise ValueError(reason)
+
+
+def blob(b):
+    return hashlib.sha1(('blob %d'%len(b)).encode()+b'\0'+b).hexdigest()
+
+
+def owned(p, limit=LIMIT):
+    st = p.lstat()
+    need(stat.S_ISREG(st.st_mode) and st.st_uid==os.getuid() and st.st_size<=limit,'unsafe file')
+    return p.read_bytes()
+
+
+def atomic(p,b):
+    fd,n=tempfile.mkstemp(dir=str(p.parent))
+    try:
+        with os.fdopen(fd,'wb') as f:
+            f.write(b);f.flush();os.fsync(f.fileno())
+        os.replace(n,p)
+    finally:
+        if os.path.exists(n):os.unlink(n)
+
+
+def health_gate(status, now):
+    need(status.get('status')=='READY','bridge unknown')
+    stamp=dt.datetime.fromisoformat(status.get('time','').replace('Z','+00:00'))
+    need(stamp.tzinfo is not None and 0<=(now-stamp).total_seconds()<=180,'bridge stale')
+
+
+def gate(t, op=None):
+    now=dt.datetime.now(UTC)
+    need(now+dt.timedelta(seconds=180)<min(DEADLINE,t.DEADLINE),'deadline')
+    need(time.monotonic()-START<105,'insufficient rollback time')
+    need(not any(os.path.lexists(R/n) for n in ('a136.stop','a138.stop','a138-v36.stop')),'stop')
+    health_gate(t.read_status(),now)
+    mem=next((int(s.split()[1]) for s in Path('/proc/meminfo').read_text().splitlines() if s.startswith('MemAvailable:')),0)
+    need(mem>=8*1024**2 and shutil.disk_usage(D).free>=15*1024**3,'reserve')
+    if op:
+        need(op.process_count(R,'Runner.Listener')==1 and op.process_count(R,'Runner.Worker')==0,'runner state')
+        need(op.lock_observation(R)=='not_observed','compute lock')
+
+
+def read_old(d):
+    old={n:owned(d/n) for n in OLD}
+    need(all(blob(old[n])==v for n,v in OLD.items()),'installed pin mismatch')
+    need(not os.path.lexists(d/'oracle_pipeline.py'),'unexpected installed module')
+    old[CACHE]=owned(d/CACHE,5*1024**2)
+    return old
+
+
+def replace_set(d, values):
+    for name,b in values.items():
+        if b is None:
+            p=d/name
+            if p.exists():p.unlink()
+        else:atomic(d/name,b)
+
+
+def transaction(d, old, new, stop, start, check, before, after):
+    """Only called after staging. The backup must already exist."""
+    changed=False
+    stopped=False
+    try:
+        before()
+        stopped=True;stop()
+        with (d/'service.lock').open('a') as lock:
+            fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+            before()
+            changed=True
+            replace_set(d,new)
+        start();check(True);after()
+    except BaseException:
+        if changed:
+            stop()
+            with (d/'service.lock').open('a') as lock:
+                fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+                replace_set(d,{**old,'oracle_pipeline.py':None})
+            start();check(False)
+        elif stopped:
+            start();check(False)
+        raise
+
+
+def request(port,path,code=200,headers=None,method='GET'):
+    h={'Host':'localhost'};h.update(headers or {})
+    try:
+        with urllib.request.urlopen(urllib.request.Request(f'http://127.0.0.1:{port}'+path,headers=h,method=method),timeout=4) as f:
+            need(f.status==code,'HTTP status');return f.read(6*1024**2)
+    except urllib.error.HTTPError as e:
+        need(e.code==code,'HTTP rejection');return b''
+
+
+def check_http(port,new):
+    expected=PINS['index.html'] if new else OLD['index.html']
+    need(blob(request(port,'/'))==expected,'html readback')
+    need(blob(request(port,'/?view=oracle',headers={'Sec-Fetch-Site':'cross-site','Sec-Fetch-Mode':'navigate','Sec-Fetch-Dest':'document'}))==expected,'query navigation')
+    need(json.loads(request(port,'/health'))['service']=='albumist-mission-control-v2','health')
+    x=json.loads(request(port,'/api/overview'))
+    need(x['schema']=='albumist-mission-control-v2' and x['master']['logical_cpus']>0 and x['master']['memory_total_gib']>0,'host overview')
+    need(all(k in x for k in ('corpus','test_track','test_evidence','queue','receipts','providers','cache_utc')),'existing overview')
+    if new:
+        p=x['oracle_pipeline'];need(p['schema']=='albumist-oracle-dashboard-pipeline-v1' and p['git'] is not None and p['local'] is not None,'pipeline data')
+        need(p['git']['active_known'] and p['git']['active'] is None,'active claim')
+    for path in ('/api/master','/api/archive','/api/queue','/api/receipts'):request(port,path)
+    request(port,'/',403,{'Host':'example.invalid'});request(port,'/api/overview',403,{'Sec-Fetch-Site':'cross-site'})
+    request(port,'/api/overview',405,method='POST');request(port,'/api/no-such',404)
+
+
+def main():
+    need(os.getuid()!=0 and D.is_dir() and not D.is_symlink() and D.stat().st_uid==os.getuid(),'scope')
+    sys.path.insert(0,str(R))
+    import telemetry as t
+    from dulwich import porcelain
+    from dulwich.client import get_transport_and_path
+    gate(t);os.umask(0o077)
+    old=read_old(D);check_http(8765,False)
+    cron=subprocess.check_output(['crontab','-l'],text=True,timeout=5)
+    need('# albumist-mission-control-v1' in cron and str(D/'server.py') in cron,'watchdog')
+    with tempfile.TemporaryDirectory(prefix='v36-stage-',dir=str(D)) as tmp:
+        stage=Path(tmp)/'stage';stage.mkdir(mode=0o700)
+        source=Path(tmp)/'release';r=porcelain.clone(t.REMOTE,str(source),branch=BRANCH,ssh_command=t.SSH)
+        try:need(r.head()==COMMIT.encode('ascii'),'release ref')
+        finally:r.close()
+        paths={'index.html':'mission-control/index-v32.html','server.py':'mission-control/v35/server.py','oracle_pipeline.py':'mission-control/v35/oracle_pipeline.py'}
+        new={n:owned(source/paths[n]) for n in PINS}
+        need(all(blob(new[n])==v for n,v in PINS.items()),'release blob')
+        for n,b in new.items():
+            if n.endswith('.py'):compile(b,n,'exec')
+            atomic(stage/n,b)
+        sys.path.insert(0,str(stage))
+        spec=importlib.util.spec_from_file_location('mc_v36_stage',stage/'server.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+        op=sys.modules['oracle_pipeline'];need(Path(op.__file__).resolve()==stage/'oracle_pipeline.py','module pin')
+        gate(t,op)
+        repo=Path(tmp)/'main';r=porcelain.clone(t.REMOTE,str(repo),branch='main',ssh_command=t.SSH);r.close()
+        g=op.git_snapshot(repo);need(g and g['active_known'] and g['active'] is None and not g['git_stop'],'Git claim/stop')
+        q,rec=m.get_queue(repo)
+        pending=[j['id'] for j in q['tasks'] if rec['tasks'].get(j['id'],{}).get('status') not in ('SUCCEEDED','FAILED','TIMED_OUT')]
+        need(pending==['mission-control-v36'],'queue not exclusive')
+        # The existing private queue must already hold this exact task, never self-enqueue.
+        cache=dict(utc=m.utc(),queue=q,receipts=rec,providers=m.provider_snapshot(repo),test_evidence=m.test_evidence(repo),oracle_pipeline=g)
+        new[CACHE]=(json.dumps(cache,sort_keys=True,allow_nan=False)+'\n').encode()
+        need(len(new[CACHE])<=5*1024**2,'cache bound');atomic(stage/CACHE,new[CACHE])
+        m.D=stage;m.HTML_PATH=stage/'index.html';srv=m.HTTP(('127.0.0.1',0),m.Handler)
+        thread=threading.Thread(target=srv.serve_forever,daemon=True);thread.start()
+        try:check_http(srv.server_port,True)
+        finally:srv.shutdown();srv.server_close();thread.join(timeout=3)
+        m.D=D;m.HTML_PATH=D/'index.html'
+        gate(t,op);need(len(m.service_pids())==1,'old web process')
+        # Avoid stale cache overwrites from a still-running old pull child.
+        def no_pull():
+            for p in Path('/proc').iterdir():
+                if not p.name.isdigit():continue
+                try:
+                    if p.stat().st_uid==os.getuid():
+                        cmd=(p/'cmdline').read_bytes().split(b'\0')
+                        need(not (os.fsencode(str(D/'server.py')) in cmd and b'--pull' in cmd),'old pull in progress')
+                except FileNotFoundError:continue
+        def before():gate(t,op);no_pull()
+        before();old=read_old(D)
+        backup=D/'visual-v36-backup';backup.mkdir(mode=0o700)
+        for n,b in old.items():atomic(backup/n,b);need(owned(backup/n,5*1024**2)==b,'backup readback')
+        def after():
+            gate(t,op)
+            need(all(blob(owned(D/n))==v for n,v in PINS.items()),'installed pin readback')
+        def interrupted(*_):raise InterruptedError('interrupted')
+        prior=signal.signal(signal.SIGTERM,interrupted)
+        try:transaction(D,old,new,m.stop_web,m.start_web,lambda v:check_http(8765,v),before,after)
+        finally:signal.signal(signal.SIGTERM,prior)
+        # Separate terminal evidence; failed publication means UNKNOWN, never auto-retry.
+        dest=repo/'oracle-mission-control-v36.json';need(not dest.is_symlink(),'receipt path')
+        dest.write_text(json.dumps(dict(schema='albumist-mission-control-v36',status='V36_HTTP_VERIFIED',utc=dt.datetime.now(UTC).isoformat(),candidate=COMMIT,blobs=PINS,read_only=True,backup=True,web_service_restarted=True,server_restarted=False),sort_keys=True)+'\n')
+        porcelain.add(str(repo),paths=[str(dest)]);ident=b'Albumist Oracle Master <oracle-master@users.noreply.github.com>'
+        commit=porcelain.commit(str(repo),message=b'Mission Control V3.6 terminal',author=ident,committer=ident)
+        ref=b'refs/heads/oracle-mission-control-v36';porcelain.push(str(repo),t.REMOTE,refspecs=[t.BRANCH+b':'+ref],ssh_command=t.SSH)
+        client,path=get_transport_and_path(t.REMOTE,ssh_command=t.SSH);need(client.get_refs(path).get(ref)==commit,'terminal readback')
+    print('MISSION_CONTROL_V36_HTTP_VERIFIED')
+
+
+if __name__=='__main__':main()
