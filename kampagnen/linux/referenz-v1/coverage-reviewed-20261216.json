@@ -1,0 +1,35 @@
+{
+  "schema": "a137-reviewed-coverage/1",
+  "data_class": "synthetic",
+  "source": {
+    "report": "handoffs/claude-20261216-A137FF-RUECKLAUF.md",
+    "commit": "bec2ff535725204d0b7895a58cc351efc70bd749",
+    "evidence": "Claude reported full raw run, independent cross-check of earlier blocks and overlap",
+    "archive_verified_by_chatgpt": false
+  },
+  "ranges": [
+    {
+      "first": 2001,
+      "last": 32000,
+      "count": 30000
+    },
+    {
+      "first": 100001,
+      "last": 200000,
+      "count": 100000
+    }
+  ],
+  "total": 130000,
+  "reported_pass": 130000,
+  "reported_fail": 0,
+  "remaining": 0,
+  "reported_assets": 182243740,
+  "reported_episodes": 584343,
+  "dispatch": "NONE_REMAINING_DO_NOT_RESTART",
+  "supersedes_for_planning": [
+    "completed-seeds-20261216.txt",
+    "completed-seeds-20261216-b.txt",
+    "252-shard proposal"
+  ],
+  "not_app_acceptance": true
+}
