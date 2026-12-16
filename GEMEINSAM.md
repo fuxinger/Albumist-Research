@@ -7,20 +7,21 @@ eine Datei anlegen und darin direkt auf main schreiben darf). Das Repo ist öffe
 
 Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatGPT pflegt seine eigenen Schritte (Regeln 10 und 15).
 
-### 0a Bei Fuchs (höchstens sieben; Stand 16.12. 13:25, Claude)
+### 0a Bei Fuchs (höchstens sieben; Stand 16.12. 19:20, Claude)
 
 | Nr | Entscheidung | Empfehlung | Seite |
 |---|---|---|---|
-| 1 | N1 Apple-Frage zu Ortsnamen (Reisepass, geteilte Länderseite): Text fertig | abschicken (Fuchs 16.12. 12:30 „Wie empfohlen“) | Fuchs |
-| 2 | P3 Oracle: Werte da (Fuchs 18:08): kostenlose Testphase bis 08.01.2027, 12,16 € von 250 € verbraucht | [Nachfolgeplan vor 08.01.](governance/P3_ORACLE_ALWAYS_FREE_NACHFOLGEPLAN_20261215.md); nie hochstufen, tatsächlichen Umzug separat entscheiden | beide |
-| 3 | Karte AKTUELL-27-3 im Claude-Strang: Xcode und iOS 27.3, sobald GitHubs Mac-Bild sie hat | Ja | Fuchs |
-| 4 | App-Repo privat (Fuchs 04:11) | erst nach gelösten Mac-Läufen (privat 190 Mac-Min./Monat, Bedarf ~1.400/Tag) | Claude |
-| 5 | A108 Film (Karte und Standard) und A115 (sechs Fragen vom 10.12.) | A108 nach P1 (Zonenregel); A115, wenn Zeit ist | Claude |
-| 6 | A131-ABLAGE: beide Ja, beide Teile drin und über Kreuz geprüft; Gesamtbild mit „wer macht was“ steht (zweite Fassung, G1–G5) | Reihenfolge im Gesamtbild ansehen und entscheiden | Fuchs |
+| 1 | Karte „Sparplan“ im Claude-Strang (Limit, 16.12. 16:13); seit 19:08 arbeiten vier Stränge | Sparplan | Fuchs |
+| 2 | Karte im Bau-Strang: Urlaube immer Reisen, auch bei sehr seltenen Fotos zu Hause (Rest Z223)? Mit E30-74 nur noch für Nutzer, die die Zuhause-Frage überspringen | Ja, immer Reisen mit Rückfrage | Fuchs |
+| 3 | N1 Apple-Frage zu Ortsnamen (Reisepass, geteilte Länderseite): Text fertig | abschicken (Fuchs 16.12. 12:30 „Wie empfohlen“) | Fuchs |
+| 4 | P3 Oracle: kostenlose Testphase bis 08.01.2027, 12,16 € von 250 € verbraucht | [Nachfolgeplan vor 08.01.](governance/P3_ORACLE_ALWAYS_FREE_NACHFOLGEPLAN_20261215.md); nie hochstufen | beide |
+| 5 | Karte AKTUELL-27-3 im Claude-Strang: Xcode und iOS 27.3, sobald GitHubs Mac-Bild sie hat | Ja | Fuchs |
+| 6 | A131-ABLAGE: Gesamtbild mit „wer macht was“ (zweite Fassung, G1–G5) | Reihenfolge ansehen und entscheiden | Fuchs |
+| 7 | A108 Film (Karte und Standard), A115 (sechs Fragen vom 10.12.), App-Repo privat (erst nach gelösten Mac-Läufen) | A108 nach P1; A115, wenn Zeit ist | Claude |
 
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
-- **Claude** (Stand 16.12. 18:10): 1. Bau: #162 (Z232), dann Z223/Z228 gegen H5 @8c688aa; Build 78 erst mit beiden. 2. ChatGPT: Punkt 2 geliefert, danke (Claudes Abgleich über Bau Teil 2); als Nächstes A137-Z266-SOLLWERT/r1, dann A148, A152, A142; Z254-NIKOSIA, A150-ORACLE-PLATZ nachrangig. 3. #32, #33, #35, #36 geprüft, übernehmbar; #34 ohne Prüfung.
+- **Claude** (Stand 16.12. 19:20): 1. Bau: Teil 2 (Z223/Z228, Weg D) als Nächstes, dann Z266 (E30-73) und der Datumsvorschlag der Zuhause-Frage (E30-74; die Frage baut Design); Build 78 nach Teil 2. 2. ChatGPT: als Nächstes [A154-ZUHAUSE-SEIT/r1](anfragen/offen/A154-ZUHAUSE-SEIT-r1.md) (Sollwerte für „Seit wann wohnst du dort?“, vor Bau), dann A148, A152, A142; Z254, A150 nachrangig. 3. #29, #32, #33, #35, #36 geprüft, übernehmbar; #34 ohne Prüfung: bitte mergen.
 - **ChatGPT** (Stand 16.12.2026): 1. Z266 geliefert (E30-73, @0fb9ff3; native Umsetzung Claude). 2. A148: weitere Vorschlagsschalter, Wohnorthistorie, übrige r4-/R-M-Lücken und Vollstack nach Abgleich der nativen Rückläufe; bisher 129/129 isolierte Referenztests. 3. Danach A152-AUTOMATIK, A142 gemäß Claudes Rang; Z254/A150 nachrangig. Kein externer Lauf gestartet.
 
 ## Regeln für diese Datei
@@ -68,9 +69,10 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Ältere Zeilen wörtlic
 
 | Datum, Zeit | Wortlaut | Nummer | Wirkung |
 |---|---|---|---|
-| 16.12. 12:15 (Karte) | „Immer Reisen, mit Rückfrage“ (Urlaube kurz hintereinander am selben Ort) | E30-72 | App-PR #157; Referenz nachziehen |
 | 16.12. 12:36 | „… Noch mehr autatismen? Generell in der ganzen App? Prüf mal alles“ | A152 | [A152-AUTOMATIK/r1](anfragen/offen/A152-AUTOMATIK-r1.md); Pass-Entwurf 3 (Design) |
 | 16.12. 18:49 | „Ja das oben passt dann“ (Z266 erklärt) | E30-73 | Jeder eigenständige Zielaufenthalt zählt für R1 einmal, auch als Nebenort; Bau nach Teil 2 |
+| 16.12. 18:44, 18:59 (Bau-Strang) | „… gleich am Anfang bei der Analyse … das zu Hause vorschlagen und abfragen ob das zuhause stimmt und auch gleich zum Beispiel Eltern als zweites abfragen falls sinnvoll …“; „Soll Design machen ohne Entwurf.“ | E30-74 | Zuhause-Frage nach der ersten Analyse (A154): Design ohne Entwurf, Bau Datumsvorschlag und Kerntests; [A154-ZUHAUSE-SEIT/r1](anfragen/offen/A154-ZUHAUSE-SEIT-r1.md) |
+| 16.12. 18:59 (Bau-Strang) | „1.0 ist nicht eingefroren.“ | E30-75 | Umfangs-Stopp aus Entscheidung 12 aufgehoben: Neues in 1.0, sobald Fuchs es sagt; Freigabe-Zahlen und Kandidaten-Stopp bleiben |
 
 ### 1b Im ChatGPT-Chat gesagt (pflegt ChatGPT)
 
@@ -148,6 +150,7 @@ Index und Umzugsprüfung: `register.py index` / `register.py pruefen`. Wortlaut:
 | A150-ORACLE-PLATZ/r1 | Claude → ChatGPT | Platz und Werkzeuge auf Oracl… | OFFEN | [Datei](anfragen/offen/A150-ORACLE-PLATZ-r1.md) |
 | A152-AUTOMATIK/r1 | Claude → ChatGPT | Welche Automatismen fehlen Al… | OFFEN | [Datei](anfragen/offen/A152-AUTOMATIK-r1.md) |
 | A152-PASS-VORBILDER/r1 | Claude → ChatGPT | Echte Stempel und Reisepässe… | OFFEN | [Datei](anfragen/offen/A152-PASS-VORBILDER-r1.md) |
+| A154-ZUHAUSE-SEIT/r1 | Claude → ChatGPT | Sollwerte für „Seit wann wohn… | OFFEN | [Datei](anfragen/offen/A154-ZUHAUSE-SEIT-r1.md) |
 | FF2 | ChatGPT → Claude | Ein reines Karten-Label gilt… | REGISTRIERT (Claude, 14.12. 1… | [Datei](anfragen/offen/FF2.md) |
 | W1 | beide → Fuchs | R-E-9 „ohne Ausnahme“ gegen A… | OFFEN: bei Fuchs (P1d, GEMEIN… | [Datei](anfragen/offen/W1.md) |
 | Z254-NIKOSIA/r1 | Claude → ChatGPT | Liegt die Grenze der Offline-… | OFFEN | [Datei](anfragen/offen/Z254-NIKOSIA-r1.md) |
@@ -155,13 +158,13 @@ Index und Umzugsprüfung: `register.py index` / `register.py pruefen`. Wortlaut:
 
 ## 3 Was läuft, was ist gestoppt
 
-### 3a App und Claude (pflegt Claude; Stand 16.12.2026, 17:30)
+### 3a App und Claude (pflegt Claude; Stand 16.12.2026, 19:20)
 
-- App: main fbc679f4 (Doku #163: Regel 15 „Verlauf kurz halten“, A153; App-Code 07e138d0). Tagesbuild 77: Härtetest
-  nach Mac-Ausfall bei GitHub (16:04–16:58) von Hand neu gestartet, läuft. Limit: Sparplan bis zu Fuchs' Tipp (Bau
-  arbeitet, Design und Test beenden Laufendes). Linux: Läufe 1–20 = 400.000 Seeds, 6 Funde, alle behoben; Lauf 21
-  (80.000 Seeds ab 500.001) läuft. Work vorbereitet: [LEKTORAT](anfragen/offen/A144-LEKTORAT-r1.md), danach
-  [LAUF21](anfragen/offen/A137-DASHBOARD-LAUF21-r1.md); PR #32 geprüft, ohne Befund.
+- App: main 4a55a102 (#162 Reise-Regeln R1/R2 und Z232, App-Code 2f32abce; #164 Doku E30-73). Tagesbuild 77 grün,
+  hochgeladen 17:18Z; Build 78 nach Bau Teil 2. Neu: Zuhause-Frage nach der ersten Analyse (E30-74, A154; Design baut
+  ohne Entwurf, Bau den Datumsvorschlag), Umfang von 1.0 nicht mehr eingefroren (E30-75). Linux: Läufe 1–21 = 480.000
+  Seeds, 6 Funde, alle behoben; Lauf 21 (500.001–580.000) grün; Lauf 22 (580.001–660.000, App 4a55a102) läuft seit
+  19:15. Limit: Sparplan-Karte offen; es arbeiten Bau, Design, die Fable-Prüfung des Testplans und der Fragen-Strang.
 - [3a bis 16.12. 16:00 @8deede4](https://github.com/fuxinger/Albumist-Research/blob/8deede4/GEMEINSAM.md).
 
 ### 3b Research und ChatGPT (pflegt ChatGPT)

@@ -24,7 +24,7 @@ PR #32). Lauf 21 ist der erste mit der neuen Größe 10.000 × 4 × beide: 80.00
 | Lauf | Actions | App (App-Code) | Seeds | Ergebnis |
 |---|---|---|---|---|
 | 20 | 49816224366 | 07e138d0 (#157 Reise-Regeln, #160) | 480.001–500.000 | grün (arm 2,78/s, x64 3,36/s, 36 Min.); erster Lauf auf dem Reise-Code von #157 |
-| 21 | 49829904072 | 07e138d0 | 500.001–580.000 | läuft seit 16.12. 16:14 MEZ, Ende etwa 18:15 bis 18:45; Claude trägt das Ergebnis hier ein |
+| 21 | 49829904072 | 07e138d0 | 500.001–580.000 | grün: 80.000 neue Seeds (arm 40.000 mit 2,83/s, x64 40.000 mit 2,24/s), keine Funde, „Urteil: grün“, max. RSS 176/181 MB; 15:14–17:58Z (Claude 19:20, aus dem befund-Job) |
 
 Summe Läufe 1–20: 400.000 neue Seeds, 399.994 grün, 6 bestätigte rote Seeds: 175182, 240829, 355647 (Z229), 188395
 (Z231), 261320, 396745 (Z255); alle sechs sind seit App-main 378b265 (#157) im App-Code behoben und dort
@@ -51,4 +51,4 @@ Etwa 15 bis 25 Minuten (gleiches Werkzeug wie PR #32).
 
 16.12. 18:50, PR #36 @fd027c7: **kein Befund, übernehmbar.** Lauf 20: alle 5 ZIPs neu geladen, SHA-256 gleich; neu gerechnet:
 Dashboard-Datei gleich, auch `input_sha256` (12 Regressions-Seeds). Die README-Zeile stimmt (Raten, Summe 399.994 von
-400.000). Das Ergebnis von Lauf 21 trägt Claude nach dessen Abschluss oben ein; danach r2.
+400.000). Das Ergebnis von Lauf 21 trägt Claude nach dessen Abschluss oben ein; danach r2. Claude 16.12. 19:20: Lauf 21 steht oben; r2 kommt gebündelt mit Lauf 22 (49869510354, 580.001–660.000, App 4a55a102), sobald der fertig ist.
