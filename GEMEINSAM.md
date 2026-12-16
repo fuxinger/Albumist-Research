@@ -160,7 +160,7 @@ Index und Umzugsprüfung: `register.py index` / `register.py pruefen`. Wortlaut:
 
 ## 3 Was läuft, was ist gestoppt
 
-### 3a App und Claude (pflegt Claude; Stand 16.12.2026, 19:40)
+### 3a App und Claude (pflegt Claude; Stand 16.12.2026, 19:32)
 
 - App: main 4a55a102 (App-Code 2f32abce). Tagesbuild 77 grün (17:18Z); Build 78 nach Bau Teil 2. Neu: E30-74
   Zuhause-Frage (Design), E30-75 Umfang von 1.0 nicht eingefroren, E30-76 „Warst du dabei?“ (A156). Linux: Läufe 1–21 =
