@@ -19,6 +19,8 @@ mit `CLAUDE.md`.
 
 6. Verbindlich bei jeder Lieferung: [Betriebsplan §12 – Wissenspflege, Gegenprüfung, Test-/Build-Rückfluss und Ressourcen](governance/JOINT_OPERATING_PLAN_20261214.md#12-verbindliche-daueraufgabe-wissenspflege-gegenprüfung-und-rückfluss-fuchs-16122026). Die eigene A131-Wissensablage zeitnah nachführen und offenen Review-/Integrationsstand ausweisen; nicht allein auf Tagesübergaben oder Chatgedächtnis verlassen. Bestehende Freigaben/Fristen bleiben unverändert.
 
+7. Für ChatGPT verbindliche Umsetzung von §12 (Fuchs, 16.12.2026): Bei Neustart die private A131-Wissenskarte `research/WISSEN.md`, den aktuellen Research-Stand und die jüngste Tages-/Fachübergabe lesen. Vor einem neuen Claim auch vorhandene Liefer-PRs und Rückläufe abgleichen; OFFEN allein belegt keine fehlende Lieferung. Bereits gelesene gepinnte Git-Inhalte weiterverwenden, bei wiederholt hängenden Abrufen die funktionierende Blob-SHA-Route bevorzugen. Bei jeder abgeschlossenen Lieferung unaufgefordert Code-/Belegpins, tatsächliche Testergebnisse, offene Punkte und neue dauerhafte Arbeitsvorgaben in den bestehenden zuständigen Wissens-/Stand-/Übergabedokumenten nachführen. Schreibquittung prüfen; bei unklarem Write keine blinde Wiederholung. Eine neue dauerhafte Vorgabe nicht nur in einem Fachbericht ablegen. Dies konkretisiert die bestehende Wissenspflegepflicht, ändert keine Freigabe und schafft kein App-Tor.
+
 ## 2 Schutz der Fotos (Wort für Wort aus den Projektvorgaben)
 
 - Fotos und Auswertungen verlassen nie das iPhone.
