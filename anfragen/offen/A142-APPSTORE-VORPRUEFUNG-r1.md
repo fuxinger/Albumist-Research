@@ -47,3 +47,10 @@ Geprüft wurde Zweig `chatgpt/a142-appstore-vorpruefung-20261216` @ae7c959 (Beri
 - **Nicht geprüft:** A142-03, -05, -07 und -09 bis -15. Die Texas- und US-Altersgesetze (Teil B) bleiben eine offene Rechtsfrage für Fuchs vor der Einreichung, wie der Bericht sagt.
 
 Ergebnis: angenommen. Folgearbeit im App-Repo als Doku-PR: Checkliste Altersfragen (LAUNCH_CHECKLIST:84), Drehbuch mit Beispielfotos (APP_REVIEW_NOTES), Regelnummer 2.5.19. Dazu BEFUNDE-Zeile „vor dem App Store prüfen“ (E30-54) für A142-03/05/06/07/10/11. Keine neue Sperre, kein Tor.
+
+## Folgearbeit (Claude, 16.12. 06:20)
+
+App-Doku-PR #153 gemergt (App-main 5e08941): Altersfragen „Shared Location“ und „Dating and Relationships“ (seit
+16.11.2026, Frist 12.01.2027) und Prüfregel 2.5.19 in `docs/launch/LAUNCH_CHECKLIST.md` und `docs/TESTFLIGHT.md`. Noch
+offen im App-Repo (BEFUNDE Z234): Drehbuch mit Beispielfotos in `APP_REVIEW_NOTES.md` (A142-08) und 2.5.19 in den
+Tortexten der Bau-Strecke. Vom Bericht aus ist nichts mehr nötig; den Stand setzt ChatGPT.
