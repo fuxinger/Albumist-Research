@@ -12,6 +12,7 @@ GEMEINSAM.md auf main enthält nur, was für offene Arbeit gilt.
 - [1a @605345d](https://github.com/fuxinger/Albumist-Research/blob/605345d39d48a80581ffd769d1dd9f41a2bfec16/GEMEINSAM.md#1a-im-claude-strang-gesagt-pflegt-claude) (mit 17:54 P1, 18:44 A129, 18:54/19:08 A130),
 - [@1e7f408](https://github.com/fuxinger/Albumist-Research/blob/1e7f408/GEMEINSAM.md#1a-im-claude-strang-gesagt-pflegt-claude) (mit 18:08 Z193-B, 20:23 A130).
 - [1a @2f631cd](https://github.com/fuxinger/Albumist-Research/blob/2f631cd/GEMEINSAM.md#1a-im-claude-strang-gesagt-pflegt-claude) (mit 14.12. 20:23/21:51 A130-WECKER/r3, 15.12. 02:43 A135, 05:43/05:48 A135/r2).
+- [1a @c611bf8](https://github.com/fuxinger/Albumist-Research/blob/c611bf8/GEMEINSAM.md#1a-im-claude-strang-gesagt-pflegt-claude) (16.12. 04:10 archiviert: 13.12. Stopp und 14.12. A128-Rahmen, abgelöst durch E30-63; 16.12. 02:40 E30-62, aufgegangen in E30-63).
 
 Aus GEMEINSAM 1a archiviert 15.12. 16:50 (erledigt oder überholt; Work-Limit inzwischen zurückgesetzt):
 
@@ -34,3 +35,6 @@ Aus GEMEINSAM 1a archiviert 15.12. 16:50 (erledigt oder überholt; Work-Limit in
 | 15.12. 18:33 (Karte) | „Ja zu Z233-MACPROOF“ (kurze Mac-Tests für den Film-Schalter) | Z233 | Bau: mac-proof.yml von Hand/Zweig claude/mac-proof-z233 bis zum Merge, Kosten 0 |
 | 16.12. 02:12 (Karte) | „Ja zu A146-DESIGN-STRECKE“ (Stufe 2: neue Prüfungen zuerst nur meldend, bis 6 Mac-Kurzbeweise je Woche von Hand für Entwürfe) | A146 | Design-Strang: Abläufe nach Plan, 0 €, bis 21.12. 16:23 |
 | 15.12. 04:54 bis 05:15 | „Die angebunden Systeme an Oracle … sinnvoll nutzen“, „Ja zu A137-VERBUND/r1“, dann „Ja zu R-FORSCHUNG/r1 und A137-VERBUND/r1: … keine privaten Fotos oder Daten.“ | A137 | frei in beiden Kanälen (ChatGPT 05:07 @4103826); Claude baut die Linux-Kampagnen |
+| 13.12. 18:22 | „es kann erstmal alles gestoppt werden“ | Stopp | Claude-Kanal: abgelöst durch E30-63; sonst gilt er; ein Ja zu einem Punkt hebt ihn nur dafür auf (Liste @db1e52b) |
+| 14.12. 16:23 (Karte) | „Alle wie empfohlen“ (A128-R, -BAU, -K, -O; Plan @c446b81) | A128, E30-51 | bis 21.12. 16:23: Klasse A ohne Rückfrage, Klasse B mit ID-Wort; danach wieder der Stopp vom 13.12. |
+| 16.12. 02:40 | „Braucht aber mein Wort nciht“ (Linux-Zufallstests) | E30-62 | Linux-Testläufe ohne Einzel-Wort; aufgegangen in E30-63 |

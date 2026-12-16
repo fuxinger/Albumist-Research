@@ -7,21 +7,20 @@ eine Datei anlegen und darin direkt auf main schreiben darf). Das Repo ist öffe
 
 Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatGPT pflegt seine eigenen Schritte (Regeln 10 und 15).
 
-### 0a Bei Fuchs (höchstens sieben; Stand 16.12. 03:00, Claude)
+### 0a Bei Fuchs (höchstens sieben; Stand 16.12. 04:10, Claude)
 
 | Nr | Entscheidung | Empfehlung | Seite |
 |---|---|---|---|
 | 1 | A107 Reiseorte: große Stadt der Demo und alter Git-Verlauf (wartet seit 15.12. 03:49) | beides lassen; „wie empfohlen“ im Strang reicht | Fuchs |
-| 2 | Research PR #25 (Claudes Originalexporte 398df90, von Claude gegengeprüft) | Merge-Ja im ChatGPT-Chat: „Ja: PR #25 mergen nach Claudes Prüfung“ | Fuchs |
-| 3 | P3 Oracle: Werte da (Fuchs 18:08): kostenlose Testphase bis 08.01.2027, 12,16 € von 250 € verbraucht | [Nachfolgeplan vor 08.01.](governance/P3_ORACLE_ALWAYS_FREE_NACHFOLGEPLAN_20261215.md); nie hochstufen, tatsächlichen Umzug separat entscheiden | beide |
-| 4 | Karte AKTUELL-27-3 im Claude-Strang: Xcode und iOS 27.3, sobald GitHubs Mac-Bild sie hat | Ja | Fuchs |
-| 5 | App-Repo privat (Fuchs 04:11) | erst nach gelösten Mac-Läufen (privat 190 Mac-Min./Monat, Bedarf ~1.400/Tag) | Claude |
-| 6 | A108 Film (Karte und Standard) und A115 (sechs Fragen vom 10.12.) | A108 nach P1 (Zonenregel); A115, wenn Zeit ist | Claude |
-| 7 | A131-ABLAGE: beide Ja, beide Teile drin und über Kreuz geprüft; Gesamtbild mit „wer macht was“ steht (zweite Fassung, G1–G5) | Reihenfolge im Gesamtbild ansehen und entscheiden | Fuchs |
+| 2 | P3 Oracle: Werte da (Fuchs 18:08): kostenlose Testphase bis 08.01.2027, 12,16 € von 250 € verbraucht | [Nachfolgeplan vor 08.01.](governance/P3_ORACLE_ALWAYS_FREE_NACHFOLGEPLAN_20261215.md); nie hochstufen, tatsächlichen Umzug separat entscheiden | beide |
+| 3 | Karte AKTUELL-27-3 im Claude-Strang: Xcode und iOS 27.3, sobald GitHubs Mac-Bild sie hat | Ja | Fuchs |
+| 4 | App-Repo privat (Fuchs 04:11) | erst nach gelösten Mac-Läufen (privat 190 Mac-Min./Monat, Bedarf ~1.400/Tag) | Claude |
+| 5 | A108 Film (Karte und Standard) und A115 (sechs Fragen vom 10.12.) | A108 nach P1 (Zonenregel); A115, wenn Zeit ist | Claude |
+| 6 | A131-ABLAGE: beide Ja, beide Teile drin und über Kreuz geprüft; Gesamtbild mit „wer macht was“ steht (zweite Fassung, G1–G5) | Reihenfolge im Gesamtbild ansehen und entscheiden | Fuchs |
 
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
-- **Claude** (Stand 16.12. 03:00): 1. Design (A144/A145, A143 Film zuerst, A146). 2. Bau Z233, Z212/Z210, Z229–Z232. 3. Fragen: A140 Laden selbst per GitHub-Lauf, A148 (Anfrage A148-SOLLWERTE), nur in Mac-Wartezeiten.
+- **Claude** (Stand 16.12. 04:10): 1. Bau: Z233, Z229 (Fix mit Fable), Z212/Z210, Z231/Z232. 2. Design: A143, A144/A146. 3. Test: A140 über Oracle, A148 (PR #27).
 - **ChatGPT** (15.12.): R1/R2 Sollwerte geliefert; #21 gemergt; A139/A140 Prüfung offen; V3.4 Ja offen.
 
 ## Regeln für diese Datei
@@ -69,15 +68,15 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Ältere Zeilen wörtlic
 
 | Datum, Zeit | Wortlaut | Nummer | Wirkung |
 |---|---|---|---|
-| 13.12. 18:22 | „es kann erstmal alles gestoppt werden“ | Stopp | Claude-Kanal: abgelöst durch E30-63; sonst gilt er; ein Ja zu einem Punkt hebt ihn nur dafür auf (Liste @db1e52b) |
-| 14.12. 16:23 (Karte) | „Alle wie empfohlen“ (A128-R, -BAU, -K, -O; Plan @c446b81) | A128, E30-51 | bis 21.12. 16:23: Klasse A ohne Rückfrage, Klasse B mit ID-Wort; danach wieder der Stopp vom 13.12. |
 | 15.12. 04:12 | „Ja zu A136-ORACLE-GITHUB/r1 mit Pilot-Ja: …; gilt bis 06.01.2027, 23:59 Uhr.“ | A136 | Claude-Kanal bestätigt (ChatGPT-Chat: Block @7b20afd) |
 | 15.12. 16:20 / 16:22 | „Nein das soll alles noch nach 1.0“; Karten-Tipp „Auch eigene KI-Modelle prüfen“ (Option: Apples Bildanalyse fair gegen SigLIP2/DINOv2, nur bei klarem Vorteil Ausnahme als Entwurf) | E30-57, A139 | [A139-MODELLE-1-0/r1](anfragen/offen/A139-MODELLE-1-0-r1.md); 16:42 „Prüfen a139 genau und gründlich“ |
 | 15.12. 16:37, 16:40 | „Und ich will echte Testfälle also echte Testdaten. …“; „Ja zu A140-ECHTE-TESTDATEN/r1: … keine Kosten; bis 21.12.2026, 16:23.“ | A140 | Claude-Kanal frei; [Anfrage](anfragen/offen/A140-ECHTE-TESTDATEN-r1.md) |
 | 16.12. 01:19 (Karte) | „Ja zu A143-GEMINI-FILM“ (Geminis 24-s-Film-Entwurf auf dem Mac bauen, Film an Fuchs) | A143 | Claude: bis 6 mac-proof-Läufe von Hand auf claude/mac-proof-*, nichts nach main, 0 €, bis 21.12. 16:23 |
-| 16.12. 02:40 | „Braucht aber mein Wort nciht“ (Linux-Zufallstests) | E30-62 | Linux-Testläufe ohne Einzel-Wort; aufgegangen in E30-63 |
 | 16.12. 02:53 (Karte) | „Ja zu FREIGABE-SCHLANK“ (Wort nur noch bei Geld, seinen Fotos, Unumkehrbarem: App Store, Tester, Löschen, Zugänge, und was die App tut) | E30-63 | Claude-Kanal: kostenlose Läufe und Bau-Strecke mit Zweitprüfung ohne Wort, ohne Ablaufdatum; im ChatGPT-Chat bestätigt (1b), gilt für beide |
 | 16.12. 03:04 | „Neue Regel: Bitte immer die komplette Infrastruktur im Auge behalten und die beste Option nutzen. Das gilt auch um Limit zu sparen aber nur wenn es gleichbleibend Qualität bringt“ | E30-64 | alle Stränge; App-`CLAUDE.md` „Immer“ Nr. 14 (PR #146) |
+| 16.12. 03:17 (Karte) | „Bitte auch selbst entscheiden, wenn etwas mit max keinen Sinn macht.“ (Karte „Ja, alles auf max“) | E30-65 | Denkstufe max überall, auch Helfer-Agenten; niedriger nur, wo max nachweislich nichts bringt, mit Hinweis; App-CLAUDE.md (PR #147) |
+| 16.12. 03:18 | „Und vergiss chatgpt work und den Chat nicht. … Wenn eine gegenprüfung keinen Sinn macht muss diese nciht stattfinden“ | E30-66 | Gegenprüfung nur bei neuem Material, hohem Risiko oder Unumkehrbarem; Chat und Work nehmen Arbeit ab; ChatGPT: §12 Nr. 3 angleichen (Rücklauf A137ff R1) |
+| 16.12. 03:38 | „Fable kann auch 1 Stunde prüfen“ | E30-67 | Fable-Runde der App-Zweitprüfung höchstens 60 statt 30 Minuten (App-CLAUDE.md, PR #147) |
 
 ### 1b Im ChatGPT-Chat gesagt (pflegt ChatGPT)
 
@@ -162,11 +161,13 @@ Index und Umzugsprüfung: `register.py index` / `register.py pruefen`. Wortlaut:
 
 ## 3 Was läuft, was ist gestoppt
 
-### 3a App und Claude (pflegt Claude; Stand 16.12.2026, 03:00)
+### 3a App und Claude (pflegt Claude; Stand 16.12.2026, 04:10)
 
-- App: main 0d529a6 (Doku E30-58/59, #142/#143); Build 73 (48ebb12) bei Fuchs. Ab Reset 02:00 alle Stränge wieder auf max
-  nach Vorgaben (Fuchs 01:21). Arbeitend: Bau (Z233 Film-Schalter zuerst, dann Z212/Z210, Z229–Z232) und Design (seit
-  02:10, A143 zuerst, A146). Linux-Kampagne: Lauf 6 (200.001–220.000) läuft. Claude-Kanal: E30-63 statt Ablauf am 21.12.
+- App: main c60ca76 (#146); Doku-PR #147 (E30-65 bis E30-67) vor dem Merge; App-Code seit 398df90
+  unverändert, Build 73 bei Fuchs. Arbeitend: Bau (Z233 zuerst, Z229 Fix mit Fable, Z212/Z210, Z231/Z232), Design (A143,
+  A144/A146) und seit 03:00 Test (A140 echte Dateien über Oracle, A148). Linux: Läufe 6 und 7 grün (README-PR #26),
+  Lauf 8 ab 240.001 läuft. A137-Rohreferenz 130.000/130.000 PASS; [Rücklauf A137ff](handoffs/claude-20261216-A137FF-RUECKLAUF.md)
+  geliefert. Work: A140-ZAEHLUNG-ALBEN/r2 geklingelt 03:57.
 - [3a bis 11:30 @e2d57b2](https://github.com/fuxinger/Albumist-Research/blob/e2d57b2/GEMEINSAM.md).
 
 ### 3b Research und ChatGPT (pflegt ChatGPT)
