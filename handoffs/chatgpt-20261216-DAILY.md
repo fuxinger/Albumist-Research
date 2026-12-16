@@ -159,3 +159,5 @@ Fuchs im Chat: „Mach“; Klasse A, keine neuen externen Jobs, keine Kosten, ke
 
 ## A154 – Zuhause seit (E30-74)
 **A154 (16.12.2026 nach 19:20):** [Sollwerte @1668643](https://github.com/fuxinger/Albumist-Research/commit/1668643e2a481b16696316be4ee38d488fbd32f2): 28/28 H5 mit Heimfoto 01.01.2024, Vorschlag Januar 2024 (tatsächlicher früherer Einzug unbelegt); G4 s-new Umzug Juni 2022, Rückkehr 31.05./02.06.2023 bei temporärem Aufenthalt, Fuchs-Frage Stammwohnsitz vs letzte Wohnphase offen. Vier Datumssensitivitäten (1→0, 2→0, 0→1, 0→2 fokale Aufenthalte), keine globale Swift-Zahl. Tatsächlicher lokaler Rechenlauf Exit 0, H5-Test 4/4 in 0,052 s, Quellpins und Git-Rücklesung exakt; Skript @6c13a51; Reportblob 3d71dba80b51382d6820f4b6f5f453efa3264372. Native Kerntests/Design/Gegenprüfung Claude, keine App-Änderung oder externe Kampagne. Weiter A148.
+
+- 19:32 MEZ — A135: Kopie 1, nichts offen
