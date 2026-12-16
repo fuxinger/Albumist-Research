@@ -20,6 +20,8 @@ V2 = {
     'test_generator_g10_dst.py': 'f4350e9b62709ec4af60faf0b604774c85a36ecc',
     'generator_g10_sparse_home.py': '389994f940386db19f39e418e4b6eb9841a7d2dc',
     'test_generator_g10_sparse_home.py': 'd121e42f913abaf21624815487d8283bbd30f886',
+    'generator_g4_residence.py': 'b5d80296dff4c5cfd421313b53ab625b382ceacd',
+    'test_generator_g4_residence.py': '7cbb2b032178f6ed8bb943e7fe156057c750c38c',
     'generator_g4_years.py': '983447f79d424e8fd4c74f6336a0e15c2ab5e502',
     'test_generator_g4_years.py': 'b6c8ee8823fa0dc500701dd3d85bb3f808ee9036',
     'generator_g10_boundary.py': 'bbf87e40fbd39aac5717527f5c42a1dd9aefc845',
@@ -45,7 +47,7 @@ GROUPS = {
     'F12': (['test_proposal_facts'], 14),
     'R-M5': (['test_rm5_eligibility_witness', 'test_rm5_standin_witness',
               'test_rm5_repeated_city', 'test_rm5_withheld'], 26),
-    'G4': (['test_generator_g4_years'], 6),
+    'G4': (['test_generator_g4_years', 'test_generator_g4_residence'], 12),
     'G10': (['test_generator_g10_dst', 'test_generator_g10_sparse_home',
              'test_generator_g10_boundary'], 18),
 }
