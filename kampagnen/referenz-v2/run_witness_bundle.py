@@ -8,6 +8,8 @@ import sys
 import tempfile
 
 V2 = {
+    'generator_r4_checks.py': 'a4e482a4bdfb7d75de60e9a85e56e2fca709d237',
+    'test_generator_g2_travel.py': 'c7255913a58bb0a89edb185de7a2d3122b842e90',
     'rm5_eligibility_witness.py': '66818b0072b8f1511091ee2ebc1233c46a992b19',
     'test_rm5_eligibility_witness.py': '35f8d89b44fbeff22db94e4a1b08989bdb4ebf5e',
     'rm5_standin_witness.py': '039a7addccc6ad04c99f5a836e2fae4b7c8015f3',
@@ -34,6 +36,7 @@ F12 = {
     'test_proposal_facts.py': '62da3ef8d66aac5a5e5134b6fcd42019987b2e4f',
 }
 ISOLATED = {
+    'contract_policy.py': '94d891abf8603174e3afd1535c52377c3a566856',
     'reference.py': '6eaa6a6046ec93ff173e0c9a20e4f56e862a78c7',
     'properties.py': '24a2752fb6ed50e3fcb2161443cb93858640859f',
 }
@@ -46,6 +49,7 @@ FULL_V2 = {
     'contract_v2.py': 'ca9daca7223ce4a1bc7d13b1c4ee82af468264c4',
 }
 GROUPS = {
+    'G2': (['test_generator_g2_travel'], 5),
     'F12': (['test_proposal_facts'], 14),
     'R-M5': (['test_rm5_eligibility_witness', 'test_rm5_standin_witness',
               'test_rm5_repeated_city', 'test_rm5_withheld'], 26),
