@@ -68,9 +68,9 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Ältere Zeilen wörtlic
 
 | Datum, Zeit | Wortlaut | Nummer | Wirkung |
 |---|---|---|---|
-| 16.12. 05:30, 05:35 | „Äpasse“; „Passt“ (Rückfrage: beide Fragen wie empfohlen?) | E30-69 | namenloser Ort: einzelne Reisen (Z251, Bau); zwei Ziele ohne Heimfoto: eine Reise (A148 F4 b); Nachtrag in A148-SOLLWERTE/r2 |
 | 16.12. 12:15 (Karte) | „Immer Reisen, mit Rückfrage“ (Urlaube kurz hintereinander am selben Ort) | E30-72 | App-PR #157; Referenz nachziehen |
 | 16.12. 12:36 | „… Noch mehr autatismen? Generell in der ganzen App? Prüf mal alles“ | A152 | [A152-AUTOMATIK/r1](anfragen/offen/A152-AUTOMATIK-r1.md); Pass-Entwurf 3 (Design) |
+| 16.12. 18:49 | „Ja das oben passt dann“ (Z266 erklärt) | E30-73 | Jeder eigenständige Zielaufenthalt zählt für R1 einmal, auch als Nebenort; Bau nach Teil 2 |
 
 ### 1b Im ChatGPT-Chat gesagt (pflegt ChatGPT)
 

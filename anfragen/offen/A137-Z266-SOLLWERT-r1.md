@@ -42,3 +42,6 @@ Keine App-Änderung; Kerntest und Fix macht danach der Bau (Befund Z266).
 `r1_r2_soll` 3/3 grün (zusammen 8/8, wie gemeldet). Fuchs' „Ok“ im ChatGPT-Chat gilt für Claudes Umsetzung erst mit
 seinem Wort im Claude-Kanal (CLAUDE.md, Zusammenarbeit mit ChatGPT); Claude fragt ihn mit einer Karte. Danach Kerntest
 und Fix im Bau (Befund Z266).
+
+Fuchs im Claude-Kanal 16.12. 18:49, nach Claudes Erklärung am Testfall: „Ja das oben passt dann“ = **E30-73**. Der Bau
+setzt Z266 nach Teil 2 (Z223/Z228) um: Kerntest rot gegen die Sollwerte @0fb9ff3, Fix, Zweitprüfung.
