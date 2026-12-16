@@ -1,0 +1,108 @@
+{
+  "aggregate_check": {
+    "counter_count_matches": true,
+    "finding_set_matches": true,
+    "primary_count_matches": true,
+    "upstream_app_befund": false,
+    "upstream_rechnerfehler": false
+  },
+  "app_commit": "5e0894120dac07db1db453543997b91b4bca8022",
+  "attempt": "1",
+  "counterprobe_only_findings": [],
+  "data_class": "campaign_artifacts",
+  "duplicate_files": 0,
+  "expected_primary_jobs": 4,
+  "findings": [],
+  "generator": {
+    "Sources/AlbumistTestSupport/Fixtures.swift": "920f7ee239e1a90404411409f08f933f2ddf47c4",
+    "Tests/AlbumistEngineTests/LoadTests.swift": "2de6fb2b0e3760a9a0a277739cfb0b0fcd0324af",
+    "Tests/AlbumistEngineTests/RandomLibraryTests.swift": "7d0a97b61b8c4b35c7fb3d5204f425da44807ca0"
+  },
+  "input_sha256": [
+    "443f8f07f39c8ab23dd296b6108445a75fd76b54a950615cc5b6ac23a7a59122",
+    "45728d3dd9b77055adde8d036aa39cf65ea37d3c5def47c68e270a67c74aa408",
+    "9bd03895fcb28d7701491fd5eb27d20e86bd3c2062bfcb5bf61c52f38e2ad958",
+    "c393c45c9f31a0e14f97df3f76d2f957502f4949568887b1285a231c7241dc93"
+  ],
+  "lanes": {
+    "arm": {
+      "attempted_seeds": 10000,
+      "attempted_unresolved": 0,
+      "block_status": {
+        "gruen": 10
+      },
+      "blocks_missing_case_count": 0,
+      "compute_seconds": 3335.2,
+      "counter_block_status": {},
+      "counter_jobs": 0,
+      "counter_seconds": 0.0,
+      "error_categories": {},
+      "green_new_seeds": 10000,
+      "incomplete_blocks": 0,
+      "jobs_observed": 2,
+      "max_child_rss_mb": 176,
+      "median_complete_block_seeds_per_second": 3.0335,
+      "planned_seeds": 10000,
+      "queue_wait_seconds": null,
+      "red_new_seeds": 0,
+      "regression_green": 6,
+      "regression_red": 0,
+      "regression_unique_observed": 6,
+      "reported_swift_cases": 10060,
+      "resolved_new_per_compute_second": 2.9983,
+      "resolved_new_seeds": 10000,
+      "seeds_in_received_ranges": 10000,
+      "unattempted_received_or_planned": 0
+    },
+    "x64": {
+      "attempted_seeds": 10000,
+      "attempted_unresolved": 0,
+      "block_status": {
+        "gruen": 10
+      },
+      "blocks_missing_case_count": 0,
+      "compute_seconds": 3455.3,
+      "counter_block_status": {},
+      "counter_jobs": 0,
+      "counter_seconds": 0.0,
+      "error_categories": {},
+      "green_new_seeds": 10000,
+      "incomplete_blocks": 0,
+      "jobs_observed": 2,
+      "max_child_rss_mb": 179,
+      "median_complete_block_seeds_per_second": 2.9125,
+      "planned_seeds": 10000,
+      "queue_wait_seconds": null,
+      "red_new_seeds": 0,
+      "regression_green": 6,
+      "regression_red": 0,
+      "regression_unique_observed": 6,
+      "reported_swift_cases": 10060,
+      "resolved_new_per_compute_second": 2.8941,
+      "resolved_new_seeds": 10000,
+      "seeds_in_received_ranges": 10000,
+      "unattempted_received_or_planned": 0
+    }
+  },
+  "limitations": [
+    "Local projection of 5 digest- and CRC-verified Actions ZIPs and 20 verified block logs.",
+    "No live status or native iOS acceptance.",
+    "No overall green without verified expected matrix and complete usable blocks.",
+    "Rule IDs and seed features not structured in /1; error categories are line counts, not violations.",
+    "RSS is cumulative child maximum within each job, not per-block memory or server RAM.",
+    "Queue wait requires separate matching Actions metadata; compute time excludes build and queue.",
+    "Confirmed across architectures is not Oracle reference or product acceptance."
+  ],
+  "missing_primary_jobs": 0,
+  "patch_sha256": "d8a1852763a78533406a26c8b5971f1892ba02b864c43f18130cf443a4b93f2e",
+  "regression_seeds": [
+    230,
+    582,
+    967,
+    1667,
+    1830,
+    16314
+  ],
+  "run": "49732380264",
+  "schema": "a137-deepnote-summary/1"
+}
