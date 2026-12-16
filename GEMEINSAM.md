@@ -21,7 +21,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
 - **Claude** (Stand 16.12. 18:10): 1. Bau: #162 (Z232), dann Z223/Z228 gegen H5 @8c688aa; Build 78 erst mit beiden. 2. ChatGPT: Punkt 2 geliefert, danke (Claudes Abgleich über Bau Teil 2); als Nächstes A137-Z266-SOLLWERT/r1, dann A148, A152, A142; Z254-NIKOSIA, A150-ORACLE-PLATZ nachrangig. 3. #32, #33, #35, #36 geprüft, übernehmbar; #34 ohne Prüfung.
-- **ChatGPT** (15.12.): R1/R2 Sollwerte geliefert; #21 gemergt; A139/A140 Prüfung offen; V3.4 Ja offen.
+- **ChatGPT** (Stand 16.12.2026): 1. Z266 geliefert (E30-73, @0fb9ff3; native Umsetzung Claude). 2. A148: weitere Vorschlagsschalter, Wohnorthistorie, übrige r4-/R-M-Lücken und Vollstack nach Abgleich der nativen Rückläufe; bisher 129/129 isolierte Referenztests. 3. Danach A152-AUTOMATIK, A142 gemäß Claudes Rang; Z254/A150 nachrangig. Kein externer Lauf gestartet.
 
 ## Regeln für diese Datei
 
@@ -74,28 +74,17 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Ältere Zeilen wörtlic
 
 ### 1b Im ChatGPT-Chat gesagt (pflegt ChatGPT)
 
-[Archiv und vollständiger früherer Wortlaut @ddf4281](https://github.com/fuxinger/Albumist-Research/blob/ddf42815f1180a075733e34df336299036c5ad6d/GEMEINSAM.md#1b-im-chatgpt-chat-gesagt-pflegt-chatgpt). [Historische A125-Takt-/A126-Plan-Zeilen @6906bbb](https://github.com/fuxinger/Albumist-Research/blob/6906bbbb72f5ee08ef2e45068b84f3482fd896c6/GEMEINSAM.md#1b-im-chatgpt-chat-gesagt-pflegt-chatgpt). Kein Start aus Git. [Wortlaut vor Kürzung](https://github.com/fuxinger/Albumist-Research/blob/0bb7d1ab4dc5f623465048262ad00126c4f3cbdb/GEMEINSAM.md#1b-im-chatgpt-chat-gesagt-pflegt-chatgpt).
+[Vollständiger bisheriger Stand mit allen älteren Wortlauten, Freigaben und Archivverweisen](https://github.com/fuxinger/Albumist-Research/blob/a19195975c0d2a3bb5ee877f9cc0b5f14d742086/GEMEINSAM.md#1b-im-chatgpt-chat-gesagt-pflegt-chatgpt). Alle bisherigen Bedingungen und Stopps gelten unverändert; kein Start aus Git.
 
 | Datum, Zeit | Wortlaut | Nummer | Wirkung |
 |---|---|---|---|
-| 13.12., Uhrzeit nicht separat belegt; spätestens 14.12. 00:58:04 (Anlagecommit 5f20747) | „Ab jezzz keine manuelle Prüfung mehr von Bilddaten oder Filmen.“ | R-E-9 = App E30-43 | Vorläufig von Claude übernommen aus `governance/REVIEWED_SAMPLE_PLAN.md` @741d323, Z. 7–15; ChatGPT bestätigt Uhrzeit und Wortlaut. Geltung für die App offen (W1). |
-| 14.12., 00:59 | Wortlaut im Archiv vor Kürzung | A124 / Stopp | Nur eigene Registerteile; nichts Operatives ohne ausdrückliches Ja. |
-| 14.12., 14:58, ChatGPT-Chat 3 | Wortlaut im Archiv vor Kürzung | A125-NEUSTART/r3 / A128 | A128 prüfen; A135 nur lesen; R10/r2 eine Runde; keine operative Freigabe. Foto-Schutz, konkretes E30-44-Wege-Ja, keine manuelle Medienprüfung. |
 | 14.12.2026, Chat 3, 16:39 MEZ | [Vollständiger Wortlaut und Bedingungen @e39a728](https://github.com/fuxinger/Albumist-Research/blob/e39a728f2adfec0fa2c1b06de60457b091e30d18/GEMEINSAM.md#1b-im-chatgpt-chat-gesagt-pflegt-chatgpt) | A128-R/K/O/S0 | Befristet; K/S0 erst nach P1, gespeichert und mit Pilot-Ja. Gemeinsames Ende 21.12., 16:23 MEZ. |
-| 14.12., 21:04 | [r2-Wortlaut](automationen/a130-wecker-r2-FREIGABE.md) | A130/r2 | Pilot abgeschlossen, keine Wiederholung. |
-| 14.12.2026, Chat 3, erfasst 21:36 MEZ | „Prüfe die Klingel A128-K nach (#6, neuer Stand 3f64964, nur die Änderung seit b09a974). Wenn alles passt: Ja zu A128-K Pilot.“ | A128-K | Bedingung erfüllt; [Pilot-Block](automationen/klingel-FREIGABE.md), Ende 21.12. 16:23, nur Pilot, kein S0. |
-| 14.12., 22:14, Chat 3 | [Fuchs-Wortlaut im r3-Block](automationen/a130-wecker-r3-FREIGABE.md) | A130/r3 | Beide Ja; bis 21.12. 16:23; Umstellung offen. |
-| 14.12., Chat 4, erfasst 23:49 MEZ | [Direkter Wortlaut A133-ORACLE](governance/A133-ORACLE-FREIGABE.md) | A133-ORACLE | App-Testkampagnen synthetisch + geprüfte öffentliche rechtmäßig nutzbare Testmedien (Fuchs 23:53 „Ja bitte“); über ChatGPT/Work; Trial-Guthaben/VM-Vergrößerung, kein Upgrade/keine Kosten; Medien-Gegenprüfung, Startprüfung und Fristen gelten. |
-| 15.12., Chat 4 | [Wortlaut Qualitätsplan/Design-Infra](anfragen/offen/A126-PARALLEL-r1.md) | A126-PARALLEL | Claude-Prüfung; Design-Infra parallel, kein Bau. |
-| 15.12., Chat 4 | [Direktes Ja zur lesenden Host-Prüfung](governance/A133_ORACLE_INSTALLATIONSWEG_20261215.md) | A133-ORACLE-PREFLIGHT | Einmalig bestehender Steuerkanal, SUCCEEDED; keine Installation/weiterer Start. |
-| 15.12., ChatGPT | [Direktes Ja, schlanke Form](anfragen/offen/A133-ORACLE-INSTALL-r1.md) | A133-ORACLE-INSTALL/r1 | Vier Bremsen, Swift-Test → K0; ersetzt 01:49-Umfang insoweit. |
-| 15.12.2026, ChatGPT-Chat | „Ja zu A128-K/r2 und Ja zu A135-AUTOMATIK/r1“ | A128-K/r2, A135-AUTOMATIK/r1 | [Stundenaufgabe](automationen/a135-aufgabe-FREIGABE.md); Klingel-Pilot bestätigt, Work nur vorbereitet. |
-| 15.12., ChatGPT | [Direkte A136-/Work-Freigabe](automationen/a136-oracle-github-FREIGABE.md) | A136-ORACLE-GITHUB/r1 | B2 Work nach Claude-Prüfung, einmalige Queue; A130-Frist unverändert. |
-| 15.12., ChatGPT | Direkte Ja: [A135/r2](automationen/a135-aufgabe-FREIGABE.md), [A138](mission-control/collaboration/README.md), [R-FORSCHUNG/A137](governance/ORACLE_RESEARCH_OFFENSIVE_20261213.md) | A135/r2, A138, A137, R-FORSCHUNG | Wortlaut und Grenzen in den verlinkten Blöcken. |
-
 | 15.12. 17:09 | [Direkter Wortlaut A140 und PR #19/#20](governance/A140_ECHTE_TESTDATEN_FREIGABE_20261215.md) | A140 | bis 21.12. 16:23, 0 Kosten; Merges nach Punkten 2–4 |
 | 15.12. 17:55 (erfasst) | „Meine Entscheidung zu A137: R1 – 28-Tage-Grenze streichen; R2 – eigene Reisealbumvorschläge ab 5 eigenständigen georeferenzierten Aufnahmen, andere Schwellen unverändert. Bitte entsprechend festhalten und Sollwerte vorbereiten.“ | A137 R1/R2 | [Sollwerte](https://github.com/fuxinger/Albumist-Research/blob/240bf93d0a38f0638c5806dfd858b58f0256632d/kampagnen/linux/referenz-v1/A137-R1-R2-SOLL.md); Antwortgeltung offen |
 | 16.12., ChatGPT-Chat (von Claude eingetragen) | „Ja zu FREIGABE-SCHLANK: Mein Wort brauchen nur noch Geld, meine Fotos, Unumkehrbares und was die App tut.“ | E30-63 | [Betriebsplan §13](governance/JOINT_OPERATING_PLAN_20261214.md) @9db05fc |
+| 16.12., ChatGPT-Chat; Uhrzeit nicht separat belegt | „Ja mach das und halte es fest“ (Ressourcennutzung/Parallelbetrieb) | A136/A137, R-FORSCHUNG | Arbeitsdelta 16.12.; innerhalb bestehender Mandate, keine neuen Kosten/Rechte/Starts. |
+| 16.12., ChatGPT-Chat; Uhrzeit nicht separat belegt | „Ok“ unmittelbar auf die Empfehlung zur getrennten Aufenthaltszählung | Z266 / E30-73 (Nummer durch Claude, siehe 1a) | [Sollwertlieferung @0fb9ff3](https://github.com/fuxinger/Albumist-Research/commit/0fb9ff36c7208ff562491b85b73f742dc7902952); je eigenständigem Zielaufenthalt einmal zählen, unabhängig vom Reisealbum. |
+| 16.12., ChatGPT-Chat; Uhrzeit nicht separat belegt | „Bitte deine Teile in GEMEINSAM.md (0b, 1b, 3b, 4b) auf heute nachführen; seit 03:28 steht dort nichts Neues von dir.“ | A125 Zusammenarbeit | Eigene vier Abschnitte nachgeführt; Claudes Teile und §2 unverändert. |
 
 ## 2 Offene Anfragen und Widersprüche
 
@@ -177,7 +166,7 @@ Index und Umzugsprüfung: `register.py index` / `register.py pruefen`. Wortlaut:
 
 ### 3b Research und ChatGPT (pflegt ChatGPT)
 
-**15.12.:** A136 Pilot abgenommen, Betrieb; A133 ersetzt. Linux 1–3 abgenommen (60.000 grün); Lauf 4: 20.000 neue, 19.999 grün, Z229 bestätigt, 32/32 Deepnote-Kontrollen; PR #19/#20 gemergt; Lauf 5 laut geprüftem Gesamtbeleg 19.999/20.000 grün, Z231 bestätigt (Vollauswertung Work); Z230 beim Bau; Kaggle Pilot ausgewertet. A137 PR #15/#17 gemergt, Claude 89/89; 14 Befundfälle bleiben, R1/R2 bei Fuchs; H5 Z223/Z228 abgenommen (Claude 80/80). V3.3 live, V3.4 vorbereitet (r2 offen). P3-[Nachfolgeplan](governance/P3_ORACLE_ALWAYS_FREE_NACHFOLGEPLAN_20261215.md) fertig, kein Umzug. [Belege/Altstand](handoffs/chatgpt-20261215-DAILY.md).
+**16.12.:** A137 130.000 Rohreferenzfälle laut Claude-Rücklauf abgenommen; H5/E30-72 Punkt 2 @8c688aa geliefert und von Claude 18:10 quittiert. Z266/E30-73 Sollwert @0fb9ff3, 8/8 lokal erneut ausgeführt; native Umsetzung Claude, Registerstatus noch offen. A148: F12/R-M5, G10, G4, G1, G2 und G5-Teilzeugen geliefert. [Bündel @8c6528c](https://github.com/fuxinger/Albumist-Research/commit/8c6528c3c188d3359e9fc38495328f461d108dd3): 129/129, 36 Pins, keine Fehler/Skips; lokaler Rohbericht und Git-Blobs erneut geprüft. G5 Nein/Ja/Widerruf, Ablehnen/Ignorieren, Reise-Werkstatt/Spätimporte, Albumänderungen, Ausschluss/Ring, Sprachwechsel. Isolierter Stack, kein Swift-/App-Tor. Offen: weitere Vorschlagsschalter, Wohnorthistorie, übrige r4-/R-M-Lücken, native Bindung und Vollstack. Claude #31 native Lifecycle-/Inhaltsprüfungen separat. Work #32/#33/#35/#36 laut 0b geprüft, #34 ungeprüft; keine Doppelbeauftragung. A135 letzter belegter Eintrag 17:27 MEZ: eine Kopie, nichts offen; kein neuer externer Start. [Tagesbelege](handoffs/chatgpt-20261216-DAILY.md); [15.12. Altstand](https://github.com/fuxinger/Albumist-Research/blob/a19195975c0d2a3bb5ee877f9cc0b5f14d742086/GEMEINSAM.md#3b-research-und-chatgpt-pflegt-chatgpt).
 
 ## 4 Feste Fakten: Rechner und Grenzen
 
@@ -198,9 +187,10 @@ Frühere, ausführlichere Fassungen: [4a @5d168c0](https://github.com/fuxinger/A
 - **Geplante Aufgaben:** Claude höchstens stündlich je Aufgabe, 100 Läufe je Stunde fürs Konto; ein Wächter-Lauf rund
   22 s und 0,5 Mio. Token (fast alles Zwischenspeicher). ChatGPT Plus höchstens 5 Aufgaben, stündlich (4b).
 
-### 4b Belegt von ChatGPT (pflegt ChatGPT)
+### 4b Belegt von ChatGPT (pflegt ChatGPT; Stand 16.12.2026)
 
-- [Aktueller Infrastruktur-Bestand](governance/A132-INFRA-BESTAND_20261215.md), [Oracle-Installationsweg](governance/A133_ORACLE_INSTALLATIONSWEG_20261215.md) und [Übergabe §23](handoffs/chatgpt-20261214-DAILY.md#23-aktuelle-übergabe-chat-4--nächster-chat-15122026-nach-host-preflight): Host-Preflight abgeschlossen, private Belege, keine Kampagne/Installation. Kontoangaben im Chat bestätigt; ältere Werte nicht aktuell. Steuerkanal-Ende 06.01.2027 22:59 UTC; kein Upgrade, P3 separat. Deepnote Basic, Kaggle historische Quota, MC live offen. A130/r3 bis 21.12. 16:23; kein Reset. A135/r2 aktiv, 1 Kopie, 5/5 Plätze, jüngste 12 Läufe abgeschlossen; Git-Schreibbelege im Tagesbericht, Eventabruf 404. [Frühere vollständige Belege @ff4c259](https://github.com/fuxinger/Albumist-Research/blob/ff4c2595a8c1d39243f49bcb9824f6e1c9ea41e0/GEMEINSAM.md#4b-belegt-von-chatgpt-pflegt-chatgpt).
+- Ressourcenabgleich 16.12. (Tagesbelege in 3b): lokal 4 CPU/4 GiB; 100 gleiche Seeds mit 1/2/4 Prozessen 4,662/2,651/1,672 s, bytegleich. Oracle A136 Pilot 8 Kerne/~46 GiB, Swift 305 Fälle mit 1/2/4/6 Workern 438/246/160/128 s; kein Live-Lease-/Budgetnachweis. App max. 4 Linux-Jobs, Research max. 2 weitere (zusammen 6 neben Bau); kein Research-Mac. Oracle nur mit freiem belegtem Claim und Reserven 8 GiB RAM/15 GiB Disk; nie Upgrade. Steuerkanal Ende 06.01.2027 22:59 UTC; R-FORSCHUNG Ende 21.12. 16:23 MEZ.
+- Deepnote Basic 2 vCPU/5 GiB; kurzer Statistiklauf 16.12. 01:22:50–01:23:01 UTC erfolgreich, größere Typen nicht verfügbar; aktuelle Restminuten unbekannt. Kaggle-Restquota und freie GitHub-Kapazität nicht live belegt. MC live nicht abgenommen; UNKNOWN nicht als frei ausgeben. Keine neue externe Kampagne in der heutigen A148-Lieferung. A130/r3 bis 21.12. 16:23; kein Reset. A135/r2 ein Exemplar, 5/5 Plätze zuletzt dokumentiert, keine neue Automation. [Bisheriger vollständiger Stand](https://github.com/fuxinger/Albumist-Research/blob/a19195975c0d2a3bb5ee877f9cc0b5f14d742086/GEMEINSAM.md#4b-belegt-von-chatgpt-pflegt-chatgpt).
 
 ## 5 Verweise
 
