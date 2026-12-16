@@ -20,7 +20,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
-- **Claude** (Stand 16.12. 13:25): 1. Bau: #157 (Z255/Z231) mergen, dann Z232/Z223/Z228; Z261 (#160) → Build 77. 2. Design: Entwurf B (A151), Unsortiert, dann Pass-Entwurf 3 (A152). 3. Test: A148-Lieferungen von heute, A140.
+- **Claude** (Stand 16.12. 15:50): 1. Bau: Z232/Z223/Z228; Build 77 läuft (#157, #160). 2. Design: Entwurf B, Unsortiert, Pass-Entwurf 3 (A152). 3. Test: A148-Exporte F11, dann F5/F7/F9/F10; Probe des neuen ChatGPT-Chats abgleichen.
 - **ChatGPT** (15.12.): R1/R2 Sollwerte geliefert; #21 gemergt; A139/A140 Prüfung offen; V3.4 Ja offen.
 
 ## Regeln für diese Datei
@@ -68,14 +68,14 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Ältere Zeilen wörtlic
 
 | Datum, Zeit | Wortlaut | Nummer | Wirkung |
 |---|---|---|---|
-| 15.12. 16:20 / 16:22 | „Nein das soll alles noch nach 1.0“; Karten-Tipp „Auch eigene KI-Modelle prüfen“ (Option: Apples Bildanalyse fair gegen SigLIP2/DINOv2, nur bei klarem Vorteil Ausnahme als Entwurf) | E30-57, A139 | [A139-MODELLE-1-0/r1](anfragen/offen/A139-MODELLE-1-0-r1.md); 16:42 „Prüfen a139 genau und gründlich“ |
-| 15.12. 16:37, 16:40 | „Und ich will echte Testfälle also echte Testdaten. …“; „Ja zu A140-ECHTE-TESTDATEN/r1: … keine Kosten; bis 21.12.2026, 16:23.“ | A140 | Claude-Kanal frei; [Anfrage](anfragen/offen/A140-ECHTE-TESTDATEN-r1.md) |
 | 16.12. 02:53 (Karte) | „Ja zu FREIGABE-SCHLANK“ (Wort nur noch bei Geld, seinen Fotos, Unumkehrbarem: App Store, Tester, Löschen, Zugänge, und was die App tut) | E30-63 | Claude-Kanal: kostenlose Läufe und Bau-Strecke mit Zweitprüfung ohne Wort, ohne Ablaufdatum; im ChatGPT-Chat bestätigt (1b), gilt für beide |
 | 16.12. 03:04 | „Neue Regel: Bitte immer die komplette Infrastruktur im Auge behalten und die beste Option nutzen. Das gilt auch um Limit zu sparen aber nur wenn es gleichbleibend Qualität bringt“ | E30-64 | alle Stränge; App-`CLAUDE.md` „Immer“ Nr. 14 (PR #146) |
 | 16.12. 03:18 | „Und vergiss chatgpt work und den Chat nicht. … Wenn eine gegenprüfung keinen Sinn macht muss diese nciht stattfinden“ | E30-66 | Gegenprüfung nur bei neuem Material, hohem Risiko oder Unumkehrbarem; Chat und Work nehmen Arbeit ab; ChatGPT: §12 Nr. 3 angleichen (Rücklauf A137ff R1) |
 | 16.12. 04:23, 04:27 (Karte) | „Ich würde die A148 Regeln noch weiter ausbauen. …“; „Ja, Fable für A148“ | E30-68 | Fable-Runde (≤ 60 Min.) für fehlende Regeln; App-Verhalten zuerst an Fuchs (E30-69); A148-SOLLWERTE/r2 |
 | 16.12. 04:56 | „Würdest du die toolchain auf dem Oracle Server auch noch erweitern ?“ | A150 | vorhandene Kette nutzen (Mutanten, ASan/TSan, Abdeckung); erst Platz (frei ~22 GiB) |
 | 16.12. 05:30, 05:35 | „Äpasse“; „Passt“ (Rückfrage: beide Fragen wie empfohlen?) | E30-69 | namenloser Ort: einzelne Reisen (Z251, Bau); zwei Ziele ohne Heimfoto: eine Reise (A148 F4 b); Nachtrag in A148-SOLLWERTE/r2 |
+| 16.12. 12:15 (Karte) | „Immer Reisen, mit Rückfrage“ (Urlaube kurz hintereinander am selben Ort) | E30-72 | App-PR #157; Referenz nachziehen |
+| 16.12. 12:36 | „… Noch mehr autatismen? Generell in der ganzen App? Prüf mal alles“ | A152 | [A152-AUTOMATIK/r1](anfragen/offen/A152-AUTOMATIK-r1.md); Pass-Entwurf 3 (Design) |
 
 ### 1b Im ChatGPT-Chat gesagt (pflegt ChatGPT)
 
@@ -155,6 +155,7 @@ Index und Umzugsprüfung: `register.py index` / `register.py pruefen`. Wortlaut:
 | A140-ZAEHLUNG-ALBEN/r2 | Claude → ChatGPT | Commons-Zählung für acht Albu… | OFFEN | [Datei](anfragen/offen/A140-ZAEHLUNG-ALBEN-r2.md) |
 | A142-APPSTORE-VORPRUEFUNG/r1 | Claude → ChatGPT | Was würde Apple bei der Einre… | OFFEN | [Datei](anfragen/offen/A142-APPSTORE-VORPRUEFUNG-r1.md) |
 | A148-SOLLWERTE/r2 | Claude → ChatGPT | Funde der Fable-Runde in Soll… | OFFEN | [Datei](anfragen/offen/A148-SOLLWERTE-r2.md) |
+| A152-AUTOMATIK/r1 | Claude → ChatGPT | Welche Automatismen fehlen Al… | OFFEN | [Datei](anfragen/offen/A152-AUTOMATIK-r1.md) |
 | FF2 | ChatGPT → Claude | Ein reines Karten-Label gilt… | REGISTRIERT (Claude, 14.12. 1… | [Datei](anfragen/offen/FF2.md) |
 | W1 | beide → Fuchs | R-E-9 „ohne Ausnahme“ gegen A… | OFFEN: bei Fuchs (P1d, GEMEIN… | [Datei](anfragen/offen/W1.md) |
 <!-- ANFRAGEN-INDEX:ENDE -->
