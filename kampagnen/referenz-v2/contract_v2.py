@@ -133,8 +133,8 @@ def compare(raw,obs,*,expected_app_commit,reference_impl=ref,default_tree=False)
     ext=compare_extensions(raw,obs,expected_app_commit=expected_app_commit,reference_result=expected,default_tree=default_tree)
     v1=reference_impl.compare(raw,canonical(obs['base']),expected=expected)
     findings=Counter(ext['findings']);findings.update('V1:'+f['rule'] for f in v1['findings'])
-    unknown=Counter(ext['unknown']);unknown.update('V1:'+x for x in v1['unknowns']);unknown.update('UNMEASURED:'+x for x in v1['unmeasured'])
-    return dict(schema='a148-diff/2',seed=ref.load(raw)['provenance']['seed'],fixture_sha256=sha256(raw).hexdigest(),app_commit=obs['app_commit'],
+    unknown=Counter(ext['unknown']);unknown.update('V1:'+x for x in v1['unknowns']);unknown.update('UNMEASURED:'+x for x in v1['unmeasured']);unknown.update('OBSERVED:'+x for x in obs['base']['unknowns'])
+    return dict(schema='a148-diff/2',seed=ref.load(raw)['provenance']['seed'],fixture_sha256=sha256(raw).hexdigest(),app_commit=obs['app_commit'],observation_canonical_sha256=sha256(canonical(obs)).hexdigest(),
                 status='FINDING' if findings else 'INCOMPLETE_OBSERVATION' if unknown else 'NO_SPECIFIED_DIFFERENCE',
                 checks=v1['checks']+ext['checks'],findings=dict(sorted(findings.items())),unknown=dict(sorted(unknown.items())),not_a_gate=True)
 
@@ -168,5 +168,6 @@ def compare_a141(raw,obs,truth,*,expected_app_commit,reference_impl=ref,default_
             out['unknown']['A141_CAPTURE_OR_LIVE_POLICY_UNRESOLVED']=out['unknown'].get('A141_CAPTURE_OR_LIVE_POLICY_UNRESOLVED',0)+1
     if history:
         out['unknown']['A141_HISTORY_TRACE_REQUIRED']=1
+    out['truth_canonical_sha256']=sha256(canonical(truth)).hexdigest()
     out['status']='FINDING' if out['findings'] else 'INCOMPLETE_OBSERVATION' if out['unknown'] else 'NO_SPECIFIED_DIFFERENCE'
     return out
