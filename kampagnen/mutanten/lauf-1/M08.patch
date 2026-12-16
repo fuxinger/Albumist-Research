@@ -1,0 +1,8 @@
+--- a/Sources/AlbumistCore/Trips/TripIdentity.swift
++++ b/Sources/AlbumistCore/Trips/TripIdentity.swift
+@@ -52,4 +52,5 @@
+             usedPrevious.insert(pair.previous)
+             result[pair.current].id = previous[pair.previous].id
++            result[pair.current].geotaggedAssetIDs = result[pair.current].geotaggedAssetIDs.filter(Set(previous[pair.previous].members).contains)
+         }
+         // A trip that kept its own id must not collide with an id carried over to another one

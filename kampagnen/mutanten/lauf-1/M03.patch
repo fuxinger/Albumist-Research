@@ -1,0 +1,9 @@
+--- a/Sources/AlbumistCore/Trips/RecurringPlaces.swift
++++ b/Sources/AlbumistCore/Trips/RecurringPlaces.swift
+@@ -262,5 +262,5 @@
+ 
+     /// A place is asked about from this many separate stays within `window` on.
+-    public static let minimumStays = 4
++    public static let minimumStays = 5
+     public static let window: TimeInterval = 365 * 86_400
+     /// …spread over at least four weeks: four returns within a few days are one busy week.

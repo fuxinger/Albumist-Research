@@ -1,0 +1,9 @@
+--- a/Sources/AlbumistCore/Trips/TripDetector.swift
++++ b/Sources/AlbumistCore/Trips/TripDetector.swift
+@@ -1050,5 +1050,5 @@
+     /// Where trips start from at `date`.
+     func referenceCenters(at date: Date) -> [GeoCoordinate] {
+-        if case .chosen(let place) = settings.home(at: date) { return [place.center] }
++        // M06: gewähltes Zuhause übergangen
+         return detection.centers(at: date)
+     }

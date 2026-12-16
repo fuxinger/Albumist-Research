@@ -1,0 +1,8 @@
+--- a/Sources/AlbumistCore/Trips/TripDetector.swift
++++ b/Sources/AlbumistCore/Trips/TripDetector.swift
+@@ -298,5 +298,4 @@
+         assets
+             .filter { $0.usableLocation != nil && $0.creationDate != nil && !$0.isScreenshotLike && !corrections.excludedAssets.contains($0.id) }
+-            .sorted { ($0.creationDate!, $0.id) < ($1.creationDate!, $1.id) }
+     }
+ 

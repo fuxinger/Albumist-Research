@@ -1,0 +1,9 @@
+--- a/Sources/AlbumistCore/Trips/RecurringPlaces.swift
++++ b/Sources/AlbumistCore/Trips/RecurringPlaces.swift
+@@ -303,5 +303,5 @@
+         var lo = 0
+         for hi in sorted.indices {
+-            while sorted[hi].timeIntervalSince(sorted[lo]) > window { lo += 1 }
++            while Calendar(identifier: .gregorian).component(.year, from: sorted[hi]) != Calendar(identifier: .gregorian).component(.year, from: sorted[lo]) { lo += 1 }
+             if hi - lo + 1 >= minimumStays, sorted[hi].timeIntervalSince(sorted[lo]) >= minimumSpan { return true }
+         }
