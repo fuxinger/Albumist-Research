@@ -22,6 +22,7 @@ U16 = struct.Struct('>H')
 EPOCH = dt.datetime(1970, 1, 1)
 DEFAULT_CAP = 8 * 1024**3
 BUCKET_CAP = 64 * 1024**2
+MAX_GROUP = 100000
 
 
 class Limit(Invalid):
@@ -37,7 +38,9 @@ class Budget:
             raise Limit('logical spool budget exceeded')
         self.used += n
         self.peak = max(self.peak, self.used)
-    def write(self, f, data):
+    def write(self, f, data, bucket_cap=None):
+        if bucket_cap is not None and f.tell() + len(data) > bucket_cap:
+            raise Limit("bucket budget exceeded during write")
         self.add(len(data))
         require(f.write(data) == len(data))
 
@@ -130,7 +133,7 @@ def scan_compact(source, directory, key, photo_marker, expected_sha256=None,
                     budget.write(leaf, LEAF.pack(page, total, skip, invalid))
                     for row in rows:
                         raw = pack_row(page, row)
-                        budget.write(buckets[raw[4]], raw)
+                        budget.write(buckets[raw[4]], raw, bucket_cap)
             require(not source.read(1))
             digest = h.hexdigest()
             if expected_sha256 is not None:
@@ -162,7 +165,7 @@ def scan_compact(source, directory, key, photo_marker, expected_sha256=None,
                     for raw in records(f, ROW.size):
                         p, = U32.unpack_from(raw)
                         if marked(bits, p):
-                            eid = raw[36:56]; budget.write(ids[eid[0]], eid); count += 1
+                            eid = raw[36:56]; budget.write(ids[eid[0]], eid, bucket_cap); count += 1
                 for f in ids:
                     if f.tell() > bucket_cap:
                         raise Limit('event-ID bucket too large')
@@ -191,9 +194,24 @@ def scan_compact(source, directory, key, photo_marker, expected_sha256=None,
         raise
 
 
-def iter_groups(directory, min_days=180, bucket_cap=BUCKET_CAP):
+def selection_counts():
+    return dict(eligible_events=0, short_groups=0, short_events=0,
+                oversized_groups=0, oversized_events=0, json_limit_groups=0, json_limit_events=0,
+                exported_groups=0, exported_events=0)
+
+
+def select_group(n, span_us, counts, min_days=180):
+    counts['eligible_events'] += n
+    reason = 'short' if span_us < min_days * 86400 * 1000000 else 'oversized' if n > MAX_GROUP else 'exported'
+    counts[reason + '_groups'] += 1
+    counts[reason + '_events'] += n
+    return reason
+
+
+def iter_groups(directory, min_days=180, bucket_cap=BUCKET_CAP, counts=None):
     """Stream per-user groups in HMAC order, exactly sorted by naive time and event ID.
     One bounded bucket in memory. Only after completed scan. No JSON or network export.
+    Supply selection_counts() for explicit exclusions; without it oversize fails clearly.
     """
     require(type(min_days) is int and min_days >= 180)
     directory = Path(directory)
@@ -201,7 +219,8 @@ def iter_groups(directory, min_days=180, bucket_cap=BUCKET_CAP):
     manifest = json.loads((directory / 'manifest.json').read_text())
     require(manifest['row_bytes'] == ROW.size)
     bits = (directory / 'reachable.bin').read_bytes()
-    count = 0
+    report = counts if counts is not None else selection_counts()
+    require(report == selection_counts())
     for i in range(256):
         p = directory / f'u{i:02x}.bin'
         if p.stat().st_size > bucket_cap:
@@ -210,8 +229,10 @@ def iter_groups(directory, min_days=180, bucket_cap=BUCKET_CAP):
             rows = sorted((raw[4:36], ROW.unpack(raw)[3], raw[36:56], raw)
                           for raw in records(f, ROW.size) if marked(bits, U32.unpack_from(raw)[0]))
         for uid, group in groupby(rows, key=lambda x: x[0]):
-            values = list(group); count += len(values)
-            if values[-1][1] - values[0][1] >= min_days * 86400 * 1000000:
-                require(len(values) <= 100000)
+            values = list(group)
+            reason = select_group(len(values), values[-1][1]-values[0][1], report, min_days)
+            if reason == 'oversized' and counts is None:
+                raise Limit('oversized user: selection counters required')
+            if reason == 'exported':
                 yield uid.hex(), [unpack_row(x[3])[1] for x in values]
-    require(count == manifest['eligible'])
+    require(report['eligible_events'] == manifest['eligible'])
