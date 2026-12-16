@@ -72,7 +72,9 @@ jobs:
       matrix:
         include: ${{ fromJSON(needs.plan.outputs.matrix) }}
     runs-on: ${{ matrix.runner }}
-    container: swift:6.4-noble
+    # Dasselbe Abbild wie swift:6.4-noble (gleiche Prüfsumme wie in Lauf 22), aber vom AWS-Spiegel: Docker Hub lehnte
+    # am 16.12.2026 ab 21:06Z jeden Abruf ab („unauthorized: incorrect username or password“, Lauf 23, App-PR #166).
+    container: public.ecr.aws/docker/library/swift@sha256:bebbd782deedca01bba833c13bc9c59fdedfe021d6ef297d257e2ea316998a64
     # Bau 5-7 min, je Block von 1000 Seeds rund 9 min (Nachtlauf: 300 Seeds in 152 s); Hänger nennt der Wächter je Block.
     # Der A148-Teil (a148_je_job) hat im Skript eine eigene Zeitgrenze von 45 min.
     timeout-minutes: 150
@@ -123,7 +125,9 @@ jobs:
       matrix:
         include: ${{ fromJSON(needs.auswerten.outputs.gegenprobe) }}
     runs-on: ${{ matrix.runner }}
-    container: swift:6.4-noble
+    # Dasselbe Abbild wie swift:6.4-noble (gleiche Prüfsumme wie in Lauf 22), aber vom AWS-Spiegel: Docker Hub lehnte
+    # am 16.12.2026 ab 21:06Z jeden Abruf ab („unauthorized: incorrect username or password“, Lauf 23, App-PR #166).
+    container: public.ecr.aws/docker/library/swift@sha256:bebbd782deedca01bba833c13bc9c59fdedfe021d6ef297d257e2ea316998a64
     timeout-minutes: 60
     defaults:
       run:

@@ -1,5 +1,5 @@
 # Ein Kampagnen-Job (A137-VERBUND/r1): App am gepinnten Commit holen, Test-Patch prüfen und anwenden, bauen,
-# Seeds in Blöcken rechnen, Ergebnis als Artefakt. Läuft im Container swift:6.4-noble wie die Linux-Jobs der App-CI.
+# Seeds in Blöcken rechnen, Ergebnis als Artefakt. Läuft im Container swift:6.4-noble (vom AWS-Spiegel, gleiche Prüfsumme) wie die App-CI.
 # Nur künstliche Daten; die Logs sind öffentlich und enthalten nur Seeds, Zahlen und Fehlertexte.
 name: Kampagne Linux, ein Job
 description: RandomLibraryTests für einen Seed-Bereich oder eine Seed-Liste, auf Wunsch dazu die A148-Regeln
