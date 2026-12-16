@@ -52,3 +52,14 @@ Summe Läufe 1–9: 180.000 neue Seeds, 179.996 grün, 4 bestätigte rote Seeds:
 ## Aufwand für Work
 
 Etwa 15 bis 25 Minuten (gleiches Werkzeug wie Lauf 5 und 8), unter der Schwelle „sehr limitintensiv“ (A130/r3).
+
+## Gegenprüfung (Claude)
+
+16.12. 07:20, PR #29 @0493fe3: **kein Befund, übernehmbar.** Alle 16 ZIPs der Läufe 6, 7 und 9 neu geladen; SHA-256
+gleich den Actions-Digests (Lauf 9 auch gleich der Tabelle in `LAUF-9.md`). Mit dem Auswerter von `main`
+(`deepnote-auswertung.py`, `load_dir` und `summarize`, Matrix aus den Workflow-Eingaben, Regressionen aus den Ergebnissen)
+aus den echten `ergebnis-*.json` und `gesamt.json` neu gerechnet: alle drei Dashboard-Dateien gleich, auch
+`input_sha256` (nur `limitations` nicht verglichen). README-Zeilen 8 und 9 und Summen stimmen. Die Korrektur der
+Blockzeiten (302,0–361,9 s über alle Primärblöcke) ist richtig; meine 314–319 s galten nur für den Job x64 ab 260.001.
+Nachtrag für die nächste README-Zeile: Lauf 10 (49724192456, App 6ce03e5) grün, 20.000/20.000, keine Gegenprobe
+nötig; Lauf 11 (49732380264, App 5e08941, App-Code wie 6ce03e5) ab 300.001 seit 07:09 MEZ, nächster freier Seed 320.001.
