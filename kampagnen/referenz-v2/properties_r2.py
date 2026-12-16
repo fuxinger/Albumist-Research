@@ -214,3 +214,16 @@ def rm8(raw1,raw2,o1,o2,kind,*,app,context,episode=None):
     if a is None or b is None:return verdict('R-M8',unknown=['CORE_MEMBERS_NOT_MEASURED'])
     expected=[frozenset(v for k in g for v in mapping[k]) for g in a]
     return equal_groups('R-M8',[g for g in expected if g],b)
+
+
+def core_minimum_witness(raw,o,*,app,context):
+    """M01/M02 native core boundary, separate from the R2 proposal threshold."""
+    d,core,_,_,_=observed(raw,o,app)
+    if not controls(context,('truth_independent','independent_shots','travel_feasible','core_config_five','home_confirmed')) or not clean(d):
+        return verdict('M01-M02-CORE',unknown=['CORE_WITNESS_CONTEXT_UNCONTROLLED'])
+    es=d['truth']['episodes']
+    if len(es)!=1 or len(es[0]['members']) not in (4,5):
+        return verdict('M01-M02-CORE',unknown=['NOT_ISOLATED_FOUR_FIVE_WITNESS'])
+    if core is None:return verdict('M01-M02-CORE',unknown=['CORE_MEMBERS_NOT_MEASURED'])
+    expected=[] if len(es[0]['members'])==4 else [frozenset(es[0]['members'])]
+    return verdict('M01-M02-CORE',[] if sorted(map(sorted,core))==sorted(map(sorted,expected)) else ['CORE_FOUR_FIVE_BOUNDARY'],checks=1)
