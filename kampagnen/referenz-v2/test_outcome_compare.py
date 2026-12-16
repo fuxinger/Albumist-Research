@@ -1,0 +1,75 @@
+import copy
+import unittest
+import outcome_compare as o
+from lifecycle_compare import canonical,digest
+
+APP='a'*40;COMP='b'*40;FINAL='c'*64
+
+def sample(mode='repeat'):
+    p=dict(schema='a148-outcome-plan/1',data_class='synthetic',app_commit=APP,final_input_sha256=FINAL,asset_ids=['a','b','c'],mode=mode)
+    details=dict(reliability='likely',reasons=[{'count':2}],date_range=[1,2],place_keys=['s-place'],cover='a',sensitive=False,requires_name=False,made_of_trips=None)
+    row=dict(id='p1',kind='trip',title='Trip',folder=['Trips','Country'],members=['a','b'],optional=['c'],details=details)
+    s=dict(open=[row],dismissed=[],withheld=[],standins=[dict(suggestion='p1',area='places',reason='placeOfTrip',members=['c'],dropped=None)],matches=[dict(proposal='p1',content={'status':'extendable','best':{'album_id':'album1'},'alternatives':[],'same_name_albums':[],'reasons':[]})])
+    a=dict(schema='a148-outcome-observation/1',data_class='synthetic',app_commit=APP,final_input_sha256=FINAL,plan_sha256=digest(canonical(p)),snapshot=s)
+    return p,a,copy.deepcopy(a)
+
+def run(p,a,b,**overrides):
+    plan,left,right=map(canonical,(p,a,b));c=dict(schema='a148-outcome-context/1',data_class='synthetic',plan_sha256=digest(plan),left_sha256=digest(left),right_sha256=digest(right),evidence_kind='test_double',flags=dict.fromkeys(o.FLAGS,True));c.update(overrides)
+    return o.compare(plan,left,right,canonical(c),expected_plan_sha256=digest(plan),comparison_commit=COMP)
+
+class Outcomes(unittest.TestCase):
+    def test_equal_and_permuted_sets(self):
+        for mode in o.MODES:
+            p,a,b=sample(mode);b['snapshot']['open'][0]['members'].reverse();self.assertEqual(run(p,a,b)['status'],'PASS')
+
+    def test_same_id_changed_content(self):
+        for field,value in [('title','wrong'),('folder',[]),('members',['a']),('optional',[])]:
+            p,a,b=sample();b['snapshot']['open'][0][field]=value;self.assertIn('F5_OPEN',run(p,a,b)['findings'])
+
+    def test_full_details_and_matching(self):
+        for field,value in [('cover','b'),('date_range',[1,3]),('reasons',[{'count':3}])]:
+            p,a,b=sample();b['snapshot']['open'][0]['details'][field]=value;self.assertIn('F5_OPEN',run(p,a,b)['findings'])
+        p,a,b=sample();b['snapshot']['matches'][0]['content']['best']={'album_id':'other'};self.assertIn('F5_MATCHES',run(p,a,b)['findings'])
+
+    def test_standin_missing_and_outside(self):
+        p,a,b=sample();b['snapshot']['standins'][0]['suggestion']='missing';self.assertIn('F7_TARGET_ABSENT',run(p,a,b)['findings'])
+        p,a,b=sample();b['snapshot']['open'][0]['optional']=[];self.assertIn('F7_PHOTOS_NOT_IN_TARGET',run(p,a,b)['findings'])
+
+    def test_all_three_buckets_are_valid_targets(self):
+        for k in ('dismissed','withheld'):
+            p,a,b=sample()
+            for x in (a,b):x['snapshot'][k]=x['snapshot']['open'];x['snapshot']['open']=[]
+            self.assertEqual(run(p,a,b)['status'],'PASS')
+        p,a,b=sample();b['snapshot']['withheld']=b['snapshot']['open'];b['snapshot']['open']=[];self.assertIn('F5_WITHHELD',run(p,a,b)['findings'])
+
+    def test_history_id_remapping_and_timezone_strict(self):
+        for mode in ('append','delete','resume','permutation','timezone'):
+            p,a,b=sample(mode);b['snapshot']['open'][0]['id']='p2';b['snapshot']['standins'][0]['suggestion']='p2';b['snapshot']['matches'][0]['proposal']='p2'
+            self.assertEqual(run(p,a,b)['status'],'FINDING' if mode=='timezone' else 'PASS')
+
+    def test_deleted_asset_still_in_proposal(self):
+        p,a,b=sample('delete');b['snapshot']['open'][0]['members'].append('deleted');self.assertIn('F9_FOREIGN_ASSETS_RIGHT',run(p,a,b)['findings'])
+
+    def test_cooldown_and_missing_fields(self):
+        p,a,b=sample('resume');f=dict.fromkeys(o.FLAGS,True);f['cooldown_complete']=False;b['snapshot']['open'][0]['title']='different';r=run(p,a,b,flags=f);self.assertEqual((r['status'],r['checks']),('UNMEASURED',0))
+        p,a,b=sample();b['snapshot']['open'][0]['details']=None;self.assertEqual(run(p,a,b)['status'],'UNMEASURED')
+        p,a,b=sample();b['snapshot']['withheld']=None;self.assertEqual(run(p,a,b)['status'],'UNMEASURED')
+
+    def test_unresolved_dropped_id_not_invented(self):
+        p,a,b=sample('append');b['snapshot']['standins'][0]['dropped']='unknown-trip';self.assertIn('F9_STANDINS_UNMEASURED',run(p,a,b)['unknown'])
+
+    def test_reject_incomplete_detail_match_payload(self):
+        p,a,b=sample();b['snapshot']['open'][0]['details']['date_range']=[2,1]
+        with self.assertRaises(ValueError):run(p,a,b)
+        p,a,b=sample();b['snapshot']['matches'][0]['content']={}
+        with self.assertRaises(ValueError):run(p,a,b)
+
+    def test_reject_duplicate_and_unbound(self):
+        p,a,b=sample();b['snapshot']['dismissed']=b['snapshot']['open'].copy()
+        with self.assertRaises(ValueError):run(p,a,b)
+        p,a,b=sample();b['plan_sha256']='d'*64
+        with self.assertRaises(ValueError):run(p,a,b)
+        p,a,b=sample()
+        with self.assertRaises(ValueError):run(p,a,b,right_sha256='e'*64)
+
+if __name__=='__main__':unittest.main()
