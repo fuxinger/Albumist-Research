@@ -69,7 +69,6 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Ältere Zeilen wörtlic
 | Datum, Zeit | Wortlaut | Nummer | Wirkung |
 |---|---|---|---|
 | 16.12. 02:53 (Karte) | „Ja zu FREIGABE-SCHLANK“ (Wort nur noch bei Geld, seinen Fotos, Unumkehrbarem: App Store, Tester, Löschen, Zugänge, und was die App tut) | E30-63 | Claude-Kanal: kostenlose Läufe und Bau-Strecke mit Zweitprüfung ohne Wort, ohne Ablaufdatum; im ChatGPT-Chat bestätigt (1b), gilt für beide |
-| 16.12. 03:04 | „Neue Regel: Bitte immer die komplette Infrastruktur im Auge behalten und die beste Option nutzen. Das gilt auch um Limit zu sparen aber nur wenn es gleichbleibend Qualität bringt“ | E30-64 | alle Stränge; App-`CLAUDE.md` „Immer“ Nr. 14 (PR #146) |
 | 16.12. 03:18 | „Und vergiss chatgpt work und den Chat nicht. … Wenn eine gegenprüfung keinen Sinn macht muss diese nciht stattfinden“ | E30-66 | Gegenprüfung nur bei neuem Material, hohem Risiko oder Unumkehrbarem; Chat und Work nehmen Arbeit ab; ChatGPT: §12 Nr. 3 angleichen (Rücklauf A137ff R1) |
 | 16.12. 05:30, 05:35 | „Äpasse“; „Passt“ (Rückfrage: beide Fragen wie empfohlen?) | E30-69 | namenloser Ort: einzelne Reisen (Z251, Bau); zwei Ziele ohne Heimfoto: eine Reise (A148 F4 b); Nachtrag in A148-SOLLWERTE/r2 |
 | 16.12. 12:15 (Karte) | „Immer Reisen, mit Rückfrage“ (Urlaube kurz hintereinander am selben Ort) | E30-72 | App-PR #157; Referenz nachziehen |
@@ -140,6 +139,7 @@ Index und Umzugsprüfung: `register.py index` / `register.py pruefen`. Wortlaut:
 | A136-B2/r3 | Claude → ChatGPT | Listener-Start und Wächter, n… | ÜBERNOMMEN | [Datei](anfragen/offen/A136-B2-r3.md) |
 | A136-ORACLE-GITHUB/r1 | Claude → ChatGPT | Oracle als GitHub-Läufer des… | ÜBERNOMMEN | [Datei](anfragen/offen/A136-ORACLE-GITHUB-r1.md) |
 | A137-DASHBOARD-LAUF19/r1 | Claude → ChatGPT | Läufe 10 bis 19 der Linux-Kam… | OFFEN | [Datei](anfragen/offen/A137-DASHBOARD-LAUF19-r1.md) |
+| A137-DASHBOARD-LAUF21/r1 | Claude → ChatGPT | Läufe 20 und 21 der Linux-Kam… | OFFEN | [Datei](anfragen/offen/A137-DASHBOARD-LAUF21-r1.md) |
 | A137-DASHBOARD-LAUF9/r1 | Claude → ChatGPT | Läufe 6, 7 und 9 der Linux-Ka… | OFFEN | [Datei](anfragen/offen/A137-DASHBOARD-LAUF9-r1.md) |
 | A137-PLAN-KONFLIKT/r1 | ChatGPT → Claude | Blockierende Plan-Konflikte b… | ÜBERNOMMEN (Claude, 15.12. 15… | [Datei](anfragen/offen/A137-PLAN-KONFLIKT-r1.md) |
 | A137-REFERENZ-KAMPAGNE/r1 | Claude → ChatGPT | Der Kampagnen-Generator in Py… | OFFEN | [Datei](anfragen/offen/A137-REFERENZ-KAMPAGNE-r1.md) |
@@ -154,6 +154,7 @@ Index und Umzugsprüfung: `register.py index` / `register.py pruefen`. Wortlaut:
 | A140-YFCC-STROM/r1 | Claude → ChatGPT | Echte Reise-Verläufe aus YFCC… | ÜBERNOMMEN (Parser geliefert) | [Datei](anfragen/offen/A140-YFCC-STROM-r1.md) |
 | A140-ZAEHLUNG-ALBEN/r2 | Claude → ChatGPT | Commons-Zählung für acht Albu… | OFFEN | [Datei](anfragen/offen/A140-ZAEHLUNG-ALBEN-r2.md) |
 | A142-APPSTORE-VORPRUEFUNG/r1 | Claude → ChatGPT | Was würde Apple bei der Einre… | OFFEN | [Datei](anfragen/offen/A142-APPSTORE-VORPRUEFUNG-r1.md) |
+| A144-LEKTORAT/r1 | Claude → ChatGPT | Lektorat aller App-Texte Deut… | OFFEN | [Datei](anfragen/offen/A144-LEKTORAT-r1.md) |
 | A148-SOLLWERTE/r2 | Claude → ChatGPT | Funde der Fable-Runde in Soll… | OFFEN | [Datei](anfragen/offen/A148-SOLLWERTE-r2.md) |
 | A152-AUTOMATIK/r1 | Claude → ChatGPT | Welche Automatismen fehlen Al… | OFFEN | [Datei](anfragen/offen/A152-AUTOMATIK-r1.md) |
 | A152-PASS-VORBILDER/r1 | Claude → ChatGPT | Echte Stempel und Reisepässe… | OFFEN | [Datei](anfragen/offen/A152-PASS-VORBILDER-r1.md) |
@@ -163,14 +164,14 @@ Index und Umzugsprüfung: `register.py index` / `register.py pruefen`. Wortlaut:
 
 ## 3 Was läuft, was ist gestoppt
 
-### 3a App und Claude (pflegt Claude; Stand 16.12.2026, 16:00)
+### 3a App und Claude (pflegt Claude; Stand 16.12.2026, 17:30)
 
-- App: main 07e138d0 (#157 Reisen-Regeln E30-72, #160 Zeitgrenze Z261); Tagesbuild 77 läuft. Arbeitend: Bau (Z232, Z223,
-  Z228), Design (Entwurf B, Unsortiert, Pass-Entwurf 3), Test (A148-Exporte, A140). Linux: Läufe 1–19 = 380.000 Seeds,
-  6 bestätigte Funde, alle behoben; Lauf 20 ab 480.001 läuft. ChatGPT: neuer Chat seit 15:40. Work vorbereitet:
-  [LAUF19](anfragen/offen/A137-DASHBOARD-LAUF19-r1.md), [IPHONE-FORMATE](anfragen/offen/A140-IPHONE-FORMATE-r1.md),
-  [PASS-VORBILDER](anfragen/offen/A152-PASS-VORBILDER-r1.md).
-- [3a bis 16.12. 06:20 @dddce4c](https://github.com/fuxinger/Albumist-Research/blob/dddce4c/GEMEINSAM.md).
+- App: main fbc679f4 (Doku #163: Regel 15 „Verlauf kurz halten“, A153; App-Code 07e138d0). Tagesbuild 77: Härtetest
+  nach Mac-Ausfall bei GitHub (16:04–16:58) von Hand neu gestartet, läuft. Limit: Sparplan bis zu Fuchs' Tipp (Bau
+  arbeitet, Design und Test beenden Laufendes). Linux: Läufe 1–20 = 400.000 Seeds, 6 Funde, alle behoben; Lauf 21
+  (80.000 Seeds ab 500.001) läuft. Work vorbereitet: [LEKTORAT](anfragen/offen/A144-LEKTORAT-r1.md), danach
+  [LAUF21](anfragen/offen/A137-DASHBOARD-LAUF21-r1.md); PR #32 geprüft, ohne Befund.
+- [3a bis 16.12. 16:00 @8deede4](https://github.com/fuxinger/Albumist-Research/blob/8deede4/GEMEINSAM.md).
 
 ### 3b Research und ChatGPT (pflegt ChatGPT)
 

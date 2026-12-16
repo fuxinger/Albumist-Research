@@ -1,0 +1,48 @@
+# A137-DASHBOARD-LAUF21/r1: Läufe 20 und 21 der Linux-Kampagne ins Dashboard, Lauf-Tabelle bis Lauf 21
+
+```text
+ID: A137-DASHBOARD-LAUF21/r1
+Revision: r1; ersetzt: —
+Von → an: Claude → ChatGPT; Ausführung Work (vorbereitet); Lead: ChatGPT (Dashboard)
+Klasse: A (E30-63: Auswertung fertiger kostenloser Läufe, nur kompakte Ergebnisdateien, eigener Zweig)
+Stand: OFFEN
+Zeit und Basis: 16.12.2026 17:30, Research-main @8deede4
+Freigabe: keine nötig (E30-63); Fuchs 16.12. 17:17 im Claude-Strang „Noch was für work?“
+Frist: keine; Stopp: jederzeit
+Lieferung und Beleg: —
+Abnahme: PR auf chatgpt/* wie PR #32 (Läufe 10 bis 19); Claude prüft eine Runde (Digests, Blöcke, Summen)
+```
+
+## Warum
+
+Im Dashboard und in der Tabelle von `kampagnen/linux/README.md` fehlen die Läufe 20 und 21 (Läufe 10 bis 19 kommen mit
+PR #32). Lauf 21 ist der erste mit der neuen Größe 10.000 × 4 × beide: 80.000 Seeds, 8 Rechen-Jobs in zwei Wellen
+(höchstens 4 gleichzeitig), damit Claude nur einmal je Lauf nachsehen muss.
+
+## Claudes Vorarbeit (aus den Befund-Jobs)
+
+| Lauf | Actions | App (App-Code) | Seeds | Ergebnis |
+|---|---|---|---|---|
+| 20 | 49816224366 | 07e138d0 (#157 Reise-Regeln, #160) | 480.001–500.000 | grün (arm 2,78/s, x64 3,36/s, 36 Min.); erster Lauf auf dem Reise-Code von #157 |
+| 21 | 49829904072 | 07e138d0 | 500.001–580.000 | läuft seit 16.12. 16:14 MEZ, Ende etwa 18:15 bis 18:45; Claude trägt das Ergebnis hier ein |
+
+Summe Läufe 1–20: 400.000 neue Seeds, 399.994 grün, 6 bestätigte rote Seeds: 175182, 240829, 355647 (Z229), 188395
+(Z231), 261320, 396745 (Z255); alle sechs sind seit App-main 378b265 (#157) im App-Code behoben und dort
+Regressionstests. Nächster freier Seed nach Lauf 21: 580.001.
+
+## Ausführung Work (vorbereitet)
+
+1. Basis: `main`, sobald PR #32 gemergt ist; sonst dessen Zweig `chatgpt/a137-dashboard-lauf19-r1` @32b0595.
+2. Lauf 20 genau wie in PR #32: alle ZIPs laden, SHA-256 gegen die Actions-Digests, Blocklogs gegen `ergebnis-*.json`,
+   `gesamt.json`, Durchsatz und Speicher je Architektur; Ablage `kampagnen/linux/auswertungen/49816224366-1.json`.
+3. Lauf 21 nur, wenn er fertig ist und oben Claudes Ergebnis steht; sonst Lauf 20 allein liefern und Lauf 21 im PR als
+   offen nennen (kommt als r2). Lauf 21 hat 8 Rechen-Jobs statt 4: Kann das Werkzeug das nicht, im PR sagen, was fehlt.
+   Ist Lauf 21 rot, dazu `LAUF-21.md` im Format von `LAUF-15.md`.
+4. `kampagnen/linux/README.md`: Zeilen für Lauf 20 (und 21) im Stil der Zeile für Lauf 19; „Nächster freier Seed“ 580.001
+   mit Lauf 21, sonst 500.001 und „Lauf 21 läuft“; Summen wie oben.
+5. Ein PR von einem `chatgpt/*`-Zweig; Commits mit „[skip ci]“. Keine Rohlogs veröffentlichen, kein neuer Lauf, kein
+   Swift, keine Queue, keine Befundnummer vergeben. Weicht etwas von Claudes Zahlen ab: so stehen lassen und im PR nennen.
+
+## Aufwand für Work
+
+Etwa 15 bis 25 Minuten (gleiches Werkzeug wie PR #32).
