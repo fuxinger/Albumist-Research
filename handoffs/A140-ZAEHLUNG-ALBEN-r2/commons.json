@@ -1,0 +1,258 @@
+{
+  "commons": {
+    "animal.wildlife": {
+      "by": {
+        "count": 2,
+        "query": "haswbstatement:P180=Q16390140 filetype:bitmap haswbstatement:P275=Q20007257"
+      },
+      "by_q5": {
+        "count": 1,
+        "query": "haswbstatement:P180=Q16390140 filetype:bitmap haswbstatement:P275=Q20007257 haswbstatement:P180=Q5"
+      },
+      "cc0": {
+        "count": 8,
+        "query": "haswbstatement:P180=Q16390140 filetype:bitmap haswbstatement:P275=Q6938433"
+      },
+      "cc0_new": {
+        "count": 7,
+        "query": "haswbstatement:P180=Q16390140 filetype:bitmap haswbstatement:P275=Q6938433 creationdate:>=2025-09-01"
+      },
+      "cc0_q5": {
+        "count": 0,
+        "query": "haswbstatement:P180=Q16390140 filetype:bitmap haswbstatement:P275=Q6938433 haswbstatement:P180=Q5"
+      }
+    },
+    "home.renovation": {
+      "by": {
+        "count": 24,
+        "query": "haswbstatement:P180=Q2144402 filetype:bitmap haswbstatement:P275=Q20007257"
+      },
+      "by_q5": {
+        "count": 0,
+        "query": "haswbstatement:P180=Q2144402 filetype:bitmap haswbstatement:P275=Q20007257 haswbstatement:P180=Q5"
+      },
+      "cc0": {
+        "count": 38,
+        "query": "haswbstatement:P180=Q2144402 filetype:bitmap haswbstatement:P275=Q6938433"
+      },
+      "cc0_new": {
+        "count": 14,
+        "query": "haswbstatement:P180=Q2144402 filetype:bitmap haswbstatement:P275=Q6938433 creationdate:>=2025-09-01"
+      },
+      "cc0_q5": {
+        "count": 0,
+        "query": "haswbstatement:P180=Q2144402 filetype:bitmap haswbstatement:P275=Q6938433 haswbstatement:P180=Q5"
+      }
+    },
+    "misc.architecture": {
+      "by": {
+        "count": 443,
+        "query": "haswbstatement:P180=Q12271 filetype:bitmap haswbstatement:P275=Q20007257"
+      },
+      "by_q5": {
+        "count": 2,
+        "query": "haswbstatement:P180=Q12271 filetype:bitmap haswbstatement:P275=Q20007257 haswbstatement:P180=Q5"
+      },
+      "cc0": {
+        "count": 493,
+        "query": "haswbstatement:P180=Q12271 filetype:bitmap haswbstatement:P275=Q6938433"
+      },
+      "cc0_new": {
+        "count": 144,
+        "query": "haswbstatement:P180=Q12271 filetype:bitmap haswbstatement:P275=Q6938433 creationdate:>=2025-09-01"
+      },
+      "cc0_q5": {
+        "count": 30,
+        "query": "haswbstatement:P180=Q12271 filetype:bitmap haswbstatement:P275=Q6938433 haswbstatement:P180=Q5"
+      }
+    },
+    "misc.art": {
+      "by": {
+        "count": 734,
+        "query": "haswbstatement:P180=Q838948 filetype:bitmap haswbstatement:P275=Q20007257"
+      },
+      "by_q5": {
+        "count": 214,
+        "query": "haswbstatement:P180=Q838948 filetype:bitmap haswbstatement:P275=Q20007257 haswbstatement:P180=Q5"
+      },
+      "cc0": {
+        "count": 734,
+        "query": "haswbstatement:P180=Q838948 filetype:bitmap haswbstatement:P275=Q6938433"
+      },
+      "cc0_new": {
+        "count": 221,
+        "query": "haswbstatement:P180=Q838948 filetype:bitmap haswbstatement:P275=Q6938433 creationdate:>=2025-09-01"
+      },
+      "cc0_q5": {
+        "count": 84,
+        "query": "haswbstatement:P180=Q838948 filetype:bitmap haswbstatement:P275=Q6938433 haswbstatement:P180=Q5"
+      }
+    },
+    "misc.landmark": {
+      "by": {
+        "count": 5476,
+        "query": "haswbstatement:P180=Q2319498 filetype:bitmap haswbstatement:P275=Q20007257"
+      },
+      "by_q5": {
+        "count": 0,
+        "query": "haswbstatement:P180=Q2319498 filetype:bitmap haswbstatement:P275=Q20007257 haswbstatement:P180=Q5"
+      },
+      "cc0": {
+        "count": 55,
+        "query": "haswbstatement:P180=Q2319498 filetype:bitmap haswbstatement:P275=Q6938433"
+      },
+      "cc0_new": {
+        "count": 7,
+        "query": "haswbstatement:P180=Q2319498 filetype:bitmap haswbstatement:P275=Q6938433 creationdate:>=2025-09-01"
+      },
+      "cc0_q5": {
+        "count": 1,
+        "query": "haswbstatement:P180=Q2319498 filetype:bitmap haswbstatement:P275=Q6938433 haswbstatement:P180=Q5"
+      }
+    },
+    "nature.sunset": {
+      "by": {
+        "count": 1184,
+        "query": "haswbstatement:P180=Q166564 filetype:bitmap haswbstatement:P275=Q20007257"
+      },
+      "by_q5": {
+        "count": 5,
+        "query": "haswbstatement:P180=Q166564 filetype:bitmap haswbstatement:P275=Q20007257 haswbstatement:P180=Q5"
+      },
+      "cc0": {
+        "count": 1024,
+        "query": "haswbstatement:P180=Q166564 filetype:bitmap haswbstatement:P275=Q6938433"
+      },
+      "cc0_new": {
+        "count": 272,
+        "query": "haswbstatement:P180=Q166564 filetype:bitmap haswbstatement:P275=Q6938433 creationdate:>=2025-09-01"
+      },
+      "cc0_q5": {
+        "count": 7,
+        "query": "haswbstatement:P180=Q166564 filetype:bitmap haswbstatement:P275=Q6938433 haswbstatement:P180=Q5"
+      }
+    },
+    "vehicle.motorcycle": {
+      "by": {
+        "count": 312,
+        "query": "haswbstatement:P180=Q34493 filetype:bitmap haswbstatement:P275=Q20007257"
+      },
+      "by_q5": {
+        "count": 60,
+        "query": "haswbstatement:P180=Q34493 filetype:bitmap haswbstatement:P275=Q20007257 haswbstatement:P180=Q5"
+      },
+      "cc0": {
+        "count": 479,
+        "query": "haswbstatement:P180=Q34493 filetype:bitmap haswbstatement:P275=Q6938433"
+      },
+      "cc0_new": {
+        "count": 150,
+        "query": "haswbstatement:P180=Q34493 filetype:bitmap haswbstatement:P275=Q6938433 creationdate:>=2025-09-01"
+      },
+      "cc0_q5": {
+        "count": 55,
+        "query": "haswbstatement:P180=Q34493 filetype:bitmap haswbstatement:P275=Q6938433 haswbstatement:P180=Q5"
+      }
+    },
+    "work.construction": {
+      "by": {
+        "count": 231,
+        "query": "haswbstatement:P180=Q360418 filetype:bitmap haswbstatement:P275=Q20007257"
+      },
+      "by_q5": {
+        "count": 0,
+        "query": "haswbstatement:P180=Q360418 filetype:bitmap haswbstatement:P275=Q20007257 haswbstatement:P180=Q5"
+      },
+      "cc0": {
+        "count": 374,
+        "query": "haswbstatement:P180=Q360418 filetype:bitmap haswbstatement:P275=Q6938433"
+      },
+      "cc0_new": {
+        "count": 125,
+        "query": "haswbstatement:P180=Q360418 filetype:bitmap haswbstatement:P275=Q6938433 creationdate:>=2025-09-01"
+      },
+      "cc0_q5": {
+        "count": 0,
+        "query": "haswbstatement:P180=Q360418 filetype:bitmap haswbstatement:P275=Q6938433 haswbstatement:P180=Q5"
+      }
+    }
+  },
+  "mapping": {
+    "animal.wildlife": [
+      "Q16390140",
+      [
+        "Wildlife",
+        "Deer",
+        "Fox",
+        "Bear",
+        "Elephant",
+        "Giraffe",
+        "Zebra",
+        "Lion",
+        "Squirrel"
+      ]
+    ],
+    "home.renovation": [
+      "Q2144402",
+      [
+        "Renovation",
+        "Paintbrush",
+        "Toolbox",
+        "Power saw",
+        "Brick"
+      ]
+    ],
+    "misc.architecture": [
+      "Q12271",
+      [
+        "Architecture",
+        "Skyscraper",
+        "Bridge",
+        "Tower",
+        "Castle",
+        "Fountain"
+      ]
+    ],
+    "misc.art": [
+      "Q838948",
+      [
+        "Art",
+        "Painting",
+        "Museum",
+        "Graffiti"
+      ]
+    ],
+    "misc.landmark": [
+      "Q2319498",
+      [
+        "Landmark",
+        "Monument",
+        "Statue",
+        "Ruins"
+      ]
+    ],
+    "nature.sunset": [
+      "Q166564",
+      [
+        "Sunset"
+      ]
+    ],
+    "vehicle.motorcycle": [
+      "Q34493",
+      [
+        "Motorcycle"
+      ]
+    ],
+    "work.construction": [
+      "Q360418",
+      [
+        "Construction site",
+        "Crane (machine)",
+        "Bulldozer",
+        "Tractor"
+      ]
+    ]
+  },
+  "open_images": null,
+  "warning": "Counts are candidate upper bounds, not independent groups or person clearance."
+}
