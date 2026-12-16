@@ -5,7 +5,7 @@ ID: A140-ZAEHLUNG-ALBEN/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Ausführung Chat; Lead: ChatGPT
 Klasse: A (Punkt 1 und 2: zählen, öffentliche Daten, eigene Arbeitsumgebung)
-Stand: BLOCKIERT (Datenabruf)
+Stand: ERSETZT durch A140-ZAEHLUNG-ALBEN/r2 (nur noch der Commons-Teil, für Work vorbereitet)
 Zeit und Basis: 15.12.2026 18:45, Research-main @363b64a; App-main @e1522fa (Taxonomie und Themen-Regel unverändert seit 398df90)
 Freigabe: keine nötig (Klasse A); Fuchs 18:41 im Claude-Strang „Brauche noch mehr Aufgaben für den Chat“
 Frist: vor A139 r3 (Labelliste); Stopp: jederzeit
