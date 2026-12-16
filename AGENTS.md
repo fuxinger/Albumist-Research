@@ -17,6 +17,8 @@ mit `CLAUDE.md`.
 5. Maßgeblich ist der gemeinsame Betriebsplan `governance/JOINT_OPERATING_PLAN_20261214.md` (@601b40e, Kommunikation
    @5b6803b). `governance/QUICK_RESUME.md` und `governance/RESUME_CURRENT.md` sind historisch: nachschlagen, nicht als Stand lesen.
 
+6. Verbindlich bei jeder Lieferung: [Betriebsplan §12 – Wissenspflege, Gegenprüfung, Test-/Build-Rückfluss und Ressourcen](governance/JOINT_OPERATING_PLAN_20261214.md#12-verbindliche-daueraufgabe-wissenspflege-gegenprüfung-und-rückfluss-fuchs-16122026). Die eigene A131-Wissensablage zeitnah nachführen und offenen Review-/Integrationsstand ausweisen; nicht allein auf Tagesübergaben oder Chatgedächtnis verlassen. Bestehende Freigaben/Fristen bleiben unverändert.
+
 ## 2 Schutz der Fotos (Wort für Wort aus den Projektvorgaben)
 
 - Fotos und Auswertungen verlassen nie das iPhone.

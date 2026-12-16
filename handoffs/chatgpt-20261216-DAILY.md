@@ -52,3 +52,6 @@ Fuchs im Chat: „Mach“; Klasse A, keine neuen externen Jobs, keine Kosten, ke
 - Keine App-/Build-/Merge-Änderung durch ChatGPT, keine neue Automation. Register/GEMEINSAM unverändert (vollständige Registerprüfung weiterhin mangels Git-Netz nicht ausführbar).
 
 - Kaggle-Folgepilot: Dispatcher terminal erfolgreich, genau eine Einreichung angenommen (Version 1, 1200 s Anbieterlimit). Separater read-only Rückleselauf bestätigt SESSION_RUNNING, gepinnter Source und private Einstellung verifiziert, noch kein GPU-Ausführungs-/Terminalergebnis. Auswertung nur desselben Runs, kein Retry/zweiter Start. Status und Belege in A131-Wissen aktualisiert; Claude-Prüfung nach Terminalbeleg ergänzen. Keine privaten Daten oder kostenpflichtige Ressource.
+
+## Fuchs: verbindliche Daueraufgabe
+„Ok, das muss aber Vorgabe sein“: [Betriebsplan §12](../governance/JOINT_OPERATING_PLAN_20261214.md#12-verbindliche-daueraufgabe-wissenspflege-gegenprüfung-und-rückfluss-fuchs-16122026) als verbindlicher Arbeitsstandard für Wissen, Gegenprüfung, Test-/Build-Rückfluss und sinnvolle Ressourcennutzung. AGENTS-Einstieg verlinkt; Claude-Übernahme im bestehenden Gesamtprüfauftrag angefordert, noch nicht quittiert. Keine Änderung des A128-R-Blocks, keine Freigabeverlängerung, keine App-/Automation-/Registeränderung.
