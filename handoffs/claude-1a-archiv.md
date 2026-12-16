@@ -29,3 +29,7 @@ Aus GEMEINSAM 1a archiviert 15.12. 16:50 (erledigt oder überholt; Work-Limit in
 | 15.12. 10:27 | „Ja zu A128-K/r3: Klingel meldet auch neue Commits auf ChatGPT-Zweigen“ | [A128-K/r3](automationen/klingel-FREIGABE.md) | live seit 10:36 (@8040397): weckt auch bei neuen Commits auf chatgpt/* und codex/* |
 | 15.12. 18:13 (Karte) | „Ja, so in die App“ (R1/R2, Wortlaut 1b 17:55) | E30-58 | Bau: Z232; App-PR #142 |
 | 15.12. 20:16 (Karte) | „„Nein“ sichtbar und änderbar“ (Umzug an einen „Nein“-Ort; Umzugsfrage → 1.1) | E30-59 | Bau: Z224; App-PR #143 |
+| 16.12. 01:26 | „Fable will ich da auch“ (Design-Initiative A144) | E30-60 | Fable als fünfter Prüfer und blinde Kritik der großen Entwürfe, ≤30 min je Runde; sonst E30-19 |
+| 16.12. 02:01 (Karte), 02:09 | „Folgt dem iPhone“ (Hell und Dunkel), bestätigt „Apple Vorgaben“ | E30-61 | kein eigener Schalter in Albumist; Dunkelmodus schöner über A145 |
+| 15.12. 18:33 (Karte) | „Ja zu Z233-MACPROOF“ (kurze Mac-Tests für den Film-Schalter) | Z233 | Bau: mac-proof.yml von Hand/Zweig claude/mac-proof-z233 bis zum Merge, Kosten 0 |
+| 16.12. 02:12 (Karte) | „Ja zu A146-DESIGN-STRECKE“ (Stufe 2: neue Prüfungen zuerst nur meldend, bis 6 Mac-Kurzbeweise je Woche von Hand für Entwürfe) | A146 | Design-Strang: Abläufe nach Plan, 0 €, bis 21.12. 16:23 |
