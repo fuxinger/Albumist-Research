@@ -38,6 +38,23 @@ class Facts(unittest.TestCase):
             p,o=sample();o['proposals'][0]['folder']=folder;flags=dict.fromkeys(f.FLAGS,True);flags['geo_truth_controlled']=False
             self.assertIn('F12_TRIP_ROOT',codes(run(p,o,flags=flags)))
 
+    def test_tied_countries_require_reliable_chronology(self):
+        p,o=sample()
+        p['assets'][4]['country']='s-land2'
+        row=o['proposals'][1]
+        row['members'].reverse()
+        row['folder']=['Trips','s-land2']
+        code='F12_TRIP_COUNTRY_FOLDER'
+        o['plan_sha256']=f.digest(f.canonical(p))
+        self.assertIn(code,codes(run(p,o)))
+        flags=dict.fromkeys(f.FLAGS,True)
+        flags['exact_trip_dates']=False
+        self.assertIn(code,codes(run(p,o,flags=flags),'unknown'))
+        for time in (None,p['assets'][3]['utc_us']):
+            p['assets'][4]['utc_us']=time
+            o['plan_sha256']=f.digest(f.canonical(p))
+            self.assertIn(code,codes(run(p,o),'unknown'))
+
     def test_country_unique_max(self):
         p,o=sample();o['proposals'][0]['folder']=['Trips','s-land2'];self.assertIn('F12_TRIP_COUNTRY_FOLDER',codes(run(p,o)))
         p['assets'][1]['country']='s-land2';o['plan_sha256']=f.digest(f.canonical(p));self.assertNotIn('F12_TRIP_COUNTRY_FOLDER',codes(run(p,o)))

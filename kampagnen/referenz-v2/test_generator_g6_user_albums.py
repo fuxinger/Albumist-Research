@@ -101,9 +101,18 @@ def compare(raw, plan, trace, *, complete, context_verified):
         expected['albums'][chosen]['members'] = sorted(set(old['members'])|delta)
     else:
         if (op['kind']!='create' or op['album'] in plan['albums'] or op['folder']!=plan['target_folder']
-                or type(op['title']) is not str or not op['title'] or members!=target
-                or any(v['title']==op['title'] and v['folder']==op['folder'] for v in plan['albums'].values())):
+                or type(op['title']) is not str or not op['title'] or members!=target):
             return 'FINDING'
+        # E30-91 R8: a distinct album may reuse the title after a preview warning.
+        siblings = [key for key,v in plan['albums'].items()
+                    if v['title']==op['title'] and v['folder']==op['folder']]
+        if siblings:
+            warnings = preview.get('conflicts')
+            if not isinstance(warnings,list) or any(type(w) is not str for w in warnings):
+                return 'UNMEASURED'
+            if not any(f'titleExistsInFolder(title: "{op["title"]}", existing: {key})'
+                       in warnings for key in siblings):
+                return 'FINDING'
         expected['albums'][op['album']] = dict(title=op['title'],folder=op['folder'],members=sorted(target))
     mismatch |= inventory(applied)!=inventory(expected) or inventory(again)!=inventory(expected)
     if again.get('repeat_operations') is None:
@@ -153,11 +162,24 @@ class UserAlbums(unittest.TestCase):
         d=self.make('partial'); d[2][3]['albums']['s-existing']['members'].remove(d[1]['albums']['s-existing']['members'][0])
         self.check(d,'FINDING')
 
-    def test_sibling_collision_and_wrong_folder(self):
-        for key,value in (('title',TITLE),('folder','s-other-folder')):
-            d=self.make('collision')
-            for i in (1,2): d[2][i]['operation'][key]=value
+    def test_wrong_folder(self):
+        d=self.make('collision')
+        for i in (1,2): d[2][i]['operation']['folder']='s-other-folder'
+        self.check(d,'FINDING')
+
+    def test_same_title_requires_bound_warning_and_approval(self):
+        d=self.make('collision')
+        t=d[2]
+        for i in (1,2): t[i]['operation']['title']=TITLE
+        for i in (3,4): t[i]['albums']['s-created']['title']=TITLE
+        self.check(d,'UNMEASURED')
+        for warnings in ([], ['titleExistsInFolder(title: "Travel", existing: s-wrong)']):
+            t[1]['conflicts']=warnings
             self.check(d,'FINDING')
+        t[1]['conflicts']=['titleExistsInFolder(title: "Travel", existing: s-existing)']
+        self.check(d,'PASS')
+        t[2]['executed']=False
+        self.check(d,'UNMEASURED')
 
     def test_no_extra_members_or_other_changes(self):
         d=self.make('nested'); d[2][3]['albums']['s-created']['members'].append(d[1]['albums']['s-existing']['members'][0])

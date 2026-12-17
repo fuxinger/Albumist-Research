@@ -103,11 +103,24 @@ def compare(plan_raw,obs_raw,context_raw,*,expected_plan_sha256,comparison_commi
             check('F12_CITY_NOT_HOME',measured,measured and not v['home'],k)
         if r['kind']!='trip':continue
         trip_n+=1;countries=Counter(A[x]['country'] for x in m if A[x]['country'] is not None)
-        dominant=countries.most_common(2);unique_max=bool(dominant) and (len(dominant)==1 or dominant[0][1]>dominant[1][1])
-        # Only assert a unique winner in the independently controlled all-known country subset.
+        # E30-91 R2: among tied leaders the first photographed country wins.
+        # Neither input order nor an arbitrary ordering of simultaneous shots is evidence.
+        winner=None
+        if countries and sum(countries.values())==len(m):
+            peak=max(countries.values())
+            leaders={c for c,n in countries.items() if n==peak}
+            if len(leaders)==1:
+                winner=next(iter(leaders))
+            elif f['exact_trip_dates']:
+                timed=[(A[x]['utc_us'],A[x]['country']) for x in m if A[x]['country'] in leaders]
+                if all(t is not None for t,_ in timed):
+                    first=min(t for t,_ in timed)
+                    earliest={c for t,c in timed if t==first}
+                    if len(earliest)==1:
+                        winner=next(iter(earliest))
         check('F12_TRIP_ROOT',ready,len(folder)==2 and folder[0]==root,k)
-        measured=ready and f['geo_truth_controlled'] and unique_max and sum(countries.values())==len(m)
-        check('F12_TRIP_COUNTRY_FOLDER',measured,measured and folder==(root,dominant[0][0]),k)
+        measured=ready and f['geo_truth_controlled'] and winner is not None
+        check('F12_TRIP_COUNTRY_FOLDER',measured,measured and folder==(root,winner),k)
         times=[A[x]['utc_us'] for x in m];measured=ready and f['exact_trip_dates'] and bool(times) and None not in times and dates is not None
         check('F12_TRIP_DATE_RANGE',measured,measured and dates==[min(times),max(times)],k)
         check('F12_TRIP_REASON_COUNT',ready and f['reason_projection_complete'] and r['primary_count'] is not None,r['primary_count']==len(m),k)

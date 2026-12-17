@@ -29,7 +29,7 @@ V2 = {
     'test_generator_g9_flow.py': 'cb2bb4003839615fdbd474816e31a5a4104779a0',
     'test_generator_g8_size.py': '0b051f015c72a01789c3eff5e74c1bc1c718384e',
     'test_generator_g7_metadata.py': '0c8c021bd805e5bdc46f497eb3fe74fa7542f5bc',
-    'test_generator_g6_user_albums.py': 'e5bf53c0504587ccb8184a17dc48f3884e658ad3',
+    'test_generator_g6_user_albums.py': '9968efb7038a3d155430e31af7a9800345c8f9c7',
     'test_generator_g5_move.py': '7914ae151228ee1cdcce777254fe3314c502fdc2',
     'test_generator_g5_proposal_switches.py': '610c7c4ae306e6d1c829d5cef87b5547a64511f5',
     'test_generator_g5_language.py': '5b40b7aaeca7405cd1f2309e010567d1d768b897',
@@ -47,8 +47,8 @@ V2 = {
     'test_generator_g10_boundary.py': 'cb57fdd3f2a123a9fdb4eb91da034e9e07a67522',
 }
 F12 = {
-    'proposal_facts.py': '62f1fd2f1d89cdef211f81dbd33934d4edfdb503',
-    'test_proposal_facts.py': '62da3ef8d66aac5a5e5134b6fcd42019987b2e4f',
+    'proposal_facts.py': '59f09cde298f69ee38aee9016e8d4a7e372a1590',
+    'test_proposal_facts.py': 'b63bb92d9dd19672650f112c8fbae840217d130b',
 }
 ISOLATED = {
     'contract_policy.py': '94d891abf8603174e3afd1535c52377c3a566856',
@@ -69,13 +69,13 @@ FULL_V2 = {
     'test_panel_r4.py': '0b386def6f38f4dee543bd3a3a157911de30fe7e',
     'r4_variants.py': 'f1907b9c9ca5539807d9043a1dd373330a6a35f1',
     'test_r4_variants.py': '231cc660b71d2fc41d3552b3aa40a87eca15610b',
-    'test_generator_g3_route.py': 'f41ea39ad59e91aa00cf2ce6cadeae4037219744',
+    'test_generator_g3_route.py': '7abd99fc3775f1c07a42b3702b8451d304086cf2',
     'properties.py': 'ad1a5aca8df8cf21e5a759b939246635e5543777',
     'contract_v2.py': 'ca9daca7223ce4a1bc7d13b1c4ee82af468264c4',
 }
 GROUPS = {
     'G2': (['test_generator_g2_travel'], 5),
-    'F12': (['test_proposal_facts'], 14),
+    'F12': (['test_proposal_facts'], 15),
     'R-M5': (['test_rm5_eligibility_witness', 'test_rm5_standin_witness',
               'test_rm5_repeated_city', 'test_rm5_withheld'], 26),
     'G1': (['test_generator_g1_unnamed'], 6),
@@ -83,7 +83,7 @@ GROUPS = {
     'G9': (['test_generator_g9_flow'], 6),
     'G8': (['test_generator_g8_size'], 6),
     'G7': (['test_generator_g7_metadata'], 6),
-    'G6': (['test_generator_g6_user_albums'], 6),
+    'G6': (['test_generator_g6_user_albums'], 7),
     'G4': (['test_generator_g4_years', 'test_generator_g4_residence'], 12),
     'G10': (['test_generator_g10_dst', 'test_generator_g10_sparse_home',
              'test_generator_g10_boundary'], 18),

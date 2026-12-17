@@ -93,9 +93,9 @@ class RoundTrip(unittest.TestCase):
             self.assertEqual(codes(ok, 'unknown'), {'F12_NO_CITY_WITNESS'})
             self.assertEqual(codes(folder_check(raw, wrong)), {COUNTRY})
 
-    def test_tie_is_unmeasured(self):
+    def test_tie_uses_first_country(self):
         raw, _ = build(APP, 'tie')
-        for country in ('s-land2', 's-land3'):
-            report = folder_check(raw, country)
-            self.assertIn(COUNTRY, codes(report, 'unknown'))
-            self.assertEqual(report['findings'], [])
+        ok = folder_check(raw, 's-land2')
+        self.assertNotIn(COUNTRY, codes(ok, 'unknown'))
+        self.assertEqual(ok['findings'], [])
+        self.assertEqual(codes(folder_check(raw, 's-land3')), {COUNTRY})
