@@ -13,7 +13,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 |---|---|---|---|
 | 1 | Prüfung A159: 20 Punkte abhaken (`sortly-review/a159-pruefung/LISTE.pdf`, seit 17.12. 07:41); Regel nötig bei 3 (E30-20), 4, 5, 10 (E30-21), 11, 16 und 20 | je Punkt in der Liste; dann Logik an den Bau (Fable), Bildschirme an Design | Fuchs |
 | 2 | Entwurf A oder B (E30-84): in Build 81 unter „Entwurf (Test)“ umschalten und wählen (Karte im Design-Strang) | nach dem Test am iPhone | Fuchs |
-| 3 | Regeln der Zufallstests A148, R1–R16 (`sortly-review/a148-test/regelfragen-2026-12-17.md`): R13, R15, R16 nur bestätigen, R12 = Z268, R14 offen, R1–R11 je mit Empfehlung; bis dahin ungemessen | gebündelt nach der A159-Liste, wenige auf einmal; R12: je Album | Fuchs |
+| 3 | Regeln der Zufallstests A148, R1–R17 (`sortly-review/a148-test/regelfragen-2026-12-17.md`): R13, R15, R16 nur bestätigen, R12 = Z268, R14 offen, R17 (Z296) mit R6 und R11, sonst je mit Empfehlung | gebündelt nach der A159-Liste, wenige auf einmal; R12: je Album; R17: so lassen | Fuchs |
 | 4 | Oracle: rund 8 GB alte Kopien löschen (Karte im Fragen-Strang 17.12.); Nachfolger vor dem Ende der Testphase am 08.01.2027 ([Plan](governance/P3_ORACLE_ALWAYS_FREE_NACHFOLGEPLAN_20261215.md)) | Ja zum Löschen; nie hochstufen | Fuchs |
 | 5 | Private Liste mit Zeit, Ort und Art je Foto für die Tests (Karte im Fragen-Strang 17.12. 05:59, E30-44) | Ja | Fuchs |
 | 6 | Karte im Bau-Strang: Urlaube immer Reisen, auch bei sehr seltenen Fotos zu Hause (Rest Z223)? Mit E30-74 nur noch für Nutzer, die die Zuhause-Frage überspringen | Ja, immer Reisen mit Rückfrage | Fuchs |
