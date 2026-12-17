@@ -64,3 +64,7 @@ Register nach Empfängerabgleich: sechs abgenommene Lieferungen archiviert und A
 Vorprobe für getrennte ASan-, TSan- und Coverage-Läufe vorbereitet. Zehn lokale Python-Tests bestanden. Am [App-Pin](https://github.com/fuxinger/albumist-ios/blob/254cc5c45803875e9c2a0c90076567a2e83e4687/Tests/AlbumistEngineTests/RandomLibraryTests.swift) kommen zu den 100 neuen Seeds zwölf Regressionen hinzu. Hostlauf, Zeiten und gemessener Coverage-Platzbedarf offen. Claude betreut den A136-Ablauf, ChatGPT die Vorprobe. Kein neuer externer Lauf, keine Löschung.
 
 A154 [Nachtrag #45](https://github.com/fuxinger/Albumist-Research/pull/45) bereits geliefert. Python-Ausgabe @295cf1e bytegleich reproduziert. Native Gegenprüfung bei Claude. A148 #31, #37 und #38 weiter offen.
+
+## [A139/A140 · Mengenprüfung](https://github.com/fuxinger/Albumist-Research/commit/5ff0e87c330ede8d068120da6c4d1f96cb3e43c8)
+
+Acht vorhandene Zählungen ergänzt. Alle 23 Primärthemen abgedeckt, sechs Tests bestanden. Unter den direkt gezählten Treffern fehlen mindestens 538 für Renovierung und 275 für Gerichte. Baustellen haben nur fünf Treffer Reserve. Nächster Schritt ist die Prüfung geeigneter Quellen für diese drei Themen. Keine erneute Protokollrunde, kein Modelllauf.
