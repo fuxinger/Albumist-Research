@@ -42,14 +42,14 @@ def kanonisch(obj) -> bytes:
     return json.dumps(obj, sort_keys=True, separators=(',', ':'), ensure_ascii=False, allow_nan=False).encode()
 
 
-def pins_pruefen(chatgpt: Path, referenz: Path) -> dict:
+def pins_pruefen(chatgpt: Path, referenz: Path, module=MODULE) -> dict:
     """Jede Datei, die der Harness lädt, gegen ChatGPTs eigene Pins (run_witness_bundle.py, Profil full)."""
     bundle = (chatgpt / 'run_witness_bundle.py').read_bytes()
     namen = {}
     exec(compile(bundle, 'run_witness_bundle.py', 'exec'), namen)  # nur Konstanten; main() läuft nicht
     soll = dict(namen['V2'], **namen['FULL_V2'])
     erg = {'run_witness_bundle.py': blob(bundle)}
-    for name in MODULE:
+    for name in module:
         datei = name + '.py'
         ist = blob((chatgpt / datei).read_bytes())
         if soll.get(datei) != ist:
@@ -63,9 +63,9 @@ def pins_pruefen(chatgpt: Path, referenz: Path) -> dict:
     return erg
 
 
-def module_laden(chatgpt: Path, referenz: Path) -> dict:
+def module_laden(chatgpt: Path, referenz: Path, module=MODULE) -> dict:
     sys.path[:0] = [str(chatgpt), str(referenz)]
-    return {name: importlib.import_module(name) for name in MODULE + ('reference',)}
+    return {name: importlib.import_module(name) for name in tuple(module) + ('reference',)}
 
 
 def git(app: Path, *args) -> str:
@@ -175,14 +175,14 @@ def km(a: dict, b: dict) -> float:
     return 2 * 6371.0088 * asin(min(1.0, sqrt(h)))
 
 
-def kontext(ref, fall: dict, beob, roh: bytes, kopf: str):
+def kontext(ref, fall: dict, beob, roh: bytes, kopf: str, uhr: str = UHR):
     """Was stimmen muss, damit ein Vergleich etwas misst. Jede verletzte Bedingung steht im Bericht."""
     if beob is None:
         return ['KEINE_BEOBACHTUNG'], {}
     d = json.loads(roh)
     probleme = [('FALSCH_' + k.upper()) for k, soll in (('schema', 'a148-world-observation/1'), ('app_commit', kopf),
                                                         ('case', fall['case']), ('fixture_sha256', fall['fixture_sha256']),
-                                                        ('evaluation_clock', UHR)) if beob.get(k) != soll]
+                                                        ('evaluation_clock', uhr)) if beob.get(k) != soll]
     lauf = beob['run']
     if lauf['paused_because'] is not None:
         probleme.append('PAUSIERT')

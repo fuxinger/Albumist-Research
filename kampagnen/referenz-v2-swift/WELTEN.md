@@ -85,3 +85,5 @@ python3 -I -m unittest discover -s kampagnen/referenz-v2-swift -p 'test_welten.p
 `--teile N` rechnet die Fälle in N Teilen parallel (App ab PR #173 @b56f1d6e, `ALBUMIST_WORLDS_SHARDS`). Gegenprobe
 17.12.2026 auf App b56f1d6e (= main 4355a101 plus Tests) mit vier Teilen: dieselben 91 Zeilen wie Lauf 1, Export 8,7 s
 statt 19,1 s.
+
+Teil 11 (ChatGPTs Regeln R-M4b, R-M6, R-M7, R-M8 und die G3-Welten gegen die App): `REGELN.md`.
