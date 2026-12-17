@@ -401,6 +401,7 @@ def main(argv=None) -> int:
     a.add_argument('--chatgpt-commit', default=None, help='Commit von ChatGPTs Zweig, nur für den Bericht')
     a.add_argument('--out', type=Path, required=True, help='neuer Ausgabeordner')
     a.add_argument('--ohne-bau', action='store_true', help='Tests sind schon gebaut')
+    a.add_argument('--teile', type=int, default=1, help='Fälle in so vielen Teilen parallel rechnen')
     args = a.parse_args(argv)
     args.out.mkdir(parents=True)
     pins = pins_pruefen(args.chatgpt, args.referenz)
@@ -411,7 +412,8 @@ def main(argv=None) -> int:
     liste = welten(m, app['kopf'])
     faelle = eingabe_schreiben(args.out / 'eingabe', liste, {'G2': m['test_generator_g2_travel'].PLACES['s-home']})
     umgebung = dict(os.environ, ALBUMIST_WORLDS_IN=str(args.out / 'eingabe'),
-                    ALBUMIST_WORLDS_OUT=str(args.out / 'beobachtung'), ALBUMIST_WORLDS_APP_COMMIT=app['kopf'])
+                    ALBUMIST_WORLDS_OUT=str(args.out / 'beobachtung'), ALBUMIST_WORLDS_APP_COMMIT=app['kopf'],
+                    ALBUMIST_WORLDS_SHARDS=str(args.teile), SWT_EXPERIMENTAL_MAXIMUM_PARALLELIZATION_WIDTH=str(args.teile))
     (args.out / 'logs').mkdir()
     lauf = swift(args.app, args.out / 'logs', umgebung, not args.ohne_bau)
     unveraendert = all(sha256((args.out / 'eingabe' / 'fixtures' / (f['fixture'] + '.json')).read_bytes())

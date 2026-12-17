@@ -81,3 +81,7 @@ python3 -I kampagnen/referenz-v2-swift/welten.py --app <app> --chatgpt /tmp/w/ka
   --referenz /tmp/w/kampagnen/linux/referenz-v1 --chatgpt-commit b61339ea9b22200a4fbfd5be57e4c19368d40a8a --out <neu>
 python3 -I -m unittest discover -s kampagnen/referenz-v2-swift -p 'test_welten.py'
 ```
+
+`--teile N` rechnet die Fälle in N Teilen parallel (App ab PR #173 @b56f1d6e, `ALBUMIST_WORLDS_SHARDS`). Gegenprobe
+17.12.2026 auf App b56f1d6e (= main 4355a101 plus Tests) mit vier Teilen: dieselben 91 Zeilen wie Lauf 1, Export 8,7 s
+statt 19,1 s.
