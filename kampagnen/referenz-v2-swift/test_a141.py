@@ -1,0 +1,262 @@
+#!/usr/bin/env python3
+"""Tests für a141.py (A148 B3: ChatGPTs Generator A141 r3 durch die App), ohne Swift.
+
+ChatGPTs Generator kommt vom gepinnten Commit seines r3-Zweigs (git archive, wie test_welten.py). Die Beobachtungen sind
+erfunden: so, wie `WorldExportTests` sie schreibt, wenn die App alles nach Fuchs' Regeln macht („perfekt“), oder gezielt
+anders, damit jede Art von Fund einmal auftritt. Aufruf:
+`python3 -I -m unittest discover -s kampagnen/referenz-v2-swift -p 'test_a141.py'`.
+"""
+import copy
+from collections import defaultdict
+import importlib.util
+import json
+from pathlib import Path
+import shutil
+import sys
+import tempfile
+import unittest
+
+HIER = Path(__file__).resolve().parent
+sys.path.insert(0, str(HIER))
+import test_welten as tw  # noqa: E402
+
+GENERATOR = ('b710436171c3caa46d0db9065bf62de7b2b2c22c', 'kampagnen/generator-v2')
+KOPF = 'c' * 40
+A = G = PINS = BEISPIELE = ORDNER = PFAD = None
+WELTEN = {}
+
+
+def setUpModule():
+    global A, G, PINS, BEISPIELE, ORDNER, PFAD
+    ORDNER = tempfile.TemporaryDirectory()
+    PFAD = tw.auspacken(Path(ORDNER.name), *GENERATOR)
+    spec = importlib.util.spec_from_file_location('a141', HIER / 'a141.py')
+    A = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(A)
+    G, PINS, BEISPIELE = A.generator_laden(PFAD)
+
+
+def tearDownModule():
+    for name in ('generator_r3', 'plan_r3'):
+        sys.modules.pop(name, None)
+    ORDNER.cleanup()
+
+
+def welt(seed: int):
+    """Mediathek, Wahrheit und `Welt` eines Seeds (einmal je Lauf erzeugt)."""
+    if seed not in WELTEN:
+        library, truth, roh, serien = A.erzeugen(G, BEISPIELE, seed)
+        WELTEN[seed] = (library, truth, roh, serien)
+    library, truth, roh, serien = WELTEN[seed]
+    return library, truth, A.Welt(library, truth)
+
+
+def perfekt(w, modus: str = 'auto') -> dict:
+    """Was die App nach Fuchs' Regeln zeigt: jede eigene Reise mit ihren Fotos, die Routine-Besuche im Ortsalbum ihrer
+    Stadt, die Frage, wo sie verlangt ist, das Zuhause am Wohnort, seine Fotos „zu Hause“."""
+    reisen, orte = [], defaultdict(set)
+    for i in w.reihe:
+        x = w.soll[i]
+        sauber = set(x['required_clean_members'])
+        if x['decision'] == 'own_trip' and sauber:
+            reisen.append({'kind': 'trip', 'members': sorted(sauber)})
+        elif x['decision'].startswith('routine_city'):
+            orte[w.ort[i]] |= sauber
+    alben = [{'kind': 'placeCollection(AlbumistCore.PlaceLevel.locality)', 'members': sorted(m)} for m in orte.values()]
+    fragen = [{'members': sorted(w.soll[i]['required_clean_members'])} for i in w.reihe
+              if w.soll[i]['question'] == 'required']
+    heim = w.assets[sorted(w.heim & w.mit_ort)[0]]['location']
+    return {'proposals': reisen + alben, 'questions': fragen, 'home_ids': sorted(w.heim & w.mit_ort),
+            'home': {'mode': 'confirmed' if modus == 'zuhause' else 'automatic',
+                     'detected': {'lat': heim['lat'], 'lon': heim['lon']}}}
+
+
+def funde(w, beob: dict, modus: str = 'auto') -> set:
+    return {(p[3].get('art', p[0]) if p[0] in ('ROUTINE', 'FRAGE') else p[0]) for p in A.pruefen(w, beob, modus)
+            if p[2] == 'FINDING'}
+
+
+def unbestimmt(w, beob: dict, modus: str = 'auto') -> list:
+    return [p for p in A.pruefen(w, beob, modus) if p[2] == 'UNBESTIMMT']
+
+
+def reise_von(beob: dict, members: set) -> dict:
+    return next(p for p in beob['proposals'] if p['kind'] == 'trip' and set(p['members']) & members)
+
+
+class Pins(unittest.TestCase):
+    def test_gepinnter_generator_laedt(self):
+        self.assertEqual(PINS, A.PINS)
+        self.assertEqual(len(BEISPIELE), 20)
+
+    def test_veraenderter_generator_bricht_ab(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            kopie = Path(tmp) / 'generator-v2'
+            shutil.copytree(PFAD, kopie)
+            with open(kopie / 'generator_r3.py', 'a') as datei:
+                datei.write('\n# anders\n')
+            with self.assertRaisesRegex(A.Abbruch, 'PIN generator_r3.py'):
+                A.generator_laden(kopie)
+        A.generator_laden(PFAD)  # wieder der gepinnte für die übrigen Tests
+
+    def test_zonen_stimmen_mit_der_uhr_des_generators(self):
+        self.assertEqual(A.zonen_pruefen(G), len(G.PLACES) * G.N)
+
+    def test_beispiele_werden_nachgerechnet(self):
+        welt(0)
+        falsch = copy.deepcopy(BEISPIELE)
+        falsch[0]['truth_sha256'] = '0' * 64
+        with self.assertRaisesRegex(A.Abbruch, 'Seed 0 weicht'):
+            A.erzeugen(G, falsch, 0)
+
+
+class Eingabe(unittest.TestCase):
+    def test_swift_sieht_keine_wahrheit_und_jede_zone(self):
+        library, truth, w = welt(69)
+        daten = json.loads(A.eingabe(G, library))
+        self.assertNotIn('truth', daten)
+        self.assertNotIn('provenance', daten)
+        self.assertEqual([a['id'] for a in daten['assets']], [a['id'] for a in library['assets']])
+        for a in daten['assets']:
+            if a['location'] is not None:
+                self.assertEqual(a['location']['timezone'], A.zone(G, a['location']))
+        self.assertNotIn('timezone', json.dumps(library['assets'][0]))
+
+    def test_fall_und_manifest_mit_serien(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            faelle, _ = A.schreiben(G, BEISPIELE, [69, 4], Path(tmp) / 'eingabe')
+            manifest = json.loads((Path(tmp) / 'eingabe' / 'manifest.json').read_bytes())
+            # seed 4 (semester) hat zwei Wohnorte: nur ohne Antwort
+            self.assertEqual([f['case'] for f in faelle], ['a141-69-auto', 'a141-69-zuhause', 'a141-4-auto'])
+            for f, m in zip(faelle, manifest['cases']):
+                self.assertEqual(m['bursts'], f['fixture'] + '.bursts')
+                serien = (Path(tmp) / 'eingabe' / 'fixtures' / (m['bursts'] + '.json')).read_bytes()
+                self.assertEqual(A.sha256(serien), m['bursts_sha256'])
+                self.assertEqual(json.loads(serien)['library_sha256'], m['fixture_sha256'])
+            self.assertIsNone(manifest['cases'][0]['confirmed_home'])
+            self.assertIn('timezone', manifest['cases'][1]['confirmed_home'])
+
+
+class Regeln(unittest.TestCase):
+    def test_perfekte_app_hat_keinen_fund(self):
+        for seed in (69, 10):
+            library, truth, w = welt(seed)
+            for modus in ('auto', 'zuhause'):
+                self.assertEqual(funde(w, perfekt(w, modus), modus), set(), (seed, modus))
+
+    def test_jede_art_von_fund(self):
+        library, truth, w = welt(69)
+        e = {i: set(w.soll[i]['required_clean_members']) for i in w.reihe}
+        faelle = {}
+        b = perfekt(w)
+        b['proposals'] = [p for p in b['proposals'] if not set(p['members']) & e['s-e5']]
+        faelle['REISE_FEHLT'] = b
+        b = perfekt(w)
+        r = reise_von(b, e['s-e5'])
+        teile = sorted(r['members'])
+        r['members'] = teile[:10]
+        b['proposals'].append({'kind': 'trip', 'members': teile[10:]})
+        faelle['REISE_GETEILT'] = b
+        b = perfekt(w)
+        reise_von(b, e['s-e5'])['members'].pop()
+        faelle['REISE_UNVOLLSTAENDIG'] = b
+        b = perfekt(w)
+        reise_von(b, e['s-e8'])['members'] += sorted(e['s-e5'])  # Foto zu Hause dazwischen
+        faelle['REISEN_VERMISCHT'] = b
+        b = perfekt(w)
+        reise_von(b, e['s-e5'])['members'].append(sorted(w.heim & w.mit_ort)[0])
+        faelle['HEIMFOTO_IN_REISE'] = b
+        b = perfekt(w)
+        b['home_ids'].append(sorted(e['s-e5'])[0])
+        faelle['REISEFOTO_ZUHAUSE'] = b
+        b = perfekt(w)
+        b['questions'] = []
+        faelle['FRAGE_FEHLT'] = b
+        b = perfekt(w)
+        b['questions'].append({'members': sorted(e['s-e4'])})
+        faelle['FRAGE_UNERWARTET'] = b
+        b = perfekt(w)
+        b['proposals'] = [p for p in b['proposals'] if p['kind'] == 'trip'] + [{'kind': 'trip', 'members': sorted(e['s-e3'])}]
+        faelle['ROUTINE_ALS_REISE'] = b
+        b = perfekt(w)
+        b['home']['detected'] = dict(w.reisen['s-e5']['destination'])
+        faelle['ZUHAUSE'] = b
+        for art, beob in faelle.items():
+            self.assertIn(art, funde(w, beob), art)
+        self.assertEqual(funde(w, faelle['ZUHAUSE'], 'zuhause') - {'ZUHAUSE'}, set())
+
+    def test_zu_kleine_reise_ist_keine_eigene(self):
+        library, truth, w = welt(10)
+        klein = next(i for i in w.reihe if w.soll[i]['decision'] == 'no_own_trip')
+        b = perfekt(w)
+        b['proposals'].append({'kind': 'trip', 'members': sorted(w.soll[klein]['required_clean_members'])})
+        self.assertEqual(funde(w, b), {'EIGENE_REISE_ZU_KLEIN'})
+
+    def test_zwei_aufenthalte_ohne_foto_zu_hause_in_einer_reise(self):
+        library, truth, w = welt(69)
+        self.assertEqual(w.paar('s-e1', 's-e2'), 'ERLAUBT')
+        self.assertEqual(w.paar('s-e5', 's-e8'), 'VERBOTEN')
+        b = perfekt(w)
+        e1, e2 = set(w.soll['s-e1']['required_clean_members']), set(w.soll['s-e2']['required_clean_members'])
+        b['proposals'] = [p for p in b['proposals'] if not set(p['members']) & e2]
+        reise_von(b, e1)['members'] += sorted(e2)
+        b['questions'] = []
+        self.assertEqual(funde(w, b), set())
+        frage = [p for p in unbestimmt(w, b) if p[0] == 'FRAGE']
+        self.assertEqual(len(frage), 4)
+        self.assertIn('3 Ankünfte', frage[0][3]['grund'])
+        # mit Foto zu Hause dazwischen fehlt die Frage wirklich
+        b = perfekt(w)
+        e5, e8 = set(w.soll['s-e5']['required_clean_members']), set(w.soll['s-e8']['required_clean_members'])
+        b['proposals'] = [p for p in b['proposals'] if not set(p['members']) & e8]
+        reise_von(b, e5)['members'] += sorted(e8)
+        b['questions'] = []
+        self.assertEqual(funde(w, b), {'REISEN_VERMISCHT', 'FRAGE_FEHLT'})
+
+    def test_pendeln_und_zwei_wohnorte_bleiben_offen(self):
+        library, truth, w = welt(1)
+        b = perfekt(w)
+        reise_von(b, set(w.soll[w.reihe[0]]['required_clean_members']))['members'] += sorted(w.pendeln)[:3]
+        self.assertIn(('PENDELN', 'UNBESTIMMT'), {(p[0], p[2]) for p in A.pruefen(w, b, 'auto')})
+        library, truth, w = welt(6)
+        self.assertFalse(w.ein_wohnort)
+        b = perfekt(w)
+        b['questions'] = []
+        self.assertEqual(funde(w, b), set())
+
+
+class Kontext(unittest.TestCase):
+    def beob(self, fall: dict, library: dict, w) -> dict:
+        b = perfekt(w, fall['modus'])
+        tage = {a['id']: A.tag_vor_ort(G, a) for a in library['assets'] if A.tag_vor_ort(G, a)}
+        b.update(schema='a148-world-observation/1', app_commit=KOPF, case=fall['case'],
+                 fixture_sha256=fall['fixture_sha256'], evaluation_clock=A.UHR, bursts_sha256=fall['bursts_sha256'],
+                 run={'paused_because': None, 'places_pending_online': 0}, all_ids=[a['id'] for a in library['assets']],
+                 lookups=[], local_days=tage)
+        return b
+
+    def test_kontext_und_bericht(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            faelle, welten_ = A.schreiben(G, BEISPIELE, [69], Path(tmp) / 'eingabe')
+        library, truth, w = welt(69)
+        beob = {f['case']: self.beob(f, library, w) for f in faelle}
+        zeilen = A.auswerten(G, faelle, welten_, beob, KOPF)
+        self.assertEqual([z['urteil'] for z in zeilen], ['PASS', 'PASS'])
+        self.assertEqual([z['kontext'] for z in zeilen], [[], []])
+        falsch = copy.deepcopy(beob)
+        auto = falsch['a141-69-auto']
+        auto['bursts_sha256'] = '0' * 64
+        auto['run']['paused_because'] = 'thermal'
+        erstes = next(iter(auto['local_days']))
+        auto['local_days'][erstes] = '1999-01-01'
+        falsch['a141-69-zuhause']['home']['mode'] = 'automatic'
+        zeilen = A.auswerten(G, faelle, welten_, falsch, KOPF)
+        self.assertEqual(zeilen[0]['kontext'], ['FALSCH_BURSTS_SHA256', 'PAUSIERT', 'TAGE'])
+        self.assertEqual(zeilen[0]['urteil'], 'UNMEASURED')
+        self.assertEqual(zeilen[1]['kontext'], ['ZUHAUSE_MODUS'])
+        ohne = A.auswerten(G, faelle, welten_, {}, KOPF)
+        self.assertEqual(A.zusammenfassen(ohne)['kontext'], {'KEINE_BEOBACHTUNG': 2})
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -90,3 +90,4 @@ Teil 11 (ChatGPTs Regeln R-M4b, R-M6, R-M7, R-M8 und die G3-Welten gegen die App
 Teil 12 (eigene Alben und Ordner des Nutzers, G6): `ALBEN.md`.
 Teil 13 (Umzug, bestätigt, G5): `ZUHAUSE.md`. G9 (Neustart, begrenzter Zugriff, volle Platte) prüfen die Zufallstests im
 App-Repo selbst (`LibraryPropertyTests+Disturbances`).
+Teil 14 (ChatGPTs Generator A141 r3 mit Serien und Zeitzonen durch die App, B3): `A141.md`.
