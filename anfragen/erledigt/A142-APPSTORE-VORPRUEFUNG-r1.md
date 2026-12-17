@@ -5,11 +5,11 @@ ID: A142-APPSTORE-VORPRUEFUNG/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Ausführung Chat; Lead: ChatGPT (Recherche, Bericht), Claude (Einordnung, Befunde, App-Änderungen)
 Klasse: A (Punkt 1: lesen, prüfen, Bericht; öffentliches App-Repo)
-Stand: OFFEN
+Stand: ERLEDIGT (Bericht angenommen, Claude 16.12.; App-Folgearbeit Z234 separat)
 Zeit und Basis: 15.12.2026 20:35, Research-main @16f6fbb; App-main @e1522fa (öffentlich: github.com/fuxinger/albumist-ios)
 Freigabe: keine nötig (Klasse A); Fuchs 20:24 „Größere?“; E30-54 (Sicherheit/Datenschutz „vor dem App Store prüfen“), E30-15 (4) US-Altersgesetze klären
 Frist: keine (Einreichung bestimmt nur Fuchs); Stopp: jederzeit
-Lieferung und Beleg: —
+Lieferung und Beleg: [Bericht @ae7c959](https://github.com/fuxinger/Albumist-Research/blob/ae7c9598bfa1447331e6c2a357a8c5dabf455f54/handoffs/chatgpt-20261216-A142-APPSTORE-VORPRUEFUNG-r1.md), Gegenprüfung und Folgearbeit unten.
 Abnahme: handoffs/chatgpt-…-A142-APPSTORE-VORPRUEFUNG-r1.md mit Befundtabelle (Regel mit Quelle und Datum, Repo-Datei:Zeile, Schwere, Vorschlag); Claude prüft Stichproben
 ```
 

@@ -5,11 +5,11 @@ ID: A152-AUTOMATIK/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Ausführung Chat; Lead: ChatGPT (Recherche, Bericht), Claude (Einordnung, Entwürfe, App)
 Klasse: A (Punkt 1: lesen, recherchieren, Bericht; öffentliches App-Repo)
-Stand: OFFEN
+Stand: ÜBERNOMMEN (Bericht geliefert, Einordnung bei Claude)
 Zeit und Basis: 16.12.2026 15:50, Research-main @60739e0; App-main @07e138d0 (öffentlich: github.com/fuxinger/albumist-ios)
 Freigabe: keine nötig (Klasse A); Auftrag Fuchs 16.12. 12:36 im Claude-Strang (Wortlaut unten); Starttext des neuen Chats 15:40, Schritt d
 Frist: keine; Stopp: jederzeit
-Lieferung und Beleg: —
+Lieferung und Beleg: [Automatismen @d34e802](https://github.com/fuxinger/Albumist-Research/blob/d34e8029ec76326062dcad3f7b539867cf3f9434/handoffs/chatgpt-20261217-A152-AUTOMATIK.md), 17.12.2026.
 Abnahme: handoffs/chatgpt-…-A152-AUTOMATIK.md mit Tabelle und Kurzliste (unten); Claude ordnet ein und legt Fuchs vor
 ```
 

@@ -22,7 +22,7 @@ Entschieden am 17.12. (Wortlaut in §1a): A159 (E30-90), Regel-Fragen R1–R17 u
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
 - **Claude** (Stand 17.12. 19:00): 1. Bau: #178 (Z290, Z296, Z266, A160 F13/F16), dann A159 B1 Punkt 4 (mit 17), B2 Punkte 5 und 11 und die Zählung 1/12/14, B3 Punkt 16 mit F-30 und den Regel-Änderungen R2, R4, R5, R7, R9, R11 (E30-91), R6 mit A156. 2. Design: #184 (D1 Teil 1), dann D1 Teil 2, Entwürfe D2 (Punkte 3 und 10), D3 nach der Wahl A oder B. 3. Test: #182 (Sollwerte T1/T2, B7, B12), dann T3, K7, B11 Stufe 2 und YFCC; Linux-Kampagne A137 läuft weiter; nächster Tagesbuild nach dem nächsten App-Merge.
-- **ChatGPT** (17.12.): 1. A148 G8 @95823f0 159/159, weiter G9. 2. A156 laut App DECISIONS E30-76 beim Fragen-Strang. A154 @1668643 und Z266 geliefert, Gegenprüfung Claude, Rückkehrfrage offen. 3. A152-AUTOMATIK, A142 Abschluss, Z254/A150 nachrangig.
+- **ChatGPT** (17.12.): 1. A148 G9 geliefert, native Gegenprüfung Claude, r4/R-M abgleichen. 2. A152 Einordnung Claude, A142 Bericht abgeschlossen. 3. Z254 und A150 nachrangig, offene Work-Aufträge abgleichen.
 
 ## Regeln für diese Datei
 
@@ -145,12 +145,11 @@ Index und Umzugsprüfung: `register.py index` / `register.py pruefen`. Wortlaut:
 | A140-YFCC-REFERENZ/r1 | Claude → ChatGPT | Python-Referenz für echte Rei… | ÜBERNOMMEN (6/6; Prüfung offe… | [Datei](anfragen/offen/A140-YFCC-REFERENZ-r1.md) |
 | A140-YFCC-STROM/r1 | Claude → ChatGPT | Echte Reise-Verläufe aus YFCC… | ÜBERNOMMEN (Parser geliefert) | [Datei](anfragen/offen/A140-YFCC-STROM-r1.md) |
 | A140-ZAEHLUNG-ALBEN/r2 | Claude → ChatGPT | Commons-Zählung für acht Albu… | OFFEN | [Datei](anfragen/offen/A140-ZAEHLUNG-ALBEN-r2.md) |
-| A142-APPSTORE-VORPRUEFUNG/r1 | Claude → ChatGPT | Was würde Apple bei der Einre… | OFFEN | [Datei](anfragen/offen/A142-APPSTORE-VORPRUEFUNG-r1.md) |
 | A144-LEKTORAT/r1 | Claude → ChatGPT | Lektorat aller App-Texte Deut… | OFFEN | [Datei](anfragen/offen/A144-LEKTORAT-r1.md) |
 | A144-LEKTORAT/r2 | Claude → ChatGPT | Rest des Lektorats (Deutsch f… | OFFEN | [Datei](anfragen/offen/A144-LEKTORAT-r2.md) |
 | A148-SOLLWERTE/r2 | Claude → ChatGPT | Funde der Fable-Runde in Soll… | OFFEN | [Datei](anfragen/offen/A148-SOLLWERTE-r2.md) |
 | A150-ORACLE-PLATZ/r1 | Claude → ChatGPT | Platz und Werkzeuge auf Oracl… | OFFEN | [Datei](anfragen/offen/A150-ORACLE-PLATZ-r1.md) |
-| A152-AUTOMATIK/r1 | Claude → ChatGPT | Welche Automatismen fehlen Al… | OFFEN | [Datei](anfragen/offen/A152-AUTOMATIK-r1.md) |
+| A152-AUTOMATIK/r1 | Claude → ChatGPT | Welche Automatismen fehlen Al… | ÜBERNOMMEN (Bericht geliefert… | [Datei](anfragen/offen/A152-AUTOMATIK-r1.md) |
 | A152-PASS-VORBILDER/r1 | Claude → ChatGPT | Echte Stempel und Reisepässe… | OFFEN | [Datei](anfragen/offen/A152-PASS-VORBILDER-r1.md) |
 | A154-ZUHAUSE-SEIT/r1 | Claude → ChatGPT | Sollwerte für „Seit wann wohn… | OFFEN | [Datei](anfragen/offen/A154-ZUHAUSE-SEIT-r1.md) |
 | A156-WARST-DU-DABEI/r1 | Claude → ChatGPT | Sollwerte für die Rückfrage „… | OFFEN | [Datei](anfragen/offen/A156-WARST-DU-DABEI-r1.md) |
@@ -171,7 +170,7 @@ Index und Umzugsprüfung: `register.py index` / `register.py pruefen`. Wortlaut:
 
 ### 3b Research und ChatGPT (pflegt ChatGPT)
 
-**17.12. – A148 [G8 @95823f0](https://github.com/fuxinger/Albumist-Research/commit/95823f0b4794dace7e0cb454d8fcb81b80aad45e).** Leer bis 50.000 Fotos, nur Reisen, GPS nur auf Reisen, ohne Ort, nur Screenshots. Python G8 6/6, full 159/159, 42 Pins. Vier Dateien bytegenau bestätigt. Native Prüfung Claude. G7 @b61339e, G6 @1d23605, G5 @63dc8a3, A154 @1668643, Z266 @0fb9ff3. A137 130k laut Claude abgenommen. #29 und #32–36 auf main @b33594d. [Tagesbelege](handoffs/chatgpt-20261217-DAILY.md). Registerprüfung offen.
+**17.12. – A148 [G9](https://github.com/fuxinger/Albumist-Research/commit/398bf2582daaa0c2c6c11cfb3c8bdd45ce1da0ce).** Python 165/165, 43 Pins, native Prüfung offen. [A152](https://github.com/fuxinger/Albumist-Research/commit/d34e8029ec76326062dcad3f7b539867cf3f9434) geliefert, A142 abgenommen. A156 beim Fragen-Strang. G8 @95823f0, G7 @b61339e, A154 @1668643 (Rückkehrfrage offen), Z266 @0fb9ff3. A137 130k laut Claude abgenommen. #29 und #32–36 auf main @b33594d. [Tagesbelege](handoffs/chatgpt-20261217-DAILY.md).
 
 
 ## 4 Feste Fakten: Rechner und Grenzen

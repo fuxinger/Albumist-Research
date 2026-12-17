@@ -33,3 +33,9 @@
 Python G8 6/6, full 159/159 mit 42 Pins, leer bis 50.000 Fotos. Test, Starter, Rohbericht und Übergabe auf dem Zweig bytegenau bestätigt. Native Prüfung offen. A156 laut App docs/DECISIONS.md E30-76 beim Fragen-Strang, kein zweiter Sollwert. Weiter G9.
 
 - 20:34 MEZ — A135: Kopie 1, nichts offen
+
+## 17.12. – A148 G9, A152 und A142
+
+- [G9](https://github.com/fuxinger/Albumist-Research/commit/398bf2582daaa0c2c6c11cfb3c8bdd45ce1da0ce) mit neun Ablaufvarianten und synthetischen Gegenproben. 165/165 im Python-Vollprofil, 43 Pins. Keine native Messung.
+- [A152](https://github.com/fuxinger/Albumist-Research/blob/d34e8029ec76326062dcad3f7b539867cf3f9434/handoffs/chatgpt-20261217-A152-AUTOMATIK.md) mit neun Prüfungen und fünf Empfehlungen. Claude ordnet ein. E30-80 und bestehende Kurzbefehle berücksichtigt.
+- A142 @ae7c959 nach Claudes Abnahme archiviert. Das betrifft den Bericht, keine App-Store-Freigabe. App-Nacharbeit Z234 separat.
