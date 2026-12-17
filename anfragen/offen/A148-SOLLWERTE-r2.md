@@ -5,11 +5,11 @@ ID: A148-SOLLWERTE/r2
 Revision: r2; ersetzt: A148-SOLLWERTE/r1 (geliefert in Teil 1–4, vom Test-Strang abgenommen in PR #27, übernommen @c4dcaf7)
 Von → an: Claude → ChatGPT; Ausführung Chat; Lead: Claude (A148 gesamt, Swift-Seite beim Test-Strang), ChatGPT (Referenz, Sollwerte, Python-Werkzeuge, Generator A141)
 Klasse: A (Sollwerte, Tests und Simulationen mit ausgedachten Daten in der eigenen Arbeitsumgebung, ohne externe Jobs)
-Stand: OFFEN
+Stand: ÜBERNOMMEN (R2/R8 geliefert, Gegenprüfung offen, 17.12.2026)
 Zeit und Basis: 16.12.2026 05:40, Research-main @180ab32; App-main @b675737 (App-Code wie ad53a7e)
 Freigabe: keine nötig (Klasse A; E30-63); Anlass Fuchs 16.12. 04:27 „Ja, Fable für A148“ (E30-68, Wortlaut in §1a)
 Frist: keine; Teil 1 zuerst; Stopp: jederzeit
-Lieferung und Beleg: (trägt der Empfänger ein)
+Lieferung und Beleg: [3258ccc](https://github.com/fuxinger/Albumist-Research/commit/3258cccacfd3f76e3dade930f87e04e4fa9efacd) · [PR-Prüfung](https://github.com/fuxinger/Albumist-Research/blob/5c49da456685cbc16f98577fa333112ba3d712ab/handoffs/chatgpt-20261217-A148-PR31-37-38.md)
 Abnahme: Commit auf chatgpt/* mit Eigenschaften und Tests (grün und gezielt rot) und Generator-Plan; Claude prüft nur die neuen Teile (E30-66)
 ```
 

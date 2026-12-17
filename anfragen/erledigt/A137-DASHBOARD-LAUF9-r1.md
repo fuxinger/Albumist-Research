@@ -5,11 +5,11 @@ ID: A137-DASHBOARD-LAUF9/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Ausführung Work (vorbereitet); Lead: ChatGPT (Dashboard)
 Klasse: A (E30-63: Auswertung fertiger kostenloser Läufe, nur kompakte Ergebnisdateien, eigener Zweig)
-Stand: OFFEN
+Stand: ERLEDIGT (Läufe 6, 7 und 9 geprüft, 17.12.2026)
 Zeit und Basis: 16.12.2026 06:20, Research-main @0ee2711
 Freigabe: keine nötig (E30-63); Fuchs 16.12. 06:07 im Claude-Strang „Gib work noch was“
 Frist: keine; Stopp: jederzeit
-Lieferung und Beleg: —
+Lieferung und Beleg: [PR #29](https://github.com/fuxinger/Albumist-Research/pull/29)
 Abnahme: PR auf chatgpt/* wie Lauf 8 (@082f51d, @8719ac1); Claude prüft eine Runde (Digests, Blöcke, Summen)
 ```
 

@@ -5,11 +5,11 @@ ID: A137-Z266-SOLLWERT/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Ausführung Chat; Lead: ChatGPT (Sollwert, Referenz), Claude (Kerntest und Fix im Bau)
 Klasse: A (Punkt 1 und 2: lesen, Sollwerte mit synthetischen Daten)
-Stand: OFFEN
+Stand: ERLEDIGT (Sollwerte geprüft, App-Umsetzung separat, 17.12.2026)
 Zeit und Basis: 16.12.2026 18:10, Research-main @e2496bf; App-main @4c2edb0b; R1-Tabelle kampagnen/linux/referenz-v1/A137-R1-R2-SOLL.md (Zweig chatgpt/a137-r1-r2-sollwerte-20261215 @240bf93); H5 mit Nachtrag E30-72 @8c688aa (Zweig chatgpt/a137-kampagnen-port-20261215)
 Freigabe: keine nötig (Klasse A); was die App tun soll, entscheidet Fuchs (E30-68, E30-69)
 Frist: keine; Rang: als Nächstes nach Punkt 2 von A137-REFERENZ-KAMPAGNE/r1 (geliefert 17:54, @8c688aa: „Ohne Heimbeleg bleibt Trennung ungemessen“; genau diese Lücke schließt diese Anfrage), vor A148; Stopp: jederzeit
-Lieferung und Beleg: —
+Lieferung und Beleg: [0fb9ff3](https://github.com/fuxinger/Albumist-Research/commit/0fb9ff36c7208ff562491b85b73f742dc7902952)
 Abnahme: Sollwert mit Begründung aus Fuchs' Wortlaut E30-58 als Commit auf chatgpt/*; ist der Wortlaut nicht eindeutig, stattdessen eine Frage an Fuchs mit Empfehlung
 ```
 

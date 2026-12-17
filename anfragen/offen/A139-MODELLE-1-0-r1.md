@@ -5,11 +5,11 @@ ID: A139-MODELLE-1-0/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Ausführung Chat; Lead: ChatGPT (Forschung, Protokoll, Modell-Arme), Claude (App-Einordnung, Apple-Arm)
 Klasse: A für Schritt 1 (Protokoll, öffentliche Daten, lokale Rechnung); Kaggle-Läufe nach R-FORSCHUNG/r1, sonst Fuchs' Wort mit ID im Chat; Apple-Arm auf einem Mac = Klasse B (Claude fragt Fuchs mit ID)
-Stand: ÜBERNOMMEN (r3 zur Gegenprüfung)
+Stand: ÜBERNOMMEN (r6 geprüft, qualifizierte A140-Gruppen fehlen)
 Zeit und Basis: 15.12.2026 16:35, App-main @398df90 (öffentlich), Research-main @673bf9d
 Freigabe: Fuchs 15.12. 16:22 im Claude-Strang (E30-57, Karten-Tipp „Auch eigene KI-Modelle prüfen“); externe Läufe siehe Klasse
 Frist: Schritt 1 vor dem nächsten Kaggle- oder Mac-Lauf; Stopp: jederzeit
-Lieferung und Beleg: [r3 @12831d5](https://github.com/fuxinger/Albumist-Research/blob/12831d52b28d2d74a367f1cd30cc728730d2f699/governance/A139_MODELLE_1_0_PROTOKOLL_R3_20261215.md); S-1–S-6, M-Punkte; 23 feste Album-Labels, 8 neue Zählungen noch offen; kein Freeze.
+Lieferung und Beleg: [r6 und Mengenprüfung 23/23](https://github.com/fuxinger/Albumist-Research/commit/5ff0e87c330ede8d068120da6c4d1f96cb3e43c8) · Gegenprüfung r6 unten · [Drei Engpässe](https://github.com/fuxinger/Albumist-Research/commit/45ed7ed6454ce89cf2f3ff079fe1987af1b82c47)
 Abnahme: Protokoll als Commit unter governance/ oder research/; Claude prüft eine Runde; danach Läufe; am Ende Bericht mit Empfehlung „bleibt bei Apple“ oder „Ausnahme-Entwurf für Fuchs“
 ```
 

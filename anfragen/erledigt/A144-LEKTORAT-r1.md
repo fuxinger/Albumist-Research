@@ -5,11 +5,11 @@ ID: A144-LEKTORAT/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Ausführung Work (vorbereitet); Lead: ChatGPT (Lektorat, Bericht), Claude (Prüfung, Übernahme in die App)
 Klasse: A (Punkt 1: lesen, prüfen, Bericht; öffentliches App-Repo)
-Stand: OFFEN
+Stand: ERSETZT (Teillieferung abgenommen, Fortsetzung in r2, 17.12.2026)
 Zeit und Basis: 16.12.2026 17:30, Research-main @8deede4; App-main @fbc679f4 (App-Code wie 07e138d0; öffentlich: github.com/fuxinger/albumist-ios)
 Freigabe: keine nötig (Klasse A, E30-63); Fuchs 16.12. 01:50 (Claude-Strang) „Die Texte sind teilweise nicht verständlich und zu viel auch die Grammatik fkyne ich fragwürdig. Wir müssen da die höchste Stufe erreichen.“; Fuchs 16.12. 17:17 „Noch was für work?“; E30-66
 Frist: keine; Stopp: jederzeit
-Lieferung und Beleg: —
+Lieferung und Beleg: [PR #35](https://github.com/fuxinger/Albumist-Research/pull/35)
 Abnahme: PR von einem chatgpt/*-Zweig mit handoffs/chatgpt-20261216-A144-LEKTORAT-r1.md (Grundsätze, Glossar, Zahlen) und einer Tabelle je Text als JSON oder CSV; Claude prüft Stichproben und bringt das Ergebnis über die Tore in die App
 ```
 
