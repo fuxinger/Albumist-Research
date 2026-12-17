@@ -1,0 +1,451 @@
+{
+  "data_class": "synthetic",
+  "groups": {
+    "F12": {
+      "exit_code": 0,
+      "expected": 14,
+      "stderr": "test_city_two_visits_and_not_home (test_proposal_facts.Facts.test_city_two_visits_and_not_home) ... ok\ntest_controlled_positive (test_proposal_facts.Facts.test_controlled_positive) ... ok\ntest_country_unique_max (test_proposal_facts.Facts.test_country_unique_max) ... ok\ntest_cover_and_reason (test_proposal_facts.Facts.test_cover_and_reason) ... ok\ntest_date_both_edges_and_missing (test_proposal_facts.Facts.test_date_both_edges_and_missing) ... ok\ntest_inferred_reason_absence_is_not_missing_projection (test_proposal_facts.Facts.test_inferred_reason_absence_is_not_missing_projection) ... ok\ntest_missing_optional_not_empty (test_proposal_facts.Facts.test_missing_optional_not_empty) ... ok\ntest_optional_screenshot_and_duplicate (test_proposal_facts.Facts.test_optional_screenshot_and_duplicate) ... ok\ntest_reject_bad_bindings_and_members (test_proposal_facts.Facts.test_reject_bad_bindings_and_members) ... ok\ntest_reject_boolean_count_and_overlapping_optional (test_proposal_facts.Facts.test_reject_boolean_count_and_overlapping_optional) ... ok\ntest_required_gps (test_proposal_facts.Facts.test_required_gps) ... ok\ntest_same_folder_name_collision (test_proposal_facts.Facts.test_same_folder_name_collision) ... ok\ntest_trip_folder_shape_even_if_country_unmeasured (test_proposal_facts.Facts.test_trip_folder_shape_even_if_country_unmeasured) ... ok\ntest_uncontrolled_and_missing_witnesses (test_proposal_facts.Facts.test_uncontrolled_and_missing_witnesses) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.007s\n\nOK\n",
+      "stdout": "{\"errors\": 0, \"expected_failures\": 0, \"failures\": 0, \"planned\": 14, \"run\": 14, \"skipped\": 0, \"unexpected_successes\": 0}\n",
+      "summary": {
+        "errors": 0,
+        "expected_failures": 0,
+        "failures": 0,
+        "planned": 14,
+        "run": 14,
+        "skipped": 0,
+        "unexpected_successes": 0
+      }
+    },
+    "G1": {
+      "exit_code": 0,
+      "expected": 6,
+      "stderr": "test_distinct_named_control (test_generator_g1_unnamed.Unnamed.test_distinct_named_control) ... ok\ntest_missing_merged_or_partial_trip (test_generator_g1_unnamed.Unnamed.test_missing_merged_or_partial_trip) ... ok\ntest_no_city_fallback (test_generator_g1_unnamed.Unnamed.test_no_city_fallback) ... ok\ntest_repin_wrong_lookup (test_generator_g1_unnamed.Unnamed.test_repin_wrong_lookup) ... ok\ntest_three_separate_trips (test_generator_g1_unnamed.Unnamed.test_three_separate_trips) ... ok\ntest_unknown_context (test_generator_g1_unnamed.Unnamed.test_unknown_context) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.023s\n\nOK\n",
+      "stdout": "{\"errors\": 0, \"expected_failures\": 0, \"failures\": 0, \"planned\": 6, \"run\": 6, \"skipped\": 0, \"unexpected_successes\": 0}\n",
+      "summary": {
+        "errors": 0,
+        "expected_failures": 0,
+        "failures": 0,
+        "planned": 6,
+        "run": 6,
+        "skipped": 0,
+        "unexpected_successes": 0
+      }
+    },
+    "G10": {
+      "exit_code": 0,
+      "expected": 18,
+      "stderr": "test_both_worlds (test_generator_g10_dst.ClockWitness.test_both_worlds) ... ok\ntest_fall_distinct_instants (test_generator_g10_dst.ClockWitness.test_fall_distinct_instants) ... ok\ntest_missing_and_duplicate_events (test_generator_g10_dst.ClockWitness.test_missing_and_duplicate_events) ... ok\ntest_repin_wrong_offset (test_generator_g10_dst.ClockWitness.test_repin_wrong_offset) ... ok\ntest_spring_gap (test_generator_g10_dst.ClockWitness.test_spring_gap) ... ok\ntest_wrong_wall (test_generator_g10_dst.ClockWitness.test_wrong_wall) ... ok\ntest_bad_parameters (test_generator_g10_sparse_home.SparseHome.test_bad_parameters) ... ok\ntest_four_strata (test_generator_g10_sparse_home.SparseHome.test_four_strata) ... ok\ntest_photo_free_home_still_home (test_generator_g10_sparse_home.SparseHome.test_photo_free_home_still_home) ... ok\ntest_repin_home_relabel_rejected (test_generator_g10_sparse_home.SparseHome.test_repin_home_relabel_rejected) ... ok\ntest_spacing_is_visit_start_to_start (test_generator_g10_sparse_home.SparseHome.test_spacing_is_visit_start_to_start) ... ok\ntest_timeline_and_event_mutations (test_generator_g10_sparse_home.SparseHome.test_timeline_and_event_mutations) ... ok\ntest_alias_and_missing_event (test_generator_g10_boundary.Boundary.test_alias_and_missing_event) ... ok\ntest_changed_lookup_not_order_pair (test_generator_g10_boundary.Boundary.test_changed_lookup_not_order_pair) ... ok\ntest_four_worlds (test_generator_g10_boundary.Boundary.test_four_worlds) ... ok\ntest_independent_physical_identity (test_generator_g10_boundary.Boundary.test_independent_physical_identity) ... ok\ntest_order_pairs (test_generator_g10_boundary.Boundary.test_order_pairs) ... ok\ntest_repin_wrong_label (test_generator_g10_boundary.Boundary.test_repin_wrong_label) ... ok\n\n----------------------------------------------------------------------\nRan 18 tests in 0.018s\n\nOK\n",
+      "stdout": "{\"errors\": 0, \"expected_failures\": 0, \"failures\": 0, \"planned\": 18, \"run\": 18, \"skipped\": 0, \"unexpected_successes\": 0}\n",
+      "summary": {
+        "errors": 0,
+        "expected_failures": 0,
+        "failures": 0,
+        "planned": 18,
+        "run": 18,
+        "skipped": 0,
+        "unexpected_successes": 0
+      }
+    },
+    "G2": {
+      "exit_code": 0,
+      "expected": 5,
+      "stderr": "test_alias_or_actor_relabel_rejected (test_generator_g2_travel.TravelWitnesses.test_alias_or_actor_relabel_rejected) ... ok\ntest_exact_reserve_bracket (test_generator_g2_travel.TravelWitnesses.test_exact_reserve_bracket) ... ok\ntest_home_and_shared (test_generator_g2_travel.TravelWitnesses.test_home_and_shared) ... ok\ntest_missing_metadata_and_assignment (test_generator_g2_travel.TravelWitnesses.test_missing_metadata_and_assignment) ... ok\ntest_zero_through_four_blank_days (test_generator_g2_travel.TravelWitnesses.test_zero_through_four_blank_days) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.012s\n\nOK\n",
+      "stdout": "{\"errors\": 0, \"expected_failures\": 0, \"failures\": 0, \"planned\": 5, \"run\": 5, \"skipped\": 0, \"unexpected_successes\": 0}\n",
+      "summary": {
+        "errors": 0,
+        "expected_failures": 0,
+        "failures": 0,
+        "planned": 5,
+        "run": 5,
+        "skipped": 0,
+        "unexpected_successes": 0
+      }
+    },
+    "G3": {
+      "exit_code": 0,
+      "expected": 4,
+      "stderr": "test_majority_changes (test_generator_g3_route.RoundTrip.test_majority_changes) ... ok\ntest_one_proposal (test_generator_g3_route.RoundTrip.test_one_proposal) ... ok\ntest_preflight (test_generator_g3_route.RoundTrip.test_preflight) ... ok\ntest_tie_is_unmeasured (test_generator_g3_route.RoundTrip.test_tie_is_unmeasured) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.031s\n\nOK\n",
+      "stdout": "{\"errors\": 0, \"expected_failures\": 0, \"failures\": 0, \"planned\": 4, \"run\": 4, \"skipped\": 0, \"unexpected_successes\": 0}\n",
+      "summary": {
+        "errors": 0,
+        "expected_failures": 0,
+        "failures": 0,
+        "planned": 4,
+        "run": 4,
+        "skipped": 0,
+        "unexpected_successes": 0
+      }
+    },
+    "G4": {
+      "exit_code": 0,
+      "expected": 12,
+      "stderr": "test_eight_year_weekends_stay_separate (test_generator_g4_years.MultiYear.test_eight_year_weekends_stay_separate) ... ok\ntest_literal_worlds (test_generator_g4_years.MultiYear.test_literal_worlds) ... ok\ntest_missing_and_duplicate_events_rejected (test_generator_g4_years.MultiYear.test_missing_and_duplicate_events_rejected) ... ok\ntest_mutated_expectation_rejected (test_generator_g4_years.MultiYear.test_mutated_expectation_rejected) ... ok\ntest_repin_shifted_episode_rejected (test_generator_g4_years.MultiYear.test_repin_shifted_episode_rejected) ... ok\ntest_window_across_calendar_years (test_generator_g4_years.MultiYear.test_window_across_calendar_years) ... ok\ntest_mutated_timeline_and_events (test_generator_g4_residence.Residence.test_mutated_timeline_and_events) ... ok\ntest_no_invented_confirmation (test_generator_g4_residence.Residence.test_no_invented_confirmation) ... ok\ntest_repin_relabel_rejected (test_generator_g4_residence.Residence.test_repin_relabel_rejected) ... ok\ntest_return_vs_move (test_generator_g4_residence.Residence.test_return_vs_move) ... ok\ntest_three_worlds (test_generator_g4_residence.Residence.test_three_worlds) ... ok\ntest_unknown_world (test_generator_g4_residence.Residence.test_unknown_world) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 0.024s\n\nOK\n",
+      "stdout": "{\"errors\": 0, \"expected_failures\": 0, \"failures\": 0, \"planned\": 12, \"run\": 12, \"skipped\": 0, \"unexpected_successes\": 0}\n",
+      "summary": {
+        "errors": 0,
+        "expected_failures": 0,
+        "failures": 0,
+        "planned": 12,
+        "run": 12,
+        "skipped": 0,
+        "unexpected_successes": 0
+      }
+    },
+    "G5": {
+      "exit_code": 0,
+      "expected": 60,
+      "stderr": "test_literal_trace (test_generator_g5_answers.Answers.test_literal_trace) ... ok\ntest_missing_context_or_action (test_generator_g5_answers.Answers.test_missing_context_or_action) ... ok\ntest_no_lost_or_hidden_after_restart (test_generator_g5_answers.Answers.test_no_lost_or_hidden_after_restart) ... ok\ntest_observed_missing_prompt (test_generator_g5_answers.Answers.test_observed_missing_prompt) ... ok\ntest_revocation_does_not_invent_home (test_generator_g5_answers.Answers.test_revocation_does_not_invent_home) ... ok\ntest_wrong_target_or_plan (test_generator_g5_answers.Answers.test_wrong_target_or_plan) ... ok\ntest_ignored_photo_reappears (test_generator_g5_preferences.Preferences.test_ignored_photo_reappears) ... ok\ntest_incomplete_or_unbound_trace (test_generator_g5_preferences.Preferences.test_incomplete_or_unbound_trace) ... ok\ntest_literal_traces (test_generator_g5_preferences.Preferences.test_literal_traces) ... ok\ntest_missing_precondition (test_generator_g5_preferences.Preferences.test_missing_precondition) ... ok\ntest_plan_and_unknown_members (test_generator_g5_preferences.Preferences.test_plan_and_unknown_members) ... ok\ntest_rejected_proposal_reappears (test_generator_g5_preferences.Preferences.test_rejected_proposal_reappears) ... ok\ntest_confirm_or_add (test_generator_g5_home.Home.test_confirm_or_add) ... ok\ntest_decision_lost (test_generator_g5_home.Home.test_decision_lost) ... ok\ntest_initial_state_unbound (test_generator_g5_home.Home.test_initial_state_unbound) ... ok\ntest_missing_evidence (test_generator_g5_home.Home.test_missing_evidence) ... ok\ntest_travel_reappears_or_place_loses_members (test_generator_g5_home.Home.test_travel_reappears_or_place_loses_members) ... ok\ntest_wrong_target_and_unknown_asset (test_generator_g5_home.Home.test_wrong_target_and_unknown_asset) ... ok\ntest_incomplete_or_wrong_boundary (test_generator_g5_workshop.Workshop.test_incomplete_or_wrong_boundary) ... ok\ntest_literal_trace_and_order (test_generator_g5_workshop.Workshop.test_literal_trace_and_order) ... ok\ntest_member_loss_duplicate_or_other_trip_changed (test_generator_g5_workshop.Workshop.test_member_loss_duplicate_or_other_trip_changed) ... ok\ntest_merge_or_reset_lost (test_generator_g5_workshop.Workshop.test_merge_or_reset_lost) ... ok\ntest_split_lost (test_generator_g5_workshop.Workshop.test_split_lost) ... ok\ntest_unbound_initial_state_and_plan (test_generator_g5_workshop.Workshop.test_unbound_initial_state_and_plan) ... ok\ntest_import_on_both_sides (test_generator_g5_workshop_late.LateSplit.test_import_on_both_sides) ... ok\ntest_lost_split_or_other_trip (test_generator_g5_workshop_late.LateSplit.test_lost_split_or_other_trip) ... ok\ntest_repin_wrong_plan_rejected (test_generator_g5_workshop_late.LateSplit.test_repin_wrong_plan_rejected) ... ok\ntest_unmeasured_context_or_wrong_input (test_generator_g5_workshop_late.LateSplit.test_unmeasured_context_or_wrong_input) ... ok\ntest_wrong_side_loss_or_duplicate (test_generator_g5_workshop_late.LateSplit.test_wrong_side_loss_or_duplicate) ... ok\ntest_deleted_album_recreated_or_proposed (test_generator_g5_album_edits.AlbumEdits.test_deleted_album_recreated_or_proposed) ... ok\ntest_emptied_album_refilled_or_planned (test_generator_g5_album_edits.AlbumEdits.test_emptied_album_refilled_or_planned) ... ok\ntest_literal_traces (test_generator_g5_album_edits.AlbumEdits.test_literal_traces) ... ok\ntest_rename_reverted_or_duplicate (test_generator_g5_album_edits.AlbumEdits.test_rename_reverted_or_duplicate) ... ok\ntest_unbound_edit_or_inventory (test_generator_g5_album_edits.AlbumEdits.test_unbound_edit_or_inventory) ... ok\ntest_unrelated_album_and_lost_match (test_generator_g5_album_edits.AlbumEdits.test_unrelated_album_and_lost_match) ... ok\ntest_wrong_plan_or_unknown_asset (test_generator_g5_album_edits.AlbumEdits.test_wrong_plan_or_unknown_asset) ... ok\ntest_disabled_or_restored_area_wrong (test_generator_g5_settings.Settings.test_disabled_or_restored_area_wrong) ... ok\ntest_excluded_photo_still_in_library (test_generator_g5_settings.Settings.test_excluded_photo_still_in_library) ... ok\ntest_exclusion_leaks (test_generator_g5_settings.Settings.test_exclusion_leaks) ... ok\ntest_incomplete_or_wrong_state (test_generator_g5_settings.Settings.test_incomplete_or_wrong_state) ... ok\ntest_invalid_plan_and_unknown_asset (test_generator_g5_settings.Settings.test_invalid_plan_and_unknown_asset) ... ok\ntest_literal_trace (test_generator_g5_settings.Settings.test_literal_trace) ... ok\ntest_invalid_baseline (test_generator_g5_language.Language.test_invalid_baseline) ... ok\ntest_key_drift_or_collision (test_generator_g5_language.Language.test_key_drift_or_collision) ... ok\ntest_lost_choice_or_reopened_proposal (test_generator_g5_language.Language.test_lost_choice_or_reopened_proposal) ... ok\ntest_missing_context_or_action (test_generator_g5_language.Language.test_missing_context_or_action) ... ok\ntest_roundtrip_and_rebuild (test_generator_g5_language.Language.test_roundtrip_and_rebuild) ... ok\ntest_stale_or_mixed_labels (test_generator_g5_language.Language.test_stale_or_mixed_labels) ... ok\ntest_existing_album_and_assets_unchanged (test_generator_g5_proposal_switches.ProposalSwitches.test_existing_album_and_assets_unchanged) ... ok\ntest_off_leak (test_generator_g5_proposal_switches.ProposalSwitches.test_off_leak) ... ok\ntest_restoration_exact_membership (test_generator_g5_proposal_switches.ProposalSwitches.test_restoration_exact_membership) ... ok\ntest_roundtrip (test_generator_g5_proposal_switches.ProposalSwitches.test_roundtrip) ... ok\ntest_unknown_when_context_or_readback_missing (test_generator_g5_proposal_switches.ProposalSwitches.test_unknown_when_context_or_readback_missing) ... ok\ntest_unrelated_long_trips_preserved_and_no_duplicates (test_generator_g5_proposal_switches.ProposalSwitches.test_unrelated_long_trips_preserved_and_no_duplicates) ... ok\ntest_wrong_baseline_and_invalid_plan (test_generator_g5_proposal_switches.ProposalSwitches.test_wrong_baseline_and_invalid_plan) ... ok\ntest_bad_offer_or_effective_month (test_generator_g5_move.PermanentMove.test_bad_offer_or_effective_month) ... ok\ntest_confirm_reanalyze_restart (test_generator_g5_move.PermanentMove.test_confirm_reanalyze_restart) ... ok\ntest_current_or_former_home_applied_to_all_years (test_generator_g5_move.PermanentMove.test_current_or_former_home_applied_to_all_years) ... ok\ntest_equal_counts_wrong_members_and_missing_original (test_generator_g5_move.PermanentMove.test_equal_counts_wrong_members_and_missing_original) ... ok\ntest_incomplete_replay (test_generator_g5_move.PermanentMove.test_incomplete_replay) ... ok\n\n----------------------------------------------------------------------\nRan 60 tests in 0.804s\n\nOK\n",
+      "stdout": "{\"errors\": 0, \"expected_failures\": 0, \"failures\": 0, \"planned\": 60, \"run\": 60, \"skipped\": 0, \"unexpected_successes\": 0}\n",
+      "summary": {
+        "errors": 0,
+        "expected_failures": 0,
+        "failures": 0,
+        "planned": 60,
+        "run": 60,
+        "skipped": 0,
+        "unexpected_successes": 0
+      }
+    },
+    "G6": {
+      "exit_code": 0,
+      "expected": 6,
+      "stderr": "test_missing_approval_and_inventory (test_generator_g6_user_albums.UserAlbums.test_missing_approval_and_inventory) ... ok\ntest_no_extra_members_or_other_changes (test_generator_g6_user_albums.UserAlbums.test_no_extra_members_or_other_changes) ... ok\ntest_repeat_and_undo (test_generator_g6_user_albums.UserAlbums.test_repeat_and_undo) ... ok\ntest_sibling_collision_and_wrong_folder (test_generator_g6_user_albums.UserAlbums.test_sibling_collision_and_wrong_folder) ... ok\ntest_silent_mutation_and_wrong_preview (test_generator_g6_user_albums.UserAlbums.test_silent_mutation_and_wrong_preview) ... ok\ntest_six_worlds (test_generator_g6_user_albums.UserAlbums.test_six_worlds) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 1.030s\n\nOK\n",
+      "stdout": "{\"errors\": 0, \"expected_failures\": 0, \"failures\": 0, \"planned\": 6, \"run\": 6, \"skipped\": 0, \"unexpected_successes\": 0}\n",
+      "summary": {
+        "errors": 0,
+        "expected_failures": 0,
+        "failures": 0,
+        "planned": 6,
+        "run": 6,
+        "skipped": 0,
+        "unexpected_successes": 0
+      }
+    },
+    "G7": {
+      "exit_code": 0,
+      "expected": 6,
+      "stderr": "test_all_originals_and_clean_trip_groups (test_generator_g7_metadata.Metadata.test_all_originals_and_clean_trip_groups) ... ok\ntest_duplicates_both_copies_and_no_home_in_trip (test_generator_g7_metadata.Metadata.test_duplicates_both_copies_and_no_home_in_trip) ... ok\ntest_gps_screenshot_not_optional (test_generator_g7_metadata.Metadata.test_gps_screenshot_not_optional) ... ok\ntest_malformed_dates_and_zero_location_do_not_set_policy (test_generator_g7_metadata.Metadata.test_malformed_dates_and_zero_location_do_not_set_policy) ... ok\ntest_seven_worlds (test_generator_g7_metadata.Metadata.test_seven_worlds) ... ok\ntest_unmeasured_context_or_wrong_clock (test_generator_g7_metadata.Metadata.test_unmeasured_context_or_wrong_clock) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.355s\n\nOK\n",
+      "stdout": "{\"errors\": 0, \"expected_failures\": 0, \"failures\": 0, \"planned\": 6, \"run\": 6, \"skipped\": 0, \"unexpected_successes\": 0}\n",
+      "summary": {
+        "errors": 0,
+        "expected_failures": 0,
+        "failures": 0,
+        "planned": 6,
+        "run": 6,
+        "skipped": 0,
+        "unexpected_successes": 0
+      }
+    },
+    "G8": {
+      "exit_code": 0,
+      "expected": 6,
+      "stderr": "test_clean_trip_preserved (test_generator_g8_size.Size.test_clean_trip_preserved) ... ok\ntest_empty (test_generator_g8_size.Size.test_empty) ... ok\ntest_gps_only_on_trip (test_generator_g8_size.Size.test_gps_only_on_trip) ... ok\ntest_no_location (test_generator_g8_size.Size.test_no_location) ... ok\ntest_only_travel (test_generator_g8_size.Size.test_only_travel) ... ok\ntest_screenshots (test_generator_g8_size.Size.test_screenshots) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 3.210s\n\nOK\n",
+      "stdout": "{\"errors\": 0, \"expected_failures\": 0, \"failures\": 0, \"planned\": 6, \"run\": 6, \"skipped\": 0, \"unexpected_successes\": 0}\n",
+      "summary": {
+        "errors": 0,
+        "expected_failures": 0,
+        "failures": 0,
+        "planned": 6,
+        "run": 6,
+        "skipped": 0,
+        "unexpected_successes": 0
+      }
+    },
+    "G9": {
+      "exit_code": 0,
+      "expected": 6,
+      "stderr": "test_differences (test_generator_g9_flow.Flow.test_differences) ... ok\ntest_limited_and_deleted (test_generator_g9_flow.Flow.test_limited_and_deleted) ... ok\ntest_observation_required (test_generator_g9_flow.Flow.test_observation_required) ... ok\ntest_orders_and_identity (test_generator_g9_flow.Flow.test_orders_and_identity) ... ok\ntest_pause_cooldown (test_generator_g9_flow.Flow.test_pause_cooldown) ... ok\ntest_write_failure (test_generator_g9_flow.Flow.test_write_failure) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.009s\n\nOK\n",
+      "stdout": "{\"errors\": 0, \"expected_failures\": 0, \"failures\": 0, \"planned\": 6, \"run\": 6, \"skipped\": 0, \"unexpected_successes\": 0}\n",
+      "summary": {
+        "errors": 0,
+        "expected_failures": 0,
+        "failures": 0,
+        "planned": 6,
+        "run": 6,
+        "skipped": 0,
+        "unexpected_successes": 0
+      }
+    },
+    "R-M4b-6-7-8": {
+      "exit_code": 0,
+      "expected": 10,
+      "stderr": "test_all_seven_variants_green_red (test_properties_r2.Properties.test_all_seven_variants_green_red) ... ok\ntest_binding_and_foreign_member (test_properties_r2.Properties.test_binding_and_foreign_member) ... ok\ntest_e30_69_no_home_merge_and_home_split (test_properties_r2.Properties.test_e30_69_no_home_merge_and_home_split) ... ok\ntest_e30_69_unnamed_three_visits (test_properties_r2.Properties.test_e30_69_unnamed_three_visits) ... ok\ntest_exact_context_and_missing_are_not_pass (test_properties_r2.Properties.test_exact_context_and_missing_are_not_pass) ... ok\ntest_exact_split_missing_and_extra (test_properties_r2.Properties.test_exact_split_missing_and_extra) ... ok\ntest_home_green_red_and_missing (test_properties_r2.Properties.test_home_green_red_and_missing) ... ok\ntest_hours_confounded (test_properties_r2.Properties.test_hours_confounded) ... ok\ntest_hours_green_red (test_properties_r2.Properties.test_hours_green_red) ... ok\ntest_transform_uncontrolled_and_wrong_variant (test_properties_r2.Properties.test_transform_uncontrolled_and_wrong_variant) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.066s\n\nOK\n",
+      "stdout": "{\"errors\": 0, \"expected_failures\": 0, \"failures\": 0, \"planned\": 10, \"run\": 10, \"skipped\": 0, \"unexpected_successes\": 0}\n",
+      "summary": {
+        "errors": 0,
+        "expected_failures": 0,
+        "failures": 0,
+        "planned": 10,
+        "run": 10,
+        "skipped": 0,
+        "unexpected_successes": 0
+      }
+    },
+    "R-M5": {
+      "exit_code": 0,
+      "expected": 26,
+      "stderr": "test_invalid_duplicate_and_incomplete_plan (test_rm5_eligibility_witness.EligibilityWitnessTests.test_invalid_duplicate_and_incomplete_plan) ... ok\ntest_missing_evidence (test_rm5_eligibility_witness.EligibilityWitnessTests.test_missing_evidence) ... ok\ntest_no_matching_album_means_not_yet_sorted (test_rm5_eligibility_witness.EligibilityWitnessTests.test_no_matching_album_means_not_yet_sorted) ... ok\ntest_one_area_is_not_all_areas (test_rm5_eligibility_witness.EligibilityWitnessTests.test_one_area_is_not_all_areas) ... ok\ntest_same_total_wrong_ids (test_rm5_eligibility_witness.EligibilityWitnessTests.test_same_total_wrong_ids) ... ok\ntest_scope_and_overrides_even_with_required_area (test_rm5_eligibility_witness.EligibilityWitnessTests.test_scope_and_overrides_even_with_required_area) ... ok\ntest_sum_of_area_memberships_is_not_count (test_rm5_eligibility_witness.EligibilityWitnessTests.test_sum_of_area_memberships_is_not_count) ... ok\ntest_three_predeclared_modes (test_rm5_eligibility_witness.EligibilityWitnessTests.test_three_predeclared_modes) ... ok\ntest_decoy_cannot_fulfil_either_area (test_rm5_standin_witness.StandInTests.test_decoy_cannot_fulfil_either_area) ... ok\ntest_invalid_membership_rejected (test_rm5_standin_witness.StandInTests.test_invalid_membership_rejected) ... ok\ntest_no_missing_area_link (test_rm5_standin_witness.StandInTests.test_no_missing_area_link) ... ok\ntest_one_trip_album_fulfils_both_areas_once (test_rm5_standin_witness.StandInTests.test_one_trip_album_fulfils_both_areas_once) ... ok\ntest_partial_actual_album (test_rm5_standin_witness.StandInTests.test_partial_actual_album) ... ok\ntest_unmeasured_inventory_is_not_empty (test_rm5_standin_witness.StandInTests.test_unmeasured_inventory_is_not_empty) ... ok\ntest_both_areas (test_rm5_repeated_city.RepeatedCity.test_both_areas) ... ok\ntest_city_without_second_trip (test_rm5_repeated_city.RepeatedCity.test_city_without_second_trip) ... ok\ntest_context_and_inventory (test_rm5_repeated_city.RepeatedCity.test_context_and_inventory) ... ok\ntest_partial_city (test_rm5_repeated_city.RepeatedCity.test_partial_city) ... ok\ntest_separate_visits_and_home_witness (test_rm5_repeated_city.RepeatedCity.test_separate_visits_and_home_witness) ... ok\ntest_trips_without_city (test_rm5_repeated_city.RepeatedCity.test_trips_without_city) ... ok\ntest_decoy_no_matching_membership (test_rm5_withheld.Withheld.test_decoy_no_matching_membership) ... ok\ntest_existing_matching_album (test_rm5_withheld.Withheld.test_existing_matching_album) ... ok\ntest_invalid_planned_ids (test_rm5_withheld.Withheld.test_invalid_planned_ids) ... ok\ntest_missing_context_or_changed_inventory (test_rm5_withheld.Withheld.test_missing_context_or_changed_inventory) ... ok\ntest_no_existing_members_no_requirement (test_rm5_withheld.Withheld.test_no_existing_members_no_requirement) ... ok\ntest_partial_existing_album (test_rm5_withheld.Withheld.test_partial_existing_album) ... ok\n\n----------------------------------------------------------------------\nRan 26 tests in 0.021s\n\nOK\n",
+      "stdout": "{\"errors\": 0, \"expected_failures\": 0, \"failures\": 0, \"planned\": 26, \"run\": 26, \"skipped\": 0, \"unexpected_successes\": 0}\n",
+      "summary": {
+        "errors": 0,
+        "expected_failures": 0,
+        "failures": 0,
+        "planned": 26,
+        "run": 26,
+        "skipped": 0,
+        "unexpected_successes": 0
+      }
+    },
+    "mutant-boundaries": {
+      "exit_code": 0,
+      "expected": 4,
+      "stderr": "test_m01_four_five (test_r2_mutant_boundaries.Boundaries.test_m01_four_five) ... ok\ntest_m01_m02_native_core_not_proposal (test_r2_mutant_boundaries.Boundaries.test_m01_m02_native_core_not_proposal) ... ok\ntest_m05_both_local_edges (test_r2_mutant_boundaries.Boundaries.test_m05_both_local_edges) ... ok\ntest_m09_four_visits_cross_calendar_year (test_r2_mutant_boundaries.Boundaries.test_m09_four_visits_cross_calendar_year) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.023s\n\nOK\n",
+      "stdout": "{\"errors\": 0, \"expected_failures\": 0, \"failures\": 0, \"planned\": 4, \"run\": 4, \"skipped\": 0, \"unexpected_successes\": 0}\n",
+      "summary": {
+        "errors": 0,
+        "expected_failures": 0,
+        "failures": 0,
+        "planned": 4,
+        "run": 4,
+        "skipped": 0,
+        "unexpected_successes": 0
+      }
+    },
+    "r4": {
+      "exit_code": 0,
+      "expected": 14,
+      "stderr": "test_action_plans_not_results (test_panel_r4.Panel.test_action_plans_not_results) ... ok\ntest_all_cases_reproducible (test_panel_r4.Panel.test_all_cases_reproducible) ... ok\ntest_core_not_proposal (test_panel_r4.Panel.test_core_not_proposal) ... ok\ntest_dst_offsets_not_interchangeable (test_panel_r4.Panel.test_dst_offsets_not_interchangeable) ... ok\ntest_large_and_empty (test_panel_r4.Panel.test_large_and_empty) ... ok\ntest_mutated_truth_rejected (test_panel_r4.Panel.test_mutated_truth_rejected) ... ok\ntest_shared_actor_not_home (test_panel_r4.Panel.test_shared_actor_not_home) ... ok\ntest_sparse_home_both_modes (test_panel_r4.Panel.test_sparse_home_both_modes) ... ok\ntest_unnamed_and_gap (test_panel_r4.Panel.test_unnamed_and_gap) ... ok\ntest_all_profiles_and_sizes (test_r4_variants.Variants.test_all_profiles_and_sizes) ... ok\ntest_determinism_and_seed_range (test_r4_variants.Variants.test_determinism_and_seed_range) ... ok\ntest_invalid_confirmation_and_duplicate_capture (test_r4_variants.Variants.test_invalid_confirmation_and_duplicate_capture) ... ok\ntest_prepared_variant_and_actual_comparator (test_r4_variants.Variants.test_prepared_variant_and_actual_comparator) ... ok\ntest_wrong_expected_group_and_actor (test_r4_variants.Variants.test_wrong_expected_group_and_actor) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 5.127s\n\nOK\n",
+      "stdout": "{\"errors\": 0, \"expected_failures\": 0, \"failures\": 0, \"planned\": 14, \"run\": 14, \"skipped\": 0, \"unexpected_successes\": 0}\n",
+      "summary": {
+        "errors": 0,
+        "expected_failures": 0,
+        "failures": 0,
+        "planned": 14,
+        "run": 14,
+        "skipped": 0,
+        "unexpected_successes": 0
+      }
+    }
+  },
+  "native": false,
+  "not_a_gate": true,
+  "pins": {
+    "aggregate.py": {
+      "git_blob": "56474941cd566520824a43e9e95f3d09c6642a51",
+      "sha256": "7471ce46eeb82c7df85424f905967007b98fc0d49794757480de63eec674f70b"
+    },
+    "boundary_compare.py": {
+      "git_blob": "55b3fc2908f6007e5a8d82a3da9ba899972901f2",
+      "sha256": "116951aff4884aff51ede17c116f79a51270785bf0a60b089f7458532d8d73d3"
+    },
+    "contract_policy.py": {
+      "git_blob": "94d891abf8603174e3afd1535c52377c3a566856",
+      "sha256": "30c4e954316d7a3a0cb1dab02827e3a091c550cdde757eb7038642ea52e4ba9d"
+    },
+    "contract_v2.py": {
+      "git_blob": "ca9daca7223ce4a1bc7d13b1c4ee82af468264c4",
+      "sha256": "8afc87466616b4bc441168b2c10e90f6344dc629b381138d6ec401c1876c9527"
+    },
+    "generator_g10_boundary.py": {
+      "git_blob": "bbf87e40fbd39aac5717527f5c42a1dd9aefc845",
+      "sha256": "cc6b4256e21abe982fedf6925b22f9503d5d2e2f659133607bef9da56cd8fbbd"
+    },
+    "generator_g10_dst.py": {
+      "git_blob": "d1a119b13bd75bef6aa965623be2eb14823fb413",
+      "sha256": "a67d860872498335f75c22e518fb98594556f4f374a5f36426dadfa404387aa4"
+    },
+    "generator_g10_sparse_home.py": {
+      "git_blob": "389994f940386db19f39e418e4b6eb9841a7d2dc",
+      "sha256": "06686392d4cd60096cff7acd09cabac9c5774ac65c41365ca1fcb3e87efc7e68"
+    },
+    "generator_g1_unnamed.py": {
+      "git_blob": "fcceb80e66d8269518e767764bbf17a55b9a0216",
+      "sha256": "74354ace1ed1169c6ffb1a00981be3ebb984bfbacd716e09bf7f81e2ef3e8ab7"
+    },
+    "generator_g4_residence.py": {
+      "git_blob": "b5d80296dff4c5cfd421313b53ab625b382ceacd",
+      "sha256": "3875e57a45aa686632beb533f9660a75d4a9597e6050a3bc41b005c64a8a9f75"
+    },
+    "generator_g4_years.py": {
+      "git_blob": "983447f79d424e8fd4c74f6336a0e15c2ab5e502",
+      "sha256": "3b67d8900093936ff213e1d58c1c3afa1f10c20dba0a954cb8f2517f57116880"
+    },
+    "generator_g5_answers.py": {
+      "git_blob": "d33c34880046e66cd182b7ba4534eeae6b59fecd",
+      "sha256": "4afcb5a846ba8dc621d2af32a2a253596ec7df3182fd14f86543831c32b5994f"
+    },
+    "generator_r4_checks.py": {
+      "git_blob": "a4e482a4bdfb7d75de60e9a85e56e2fca709d237",
+      "sha256": "23120cc0f9627b78464e33317268065d2ef984f3fa600d1ad1b527d7e08d95ae"
+    },
+    "panel_r4.py": {
+      "git_blob": "03a094aa86c1442cefae047e9e50a480789158e0",
+      "sha256": "ebc37f9c30a01d4113effddab02c2fa5bffc898e36a638e197b5dba830c01c56"
+    },
+    "properties.py": {
+      "git_blob": "ad1a5aca8df8cf21e5a759b939246635e5543777",
+      "sha256": "6db977cfff007dcf0ee6b138d40f0ef0368fa65b92f1d08ca45c4a0a269fce90"
+    },
+    "properties_r2.py": {
+      "git_blob": "40057f43c193b3852140749a97222cf0737d9990",
+      "sha256": "1b8fec60861f98108832004a35ad3fa1df17b5ce137ec24a981bf4331a6a3876"
+    },
+    "proposal_facts.py": {
+      "git_blob": "62f1fd2f1d89cdef211f81dbd33934d4edfdb503",
+      "sha256": "759d5954ce53b6789d2250034f494084ec3a0210acf18de9395ca7c15eab1ccd"
+    },
+    "r4_variants.py": {
+      "git_blob": "f1907b9c9ca5539807d9043a1dd373330a6a35f1",
+      "sha256": "b2eee497ab253997d4081bf38bc4c739aa8f00d7808710707a7acc2fc55f8740"
+    },
+    "reference.py": {
+      "git_blob": "764244dd9a04a4141ee68c3e513d2b5049c52c11",
+      "sha256": "dec8b32524968401e8b8649ccf0c759024186b02a4014ce9507c1d761868c8d2"
+    },
+    "rm5_eligibility_witness.py": {
+      "git_blob": "66818b0072b8f1511091ee2ebc1233c46a992b19",
+      "sha256": "aea138fc9ac435ef10df2ad99aa762252f4fcd7960a28dde13372e39ff5c6e31"
+    },
+    "rm5_repeated_city.py": {
+      "git_blob": "cca1363c27b8a13879047f5e63642e06f07264cd",
+      "sha256": "7276af5d609e4d04ccbc76bb841b5e71be1e30be67b817d880921eb2b4d69d6f"
+    },
+    "rm5_standin_witness.py": {
+      "git_blob": "039a7addccc6ad04c99f5a836e2fae4b7c8015f3",
+      "sha256": "acdc0dd046ab01d0c72bd9663ad6d5e0ecad1b9220b607b96a6a75c883bb5ad6"
+    },
+    "rm5_withheld.py": {
+      "git_blob": "2bf8d9fd49e12ce67c6f7a1ba5dd9522730edc8b",
+      "sha256": "c08b7c8aa9c2e032cfe4bb7e759f5e5a22e875d9c244cf27f851753dd8114187"
+    },
+    "test_generator_g10_boundary.py": {
+      "git_blob": "cb57fdd3f2a123a9fdb4eb91da034e9e07a67522",
+      "sha256": "67b26e766222d12afe25fc2cfb3c17cc353bda1cb3d58d777697e101c5a55708"
+    },
+    "test_generator_g10_dst.py": {
+      "git_blob": "f4350e9b62709ec4af60faf0b604774c85a36ecc",
+      "sha256": "d56b0b1b583e79440905265bd38fa729439cf1dfaf342b71d11fe8cc46a8e423"
+    },
+    "test_generator_g10_sparse_home.py": {
+      "git_blob": "d121e42f913abaf21624815487d8283bbd30f886",
+      "sha256": "52cc79fbb157c3527d4cc15a35d88f0c32aee0e16e782eab064af690424e8abd"
+    },
+    "test_generator_g1_unnamed.py": {
+      "git_blob": "7343485e338f24213cdf05a4c2c0484ab7057e14",
+      "sha256": "867787949a271bf6d645eec5fbc17b36773d572379d61e3dee4bbe9b6782f47e"
+    },
+    "test_generator_g2_travel.py": {
+      "git_blob": "c7255913a58bb0a89edb185de7a2d3122b842e90",
+      "sha256": "0c4919f1eeaabf8cc4541b44f4bdee99dcae0e148bdae4d45a6dc6be143f00ba"
+    },
+    "test_generator_g3_route.py": {
+      "git_blob": "f41ea39ad59e91aa00cf2ce6cadeae4037219744",
+      "sha256": "790f804248342c5a87691c45e81ad9a0abf60a189b6ee3faa510715cbae75c05"
+    },
+    "test_generator_g4_residence.py": {
+      "git_blob": "7cbb2b032178f6ed8bb943e7fe156057c750c38c",
+      "sha256": "5155d637ff462fa56e5bc3cd93ace4833dcc75b8d643969a29791061965220a1"
+    },
+    "test_generator_g4_years.py": {
+      "git_blob": "b6c8ee8823fa0dc500701dd3d85bb3f808ee9036",
+      "sha256": "fa322dd11a2d20fe8ee16a4722b3b93129cb601b6031f45a87bc0bcf61bbf286"
+    },
+    "test_generator_g5_album_edits.py": {
+      "git_blob": "6757565d0622a4ab77fc15b3fd36a796810daaf0",
+      "sha256": "f59266c4c5fc31f605ceda521dd3a76d541ffcd995fe3c1d2226ee5e22001803"
+    },
+    "test_generator_g5_answers.py": {
+      "git_blob": "5c82ef66664bac897a8c94c717715c53c2a59fb5",
+      "sha256": "aa609aa18079c0c153d11843ddc5eba10783ec15f7843f090beeb66fc15644e5"
+    },
+    "test_generator_g5_home.py": {
+      "git_blob": "6753d1a95e8d688d0dea862d9d1e54cc4aca4767",
+      "sha256": "006bcea21d413b4b5dafd1a86e7d9cd2b5dc5294cd60949092167862ee4754fe"
+    },
+    "test_generator_g5_language.py": {
+      "git_blob": "5b40b7aaeca7405cd1f2309e010567d1d768b897",
+      "sha256": "910bbec99be9338b9788c9a3e9c7c1011de253c44ddc466eb666aae5388fb5c1"
+    },
+    "test_generator_g5_move.py": {
+      "git_blob": "7914ae151228ee1cdcce777254fe3314c502fdc2",
+      "sha256": "58f458da648d12743dc0ce6ad65e3669a4e41ab1b4e3d55cb4559d261f5ee5fe"
+    },
+    "test_generator_g5_preferences.py": {
+      "git_blob": "4934549ae78928b7d8244560d0b308cec6fbc187",
+      "sha256": "fc82594f5604c57fab4efe8cdd7a645f8f280cad138b3d060756b2befca9042c"
+    },
+    "test_generator_g5_proposal_switches.py": {
+      "git_blob": "610c7c4ae306e6d1c829d5cef87b5547a64511f5",
+      "sha256": "e381b2e19b0d6358c0e1a7062b9713e3829e328c70264ba9371e12f072c48fa6"
+    },
+    "test_generator_g5_settings.py": {
+      "git_blob": "c5cc65f06513b177329edeb524d688021940c3f5",
+      "sha256": "981ed3620169c0f1e54379656d02935763a766ed686c9dc329e1cc7b160a3628"
+    },
+    "test_generator_g5_workshop.py": {
+      "git_blob": "df787f115b5b772bee5d0315a794df984648e557",
+      "sha256": "5d357190988d0b641b852aeabd136176546757282d03deb4c36f1d7db4709196"
+    },
+    "test_generator_g5_workshop_late.py": {
+      "git_blob": "08a435aef0acbd2a3bee26b84deaca8c88d11678",
+      "sha256": "1d9f6e62afd2108f170f3c7a1458270615ce1486272f80e1bbf266104fcc3a34"
+    },
+    "test_generator_g6_user_albums.py": {
+      "git_blob": "e5bf53c0504587ccb8184a17dc48f3884e658ad3",
+      "sha256": "f7ef905fdad441ccecdc1eda9eb011be187f480dc202fa0fb1a7de884b6c2fe2"
+    },
+    "test_generator_g7_metadata.py": {
+      "git_blob": "0c8c021bd805e5bdc46f497eb3fe74fa7542f5bc",
+      "sha256": "cc910a835e3eb2f04a35603715fbabb827eb2092cee44317b251f081bb63b579"
+    },
+    "test_generator_g8_size.py": {
+      "git_blob": "0b051f015c72a01789c3eff5e74c1bc1c718384e",
+      "sha256": "596c3963598aaff2385934f78461c8c5234a756cadb76f2f5ba9e4ba8e58c93f"
+    },
+    "test_generator_g9_flow.py": {
+      "git_blob": "cb2bb4003839615fdbd474816e31a5a4104779a0",
+      "sha256": "a9fe4325fb99d263bf6b57c0d745be1ba9a022466df437e3345f36b015a58cb8"
+    },
+    "test_panel_r4.py": {
+      "git_blob": "0b386def6f38f4dee543bd3a3a157911de30fe7e",
+      "sha256": "d7ca577dad47ab6b61264fb6df0fa6992dff00ffe6a8e928308069cf89e75d14"
+    },
+    "test_properties_r2.py": {
+      "git_blob": "7896669350d3647dcd1a30482cbf38ccda84ef44",
+      "sha256": "09c8f861398627b670af805b953bdb364a0fbcf9bc307a6f5417ae93232d73de"
+    },
+    "test_proposal_facts.py": {
+      "git_blob": "62da3ef8d66aac5a5e5134b6fcd42019987b2e4f",
+      "sha256": "0e7e24efa9dd7f366bba2a1c1ea3dbb389b1c4e0b6f530074068b5c91527702c"
+    },
+    "test_r2_mutant_boundaries.py": {
+      "git_blob": "e8d06e688cb063877ae5ef9eb56ef15b1d73ff9c",
+      "sha256": "0d45407fb062b6966fd833e785da8dd10918d6986ccca7b2e4bc2b891b48e8e0"
+    },
+    "test_r4_variants.py": {
+      "git_blob": "231cc660b71d2fc41d3552b3aa40a87eca15610b",
+      "sha256": "2a67e7fbc1abed905ab9af30489faa78521b42c6dcb00d53e60b41d56f32c1d7"
+    },
+    "test_rm5_eligibility_witness.py": {
+      "git_blob": "35f8d89b44fbeff22db94e4a1b08989bdb4ebf5e",
+      "sha256": "fda82c0de2856b514593c3575285c02e51134cbaf7163ac38aeba70cd6d9cc09"
+    },
+    "test_rm5_repeated_city.py": {
+      "git_blob": "7142e34989080bcfd279d6a84acfdfdbc0d85ddb",
+      "sha256": "5c6d565a4e9446b8a661b17f1095d7ee2b55a9be70c37b194c3f37ac3ca9d1a4"
+    },
+    "test_rm5_standin_witness.py": {
+      "git_blob": "1be9935a04907413c8c523d46620c7f8fe9a7d5b",
+      "sha256": "abff7d0ac706311d84c9608df4f12f32d2970712e241438044ce73f2003bb43d"
+    },
+    "test_rm5_withheld.py": {
+      "git_blob": "254f6220463b4ae790b89ee744485deb34cac09c",
+      "sha256": "9f8c964279f210124c0090c2019f21723eca420b26f154a34634fe143f7257aa"
+    }
+  },
+  "profile": "full",
+  "python": "3.12.16",
+  "runner_blob": "01592c280c0fc63a2778b3434ba68b6756e37ccd",
+  "schema": "a148-witness-bundle/1",
+  "status": "PASS"
+}
