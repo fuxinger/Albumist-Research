@@ -1309,6 +1309,65 @@
       "schwere": "Feinschliff",
       "kategorie": "uneinheitlich",
       "varianten": "variations.plural"
+    },
+    {
+      "datei": "InfoPlist.xcstrings",
+      "key": "NSPhotoLibraryUsageDescription",
+      "de_alt": "Albumist analysiert deine Fotos nur auf diesem Gerät, um Alben vorzuschlagen. Erst wenn du bestätigst, legt es Alben und Ordner in der Fotos-App an, fügt Fotos hinzu oder nimmt sie aus Alben heraus. Auf Wunsch legt es Beispielfotos an und löscht nur diese wieder. Kein Foto wird hochgeladen, Originale bleiben unverändert.",
+      "de_neu": "Albumist prüft deine Fotos nur auf diesem Gerät und schlägt Alben vor. Erst wenn du bestätigst, legt es in „Fotos“ Alben und Ordner an, fügt Fotos zu Alben hinzu oder entfernt sie daraus. Auf Wunsch fügt es Beispielfotos hinzu und löscht nur diese wieder. Kein Foto wird hochgeladen, Originale bleiben unverändert.",
+      "en_alt": "Albumist analyzes your photos only on this device to suggest albums. It creates albums and folders in Photos, and adds or removes photos in them, only after you confirm. If you ask for them, it adds sample photos and deletes only those again. No photo is ever uploaded, and your originals are never changed.",
+      "en_neu": "Albumist checks your photos only on this device to suggest albums. After you confirm, it can create albums and folders in Photos and add photos to or remove them from albums. On request, it adds sample photos and deletes only those again. No photo is ever uploaded, and your originals are never changed.",
+      "grund": "Versprechen: Rechteabfrage kürzen. Beim Einbau Doku und Tests gemeinsam prüfen. Der englische Schutzsatz bleibt wortgleich.",
+      "schwere": "unklar",
+      "kategorie": "Verständlichkeit"
+    },
+    {
+      "datei": "AppShortcuts.xcstrings",
+      "key": "Neue Fotos sortieren mit ${applicationName}",
+      "de_alt": "Neue Fotos mit ${applicationName} sortieren",
+      "de_neu": "Neue Fotos mit ${applicationName} sortieren",
+      "en_alt": "New photos in ${applicationName}",
+      "en_neu": "Sort my new photos in ${applicationName}",
+      "grund": "Formuliert den Siri-Aufruf als Frage oder Handlung.",
+      "schwere": "Feinschliff",
+      "kategorie": "Ton",
+      "index": 2
+    },
+    {
+      "datei": "AppShortcuts.xcstrings",
+      "key": "Fotos aus ${target} in ${applicationName}",
+      "de_alt": "${applicationName} Fotos aus ${target}",
+      "de_neu": "${applicationName}, zeig Fotos aus ${target}",
+      "en_alt": "${applicationName} photos from ${target}",
+      "en_neu": "${applicationName}, show photos from ${target}",
+      "grund": "Formuliert den Siri-Aufruf als Frage oder Handlung.",
+      "schwere": "Feinschliff",
+      "kategorie": "Ton",
+      "index": 2
+    },
+    {
+      "datei": "AppShortcuts.xcstrings",
+      "key": "Offene Vorschläge in ${applicationName}",
+      "de_alt": "Was hat ${applicationName} für mich",
+      "de_neu": "Was hat ${applicationName} für mich?",
+      "en_alt": "Show my ${applicationName} suggestions",
+      "en_neu": "Show my ${applicationName} suggestions",
+      "grund": "Formuliert den Siri-Aufruf als Frage oder Handlung.",
+      "schwere": "Feinschliff",
+      "kategorie": "Ton",
+      "index": 1
+    },
+    {
+      "datei": "AppShortcuts.xcstrings",
+      "key": "Offene Vorschläge in ${applicationName}",
+      "de_alt": "${applicationName} Vorschläge",
+      "de_neu": "Zeig ${applicationName}-Vorschläge",
+      "en_alt": "${applicationName} suggestions",
+      "en_neu": "Show ${applicationName} suggestions",
+      "grund": "Formuliert den Siri-Aufruf als Frage oder Handlung.",
+      "schwere": "Feinschliff",
+      "kategorie": "Ton",
+      "index": 2
     }
   ]
 }

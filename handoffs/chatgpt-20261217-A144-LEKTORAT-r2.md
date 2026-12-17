@@ -27,4 +27,8 @@ Schaltflächen benennen die Handlung. Zustände nennen, worauf Albumist wartet u
 
 ## Prüfung und Umfang
 
-- Deutsch und Englisch im Hauptkatalog geprüft. Die Rechteabfrage und die Kurzbefehle folgen im nächsten Commit.
+- Hauptkatalog: 1.223 Schlüssel, davon 1.093 direkte Texte, 81 mit Einsetzungen und 49 mit direkter Pluralstruktur. r2 enthält 105 Hauptschlüssel, darunter 24 englische Nachträge aus #35. 12 weitere Schlüssel haben ausschließlich Vorschläge in r1. Für 1092 geprüfte Schlüssel gibt es keinen Änderungsvorschlag. 14 Schlüssel sind ausgenommen: acht Texte zur Foto-Geschichte und sechs zu laufenden Paketen oder ihrer Anzeige.
+- Rechteabfrage: ein Vorschlag, zwei App-Namen unverändert. Kurzbefehle: drei Gruppen mit insgesamt neun Sprechvarianten pro Sprache. 6 einzelne Sprachfassungen geändert und 12 unverändert.
+- Die Tabelle enthält ausschließlich Änderungen. Bei Pluralen nennt `varianten` den Pfad zur Singular- und Pluralform. Das umgebende Format bleibt erhalten. Bei Siri zählt der Index ab null. Der deutsche Text der Rechteabfrage stammt aus [App/project.yml](https://github.com/fuxinger/albumist-ios/blob/4c2edb0b/App/project.yml).
+- Platzhalter, Reihenfolge, Pluralzweige und Zeilenumbrüche wurden in 238 Sprachfassungen und Varianten statisch gegen die Kataloge geprüft. Längere Filterbeschriftungen sind in der Tabelle markiert. Der historische Simulator-Screenshot war laut Auftrag nicht lesbar. Die Darstellung auf 375 Punkten bei größter Schrift und die Siri-Erkennung brauchen die Prüfung bei der Übernahme. Kein Sprachprüfer eingesetzt.
+- Mit „Versprechen“ gekennzeichnete Texte brauchen beim Einbau den Abgleich von Doku, Tests und UI. Enthalten sind Vorschläge als Markdown und JSON. Gegenprüfung und Übernahme stehen bei Claude.
