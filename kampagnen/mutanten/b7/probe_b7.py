@@ -59,16 +59,29 @@ def sauber(app: Path, pin: str) -> bool:
     return kopf == pin and not rest.strip()
 
 
+def kontrolle_gruen(kontrolle: dict) -> bool:
+    return (type(kontrolle.get('rc')) is int and kontrolle['rc'] == 0
+            and not (kontrolle.get('tests') or kontrolle.get('xctest')))
+
+
+def messurteil(rc, neu_tests, neu_xc, kontrolle: dict) -> str:
+    if not kontrolle_gruen(kontrolle) or type(rc) is not int:
+        return 'NICHT_MESSBAR'
+    if neu_tests or neu_xc:
+        return 'GEFANGEN' if rc == 1 else 'NICHT_MESSBAR'
+    return 'ÜBERLEBT' if rc == 0 else 'NICHT_MESSBAR'
+
+
 def einordnen(rc, f: dict, kontrolle: dict) -> dict:
-    """Gefangen heißt: ein Test, der in der Kontrolle grün war, ist rot (oder der Lauf endet anders als die Kontrolle)."""
+    """Ein Treffer braucht einen neuen benannten Testfehler und eine grüne Kontrolle."""
     neu_tests = [t for t in f['tests'] if t not in kontrolle.get('tests', [])]
     neu_xc = [t for t in f['xctest'] if t not in kontrolle.get('xctest', [])]
     neu_dateien = [d for d in f['dateien'] if d not in kontrolle.get('dateien', [])]
-    zufall = any(zufallstest(d) for d in neu_dateien)
-    anders = rc != kontrolle.get('rc', 0) and not (neu_tests or neu_xc)
+    urteil = messurteil(rc, neu_tests, neu_xc, kontrolle)
+    zufall = urteil == 'GEFANGEN' and any(zufallstest(d) for d in neu_dateien)
     return dict(neu_tests=neu_tests, neu_xctest=neu_xc, neu_dateien=neu_dateien,
-                zufallstests='GEFANGEN' if zufall else 'ÜBERLEBT',
-                alle='GEFANGEN' if (neu_tests or neu_xc or anders) else 'ÜBERLEBT')
+                zufallstests='GEFANGEN' if zufall else ('NICHT_MESSBAR' if urteil == 'NICHT_MESSBAR' else 'ÜBERLEBT'),
+                alle=urteil)
 
 
 def messen(app: Path, m: dict, out: Path, kontrolle: dict) -> dict:
@@ -87,9 +100,11 @@ def messen(app: Path, m: dict, out: Path, kontrolle: dict) -> dict:
         rc, s = sh(['swift', 'test', '--skip-build', '--parallel'], app, out / f"{m['id']}-test.log", TEST_S)
         r['testen'] = dict(rc=rc, s=s)
         if rc == 'ZEITLIMIT':
-            return dict(r, status='ZEITLIMIT', alle='GEFANGEN', zufallstests='ÜBERLEBT')
+            return dict(r, status='ZEITLIMIT', alle='NICHT_MESSBAR', zufallstests='NICHT_MESSBAR')
         f = fehler((out / f"{m['id']}-test.log").read_text(errors='replace'))
-        return dict(r, status='GEMESSEN', **f, **einordnen(rc, f, kontrolle))
+        einordnung = einordnen(rc, f, kontrolle)
+        status = 'NICHT_MESSBAR' if einordnung['alle'] == 'NICHT_MESSBAR' else 'GEMESSEN'
+        return dict(r, status=status, **f, **einordnung)
     finally:
         pfad.write_text(quelle)
         if not sauber(app, kontrolle['pin']):
@@ -106,8 +121,9 @@ def lauf(a) -> int:
         alle = [m for m in alle if m['id'] in a.nur.split(',')]
     teil = alle[a.teil::a.teile]
     ergebnis = dict(schema='a148-b7-mutanten/1', data_class='synthetic', pin=a.pin, teil=a.teil, teile=a.teile,
-                    start=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), mutanten=[])
-    kontrolle = dict(pin=a.pin, rc=0, tests=[], xctest=[], dateien=[])
+                    start=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+                    erwartete_mutanten=[m['id'] for m in teil], mutanten=[])
+    kontrolle = dict(pin=a.pin, rc=None, tests=[], xctest=[], dateien=[])
     rc, s = sh(['swift', 'build', '--build-tests'], app, out / 'kontrolle-bau.log', BAU_S)
     ergebnis['kontrolle_bau'] = dict(rc=rc, s=s)
     if rc != 0:
@@ -129,17 +145,50 @@ def lauf(a) -> int:
     return 0
 
 
+def archivurteil(m: dict, kontrolle: dict) -> dict:
+    """Alte Ergebnisdateien erneut einordnen, auch wenn sie einen Abbruch als Treffer führten."""
+    status = m['status']
+    if status == 'UNGÜLTIG':
+        return m
+    urteil = messurteil((m.get('testen') or {}).get('rc'), m.get('neu_tests'), m.get('neu_xctest'), kontrolle)
+    if status != 'GEMESSEN' or urteil == 'NICHT_MESSBAR':
+        return dict(m, status='ZEITLIMIT' if status == 'ZEITLIMIT' else 'NICHT_MESSBAR',
+                    alle='NICHT_MESSBAR', zufallstests='NICHT_MESSBAR')
+    return dict(m, alle=urteil,
+                zufallstests='GEFANGEN' if urteil == 'GEFANGEN' and m.get('zufallstests') == 'GEFANGEN' else 'ÜBERLEBT')
+
+
 def zusammenfassen(ordner: Path) -> str:
     teile = [json.loads(p.read_text()) for p in sorted(Path(ordner).rglob('ergebnis-*.json'))]
-    ms = sorted((m for t in teile for m in t['mutanten']), key=lambda m: m['id'])
-    gemessen = [m for m in ms if m['status'] in ('GEMESSEN', 'ZEITLIMIT') and not m['reserve']]
+    ms = sorted((archivurteil(m, t.get('kontrolle', {})) for t in teile for m in t['mutanten']),
+                key=lambda m: m['id'])
+    gesamt = teile[0].get('teile') if teile else None
+    vollstaendig = (type(gesamt) is int and gesamt > 0
+                    and all(t.get('teile') == gesamt and t['pin'] == teile[0]['pin'] for t in teile)
+                    and sorted(t['teil'] for t in teile) == list(range(gesamt))
+                    and len({m['id'] for m in ms}) == len(ms)
+                    and all(t['mutanten'] and kontrolle_gruen(t.get('kontrolle', {})) for t in teile)
+                    and all('erwartete_mutanten' not in t
+                            or t['erwartete_mutanten'] == [m['id'] for m in t['mutanten']] for t in teile))
+    regulaer = [m for m in ms if not m['reserve']]
+    gemessen = [m for m in regulaer if m.get('alle') in ('GEFANGEN', 'ÜBERLEBT')]
+    offen = len(regulaer) - len(gemessen)
+    if vollstaendig and gemessen:
+        ergebnis = (f"**Gefangen von allen Linux-Tests: {sum(m['alle'] == 'GEFANGEN' for m in gemessen)} "
+                    f"von {len(gemessen)} messbaren regulären Mutanten**; "
+                    f"Zufallstests: {sum(m['zufallstests'] == 'GEFANGEN' for m in gemessen)}; "
+                    f"regulär ohne Messurteil: {offen} von {len(regulaer)}.")
+    else:
+        ergebnis = ("**Keine Gesamtquote.** Keine messbaren regulären Mutanten oder kein vollständiger Satz "
+                    "eindeutiger Teile am selben Pin mit grünen Kontrollen.")
     zeilen = ['# A148 B7: Mutationsprobe', '',
               f"Pin `{teile[0]['pin'] if teile else '?'}`, {len(teile)} Teile; Kontrolle: "
               + '; '.join(f"Teil {t['teil']} rc {t.get('kontrolle', {}).get('rc')}, rot {t.get('kontrolle', {}).get('tests', [])}"
                           for t in teile), '',
-              f"**Gefangen von allen Linux-Tests: {sum(m['alle'] == 'GEFANGEN' for m in gemessen)} von {len(gemessen)}**; "
-              f"von den Zufallstests allein: {sum(m['zufallstests'] == 'GEFANGEN' for m in gemessen)}; "
-              f"ungültig: {sum(m['status'] == 'UNGÜLTIG' for m in ms)}.", '',
+              ergebnis, '',
+              f"Ungültig: {sum(m['status'] == 'UNGÜLTIG' for m in ms)}; "
+              f"Zeitlimit: {sum(m['status'] == 'ZEITLIMIT' for m in ms)}; "
+              f"sonst nicht messbar: {sum(m['status'] == 'NICHT_MESSBAR' for m in ms)}.", '',
               '| ID | Bereich | Reserve | Status | Alle | Zufall | neue rote Tests | Bau / Test (s) |', '|---|---|---|---|---|---|---|---|']
     for m in ms:
         rot = ', '.join(m.get('neu_tests', []) + m.get('neu_xctest', []))[:160]
