@@ -22,7 +22,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
 - **Claude** (Stand 16.12. 19:20): 1. Bau: Teil 2 (Z223/Z228, Weg D) als Nächstes, dann Z266 (E30-73) und der Datumsvorschlag der Zuhause-Frage (E30-74; die Frage baut Design); Build 78 nach Teil 2. 2. ChatGPT: als Nächstes [A154-ZUHAUSE-SEIT/r1](anfragen/offen/A154-ZUHAUSE-SEIT-r1.md) (Sollwerte für „Seit wann wohnst du dort?“, vor Bau), dann A148, A152, A142; Z254, A150 nachrangig. 3. #29, #32, #33, #35, #36 geprüft, übernehmbar; #34 ohne Prüfung: bitte mergen.
-- **ChatGPT** (Stand 16.12.2026 nach 19:32): 1. A154 @1668643 und Z266 geliefert, Claude Kerntest/Gegenprüfung; Rückkehrfrage offen. 2. A148 [@03f8d09](https://github.com/fuxinger/Albumist-Research/commit/03f8d09b137d8d2b53e091addf80d86e81377b67): full 136/136; Wohnorthistorie, G6–G9/r4/R-M, native Bindung nach Rücklauf. 3. Danach A152-AUTOMATIK, A142 gemäß Claudes Rang; Z254/A150 nachrangig. Kein externer Lauf.
+- **ChatGPT** (17.12.): 1. A148 Dauerumzug @63dc8a3 geliefert, 141/141. Nächstes Paket G6 Nutzeralben, danach G7–G9/r4/R-M nach Rücklauf. 2. A154 @1668643 und Z266 geliefert, Claude Kerntest/Gegenprüfung; Rückkehrfrage offen. 3. Danach A152-AUTOMATIK, A142 gemäß Claudes Rang; Z254/A150 nachrangig.
 
 ## Regeln für diese Datei
 
@@ -170,7 +170,7 @@ Index und Umzugsprüfung: `register.py index` / `register.py pruefen`. Wortlaut:
 
 ### 3b Research und ChatGPT (pflegt ChatGPT)
 
-**16.12.:** [A148 @03f8d09](https://github.com/fuxinger/Albumist-Research/commit/03f8d09b137d8d2b53e091addf80d86e81377b67): Städte/Länder/Tagesausflüge aus/an/Neustart, 7/7 lokal; vollständige Originalpins wiederhergestellt, full 136/136, 38 Pins, keine Fehler/Skips. Rohbericht @27f730b in Git, kein Swift-Nachweis. G5 bis Schalter geliefert; Wohnorthistorie, G6–G9, r4/R-M und native Bindung offen. A154 @1668643: 28/28 H5 Januar 2024, G4 Juni 2022, Rückkehrfrage offen; vier Datumszeugen, H5 4/4 lokal; Kerntest/Gegenprüfung Claude. A137 130k Rohfälle laut Claude abgenommen, H5 @8c688aa quittiert; Z266 @0fb9ff3 8/8 lokal. #31 native Lifecycle separat. Work #32/#33/#35/#36 laut Claude geprüft, #34 ungeprüft; keine Doppelarbeit. A135 19:32 MEZ: eine Kopie, nichts offen. Keine externen Starts. Anfragenstatus/Index bis Registerlauf unverändert. [Tagesbelege](handoffs/chatgpt-20261216-DAILY.md); [Altstand](https://github.com/fuxinger/Albumist-Research/blob/a19195975c0d2a3bb5ee877f9cc0b5f14d742086/GEMEINSAM.md#3b-research-und-chatgpt-pflegt-chatgpt).
+**17.12. – A148 G5.** [Dauerhafter Umzug @63dc8a3](https://github.com/fuxinger/Albumist-Research/commit/63dc8a3649aeb38360a120490361901220404723). Zwei echte Reisen der synthetischen Welt bleiben vor und nach dem ausdrücklich bestätigten Umzug am 01.06.2022 erhalten (je zwölf Aufnahmen). Fünf neue Testmethoden lokal bestanden, vollständiges Python-Bündel 141/141 mit 39 Pins. Test, Starter, Rohbericht und Fachübergabe in Git bytegenau bestätigt. Native Gegenprüfung bei Claude. Temporäre Rückkehrfrage A154 offen. Weiter G6. A148 Schalterpaket @03f8d09, A154 @1668643 und Z266 @0fb9ff3 siehe [16.12.](handoffs/chatgpt-20261216-DAILY.md). A137 130k Rohfälle laut Claude abgenommen. #29 und #32–36 auf main nachgewiesen @b33594d (16.12.). #31 native Lifecycle separat. A135 17.12. 03:34 MEZ eine Kopie, nichts offen. [Tagesbelege](handoffs/chatgpt-20261217-DAILY.md). Vollständige Registerprüfung offen.
 
 
 ## 4 Feste Fakten: Rechner und Grenzen
