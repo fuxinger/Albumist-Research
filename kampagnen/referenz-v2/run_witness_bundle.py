@@ -60,6 +60,16 @@ FULL_V1 = {
     'contract_policy.py': '94d891abf8603174e3afd1535c52377c3a566856',
 }
 FULL_V2 = {
+    'properties_r2.py': '40057f43c193b3852140749a97222cf0737d9990',
+    'test_properties_r2.py': '7896669350d3647dcd1a30482cbf38ccda84ef44',
+    'test_r2_mutant_boundaries.py': 'e8d06e688cb063877ae5ef9eb56ef15b1d73ff9c',
+    'aggregate.py': '56474941cd566520824a43e9e95f3d09c6642a51',
+    'boundary_compare.py': '55b3fc2908f6007e5a8d82a3da9ba899972901f2',
+    'panel_r4.py': '03a094aa86c1442cefae047e9e50a480789158e0',
+    'test_panel_r4.py': '0b386def6f38f4dee543bd3a3a157911de30fe7e',
+    'r4_variants.py': 'f1907b9c9ca5539807d9043a1dd373330a6a35f1',
+    'test_r4_variants.py': '231cc660b71d2fc41d3552b3aa40a87eca15610b',
+    'test_generator_g3_route.py': 'f41ea39ad59e91aa00cf2ce6cadeae4037219744',
     'properties.py': 'ad1a5aca8df8cf21e5a759b939246635e5543777',
     'contract_v2.py': 'ca9daca7223ce4a1bc7d13b1c4ee82af468264c4',
 }
@@ -77,6 +87,12 @@ GROUPS = {
     'G4': (['test_generator_g4_years', 'test_generator_g4_residence'], 12),
     'G10': (['test_generator_g10_dst', 'test_generator_g10_sparse_home',
              'test_generator_g10_boundary'], 18),
+}
+FULL_GROUPS = {
+    'R-M4b-6-7-8': (['test_properties_r2'], 10),
+    'mutant-boundaries': (['test_r2_mutant_boundaries'], 4),
+    'r4': (['test_panel_r4', 'test_r4_variants'], 14),
+    'G3': (['test_generator_g3_route'], 4),
 }
 CHILD = '''import sys, unittest, json
 sys.path.insert(0, sys.argv[1])
@@ -123,7 +139,10 @@ def run(args):
             else:
                 stage(args.reference_dir, FULL_V1, target, report['pins'])
                 stage(args.v2_dir, FULL_V2, target, report['pins'])
-            for name, (modules, expected) in GROUPS.items():
+            groups = dict(GROUPS)
+            if args.profile == 'full':
+                groups.update(FULL_GROUPS)
+            for name, (modules, expected) in groups.items():
                 p = subprocess.run([sys.executable, '-I', '-B', '-c', CHILD,
                                     str(target), str(expected), *modules], cwd=target,
                                    capture_output=True, text=True, timeout=60)
