@@ -213,6 +213,31 @@ class Regeln(unittest.TestCase):
         b['questions'] = []
         self.assertEqual(funde(w, b), {'REISEN_VERMISCHT', 'FRAGE_FEHLT'})
 
+    def test_zusammengelegte_routine_besuche(self):
+        library, truth, w = welt(629)
+        self.assertEqual(w.paar('s-e6', 's-e7'), 'ERLAUBT')
+        ort = w.ort['s-e4']
+        self.assertEqual([i for i in w.reihe if w.ort[i] == ort and w.soll[i]['decision'].startswith('routine_city')],
+                         ['s-e3', 's-e4', 's-e6', 's-e7'])
+        e4, e6, e7 = (set(w.soll[i]['required_clean_members']) for i in ('s-e4', 's-e6', 's-e7'))
+        # Die App legt e6 und e7 (kein Foto dazwischen) in eine Reise von fünf Tagen; dann bleiben zwei kurze Besuche,
+        # und auch e4 wird eine Reise (Lauf vom 17.12.2026, Seed 629).
+        b = perfekt(w)
+        b['proposals'] += [{'kind': 'trip', 'members': sorted(e4)}, {'kind': 'trip', 'members': sorted(e6 | e7)}]
+        self.assertEqual(funde(w, b), set())
+        offen = [p for p in unbestimmt(w, b) if p[0] == 'ROUTINE']
+        self.assertEqual([p[1] for p in offen], ['s-e4'])
+        self.assertEqual(offen[0][3]['statt'], 'ROUTINE_AUCH_ALS_REISE')
+        self.assertIn('2 kurze Besuche', offen[0][3]['grund'])
+        # Ohne das Zusammenlegen bleibt eine Reise für einen Routine-Besuch ein Fund, verlorene Fotos sowieso.
+        b = perfekt(w)
+        b['proposals'].append({'kind': 'trip', 'members': sorted(e4)})
+        self.assertEqual(funde(w, b), {'ROUTINE_AUCH_ALS_REISE'})
+        b = perfekt(w)
+        b['proposals'] = [p for p in b['proposals'] if not set(p['members']) & e4]
+        b['proposals'].append({'kind': 'trip', 'members': sorted(e6 | e7)})
+        self.assertIn('ROUTINE_VERLOREN', funde(w, b))
+
     def test_pendeln_und_zwei_wohnorte_bleiben_offen(self):
         library, truth, w = welt(1)
         b = perfekt(w)

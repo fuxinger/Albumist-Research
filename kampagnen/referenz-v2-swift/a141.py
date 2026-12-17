@@ -287,6 +287,20 @@ def weniger_ankuenfte(w: Welt, i: str, reisen: list):
     Bleiben dann keine vier binnen eines Jahres, ist die fehlende Frage unbestimmt. Gibt den Grund zurück, sonst None
     (die Frage fehlt wirklich, auch wenn ein Foto zu Hause die zwei Aufenthalte trennt)."""
     gleich = [j for j in w.reihe if w.ort[j] == w.ort[i] and w.soll[j]['decision'] == 'own_trip']
+    gruppen = zusammengelegt(w, gleich, reisen)
+    if len(gruppen) == len(gleich):
+        return None
+    starts = sorted(date.fromisoformat(w.reisen[g[0]]['start']) for g in gruppen)
+    if any((starts[n + 3] - starts[n]).days <= 365 for n in range(len(starts) - 3)):
+        return None
+    return (f'{len(gleich)} Aufenthalte, {len(gleich) - len(gruppen)} davon ohne Foto zu Hause mit dem vorigen in einer '
+            f'Reise: {len(gruppen)} Ankünfte')
+
+
+
+def zusammengelegt(w: Welt, gleich: list, reisen: list) -> list:
+    """Die Aufenthalte `gleich` (ein Ort, in Reihenfolge) in Gruppen, wie die App sie sieht: Legt sie zwei aufeinander
+    folgende in eine Reise, ohne dass ein Foto zu Hause dazwischen liegt (`Welt.paar` nicht VERBOTEN), sind sie eine."""
     gruppen = []
     for j in gleich:
         if gruppen:
@@ -296,14 +310,27 @@ def weniger_ankuenfte(w: Welt, i: str, reisen: list):
                 gruppen[-1].append(j)
                 continue
         gruppen.append([j])
+    return gruppen
+
+
+def weniger_kurze_besuche(w: Welt, i: str, reisen: list):
+    """E30-50: drei kurze Reisen (bis drei Tage) an einen Ort, die binnen eines Jahres beginnen, sind Routine-Besuche; für
+    sie steht das Ortsalbum. Legt die App zwei Routine-Aufenthalte am selben Ort in eine Reise, ohne dass ein Foto zu
+    Hause dazwischen liegt, ist das für sie ein Aufenthalt, der länger als drei Tage sein kann. Bleiben dann keine drei
+    kurzen binnen eines Jahres, sind die Besuche dieses Ortes für die App keine Routine, und eine Reise für einen von
+    ihnen ist unbestimmt. Gibt den Grund zurück, sonst None."""
+    gleich = [j for j in w.reihe if w.ort[j] == w.ort[i] and w.soll[j]['decision'].startswith('routine_city')]
+    gruppen = zusammengelegt(w, gleich, reisen)
     if len(gruppen) == len(gleich):
         return None
-    starts = sorted(date.fromisoformat(w.reisen[g[0]]['start']) for g in gruppen)
-    if any((starts[n + 3] - starts[n]).days <= 365 for n in range(len(starts) - 3)):
-        return None
-    return (f'{len(gleich)} Aufenthalte, {len(gleich) - len(gruppen)} davon ohne Foto zu Hause mit dem vorigen in einer '
-            f'Reise: {len(gruppen)} Ankünfte')
 
+    def tage(g):
+        return (date.fromisoformat(w.reisen[g[-1]]['end']) - date.fromisoformat(w.reisen[g[0]]['start'])).days + 1
+    kurz = sorted(date.fromisoformat(w.reisen[g[0]]['start']) for g in gruppen if tage(g) <= 3)
+    if any((kurz[n + 2] - kurz[n]).days <= 366 for n in range(len(kurz) - 2)):
+        return None
+    return (f'{len(gleich)} Routine-Aufenthalte, {len(gleich) - len(gruppen)} davon ohne Foto zu Hause mit dem vorigen in '
+            f'einer Reise: {len(kurz)} kurze Besuche')
 
 def pruefen(w: Welt, beob: dict, modus: str) -> list:
     """Alle Prüfungen eines Falls: Liste von (Art, Reise oder Ort, Status, Einzelheiten)."""
@@ -339,15 +366,23 @@ def pruefen(w: Welt, beob: dict, modus: str) -> list:
             im_ort = any(o & sauber for o in orte)
             eigen = eigene(w, i, reisen)
             if eigen and not im_ort:
-                erg.append(('ROUTINE', i, 'FINDING', {'art': 'ROUTINE_ALS_REISE'}))
+                art = 'ROUTINE_ALS_REISE'
             elif not any(v & sauber for v in alle):
-                erg.append(('ROUTINE', i, 'FINDING', {'art': 'ROUTINE_VERLOREN'}))
+                art = 'ROUTINE_VERLOREN'
             elif not im_ort:
-                erg.append(('ROUTINE', i, 'FINDING', {'art': 'ROUTINE_OHNE_ORTSALBUM'}))
+                art = 'ROUTINE_OHNE_ORTSALBUM'
             elif eigen:
-                erg.append(('ROUTINE', i, 'FINDING', {'art': 'ROUTINE_AUCH_ALS_REISE'}))
+                art = 'ROUTINE_AUCH_ALS_REISE'
             else:
+                art = None
+            # Verlorene Fotos sind immer ein Fund; sonst kann das Zusammenlegen ohne Foto zu Hause die Routine aufheben.
+            grund = weniger_kurze_besuche(w, i, reisen) if art not in (None, 'ROUTINE_VERLOREN') else None
+            if art is None:
                 erg.append(('ROUTINE', i, 'PASS', {}))
+            elif grund:
+                erg.append(('ROUTINE', i, 'UNBESTIMMT', {'grund': grund, 'statt': art}))
+            else:
+                erg.append(('ROUTINE', i, 'FINDING', {'art': art}))
         else:
             status, art, info = reise(w, i, d, reisen, folge)
             if status != 'PASS' and alt != d and not alt.startswith('routine'):
