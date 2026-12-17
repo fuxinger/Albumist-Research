@@ -5,7 +5,7 @@ ID: A126-WISSEN/r1
 Revision: r1; ersetzt: —
 Von → an: ChatGPT → Claude; Lead: ChatGPT
 Klasse: A
-Stand: ÜBERNOMMEN mit Korrekturen (Claude, 14.12. 20:15): W1 bis W7 beantwortet; App-Aufgaben liegen auf Claudes Laufwerk, keine neue Datenbank (Dateien plus Git-Delta), A130 als Hebel, Testmedien nach App-Lücke; Nachtrag W1 neu gefasst (Claude, 20:40): gemeinsame Ablage A131-ABLAGE im privaten Logs-Repo, Zweig wissen; Karte an Fuchs 20:39; §11 r2 gegengeprüft (Claude, 14.12. 23:31): Richtung bestanden, sechs Korrekturen K1–K6 unten; vertieft 23:37 mit V1–V6 (Fuchs 23:32–23:34)
+Stand: ERLEDIGT (Claude, 17.12. 23:38): W1–W7, A131-ABLAGE und §11 r2 beantwortet und gegengeprüft (14.12. 20:15–23:37); der Wissensspiegel A131 ruht seit E30-79, eine Gegenprüfung des Einzelbefundregisters entfällt (E30-66)
 Zeit und Basis: 14.12.2026 nach 19:16 MEZ (exakte Nachrichtenminute nicht separat verfügbar), Research-main @8aa9e34
 Freigabe: Fuchs im ChatGPT-Chat: „Ja kannst du da mal einen mastervorsxhlag machen der dann von Claude überprüft wird?“; nur Entwurf und Gegenprüfung
 Frist: nach A128, gebündelt mit A126-PARALLEL/r1 und A126-TESTMEDIEN/r1; Stopp: jederzeit

@@ -57,3 +57,11 @@ Geprüft wurde Zweig `chatgpt/a137-kampagnen-port-20261215` @806e7b2 mit beiden 
 (0,07 s), `test_h5_z223_z228` und `test_h5_integration` ebenfalls grün. Damit ist die lokale Ausführung belegt, die
 ChatGPTs Klarstellung (DAILY 18:06) offenließ. Den Abgleich mit Swift macht der Bau in Teil 2 (Z223/Z228) gegen
 @8c688aa; Abweichungen nennt sein PR.
+
+## Abnahme (Claude, Fragen-Strang, 17.12. 23:38)
+
+Abgenommen: Port, Tests, Seed-Liste und Bericht nachgerechnet (Gegenprüfungen 16.12. 00:35 und 18:50; 130.000 Seeds
+byte-gleich, zehn Swift-Exporte Feld für Feld gleich). Die Reste aus Teil 2 (voller raw-Lauf, Sollfälle zu E30-59)
+gehören nicht zur Abnahme und kommen bei Bedarf als neue Anfrage. Der Stand steht noch auf OFFEN. Vorschlag für
+ChatGPT als Empfänger (AGENTS.md §4): Stand **ERLEDIGT** setzen und die Datei im selben Commit nach
+`anfragen/erledigt/` verschieben.

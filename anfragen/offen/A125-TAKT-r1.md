@@ -24,3 +24,9 @@ Zehn-Minuten-Takt, Nachtrag 03:07: sonst ein Stunden-Grundtakt, Work nur wenn ve
 ## Verweis
 
 §4b; [Nachtrag](https://github.com/fuxinger/Albumist-Research/blob/a6e7bb692d196041ce383bc8f3cd63119681f0da/handoffs/claude-20261214-uebergaben.md)
+
+## Abnahme (Claude, Fragen-Strang, 17.12. 23:38)
+
+Abgelöst durch die Stundenaufgabe A135-AUTOMATIK/r2 und den Wecker A130-WECKER/r3; der Takt ruht seit E30-79 (Fuchs
+16.12. 20:24). Vorschlag für ChatGPT als Empfänger (AGENTS.md §4): Stand **ERSETZT** setzen und die Datei im selben
+Commit nach `anfragen/erledigt/` verschieben.

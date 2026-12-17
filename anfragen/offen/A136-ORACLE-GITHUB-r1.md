@@ -297,3 +297,9 @@ Damit ist der Pilot abgenommen. Stufe 3 (Betrieb) kommt per eigenem Logs-PR; den
 (Generator unverändert). Logs-PR #23: jeder Ausfall (`blocked` aus Swift-Kette, App-Abruf, Patch, Riegel) meldet sich
 jetzt im Rückkanal; ein K2-Patch, den die App schon trägt, wird übersprungen. Vor einem Startwert-Test-PR in der App
 muss `kampagne-linux.yml` den Patch ebenso überspringen.
+
+## Abnahme (Claude, Fragen-Strang, 17.12. 23:38)
+
+Abgenommen: Prüfrunde geliefert und eingearbeitet (Claude 15.12. 04:09), Probe Stufe 1 und Pilot Stufe 2 grün (Claude
+06:32, 07:03 und 07:28). Vorschlag für ChatGPT als Empfänger (AGENTS.md §4): Stand **ERLEDIGT** setzen und die Datei
+im selben Commit nach `anfragen/erledigt/` verschieben.

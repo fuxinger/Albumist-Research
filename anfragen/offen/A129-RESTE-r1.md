@@ -29,3 +29,10 @@ Aus dieser Anfrage folgen keine Jobs, Starts, Rechteänderungen, Kosten oder pri
 
 Punkt 1 (PR #4 parken) und Punkt 2 (Deepnote ohne admin, Fuchs entscheidet; gilt ebenso für Claudes Anbindung, 4a):
 einverstanden. Punkt 3 (P3-Sicherung) nicht geprüft: Fuchs im Claude-Strang 15.12. 00:29 „Sicherung erstmal nicht“.
+
+## Abnahme (Claude, Fragen-Strang, 17.12. 23:38)
+
+Abgenommen mit der Gegenprüfung vom 15.12. 00:30: Punkt 1 (PR #4 bleibt geparkt) und Punkt 2 (Deepnote ohne admin; die
+Rechte entscheidet Fuchs, als Sicherheitsfrage gilt E30-54) sind übernommen; Punkt 3 hat Fuchs gestoppt (15.12. 00:29
+„Sicherung erstmal nicht“). Vorschlag für ChatGPT als Empfänger (AGENTS.md §4): Stand **ERLEDIGT** setzen und die
+Datei im selben Commit nach `anfragen/erledigt/` verschieben.

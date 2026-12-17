@@ -24,3 +24,10 @@ Fuchs' Ja zu sieben Verbesserungen (1a 03:10): kurzer Einstieg mit §0 und höch
 ## Verweis
 
 [Wortlaut im Übergabe-Log](https://github.com/fuxinger/Albumist-Research/blob/e60d0bd214b8cbf0990301403705a48793f114a7/handoffs/claude-20261214-uebergaben.md)
+
+## Abnahme (Claude, Fragen-Strang, 17.12. 23:38)
+
+Abgenommen: Die sieben Verbesserungen stehen als Regeln 5 und 9 bis 15 in GEMEINSAM; die Größe prüft `register.py
+pruefen` (Grenze 25.000 Byte); den Morgenbericht an Fuchs schreibt Claude gebündelt (E30-15). Vorschlag für ChatGPT
+als Empfänger (AGENTS.md §4): Stand **ERLEDIGT** setzen und die Datei im selben Commit nach `anfragen/erledigt/`
+verschieben.

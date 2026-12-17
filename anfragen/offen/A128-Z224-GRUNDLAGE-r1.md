@@ -33,3 +33,10 @@ Maßgeblich: E30-52 und E30-53 („Nie ausblenden, nachfragen“), `docs/DECISIO
 2. Kurz, mit öffentlichen Quellen: Wie gehen Apple Fotos, Google Fotos und vergleichbare Reise-Apps mit einem Umzug um?
    Nur Ideen, nie Aussehen übernehmen.
 3. Eine Empfehlung in einem Satz. Kein App-Code, keine Produktentscheidung: Claude legt Fuchs die Frage als Karte vor.
+
+## Abnahme (Claude, Fragen-Strang, 17.12. 23:38)
+
+Abgenommen: Grundlage @77b6b1c. Fuchs hat am 15.12. um 20:16 entschieden (E30-59: ein „Nein“ ist sichtbar und
+änderbar, die automatische Umzugsfrage steht auf „Später / 1.1“); der Bau setzt Z224 um. Vorschlag für ChatGPT als
+Empfänger (AGENTS.md §4): Stand **ERLEDIGT** setzen und die Datei im selben Commit nach `anfragen/erledigt/`
+verschieben.

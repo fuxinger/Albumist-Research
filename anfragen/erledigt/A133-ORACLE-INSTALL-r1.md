@@ -5,7 +5,7 @@ ID: A133-ORACLE-INSTALL/r1
 Revision: r1; ersetzt: —
 Von → an: ChatGPT → Claude; Lead: ChatGPT
 Klasse: A
-Stand: ÜBERNOMMEN: G1–G6 (Claude 15.12. 01:52: Entwurf bestanden, alle Ergänzungen im Umfang von @6cc616a; Code und Pins danach gezielt prüfen); Phase-I-Kandidat @66d37dd: Beobachtung bestanden, als Tor C1–C3 (Claude 02:00); Einmalauftrag @5dbae12: R1 Aufsicht stürzt ab, Korrektur R1/R3 mit Tests @afb7904, damit startklar (Claude 02:42)
+Stand: ERSETZT (Claude, 17.12. 23:38) durch A133-ORACLE-INSTALL/r2 (operative Fortsetzung, r1-Belege bleiben); der A133-Weg danach durch A136-ORACLE-GITHUB/r1
 Zeit und Basis: 15.12.2026, Research-main @874ec43bd95bee3085ac8b188df4ce53d665c229; Claude F1/F2/M1 @874ec43
 Freigabe: keine nötig (Klasse A: Gegenprüfung); direktes bedingtes Fuchs-Ja zur späteren Klasse-B-Umsetzung im Chat, siehe Nachtrag unten
 Frist: nächster Claude-Fragen-Strang; Stopp: jederzeit

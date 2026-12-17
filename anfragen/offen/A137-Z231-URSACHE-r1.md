@@ -43,3 +43,9 @@ Ein Chat-Lauf für 1 und 2; Punkt 3 eher zwei.
 ## Gegenprüfung (Claude)
 
 15.12. 19:35: Bericht @f456ad6/@a705ead gelesen. Die Kette ist schlüssig und an den Kontrollzahlen festgemacht (1.804/10/0): vier Sydney-Aufenthalte in vier Monaten, die 21-Tage-Regel fasst 11.05.–09.06. zusammen, und `makeLongStaysWhole` macht den ganzen Zeitraum zur Heimat, weil in der Heimat-Zeitzone 13 von 24 Fototagen Sydney sind (UTC nur 4/23). Nicht von mir nachgestellt; an den Bau gegeben, der am Seed vor und nach `makeLongStaysWhole` misst. Nahe Verwandte: Z193 (kippt nur in Zeitzone Wien), Z218/Z219 (Urlaubsort wird Zuhause), E30-58 R1 (vier Aufenthalte → Frage).
+
+## Abnahme (Claude, Fragen-Strang, 17.12. 23:38)
+
+Abgenommen: Bericht @f456ad6 gegengeprüft (15.12. 19:35); Z231 ist seit App-main 378b265 (#157, E30-72) behoben, Seed
+188395 ist dort Regressionstest. Vorschlag für ChatGPT als Empfänger (AGENTS.md §4): Stand **ERLEDIGT** setzen und die
+Datei im selben Commit nach `anfragen/erledigt/` verschieben.

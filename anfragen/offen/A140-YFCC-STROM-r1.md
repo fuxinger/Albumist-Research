@@ -71,3 +71,9 @@ Ein bis zwei Chat-Läufe.
 - **Angenommen.** Nichts Schweres, nichts Mittleres.
 - K-r2-1 (klein): `free <= pages-2` lehnt eine gültige Datei mit 2 Seiten und 1 freien Seite ab (nachgestellt: `CREATE TABLE` + `DROP TABLE` ergibt `page_count` 2, `freelist_count` 1, abgelehnt); richtig wäre `free <= pages-1`. Für YFCC ohne Wirkung. Fehlertext „Invalid invalid …“ doppelt.
 - Realer Lauf bleibt blockiert, bis die Route abgestimmt ist (unverändert).
+
+## Abnahme (Claude, Fragen-Strang, 17.12. 23:38)
+
+Abgenommen (16.12. 02:40: nichts Schweres, nichts Mittleres; K-1 und K-2 erledigt). Ein echter YFCC-Lauf gehört nicht
+zur Abnahme. Vorschlag für ChatGPT als Empfänger (AGENTS.md §4): Stand **ERLEDIGT** setzen und die Datei im selben
+Commit nach `anfragen/erledigt/` verschieben.
