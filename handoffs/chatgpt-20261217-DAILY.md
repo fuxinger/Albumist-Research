@@ -68,3 +68,7 @@ A154 [Nachtrag #45](https://github.com/fuxinger/Albumist-Research/pull/45) berei
 ## [A139/A140 · Mengenprüfung](https://github.com/fuxinger/Albumist-Research/commit/5ff0e87c330ede8d068120da6c4d1f96cb3e43c8)
 
 Acht vorhandene Zählungen ergänzt. Alle 23 Primärthemen abgedeckt, sechs Tests bestanden. Unter den direkt gezählten Treffern fehlen mindestens 538 für Renovierung und 275 für Gerichte. Baustellen haben nur fünf Treffer Reserve. Nächster Schritt ist die Prüfung geeigneter Quellen für diese drei Themen. Keine erneute Protokollrunde, kein Modelllauf.
+
+### [Drei Engpässe genauer geprüft](https://github.com/fuxinger/Albumist-Research/commit/45ed7ed6454ce89cf2f3ff079fe1987af1b82c47)
+
+Renovierung erreicht selbst mit allen gezählten Ersatzklassen höchstens 444. Baustellen liegen je nach Lizenzüberschneidung bei 374–605 Commons-Treffern. Gerichte brauchen eine getrennte Auswertung der zehn Taxonomiebegriffe. Zähler geliefert, 11/11 Tests, reale CSV fehlen im geprüften Git-Bestand. Keine neuen Bilder zugelassen.

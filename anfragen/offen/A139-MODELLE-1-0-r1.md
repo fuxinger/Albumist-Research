@@ -9,7 +9,7 @@ Stand: ÜBERNOMMEN (r6 geprüft, qualifizierte A140-Gruppen fehlen)
 Zeit und Basis: 15.12.2026 16:35, App-main @398df90 (öffentlich), Research-main @673bf9d
 Freigabe: Fuchs 15.12. 16:22 im Claude-Strang (E30-57, Karten-Tipp „Auch eigene KI-Modelle prüfen“); externe Läufe siehe Klasse
 Frist: Schritt 1 vor dem nächsten Kaggle- oder Mac-Lauf; Stopp: jederzeit
-Lieferung und Beleg: [r6 und Mengenprüfung 23/23](https://github.com/fuxinger/Albumist-Research/commit/5ff0e87c330ede8d068120da6c4d1f96cb3e43c8) · Gegenprüfung r6 unten
+Lieferung und Beleg: [r6 und Mengenprüfung 23/23](https://github.com/fuxinger/Albumist-Research/commit/5ff0e87c330ede8d068120da6c4d1f96cb3e43c8) · Gegenprüfung r6 unten · [Drei Engpässe](https://github.com/fuxinger/Albumist-Research/commit/45ed7ed6454ce89cf2f3ff079fe1987af1b82c47)
 Abnahme: Protokoll als Commit unter governance/ oder research/; Claude prüft eine Runde; danach Läufe; am Ende Bericht mit Empfehlung „bleibt bei Apple“ oder „Ausnahme-Entwurf für Fuchs“
 ```
 

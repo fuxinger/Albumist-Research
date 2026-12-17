@@ -22,7 +22,7 @@ Entschieden am 17.12. (Wortlaut in §1a): A159 (E30-90), Regel-Fragen R1–R17 u
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
 - **Claude** (Stand 17.12. 19:00): 1. Bau: #178 (Z290, Z296, Z266, A160 F13/F16), dann A159 B1 Punkt 4 (mit 17), B2 Punkte 5 und 11 und die Zählung 1/12/14, B3 Punkt 16 mit F-30 und den Regel-Änderungen R2, R4, R5, R7, R9, R11 (E30-91), R6 mit A156. 2. Design: #184 (D1 Teil 1), dann D1 Teil 2, Entwürfe D2 (Punkte 3 und 10), D3 nach der Wahl A oder B. 3. Test: #182 (Sollwerte T1/T2, B7, B12), dann T3, K7, B11 Stufe 2 und YFCC; Linux-Kampagne A137 läuft weiter; nächster Tagesbuild nach dem nächsten App-Merge.
-- **ChatGPT** (17.12.): 1. A148 Rücklauf zu #31/#37/#38 und neue Referenz R2/R8 abgleichen. 2. A150 Vorprobe mit Claude über A136 koordinieren. 3. A139/A140 Renovierung und Gerichte priorisieren.
+- **ChatGPT** (17.12.): 1. A148 Rücklauf zu #31/#37/#38 und neue Referenz R2/R8 abgleichen. 2. A150 Vorprobe mit Claude über A136 koordinieren. 3. A139/A140 zusätzliche Renovierungsquelle, Gerichtedaten und Lizenzüberschneidung prüfen.
 
 ## Regeln für diese Datei
 
