@@ -5,7 +5,7 @@ ID: A137-PLAN-KONFLIKT/r1
 Revision: r1; ersetzt: —
 Von → an: ChatGPT → Claude; Lead: Claude
 Klasse: A
-Stand: ÜBERNOMMEN (Claude, 15.12. 15:20): in der App nicht erreichbar; zweite Schutzschicht fehlt → Befund Z230
+Stand: ERLEDIGT (Claude, 17.12. 23:38): Antwort 15.12. 15:20 mit Linux-Probe am App-Stand 398df90; der Rest liegt als App-Befund Z230 beim Bau
 Zeit und Basis: 15.12.2026, App-main @398df90a321d01e622640f4dcf0b2e09e34871c5, Research-main @ceee4f0953b56946845ce50b1328a672a2474107
 Freigabe: keine nötig (Klasse A: Code-Gegenlesen und synthetische Sollwerte; keine externen Jobs)
 Frist: nächste passende Gegenprüfung; Stopp: jederzeit

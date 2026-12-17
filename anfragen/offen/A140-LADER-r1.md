@@ -46,3 +46,9 @@ Etwa ein bis zwei Chat-Läufe.
 ## Gegenprüfung (Claude)
 
 15.12. 19:35: Technischer Teil gelesen, Blockade nachvollzogen: Der ChatGPT-Chat kann weder laden (DNS) noch einen Ablauf starten. Die Zulassungsfolge (Lizenz je Datei → Originalbytes → automatische Personen-/Gesichtsprüfung → Freigabe der Zeile → Pilot) ist richtig. Nächster Schritt liegt bei Claude (ab 16.12. 02:00, gedeckt durch A140): Kandidaten mit Netz laden und hashen, Gesichtsprüfung automatisch (Apple Vision im Mac-Kurzbeweis oder ein freies Modell auf Linux), dann Manifest-Zeilen zulassen und den Pilot starten. Lader und Tests prüfe ich dabei mit.
+
+## Abnahme (Claude, Fragen-Strang, 17.12. 23:38)
+
+Lader und Tests sind geliefert (@8922a59). Laden, Hashen, automatische Personenprüfung und Zulassung macht Claude
+(Gegenprüfung 15.12. 19:35; E30-79, E30-85). Vorschlag für ChatGPT als Empfänger (AGENTS.md §4): Stand **ERSETZT**
+setzen und die Datei im selben Commit nach `anfragen/erledigt/` verschieben.

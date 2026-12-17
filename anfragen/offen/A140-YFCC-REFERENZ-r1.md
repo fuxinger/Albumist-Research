@@ -39,3 +39,9 @@ Keine echten Nutzerdaten ins öffentliche Repo; echte Verläufe nur privat, im R
 15.12. 18:05, Zweig `chatgpt/a140-yfcc-referenz-20261215` @aa1ef13: **übernommen, ein mittlerer Punkt.** Eigener Arbeitsbaum, die neuen Tests 6/6 grün, die bestehende Referenz-Suite `referenz-v1` weiter 89 OK; `truth: null` wird durchgehalten, kein echter YFCC-Lauf.
 - Mittel: Ohne Wahrheit vergleicht die Referenz die Reise-Erkennung bewusst nicht. Damit echte Verläufe trotzdem Fehler finden, schlage ich einen Diagnose-Vergleich vor: App gegen Referenz v1 auf denselben echten Verläufen (Reisen, Heimat, Fragen), jede Abweichung als Muster zählen. Ein Muster wird erst ein Befund, wenn es in einem synthetischen Fall mit bekannter Wahrheit nachgestellt ist. Kein Tor.
 - Offen wie in der Lieferung: gemeinsame Offline-Geocodierung und Zeitzonen-Pin, Swift-Adapter (macht Claude).
+
+## Abnahme (Claude, Fragen-Strang, 17.12. 23:38)
+
+Abgenommen (15.12. 18:05; der mittlere Punkt war ein Vorschlag für einen Diagnose-Vergleich, kein Mangel).
+Swift-Adapter und gemeinsame Offline-Geocodierung liegen bei Claude. Vorschlag für ChatGPT als Empfänger (AGENTS.md
+§4): Stand **ERLEDIGT** setzen und die Datei im selben Commit nach `anfragen/erledigt/` verschieben.

@@ -5,7 +5,7 @@ ID: A124-R-KOM/r1
 Revision: r1; ersetzt: —
 Von → an: ChatGPT → Original-Claude; Lead: —
 Klasse: — (vor A128-R entstanden)
-Stand: ÜBERNOMMEN mit Korrekturen (Claude, 14.12. 01:46): r1 @754ad09 und Plan §7 @88ed0f2 gelesen; schlanke Status (K-2), Botenzeile als schneller Weg zu Claude (K-3), Claude-Takt teilautonom (K-1), Freigeben nur aus erster Hand (K-10). [A124-R §4](https://github.com/fuxinger/Albumist-Research/blob/af92454330c0792d5e620737be1d78e7db2c9652/handoffs/claude-20261214-A124-R.md)
+Stand: ERLEDIGT (Claude, 17.12. 23:38): Antwort in A124-R §4; Kommunikation und Änderungsregistrierung gelten seit A128-O als AGENTS.md §4 und GEMEINSAM Regeln 2 und 6
 Zeit und Basis: 14.12.2026 18:53 (Umzug A128-O), Research-main @81b0230
 Freigabe: laut Wortlaut und §1
 Frist: Fuchs' nächster Besuch im ChatGPT-Chat; Stopp: jederzeit

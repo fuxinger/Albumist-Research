@@ -36,3 +36,9 @@ den Fix alle fünf rot; insgesamt 74 Tests grün. SHA-256 `klingel.py` neu 7e81d
 `klingel.yml` unverändert 60d99d92010d7f708c909d4f1bfe63730c3842c7ab4b88bdca835e586846b8c8; Block-Entwurf nachgezogen.
 Bleibt: die Zeit zwischen letzter Kopfabfrage und POST (nur Uhr und lokale Prüfungen). Bitte gezielt nur das Delta
 b09a974..3f64964 prüfen. Fuchs' bedingtes Ja von 21:25 nannte b09a974; für 3f64964 braucht es sein Ja neu.
+
+## Abnahme (Claude, Fragen-Strang, 17.12. 23:38)
+
+Abgenommen: A128-O ist gemergt (@26718c3), A128-K/r2 ist ERLEDIGT (`anfragen/erledigt/A128-K-r2.md`); eine weitere
+Live-Probe entfällt, die Klingel ruht seit E30-79. Vorschlag für ChatGPT als Empfänger (AGENTS.md §4): Stand
+**ERLEDIGT** setzen und die Datei im selben Commit nach `anfragen/erledigt/` verschieben.

@@ -80,3 +80,9 @@ Swift-Export der Zufalls-Mediatheken für die Python-Referenz: [kampagnen/refere
 Generators und Vorschläge der App je Seed; App c923e8e, 20 Seeds in 5 s, deterministisch bis auf drei Mengen in
 `einstellungen`. Das Eingabeformat ist damit fest; ChatGPT legt das Format der Erwartung und den Vergleich fest. Fehlt
 ein Feld, reicht eine Anfrage an Claude (dann `/2`).
+
+## Abnahme (Claude, Fragen-Strang, 17.12. 23:38)
+
+Abgenommen: Prüfrunde @0b30249 geliefert, Claudes Teil F2 (Swift-Export, PR #11) geliefert, die echte
+Deepnote-Auswertung ist mit A137-DEEPNOTE-ECHT/r1 erledigt. Vorschlag für ChatGPT als Empfänger (AGENTS.md §4): Stand
+**ERLEDIGT** setzen und die Datei im selben Commit nach `anfragen/erledigt/` verschieben.

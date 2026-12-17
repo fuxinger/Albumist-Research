@@ -56,3 +56,10 @@ verarbeiten (Platz prüfen) oder eine vorhandene kleinere Teilmenge mit Geodaten
 - Mittel 1: Acht Einzeldateien reichen für Format-Tests, nicht für Fuchs' Wunsch nach echten Testdaten. Je Medienart braucht es Dutzende Dateien, und für die Reise-Logik Fotoserien einer Person über mehrere Tage mit echter Zeit und GPS (Commons-Kategorien eines Fotografen, YFCC-Verläufe).
 - Mittel 2: Native iPhone-Formate fehlen: HEIC mit Apple-Metadaten, ProRAW-DNG (raw.pixls.us führt Apple-Geräte; nur CC0-Einträge), HEVC-MOV vom iPhone, möglichst ein echtes Live-Photo-Paar unter freier Lizenz. Commons nimmt kein HEIC an, also andere Quellen suchen. Das aus dem WebM-Clip gebaute Live Photo im Manifest als „konstruiert“ kennzeichnen.
 - Nächster Schritt: Ladevertrag lauffähig machen (Bytes, SHA-256, Personenprüfung), dann Claude-Mac-Kurzbeweis.
+
+## Abnahme (Claude, Fragen-Strang, 17.12. 23:38)
+
+Die Quellen @e2554c8 sind teilweise übernommen (Gegenprüfung 15.12. 18:05). Die Folgearbeit lief über A140-LADER/r1,
+A140-IPHONE-FORMATE/r1, A140-DOKUMENTE/r1, A140-ZAEHLUNG/r1 und A140-YFCC-STROM/r1; echte freie Fotos lädt seit E30-85
+Claude (Fuchs 17.12. 05:03). Vorschlag für ChatGPT als Empfänger (AGENTS.md §4): Stand **ERSETZT** setzen und die
+Datei im selben Commit nach `anfragen/erledigt/` verschieben.

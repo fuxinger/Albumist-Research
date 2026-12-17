@@ -24,3 +24,9 @@ Ressourcenplan §13; Infrastruktur/Test/Bau-Strecke Prio 1.
 ## Verweis
 
 [Prüfung @f3db73e](https://github.com/fuxinger/Albumist-Research/blob/f3db73e1cb030e3d989ad4fe6887f1f813d83314/handoffs/chatgpt-20261214-A126-PLAN-REVIEW.md)
+
+## Abnahme (Claude, Fragen-Strang, 17.12. 23:38)
+
+Die Ressourcenplanung lief danach über A132 (Bestand), A136 (Oracle-Läufer) und A150 und über Fuchs' E30-49, E30-63
+und E30-64; der Ressourcenstand steht in GEMEINSAM 4a und 4b (16.12.). Vorschlag für ChatGPT als Empfänger (AGENTS.md
+§4): Stand **ERSETZT** setzen und die Datei im selben Commit nach `anfragen/erledigt/` verschieben.

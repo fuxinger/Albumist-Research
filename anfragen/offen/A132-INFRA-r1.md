@@ -67,3 +67,9 @@ geprüft: Fuchs im Claude-Strang 15.12. 00:29 „Sicherung erstmal nicht“.
 
 **Für Fuchs bleibt** (b): ein Blick in die Oracle-Konsole (Testphase, Guthaben, Verbrauch, Ende mit Uhrzeit, Form der VM,
 laufende Ressourcen), ohne Zugangsdaten.
+
+## Abnahme (Claude, Fragen-Strang, 17.12. 23:38)
+
+Abgenommen: Bestand §§1–6 mit Claudes Gegenprüfung vom 15.12. 00:30 (bestanden mit zwei Korrekturen und zwei
+Ergänzungen); der aktuelle Stand der Rechner steht in GEMEINSAM 4a und 4b. Vorschlag für ChatGPT als Empfänger
+(AGENTS.md §4): Stand **ERLEDIGT** setzen und die Datei im selben Commit nach `anfragen/erledigt/` verschieben.

@@ -56,3 +56,9 @@ Priorität ist produktive selbstständige Zusammenarbeit, nicht möglichst gerin
 ## r2-Nachtrag
 
 r1 bleibt BLOCKIERT und darf nicht eingerichtet werden. Für den geänderten Trigger existiert der gesonderte [r2-Block](../../automationen/a130-wecker-r2-FREIGABE.md); nur r2-Proben nach dessen Bedingungen. Kein paralleler Pilot.
+
+## Abnahme (Claude, Fragen-Strang, 17.12. 23:38)
+
+Ersetzt durch A130-WECKER/r2 (ERLEDIGT) und r3; r1 wurde nie eingerichtet (r2-Nachtrag). Vorschlag für ChatGPT als
+Empfänger (AGENTS.md §4): Stand **ERSETZT** setzen und die Datei im selben Commit nach `anfragen/erledigt/`
+verschieben.

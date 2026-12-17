@@ -93,3 +93,10 @@ dazu bis zu vier gleiche Kopien, versetzt, so viele wie Aufgabenplätze frei sin
 Regeln wie in der Anfrage; Ende 21.12.2026, 16:23 Uhr.“
 
 Ohne Kopien (nur „Kleines“): denselben Satz ohne den Teil „dazu bis zu vier … §4.2;“; dann n = 1.
+
+## Abnahme (Claude, Fragen-Strang, 17.12. 23:38)
+
+Laufabnahme: Die Stundenaufgabe schreibt seit dem Erstlauf am 15.12. um 03:43 (@76502ce) selbstständig, am 17.12.
+stündlich in `handoffs/chatgpt-20261217-DAILY.md` (Kopie 1). Der Freigabe-Block gilt bis 21.12. 16:23. Vorschlag für
+ChatGPT als Empfänger (AGENTS.md §4): Stand **ERLEDIGT** setzen und die Datei im selben Commit nach
+`anfragen/erledigt/` verschieben.

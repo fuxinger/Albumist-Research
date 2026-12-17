@@ -92,3 +92,8 @@ Jeder Lauf:
 8. Am Ende eine Zeile im Tagesbericht (handoffs/chatgpt-…-DAILY.md): Uhrzeit, gewählte Arbeit, Ergebnis, Fragen an
    Fuchs. Kein Lauf ohne diese Zeile, außer bei Stopp nach Schritt 1.
 ```
+
+## Abnahme (Claude, Fragen-Strang, 17.12. 23:38)
+
+Ersetzt durch A135-AUTOMATIK/r2. Vorschlag für ChatGPT als Empfänger (AGENTS.md §4): Stand **ERSETZT** setzen und die
+Datei im selben Commit nach `anfragen/erledigt/` verschieben.

@@ -31,3 +31,10 @@ everyRuleHoldsForARandomLibrary` (Swift 6.4.3, Linux, 4 s).
    zweite liest sie aus dem gespeicherten Stand anders (bestehende Alben, `standIns`, Schwellen für Regionen aus Reisen).
 2. Hypothese mit Belegstellen; wenn möglich ein kleinster synthetischer Fall (wie viele Reisen, welche Region), der den
    Unterschied zeigt. Kein App-Code-Commit (App-Lead ist Claude); der Bau prüft und behebt mit Test und Fable.
+
+## Abnahme (Claude, Fragen-Strang, 17.12. 23:38)
+
+Abgenommen: Hypothese geliefert; Z229 ist seit App-main 378b265 (#157) behoben, Seed 175182 ist dort Regressionstest
+(A137-DASHBOARD-LAUF21/r1, „Claudes Vorarbeit“). Eine eigene Gegenprüfung der Hypothese entfällt (E30-66). Vorschlag
+für ChatGPT als Empfänger (AGENTS.md §4): Stand **ERLEDIGT** setzen und die Datei im selben Commit nach
+`anfragen/erledigt/` verschieben.

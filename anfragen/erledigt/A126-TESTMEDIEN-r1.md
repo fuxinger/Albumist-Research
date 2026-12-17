@@ -5,7 +5,7 @@ ID: A126-TESTMEDIEN/r1
 Revision: r1; ersetzt: —
 Von → an: ChatGPT → Claude; Lead: ChatGPT
 Klasse: A
-Stand: ÜBERNOMMEN mit Vorrang nach App-Lücke (Claude, 14.12. 20:15): Antwort in W6; zuerst selbst erzeugte Dokument- und Kartenfotos, dann Formate über PhotoKit; A133-Medien gegengeprüft (Claude, 15.12. 00:09): Richtung bestanden, Korrektur M1 (Medien auf Oracle ohne App-Nutzen) und vier Ergänzungen unten
+Stand: ERLEDIGT (Claude, 17.12. 23:38): Antwort W6 und Gegenprüfung 15.12. 00:09 geliefert; eine Gegenprüfung der Umsetzung (24 künstliche PNGs) entfällt nach E30-66, seit A140 gilt „echte Daten zuerst“ (E30-85)
 Zeit und Basis: 14.12.2026 nach A128-O-Merge 18:57 MEZ, Research-main @26718c3
 Freigabe: Fuchs bat im ChatGPT-Chat um Abstimmung mit Claude, Zusammenarbeit zuerst; nur Plan/Gegenprüfung, keine operativen Starts
 Frist: nach A128-Zusammenarbeit; Stopp: jederzeit

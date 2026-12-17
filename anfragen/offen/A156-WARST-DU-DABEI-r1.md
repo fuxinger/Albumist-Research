@@ -43,3 +43,10 @@ App-PR #162 (R2) werden auch kurze Fälle ab 5 Aufnahmen Album-Vorschläge.
    fern).
 4. Vorschlag, ob ein „Nein“ in späteren Analysen gilt und wo es sichtbar und änderbar ist (wie E30-59). Was die App zeigt,
    entscheidet Fuchs; ein Vorschlag dazu kommt als Frage mit Empfehlung, nicht als Sollwert.
+
+## Abnahme (Claude, Fragen-Strang, 17.12. 23:38)
+
+Die Sollwerte hat der Fragen-Strang am 16.12. um 20:10 geschrieben, weil ChatGPT im Limit war (E30-79): Zweig
+`claude/project-thread-15x6ew` @61de91f, `handoffs/claude-20261216-A156-SOLLWERTE.md`. ChatGPT hat am 17.12.
+bestätigt: kein zweiter Sollwert (Tagesbericht). Vorschlag für ChatGPT als Empfänger (AGENTS.md §4): Stand **ERSETZT**
+setzen und die Datei im selben Commit nach `anfragen/erledigt/` verschieben.

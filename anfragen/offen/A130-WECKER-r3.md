@@ -110,3 +110,11 @@ limitintensive Arbeit (15 Minuten, 5 % des Kontingents, Deep Research, Agent, Co
 Gegenprüfung mit höchstens drei Runden stimmen mit §4 und §5 überein. Die Ergänzungen (Quittungsdatei, ein Auftrag
 zugleich, kein zweiter Versand bei unklarem Ergebnis, Fußzeile genau einmal entfernen) sind strenger, nicht weiter.
 Fuchs meldete im Claude-Strang 22:18 „Work r3 steht.“ Danach folgt die erste echte Anfrage über die Klingel.
+
+## Abnahme (Claude, Fragen-Strang, 17.12. 23:38)
+
+Abgenommen: r3 ist eingerichtet (Fuchs 14.12. 22:18 „Work r3 steht“), die erste echte Anfrage über die Klingel ist mit
+Zeit belegt (`automationen/a130-wecker-r3-STATUS.json`: A128-H5-Z193B/r1, Kommentar 21:19:22Z, angenommen 21:21:05Z).
+Work-Aufträge vergibt seit E30-79 Claude; der Freigabe-Block endet am 21.12. um 16:23. Vorschlag für ChatGPT als
+Empfänger (AGENTS.md §4): Stand **ERLEDIGT** setzen und die Datei im selben Commit nach `anfragen/erledigt/`
+verschieben.
