@@ -1,0 +1,48 @@
+name: Kampagne Linux Dauerlauf (A137)
+# Bestellt den nächsten Lauf von kampagne-linux.yml, sobald keiner mehr wartet, damit der Dauertest ohne Claude-Strang
+# weiterläuft (Fuchs 17.12.2026, 23:58: „Es sollte noch mehr in die Warteschlange … Der Limit reset ist erst in 8 tagen“).
+# Je Bestellung 80.000 Seeds auf dem jeweils aktuellen App-main; Bereich ab 2.000.001, gezählt über die Laufnummer
+# dieses Ablaufs (Lücken sind gewollt: eine Laufnummer ohne Bestellung lässt nur einen Seed-Bereich frei).
+# Schutz: nichts, solange ein Lauf wartet (GitHub hält je Gruppe nur einen wartenden Lauf); nichts nach zwei schnellen
+# Fehlschlägen hintereinander (kaputter Stand); A137 endet am 06.01.2027.
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+permissions:
+  actions: write
+  contents: read
+concurrency:
+  group: kampagne-dauer
+  cancel-in-progress: false
+jobs:
+  bestellen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      NUMMER: ${{ github.run_number }}
+    steps:
+      - name: Nächsten Lauf bestellen
+        run: |
+          set -euo pipefail
+          if [ "$(date -u +%Y%m%d)" -gt 20270106 ]; then echo "A137 endet am 06.01.2027, keine Bestellung."; exit 0; fi
+          liste=$(gh api "repos/$REPO/actions/workflows/kampagne-linux.yml/runs?per_page=30")
+          offen=$(jq '[.workflow_runs[] | select(.status != "completed")] | length' <<<"$liste")
+          wartend=$(jq '[.workflow_runs[] | select(.status == "pending" or .status == "queued" or .status == "waiting" or .status == "requested")] | length' <<<"$liste")
+          echo "nicht fertig: $offen, davon wartend: $wartend"
+          if [ "$wartend" -gt 0 ] || [ "$offen" -ge 2 ]; then echo "Es wartet schon ein Lauf, keine Bestellung."; exit 0; fi
+          kurz=$(jq '[.workflow_runs[] | select(.status == "completed")][0:2] | map(select(.conclusion != "success" and ((.updated_at | fromdateiso8601) - (.run_started_at | fromdateiso8601)) < 1200)) | length' <<<"$liste")
+          if [ "$kurz" -ge 2 ]; then
+            echo "::warning::Die letzten zwei Läufe endeten nach unter 20 Minuten ohne Erfolg (kaputter Stand?). Keine Bestellung."
+            exit 0
+          fi
+          app=$(git ls-remote https://github.com/fuxinger/albumist-ios refs/heads/main | cut -f1)
+          [ ${#app} -eq 40 ] || { echo "::error::App-main nicht lesbar"; exit 1; }
+          erster=$(( 2000001 + 80000 * (NUMMER - 1) ))
+          echo "Bestelle: App $app, Seeds $erster bis $(( erster + 79999 ))"
+          gh api -X POST "repos/$REPO/actions/workflows/kampagne-linux.yml/dispatches" -f ref=claude/project-thread-15x6ew \
+            -f "inputs[app_commit]=$app" -f "inputs[erster_seed]=$erster" -f "inputs[seeds_je_job]=10000" \
+            -f "inputs[jobs_je_architektur]=4" -f "inputs[architekturen]=beide" -f "inputs[a148_je_job]=250"
+          echo "Bestellt." >> "$GITHUB_STEP_SUMMARY"
