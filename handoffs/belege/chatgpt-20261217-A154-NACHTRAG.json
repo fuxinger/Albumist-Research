@@ -1,0 +1,158 @@
+{
+  "schema": "a154-home-since-witness/1",
+  "data_class": "synthetic",
+  "e30_83": [
+    {
+      "case": "temporary-364",
+      "source": "G4",
+      "first_away": "2022-06-01",
+      "last_away": "2023-05-30",
+      "return_day": "2023-05-31",
+      "inclusive_away_days": 364,
+      "first_to_last_days": 363,
+      "proposed_day": "2022-01-01",
+      "proposed_month": "2022-01"
+    },
+    {
+      "case": "temporary-366",
+      "source": "G4",
+      "first_away": "2022-06-01",
+      "last_away": "2023-06-01",
+      "return_day": "2023-06-02",
+      "inclusive_away_days": 366,
+      "first_to_last_days": 365,
+      "proposed_day": "2022-01-01",
+      "proposed_month": "2022-01"
+    },
+    {
+      "case": "first-last-366",
+      "source": "control",
+      "first_away": "2022-06-01",
+      "last_away": "2023-06-02",
+      "return_day": "2023-06-03",
+      "inclusive_away_days": 367,
+      "first_to_last_days": 366,
+      "proposed_day": "2023-06-03",
+      "proposed_month": "2023-06"
+    }
+  ],
+  "e30_89": {
+    "case": "z289-sparse-home",
+    "months_observed": [
+      {
+        "year": 2019,
+        "away_months": 11,
+        "home_months": 8
+      },
+      {
+        "year": 2020,
+        "away_months": 12,
+        "home_months": 9
+      },
+      {
+        "year": 2021,
+        "away_months": 11,
+        "home_months": 8
+      },
+      {
+        "year": 2022,
+        "away_months": 11,
+        "home_months": 8
+      },
+      {
+        "year": 2023,
+        "away_months": 11,
+        "home_months": 8
+      },
+      {
+        "year": 2024,
+        "away_months": 12,
+        "home_months": 9
+      },
+      {
+        "year": 2025,
+        "away_months": 11,
+        "home_months": 8
+      }
+    ],
+    "proposed_strictly_after": "2025-12-04",
+    "first_observed_home_day_after": "2025-12-27",
+    "exact_proposed_day": null
+  },
+  "r9": {
+    "case": "r9-confirmed-cutoff",
+    "confirmed_local_day": "2024-07-01",
+    "photos_at_confirmed_place": {
+      "july-home-00": "2024-07-01",
+      "july-home-01": "2024-07-01",
+      "july-home-02": "2024-07-01",
+      "july-home-03": "2024-07-02",
+      "july-home-04": "2024-07-02",
+      "july-home-05": "2024-07-02",
+      "july-home-06": "2024-07-03",
+      "july-home-07": "2024-07-03",
+      "july-home-08": "2024-07-03",
+      "july-home-09": "2024-07-04",
+      "july-home-10": "2024-07-04",
+      "july-home-11": "2024-07-04",
+      "june-30-role-probe": "2024-06-30",
+      "june-holiday-00": "2024-06-10",
+      "june-holiday-01": "2024-06-10",
+      "june-holiday-02": "2024-06-10",
+      "june-holiday-03": "2024-06-11",
+      "june-holiday-04": "2024-06-11",
+      "june-holiday-05": "2024-06-11",
+      "june-holiday-06": "2024-06-12",
+      "june-holiday-07": "2024-06-12",
+      "june-holiday-08": "2024-06-12",
+      "june-holiday-09": "2024-06-13",
+      "june-holiday-10": "2024-06-13",
+      "june-holiday-11": "2024-06-13"
+    },
+    "expected_home_ids": [
+      "july-home-00",
+      "july-home-01",
+      "july-home-02",
+      "july-home-03",
+      "july-home-04",
+      "july-home-05",
+      "july-home-06",
+      "july-home-07",
+      "july-home-08",
+      "july-home-09",
+      "july-home-10",
+      "july-home-11"
+    ],
+    "expected_earlier_holiday_ids": [
+      "june-holiday-00",
+      "june-holiday-01",
+      "june-holiday-02",
+      "june-holiday-03",
+      "june-holiday-04",
+      "june-holiday-05",
+      "june-holiday-06",
+      "june-holiday-07",
+      "june-holiday-08",
+      "june-holiday-09",
+      "june-holiday-10",
+      "june-holiday-11"
+    ],
+    "independent_trip_ids": [
+      "third-place-00",
+      "third-place-01",
+      "third-place-02",
+      "third-place-03",
+      "third-place-04",
+      "third-place-05",
+      "third-place-06",
+      "third-place-07",
+      "third-place-08",
+      "third-place-09",
+      "third-place-10",
+      "third-place-11"
+    ],
+    "earlier_role_probe": "june-30-role-probe",
+    "focal_qualifying_june_trips": 1,
+    "focal_qualifying_july_trips": 0
+  }
+}
