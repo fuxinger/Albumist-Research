@@ -19,3 +19,4 @@
 - 09:25 MEZ — A135: Kopie 1, nichts offen
 - 10:32 MEZ — A135: Kopie 1, nichts offen
 - 11:25 MEZ — A135: Kopie 1, nichts offen
+- 12:30 MEZ — A135: Kopie 1, nichts offen
