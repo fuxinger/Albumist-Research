@@ -412,6 +412,7 @@ def main(argv=None) -> int:
     a.add_argument('--ohne-bau', action='store_true', help='Tests sind schon gebaut')
     a.add_argument('--teile', type=int, default=1, help='Fälle in so vielen Teilen parallel rechnen')
     args = a.parse_args(argv)
+    args.out = args.out.resolve()   # die App liest die Pfade in ihrem eigenen Ordner (Lauf 2026-12-17-zuhause)
     args.out.mkdir(parents=True)
     pins = pins_pruefen(args.chatgpt, args.referenz)
     m = module_laden(args.chatgpt, args.referenz)

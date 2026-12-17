@@ -1,0 +1,48 @@
+{
+ "app": {
+  "export_test": true,
+  "kopf": "0135cf037a1f762e75a821cd22e560cd47bf24ba",
+  "sauber": true
+ },
+ "data_class": "synthetic",
+ "ergebnisse": [
+  {
+   "case": "g5-umzug",
+   "gruende": [
+    "VORSCHLAG_ANDERS:[\"s-new\", \"2022-03\"]",
+    "settled#2:REISEN 1 statt 2",
+    "settled#2:ZUHAUSE 12 zu viel, 0 fehlen",
+    "settled#4:REISEN 1 statt 2",
+    "settled#4:ZUHAUSE 12 zu viel, 0 fehlen",
+    "settled#6:REISEN 1 statt 2",
+    "settled#6:ZUHAUSE 12 zu viel, 0 fehlen"
+   ],
+   "reisen": [
+    1,
+    1,
+    1
+   ],
+   "status": "FINDING",
+   "vorschlag": [
+    "s-new",
+    "2022-03"
+   ]
+  }
+ ],
+ "lauf": {
+  "export": {
+   "rc": 0,
+   "sekunden": 2.2
+  }
+ },
+ "pins": {
+  "contract_policy.py": "94d891abf8603174e3afd1535c52377c3a566856",
+  "generator_g4_residence.py": "b5d80296dff4c5cfd421313b53ab625b382ceacd",
+  "reference.py": "764244dd9a04a4141ee68c3e513d2b5049c52c11",
+  "rm5_eligibility_witness.py": "66818b0072b8f1511091ee2ebc1233c46a992b19",
+  "run_witness_bundle.py": "b3901c0e86904930f6bca761987f64267615e0a8",
+  "test_generator_g5_move.py": "7914ae151228ee1cdcce777254fe3314c502fdc2"
+ },
+ "schema": "a148-zuhause-app/1",
+ "uhr": "2026-12-17T00:00:00Z"
+}

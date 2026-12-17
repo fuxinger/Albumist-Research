@@ -474,6 +474,7 @@ def main(argv=None) -> int:
     a.add_argument('--modi', default='auto,zuhause')
     args = a.parse_args(argv)
     erster, letzter = (int(x) for x in args.seeds.split('-'))
+    args.out = args.out.resolve()   # die App liest die Pfade in ihrem eigenen Ordner (Lauf 2026-12-17-zuhause)
     args.out.mkdir(parents=True)
     g, pins, beispiele = generator_laden(args.generator)
     zonentage = zonen_pruefen(g)
