@@ -1,5 +1,5 @@
 {
- "app_commit": "38d477b0528beb907a89c3a6d3125798bf37b6a2",
+ "app_commit": "ec2fad0cab6e67eb2448aa2525c07c7a9d59a5f2",
  "teile": 3,
- "zweck": "A148 B7 (Fable-Testplan): 30 Mutanten und 4 Reserve für Anlegen, Rückgängig, Kauf, Ortszeit und Album-Abgleich gegen alle Linux-Kerntests der App am Stand von App-PR #180 (main 0135cf03 plus F8, B11 und Welt-Export mit Nacht; App-Code wie main)."
+ "zweck": "A148 B7, Nachmessung: dieselben 30 Mutanten und 4 Reserve gegen alle Linux-Kerntests am Stand von App-PR #182 (main 23d158fc plus die Tests für die Lücken aus Lauf 50039018103, die Z273-Seeds aus Lauf 26 und B12 nach Inhalt; App-Code wie main). Erwartet: alle 30 gefangen außer dem gleichwertigen B7-03."
 }
