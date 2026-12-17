@@ -1,0 +1,378 @@
+{
+ "app": {
+  "export_test": true,
+  "kopf": "1ebe3d51ad09ee531b9fca489a46094cd4195648",
+  "sauber": true
+ },
+ "data_class": "synthetic",
+ "ergebnisse": [
+  {
+   "auswahl": {
+    "album": "s-existing",
+    "folder": "s-country",
+    "kind": "extend",
+    "target": [
+     "s-g4-009",
+     "s-g4-010",
+     "s-g4-011",
+     "s-g4-012",
+     "s-g4-013",
+     "s-g4-014",
+     "s-g4-015",
+     "s-g4-016",
+     "s-g4-017",
+     "s-g4-018",
+     "s-g4-019",
+     "s-g4-020"
+    ],
+    "title": null
+   },
+   "case": "g6-complete",
+   "gruende": [],
+   "konflikte": [],
+   "modus": "complete",
+   "operation": {
+    "album": "s-existing",
+    "folder": "s-country",
+    "kind": "none",
+    "members": [],
+    "other_steps": [],
+    "title": "Travel"
+   },
+   "status": "PASS",
+   "vorschlag": {
+    "art": "trip",
+    "ordner": [
+     "Reisen",
+     "s-land2"
+    ],
+    "titel": "s-away, Dezember 2022 – Januar 2023"
+   },
+   "zweite_analyse": {
+    "abgleich": "alreadyComplete",
+    "plant": []
+   }
+  },
+  {
+   "auswahl": {
+    "album": "s-existing",
+    "folder": "s-country",
+    "kind": "extend",
+    "target": [
+     "s-g4-009",
+     "s-g4-010",
+     "s-g4-011",
+     "s-g4-012",
+     "s-g4-013",
+     "s-g4-014",
+     "s-g4-015",
+     "s-g4-016",
+     "s-g4-017",
+     "s-g4-018",
+     "s-g4-019",
+     "s-g4-020"
+    ],
+    "title": null
+   },
+   "case": "g6-partial",
+   "gruende": [],
+   "konflikte": [],
+   "modus": "partial",
+   "operation": {
+    "album": "s-existing",
+    "folder": "s-country",
+    "kind": "add",
+    "members": [
+     "s-g4-013",
+     "s-g4-014",
+     "s-g4-015",
+     "s-g4-016",
+     "s-g4-017",
+     "s-g4-018",
+     "s-g4-019",
+     "s-g4-020"
+    ],
+    "other_steps": [],
+    "title": "Travel"
+   },
+   "status": "PASS",
+   "vorschlag": {
+    "art": "trip",
+    "ordner": [
+     "Reisen",
+     "s-land2"
+    ],
+    "titel": "s-away, Dezember 2022 – Januar 2023"
+   },
+   "zweite_analyse": {
+    "abgleich": "alreadyComplete",
+    "plant": []
+   }
+  },
+  {
+   "auswahl": {
+    "album": null,
+    "folder": "s-country",
+    "kind": "create",
+    "target": [
+     "s-g4-009",
+     "s-g4-010",
+     "s-g4-011",
+     "s-g4-012",
+     "s-g4-013",
+     "s-g4-014",
+     "s-g4-015",
+     "s-g4-016",
+     "s-g4-017",
+     "s-g4-018",
+     "s-g4-019",
+     "s-g4-020"
+    ],
+    "title": "Travel"
+   },
+   "case": "g6-collision",
+   "einordnung": "APP_REGEL_P2_02_NACH_HINWEIS",
+   "gruende": [
+    "GLEICHNAMIG_IM_SELBEN_ORDNER"
+   ],
+   "konflikte": [
+    "titleExistsInFolder(title: \"Travel\", existing: s-existing)"
+   ],
+   "modus": "collision",
+   "operation": {
+    "album": "album-mem-1",
+    "folder": "s-country",
+    "kind": "create",
+    "members": [
+     "s-g4-009",
+     "s-g4-010",
+     "s-g4-011",
+     "s-g4-012",
+     "s-g4-013",
+     "s-g4-014",
+     "s-g4-015",
+     "s-g4-016",
+     "s-g4-017",
+     "s-g4-018",
+     "s-g4-019",
+     "s-g4-020"
+    ],
+    "other_steps": [],
+    "title": "Travel"
+   },
+   "status": "FINDING",
+   "vorschlag": {
+    "art": "trip",
+    "ordner": [
+     "Reisen",
+     "s-land2"
+    ],
+    "titel": "s-away, Dezember 2022 – Januar 2023"
+   },
+   "zweite_analyse": {
+    "abgleich": "alreadyComplete",
+    "plant": []
+   }
+  },
+  {
+   "auswahl": {
+    "album": null,
+    "folder": "s-country",
+    "kind": "create",
+    "target": [
+     "s-g4-009",
+     "s-g4-010",
+     "s-g4-011",
+     "s-g4-012",
+     "s-g4-013",
+     "s-g4-014",
+     "s-g4-015",
+     "s-g4-016",
+     "s-g4-017",
+     "s-g4-018",
+     "s-g4-019",
+     "s-g4-020"
+    ],
+    "title": "Travel"
+   },
+   "case": "g6-nested",
+   "gruende": [],
+   "konflikte": [],
+   "modus": "nested",
+   "operation": {
+    "album": "album-mem-1",
+    "folder": "s-country",
+    "kind": "create",
+    "members": [
+     "s-g4-009",
+     "s-g4-010",
+     "s-g4-011",
+     "s-g4-012",
+     "s-g4-013",
+     "s-g4-014",
+     "s-g4-015",
+     "s-g4-016",
+     "s-g4-017",
+     "s-g4-018",
+     "s-g4-019",
+     "s-g4-020"
+    ],
+    "other_steps": [],
+    "title": "Travel"
+   },
+   "status": "PASS",
+   "vorschlag": {
+    "art": "trip",
+    "ordner": [
+     "Reisen",
+     "s-land2"
+    ],
+    "titel": "s-away, Dezember 2022 – Januar 2023"
+   },
+   "zweite_analyse": {
+    "abgleich": "alreadyComplete",
+    "plant": []
+   }
+  },
+  {
+   "auswahl": {
+    "album": "s-existing",
+    "folder": "s-country",
+    "kind": "extend",
+    "target": [
+     "s-g4-009",
+     "s-g4-010",
+     "s-g4-011",
+     "s-g4-012",
+     "s-g4-013",
+     "s-g4-014",
+     "s-g4-015",
+     "s-g4-016",
+     "s-g4-017",
+     "s-g4-018",
+     "s-g4-019",
+     "s-g4-020"
+    ],
+    "title": null
+   },
+   "case": "g6-empty",
+   "gruende": [],
+   "konflikte": [],
+   "modus": "empty",
+   "operation": {
+    "album": "s-existing",
+    "folder": "s-country",
+    "kind": "add",
+    "members": [
+     "s-g4-009",
+     "s-g4-010",
+     "s-g4-011",
+     "s-g4-012",
+     "s-g4-013",
+     "s-g4-014",
+     "s-g4-015",
+     "s-g4-016",
+     "s-g4-017",
+     "s-g4-018",
+     "s-g4-019",
+     "s-g4-020"
+    ],
+    "other_steps": [],
+    "title": "Travel"
+   },
+   "status": "PASS",
+   "vorschlag": {
+    "art": "trip",
+    "ordner": [
+     "Reisen",
+     "s-land2"
+    ],
+    "titel": "s-away, Dezember 2022 – Januar 2023"
+   },
+   "zweite_analyse": {
+    "abgleich": "alreadyComplete",
+    "plant": []
+   }
+  },
+  {
+   "auswahl": {
+    "album": null,
+    "folder": "s-country",
+    "kind": "create",
+    "target": [
+     "s-g4-009",
+     "s-g4-010",
+     "s-g4-011",
+     "s-g4-012",
+     "s-g4-013",
+     "s-g4-014",
+     "s-g4-015",
+     "s-g4-016",
+     "s-g4-017",
+     "s-g4-018",
+     "s-g4-019",
+     "s-g4-020"
+    ],
+    "title": "Travel"
+   },
+   "case": "g6-large",
+   "gruende": [],
+   "konflikte": [],
+   "modus": "large",
+   "operation": {
+    "album": "album-mem-1",
+    "folder": "s-country",
+    "kind": "create",
+    "members": [
+     "s-g4-009",
+     "s-g4-010",
+     "s-g4-011",
+     "s-g4-012",
+     "s-g4-013",
+     "s-g4-014",
+     "s-g4-015",
+     "s-g4-016",
+     "s-g4-017",
+     "s-g4-018",
+     "s-g4-019",
+     "s-g4-020"
+    ],
+    "other_steps": [],
+    "title": "Travel"
+   },
+   "status": "PASS",
+   "vorschlag": {
+    "art": "trip",
+    "ordner": [
+     "Reisen",
+     "s-land2"
+    ],
+    "titel": "s-away, Dezember 2022 – Januar 2023"
+   },
+   "zweite_analyse": {
+    "abgleich": "alreadyComplete",
+    "plant": []
+   }
+  }
+ ],
+ "lauf": {
+  "bau": {
+   "rc": 0,
+   "sekunden": 2.6
+  },
+  "export": {
+   "rc": 0,
+   "sekunden": 6.4
+  }
+ },
+ "pins": {
+  "contract_policy.py": "94d891abf8603174e3afd1535c52377c3a566856",
+  "generator_g4_years.py": "983447f79d424e8fd4c74f6336a0e15c2ab5e502",
+  "reference.py": "764244dd9a04a4141ee68c3e513d2b5049c52c11",
+  "rm5_eligibility_witness.py": "66818b0072b8f1511091ee2ebc1233c46a992b19",
+  "run_witness_bundle.py": "b3901c0e86904930f6bca761987f64267615e0a8",
+  "test_generator_g6_user_albums.py": "e5bf53c0504587ccb8184a17dc48f3884e658ad3"
+ },
+ "schema": "a148-alben-app/1",
+ "uhr": "2026-12-17T00:00:00Z"
+}
