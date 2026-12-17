@@ -64,7 +64,16 @@ def pins_pruefen(chatgpt: Path, referenz: Path, module=MODULE) -> dict:
 
 
 def module_laden(chatgpt: Path, referenz: Path, module=MODULE) -> dict:
+    wurzeln = [chatgpt.resolve(), referenz.resolve()]
+    # Ein Modul gleichen Namens aus einem anderen Ordner (ein früheres Auspacken, etwa ein anderer Test im selben Lauf)
+    # gilt nicht: ChatGPTs Module lesen ihre eigene Datei, und die aus einem gelöschten Ordner gibt es nicht mehr.
+    eigene = {p.stem for w in wurzeln for p in w.glob('*.py')}
+    for name in [n for n in sys.modules if n in eigene]:
+        datei = getattr(sys.modules[name], '__file__', None)
+        if datei is None or not any(Path(datei).resolve().is_relative_to(w) for w in wurzeln):
+            del sys.modules[name]
     sys.path[:0] = [str(chatgpt), str(referenz)]
+    importlib.invalidate_caches()
     return {name: importlib.import_module(name) for name in tuple(module) + ('reference',)}
 
 
