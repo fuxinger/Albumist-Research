@@ -10,3 +10,5 @@
 - 04:27 MEZ — A135: Kopie 1, nichts offen
 
 **17.12. – A148 G6.** [Nutzeralben @1d23605](https://github.com/fuxinger/Albumist-Research/commit/1d23605b506a5440f1a3d09978f5881fcf834492): sechs Welten, vollständig/teilweise sortiert, Namenskonflikt, andere Ordner, leer, 6.001 Fotos. Vorschau, bestätigtes Hinzufügen/Neuanlegen, Nettoinventar, erneute Planung leer und Undo geprüft. 6/6 lokal, vollständiges Python-Bündel 147/147 mit 40 Pins; Code, Starter und Rohbericht bytegenau bestätigt. Native Bindung/Prüfung Claude; keine Produktentscheidung zur Zielauswahl. Weiter G7 (nur fehlende Strata).
+
+**17.12. – A148 G7.** [Metadaten @b61339e](https://github.com/fuxinger/Albumist-Research/commit/b61339ea9b22200a4fbfd5be57e4c19368d40a8a): sieben Welten (1970, Zukunft, 0/0, GPS-Screenshot, alle Medien doppelt, Inseln, Heimat nahe Landesgrenze). Unveränderte reguläre Kernreisen und Medienbestand, beide Kopien gemäß F13, kein optionaler Screenshot gemäß F12. Anomalieklassifikation offen. 6/6 lokal, full 153/153 mit 41 Pins, keine Fehler/Skips; Test, Starter und Rohbericht bytegenau bestätigt. Native Bindung Claude. Weiter G8.
