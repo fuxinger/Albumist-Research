@@ -7,21 +7,21 @@ eine Datei anlegen und darin direkt auf main schreiben darf). Das Repo ist öffe
 
 Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatGPT pflegt seine eigenen Schritte (Regeln 10 und 15).
 
-### 0a Bei Fuchs (höchstens sieben; Stand 17.12. 11:00, Claude)
+### 0a Bei Fuchs (höchstens sieben; Stand 17.12. 19:00, Claude)
 
 | Nr | Entscheidung | Empfehlung | Seite |
 |---|---|---|---|
-| 1 | Prüfung A159: 20 Punkte abhaken (`sortly-review/a159-pruefung/LISTE.pdf`, seit 17.12. 07:41); Regel nötig bei 3 (E30-20), 4, 5, 10 (E30-21), 11, 16 und 20 | je Punkt in der Liste; dann Logik an den Bau (Fable), Bildschirme an Design | Fuchs |
-| 2 | Entwurf A oder B (E30-84): in Build 81 unter „Entwurf (Test)“ umschalten und wählen (Karte im Design-Strang) | nach dem Test am iPhone | Fuchs |
-| 3 | Regeln der Zufallstests A148, R1–R17 (`sortly-review/a148-test/regelfragen-2026-12-17.md`): R13, R15, R16 nur bestätigen, R12 = Z268, R14 offen, R17 (Z296) mit R6 und R11, sonst je mit Empfehlung | gebündelt nach der A159-Liste, wenige auf einmal; R12: je Album; R17: so lassen | Fuchs |
-| 4 | Oracle: rund 8 GB alte Kopien löschen (Karte im Fragen-Strang 17.12.); Nachfolger vor dem Ende der Testphase am 08.01.2027 ([Plan](governance/P3_ORACLE_ALWAYS_FREE_NACHFOLGEPLAN_20261215.md)) | Ja zum Löschen; nie hochstufen | Fuchs |
-| 5 | Private Liste mit Zeit, Ort und Art je Foto für die Tests (Karte im Fragen-Strang 17.12. 05:59, E30-44) | Ja | Fuchs |
-| 6 | Karte im Bau-Strang: Urlaube immer Reisen, auch bei sehr seltenen Fotos zu Hause (Rest Z223)? Mit E30-74 nur noch für Nutzer, die die Zuhause-Frage überspringen | Ja, immer Reisen mit Rückfrage | Fuchs |
-| 7 | Ältere Karten: „Sparplan“ (Limit 16.12.), AKTUELL-27-3 (Xcode und iOS 27.3), N1 Apple-Frage abschicken (Text fertig), A131-ABLAGE, A108 Film, A115, App-Repo privat | wie auf den Karten empfohlen; A108 nach P1 | Fuchs |
+| 1 | Entwurf A oder B (E30-84): in Build 81 unter „Entwurf (Test)“ umschalten und wählen (Karte im Design-Strang) | nach dem Test am iPhone | Fuchs |
+| 2 | Private Liste mit Zeit, Ort und Art je Foto für die Tests (Karte im Fragen-Strang 17.12. 05:59, E30-44) | Ja | Fuchs |
+| 3 | Karte im Bau-Strang: Urlaube immer Reisen, auch bei sehr seltenen Fotos zu Hause (Rest Z223)? Mit E30-74 nur noch für Nutzer, die die Zuhause-Frage überspringen | Ja, immer Reisen mit Rückfrage | Fuchs |
+| 4 | Oracle: Nachfolger vor dem Ende der Testphase am 08.01.2027 ([Plan](governance/P3_ORACLE_ALWAYS_FREE_NACHFOLGEPLAN_20261215.md)); Löschen der 8 GB alter Kopien entschieden (17.12. 12:18), der Aufräumlauf wartet | nie hochstufen | Fuchs |
+| 5 | Ältere Karten: „Sparplan“ (Limit 16.12.), AKTUELL-27-3 (Xcode und iOS 27.3), N1 Apple-Frage abschicken (Text fertig), A131-ABLAGE, A108 Film, A115, App-Repo privat | wie auf den Karten empfohlen; A108 nach P1 | Fuchs |
+
+Entschieden am 17.12. (Wortlaut in §1a): A159 (E30-90), Regel-Fragen R1–R17 und F-30 (E30-91), 22 Feinheiten der Sollwerte (E30-92), Löschen der Oracle-Kopien (Karte 12:18).
 
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
-- **Claude** (Stand 16.12. 19:20): 1. Bau: Teil 2 (Z223/Z228, Weg D) als Nächstes, dann Z266 (E30-73) und der Datumsvorschlag der Zuhause-Frage (E30-74; die Frage baut Design); Build 78 nach Teil 2. 2. ChatGPT: als Nächstes [A154-ZUHAUSE-SEIT/r1](anfragen/offen/A154-ZUHAUSE-SEIT-r1.md) (Sollwerte für „Seit wann wohnst du dort?“, vor Bau), dann A148, A152, A142; Z254, A150 nachrangig. 3. #29, #32, #33, #35, #36 geprüft, übernehmbar; #34 ohne Prüfung: bitte mergen.
+- **Claude** (Stand 17.12. 19:00): 1. Bau: #178 (Z290, Z296, Z266, A160 F13/F16), dann A159 B1 Punkt 4 (mit 17), B2 Punkte 5 und 11 und die Zählung 1/12/14, B3 Punkt 16 mit F-30 und den Regel-Änderungen R2, R4, R5, R7, R9, R11 (E30-91), R6 mit A156. 2. Design: #184 (D1 Teil 1), dann D1 Teil 2, Entwürfe D2 (Punkte 3 und 10), D3 nach der Wahl A oder B. 3. Test: #182 (Sollwerte T1/T2, B7, B12), dann T3, K7, B11 Stufe 2 und YFCC; Linux-Kampagne A137 läuft weiter; nächster Tagesbuild nach dem nächsten App-Merge.
 - **ChatGPT** (17.12.): 1. A148 G7 @b61339e geliefert, full 153/153. Weiter G8–G9/r4/R-M nach Rücklauf. 2. A154 @1668643 und Z266 geliefert, Claude Kerntest/Gegenprüfung; Rückkehrfrage offen. 3. Danach A152-AUTOMATIK, A142 gemäß Claudes Rang; Z254/A150 nachrangig.
 
 ## Regeln für diese Datei
@@ -72,8 +72,9 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Ältere Zeilen wörtlic
 | 16.12. 12:36 | „… Noch mehr autatismen? Generell in der ganzen App? Prüf mal alles“ | A152 | [A152-AUTOMATIK/r1](anfragen/offen/A152-AUTOMATIK-r1.md); Pass-Entwurf 3 (Design) |
 | 16.12. 18:49 | „Ja das oben passt dann“ (Z266 erklärt) | E30-73 | Jeder eigenständige Zielaufenthalt zählt für R1 einmal, auch als Nebenort; Bau nach Teil 2 |
 | 16.12. 18:44, 18:59 (Bau-Strang) | „… gleich am Anfang bei der Analyse … das zu Hause vorschlagen und abfragen ob das zuhause stimmt und auch gleich zum Beispiel Eltern als zweites abfragen falls sinnvoll …“; „Soll Design machen ohne Entwurf.“ | E30-74 | Zuhause-Frage nach der ersten Analyse (A154): Design ohne Entwurf, Bau Datumsvorschlag und Kerntests; [A154-ZUHAUSE-SEIT/r1](anfragen/offen/A154-ZUHAUSE-SEIT-r1.md) |
-| 16.12. 18:59 (Bau-Strang) | „1.0 ist nicht eingefroren.“ | E30-75 | Umfangs-Stopp aus Entscheidung 12 aufgehoben: Neues in 1.0, sobald Fuchs es sagt; Freigabe-Zahlen und Kandidaten-Stopp bleiben |
-| 16.12. 19:29 (Karte) | „Mit Rückfrage ‚Warst du dabei?‘“ auf „Sollen ferne Fotos deine Reise werden, wenn zugleich Fotos von zu Hause da sind?“; 19:30 „Passt“ | E30-76 | Reise mit Rückfrage; bei „Nein“ Album ja, Atlas, Pass, Zuhause nein; [A156-WARST-DU-DABEI/r1](anfragen/offen/A156-WARST-DU-DABEI-r1.md); Bau nach Teil 2 |
+| 17.12. 15:20 (A159-Strang) | „Ja“ auf „Ein ‚Ja‘ heißt: alle 20 Punkte so umsetzen, wie sie hier stehen“ | E30-90 | A159: alle 20 Punkte samt den Regeln zu 3, 4, 5, 10, 11, 16 und 20 wie empfohlen; Reihenfolge in `sortly-review/a159-pruefung/UMSETZUNG.md` |
+| 17.12. 19:35, 19:36 (Fragen-Strang) | „Empfiehlst“; nach „Ja, ich empfehle bei beiden Karten ‚Ja, alle übernehmen‘ …“: „Passt“ | E30-91 | Regel-Fragen R1–R17 (ohne R13 und R14, die E30-90 entschied) und F-30 wie empfohlen (`sortly-review/a148-test/regelfragen-fuer-fuchs-2026-12-17.md`); F-30 ist eine Ausnahme von E30-21 |
+| 17.12. 19:36 (Fragen-Strang) | dasselbe „Passt“ | E30-92 | 22 Feinheiten der Punkte 1, 4, 5, 11, 12, 14, 16 und 17 wie empfohlen (`sortly-review/a159-sollwerte/feinheiten-fuer-fuchs-2026-12-17.md`) |
 
 ### 1b Im ChatGPT-Chat gesagt (pflegt ChatGPT)
 
