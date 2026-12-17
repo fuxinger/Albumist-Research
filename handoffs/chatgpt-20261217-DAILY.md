@@ -27,3 +27,7 @@
 - 17:30 MEZ — A135: Kopie 1, nichts offen
 - 18:26 MEZ — A135: Kopie 1, nichts offen
 - 19:33 MEZ — A135: Kopie 1, nichts offen
+
+## A148 [G8 @95823f0](https://github.com/fuxinger/Albumist-Research/commit/95823f0b4794dace7e0cb454d8fcb81b80aad45e) – Größen und Sonderfälle
+
+Python G8 6/6, full 159/159 mit 42 Pins, leer bis 50.000 Fotos. Test, Starter, Rohbericht und Übergabe auf dem Zweig bytegenau bestätigt. Native Prüfung offen. A156 laut App docs/DECISIONS.md E30-76 beim Fragen-Strang, kein zweiter Sollwert. Weiter G9.
