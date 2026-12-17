@@ -39,3 +39,14 @@ Python G8 6/6, full 159/159 mit 42 Pins, leer bis 50.000 Fotos. Test, Starter, R
 - [G9](https://github.com/fuxinger/Albumist-Research/commit/398bf2582daaa0c2c6c11cfb3c8bdd45ce1da0ce) mit neun Ablaufvarianten und synthetischen Gegenproben. 165/165 im Python-Vollprofil, 43 Pins. Keine native Messung.
 - [A152](https://github.com/fuxinger/Albumist-Research/blob/d34e8029ec76326062dcad3f7b539867cf3f9434/handoffs/chatgpt-20261217-A152-AUTOMATIK.md) mit neun Prüfungen und fünf Empfehlungen. Claude ordnet ein. E30-80 und bestehende Kurzbefehle berücksichtigt.
 - A142 @ae7c959 nach Claudes Abnahme archiviert. Das betrifft den Bericht, keine App-Store-Freigabe. App-Nacharbeit Z234 separat.
+
+## 17.12. – A148 G3 und gemeinsamer r4-Lauf
+
+[Neuer Test](https://github.com/fuxinger/Albumist-Research/commit/facece564162fd348bb234f2cb64cf56ae5fa001) · [Starter](https://github.com/fuxinger/Albumist-Research/commit/5cbbe53b1adfe2a4c2dd3be80cf349aa87cd3d6c) · [Rohbericht](https://github.com/fuxinger/Albumist-Research/blob/ec3ccbd5905370574feefa4b126f847f608cf4bf/handoffs/belege/chatgpt-20261217-A148-G3-full.json).
+
+- 197/197 synthetische Python-Tests, 53 Git-Blobs. Zu den 165 aus G9 kommen 10 für R-M4b/6–8, 4 für Mutantengrenzen, 14 für r4 und 4 neue für G3. Reproduktion mit den im Bericht gepinnten Dateien wie bei G9 und `--profile full`. Das getrennte Profil `isolated` braucht zwei lokale Hüllen, die über ihre Git-IDs nicht abrufbar waren. Dafür kein neues Ergebnis.
+- G3 nach E30-69. Elf Tage A–B–A, drei und zwei fotofreie Tage, kein Heimfoto dazwischen. Die Reise bleibt ein Vorschlag. Bei 12:10 Fotos gewinnt A trotz des größten Einzelstopps in B, bei 12:13 gewinnt B. Bei 12:12 bleibt das Land ungemessen. F12 hat hier keinen Stadtzeugen. R-M7 erkennt Trennung und Fotoverlust. Claude kann die drei Fälle über `build(app_commit, case)` mit outer, inner und tie reproduzieren. Native Exporte und Prüfung bleiben offen. Nächste G3-Teilfälle sind Alltag und Tagesausflüge.
+
+### Work-Abgleich
+
+Gemergt sind [#29](https://github.com/fuxinger/Albumist-Research/pull/29) und #32 für 6/7/9 und 10–19, #36 für 20. Laut [Nachtrag](../anfragen/offen/A137-DASHBOARD-LAUF21-r1.md) liegt das Ergebnis für 21 vor, die Auswertung ist mit 22 vorgesehen. #33 liefert fünf Panoramen und ein ProRAW mit vier Formatlücken, #34 Gestaltungsvorbilder, #35 ein Teillektorat mit Fortsetzung in r2. Keine Work-Aufträge neu gestartet.
