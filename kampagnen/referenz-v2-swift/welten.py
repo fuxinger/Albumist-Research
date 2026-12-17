@@ -149,10 +149,10 @@ def eingabe_schreiben(ziel: Path, liste: list, ersatz: dict) -> list:
     return faelle
 
 
-def swift(app: Path, logs: Path, umgebung: dict, bauen: bool) -> dict:
+def swift(app: Path, logs: Path, umgebung: dict, bauen: bool, test: str = 'WorldExportTests/exportWorlds') -> dict:
     erg = {}
     schritte = ([('bau', ['swift', 'build', '--build-tests'])] if bauen else []) + [
-        ('export', ['swift', 'test', '--skip-build', '--filter', 'WorldExportTests/exportWorlds'])]
+        ('export', ['swift', 'test', '--skip-build', '--filter', test])]
     for name, befehl in schritte:
         start = time.monotonic()
         with (logs / (name + '.log')).open('wb') as log:

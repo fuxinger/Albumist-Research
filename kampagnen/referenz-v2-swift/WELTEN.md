@@ -87,3 +87,4 @@ python3 -I -m unittest discover -s kampagnen/referenz-v2-swift -p 'test_welten.p
 statt 19,1 s.
 
 Teil 11 (ChatGPTs Regeln R-M4b, R-M6, R-M7, R-M8 und die G3-Welten gegen die App): `REGELN.md`.
+Teil 12 (eigene Alben und Ordner des Nutzers, G6): `ALBEN.md`.
