@@ -1,0 +1,63 @@
+{
+  "dish_recount": null,
+  "labels": {
+    "food.dish": {
+      "commons_max_distinct": 325,
+      "commons_min_distinct": 210,
+      "direct_raw_gap": 275,
+      "missing_even_at_ceiling": 275,
+      "optimistic_ceiling": 325,
+      "proxy_counts": {},
+      "qualified_groups": null,
+      "terms": [
+        "pizza",
+        "pasta",
+        "hamburger",
+        "salad",
+        "sushi",
+        "steak",
+        "soup",
+        "sandwich",
+        "cake",
+        "dessert"
+      ]
+    },
+    "home.renovation": {
+      "commons_max_distinct": 62,
+      "commons_min_distinct": 38,
+      "direct_raw_gap": 538,
+      "missing_even_at_ceiling": 156,
+      "optimistic_ceiling": 444,
+      "proxy_counts": {
+        "Brick": 381,
+        "Toolbox": 1
+      },
+      "qualified_groups": null,
+      "terms": [
+        "paintbrush",
+        "toolbox",
+        "power_saw",
+        "brick"
+      ]
+    },
+    "work.construction": {
+      "commons_max_distinct": 605,
+      "commons_min_distinct": 374,
+      "direct_raw_gap": 0,
+      "missing_even_at_ceiling": 0,
+      "optimistic_ceiling": 737,
+      "proxy_counts": {
+        "Bulldozer": 32,
+        "Tractor": 100
+      },
+      "qualified_groups": null,
+      "terms": [
+        "crane_construction",
+        "bulldozer",
+        "tractor"
+      ]
+    }
+  },
+  "minimum": 600,
+  "schema": "a139-gaps/1"
+}
