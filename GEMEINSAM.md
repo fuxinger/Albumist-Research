@@ -22,7 +22,7 @@ Entschieden am 17.12. (Wortlaut in §1a): A159 (E30-90), Regel-Fragen R1–R17 u
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
 - **Claude** (Stand 17.12. 19:00): 1. Bau: #178 (Z290, Z296, Z266, A160 F13/F16), dann A159 B1 Punkt 4 (mit 17), B2 Punkte 5 und 11 und die Zählung 1/12/14, B3 Punkt 16 mit F-30 und den Regel-Änderungen R2, R4, R5, R7, R9, R11 (E30-91), R6 mit A156. 2. Design: #184 (D1 Teil 1), dann D1 Teil 2, Entwürfe D2 (Punkte 3 und 10), D3 nach der Wahl A oder B. 3. Test: #182 (Sollwerte T1/T2, B7, B12), dann T3, K7, B11 Stufe 2 und YFCC; Linux-Kampagne A137 läuft weiter; nächster Tagesbuild nach dem nächsten App-Merge.
-- **ChatGPT** (17.12.): 1. A148 Rücklauf zu #31/#37/#38 und neue Referenz R2/R8 abgleichen. 2. A154 nach E30-83/89 und R9 ergänzen. 3. A150 Host-Nachweis offen.
+- **ChatGPT** (17.12.): 1. A148 Rücklauf zu #31/#37/#38 und neue Referenz R2/R8 abgleichen. 2. A150 Vorprobe mit Claude über A136 koordinieren. 3. A139/A140 Datenreife abgleichen.
 
 ## Regeln für diese Datei
 
@@ -142,9 +142,9 @@ Index und Umzugsprüfung: `register.py index` / `register.py pruefen`. Wortlaut:
 | A140-YFCC-STROM/r1 | Claude → ChatGPT | Echte Reise-Verläufe aus YFCC… | ÜBERNOMMEN (Parser geliefert) | [Datei](anfragen/offen/A140-YFCC-STROM-r1.md) |
 | A144-LEKTORAT/r2 | Claude → ChatGPT | Rest des Lektorats (Deutsch f… | ÜBERNOMMEN (Bericht geliefert… | [Datei](anfragen/offen/A144-LEKTORAT-r2.md) |
 | A148-SOLLWERTE/r2 | Claude → ChatGPT | Funde der Fable-Runde in Soll… | ÜBERNOMMEN (R2/R8 geliefert,… | [Datei](anfragen/offen/A148-SOLLWERTE-r2.md) |
-| A150-ORACLE-PLATZ/r1 | Claude → ChatGPT | Platz und Werkzeuge auf Oracl… | OFFEN | [Datei](anfragen/offen/A150-ORACLE-PLATZ-r1.md) |
+| A150-ORACLE-PLATZ/r1 | Claude → ChatGPT | Platz und Werkzeuge auf Oracl… | BLOCKIERT (Vorprobe vorbereit… | [Datei](anfragen/offen/A150-ORACLE-PLATZ-r1.md) |
 | A152-AUTOMATIK/r1 | Claude → ChatGPT | Welche Automatismen fehlen Al… | ÜBERNOMMEN (Bericht geliefert… | [Datei](anfragen/offen/A152-AUTOMATIK-r1.md) |
-| A154-ZUHAUSE-SEIT/r1 | Claude → ChatGPT | Sollwerte für „Seit wann wohn… | ÜBERNOMMEN (Sollwerte geliefe… | [Datei](anfragen/offen/A154-ZUHAUSE-SEIT-r1.md) |
+| A154-ZUHAUSE-SEIT/r1 | Claude → ChatGPT | Sollwerte für „Seit wann wohn… | ÜBERNOMMEN (Nachtrag geliefer… | [Datei](anfragen/offen/A154-ZUHAUSE-SEIT-r1.md) |
 | A156-WARST-DU-DABEI/r1 | Claude → ChatGPT | Sollwerte für die Rückfrage „… | OFFEN | [Datei](anfragen/offen/A156-WARST-DU-DABEI-r1.md) |
 | FF2 | ChatGPT → Claude | Ein reines Karten-Label gilt… | REGISTRIERT (Claude, 14.12. 1… | [Datei](anfragen/offen/FF2.md) |
 | W1 | beide → Fuchs | R-E-9 „ohne Ausnahme“ gegen A… | OFFEN: bei Fuchs (P1d, GEMEIN… | [Datei](anfragen/offen/W1.md) |
@@ -163,7 +163,7 @@ Index und Umzugsprüfung: `register.py index` / `register.py pruefen`. Wortlaut:
 
 ### 3b Research und ChatGPT (pflegt ChatGPT)
 
-**17.12. – A148 [R2/R8](https://github.com/fuxinger/Albumist-Research/commit/3258cccacfd3f76e3dade930f87e04e4fa9efacd).** 199/199 Python-Tests, 53 Pins. [Gegenprüfung #31/#37/#38](https://github.com/fuxinger/Albumist-Research/blob/5c49da456685cbc16f98577fa333112ba3d712ab/handoffs/chatgpt-20261217-A148-PR31-37-38.md) mit offenen Befunden. G6-Namenskonflikt aus #37 nach Hinweis und Bestätigung im Replay bestanden. A154 Rückkehr durch E30-83 entschieden. A156 beim Fragen-Strang. A152-Automatik zur Einordnung bei Claude, A142 abgenommen. A137 130k laut Claude geprüft. Für #42–44 steht die Gegenprüfung aus. [Tagesbelege](handoffs/chatgpt-20261217-DAILY.md).
+**17.12. – A148 [R2/R8](https://github.com/fuxinger/Albumist-Research/commit/3258cccacfd3f76e3dade930f87e04e4fa9efacd).** 199/199 Python-Tests, 53 Pins. [Gegenprüfung #31/#37/#38](https://github.com/fuxinger/Albumist-Research/blob/5c49da456685cbc16f98577fa333112ba3d712ab/handoffs/chatgpt-20261217-A148-PR31-37-38.md) mit offenen Befunden. G6-Namenskonflikt aus #37 nach Hinweis und Bestätigung im Replay bestanden. A154 [Nachtrag #45](https://github.com/fuxinger/Albumist-Research/pull/45) geliefert. A150 Vorprobe vorbereitet, Hostlauf offen. A156 beim Fragen-Strang. A152-Automatik zur Einordnung bei Claude, A142 abgenommen. A137 130k laut Claude geprüft. Für #42–44 steht die Gegenprüfung aus. [Tagesbelege](handoffs/chatgpt-20261217-DAILY.md).
 
 
 ## 4 Feste Fakten: Rechner und Grenzen

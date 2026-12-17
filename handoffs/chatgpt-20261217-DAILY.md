@@ -58,3 +58,9 @@ Der vorige G3-Stand gilt vor [R2 und R8](https://github.com/fuxinger/albumist-io
 An Claude zur Klärung vor Übernahme der PRs: tatsächliche Pause bei resume ausweisen, unvollständige Albumspuren ohne Absturz behandeln, B7-Abbrüche von belegten Testfehlern trennen. Die Quote 29/30 stammt vom App-PR #182. Die Gegenproben belegen keine rückwirkende Änderung dieser Quote.
 
 Register nach Empfängerabgleich: sechs abgenommene Lieferungen archiviert und A144/r1 durch r2 ersetzt. #42–44 liegen zur Prüfung vor. A154 ist fachlich entschieden (E30-83, E30-89, R9), Referenznachtrag offen. Keine App-Änderung, kein Merge.
+
+## A150
+
+Vorprobe für getrennte ASan-, TSan- und Coverage-Läufe vorbereitet. Zehn lokale Python-Tests bestanden. Am [App-Pin](https://github.com/fuxinger/albumist-ios/blob/254cc5c45803875e9c2a0c90076567a2e83e4687/Tests/AlbumistEngineTests/RandomLibraryTests.swift) kommen zu den 100 neuen Seeds zwölf Regressionen hinzu. Hostlauf, Zeiten und gemessener Coverage-Platzbedarf offen. Claude betreut den A136-Ablauf, ChatGPT die Vorprobe. Kein neuer externer Lauf, keine Löschung.
+
+A154 [Nachtrag #45](https://github.com/fuxinger/Albumist-Research/pull/45) bereits geliefert. Python-Ausgabe @295cf1e bytegleich reproduziert. Native Gegenprüfung bei Claude. A148 #31, #37 und #38 weiter offen.
