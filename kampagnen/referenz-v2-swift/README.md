@@ -15,6 +15,7 @@ Urlaubsziel für das Zuhause (sparse-home, home-14, home-30). Mit Bestätigung s
 | `grenzfaelle.py` | unabhängiger Harness: Pins prüfen, Swift nur eine Kopie aus `manifest.json`, `input/`, `actions/` geben, bauen, exportieren, je Fall `a148-boundary-context/1` belegen, `boundary_compare.py` vergleichen lassen |
 | `test_grenzfaelle.py` | 10 Tests ohne Swift (Pins, Kopie ohne Wahrheit, Uhr am Zuhause, Bindung und Flags), 0,01 s |
 | `laeufe/2026-12-16-1/` | Lauf 1: `panel/` (18 Fälle) und `profile/<profil>/` (14 Profile, Seeds 0–13): `lauf.json`, `bericht.json`, `kontexte/`, `beobachtungen/` (beim 50k-Profil weggelassen, 532 KB; Hash im Bericht, nachrechenbar) |
+| `laeufe/2026-12-17-grenzfaelle-main/` | Lauf 2: dieselben Fälle und Profile gegen `main` 460187b5 nach Teil 2, gleiche Ordner (50k-Profil ohne `beobachtungen/`) |
 
 Swift-Seite: `Tests/AlbumistEngineTests/BoundaryPanelExportTests.swift` (+`+Cases`) im App-Repo, Zweig
 `claude/project-thread-rqcrty` @da5ce363 (nur Tests; kommt mit dem nächsten A148-PR nach `main`). Er liest nur
@@ -57,6 +58,21 @@ die App tut (E30-68: zuerst Fuchs). Kein neuer App-Fehler gemeldet.
 
 Ungemessen bleiben: alle Vorschlagsprüfungen (R2 fehlt in der App), die drei Fälle mit Aktionen
 (`NATIVE_ACTION_TRACE_REQUIRED`), Namen und Geocoder, die Uhr der Ziele (nur die Heimuhr ist belegt).
+
+## Lauf 2 auf main nach Teil 2 (App 460187b5, 17.12.2026)
+
+Dieselben 18 Grenzfälle und 14 Profile (Seeds 0–13) gegen `main` 460187b5, also nach Teil 2 der Reiseregeln (#166)
+und „Seit wann“. Eingaben und Aktionen aller 32 Fälle sind bytegleich mit Lauf 1 (`input_sha256`, `actions_sha256`);
+neu ist nur der App-Pin im Manifest. Bau 352 s (frischer Arbeitsbaum), Export je Fall 2–16 s. Vergleich und Pins wie
+Lauf 1 (Profile mit Generator-Blob f1907b9c).
+
+Ergebnis gleich wie Lauf 1: Grenzfälle 16 Prüfungen, 15 bestanden, 1 Fund; Profile 17 Prüfungen, 15 bestanden,
+2 Funde. Es sind dieselben drei Fälle (sparse-home, home-14, home-30): ohne bestätigtes Zuhause alle Reisefotos zu
+Hause, 0 Reisen; sparse-home-confirmed bestanden. #166 („Urlaube bei seltenen Fotos zu Hause sind Reisen“, Z223/Z228)
+greift hier nicht: Mit 4–6 Heimfotos ist der Urlaubsort der einzige Ort mit genug Fototagen. Ob die App ohne Antwort
+anders raten soll, ist Regelfrage R10 an Fuchs; Empfehlung des Test-Strangs: so lassen, weil die Zuhause-Frage nach
+der ersten Analyse (A154, auf `main`) den Urlaubsort zeigt und unter „Ändern“ jede Stadt ab 2 Fototagen anbietet;
+mit bestätigtem Zuhause stimmen die Reisen.
 
 ## Nachrechnen
 
