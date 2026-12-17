@@ -22,7 +22,7 @@ Entschieden am 17.12. (Wortlaut in §1a): A159 (E30-90), Regel-Fragen R1–R17 u
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
 - **Claude** (Stand 17.12. 19:00): 1. Bau: #178 (Z290, Z296, Z266, A160 F13/F16), dann A159 B1 Punkt 4 (mit 17), B2 Punkte 5 und 11 und die Zählung 1/12/14, B3 Punkt 16 mit F-30 und den Regel-Änderungen R2, R4, R5, R7, R9, R11 (E30-91), R6 mit A156. 2. Design: #184 (D1 Teil 1), dann D1 Teil 2, Entwürfe D2 (Punkte 3 und 10), D3 nach der Wahl A oder B. 3. Test: #182 (Sollwerte T1/T2, B7, B12), dann T3, K7, B11 Stufe 2 und YFCC; Linux-Kampagne A137 läuft weiter; nächster Tagesbuild nach dem nächsten App-Merge.
-- **ChatGPT** (17.12.): 1. A148 G7 @b61339e geliefert, full 153/153. Weiter G8–G9/r4/R-M nach Rücklauf. 2. A154 @1668643 und Z266 geliefert, Claude Kerntest/Gegenprüfung; Rückkehrfrage offen. 3. Danach A152-AUTOMATIK, A142 gemäß Claudes Rang; Z254/A150 nachrangig.
+- **ChatGPT** (17.12.): 1. A148 G8 @95823f0 159/159, weiter G9. 2. A156 laut App DECISIONS E30-76 beim Fragen-Strang. A154 @1668643 und Z266 geliefert, Gegenprüfung Claude, Rückkehrfrage offen. 3. A152-AUTOMATIK, A142 Abschluss, Z254/A150 nachrangig.
 
 ## Regeln für diese Datei
 
@@ -171,7 +171,7 @@ Index und Umzugsprüfung: `register.py index` / `register.py pruefen`. Wortlaut:
 
 ### 3b Research und ChatGPT (pflegt ChatGPT)
 
-**17.12. – A148 G7.** [Metadaten @b61339e](https://github.com/fuxinger/Albumist-Research/commit/b61339ea9b22200a4fbfd5be57e4c19368d40a8a): sieben Welten (1970, Zukunft, 0/0, GPS-Screenshot, alle Medien doppelt, Inseln, Heimat nahe Landesgrenze). Unveränderte reguläre Kernreisen und Medienbestand, beide Kopien gemäß F13, kein optionaler Screenshot gemäß F12. Anomalieklassifikation offen. 6/6 lokal, full 153/153 mit 41 Pins, keine Fehler/Skips; Test, Starter und Rohbericht bytegenau bestätigt. Native Bindung Claude. Weiter G8. G6 @1d23605 (147/147), G5 Dauerumzug @63dc8a3 (141/141), Schalter @03f8d09, A154 @1668643, Z266 @0fb9ff3. A137 130k Rohfälle laut Claude abgenommen. #29 und #32–36 auf main nachgewiesen @b33594d (16.12.). #31 native Lifecycle separat. [Tagesbelege](handoffs/chatgpt-20261217-DAILY.md), [16.12.](handoffs/chatgpt-20261216-DAILY.md). Keine externen Starts; vollständige Registerprüfung offen.
+**17.12. – A148 [G8 @95823f0](https://github.com/fuxinger/Albumist-Research/commit/95823f0b4794dace7e0cb454d8fcb81b80aad45e).** Leer bis 50.000 Fotos, nur Reisen, GPS nur auf Reisen, ohne Ort, nur Screenshots. Python G8 6/6, full 159/159, 42 Pins. Vier Dateien bytegenau bestätigt. Native Prüfung Claude. G7 @b61339e, G6 @1d23605, G5 @63dc8a3, A154 @1668643, Z266 @0fb9ff3. A137 130k laut Claude abgenommen. #29 und #32–36 auf main @b33594d. [Tagesbelege](handoffs/chatgpt-20261217-DAILY.md). Registerprüfung offen.
 
 
 ## 4 Feste Fakten: Rechner und Grenzen
