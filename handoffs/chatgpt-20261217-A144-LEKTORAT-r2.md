@@ -27,4 +27,4 @@ Schaltflächen benennen die Handlung. Zustände nennen, worauf Albumist wartet u
 
 ## Prüfung und Umfang
 
-- Deutsche Einzelprüfung und Vorschläge für den Hauptkatalog.
+- Deutsch und Englisch im Hauptkatalog geprüft. Die Rechteabfrage und die Kurzbefehle folgen im nächsten Commit.
