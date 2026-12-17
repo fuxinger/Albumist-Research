@@ -7,17 +7,17 @@ eine Datei anlegen und darin direkt auf main schreiben darf). Das Repo ist öffe
 
 Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatGPT pflegt seine eigenen Schritte (Regeln 10 und 15).
 
-### 0a Bei Fuchs (höchstens sieben; Stand 16.12. 19:20, Claude)
+### 0a Bei Fuchs (höchstens sieben; Stand 17.12. 11:00, Claude)
 
 | Nr | Entscheidung | Empfehlung | Seite |
 |---|---|---|---|
-| 1 | Karte „Sparplan“ im Claude-Strang (Limit, 16.12. 16:13); seit 19:08 arbeiten vier Stränge | Sparplan | Fuchs |
-| 2 | Karte im Bau-Strang: Urlaube immer Reisen, auch bei sehr seltenen Fotos zu Hause (Rest Z223)? Mit E30-74 nur noch für Nutzer, die die Zuhause-Frage überspringen | Ja, immer Reisen mit Rückfrage | Fuchs |
-| 3 | N1 Apple-Frage zu Ortsnamen (Reisepass, geteilte Länderseite): Text fertig | abschicken (Fuchs 16.12. 12:30 „Wie empfohlen“) | Fuchs |
-| 4 | P3 Oracle: kostenlose Testphase bis 08.01.2027, 12,16 € von 250 € verbraucht | [Nachfolgeplan vor 08.01.](governance/P3_ORACLE_ALWAYS_FREE_NACHFOLGEPLAN_20261215.md); nie hochstufen | beide |
-| 5 | Karte AKTUELL-27-3 im Claude-Strang: Xcode und iOS 27.3, sobald GitHubs Mac-Bild sie hat | Ja | Fuchs |
-| 6 | A131-ABLAGE: Gesamtbild mit „wer macht was“ (zweite Fassung, G1–G5) | Reihenfolge ansehen und entscheiden | Fuchs |
-| 7 | A108 Film (Karte und Standard), A115 (sechs Fragen vom 10.12.), App-Repo privat (erst nach gelösten Mac-Läufen) | A108 nach P1; A115, wenn Zeit ist | Claude |
+| 1 | Prüfung A159: 20 Punkte abhaken (`sortly-review/a159-pruefung/LISTE.pdf`, seit 17.12. 07:41); Regel nötig bei 3 (E30-20), 4, 5, 10 (E30-21), 11, 16 und 20 | je Punkt in der Liste; dann Logik an den Bau (Fable), Bildschirme an Design | Fuchs |
+| 2 | Entwurf A oder B (E30-84): in Build 81 unter „Entwurf (Test)“ umschalten und wählen (Karte im Design-Strang) | nach dem Test am iPhone | Fuchs |
+| 3 | Regeln der Zufallstests A148, R1–R16 (`sortly-review/a148-test/regelfragen-2026-12-17.md`): R13, R15, R16 nur bestätigen, R12 = Z268, R14 offen, R1–R11 je mit Empfehlung; bis dahin ungemessen | gebündelt nach der A159-Liste, wenige auf einmal; R12: je Album | Fuchs |
+| 4 | Oracle: rund 8 GB alte Kopien löschen (Karte im Fragen-Strang 17.12.); Nachfolger vor dem Ende der Testphase am 08.01.2027 ([Plan](governance/P3_ORACLE_ALWAYS_FREE_NACHFOLGEPLAN_20261215.md)) | Ja zum Löschen; nie hochstufen | Fuchs |
+| 5 | Private Liste mit Zeit, Ort und Art je Foto für die Tests (Karte im Fragen-Strang 17.12. 05:59, E30-44) | Ja | Fuchs |
+| 6 | Karte im Bau-Strang: Urlaube immer Reisen, auch bei sehr seltenen Fotos zu Hause (Rest Z223)? Mit E30-74 nur noch für Nutzer, die die Zuhause-Frage überspringen | Ja, immer Reisen mit Rückfrage | Fuchs |
+| 7 | Ältere Karten: „Sparplan“ (Limit 16.12.), AKTUELL-27-3 (Xcode und iOS 27.3), N1 Apple-Frage abschicken (Text fertig), A131-ABLAGE, A108 Film, A115, App-Repo privat | wie auf den Karten empfohlen; A108 nach P1 | Fuchs |
 
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
