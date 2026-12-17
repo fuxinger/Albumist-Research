@@ -1,0 +1,196 @@
+{
+  "schema": "a139-raw-inventory/1",
+  "status": "REVIEW_REQUIRED_NOT_FROZEN_NOT_RUNNABLE",
+  "minimum_dev_plus_test": 600,
+  "input_sha256": [
+    "4c3f5f12c4d199cbd3d2698ff0186c6c461d6944961adbf2c6250a1aec218a7a",
+    "c041cda2d42f7b8201b0ecab1280e38fa0266ff8c2b7a265051164c4f9d9a799",
+    "08dda9d50296effc42b207097ac32ef3e36e4578c075b4009ec5a35fbb533d10"
+  ],
+  "labels": {
+    "animal.bird": {
+      "commons": 7395,
+      "recent_cc0": 99,
+      "oi_direct": 1868,
+      "oi_broad_food": null,
+      "raw_gap_in_counted_direct_pools": 0,
+      "qualified_groups": null
+    },
+    "animal.cat": {
+      "commons": 5172,
+      "recent_cc0": 240,
+      "oi_direct": 805,
+      "oi_broad_food": null,
+      "raw_gap_in_counted_direct_pools": 0,
+      "qualified_groups": null
+    },
+    "animal.dog": {
+      "commons": 5782,
+      "recent_cc0": 323,
+      "oi_direct": 3362,
+      "oi_broad_food": null,
+      "raw_gap_in_counted_direct_pools": 0,
+      "qualified_groups": null
+    },
+    "animal.horse": {
+      "commons": 6035,
+      "recent_cc0": 112,
+      "oi_direct": 111,
+      "oi_broad_food": null,
+      "raw_gap_in_counted_direct_pools": 0,
+      "qualified_groups": null
+    },
+    "animal.wildlife": {
+      "commons": 9,
+      "recent_cc0": 7,
+      "oi_direct": 7738,
+      "oi_broad_food": null,
+      "raw_gap_in_counted_direct_pools": 0,
+      "qualified_groups": null
+    },
+    "food.dish": {
+      "commons": 325,
+      "recent_cc0": 57,
+      "oi_direct": null,
+      "oi_broad_food": 7865,
+      "raw_gap_in_counted_direct_pools": 275,
+      "qualified_groups": null
+    },
+    "home.renovation": {
+      "commons": 62,
+      "recent_cc0": 14,
+      "oi_direct": null,
+      "oi_broad_food": null,
+      "raw_gap_in_counted_direct_pools": 538,
+      "qualified_groups": null
+    },
+    "misc.architecture": {
+      "commons": 904,
+      "recent_cc0": 144,
+      "oi_direct": 1239,
+      "oi_broad_food": null,
+      "raw_gap_in_counted_direct_pools": 0,
+      "qualified_groups": null
+    },
+    "misc.art": {
+      "commons": 1170,
+      "recent_cc0": 221,
+      "oi_direct": 3325,
+      "oi_broad_food": null,
+      "raw_gap_in_counted_direct_pools": 0,
+      "qualified_groups": null
+    },
+    "misc.landmark": {
+      "commons": 5530,
+      "recent_cc0": 7,
+      "oi_direct": 1080,
+      "oi_broad_food": null,
+      "raw_gap_in_counted_direct_pools": 0,
+      "qualified_groups": null
+    },
+    "nature.flower": {
+      "commons": 14594,
+      "recent_cc0": 376,
+      "oi_direct": 6799,
+      "oi_broad_food": null,
+      "raw_gap_in_counted_direct_pools": 0,
+      "qualified_groups": null
+    },
+    "nature.forest": {
+      "commons": 4252,
+      "recent_cc0": 311,
+      "oi_direct": 23,
+      "oi_broad_food": null,
+      "raw_gap_in_counted_direct_pools": 0,
+      "qualified_groups": null
+    },
+    "nature.lake": {
+      "commons": 2031,
+      "recent_cc0": 242,
+      "oi_direct": 93,
+      "oi_broad_food": null,
+      "raw_gap_in_counted_direct_pools": 0,
+      "qualified_groups": null
+    },
+    "nature.mountain": {
+      "commons": 3882,
+      "recent_cc0": 205,
+      "oi_direct": 796,
+      "oi_broad_food": null,
+      "raw_gap_in_counted_direct_pools": 0,
+      "qualified_groups": null
+    },
+    "nature.sea": {
+      "commons": 1295,
+      "recent_cc0": 154,
+      "oi_direct": 231,
+      "oi_broad_food": null,
+      "raw_gap_in_counted_direct_pools": 0,
+      "qualified_groups": null
+    },
+    "nature.sunset": {
+      "commons": 2196,
+      "recent_cc0": 272,
+      "oi_direct": 133,
+      "oi_broad_food": null,
+      "raw_gap_in_counted_direct_pools": 0,
+      "qualified_groups": null
+    },
+    "vehicle.airplane": {
+      "commons": 722,
+      "recent_cc0": 60,
+      "oi_direct": 742,
+      "oi_broad_food": null,
+      "raw_gap_in_counted_direct_pools": 0,
+      "qualified_groups": null
+    },
+    "vehicle.bicycle": {
+      "commons": 1186,
+      "recent_cc0": 70,
+      "oi_direct": 424,
+      "oi_broad_food": null,
+      "raw_gap_in_counted_direct_pools": 0,
+      "qualified_groups": null
+    },
+    "vehicle.boat": {
+      "commons": 3613,
+      "recent_cc0": 196,
+      "oi_direct": 1426,
+      "oi_broad_food": null,
+      "raw_gap_in_counted_direct_pools": 0,
+      "qualified_groups": null
+    },
+    "vehicle.car": {
+      "commons": 6044,
+      "recent_cc0": 2370,
+      "oi_direct": 7490,
+      "oi_broad_food": null,
+      "raw_gap_in_counted_direct_pools": 0,
+      "qualified_groups": null
+    },
+    "vehicle.motorcycle": {
+      "commons": 676,
+      "recent_cc0": 150,
+      "oi_direct": 234,
+      "oi_broad_food": null,
+      "raw_gap_in_counted_direct_pools": 0,
+      "qualified_groups": null
+    },
+    "vehicle.train": {
+      "commons": 2484,
+      "recent_cc0": 192,
+      "oi_direct": 272,
+      "oi_broad_food": null,
+      "raw_gap_in_counted_direct_pools": 0,
+      "qualified_groups": null
+    },
+    "work.construction": {
+      "commons": 605,
+      "recent_cc0": 125,
+      "oi_direct": null,
+      "oi_broad_food": null,
+      "raw_gap_in_counted_direct_pools": 0,
+      "qualified_groups": null
+    }
+  }
+}
