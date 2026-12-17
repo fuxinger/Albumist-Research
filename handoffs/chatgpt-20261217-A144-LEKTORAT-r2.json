@@ -1,0 +1,795 @@
+{
+  "schema": "a144-lektorat/1",
+  "app_pin": "4c2edb0b",
+  "basis_pr": 35,
+  "umfang": {
+    "katalogschluessel": 1223,
+    "direkte_texte": 1093,
+    "mit_einsetzungen": 81,
+    "mit_direkter_pluralform": 49,
+    "ausgenommen": 14,
+    "hauptschluessel_mit_r2_vorschlag": 105,
+    "davon_englisch_nachtrag_r1": 24,
+    "nur_r1": 12,
+    "ohne_vorschlag": 1092
+  },
+  "rows": [
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "Albumist konnte deine Entscheidungen aus der Sicherung vom %@ noch nicht übernehmen, zum Beispiel weil der Speicher voll ist. Die Sicherung bleibt unverändert, und die Analyse wartet, bis deine Entscheidungen zurück sind. Albumist versucht es jedes Mal neu, wenn du die App öffnest. Mit „Erneut versuchen“ geht es sofort.",
+      "de_alt": "Albumist konnte deine Entscheidungen aus der Sicherung vom %@ noch nicht übernehmen, zum Beispiel weil der Speicher voll ist. Die Sicherung bleibt unverändert, und die Analyse wartet, bis deine Entscheidungen zurück sind. Albumist versucht es jedes Mal neu, wenn du die App öffnest. Mit „Erneut versuchen“ geht es sofort.",
+      "de_neu": "Albumist konnte deine Entscheidungen aus der Sicherung vom %@ noch nicht wiederherstellen. Vielleicht fehlt Speicherplatz. Die Sicherung bleibt unverändert. Die Analyse wartet. Beim Öffnen versucht Albumist es erneut. Für einen sofortigen Versuch tippe auf „Erneut versuchen“.",
+      "en_alt": "Albumist could not restore your decisions from the backup of %@ yet, for example because storage is full. The backup stays unchanged, and the analysis waits until your decisions are back. Albumist tries again each time you open the app. “Try Again” does it right away.",
+      "en_neu": "Albumist could not restore your decisions from the backup of %@ yet, for example because storage is full. The backup stays unchanged, and the analysis waits until your decisions are back. Albumist tries again each time you open the app. “Try Again” does it right away.",
+      "grund": "Teilt Fehler, Folgen und Handlung in kurze Sätze.",
+      "schwere": "unklar",
+      "kategorie": "Verständlichkeit"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "Albumist konnte %@ nicht lesen, zum Beispiel nach dem Wechsel auf eine ältere Version. Was sich nicht lesen ließ, ist unverändert aufbewahrt; Albumist arbeitet ohne es weiter. Deine Fotos und Alben in Fotos bleiben, wie sie sind.",
+      "de_alt": "Albumist konnte %@ nicht lesen, zum Beispiel nach dem Wechsel auf eine ältere Version. Was sich nicht lesen ließ, ist unverändert aufbewahrt; Albumist arbeitet ohne es weiter. Deine Fotos und Alben in Fotos bleiben, wie sie sind.",
+      "de_neu": "Albumist kann %@ nicht lesen, etwa nach einem Wechsel auf eine ältere Version. Die Daten bleiben unverändert. Albumist arbeitet ohne sie weiter. Deine Fotos und Alben in „Fotos“ bleiben unverändert.",
+      "en_alt": "Albumist could not read %@, for example after going back to an earlier version. What could not be read is kept unchanged, and Albumist carries on without it. Your photos and albums in Photos stay as they are.",
+      "en_neu": "Albumist could not read %@, for example after going back to an earlier version. What could not be read is kept unchanged, and Albumist carries on without it. Your photos and albums in Photos stay as they are.",
+      "grund": "Klärt, welche Daten erhalten bleiben.",
+      "schwere": "unklar",
+      "kategorie": "Verständlichkeit"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "Die Alben von Albumist und der Verlauf aus der Sicherung vom %@ ließen sich noch nicht übernehmen, zum Beispiel weil der Speicher voll ist. Deine Alben in Fotos bleiben, wie sie sind, und die Sicherung bleibt unverändert. Die Analyse wartet, bis alles zurück ist. Albumist versucht es jedes Mal neu, wenn du die App öffnest. Mit „Erneut versuchen“ geht es sofort.",
+      "de_alt": "Die Alben von Albumist und der Verlauf aus der Sicherung vom %@ ließen sich noch nicht übernehmen, zum Beispiel weil der Speicher voll ist. Deine Alben in Fotos bleiben, wie sie sind, und die Sicherung bleibt unverändert. Die Analyse wartet, bis alles zurück ist. Albumist versucht es jedes Mal neu, wenn du die App öffnest. Mit „Erneut versuchen“ geht es sofort.",
+      "de_neu": "Albumist konnte seine Alben und den Verlauf aus der Sicherung vom %@ noch nicht wiederherstellen. Vielleicht fehlt Speicherplatz. Alben in „Fotos“ und die Sicherung bleiben unverändert. Die Analyse wartet. Albumist versucht es beim Öffnen erneut. Tippe für einen sofortigen Versuch auf „Erneut versuchen“.",
+      "en_alt": "Albumist’s albums and the history from the backup of %@ could not be restored yet, for example because storage is full. Your albums in Photos stay as they are, and the backup stays unchanged. The analysis waits until everything is back. Albumist tries again each time you open the app. “Try Again” does it right away.",
+      "en_neu": "Albumist’s albums and the history from the backup of %@ could not be restored yet, for example because storage is full. Your albums in Photos stay as they are, and the backup stays unchanged. The analysis waits until everything is back. Albumist tries again each time you open the app. “Try Again” does it right away.",
+      "grund": "Gliedert Grund und nächste Schritte.",
+      "schwere": "unklar",
+      "kategorie": "Verständlichkeit"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "die Zuordnung deiner Reisen",
+      "de_alt": "die Zuordnung deiner Reisen",
+      "de_neu": "welche Fotos zur Reise gehören",
+      "en_alt": "which of your trips is which",
+      "en_neu": "which of your trips is which",
+      "grund": "Benennt die Beziehung zwischen Fotos und Reise.",
+      "schwere": "unklar",
+      "kategorie": "Verständlichkeit"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "Nicht alles lesbar",
+      "de_alt": "Nicht alles lesbar",
+      "de_neu": "Einige Daten nicht lesbar",
+      "en_alt": "Not Everything Readable",
+      "en_neu": "Not Everything Readable",
+      "grund": "Benennt den Gegenstand der Meldung.",
+      "schwere": "unklar",
+      "kategorie": "Verständlichkeit"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "Alben, Zuordnungen und leere Ordner von Albumist werden entfernt.",
+      "de_alt": "Alben, Zuordnungen und leere Ordner von Albumist werden entfernt.",
+      "de_neu": "Albumist entfernt seine Alben, Foto-Zuordnungen und leeren Ordner.",
+      "en_alt": "Albums, assignments and empty folders made by Albumist will be removed.",
+      "en_neu": "Albums, assignments and empty folders made by Albumist will be removed.",
+      "grund": "Versprechen: Präzisiert, wem die Änderungen zugehören. Doku und Tests gemeinsam prüfen.",
+      "schwere": "unklar",
+      "kategorie": "Verständlichkeit"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "Albumist braucht Fotos mit Datum und Ort, zum Beispiel von Reisen. Daraus schlägt es Alben für Reisen und Städte vor.",
+      "de_alt": "Albumist braucht Fotos mit Datum und Ort, zum Beispiel von Reisen. Daraus schlägt es Alben für Reisen und Städte vor.",
+      "de_neu": "Albumist schlägt Alben für Reisen und Städte vor. Dafür nutzt es Fotos mit Datum und Aufnahmeort.",
+      "en_alt": "Albumist needs photos with a date and a place, from trips for example. From those it suggests albums for trips and cities.",
+      "en_neu": "Albumist needs photos with a date and a place, from trips for example. From those it suggests albums for trips and cities.",
+      "grund": "Stellt den Nutzen vor die Voraussetzung.",
+      "schwere": "unklar",
+      "kategorie": "Verständlichkeit"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "Albumist ist sich hier nicht sicher. Du entscheidest, nichts passiert von selbst.",
+      "de_alt": "Albumist ist sich hier nicht sicher. Du entscheidest, nichts passiert von selbst.",
+      "de_neu": "Bitte prüfe diese Vorschläge. Du entscheidest, welche du übernimmst.",
+      "en_alt": "Albumist is not sure about these. You decide; nothing happens by itself.",
+      "en_neu": "Albumist is not sure about these. You decide; nothing happens by itself.",
+      "grund": "Benennt die Entscheidung.",
+      "schwere": "unklar",
+      "kategorie": "Verständlichkeit"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "Albumist kann Alben nur anlegen, wenn du alle Fotos freigibst.",
+      "de_alt": "Albumist kann Alben nur anlegen, wenn du alle Fotos freigibst.",
+      "de_neu": "Albumist kann erst mit Zugriff auf alle Fotos Alben anlegen.",
+      "en_alt": "Albumist can only create albums when you share all photos.",
+      "en_neu": "Albumist can only create albums when you share all photos.",
+      "grund": "Verwendet „Zugriff“ für Berechtigungen.",
+      "schwere": "unklar",
+      "kategorie": "Verständlichkeit"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "Der Vorschlag bleibt offen und läuft dir nicht weg.",
+      "de_alt": "Der Vorschlag bleibt offen und läuft dir nicht weg.",
+      "de_neu": "Der Vorschlag bleibt offen.",
+      "en_alt": "The suggestion stays open and won’t go anywhere.",
+      "en_neu": "The suggestion stays open and won’t go anywhere.",
+      "grund": "Streicht die sinngleiche Redewendung.",
+      "schwere": "unklar",
+      "kategorie": "Verständlichkeit"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "Ein Teil hat weniger als %lld Fotos mit Ort. Er wird kein eigener Reise-Vorschlag.",
+      "de_alt": "Ein Teil hat weniger als %lld Fotos mit Ort. Er wird kein eigener Reise-Vorschlag.",
+      "de_neu": "Ein Teil hat weniger als %lld Fotos mit Aufnahmeort. Dafür gibt es keinen eigenen Reisevorschlag.",
+      "en_alt": "One part has fewer than %lld photos with a location. It will not become a trip suggestion of its own.",
+      "en_neu": "One part has fewer than %lld photos with a location. It will not become a trip suggestion of its own.",
+      "grund": "Präzisiert „Ort“ und „Reisevorschlag“.",
+      "schwere": "unklar",
+      "kategorie": "Verständlichkeit"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "Alle Fotos einer Stadt, in der du öfter warst, zusätzlich in einem Album. Nicht für deinen Wohnort.",
+      "de_alt": "Alle Fotos einer Stadt, in der du öfter warst, zusätzlich in einem Album. Nicht für deinen Wohnort.",
+      "de_neu": "Ein Album für alle Fotos einer Stadt, in der du öfter warst. Dein Wohnort ist ausgenommen.",
+      "en_alt": "All photos of a city you’ve visited more than once, also in one album. Not for where you live.",
+      "en_neu": "All photos of a city you’ve visited more than once, also in one album. Not for where you live.",
+      "grund": "Macht den Ausschluss als Satz verständlich.",
+      "schwere": "unklar",
+      "kategorie": "Verständlichkeit"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "Ein anderer Vorschlag, den du angenommen hast, hat sie auch dort hingelegt. Nimmst du ihn zurück, gehen sie mit.",
+      "de_alt": "Ein anderer Vorschlag, den du angenommen hast, hat sie auch dort hingelegt. Nimmst du ihn zurück, gehen sie mit.",
+      "de_neu": "Ein anderer übernommener Vorschlag hat dieselben Fotos hinzugefügt. Wenn du ihn rückgängig machst, werden diese Fotos auch aus dem Album genommen.",
+      "en_alt": "Another suggestion you accepted put them there too. If you undo it, they go with it.",
+      "en_neu": "Another suggestion you accepted put them there too. If you undo it, they go with it.",
+      "grund": "Ersetzt „gehen mit“ durch die konkrete Albumwirkung.",
+      "schwere": "unklar",
+      "kategorie": "Verständlichkeit"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "Nochmal",
+      "de_alt": "Nochmal",
+      "de_neu": "Noch mal",
+      "en_alt": "Play Again",
+      "en_neu": "Play Again",
+      "grund": "Korrigiert die Schreibweise.",
+      "schwere": "Feinschliff",
+      "kategorie": "Rechtschreibung"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "Umstrittenes Gebiet: Zu welchem Land es gehört, ist nicht sicher. Albumist ordnet „%@“ darum keinem Land zu.",
+      "de_alt": "Umstrittenes Gebiet: Zu welchem Land es gehört, ist nicht sicher. Albumist ordnet „%@“ darum keinem Land zu.",
+      "de_neu": "Umstrittenes Gebiet: Albumist ordnet „%@“ keinem Land zu.",
+      "en_alt": "Disputed area: which country it belongs to is not certain, so Albumist doesn’t put “%@” in any country.",
+      "en_neu": "Disputed area: which country it belongs to is not certain, so Albumist doesn’t put “%@” in any country.",
+      "grund": "Beschreibt die Behandlung des Gebiets kompakt.",
+      "schwere": "unklar",
+      "kategorie": "Verständlichkeit"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "%lld ignorieren",
+      "de_alt": "%lld ignorieren",
+      "de_neu": "%lld hier ausblenden",
+      "en_alt": "Ignore %lld",
+      "en_neu": "Ignore %lld",
+      "grund": "Gleicht die Mehrfachaktion an den lokalen Filter an.",
+      "schwere": "unklar",
+      "kategorie": "Verständlichkeit"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "Albumist analysiert gerade deine Fotos. Danach wieder möglich.",
+      "de_alt": "Albumist analysiert gerade deine Fotos. Danach wieder möglich.",
+      "de_neu": "Albumist analysiert deine Fotos. Versuch es danach erneut.",
+      "en_alt": "Albumist is analyzing your photos. Possible again once it's done.",
+      "en_neu": "Albumist is analyzing your photos. Possible again once it's done.",
+      "grund": "Sagt, wann es weitergeht.",
+      "schwere": "unklar",
+      "kategorie": "Verständlichkeit"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "Albumist ergänzt deine eigenen Alben jetzt nur noch, wenn sie sicher passen. Diese Vorschläge sind wieder offen; an deinen Alben hat sich nichts geändert.",
+      "de_alt": "Albumist ergänzt deine eigenen Alben jetzt nur noch, wenn sie sicher passen. Diese Vorschläge sind wieder offen; an deinen Alben hat sich nichts geändert.",
+      "de_neu": "Albumist ergänzt deine Alben nur noch bei eindeutigen Treffern. Diese Vorschläge sind wieder offen. Deine Alben bleiben unverändert.",
+      "en_alt": "Albumist now adds to your own albums only when they surely fit. These suggestions are open again; nothing changed in your albums.",
+      "en_neu": "Albumist now adds to your own albums only when they surely fit. These suggestions are open again; nothing changed in your albums.",
+      "grund": "Trennt Einstellung, Vorschläge und Alben.",
+      "schwere": "unklar",
+      "kategorie": "Verständlichkeit"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "Albumist legt gerade Alben an. Danach wieder möglich.",
+      "de_alt": "Albumist legt gerade Alben an. Danach wieder möglich.",
+      "de_neu": "Albumist legt gerade Alben an. Versuch es danach erneut.",
+      "en_alt": "Albumist is creating albums. Possible again once it's done.",
+      "en_neu": "Albumist is creating albums. Possible again once it's done.",
+      "grund": "Sagt, wann es weitergeht.",
+      "schwere": "unklar",
+      "kategorie": "Verständlichkeit"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "Albumist plant deine Reisen und Vorschläge neu …",
+      "de_alt": "Albumist plant deine Reisen und Vorschläge neu …",
+      "de_neu": "Albumist aktualisiert deine Reisen und Vorschläge …",
+      "en_alt": "Albumist is planning your trips and suggestions again…",
+      "en_neu": "Albumist is planning your trips and suggestions again…",
+      "grund": "Benennt die laufende Aktualisierung.",
+      "schwere": "unklar",
+      "kategorie": "Verständlichkeit"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "Alle sicheren übernehmen",
+      "de_alt": "Alle sicheren übernehmen",
+      "de_neu": "Eindeutige übernehmen",
+      "en_alt": "Accept All Certain Ones",
+      "en_neu": "Accept All Certain Ones",
+      "grund": "Gleicht Aktion und Bewertung sprachlich ab.",
+      "schwere": "unklar",
+      "kategorie": "Verständlichkeit"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "Beispiel-Mediathek anlegen",
+      "de_alt": "Beispiel-Mediathek anlegen",
+      "de_neu": "Beispielfotos anlegen",
+      "en_alt": "Create Example Library",
+      "en_neu": "Create Example Library",
+      "grund": "Verwendet „Beispielfotos“ einheitlich.",
+      "schwere": "unklar",
+      "kategorie": "Verständlichkeit"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "Beispiel-Mediathek ist angelegt.",
+      "de_alt": "Beispiel-Mediathek ist angelegt.",
+      "de_neu": "Beispielfotos hinzugefügt.",
+      "en_alt": "Example library created.",
+      "en_neu": "Example library created.",
+      "grund": "Beschreibt, was erstellt wurde.",
+      "schwere": "unklar",
+      "kategorie": "Verständlichkeit"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "Beispielfotos werden angelegt: %lld von %lld",
+      "de_alt": "Beispielfotos werden angelegt: %lld von %lld",
+      "de_neu": "Beispielfotos: %lld von %lld",
+      "en_alt": "Creating example photos: %1$lld of %2$lld",
+      "en_neu": "Creating example photos: %1$lld of %2$lld",
+      "grund": "Kürzt die laufende Zählung.",
+      "schwere": "unklar",
+      "kategorie": "Verständlichkeit"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "Das Foto hat keinen Ort und passt zu keinem Thema. Du kannst es selbst in ein Album legen.",
+      "de_alt": "Das Foto hat keinen Ort und passt zu keinem Thema. Du kannst es selbst in ein Album legen.",
+      "de_neu": "Das Foto hat keinen Aufnahmeort und passt zu keinem Thema. Du kannst es selbst in ein Album legen.",
+      "en_alt": "The photo has no location and matches no topic. You can add it to an album yourself.",
+      "en_neu": "The photo has no location and matches no topic. You can add it to an album yourself.",
+      "grund": "Präzisiert den fehlenden Aufnahmeort.",
+      "schwere": "unklar",
+      "kategorie": "Verständlichkeit"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "Deine Änderung ist rückgängig gemacht.",
+      "de_alt": "Deine Änderung ist rückgängig gemacht.",
+      "de_neu": "Änderung rückgängig gemacht.",
+      "en_alt": "Your change is undone.",
+      "en_neu": "Your change is undone.",
+      "grund": "Verwendet die übliche Bestätigung.",
+      "schwere": "unklar",
+      "kategorie": "Verständlichkeit"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "Die Zahl kommt, sobald die Analyse weiterläuft.",
+      "de_alt": "Die Zahl kommt, sobald die Analyse weiterläuft.",
+      "de_neu": "Sobald die Analyse weiterläuft, erscheint die Zahl.",
+      "en_alt": "The number arrives once the analysis continues.",
+      "en_neu": "The number arrives once the analysis continues.",
+      "grund": "Benennt die Zahl und ihre Voraussetzung.",
+      "schwere": "unklar",
+      "kategorie": "Verständlichkeit"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "Du hast dieses Foto ignoriert.",
+      "de_alt": "Du hast dieses Foto ignoriert.",
+      "de_neu": "Du hast dieses Foto hier ausgeblendet.",
+      "en_alt": "You ignored this photo.",
+      "en_neu": "You ignored this photo.",
+      "grund": "Gleicht die Meldung an den lokalen Filter an.",
+      "schwere": "unklar",
+      "kategorie": "Verständlichkeit"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "Fehlendes erneut versuchen",
+      "de_alt": "Fehlendes erneut versuchen",
+      "de_neu": "Fehlende Schritte erneut versuchen",
+      "en_alt": "Try Missing Steps Again",
+      "en_neu": "Try Missing Steps Again",
+      "grund": "Benennt die Aktion eindeutig.",
+      "schwere": "unklar",
+      "kategorie": "Verständlichkeit"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "Fotos herausgenommen",
+      "de_alt": "Fotos herausgenommen",
+      "de_neu": "Fotos aus Alben genommen",
+      "en_alt": "Photos taken out",
+      "en_neu": "Photos taken out",
+      "grund": "Unterscheidet Herausnehmen vom Löschen.",
+      "schwere": "unklar",
+      "kategorie": "Verständlichkeit"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "Fotos, die du ignorierst, tauchen hier auf und werden nicht mehr vorgeschlagen.",
+      "de_alt": "Fotos, die du ignorierst, tauchen hier auf und werden nicht mehr vorgeschlagen.",
+      "de_neu": "Hier ausgeblendete Fotos erscheinen in dieser Liste. Albumist schlägt sie nicht mehr vor.",
+      "en_alt": "Photos you ignore show up here and are no longer suggested.",
+      "en_neu": "Photos you ignore show up here and are no longer suggested.",
+      "grund": "Benennt den Geltungsbereich.",
+      "schwere": "unklar",
+      "kategorie": "Verständlichkeit"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "Nimmt nur Albumists Fotos heraus. Das Album bleibt.",
+      "de_alt": "Nimmt nur Albumists Fotos heraus. Das Album bleibt.",
+      "de_neu": "Nimmt nur die hinzugefügten Fotos heraus. Das Album bleibt.",
+      "en_alt": "Removes only Albumist’s photos. The album stays.",
+      "en_neu": "Removes only Albumist’s photos. The album stays.",
+      "grund": "Benennt Albumzugehörigkeit statt Besitz.",
+      "schwere": "unklar",
+      "kategorie": "Verständlichkeit"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "Text auf Screenshots wird gelesen",
+      "de_alt": "Text auf Screenshots wird gelesen",
+      "de_neu": "Text in Screenshots wird gelesen",
+      "en_alt": "Reading text in screenshots",
+      "en_neu": "Reading text in screenshots",
+      "grund": "Gleicht die Präposition an die Suche an.",
+      "schwere": "unklar",
+      "kategorie": "Verständlichkeit"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "Warum unsortiert?",
+      "de_alt": "Warum unsortiert?",
+      "de_neu": "Warum noch unsortiert?",
+      "en_alt": "Why unsorted?",
+      "en_neu": "Why unsorted?",
+      "grund": "Fragt nach dem konkreten Status.",
+      "schwere": "unklar",
+      "kategorie": "Verständlichkeit"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "Öffnet die Fotos",
+      "de_alt": "Öffnet die Fotos",
+      "de_neu": "Öffnet „Fotos“.",
+      "en_alt": "Opens the photos",
+      "en_neu": "Opens the photos",
+      "grund": "Benennt die App nach ihrem Namen.",
+      "schwere": "unklar",
+      "kategorie": "Verständlichkeit"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "Die Fotos von Albumist sind schon nicht mehr in diesem Album.",
+      "de_alt": "Die Fotos von Albumist sind schon nicht mehr in diesem Album.",
+      "de_neu": "Die von Albumist hinzugefügten Fotos sind schon aus dem Album.",
+      "en_alt": "Albumist's photos are no longer in this album.",
+      "en_neu": "Albumist's photos are no longer in this album.",
+      "grund": "Benennt die hinzugefügten Fotos.",
+      "schwere": "unklar",
+      "kategorie": "Verständlichkeit"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "Albumists Fotos herausnehmen",
+      "de_alt": "Albumists Fotos herausnehmen",
+      "de_neu": "Hinzugefügte Fotos herausnehmen",
+      "en_alt": "Remove Albumist's Photos",
+      "en_neu": "Remove Albumist's Photos",
+      "grund": "Benennt die Aktion und vermeidet ein missverständliches Besitzverhältnis.",
+      "schwere": "unklar",
+      "kategorie": "Verständlichkeit"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "Pausiert, weil das Gerät warm ist",
+      "de_alt": "Pausiert, weil das Gerät warm ist",
+      "de_neu": "Pause, weil dein iPhone warm ist",
+      "en_alt": "Paused because the device is warm",
+      "en_neu": "Paused because the device is warm",
+      "grund": "Benennt das betroffene Gerät.",
+      "schwere": "unklar",
+      "kategorie": "Verständlichkeit"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "Die übrigen Vorschläge bleiben offen und laufen dir nicht weg.",
+      "de_alt": "Die übrigen Vorschläge bleiben offen und laufen dir nicht weg.",
+      "de_neu": "Die übrigen Vorschläge bleiben offen.",
+      "en_alt": "The other suggestions stay open and won’t go anywhere.",
+      "en_neu": "The other suggestions stay open and won’t go anywhere.",
+      "grund": "Streicht die Redewendung.",
+      "schwere": "unklar",
+      "kategorie": "Verständlichkeit"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "Deine Alben sind nicht sichtbar, solange du Albumist nur ausgewählte Fotos freigibst. So regelt iOS das.",
+      "de_alt": "Deine Alben sind nicht sichtbar, solange du Albumist nur ausgewählte Fotos freigibst. So regelt iOS das.",
+      "de_neu": "Deine Alben sind erst sichtbar, wenn Albumist Zugriff auf alle Fotos hat.",
+      "en_alt": "Your albums aren't visible while you share only selected photos with Albumist. That's how iOS handles it.",
+      "en_neu": "Your albums aren't visible while you share only selected photos with Albumist. That's how iOS handles it.",
+      "grund": "Verwendet „Zugriff“ für Berechtigungen.",
+      "schwere": "unklar",
+      "kategorie": "Verständlichkeit"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "Orte bestimmen",
+      "de_alt": "Orte bestimmen",
+      "de_neu": "Aufnahmeorte bestimmen",
+      "en_alt": "Determine places",
+      "en_neu": "Determine places",
+      "grund": "Erklärt den Gegenstand des Schritts. Breite im jeweiligen Filter oder Status auf 375 Punkten mit größter Schrift prüfen.",
+      "schwere": "unklar",
+      "kategorie": "Verständlichkeit"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "Text auf Screenshots lesen",
+      "de_alt": "Text auf Screenshots lesen",
+      "de_neu": "Text in Screenshots lesen",
+      "en_alt": "Read text in screenshots",
+      "en_neu": "Read text in screenshots",
+      "grund": "Gleicht die Präposition an die Suche an.",
+      "schwere": "unklar",
+      "kategorie": "Verständlichkeit"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "Wenn du umgezogen bist: Reisen von damals misst Albumist am Zuhause von damals.",
+      "de_alt": "Wenn du umgezogen bist: Reisen von damals misst Albumist am Zuhause von damals.",
+      "de_neu": "Wenn du umgezogen bist, nutzt Albumist für frühere Reisen dein damaliges Zuhause.",
+      "en_alt": "If you moved: Albumist judges trips from back then by your home back then.",
+      "en_neu": "If you moved: Albumist judges trips from back then by your home back then.",
+      "grund": "Ersetzt das abstrakte „misst“ durch die konkrete Regel.",
+      "schwere": "unklar",
+      "kategorie": "Verständlichkeit"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "Albumist wartet auf die Fotos-App und versucht es sonst gleich noch einmal. Du musst nichts tun.",
+      "de_alt": "Albumist wartet auf die Fotos-App und versucht es sonst gleich noch einmal. Du musst nichts tun.",
+      "de_neu": "Albumist wartet auf „Fotos“ und versucht es sonst gleich erneut. Du musst nichts tun.",
+      "en_alt": "Albumist is waiting for the Photos app and will otherwise try again shortly. You don’t need to do anything.",
+      "en_neu": "Albumist is waiting for the Photos app and will otherwise try again shortly. You don’t need to do anything.",
+      "grund": "Benennt Wartezeit, nächsten Schritt und Handlungsbedarf.",
+      "schwere": "unklar",
+      "kategorie": "Verständlichkeit"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "Albumist war gerade ausgelastet",
+      "de_alt": "Albumist war gerade ausgelastet",
+      "de_neu": "Albumist war gerade beschäftigt",
+      "en_alt": "Albumist was busy just now",
+      "en_neu": "Albumist was busy just now",
+      "grund": "Verwendet die alltagssprachliche Zustandsbeschreibung.",
+      "schwere": "unklar",
+      "kategorie": "Verständlichkeit"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "Albumist hat rückgängig gemacht, was sicher von Albumist war.",
+      "de_alt": "Albumist hat rückgängig gemacht, was sicher von Albumist war.",
+      "de_neu": "Albumist hat nur Änderungen rückgängig gemacht, die eindeutig von ihm stammten.",
+      "en_alt": "Albumist undid everything that was surely its own.",
+      "en_neu": "Albumist undid everything that was surely its own.",
+      "grund": "Versprechen: Präzisiert die Grenze von Undo. Doku, Implementierung und Tests zusammen prüfen.",
+      "schwere": "unklar",
+      "kategorie": "Verständlichkeit"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "noch zu wenig gemessen",
+      "de_alt": "noch zu wenig gemessen",
+      "de_neu": "noch zu wenig Messwerte",
+      "en_alt": "not enough measured yet",
+      "en_neu": "not enough measured yet",
+      "grund": "Benennt, was für die Schätzung fehlt.",
+      "schwere": "unklar",
+      "kategorie": "Verständlichkeit"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "Wie genau sollen deine Orte sein?",
+      "de_alt": "Wie genau sollen deine Orte sein?",
+      "de_neu": "Wie genau sollen die Aufnahmeorte sein?",
+      "en_alt": "How precise should your places be?",
+      "en_neu": "How precise should your places be?",
+      "grund": "Benennt die Aufnahmeorte.",
+      "schwere": "unklar",
+      "kategorie": "Verständlichkeit"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "Wähle zuerst, wie genau deine Orte sein sollen.",
+      "de_alt": "Wähle zuerst, wie genau deine Orte sein sollen.",
+      "de_neu": "Wähle zuerst, wie genau die Aufnahmeorte sein sollen.",
+      "en_alt": "First choose how precise your places should be.",
+      "en_neu": "First choose how precise your places should be.",
+      "grund": "Benennt die Aufnahmeorte.",
+      "schwere": "unklar",
+      "kategorie": "Verständlichkeit"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "Deine Reisen und ihre Fotos bleiben offen, auch ohne Kauf.",
+      "de_alt": "Deine Reisen und ihre Fotos bleiben offen, auch ohne Kauf.",
+      "de_neu": "Du kannst deine Reisen und Fotos auch ohne Kauf ansehen.",
+      "en_alt": "Your trips and their photos stay open, even without the purchase.",
+      "en_neu": "Your trips and their photos stay open, even without the purchase.",
+      "grund": "Benennt die verfügbare Handlung.",
+      "schwere": "unklar",
+      "kategorie": "Verständlichkeit"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "Gerade nicht verfügbar – nochmal versuchen",
+      "de_alt": "Gerade nicht verfügbar – nochmal versuchen",
+      "de_neu": "Gerade nicht verfügbar. Versuch es erneut.",
+      "en_alt": "Not available right now – try again",
+      "en_neu": "Not available right now – try again",
+      "grund": "Vereinheitlicht die Fehlermeldung.",
+      "schwere": "unklar",
+      "kategorie": "Verständlichkeit"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "%lld %@ Fotos mit Ort",
+      "de_alt": {
+        "one": "%2$@ Foto mit Ort",
+        "other": "%2$@ Fotos mit Ort"
+      },
+      "de_neu": {
+        "one": "%2$@ Foto mit Aufnahmeort",
+        "other": "%2$@ Fotos mit Aufnahmeort"
+      },
+      "en_alt": {
+        "one": "%2$@ photo with a location",
+        "other": "%2$@ photos with a location"
+      },
+      "en_neu": {
+        "one": "%2$@ photo with a location",
+        "other": "%2$@ photos with a location"
+      },
+      "grund": "Gleicht beide Zahlenformen an die verwendeten Begriffe an. Breite im jeweiligen Filter oder Status auf 375 Punkten mit größter Schrift prüfen.",
+      "schwere": "Feinschliff",
+      "kategorie": "uneinheitlich",
+      "varianten": "substitutions.photos.variations.plural"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "%lld %@ Fotos ohne Ort",
+      "de_alt": {
+        "one": "%2$@ Foto ohne Ort",
+        "other": "%2$@ Fotos ohne Ort"
+      },
+      "de_neu": {
+        "one": "%2$@ Foto ohne Aufnahmeort",
+        "other": "%2$@ Fotos ohne Aufnahmeort"
+      },
+      "en_alt": {
+        "one": "%2$@ photo without a location",
+        "other": "%2$@ photos without a location"
+      },
+      "en_neu": {
+        "one": "%2$@ photo without a location",
+        "other": "%2$@ photos without a location"
+      },
+      "grund": "Gleicht beide Zahlenformen an die verwendeten Begriffe an. Breite im jeweiligen Filter oder Status auf 375 Punkten mit größter Schrift prüfen.",
+      "schwere": "Feinschliff",
+      "kategorie": "uneinheitlich",
+      "varianten": "substitutions.photos.variations.plural"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "%lld %@ ignorierte Fotos",
+      "de_alt": {
+        "one": "%2$@ ignoriertes Foto",
+        "other": "%2$@ ignorierte Fotos"
+      },
+      "de_neu": {
+        "one": "%2$@ hier ausgeblendetes Foto",
+        "other": "%2$@ hier ausgeblendete Fotos"
+      },
+      "en_alt": {
+        "one": "%2$@ ignored photo",
+        "other": "%2$@ ignored photos"
+      },
+      "en_neu": {
+        "one": "%2$@ ignored photo",
+        "other": "%2$@ ignored photos"
+      },
+      "grund": "Gleicht beide Zahlenformen an die verwendeten Begriffe an. Breite im jeweiligen Filter oder Status auf 375 Punkten mit größter Schrift prüfen.",
+      "schwere": "Feinschliff",
+      "kategorie": "uneinheitlich",
+      "varianten": "substitutions.photos.variations.plural"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "%lld %@ ignorierte Fotos aus %@",
+      "de_alt": {
+        "one": "%2$@ ignoriertes Foto",
+        "other": "%2$@ ignorierte Fotos"
+      },
+      "de_neu": {
+        "one": "%2$@ hier ausgeblendetes Foto",
+        "other": "%2$@ hier ausgeblendete Fotos"
+      },
+      "en_alt": {
+        "one": "%2$@ ignored photo",
+        "other": "%2$@ ignored photos"
+      },
+      "en_neu": {
+        "one": "%2$@ ignored photo",
+        "other": "%2$@ ignored photos"
+      },
+      "grund": "Gleicht beide Zahlenformen an die verwendeten Begriffe an. Breite im jeweiligen Filter oder Status auf 375 Punkten mit größter Schrift prüfen.",
+      "schwere": "Feinschliff",
+      "kategorie": "uneinheitlich",
+      "varianten": "substitutions.photos.variations.plural"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "Noch %lld Alben kostenlos.",
+      "de_alt": {
+        "one": "Noch %lld Album kostenlos.",
+        "other": "Noch %lld Alben kostenlos."
+      },
+      "de_neu": {
+        "one": "%lld kostenloses Album übrig.",
+        "other": "%lld kostenlose Alben übrig."
+      },
+      "en_alt": {
+        "one": "%lld free album left.",
+        "other": "%lld free albums left."
+      },
+      "en_neu": {
+        "one": "%lld free album left.",
+        "other": "%lld free albums left."
+      },
+      "grund": "Gleicht beide Zahlenformen an die verwendeten Begriffe an.",
+      "schwere": "Feinschliff",
+      "kategorie": "uneinheitlich",
+      "varianten": "variations.plural"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "%lld Fotos ignoriert",
+      "de_alt": {
+        "one": "%lld Foto ignoriert",
+        "other": "%lld Fotos ignoriert"
+      },
+      "de_neu": {
+        "one": "%lld Foto hier ausgeblendet",
+        "other": "%lld Fotos hier ausgeblendet"
+      },
+      "en_alt": {
+        "one": "%lld photo ignored",
+        "other": "%lld photos ignored"
+      },
+      "en_neu": {
+        "one": "%lld photo ignored",
+        "other": "%lld photos ignored"
+      },
+      "grund": "Gleicht beide Zahlenformen an die verwendeten Begriffe an. Breite im jeweiligen Filter oder Status auf 375 Punkten mit größter Schrift prüfen.",
+      "schwere": "Feinschliff",
+      "kategorie": "uneinheitlich",
+      "varianten": "variations.plural"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "%lld %@ Fotos ignoriert",
+      "de_alt": {
+        "one": "%2$@ Foto ignoriert",
+        "other": "%2$@ Fotos ignoriert"
+      },
+      "de_neu": {
+        "one": "%2$@ Foto hier ausgeblendet",
+        "other": "%2$@ Fotos hier ausgeblendet"
+      },
+      "en_alt": {
+        "one": "%2$@ photo ignored",
+        "other": "%2$@ photos ignored"
+      },
+      "en_neu": {
+        "one": "%2$@ photo ignored",
+        "other": "%2$@ photos ignored"
+      },
+      "grund": "Gleicht beide Zahlenformen an die verwendeten Begriffe an. Breite im jeweiligen Filter oder Status auf 375 Punkten mit größter Schrift prüfen.",
+      "schwere": "Feinschliff",
+      "kategorie": "uneinheitlich",
+      "varianten": "substitutions.photos.variations.plural"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "%lld %@ Fotos, für die sich kein eigenes Album lohnt",
+      "de_alt": {
+        "one": "%2$@ Foto, für das sich kein eigenes Album lohnt",
+        "other": "%2$@ Fotos, für die sich kein eigenes Album lohnt"
+      },
+      "de_neu": {
+        "one": "%2$@ Foto ohne Albumvorschlag",
+        "other": "%2$@ Fotos ohne Albumvorschlag"
+      },
+      "en_alt": {
+        "one": "%2$@ photo not worth an album of its own",
+        "other": "%2$@ photos not worth an album of their own"
+      },
+      "en_neu": {
+        "one": "%2$@ photo not worth an album of its own",
+        "other": "%2$@ photos not worth an album of their own"
+      },
+      "grund": "Beschreibt die fehlende Albumempfehlung, ohne Fotos zu bewerten.",
+      "schwere": "Feinschliff",
+      "kategorie": "uneinheitlich",
+      "varianten": "substitutions.photos.variations.plural"
+    },
+    {
+      "datei": "Localizable.xcstrings",
+      "key": "Ortsnamen: Apple erlaubt nur einige Abfragen pro Minute · weiter in %lld Minuten",
+      "de_alt": {
+        "one": "Ortsnamen: Apple erlaubt nur einige Abfragen pro Minute · weiter in %lld Minute",
+        "other": "Ortsnamen: Apple erlaubt nur einige Abfragen pro Minute · weiter in %lld Minuten"
+      },
+      "de_neu": {
+        "one": "Ortsnamen: Apple begrenzt die Abfragen · weiter in %lld Minute",
+        "other": "Ortsnamen: Apple begrenzt die Abfragen · weiter in %lld Minuten"
+      },
+      "en_alt": {
+        "one": "Place names: Apple allows only a few lookups a minute · continuing in %lld minute",
+        "other": "Place names: Apple allows only a few lookups a minute · continuing in %lld minutes"
+      },
+      "en_neu": {
+        "one": "Place names: Apple allows only a few lookups a minute · continuing in %lld minute",
+        "other": "Place names: Apple allows only a few lookups a minute · continuing in %lld minutes"
+      },
+      "grund": "Kürzt die Wartezeile mit Ursache und Zeit.",
+      "schwere": "Feinschliff",
+      "kategorie": "uneinheitlich",
+      "varianten": "variations.plural"
+    }
+  ]
+}
