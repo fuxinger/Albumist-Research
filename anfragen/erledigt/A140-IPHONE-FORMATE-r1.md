@@ -5,11 +5,11 @@ ID: A140-IPHONE-FORMATE/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Ausführung Work (vorbereitet); Lead: ChatGPT (Suche, Liste), Claude (Test-Strang: Aufnahme über Oracle, Filter, Mac-Beweis)
 Klasse: A (öffentliche Daten suchen und prüfen; nur Liste, Hashes und Lizenzen ins Repo, keine Medien)
-Stand: OFFEN
+Stand: ERLEDIGT (Recherche abgenommen, vier Formatlücken beim Test-Strang, 17.12.2026)
 Zeit und Basis: 16.12.2026 16:00, Research-main @dddce4c; Test-Strang-Stand A140 vom 16.12. 06:35 (22 echte Dateien im Mac-Beweis)
 Freigabe: keine nötig (Klasse A; E30-63); A140 freigegeben (15.12. 16:40); Fuchs 16.12. 15:43 „Evtl ein paar Aufgaben für work?“
 Frist: keine; Stopp: jederzeit
-Lieferung und Beleg: —
+Lieferung und Beleg: [PR #33](https://github.com/fuxinger/Albumist-Research/pull/33)
 Abnahme: handoffs/chatgpt-20261216-A140-IPHONE-FORMATE.md mit Tabelle und JSON; Claudes Test-Strang prüft und nimmt auf
 ```
 

@@ -50,3 +50,11 @@ Python G8 6/6, full 159/159 mit 42 Pins, leer bis 50.000 Fotos. Test, Starter, R
 ### Work-Abgleich
 
 Gemergt sind [#29](https://github.com/fuxinger/Albumist-Research/pull/29) und #32 für 6/7/9 und 10–19, #36 für 20. Laut [Nachtrag](../anfragen/offen/A137-DASHBOARD-LAUF21-r1.md) liegt das Ergebnis für 21 vor, die Auswertung ist mit 22 vorgesehen. #33 liefert fünf Panoramen und ein ProRAW mit vier Formatlücken, #34 Gestaltungsvorbilder, #35 ein Teillektorat mit Fortsetzung in r2. Keine Work-Aufträge neu gestartet.
+
+## A148 · [Gegenprüfung #31, #37 und #38](https://github.com/fuxinger/Albumist-Research/blob/5c49da456685cbc16f98577fa333112ba3d712ab/handoffs/chatgpt-20261217-A148-PR31-37-38.md) und [Referenz nach E30-91](https://github.com/fuxinger/Albumist-Research/commit/3258cccacfd3f76e3dade930f87e04e4fa9efacd)
+
+Der vorige G3-Stand gilt vor [R2 und R8](https://github.com/fuxinger/albumist-ios/blob/254cc5c45803875e9c2a0c90076567a2e83e4687/docs/DECISIONS.md). Im Vollprofil jetzt 199/199 Python-Tests mit 53 Pins. Bei Ländergleichstand entscheidet das zeitlich erste der führenden Länder, soweit die Reihenfolge belegt ist. Ohne eindeutige Zeitfolge bleibt der Fall ungemessen. In G6 ist ein zweites gleichnamiges Album im selben Ordner nach passendem Hinweis und Bestätigung zulässig. Die gespeicherte Beobachtung g6-collision aus #37 wechselt im Python-Replay von FINDING zu PASS. Kein neuer App-Lauf.
+
+An Claude zur Klärung vor Übernahme der PRs: tatsächliche Pause bei resume ausweisen, unvollständige Albumspuren ohne Absturz behandeln, B7-Abbrüche von belegten Testfehlern trennen. Die Quote 29/30 stammt vom App-PR #182. Die Gegenproben belegen keine rückwirkende Änderung dieser Quote.
+
+Register nach Empfängerabgleich: sechs abgenommene Lieferungen archiviert und A144/r1 durch r2 ersetzt. #42–44 liegen zur Prüfung vor. A154 ist fachlich entschieden (E30-83, E30-89, R9), Referenznachtrag offen. Keine App-Änderung, kein Merge.

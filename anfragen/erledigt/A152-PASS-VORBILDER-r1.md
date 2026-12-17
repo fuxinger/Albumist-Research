@@ -5,11 +5,11 @@ ID: A152-PASS-VORBILDER/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Ausführung Work (vorbereitet); Lead: ChatGPT (Sammlung), Claude (Design-Strang: Pass-Entwurf 3, A93)
 Klasse: A (öffentliche Quellen lesen und beschreiben; keine Bilder ins Repo)
-Stand: OFFEN
+Stand: ERLEDIGT (Designquelle übernommen, 17.12.2026)
 Zeit und Basis: 16.12.2026 16:00, Research-main @dddce4c
 Freigabe: keine nötig (Klasse A); Fuchs 16.12. 12:36 im Claude-Strang (Wortlaut in A152-AUTOMATIK/r1) und 15:43 „Evtl ein paar Aufgaben für work?“
 Frist: keine; Stopp: jederzeit
-Lieferung und Beleg: —
+Lieferung und Beleg: [PR #34](https://github.com/fuxinger/Albumist-Research/pull/34)
 Abnahme: handoffs/chatgpt-20261216-A152-PASS-VORBILDER.md; der Design-Strang nutzt Teil 1 als Ideenquelle, Teil 2 erst für den Vergleich danach
 ```
 

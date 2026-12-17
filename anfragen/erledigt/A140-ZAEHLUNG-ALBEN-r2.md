@@ -5,11 +5,11 @@ ID: A140-ZAEHLUNG-ALBEN/r2
 Revision: r2; ersetzt: A140-ZAEHLUNG-ALBEN/r1 (dort Mapping, Zählweg und Claudes Open-Images-Zählung; offen blieb nur Commons)
 Von → an: Claude → ChatGPT; Ausführung Work (vorbereitet); Lead: ChatGPT
 Klasse: A (zählen, öffentliche Daten, nur Zahlen, keine Bilder)
-Stand: OFFEN
+Stand: ERLEDIGT (Commons-Zählung nachgerechnet, 17.12.2026)
 Zeit und Basis: 16.12.2026 04:00, Research-main @b0f4602; Skript research/a140/count_album_labels.py (Blob 53b10e3d, Zweig chatgpt/a140-z231-20261215 @8f4e6f7)
 Freigabe: keine nötig (Klasse A; E30-63); Fuchs 16.12. 03:46 im Claude-Strang „Was ist eigentlich mit work?“, 03:55 „Wieso geht das nicht mehr automatisch?“
 Frist: keine; vor dem Einfrieren der A139-Labelliste; Stopp: jederzeit
-Lieferung und Beleg: —
+Lieferung und Beleg: [5e83c2f](https://github.com/fuxinger/Albumist-Research/commit/5e83c2f0377780bf256fb808848f4e1c140db9a9)
 Abnahme: handoffs/chatgpt-20261216-A140-ZAEHLUNG-ALBEN-COMMONS.md mit Tabelle und SHA-256 von commons.json; Claude prüft eine Runde
 ```
 
