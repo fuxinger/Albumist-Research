@@ -359,6 +359,8 @@ class RechnenA148(unittest.TestCase):
                     assert sys.argv[-1] == "LibraryPropertyTests|LibraryRuleTests", sys.argv
                     assert os.environ["ALBUMIST_PROPERTY_SHRINK_SECONDS"] == "20"
                     assert os.environ["ALBUMIST_PROPERTY_FINDINGS"].endswith("a148-funde-arm")
+                    # Lauf 23: Der Test schreibt einen Fund als JSON dorthin; fehlt der Ordner, wird er ein zweiter Fehler.
+                    assert os.path.isdir(os.environ["ALBUMIST_PROPERTY_FINDINGS"]), "Fundordner fehlt"
                     rot = os.environ["ALBUMIST_PROPERTY_FIRST_SEED"] == "100004"
                     text = open({str(DATEN / "kampagne-rot-swift643.log")!r} if rot else
                                 {str(DATEN / "kampagne-gruen-swift643.log")!r}).read()

@@ -202,6 +202,8 @@ def a148_rechnen(args, app: Path, aus: Path, watch: Path) -> dict:
     """Die ersten --a148 Seeds des Bereichs durch die A148-Regeln, in Blöcken, mit Zeitgrenze für den ganzen Teil."""
     a148 = {"erster": args.erster, "anzahl": args.a148, "schrumpfen_sekunden": args.a148_schrumpfen,
             "minuten_gesamt": args.a148_minuten_gesamt, "abgebrochen_bei": None, "bloecke": []}
+    funde = aus / f"a148-funde-{args.arch}"
+    funde.mkdir(parents=True, exist_ok=True)  # der Test schreibt jeden Fund als JSON hierher (Lauf 23: fehlte)
     beginn = time.monotonic()
     for erster, anzahl in bloecke(args.erster, args.a148, args.a148_block, []):
         if time.monotonic() - beginn > args.a148_minuten_gesamt * 60:
@@ -212,7 +214,7 @@ def a148_rechnen(args, app: Path, aus: Path, watch: Path) -> dict:
         log = aus / f"a148-{args.arch}-{erster}.log"
         env = dict(os.environ, ALBUMIST_PROPERTY_FIRST_SEED=str(erster), ALBUMIST_PROPERTY_SEEDS=str(anzahl),
                    ALBUMIST_PROPERTY_SHRINK_SECONDS=str(args.a148_schrumpfen),
-                   ALBUMIST_PROPERTY_FINDINGS=str(aus / f"a148-funde-{args.arch}"),
+                   ALBUMIST_PROPERTY_FINDINGS=str(funde),
                    SWT_EXPERIMENTAL_MAXIMUM_PARALLELIZATION_WIDTH=str(args.breite))
         befehl = [sys.executable, str(watch), "--minutes", str(args.minuten), "--quiet", "--log", str(log), "--",
                   "swift", "test", "--skip-build", "--filter", A148_FILTER]
