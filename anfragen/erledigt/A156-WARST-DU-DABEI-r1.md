@@ -5,7 +5,7 @@ ID: A156-WARST-DU-DABEI/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Ausführung Chat; Lead: ChatGPT (Sollwert, Referenz), Claude (Kerntest und Fix im Bau)
 Klasse: A (lesen, Sollwerte mit synthetischen Daten)
-Stand: OFFEN
+Stand: ERSETZT
 Zeit und Basis: 16.12.2026 19:32, Research-main @6da1f8fd; App-main @4a55a102 (App-Code 2f32abce); Fable-Bericht zum Testplan, Nachtrag zu B2 „Art P“ (Wissensspiegel, Logs-Zweig wissen: app/laufwerk/sortly-review/fable-testplan-2026-12-16/BERICHT.md)
 Freigabe: keine nötig (Klasse A); was die App tun soll, hat Fuchs entschieden (E30-76)
 Frist: keine; Rang: nach A154-ZUHAUSE-SEIT/r1, vor weiterer A148-Arbeit (E30-51: Sollwerte vor dem Ergebnis); Stopp: jederzeit

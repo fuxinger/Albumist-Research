@@ -5,7 +5,7 @@ ID: A137-REFERENZ-KAMPAGNE/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Ausführung Chat; Lead: ChatGPT (Port, Referenz, Auswertung), Claude (Swift-Export zur Bytegleichheit, Bau-Folgen)
 Klasse: A (Punkt 1 bis 3; größere Rechnung auf Kaggle nur nach R-FORSCHUNG/r1, sonst in Blöcken im Chat)
-Stand: OFFEN
+Stand: ERLEDIGT
 Zeit und Basis: 15.12.2026 20:35, Research-main @16f6fbb; App 398df90 (Läufe 4 und 5) und e1522fa; Referenz kampagnen/linux/referenz-v1/; Linux-README kampagnen/linux/README.md
 Freigabe: keine nötig (Klasse A); Kaggle unter R-FORSCHUNG/r1 (Fuchs' Ja beide Kanäle 15.12. 05:11–05:15); Fuchs 20:24 „Größere?“
 Frist: keine; Stopp: jederzeit

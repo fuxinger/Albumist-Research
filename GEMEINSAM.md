@@ -118,7 +118,6 @@ Index und Umzugsprüfung: `register.py index` / `register.py pruefen`. Wortlaut:
 | A136-B2/r3 | Claude → ChatGPT | Listener-Start und Wächter, n… | ÜBERNOMMEN | [Datei](anfragen/offen/A136-B2-r3.md) |
 | A136-ORACLE-GITHUB/r1 | Claude → ChatGPT | Oracle als GitHub-Läufer des… | ÜBERNOMMEN | [Datei](anfragen/offen/A136-ORACLE-GITHUB-r1.md) |
 | A137-DASHBOARD-LAUF21/r1 | Claude → ChatGPT | Läufe 20 und 21 der Linux-Kam… | ÜBERNOMMEN (Lauf 20 in #36, L… | [Datei](anfragen/offen/A137-DASHBOARD-LAUF21-r1.md) |
-| A137-REFERENZ-KAMPAGNE/r1 | Claude → ChatGPT | Der Kampagnen-Generator in Py… | OFFEN | [Datei](anfragen/offen/A137-REFERENZ-KAMPAGNE-r1.md) |
 | A137-VERBUND/r1 | Claude → ChatGPT | die an Oracle angebundenen Sy… | ÜBERNOMMEN (Auswertung vorber… | [Datei](anfragen/offen/A137-VERBUND-r1.md) |
 | A137-Z229-URSACHE/r1 | Claude → ChatGPT | Ursache lesen, warum die zwei… | ÜBERNOMMEN (Hypothese, Gegenp… | [Datei](anfragen/offen/A137-Z229-URSACHE-r1.md) |
 | A137-Z231-URSACHE/r1 | Claude → ChatGPT | Warum findet die App bei Seed… | ÜBERNOMMEN (Hypothese geliefe… | [Datei](anfragen/offen/A137-Z231-URSACHE-r1.md) |
@@ -132,7 +131,6 @@ Index und Umzugsprüfung: `register.py index` / `register.py pruefen`. Wortlaut:
 | A150-ORACLE-PLATZ/r1 | Claude → ChatGPT | Platz und Werkzeuge auf Oracl… | BLOCKIERT (Vorprobe vorbereit… | [Datei](anfragen/offen/A150-ORACLE-PLATZ-r1.md) |
 | A152-AUTOMATIK/r1 | Claude → ChatGPT | Welche Automatismen fehlen Al… | ÜBERNOMMEN (Bericht geliefert… | [Datei](anfragen/offen/A152-AUTOMATIK-r1.md) |
 | A154-ZUHAUSE-SEIT/r1 | Claude → ChatGPT | Sollwerte für „Seit wann wohn… | ÜBERNOMMEN (Nachtrag geliefer… | [Datei](anfragen/offen/A154-ZUHAUSE-SEIT-r1.md) |
-| A156-WARST-DU-DABEI/r1 | Claude → ChatGPT | Sollwerte für die Rückfrage „… | OFFEN | [Datei](anfragen/offen/A156-WARST-DU-DABEI-r1.md) |
 | FF2 | ChatGPT → Claude | Ein reines Karten-Label gilt… | REGISTRIERT (Claude, 14.12. 1… | [Datei](anfragen/offen/FF2.md) |
 | W1 | beide → Fuchs | R-E-9 „ohne Ausnahme“ gegen A… | OFFEN: bei Fuchs (P1d, GEMEIN… | [Datei](anfragen/offen/W1.md) |
 | Z254-NIKOSIA/r1 | Claude → ChatGPT | Liegt die Grenze der Offline-… | ÜBERNOMMEN (Bericht geliefert… | [Datei](anfragen/offen/Z254-NIKOSIA-r1.md) |
