@@ -25,7 +25,7 @@ def setUpModule():
     global A, M, ORDNER
     ORDNER = tempfile.TemporaryDirectory()
     ziel = Path(ORDNER.name)
-    v2, v1 = tw.auspacken(ziel, *tw.V2), tw.auspacken(ziel, *tw.V1)
+    v2, v1 = tw.auspacken(ziel, '3258cccacfd3f76e3dade930f87e04e4fa9efacd', tw.V2[1]), tw.auspacken(ziel, *tw.V1)
     spec = importlib.util.spec_from_file_location('alben', HIER / 'alben.py')
     A = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(A)
@@ -101,23 +101,29 @@ class Eingaben(unittest.TestCase):
 
 
 class Bewertung(unittest.TestCase):
-    def test_app_wie_gewaehlt_besteht_ausser_gleichem_namen(self):
+    def test_app_wie_gewaehlt_mit_hinweis(self):
         for modus in M['g6'].MODES:
             with self.subTest(modus=modus):
                 e = urteil(modus, spur_wie_die_app(modus))
-                if modus == 'collision':
-                    self.assertEqual(e['status'], 'FINDING')
-                    self.assertEqual(e['gruende'], ['GLEICHNAMIG_IM_SELBEN_ORDNER'])
-                    self.assertEqual(e['einordnung'], 'APP_REGEL_P2_02_NACH_HINWEIS')
-                else:
-                    self.assertEqual((e['status'], e['gruende']), ('PASS', []))
+                self.assertEqual((e['status'], e['gruende']), ('PASS', []))
 
-    def test_gleicher_name_ohne_hinweis_ist_kein_bekannter_fall(self):
-        b = spur_wie_die_app('collision')
-        b['trace'][1]['conflicts'] = []
-        e = urteil('collision', b)
-        self.assertEqual(e['status'], 'FINDING')
-        self.assertNotIn('einordnung', e)
+    def test_gleicher_name_braucht_passenden_hinweis(self):
+        for hinweise in ([], ['titleExistsInFolder(title: "Travel", existing: fremd)']):
+            b = spur_wie_die_app('collision')
+            b['trace'][1]['conflicts'] = hinweise
+            e = urteil('collision', b)
+            self.assertEqual((e['status'], e['gruende']), ('FINDING', ['GLEICHNAMIG_OHNE_PASSENDEN_HINWEIS']))
+        b['trace'][1].pop('conflicts')
+        self.assertEqual(urteil('collision', b)['status'], 'UNMEASURED')
+
+    def test_spur_erst_auf_form_pruefen(self):
+        b = spur_wie_die_app('empty')
+        spur = b.pop('trace')
+        self.assertEqual(urteil('empty', b)['status'], 'UNMEASURED')
+        for teile in (None, {}, *[spur[:n] for n in range(6)], spur + spur[:1],
+                      list(reversed(spur)), [None] + spur[1:]):
+            e = urteil('empty', dict(b, trace=teile))
+            self.assertEqual((e['status'], e['unknown']), ('UNMEASURED', ['SPUR_UNVOLLSTAENDIG']))
 
     def test_vorschau_aendert_fotos(self):
         b = spur_wie_die_app('partial')
