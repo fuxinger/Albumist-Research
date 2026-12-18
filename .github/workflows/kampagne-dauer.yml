@@ -6,6 +6,11 @@ name: Kampagne Linux Dauerlauf (A137)
 # Schutz: nichts, solange ein Lauf wartet (GitHub hält je Gruppe nur einen wartenden Lauf); nichts nach zwei schnellen
 # Fehlschlägen hintereinander (kaputter Stand); A137 endet am 06.01.2027.
 on:
+  # Direkt nach jedem fertigen Lauf der Kampagne (GitHub startete den Zeitplan in den ersten 3 Stunden kein Mal);
+  # der Zeitplan bleibt als Rückfall.
+  workflow_run:
+    workflows: ['Kampagne Linux (A137)']
+    types: [completed]
   schedule:
     - cron: '7,37 * * * *'
   workflow_dispatch:
