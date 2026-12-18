@@ -184,6 +184,11 @@ def zonen_wie_geplant(beleg: dict, weg: dict) -> bool:
     return beleg['left']['zone'] == 'UTC' and beleg['right']['zone'] == rechts
 
 
+def thermische_pausen(rechts: list) -> int:
+    """Nur abgebrochene Läufe mit belegter thermischer Pause vor dem letzten Lauf."""
+    return sum(r.get('complete') is False and r.get('paused') == 'thermal' for r in rechts[:-1])
+
+
 def laeufe_vollstaendig(beleg: dict, modus: str) -> bool:
     """Jeder Lauf ging zu Ende; nur bei `resume` durften die Läufe vor dem letzten pausieren (`thermal`, gezählt)."""
     links, rechts = beleg['left']['runs'], beleg['right']['runs']
@@ -191,7 +196,8 @@ def laeufe_vollstaendig(beleg: dict, modus: str) -> bool:
     if not links or not rechts or len(links) != 1 or not links[0]['complete'] or not rechts[-1]['complete']:
         return False
     if modus == 'resume':
-        return len(rechts) <= PAUSEN + 1 and all(r['paused'] in (None, 'thermal') for r in rechts[:-1])
+        return (len(rechts) <= PAUSEN + 1 and thermische_pausen(rechts) > 0
+                and all(r['paused'] in (None, 'thermal') for r in rechts[:-1]))
     return len(rechts) == erwartet[modus] and all(r['complete'] for r in rechts)
 
 
@@ -275,7 +281,7 @@ def vergleichen(export: Path, name: str, eintrag: dict, app: dict, gut: bool, we
     bericht = json.loads((export / 'report' / datei).read_bytes())
     if not bericht_vollstaendig(bericht, pins, d['plan'], roh, kontext_roh, commit):
         return dict(eintrag, status='FEHLER', flags=flags, grund=['Bericht unvollständig oder nicht an Pins, Seiten und Kontext gebunden'])
-    pausiert = sum(1 for r in d['evidence']['right']['runs'] if not r['complete'])
+    pausiert = thermische_pausen(d['evidence']['right']['runs'])
     return dict(eintrag, status=bericht['status'], flags=flags, pruefungen=bericht['checks'], funde=bericht['findings'],
                 ungemessen=bericht['unknown'], pausierte_laeufe=pausiert, umfang=umfang(d['left']['snapshot']))
 
