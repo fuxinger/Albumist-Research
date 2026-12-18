@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """A148 G6 (Teil 12): ChatGPTs Welten mit eigenen Alben und Ordnern des Nutzers durch die echte App.
 
-Für jede der sechs Welten (`test_generator_g6_user_albums.py` @b61339ea: Reise schon von Hand sortiert, Album teilweise
+Für jede der sechs Welten (`test_generator_g6_user_albums.py` @3258ccca: Reise schon von Hand sortiert, Album teilweise
 gefüllt, gleicher Name im selben Ordner, gleicher Name in anderem Ordner, leeres Album, Album mit 6.001 Fotos) rechnet die
 App über `AlbumWorldExportTests` (App-Repo) die Analyse, die Vorschau mit der Wahl des Nutzers, das Anlegen, eine zweite
 Analyse und das Rückgängigmachen; ChatGPTs `compare` urteilt. Dazu nennt der Bericht je Welt, welcher Teil abweicht.
 Nur ausgedachte Daten.
 
-Aufruf: python3 -I alben.py --app <App-Checkout> --chatgpt <referenz-v2 @b61339ea> --referenz <referenz-v1 @8c688aa0>
+Aufruf: python3 -I alben.py --app <App-Checkout> --chatgpt <referenz-v2 @3258ccca> --referenz <referenz-v1 @8c688aa0>
 --out <neuer Ordner>
 """
 import argparse
@@ -27,7 +27,10 @@ SCHRITTE = ('before', 'preview', 'approved', 'applied', 'reanalyzed', 'undone')
 
 
 def pins(chatgpt: Path, referenz: Path) -> dict:
-    return w.pins_pruefen(chatgpt, referenz, MODULE)
+    geprueft = w.pins_pruefen(chatgpt, referenz, MODULE)
+    if geprueft['test_generator_g6_user_albums.py'] != '9968efb7038a3d155430e31af7a9800345c8f9c7':
+        raise w.Abbruch('G6 braucht die Referenz mit E30-91 R8 @3258ccca')
+    return geprueft
 
 
 def module(chatgpt: Path, referenz: Path) -> dict:
@@ -94,8 +97,12 @@ def gruende(roh: bytes, plan: dict, spur: list) -> list:
             erg.append('FALSCHE_OPERATION')
         if set(op.get('members', [])) != ziel:
             erg.append('FALSCHE_FOTOS_IN_VORSCHAU')
-        if any(v['title'] == op.get('title') and v['folder'] == op.get('folder') for v in plan['albums'].values()):
-            erg.append('GLEICHNAMIG_IM_SELBEN_ORDNER')
+        # E30-91 R8 erlaubt einen gleichen Namen nach dem konkreten Hinweis in der Vorschau.
+        gleich = [k for k, v in plan['albums'].items()
+                  if v['title'] == op.get('title') and v['folder'] == op.get('folder')]
+        if gleich and not any(f'titleExistsInFolder(title: "{op["title"]}", existing: {k})'
+                              in vorschau['conflicts'] for k in gleich):
+            erg.append('GLEICHNAMIG_OHNE_PASSENDEN_HINWEIS')
         soll[op.get('album')] = {'title': op.get('title'), 'folder': op.get('folder'), 'members': sorted(ziel)}
     erwartet = inventar({'albums': soll, 'folders': plan['folders'], 'all_ids': vor['all_ids']})
     if inventar(angewandt) != erwartet:
@@ -122,19 +129,21 @@ def bewerten(m: dict, liste: list, beob: dict, kopf: str) -> list:
         if b.get('fixture_sha256') != w.sha256(roh) or b.get('app_commit') != kopf or b.get('schema') != 'a148-album-trace/1':
             erg.append(dict(eintrag, status='UNMEASURED', unknown=['BEOBACHTUNG_FALSCH_GEBUNDEN']))
             continue
-        spur = b['trace']
+        spur = b.get('trace')
+        if (not isinstance(spur, list) or len(spur) != len(SCHRITTE)
+                or any(not isinstance(s, dict) or s.get('step') != step for s, step in zip(spur, SCHRITTE))):
+            erg.append(dict(eintrag, status='UNMEASURED', unknown=['SPUR_UNVOLLSTAENDIG']))
+            continue
         status = m['g6'].compare(roh, plan, spur, complete=True, context_verified=True)
-        grund = gruende(roh, plan, spur) if [s.get('step') for s in spur] == list(SCHRITTE) else ['SPUR_UNVOLLSTAENDIG']
+        if status == 'UNMEASURED':
+            erg.append(dict(eintrag, status=status, unknown=['SPUR_NICHT_AUSWERTBAR']))
+            continue
+        grund = gruende(roh, plan, spur)
         vorschau = spur[1]
         eintrag.update(status=status, gruende=grund, operation=vorschau.get('operation'), konflikte=vorschau.get('conflicts', []),
                        zweite_analyse={'plant': spur[4].get('repeat_operations'), 'abgleich': spur[4].get('match_status')},
                        vorschlag={'art': b.get('proposal_kind'), 'titel': b.get('proposal_title'),
                                   'ordner': b.get('proposal_folder_path')})
-        # Gleicher Name im selben Ordner: die App legt das Album nach einem Hinweis in der Vorschau daneben an (Review
-        # P2-02, „Danach hast du zwei Alben mit diesem Namen.“). ChatGPTs Regel verbietet das; das entscheidet Fuchs.
-        if status == 'FINDING' and grund == ['GLEICHNAMIG_IM_SELBEN_ORDNER'] and \
-                any(k.startswith('titleExistsInFolder') for k in eintrag['konflikte']):
-            eintrag['einordnung'] = 'APP_REGEL_P2_02_NACH_HINWEIS'
         erg.append(eintrag)
     return erg
 
@@ -155,7 +164,7 @@ def markdown(bericht: dict) -> str:
 def main(argv=None) -> int:
     a = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     a.add_argument('--app', type=Path, required=True)
-    a.add_argument('--chatgpt', type=Path, required=True, help='ausgepackt: kampagnen/referenz-v2 @b61339ea')
+    a.add_argument('--chatgpt', type=Path, required=True, help='ausgepackt: kampagnen/referenz-v2 @3258ccca')
     a.add_argument('--referenz', type=Path, required=True, help='ausgepackt: kampagnen/linux/referenz-v1 @8c688aa0')
     a.add_argument('--out', type=Path, required=True, help='neuer Ausgabeordner')
     a.add_argument('--ohne-bau', action='store_true')
