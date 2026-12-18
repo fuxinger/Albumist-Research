@@ -16,6 +16,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 | 3 | Karte im Bau-Strang: Urlaube immer Reisen, auch bei sehr seltenen Fotos zu Hause (Rest Z223)? Mit E30-74 nur noch für Nutzer, die die Zuhause-Frage überspringen | Ja, immer Reisen mit Rückfrage | Fuchs |
 | 4 | Oracle: Nachfolger vor dem Ende der Testphase am 08.01.2027 ([Plan](governance/P3_ORACLE_ALWAYS_FREE_NACHFOLGEPLAN_20261215.md)); Löschen der 8 GB alter Kopien entschieden (17.12. 12:18), der Aufräumlauf wartet | nie hochstufen | Fuchs |
 | 5 | Ältere Karten: „Sparplan“ (Limit 16.12.), AKTUELL-27-3 (Xcode und iOS 27.3), N1 Apple-Frage abschicken (Text fertig), A131-ABLAGE, A108 Film, A115, App-Repo privat | wie auf den Karten empfohlen; A108 nach P1 | Fuchs |
+| 6 | Darf ChatGPT die abgenommenen Research-PRs #42, #43, #44, #45 und #46 nach main mergen? | Je PR einzeln nach Prüfung des unveränderten Kopfs freigeben. [Abnahme und Hinweise](handoffs/claude-20261217-ABNAHME-42-47.md) | Fuchs |
 
 Entschieden am 17.12. (Wortlaut in §1a): A159 (E30-90), Regel-Fragen R1–R17 und F-30 (E30-91), 22 Feinheiten der Sollwerte (E30-92), Löschen der Oracle-Kopien (Karte 12:18).
 
