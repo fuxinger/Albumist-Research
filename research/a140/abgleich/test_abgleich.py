@@ -27,6 +27,14 @@ class Screening(unittest.TestCase):
         self.assertEqual(r['additional_renovation_candidates'], 2)
         self.assertEqual(r['renovation_screening_gap'], 596)
 
+    def test_shared_across_labels(self):
+        r = screen(snapshot(**{'construction.cc0.all': [1, 2, 3], 'construction.cc0.q5': [3],
+                               'renovation.cc0.all': [1, 3], 'renovation.cc0.q5': [3],
+                               'interior.cc0.all': [1, 2]}))
+        self.assertEqual(r['construction_and_direct_renovation'], 1)
+        self.assertEqual(r['construction_and_any_renovation'], 2)
+        self.assertEqual(r['additional_renovation_candidates'], 1)
+
     def test_incomplete(self):
         data = snapshot()
         del data['sets']['flooring.cc0.all']

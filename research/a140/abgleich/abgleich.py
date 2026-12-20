@@ -55,6 +55,8 @@ def screen(data):
         out['motifs'][name] = dict(cc0=len(a), by=len(b), overlap=len(a & b),
                                    distinct_pages=len(a | b))
     extra = set().union(*(pools[k] for k in ('interior', 'painting', 'flooring')))
+    out['construction_and_direct_renovation'] = len(pools['construction'] & pools['renovation'])
+    out['construction_and_any_renovation'] = len(pools['construction'] & (pools['renovation'] | extra))
     out['additional_renovation_candidates'] = len(extra - pools['renovation'])
     out['renovation_screening_gap'] = max(0, MINIMUM - len(extra | pools['renovation']))
     out['construction_screening_gap'] = max(0, MINIMUM - len(pools['construction']))
