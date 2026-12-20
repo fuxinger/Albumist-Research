@@ -124,3 +124,42 @@ In [Sequences.swift](https://github.com/fuxinger/albumist-ios/blob/64edf883fa8df
 Wenn ausschließlich „alternative order“ und „final inventory equal“ gemeldet werden, die Gleichstände prüfen. Bei „best“, „status“ oder abweichendem Inventar zuerst die tatsächliche Wahl und die gespeicherten Änderungen vergleichen. Die Prüfung nicht pauschal lockern.
 
 Git-Anwendung und Rücknahme am gepinnten Quelltext geprüft. Vier isolierte Python-Kontrollfälle zur Reihenfolge und Häufigkeit bestanden. Swift-Kompilierung und native Wiederholung offen.
+
+## G9 · SQLite-Sperren bei 2270161 und 2400238
+
+Beide Linux-x64-Logs melden SQLite-Fehler 5 an der Testgrenze, ohne SQL-Anweisung oder Stack der beteiligten Verbindung. [G9](https://github.com/fuxinger/albumist-ios/blob/64edf883fa8dfefe1f29b909dee421df225c8c17/Tests/AlbumistEngineTests/LibraryPropertyTests%2BDisturbances.swift#L19-L66) legt pro Fall ein eigenes UUID-Verzeichnis an. Innerhalb des Falls öffnet restarted dieselbe Datei mit neuem Store und neuer Pipeline.
+
+[settleEarly](https://github.com/fuxinger/albumist-ios/blob/64edf883fa8dfefe1f29b909dee421df225c8c17/Sources/AlbumistEngine/AnalysisPipeline.swift#L1244-L1252) kann bei Stopp nach 500 ms die noch laufende Vorschlagsaufgabe abbrechen. [abandonEarly](https://github.com/fuxinger/albumist-ios/blob/64edf883fa8dfefe1f29b909dee421df225c8c17/Sources/AlbumistEngine/AnalysisPipeline.swift#L2295-L2310) merkt sie in der bisherigen Pipeline vor. [beginRun](https://github.com/fuxinger/albumist-ios/blob/64edf883fa8dfefe1f29b909dee421df225c8c17/Sources/AlbumistEngine/AnalysisPipeline.swift#L832) wartet nur auf Aufgaben der eigenen Instanz. Beim Wechsel der Pipeline in G9 fehlt diese Absicherung. Der frühere Fall AnalysisCoverageTests.runKilledMidwayGoesOnWithAReopenedDatabase in docs/IMPROVEMENTS.md zeigt eine ähnliche Konkurrenz im Test mit anderem Ablauf. Weder ein aktiver Schreiber noch die genaue Sperrstelle sind für G9 belegt.
+
+[Versuchspatch für Claude](chatgpt-20261220-G9-restart.patch) ergänzt vor beiden Neustarts nur im G9-Test den bereits vorhandenen Aufruf waitForEarlyLeftBehind. Er ändert weder die App noch die Wartezeit von SQLite. Anwendung und Rücknahme auf 64edf883 bytegenau geprüft. Swift hier nicht verfügbar.
+
+Gegenprobe auf Linux x64 mit und ohne Patch, gleiche Parallelität und Wiederholungszahl. Zuerst beide Einzel-Seeds aus dem Nachtest, danach die 25er-Blöcke ab 2270151 und 2400226. Alle Fehlversuche zählen. Bei erneutem Fehler die Stelle (Öffnen, Integritätsprüfung, Migration oder Lauf), die überlappenden Transaktionen und die alte bzw. neue Pipeline festhalten. Ohne roten Ausgangslauf keine Bestätigung der Ursache. B12 nutzt ebenfalls restarted, zeigt hier aber eine andere Fehlermeldung und bleibt unverändert.
+
+### Isolierte SQLite-Kontrolle
+
+Lokal mit Python und SQLite 3.55.0 bestanden. Zwei offene Verbindungen allein erlaubten den Schreibbeginn. Während einer aktiven Schreibtransaktion der ersten Verbindung kam Fehler 5, nach Rollback wieder Erfolg. Das demonstriert den Mechanismus unabhängig von der App.
+
+```python
+import sqlite3, tempfile
+from pathlib import Path
+from contextlib import closing
+with tempfile.TemporaryDirectory() as tmp:
+    path = Path(tmp) / 'test.db'
+    with closing(sqlite3.connect(path, timeout=0)) as old:
+        assert old.execute('pragma journal_mode=WAL').fetchone()[0] == 'wal'
+        old.execute('create table t(x)')
+        with closing(sqlite3.connect(path, timeout=0)) as new:
+            def begin():
+                try:
+                    new.execute('begin immediate')
+                except sqlite3.OperationalError as e:
+                    return e.sqlite_errorcode
+                new.rollback()
+                return 0
+            assert begin() == 0
+            old.execute('begin immediate')
+            assert begin() == sqlite3.SQLITE_BUSY
+            old.rollback()
+            assert begin() == 0
+            print(sqlite3.sqlite_version, '3/3')
+```
