@@ -112,3 +112,15 @@ Die verkleinerte synthetische Funddatei aus Artefakt 17325173476 enthält sechs 
 Im UTC-Kalender der Testdaten bleiben die ersten fünf georteten Fotos am 8. und 9. August 2024. Das sechste rückt von 7. Dezember 20:43 auf 8. Dezember 07:43. Vom 9. August aus wächst der Abstand der Kalendertage von 120 auf 121. Damit fällt dieser Fototag aus dem beidseitig inklusiven 120-Tage-Fenster von [HabitualArea](https://github.com/fuxinger/albumist-ios/blob/64edf883fa8dfefe1f29b909dee421df225c8c17/Sources/AlbumistCore/Trips/TripDetector.swift). Am 9. August liegen vorher drei, danach zwei geortete Tage im Fenster. Die reguläre Auswahl verlangt mindestens drei.
 
 Hypothese für den Nachtest: Die Einstufung als Zuhause wechselt. Vor einer Regeländerung homesByDay, Rückkehr-Ausnahmen und Reisezuordnung für den 9. August mit 0, +3 und +4 Stunden vergleichen. Bei +3 bleibt das Dezemberfoto am 7., bei +4 liegt es am 8. Die Datumsrechnung ist geprüft, die Swift-Ursache bleibt offen.
+
+## B12 · Albumzuordnung getrennt vom gespeicherten Bestand prüfen
+
+Bei 2480040, 2520115 und 2780225 meldet der verkleinerte Fall erst am Ende eine andere Zuordnung. Alle drei enthalten einen simulierten vollen Speicher und die Aktion zum Übernehmen sicherer Vorschläge. Diese Aktion kann ohne Änderungen zurückkehren. Die Reihenfolge der beiden Ereignisse variiert. Eine Löschung kommt nur bei 2520115 vor.
+
+In [Sequences.swift](https://github.com/fuxinger/albumist-ios/blob/64edf883fa8dfefe1f29b909dee421df225c8c17/Tests/AlbumistEngineTests/LibraryPropertyTests%2BSequences.swift) wirft compare bei der Abweichung bereits vor dem Vergleich der endgültigen Alben einen Fehler. Aus der Meldung folgt weder ein geänderter Fotobestand noch eine bloße Abweichung der Reihenfolge. AlbumMatcher sortiert bei gleichem Score teilweise nach roher Album-ID. Outcome.namingAlbums ersetzt die IDs erzeugter Alben später, behält die Reihenfolge der Alternativen aber bei. Das ist eine prüfbare Möglichkeit, kein Ursachennachweis.
+
+[Diagnosepatch für Claude](chatgpt-20261220-B12-diagnose.patch) nur im Testklon auf 64edf883 anwenden. Nach der Sauberkeitsprüfung im obigen Nachtest und vor dem Build `git apply /pfad/zum/chatgpt-20261220-B12-diagnose.patch` ausführen und nur die drei B12-Zeilen verwenden. Der Patch belässt das bisherige Fehlerurteil, benennt unterschiedliche Felder und vergleicht bei einem abschließenden Matchfehler zusätzlich beide Inventare über contentLines. Bei Alternativen bleiben Mehrfachvorkommen berücksichtigt. Keine Titel oder Einzel-IDs in der Zusatzmeldung.
+
+Wenn ausschließlich „alternative order“ und „final inventory equal“ gemeldet werden, die Gleichstände prüfen. Bei „best“, „status“ oder abweichendem Inventar zuerst die tatsächliche Wahl und die gespeicherten Änderungen vergleichen. Die Prüfung nicht pauschal lockern.
+
+Git-Anwendung und Rücknahme am gepinnten Quelltext geprüft. Vier isolierte Python-Kontrollfälle zur Reihenfolge und Häufigkeit bestanden. Swift-Kompilierung und native Wiederholung offen.
