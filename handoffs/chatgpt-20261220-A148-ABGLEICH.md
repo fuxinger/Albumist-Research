@@ -53,3 +53,54 @@ Die drei Zielzweige stimmen mit den geprüften Ständen überein. Alle sechs PRs
 | #47 @ce0e33be | #38 @e5946c2b | B7 zählt Abbrüche getrennt. [Claude](claude-20261217-ABNAHME-42-47.md) hat die Logik mit Hinweis abgenommen. [Dokukorrektur](https://github.com/fuxinger/Albumist-Research/commit/ce0e33be614534d2e9e3939dcfdc1e7329382ac7) ergänzt ausschließlich die fehlende Option `--kontrolle`. |
 
 Vor Integration die Nacharbeiten auf den jeweiligen Zielzweigen berücksichtigen. Claude sieht #37 vor #38 vor #31 vor. Nach jeder Änderung Konflikte und Zielstand neu prüfen.
+
+## Gegenprüfung am App-Stand 64edf883
+
+[Git-Vergleich](https://github.com/fuxinger/albumist-ios/compare/962d4df2c83222b22dc7930390b8c9fe8ff32204...64edf883fa8dfefe1f29b909dee421df225c8c17) über zwei Commits. In Sources änderte sich nur AlbumistMap. Die betroffenen Engine-Tests, Engine, Store, TestSupport und Package.swift sind unverändert. Keiner der sechs Seeds gehört zu den Standardfällen dieser Tests. Der Quellenvergleich belegt keine erneute Ausführung. In der Arbeitsumgebung fehlt Swift.
+
+Alle fünf ZIPs stimmen mit den SHA-256-Werten der GitHub-Artefakte überein. Alle sechs Teststarts und Fehlermeldungen stimmen in Name und Seed mit dem Befund überein.
+
+| Seed | Originaljob | Artefakt | Befund auf 962d4df2 |
+|---|---|---|---|
+| 2270161 | [50259352370](https://github.com/fuxinger/Albumist-Research/actions/runs/50259352370/job/155013921834) | 17217996900 | SQLite error 5: database is locked (x64) |
+| 2400238 | [50382003568](https://github.com/fuxinger/Albumist-Research/actions/runs/50382003568/job/155437130771) | 17272573410 | SQLite error 5: database is locked (x64) |
+| 2520115 | [50413797679](https://github.com/fuxinger/Albumist-Research/actions/runs/50413797679/job/155568936387) | 17290605149 | Albumabgleich weicht ab, u. a. Speicher voll und Löschungen (arm) |
+| 2480040 | [50413797679](https://github.com/fuxinger/Albumist-Research/actions/runs/50413797679/job/155568936437) | 17285004092 | Albumabgleich weicht ab, u. a. Teilzugriff und Neustarts (x64) |
+| 2780225 | [50507338115](https://github.com/fuxinger/Albumist-Research/actions/runs/50507338115/job/155843779687) | 17325173476 | Albumabgleich weicht ab, u. a. Nachimport und Speicher voll (arm) |
+| 2780025 | [50507338115](https://github.com/fuxinger/Albumist-Research/actions/runs/50507338115/job/155843779687) | 17325173476 | F2 nach +11 Stunden, ursprünglich 5 → 6 Reisen, verkleinert auf 7 Fotos und 0 → 1 Reise (arm) |
+
+Bei G9 warf der Test einen Fehler. Eine Abweichung der fertigen Analyse ist damit nicht belegt. Bei B12 kommt in allen drei verkleinerten Folgen das Anwenden sicherer Vorschläge vor. Das allein erklärt die Abweichung nicht. Bei F2 die Tagesgrenze zuerst am verkleinerten Fall prüfen.
+
+### Nachtest im sauberen App-Klon
+
+Bash mit Swift wie in der Linux-Kampagne. Die Tests können zusätzlich fest verdrahtete Kontrollfälle ausführen. Bei fehlender Start- oder Erfolgsmeldung das Log prüfen. Falls G9 einzeln grün ist, den ursprünglichen parallelen 25er-Block ab 2270151 bzw. 2400226 mit dem Filter `LibraryPropertyTests|LibraryRuleTests` prüfen. Ein Einzellauf schließt zeitabhängige Sperren nicht aus.
+
+```bash
+set -eu
+test "$(git rev-parse HEAD)" = "64edf883fa8dfefe1f29b909dee421df225c8c17"
+test -z "$(git status --porcelain --untracked-files=normal)"
+out=$(mktemp -d)
+echo "$out"
+swift build --build-tests
+rc=0
+while read -r seed testname; do
+  log="$out/$seed.log"
+  if ALBUMIST_PROPERTY_FIRST_SEED="$seed" ALBUMIST_PROPERTY_SEEDS=1 \
+    swift test --skip-build --filter "$testname" >"$log" 2>&1 &&
+    grep -Fq "seed → $seed to $testname(seed:) started." "$log" &&
+    grep -Eq 'Test run with [1-9][0-9]* tests? .*passed' "$log"; then
+    echo "$seed PASS"
+  else
+    echo "$seed prüfen: $log"
+    rc=1
+  fi
+done <<'SEEDS'
+2270161 aRestartAnywhereGivesTheSameResult
+2400238 aRestartAnywhereGivesTheSameResult
+2520115 disturbancesInARowGiveTheResultWithoutThem
+2480040 disturbancesInARowGiveTheResultWithoutThem
+2780225 disturbancesInARowGiveTheResultWithoutThem
+2780025 theTripsStayWhenMidnightMoves
+SEEDS
+exit "$rc"
+```
