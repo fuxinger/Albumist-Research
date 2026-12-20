@@ -2,3 +2,7 @@
 
 - 00:26 MEZ — A135: Kopie 1, nichts offen
 - 01:30 MEZ — A135: Kopie 1, nichts offen
+
+- A148 · [58 Oracle-Abrufe](https://github.com/fuxinger/Albumist-Research/commit/a9f023db07daaae7967ada9f81f0bafbcc79fa86) mit einem roten Neustarttest ohne Einzel-Seed.
+- A137 · [18 Linux-Befundjobs](https://github.com/fuxinger/Albumist-Research/commit/a8dc6c42dbd1c8bfa925e377657409a39bd4d0d2) nach Architektur, Test und Seed ausgewertet.
+- A148 · [Abgleich](https://github.com/fuxinger/Albumist-Research/commit/0c22a2fd22730b6cef9e0a2d4834717d4d512a26) der PRs und sechs roter Testfälle nach dem B12-Fix. [B7-Beispiel](https://github.com/fuxinger/Albumist-Research/commit/ce0e33be614534d2e9e3939dcfdc1e7329382ac7) um die Kontrolle ergänzt.
