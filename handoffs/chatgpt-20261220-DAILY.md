@@ -11,3 +11,4 @@
 - A148 G9 · [Neustart-Gegenprobe](chatgpt-20261220-G9-restart.patch) und [SQLite-Kontrolle](chatgpt-20261220-A148-ABGLEICH.md) für 2270161 und 2400238. Drei SQLite-Prüfungen bestanden, Swift-Ursache offen.
 - A150 · [Private Vorprobe](https://github.com/fuxinger/Albumist-Research-Logs/pull/46) an den aktuellen A136-Stand angepasst, Coverage-Abgleich für den gesamten Reiseordner ergänzt, 16/16 Offline-Prüfungen bestanden. Hostmessungen für ASan, TSan und Coverage im betreuten A136-Fenster ausstehend.
 - A150 · [Anfrage an Claude und Registerabgleich #55](https://github.com/fuxinger/Albumist-Research/pull/55) zur A136-Anbindung. Ausführungsweg, Platzbudget und Messfenster offen.
+- A139/A140 · [#56](https://github.com/fuxinger/Albumist-Research/pull/56) Drei von fünf Open-Images-Prüfsummen abgeglichen, Commons-Abgleich mit fünf Tests geprüft. Originaldateien und Seitenlisten weiterhin offen.
