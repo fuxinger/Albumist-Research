@@ -104,3 +104,11 @@ done <<'SEEDS'
 SEEDS
 exit "$rc"
 ```
+
+## F2 · Seed 2780025, Grenze für die Zuhause-Erkennung
+
+Die verkleinerte synthetische Funddatei aus Artefakt 17325173476 enthält sechs geortete Fotos und einen ungeorteten Screenshot. Die georteten Fotos liegen maximal rund 55 m auseinander. Die Ausnahme in [dayBoundary](https://github.com/fuxinger/albumist-ios/blob/64edf883fa8dfefe1f29b909dee421df225c8c17/Tests/AlbumistEngineTests/LibraryRuleTests%2BDetector.swift) verlangt mindestens 150 km und greift hier nicht.
+
+Im UTC-Kalender der Testdaten bleiben die ersten fünf georteten Fotos am 8. und 9. August 2024. Das sechste rückt von 7. Dezember 20:43 auf 8. Dezember 07:43. Vom 9. August aus wächst der Abstand der Kalendertage von 120 auf 121. Damit fällt dieser Fototag aus dem beidseitig inklusiven 120-Tage-Fenster von [HabitualArea](https://github.com/fuxinger/albumist-ios/blob/64edf883fa8dfefe1f29b909dee421df225c8c17/Sources/AlbumistCore/Trips/TripDetector.swift). Am 9. August liegen vorher drei, danach zwei geortete Tage im Fenster. Die reguläre Auswahl verlangt mindestens drei.
+
+Hypothese für den Nachtest: Die Einstufung als Zuhause wechselt. Vor einer Regeländerung homesByDay, Rückkehr-Ausnahmen und Reisezuordnung für den 9. August mit 0, +3 und +4 Stunden vergleichen. Bei +3 bleibt das Dezemberfoto am 7., bei +4 liegt es am 8. Die Datumsrechnung ist geprüft, die Swift-Ursache bleibt offen.
