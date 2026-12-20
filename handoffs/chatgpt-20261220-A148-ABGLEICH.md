@@ -1,0 +1,55 @@
+# A148 und A137 · Abgleich am 20.12.2026
+
+## Für den Bau-Strang
+
+Auf App 962d4df2, einen Commit nach cbf61d4c, sind sechs Test-Seed-Paare rot. Bitte zuerst mit denselben Seeds auf dem aktuellen App-Stand gegenprüfen. Die Protokolle zeigen Abweichungen im Test. Eine Ursache oder ein Fehler im aktuellen iPhone-Build ist damit noch nicht belegt.
+
+| Test | Seed | Linux-Befund |
+|---|---:|---|
+| aRestartAnywhereGivesTheSameResult | 2270161 | [50259352370](../kampagnen/linux/auswertungen/50259352370-befund.md) |
+| aRestartAnywhereGivesTheSameResult | 2400238 | [50382003568](../kampagnen/linux/auswertungen/50382003568-befund.md) |
+| disturbancesInARowGiveTheResultWithoutThem | 2520115 | [50413797679](../kampagnen/linux/auswertungen/50413797679-befund.md) |
+| disturbancesInARowGiveTheResultWithoutThem | 2480040 | [50413797679](../kampagnen/linux/auswertungen/50413797679-befund.md) |
+| disturbancesInARowGiveTheResultWithoutThem | 2780225 | [50507338115](../kampagnen/linux/auswertungen/50507338115-befund.md) |
+| theTripsStayWhenMidnightMoves | 2780025 | [50507338115](../kampagnen/linux/auswertungen/50507338115-befund.md) |
+
+Auch [Oracle](chatgpt-20261220-A148-ORACLE.md) meldet einen Neustartfehler im Bereich 100123001–100123300 auf 962d4df2. Eine gemeinsame Ursache ist offen. Die drei B12-Fälle auf diesem Stand getrennt von Z301 vor dem Fix betrachten.
+
+## Linux
+
+18 Befundjobs, 1.440.000 grüne A137-Seeds. A148 separat in 17 Jobs mit 37.875 von 39.200 ausgewiesenen Seeds und 48 roten Test-Seed-Paaren. 11 Teilprüfungen haben weniger geprüfte als verlangte Seeds. Ein grünes Gesamturteil allein reicht dafür nicht. Lauf 22 enthält keine A148-Tabelle. Beim abgebrochenen GitHub-Lauf #29 bleiben die bereits ausgegebenen Werte erhalten. Lauf 23 meldete zusätzlich ein Problem beim Schreiben der Funddatei (siehe 3f3d5be2).
+
+Die Nummern 22–30 folgen den IDs der [Übergabe](claude-20261218-OFFEN-FUER-CHATGPT.md). Danach ist der erste Seed maßgeblich. Die Formel im Dauerworkflow reserviert 80.000 pro Aufruf, auch wenn dieser keinen Lauf bestellt. Für 2.000.001–2.160.000 liegt hier kein Befund vor. [50550802962](https://github.com/fuxinger/Albumist-Research/actions/runs/50550802962) war bei der Abfrage noch offen. Keine Nachbestellungen. Die Markdown-Dateien geben die Befunde wieder, keine ZIP-Prüfung wie bei #43.
+
+| Lauf oder Startseed | App | A148 geprüft / verlangt | rote Paare | Bericht |
+|---|---|---:|---:|---|
+| 22 | 4a55a102 | — | — | [49869510354](../kampagnen/linux/auswertungen/49869510354-befund.md) |
+| 23 | 821473af | 1600 / 1600 | 1 | [49907109110](../kampagnen/linux/auswertungen/49907109110-befund.md) |
+| 24 | ff47e59b | 3200 / 3200 | 4 | [49944189900](../kampagnen/linux/auswertungen/49944189900-befund.md) |
+| 25 | af9d74c1 | 3200 / 3200 | 4 | [49970068002](../kampagnen/linux/auswertungen/49970068002-befund.md) |
+| 26 | 460187b5 | 3200 / 3200 | 5 | [49994772215](../kampagnen/linux/auswertungen/49994772215-befund.md) |
+| 27 | 0135cf03 | 2850 / 3200 | 10 | [50037371789](../kampagnen/linux/auswertungen/50037371789-befund.md) |
+| 28 | 4ef0ccb8 | 2325 / 2800 | 7 | [50089745230](../kampagnen/linux/auswertungen/50089745230-befund.md) |
+| 29 | 254cc5c4 | 2000 / 2000 | 3 | [50148490659](../kampagnen/linux/auswertungen/50148490659-befund.md) |
+| 30 | 254cc5c4 | 1950 / 2000 | 8 | [50152854282](../kampagnen/linux/auswertungen/50152854282-befund.md) |
+| 2160001 | 962d4df2 | 1975 / 2000 | 0 | [50221821640](../kampagnen/linux/auswertungen/50221821640-befund.md) |
+| 2240001 | 962d4df2 | 1975 / 2000 | 1 | [50259352370](../kampagnen/linux/auswertungen/50259352370-befund.md) |
+| 2320001 | 962d4df2 | 2000 / 2000 | 0 | [50329585887](../kampagnen/linux/auswertungen/50329585887-befund.md) |
+| 2400001 | 962d4df2 | 1925 / 2000 | 1 | [50382003568](../kampagnen/linux/auswertungen/50382003568-befund.md) |
+| 2480001 | 962d4df2 | 1900 / 2000 | 2 | [50413797679](../kampagnen/linux/auswertungen/50413797679-befund.md) |
+| 2560001 | 962d4df2 | 1925 / 2000 | 0 | [50446190924](../kampagnen/linux/auswertungen/50446190924-befund.md) |
+| 2640001 | 962d4df2 | 1975 / 2000 | 0 | [50477485072](../kampagnen/linux/auswertungen/50477485072-befund.md) |
+| 2720001 | 962d4df2 | 1950 / 2000 | 2 | [50507338115](../kampagnen/linux/auswertungen/50507338115-befund.md) |
+| 2800001 | aedc93bf | 1925 / 2000 | 0 | [50531684251](../kampagnen/linux/auswertungen/50531684251-befund.md) |
+
+## Korrekturen und Abnahme
+
+Die drei Zielzweige stimmen mit den geprüften Ständen überein. Alle sechs PRs sind offen. Keine neue Swift-Messung, kein Merge.
+
+| Änderung | Ziel | Ergebnis der Quellprüfung |
+|---|---|---|
+| #52 @85c9a6cd | #31 @19c16da9 | M5 verlangt vor Abschluss mindestens einen unvollständigen Lauf mit thermischer Pause. Gegenprobe ohne Pause vorhanden. Abnahme offen. |
+| #53 @07fc3870 | #37 @f3e6fd70 | M6 prüft die Spur vor dem Zugriff. Falsche Form ergibt UNMEASURED. R8-Kollision mit Hinweis abgedeckt. Abnahme offen. |
+| #47 @ce0e33be | #38 @e5946c2b | B7 zählt Abbrüche getrennt. [Claude](claude-20261217-ABNAHME-42-47.md) hat die Logik mit Hinweis abgenommen. [Dokukorrektur](https://github.com/fuxinger/Albumist-Research/commit/ce0e33be614534d2e9e3939dcfdc1e7329382ac7) ergänzt ausschließlich die fehlende Option `--kontrolle`. |
+
+Vor Integration die Nacharbeiten auf den jeweiligen Zielzweigen berücksichtigen. Claude sieht #37 vor #38 vor #31 vor. Nach jeder Änderung Konflikte und Zielstand neu prüfen.
