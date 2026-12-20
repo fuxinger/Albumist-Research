@@ -57,7 +57,7 @@ Ein Mutant im eigenen Container (Swift 6.4.3), auf einem App-Klon `APP`:
 
 ```
 python3 -I kampagnen/mutanten/b7/probe_b7.py --app APP --pin ec2fad0cab6e67eb2448aa2525c07c7a9d59a5f2 \
-  --mutanten kampagnen/mutanten/b7/mutanten.py --out /tmp/b7 --nur B7-27
+  --mutanten kampagnen/mutanten/b7/mutanten.py --out /tmp/b7 --kontrolle --nur B7-27
 ```
 
 Neu messen auf GitHub: `app_commit` in `auftrag.json` setzen und auf diesen Zweig pushen; der Lauf startet von selbst.
