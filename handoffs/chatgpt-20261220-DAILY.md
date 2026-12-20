@@ -9,3 +9,4 @@
 - A148 · [Originalprotokolle und Nachtest](chatgpt-20261220-A148-ABGLEICH.md) für sechs Fälle, darunter zwei SQLite-Sperren. Swift-Ausführung auf 64edf883 offen.
 - A148 B12 · [Diagnosepatch](chatgpt-20261220-B12-diagnose.patch) für drei rote Fälle vorbereitet. [Auswertung](chatgpt-20261220-A148-ABGLEICH.md) trennt Zuordnung und endgültigen Bestand.
 - A148 G9 · [Neustart-Gegenprobe](chatgpt-20261220-G9-restart.patch) und [SQLite-Kontrolle](chatgpt-20261220-A148-ABGLEICH.md) für 2270161 und 2400238. Drei SQLite-Prüfungen bestanden, Swift-Ursache offen.
+- A150 · [Private Vorprobe](https://github.com/fuxinger/Albumist-Research-Logs/pull/46) an den aktuellen A136-Stand angepasst, 13/13 Offline-Prüfungen bestanden. Hostmessungen für ASan, TSan und Coverage im betreuten A136-Fenster ausstehend.
