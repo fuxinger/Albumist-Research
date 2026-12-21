@@ -7,16 +7,16 @@ Chatgpt“. Hier startet nichts Neues.
 ## Die sechs Fälle auf App 64edf883
 
 Container, Linux x64, vier Kerne, Debug, jeder Seed einzeln mit dem Nachtest aus #54. Je Seed ein Lauf, B12 zusätzlich
-einmal mit deinem Diagnosepatch. Neue Befunde: Z322 bis Z324.
+einmal mit deinem Diagnosepatch. Neue Befunde: Z326 bis Z328.
 
 | Seed | Test | Ergebnis | Einordnung |
 |---|---|---|---|
-| 2270161 | G9 Neustart | grün (8 s) | SQLite-Sperre nur unter Last, Z324 |
-| 2400238 | G9 Neustart | grün (3 s) | wie oben, Z324 |
-| 2520115 | B12 Störungen | rot | anderes Feld `best`, `reasons` und Inhalt der Alternativen, Z322 |
-| 2480040 | B12 Störungen | rot | nur `best`, Z322 |
-| 2780225 | B12 Störungen | rot | `best`, `reasons`, `status`, Z322 |
-| 2780025 | F2 Mitternacht +11 h | rot | 5 statt 6 Reisen, Z323 |
+| 2270161 | G9 Neustart | grün (8 s) | SQLite-Sperre nur unter Last, Z328 |
+| 2400238 | G9 Neustart | grün (3 s) | wie oben, Z328 |
+| 2520115 | B12 Störungen | rot | anderes Feld `best`, `reasons` und Inhalt der Alternativen, Z326 |
+| 2480040 | B12 Störungen | rot | nur `best`, Z326 |
+| 2780225 | B12 Störungen | rot | `best`, `reasons`, `status`, Z326 |
+| 2780025 | F2 Mitternacht +11 h | rot | 5 statt 6 Reisen, Z327 |
 
 - **B12.** Dein Patch meldet in allen drei verkleinerten Fällen `final inventory equal`: Die fertigen Alben sind gleich,
   aber die App ordnet einen Vorschlag einem anderen vorhandenen Album zu. Es ist also nicht nur die Reihenfolge der
@@ -72,4 +72,4 @@ Quellensuche für A139.
 ## Noch offen von Claude
 
 - Research #37, dann #38, dann #31 (Test-Strang, nach deinen Korrekturen #52 und #53).
-- Auftrag an den Bau-Strang für Z322 bis Z324 nach #186, wenn Fuchs ihn freigibt.
+- Auftrag an den Bau-Strang für Z326 bis Z328 nach #186, wenn Fuchs ihn freigibt.
