@@ -1,0 +1,744 @@
+{
+  "labels": {
+    "animal.bird": {
+      "exact": [
+        {
+          "exclusive": 88,
+          "negative_all_terms": 0,
+          "no_box": 767,
+          "profiles": 687,
+          "remaining": 767
+        },
+        {
+          "exclusive": 599,
+          "negative_all_terms": 0,
+          "no_box": 2747,
+          "profiles": 1914,
+          "remaining": 2733
+        }
+      ],
+      "exact_profiles": 2320,
+      "extra": [],
+      "literal": [
+        "bird",
+        "gull",
+        "hummingbird",
+        "parrot",
+        "swan"
+      ],
+      "missing": []
+    },
+    "animal.cat": {
+      "exact": [
+        {
+          "exclusive": 52,
+          "negative_all_terms": 0,
+          "no_box": 333,
+          "profiles": 314,
+          "remaining": 331
+        },
+        {
+          "exclusive": 294,
+          "negative_all_terms": 2,
+          "no_box": 997,
+          "profiles": 848,
+          "remaining": 982
+        }
+      ],
+      "exact_profiles": 1101,
+      "extra": [],
+      "literal": [
+        "cat",
+        "kitten"
+      ],
+      "missing": []
+    },
+    "animal.dog": {
+      "exact": [
+        {
+          "exclusive": 190,
+          "negative_all_terms": 90,
+          "no_box": 1358,
+          "profiles": 1107,
+          "remaining": 1345
+        },
+        {
+          "exclusive": 1004,
+          "negative_all_terms": 246,
+          "no_box": 4190,
+          "profiles": 2694,
+          "remaining": 4105
+        }
+      ],
+      "exact_profiles": 3338,
+      "extra": [],
+      "literal": [
+        "dog"
+      ],
+      "missing": []
+    },
+    "animal.horse": {
+      "exact": [
+        {
+          "exclusive": 12,
+          "negative_all_terms": 46,
+          "no_box": 48,
+          "profiles": 48,
+          "remaining": 48
+        },
+        {
+          "exclusive": 40,
+          "negative_all_terms": 158,
+          "no_box": 165,
+          "profiles": 161,
+          "remaining": 165
+        }
+      ],
+      "exact_profiles": 207,
+      "extra": [],
+      "literal": [
+        "horse"
+      ],
+      "missing": []
+    },
+    "animal.wildlife": {
+      "exact": [
+        {
+          "exclusive": 44,
+          "negative_all_terms": 0,
+          "no_box": 341,
+          "profiles": 320,
+          "remaining": 340
+        },
+        {
+          "exclusive": 269,
+          "negative_all_terms": 0,
+          "no_box": 1071,
+          "profiles": 917,
+          "remaining": 1061
+        }
+      ],
+      "exact_profiles": 1166,
+      "extra": [],
+      "literal": [
+        "bear",
+        "deer",
+        "elephant",
+        "fox",
+        "giraffe",
+        "lion",
+        "squirrel",
+        "zebra"
+      ],
+      "missing": []
+    },
+    "food.dish": {
+      "exact": [
+        {
+          "exclusive": 128,
+          "negative_all_terms": 0,
+          "no_box": 1814,
+          "profiles": 1295,
+          "remaining": 1794
+        },
+        {
+          "exclusive": 741,
+          "negative_all_terms": 0,
+          "no_box": 5354,
+          "profiles": 2759,
+          "remaining": 5290
+        }
+      ],
+      "exact_profiles": 3335,
+      "extra": [],
+      "literal": [
+        "cake",
+        "dessert",
+        "hamburger",
+        "pasta",
+        "pizza",
+        "salad",
+        "sandwich",
+        "soup",
+        "steak",
+        "sushi"
+      ],
+      "missing": []
+    },
+    "home.renovation": {
+      "exact": [
+        {
+          "exclusive": 13,
+          "negative_all_terms": 0,
+          "no_box": 66,
+          "profiles": 66,
+          "remaining": 66
+        },
+        {
+          "exclusive": 71,
+          "negative_all_terms": 0,
+          "no_box": 316,
+          "profiles": 295,
+          "remaining": 316
+        }
+      ],
+      "exact_profiles": 358,
+      "expanded": [
+        {
+          "exclusive": 13,
+          "negative_all_terms": 0,
+          "no_box": 66,
+          "profiles": 66,
+          "remaining": 66
+        },
+        {
+          "exclusive": 71,
+          "negative_all_terms": 0,
+          "no_box": 316,
+          "profiles": 295,
+          "remaining": 316
+        }
+      ],
+      "expanded_profiles": 358,
+      "extra": [
+        "paint brush"
+      ],
+      "literal": [
+        "brick",
+        "toolbox"
+      ],
+      "missing": [
+        "paintbrush",
+        "power saw"
+      ]
+    },
+    "misc.architecture": {
+      "exact": [
+        {
+          "exclusive": 42,
+          "negative_all_terms": 0,
+          "no_box": 216,
+          "profiles": 213,
+          "remaining": 216
+        },
+        {
+          "exclusive": 230,
+          "negative_all_terms": 0,
+          "no_box": 848,
+          "profiles": 796,
+          "remaining": 843
+        }
+      ],
+      "exact_profiles": 983,
+      "expanded": [
+        {
+          "exclusive": 61,
+          "negative_all_terms": 0,
+          "no_box": 342,
+          "profiles": 330,
+          "remaining": 342
+        },
+        {
+          "exclusive": 332,
+          "negative_all_terms": 0,
+          "no_box": 1292,
+          "profiles": 1177,
+          "remaining": 1286
+        }
+      ],
+      "expanded_profiles": 1452,
+      "extra": [
+        "bridge (structure)"
+      ],
+      "literal": [
+        "castle",
+        "fountain",
+        "skyscraper",
+        "tower"
+      ],
+      "missing": [
+        "bridge"
+      ]
+    },
+    "misc.art": {
+      "exact": [
+        {
+          "exclusive": 115,
+          "negative_all_terms": 0,
+          "no_box": 846,
+          "profiles": 767,
+          "remaining": 843
+        },
+        {
+          "exclusive": 747,
+          "negative_all_terms": 0,
+          "no_box": 2716,
+          "profiles": 2184,
+          "remaining": 2697
+        }
+      ],
+      "exact_profiles": 2723,
+      "extra": [],
+      "literal": [
+        "art",
+        "graffiti",
+        "museum",
+        "painting"
+      ],
+      "missing": []
+    },
+    "misc.landmark": {
+      "exact": [
+        {
+          "exclusive": 19,
+          "negative_all_terms": 0,
+          "no_box": 167,
+          "profiles": 163,
+          "remaining": 167
+        },
+        {
+          "exclusive": 158,
+          "negative_all_terms": 2,
+          "no_box": 588,
+          "profiles": 547,
+          "remaining": 580
+        }
+      ],
+      "exact_profiles": 701,
+      "extra": [],
+      "literal": [
+        "monument",
+        "ruins",
+        "statue"
+      ],
+      "missing": []
+    },
+    "nature.flower": {
+      "exact": [
+        {
+          "exclusive": 276,
+          "negative_all_terms": 0,
+          "no_box": 2331,
+          "profiles": 1819,
+          "remaining": 2330
+        },
+        {
+          "exclusive": 1549,
+          "negative_all_terms": 0,
+          "no_box": 7282,
+          "profiles": 4360,
+          "remaining": 7271
+        }
+      ],
+      "exact_profiles": 5257,
+      "extra": [],
+      "literal": [
+        "blossom",
+        "flower",
+        "rose",
+        "sunflower",
+        "tulip"
+      ],
+      "missing": []
+    },
+    "nature.forest": {
+      "exact": [
+        {
+          "exclusive": 35,
+          "negative_all_terms": 1,
+          "no_box": 233,
+          "profiles": 226,
+          "remaining": 233
+        },
+        {
+          "exclusive": 212,
+          "negative_all_terms": 9,
+          "no_box": 682,
+          "profiles": 644,
+          "remaining": 682
+        }
+      ],
+      "exact_profiles": 850,
+      "extra": [],
+      "literal": [
+        "forest",
+        "jungle"
+      ],
+      "missing": []
+    },
+    "nature.lake": {
+      "exact": [
+        {
+          "exclusive": 19,
+          "negative_all_terms": 31,
+          "no_box": 89,
+          "profiles": 89,
+          "remaining": 89
+        },
+        {
+          "exclusive": 105,
+          "negative_all_terms": 124,
+          "no_box": 270,
+          "profiles": 267,
+          "remaining": 269
+        }
+      ],
+      "exact_profiles": 352,
+      "extra": [],
+      "literal": [
+        "lake"
+      ],
+      "missing": []
+    },
+    "nature.mountain": {
+      "exact": [
+        {
+          "exclusive": 72,
+          "negative_all_terms": 0,
+          "no_box": 404,
+          "profiles": 391,
+          "remaining": 404
+        },
+        {
+          "exclusive": 533,
+          "negative_all_terms": 0,
+          "no_box": 1871,
+          "profiles": 1612,
+          "remaining": 1864
+        }
+      ],
+      "exact_profiles": 1926,
+      "extra": [],
+      "literal": [
+        "cliff",
+        "glacier",
+        "hill",
+        "mountain"
+      ],
+      "missing": []
+    },
+    "nature.sea": {
+      "exact": [
+        {
+          "exclusive": 40,
+          "negative_all_terms": 4,
+          "no_box": 253,
+          "profiles": 250,
+          "remaining": 253
+        },
+        {
+          "exclusive": 230,
+          "negative_all_terms": 17,
+          "no_box": 806,
+          "profiles": 755,
+          "remaining": 804
+        }
+      ],
+      "exact_profiles": 980,
+      "extra": [],
+      "literal": [
+        "beach",
+        "ocean",
+        "shore"
+      ],
+      "missing": []
+    },
+    "nature.sunset": {
+      "exact": [
+        null,
+        null
+      ],
+      "exact_profiles": null,
+      "expanded": [
+        {
+          "exclusive": 9,
+          "negative_all_terms": 4,
+          "no_box": 38,
+          "profiles": 38,
+          "remaining": 38
+        },
+        {
+          "exclusive": 51,
+          "negative_all_terms": 6,
+          "no_box": 124,
+          "profiles": 122,
+          "remaining": 124
+        }
+      ],
+      "expanded_profiles": 160,
+      "extra": [
+        "sunrise",
+        "sunset"
+      ],
+      "literal": [],
+      "missing": [
+        "sunset sunrise"
+      ]
+    },
+    "vehicle.airplane": {
+      "exact": [
+        {
+          "exclusive": 15,
+          "negative_all_terms": 0,
+          "no_box": 230,
+          "profiles": 201,
+          "remaining": 229
+        },
+        {
+          "exclusive": 176,
+          "negative_all_terms": 0,
+          "no_box": 1399,
+          "profiles": 859,
+          "remaining": 1396
+        }
+      ],
+      "exact_profiles": 962,
+      "extra": [],
+      "literal": [
+        "aircraft",
+        "airplane"
+      ],
+      "missing": []
+    },
+    "vehicle.bicycle": {
+      "exact": [
+        {
+          "exclusive": 12,
+          "negative_all_terms": 35,
+          "no_box": 91,
+          "profiles": 88,
+          "remaining": 90
+        },
+        {
+          "exclusive": 91,
+          "negative_all_terms": 119,
+          "no_box": 346,
+          "profiles": 313,
+          "remaining": 343
+        }
+      ],
+      "exact_profiles": 380,
+      "extra": [],
+      "literal": [
+        "bicycle"
+      ],
+      "missing": []
+    },
+    "vehicle.boat": {
+      "exact": [
+        {
+          "exclusive": 42,
+          "negative_all_terms": 0,
+          "no_box": 403,
+          "profiles": 374,
+          "remaining": 402
+        },
+        {
+          "exclusive": 298,
+          "negative_all_terms": 0,
+          "no_box": 1255,
+          "profiles": 1039,
+          "remaining": 1247
+        }
+      ],
+      "exact_profiles": 1314,
+      "extra": [],
+      "literal": [
+        "boat",
+        "canoe",
+        "cruise ship",
+        "kayak",
+        "sailboat",
+        "speedboat",
+        "yacht"
+      ],
+      "missing": [
+        "rowboat"
+      ]
+    },
+    "vehicle.car": {
+      "exact": [
+        {
+          "exclusive": 234,
+          "negative_all_terms": 1,
+          "no_box": 4256,
+          "profiles": 2094,
+          "remaining": 4231
+        },
+        {
+          "exclusive": 1416,
+          "negative_all_terms": 3,
+          "no_box": 12812,
+          "profiles": 4302,
+          "remaining": 12594
+        }
+      ],
+      "exact_profiles": 5108,
+      "expanded": [
+        {
+          "exclusive": 238,
+          "negative_all_terms": 0,
+          "no_box": 4304,
+          "profiles": 2114,
+          "remaining": 4279
+        },
+        {
+          "exclusive": 1429,
+          "negative_all_terms": 0,
+          "no_box": 12921,
+          "profiles": 4333,
+          "remaining": 12702
+        }
+      ],
+      "expanded_profiles": 5148,
+      "extra": [
+        "sport utility vehicle",
+        "sports car"
+      ],
+      "literal": [
+        "car",
+        "convertible"
+      ],
+      "missing": [
+        "automobile",
+        "sportscar",
+        "suv"
+      ]
+    },
+    "vehicle.motorcycle": {
+      "exact": [
+        {
+          "exclusive": 16,
+          "negative_all_terms": 3,
+          "no_box": 69,
+          "profiles": 68,
+          "remaining": 69
+        },
+        {
+          "exclusive": 62,
+          "negative_all_terms": 6,
+          "no_box": 187,
+          "profiles": 178,
+          "remaining": 186
+        }
+      ],
+      "exact_profiles": 244,
+      "extra": [],
+      "literal": [
+        "motorcycle",
+        "scooter"
+      ],
+      "missing": []
+    },
+    "vehicle.train": {
+      "exact": [
+        {
+          "exclusive": 8,
+          "negative_all_terms": 2,
+          "no_box": 75,
+          "profiles": 74,
+          "remaining": 75
+        },
+        {
+          "exclusive": 78,
+          "negative_all_terms": 3,
+          "no_box": 288,
+          "profiles": 272,
+          "remaining": 284
+        }
+      ],
+      "exact_profiles": 338,
+      "expanded": [
+        {
+          "exclusive": 13,
+          "negative_all_terms": 0,
+          "no_box": 88,
+          "profiles": 87,
+          "remaining": 88
+        },
+        {
+          "exclusive": 93,
+          "negative_all_terms": 0,
+          "no_box": 342,
+          "profiles": 323,
+          "remaining": 338
+        }
+      ],
+      "expanded_profiles": 401,
+      "extra": [
+        "tram"
+      ],
+      "literal": [
+        "monorail",
+        "train",
+        "train station"
+      ],
+      "missing": [
+        "railroad",
+        "train real",
+        "tramway"
+      ]
+    },
+    "work.construction": {
+      "exact": [
+        {
+          "exclusive": 6,
+          "negative_all_terms": 2,
+          "no_box": 38,
+          "profiles": 36,
+          "remaining": 38
+        },
+        {
+          "exclusive": 16,
+          "negative_all_terms": 11,
+          "no_box": 88,
+          "profiles": 84,
+          "remaining": 88
+        }
+      ],
+      "exact_profiles": 116,
+      "expanded": [
+        {
+          "exclusive": 8,
+          "negative_all_terms": 0,
+          "no_box": 45,
+          "profiles": 43,
+          "remaining": 45
+        },
+        {
+          "exclusive": 31,
+          "negative_all_terms": 0,
+          "no_box": 153,
+          "profiles": 148,
+          "remaining": 153
+        }
+      ],
+      "expanded_profiles": 187,
+      "extra": [
+        "crane (machine)"
+      ],
+      "literal": [
+        "bulldozer",
+        "tractor"
+      ],
+      "missing": [
+        "crane construction"
+      ]
+    }
+  },
+  "negative_coverage": [
+    {
+      "all_labels": 0,
+      "max_labels": 3
+    },
+    {
+      "all_labels": 0,
+      "max_labels": 4
+    }
+  ],
+  "qualified_groups": null,
+  "split_order": [
+    "validation",
+    "test"
+  ]
+}

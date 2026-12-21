@@ -1,0 +1,159 @@
+{
+  "additional_search": {
+    "europe.by": {
+      "complete": true,
+      "dates": [
+        "Sun, 20 Dec 2026 15:42:41 GMT"
+      ],
+      "query": "(\"Wohnungssanierung\" OR \"Wohnungsrenovierung\" OR \"Badsanierung\" OR \"K\u00fcchenrenovierung\" OR \"r\u00e9novation appartement\" OR \"reforma de vivienda\") filetype:bitmap haswbstatement:P275=Q20007257 -haswbstatement:P180=Q5",
+      "total": 0
+    },
+    "europe.cc0": {
+      "complete": true,
+      "dates": [
+        "Sun, 20 Dec 2026 15:42:36 GMT"
+      ],
+      "query": "(\"Wohnungssanierung\" OR \"Wohnungsrenovierung\" OR \"Badsanierung\" OR \"K\u00fcchenrenovierung\" OR \"r\u00e9novation appartement\" OR \"reforma de vivienda\") filetype:bitmap haswbstatement:P275=Q6938433 -haswbstatement:P180=Q5",
+      "total": 0
+    },
+    "home.by": {
+      "complete": true,
+      "dates": [
+        "Mon, 21 Dec 2026 12:49:12 GMT"
+      ],
+      "query": "(\"home renovation\" OR \"house renovation\" OR \"apartment renovation\" OR \"home remodeling\" OR \"home remodelling\" OR \"house remodeling\") filetype:bitmap haswbstatement:P275=Q20007257 -haswbstatement:P180=Q5",
+      "total": 0
+    },
+    "home.cc0": {
+      "complete": true,
+      "dates": [
+        "Sun, 20 Dec 2026 15:41:58 GMT"
+      ],
+      "query": "(\"home renovation\" OR \"house renovation\" OR \"apartment renovation\" OR \"home remodeling\" OR \"home remodelling\" OR \"house remodeling\") filetype:bitmap haswbstatement:P275=Q6938433 -haswbstatement:P180=Q5",
+      "total": 0
+    },
+    "rooms.by": {
+      "complete": true,
+      "dates": [
+        "Sun, 20 Dec 2026 15:42:31 GMT"
+      ],
+      "query": "(\"kitchen renovation\" OR \"kitchen remodeling\" OR \"kitchen remodel\" OR \"bathroom renovation\" OR \"bathroom remodel\" OR \"bathroom remodeling\") filetype:bitmap haswbstatement:P275=Q20007257 -haswbstatement:P180=Q5",
+      "total": 0
+    },
+    "rooms.cc0": {
+      "complete": true,
+      "dates": [
+        "Mon, 21 Dec 2026 12:48:06 GMT"
+      ],
+      "query": "(\"kitchen renovation\" OR \"kitchen remodeling\" OR \"kitchen remodel\" OR \"bathroom renovation\" OR \"bathroom remodel\" OR \"bathroom remodeling\") filetype:bitmap haswbstatement:P275=Q6938433 -haswbstatement:P180=Q5",
+      "total": 0
+    }
+  },
+  "categories": {
+    "already_seen": 1,
+    "direct_members": {
+      "Home improvement": {
+        "date": "Mon, 21 Dec 2026 12:48:53 GMT",
+        "sha256": "fadde83f2faba09c3bc1b1fe6fc91a63cb758c4b27b9f2d20cf2ebec47ed3fb7",
+        "total": 38
+      },
+      "Home renovation": {
+        "date": "Mon, 21 Dec 2026 12:48:35 GMT",
+        "sha256": "4014d0f70466c76ee143a2b0f590d9b907fbd1c7572ce585fe8be03b1a5fceef",
+        "total": 1
+      },
+      "Home renovations": {
+        "date": "Mon, 21 Dec 2026 12:48:41 GMT",
+        "sha256": "40a2463a36c7153974b666a099f6d24396ddeb5fec2968f828da9f7df756bdfc",
+        "total": 1
+      },
+      "House renovations": {
+        "date": "Mon, 21 Dec 2026 12:48:47 GMT",
+        "sha256": "8a563a55c2f5304a99c4d1e9aa22aecb1ae54ff86c04821b179ebe2c2becf8fb",
+        "total": 1
+      },
+      "Interior renovation": {
+        "date": "Mon, 21 Dec 2026 12:48:50 GMT",
+        "sha256": "123d65cfd0527e0ba3dfd9b945acc66fb038de5993440d1afa95a79bdc68b965",
+        "total": 35
+      },
+      "Remodeling": {
+        "date": "Mon, 21 Dec 2026 12:48:56 GMT",
+        "sha256": "f6480ecb8a4711dbef7564e87b22fc0929bf77f3a7232db5c4dd8e4039283a23",
+        "total": 2
+      }
+    },
+    "new_license_short_names": {
+      "CC BY 2.0": 1,
+      "CC BY 3.0": 3,
+      "CC BY 4.0": 1,
+      "CC BY-SA 3.0": 12,
+      "CC BY-SA 4.0": 48,
+      "CC0": 4,
+      "Public domain": 7
+    },
+    "new_matching_cc0_by4_no_q5": 5,
+    "qualified_groups": null,
+    "union": 77
+  },
+  "commons": {
+    "construction": {
+      "conflicts_only_by_sa_token": 1,
+      "conflicts_with_cc_zero_token": 7,
+      "distinct_artist_fields": 105,
+      "distinct_reported_sha1": 605,
+      "largest_artist_field_count": 101,
+      "matching_license_fields": 597,
+      "missing_artist_field": 0,
+      "missing_date_field": 0,
+      "pages": 605,
+      "qualified_groups": null,
+      "unresolved_fields": {
+        "CC BY-SA 4.0": 7,
+        "Public domain": 1
+      }
+    },
+    "renovation": {
+      "conflicts_only_by_sa_token": 0,
+      "conflicts_with_cc_zero_token": 1,
+      "distinct_artist_fields": 34,
+      "distinct_reported_sha1": 191,
+      "largest_artist_field_count": 119,
+      "matching_license_fields": 190,
+      "missing_artist_field": 0,
+      "missing_date_field": 3,
+      "pages": 191,
+      "qualified_groups": null,
+      "unresolved_fields": {
+        "Public domain": 1
+      }
+    }
+  },
+  "open_images": {
+    "after_flags": {
+      "candidates_on_shared_profiles": 3541,
+      "distinct_recorded_md5": 7084,
+      "profiles_in_both": 719,
+      "qualified_groups": null,
+      "unique_candidates": 7084,
+      "unique_profiles": 3335
+    },
+    "shared_profiles_full_source": 12826,
+    "test": {
+      "both_flags": 0,
+      "exclusive_candidates": 882,
+      "exclusive_profiles": 741,
+      "flagged": 64,
+      "remaining": 5290,
+      "remaining_food_positive": 3591
+    },
+    "validation": {
+      "both_flags": 0,
+      "exclusive_candidates": 130,
+      "exclusive_profiles": 128,
+      "flagged": 20,
+      "remaining": 1794,
+      "remaining_food_positive": 718
+    }
+  }
+}

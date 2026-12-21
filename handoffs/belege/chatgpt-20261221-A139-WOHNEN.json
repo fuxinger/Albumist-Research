@@ -1,0 +1,89 @@
+{
+  "additional_matching_fields": 101,
+  "additional_pages": 1422,
+  "distinct_artist_fields": 27,
+  "distinct_hashes": 101,
+  "formats": {
+    "image/jpeg": 95,
+    "image/tiff": 6
+  },
+  "hashes_seen_before": 0,
+  "largest_artist_field_count": 61,
+  "licenses": {
+    "CC BY 4.0": 12,
+    "CC0": 89
+  },
+  "missing_artist_field": 0,
+  "prior_ids_sha256": "31b9aae755e24a8b1031913fa8025ee226e1ad0f863f1d38d54af21da4824139",
+  "prior_overlap": 1,
+  "public_domain_unchecked": 383,
+  "qualified_groups": null,
+  "revision_sha256": "38f8798b3fa9d112bb5e5fe09c9d6c3828af1a5e9a5b080e428937a4585a3e2b",
+  "searches": {
+    "remodel bathroom": {
+      "artist_fields": 0,
+      "largest_field": 0,
+      "new_matching_fields": 0,
+      "query": "intitle:remodel intitle:bathroom filetype:bitmap -haswbstatement:P180=Q5",
+      "sha256": "94ea4b4fc7f8f01a09b99d89e3c99a39ed93a99910d43eed261cacfa9f5b20bd",
+      "total": 5
+    },
+    "remodel kitchen": {
+      "artist_fields": 0,
+      "largest_field": 0,
+      "new_matching_fields": 0,
+      "query": "intitle:remodel intitle:kitchen filetype:bitmap -haswbstatement:P180=Q5",
+      "sha256": "51ca1ba684ccb088d1b2374237a767af078b3661bb7ab2ec910687ebad665553",
+      "total": 19
+    },
+    "renovation apartment": {
+      "artist_fields": 1,
+      "largest_field": 1,
+      "new_matching_fields": 1,
+      "query": "intitle:renovation intitle:apartment filetype:bitmap -haswbstatement:P180=Q5",
+      "sha256": "a6a85aec0eb330fc3bb34b4b02fbf23b3f994749385d933240db507a09b3ea6d",
+      "total": 354
+    },
+    "renovation bathroom": {
+      "artist_fields": 1,
+      "largest_field": 1,
+      "new_matching_fields": 1,
+      "query": "intitle:renovation intitle:bathroom filetype:bitmap -haswbstatement:P180=Q5",
+      "sha256": "069ba1726a3ab2472367947fea483a14364c13b6d0495c5a23636ad90b98cb21",
+      "total": 58
+    },
+    "renovation home": {
+      "artist_fields": 3,
+      "largest_field": 1,
+      "new_matching_fields": 3,
+      "query": "intitle:renovation intitle:home filetype:bitmap -haswbstatement:P180=Q5",
+      "sha256": "8fd3543fe561099d53c6cdba6219dadeed61abebcf29d6e510c470e13a0019c5",
+      "total": 142
+    },
+    "renovation house": {
+      "artist_fields": 21,
+      "largest_field": 7,
+      "new_matching_fields": 34,
+      "query": "intitle:renovation intitle:house filetype:bitmap -haswbstatement:P180=Q5",
+      "sha256": "e5e59b69ea8d9c7395784b1d6609e6d2aa35d5d85dc6c5b307cb6d7885f3d5ae",
+      "total": 770
+    },
+    "renovation kitchen": {
+      "artist_fields": 2,
+      "largest_field": 61,
+      "new_matching_fields": 62,
+      "query": "intitle:renovation intitle:kitchen filetype:bitmap -haswbstatement:P180=Q5",
+      "sha256": "a1739d0ef01078228696c4143dee49d0587e163bc52f2d6b49915fc7bd335f5d",
+      "total": 88
+    },
+    "renovierung wohnung": {
+      "artist_fields": 0,
+      "largest_field": 0,
+      "new_matching_fields": 0,
+      "query": "intitle:renovierung intitle:wohnung filetype:bitmap -haswbstatement:P180=Q5",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "total": 0
+    }
+  },
+  "unique_pages": 1423
+}
