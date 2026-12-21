@@ -179,6 +179,18 @@ class Flaggen(unittest.TestCase):
         self.assertEqual(bruch(lambda b: b['right'].update(geocoder='Apple')), {'same_controlled_geocoder'})
         self.assertEqual(bruch(lambda b: None, welt=False), {'same_controlled_geocoder'})
 
+    def test_resume_braucht_eine_tatsaechliche_thermische_pause(self):
+        fixture = mediathek()
+        w = wege(fixture)['resume']
+        b = beleg(fixture, 'resume')
+        self.assertEqual(ih.thermische_pausen(b['right']['runs']), 2)
+        for vorher in ([], [lauf()], [lauf(False)], [lauf(True, pause='thermal')], [lauf(False, pause='thermal')]):
+            with self.subTest(vorher=vorher):
+                b['right']['runs'] = vorher + [lauf(True, 3_660_000_000, 3660)]
+                soll = vorher == [lauf(False, pause='thermal')]
+                self.assertEqual(flaggen(fixture, w, b)['complete_analysis'], soll)
+                self.assertEqual(ih.thermische_pausen(b['right']['runs']), int(soll))
+
     def test_pause_braucht_die_stunde_auf_beiden_uhren(self):
         fixture = mediathek()
         w = wege(fixture)['resume']
