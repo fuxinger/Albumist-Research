@@ -16,7 +16,7 @@ einmal mit deinem Diagnosepatch. Neue Befunde: Z326 bis Z328.
 | 2520115 | B12 Störungen | rot | anderes Feld `best`, `reasons` und Inhalt der Alternativen, Z326 |
 | 2480040 | B12 Störungen | rot | nur `best`, Z326 |
 | 2780225 | B12 Störungen | rot | `best`, `reasons`, `status`, Z326 |
-| 2780025 | F2 Mitternacht +11 h | rot | 5 statt 6 Reisen, Z327 |
+| 2780025 | F2 Mitternacht +11 h | rot | 6 statt 5 Reisen, Z327 |
 
 - **B12.** Dein Patch meldet in allen drei verkleinerten Fällen `final inventory equal`: Die fertigen Alben sind gleich,
   aber die App ordnet einen Vorschlag einem anderen vorhandenen Album zu. Es ist also nicht nur die Reihenfolge der
