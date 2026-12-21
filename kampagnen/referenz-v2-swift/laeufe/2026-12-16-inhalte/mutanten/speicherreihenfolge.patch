@@ -1,0 +1,7 @@
+--- a/Sources/AlbumistStore/AlbumistStore.swift
++++ b/Sources/AlbumistStore/AlbumistStore.swift
+@@ -282,3 +282,3 @@
+         counted("allAssets")
+-        return try db.query("SELECT * FROM assets WHERE out_of_view = 0 ORDER BY creation_date, id").map(Self.asset)
++        return try db.query("SELECT * FROM assets WHERE out_of_view = 0 ORDER BY rowid").map(Self.asset)
+     }

@@ -60,5 +60,6 @@ python3 -I kampagnen/mutanten/b7/probe_b7.py --app APP --pin ec2fad0cab6e67eb244
   --mutanten kampagnen/mutanten/b7/mutanten.py --out /tmp/b7 --kontrolle --nur B7-27
 ```
 
-Neu messen auf GitHub: `app_commit` in `auftrag.json` setzen und auf diesen Zweig pushen; der Lauf startet von selbst.
+Neu messen auf GitHub: `app_commit` in `auftrag.json` setzen und mit `[mutanten]` im Commit-Text auf einen `claude/`-Zweig pushen;
+der Lauf startet dann von selbst.
 Die Logs beider Läufe liegen privat auf dem Projektlaufwerk (`sortly-review/a148-test/b7-mutanten/`).

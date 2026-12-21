@@ -1,0 +1,13 @@
+--- a/Sources/AlbumistCore/Time/LocalTime.swift
++++ b/Sources/AlbumistCore/Time/LocalTime.swift
+@@ -146,3 +146,3 @@
+     public func wallClock(or fallback: TimeZone) -> Date? {
+-        asset.creationDate.map { LocalTime.wallClock($0, in: timeZone ?? fallback) }
++        asset.creationDate.map { LocalTime.wallClock($0, in: fallback) }
+     }
+--- a/Sources/AlbumistEngine/AnalysisPipeline.swift
++++ b/Sources/AlbumistEngine/AnalysisPipeline.swift
+@@ -680,2 +680,3 @@
+     private func homeTimeZoneInEffect(all: [AssetSnapshot]?) async throws -> (zone: TimeZone, store: Bool) {
++        if Bool(true) { return (calendar.timeZone, false) }
+         let stored = try await storedHomeTimeZone()
