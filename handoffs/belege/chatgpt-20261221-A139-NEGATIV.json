@@ -1,0 +1,134 @@
+{
+  "all_themes_any_match": 0,
+  "archive_sha256": "5cae9a3c79aadb667550c2b5dcf7f4d86e059a41ec91ef690225b667e28e9ba5",
+  "categories": 1203,
+  "images": 19809,
+  "json_sha256": "2bf946b92c3037f53c172d80017f5b74ea035f00a21b20e0766b3b638b2363f9",
+  "max_negative_ids": 20,
+  "source": "https://s3-us-west-2.amazonaws.com/dl.fbaipublicfiles.com/LVIS/lvis_v1_val.json.zip",
+  "themes": {
+    "animal.bird": {
+      "all_mapped_negative": 0,
+      "any_negative": 662,
+      "mapped_categories": 4
+    },
+    "animal.cat": {
+      "all_mapped_negative": 3,
+      "any_negative": 343,
+      "mapped_categories": 2
+    },
+    "animal.dog": {
+      "all_mapped_negative": 176,
+      "any_negative": 176,
+      "mapped_categories": 1
+    },
+    "animal.horse": {
+      "all_mapped_negative": 165,
+      "any_negative": 165,
+      "mapped_categories": 1
+    },
+    "animal.wildlife": {
+      "all_mapped_negative": 0,
+      "any_negative": 1117,
+      "mapped_categories": 7
+    },
+    "food.dish": {
+      "all_mapped_negative": 0,
+      "any_negative": 1298,
+      "mapped_categories": 7
+    },
+    "home.renovation": {
+      "all_mapped_negative": 2,
+      "any_negative": 379,
+      "mapped_categories": 2
+    },
+    "misc.architecture": {
+      "all_mapped_negative": null,
+      "any_negative": null,
+      "mapped_categories": 0
+    },
+    "misc.art": {
+      "all_mapped_negative": 135,
+      "any_negative": 135,
+      "mapped_categories": 1
+    },
+    "misc.landmark": {
+      "all_mapped_negative": null,
+      "any_negative": null,
+      "mapped_categories": 0
+    },
+    "nature.flower": {
+      "all_mapped_negative": 195,
+      "any_negative": 195,
+      "mapped_categories": 1
+    },
+    "nature.forest": {
+      "all_mapped_negative": null,
+      "any_negative": null,
+      "mapped_categories": 0
+    },
+    "nature.lake": {
+      "all_mapped_negative": null,
+      "any_negative": null,
+      "mapped_categories": 0
+    },
+    "nature.mountain": {
+      "all_mapped_negative": null,
+      "any_negative": null,
+      "mapped_categories": 0
+    },
+    "nature.sea": {
+      "all_mapped_negative": null,
+      "any_negative": null,
+      "mapped_categories": 0
+    },
+    "nature.sunset": {
+      "all_mapped_negative": null,
+      "any_negative": null,
+      "mapped_categories": 0
+    },
+    "vehicle.airplane": {
+      "all_mapped_negative": 181,
+      "any_negative": 181,
+      "mapped_categories": 1
+    },
+    "vehicle.bicycle": {
+      "all_mapped_negative": 167,
+      "any_negative": 167,
+      "mapped_categories": 1
+    },
+    "vehicle.boat": {
+      "all_mapped_negative": 0,
+      "any_negative": 937,
+      "mapped_categories": 6
+    },
+    "vehicle.car": {
+      "all_mapped_negative": 176,
+      "any_negative": 176,
+      "mapped_categories": 1
+    },
+    "vehicle.motorcycle": {
+      "all_mapped_negative": 1,
+      "any_negative": 347,
+      "mapped_categories": 2
+    },
+    "vehicle.train": {
+      "all_mapped_negative": null,
+      "any_negative": null,
+      "mapped_categories": 0
+    },
+    "work.construction": {
+      "all_mapped_negative": 128,
+      "any_negative": 128,
+      "mapped_categories": 1
+    }
+  },
+  "themes_with_any_match_histogram": {
+    "0": 14237,
+    "1": 4809,
+    "2": 699,
+    "3": 57,
+    "4": 7
+  },
+  "without_negative_ids": 4
+}

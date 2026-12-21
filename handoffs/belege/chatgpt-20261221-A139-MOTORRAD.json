@@ -1,0 +1,47 @@
+{
+  "observed": {
+    "by": 252,
+    "cc0": 424,
+    "overlap": 1,
+    "unique": 675
+  },
+  "qualified_groups": null,
+  "queries": {
+    "by": {
+      "complete": true,
+      "dates": [
+        "Mon, 21 Dec 2026 19:07:31 GMT"
+      ],
+      "query": "haswbstatement:P180=Q34493 filetype:bitmap haswbstatement:P275=Q20007257",
+      "sha256": "e199f4f1c367378b0a2ed068751859494a972a1c49740bd87623c420ff9a746a",
+      "total": 312
+    },
+    "by_q5": {
+      "complete": true,
+      "dates": [
+        "Mon, 21 Dec 2026 19:07:40 GMT"
+      ],
+      "query": "haswbstatement:P180=Q34493 filetype:bitmap haswbstatement:P275=Q20007257 haswbstatement:P180=Q5",
+      "sha256": "822682da1c09f08b52412e4311c0537c99603faa32d8917dbf952786e30eb45d",
+      "total": 60
+    },
+    "cc0": {
+      "complete": true,
+      "dates": [
+        "Mon, 21 Dec 2026 19:07:27 GMT"
+      ],
+      "query": "haswbstatement:P180=Q34493 filetype:bitmap haswbstatement:P275=Q6938433",
+      "sha256": "055d27f105a4d65fb0ed4c31100d59029a2c89065b1ee34c132ca5d454ae878a",
+      "total": 480
+    },
+    "cc0_q5": {
+      "complete": true,
+      "dates": [
+        "Mon, 21 Dec 2026 19:07:36 GMT"
+      ],
+      "query": "haswbstatement:P180=Q34493 filetype:bitmap haswbstatement:P275=Q6938433 haswbstatement:P180=Q5",
+      "sha256": "f2f12baf5b79953751c3f92173780a80ea3ab110bb498ffeb22feef604963676",
+      "total": 56
+    }
+  }
+}
