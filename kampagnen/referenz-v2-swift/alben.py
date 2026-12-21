@@ -169,6 +169,7 @@ def main(argv=None) -> int:
     a.add_argument('--out', type=Path, required=True, help='neuer Ausgabeordner')
     a.add_argument('--ohne-bau', action='store_true')
     args = a.parse_args(argv)
+    args.out = args.out.resolve()   # die App liest die Pfade in ihrem eigenen Ordner (Lauf 2026-12-17-zuhause)
     args.out.mkdir(parents=True)
     pin = pins(args.chatgpt, args.referenz)
     app = w.app_pruefen(args.app)
