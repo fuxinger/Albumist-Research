@@ -54,7 +54,7 @@ jobs:
       - name: Pakete
         run: |
           python3 -m venv "$RUNNER_TEMP/v"
-          "$RUNNER_TEMP/v/bin/pip" install -q --index-url https://download.pytorch.org/whl/cpu torch torchvision
+          "$RUNNER_TEMP/v/bin/pip" install -q --index-url https://download.pytorch.org/whl/cpu torch==2.16.0 torchvision==0.29.2
           "$RUNNER_TEMP/v/bin/pip" install -q -r modelle-pakete.txt
           "$RUNNER_TEMP/v/bin/pip" freeze | grep -i "^torch\|^transformers\|^open\|^timm\|^pillow\|^numpy\|^huggingface"
       - name: Bilder laden

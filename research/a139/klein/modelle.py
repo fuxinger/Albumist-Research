@@ -17,7 +17,8 @@ MODELLE = {
                 {"39ac3705d62af9ffa1a14675b8ccb220a75f2d81acd530e564a3b1e3dfe418d8"}),
     "dinov2": ("dino", "facebook/dinov2-small", "ed25f3a31f01632728cabb09d1542f84ab7b0056", "README.md",
                {"4c20dca454a8e5c670e8de5c7e6040f512aeca5438516f7623eedc4e3b00599c"}),
-    "pe": ("open_clip", "timm/PE-Core-S-16-384", None, "README.md", set()),
+    "pe": ("open_clip", "timm/PE-Core-S-16-384", "3249a38eb1c432ec19231c6fe1774acb6a4e4efe", "README.md",
+           {"9f17b2b90c9d3a492ec2ed83234d21663d1514a999e2f03834748085b5bcec82"}),
 }
 
 

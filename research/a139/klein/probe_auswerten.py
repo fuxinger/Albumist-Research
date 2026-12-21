@@ -5,7 +5,7 @@ Die Bildliste und die COCO-Wahrheit sind echt, Beschriftung und Vektoren erfunde
 Bilder ist bei jedem Teilnehmer eine andere und ein paar Bilder fehlen, damit ein Zuordnungsfehler auffällt.
 
 Danach rechnet auswerten.py, und das Urteil der Aufgaben 1a, 1b, 2 und 5 muss zum eingepflanzten Sieger passen.
-Aufruf: python3 probe_auswerten.py <bilder.tsv> <coco.npz> <Ordner> <Fall>   Fall: eigenes | apple-regel | gleich
+Aufruf: python3 probe_auswerten.py <bilder.tsv> <coco.npz> <Ordner> <Fall> <stoerer.tsv>   Fall: eigenes | apple-regel | gleich
 """
 import json, sys
 from pathlib import Path
@@ -13,11 +13,9 @@ from pathlib import Path
 import auswerten as a  # vor numpy: stellt die Rechenkerne ein
 import numpy as np
 
-# Eingepflanzte Güte: A = Stärke des Apple-Labels, sonst Abstand des Themas vom Rauschen in Standardabweichungen
-FAELLE = {"eigenes": {"A": 3.8, "A3": 3.5, "B": 7, "C": 3.5, "D": 3.5}, "apple-regel": {"A": 3.8, "A3": 7, "B": 7, "C": 4, "D": 4},
-          "gleich": {"A": 5.2, "A3": 5, "B": 5, "C": 5, "D": 5}}
-
-
+# Eingepflanzte Güte: A = Stärke des Apple-Labels, S = dasselbe für Störer, sonst Abstand des Themas vom Rauschen in Standardabweichungen
+FAELLE = {"eigenes": {"A": 3.8, "S": 1.5, "A3": 3.5, "B": 7, "C": 3.5, "D": 3.5}, "apple-regel": {"A": 3.8, "S": 4, "A3": 7, "B": 5, "C": 4, "D": 4},
+          "gleich": {"A": 5.2, "S": 1.5, "A3": 5, "B": 5, "C": 5, "D": 5}}
 EIGENES, REGEL = "Eigenes Modell lohnt sich", "Apple mit besserer Regel"
 
 
@@ -43,8 +41,9 @@ def erfinde():
             wahr[cz, spalte[t]] = np.where(w == -1, z.random(len(w)) < .5, w == 1)
     for t in a.STOERER:
         wahr[quelle != "reise", spalte[t]] = False
-    art = z.choice(a.STOERER, n)
-    for k in np.flatnonzero(quelle == "stoerer"):
+    echt = {b["id"]: b["art"] for b in a.tsv(sys.argv[5])}
+    art = np.array([echt.get(i, "") for i in ids])
+    for k in np.flatnonzero((quelle == "stoerer") & (art != "kein")):
         wahr[k, spalte[art[k]]] = True
     with open(ordner / "themen.tsv", "w") as f:
         f.write("id\tthemen\n")
@@ -60,7 +59,7 @@ def erfinde():
     p = sig(st["A"], wahr.astype(float))
     for t, (_, l) in a.THEMEN.items():
         labels[:, labelnamen.index(l.split()[0])] = p[:, spalte[t]]
-    labels[:, labelnamen.index("receipt")] = p[:, [spalte[t] for t in a.STOERER]].max(1)
+    labels[:, labelnamen.index("receipt")] = sig(st["S"], wahr.astype(float))[:, [spalte[t] for t in a.STOERER]].max(1) * .55
     labels.tofile(ordner / "apple/labels.f32")
     richtung = lambda laenge: z.normal(size=(len(namen), laenge)) / np.sqrt(laenge)
     konto = np.unique([b["gruppe"] for b in bilder], return_inverse=True)[1]
@@ -77,9 +76,10 @@ def erfinde():
     (ordner / "apple/kopf.json").write_text(json.dumps({"labels": labelnamen, "abdruck_laenge": 768}))
     with open(ordner / "apple/werte.jsonl", "w") as f:
         for k in ordnung:
-            f.write(json.dumps({"id": ids[k], "utility": bool(z.random() < .01), "aesthetik": float(z.normal())}) + "\n")
+            f.write(json.dumps({"id": ids[k], "utility": bool(z.random() < .05), "aesthetik": float(z.normal())}) + "\n")
     o2 = z.permutation(n)
-    (ordner / "modelle/liste.tsv").write_text("id\tsha256\n" + "".join(f"{ids[k]}\t-\n" for k in o2))
+    for ziel, folge in (("modelle", o2), ("apple", ordnung)):
+        (ordner / ziel / "liste.tsv").write_text("id\tpixel\n" + "".join(f"{ids[k]}\t{k}\n" for k in folge))
     texte = json.loads((a.HIER / "texte.json").read_text())
     suchen = json.loads((a.HIER / "anfragen.json").read_text())["anfragen"]
     for arm, datei, laenge in (("B", "siglip2", 768), ("C", "pe", 512), ("D", "dinov2", 384)):
@@ -118,6 +118,7 @@ def main():
     for k, q in (("1a", "reise"), ("1b", "coco"), ("2", None)):
         t = e[k][q] if q else e[k]
         print("  ", k, "gegen A1", {n: kurz(v) for n, v in t["gegen_A1"].items()}, "gegen Kopf", {n: kurz(v)[:3] for n, v in t["gegen_besten_kopf"].items()})
+    print("   bei 5 je 1.000", {n: v["Mittel"] for n, v in e["1a"]["zusatz_gefunden_bei_5_falschen_je_1000"].items()}, "Störer", {k: e["2"][k] for k in ("arten", "ja", "gute_reisefotos", "davon_verliert_A1")})
     print("   5", e["5"]["unter_den_ersten_zehn"], "4", {n: e["4"][n]["gefunden"][0] for n in ("A3", "B", "C", "D")})
     falsch = [k for k in ("1a", "1b", "2") if (e[k]["urteil"][0] != {"eigenes": EIGENES, "apple-regel": REGEL}[fall] if fall != "gleich" else e[k]["urteil"][0] == EIGENES)]
     print(fall, "FALSCH " + " ".join(falsch) if falsch else "richtig")

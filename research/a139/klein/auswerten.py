@@ -55,7 +55,11 @@ class Daten:
         bilder = [b for b in tsv(o / "bilder.tsv") if pruefteil or b["teil"] == "entwicklung"]
         kopf = json.loads((o / "apple/kopf.json").read_text())
         werte = {w["id"]: (k, w) for k, w in enumerate(map(json.loads, (o / "apple/werte.jsonl").read_text().splitlines()))}
-        platz = {z["id"]: k for k, z in enumerate(tsv(o / "modelle/liste.tsv"))}
+        modelle, apple = tsv(o / "modelle/liste.tsv"), tsv(o / "apple/liste.tsv")
+        platz = {z["id"]: k for k, z in enumerate(modelle)}
+        pixel = {z["id"]: z["pixel"] for z in apple}
+        if any(z["pixel"] != pixel.get(z["id"], z["pixel"]) for z in modelle):
+            raise SystemExit("Teilnehmer haben verschiedene Bildpunkte gesehen")
         fehlt = [b["id"] for b in bilder if b["id"] not in werte or "fehler" in werte[b["id"]][1] or b["id"] not in platz]
         bilder = [b for b in bilder if b["id"] not in set(fehlt)]
         self.fehlt, self.namen = fehlt, kopf["labels"]
@@ -100,7 +104,8 @@ class Daten:
         for t, (n, _) in THEMEN.items():
             if n:
                 self.wahr[t][zeilen[:, 0]] = c["wahr"][zeilen[:, 1], spalte[n]]
-        # Störer: Art je Bild. Gutes Foto: Reisefoto sicher ohne Störer oder COCO-Bild ohne Klassen, die Text tragen
+        # Störer: Art je Bild. Gutes Foto: Reisefoto sicher ohne Störer, COCO-Bild ohne Klassen, die Text tragen, oder ein Bild der
+        # Störer-Sammlung ohne Text-Label („kein“), damit kein Kopf die Sammlung statt des Belegs lernt
         self.art = np.full(len(self.id), "", "U8")
         for z in tsv(o / "stoerer.tsv"):
             if z["id"] in self.wo:
@@ -110,6 +115,8 @@ class Daten:
             self.art[reise & (self.wahr[t] == 1)] = t
         self.gut = reise & np.all([self.wahr[t] == 0 for t in STOERER], 0)
         self.gut[zeilen[:, 0]] = c["textfrei"][zeilen[:, 1]]
+        self.gut |= self.art == "kein"
+        self.art[self.art == "kein"] = ""
 
     def label(self, namen):
         return self.labels[:, [self.namen.index(n) for n in namen if n in self.namen]].max(1, initial=0)
@@ -173,6 +180,21 @@ def treffer(d, werte, nein, alt):
     return werte > regel.schwelle(werte[e], wahr[e], int((alt & nein & e).sum()))
 
 
+def zusatz(d, themen, W, gewaehlt):
+    """Nur beschreibend: gefundene richtige Reisefotos je Thema, wenn jeder Teilnehmer, auch Apples rohes Label, 5 falsche Fotos je
+    1.000 zeigen darf (Grenze auf den Nein-Bildern des Prüfteils). Zeigt, was hinter der strengen Schwelle der App liegt."""
+    aus = {}
+    for n in ["A1", *APPLE_REGELN, *EIGENE]:
+        zeile = {}
+        for k, t in enumerate(themen):
+            werte = d.label(THEMEN[t][1].split()) if n == "A1" else themen_werte(d, t, n, gewaehlt[n])
+            ja, nein = d.pruef & (d.quelle == "reise") & (W[:, k] == 1), d.pruef & (W[:, k] == 0)
+            if werte is not None and ja.sum() >= MIN_KOPF:
+                zeile[t] = round(100 * float((werte[ja] > np.sort(werte[nein])[::-1][int(.005 * nein.sum())]).mean()), 1)
+        aus[n] = zeile | {"Mittel": round(float(np.mean(list(zeile.values()))), 1)} if zeile else {}
+    return aus
+
+
 def aufgabe1(d, name):
     themen = AUFGABE[name]
     W = np.stack([d.wahr[t] for t in themen], 1)
@@ -204,6 +226,7 @@ def aufgabe1(d, name):
         ergebnis[quelle] = {"themen": [themen[k] for k in spalten], "ja": [int((W[zeilen, k] == 1).sum()) for k in spalten],
                             "gegen_A1": gegen_a1, "bester_apple_kopf": beste, "gegen_besten_kopf": {n: v(arme[n], arme[beste]) for n in EIGENE}}
     ergebnis["selten"] = {q: {t: int((W[d.pruef & (d.quelle == q), k] == 1).sum()) for k, t in enumerate(themen)} for q in ("reise", "coco")}
+    ergebnis["zusatz_gefunden_bei_5_falschen_je_1000"] = zusatz(d, themen, W, gewaehlt)
     # 1a: Gewinn aus dem Reise-Satz, Richtung aus COCO; 1b: umgekehrt. Falsche Fotos und Verluste je Thema immer aus COCO.
     haupt, zweit = ("reise", "coco") if name == "1a" else ("coco", "reise")
     if haupt in quellen and "coco" in quellen:
@@ -214,22 +237,52 @@ def aufgabe1(d, name):
     return ergebnis
 
 
+def bei_gleichen_verlusten(ja_arten, ja_gruppe, nein_gruppe, alt_ja, alt_nein, werte_ja, werte_nein, ziehungen=regel.ZIEHUNGEN):
+    """Aufgabe 2: gefundene Störer je Art, wenn jeder Teilnehmer genau so viele gute Reisefotos verlieren darf wie die App heute.
+
+    Je Bootstrap-Ziehung wird die Grenze jedes Teilnehmers neu gesetzt; so steckt ihre Unsicherheit im Intervall. Gezogen wird
+    getrennt über Konten (gute Reisefotos) und über die Gruppen der Störer. Rückgabe: Name -> Ziehungen × Arten in Prozent,
+    Zeile 0 ohne Ziehung.
+    """
+    z = np.random.default_rng(1)
+    def gewichte(gruppe):
+        n, nr = len(np.unique(gruppe)), np.unique(gruppe, return_inverse=True)[1]
+        return np.concatenate([np.ones((1, n)), z.multinomial(n, np.full(n, 1 / n), ziehungen)]).astype(np.float32)[:, nr]
+    gj, gn = gewichte(ja_gruppe), gewichte(nein_gruppe)
+    je_art = np.stack([gj @ m.astype(np.float32) for m in ja_arten.T], 1)
+    erlaubt = gn @ alt_nein.astype(np.float32)
+    aus = {"A1": 100 * np.stack([gj @ (m & alt_ja).astype(np.float32) for m in ja_arten.T], 1) / je_art}
+    for name in werte_ja:
+        o = np.argsort(-werte_nein[name], kind="stable")
+        verloren = np.cumsum(gn[:, o], 1)
+        k = (verloren <= erlaubt[:, None]).sum(1)  # so viele der höchsten guten Fotos passen noch hinein
+        grenze = np.append(werte_nein[name][o], -np.inf)[k]
+        treffer = (werte_ja[name][None] > grenze[:, None]) * gj
+        aus[name] = 100 * np.stack([treffer @ m.astype(np.float32) for m in ja_arten.T], 1) / je_art
+    return aus
+
+
 def aufgabe2(d):
-    art, gut = d.art, d.gut
-    ja = art != ""
     alt = d.utility | (d.label(DOKUMENT_LABELS) >= .5)
-    arme = {arm: treffer(d, d.kopf[arm, ALLE_STOERER], gut, alt) for arm in APPLE_REGELN + EIGENE}
-    W = np.stack([np.where(art == t, 1, np.where(gut, 0, -1)) for t in STOERER], 1)
-    z = d.pruef & (ja | gut)
-    spalten = [k for k in range(len(STOERER)) if (W[z, k] == 1).sum() >= (MIN_REISE if d.voll else 10)]
-    w, breit = W[np.ix_(z, spalten)], lambda h: np.repeat(h[z][:, None], len(spalten), 1)
-    v = lambda x, y: regel.vergleich(w, d.gruppe[z], breit(x), breit(y))
-    gegen = {n: v(h, alt) for n, h in arme.items()}
+    ja, nein = d.pruef & (d.art != ""), d.pruef & d.gut & (d.quelle == "reise")
+    mindest = MIN_REISE if d.voll else 10
+    arten = [t for t in STOERER if (ja & (d.art == t)).sum() >= mindest]
+    namen = APPLE_REGELN + EIGENE
+    q = bei_gleichen_verlusten(np.stack([d.art[ja] == t for t in arten], 1), d.gruppe[ja], d.gruppe[nein], alt[ja], alt[nein],
+                               {n: d.kopf[n, ALLE_STOERER][ja] for n in namen}, {n: d.kopf[n, ALLE_STOERER][nein] for n in namen})
+    niveau = [100 * .05 / regel.EIGENE / 2, 100 * (1 - .05 / regel.EIGENE / 2)]
+    spanne = lambda x: [float(x[0]), *map(float, np.nanpercentile(x[1:], niveau))]
+    def v(a, b):
+        r = q[a] - q[b]
+        return {"gewinn": spanne(r.mean(1)), "falsche_je_1000": [0.0, 0.0, 0.0], "je_thema": [spanne(r[:, k]) for k in range(len(arten))],
+                "gefunden_neu": float(q[a][0].mean()), "gefunden_alt": float(q[b][0].mean())}
+    gegen = {n: v(n, "A1") for n in namen}
     beste = max(APPLE_REGELN, key=lambda n: gegen[n]["gewinn"][0])
-    kopfvergleich = {n: v(arme[n], arme[beste]) for n in EIGENE}
-    reise = d.pruef & gut & (d.quelle == "reise")
-    return {"arten": [STOERER[k] for k in spalten], "ja": [int((w[:, k] == 1).sum()) for k in range(len(spalten))], "gegen_A1": gegen, "bester_apple_kopf": beste,
-            "gegen_besten_kopf": kopfvergleich, "verlorene_reisefotos_je_1000": {n: round(1000 * float(h[reise].mean()), 1) for n, h in {"A1": alt, **arme}.items()},
+    kopfvergleich = {n: v(n, beste) for n in EIGENE}
+    fremd = {"kein": d.pruef & d.gut & (d.quelle == "stoerer"), "coco": d.pruef & d.gut & (d.quelle == "coco")}
+    return {"arten": arten, "ja": [int((ja & (d.art == t)).sum()) for t in arten], "gute_reisefotos": int(nein.sum()),
+            "davon_verliert_A1": int((alt & nein).sum()), "A1_haelt_fuer_stoerer_je_1000": {k: round(1000 * float(alt[m].mean()), 1) for k, m in fremd.items() if m.any()},
+            "gegen_A1": gegen, "bester_apple_kopf": beste, "gegen_besten_kopf": kopfvergleich,
             "urteil": regel.urteil({n: gegen[n] for n in EIGENE}, {n: gegen[n] for n in APPLE_REGELN}, kopfvergleich)}
 
 

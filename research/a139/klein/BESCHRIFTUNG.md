@@ -31,9 +31,25 @@ einem Plakat) zählen nicht als das Ding selbst.
 | beleg, ticket, karte, dokument, schild | Störer | Das Foto wurde **wegen des Textes** gemacht: Kassenbon; Fahrkarte, Eintrittskarte, Bordkarte; Speisekarte; Schriftstück, Plan, Bildschirm; Schild, Tafel, Aushang; Schrift am Rand oder an einem Laden ist u |
 | mensch | Menschen | Eine oder mehrere Personen sind Hauptmotiv oder mindestens ein Drittel so hoch wie das Bild; Zuschauer und Passanten im Hintergrund u |
 
-**Ausgabe:** genau eine Zeile je Foto, in der Reihenfolge der Nummern, nur ja und unklar nennen, `-`, wenn nichts zutrifft:
+**Ausgabe:** genau eine Zeile je Foto, in der Reihenfolge der Bögen, nur ja und unklar nennen, `-`, wenn nichts zutrifft:
 
 ```
 y00012 meer=j berge=u mensch=j
 y00013 -
 ```
+
+## Fast gleiche Fotos (Pakete „serien“)
+
+Jede Reihe eines Bogens ist eine Serie mit drei Fotos A, B und C, kurz nacheinander auf derselben Reise gemacht. Entscheide für jedes der drei
+Paare ab, bc und ac. Leitfrage: *Würde ein normaler Mensch nur eins der beiden ins Album nehmen, weil sie fast dasselbe zeigen?*
+
+- **j** (ja): dasselbe Motiv in fast gleicher Ansicht; kleine Unterschiede in Haltung, Zoom, Winkel oder Licht zählen nicht.
+- **n** (nein): anderes Motiv oder deutlich andere Ansicht desselben Motivs, sodass beide ins Album gehören.
+- **u** (unklar): Du würdest beides verstehen.
+
+Ausgabe: eine Zeile je Serie, alle drei Paare nennen: `r012-1 ab=j bc=n ac=n`
+
+## Dritte Meinung (Pakete „streit“)
+
+Eine Liste nennt je Foto oder Serie nur die Felder, über die zwei Beschrifter uneinig waren, ohne ihre Antworten. Entscheide genau diese
+Felder nach denselben Regeln und nenne sie alle, auch „n“: `y00012 berge=n meer=j`
