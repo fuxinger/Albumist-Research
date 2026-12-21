@@ -7,20 +7,20 @@ eine Datei anlegen und darin direkt auf main schreiben darf). Das Repo ist öffe
 
 Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatGPT pflegt seine eigenen Schritte (Regeln 10 und 15).
 
-### 0a Bei Fuchs (höchstens sieben; Stand 21.12. 22:50, Claude)
+### 0a Bei Fuchs (höchstens sieben; Stand 22.12. 00:50, Claude)
 
 | Nr | Entscheidung | Empfehlung | Seite |
 |---|---|---|---|
 | 2 | Private Liste mit Zeit, Ort und Art je Foto für die Tests (Karte im Fragen-Strang 17.12. 05:59, E30-44) | Ja | Fuchs |
 | 3 | Karte im Bau-Strang: Urlaube immer Reisen, auch bei sehr seltenen Fotos zu Hause (Rest Z223)? Mit E30-74 nur noch für Nutzer, die die Zuhause-Frage überspringen | Ja, immer Reisen mit Rückfrage | Fuchs |
 | 4 | Oracle: Nachfolger vor dem Ende der Testphase am 08.01.2027 ([Plan](governance/P3_ORACLE_ALWAYS_FREE_NACHFOLGEPLAN_20261215.md)); Löschen der 8 GB alter Kopien entschieden (17.12. 12:18), der Aufräumlauf wartet | nie hochstufen | Fuchs |
-| 5 | Ältere Karten: „Sparplan“ (Limit 16.12.), AKTUELL-27-3 (Xcode und iOS 27.3), A131-ABLAGE, A115, App-Repo privat | wie auf den Karten empfohlen | Fuchs |
+| 5 | Ältere Karten: „Sparplan“ (Limit 16.12.), A131-ABLAGE, A115, App-Repo privat | wie auf den Karten empfohlen | Fuchs |
 
 Entschieden am 17.12. (Wortlaut in §1a): A159 (E30-90), Regel-Fragen R1–R17 und F-30 (E30-91), 22 Feinheiten der Sollwerte (E30-92), Löschen der Oracle-Kopien (Karte 12:18).
 
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
-- **Claude** (Stand 21.12. 22:50): 1. Bau: #186 (A159 Punkt 4). 2. Film: Reisefilm-Update einbauen, Video an Fuchs, technische Prüfung. 3. Fragen: Oracle auf optimiertem Bau (Logs #58) prüfen. Weiteres nur auf Fuchs' Wort („starte nichts ohne nachfrage“, 21.12.).
+- **Claude** (Stand 22.12. 00:50): 1. Bau: Z302, dann Z330, Z326 und Z327, danach Xcode 27.3. 2. Oracle: echte Foto-Verläufe ab 29000 (Logs #60, #61), danach der neue Dauertest (E30-101), fertig vor dem 06.01.2027. 3. Design: Entwurf A, dann immer mit Städten. Neues weiter nur auf Fuchs' Wort.
 - **ChatGPT** (20.12.): 1. A148 mit Claude die sechs Linux-Fälle aus #54 am App-Stand nachprüfen. 2. A150 über A136 das Ausführungsfenster klären. 3. A139/A140 Quellen für Renovierung und Gerichte sowie Überschneidungen bei Baustellen prüfen.
 
 ## Regeln für diese Datei
@@ -69,11 +69,7 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Ältere Zeilen wörtlic
 | Datum, Zeit | Wortlaut | Nummer | Wirkung |
 |---|---|---|---|
 | 16.12. 12:36 | „… Noch mehr autatismen? Generell in der ganzen App? Prüf mal alles“ | A152 | [A152-AUTOMATIK/r1](anfragen/offen/A152-AUTOMATIK-r1.md); Pass-Entwurf 3 (Design) |
-| 16.12. 18:49 | „Ja das oben passt dann“ (Z266 erklärt) | E30-73 | Jeder eigenständige Zielaufenthalt zählt für R1 einmal, auch als Nebenort; Bau nach Teil 2 |
-| 16.12. 18:44, 18:59 (Bau-Strang) | „… gleich am Anfang bei der Analyse … das zu Hause vorschlagen und abfragen ob das zuhause stimmt und auch gleich zum Beispiel Eltern als zweites abfragen falls sinnvoll …“; „Soll Design machen ohne Entwurf.“ | E30-74 | Zuhause-Frage nach der ersten Analyse (A154): Design ohne Entwurf, Bau Datumsvorschlag und Kerntests; [A154-ZUHAUSE-SEIT/r1](anfragen/offen/A154-ZUHAUSE-SEIT-r1.md) |
 | 17.12. 15:20 (A159-Strang) | „Ja“ auf „Ein ‚Ja‘ heißt: alle 20 Punkte so umsetzen, wie sie hier stehen“ | E30-90 | A159: alle 20 Punkte samt den Regeln zu 3, 4, 5, 10, 11, 16 und 20 wie empfohlen; Reihenfolge in `sortly-review/a159-pruefung/UMSETZUNG.md` |
-| 17.12. 19:35, 19:36 (Fragen-Strang) | „Empfiehlst“; nach „Ja, ich empfehle bei beiden Karten ‚Ja, alle übernehmen‘ …“: „Passt“ | E30-91 | Regel-Fragen R1–R17 (ohne R13 und R14, die E30-90 entschied) und F-30 wie empfohlen (`sortly-review/a148-test/regelfragen-fuer-fuchs-2026-12-17.md`); F-30 ist eine Ausnahme von E30-21 |
-| 17.12. 19:36 (Fragen-Strang) | dasselbe „Passt“ | E30-92 | 22 Feinheiten der Punkte 1, 4, 5, 11, 12, 14, 16 und 17 wie empfohlen (`sortly-review/a159-sollwerte/feinheiten-fuer-fuchs-2026-12-17.md`) |
 | 17.12. 21:36 (Fragen-Strang) | Tipp „Nach den zwei Entwürfen“ | E30-93 | Atlas, Reisepass und Länderseite als Entwurf direkt nach den Entwürfen 3 und 10 |
 | 18.12. 04:58, 04:59 (Fragen-Strang) | „Neuer Film wird Standard“; Tipp „Satellit“ | E30-94 | A108 entschieden: der neue Reisefilm für alle, auf der Satellitenkarte; seit App-#187 in main |
 | 21.12. 21:40 (Fragen-Strang) | Tipp „Extra hoch, Prüfer auf max“ | E30-95 | Denkstufe: Stränge `xhigh`, Prüfungen max |
@@ -85,6 +81,11 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Ältere Zeilen wörtlic
 | 21.12. 23:15 (Design-Strang) | „Stelle das bitte erstmal ganz zurück und mach immer mit Städten. Es kann soviele Aufnahme Orte erfahren, wie für das Beste Ergebnis nötig ist“ | E30-98 | keine Städte-Frage mehr, immer Städtenamen über Apples Kartendienst; ersetzt E30-20 und A159 Punkt 3 |
 | 21.12. 23:22 (Fragen-Strang) | „Es wird Entwurf A“ | E30-100 | Startseite „Reisen“ und Reise-Seite bleiben in Entwurf A („Plakat“); Entwurf B und der Umschalter gehen raus |
 | 21.12. 23:27 (Strang „Prüfen, ob die Zufallstests reichen“) | Tipp „Ja, beides“ auf „Neuen Fehler beheben und danach den Dauertest umbauen?“ | E30-101 | erst die offenen Fehler Z330, Z326, Z327, Z313, dann den Dauertest umbauen: neue Arten von Mediatheken, scharfe Regeln auf allen echten Verläufen, je App-Stand ein Lauf; nie ein Tor (E30-49) |
+| 21.12. 23:38 (Design-Strang) | „Ja 1. aber das kommt später und kann zurückgestellt werden“ | E30-102 | Reisen an nur einen Ort bekommen später eine Fassung des neuen Films nach Tagen; zurückgestellt |
+| 21.12. 23:55 (Film-Strang) | „Nein, er soll schon genau sein. Wird später evtl gebaucht“ | E30-98, Nachtrag | der Film fragt Apples „Umsehen“ mit dem genauen Fotoort |
+| 22.12. 00:12 (Fragen-Strang) | Tipp „Ja, sie dürfen öffentlich sein“ | E30-103 | genau die neutralen Testaufnahmen aus der Liste von 00:08; vorher sucht ein Programm nach Menschen und Fuchs bestätigt den Ort |
+| 22.12. 00:31 (Fragen-Strang) | Tipp „Ja, nach den offenen Fehlern“ | E30-104 | Umstieg auf Xcode und iOS 27.3 nach Z302, Z330, Z326 und Z327, eigener PR |
+| 22.12. 00:35 (Fragen-Strang) | „Und nicht vergessen. Oracle läuft nur bis zum 06.01 . Wir sollten das so gut wie möglich ausnutzen. Genauso wie deepnote oder das andere . Chatgpt kann auch immer wieder kleinere oder mittel große Aufgaben übernehmen“ | E30-105 | Oracle: echte Foto-Verläufe vor alten Zufallstests. ChatGPT bekommt wieder kleine und mittlere Aufgaben ohne App-Code: [Liste](handoffs/claude-20261222-AUFGABEN-FUER-CHATGPT.md); lockert E30-79 |
 
 ### 1b Im ChatGPT-Chat gesagt (pflegt ChatGPT)
 
@@ -149,12 +150,10 @@ Index und Umzugsprüfung: `register.py index` / `register.py pruefen`. Wortlaut:
 
 ## 3 Was läuft, was ist gestoppt
 
-### 3a App und Claude (pflegt Claude; Stand 16.12.2026, 19:32)
+### 3a App und Claude (pflegt Claude; Stand 22.12.2026, 00:50)
 
-- App: main 4a55a102 (App-Code 2f32abce). Tagesbuild 77 grün (17:18Z); Build 78 nach Bau Teil 2. Neu: E30-74
-  Zuhause-Frage (Design), E30-75 Umfang von 1.0 nicht eingefroren, E30-76 „Warst du dabei?“ (A156). Linux: Läufe 1–21 =
-  480.000 Seeds, 6 Funde, alle behoben; Lauf 22 (580.001–660.000) seit 19:15. Es arbeiten Bau, Design und Fragen;
-  Sparplan-Karte offen.
+- App: main 9e302ad1 (mit #186, eine Zählung für Reisen, Länder und Städte). Tagesbuild nur für Fuchs läuft (50925747529).
+  Es arbeiten Bau, Design und Modellvergleich (E30-97). Oracle: Lauf #102, dann Aufräumen, dann die echten Verläufe.
 - [3a bis 16.12. 16:00 @8deede4](https://github.com/fuxinger/Albumist-Research/blob/8deede4/GEMEINSAM.md).
 
 ### 3b Research und ChatGPT (pflegt ChatGPT)
