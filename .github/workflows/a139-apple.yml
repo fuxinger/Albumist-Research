@@ -1,0 +1,54 @@
+name: A139 Apple-Arm
+
+# A139 klein (Plan research/a139/klein/PLAN.md, Fuchs 21.12.2026, E30-97): Apples Bilderkennung auf einem Mac über öffentliche
+# Bilder. Startet nur, wenn sich mac-auftrag.json auf dem Zweig des Strangs ändert, also bewusst und nur bei leerer
+# Mac-Warteschlange der App; die Bau-Strecke hat Vorrang. Ein Mac, feste Zeitgrenze, keine Schlüssel, keine Bilder im Ergebnis.
+on:
+  push:
+    branches: ['claude/project-thread-u1f2hv']
+    paths: ['research/a139/klein/mac-auftrag.json']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: a139-apple
+  cancel-in-progress: true
+
+jobs:
+  apple:
+    runs-on: xcode-27
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+        working-directory: research/a139/klein
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Werkzeug bauen
+        run: |
+          sudo xcode-select -s /Applications/Xcode_27.2.app
+          sw_vers; sysctl -n machdep.cpu.brand_string hw.ncpu; xcrun swift --version 2>&1 | head -1
+          xcrun swiftc -O -parse-as-library -swift-version 6 -target arm64-apple-macosx26.0 apple_arm.swift -o "$RUNNER_TEMP/apple_arm"
+      - name: Bilder laden
+        run: |
+          python3 -m venv "$RUNNER_TEMP/pil"
+          "$RUNNER_TEMP/pil/bin/pip" install -q pillow==12.3.0
+          "$RUNNER_TEMP/pil/bin/python3" bilder_holen.py "$(python3 -c 'import json; print(json.load(open("mac-auftrag.json"))["liste"])')" "$RUNNER_TEMP/bilder"
+      - name: Rechnen, wiederholen, vergleichen
+        run: |
+          cd "$RUNNER_TEMP"
+          ./apple_arm bilder erg/lauf1 3
+          ./apple_arm bilder erg/lauf2 3
+          ./apple_arm bilder erg/einzeln 1 0 50
+          python3 "$GITHUB_WORKSPACE/research/a139/klein/apple_vergleich.py" erg/lauf1 erg/lauf2 erg/einzeln | tee erg/vergleich.txt
+          cat erg/vergleich.txt >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: a139-apple-${{ github.run_id }}
+          path: ${{ runner.temp }}/erg
+          retention-days: 30
+          if-no-files-found: ignore
