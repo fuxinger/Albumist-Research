@@ -1,0 +1,154 @@
+{
+  "newly_caught": [
+    "B7-01",
+    "B7-02",
+    "B7-05",
+    "B7-06",
+    "B7-09",
+    "B7-10",
+    "B7-27",
+    "B7-29",
+    "B7-30"
+  ],
+  "runs": {
+    "50039018103": {
+      "abnormal": [],
+      "parts": [
+        {
+          "artifact_id": 17115964183,
+          "control_exit": 0,
+          "part": 2,
+          "pin": "38d477b0528beb907a89c3a6d3125798bf37b6a2",
+          "sha256": "88234dc8f4524ece94ab5ba9e01b155868d8050e6197434f11262feaa69751c5"
+        },
+        {
+          "artifact_id": 17115190019,
+          "control_exit": 0,
+          "part": 0,
+          "pin": "38d477b0528beb907a89c3a6d3125798bf37b6a2",
+          "sha256": "5f157ccfa1548e9b5bcfc89e85a52863f050eed8594c03bc9b784c36ac0407be"
+        },
+        {
+          "artifact_id": 17114023373,
+          "control_exit": 0,
+          "part": 1,
+          "pin": "38d477b0528beb907a89c3a6d3125798bf37b6a2",
+          "sha256": "a1f948ffbb02d0711c5a9a1ae93a82688309107ffd1928b47bb26c9fa0280f08"
+        }
+      ],
+      "primary_caught": [
+        "B7-04",
+        "B7-07",
+        "B7-08",
+        "B7-11",
+        "B7-12",
+        "B7-13",
+        "B7-14",
+        "B7-15",
+        "B7-16",
+        "B7-17",
+        "B7-18",
+        "B7-19",
+        "B7-20",
+        "B7-21",
+        "B7-22",
+        "B7-23",
+        "B7-24",
+        "B7-25",
+        "B7-26",
+        "B7-28"
+      ],
+      "primary_survived": [
+        "B7-01",
+        "B7-02",
+        "B7-03",
+        "B7-05",
+        "B7-06",
+        "B7-09",
+        "B7-10",
+        "B7-27",
+        "B7-29",
+        "B7-30"
+      ],
+      "random_only": [
+        "B7-07"
+      ],
+      "reserve_caught": [
+        "B7-R01",
+        "B7-R02",
+        "B7-R03",
+        "B7-R04"
+      ]
+    },
+    "50066746274": {
+      "abnormal": [],
+      "parts": [
+        {
+          "artifact_id": 17132061158,
+          "control_exit": 0,
+          "part": 0,
+          "pin": "ec2fad0cab6e67eb2448aa2525c07c7a9d59a5f2",
+          "sha256": "9df5dee70c01265af50f464f3761794fadcd01f54d04fb6202603d263830354a"
+        },
+        {
+          "artifact_id": 17131160729,
+          "control_exit": 0,
+          "part": 2,
+          "pin": "ec2fad0cab6e67eb2448aa2525c07c7a9d59a5f2",
+          "sha256": "5a11c081481e04b64e9c66c88c9a563c49d037c093cba6bfbde044bf807c8020"
+        },
+        {
+          "artifact_id": 17128457827,
+          "control_exit": 0,
+          "part": 1,
+          "pin": "ec2fad0cab6e67eb2448aa2525c07c7a9d59a5f2",
+          "sha256": "7747b5f080549013abefbc4613eba22298aaa3e8445ef62929a7b343c199d3dc"
+        }
+      ],
+      "primary_caught": [
+        "B7-01",
+        "B7-02",
+        "B7-04",
+        "B7-05",
+        "B7-06",
+        "B7-07",
+        "B7-08",
+        "B7-09",
+        "B7-10",
+        "B7-11",
+        "B7-12",
+        "B7-13",
+        "B7-14",
+        "B7-15",
+        "B7-16",
+        "B7-17",
+        "B7-18",
+        "B7-19",
+        "B7-20",
+        "B7-21",
+        "B7-22",
+        "B7-23",
+        "B7-24",
+        "B7-25",
+        "B7-26",
+        "B7-27",
+        "B7-28",
+        "B7-29",
+        "B7-30"
+      ],
+      "primary_survived": [
+        "B7-03"
+      ],
+      "random_only": [
+        "B7-07"
+      ],
+      "reserve_caught": [
+        "B7-R01",
+        "B7-R02",
+        "B7-R03",
+        "B7-R04"
+      ]
+    }
+  },
+  "schema": "a148-b7-artifact-review/1"
+}
