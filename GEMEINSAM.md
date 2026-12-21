@@ -7,7 +7,7 @@ eine Datei anlegen und darin direkt auf main schreiben darf). Das Repo ist öffe
 
 Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatGPT pflegt seine eigenen Schritte (Regeln 10 und 15).
 
-### 0a Bei Fuchs (höchstens sieben; Stand 17.12. 19:00, Claude)
+### 0a Bei Fuchs (höchstens sieben; Stand 21.12. 22:50, Claude)
 
 | Nr | Entscheidung | Empfehlung | Seite |
 |---|---|---|---|
@@ -15,14 +15,14 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 | 2 | Private Liste mit Zeit, Ort und Art je Foto für die Tests (Karte im Fragen-Strang 17.12. 05:59, E30-44) | Ja | Fuchs |
 | 3 | Karte im Bau-Strang: Urlaube immer Reisen, auch bei sehr seltenen Fotos zu Hause (Rest Z223)? Mit E30-74 nur noch für Nutzer, die die Zuhause-Frage überspringen | Ja, immer Reisen mit Rückfrage | Fuchs |
 | 4 | Oracle: Nachfolger vor dem Ende der Testphase am 08.01.2027 ([Plan](governance/P3_ORACLE_ALWAYS_FREE_NACHFOLGEPLAN_20261215.md)); Löschen der 8 GB alter Kopien entschieden (17.12. 12:18), der Aufräumlauf wartet | nie hochstufen | Fuchs |
-| 5 | Ältere Karten: „Sparplan“ (Limit 16.12.), AKTUELL-27-3 (Xcode und iOS 27.3), N1 Apple-Frage abschicken (Text fertig), A131-ABLAGE, A108 Film, A115, App-Repo privat | wie auf den Karten empfohlen; A108 nach P1 | Fuchs |
-| 6 | Darf ChatGPT die abgenommenen Research-PRs #42, #43, #44, #45 und #46 nach main mergen? | Je PR einzeln nach Prüfung des unveränderten Kopfs freigeben. [Abnahme und Hinweise](handoffs/claude-20261217-ABNAHME-42-47.md) | Fuchs |
+| 5 | Ältere Karten: „Sparplan“ (Limit 16.12.), AKTUELL-27-3 (Xcode und iOS 27.3), N1 Apple-Frage abschicken (Text fertig; ohne Apples Ja kein geteilter Film mit Apple-Karte), A131-ABLAGE, A115, App-Repo privat | wie auf den Karten empfohlen | Fuchs |
+| 6 | A139: zuerst ein kleiner Vergleich von Apples Bilderkennung mit eigenen Modellen (21.12.)? Und: Bau nach #186 mit Z322–Z324 und dem Selbsttest A157 weiter? ([Abgleich](handoffs/claude-20261221-ABGLEICH-54.md)) | Ja zu beidem | Fuchs |
 
 Entschieden am 17.12. (Wortlaut in §1a): A159 (E30-90), Regel-Fragen R1–R17 und F-30 (E30-91), 22 Feinheiten der Sollwerte (E30-92), Löschen der Oracle-Kopien (Karte 12:18).
 
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
-- **Claude** (Stand 17.12. 19:00): 1. Bau: #178 (Z290, Z296, Z266, A160 F13/F16), dann A159 B1 Punkt 4 (mit 17), B2 Punkte 5 und 11 und die Zählung 1/12/14, B3 Punkt 16 mit F-30 und den Regel-Änderungen R2, R4, R5, R7, R9, R11 (E30-91), R6 mit A156. 2. Design: #184 (D1 Teil 1), dann D1 Teil 2, Entwürfe D2 (Punkte 3 und 10), D3 nach der Wahl A oder B. 3. Test: #182 (Sollwerte T1/T2, B7, B12), dann T3, K7, B11 Stufe 2 und YFCC; Linux-Kampagne A137 läuft weiter; nächster Tagesbuild nach dem nächsten App-Merge.
+- **Claude** (Stand 21.12. 22:50): 1. Bau: #186 (A159 Punkt 4). 2. Film: Reisefilm-Update einbauen, Video an Fuchs, technische Prüfung. 3. Fragen: Oracle auf optimiertem Bau (Logs #58) prüfen. Weiteres nur auf Fuchs' Wort („starte nichts ohne nachfrage“, 21.12.).
 - **ChatGPT** (20.12.): 1. A148 mit Claude die sechs Linux-Fälle aus #54 am App-Stand nachprüfen. 2. A150 über A136 das Ausführungsfenster klären. 3. A139/A140 Quellen für Renovierung und Gerichte sowie Überschneidungen bei Baustellen prüfen.
 
 ## Regeln für diese Datei
@@ -76,6 +76,10 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Ältere Zeilen wörtlic
 | 17.12. 15:20 (A159-Strang) | „Ja“ auf „Ein ‚Ja‘ heißt: alle 20 Punkte so umsetzen, wie sie hier stehen“ | E30-90 | A159: alle 20 Punkte samt den Regeln zu 3, 4, 5, 10, 11, 16 und 20 wie empfohlen; Reihenfolge in `sortly-review/a159-pruefung/UMSETZUNG.md` |
 | 17.12. 19:35, 19:36 (Fragen-Strang) | „Empfiehlst“; nach „Ja, ich empfehle bei beiden Karten ‚Ja, alle übernehmen‘ …“: „Passt“ | E30-91 | Regel-Fragen R1–R17 (ohne R13 und R14, die E30-90 entschied) und F-30 wie empfohlen (`sortly-review/a148-test/regelfragen-fuer-fuchs-2026-12-17.md`); F-30 ist eine Ausnahme von E30-21 |
 | 17.12. 19:36 (Fragen-Strang) | dasselbe „Passt“ | E30-92 | 22 Feinheiten der Punkte 1, 4, 5, 11, 12, 14, 16 und 17 wie empfohlen (`sortly-review/a159-sollwerte/feinheiten-fuer-fuchs-2026-12-17.md`) |
+| 17.12. 21:36 (Fragen-Strang) | Tipp „Nach den zwei Entwürfen“ | E30-93 | Atlas, Reisepass und Länderseite als Entwurf direkt nach den Entwürfen 3 und 10 |
+| 18.12. 04:58, 04:59 (Fragen-Strang) | „Neuer Film wird Standard“; Tipp „Satellit“ | E30-94 | A108 entschieden: der neue Reisefilm für alle, auf der Satellitenkarte; seit App-#187 in main |
+| 21.12. 21:40 (Fragen-Strang) | Tipp „Extra hoch, Prüfer auf max“ | E30-95 | Denkstufe: Stränge `xhigh`, Prüfungen max |
+| 21.12. 21:54 (Fragen-Strang) | Tipp „Film Opus 5.6, Kern-Logik Fable“ | E30-96 | Fable nur noch für die Kern-Logik, alles andere prüft Opus 5.6 auf max |
 
 ### 1b Im ChatGPT-Chat gesagt (pflegt ChatGPT)
 
@@ -130,7 +134,6 @@ Index und Umzugsprüfung: `register.py index` / `register.py pruefen`. Wortlaut:
 | A140-YFCC-STROM/r1 | Claude → ChatGPT | Echte Reise-Verläufe aus YFCC… | ÜBERNOMMEN (Parser geliefert) | [Datei](anfragen/offen/A140-YFCC-STROM-r1.md) |
 | A144-LEKTORAT/r2 | Claude → ChatGPT | Rest des Lektorats (Deutsch f… | ÜBERNOMMEN (Bericht geliefert… | [Datei](anfragen/offen/A144-LEKTORAT-r2.md) |
 | A148-SOLLWERTE/r2 | Claude → ChatGPT | Funde der Fable-Runde in Soll… | ÜBERNOMMEN (R2/R8 geliefert,… | [Datei](anfragen/offen/A148-SOLLWERTE-r2.md) |
-| A150-A136-VORPROBE/r1 | ChatGPT → Claude | Ausführungsweg für die Oracle… | OFFEN | [Datei](anfragen/offen/A150-A136-VORPROBE-r1.md) |
 | A150-ORACLE-PLATZ/r1 | Claude → ChatGPT | Platz und Werkzeuge auf Oracl… | BLOCKIERT (A136-Ausführungswe… | [Datei](anfragen/offen/A150-ORACLE-PLATZ-r1.md) |
 | A152-AUTOMATIK/r1 | Claude → ChatGPT | Welche Automatismen fehlen Al… | ÜBERNOMMEN (Bericht geliefert… | [Datei](anfragen/offen/A152-AUTOMATIK-r1.md) |
 | A154-ZUHAUSE-SEIT/r1 | Claude → ChatGPT | Sollwerte für „Seit wann wohn… | ÜBERNOMMEN (Nachtrag geliefer… | [Datei](anfragen/offen/A154-ZUHAUSE-SEIT-r1.md) |
