@@ -15,8 +15,8 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 | 2 | Private Liste mit Zeit, Ort und Art je Foto für die Tests (Karte im Fragen-Strang 17.12. 05:59, E30-44) | Ja | Fuchs |
 | 3 | Karte im Bau-Strang: Urlaube immer Reisen, auch bei sehr seltenen Fotos zu Hause (Rest Z223)? Mit E30-74 nur noch für Nutzer, die die Zuhause-Frage überspringen | Ja, immer Reisen mit Rückfrage | Fuchs |
 | 4 | Oracle: Nachfolger vor dem Ende der Testphase am 08.01.2027 ([Plan](governance/P3_ORACLE_ALWAYS_FREE_NACHFOLGEPLAN_20261215.md)); Löschen der 8 GB alter Kopien entschieden (17.12. 12:18), der Aufräumlauf wartet | nie hochstufen | Fuchs |
-| 5 | Ältere Karten: „Sparplan“ (Limit 16.12.), AKTUELL-27-3 (Xcode und iOS 27.3), N1 Apple-Frage abschicken (Text fertig; ohne Apples Ja kein geteilter Film mit Apple-Karte), A131-ABLAGE, A115, App-Repo privat | wie auf den Karten empfohlen | Fuchs |
-| 6 | A139: zuerst ein kleiner Vergleich von Apples Bilderkennung mit eigenen Modellen (21.12.)? Und: Bau nach #186 mit Z326–Z328 und dem Selbsttest A157 weiter? ([Abgleich](handoffs/claude-20261221-ABGLEICH-54.md)) | Ja zu beidem | Fuchs |
+| 5 | Ältere Karten: „Sparplan“ (Limit 16.12.), AKTUELL-27-3 (Xcode und iOS 27.3), A131-ABLAGE, A115, App-Repo privat | wie auf den Karten empfohlen | Fuchs |
+| 6 | Selbsttest auf dem iPhone (A157): zuerst nur Zahlen im Diagnosebericht oder gleich mit einer Liste verdächtiger Reisen zum Antippen? | zuerst nur Zahlen | Fuchs |
 
 Entschieden am 17.12. (Wortlaut in §1a): A159 (E30-90), Regel-Fragen R1–R17 und F-30 (E30-91), 22 Feinheiten der Sollwerte (E30-92), Löschen der Oracle-Kopien (Karte 12:18).
 
@@ -80,6 +80,9 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Ältere Zeilen wörtlic
 | 18.12. 04:58, 04:59 (Fragen-Strang) | „Neuer Film wird Standard“; Tipp „Satellit“ | E30-94 | A108 entschieden: der neue Reisefilm für alle, auf der Satellitenkarte; seit App-#187 in main |
 | 21.12. 21:40 (Fragen-Strang) | Tipp „Extra hoch, Prüfer auf max“ | E30-95 | Denkstufe: Stränge `xhigh`, Prüfungen max |
 | 21.12. 21:54 (Fragen-Strang) | Tipp „Film Opus 5.6, Kern-Logik Fable“ | E30-96 | Fable nur noch für die Kern-Logik, alles andere prüft Opus 5.6 auf max |
+| 21.12. 22:42, 22:44 (Fragen-Strang) | „Ja“; „Und oben 3 und 4 passt auch“ | A157, Z326–Z328 | Der Bau behebt nach App-#186 die roten Zufallstests (Z326, Z327, Testfehler Z328) und baut danach den Selbsttest A157 |
+| 21.12. 22:43, 22:45 (Fragen-Strang) | „Und ja zum modelltest. Aber auf Profi Niveau“; „Modelltest natürlich voll auf Reisen ausgerichtet und auf alles andere was wir brauchen“ | E30-97 | kleiner Vergleich von Apples Bilderkennung mit eigenen Modellen nach dem [Plan](research/a139/klein/PLAN.md), eigener Strang; keine App-Änderung |
+| 21.12. 22:43 (Fragen-Strang) | leitet Apples Antwort zu N1 weiter | N1 | Apple gibt vorab keine Zusage und prüft erst bei der Einreichung. Ohne schriftliches Ja gilt: kein geteilter Film mit Apples Karte; der Film in der App bleibt auf der Satellitenkarte |
 
 ### 1b Im ChatGPT-Chat gesagt (pflegt ChatGPT)
 
