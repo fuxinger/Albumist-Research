@@ -23,7 +23,7 @@ def rows(root, name):
         yield from csv.DictReader(stream)
 
 
-def split_counts(labels, boxes, metadata, split, names):
+def split_counts(labels, boxes, metadata, split, names, *, diagnostic=None):
     # Apply the box filter to the union, independently of r6's per-label sets.
     blocked = {r['ImageID'] for r in boxes if names[r['LabelName']] in PEOPLE}
     sets = {n: set() for n in DISH | PEOPLE | {'food', 'dish'}}
@@ -44,8 +44,13 @@ def split_counts(labels, boxes, metadata, split, names):
     if food & food_negative:
         raise ValueError('conflicting Food labels')
     records = {}
+    profiles = set()
     for r in metadata:
         key = r['ImageID']
+        if diagnostic is not None:
+            if r['Subset'] != split or not r['AuthorProfileURL'].strip():
+                raise ValueError('incomplete profile frame')
+            profiles.add(r['AuthorProfileURL'])
         if key not in selected:
             continue
         if key in records or r['Subset'] != split or r['License'] != BY2 or not all(
@@ -55,6 +60,9 @@ def split_counts(labels, boxes, metadata, split, names):
         records[key] = (r['AuthorProfileURL'], r['OriginalMD5'])
     if records.keys() != selected:
         raise ValueError('missing provenance')
+    if diagnostic is not None:
+        diagnostic.update(profiles=profiles, people=selected & people, negative=selected & food_negative,
+                          positive=selected & food)
     return records, dict(unique=len(selected), food_total=len(food), also_food=len(selected & food),
                          food_negative=len(selected & food_negative),
                          food_unknown=len(selected - food - food_negative),
@@ -77,6 +85,26 @@ def summarize(groups):
                 qualified_groups=None)
 
 
+def separation(groups, flags):
+    """Describe overlap on the pinned sources. Does not select a representative or a split."""
+    shared = flags[0]['profiles'] & flags[1]['profiles']
+    out = {}
+    reduced = []
+    for name, records, f in zip(('validation', 'test'), groups, flags, strict=True):
+        held = f['people'] | f['negative']
+        remaining = records.keys() - held
+        reduced.append({k: records[k] for k in remaining})
+        isolated = {i for i in remaining if records[i][0] not in shared}
+        out[name] = dict(both_flags=len(f['people'] & f['negative']), flagged=len(held),
+                         remaining=len(remaining), remaining_food_positive=len(remaining & f['positive']),
+                         exclusive_candidates=len(isolated),
+                         exclusive_profiles=len({records[i][0] for i in isolated}))
+
+    out['after_flags'] = summarize(reduced)
+    out['shared_profiles_full_source'] = len(shared)
+    return out
+
+
 def verify(root, *, metadata=False):
     pins = PINS | METADATA if metadata else PINS
     for name, digest in pins.items():
@@ -90,14 +118,15 @@ def audit(root):
     names = {r['LabelName']: r['DisplayName'].casefold() for r in rows(root, CLASS)}
     if not (DISH | PEOPLE | {'food', 'dish'}) <= set(names.values()):
         raise ValueError('missing classes')
-    groups, results = [], {}
+    groups, results, flags = [], {}, []
     for split, short in [('validation', 'val'), ('test', 'test')]:
+        flags.append({})
         group, results[split] = split_counts(
             rows(root, f'oidv7-{short}-annotations-human-imagelabels.csv'),
             rows(root, f'{split}-annotations-bbox.csv'),
-            rows(root, f'{split}-images-with-rotation.csv'), split, names)
+            rows(root, f'{split}-images-with-rotation.csv'), split, names, diagnostic=flags[-1])
         groups.append(group)
-    return {**results, **summarize(groups)}
+    return {**results, **summarize(groups), 'separation': separation(groups, flags)}
 
 
 if __name__ == '__main__':
