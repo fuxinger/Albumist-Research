@@ -1,25 +1,22 @@
 #!/usr/bin/env python3
-"""A139 klein: die eigenen Modelle auf Kaggle (GPU, ohne Kosten) über dieselbe Bildliste rechnen wie Apple.
+"""A139 klein: die eigenen Modelle über dieselben vorbereiteten Bilder rechnen wie Apple (GitHub-Linux, ohne Kosten; mit GPU auch Kaggle).
 
-Bilder lädt bilder_holen.py mit fester Pillow-Fassung in einem eigenen Prozess; seine Prüfsummen belegen, dass jeder Teilnehmer
-dieselben Bildpunkte sieht. Je Modell: Bild-Vektoren (und Text-Vektoren der Anfragen aus texte.json), Zeit, Fassung, Prüfsumme
-der Gewichte und des Lizenztexts. Ein Modell, dessen Lizenztext nicht der geprüften Fassung entspricht, rechnet nicht.
+Eingabe ist der Ordner von bilder_holen.py; seine Prüfsummen belegen, dass jeder Teilnehmer dieselben Bildpunkte sieht. Je Modell:
+Bild-Vektoren (und Text-Vektoren aus texte.json), Zeit, Fassung, Prüfsumme der Gewichte und des Lizenztexts. Ein Modell, dessen
+Lizenztext nicht der geprüften Fassung entspricht, rechnet nicht.
 
-Aufruf: python3 modelle.py <liste.tsv> <Ausgabeordner> [Modell ...]
+Aufruf: python3 modelle.py <Bilderordner> <Ausgabeordner> [Modell ...]
 """
-import csv, hashlib, json, subprocess, sys, time
+import csv, hashlib, json, sys, time
 from pathlib import Path
 
 HIER = Path(__file__).resolve().parent
-PILLOW = "12.3.0"
 # Name: (Art, Hugging-Face-Ablage, feste Fassung, Datei der Lizenz, erlaubte Prüfsummen des Lizenztexts)
 MODELLE = {
     "siglip2": ("transformers", "google/siglip2-base-patch16-224", "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2", "README.md",
                 {"39ac3705d62af9ffa1a14675b8ccb220a75f2d81acd530e564a3b1e3dfe418d8"}),
     "dinov2": ("dino", "facebook/dinov2-small", "ed25f3a31f01632728cabb09d1542f84ab7b0056", "README.md",
                {"4c20dca454a8e5c670e8de5c7e6040f512aeca5438516f7623eedc4e3b00599c"}),
-    "mobileclip": ("open_clip", "apple/MobileCLIP-S2-OpenCLIP", None, "LICENSE",
-                   {"a94a7a9c59509751580a31fa1ab3b418a97b01304549d382b8b96ca8fa85a179"}),
     "pe": ("open_clip", "timm/PE-Core-S-16-384", None, "README.md", set()),
 }
 
@@ -32,30 +29,13 @@ def summe(pfad):
     return h.hexdigest()
 
 
-def pip(*was):
-    subprocess.run([sys.executable, "-m", "pip", "install", "-q", *was], check=True)
-
-
-def bilder(liste, ordner):
-    ziel = Path("/tmp/a139-pillow")
-    pip("--target", str(ziel), f"pillow=={PILLOW}")
-    lauf = subprocess.run([sys.executable, str(HIER / "bilder_holen.py"), str(liste), str(ordner), "24"],
-                          env={"PYTHONPATH": str(ziel), "PATH": "/usr/bin:/bin"}, capture_output=True, text=True)
-    print(lauf.stdout[-3000:], lauf.stderr[-2000:], flush=True)
-    if lauf.returncode:
-        raise SystemExit("Bilder fehlen")
-    with open(ordner / "liste.tsv", newline="") as f:
-        return [z["id"] for z in csv.DictReader(f, delimiter="\t")]
-
-
 def main():
-    liste, aus = Path(sys.argv[1]), Path(sys.argv[2])
+    ordner, aus = Path(sys.argv[1]), Path(sys.argv[2])
     gewuenscht = sys.argv[3:] or list(MODELLE)
     aus.mkdir(parents=True, exist_ok=True)
-    ordner = Path("/tmp/a139-bilder")
-    ids = bilder(liste, ordner)
+    with open(ordner / "liste.tsv", newline="") as f:
+        ids = [z["id"] for z in csv.DictReader(f, delimiter="\t")]
     (aus / "liste.tsv").write_bytes((ordner / "liste.tsv").read_bytes())
-    pip("open_clip_torch")
     import numpy as np
     import torch
     from huggingface_hub import HfApi, snapshot_download
@@ -63,7 +43,8 @@ def main():
     geraet = "cuda" if torch.cuda.is_available() else "cpu"
     texte = json.loads((HIER / "texte.json").read_text())
     saetze = [s for thema in texte.values() for s in thema]
-    bericht = {"torch": torch.__version__, "geraet": torch.cuda.get_device_name(0) if geraet == "cuda" else "cpu", "bilder": len(ids), "modelle": {}}
+    import open_clip, transformers
+    bericht = {"torch": torch.__version__, "transformers": transformers.__version__, "open_clip": open_clip.__version__, "geraet": torch.cuda.get_device_name(0) if geraet == "cuda" else "cpu", "bilder": len(ids), "modelle": {}}
     for name in gewuenscht:
         art, ablage, fassung, lizenzdatei, erlaubt = MODELLE[name]
         info = bericht["modelle"][name] = {"ablage": ablage}
@@ -91,7 +72,6 @@ def main():
                         [x.lower() for x in s], padding="max_length", max_length=64, truncation=True, return_tensors="pt").items() if k == "input_ids"})
                     info["skala"] = [float(modell.logit_scale.exp()), float(modell.logit_bias)]
             else:
-                import open_clip
                 modell, _, vor = open_clip.create_model_and_transforms(f"local-dir:{pfad}")
                 modell = modell.eval().to(geraet)
                 tok = open_clip.get_tokenizer(f"local-dir:{pfad}")

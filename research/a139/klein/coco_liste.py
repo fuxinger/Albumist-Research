@@ -23,6 +23,8 @@ THEMEN = {
     "autos": ({3}, .01, {6, 8}), "motorraeder": ({4}, .01, set()), "fahrraeder": ({2}, .01, set()),
     "blumen": ({119}, .03, {64, 86, 142, 122}),
 }
+# Klassen, die Text tragen: ohne sie ist ein Bild ein Gegenbeispiel für die Störer (Stoppschild, Bildschirme, Telefon, Buch, Banner, Pappe, Papier)
+MIT_TEXT = [13, 72, 73, 77, 84, 92, 100, 139]
 EINTRAG = re.compile(rb'"area": ([0-9.e+-]+), ?"iscrowd": \d, ?"image_id": (\d+), ?"bbox": \[[^\]]*\], ?"category_id": (\d+)')
 
 
@@ -58,7 +60,7 @@ def main():
         wahr[a >= mindest, k] = 1
         wahr[(a == 0) & (anteil[:, sorted(stoert)].sum(1) == 0 if stoert else True), k] = 0
     np.savez_compressed(ziel, ids=ids[ok], val=np.array([bilder[i][0] == "val" for i in ids])[ok],
-                        lizenz=np.array([bilder[i][1] for i in ids])[ok], wahr=wahr[ok], themen=list(THEMEN))
+                        lizenz=np.array([bilder[i][1] for i in ids])[ok], wahr=wahr[ok], themen=list(THEMEN), textfrei=anteil[ok][:, MIT_TEXT].sum(1) == 0)
     print("Bilder gesamt", len(ids), "ohne Flächen-Angaben", int((~mit_stuff).sum()), "Lizenz erlaubt", int(ok.sum()),
           "davon val", int((ok & np.array([bilder[i][0] == "val" for i in ids])).sum()))
     for k, name in enumerate(THEMEN):

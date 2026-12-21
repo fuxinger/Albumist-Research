@@ -80,7 +80,7 @@ def main():
     for nummer, (_, g, liste) in enumerate(kandidaten[:konten_ziel], 1):
         z = alles[g]
         r = min(liste, key=lambda x: los("reise", int(z["foto"][x[0]])))
-        teil = "pruef" if nummer % 2 == 0 else "entwicklung"
+        teil = "entwicklung" if nummer % 2 and nummer < 200 else "pruef"  # 100 Konten Entwicklung, 200 Prüfteil
         gezogen = sorted(r, key=lambda i: los("foto", int(z["foto"][i])))[:JE_REISE]
         benutzt = set(gezogen)
         for i in gezogen:

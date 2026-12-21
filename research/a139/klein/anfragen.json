@@ -1,0 +1,562 @@
+{
+ "hinweis": "30 Suchen, je deutsch und englisch, festgelegt vor der Beschriftung des Prüfteils. app = was QueryParser/SearchLexicon (App e049e6e) aus den Wörtern macht.",
+ "app_themen": {
+  "meer": {
+   "kategorien": [
+    "nature.sea"
+   ],
+   "labels": [
+    "ocean",
+    "shore",
+    "beach"
+   ]
+  },
+  "strand": {
+   "kategorien": [],
+   "labels": [
+    "beach",
+    "shore",
+    "sandcastle",
+    "sunbathing"
+   ]
+  },
+  "berge": {
+   "kategorien": [
+    "nature.mountain"
+   ],
+   "labels": [
+    "mountain",
+    "hill",
+    "cliff",
+    "glacier"
+   ]
+  },
+  "seen": {
+   "kategorien": [
+    "nature.lake"
+   ],
+   "labels": [
+    "lake"
+   ]
+  },
+  "wald": {
+   "kategorien": [
+    "nature.forest"
+   ],
+   "labels": [
+    "forest",
+    "jungle"
+   ]
+  },
+  "sonne": {
+   "kategorien": [
+    "nature.sunset"
+   ],
+   "labels": [
+    "sunset_sunrise"
+   ]
+  },
+  "sehen": {
+   "kategorien": [
+    "misc.landmark",
+    "misc.architecture"
+   ],
+   "labels": []
+  },
+  "denkmal": {
+   "kategorien": [],
+   "labels": [
+    "monument",
+    "statue",
+    "obelisk"
+   ]
+  },
+  "archi": {
+   "kategorien": [
+    "misc.architecture"
+   ],
+   "labels": [
+    "building"
+   ]
+  },
+  "kunst": {
+   "kategorien": [
+    "misc.art"
+   ],
+   "labels": [
+    "painting",
+    "graffiti"
+   ]
+  },
+  "essen": {
+   "kategorien": [
+    "food.dish",
+    "food.restaurant"
+   ],
+   "labels": []
+  },
+  "boote": {
+   "kategorien": [
+    "vehicle.boat"
+   ],
+   "labels": [
+    "watercraft"
+   ]
+  },
+  "flug": {
+   "kategorien": [
+    "vehicle.airplane"
+   ],
+   "labels": [
+    "airplane",
+    "aircraft",
+    "airshow"
+   ]
+  },
+  "zug": {
+   "kategorien": [
+    "vehicle.train"
+   ],
+   "labels": []
+  },
+  "hund": {
+   "kategorien": [
+    "animal.dog"
+   ],
+   "labels": [
+    "dog"
+   ]
+  },
+  "vogel": {
+   "kategorien": [
+    "animal.bird"
+   ],
+   "labels": [
+    "bird",
+    "bird_other",
+    "parrot",
+    "gull",
+    "swan",
+    "hummingbird",
+    "sparrow",
+    "pigeon",
+    "dove",
+    "owl",
+    "eagle",
+    "raven",
+    "heron",
+    "stork",
+    "pelican",
+    "penguin",
+    "flamingo",
+    "peacock",
+    "puffin",
+    "toucan",
+    "woodpecker",
+    "cockatoo",
+    "parakeet",
+    "ostrich"
+   ]
+  },
+  "auto": {
+   "kategorien": [
+    "vehicle.car"
+   ],
+   "labels": [
+    "car",
+    "automobile",
+    "sportscar",
+    "convertible",
+    "suv",
+    "jeep",
+    "limousine"
+   ]
+  },
+  "fahrrad": {
+   "kategorien": [
+    "vehicle.bicycle"
+   ],
+   "labels": [
+    "bicycle",
+    "cycling"
+   ]
+  },
+  "blumen": {
+   "kategorien": [
+    "nature.flower"
+   ],
+   "labels": [
+    "flower",
+    "flower_other",
+    "blossom",
+    "rose",
+    "tulip",
+    "sunflower",
+    "daisy",
+    "orchid",
+    "lily",
+    "dahlia",
+    "daffodil",
+    "bouquet",
+    "flower_arrangement"
+   ]
+  },
+  "schild": {
+   "kategorien": [],
+   "labels": [
+    "sign",
+    "street_sign",
+    "warning_sign"
+   ]
+  }
+ },
+ "anfragen": [
+  {
+   "de": "Meer",
+   "en": "sea",
+   "ja": [
+    "meer"
+   ],
+   "nein": [],
+   "app": [
+    "meer"
+   ]
+  },
+  {
+   "de": "Strand mit Menschen",
+   "en": "people at the beach",
+   "ja": [
+    "meer",
+    "mensch"
+   ],
+   "nein": [],
+   "app": [
+    "strand"
+   ]
+  },
+  {
+   "de": "Meer ohne Menschen",
+   "en": "sea without people",
+   "ja": [
+    "meer"
+   ],
+   "nein": [
+    "mensch"
+   ],
+   "app": [
+    "meer"
+   ]
+  },
+  {
+   "de": "Berge",
+   "en": "mountains",
+   "ja": [
+    "berge"
+   ],
+   "nein": [],
+   "app": [
+    "berge"
+   ]
+  },
+  {
+   "de": "Bergsee",
+   "en": "mountain lake",
+   "ja": [
+    "berge",
+    "seen"
+   ],
+   "nein": [],
+   "app": [
+    "seen"
+   ]
+  },
+  {
+   "de": "Wandern in den Bergen",
+   "en": "person in the mountains",
+   "ja": [
+    "berge",
+    "mensch"
+   ],
+   "nein": [],
+   "app": [
+    "berge"
+   ]
+  },
+  {
+   "de": "See",
+   "en": "lake",
+   "ja": [
+    "seen"
+   ],
+   "nein": [],
+   "app": [
+    "seen"
+   ]
+  },
+  {
+   "de": "Haus am See",
+   "en": "house by a lake",
+   "ja": [
+    "seen",
+    "archi"
+   ],
+   "nein": [],
+   "app": [
+    "seen"
+   ]
+  },
+  {
+   "de": "Wald",
+   "en": "forest",
+   "ja": [
+    "wald"
+   ],
+   "nein": [],
+   "app": [
+    "wald"
+   ]
+  },
+  {
+   "de": "Sonnenuntergang",
+   "en": "sunset",
+   "ja": [
+    "sonne"
+   ],
+   "nein": [],
+   "app": [
+    "sonne"
+   ]
+  },
+  {
+   "de": "Sonnenuntergang am Meer",
+   "en": "sunset by the sea",
+   "ja": [
+    "sonne",
+    "meer"
+   ],
+   "nein": [],
+   "app": [
+    "sonne",
+    "meer"
+   ]
+  },
+  {
+   "de": "Sehenswürdigkeiten",
+   "en": "landmarks",
+   "ja": [
+    "sehen"
+   ],
+   "nein": [],
+   "app": [
+    "sehen"
+   ]
+  },
+  {
+   "de": "Wir vor einer Sehenswürdigkeit",
+   "en": "person in front of a landmark",
+   "ja": [
+    "sehen",
+    "mensch"
+   ],
+   "nein": [],
+   "app": [
+    "sehen"
+   ]
+  },
+  {
+   "de": "Statue oder Denkmal",
+   "en": "statue or monument",
+   "ja": [
+    "sehen",
+    "kunst"
+   ],
+   "nein": [],
+   "app": [
+    "denkmal"
+   ]
+  },
+  {
+   "de": "Gebäude",
+   "en": "building",
+   "ja": [
+    "archi"
+   ],
+   "nein": [],
+   "app": [
+    "archi"
+   ]
+  },
+  {
+   "de": "Gebäude in den Bergen",
+   "en": "building in the mountains",
+   "ja": [
+    "archi",
+    "berge"
+   ],
+   "nein": [],
+   "app": [
+    "archi",
+    "berge"
+   ]
+  },
+  {
+   "de": "Kunst",
+   "en": "art",
+   "ja": [
+    "kunst"
+   ],
+   "nein": [],
+   "app": [
+    "kunst"
+   ]
+  },
+  {
+   "de": "Essen",
+   "en": "food",
+   "ja": [
+    "essen"
+   ],
+   "nein": [],
+   "app": [
+    "essen"
+   ]
+  },
+  {
+   "de": "Leute beim Essen",
+   "en": "people eating",
+   "ja": [
+    "essen",
+    "mensch"
+   ],
+   "nein": [],
+   "app": [
+    "essen"
+   ]
+  },
+  {
+   "de": "Boote",
+   "en": "boats",
+   "ja": [
+    "boote"
+   ],
+   "nein": [],
+   "app": [
+    "boote"
+   ]
+  },
+  {
+   "de": "Boot auf dem Meer",
+   "en": "boat on the sea",
+   "ja": [
+    "boote",
+    "meer"
+   ],
+   "nein": [],
+   "app": [
+    "boote",
+    "meer"
+   ]
+  },
+  {
+   "de": "Flugzeug",
+   "en": "airplane",
+   "ja": [
+    "flug"
+   ],
+   "nein": [],
+   "app": [
+    "flug"
+   ]
+  },
+  {
+   "de": "Zug",
+   "en": "train",
+   "ja": [
+    "zug"
+   ],
+   "nein": [],
+   "app": [
+    "zug"
+   ]
+  },
+  {
+   "de": "Hund",
+   "en": "dog",
+   "ja": [
+    "hund"
+   ],
+   "nein": [],
+   "app": [
+    "hund"
+   ]
+  },
+  {
+   "de": "Strand mit Hund",
+   "en": "dog on the beach",
+   "ja": [
+    "hund",
+    "meer"
+   ],
+   "nein": [],
+   "app": [
+    "strand",
+    "hund"
+   ]
+  },
+  {
+   "de": "Vogel",
+   "en": "bird",
+   "ja": [
+    "vogel"
+   ],
+   "nein": [],
+   "app": [
+    "vogel"
+   ]
+  },
+  {
+   "de": "Autos",
+   "en": "cars",
+   "ja": [
+    "auto"
+   ],
+   "nein": [],
+   "app": [
+    "auto"
+   ]
+  },
+  {
+   "de": "Blumen",
+   "en": "flowers",
+   "ja": [
+    "blumen"
+   ],
+   "nein": [],
+   "app": [
+    "blumen"
+   ]
+  },
+  {
+   "de": "Fahrrad",
+   "en": "bicycle",
+   "ja": [
+    "fahrrad"
+   ],
+   "nein": [],
+   "app": [
+    "fahrrad"
+   ]
+  },
+  {
+   "de": "Schilder",
+   "en": "signs",
+   "ja": [
+    "schild"
+   ],
+   "nein": [],
+   "app": [
+    "schild"
+   ]
+  }
+ ]
+}
