@@ -77,6 +77,7 @@ def main():
                 info["nicht_gerechnet"] = "Lizenztext ist nicht die geprüfte Fassung"
                 kopf = pfad / lizenzdatei
                 info["lizenz_anfang"] = kopf.read_text(errors="replace")[:1500] if kopf.exists() else sorted(p.name for p in pfad.iterdir())
+                print("A139_MODELL", name, json.dumps(info, ensure_ascii=False)[:3500], flush=True)
                 continue
             if art in ("transformers", "dino"):
                 from transformers import AutoImageProcessor, AutoModel, AutoTokenizer
