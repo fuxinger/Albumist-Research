@@ -1,0 +1,14 @@
+{
+  "schema": "albumist-automated-media-evidence-controls-v1",
+  "tested_source_blob": "73135e714af78414fb96d0febda15d8871faec7d",
+  "tested_controls_blob": "929d2ca55c64680d548a7520eee47b57932df589",
+  "python": "3.13.5",
+  "command": "python -m unittest -v",
+  "tests_run": 16,
+  "failures": 0,
+  "errors": 0,
+  "elapsed_seconds": 0.081,
+  "scope": "Actual local generated receipt controls only. Structural verification, not privacy detector validation, producer authenticity, actual corpus qualification or scientific admission.",
+  "integrated": false,
+  "model_tests_authorized": false
+}
