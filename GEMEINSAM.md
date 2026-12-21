@@ -84,6 +84,7 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Ältere Zeilen wörtlic
 | 21.12. 23:06, 23:15 (Fragen-Strang) | „Der Selbsttests soll aber auch richtig gut sein. Am besten automatisch ablaufen.“; Tipp „Ja, verfremdet“ | E30-99 | Selbsttest A157 läuft von allein; ein Fehler kommt verfremdet (nur Zeitabstände und Entfernungen) in die Diagnose, gesendet nur vom Nutzer |
 | 21.12. 23:15 (Design-Strang) | „Stelle das bitte erstmal ganz zurück und mach immer mit Städten. Es kann soviele Aufnahme Orte erfahren, wie für das Beste Ergebnis nötig ist“ | E30-98 | keine Städte-Frage mehr, immer Städtenamen über Apples Kartendienst; ersetzt E30-20 und A159 Punkt 3 |
 | 21.12. 23:22 (Fragen-Strang) | „Es wird Entwurf A“ | E30-100 | Startseite „Reisen“ und Reise-Seite bleiben in Entwurf A („Plakat“); Entwurf B und der Umschalter gehen raus |
+| 21.12. 23:27 (Strang „Prüfen, ob die Zufallstests reichen“) | Tipp „Ja, beides“ auf „Neuen Fehler beheben und danach den Dauertest umbauen?“ | E30-101 | erst die offenen Fehler Z330, Z326, Z327, Z313, dann den Dauertest umbauen: neue Arten von Mediatheken, scharfe Regeln auf allen echten Verläufen, je App-Stand ein Lauf; nie ein Tor (E30-49) |
 
 ### 1b Im ChatGPT-Chat gesagt (pflegt ChatGPT)
 
