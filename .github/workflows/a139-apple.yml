@@ -2,7 +2,7 @@ name: A139 Apple-Arm
 
 # A139 klein (Plan research/a139/klein/PLAN.md, Fuchs 21.12.2026, E30-97): Apples Bilderkennung auf einem Mac über öffentliche
 # Bilder. Startet nur, wenn sich mac-auftrag.json auf dem Zweig des Strangs ändert, also bewusst und nur bei leerer
-# Mac-Warteschlange der App; die Bau-Strecke hat Vorrang. Ein Mac, feste Zeitgrenze, keine Schlüssel, keine Bilder im Ergebnis.
+# Mac-Warteschlange der App; die Bau-Strecke hat Vorrang. Immer nur ein Mac, feste Zeitgrenze, keine Schlüssel, keine Bilder im Ergebnis.
 on:
   push:
     branches: ['claude/project-thread-u1f2hv']
@@ -13,7 +13,7 @@ permissions:
 
 concurrency:
   group: a139-apple
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   plan:
@@ -33,10 +33,10 @@ jobs:
   apple:
     needs: plan
     runs-on: xcode-27
-    timeout-minutes: 45
+    timeout-minutes: 30
     strategy:
       fail-fast: false
-      max-parallel: 2  # höchstens zwei der fünf Macs, die übrigen bleiben der Bau-Strecke
+      max-parallel: 1  # nur einer der fünf Macs und kurze Teile, damit die Bau-Strecke höchstens einen Teil lang wartet
       matrix:
         teil: ${{ fromJSON(needs.plan.outputs.teile) }}
     env:

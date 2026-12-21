@@ -2,7 +2,8 @@
 """A139 klein: aus COCO 2017 und COCO-Stuff je Bild und Thema ja (1), nein (0) oder unklar (-1) ableiten.
 
 Nur Bilder, deren Lizenzfeld gewerbliche Nutzung ohne Bearbeitungsverbot erlaubt (4 CC BY, 5 CC BY-SA, 7 ohne bekannte
-Rechte, 8 US-Regierung). „ja“ heißt: Das Thema füllt mindestens den Mindestanteil der Fläche. „nein“ heißt: weder das Thema
+Rechte, 8 US-Regierung). „ja“ heißt: Das Thema füllt mindestens 5 % der Fläche
+(kleinere Dinge im Hintergrund meint weder das Album noch die Beschriftung). „nein“ heißt: weder das Thema
 noch eine Klasse, die ihm ähnelt oder es verdecken kann, ist markiert. Alles dazwischen ist unklar und zählt nicht mit.
 
 Aufruf: python3 coco_liste.py <Ordner mit instances_*.json und stuff_*.json> <Ausgabe.npz>
@@ -18,10 +19,10 @@ LIZENZ_OK = {4, 5, 7, 8}
 THEMEN = {
     "meer": ({155}, .05, {178, 148, 154}), "berge": ({135}, .05, {127, 150, 160}),
     "gerichte": ({54, 58, 59, 60, 61, 153}, .05, {52, 53, 55, 56, 57, 121, 122, 170, 51}),
-    "boote": ({9}, .01, set()), "flugzeuge": ({5}, .01, set()), "zuege": ({7}, .01, {147}),
-    "hunde": ({18}, .01, set()), "katzen": ({17}, .01, set()), "pferde": ({19}, .01, set()), "voegel": ({16}, .01, set()),
-    "autos": ({3}, .01, {6, 8}), "motorraeder": ({4}, .01, set()), "fahrraeder": ({2}, .01, set()),
-    "blumen": ({119}, .03, {64, 86, 142, 122}),
+    "boote": ({9}, .05, set()), "flugzeuge": ({5}, .05, set()), "zuege": ({7}, .05, {147}),
+    "hunde": ({18}, .05, set()), "katzen": ({17}, .05, set()), "pferde": ({19}, .05, set()), "voegel": ({16}, .05, set()),
+    "autos": ({3}, .05, {6, 8}), "motorraeder": ({4}, .05, set()), "fahrraeder": ({2}, .05, set()),
+    "blumen": ({119}, .05, {64, 86, 142, 122}),
 }
 # Klassen, die Text tragen: ohne sie ist ein Bild ein Gegenbeispiel für die Störer (Stoppschild, Bildschirme, Telefon, Buch, Banner, Pappe, Papier)
 MIT_TEXT = [13, 72, 73, 77, 84, 92, 100, 139]

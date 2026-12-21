@@ -1,92 +1,85 @@
 #!/usr/bin/env python3
-"""A139 klein, Schritt 3: die Entscheidungsregel mit erfundenen Teilnehmern durchspielen, bevor echte Zahlen da sind.
+"""A139 klein, Schritt 3: die Entscheidungsregel mit erfundenen Teilnehmern durchspielen, mit den Mengen des echten Prüfteils.
 
-Je Fall werden viele erfundene Prüfteile gezogen (Mengen wie gezählt, Fehler zweier Teilnehmer am selben Bild hängen zusammen,
-Fotos desselben Kontos ähneln sich) und mit regel.py beurteilt. Ausgabe: wie oft welches Urteil kommt.
-
-Aufruf: python3 regel_probe.py [Wiederholungen] [Konten im Prüfteil] [Fotos je Konto]
+Jeder Teilnehmer hat je Bild einen Wert: Thema ja/nein plus Rauschen, das zur Hälfte allen gemeinsam ist und teils am Konto hängt. Damit
+macht auch das Setzen der Grenze Fehler wie in Wirklichkeit.
+Aufruf: python3 regel_probe.py [Wiederholungen] [Ziehungen]
 """
-import json, sys
+import os, sys
 from collections import Counter
 from multiprocessing import Pool
 from statistics import NormalDist
 
+os.environ["OPENBLAS_NUM_THREADS"] = "1"
 import numpy as np
 
 import regel
 
+# Häufigkeit je Thema auf Reisen (Probe mit 100 Fotos) und Ja/Nein-Mengen im COCO-Prüfteil
+REISE = {"archi": .21, "berge": .14, "sehen": .08, "meer": .07, "kunst": .04, "wald": .04, "seen": .03, "sonne": .015, "flug": .01, "boote": .01, "essen": .01, "zug": .005}
+COCO = {"meer": (690, 14350), "berge": (369, 14600), "essen": (989, 13300), "flug": (390, 15500), "zug": (490, 15400)}
+ALLTAG = {"hund": (322, 15300), "katze": (399, 15400), "pferd": (328, 15400), "auto": (448, 13600), "motorrad": (306, 15400)}
+ALLTAG_REISE = {"hund": .03, "katze": .005, "pferd": .01, "auto": .08, "motorrad": .03}
+APPLE, EIGENE = ["A1s", "A2", "A3", "A4"], ["B", "C", "D"]
 N = NormalDist()
-# Anteil der Ja-Fotos je Thema 1a im Reise-Satz (Annahme bis zur Beschriftungs-Probe) und Ja/Nein-Zahlen in COCO (Prüfteil, gezählt)
-REISE = {"meer": .10, "berge": .10, "seen": .04, "wald": .05, "sonnenuntergang": .03, "sehenswuerdigkeiten": .15, "architektur": .25,
-         "kunst": .05, "gerichte": .04, "boote": .05, "flugzeuge": .02, "zuege": .02}
-COCO = {"meer": (722, 14350), "berge": (355, 14600), "gerichte": (985, 13300), "boote": (329, 15600), "flugzeuge": (473, 15500), "zuege": (547, 15400)}
-APPLE, APPLE_FALSCH = .45, .003  # gefundene richtige und falsche Fotos von Apple heute (Annahme)
-MINDESTENS = 40
-# Fall: (Gewinn des eigenen Modells, Gewinn des besten Apple-Kopfs, zusätzliche falsche je 1.000, erwartetes Urteil)
+# Fall: (gefunden bei gleicher Fehlerquote: Apple heute, beste Apple-Regel, bestes eigenes Modell, übrige), erwartetes Urteil
 FAELLE = {
-    "viel besser als alles": (.25, .05, 0, "Eigenes Modell lohnt sich"),
-    "nur die Regel war schwach": (.20, .20, 0, "Apple mit besserer Regel"),
-    "alle gleich gut": (0, 0, 0, "Apple reicht"),
-    "eigenes schlechter": (-.10, 0, 0, "Apple reicht"),
-    "besser, aber viele falsche": (.25, .02, 5, "Unklar"),
-    "knapp besser (4 Punkte)": (.04, .02, 0, "Unklar"),
+    "alle gleich, Schwelle heute zu streng": ((20, 50, 50, 50), "Apple mit besserer Regel"),
+    "eigenes 3 besser als die beste Regel": ((20, 50, 53, 45), "Apple mit besserer Regel"),
+    "eigenes 10 besser": ((20, 50, 60, 45), "Eigenes Modell lohnt sich"),
+    "eigenes 20 besser": ((20, 50, 70, 45), "Eigenes Modell lohnt sich"),
+    "eigenes 30 besser": ((20, 50, 80, 45), "Eigenes Modell lohnt sich"),
+    "alle wie heute": ((50, 50, 50, 50), "Apple reicht"),
 }
 
 
-def ziehen(z, wahr, gruppe, p_ja, p_nein, bild, konto):
-    eigen = z.standard_normal(wahr.shape)
-    hang = np.sqrt(.5) * bild + np.sqrt(.15) * konto[gruppe] + np.sqrt(.35) * eigen
-    grenze = np.where(wahr == 1, N.inv_cdf(1 - p_ja), N.inv_cdf(1 - p_nein))
-    return hang > grenze
-
-
-def ein_lauf(auftrag):
-    fall, start, konten, je = auftrag
-    g_eigen, g_kopf, extra, _ = FAELLE[fall]
-    z = np.random.default_rng([start, 7])
-    aus = {}
-    for quelle in ("reise", "coco"):
-        if quelle == "reise":
-            gruppe = np.repeat(np.arange(konten), je)
-            haeufung = z.standard_normal((konten, len(REISE)))[gruppe] * np.sqrt(.4) + z.standard_normal((len(gruppe), len(REISE))) * np.sqrt(.6)
-            wahr = (haeufung > np.array([N.inv_cdf(1 - p) for p in REISE.values()])).astype(np.int8)
-            wahr = wahr[:, (wahr == 1).sum(0) >= MINDESTENS]  # seltenere Themen werden nur beschrieben
-        else:
-            je_thema = np.array(list(COCO.values()))
-            n = int(je_thema.sum(1).max())
-            gruppe = np.arange(n)
-            wahr = np.full((n, len(COCO)), -1, np.int8)
-            for t, (ja, nein) in enumerate(je_thema):
-                o = z.permutation(n)
-                wahr[o[:ja], t], wahr[o[ja:ja + nein], t] = 1, 0
-        bild, konto = z.standard_normal(wahr.shape), z.standard_normal((gruppe.max() + 1, wahr.shape[1]))
-        arm = lambda g, f=0: ziehen(z, wahr, gruppe, min(APPLE + g, .97), APPLE_FALSCH + f / 1000, bild, konto)
-        a1, kopf = arm(0), arm(g_kopf)
-        eigene = {"B": arm(g_eigen, extra), "C": arm(g_eigen - .05, extra), "D": arm(g_eigen - .05, extra)}
-        v = lambda x, y: regel.vergleich(wahr, gruppe, x, y, start=start, ziehungen=1000)
-        aus[quelle] = ({n: v(x, a1) for n, x in eigene.items()}, {"A2": v(kopf, a1)}, {n: v(x, kopf) for n, x in eigene.items()})
-    r, c = aus["reise"], aus["coco"]
-
-    # Gewinn aus dem Reise-Satz, falsche Fotos und Verluste je Thema aus COCO (dort gibt es genug Gegenbeispiele)
-    def zusammen(k, n):
-        return {"gewinn": r[k][n]["gewinn"], "falsche_je_1000": c[k][n]["falsche_je_1000"], "je_thema": c[k][n]["je_thema"]}
-    richtung = {n: c[k][n]["gewinn"][0] for k in (0, 1) for n in c[k]}
-    urteil, _ = regel.urteil({n: zusammen(0, n) for n in r[0]}, {"A2": zusammen(1, "A2")}, r[2], richtung)
-    return fall, urteil, r[0]["B"]["gewinn"], c[0]["B"]["gewinn"], c[0]["B"]["falsche_je_1000"]
+def lauf(a):
+    aufgabe, (heute, regel_gut, eigen, rest), start, ziehungen, q = a
+    REISE_, COCO_ = (REISE, COCO) if aufgabe == "1a" else (ALLTAG_REISE, ALLTAG)
+    T = len(REISE_)
+    z = np.random.default_rng([start, 11])
+    d = {n: N.inv_cdf(1 - q) + N.inv_cdf(p / 100) for n, p in
+         {"A1s": regel_gut, "A2": rest, "A3": rest, "A4": regel_gut, "B": eigen, "C": rest, "D": rest}.items()}
+    d["A1"] = N.inv_cdf(1 - q) + N.inv_cdf(heute / 100)
+    konto = np.repeat(np.arange(200), 10)
+    h = z.normal(size=(200, T))[konto] * .4 ** .5 + z.normal(size=(2000, T)) * .6 ** .5
+    wr = h > np.array([N.inv_cdf(1 - p) for p in REISE_.values()])
+    gr, gc = regel.gewichte(konto, 1, ziehungen), regel.gewichte(np.arange(16_000), 2, ziehungen)
+    Q = {"reise": {n: [] for n in d}, "coco": {n: [] for n in d}}
+    for t, name in enumerate(REISE_):
+        ja = wr[:, t]
+        cj, cn = COCO_.get(name, (0, 0))
+        w = np.concatenate([ja, np.arange(cj + cn) < cj])
+        gruppe = np.concatenate([konto, 200 + np.arange(cj + cn)])
+        gemein, je_konto = z.normal(size=len(w)) * .5 ** .5, z.normal(size=200 + cj + cn)[gruppe] * .15 ** .5
+        s = {n: gemein + je_konto + z.normal(size=len(w)) * .35 ** .5 + x * w for n, x in d.items()}
+        g = np.concatenate([gr, gc[:, :cj + cn]], 1)
+        nein = np.flatnonzero(~w)
+        erlaubt = g[:, nein[s["A1"][nein] > N.inv_cdf(1 - q)]].sum(1, dtype=np.int32)
+        for n in d:
+            grenze = np.full(len(g), N.inv_cdf(1 - q)) if n == "A1" else regel.grenzen(s[n][nein], erlaubt, g[:, nein])
+            if ja.sum() >= 40:
+                Q["reise"][n].append(regel.anteil(s[n][:2000][ja], grenze, gr[:, ja]))
+            if cj:
+                Q["coco"][n].append(regel.anteil(s[n][2000:2000 + cj], grenze, gc[:, :cj]))
+    Q = {k: {n: np.stack(v, 1) for n, v in w.items()} for k, w in Q.items() if w["A1"]}
+    haupt, zweit = ("reise", "coco") if aufgabe == "1a" else ("coco", "reise")
+    v, c = ({n: regel.vergleich(w[n], w["A1"]) for n in APPLE + EIGENE} if w else None for w in (Q[haupt], Q.get(zweit)))
+    beste = max(APPLE, key=lambda n: v[n]["gewinn"][0])
+    b = {n: regel.vergleich(Q[haupt][n], Q[haupt][beste]) for n in EIGENE}
+    x = b["B"]["gewinn"]
+    return regel.urteil({n: v[n] for n in EIGENE}, {n: v[n] for n in APPLE}, b, c)[0], x[0], (x[2] - x[1]) / 2
 
 
 def main():
-    mal = int(sys.argv[1]) if len(sys.argv) > 1 else 40
-    konten = int(sys.argv[2]) if len(sys.argv) > 2 else 75
-    je = int(sys.argv[3]) if len(sys.argv) > 3 else 10
-    with Pool(4) as pool:
-        laeufe = pool.map(ein_lauf, [(f, s, konten, je) for f in FAELLE for s in range(mal)], chunksize=4)
-    print(f"Prüfteil: {konten} Konten × {je} Fotos, {mal} Wiederholungen je Fall")
-    for fall, (_, _, _, soll) in FAELLE.items():
-        l = [x for x in laeufe if x[0] == fall]
-        breite = lambda k: round(float(np.mean([x[k][2] - x[k][1] for x in l])) / 2, 2)
-        print(json.dumps({"fall": fall, "soll": soll, "urteile": dict(Counter(x[1] for x in l)), "halbe_spanne_reise": breite(2),
-                          "halbe_spanne_coco": breite(3), "halbe_spanne_falsche": breite(4)}, ensure_ascii=False))
+    wie_oft, ziehungen = int(sys.argv[1]) if len(sys.argv) > 1 else 20, int(sys.argv[2]) if len(sys.argv) > 2 else 400
+    with Pool() as pool:
+        for aufgabe in sys.argv[3:] or ("1a", "1b"):
+            for q in (.0003, .001):
+                print(f"Aufgabe {aufgabe}, Apple heute zeigt {1000 * q} falsche Fotos je 1.000")
+                for name, (punkte, soll) in FAELLE.items():
+                    e = pool.map(lauf, [(aufgabe, punkte, k, ziehungen, q) for k in range(wie_oft)], chunksize=1)
+                    print(f"  {name:38} soll „{soll}“: {dict(Counter(x[0] for x in e))}; B gegen beste Regel {np.mean([x[1] for x in e]):.1f}, halbe Spanne {np.mean([x[2] for x in e]):.1f}", flush=True)
 
 
 if __name__ == "__main__":

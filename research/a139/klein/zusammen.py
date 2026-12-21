@@ -43,7 +43,7 @@ def apple(teile, ziel, bilder):
     a = [anker(t) for t in teile]
     abweichung = [max(float(np.abs(x[k] - a[0][k]).max()) for x in a) for k in range(3)]
     print("Anker auf", len(a), "Macs: größte Abweichung Labels, Fingerabdruck, Ästhetik/Störer:", abweichung)
-    if abweichung[0] > .001 or abweichung[1] > .01 or abweichung[2] > .001:
+    if not (abweichung[0] <= .001 and abweichung[1] <= .01 and abweichung[2] <= .001):  # so fällt auch nan auf
         raise SystemExit("Macs rechnen verschieden")
     for name in ("labels.f32", "abdruck.f32", "werte.jsonl"):
         with open(ziel / name, "wb") as f:

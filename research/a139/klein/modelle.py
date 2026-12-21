@@ -64,7 +64,10 @@ def main():
             if art in ("transformers", "dino"):
                 from transformers import AutoImageProcessor, AutoModel, AutoTokenizer
                 modell = AutoModel.from_pretrained(pfad).eval().to(geraet)
-                vor = AutoImageProcessor.from_pretrained(pfad)
+                # DINOv2 schneidet sonst die Ränder ab; hier sieht wie bei den anderen jedes Modell das ganze Bild, auf das Quadrat gezogen
+                ganz = {"do_center_crop": False, "size": {"height": 224, "width": 224}} if art == "dino" else {}
+                vor = AutoImageProcessor.from_pretrained(pfad, **ganz)
+                info["vorbereitung"] = {k: str(getattr(vor, k, None)) for k in ("size", "do_center_crop", "crop_size", "resample", "image_mean")}
                 bildvektor = (lambda b: modell(**b).pooler_output) if art == "dino" else (lambda b: modell.get_image_features(**b))
                 stapel = lambda bs: {k: v.to(geraet) for k, v in vor(images=bs, return_tensors="pt").items()}
                 if art == "transformers":
@@ -74,6 +77,7 @@ def main():
                     info["skala"] = [float(modell.logit_scale.exp()), float(modell.logit_bias)]
             else:
                 modell, _, vor = open_clip.create_model_and_transforms(f"local-dir:{pfad}")
+                info["vorbereitung"] = str(vor)
                 modell = modell.eval().to(geraet)
                 tok = open_clip.get_tokenizer(f"local-dir:{pfad}")
                 bildvektor = modell.encode_image

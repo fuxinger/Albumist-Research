@@ -1,6 +1,7 @@
 # A139 klein: Wo hilft Albumist ein eigenes Bild-Modell mehr als Apple?
 
-Fassung 2 · 21.12.2026 · Claude (Fassung 1 Fragen-Strang, Fassung 2 Modelltest-Strang nach den Schritten 1 bis 3) · **noch nicht eingefroren**
+Fassung 3 · 22.12.2026 · Claude (Fassung 1 Fragen-Strang; Fassung 2 nach den Schritten 1 bis 3; Fassung 3 nach der unabhängigen Prüfung) · **wird mit dem
+Commit „A139 klein: eingefroren“ fest**
 
 Auftrag Fuchs 21.12.: 22:43 „Und ja zum modelltest. Aber auf Profi Niveau“, 22:45 „Modelltest natürlich voll auf Reisen
 ausgerichtet und auf alles andere was wir brauchen“ (E30-97, baut auf E30-57 auf). Dieser Plan ersetzt für die erste
@@ -26,24 +27,31 @@ Reise-Satz, und COCO für die große Menge:
 | Quelle | Entwicklung | Prüfteil | Wofür |
 |---|---|---|---|
 | **Reise-Satz** (`reisen_ziehen.py`): YFCC100M, 100 Mio. Zeilen gelesen, 4.278 Konten mit passender Reise, davon 300 Konten gezogen, je eine Reise mit zehn Fotos, zufällig statt nach Motiv; CC BY und CC BY-SA, dazu CC0 und gemeinfrei, wo vorhanden | 100 Konten, 1.000 Fotos | 200 Konten, 2.000 Fotos | 1a, 1b, 2, 5 |
-| **Serien** derselben Reisen, je drei Fotos mit höchstens drei Minuten Abstand | 154 Serien | 304 Serien | 3, 4 |
-| **COCO 2017 mit COCO-Stuff** (`coco_liste.py`), nur Lizenzfelder 4, 5, 7, 8 | 16.252 | 15.862 | 1a in Teilen, 1b, falsche Fotos |
-| **Open Images V7** (`stoerer_liste.py`), von Menschen bestätigt, CC BY 2.0: Beleg 300, Speisekarte 300, Dokument 300, Schild 300, Ticket 68, dazu 600 Bilder ohne Text-Label | 922 | 946 | 2 |
+| **Serien** derselben Reisen, je drei Fotos mit höchstens drei Minuten Abstand | – | 458 Serien aus allen Konten (hier wird nichts gelernt) | 3, 4 |
+| **COCO 2017 mit COCO-Stuff** (`coco_liste.py`), nur Lizenzfelder 4, 5, 7, 8; „ja“ erst ab 5 % der Bildfläche, darunter unklar | rund 16.250 | rund 15.860 | 1a in Teilen, 1b |
+| **Störer-Sammlung** (`stoerer_liste.py`) aus Open Images V7, CC BY 2.0: 1.320 Bilder mit bestätigtem Label Beleg, Rechnung, Speisekarte, Ticket, Dokument oder Schild, dazu 400 ohne Text-Label | 544 | 1.176 | 2 |
+| **Menschenprobe** (`menschenprobe.py`): 120 Bilder aus Open Images, bei denen Menschen See, Wald, Sonnenuntergang, Sehenswürdigkeit, Gebäude oder Kunst bestätigt oder verneint haben | – | – | prüft nur die Beschrifter |
 
-- **Beschriftung des Reise-Satzes** (`BESCHRIFTUNG.md`): frische Agenten beschriften jedes Foto für alle Themen (ja, nein, unklar), ohne
-  Ergebnisse irgendeines Teilnehmers zu kennen; kein Teilnehmer und kein verwandtes Modell beschriftet. Der erste Beschrifter sieht
-  alle Fotos, ein zweiter unabhängig die Fotos eines zufälligen Drittels der Konten; bei Uneinigkeit entscheidet ein dritter. Kappa je
-  Thema; unter 0,7 wird das Thema nur beschrieben.
+- **Beschriftung** (`BESCHRIFTUNG.md`, `beschriftung.py`): frische Agenten beschriften Reisefotos, Störer-Sammlung und Menschenprobe gemischt und in
+  zufälliger Reihenfolge für alle Themen (ja, nein, unklar), ohne Ergebnisse, Herkunft oder Teilung zu kennen; kein Teilnehmer und kein
+  verwandtes Modell beschriftet. Der erste sieht alles, ein zweiter unabhängig ein zufälliges Drittel (ganze Konten); wo beide uneinig sind,
+  entscheidet ein dritter. Liegt Kappa für ein Thema unter 0,7, trägt es im Reise-Satz kein Urteil (`auswerten.py`, `unsicher`).
+- **Störer zählen nur nach dieser Beschriftung.** Das Label von Open Images heißt nur „kommt im Bild vor“; die Prüfung fand unter den
+  bestätigten Bildern rund ein Drittel, die kein Mensch aussortieren würde (Essen als „Speisekarte“, eine Möwe als „Beleg“). „ja“ ist ein
+  Störer, „nein“ bei allen fünf Arten ein gutes Foto, „unklar“ fällt weg.
 - **Grund für das Drittel:** In der Probe mit 100 Fotos lag Kappa bei 0,97, kein einziges Ja stand gegen ein Nein. Beide Beschrifter sind
-  aber dasselbe Modell; ein zweiter Durchgang findet also kaum gemeinsame Irrtümer. Dafür gibt es die Probe gegen Menschen: 100
-  COCO-Bilder, blind beschriftet, gegen die Wahrheit von COCO: von 120 Ja-Feldern 84 ja, 29 unklar, 7 nein; von 1.232 Nein-Feldern
-  1 falsches Ja, 5 unklar.
-- **Fast gleiche (4):** je Serie drei Paare, von einem Beschrifter als „dasselbe Motiv“ (j), „anderes“ (n) oder unklar markiert, ein
-  zufälliges Drittel doppelt. INRIA Holidays ist draußen (Rechte bei INRIA).
+  aber dasselbe Modell; ein ganzer zweiter Durchgang findet gemeinsame Irrtümer nicht. Dafür gibt es zwei Proben gegen Menschen: die
+  Menschenprobe oben und 100 COCO-Bilder, schon blind beschriftet (von 120 Ja-Feldern bei 1 % Fläche 84 ja, 29 unklar, 7 nein; von 1.232
+  Nein-Feldern 1 falsches Ja, 5 unklar).
+- **Fast gleiche (4):** je Serie drei Paare, als „fast dasselbe“ (j), „anderes“ (n) oder unklar markiert, ein Drittel der Konten doppelt.
+  INRIA Holidays ist draußen (Rechte bei INRIA).
 - **Bestes Foto (3):** Fuchs wählt einmal blind rund 60 Paare aus Serien. KonIQ-10k ist draußen (keine klare Lizenz). Mit 60 Paaren
   liegt die Unsicherheit bei rund ±13 Punkten: Diese Aufgabe gibt nur einen Hinweis, kein Urteil.
-- **Suche (5):** 30 Reise-Anfragen, je deutsch und englisch (`anfragen.json`), festgelegt vor der Beschriftung des Prüfteils; richtig ist,
-  was die Beschriftung sagt. Unter fünf richtigen Fotos im Prüfteil fällt eine Anfrage weg.
+- **Suche (5):** 30 Reise-Anfragen, je deutsch und englisch (`anfragen.json`), festgelegt vor der Beschriftung; richtig ist, was die
+  Beschriftung sagt. Unter fünf richtigen Fotos im Prüfteil fällt eine Anfrage weg. Viele Anfragen teilen Themen, die Trennschärfe reicht
+  nicht für ein Urteil: Diese Aufgabe gibt nur einen Hinweis.
+- **Gleiche Größe:** Alle Bilder haben die lange Seite 500 (so liefert YFCC sie; die Vorschau der App hat 512), damit niemand die Herkunft
+  an der Größe erkennt. Nicht mehr ladbare Bilder und Kopien mit gleichen Bildpunkten fallen vor dem Einfrieren weg.
 - CORD, Commons, FUNSD und SROIE entfallen; Open Images hat genug bestätigte Störer mit klarer Lizenz.
 
 Im öffentlichen Repo stehen nur Kennungen, Adressen der Originalquelle, Lizenz, Prüfsummen und Werte. Keine Bilder, keine Konten, keine
@@ -51,19 +59,21 @@ Wege. Keine Fotos von Fuchs. Menschen auf den Fotos bleiben drin, weil Reisefoto
 
 ## Die Teilnehmer
 
-Alle bekommen dieselbe Datei: lange Seite 512 Punkte wie die Vorschau in der App (`VisionAnalyzer.swift`).
+Alle bekommen dieselben Bildpunkte, belegt durch Prüfsummen, und sehen das ganze Bild ohne Zuschnitt.
 
 | Arm | Was | Lizenz für die App (Matrix vom 15.12.) |
 |---|---|---|
 | **A1** | Apple, genau wie Albumist heute | vorhanden |
-| **A2** | Apple-Labels mit gelernter Zuordnung (logistischer Kopf); für 3 Ästhetik plus Kopf | vorhanden, 0 MB |
-| **A3** | Apples Bild-Fingerabdruck, mit Kopf oder als Abstand (Aufgabe 4) | vorhanden, 0 MB |
+| **A1s** | dieselben Apple-Labels je Album, nur mit gelernter statt fester Schwelle | vorhanden, 0 MB |
+| **A2** | alle 1.303 Apple-Labels mit gelernter Zuordnung (logistischer Kopf) | vorhanden, 0 MB |
+| **A3** | Apples Bild-Fingerabdruck mit Kopf, bei 4 als Abstand | vorhanden, 0 MB |
+| **A4** | Labels und Fingerabdruck zusammen in einem Kopf | vorhanden, 0 MB |
 | **B** | SigLIP2 B/16, Text (mehrsprachig) und Kopf | Apache 2.0 |
 | **C** | PE-Core S-16-384 (Meta, 2025), Text (nur Englisch gelernt) und Kopf | Apache 2.0 |
 | **D** | DINOv2 S mit Kopf, ohne Text | Apache 2.0 |
 
-A2 und A3 sind wichtig: Vielleicht ist nicht Apple schwach, sondern unsere Regel. Das ließe sich ohne ein einziges Megabyte
-verbessern.
+A1s bis A4 sind wichtig: Vielleicht ist nicht Apple schwach, sondern unsere Regel. Das ließe sich ohne ein einziges Megabyte
+verbessern. Die Schwelle 0,8 der App ist sehr streng: Im Kurzbeweis fand sie 17 von 84 richtigen Themen, kein falsches.
 
 - **MobileCLIP ist draußen:** Auch v1 trägt auf Hugging Face inzwischen Apples Lizenz „exclusively for Research Purposes“ (Fassung 8e8a8083, geprüft
   21.12.2026). Das widerspricht der Matrix vom 15.12.; Ersatz ist PE-Core S. DINOv3 verlangt eine Anmeldung, darum DINOv2.
@@ -74,36 +84,42 @@ verbessern.
 ## So wird gemessen (`auswerten.py`, `regel.py`)
 
 1. Jede Quelle fest teilen, Startwert „A139-klein-1“; im Reise-Satz nach Konto, damit nie Fotos derselben Person auf beiden Seiten
-   liegen. Köpfe und Schwellen entstehen nur auf der Entwicklung.
+   liegen. Köpfe und die Wahl der Variante entstehen nur auf der Entwicklung.
 2. **Köpfe:** logistische Regression je Thema auf Reise-Satz und COCO zusammen, Dämpfung aus drei Stufen, alles fünffach überkreuz mit
-   Konten als Einheit, für jeden Teilnehmer gleich. Unter zehn Ja-Fotos auf der Entwicklung gibt es keinen Kopf.
-3. **Eine Variante** (Text oder Kopf) je eigenem Modell und Aufgabe, gewählt auf der Entwicklung.
-4. **Aufgabe 1:** Schwelle je Thema so, dass auf der Entwicklung nicht mehr falsche Fotos entstehen als bei A1. Der Gewinn kommt bei 1a aus
-   dem Reise-Satz, bei 1b aus COCO; falsche Fotos und Verluste je Thema kommen immer aus COCO, weil 2.000 Reisefotos „+1 je 1.000“ nicht
-   belegen können. Beide Quellen müssen in dieselbe Richtung zeigen.
-5. **Aufgabe 2:** Apples `isUtility` hält auch viele gute Reisefotos für Störer (im Kurzbeweis 11 von 100). Darum gilt hier: Jeder Teilnehmer
-   darf im Prüfteil genau so viele gute Reisefotos verlieren wie A1; verglichen werden die gefundenen Störer, jede Art gleich schwer.
-   Die Grenze wird in jeder Bootstrap-Ziehung neu gesetzt. Die 600 Bilder ohne Text verhindern, dass ein Kopf nur die Sammlung erkennt.
-6. **Aufgabe 4:** Ähnlichkeit zweier Vektoren, Schwelle auf der Entwicklung für 95 % richtige Paare.
-7. **Aufgabe 5:** A1 sucht wie `Search.swift` heute (Treffer müssen alle Begriffe erfüllen, sichere Kategorien zuerst). A2 kombiniert die Köpfe
-   der Begriffe, B und C vergleichen den Suchtext mit dem Bild.
-8. Der Prüfteil wird **einmal** gerechnet, nach dem Einfrieren. Gepaarter Bootstrap mit 10.000 Ziehungen, im Reise-Satz über Konten,
-   sonst über Bilder oder Anfragen; drei eigene Modelle, darum 98,3-%-Intervalle.
-9. Nur beschreibend dazu: gefundene Fotos bei 5 falschen je 1.000, auch für Apples rohe Labels. Die Schwelle 0,8 der App ist sehr streng
-   (Kurzbeweis: 17 von 84 richtigen Themen gefunden, kein falsches); diese Zahl zeigt, was dahinter liegt.
+   Konten als Einheit, für jeden Teilnehmer gleich. Unter zehn Ja-Fotos gibt es keinen Kopf; dann zählt Text oder A1s.
+3. **Eine Variante** (Text oder Kopf) je eigenem Modell und Aufgabe, gewählt auf der Entwicklung in der Quelle der Hauptzahl. C bekommt nur den
+   englischen Satz, weil es nur Englisch gelernt hat.
+4. **Gleich viele falsche Fotos für alle:** Jeder Teilnehmer darf im Prüfteil genau so viele falsche Fotos zeigen wie A1 im selben Thema;
+   verglichen wird, wie viele richtige er dabei findet. Die Grenze wird in jeder Ziehung des Bootstraps neu gesetzt. Fassung 2 setzte sie
+   einmal auf der Entwicklung; damit hieß es bei exakt gleich guten Teilnehmern in 11 bis 30 % der Fälle „Eigenes Modell“.
+5. **Aufgabe 1:** Der Gewinn kommt bei 1a aus dem Reise-Satz, bei 1b aus COCO; die andere Quelle muss in dieselbe Richtung zeigen. Gibt es dort
+   kein Thema mit genug Fotos, steht „Gegenprobe: keine“ im Bericht.
+6. **Aufgabe 2:** Hauptvergleich gegen gute Reisefotos, Gegenprobe nur innerhalb der Störer-Sammlung. Ohne sie gewänne, wer bloß die Herkunft
+   erkennt: Sieben Schärfe- und Kontrastwerte „fanden“ in der Prüfung 65 % der Störer.
+7. **Aufgabe 4:** Ähnlichkeit zweier Vektoren; die Grenze liegt in jeder Ziehung dort, wo 95 % der gemeldeten Paare stimmen.
+8. **Aufgabe 5:** A1 sucht wie die App (Begriffe aus dem echten `QueryParser`, je Sprache; Treffer müssen alle Begriffe erfüllen, die sechs
+   sichersten oben, dann nach Datum). A1s reiht nach den Labels, A2 kombiniert Köpfe, B und C vergleichen den Suchtext mit dem Bild.
+9. Der Prüfteil wird **einmal** gerechnet, nach dem Einfrieren. Gepaarter Bootstrap mit 10.000 Ziehungen, im Reise-Satz über Konten, sonst
+   über Bilder, Serien-Konten oder Leitthemen; drei eigene Modelle, darum 98,3-%-Intervalle.
+10. Nur beschreibend dazu: gefundene Reisefotos bei 5 falschen je 1.000 und falsche Reisefotos je Thema.
 
 ## Wann was gilt (vor dem Ergebnis festgelegt, je Aufgabe)
 
 | Urteil | Bedingung im Prüfteil | Folge |
 |---|---|---|
-| **Eigenes Modell lohnt sich** | mindestens 10 Punkte besser als A1, untere Grenze über 5; besser als der beste Apple-Kopf, untere Grenze über 0; bei 1 und 2 falsche Fotos höchstens +1 je 1.000 (obere Grenze); bei 1 kein Thema mit gesichertem Verlust über 5 Punkte | großer Test samt Größe, Tempo und Akku auf dem iPhone; Fuchs entscheidet |
-| **Apple mit besserer Regel** | A2 oder A3 erfüllt dasselbe gegen A1, kein eigenes Modell schlägt sie | Verbesserung ohne eigenes Modell als Vorschlag an Fuchs |
-| **Apple reicht** | obere Grenze des Gewinns aller eigenen Modelle unter 5 Punkten | erledigt |
-| **Unklar** | alles andere | genau das berichten, mit der fehlenden Menge |
+| **Eigenes Modell lohnt sich** | mindestens 10 Punkte besser als A1, untere Grenze über 5; mindestens 5 Punkte besser als die beste Apple-Regel, untere Grenze über 0; beides auch ohne das Thema mit dem größten Gewinn; kein Thema mit gesichertem Verlust über 5 Punkte; Gegenprobe in dieselbe Richtung | großer Test samt Größe, Tempo und Akku auf dem iPhone; Fuchs entscheidet |
+| **Apple mit besserer Regel** | A1s, A2, A3 oder A4 erfüllt dasselbe gegen A1, kein eigenes Modell schlägt sie | Verbesserung ohne eigenes Modell als Vorschlag an Fuchs |
+| **Apple reicht** | obere Grenze des Gewinns aller eigenen Modelle unter 10 Punkten: ein lohnender Gewinn ist ausgeschlossen | erledigt |
+| **Unklar** | alles andere, auch unter drei Themen mit genug Fotos | genau das berichten, mit der fehlenden Menge |
 
-Bei Aufgabe 2 entfällt „+1 je 1.000“ (gleich viele Verluste, siehe oben), Aufgabe 3 bekommt kein Urteil. Aufgabe 4 hat heute keinen Stand in der App. Dort gilt: Schafft A3 bei 95 % richtigen Paaren mindestens 80 % der Paare, reicht Apple.
-Ein eigenes Modell muss mindestens 10 Punkte mehr finden. Nach dem
-Einfrieren wird nichts mehr geändert.
+Die Aufgaben 3 und 5 geben nur Hinweise. Aufgabe 4 hat heute keinen Stand in der App; dort gilt zuerst: Findet A3 mindestens 80 % der gleichen
+Paare, reicht Apple. Sonst lohnt sich ein eigenes Modell, wenn es mindestens 10 Punkte mehr findet als A3, untere Grenze über 5. Unter 40 gleichen
+Paaren oder bei Kappa unter 0,7 bleibt es unklar.
+
+**Wie scharf das trennt** (`regel_probe.py 40 300`, 1a und 1b, zwei Fehlerquoten): Sind alle gleich gut oder ist das eigene Modell nur 3 Punkte
+besser als die beste Apple-Regel, hieß es in 0 von 320 Fällen „Eigenes Modell“. 20 Punkte Vorsprung werden in 155 von 160 Fällen erkannt, 30
+immer, 10 nur in 50 von 160. Ein kleiner Vorsprung geht also eher unter, als dass ein falscher gemeldet wird; der Bericht nennt darum immer auch
+die Zahl mit Intervall. Nach dem Einfrieren wird nichts mehr geändert.
 
 ## Ablauf
 
@@ -111,14 +127,17 @@ Einfrieren wird nichts mehr geändert.
    auf die letzte Stelle gleich, macOS 27.0.1, 1.303 Labels. Eigene Modelle auf Kaggle (GPU) und auf GitHub-Linux (Lauf 50917231704, rund 0,4 s je
    Bild); gerechnet wird auf GitHub-Linux, weil sich die Werte von dort abholen lassen. Beschriftungs-Probe siehe oben.
 2. **Mengen und Lizenzen: erledigt.** Ein Thema braucht im Prüfteil mindestens 40 richtige Fotos im Reise-Satz oder 300 in COCO, sonst wird es nur
-   beschrieben. In COCO erreichen das Meer 690, Berge 369, Gerichte 989, Boote 319, Flugzeuge 492, Züge 527, Hunde 476, Katzen 471, Pferde
-   428, Autos 986, Motorräder 374; nicht Vögel 264, Fahrräder 280, Blumen 178. Welche Themen im Reise-Satz reichen, zeigt erst die
-   Beschriftung; die Grenze 40 steht fest.
-3. **Regel durchgespielt: erledigt.** `regel_probe.py`: Mit 75 Konten im Prüfteil wurde „alle gleich gut“ nie erkannt, mit 200 Konten sind 70 von
-   72 Fällen richtig; darum 200. `probe_auswerten.py` rechnet die ganze Auswertung mit erfundenen Rohwerten und eingepflanztem Sieger durch.
-4. **Unabhängige Prüfung:** ein frischer Opus-Agent auf max prüft Plan, Code, Beschriftung und Kurzbeweis blind, eine Runde.
-5. **Einfrieren:** Commit mit Prüfsummen von Bildlisten, Teilung, Beschriftung, Suchanfragen, Modellgewichten und Code.
-6. **Hauptlauf:** Beschriftung, Apple auf Macs (acht Teile, höchstens zwei Macs zugleich, 50 gleiche Anker-Bilder auf jedem), eigene Modelle auf
+   beschrieben. Ab 5 % Fläche erreichen das in COCO Meer, Berge, Gerichte, Flugzeuge, Züge, Hunde, Katzen, Pferde, Autos und Motorräder; nicht
+   Boote, Vögel, Fahrräder und Blumen. Welche Themen im Reise-Satz reichen, zeigt erst die Beschriftung; die Grenze 40 steht fest.
+3. **Regel durchgespielt: erledigt**, siehe oben. `probe_auswerten.py` rechnet die ganze Auswertung mit erfundenen Rohwerten; alle drei Fälle
+   (eigenes Modell gewinnt, Apple-Regel gewinnt, alle gleich) werden richtig eingeordnet.
+4. **Unabhängige Prüfung: erledigt.** Ein frischer Opus-Agent auf max prüfte Fassung 2 (Commit eeeef4d) blind: sechs schwere und elf mittlere Funde, alle in
+   Fassung 3 behoben. Eine kurze zweite Runde prüft nur diese Korrekturen.
+5. **Einfrieren in zwei Schritten:** zuerst Plan, Code, Bildlisten (`bilder.tsv`, `reisesatz.tsv`, `stoerer.tsv`,
+   `menschenprobe.tsv`, `coco.npz`), Teilung, Suchanfragen und Modell-Fassungen, alles mit Prüfsummen in `eingefroren.sha256` (Commit
+   „A139 klein: eingefroren“); dann die fertige Beschriftung mit Prüfsumme (Commit „A139 klein: Beschriftung fest“). Erst danach wird der Prüfteil
+   gerechnet.
+6. **Hauptlauf:** Beschriftung; Apple auf einem Mac (zwölf kurze Teile nacheinander, 50 gleiche Anker-Bilder in jedem), eigene Modelle auf
    GitHub-Linux. Alles kostenlos, die Bau-Strecke hat auf den Macs Vorrang. `zusammen.py` prüft Prüfsummen, Fassungen und Anker.
 7. **Nachrechnen:** ein zweites, unabhängig geschriebenes Skript rechnet alle Kennzahlen aus den Rohwerten nach.
 8. **Bericht:** eine Seite für Fuchs in Alltagssprache („Von 100 Strandfotos findet Apple X, das Modell Y“), Werte je Bild und Teilnehmer im Repo.
@@ -126,6 +145,7 @@ Einfrieren wird nichts mehr geändert.
 ## Was dieser Test nicht sagt
 
 - Nichts über Akku, Tempo und Größe auf dem iPhone. Das kommt erst, wenn sich ein Modell lohnt.
+- COCO-Labels stammen vom COCO Consortium, die Labels von Open Images von Google (beide CC BY 4.0).
 - Apple läuft hier auf macOS, nicht auf iOS. Ohne iPhone in der Bau-Strecke lässt sich der Unterschied nicht messen.
 - Eigene Modelle könnten COCO- oder Flickr-Bilder aus dem Training kennen. Das hilft ihnen; ein knapper Gewinn zählt darum nicht.
 - YFCC-Fotos sind von 2004 bis 2014 und oft mit richtigen Kameras gemacht, nicht mit einem iPhone von heute.

@@ -2,20 +2,21 @@
 """A139 klein: Bilder einer Liste von der Originalquelle laden und für alle Teilnehmer gleich vorbereiten.
 
 Eingabe: TSV mit den Spalten id, adresse und optional sha256 (Originaldatei) und pixel (SHA-256 der fertigen Bildpunkte).
-Ausgabe: <Ordner>/<id>.png (RGB, lange Seite höchstens 512 wie die Vorschau in der App, nie vergrößert) und <Ordner>/liste.tsv
+Ausgabe: <Ordner>/<id>.png (RGB, lange Seite höchstens 500, nie vergrößert: so groß
+sind die YFCC-Bilder, die Vorschau der App hat 512; gleiche Größe überall, damit niemand die Herkunft erkennt) und <Ordner>/liste.tsv
 mit beiden Prüfsummen. Stimmt eine angegebene Prüfsumme nicht, fehlt das Bild und steht unter „fehler“.
 Dieselbe Pillow-Fassung auf Mac, Kaggle und Linux: Die Prüfsumme der Bildpunkte belegt, dass alle dieselbe Datei sehen.
 
 Aufruf: python3 bilder_holen.py <liste.tsv> <Ordner> [Verbindungen]
 """
-import csv, hashlib, io, json, sys, time, urllib.error, urllib.request
+import csv, hashlib, http.client, io, json, sys, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import PIL
 from PIL import Image
 
-PILLOW, KANTE = "12.3.0", 512
+PILLOW, KANTE = "12.3.0", 500
 
 
 def lade(adresse):
@@ -26,7 +27,7 @@ def lade(adresse):
         except urllib.error.HTTPError as f:
             if f.code in (403, 404, 410):
                 raise
-        except OSError:
+        except (OSError, http.client.HTTPException):  # auch mitten im Laden abgebrochen
             pass
         time.sleep(2 ** versuch)
     raise OSError("nicht ladbar")

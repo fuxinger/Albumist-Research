@@ -1,74 +1,96 @@
 #!/usr/bin/env python3
-"""A139 klein: Kennzahlen und Entscheidungsregel der Aufgaben 1a, 1b und 2 (PLAN.md, „So wird gemessen“ und „Wann was gilt“).
+"""A139 klein: Kennzahlen und Entscheidungsregel (PLAN.md, „So wird gemessen“ und „Wann was gilt“). Reine Rechnung ohne Netz und Bilder.
 
-Reine Rechnung ohne Netz und ohne Bilder. Eingabe je Quelle: wahr (Bilder × Themen: 1 ja, 0 nein, -1 unklar), gruppe (Konto oder
-Bild, die Einheit des Bootstraps) und je Teilnehmer treffer (Bilder × Themen, ja/nein). „Punkte“ sind Prozentpunkte
-gefundener richtiger Fotos, gemittelt über die Themen, jedes Thema gleich schwer.
+Grundsatz: Jeder Teilnehmer bekommt gleich viele falsche Fotos. Seine Grenze wird im Prüfteil gesetzt, und zwar in jeder Ziehung des
+Bootstraps neu; so steckt auch das Glück beim Setzen der Grenze im Intervall. „Punkte“ sind Prozentpunkte gefundener richtiger
+Fotos, jedes Thema gleich schwer.
 """
 import numpy as np
 
 ZIEHUNGEN = 10_000
 EIGENE = 3  # so viele eigene Modelle werden verglichen: 98,3-%-Intervalle statt 95 %
-GEWINN, GEWINN_UNTEN, VERLUST, FALSCH_JE_1000 = 10.0, 5.0, 5.0, 1.0
+GEWINN, GEWINN_UNTEN, VERLUST = 10.0, 5.0, 5.0  # gegen Apple wie heute
+ABSTAND = 5.0  # so viel besser als die beste Apple-Regel muss ein eigenes Modell mindestens sein, darunter lohnen sich seine Megabytes nicht
+SICHER = .95  # Aufgabe 4: so viele der gemeldeten Paare müssen stimmen
+MIN_THEMEN = 3
+NIVEAU = [100 * .05 / EIGENE / 2, 100 - 100 * .05 / EIGENE / 2]
 
 
-def schwelle(werte, wahr, falsche_erlaubt):
-    """Kleinste Schwelle, bei der auf der Entwicklung höchstens `falsche_erlaubt` falsche Fotos entstehen (Treffer: Wert > Schwelle)."""
-    nein = np.sort(werte[wahr == 0])[::-1]
-    return -np.inf if falsche_erlaubt >= len(nein) else nein[falsche_erlaubt]
+def gewichte(gruppe, start, ziehungen=ZIEHUNGEN):
+    """Ziehungen × Zeilen: wie oft jede Zeile vorkommt, wenn ganze Gruppen gezogen werden. Zeile 0 ist die Stichprobe selbst."""
+    _, nr = np.unique(gruppe, return_inverse=True)
+    n, z = nr.max() + 1, np.random.default_rng(start)
+    aus = np.ones((ziehungen + 1, n), np.uint8)
+    for k in range(1, ziehungen + 1, 500):
+        m = min(500, ziehungen + 1 - k)
+        # viele kleine Gruppen: Poisson-Ziehung, bei tausenden Gruppen gleichwertig und viel schneller
+        aus[k:k + m] = z.multinomial(n, np.full(n, 1 / n), m) if n <= 1000 else z.poisson(1, (m, n))
+    return aus[:, nr]
 
 
-def _summen(wahr, treffer, gruppe):
-    """Je Gruppe und Thema: Zahl der Ja-Fotos, gefundene, Nein-Fotos, falsche."""
-    _, g = np.unique(gruppe, return_inverse=True)
-    spalten = [wahr == 1, (wahr == 1) & treffer, wahr == 0, (wahr == 0) & treffer]
-    aus = np.zeros((g.max() + 1, wahr.shape[1], 4))
-    for k, s in enumerate(spalten):
-        np.add.at(aus[:, :, k], g, s.astype(float))
+def grenzen(werte, erlaubt, g):
+    """Je Ziehung die Grenze (Treffer: Wert > Grenze), bei der höchstens `erlaubt` der Nein-Fotos durchkommen."""
+    for tiefe in (min(len(werte), 1000), len(werte)):  # meist reichen die höchsten 1.000
+        o = np.argsort(-werte, kind="stable")[:tiefe]
+        k = (np.cumsum(g[:, o], 1, dtype=np.int32) <= erlaubt[:, None]).sum(1)
+        if k.max() < tiefe or tiefe == len(werte):
+            return np.append(werte[o], -np.inf)[k]
+
+
+def anteil(werte, grenze, g):
+    """Je Ziehung: Prozent der Ja-Fotos über der Grenze. Ziehungen ohne Ja-Foto werden nan."""
+    with np.errstate(invalid="ignore", divide="ignore"):
+        return 100 * ((werte[None] > grenze[:, None]) * g).sum(1) / g.sum(1, dtype=np.int64)
+
+
+def anteil_sicher(werte, gleich, g):
+    """Aufgabe 4, je Ziehung: Prozent der gleichen Paare, die gefunden sind, wenn mindestens 95 % der gemeldeten Paare stimmen."""
+    o = np.argsort(-werte, kind="stable")
+    w = g[:, o].astype(np.int32)
+    richtig, alle = np.cumsum(w * gleich[o], 1), np.cumsum(w, 1)
+    gut = (richtig >= SICHER * alle) & (alle > 0)
+    letzte = np.where(gut.any(1), gut.shape[1] - 1 - gut[:, ::-1].argmax(1), 0)
+    return np.where(gut.any(1), 100 * richtig[np.arange(len(w)), letzte] / np.maximum(richtig[:, -1], 1), 0)
+
+
+def spanne(x):
+    return [float(x[0]), *map(float, np.nanpercentile(x[1:], NIVEAU))]
+
+
+def vergleich(neu, alt):
+    """neu, alt: Ziehungen × Themen (Prozent gefunden). Gewinn über alle Themen und noch einmal ohne das Thema mit dem größten Gewinn,
+    damit nicht ein einziges Thema das Urteil trägt."""
+    d = neu - alt
+    aus = {"gewinn": spanne(np.nanmean(d, 1)), "je_thema": [spanne(d[:, t]) for t in range(d.shape[1])],
+           "gefunden_neu": float(np.nanmean(neu[0])), "gefunden_alt": float(np.nanmean(alt[0]))}
+    if d.shape[1] > 1:
+        aus["ohne_groesstes"] = spanne(np.nanmean(np.delete(d, int(np.nanargmax(d[0])), 1), 1))
     return aus
 
 
-def vergleich(wahr, gruppe, neu, alt, start=1, ziehungen=ZIEHUNGEN, niveau=1 - .05 / EIGENE):
-    """Gewinn von `neu` gegen `alt` in Punkten und zusätzliche falsche Fotos je 1.000, mit gepaartem Bootstrap über Gruppen."""
-    a, b = _summen(wahr, neu, gruppe), _summen(wahr, alt, gruppe)
-    zufall = np.random.default_rng(start)
-    n = len(a)
-    flach = np.concatenate([a.reshape(n, -1), b.reshape(n, -1)], 1)
-    # Gruppen mit gleichen Zahlen zusammenfassen: dieselbe Ziehung mit Zurücklegen, nur schneller
-    muster, anzahl = np.unique(flach, axis=0, return_counts=True)
-    proben = [flach.sum(0)[None]]  # Zeile 0: die echten Zahlen, danach die Ziehungen
-    for k in range(0, ziehungen, 500):
-        m = min(500, ziehungen - k)
-        proben.append(zufall.multinomial(n, anzahl / n, size=m).astype(float) @ muster)
-    s = np.concatenate(proben).reshape(-1, 2, wahr.shape[1], 4)
-    with np.errstate(invalid="ignore", divide="ignore"):
-        gefunden = 100 * s[..., 1] / s[..., 0]
-        falsch = 1000 * s[..., 3] / s[..., 2]
-    je_thema = gefunden[:, 0] - gefunden[:, 1]
-    gewinn, falsche = np.nanmean(je_thema, 1), np.nanmean(falsch[:, 0] - falsch[:, 1], 1)
-    q = [100 * (1 - niveau) / 2, 100 * (1 + niveau) / 2]
-    spanne = lambda x: [float(x[0]), *map(float, np.nanpercentile(x[1:], q))]
-    return {"gewinn": spanne(gewinn), "falsche_je_1000": spanne(falsche), "je_thema": [spanne(je_thema[:, t]) for t in range(wahr.shape[1])],
-            "gefunden_neu": float(np.nanmean(gefunden[0, 0])), "gefunden_alt": float(np.nanmean(gefunden[0, 1]))}
+def besteht(gegen_a1, zweite=None):
+    """Klar besser als „Apple wie heute“? zweite: derselbe Vergleich in der zweiten Quelle (gleiche Richtung, kein Verlust)."""
+    klar = all(v[0] >= GEWINN and v[1] > GEWINN_UNTEN for v in (gegen_a1["gewinn"], gegen_a1["ohne_groesstes"]))
+    verlust = any(t[2] < -VERLUST for v in (gegen_a1, zweite or {"je_thema": []}) for t in v["je_thema"])
+    return klar and not verlust and (zweite is None or zweite["gewinn"][0] > 0)
 
 
-def besteht(gegen_apple, richtung=None):
-    """Erfüllt ein Teilnehmer gegen „Apple wie heute“ die Bedingungen für einen klaren Vorteil?"""
-    g, u, _ = gegen_apple["gewinn"]
-    return (g >= GEWINN and u > GEWINN_UNTEN and gegen_apple["falsche_je_1000"][2] <= FALSCH_JE_1000
-            and not any(t[2] < -VERLUST for t in gegen_apple["je_thema"]) and (richtung is None or richtung > 0))
+def schlaegt(gegen_regel):
+    return all(v[0] >= ABSTAND and v[1] > 0 for v in (gegen_regel["gewinn"], gegen_regel["ohne_groesstes"]))
 
 
-def urteil(eigene, apple_regeln, gegen_beste_regel, richtungen=None):
-    """eigene, apple_regeln: Name -> Vergleich gegen A1; gegen_beste_regel: Name des eigenen Modells -> Vergleich gegen den
-    besten Apple-Kopf; richtungen: Name -> Gewinn in der zweiten Quelle (muss über 0 liegen)."""
-    r = richtungen or {}
-    gewinner = [n for n, v in eigene.items() if besteht(v, r.get(n)) and gegen_beste_regel[n]["gewinn"][1] > 0]
+def urteil(eigene, apple, gegen_beste, zweite=None):
+    """eigene, apple: Name -> Vergleich gegen A1; gegen_beste: eigenes Modell -> Vergleich gegen die beste Apple-Regel;
+    zweite: Name -> Vergleich gegen A1 in der zweiten Quelle, falls es eine gibt."""
+    z = zweite or {}
+    if len(next(iter(eigene.values()))["je_thema"]) < MIN_THEMEN:
+        return "Unklar", ["zu wenige Themen mit genug Fotos"]
+    gewinner = [n for n, v in eigene.items() if besteht(v, z.get(n)) and schlaegt(gegen_beste[n])]
     if gewinner:
         return "Eigenes Modell lohnt sich", gewinner
-    regeln = [n for n, v in apple_regeln.items() if besteht(v, r.get(n))]
+    regeln = [n for n, v in apple.items() if besteht(v, z.get(n))]
     if regeln:
         return "Apple mit besserer Regel", regeln
-    if all(v["gewinn"][2] < GEWINN_UNTEN for v in eigene.values()):
+    if all(v["gewinn"][2] < GEWINN for v in eigene.values()):  # ein lohnender Gewinn ist bei jedem eigenen Modell ausgeschlossen
         return "Apple reicht", []
     return "Unklar", []

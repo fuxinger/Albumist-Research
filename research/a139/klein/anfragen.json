@@ -1,5 +1,5 @@
 {
- "hinweis": "30 Suchen, je deutsch und englisch, festgelegt vor der Beschriftung des Prüfteils. app = was QueryParser/SearchLexicon (App e049e6e) aus den Wörtern macht.",
+ "hinweis": "30 Suchen, je deutsch und englisch, festgelegt vor der Beschriftung. app = was der QueryParser der App (e049e6e) aus den Wörtern macht, mit dem echten Code ausgeführt; app_themen aus SearchLexicon.swift.",
  "app_themen": {
   "meer": {
    "kategorien": [
@@ -63,14 +63,6 @@
    ],
    "labels": []
   },
-  "denkmal": {
-   "kategorien": [],
-   "labels": [
-    "monument",
-    "statue",
-    "obelisk"
-   ]
-  },
   "archi": {
    "kategorien": [
     "misc.architecture"
@@ -93,7 +85,38 @@
     "food.dish",
     "food.restaurant"
    ],
-   "labels": []
+   "labels": [
+    "food_other",
+    "pizza",
+    "pasta",
+    "spaghetti",
+    "hamburger",
+    "sandwich",
+    "salad",
+    "soup",
+    "steak",
+    "sushi",
+    "burrito",
+    "taco",
+    "curry",
+    "ramen",
+    "dumpling",
+    "kebab",
+    "paella",
+    "risotto",
+    "omelet",
+    "pancake",
+    "waffle",
+    "cake",
+    "dessert",
+    "ice_cream",
+    "bread",
+    "croissant",
+    "fries",
+    "hotdog",
+    "meat",
+    "seafood"
+   ]
   },
   "boote": {
    "kategorien": [
@@ -124,7 +147,47 @@
     "animal.dog"
    ],
    "labels": [
-    "dog"
+    "dog",
+    "canine",
+    "dog_other",
+    "australian_shepherd",
+    "basenji",
+    "basset",
+    "beagle",
+    "bernese_mountain",
+    "bichon",
+    "bulldog",
+    "chihuahua",
+    "collie",
+    "corgi",
+    "dachshund",
+    "dalmatian",
+    "doberman",
+    "german_shepherd",
+    "greyhound",
+    "husky",
+    "irish_wolfhound",
+    "jack_russell_terrier",
+    "malamute",
+    "malinois",
+    "mastiff",
+    "newfoundland",
+    "pitbull",
+    "pomeranian",
+    "poodle",
+    "pug",
+    "retriever",
+    "ridgeback",
+    "rottweiler",
+    "saint_bernard",
+    "schnauzer",
+    "setter",
+    "sheepdog",
+    "spaniel",
+    "terrier",
+    "vizsla",
+    "weimaraner",
+    "hound"
    ]
   },
   "vogel": {
@@ -172,15 +235,6 @@
     "limousine"
    ]
   },
-  "fahrrad": {
-   "kategorien": [
-    "vehicle.bicycle"
-   ],
-   "labels": [
-    "bicycle",
-    "cycling"
-   ]
-  },
   "blumen": {
    "kategorien": [
     "nature.flower"
@@ -201,12 +255,48 @@
     "flower_arrangement"
    ]
   },
+  "fahrrad": {
+   "kategorien": [
+    "vehicle.bicycle"
+   ],
+   "labels": [
+    "bicycle",
+    "cycling"
+   ]
+  },
   "schild": {
    "kategorien": [],
    "labels": [
     "sign",
     "street_sign",
     "warning_sign"
+   ]
+  },
+  "haus": {
+   "kategorien": [],
+   "labels": [
+    "house_single",
+    "domicile"
+   ]
+  },
+  "wandern": {
+   "kategorien": [
+    "sport.hiking"
+   ],
+   "labels": []
+  },
+  "denkmal": {
+   "kategorien": [],
+   "labels": [
+    "monument",
+    "statue",
+    "obelisk"
+   ]
+  },
+  "people": {
+   "kategorien": [],
+   "labels": [
+    "people"
    ]
   }
  },
@@ -218,9 +308,14 @@
     "meer"
    ],
    "nein": [],
-   "app": [
-    "meer"
-   ]
+   "app": {
+    "de": [
+     "meer"
+    ],
+    "en": [
+     "meer"
+    ]
+   }
   },
   {
    "de": "Strand mit Menschen",
@@ -230,9 +325,15 @@
     "mensch"
    ],
    "nein": [],
-   "app": [
-    "strand"
-   ]
+   "app": {
+    "de": [
+     "strand"
+    ],
+    "en": [
+     "people",
+     "strand"
+    ]
+   }
   },
   {
    "de": "Meer ohne Menschen",
@@ -243,9 +344,15 @@
    "nein": [
     "mensch"
    ],
-   "app": [
-    "meer"
-   ]
+   "app": {
+    "de": [
+     "meer"
+    ],
+    "en": [
+     "meer",
+     "ohne people"
+    ]
+   }
   },
   {
    "de": "Berge",
@@ -254,9 +361,14 @@
     "berge"
    ],
    "nein": [],
-   "app": [
-    "berge"
-   ]
+   "app": {
+    "de": [
+     "berge"
+    ],
+    "en": [
+     "berge"
+    ]
+   }
   },
   {
    "de": "Bergsee",
@@ -266,9 +378,15 @@
     "seen"
    ],
    "nein": [],
-   "app": [
-    "seen"
-   ]
+   "app": {
+    "de": [
+     "seen"
+    ],
+    "en": [
+     "berge",
+     "seen"
+    ]
+   }
   },
   {
    "de": "Wandern in den Bergen",
@@ -278,9 +396,15 @@
     "mensch"
    ],
    "nein": [],
-   "app": [
-    "berge"
-   ]
+   "app": {
+    "de": [
+     "wandern",
+     "berge"
+    ],
+    "en": [
+     "berge"
+    ]
+   }
   },
   {
    "de": "See",
@@ -289,9 +413,14 @@
     "seen"
    ],
    "nein": [],
-   "app": [
-    "seen"
-   ]
+   "app": {
+    "de": [
+     "seen"
+    ],
+    "en": [
+     "seen"
+    ]
+   }
   },
   {
    "de": "Haus am See",
@@ -301,9 +430,16 @@
     "archi"
    ],
    "nein": [],
-   "app": [
-    "seen"
-   ]
+   "app": {
+    "de": [
+     "haus",
+     "seen"
+    ],
+    "en": [
+     "haus",
+     "seen"
+    ]
+   }
   },
   {
    "de": "Wald",
@@ -312,9 +448,14 @@
     "wald"
    ],
    "nein": [],
-   "app": [
-    "wald"
-   ]
+   "app": {
+    "de": [
+     "wald"
+    ],
+    "en": [
+     "wald"
+    ]
+   }
   },
   {
    "de": "Sonnenuntergang",
@@ -323,9 +464,14 @@
     "sonne"
    ],
    "nein": [],
-   "app": [
-    "sonne"
-   ]
+   "app": {
+    "de": [
+     "sonne"
+    ],
+    "en": [
+     "sonne"
+    ]
+   }
   },
   {
    "de": "Sonnenuntergang am Meer",
@@ -335,10 +481,16 @@
     "meer"
    ],
    "nein": [],
-   "app": [
-    "sonne",
-    "meer"
-   ]
+   "app": {
+    "de": [
+     "sonne",
+     "meer"
+    ],
+    "en": [
+     "sonne",
+     "meer"
+    ]
+   }
   },
   {
    "de": "Sehenswürdigkeiten",
@@ -347,9 +499,14 @@
     "sehen"
    ],
    "nein": [],
-   "app": [
-    "sehen"
-   ]
+   "app": {
+    "de": [
+     "sehen"
+    ],
+    "en": [
+     "sehen"
+    ]
+   }
   },
   {
    "de": "Wir vor einer Sehenswürdigkeit",
@@ -359,9 +516,14 @@
     "mensch"
    ],
    "nein": [],
-   "app": [
-    "sehen"
-   ]
+   "app": {
+    "de": [
+     "sehen"
+    ],
+    "en": [
+     "sehen"
+    ]
+   }
   },
   {
    "de": "Statue oder Denkmal",
@@ -371,9 +533,14 @@
     "kunst"
    ],
    "nein": [],
-   "app": [
-    "denkmal"
-   ]
+   "app": {
+    "de": [
+     "denkmal"
+    ],
+    "en": [
+     "denkmal"
+    ]
+   }
   },
   {
    "de": "Gebäude",
@@ -382,9 +549,14 @@
     "archi"
    ],
    "nein": [],
-   "app": [
-    "archi"
-   ]
+   "app": {
+    "de": [
+     "archi"
+    ],
+    "en": [
+     "archi"
+    ]
+   }
   },
   {
    "de": "Gebäude in den Bergen",
@@ -394,10 +566,16 @@
     "berge"
    ],
    "nein": [],
-   "app": [
-    "archi",
-    "berge"
-   ]
+   "app": {
+    "de": [
+     "archi",
+     "berge"
+    ],
+    "en": [
+     "archi",
+     "berge"
+    ]
+   }
   },
   {
    "de": "Kunst",
@@ -406,9 +584,14 @@
     "kunst"
    ],
    "nein": [],
-   "app": [
-    "kunst"
-   ]
+   "app": {
+    "de": [
+     "kunst"
+    ],
+    "en": [
+     "kunst"
+    ]
+   }
   },
   {
    "de": "Essen",
@@ -417,9 +600,14 @@
     "essen"
    ],
    "nein": [],
-   "app": [
-    "essen"
-   ]
+   "app": {
+    "de": [
+     "essen"
+    ],
+    "en": [
+     "essen"
+    ]
+   }
   },
   {
    "de": "Leute beim Essen",
@@ -429,9 +617,14 @@
     "mensch"
    ],
    "nein": [],
-   "app": [
-    "essen"
-   ]
+   "app": {
+    "de": [
+     "essen"
+    ],
+    "en": [
+     "people"
+    ]
+   }
   },
   {
    "de": "Boote",
@@ -440,9 +633,14 @@
     "boote"
    ],
    "nein": [],
-   "app": [
-    "boote"
-   ]
+   "app": {
+    "de": [
+     "boote"
+    ],
+    "en": [
+     "boote"
+    ]
+   }
   },
   {
    "de": "Boot auf dem Meer",
@@ -452,10 +650,16 @@
     "meer"
    ],
    "nein": [],
-   "app": [
-    "boote",
-    "meer"
-   ]
+   "app": {
+    "de": [
+     "boote",
+     "meer"
+    ],
+    "en": [
+     "boote",
+     "meer"
+    ]
+   }
   },
   {
    "de": "Flugzeug",
@@ -464,9 +668,14 @@
     "flug"
    ],
    "nein": [],
-   "app": [
-    "flug"
-   ]
+   "app": {
+    "de": [
+     "flug"
+    ],
+    "en": [
+     "flug"
+    ]
+   }
   },
   {
    "de": "Zug",
@@ -475,9 +684,14 @@
     "zug"
    ],
    "nein": [],
-   "app": [
-    "zug"
-   ]
+   "app": {
+    "de": [
+     "zug"
+    ],
+    "en": [
+     "zug"
+    ]
+   }
   },
   {
    "de": "Hund",
@@ -486,9 +700,14 @@
     "hund"
    ],
    "nein": [],
-   "app": [
-    "hund"
-   ]
+   "app": {
+    "de": [
+     "hund"
+    ],
+    "en": [
+     "hund"
+    ]
+   }
   },
   {
    "de": "Strand mit Hund",
@@ -498,10 +717,16 @@
     "meer"
    ],
    "nein": [],
-   "app": [
-    "strand",
-    "hund"
-   ]
+   "app": {
+    "de": [
+     "strand",
+     "hund"
+    ],
+    "en": [
+     "strand",
+     "hund"
+    ]
+   }
   },
   {
    "de": "Vogel",
@@ -510,9 +735,14 @@
     "vogel"
    ],
    "nein": [],
-   "app": [
-    "vogel"
-   ]
+   "app": {
+    "de": [
+     "vogel"
+    ],
+    "en": [
+     "vogel"
+    ]
+   }
   },
   {
    "de": "Autos",
@@ -521,9 +751,14 @@
     "auto"
    ],
    "nein": [],
-   "app": [
-    "auto"
-   ]
+   "app": {
+    "de": [
+     "auto"
+    ],
+    "en": [
+     "auto"
+    ]
+   }
   },
   {
    "de": "Blumen",
@@ -532,9 +767,14 @@
     "blumen"
    ],
    "nein": [],
-   "app": [
-    "blumen"
-   ]
+   "app": {
+    "de": [
+     "blumen"
+    ],
+    "en": [
+     "blumen"
+    ]
+   }
   },
   {
    "de": "Fahrrad",
@@ -543,9 +783,14 @@
     "fahrrad"
    ],
    "nein": [],
-   "app": [
-    "fahrrad"
-   ]
+   "app": {
+    "de": [
+     "fahrrad"
+    ],
+    "en": [
+     "fahrrad"
+    ]
+   }
   },
   {
    "de": "Schilder",
@@ -554,9 +799,14 @@
     "schild"
    ],
    "nein": [],
-   "app": [
-    "schild"
-   ]
+   "app": {
+    "de": [
+     "schild"
+    ],
+    "en": [
+     "schild"
+    ]
+   }
   }
  ]
 }

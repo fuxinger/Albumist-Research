@@ -3,7 +3,8 @@
 
 Eingabe: Ordner mit train*.csv, val.csv und test.csv, vorgefiltert aus oidv7-<teil>-annotations-human-imagelabels.csv
 (https://storage.googleapis.com/openimages/v7/) mit grep -E '/m/(04gcl9|03g5n9|024gjb|02py351|015bv3|0bkqqh|04jph85|01mqdt),'.
-Genommen wird je Art eine feste Zahl Bilder, die im öffentlichen Bildspeicher liegen, zur Hälfte Entwicklung und Prüfteil.
+Genommen wird je Art eine feste Zahl Bilder, die im öffentlichen Bildspeicher liegen, ein Drittel Entwicklung, zwei
+Drittel Prüfteil. Das Label heißt dort nur „kommt im Bild vor“; ob ein Bild ein Störer ist, sagt erst die eigene Beschriftung.
 Dazu „kein“: Bilder derselben Sammlung mit bestätigten Labels, aber keinem Text-Label (aus den ganzen Dateien für val und test).
 Ohne sie könnte ein Kopf lernen, die Sammlung zu erkennen statt des Belegs.
 Aufruf: python3 stoerer_liste.py <Ordner> <Ordner mit ganzen val.csv und test.csv> <Ausgabe.tsv>
@@ -15,14 +16,14 @@ from pathlib import Path
 
 from reisen_ziehen import los
 
-ARTEN = {"beleg": (("/m/04gcl9", "/m/03g5n9"), 300), "karte": (("/m/024gjb",), 300), "ticket": (("/m/02py351",), 100),
+ARTEN = {"beleg": (("/m/04gcl9", "/m/03g5n9"), 270), "karte": (("/m/024gjb",), 380), "ticket": (("/m/02py351",), 100),
          "dokument": (("/m/015bv3",), 300), "schild": (("/m/0bkqqh", "/m/04jph85", "/m/01mqdt"), 300)}
 
 # Alles, was Text trägt: Werbung, Dokument, Marke, Kennzeichen, Plakatwand, Verkehrsschild, Plakat, Speisekarte, Tafel, Ticket, Schrift, Karte,
 # Beleg, Straßenschild, Etikett, Zahl, Zeitung, Papier, Text, Beschilderung, Buch, Logo, Handschrift, Banner
 TEXT = set("""011s0 015bv3 01cd9 01jfm_ 01knjb 01mqdt 01n5jq 024gjb 02d9qx 02py351 03gq5hm 04_tb 04gcl9 04jph85 05c0n6k 05fwb 05jnl 0641k
 07s6nbt 0bkqqh 0bt_c3 0dwx7 0gkxy13 0m9cj 03g5n9 04gcl9""".split())
-KEIN = 600
+KEIN = 400
 
 
 def adresse(teil, i):
@@ -71,7 +72,7 @@ def main():
                     break
             for p in wahl[:zahl]:
                 benutzt.add(p)
-                zeilen.append([f"o{p[1]}", "pruef" if los("stoerer-teil", p[1]) % 2 else "entwicklung", art, "CC BY 2.0", adresse(*p)])
+                zeilen.append([f"o{p[1]}", "pruef" if los("stoerer-teil", p[1]) % 3 else "entwicklung", art, "CC BY 2.0", adresse(*p)])
             print(art, "bestätigt", len(gefunden[art]), "gezogen", min(len(wahl), zahl))
     with open(sys.argv[3], "w", newline="") as f:
         w = csv.writer(f, delimiter="\t", lineterminator="\n")

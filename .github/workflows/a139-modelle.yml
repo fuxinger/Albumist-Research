@@ -13,7 +13,7 @@ permissions:
 
 concurrency:
   group: a139-modelle
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 defaults:
   run:

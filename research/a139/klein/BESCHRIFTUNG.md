@@ -1,6 +1,6 @@
 # A139 klein: Anleitung für die Beschriftung
 
-Du siehst Reisefotos in Bögen zu neun Feldern, die Nummer steht links über jedem Foto. Entscheide **für jedes Foto einzeln und für jedes
+Du siehst Fotos, meist von Reisen, in Bögen zu neun Feldern, die Nummer steht links über jedem Foto. Entscheide **für jedes Foto einzeln und für jedes
 Thema der Liste**. Leitfrage: *Würde ein normaler Mensch dieses Foto in einem Album mit diesem Namen erwarten?*
 
 - **j** (ja): Das Thema ist Hauptmotiv oder gut sichtbarer, wesentlicher Teil des Fotos.
@@ -34,8 +34,8 @@ einem Plakat) zählen nicht als das Ding selbst.
 **Ausgabe:** genau eine Zeile je Foto, in der Reihenfolge der Bögen, nur ja und unklar nennen, `-`, wenn nichts zutrifft:
 
 ```
-y00012 meer=j berge=u mensch=j
-y00013 -
+f0012 meer=j berge=u mensch=j
+f0013 -
 ```
 
 ## Fast gleiche Fotos (Pakete „serien“)
@@ -47,9 +47,9 @@ Paare ab, bc und ac. Leitfrage: *Würde ein normaler Mensch nur eins der beiden 
 - **n** (nein): anderes Motiv oder deutlich andere Ansicht desselben Motivs, sodass beide ins Album gehören.
 - **u** (unklar): Du würdest beides verstehen.
 
-Ausgabe: eine Zeile je Serie, alle drei Paare nennen: `r012-1 ab=j bc=n ac=n`
+Ausgabe: eine Zeile je Serie, alle drei Paare nennen: `s0012 ab=j bc=n ac=n`
 
 ## Dritte Meinung (Pakete „streit“)
 
-Eine Liste nennt je Foto oder Serie nur die Felder, über die zwei Beschrifter uneinig waren, ohne ihre Antworten. Entscheide genau diese
-Felder nach denselben Regeln und nenne sie alle, auch „n“: `y00012 berge=n meer=j`
+Die Datei `fragen.txt` nennt je Foto oder Serie nur die Felder, über die zwei Beschrifter uneinig waren, ohne ihre Antworten. Entscheide genau diese
+Felder nach denselben Regeln und nenne sie alle, auch „n“: `h0012 berge=n meer=j`
