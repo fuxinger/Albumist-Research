@@ -1,0 +1,44 @@
+--- a/Tests/AlbumistEngineTests/LibraryPropertyTests+Sequences.swift
++++ b/Tests/AlbumistEngineTests/LibraryPropertyTests+Sequences.swift
+@@ -142,7 +142,40 @@
+         var done: [SequenceStep] = []
+         var settled = 0
+         func compare(_ when: String) async throws {
+-            let differences = expected[settled].differences(from: try await comparable(disturbed, library))
++            let actual = try await comparable(disturbed, library)
++            let wanted = expected[settled]
++            var differences = wanted.differences(from: actual)
++            if wanted.matches != actual.matches {
++                var fields = Set<String>()
++                let keys = Set(wanted.matches.keys).union(actual.matches.keys)
++                for key in keys {
++                    guard let left = wanted.matches[key], let right = actual.matches[key] else {
++                        fields.insert("missing key")
++                        continue
++                    }
++                    if left.proposalID != right.proposalID { fields.insert("proposalID") }
++                    if left.status != right.status { fields.insert("status") }
++                    if left.best != right.best { fields.insert("best") }
++                    if left.sameNameAlbums != right.sameNameAlbums { fields.insert("sameNameAlbums") }
++                    if left.reasons != right.reasons { fields.insert("reasons") }
++                    if left.alternatives != right.alternatives {
++                        let lhs = Dictionary(grouping: left.alternatives, by: { $0 }).mapValues { $0.count }
++                        let rhs = Dictionary(grouping: right.alternatives, by: { $0 }).mapValues { $0.count }
++                        fields.insert(lhs == rhs ? "alternative order" : "alternative content")
++                    }
++                }
++                differences.append("match fields: " + fields.sorted().joined(separator: ", "))
++                if settled == expected.count - 1 {
++                    do {
++                        let one = try await model.photos.currentInventory()
++                        let two = try await disturbed.photos.currentInventory()
++                        differences.append(contentLines(one, library) == contentLines(two, library)
++                            ? "final inventory equal" : "final inventory differs")
++                    } catch {
++                        differences.append("final inventory unavailable")
++                    }
++                }
++            }
+             settled += 1
+             guard differences.isEmpty else { throw SequenceFailure(text: "\(when): " + differences.joined(separator: "; ")) }
+         }
