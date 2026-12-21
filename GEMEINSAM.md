@@ -11,7 +11,6 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 
 | Nr | Entscheidung | Empfehlung | Seite |
 |---|---|---|---|
-| 1 | Entwurf A oder B (E30-84): in Build 81 unter „Entwurf (Test)“ umschalten und wählen (Karte im Design-Strang) | nach dem Test am iPhone | Fuchs |
 | 2 | Private Liste mit Zeit, Ort und Art je Foto für die Tests (Karte im Fragen-Strang 17.12. 05:59, E30-44) | Ja | Fuchs |
 | 3 | Karte im Bau-Strang: Urlaube immer Reisen, auch bei sehr seltenen Fotos zu Hause (Rest Z223)? Mit E30-74 nur noch für Nutzer, die die Zuhause-Frage überspringen | Ja, immer Reisen mit Rückfrage | Fuchs |
 | 4 | Oracle: Nachfolger vor dem Ende der Testphase am 08.01.2027 ([Plan](governance/P3_ORACLE_ALWAYS_FREE_NACHFOLGEPLAN_20261215.md)); Löschen der 8 GB alter Kopien entschieden (17.12. 12:18), der Aufräumlauf wartet | nie hochstufen | Fuchs |
@@ -84,6 +83,7 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Ältere Zeilen wörtlic
 | 21.12. 22:43 (Fragen-Strang) | leitet Apples Antwort zu N1 weiter | N1 | Apple gibt vorab keine Zusage und prüft erst bei der Einreichung. Ohne schriftliches Ja gilt: kein geteilter Film mit Apples Karte; der Film in der App bleibt auf der Satellitenkarte |
 | 21.12. 23:06, 23:15 (Fragen-Strang) | „Der Selbsttests soll aber auch richtig gut sein. Am besten automatisch ablaufen.“; Tipp „Ja, verfremdet“ | E30-99 | Selbsttest A157 läuft von allein; ein Fehler kommt verfremdet (nur Zeitabstände und Entfernungen) in die Diagnose, gesendet nur vom Nutzer |
 | 21.12. 23:15 (Design-Strang) | „Stelle das bitte erstmal ganz zurück und mach immer mit Städten. Es kann soviele Aufnahme Orte erfahren, wie für das Beste Ergebnis nötig ist“ | E30-98 | keine Städte-Frage mehr, immer Städtenamen über Apples Kartendienst; ersetzt E30-20 und A159 Punkt 3 |
+| 21.12. 23:22 (Fragen-Strang) | „Es wird Entwurf A“ | E30-100 | Startseite „Reisen“ und Reise-Seite bleiben in Entwurf A („Plakat“); Entwurf B und der Umschalter gehen raus |
 
 ### 1b Im ChatGPT-Chat gesagt (pflegt ChatGPT)
 
