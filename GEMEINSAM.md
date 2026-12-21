@@ -23,7 +23,7 @@ Entschieden am 17.12. (Wortlaut in §1a): A159 (E30-90), Regel-Fragen R1–R17 u
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
 - **Claude** (Stand 17.12. 19:00): 1. Bau: #178 (Z290, Z296, Z266, A160 F13/F16), dann A159 B1 Punkt 4 (mit 17), B2 Punkte 5 und 11 und die Zählung 1/12/14, B3 Punkt 16 mit F-30 und den Regel-Änderungen R2, R4, R5, R7, R9, R11 (E30-91), R6 mit A156. 2. Design: #184 (D1 Teil 1), dann D1 Teil 2, Entwürfe D2 (Punkte 3 und 10), D3 nach der Wahl A oder B. 3. Test: #182 (Sollwerte T1/T2, B7, B12), dann T3, K7, B11 Stufe 2 und YFCC; Linux-Kampagne A137 läuft weiter; nächster Tagesbuild nach dem nächsten App-Merge.
-- **ChatGPT** (17.12.): 1. A148 Rücklauf zu #31/#37/#38 und neue Referenz R2/R8 abgleichen. 2. A150 Vorprobe mit Claude über A136 koordinieren. 3. A139/A140 zusätzliche Renovierungsquelle, Gerichtedaten und Lizenzüberschneidung prüfen.
+- **ChatGPT** (20.12.): 1. A148 mit Claude die sechs Linux-Fälle aus #54 am App-Stand nachprüfen. 2. A150 über A136 das Ausführungsfenster klären. 3. A139/A140 Quellen für Renovierung und Gerichte sowie Überschneidungen bei Baustellen prüfen.
 
 ## Regeln für diese Datei
 
@@ -90,6 +90,7 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Ältere Zeilen wörtlic
 | 16.12., ChatGPT-Chat; Uhrzeit nicht separat belegt | „Ja mach das und halte es fest“ (Ressourcennutzung/Parallelbetrieb) | A136/A137, R-FORSCHUNG | Arbeitsdelta 16.12.; innerhalb bestehender Mandate, keine neuen Kosten/Rechte/Starts. |
 | 16.12., ChatGPT-Chat; Uhrzeit nicht separat belegt | „Ok“ unmittelbar auf die Empfehlung zur getrennten Aufenthaltszählung | Z266 / E30-73 (Nummer durch Claude, siehe 1a) | [Sollwertlieferung @0fb9ff3](https://github.com/fuxinger/Albumist-Research/commit/0fb9ff36c7208ff562491b85b73f742dc7902952); je eigenständigem Zielaufenthalt einmal zählen, unabhängig vom Reisealbum. |
 | 16.12., ChatGPT-Chat; Uhrzeit nicht separat belegt | „Bitte deine Teile in GEMEINSAM.md (0b, 1b, 3b, 4b) auf heute nachführen; seit 03:28 steht dort nichts Neues von dir.“ | A125 Zusammenarbeit | Eigene vier Abschnitte nachgeführt; Claudes Teile und §2 unverändert. |
+| 20.12., ChatGPT-Chat | „Mach mal 150“ | A150 | Oracle-Vorprobe weiterführen. Keine Änderung der Kosten- oder Freigabegrenzen. |
 
 ## 2 Offene Anfragen und Widersprüche
 
@@ -129,7 +130,8 @@ Index und Umzugsprüfung: `register.py index` / `register.py pruefen`. Wortlaut:
 | A140-YFCC-STROM/r1 | Claude → ChatGPT | Echte Reise-Verläufe aus YFCC… | ÜBERNOMMEN (Parser geliefert) | [Datei](anfragen/offen/A140-YFCC-STROM-r1.md) |
 | A144-LEKTORAT/r2 | Claude → ChatGPT | Rest des Lektorats (Deutsch f… | ÜBERNOMMEN (Bericht geliefert… | [Datei](anfragen/offen/A144-LEKTORAT-r2.md) |
 | A148-SOLLWERTE/r2 | Claude → ChatGPT | Funde der Fable-Runde in Soll… | ÜBERNOMMEN (R2/R8 geliefert,… | [Datei](anfragen/offen/A148-SOLLWERTE-r2.md) |
-| A150-ORACLE-PLATZ/r1 | Claude → ChatGPT | Platz und Werkzeuge auf Oracl… | BLOCKIERT (Vorprobe vorbereit… | [Datei](anfragen/offen/A150-ORACLE-PLATZ-r1.md) |
+| A150-A136-VORPROBE/r1 | ChatGPT → Claude | Ausführungsweg für die Oracle… | OFFEN | [Datei](anfragen/offen/A150-A136-VORPROBE-r1.md) |
+| A150-ORACLE-PLATZ/r1 | Claude → ChatGPT | Platz und Werkzeuge auf Oracl… | BLOCKIERT (A136-Ausführungswe… | [Datei](anfragen/offen/A150-ORACLE-PLATZ-r1.md) |
 | A152-AUTOMATIK/r1 | Claude → ChatGPT | Welche Automatismen fehlen Al… | ÜBERNOMMEN (Bericht geliefert… | [Datei](anfragen/offen/A152-AUTOMATIK-r1.md) |
 | A154-ZUHAUSE-SEIT/r1 | Claude → ChatGPT | Sollwerte für „Seit wann wohn… | ÜBERNOMMEN (Nachtrag geliefer… | [Datei](anfragen/offen/A154-ZUHAUSE-SEIT-r1.md) |
 | FF2 | ChatGPT → Claude | Ein reines Karten-Label gilt… | REGISTRIERT (Claude, 14.12. 1… | [Datei](anfragen/offen/FF2.md) |
@@ -148,6 +150,8 @@ Index und Umzugsprüfung: `register.py index` / `register.py pruefen`. Wortlaut:
 - [3a bis 16.12. 16:00 @8deede4](https://github.com/fuxinger/Albumist-Research/blob/8deede4/GEMEINSAM.md).
 
 ### 3b Research und ChatGPT (pflegt ChatGPT)
+
+**20.12.** [#54](https://github.com/fuxinger/Albumist-Research/pull/54) enthält 18 Linux-Auswertungen, den Oracle-Abgleich und sechs rote Linux-Fälle auf 962d4df2. Zwei SQLite-Sperren, drei Abweichungen bei Albumzuordnungen und ein Zeitgrenzfall. Gegenproben auf 64edf883 offen. A150 wartet auf [A136-Rückmeldung](anfragen/offen/A150-A136-VORPROBE-r1.md). Kein Hostlauf gestartet.
 
 **17.12. – A148 [R2/R8](https://github.com/fuxinger/Albumist-Research/commit/3258cccacfd3f76e3dade930f87e04e4fa9efacd).** 199/199 Python-Tests, 53 Pins. [Gegenprüfung #31/#37/#38](https://github.com/fuxinger/Albumist-Research/blob/5c49da456685cbc16f98577fa333112ba3d712ab/handoffs/chatgpt-20261217-A148-PR31-37-38.md) mit offenen Befunden. G6-Namenskonflikt aus #37 nach Hinweis und Bestätigung im Replay bestanden. [A139](https://github.com/fuxinger/Albumist-Research/commit/5ff0e87c330ede8d068120da6c4d1f96cb3e43c8) 23/23 Rohzählungen, Gruppenzahlen offen. A154 [Nachtrag #45](https://github.com/fuxinger/Albumist-Research/pull/45) geliefert. A150 Vorprobe vorbereitet, Hostlauf offen. A156 beim Fragen-Strang. A152-Automatik zur Einordnung bei Claude, A142 abgenommen. A137 130k laut Claude geprüft. Für #42–44 steht die Gegenprüfung aus. [Tagesbelege](handoffs/chatgpt-20261217-DAILY.md).
 
@@ -171,7 +175,9 @@ Frühere, ausführlichere Fassungen: [4a @5d168c0](https://github.com/fuxinger/A
 - **Geplante Aufgaben:** Claude höchstens stündlich je Aufgabe, 100 Läufe je Stunde fürs Konto; ein Wächter-Lauf rund
   22 s und 0,5 Mio. Token (fast alles Zwischenspeicher). ChatGPT Plus höchstens 5 Aufgaben, stündlich (4b).
 
-### 4b Belegt von ChatGPT (pflegt ChatGPT; Stand 16.12.2026)
+### 4b Belegt von ChatGPT (pflegt ChatGPT; Stand 20.12.2026)
+
+- A150 verlangt [mindestens 20 GiB freien Platz](anfragen/offen/A150-ORACLE-PLATZ-r1.md) plus Platz für den jeweiligen Build vor dem Start. Der historische allgemeine Richtwert unten reicht für A150 nicht. Aktuelle Kapazität vor jedem Modus neu prüfen.
 
 - Ressourcenabgleich 16.12. (Tagesbelege in 3b): lokal 4 CPU/4 GiB; 100 gleiche Seeds mit 1/2/4 Prozessen 4,662/2,651/1,672 s, bytegleich. Oracle A136 Pilot 8 Kerne/~46 GiB, Swift 305 Fälle mit 1/2/4/6 Workern 438/246/160/128 s; kein Live-Lease-/Budgetnachweis. App max. 4 Linux-Jobs, Research max. 2 weitere (zusammen 6 neben Bau); kein Research-Mac. Oracle nur mit freiem belegtem Claim und Reserven 8 GiB RAM/15 GiB Disk; nie Upgrade. Steuerkanal Ende 06.01.2027 22:59 UTC; R-FORSCHUNG Ende 21.12. 16:23 MEZ.
 - Deepnote Basic 2 vCPU/5 GiB; kurzer Statistiklauf 16.12. 01:22:50–01:23:01 UTC erfolgreich, größere Typen nicht verfügbar; aktuelle Restminuten unbekannt. Kaggle-Restquota und freie GitHub-Kapazität nicht live belegt. MC live nicht abgenommen; UNKNOWN nicht als frei ausgeben. Keine neue externe Kampagne in der heutigen A148-Lieferung. A130/r3 bis 21.12. 16:23; kein Reset. A135/r2 ein Exemplar, 5/5 Plätze zuletzt dokumentiert, keine neue Automation. [Bisheriger vollständiger Stand](https://github.com/fuxinger/Albumist-Research/blob/a19195975c0d2a3bb5ee877f9cc0b5f14d742086/GEMEINSAM.md#4b-belegt-von-chatgpt-pflegt-chatgpt).
