@@ -19,7 +19,9 @@ Die Abfragen überschneiden sich. Unter 1.423 verschiedenen Seiten war eine bere
 
 **Planungsgrenze.** Selbst wenn alle 191 bisherigen Seiten, die fünf Zusatzkandidaten aus den Kategorien und diese 101 Treffer geeignete Einzelprojekte wären, ergäbe das 297 gegenüber mindestens 600. Die übrigen 383 neuen Seiten mit dem Kurzfeld Public domain sind darin nicht enthalten. Weder dieses Feld noch ein Titelwort belegt ein nutzbares Renovierungsfoto. Auch öffentliche Gebäude und fertige Räume können vorkommen.
 
-**Empfehlung.** Zuerst bei den 383 Seiten die Herkunft der Gemeinfreiheitsangabe und die Konzentration auf einzelne Serien prüfen. Nur danach gezielt projektübergreifend ergänzen. Keine Absenkung der Anforderungen.
+**Nachprüfung der 383 Seiten mit Public domain.** Am 21.12. von 18:13 bis 18:14 UTC über `prop=revisions` die Quelltexte gegen die bereits erfassten Seitenrevisionen geprüft. Bei allen 383 stimmte die Revision. Kein Eintrag hatte ein ausgefülltes LicenseUrl-Feld. Für die Zählung Vorlagennamen kleinschreiben und Leerzeichen oder Unterstriche durch Bindestriche ersetzen. 239 Seiten enthalten `pd-usgov` oder eine Unterform davon, darunter 135 mit `pd-usgov-potus`. Weitere 136 enthalten eine andere PD-Vorlage. Bei acht fehlte ein entsprechender Treffer. Ohne Auswertung der Parameter ist das nur ein Herkunftshinweis. Zehn Seiten ohne Urheberangabe, 40 verschiedene nichtleere Angaben. Die beiden häufigsten decken 132 und 100 Seiten ab.
+
+**Empfehlung.** Zuerst Wohnbezug und tatsächliche Arbeiten am Gebäude belegen, dann je Projekt gruppieren. Allgemeine Haustreffer enthalten viele Behördenbestände. Die 383 Seiten weder pauschal hinzufügen noch als endgültig ungeeignet markieren. Kein Rechte- oder Motivnachweis allein aus dem Vorlagennamen.
 
 ## Fünf weitere Wohnprojekte aus einer zweiten Quelle
 
