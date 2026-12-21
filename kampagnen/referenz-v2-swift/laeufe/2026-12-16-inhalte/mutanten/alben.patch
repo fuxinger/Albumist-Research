@@ -1,0 +1,7 @@
+--- a/Sources/AlbumistEngine/AnalysisPipeline.swift
++++ b/Sources/AlbumistEngine/AnalysisPipeline.swift
+@@ -1003,3 +1003,3 @@
+         // left one. Only the albums that differ are written.
+-        let inventory = try await reader.currentInventory()
++        let inventory = try await store.loadInventory()
+         try await store.saveInventory(inventory)

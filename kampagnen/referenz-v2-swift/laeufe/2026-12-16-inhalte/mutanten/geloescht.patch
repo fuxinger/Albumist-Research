@@ -1,0 +1,7 @@
+--- a/Sources/AlbumistEngine/AnalysisPipeline.swift
++++ b/Sources/AlbumistEngine/AnalysisPipeline.swift
+@@ -996,3 +996,3 @@
+         report.newOrChanged = try await store.upsertAssets(read.assets).count
+-        report.removed = try await store.removeAssets(gone)
++        report.removed = 0
+         if changes.isEmpty {

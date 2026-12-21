@@ -1,0 +1,13 @@
+--- a/Sources/AlbumistStore/AlbumistStore.swift
++++ b/Sources/AlbumistStore/AlbumistStore.swift
+@@ -282,3 +282,3 @@
+         counted("allAssets")
+-        return try db.query("SELECT * FROM assets WHERE out_of_view = 0 ORDER BY creation_date, id").map(Self.asset)
++        return try db.query("SELECT * FROM assets WHERE out_of_view = 0 ORDER BY rowid").map(Self.asset)
+     }
+--- a/Sources/AlbumistCore/Trips/TripDetector.swift
++++ b/Sources/AlbumistCore/Trips/TripDetector.swift
+@@ -299,3 +299,2 @@
+             .filter { $0.usableLocation != nil && $0.creationDate != nil && !$0.isScreenshotLike && !corrections.excludedAssets.contains($0.id) }
+-            .sorted { ($0.creationDate!, $0.id) < ($1.creationDate!, $1.id) }
+     }

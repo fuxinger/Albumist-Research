@@ -1,5 +1,6 @@
 # A148 B7 (Fable-Testplan 16.12.2026, Punkt 12): Mutationsprobe auf GitHub-Linux für Anlegen, Rückgängig, Kauf, Ortszeit
-# und Album-Abgleich. Startet bei einem Push auf einen claude/-Zweig, der kampagnen/mutanten/b7/auftrag.json ändert. Je Job
+# und Album-Abgleich. Startet bei einem Push auf einen claude/-Zweig, der kampagnen/mutanten/b7/auftrag.json ändert und
+# dessen letzter Commit [mutanten] im Text trägt; sonst rechnete jeder Zweig los, der main mit dieser Datei übernimmt. Je Job
 # ein Teil der Mutanten aus kampagnen/mutanten/b7/mutanten.py: Kontrolllauf ohne Fehler, dann je Mutant einbauen, bauen,
 # alle Linux-Kerntests der App, zurücksetzen (probe_b7.py). Kein Tor (E30-49), nur ausgedachte Daten, öffentliche Logs mit
 # Testnamen. Eigene Gruppe, nicht die der Kampagne A137: Ein wartender Lauf einer Gruppe wird vom nächsten ersetzt, und die
@@ -18,6 +19,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   plan:
+    if: ${{ contains(github.event.head_commit.message, '[mutanten]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:
@@ -88,7 +90,7 @@ jobs:
 
   auswerten:
     needs: rechnen
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && needs.rechnen.result != 'skipped' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:

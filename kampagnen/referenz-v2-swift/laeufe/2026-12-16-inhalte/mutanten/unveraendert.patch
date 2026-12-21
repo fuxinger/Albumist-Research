@@ -1,0 +1,7 @@
+--- a/Sources/AlbumistEngine/AnalysisPipeline.swift
++++ b/Sources/AlbumistEngine/AnalysisPipeline.swift
+@@ -999,3 +999,3 @@
+             // Nothing changed: the stored albums are the library's; the mark stays (no write).
+-            return (try await store.loadInventory(), read.libraryCount)
++            return (CollectionInventory([]), read.libraryCount)
+         }
