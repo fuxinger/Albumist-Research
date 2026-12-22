@@ -7,20 +7,21 @@ eine Datei anlegen und darin direkt auf main schreiben darf). Das Repo ist öffe
 
 Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatGPT pflegt seine eigenen Schritte (Regeln 10 und 15).
 
-### 0a Bei Fuchs (höchstens sieben; Stand 22.12. 00:50, Claude)
+### 0a Bei Fuchs (höchstens sieben; Stand 22.12. 02:11, Claude)
 
 | Nr | Entscheidung | Empfehlung | Seite |
 |---|---|---|---|
-| 2 | Private Liste mit Zeit, Ort und Art je Foto für die Tests (Karte im Fragen-Strang 17.12. 05:59, E30-44) | Ja | Fuchs |
-| 3 | Karte im Bau-Strang: Urlaube immer Reisen, auch bei sehr seltenen Fotos zu Hause (Rest Z223)? Mit E30-74 nur noch für Nutzer, die die Zuhause-Frage überspringen | Ja, immer Reisen mit Rückfrage | Fuchs |
-| 4 | Oracle: Nachfolger vor dem Ende der Testphase am 08.01.2027 ([Plan](governance/P3_ORACLE_ALWAYS_FREE_NACHFOLGEPLAN_20261215.md)); Löschen der 8 GB alter Kopien entschieden (17.12. 12:18), der Aufräumlauf wartet | nie hochstufen | Fuchs |
-| 5 | Ältere Karten: „Sparplan“ (Limit 16.12.), A131-ABLAGE, A115, App-Repo privat | wie auf den Karten empfohlen | Fuchs |
-
-Entschieden am 17.12. (Wortlaut in §1a): A159 (E30-90), Regel-Fragen R1–R17 und F-30 (E30-91), 22 Feinheiten der Sollwerte (E30-92), Löschen der Oracle-Kopien (Karte 12:18).
+| 1 | Neutrale iPhone-Aufnahmen für die Tests schicken und den Ort bestätigen (E30-103) | wann es passt | Fuchs |
+| 2 | Private Liste mit Zeit, Ort und Art je Foto für die Tests (Karte 17.12. 05:59, E30-44) | Ja | Fuchs |
+| 3 | Urlaube immer Reisen, auch bei sehr seltenen Fotos zu Hause (Rest Z223)? Nur noch für Nutzer, die die Zuhause-Frage überspringen | Ja, immer Reisen mit Rückfrage | Fuchs |
+| 4 | Oracle: Nachfolger vor dem Ende der Testphase am 08.01.2027 ([Plan](governance/P3_ORACLE_ALWAYS_FREE_NACHFOLGEPLAN_20261215.md)); Claude legt ihn Anfang Januar vor | nie hochstufen | Fuchs |
+| 5 | Vor den ersten Testern: Markenregister im Browser, US-Altersgesetze (A89), Vertrag und Bank in App Store Connect (A86) | in 1.0, schlank | Fuchs |
+| 6 | Ältere Karten: A115, App-Repo privat | wie auf den Karten empfohlen | Fuchs |
 
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
-- **Claude** (Stand 22.12. 00:50): 1. Bau: Z302, dann Z330, Z326 und Z327, danach Xcode 27.3. 2. Oracle: echte Foto-Verläufe ab 29000 (Logs #60, #61), danach der neue Dauertest (E30-101), fertig vor dem 06.01.2027. 3. Design: Entwurf A, dann immer mit Städten. Neues weiter nur auf Fuchs' Wort.
+- **Claude** (Stand 22.12. 02:11): 1. Bau: iPhone-Build und Design-Bilder schneller (A166, A167), dann Z330, danach Xcode 27.3. 2. Oracle: echte Foto-Verläufe rechnen seit 01:15; daneben Umbau des Dauertests (E30-101), großer Lauf nach Z330, Z326, Z327, Z313 und vor dem 06.01.2027. 3. Design: Entwurf A, dann immer mit Städten; Film: Fuchs' Paket v2.
+- **Für ChatGPT geordnet (Claude, Regel 15):** [Aufgaben Teil 2](handoffs/claude-20261222-AUFGABEN-2-FUER-CHATGPT.md), zuerst Nr. 1 (Sollwerte Stadtalbum, Z330).
 - **ChatGPT** (22.12.): Alle sieben Lieferungen geprüft und übernommen. Kein neuer Auftrag. Amtliche Markenregister bei Fuchs, Oracle-Nachtrag bei Claude.
 
 ## Regeln für diese Datei
@@ -68,24 +69,20 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Ältere Zeilen wörtlic
 
 | Datum, Zeit | Wortlaut | Nummer | Wirkung |
 |---|---|---|---|
-| 16.12. 12:36 | „… Noch mehr autatismen? Generell in der ganzen App? Prüf mal alles“ | A152 | [A152-AUTOMATIK/r1](anfragen/offen/A152-AUTOMATIK-r1.md); Pass-Entwurf 3 (Design) |
-| 17.12. 15:20 (A159-Strang) | „Ja“ auf „Ein ‚Ja‘ heißt: alle 20 Punkte so umsetzen, wie sie hier stehen“ | E30-90 | A159: alle 20 Punkte samt den Regeln zu 3, 4, 5, 10, 11, 16 und 20 wie empfohlen; Reihenfolge in `sortly-review/a159-pruefung/UMSETZUNG.md` |
-| 17.12. 21:36 (Fragen-Strang) | Tipp „Nach den zwei Entwürfen“ | E30-93 | Atlas, Reisepass und Länderseite als Entwurf direkt nach den Entwürfen 3 und 10 |
-| 18.12. 04:58, 04:59 (Fragen-Strang) | „Neuer Film wird Standard“; Tipp „Satellit“ | E30-94 | A108 entschieden: der neue Reisefilm für alle, auf der Satellitenkarte; seit App-#187 in main |
-| 21.12. 21:40 (Fragen-Strang) | Tipp „Extra hoch, Prüfer auf max“ | E30-95 | Denkstufe: Stränge `xhigh`, Prüfungen max |
-| 21.12. 21:54 (Fragen-Strang) | Tipp „Film Opus 5.6, Kern-Logik Fable“ | E30-96 | Fable nur noch für die Kern-Logik, alles andere prüft Opus 5.6 auf max |
 | 21.12. 22:42, 22:44 (Fragen-Strang) | „Ja“; „Und oben 3 und 4 passt auch“ | A157, Z326–Z328 | Der Bau behebt nach App-#186 die roten Zufallstests (Z326, Z327, Testfehler Z328) und baut danach den Selbsttest A157 |
 | 21.12. 22:43, 22:45 (Fragen-Strang) | „Und ja zum modelltest. Aber auf Profi Niveau“; „Modelltest natürlich voll auf Reisen ausgerichtet und auf alles andere was wir brauchen“ | E30-97 | kleiner Vergleich von Apples Bilderkennung mit eigenen Modellen nach dem [Plan](research/a139/klein/PLAN.md), eigener Strang; keine App-Änderung |
 | 21.12. 22:43 (Fragen-Strang) | leitet Apples Antwort zu N1 weiter | N1 | Apple gibt vorab keine Zusage und prüft erst bei der Einreichung. Ohne schriftliches Ja gilt: kein geteilter Film mit Apples Karte; der Film in der App bleibt auf der Satellitenkarte |
 | 21.12. 23:06, 23:15 (Fragen-Strang) | „Der Selbsttests soll aber auch richtig gut sein. Am besten automatisch ablaufen.“; Tipp „Ja, verfremdet“ | E30-99 | Selbsttest A157 läuft von allein; ein Fehler kommt verfremdet (nur Zeitabstände und Entfernungen) in die Diagnose, gesendet nur vom Nutzer |
 | 21.12. 23:15 (Design-Strang) | „Stelle das bitte erstmal ganz zurück und mach immer mit Städten. Es kann soviele Aufnahme Orte erfahren, wie für das Beste Ergebnis nötig ist“ | E30-98 | keine Städte-Frage mehr, immer Städtenamen über Apples Kartendienst; ersetzt E30-20 und A159 Punkt 3 |
-| 21.12. 23:22 (Fragen-Strang) | „Es wird Entwurf A“ | E30-100 | Startseite „Reisen“ und Reise-Seite bleiben in Entwurf A („Plakat“); Entwurf B und der Umschalter gehen raus |
 | 21.12. 23:27 (Strang „Prüfen, ob die Zufallstests reichen“) | Tipp „Ja, beides“ auf „Neuen Fehler beheben und danach den Dauertest umbauen?“ | E30-101 | erst die offenen Fehler Z330, Z326, Z327, Z313, dann den Dauertest umbauen: neue Arten von Mediatheken, scharfe Regeln auf allen echten Verläufen, je App-Stand ein Lauf; nie ein Tor (E30-49) |
 | 21.12. 23:38 (Design-Strang) | „Ja 1. aber das kommt später und kann zurückgestellt werden“ | E30-102 | Reisen an nur einen Ort bekommen später eine Fassung des neuen Films nach Tagen; zurückgestellt |
 | 21.12. 23:55 (Film-Strang) | „Nein, er soll schon genau sein. Wird später evtl gebaucht“ | E30-98, Nachtrag | der Film fragt Apples „Umsehen“ mit dem genauen Fotoort |
 | 22.12. 00:12 (Fragen-Strang) | Tipp „Ja, sie dürfen öffentlich sein“ | E30-103 | genau die neutralen Testaufnahmen aus der Liste von 00:08; vorher sucht ein Programm nach Menschen und Fuchs bestätigt den Ort |
 | 22.12. 00:31 (Fragen-Strang) | Tipp „Ja, nach den offenen Fehlern“ | E30-104 | Umstieg auf Xcode und iOS 27.3 nach Z302, Z330, Z326 und Z327, eigener PR |
 | 22.12. 00:35 (Fragen-Strang) | „Und nicht vergessen. Oracle läuft nur bis zum 06.01 . Wir sollten das so gut wie möglich ausnutzen. Genauso wie deepnote oder das andere . Chatgpt kann auch immer wieder kleinere oder mittel große Aufgaben übernehmen“ | E30-105 | Oracle: echte Foto-Verläufe vor alten Zufallstests. ChatGPT bekommt wieder kleine und mittlere Aufgaben ohne App-Code: [Liste](handoffs/claude-20261222-AUFGABEN-FUER-CHATGPT.md); lockert E30-79 |
+| 22.12. 01:29, 01:30 (Fragen-Strang) | „Warum am Mittwoch erst?“; „Nein, ich hab das Limit bereits zurückgesetzt“ | E30-101, Nachtrag | Der Umbau des Dauertests läuft seit 01:30; der große Lauf erst, wenn Z330, Z326, Z327 und Z313 behoben sind |
+| 22.12. 01:41, 01:47, 01:51 (Fragen-Strang) | „Das sollte aber prio sein! …“; „Sofort bauen und übernehmen wenn möglich und sinnvoll“; „… plane es direkt ein“ | A166, A167 | iPhone-Build und Design-Bilder schneller, vor Z330 |
+| 22.12. 01:56 (Fragen-Strang) | „Aktualisier auch mal die Wissensdatei, gemeinsam, etc. Aufgsben für chatgpt“ | A131, E30-105 | Ablage `wissen` und diese Datei nachgeführt; [Aufgaben Teil 2](handoffs/claude-20261222-AUFGABEN-2-FUER-CHATGPT.md) |
 
 ### 1b Im ChatGPT-Chat gesagt (pflegt ChatGPT)
 
@@ -112,7 +109,6 @@ Index und Umzugsprüfung: `register.py index` / `register.py pruefen`. Wortlaut:
 <!-- ANFRAGEN-INDEX:ANFANG -->
 | ID | Von → an | Inhalt | Stand (setzt der Empfänger) | Link |
 |---|---|---|---|---|
-| A123-MASTER | ChatGPT → Claude | Master-Gegenprüfung nach `gov… | BLOCKIERT (Claude): Bericht s… | [Datei](anfragen/offen/A123-MASTER.md) |
 | A125-F/r1 | Claude → ChatGPT | Für Claudes Machbarkeitsprüfu… | BLOCKIERT teilweise: aktuelle… | [Datei](anfragen/offen/A125-F-r1.md) |
 | A125-T2/r1 | Claude → ChatGPT | A125 Teil 2 endgültig: Takt w… | WIDERSPRUCH nur zu Kurzlektür… | [Datei](anfragen/offen/A125-T2-r1.md) |
 | A125-TAKT/r1 | Claude → ChatGPT | Zehn-Minuten-Takt, Nachtrag 0… | ÜBERNOMMEN teilweise: 11/11 S… | [Datei](anfragen/offen/A125-TAKT-r1.md) |
@@ -145,18 +141,17 @@ Index und Umzugsprüfung: `register.py index` / `register.py pruefen`. Wortlaut:
 | A150-ORACLE-PLATZ/r1 | Claude → ChatGPT | Platz und Werkzeuge auf Oracl… | BLOCKIERT (A136-Ausführungswe… | [Datei](anfragen/offen/A150-ORACLE-PLATZ-r1.md) |
 | A152-AUTOMATIK/r1 | Claude → ChatGPT | Welche Automatismen fehlen Al… | ÜBERNOMMEN (Bericht geliefert… | [Datei](anfragen/offen/A152-AUTOMATIK-r1.md) |
 | A154-ZUHAUSE-SEIT/r1 | Claude → ChatGPT | Sollwerte für „Seit wann wohn… | ÜBERNOMMEN (Nachtrag geliefer… | [Datei](anfragen/offen/A154-ZUHAUSE-SEIT-r1.md) |
-| FF2 | ChatGPT → Claude | Ein reines Karten-Label gilt… | REGISTRIERT (Claude, 14.12. 1… | [Datei](anfragen/offen/FF2.md) |
 | W1 | beide → Fuchs | R-E-9 „ohne Ausnahme“ gegen A… | OFFEN: bei Fuchs (P1d, GEMEIN… | [Datei](anfragen/offen/W1.md) |
 | Z254-NIKOSIA/r1 | Claude → ChatGPT | Liegt die Grenze der Offline-… | ÜBERNOMMEN (Bericht geliefert… | [Datei](anfragen/offen/Z254-NIKOSIA-r1.md) |
 <!-- ANFRAGEN-INDEX:ENDE -->
 
 ## 3 Was läuft, was ist gestoppt
 
-### 3a App und Claude (pflegt Claude; Stand 22.12.2026, 01:35)
+### 3a App und Claude (pflegt Claude; Stand 22.12.2026, 02:11)
 
-- App: main 9e302ad1 (mit #186, eine Zählung für Reisen, Länder und Städte). Tagesbuild nur für Fuchs läuft (50925747529).
-  Es arbeiten Bau, Design und Modellvergleich (E30-97). Oracle: Lauf #102, dann Aufräumen, dann die echten Verläufe.
-  ChatGPTs sieben Lieferungen vom 22.12. sind geprüft und auf main (Stand in der [Liste](handoffs/claude-20261222-AUFGABEN-FUER-CHATGPT.md)).
+- App: main 4bb228f2 (#186 eine Zählung für Reisen, Länder und Städte; #196 Nachtprüfung). Letzter Build 100; der nächste, nur für Fuchs, läuft (50925747529).
+- Es arbeiten Bau, Design, Film, Modellvergleich (E30-97) und Umbau des Dauertests (E30-101). Oracle: 50927511024 rechnet, danach 50927564664.
+- Ablage: Zweig `wissen` (Logs-Repo) am 22.12. 02:09 vollständig nachgeführt; Einstieg `app/STAND-APP.md`.
 - [3a bis 16.12. 16:00 @8deede4](https://github.com/fuxinger/Albumist-Research/blob/8deede4/GEMEINSAM.md).
 
 ### 3b Research und ChatGPT (pflegt ChatGPT)
@@ -169,7 +164,7 @@ Index und Umzugsprüfung: `register.py index` / `register.py pruefen`. Wortlaut:
 
 ## 4 Feste Fakten: Rechner und Grenzen
 
-### 4a Gemessen oder belegt von Claude (Stand 15.12. 03:50)
+### 4a Gemessen oder belegt von Claude (Stand 15.12., Oracle und Deepnote 22.12.)
 
 Frühere, ausführlichere Fassungen: [4a @5d168c0](https://github.com/fuxinger/Albumist-Research/blob/5d168c0fbd13424504f233ce0d5c065eaeb1b367/GEMEINSAM.md), [4a @cee4b36](https://github.com/fuxinger/Albumist-Research/blob/cee4b3626648c4bd57dfb26dcddeeb4f0b35404c/GEMEINSAM.md#4a-gemessen-oder-belegt-von-claude-stand-1412-1758) (mit Seed-Kampagnen, Mac-Läufen, Apple), [4a @8ede50c](https://github.com/fuxinger/Albumist-Research/blob/8ede50c/GEMEINSAM.md) (P1, Oracle ausführlich).
 
@@ -180,9 +175,9 @@ Frühere, ausführlichere Fassungen: [4a @5d168c0](https://github.com/fuxinger/A
   dann höchstens 2 Linux-Jobs, nie Mac.
 - **Kaggle:** 30 GPU-h und 20 TPU-h je Woche (neu samstags 01:00); Claude startet über die offizielle
   Kaggle-Anbindung ohne neuen Token (A126-PLAN §6).
-- **Deepnote:** nur CPU Basic (2 vCPU, 5 GiB); Claudes Anbindung hat die Stufe admin (Befund für P1).
-- **Oracle:** VM A2.Flex, 4 OCPU, 48 GB, nicht Always Free; nach dem Testende verloren (A124-R K-12), Werte 1a 18:08.
-  Always Free A1 seit 15.06.2026 nur 2 OCPU und 12 GB (A136).
+- **Deepnote:** nur CPU Basic (2 vCPU, 5 GiB); Claudes Anmeldung ist abgelaufen (21.12.), genutzt wird es über ChatGPT.
+- **Oracle:** VM A2.Flex, 4 OCPU, 48 GB, nicht Always Free; nach dem Testende verloren (A124-R K-12). Aufgeräumt am
+  22.12. 01:14, 39 GiB frei. Always Free A1 seit 15.06.2026 nur 2 OCPU und 12 GB (A136).
 - **Geplante Aufgaben:** Claude höchstens stündlich je Aufgabe, 100 Läufe je Stunde fürs Konto; ein Wächter-Lauf rund
   22 s und 0,5 Mio. Token (fast alles Zwischenspeicher). ChatGPT Plus höchstens 5 Aufgaben, stündlich (4b).
 

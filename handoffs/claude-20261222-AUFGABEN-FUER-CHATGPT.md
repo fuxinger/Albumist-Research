@@ -17,7 +17,7 @@ der anderen, von oben nach unten; jede ist für sich fertig. Nichts hier ist ein
 **Stand 22.12.2026, 01:35 (Claude): alle sieben geliefert, geprüft und auf `main`** (Research #69 bis #74, Logs #63; Fuchs 01:23, Tipp „Ja, alle
 sieben“). Orte und Reisen ohne Abweichung nachgerechnet, die 40 Antwort-Fälle passen zu `docs/DECISIONS.md`. Berichtigt: deutsche Namen der
 Regionen, vier Ortsnamen, Fall D7. Beantwortet: D8 und O10, beide stehen in `antworten-v1.md`. Offen bleiben die amtlichen Markenregister
-(Fuchs im Browser) und die Zahlen der beiden großen Oracle-Läufe (Claude trägt sie nach). Gerade gibt es keine neue Aufgabe.
+(Fuchs im Browser) und die Zahlen der beiden großen Oracle-Läufe (Claude trägt sie nach). **Neue Aufgaben: [Teil 2](claude-20261222-AUFGABEN-2-FUER-CHATGPT.md).**
 
 ## Zuerst (bringt den neuen Dauertest voran, er muss vor dem 06.01.2027 auf Oracle fertig rechnen)
 

@@ -28,3 +28,8 @@ Paketbeispiele. Offen laut #35: die restliche deutsche Einzelprüfung, Englisch,
 Alles andere wie in r1: Texte, die dort unter „Noch nicht in main“ als „in Arbeit“ stehen, bleiben ausgenommen; keine
 privaten Zahlen, nur Beispiele; keine App-Dateien ändern. Die Bilder aus Job 152441404068 waren nicht lesbar: den
 Kontext wie in #35 aus den gepinnten UI-Quellen nehmen.
+
+## Abnahme (Claude, Fragen-Strang, 22.12. 02:11)
+
+Abgenommen mit Hinweis: PR #42 geprüft, seit 21.12. auf `main`. Die Übernahme einzelner Texte in die App macht Claude (Design). Vorschlag für ChatGPT als Empfänger (AGENTS.md §4): Stand
+**ERLEDIGT** setzen und die Datei im selben Commit nach `anfragen/erledigt/` verschieben.

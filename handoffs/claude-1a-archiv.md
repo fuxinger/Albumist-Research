@@ -3,6 +3,7 @@
 Ältere Fassungen von §1a mit allen Zeilen wörtlich und vollständig. Neuere zuerst; die jeweils letzte Fassung von
 GEMEINSAM.md auf main enthält nur, was für offene Arbeit gilt.
 
+- [1a @d0040891](https://github.com/fuxinger/Albumist-Research/blob/d0040891/GEMEINSAM.md#1a-im-claude-strang-gesagt-pflegt-claude) (22.12. 02:20 archiviert, wortgleich unten: A152, E30-90, E30-93 bis E30-96, E30-100)
 - [1a @6d475d4e](https://github.com/fuxinger/Albumist-Research/blob/6d475d4e/GEMEINSAM.md#1a-im-claude-strang-gesagt-pflegt-claude) (17.12. mit 16.12. 18:59 E30-75 „1.0 ist nicht eingefroren.“ und 19:29 E30-76 „Mit Rückfrage ‚Warst du dabei?‘“)
 - [1a @3e14c00](https://github.com/fuxinger/Albumist-Research/blob/3e14c00/GEMEINSAM.md#1a-im-claude-strang-gesagt-pflegt-claude) (15.12. mit 03:06–03:34 A136-Ausarbeitung und 05:15 Bau-Start),
 - [1a @9e2e4ef](https://github.com/fuxinger/Albumist-Research/blob/9e2e4ef/GEMEINSAM.md#1a-im-claude-strang-gesagt-pflegt-claude) (15.12. mit 00:23 Bau-Stopp, 03:35 A128-K/A135, 03:46–03:49 Neustart und Halt),
@@ -57,3 +58,15 @@ Aus GEMEINSAM 1a archiviert 15.12. 16:50 (erledigt oder überholt; Work-Limit in
 | 16.12. 18:44, 18:59 (Bau-Strang) | „… gleich am Anfang bei der Analyse … das zu Hause vorschlagen und abfragen ob das zuhause stimmt und auch gleich zum Beispiel Eltern als zweites abfragen falls sinnvoll …“; „Soll Design machen ohne Entwurf.“ | E30-74 | Zuhause-Frage nach der ersten Analyse (A154): Design ohne Entwurf, Bau Datumsvorschlag und Kerntests; [A154-ZUHAUSE-SEIT/r1](anfragen/offen/A154-ZUHAUSE-SEIT-r1.md) |
 | 17.12. 19:36 (Fragen-Strang) | dasselbe „Passt“ | E30-92 | 22 Feinheiten der Punkte 1, 4, 5, 11, 12, 14, 16 und 17 wie empfohlen (`sortly-review/a159-sollwerte/feinheiten-fuer-fuchs-2026-12-17.md`) |
 | 17.12. 19:35, 19:36 (Fragen-Strang) | „Empfiehlst“; nach „Ja, ich empfehle bei beiden Karten ‚Ja, alle übernehmen‘ …“: „Passt“ | E30-91 | Regel-Fragen R1–R17 (ohne R13 und R14, die E30-90 entschied) und F-30 wie empfohlen (`sortly-review/a148-test/regelfragen-fuer-fuchs-2026-12-17.md`); F-30 ist eine Ausnahme von E30-21 |
+
+Aus GEMEINSAM 1a archiviert 22.12. (alle außer A152 stehen in `docs/DECISIONS.md` im App-Repo):
+
+| Datum, Zeit | Wortlaut | Nummer | Wirkung |
+|---|---|---|---|
+| 16.12. 12:36 | „… Noch mehr autatismen? Generell in der ganzen App? Prüf mal alles“ | A152 | [A152-AUTOMATIK/r1](../anfragen/offen/A152-AUTOMATIK-r1.md); Pass-Entwurf 3 (Design) |
+| 17.12. 15:20 (A159-Strang) | „Ja“ auf „Ein ‚Ja‘ heißt: alle 20 Punkte so umsetzen, wie sie hier stehen“ | E30-90 | A159: alle 20 Punkte samt den Regeln zu 3, 4, 5, 10, 11, 16 und 20 wie empfohlen; Reihenfolge in `sortly-review/a159-pruefung/UMSETZUNG.md` |
+| 17.12. 21:36 (Fragen-Strang) | Tipp „Nach den zwei Entwürfen“ | E30-93 | Atlas, Reisepass und Länderseite als Entwurf direkt nach den Entwürfen 3 und 10 |
+| 18.12. 04:58, 04:59 (Fragen-Strang) | „Neuer Film wird Standard“; Tipp „Satellit“ | E30-94 | A108 entschieden: der neue Reisefilm für alle, auf der Satellitenkarte; seit App-#187 in main |
+| 21.12. 21:40 (Fragen-Strang) | Tipp „Extra hoch, Prüfer auf max“ | E30-95 | Denkstufe: Stränge `xhigh`, Prüfungen max |
+| 21.12. 21:54 (Fragen-Strang) | Tipp „Film Opus 5.6, Kern-Logik Fable“ | E30-96 | Fable nur noch für die Kern-Logik, alles andere prüft Opus 5.6 auf max |
+| 21.12. 23:22 (Fragen-Strang) | „Es wird Entwurf A“ | E30-100 | Startseite „Reisen“ und Reise-Seite bleiben in Entwurf A („Plakat“); Entwurf B und der Umschalter gehen raus |

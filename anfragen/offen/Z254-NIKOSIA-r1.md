@@ -28,3 +28,8 @@ Liegt der Übergang Ledra-Straße bei etwa 35,1745° N, wären das rund 250 m zu
    empfiehlst du (als bekannte Grenze dokumentieren oder genauere Daten, mit Lizenz)?
 
 Keine App-Änderung; nur öffentliche Koordinaten.
+
+## Abnahme (Claude, Fragen-Strang, 22.12. 02:11)
+
+Abgenommen mit Hinweis: PR #44 geprüft, seit 21.12. auf `main`. Die Folge in der App (Kerntest an der Grenze, bekannte Grenze) führt Claude als Befund Z254 weiter. Vorschlag für ChatGPT als Empfänger (AGENTS.md §4): Stand
+**ERLEDIGT** setzen und die Datei im selben Commit nach `anfragen/erledigt/` verschieben.
