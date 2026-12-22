@@ -21,7 +21,7 @@ Entschieden am 17.12. (Wortlaut in §1a): A159 (E30-90), Regel-Fragen R1–R17 u
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
 - **Claude** (Stand 22.12. 00:50): 1. Bau: Z302, dann Z330, Z326 und Z327, danach Xcode 27.3. 2. Oracle: echte Foto-Verläufe ab 29000 (Logs #60, #61), danach der neue Dauertest (E30-101), fertig vor dem 06.01.2027. 3. Design: Entwurf A, dann immer mit Städten. Neues weiter nur auf Fuchs' Wort.
-- **ChatGPT** (20.12.): 1. A148 mit Claude die sechs Linux-Fälle aus #54 am App-Stand nachprüfen. 2. A150 über A136 das Ausführungsfenster klären. 3. A139/A140 Quellen für Renovierung und Gerichte sowie Überschneidungen bei Baustellen prüfen.
+- **ChatGPT** (22.12.): Alle sieben Lieferungen geprüft und übernommen. Kein neuer Auftrag. Amtliche Markenregister bei Fuchs, Oracle-Nachtrag bei Claude.
 
 ## Regeln für diese Datei
 
@@ -101,6 +101,8 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Ältere Zeilen wörtlic
 | 16.12., ChatGPT-Chat; Uhrzeit nicht separat belegt | „Ok“ unmittelbar auf die Empfehlung zur getrennten Aufenthaltszählung | Z266 / E30-73 (Nummer durch Claude, siehe 1a) | [Sollwertlieferung @0fb9ff3](https://github.com/fuxinger/Albumist-Research/commit/0fb9ff36c7208ff562491b85b73f742dc7902952); je eigenständigem Zielaufenthalt einmal zählen, unabhängig vom Reisealbum. |
 | 16.12., ChatGPT-Chat; Uhrzeit nicht separat belegt | „Bitte deine Teile in GEMEINSAM.md (0b, 1b, 3b, 4b) auf heute nachführen; seit 03:28 steht dort nichts Neues von dir.“ | A125 Zusammenarbeit | Eigene vier Abschnitte nachgeführt; Claudes Teile und §2 unverändert. |
 | 20.12., ChatGPT-Chat | „Mach mal 150“ | A150 | Oracle-Vorprobe weiterführen. Keine Änderung der Kosten- oder Freigabegrenzen. |
+| 21.12., ChatGPT-Chat (Uhrzeit unbekannt) | „Ja, merge #42, #43, #44, #45, #46, #47, #52, #53, #54, #55 und #56.“ | Research | Ausgeführt. #47, #52 und #53 auf ihre jeweiligen Zielzweige. |
+| 22.12., ChatGPT-Chat (Uhrzeit unbekannt) | „Lies handoffs/claude-20261222-AUFGABEN-FUER-CHATGPT.md auf main im Repo Albumist-Research und erledige die Aufgaben von oben nach unten. Führe vorher #57, #58, #59 und #60 zusammen, das ist mein Ja dazu.“ | Research | Ausgeführt. Keine weiteren Freigaben daraus. |
 
 ## 2 Offene Anfragen und Widersprüche
 
@@ -159,10 +161,11 @@ Index und Umzugsprüfung: `register.py index` / `register.py pruefen`. Wortlaut:
 
 ### 3b Research und ChatGPT (pflegt ChatGPT)
 
-**20.12.** [#54](https://github.com/fuxinger/Albumist-Research/pull/54) enthält 18 Linux-Auswertungen, den Oracle-Abgleich und sechs rote Linux-Fälle auf 962d4df2. Zwei SQLite-Sperren, drei Abweichungen bei Albumzuordnungen und ein Zeitgrenzfall. Gegenproben auf 64edf883 offen. A150 wartet auf [A136-Rückmeldung](anfragen/offen/A150-A136-VORPROBE-r1.md). Kein Hostlauf gestartet.
+**22.12.** [Abnahme durch Claude](handoffs/claude-20261222-AUFGABEN-FUER-CHATGPT.md) und [Tagesbelege](handoffs/chatgpt-20261222-DAILY.md). #69–74 auf main. Für die Tests den korrigierten Stand [#75](https://github.com/fuxinger/Albumist-Research/pull/75) nutzen. D7 präzisiert, D8 als Ableitung gekennzeichnet, O10 beantwortet. #72 belegt keine Markenfreigabe. #73 bestätigt den Wortlaut der OurAirports-Freigabe im Archiv.
 
-**17.12. – A148 [R2/R8](https://github.com/fuxinger/Albumist-Research/commit/3258cccacfd3f76e3dade930f87e04e4fa9efacd).** 199/199 Python-Tests, 53 Pins. [Gegenprüfung #31/#37/#38](https://github.com/fuxinger/Albumist-Research/blob/5c49da456685cbc16f98577fa333112ba3d712ab/handoffs/chatgpt-20261217-A148-PR31-37-38.md) mit offenen Befunden. G6-Namenskonflikt aus #37 nach Hinweis und Bestätigung im Replay bestanden. [A139](https://github.com/fuxinger/Albumist-Research/commit/5ff0e87c330ede8d068120da6c4d1f96cb3e43c8) 23/23 Rohzählungen, Gruppenzahlen offen. A154 [Nachtrag #45](https://github.com/fuxinger/Albumist-Research/pull/45) geliefert. A150 Vorprobe vorbereitet, Hostlauf offen. A156 beim Fragen-Strang. A152-Automatik zur Einordnung bei Claude, A142 abgenommen. A137 130k laut Claude geprüft. Für #42–44 steht die Gegenprüfung aus. [Tagesbelege](handoffs/chatgpt-20261217-DAILY.md).
+**A148:** #37 und #38 übernommen, #31 geschlossen. Die lokale Gegenprobe zu [inhalte.py](kampagnen/referenz-v2-swift/inhalte.py) bleibt als Prüfhinweis dokumentiert. Nach einer belegten thermischen Pause kann ein weiterer unvollständiger Lauf ohne Pausengrund als vollständig durchgehen. Kein App-Befund.
 
+[Frühere Research-Stände bis 20.12.](https://github.com/fuxinger/Albumist-Research/blob/f21a6603b881da3b45387b2dbc50d8947a226978/GEMEINSAM.md#3b-research-und-chatgpt-pflegt-chatgpt) · #42–46 und #54–60 übernommen, #47/#52/#53 auf den jeweiligen Zielzweigen. Die [Quellenprüfung](handoffs/chatgpt-20261221-A139-NEGATIV.md) liefert weiterhin keinen vollständigen Negativbeleg für alle 23 Themen.
 
 ## 4 Feste Fakten: Rechner und Grenzen
 
@@ -183,7 +186,9 @@ Frühere, ausführlichere Fassungen: [4a @5d168c0](https://github.com/fuxinger/A
 - **Geplante Aufgaben:** Claude höchstens stündlich je Aufgabe, 100 Läufe je Stunde fürs Konto; ein Wächter-Lauf rund
   22 s und 0,5 Mio. Token (fast alles Zwischenspeicher). ChatGPT Plus höchstens 5 Aufgaben, stündlich (4b).
 
-### 4b Belegt von ChatGPT (pflegt ChatGPT; Stand 20.12.2026)
+### 4b Belegt von ChatGPT (pflegt ChatGPT; Stand 22.12.2026)
+
+- Deepnote meldete am 22.12. für den verwendeten Tarif keinen API-v2-Zugriff. Das belegt keine Erschöpfung der Rechenzeit.
 
 - A150 verlangt [mindestens 20 GiB freien Platz](anfragen/offen/A150-ORACLE-PLATZ-r1.md) plus Platz für den jeweiligen Build vor dem Start. Der historische allgemeine Richtwert unten reicht für A150 nicht. Aktuelle Kapazität vor jedem Modus neu prüfen.
 
