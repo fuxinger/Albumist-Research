@@ -1,7 +1,6 @@
 {
  "_comment": "Offene Befunde, die der Dauertest (dauertest.py) erkennt und zählt, statt sie jedes Mal als neu zu melden. Je Eintrag: Nummer aus der Befunde-Liste, die gebrochenen Regeln, der Text (regulärer Ausdruck), auf Wunsch nur bestimmte Arten, und eine Frist. Nach dem Fix den Eintrag löschen; nach der Frist zählt der Fall wieder als unerklärt.",
  "bekannt": [
-  {"befund": "Z330", "regeln": ["F1", "F1n"], "arten": ["weekends"], "text": "^the (weekendTrip|shortTrip) from .* has no album; [1-9]\\d* of them are in an album that stands for it$", "bis": "2027-01-06"},
   {"befund": "Z348", "regeln": ["N", "Nn"], "text": "^„[^“]*Roadtrip, [^“]*“ in .*: is not named after ", "bis": "2027-01-06"}
  ]
 }

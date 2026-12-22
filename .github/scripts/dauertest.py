@@ -2,7 +2,7 @@
 """Dauertest je App-Stand (Fuchs 21.12.2026, E30-101 „Ja, beides“): die neuen Arten von Mediatheken der App
 (`LibraryKindTests`), ChatGPTs A141-Mediatheken und, über `kampagne_linux.py`, die alten Zufalls-Mediatheken.
 
-Vorher bestellte `kampagne-dauer.yml` ohne Ende neue Seeds der alten Art für denselben App-Code; nach 1,8 Millionen
+Vorher bestellte `kampagne-dauer.yml` ohne Ende neue Seeds der alten Art für denselben App-Code; nach rund 3,5 Millionen
 Seeds fanden sie nichts mehr. Jetzt gibt es je App-Stand genau einen Lauf: Der Stand ist der Fingerabdruck des Codes,
 den diese Tests ausführen (`stand`), er steht im Titel des Laufs, und `bestellen` bestellt keinen Stand zweimal.
 Kampagnen sind nie ein Tor (E30-49). Nur ausgedachte Mediatheken aus öffentlichen Ortsdaten; die Logs sind öffentlich.
