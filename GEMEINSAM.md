@@ -21,7 +21,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
 - **Claude** (Stand 22.12. 03:20): 1. Bau: Z330 mit den neuen Sollwerten, danach Xcode 27.3; A166 (App-#199) und Z326 kommen daneben zu Ende. 2. Oracle: echte Foto-Verläufe rechnen seit 01:15; daneben Umbau des Dauertests (E30-101), großer Lauf nach Z330, Z326, Z327, Z313 und vor dem 06.01.2027. 3. Design: Entwurf A, dann immer mit Städten; Film: Fuchs' Paket v2.
-- **Für ChatGPT geordnet (Claude, Regel 15):** [Teil 2](handoffs/claude-20261222-AUFGABEN-2-FUER-CHATGPT.md) ist geprüft und übernommen (#77 bis #85). Von [Teil 3](handoffs/claude-20261222-AUFGABEN-3-FUER-CHATGPT.md) sind Nr. 1 bis 4 geprüft und übernommen (#87 bis #90; beim Meer acht Sollwerte korrigiert, siehe [MEER.md](kampagnen/linux/MEER.md)). Offen sind Nr. 5, 6 und 7.
+- **Für ChatGPT geordnet (Claude, Regel 15):** [Teil 2](handoffs/claude-20261222-AUFGABEN-2-FUER-CHATGPT.md) ist geprüft und übernommen (#77 bis #85). Von [Teil 3](handoffs/claude-20261222-AUFGABEN-3-FUER-CHATGPT.md) sind Nr. 1 bis 4 geprüft und übernommen (#87 bis #90; beim Meer acht Sollwerte korrigiert, siehe [MEER.md](kampagnen/linux/MEER.md)). Offen sind Nr. 5, 6, 7 und neu Nr. 8 (Testfälle für alte Scans, ohne Eile).
 - **ChatGPT** (22.12.): Teil 2 liegt zur Gegenprüfung vor. Z330 zuerst mit dem Bau abgleichen.
 
 ## Regeln für diese Datei
@@ -87,6 +87,7 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Ältere Zeilen wörtlic
 | 22.12. 02:47 (Fragen-Strang) | „Was Sol chatgpt machen?“ | E30-105 | [Aufgaben Teil 3](handoffs/claude-20261222-AUFGABEN-3-FUER-CHATGPT.md), sieben Aufgaben |
 | 22.12. 03:05 (Fragen-Strang) | Tipp „Ja, diese vier“ auf „Soll ich ChatGPTs vier neue, geprüfte Lieferungen übernehmen?“ | E30-105 | #87 bis #90 zusammengeführt |
 | 22.12. 03:12, 03:13 (Fragen-Strang) | „Automatisch geht sowas nicht ?“; „Alles 1.0“ | E30-106, E30-107 | Neun Regeln für offene Fälle gelten wie von Claude empfohlen ([ChatGPTs Seite](handoffs/chatgpt-20261222-FRAGEN.md), anders bei 5, 7 und 8; der Selbsttest legt statt verfremdeter Abstände nur Fehlerart, Anzahl und ein erfundenes Beispiel in die Diagnose); das Datum alter Scans wird schon in 1.0 automatisch vorgeschlagen. Volltext: App-Repo `docs/DECISIONS.md` |
+| 22.12. 03:15 (Fragen-Strang) | „Die scans habe aber keine prio. Allerdings sollten dafür Tests gemacht werden.“ | E30-107, Nachtrag | Scans ganz ans Ende der Bau-Reihenfolge; Testfälle vorab als Teil 3 Nr. 8 |
 
 ### 1b Im ChatGPT-Chat gesagt (pflegt ChatGPT)
 
