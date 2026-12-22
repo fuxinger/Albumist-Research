@@ -46,6 +46,7 @@ DOKUMENT_LABELS = "document receipt printed_page paper envelope letter text menu
 ALBUM, DOKUMENT, SUCHE_KATEGORIE, SUCHE_LABEL = .8, .5, .55, .5  # Schwellen der App
 OBEN_AB, OBEN = 12, 6  # Search.swift: ab mehr als 12 Treffern stehen die 6 sichersten oben
 MIN_REISE, MIN_COCO, MIN_KOPF, MIN_KAPPA = 40, 300, 10, .7
+MENSCHEN_JA, MENSCHEN_NEIN = .6, .2  # Menschenprobe: mindestens 9 von 14 bestätigten gesehen, höchstens 1 von 6 verneinten als ja
 APPLE, EIGENE = ["A1s", "A2", "A3", "A4"], ["B", "C", "D"]
 MIT_KOPF = ["A2", "A3", "A4", *EIGENE]
 QUELLEN = ("reise", "coco", "stoerer")
@@ -119,11 +120,11 @@ class Daten:
         s = np.stack([self.wahr[t] for t in STOERER])
         self.stoerer = self.beschriftet & (s == 1).any(0)
         self.gut = self.beschriftet & (s == 0).all(0)  # sicher kein Störer
-        self.textfrei = np.zeros(len(self.id), bool)
-        self.textfrei[zeilen[:, 0]] = c["textfrei"][zeilen[:, 1]]
-        # Themen, bei denen zwei Beschrifter zu wenig übereinstimmen, tragen im Reise-Satz kein Urteil
+        # Themen, bei denen sich zwei Beschrifter zu selten einig sind oder die Menschenprobe widerspricht, tragen im Reise-Satz kein Urteil
         self.kappa = json.loads((o / "kappa.json").read_text())
-        self.unsicher = [t for t in self.wahr if (self.kappa.get(t) or 0) < MIN_KAPPA]
+        menschen = self.kappa["menschen"]  # Thema -> [bestätigt und auch gesehen, bestätigt, verneint und doch ja, verneint]
+        self.unsicher = [t for t in self.wahr if (self.kappa.get(t) or 0) < MIN_KAPPA
+                         or t in menschen and (menschen[t][0] < MENSCHEN_JA * menschen[t][1] or menschen[t][2] > MENSCHEN_NEIN * menschen[t][3])]
 
     def label(self, namen):
         return self.labels[:, [self.namen.index(n) for n in namen if n in self.namen]].max(1, initial=0)
@@ -131,13 +132,13 @@ class Daten:
 
 # ---- Werte der Teilnehmer ----
 
-def lerne(x, y, wo, c):
+def lerne(x, y, wo, c, gewicht):
     s = StandardScaler().fit(x[wo])
-    m = LogisticRegression(C=c, max_iter=300).fit(s.transform(x[wo]), y[wo])
+    m = LogisticRegression(C=c, max_iter=300).fit(s.transform(x[wo]), y[wo], gewicht[wo])
     return lambda z: m.decision_function(s.transform(z))
 
 
-def kopf(x, y, gruppe, lernen):
+def kopf(x, y, gruppe, lernen, gewicht):
     """Logistischer Kopf: Werte für alle Bilder; für die Lernbilder überkreuz (Gruppen bleiben zusammen), damit die Wahl zwischen
     Text und Kopf ehrlich ist. Die Dämpfung wird bei jedem Teilnehmer gleich aus drei Stufen nach den Überkreuz-Werten gewählt."""
     g, nr = np.unique(gruppe[lernen], return_inverse=True)
@@ -148,11 +149,11 @@ def kopf(x, y, gruppe, lernen):
         for f in range(5):
             rein = lernen[teil != f]
             if len(np.unique(y[rein])) == 2:
-                kreuz[teil == f] = lerne(x, y, rein, c)(x[lernen[teil == f]])
-        guete = average_precision_score(y[lernen], kreuz)
+                kreuz[teil == f] = lerne(x, y, rein, c, gewicht)(x[lernen[teil == f]])
+        guete = average_precision_score(y[lernen], kreuz, sample_weight=gewicht[lernen])
         if beste is None or guete > beste[0]:
             beste = (guete, c, kreuz)
-    werte = lerne(x, y, lernen, beste[1])(x)
+    werte = lerne(x, y, lernen, beste[1], gewicht)(x)
     werte[lernen] = beste[2]
     return werte
 
@@ -161,11 +162,18 @@ def ein_kopf(auftrag):
     warnings.filterwarnings("ignore", category=FutureWarning)
     d, (arm, was) = ein_kopf.daten, auftrag
     if was == ALLE_STOERER:
-        y, klar = d.stoerer, d.stoerer | d.gut | d.textfrei
+        y, klar = d.stoerer, d.stoerer | d.gut
     else:
         y, klar = d.wahr[was] == 1, (d.wahr[was] != -1) & np.isin(d.quelle, ["reise", "coco"])
-    lernen = np.flatnonzero(klar & ~d.pruef)
-    return kopf(d.merkmal[arm], y.astype(int), d.gruppe, lernen) if y[lernen].sum() >= MIN_KOPF else None
+    klar = klar & ~d.pruef
+    gewicht = klar.astype(float)
+    if was == ALLE_STOERER:  # In jeder Quelle wiegen Störer und gute Fotos gleich viel; so lernt niemand die Herkunft statt des Inhalts
+        for q in ("reise", "stoerer"):
+            hier = klar & (d.quelle == q)
+            for art in (y, ~y):
+                gewicht[hier & art] = hier.sum() / 2 / max((hier & art).sum(), 1)
+    lernen = np.flatnonzero(klar)
+    return kopf(d.merkmal[arm], y.astype(int), d.gruppe, lernen, gewicht) if y[lernen].sum() >= MIN_KOPF else None
 
 
 def alle_koepfe(d):
@@ -201,8 +209,8 @@ def variante(d, arm, themen, quelle):
         g = []
         for t in themen:
             ja = d.stoerer if t == ALLE_STOERER else d.wahr[t] == 1
-            klar = (d.stoerer | d.gut) if t == ALLE_STOERER else (d.wahr[t] != -1) & (d.quelle == quelle)
-            z = klar & ~d.pruef
+            klar = (d.stoerer | d.gut) if t == ALLE_STOERER else d.wahr[t] != -1
+            z = klar & (d.quelle == quelle) & ~d.pruef
             if ja[z].sum() >= MIN_KOPF:
                 g.append(average_precision_score(ja[z], werte(d, arm, t, v)[z]))
         guete[v] = np.mean(g) if g else 0
@@ -244,16 +252,17 @@ def gefunden(d, was, ja, nein, heute, varianten):
     return aus, falsch
 
 
-def vergleiche(q):
+def vergleiche(q, beste=None):
     """q: Teilnehmer -> Ziehungen × Themen. Alle gegen A1, die eigenen Modelle auch gegen die beste Apple-Regel."""
     gegen = {n: regel.vergleich(q[n], q["A1"]) for n in APPLE + EIGENE}
-    beste = max(APPLE, key=lambda n: gegen[n]["gewinn"][0])
+    beste = beste or max(APPLE, key=lambda n: gegen[n]["gewinn"][0])  # in der zweiten Quelle dieselbe Regel wie in der ersten
     return {"gegen_A1": gegen, "beste_apple_regel": beste, "gegen_beste": {n: regel.vergleich(q[n], q[beste]) for n in EIGENE}}
 
 
 def faelle_urteil(haupt, zweit):
     gegen = haupt["gegen_A1"]
-    return regel.urteil({n: gegen[n] for n in EIGENE}, {n: gegen[n] for n in APPLE}, haupt["gegen_beste"], zweit and zweit["gegen_A1"])
+    return regel.urteil({n: gegen[n] for n in EIGENE}, {n: gegen[n] for n in APPLE}, haupt["gegen_beste"],
+                        zweit and zweit["gegen_A1"], zweit and zweit["gegen_beste"])
 
 
 def aufgabe1(d, name):
@@ -278,9 +287,9 @@ def aufgabe1(d, name):
             for arm, x in r[q].items():
                 sammlung[q].setdefault(arm, []).append(x)
     aus = {"variante": varianten, "ja_im_pruefteil": zahl, "zu_uneinig_beschriftet": [t for t in AUFGABE[name] if t in d.unsicher], "falsche_reisefotos_je_1000": falsche}
-    for q in mindest:
+    for q in (haupt, zweit):
         if themen[q]:
-            aus[q] = {"themen": themen[q]} | vergleiche({arm: np.stack(x, 1) for arm, x in sammlung[q].items()})
+            aus[q] = {"themen": themen[q]} | vergleiche({arm: np.stack(x, 1) for arm, x in sammlung[q].items()}, aus.get(haupt, {}).get("beste_apple_regel"))
     aus["gegenprobe"] = zweit if zweit in aus else "keine"
     aus["urteil"] = faelle_urteil(aus[haupt], aus.get(zweit)) if haupt in aus else ("Unklar", ["zu wenige Fotos in der Hauptquelle"])
     aus["zusatz_gefunden_bei_5_falschen_je_1000"] = zusatz(d, themen["reise"], varianten)
@@ -301,23 +310,23 @@ def zusatz(d, themen, varianten):
 
 
 def aufgabe2(d):
-    """Hauptvergleich: gute Reisefotos dürfen nicht öfter verloren gehen als heute. Gegenprobe: dieselbe Rechnung nur in der
-    Störer-Sammlung, mit deren Bildern ohne Störer; so gewinnt niemand, der bloß die Herkunft erkennt."""
+    """Hauptvergleich nur in der Störer-Sammlung: Störer gegen gute Bilder derselben Herkunft, so gewinnt niemand, der bloß die Herkunft
+    erkennt. Gegenprobe: dieselben Störer gegen gute Reisefotos, von denen nicht mehr verloren gehen dürfen als heute."""
     heute = d.utility | (d.label(DOKUMENT_LABELS) >= DOKUMENT)
-    varianten = {arm: variante(d, arm, [ALLE_STOERER], None) for arm in APPLE + EIGENE}
+    varianten = {arm: variante(d, arm, [ALLE_STOERER], "stoerer") for arm in APPLE + EIGENE}
     mindest = MIN_REISE if d.voll else 5
     arten = [t for t in STOERER if t not in d.unsicher and ((d.wahr[t] == 1) & d.beschriftet & d.pruef).sum() >= mindest]
     aus = {"variante": varianten, "arten": arten, "zu_uneinig_beschriftet": [t for t in STOERER if t in d.unsicher],
            "ja_im_pruefteil": {t: int(((d.wahr[t] == 1) & d.beschriftet & d.pruef).sum()) for t in STOERER}}
     if not arten:
         return aus | {"urteil": ("Unklar", ["zu wenige Störer"])}
-    for name, quelle in (("reise", "reise"), ("sammlung", "stoerer")):
+    for name, quelle in (("sammlung", "stoerer"), ("reise", "reise")):
         nein = d.gut & (d.quelle == quelle)
         ja = {t: (d.wahr[t] == 1) & d.beschriftet & (np.isin(d.quelle, ["stoerer", quelle])) for t in arten}
         r, _ = gefunden(d, ALLE_STOERER, ja, nein, heute, varianten)
         q = {arm: np.stack([r[t][arm] for t in arten], 1) for arm in r[arten[0]]}
-        aus[name] = {"gute_fotos": int((nein & d.pruef).sum()), "davon_verliert_die_app_heute": int((nein & heute & d.pruef).sum())} | vergleiche(q)
-    aus["urteil"] = faelle_urteil(aus["reise"], aus["sammlung"])
+        aus[name] = {"gute_fotos": int((nein & d.pruef).sum()), "davon_verliert_die_app_heute": int((nein & heute & d.pruef).sum())} | vergleiche(q, aus.get("sammlung", {}).get("beste_apple_regel"))
+    aus["urteil"] = faelle_urteil(aus["sammlung"], aus["reise"])
     return aus
 
 
@@ -443,7 +452,7 @@ def main():
     was = [*THEMEN, ALLE_STOERER]
     spalten = {arm: np.stack([werte(d, arm, t) for t in was], 1) for arm in APPLE + EIGENE} | {f"{arm}_text": np.stack([werte(d, arm, t, "text") for t in was], 1) for arm in d.text}
     np.savez_compressed(ziel.with_suffix(".npz"), id=d.id[d.pruef], quelle=d.quelle[d.pruef], gruppe=d.gruppe[d.pruef], themen=was, utility=d.utility[d.pruef],
-                        dokument=d.label(DOKUMENT_LABELS)[d.pruef], textfrei=d.textfrei[d.pruef], wahr=np.stack([d.wahr[t] for t in d.wahr], 1)[d.pruef],
+                        dokument=d.label(DOKUMENT_LABELS)[d.pruef], wahr=np.stack([d.wahr[t] for t in d.wahr], 1)[d.pruef],
                         wahr_themen=list(d.wahr), **{k: v[d.pruef].astype(np.float32) for k, v in spalten.items()})
     for k in ("1a", "1b", "2", "4", "5"):
         print(k, *aus[k].get("urteil", ["–"]))

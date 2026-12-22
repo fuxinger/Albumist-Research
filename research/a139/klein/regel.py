@@ -75,17 +75,19 @@ def besteht(gegen_a1, zweite=None):
     return klar and not verlust and (zweite is None or zweite["gewinn"][0] > 0)
 
 
-def schlaegt(gegen_regel):
-    return all(v[0] >= ABSTAND and v[1] > 0 for v in (gegen_regel["gewinn"], gegen_regel["ohne_groesstes"]))
+def schlaegt(gegen_regel, zweite=None):
+    """zweite: derselbe Vergleich gegen dieselbe Apple-Regel in der zweiten Quelle (gleiche Richtung)."""
+    klar = all(v[0] >= ABSTAND and v[1] > 0 for v in (gegen_regel["gewinn"], gegen_regel["ohne_groesstes"]))
+    return klar and (zweite is None or zweite["gewinn"][0] > 0)
 
 
-def urteil(eigene, apple, gegen_beste, zweite=None):
+def urteil(eigene, apple, gegen_beste, zweite=None, zweite_beste=None):
     """eigene, apple: Name -> Vergleich gegen A1; gegen_beste: eigenes Modell -> Vergleich gegen die beste Apple-Regel;
     zweite: Name -> Vergleich gegen A1 in der zweiten Quelle, falls es eine gibt."""
-    z = zweite or {}
+    z, zb = zweite or {}, zweite_beste or {}
     if len(next(iter(eigene.values()))["je_thema"]) < MIN_THEMEN:
         return "Unklar", ["zu wenige Themen mit genug Fotos"]
-    gewinner = [n for n, v in eigene.items() if besteht(v, z.get(n)) and schlaegt(gegen_beste[n])]
+    gewinner = [n for n, v in eigene.items() if besteht(v, z.get(n)) and schlaegt(gegen_beste[n], zb.get(n))]
     if gewinner:
         return "Eigenes Modell lohnt sich", gewinner
     regeln = [n for n, v in apple.items() if besteht(v, z.get(n))]

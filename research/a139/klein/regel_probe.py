@@ -67,8 +67,9 @@ def lauf(a):
     v, c = ({n: regel.vergleich(w[n], w["A1"]) for n in APPLE + EIGENE} if w else None for w in (Q[haupt], Q.get(zweit)))
     beste = max(APPLE, key=lambda n: v[n]["gewinn"][0])
     b = {n: regel.vergleich(Q[haupt][n], Q[haupt][beste]) for n in EIGENE}
+    b2 = {n: regel.vergleich(Q[zweit][n], Q[zweit][beste]) for n in EIGENE} if zweit in Q else None
     x = b["B"]["gewinn"]
-    return regel.urteil({n: v[n] for n in EIGENE}, {n: v[n] for n in APPLE}, b, c)[0], x[0], (x[2] - x[1]) / 2
+    return regel.urteil({n: v[n] for n in EIGENE}, {n: v[n] for n in APPLE}, b, c, b2)[0], x[0], (x[2] - x[1]) / 2
 
 
 def main():

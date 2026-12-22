@@ -1,7 +1,7 @@
 # A139 klein: Wo hilft Albumist ein eigenes Bild-Modell mehr als Apple?
 
-Fassung 3 · 22.12.2026 · Claude (Fassung 1 Fragen-Strang; Fassung 2 nach den Schritten 1 bis 3; Fassung 3 nach der unabhängigen Prüfung) · **wird mit dem
-Commit „A139 klein: eingefroren“ fest**
+Fassung 3 · 22.12.2026 · Claude (Fassung 1 Fragen-Strang; Fassung 2 nach den Schritten 1 bis 3; Fassung 3 nach der unabhängigen Prüfung) · **eingefroren mit dem
+Commit „A139 klein: eingefroren“**
 
 Auftrag Fuchs 21.12.: 22:43 „Und ja zum modelltest. Aber auf Profi Niveau“, 22:45 „Modelltest natürlich voll auf Reisen
 ausgerichtet und auf alles andere was wir brauchen“ (E30-97, baut auf E30-57 auf). Dieser Plan ersetzt für die erste
@@ -35,7 +35,8 @@ Reise-Satz, und COCO für die große Menge:
 - **Beschriftung** (`BESCHRIFTUNG.md`, `beschriftung.py`): frische Agenten beschriften Reisefotos, Störer-Sammlung und Menschenprobe gemischt und in
   zufälliger Reihenfolge für alle Themen (ja, nein, unklar), ohne Ergebnisse, Herkunft oder Teilung zu kennen; kein Teilnehmer und kein
   verwandtes Modell beschriftet. Der erste sieht alles, ein zweiter unabhängig ein zufälliges Drittel (ganze Konten); wo beide uneinig sind,
-  entscheidet ein dritter. Liegt Kappa für ein Thema unter 0,7, trägt es im Reise-Satz kein Urteil (`auswerten.py`, `unsicher`).
+  entscheidet ein dritter. Ein Thema trägt im Reise-Satz kein Urteil, wenn Kappa unter 0,7 liegt oder die Menschenprobe widerspricht: weniger
+  als 9 der 14 von Menschen bestätigten Bilder ja oder unklar, oder mehr als 1 der 6 verneinten ja (`auswerten.py`, `unsicher`).
 - **Störer zählen nur nach dieser Beschriftung.** Das Label von Open Images heißt nur „kommt im Bild vor“; die Prüfung fand unter den
   bestätigten Bildern rund ein Drittel, die kein Mensch aussortieren würde (Essen als „Speisekarte“, eine Möwe als „Beleg“). „ja“ ist ein
   Störer, „nein“ bei allen fünf Arten ein gutes Foto, „unklar“ fällt weg.
@@ -94,8 +95,10 @@ verbessern. Die Schwelle 0,8 der App ist sehr streng: Im Kurzbeweis fand sie 17 
    einmal auf der Entwicklung; damit hieß es bei exakt gleich guten Teilnehmern in 11 bis 30 % der Fälle „Eigenes Modell“.
 5. **Aufgabe 1:** Der Gewinn kommt bei 1a aus dem Reise-Satz, bei 1b aus COCO; die andere Quelle muss in dieselbe Richtung zeigen. Gibt es dort
    kein Thema mit genug Fotos, steht „Gegenprobe: keine“ im Bericht.
-6. **Aufgabe 2:** Hauptvergleich gegen gute Reisefotos, Gegenprobe nur innerhalb der Störer-Sammlung. Ohne sie gewänne, wer bloß die Herkunft
-   erkennt: Sieben Schärfe- und Kontrastwerte „fanden“ in der Prüfung 65 % der Störer.
+6. **Aufgabe 2:** Die Hauptzahl entsteht nur in der Störer-Sammlung, Störer gegen gute Bilder derselben Herkunft. Gegenprobe sind dieselben
+   Störer gegen gute Reisefotos. Beim Lernen wiegen Störer und gute Fotos in jeder Quelle gleich viel. Fassung 2 und der erste Stand von
+   Fassung 3 verglichen vor allem mit Reisefotos; damit gewann, wer bloß die Herkunft erkennt (in der Prüfung 40 von 48 Fällen falsch, jetzt 0
+   von 48; ein echter Vorsprung von 10 bis 25 Punkten wird in 31 von 48 erkannt).
 7. **Aufgabe 4:** Ähnlichkeit zweier Vektoren; die Grenze liegt in jeder Ziehung dort, wo 95 % der gemeldeten Paare stimmen.
 8. **Aufgabe 5:** A1 sucht wie die App (Begriffe aus dem echten `QueryParser`, je Sprache; Treffer müssen alle Begriffe erfüllen, die sechs
    sichersten oben, dann nach Datum). A1s reiht nach den Labels, A2 kombiniert Köpfe, B und C vergleichen den Suchtext mit dem Bild.
@@ -107,7 +110,7 @@ verbessern. Die Schwelle 0,8 der App ist sehr streng: Im Kurzbeweis fand sie 17 
 
 | Urteil | Bedingung im Prüfteil | Folge |
 |---|---|---|
-| **Eigenes Modell lohnt sich** | mindestens 10 Punkte besser als A1, untere Grenze über 5; mindestens 5 Punkte besser als die beste Apple-Regel, untere Grenze über 0; beides auch ohne das Thema mit dem größten Gewinn; kein Thema mit gesichertem Verlust über 5 Punkte; Gegenprobe in dieselbe Richtung | großer Test samt Größe, Tempo und Akku auf dem iPhone; Fuchs entscheidet |
+| **Eigenes Modell lohnt sich** | mindestens 10 Punkte besser als A1, untere Grenze über 5; mindestens 5 Punkte besser als die beste Apple-Regel, untere Grenze über 0; beides auch ohne das Thema mit dem größten Gewinn; kein Thema mit gesichertem Verlust über 5 Punkte; Gegenprobe in dieselbe Richtung, gegen A1 und gegen dieselbe Apple-Regel | großer Test samt Größe, Tempo und Akku auf dem iPhone; Fuchs entscheidet |
 | **Apple mit besserer Regel** | A1s, A2, A3 oder A4 erfüllt dasselbe gegen A1, kein eigenes Modell schlägt sie | Verbesserung ohne eigenes Modell als Vorschlag an Fuchs |
 | **Apple reicht** | obere Grenze des Gewinns aller eigenen Modelle unter 10 Punkten: ein lohnender Gewinn ist ausgeschlossen | erledigt |
 | **Unklar** | alles andere, auch unter drei Themen mit genug Fotos | genau das berichten, mit der fehlenden Menge |
@@ -129,10 +132,12 @@ die Zahl mit Intervall. Nach dem Einfrieren wird nichts mehr geändert.
 2. **Mengen und Lizenzen: erledigt.** Ein Thema braucht im Prüfteil mindestens 40 richtige Fotos im Reise-Satz oder 300 in COCO, sonst wird es nur
    beschrieben. Ab 5 % Fläche erreichen das in COCO Meer, Berge, Gerichte, Flugzeuge, Züge, Hunde, Katzen, Pferde, Autos und Motorräder; nicht
    Boote, Vögel, Fahrräder und Blumen. Welche Themen im Reise-Satz reichen, zeigt erst die Beschriftung; die Grenze 40 steht fest.
-3. **Regel durchgespielt: erledigt**, siehe oben. `probe_auswerten.py` rechnet die ganze Auswertung mit erfundenen Rohwerten; alle drei Fälle
-   (eigenes Modell gewinnt, Apple-Regel gewinnt, alle gleich) werden richtig eingeordnet.
-4. **Unabhängige Prüfung: erledigt.** Ein frischer Opus-Agent auf max prüfte Fassung 2 (Commit eeeef4d) blind: sechs schwere und elf mittlere Funde, alle in
-   Fassung 3 behoben. Eine kurze zweite Runde prüft nur diese Korrekturen.
+3. **Regel durchgespielt: erledigt**, siehe oben. `probe_auswerten.py` rechnet die ganze Auswertung mit erfundenen Rohwerten; alle vier Fälle
+   (eigenes Modell gewinnt, Apple-Regel gewinnt, alle gleich, nur die Herkunft erkannt) werden richtig eingeordnet.
+4. **Unabhängige Prüfung: erledigt.** Ein frischer Opus-Agent auf max prüfte Fassung 2 (Commit eeeef4d) blind: sechs schwere und elf mittlere
+   Funde. Ein zweiter prüfte nur diese Korrekturen (Commit 97b07ed): fünf schwere behoben, der sechste (Herkunft bei Aufgabe 2) nur halb.
+   Darum ist Aufgabe 2 vereinfacht, wie oben beschrieben. `probe_auswerten.py` hat dafür den Fall „herkunft“: Der geprüfte Stand fällt darauf
+   herein, der jetzige nicht.
 5. **Einfrieren in zwei Schritten:** zuerst Plan, Code, Bildlisten (`bilder.tsv`, `reisesatz.tsv`, `stoerer.tsv`,
    `menschenprobe.tsv`, `coco.npz`), Teilung, Suchanfragen und Modell-Fassungen, alles mit Prüfsummen in `eingefroren.sha256` (Commit
    „A139 klein: eingefroren“); dann die fertige Beschriftung mit Prüfsumme (Commit „A139 klein: Beschriftung fest“). Erst danach wird der Prüfteil
@@ -150,3 +155,9 @@ die Zahl mit Intervall. Nach dem Einfrieren wird nichts mehr geändert.
 - Eigene Modelle könnten COCO- oder Flickr-Bilder aus dem Training kennen. Das hilft ihnen; ein knapper Gewinn zählt darum nicht.
 - YFCC-Fotos sind von 2004 bis 2014 und oft mit richtigen Kameras gemacht, nicht mit einem iPhone von heute.
 - Beschrifter können gemeinsam irren. Darum die Übereinstimmung je Thema und COCO als zweites Standbein.
+- Zeigt A1 bei einem Thema gar kein falsches Foto unter rund 1.900, kann der wahre Wert trotzdem bis 1,6 je 1.000 betragen; die anderen dürfen
+  dann bis zum ersten falschen Foto gehen. Zwischen Apple-Regeln und eigenen Modellen ist das fair, A1 selbst ist leicht benachteiligt. Eine
+  neue Apple-Schwelle kommt darum erst nach einer Messung an mehr Fotos in die App.
+- Die beste Apple-Regel wird im Prüfteil gewählt; eigene Modelle starten bei Gleichstand dadurch rund 2 bis 4 Punkte zurück. Das ist Absicht.
+- Bei Aufgabe 4 steht „mindestens 80 %“ ohne Intervall; der Bericht nennt den Abstand der eigenen Modelle immer dazu.
+- Bei Aufgabe 1 gilt die Grenze für Reisefotos und COCO zusammen; die falschen Reisefotos je 1.000 stehen neben dem Urteil.

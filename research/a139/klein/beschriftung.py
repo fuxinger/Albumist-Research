@@ -129,7 +129,8 @@ def streit(ziel, ordner, reisesatz, png, png_menschen):
             serien.setdefault(z["serie"], []).append(z["id"])
     for art, felder in ARTEN:
         offen = fragen(ziel, ordner, art, felder)[2]
-        neu = pakete(f"streit-{art}", fotos(offen, "h") if art == "fotos" else reihen(serien, offen, "u"), finder(png, png_menschen), ziel)
+        folge = sorted(offen, key=lambda i: los("streit", i))
+        neu = pakete(f"streit-{art}", fotos(folge, "h") if art == "fotos" else reihen(serien, folge, "u"), finder(png, png_menschen), ziel)
         for paket, nummern in neu.items():
             (ziel / paket / "fragen.txt").write_text("".join(f"{n} {' '.join(offen[k])}\n" for n, k in nummern.items()))
         soll |= neu
@@ -161,11 +162,13 @@ def lesen(ziel, ordner, reisesatz, menschen, aus):
         for i, w in drei.items():
             eins[i] |= w
         fertig[art] = eins
-    (aus / "kappa.json").write_text(json.dumps(einig, indent=0))
     probe = {z["id"]: z for z in satz(menschen)}
+    einig["menschen"] = {}
     for t in dict.fromkeys(z["thema"] for z in probe.values()):
         zaehle = lambda m: [sum(fertig["fotos"][i].get(t, "n") == x for i, z in probe.items() if z["thema"] == t and z["mensch"] == m) for x in "jun"]
         print("Probe gegen Menschen", t, "bestätigt (ja, unklar, nein)", zaehle("ja"), "verneint", zaehle("nein"))
+        einig["menschen"][t] = [sum(zaehle("ja")[:2]), sum(zaehle("ja")), zaehle("nein")[0], sum(zaehle("nein"))]
+    (aus / "kappa.json").write_text(json.dumps(einig, indent=0))
     with open(aus / "themen.tsv", "w") as f:
         f.write("id\tthemen\n")
         for i, w in sorted(fertig["fotos"].items()):
