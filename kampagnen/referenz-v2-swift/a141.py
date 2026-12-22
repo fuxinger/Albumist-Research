@@ -321,8 +321,8 @@ def weniger_kurze_besuche(w: Welt, i: str, reisen: list):
     """E30-50: drei kurze Reisen (bis drei Tage) an einen Ort, die binnen eines Jahres beginnen, sind Routine-Besuche;
     für sie steht das Ortsalbum. Legt die App zwei Routine-Aufenthalte am selben Ort in eine Reise, ohne dass ein Foto
     zu Hause dazwischen liegt, ist das für sie ein Aufenthalt, der länger als drei Tage sein kann. Ein Besuch mit
-    weniger als fünf Aufnahmen ist für sie keine Reise (E30-58, R2); ob er trotzdem als kurzer Besuch zählt, ist nicht
-    entschieden (Befund Z378, Seed 1719). Bleiben ohne diese beiden keine drei kurzen binnen eines Jahres, sind die
+    weniger als fünf Aufnahmen ist für sie keine Reise (E30-58, R2) und zählt darum nicht als kurzer Besuch (Fuchs
+    22.12.2026, E30-110; Befund Z378, Seed 1719). Bleiben ohne diese beiden keine drei kurzen binnen eines Jahres, sind die
     Besuche dieses Ortes für die App keine Routine, und eine Reise für einen von ihnen ist unbestimmt. Gibt den Grund
     zurück, sonst None."""
     gleich = [j for j in w.reihe if w.ort[j] == w.ort[i] and w.soll[j]['decision'].startswith('routine_city')]
