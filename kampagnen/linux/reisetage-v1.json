@@ -1,0 +1,580 @@
+{
+  "source": "P1-15 · 22.12.2026 · https://github.com/fuxinger/albumist-ios/blob/4bb228f23dc83957234c5ac0bbdfb03aedfa0e54/docs/DECISIONS.md",
+  "cases": [
+    {
+      "id": 1,
+      "scenario": "Ostflug",
+      "photos": [
+        {
+          "place": "New York",
+          "zone": "America/New_York",
+          "utc": "2024-05-01T22:30Z",
+          "offsetMinutes": -240,
+          "day": "2024-05-01"
+        },
+        {
+          "place": "London",
+          "zone": "Europe/London",
+          "utc": "2024-05-02T06:00Z",
+          "offsetMinutes": 60,
+          "day": "2024-05-02"
+        }
+      ],
+      "days": 2,
+      "observedLocalDates": 2,
+      "question": null
+    },
+    {
+      "id": 2,
+      "scenario": "Westflug, UTC wechselt",
+      "photos": [
+        {
+          "place": "London",
+          "zone": "Europe/London",
+          "utc": "2024-05-01T14:00Z",
+          "offsetMinutes": 60,
+          "day": "2024-05-01"
+        },
+        {
+          "place": "Los Angeles",
+          "zone": "America/Los_Angeles",
+          "utc": "2024-05-02T01:30Z",
+          "offsetMinutes": -420,
+          "day": "2024-05-01"
+        }
+      ],
+      "days": 1,
+      "observedLocalDates": 1,
+      "question": null
+    },
+    {
+      "id": 3,
+      "scenario": "Ostflug, Ortsdatum wiederholt",
+      "photos": [
+        {
+          "place": "Tokyo",
+          "zone": "Asia/Tokyo",
+          "utc": "2024-01-03T08:00Z",
+          "offsetMinutes": 540,
+          "day": "2024-01-03"
+        },
+        {
+          "place": "Los Angeles",
+          "zone": "America/Los_Angeles",
+          "utc": "2024-01-03T18:00Z",
+          "offsetMinutes": -480,
+          "day": "2024-01-03"
+        }
+      ],
+      "days": null,
+      "observedLocalDates": 1,
+      "question": "Zählt ein wiederholtes Kalenderdatum einmal oder je Durchlauf?"
+    },
+    {
+      "id": 4,
+      "scenario": "Westflug, Datum übersprungen",
+      "photos": [
+        {
+          "place": "Los Angeles",
+          "zone": "America/Los_Angeles",
+          "utc": "2024-01-02T07:30Z",
+          "offsetMinutes": -480,
+          "day": "2024-01-01"
+        },
+        {
+          "place": "Tokyo",
+          "zone": "Asia/Tokyo",
+          "utc": "2024-01-02T20:00Z",
+          "offsetMinutes": 540,
+          "day": "2024-01-03"
+        }
+      ],
+      "days": null,
+      "observedLocalDates": 2,
+      "question": "Zählt der übersprungene 2. Januar mit?"
+    },
+    {
+      "id": 5,
+      "scenario": "Datumsgrenze rückwärts",
+      "photos": [
+        {
+          "place": "Apia",
+          "zone": "Pacific/Apia",
+          "utc": "2024-02-29T12:00Z",
+          "offsetMinutes": 780,
+          "day": "2024-03-01"
+        },
+        {
+          "place": "Pago Pago",
+          "zone": "Pacific/Pago_Pago",
+          "utc": "2024-02-29T14:00Z",
+          "offsetMinutes": -660,
+          "day": "2024-02-29"
+        }
+      ],
+      "days": null,
+      "observedLocalDates": 2,
+      "question": "Wie zählt eine rückwärts laufende Datumsfolge?"
+    },
+    {
+      "id": 6,
+      "scenario": "Datumsgrenze vorwärts",
+      "photos": [
+        {
+          "place": "Pago Pago",
+          "zone": "Pacific/Pago_Pago",
+          "utc": "2024-02-29T10:00Z",
+          "offsetMinutes": -660,
+          "day": "2024-02-28"
+        },
+        {
+          "place": "Apia",
+          "zone": "Pacific/Apia",
+          "utc": "2024-02-29T14:00Z",
+          "offsetMinutes": 780,
+          "day": "2024-03-01"
+        }
+      ],
+      "days": null,
+      "observedLocalDates": 2,
+      "question": "Zählt der fehlende Schalttag?"
+    },
+    {
+      "id": 7,
+      "scenario": "Monatswechsel ± eine Minute",
+      "photos": [
+        {
+          "place": "Kathmandu",
+          "zone": "Asia/Kathmandu",
+          "utc": "2024-06-30T18:14Z",
+          "offsetMinutes": 345,
+          "day": "2024-06-30"
+        },
+        {
+          "place": "Kathmandu",
+          "zone": "Asia/Kathmandu",
+          "utc": "2024-06-30T18:15Z",
+          "offsetMinutes": 345,
+          "day": "2024-07-01"
+        }
+      ],
+      "days": 2,
+      "observedLocalDates": 2,
+      "question": null
+    },
+    {
+      "id": 8,
+      "scenario": "Monatswechsel ± eine Minute",
+      "photos": [
+        {
+          "place": "Kolkata",
+          "zone": "Asia/Kolkata",
+          "utc": "2024-06-30T18:29Z",
+          "offsetMinutes": 330,
+          "day": "2024-06-30"
+        },
+        {
+          "place": "Kolkata",
+          "zone": "Asia/Kolkata",
+          "utc": "2024-06-30T18:30Z",
+          "offsetMinutes": 330,
+          "day": "2024-07-01"
+        }
+      ],
+      "days": 2,
+      "observedLocalDates": 2,
+      "question": null
+    },
+    {
+      "id": 9,
+      "scenario": "Monatswechsel ± eine Minute",
+      "photos": [
+        {
+          "place": "Eucla",
+          "zone": "Australia/Eucla",
+          "utc": "2024-06-30T15:14Z",
+          "offsetMinutes": 525,
+          "day": "2024-06-30"
+        },
+        {
+          "place": "Eucla",
+          "zone": "Australia/Eucla",
+          "utc": "2024-06-30T15:15Z",
+          "offsetMinutes": 525,
+          "day": "2024-07-01"
+        }
+      ],
+      "days": 2,
+      "observedLocalDates": 2,
+      "question": null
+    },
+    {
+      "id": 10,
+      "scenario": "Monatswechsel ± eine Minute",
+      "photos": [
+        {
+          "place": "Chatham",
+          "zone": "Pacific/Chatham",
+          "utc": "2024-01-31T10:14Z",
+          "offsetMinutes": 825,
+          "day": "2024-01-31"
+        },
+        {
+          "place": "Chatham",
+          "zone": "Pacific/Chatham",
+          "utc": "2024-01-31T10:15Z",
+          "offsetMinutes": 825,
+          "day": "2024-02-01"
+        }
+      ],
+      "days": 2,
+      "observedLocalDates": 2,
+      "question": null
+    },
+    {
+      "id": 11,
+      "scenario": "Monatswechsel ± eine Minute",
+      "photos": [
+        {
+          "place": "St Johns",
+          "zone": "America/St_Johns",
+          "utc": "2024-07-01T02:29Z",
+          "offsetMinutes": -150,
+          "day": "2024-06-30"
+        },
+        {
+          "place": "St Johns",
+          "zone": "America/St_Johns",
+          "utc": "2024-07-01T02:30Z",
+          "offsetMinutes": -150,
+          "day": "2024-07-01"
+        }
+      ],
+      "days": 2,
+      "observedLocalDates": 2,
+      "question": null
+    },
+    {
+      "id": 12,
+      "scenario": "Monatswechsel ± eine Minute",
+      "photos": [
+        {
+          "place": "Tehran",
+          "zone": "Asia/Tehran",
+          "utc": "2024-06-30T20:29Z",
+          "offsetMinutes": 210,
+          "day": "2024-06-30"
+        },
+        {
+          "place": "Tehran",
+          "zone": "Asia/Tehran",
+          "utc": "2024-06-30T20:30Z",
+          "offsetMinutes": 210,
+          "day": "2024-07-01"
+        }
+      ],
+      "days": 2,
+      "observedLocalDates": 2,
+      "question": null
+    },
+    {
+      "id": 13,
+      "scenario": "Monatswechsel ± eine Minute",
+      "photos": [
+        {
+          "place": "Darwin",
+          "zone": "Australia/Darwin",
+          "utc": "2024-06-30T14:29Z",
+          "offsetMinutes": 570,
+          "day": "2024-06-30"
+        },
+        {
+          "place": "Darwin",
+          "zone": "Australia/Darwin",
+          "utc": "2024-06-30T14:30Z",
+          "offsetMinutes": 570,
+          "day": "2024-07-01"
+        }
+      ],
+      "days": 2,
+      "observedLocalDates": 2,
+      "question": null
+    },
+    {
+      "id": 14,
+      "scenario": "Monatswechsel ± eine Minute",
+      "photos": [
+        {
+          "place": "Yangon",
+          "zone": "Asia/Yangon",
+          "utc": "2024-06-30T17:29Z",
+          "offsetMinutes": 390,
+          "day": "2024-06-30"
+        },
+        {
+          "place": "Yangon",
+          "zone": "Asia/Yangon",
+          "utc": "2024-06-30T17:30Z",
+          "offsetMinutes": 390,
+          "day": "2024-07-01"
+        }
+      ],
+      "days": 2,
+      "observedLocalDates": 2,
+      "question": null
+    },
+    {
+      "id": 15,
+      "scenario": "Monatswechsel ± eine Minute",
+      "photos": [
+        {
+          "place": "Kiritimati",
+          "zone": "Pacific/Kiritimati",
+          "utc": "2024-02-29T09:59Z",
+          "offsetMinutes": 840,
+          "day": "2024-02-29"
+        },
+        {
+          "place": "Kiritimati",
+          "zone": "Pacific/Kiritimati",
+          "utc": "2024-02-29T10:00Z",
+          "offsetMinutes": 840,
+          "day": "2024-03-01"
+        }
+      ],
+      "days": 2,
+      "observedLocalDates": 2,
+      "question": null
+    },
+    {
+      "id": 16,
+      "scenario": "Monatswechsel ± eine Minute",
+      "photos": [
+        {
+          "place": "Marquesas",
+          "zone": "Pacific/Marquesas",
+          "utc": "2024-03-01T09:29Z",
+          "offsetMinutes": -570,
+          "day": "2024-02-29"
+        },
+        {
+          "place": "Marquesas",
+          "zone": "Pacific/Marquesas",
+          "utc": "2024-03-01T09:30Z",
+          "offsetMinutes": -570,
+          "day": "2024-03-01"
+        }
+      ],
+      "days": 2,
+      "observedLocalDates": 2,
+      "question": null
+    },
+    {
+      "id": 17,
+      "scenario": "Uhrsprung mit fehlendem zweiten Versatz",
+      "photos": [
+        {
+          "place": "Lord Howe",
+          "zone": "Australia/Lord_Howe",
+          "utc": "2024-04-06T14:59Z",
+          "offsetMinutes": 660,
+          "day": "2024-04-07"
+        },
+        {
+          "place": "Lord Howe",
+          "zone": "Australia/Lord_Howe",
+          "utc": "2024-04-06T15:00Z",
+          "offsetMinutes": null,
+          "day": "2024-04-07"
+        }
+      ],
+      "days": 1,
+      "observedLocalDates": 1,
+      "question": null
+    },
+    {
+      "id": 18,
+      "scenario": "Uhrsprung mit fehlendem zweiten Versatz",
+      "photos": [
+        {
+          "place": "Lord Howe",
+          "zone": "Australia/Lord_Howe",
+          "utc": "2024-10-05T15:29Z",
+          "offsetMinutes": 630,
+          "day": "2024-10-06"
+        },
+        {
+          "place": "Lord Howe",
+          "zone": "Australia/Lord_Howe",
+          "utc": "2024-10-05T15:30Z",
+          "offsetMinutes": null,
+          "day": "2024-10-06"
+        }
+      ],
+      "days": 1,
+      "observedLocalDates": 1,
+      "question": null
+    },
+    {
+      "id": 19,
+      "scenario": "Uhrsprung mit fehlendem zweiten Versatz",
+      "photos": [
+        {
+          "place": "Chatham",
+          "zone": "Pacific/Chatham",
+          "utc": "2024-04-06T13:59Z",
+          "offsetMinutes": 825,
+          "day": "2024-04-07"
+        },
+        {
+          "place": "Chatham",
+          "zone": "Pacific/Chatham",
+          "utc": "2024-04-06T14:00Z",
+          "offsetMinutes": null,
+          "day": "2024-04-07"
+        }
+      ],
+      "days": 1,
+      "observedLocalDates": 1,
+      "question": null
+    },
+    {
+      "id": 20,
+      "scenario": "Uhrsprung mit fehlendem zweiten Versatz",
+      "photos": [
+        {
+          "place": "Chatham",
+          "zone": "Pacific/Chatham",
+          "utc": "2024-09-28T13:59Z",
+          "offsetMinutes": 765,
+          "day": "2024-09-29"
+        },
+        {
+          "place": "Chatham",
+          "zone": "Pacific/Chatham",
+          "utc": "2024-09-28T14:00Z",
+          "offsetMinutes": null,
+          "day": "2024-09-29"
+        }
+      ],
+      "days": 1,
+      "observedLocalDates": 1,
+      "question": null
+    },
+    {
+      "id": 21,
+      "scenario": "Uhrsprung mit fehlendem zweiten Versatz",
+      "photos": [
+        {
+          "place": "Santiago",
+          "zone": "America/Santiago",
+          "utc": "2024-09-08T03:59Z",
+          "offsetMinutes": -240,
+          "day": "2024-09-07"
+        },
+        {
+          "place": "Santiago",
+          "zone": "America/Santiago",
+          "utc": "2024-09-08T04:00Z",
+          "offsetMinutes": null,
+          "day": "2024-09-08"
+        }
+      ],
+      "days": 2,
+      "observedLocalDates": 2,
+      "question": null
+    },
+    {
+      "id": 22,
+      "scenario": "Nur UTC und Zone",
+      "photos": [
+        {
+          "place": "Kathmandu",
+          "zone": "Asia/Kathmandu",
+          "utc": "2024-03-01T01:45Z",
+          "offsetMinutes": null,
+          "day": "2024-03-01"
+        },
+        {
+          "place": "Kathmandu",
+          "zone": "Asia/Kathmandu",
+          "utc": "2024-03-01T19:00Z",
+          "offsetMinutes": null,
+          "day": "2024-03-02"
+        }
+      ],
+      "days": 2,
+      "observedLocalDates": 2,
+      "question": null
+    },
+    {
+      "id": 23,
+      "scenario": "Nur UTC und Zone",
+      "photos": [
+        {
+          "place": "St Johns",
+          "zone": "America/St_Johns",
+          "utc": "2024-03-01T01:45Z",
+          "offsetMinutes": null,
+          "day": "2024-02-29"
+        },
+        {
+          "place": "St Johns",
+          "zone": "America/St_Johns",
+          "utc": "2024-03-01T19:00Z",
+          "offsetMinutes": null,
+          "day": "2024-03-01"
+        }
+      ],
+      "days": 2,
+      "observedLocalDates": 2,
+      "question": null
+    },
+    {
+      "id": 24,
+      "scenario": "Kamera auf Heimatzeit UTC+1",
+      "photos": [
+        {
+          "place": "New York",
+          "zone": "America/New_York",
+          "utc": "2024-01-01T21:00Z",
+          "offsetMinutes": 60,
+          "day": null
+        },
+        {
+          "place": "New York",
+          "zone": "America/New_York",
+          "utc": "2024-01-01T23:30Z",
+          "offsetMinutes": 60,
+          "day": null
+        }
+      ],
+      "days": null,
+      "observedLocalDates": null,
+      "question": "Ist der UTC-Wert verlässlich oder aus falscher Kamerazeit abgeleitet?"
+    },
+    {
+      "id": 25,
+      "scenario": "Kamera auf Heimatzeit UTC+1",
+      "photos": [
+        {
+          "place": "Tokyo",
+          "zone": "Asia/Tokyo",
+          "utc": "2024-01-01T21:00Z",
+          "offsetMinutes": 60,
+          "day": null
+        },
+        {
+          "place": "Tokyo",
+          "zone": "Asia/Tokyo",
+          "utc": "2024-01-01T23:30Z",
+          "offsetMinutes": 60,
+          "day": null
+        }
+      ],
+      "days": null,
+      "observedLocalDates": null,
+      "question": "Ist der UTC-Wert verlässlich oder aus falscher Kamerazeit abgeleitet?"
+    }
+  ]
+}
