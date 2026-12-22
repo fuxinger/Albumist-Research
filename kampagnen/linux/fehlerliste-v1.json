@@ -1,0 +1,245 @@
+{
+  "version": 1,
+  "faelle": [
+    {
+      "id": 1,
+      "regel": "E30-50",
+      "fehler": "Jede Lücke einzeln prüfen",
+      "minimal": "Benanntes Ziel, 3 Tagesbesuche mit je 10 Fotos an Tag 1, 201, 401",
+      "richtig": "3 Reisen",
+      "falsch": "1 Routineziel"
+    },
+    {
+      "id": 2,
+      "regel": "E30-58 R1",
+      "fehler": "28 Tage Mindestspanne beibehalten",
+      "minimal": "4 getrennte Aufenthalte in 21 Tagen, übrige Fragebedingungen erfüllt, kein Pendeln",
+      "richtig": "Rückfrage",
+      "falsch": "keine Rückfrage"
+    },
+    {
+      "id": 3,
+      "regel": "E30-58 R2",
+      "fehler": "Serienbilder einzeln zählen",
+      "minimal": "Reise mit 3 Einzelfotos und 2 Bildern derselben Serie",
+      "richtig": "4 Einheiten, kein eigenes Reisealbum",
+      "falsch": "5 Einheiten, Album angeboten"
+    },
+    {
+      "id": 4,
+      "regel": "E30-69 (1)",
+      "fehler": "Fehlenden Namen durch Sammelort ersetzen",
+      "minimal": "3 Tagesbesuche binnen 60 Tagen am selben namenlosen Ziel, je 10 Fotos",
+      "richtig": "3 Reisen",
+      "falsch": "1 Ortsalbum"
+    },
+    {
+      "id": 5,
+      "regel": "E30-69 (2)",
+      "fehler": "Bei Länderwechsel trennen",
+      "minimal": "5 Fotos in A, 3 leere Tage, 5 in fernem B, kein Heimhinweis",
+      "richtig": "1 Reise",
+      "falsch": "2 Reisen"
+    },
+    {
+      "id": 6,
+      "regel": "E30-76",
+      "fehler": "Nein löscht auch den Vorschlag",
+      "minimal": "5 ferne Fotos, gleichzeitige Heimserie, Warst du dabei verneint",
+      "richtig": "Album bleibt, keine Atlasreise",
+      "falsch": "Album fehlt"
+    },
+    {
+      "id": 7,
+      "regel": "E30-83",
+      "fehler": "Stets ersten Einzug nehmen",
+      "minimal": "Belegte Wohnzeiten A ab Januar 2020, B ab Januar 2021, A ab März 2022",
+      "richtig": "März 2022 vorgeschlagen",
+      "falsch": "Januar 2020"
+    },
+    {
+      "id": 8,
+      "regel": "E30-91 R1",
+      "fehler": "Strikt mehr als 30 km verlangen",
+      "minimal": "Tagesausflug exakt 30 km, 5 Fotos",
+      "richtig": "1 Reise",
+      "falsch": "0 Reisen"
+    },
+    {
+      "id": 9,
+      "regel": "E30-91 R2",
+      "fehler": "Zuerst besuchtes Land bevorzugen",
+      "minimal": "Eine Reise, erst 2 Fotos in A, dann 3 in B",
+      "richtig": "Ordner B",
+      "falsch": "Ordner A"
+    },
+    {
+      "id": 10,
+      "regel": "E30-91 R3",
+      "fehler": "Jede Viertageslücke trennt",
+      "minimal": "5 Fotos, 4 leere Tage, 5 Fotos am selben Urlaubsort",
+      "richtig": "1 Reise",
+      "falsch": "2 Reisen"
+    },
+    {
+      "id": 11,
+      "regel": "E30-91 R4",
+      "fehler": "Heimradius vor Flughafen prüfen",
+      "minimal": "1 Foto beim Abflug am nahen Heimatflughafen, 5 am Ziel",
+      "richtig": "6 im Album",
+      "falsch": "5 im Album"
+    },
+    {
+      "id": 12,
+      "regel": "E30-91 R5",
+      "fehler": "Alle Fotos im Zeitfenster aufnehmen",
+      "minimal": "5 Reisefotos, mittendrin 1 zugeschicktes Heimfoto",
+      "richtig": "5 im Album",
+      "falsch": "6 im Album"
+    },
+    {
+      "id": 13,
+      "regel": "E30-91 R6",
+      "fehler": "Alte Trennung nach Antwort behalten",
+      "minimal": "5 Fotos am Ziel, ganzer Tag nur zugeschickte Heimfotos, 5 am Ziel, Teilnahme am Heimtag verneint",
+      "richtig": "1 Reise",
+      "falsch": "2 Reisen"
+    },
+    {
+      "id": 14,
+      "regel": "E30-91 R7",
+      "fehler": "Pendelziel wie Wochenendbesuche behandeln",
+      "minimal": "Tägliches Pendeln zum selben benannten Ort, 5 Arbeitstage mit je 2 Fotos, abends zu Hause",
+      "richtig": "nur Ortsalbum",
+      "falsch": "zusätzliche Rückfrage"
+    },
+    {
+      "id": 15,
+      "regel": "E30-91 R9",
+      "fehler": "Heimstatus rückwirkend anwenden",
+      "minimal": "Urlaub mit 5 Fotos in A 2023, Einzug in A bestätigt für 2025",
+      "richtig": "Urlaub als Reise",
+      "falsch": "Urlaub fehlt"
+    },
+    {
+      "id": 16,
+      "regel": "E30-91 R11",
+      "fehler": "Immer 10 Stunden Heimfotos fordern",
+      "minimal": "Je 5 Fotos an zwei verschiedenen Zielen, dazwischen 1 mögliches Heimfoto 8 Stunden vor Weiterfahrt",
+      "richtig": "2 Reisen",
+      "falsch": "1 Reise"
+    },
+    {
+      "id": 17,
+      "regel": "E30-91 R12",
+      "fehler": "Alle passenden Alben verlangen",
+      "minimal": "1 Foto passt in Rom und Italien, liegt nur in Rom",
+      "richtig": "sortiert",
+      "falsch": "nicht sortiert"
+    },
+    {
+      "id": 18,
+      "regel": "E30-91 R15",
+      "fehler": "Alle Aufnahmen des Heimatlands einschließen",
+      "minimal": "Länderalbum aktiv, 1 Heimfoto",
+      "richtig": "Heimfoto ausgeschlossen",
+      "falsch": "Heimfoto enthalten"
+    },
+    {
+      "id": 19,
+      "regel": "E30-91 R16",
+      "fehler": "Aufschub als erledigt führen",
+      "minimal": "5 allein passende Reisefotos, Nicht jetzt",
+      "richtig": "5 unsortiert",
+      "falsch": "5 sortiert"
+    },
+    {
+      "id": 20,
+      "regel": "E30-91 R17",
+      "fehler": "Jede plausible kurze Heimkehr trennt",
+      "minimal": "Je 5 Fotos im selben fernen Ort, dazwischen mögliche 12 Stunden zu Hause am selben Kalendertag, kein ganzer Heimtag",
+      "richtig": "1 Reise",
+      "falsch": "2 Reisen"
+    },
+    {
+      "id": 21,
+      "regel": "E30-91 F-30",
+      "fehler": "Stadt als offenen Vorschlag zählen",
+      "minimal": "2 getrennte Reisen in dieselbe Stadt mit je 5 Fotos",
+      "richtig": "Stadt nur als Zusatz",
+      "falsch": "offener Stadtvorschlag"
+    },
+    {
+      "id": 22,
+      "regel": "E30-92 T1-F1",
+      "fehler": "Nur angelegte Reisealben zählen",
+      "minimal": "1 Reise mit 5 Fotos noch unentschieden",
+      "richtig": "1 Reise gezählt",
+      "falsch": "0 gezählt"
+    },
+    {
+      "id": 23,
+      "regel": "E30-92 T1-F2",
+      "fehler": "Heimatland bei Inlandsreise mitzählen",
+      "minimal": "5 Fotos einer Reise im aktuellen Heimatland",
+      "richtig": "0 zusätzliche Länder",
+      "falsch": "1 zusätzliches Land"
+    },
+    {
+      "id": 24,
+      "regel": "E30-92 T1-F3",
+      "fehler": "Albumgrenze auf Länder übertragen",
+      "minimal": "1 Reise mit 3 Fotos in ausländischer Stadt A und 2 im Land B",
+      "richtig": "A und sein Land zählen",
+      "falsch": "A und sein Land fehlen"
+    },
+    {
+      "id": 25,
+      "regel": "E30-92 T1-F5",
+      "fehler": "Eigenen Code immer in Weltanteil zählen",
+      "minimal": "5 Fotos in Hongkong, Heimat Deutschland",
+      "richtig": "1 Land, Weltanteil unverändert",
+      "falsch": "Weltanteil steigt"
+    },
+    {
+      "id": 26,
+      "regel": "E30-92 T1-F8",
+      "fehler": "24 Stunden einschließen",
+      "minimal": "Aufenthalt nur am Umsteigeflughafen, 2 Fotos exakt 24 Stunden auseinander",
+      "richtig": "kein Umstieg",
+      "falsch": "Umstieg"
+    },
+    {
+      "id": 27,
+      "regel": "E30-92 T1-F9",
+      "fehler": "Durchfahrt wie Flugumstieg behandeln",
+      "minimal": "3 Fotos bei Bahndurchfahrt im Ausland zwischen zwei Zielfotos",
+      "richtig": "Durchreiseland besucht",
+      "falsch": "Land fehlt"
+    },
+    {
+      "id": 28,
+      "regel": "E30-92 T1-F10",
+      "fehler": "UTC-Tag für Flugfoto nehmen",
+      "minimal": "1 Flugfoto über Japan am 1. Mai 16 Uhr UTC",
+      "richtig": "2. Mai",
+      "falsch": "1. Mai"
+    },
+    {
+      "id": 29,
+      "regel": "E30-92 T2-F2",
+      "fehler": "Offenen Monat höher gewichten",
+      "minimal": "1 Foto liegt im Reisealbum, passendes Monatsalbum fehlt",
+      "richtig": "sortiert",
+      "falsch": "nicht sortiert"
+    },
+    {
+      "id": 30,
+      "regel": "P1-11",
+      "fehler": "Ländercode einer erfolgreichen Ortssuche übernehmen",
+      "minimal": "1 Foto in Jalta mit Ländercode als Antwort",
+      "richtig": "Krim, unsicher, kein Ländercode",
+      "falsch": "Code als sicher gespeichert"
+    }
+  ]
+}
