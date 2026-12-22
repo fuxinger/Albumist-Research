@@ -21,7 +21,7 @@ EXPORT_TEST = 'Tests/AlbumistEngineTests/OutcomeExportTests.swift'
 ANALYSE = 'Tests/AlbumistEngineTests/LibraryPropertyTests.swift'
 PIPELINE = 'Sources/AlbumistEngine/AnalysisPipeline.swift'
 # outcome_compare.py @7938096 und der gemeinsame lifecycle_compare.py, den er lädt (OUTCOME-COMPARE.md).
-VERGLEICH_BLOBS = {'outcome_compare.py': '60dd8bb56a987582cd9b544e0f068981dff1c435',
+VERGLEICH_BLOBS = {'outcome_compare.py': '22ccdbfdca1704f27f48ff3f9a5cbc991ba70bca',
                    'lifecycle_compare.py': '79c1bcf8a076a75fb7a93bfa945fe54686fc025b'}
 MODI = ('repeat', 'permutation', 'timezone', 'append', 'delete', 'resume')
 ZONEN = ('Asia/Tokyo', 'America/Los_Angeles', 'Pacific/Kiritimati', 'Pacific/Pago_Pago')

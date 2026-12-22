@@ -75,9 +75,9 @@ class Outcomes(unittest.TestCase):
 
 class CityOfTrips(unittest.TestCase):
     """E30-91 F-30: the city album of two trips is an extra, no open proposal."""
-    def world(self,trips,made=True,bucket='open',mode='repeat'):
-        p,x,_=sample(mode);row=x['snapshot']['open'][0];rows=[dict(copy.deepcopy(row),id='t%d'%i,members=m,optional=[]) for i,m in enumerate(trips)]
-        city=dict(copy.deepcopy(row),id='city',kind='placeCollection(locality(s-rom))',members=['a','b'],optional=[]);city['details']['made_of_trips']=made
+    def world(self,trips,made=True,bucket='open',mode='repeat',trip='trip',city='placeCollection(locality(s-rom))'):
+        p,x,_=sample(mode);row=x['snapshot']['open'][0];rows=[dict(copy.deepcopy(row),id='t%d'%i,kind=trip,members=m,optional=[]) for i,m in enumerate(trips)]
+        city=dict(copy.deepcopy(row),id='city',kind=city,members=['a','b'],optional=[]);city['details']['made_of_trips']=made
         x['snapshot'].update(open=rows,standins=[],matches=[]);x['snapshot'][bucket]=x['snapshot'][bucket]+[city];return run(p,x,copy.deepcopy(x))
 
     def test_open_is_wrong_withheld_is_right(self):
@@ -92,5 +92,16 @@ class CityOfTrips(unittest.TestCase):
 
     def test_the_photos_decide_not_the_label_of_the_app(self):
         for made in (False,None):self.assertEqual(self.world([['a'],['b']],made=made)['findings'],dict(F30_CITY_OF_TWO_TRIPS_OPEN_LEFT=1,F30_CITY_OF_TWO_TRIPS_OPEN_RIGHT=1))
+
+    def test_the_spelling_of_the_real_export(self):
+        # Copied from an export of the App: kinds are JSON there. Until 22.12.2026 neither was recognised and F-30 passed unseen.
+        trip,level='{"trip":{}}','{"placeCollection":{"_0":%d}}'
+        self.assertEqual(self.world([['a'],['b']],trip=trip,city=level%4)['findings'],dict(F30_CITY_OF_TWO_TRIPS_OPEN_LEFT=1,F30_CITY_OF_TWO_TRIPS_OPEN_RIGHT=1))
+        self.assertEqual(self.world([['a'],['b']],trip=trip,city=level%2)['status'],'PASS')  # a region: no wording
+
+    def test_an_unknown_spelling_is_not_a_pass(self):
+        for kind in ('{"journey":{}}','{"placeCollection":{}}','journey','[]','{}'):
+            r=self.world([['a'],['b']],trip=kind);self.assertEqual((r['status'],r['findings']),('UNMEASURED',{}),kind)
+            self.assertIn('F30_CITY_OF_TWO_TRIPS_OPEN_LEFT_UNMEASURED',r['unknown'])
 
 if __name__=='__main__':unittest.main()

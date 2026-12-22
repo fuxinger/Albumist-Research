@@ -1,5 +1,6 @@
 """A148 F5/F7/F9/F10: compare controlled synthetic outcomes, not a product gate."""
 import argparse
+import json
 from collections import Counter
 from pathlib import Path
 from lifecycle_compare import obj, need, string, pin, seq, unique, path, parse, digest, canonical, read, is_city, is_trip
@@ -9,12 +10,32 @@ FLAGS=('build_verified','same_final_input','same_settings_and_decisions','comple
 BUCKETS=('open','dismissed','withheld')
 FIELDS=('id','kind','title','folder','members','optional','details')
 DETAILS=('reliability','reasons','date_range','place_keys','cover','sensitive','requires_name','made_of_trips')
+LOCALITY=4  # PlaceLevel.locality in the App, written as {"placeCollection":{"_0":4}}
+KINDS=('trip','placeCollection','frequentPlace','chronology','customPeriod','imageCategory','screenshotCategory','documentCategory',
+       'messenger','mediaType','personOrPet','personalCategory','rule')
+
+
+def kind_of(text):
+    """trip, city or other, from the JSON spelling of this export or the words of the lifecycle trace.
+    None for an unknown spelling: F-30 is then unmeasured and never passes by not recognising anything."""
+    if is_trip(text):return 'trip'
+    if is_city(text):return 'city'
+    if text.split('(')[0] in KINDS:return 'other'
+    try:value=json.loads(text)
+    except ValueError:return None
+    if type(value) is not dict or len(value)!=1:return None
+    name,inner=next(iter(value.items()))
+    if name not in KINDS:return None
+    if name=='trip':return 'trip'
+    if name!='placeCollection':return 'other'
+    level=inner.get('_0') if type(inner) is dict else None
+    return None if type(level) is not int else 'city' if level==LOCALITY else 'other'
 
 
 def project(s,strict,full):
     if s is None:return None
     obj(s,(*BUCKETS,'standins','matches'))
-    known={};buckets={};photos=set();bad=[];trips=[];cities=[]
+    known={};buckets={};photos=set();bad=[];trips=[];cities=[];readable=True
     for bucket in BUCKETS:
         rows=s[bucket];buckets[bucket]=None if rows is None else []
         if rows is None:continue
@@ -34,8 +55,9 @@ def project(s,strict,full):
                 need(dr is None or type(dr) is list and len(dr)==2 and all(type(v) is int for v in dr) and dr[0]<=dr[1],'invalid date range')
                 # Structured values are actual observations, not oracle reconstructions.
                 canonical(d)
-            if is_trip(string(row['kind'])):trips.append(members)
-            if bucket=='open' and is_city(row['kind']):cities.append(members)
+            what=kind_of(string(row['kind']));readable=readable and what is not None
+            if what=='trip':trips.append(members)
+            if bucket=='open' and what=='city':cities.append(members)
             v=dict(kind=string(row['kind']),title=string(row['title']),folder=list(path(row['folder'])),members=sorted(members),optional=sorted(optional))
             if strict:v['id']=i
             if full:v['details']=d
@@ -49,7 +71,7 @@ def project(s,strict,full):
     for m in cities:
         inside=[g for g in trips if g&m]
         if inside and m<=frozenset().union(*inside):extra.append(len(inside))
-    f30=dict(two=extra.count(2),more=sum(n>2 for n in extra))
+    f30=dict(measured=readable,two=extra.count(2),more=sum(n>2 for n in extra))
     standins=None if s['standins'] is None else [];unresolved=False;standchecks=0
     if standins is not None:
         for row in seq(s['standins']):
@@ -109,7 +131,7 @@ def compare(plan_raw,left_raw,right_raw,context_raw,*,expected_plan_sha256,compa
         else:
             checks+=max(1,v['standchecks']);findings.update(v['bad'])
         if ready and v is not None and v['complete']:
-            check('F30_CITY_OF_TWO_TRIPS_OPEN_'+label,True,not v['f30']['two'])
+            check('F30_CITY_OF_TWO_TRIPS_OPEN_'+label,v['f30']['measured'],not v['f30']['two'])
             if v['f30']['more']:unknown.append('F30_CITY_OF_MORE_TRIPS_'+label)
     both=ready and a is not None and b is not None
     for k in BUCKETS:
