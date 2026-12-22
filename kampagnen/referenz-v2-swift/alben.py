@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """A148 G6 (Teil 12): ChatGPTs Welten mit eigenen Alben und Ordnern des Nutzers durch die echte App.
 
-Für jede der sechs Welten (`test_generator_g6_user_albums.py` @3258ccca: Reise schon von Hand sortiert, Album teilweise
+Für jede der sechs Welten (`test_generator_g6_user_albums.py`, Stand A177: Reise schon von Hand sortiert, Album teilweise
 gefüllt, gleicher Name im selben Ordner, gleicher Name in anderem Ordner, leeres Album, Album mit 6.001 Fotos) rechnet die
 App über `AlbumWorldExportTests` (App-Repo) die Analyse, die Vorschau mit der Wahl des Nutzers, das Anlegen, eine zweite
 Analyse und das Rückgängigmachen; ChatGPTs `compare` urteilt. Dazu nennt der Bericht je Welt, welcher Teil abweicht.
 Nur ausgedachte Daten.
 
-Aufruf: python3 -I alben.py --app <App-Checkout> --chatgpt <referenz-v2 @3258ccca> --referenz <referenz-v1 @8c688aa0>
+Aufruf: python3 -I alben.py --app <App-Checkout> --chatgpt ../referenz-v2 --referenz ../referenz-v2/v1
 --out <neuer Ordner>
 """
 import argparse
@@ -28,8 +28,8 @@ SCHRITTE = ('before', 'preview', 'approved', 'applied', 'reanalyzed', 'undone')
 
 def pins(chatgpt: Path, referenz: Path) -> dict:
     geprueft = w.pins_pruefen(chatgpt, referenz, MODULE)
-    if geprueft['test_generator_g6_user_albums.py'] != '9968efb7038a3d155430e31af7a9800345c8f9c7':
-        raise w.Abbruch('G6 braucht die Referenz mit E30-91 R8 @3258ccca')
+    if geprueft['test_generator_g6_user_albums.py'] != '458c95cc59c58d090e414ae471d3eb2ccd271e5c':
+        raise w.Abbruch('G6 braucht die Referenz vom Stand A177 (REGELN-A177.md)')
     return geprueft
 
 
@@ -164,8 +164,8 @@ def markdown(bericht: dict) -> str:
 def main(argv=None) -> int:
     a = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     a.add_argument('--app', type=Path, required=True)
-    a.add_argument('--chatgpt', type=Path, required=True, help='ausgepackt: kampagnen/referenz-v2 @3258ccca')
-    a.add_argument('--referenz', type=Path, required=True, help='ausgepackt: kampagnen/linux/referenz-v1 @8c688aa0')
+    a.add_argument('--chatgpt', type=Path, required=True, help='kampagnen/referenz-v2')
+    a.add_argument('--referenz', type=Path, required=True, help='kampagnen/referenz-v2/v1')
     a.add_argument('--out', type=Path, required=True, help='neuer Ausgabeordner')
     a.add_argument('--ohne-bau', action='store_true')
     args = a.parse_args(argv)

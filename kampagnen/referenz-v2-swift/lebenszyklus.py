@@ -23,7 +23,7 @@ EXPORT_TEST = 'Tests/AlbumistEngineTests/LifecycleExportTests.swift'
 STUFEN = ('before', 'applied', 'reanalyzed', 'undone', 'final')
 BERICHT_STATUS = ('PASS', 'FINDING', 'UNMEASURED')
 # lifecycle_compare.py, wie LIFECYCLE-COMPARE.md ihn pinnt (@c3683b0); ein anderer Stand wird nicht verwendet.
-VERGLEICH_BLOB = 'be1b72d8cf619af7f9e6e3c47c6156f0e86d7d39'
+VERGLEICH_BLOB = '79c1bcf8a076a75fb7a93bfa945fe54686fc025b'
 
 
 class Abbruch(Exception):

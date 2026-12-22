@@ -21,8 +21,8 @@ EXPORT_TEST = 'Tests/AlbumistEngineTests/OutcomeExportTests.swift'
 ANALYSE = 'Tests/AlbumistEngineTests/LibraryPropertyTests.swift'
 PIPELINE = 'Sources/AlbumistEngine/AnalysisPipeline.swift'
 # outcome_compare.py @7938096 und der gemeinsame lifecycle_compare.py, den er lädt (OUTCOME-COMPARE.md).
-VERGLEICH_BLOBS = {'outcome_compare.py': '7e8b404562a03517a59ab8df67ea4a808378e8ab',
-                   'lifecycle_compare.py': 'be1b72d8cf619af7f9e6e3c47c6156f0e86d7d39'}
+VERGLEICH_BLOBS = {'outcome_compare.py': 'f37bab9064ecd2092302e3f67bc53907e8ffd443',
+                   'lifecycle_compare.py': '79c1bcf8a076a75fb7a93bfa945fe54686fc025b'}
 MODI = ('repeat', 'permutation', 'timezone', 'append', 'delete', 'resume')
 ZONEN = ('Asia/Tokyo', 'America/Los_Angeles', 'Pacific/Kiritimati', 'Pacific/Pago_Pago')
 PAUSEN = 60  # LibraryPropertyTests.maximumRuns

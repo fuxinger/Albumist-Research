@@ -111,7 +111,8 @@ class Properties(unittest.TestCase):
 
     def test_e30_91_r3_four_blank_days_far(self):
         self.pair(self.visits([('far',0),('far',120)]),True)
-        self.open_question(self.visits([('far',0),('far',144)]),'SAME_TARGET_LONG_PAUSE')
+        self.pair(self.visits([('far',0),('far',192)]),True)
+        self.open_question(self.visits([('far',0),('far',216)]),'SAME_TARGET_LONG_PAUSE')
 
     def test_e30_110_5_near_pause(self):
         self.pair(self.visits([('near',0),('near',72)]),True)      # 71 h 48 min

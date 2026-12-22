@@ -135,8 +135,9 @@ def boundary(prev,e,A,home):
     # E30-110 (5): less than 300 km from home more than 72 hours without a photo separate.
     if near:return 'two' if hours>72 else 'one'
     if not far:return 'NEAR_AND_FAR_WITHOUT_RULE'
-    # E30-91 R3: four blank days at the same far place stay one trip; longer has no rule.
-    if apart<=5.01:return 'one' if blank<=4 else 'SAME_TARGET_LONG_PAUSE'
+    # E30-91 R3 decided "one trip, as today" for four blank days; its question sheet names
+    # up to seven as today's state. So five to seven only witness that nothing changed.
+    if apart<=5.01:return 'one' if blank<=7 else 'SAME_TARGET_LONG_PAUSE'
     # E30-69 (2): two far places stay one trip as long as at most three days are blank.
     if apart>=150:return 'one' if blank<=3 else 'two'
     return 'NEIGHBOUR_TARGETS_WITHOUT_RULE'

@@ -55,8 +55,8 @@ FULL_V1 = {
     'contract_policy.py': '94d891abf8603174e3afd1535c52377c3a566856',
 }
 FULL_V2 = {
-    'properties_r2.py': 'a4c98670d16cad77e5640b589d5b5a6d14624084',
-    'test_properties_r2.py': 'db1688a9c4f16b9a15361af7f66cbf5d90a5c325',
+    'properties_r2.py': '9e05ee0ee7e7aa78f1450ff12967b2da79a03e26',
+    'test_properties_r2.py': '7735a437dc7ad695e9409c7b848b175beb2a4d96',
     'test_r2_mutant_boundaries.py': 'e8d06e688cb063877ae5ef9eb56ef15b1d73ff9c',
     'aggregate.py': '56474941cd566520824a43e9e95f3d09c6642a51',
     'boundary_compare.py': 'fa10e297ee07dae40aef8e0c6dce97f3f923e744',

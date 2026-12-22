@@ -17,12 +17,12 @@ meinen.
 | E30-90 (5) „Ein Foto in seinem Reise-Album gilt als sortiert.“, E30-92 T2-F2 „auch wenn es in ein Themen- oder Monats-Album passt“ | sortiert erst, wenn das Foto in **jedem** verlangten Bereich liegt (12 Fotos: 7 sortiert, 5 nicht, obwohl alle im Reise-Album lagen) | Reise-Album allein genügt (12 von 12); nur Monats- oder Stadt-Album genügt nicht | `properties.rm5`, `rm5_eligibility_witness`, `rm5_repeated_city`; im Lebenszyklus `P5_TRIP_ALBUM_PHOTOS_SORTED` | `test_trip_album_sorts_although_a_month_album_is_missing`, `test_trip_album_photo_is_sorted` |
 | E30-90 (16) „nur ergänzt, wenn es schon Fotos dieser Reise enthält; sonst entsteht ein neues Album mit dem Zeitraum im Namen“; T3-F1 ein Foto genügt, ein leeres Album zählt nicht; T3-F4 in jedem Ordner; T3-F5 Album eines anderen Vorschlags; T3-F6 gleich trotz Groß/klein, Akzent, Leerzeichen | Name des neuen Albums genau wie der Vorschlag; Ergänzen ohne Bedingung | neues Album neben einem gleichnamigen trägt Name plus Zeitraum mit Jahr; kein neues Album mit vergebenem Namen; ohne gemeinsames Foto kein Ergänzen, mit einem kein neues Album | `lifecycle_compare`: `P16_…` und `F6_EXACT_NEW_ALBUMS` | `RulesOfDecember` |
 | dieselbe Regel für Albumists eigene Empfehlung | gab es nicht; in den Welten „gleicher Name“, „anderer Ordner“, „leer“ gewann bis dahin der Name | neues Album mit Zeitraum; „ganz“ und „teilweise“ weiter ergänzen | `test_generator_g6_user_albums.recommendation` | `test_own_recommendation_per_world` |
-| E30-91 F-30 „kein offener Vorschlag, nicht im Startpaket“ (zwei Reisen in dieselbe Stadt) | Stadt-Album durfte offen und in der Auswahl sein | bei genau zwei Reisen ein Fund; ab drei nur gezählt (Frage 1) | `outcome_compare`, `lifecycle_compare` | `CityOfTrips`, `test_city_of_two_trips_is_not_in_the_selection` |
-| E30-91 R3 vier Tage ohne Foto am selben Ort bleiben eine Reise | ab vier Tagen zwei Reisen (R-M7) | vier Tage: eine; länger offen (Frage 3) | Welt `far-pause`, `properties_r2.boundary` | `test_e30_91_r3_…`, `test_one_trip_worlds_reject_a_split` |
+| E30-91 F-30 „kein offener Vorschlag, nicht im Startpaket“ (zwei Reisen in dieselbe Stadt) | Stadt-Album durfte offen und in der Auswahl sein | bei genau zwei Reisen ein Fund; ab drei nur gezählt (Stelle 1) | `outcome_compare`, `lifecycle_compare` | `CityOfTrips`, `test_city_of_two_trips_is_not_in_the_selection` |
+| E30-91 R3 vier Tage ohne Foto am selben Ort bleiben eine Reise | ab vier Tagen zwei Reisen (R-M7) | vier Tage: eine; fünf bis sieben wie damals eine, länger offen (Stelle 3) | Welt `far-pause`, `properties_r2.boundary` | `test_e30_91_r3_…`, `test_one_trip_worlds_reject_a_split` |
 | E30-91 R4 Fotos am Flughafen nahe zu Hause „gehören ins Reise-Album“ | keine Welt | Hin- und Rückweg im Album | Welt `home-airport` | `test_r4_…` |
 | E30-91 R5 zugeschickte Fotos von zu Hause „kommen nicht ins Reise-Album“ | ausdrücklich nicht entschieden, herausgerechnet | im Album ein Fund, unabhängig davon, ob die App den Absender kennt | Welt `multi-target`, `SHARED_HOME_PHOTO_IN_TRIP_ALBUM` | `test_r5_…` |
 | E30-91 R7 Pendeln „gibt nur das Album des Orts“ | keine Welt | keine Reise, Album des Orts mit allen Fotos | Welt `commute` | `test_r7_…` |
-| E30-91 R10 wer zu Hause kaum fotografiert, „bekommt ohne Antwort den Urlaubsort als Zuhause“ | Urlaubsfoto als Zuhause war ein Fund | ohne bestätigtes Zuhause nicht beurteilt (Frage 2); mit bestätigtem unverändert hart | Welten `sparse-home`, `home-14`, `home-30` | `test_r10_…` |
+| E30-91 R10 wer zu Hause kaum fotografiert, „bekommt ohne Antwort den Urlaubsort als Zuhause“ | Urlaubsfoto als Zuhause war ein Fund | ohne bestätigtes Zuhause nicht beurteilt (Stelle 2); mit bestätigtem unverändert hart | Welten `sparse-home`, `home-14`, `home-30` | `test_r10_…` |
 | E30-91 R11 ein einzelnes Foto zu Hause weniger als 10 Stunden vor der Abreise trennt | nur ein voller Tag zu Hause trennte (sonst „nicht gemessen“) | zwei Reisen | Welt `home-before-departure`, `boundary` | `test_e30_91_r11_…` |
 | E30-91 R17 zweimal derselbe ferne Ort: zwei Reisen erst nach einem möglichen ganzen Tag zu Hause | „nicht gemessen“ | unter 24 Stunden eine, sicher mehr als ein Tag zwei, dazwischen offen | Welten `home-evening`, `home-full-day`, `boundary` | `test_e30_91_r17_…` |
 | E30-106 (4) Fotos auf See „bleiben im Reisealbum“ | keine Welt | Hafen, See, Hafen: eine Reise mit allen Fotos | Welt `at-sea` | `test_sea_photos_may_not_be_dropped` |
@@ -58,18 +58,17 @@ E30-91 R6 (Antwort „Warst du dabei?“), R9 („Seit wann“; dafür `a154_hom
 E30-92 T1 (Zahl der Reisen und Länder), T2-F4 bis F8, T3-F8; E30-106 (1) Wohnmobil (braucht die Antwort „Kein Zuhause“),
 (2), (3), (5) bis (9); E30-110 (1) und (3) Länderzählung, (4) Foto in zwei Stadtalben.
 
-## Offene Fragen (an den Fragen-Strang, hier nicht geraten)
+## Offene Stellen im Wortlaut (Antworten des Fragen-Strangs, 22.12.2026, vor dem ersten Blick in die App)
 
-1. F-30 sagt „aus zwei Reisen in dieselbe Stadt“. Gilt es auch bei drei und mehr Reisen?
-2. R10: Ab wann ist „kaum“? Ohne Zahl bleiben drei Welten ohne Urteil.
-3. Derselbe ferne Ort mit mehr als vier Tagen ohne Foto: bleibt es ohne Grenze eine Reise? R3 nennt vier Tage, E30-110 (5)
-   sagt „weiter entfernt gilt die Pause wie bisher als eine Reise“.
-4. T3-F1 sagt „mindestens ein Foto“. KNOWN_LIMITATIONS (Z297) nimmt ein Album mit wenigen Reisefotos zwischen vielen Fotos ohne
-   Ort trotzdem als fremdes Album. Was gilt? Die Referenz folgt der Entscheidung.
-5. Zwei ferne Orte zwischen 5 und 150 km auseinander, oder einer nah und einer fern: Für die Pause gibt es nur die Leseart
-   des Bau-Strangs (72 Stunden), keine Entscheidung. Die Referenz urteilt dort nicht.
-6. T3-F2 zeigt für Monate kein Beispiel. Geprüft wird nur die Form: Name, dann Leerzeichen oder Komma, dann ein Zeitraum mit
-   Jahr.
+1. F-30 sagt „aus zwei Reisen in dieselbe Stadt“. Bei drei und mehr Reisen: nur gezählt, kein Fund; die Frage geht gebündelt an
+   Fuchs. Vorschlag: gilt für jedes Stadt-Album, das nur aus Reisen besteht.
+2. R10 nennt keine Zahl für „kaum“: Drei Welten bleiben ohne Urteil.
+3. Derselbe ferne Ort: Die Vorlage zu R3 nennt „bis 7 Tage“ als damaligen Stand, Fuchs entschied „eine Reise, wie heute“. Fünf
+   bis sieben Tage prüfen darum nur, ob es so geblieben ist; darüber kein Urteil.
+4. T3-F1 „mindestens ein Foto“ geht KNOWN_LIMITATIONS (Z297) vor, aber nur bei gleichem Namen.
+5. Pause zwischen zwei fernen Orten mit 5 bis 150 km Abstand, oder zwischen nah und fern: nur eine Leseart des Bau-Strangs,
+   kein Urteil.
+6. T3-F2: Für Monate genügt die Form: Name, dann Leerzeichen oder Komma, dann ein Zeitraum mit Jahr.
 
 ## Verträge
 

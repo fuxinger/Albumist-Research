@@ -25,7 +25,7 @@ EXPORT_TEST = 'Tests/AlbumistEngineTests/LatePhotosExportTests.swift'
 EINSTELLUNGEN = 'Sources/AlbumistCore/Proposals/OrganizationSettings.swift'
 # late_photos_compare.py @0b3a544 und der gemeinsame lifecycle_compare.py, den er lädt (OUTCOME-COMPARE.md).
 VERGLEICH_BLOBS = {'late_photos_compare.py': '80e1ba0ac819f301f3e7746bd22613fe11bbcac0',
-                   'lifecycle_compare.py': 'be1b72d8cf619af7f9e6e3c47c6156f0e86d7d39'}
+                   'lifecycle_compare.py': '79c1bcf8a076a75fb7a93bfa945fe54686fc025b'}
 FENSTER = 43_200          # kein anderes Foto 12 Stunden vor dem ersten bis 12 Stunden nach dem letzten Foto
 REISE_ABSTAND = 604_800   # kein Foto einer anderen Reise des Generators innerhalb von 7 Tagen
 MONATSRAND = 54_000       # erstes und letztes Foto mindestens 15 Stunden von jedem Monatsanfang (UTC) entfernt
