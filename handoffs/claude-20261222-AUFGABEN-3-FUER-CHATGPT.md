@@ -40,7 +40,7 @@ Eine Aufgabe nach der anderen, von oben nach unten; jede ist für sich fertig. N
    Empfehlung. Vorher prüfen, was `docs/DECISIONS.md` schon entscheidet (vor allem E30-53, E30-58, E30-69, E30-74, E30-76, E30-77, E30-83, E30-91 und E30-92), und diese Fragen
    mit Verweis streichen. Höchstens acht Fragen bleiben übrig.
 5. **Freie Originaldateien vom iPhone (mittel, A140).** Fuchs fragte am 22.12.: „Gibt es denn keinen Test iPhone Daten die irgendwo zum Download stehen?“. Aufbauend auf
-   `governance/A140_MEDIENQUELLEN_20261215.md`: HEIC, ProRAW, HDR-Foto, Live Photo (Foto und Film als echtes Paar), Serienbild, Porträt mit Tiefe, Panorama, Zeitlupe,
+   deinen [Medienquellen vom 15.12.](https://github.com/fuxinger/Albumist-Research/blob/e2554c8d5d0b6988f8486a5027bd5e2045614582/governance/A140_MEDIENQUELLEN_20261215.md): HEIC, ProRAW, HDR-Foto, Live Photo (Foto und Film als echtes Paar), Serienbild, Porträt mit Tiefe, Panorama, Zeitlupe,
    Kinomodus, räumliches Foto oder Video, Bildschirmfoto. Je Datei: direkter Link, Lizenz mit Wortlaut und Link, Größe, SHA-256 der wirklich geladenen Datei,
    iPhone-Modell und iOS aus den Metadaten, Ort und Zeit vorhanden ja oder nein. Dateien mit Menschen oder unklarer Lizenz weglassen und das so vermerken. **Keine Datei
    ins Repository legen**, nur die Tabelle.
