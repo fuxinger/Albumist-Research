@@ -83,13 +83,14 @@ class CityOfTrips(unittest.TestCase):
     def test_open_is_wrong_withheld_is_right(self):
         self.assertEqual(self.world([['a'],['b']],bucket='withheld')['status'],'PASS')
         self.assertEqual(self.world([['a'],['b']])['findings'],dict(F30_CITY_OF_TWO_TRIPS_OPEN_LEFT=1,F30_CITY_OF_TWO_TRIPS_OPEN_RIGHT=1))
-        self.assertEqual(self.world([['a'],['b']],made=False)['status'],'PASS')
+        self.assertEqual(self.world([['a'],['c']])['status'],'PASS')  # holds a photo of no trip
+        self.assertEqual(self.world([['a','b']])['status'],'PASS')  # one trip: no wording
 
     def test_three_trips_have_no_wording(self):
         r=self.world([['a'],['b'],['a','b']]);self.assertEqual((r['status'],r['findings']),('UNMEASURED',{}))
         self.assertIn('F30_CITY_OF_MORE_TRIPS_LEFT',r['unknown'])
 
-    def test_missing_flag_is_not_a_pass(self):
-        r=self.world([['a'],['b']],made=None);self.assertIn('F30_CITY_OF_TWO_TRIPS_OPEN_LEFT_UNMEASURED',r['unknown'])
+    def test_the_photos_decide_not_the_label_of_the_app(self):
+        for made in (False,None):self.assertEqual(self.world([['a'],['b']],made=made)['findings'],dict(F30_CITY_OF_TWO_TRIPS_OPEN_LEFT=1,F30_CITY_OF_TWO_TRIPS_OPEN_RIGHT=1))
 
 if __name__=='__main__':unittest.main()

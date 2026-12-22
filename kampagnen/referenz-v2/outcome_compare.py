@@ -35,7 +35,7 @@ def project(s,strict,full):
                 # Structured values are actual observations, not oracle reconstructions.
                 canonical(d)
             if is_trip(string(row['kind'])):trips.append(members)
-            if bucket=='open' and is_city(row['kind']):cities.append((members,None if d is None else d['made_of_trips']))
+            if bucket=='open' and is_city(row['kind']):cities.append(members)
             v=dict(kind=string(row['kind']),title=string(row['title']),folder=list(path(row['folder'])),members=sorted(members),optional=sorted(optional))
             if strict:v['id']=i
             if full:v['details']=d
@@ -44,8 +44,12 @@ def project(s,strict,full):
     complete=all(s[k] is not None for k in BUCKETS)
     # E30-91 F-30: "aus zwei Reisen in dieselbe Stadt" the city album is an extra beside the
     # trips and no open proposal. Three and more trips have no wording: open question.
-    extra=[sum(1 for g in trips if g&m) for m,made in cities if made is True]
-    f30=dict(measured=all(made is not None for _,made in cities),two=extra.count(2),more=sum(n>2 for n in extra))
+    # The photos decide, as in lifecycle_compare, never the App's own label made_of_trips.
+    extra=[]
+    for m in cities:
+        inside=[g for g in trips if g&m]
+        if inside and m<=frozenset().union(*inside):extra.append(len(inside))
+    f30=dict(two=extra.count(2),more=sum(n>2 for n in extra))
     standins=None if s['standins'] is None else [];unresolved=False;standchecks=0
     if standins is not None:
         for row in seq(s['standins']):
@@ -104,8 +108,8 @@ def compare(plan_raw,left_raw,right_raw,context_raw,*,expected_plan_sha256,compa
         if not ready or v is None or v['standins'] is None or not v['complete']:unknown.append('F7_'+label+'_UNMEASURED')
         else:
             checks+=max(1,v['standchecks']);findings.update(v['bad'])
-        if ready and v is not None and v['complete'] and (full or v['f30']['measured']):
-            check('F30_CITY_OF_TWO_TRIPS_OPEN_'+label,v['f30']['measured'],not v['f30']['two'])
+        if ready and v is not None and v['complete']:
+            check('F30_CITY_OF_TWO_TRIPS_OPEN_'+label,True,not v['f30']['two'])
             if v['f30']['more']:unknown.append('F30_CITY_OF_MORE_TRIPS_'+label)
     both=ready and a is not None and b is not None
     for k in BUCKETS:
