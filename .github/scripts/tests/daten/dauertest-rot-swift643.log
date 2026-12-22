@@ -1,0 +1,36 @@
+◇ Test run started.
+↳ Testing Library Version: 6.4.3 (ba0861fb203553c)
+↳ Target Platform: x86_64-unknown-linux-gnu
+◇ Suite "Kinds of libraries (E30-101)" started.
+◇ Test everyKindOfLibraryKeepsTheRules(_:) started.
+◇ Test case passing 1 argument one → weekends 12 to everyKindOfLibraryKeepsTheRules(_:) started.
+◇ Test case passing 1 argument one → clock 12 to everyKindOfLibraryKeepsTheRules(_:) started.
+KIND|weekends|12|F1|6 s|home found|weekends seed 12: 2073 photos, 28 trips, home Buenos Aires|the shortTrip from 2024-10-03 with 22 photos has no album; 17 of them are in an album that stands for it
+KIND|clock|12|Nn|9 s|home found|clock seed 12: 1491 photos, 6 trips, home Singapur|„Westkap-Roadtrip, März 2026“ in ["Reisen", "Südafrika"]: is not named after Kapstadt, where most of its 51 photos were taken
+✘ Test everyKindOfLibraryKeepsTheRules(_:) recorded an issue with 1 argument one → weekends 12 at LibraryPropertyTests+Shrinking.swift:19:21: Issue recorded
+↳ weekends keeps rule F1: F1: the shortTrip from 2024-10-03 with 22 photos has no album; 17 of them are in an album that stands for it. weekends seed 12: 2073 photos, 28 trips, home Buenos Aires
+  Smallest library still red after 0 checks: F1: the shortTrip from 2024-10-03 with 22 photos has no album; 17 of them are in an album that stands for it
+  weekends seed 12: 2073 photos, 28 trips, home Buenos Aires
+  … 2030 more
+  Again: ALBUMIST_KINDS=weekends ALBUMIST_KINDS_FIRST_SEED=12 ALBUMIST_KINDS_SEEDS=1 swift test --filter LibraryKindTests
+✘ Test everyKindOfLibraryKeepsTheRules(_:) recorded an issue with 1 argument one → clock 12 at LibraryPropertyTests+Shrinking.swift:19:21: Issue recorded
+↳ clock keeps rule Nn: Nn: „Westkap-Roadtrip, März 2026“ in ["Reisen", "Südafrika"]: is not named after Kapstadt, where most of its 51 photos were taken. clock seed 12: 1491 photos, 6 trips, home Singapur
+  Smallest library still red after 0 checks: Nn: „Westkap-Roadtrip, März 2026“ in ["Reisen", "Südafrika"]: is not named after Kapstadt, where most of its 51 photos were taken
+  clock seed 12: 1491 photos, 6 trips, home Singapur
+  … 1450 more
+  Again: ALBUMIST_KINDS=clock ALBUMIST_KINDS_FIRST_SEED=12 ALBUMIST_KINDS_SEEDS=1 swift test --filter LibraryKindTests
+✘ Test everyKindOfLibraryKeepsTheRules(_:) with 2 test cases failed after 13.096 seconds with 2 issues.
+✘ Suite "Kinds of libraries (E30-101)" failed after 13.096 seconds with 2 issues.
+↳ /// Twelve kinds of libraries that `RandomLibraryTests` never builds, through the rules of `LibraryRuleTests` (Fuchs
+↳ /// 21.12.2026, E30-101: „Danach prüfen neue Arten von Mediatheken und strengere Regeln auf echten Verläufen“). Over a
+↳ /// million libraries of the old kind had found nothing new since 400,000 of them; 82 of new kinds found within minutes
+↳ /// that photos of repeated weekends were in no album (BEFUNDE Z330), because every trip there stays at one point.
+↳ ///
+↳ /// On each library: every planned trip is found (K1), the rules F1, F3, F4, F7 and F12 after the first analysis and again
+↳ /// after the night's refinement with every town known (F1n …), F5 for a second analysis, F2 and F13 for the trip
+↳ /// detection, and the names (`LibraryKindTests+Names`). A red library is made smaller while the same rule stays red.
+↳ ///
+↳ /// Every run checks one library per kind; campaigns check more (`ALBUMIST_KINDS=route,weekends`,
+↳ /// `ALBUMIST_KINDS_FIRST_SEED=1000 ALBUMIST_KINDS_SEEDS=200`). A suite of its own on purpose: the campaigns pick
+↳ /// `RandomLibraryTests`, `LibraryPropertyTests` and `LibraryRuleTests` by name and count their cases.
+✘ Test run with 1 test in 1 suite failed after 13.097 seconds with 2 issues.

@@ -2,10 +2,12 @@
 # gilt bis 06.01.2027, 23:59 Uhr). Rechnet RandomLibraryTests der App für neue Seed-Bereiche ab 100.001 auf x64 und ARM,
 # rechnet jeden roten Seed auf der anderen Architektur nach und stuft ein (ChatGPT-Gegenprüfung F1 @0b30249).
 # Kein Tor: Ein Fund geht an den Bau-Strang. Nur künstliche Daten, öffentliche Logs mit Seeds, Zahlen und Fehlertexten.
-# Grenzen: höchstens 4 Kampagnen-Jobs gleichzeitig (max-parallel und eine Gruppe; die 20 Linux-Plätze des Kontos teilt
+# Grenzen: höchstens 3 Kampagnen-Jobs gleichzeitig (max-parallel und eine Gruppe; die 20 Linux-Plätze des Kontos teilt
 # die Bau-Strecke, sie hat Vorrang), 0 Macs, Kosten 0 (öffentliches Repo, Standard-Läufer).
 # Start nur von Hand (Claude, Fragen-Strang), nach der A136-Probe (Bedingung der Anfrage A137).
 name: Kampagne Linux (A137)
+# Der Stand im Titel verhindert, dass kampagne-dauer.yml denselben App-Code zweimal bestellt (dauertest.py, TITEL).
+run-name: ${{ inputs.stand && format('Kampagne Linux (A137) · Stand {0} · Lauf {1} · App {2}', inputs.stand, inputs.lauf_nr, inputs.app_commit) || 'Kampagne Linux (A137)' }}
 on:
   workflow_dispatch:
     inputs:
@@ -30,6 +32,26 @@ on:
         type: choice
         options: [beide, x64, arm]
         default: beide
+      a148_je_job:
+        description: Seeds je Job zusätzlich durch die A148-Regeln (0 = aus, höchstens 2000; Teil höchstens 45 min)
+        required: false
+        default: '0'
+      stand:
+        description: Fingerabdruck des App-Codes und Umfang (setzt kampagne-dauer.yml), sonst leer
+        required: false
+        default: ''
+      lauf_nr:
+        description: Nummer des Dauertests; sie bestimmt die Seeds der neuen Arten und von A141 (dauertest.py plan)
+        required: false
+        default: '1'
+      arten_je_job:
+        description: Seeds je Art und Job durch LibraryKindTests (E30-101; 0 = aus)
+        required: false
+        default: '0'
+      a141_je_job:
+        description: Seeds je Job durch ChatGPTs Mediatheken A141 (0 = aus)
+        required: false
+        default: '0'
 permissions:
   contents: read
 concurrency:
@@ -53,24 +75,31 @@ jobs:
           JE_JOB: ${{ inputs.seeds_je_job }}
           JOBS: ${{ inputs.jobs_je_architektur }}
           ARCHS: ${{ inputs.architekturen }}
+          LAUF_NR: ${{ inputs.lauf_nr }}
+          ARTEN: ${{ inputs.arten_je_job }}
+          A141: ${{ inputs.a141_je_job }}
         run: |
           set -euo pipefail
           [[ "$APP_COMMIT" =~ ^[0-9a-f]{40}$ ]] || { echo "App-Commit muss eine volle SHA sein"; exit 1; }
-          python3 .github/scripts/kampagne_linux.py plan --erster "$ERSTER" --je-job "$JE_JOB" \
-            --jobs-je-arch "$JOBS" --architekturen "$ARCHS"
+          python3 .github/scripts/dauertest.py plan --erster "$ERSTER" --je-job "$JE_JOB" --jobs-je-arch "$JOBS" \
+            --architekturen "$ARCHS" --lauf-nr "$LAUF_NR" --arten "$ARTEN" --a141 "$A141"
 
   rechnen:
     needs: plan
     name: Rechnen ${{ matrix.arch }} ab ${{ matrix.erster }}
     strategy:
       fail-fast: false
-      max-parallel: 4
+      # Drei statt vier: die Linux-Plätze des Kontos gehören zuerst der Bau-Strecke (Fuchs 22.12.2026: „Aber nix blockieren“).
+      max-parallel: 3
       matrix:
         include: ${{ fromJSON(needs.plan.outputs.matrix) }}
     runs-on: ${{ matrix.runner }}
-    container: swift:6.4-noble
+    # Dasselbe Abbild wie swift:6.4-noble (gleiche Prüfsumme wie in Lauf 22), aber vom AWS-Spiegel: Docker Hub lehnte
+    # am 16.12.2026 ab 21:06Z jeden Abruf ab („unauthorized: incorrect username or password“, Lauf 23, App-PR #166).
+    container: public.ecr.aws/docker/library/swift@sha256:bebbd782deedca01bba833c13bc9c59fdedfe021d6ef297d257e2ea316998a64
     # Bau 5-7 min, je Block von 1000 Seeds rund 9 min (Nachtlauf: 300 Seeds in 152 s); Hänger nennt der Wächter je Block.
-    timeout-minutes: 150
+    # Der A148-Teil (a148_je_job) hat im Skript eine eigene Zeitgrenze von 45 min, die neuen Arten eine von 100 min.
+    timeout-minutes: 230
     defaults:
       run:
         shell: bash
@@ -86,6 +115,11 @@ jobs:
           erster: ${{ matrix.erster }}
           anzahl: ${{ matrix.anzahl }}
           artefakt: kampagne-${{ matrix.arch }}-${{ matrix.erster }}
+          a148: ${{ inputs.a148_je_job }}
+          arten_erster: ${{ matrix.arten_erster }}
+          arten: ${{ matrix.arten }}
+          a141_erster: ${{ matrix.a141_erster }}
+          a141: ${{ matrix.a141 }}
 
   auswerten:
     needs: rechnen
@@ -117,7 +151,9 @@ jobs:
       matrix:
         include: ${{ fromJSON(needs.auswerten.outputs.gegenprobe) }}
     runs-on: ${{ matrix.runner }}
-    container: swift:6.4-noble
+    # Dasselbe Abbild wie swift:6.4-noble (gleiche Prüfsumme wie in Lauf 22), aber vom AWS-Spiegel: Docker Hub lehnte
+    # am 16.12.2026 ab 21:06Z jeden Abruf ab („unauthorized: incorrect username or password“, Lauf 23, App-PR #166).
+    container: public.ecr.aws/docker/library/swift@sha256:bebbd782deedca01bba833c13bc9c59fdedfe021d6ef297d257e2ea316998a64
     timeout-minutes: 60
     defaults:
       run:
@@ -150,10 +186,21 @@ jobs:
           path: alle
       - name: Einstufen (rot = Befund oder Rechnerfehler, nie ein Tor)
         run: python3 .github/scripts/kampagne_linux.py befund --verzeichnis alle --aus gesamt.json
+      - name: Neue Arten und A141 einstufen (E30-101; bekannte Befunde gezählt, nie ein Tor)
+        if: ${{ !cancelled() && (inputs.arten_je_job != '0' || inputs.a141_je_job != '0') }}
+        env:
+          JOBS: ${{ inputs.jobs_je_architektur }}
+          ARCHS: ${{ inputs.architekturen }}
+        run: |
+          [ "$ARCHS" = beide ] && JOBS=$(( 2 * JOBS ))
+          python3 .github/scripts/dauertest.py befund --verzeichnis alle --aus dauertest.json \
+            --bekannt kampagnen/linux/bekannt.json --jobs "$JOBS"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: kampagne-gesamt
-          path: gesamt.json
+          path: |
+            gesamt.json
+            dauertest.json
           retention-days: 90
           if-no-files-found: warn

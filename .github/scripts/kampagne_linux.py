@@ -7,7 +7,9 @@ Kampagnen sind nie ein Tor (E30-49); ein roter Seed ist ein Befund für den Bau-
 
 Befehle (der Ablauf `.github/workflows/kampagne-linux.yml` ruft sie auf):
   plan        Matrix aus disjunkten Bereichen je Architektur (ab Seed 100.001, A137: Oracle rechnet 2.001 bis ~32.000)
-  rechnen     einen Bereich in Blöcken rechnen, je Block `swift test --filter RandomLibraryTests`, Ergebnis als JSON
+  rechnen     einen Bereich in Blöcken rechnen, je Block `swift test --filter RandomLibraryTests`, Ergebnis als JSON;
+              mit --a148 N danach die ersten N Seeds des Bereichs auch durch die A148-Regeln (LibraryPropertyTests,
+              LibraryRuleTests; Fable-Prüfung des Testplans 16.12.2026, B4), eigene Zeilen im Befund
   auswerten   alle Ergebnisse zusammenfassen und die Gegenprobe planen (rote Seeds auf der anderen Architektur)
   befund      Ergebnisse und Gegenprobe einstufen (ChatGPT A137-Gegenprüfung F1 @0b30249):
               rot auf einer Architektur = Befund „unbestätigt“, rot auf beiden = „bestätigt“, nur eine rot = „nur <arch>“
@@ -54,6 +56,11 @@ ROTER_FALL = re.compile(r"✘ Test .*? with \d+ arguments? seed → (?P<seed>\d+
 FAELLE = re.compile(r"[✔✘] Test everyRuleHoldsForARandomLibrary\(seed:\) with (?P<n>\d+) test cases? (?:passed|failed)")
 LAUF_GRUEN = re.compile(r"✔ Test run with \d+ tests? in \d+ suites? passed after")
 HAENGER = re.compile(r"^TEST_HANG (?P<name>.+) running for (?P<s>\d+) s$")
+# A148-Regeln: dieselbe Ausgabe von Swift Testing, aber zehn Tests je Seed; ein roter Fall nennt Test und Seed.
+A148_FILTER = "LibraryPropertyTests|LibraryRuleTests"
+A148_ROT = re.compile(r"✘ Test (?P<test>\w+)\(seed:\) recorded an issue with \d+ arguments? seed → (?P<seed>\d+)\b")
+A148_FAELLE = re.compile(r"[✔✘] Test (?P<test>\w+)\(seed:\) with (?P<n>\d+) test cases? (?:passed|failed)")
+MAX_A148_JE_JOB = 2_000
 ABSTURZ = re.compile(r"Fatal error|Crash|signal (?:4|5|6|11)\b|Illegal instruction|Segmentation fault|💣")
 
 
@@ -101,6 +108,27 @@ def lies_block(text: str, exit_code: int) -> dict:
             "zeilen": zeilen}
 
 
+def lies_a148(text: str, exit_code: int) -> dict:
+    """Stuft einen A148-Block ein. Nie grün ohne die grüne Abschlusszeile und ohne gezählte Fälle."""
+    rote = sorted({(m.group("test"), int(m.group("seed"))) for m in A148_ROT.finditer(text)})
+    zaehler = list(A148_FAELLE.finditer(text))
+    faelle = sum(int(m.group("n")) for m in zaehler)
+    zeilen = [z for z in text.splitlines() if z.lstrip().startswith(("✘", "↳"))][:60]
+    haenger = [m.group("name") for z in text.splitlines() if (m := HAENGER.match(z.strip()))]
+    if exit_code == 124 or haenger:
+        status = "haenger"
+    elif exit_code == 0 and LAUF_GRUEN.search(text) and not rote and faelle:
+        status = "gruen"
+    elif rote:
+        status = "rot"
+    elif ABSTURZ.search(text):
+        status = "absturz"
+    else:
+        status = "rechnerfehler"  # auch: kein A148-Test gefunden (Filter oder App-Stand ohne die Suiten)
+    return {"status": status, "exit": exit_code, "faelle": faelle, "tests": sorted({m.group("test") for m in zaehler}),
+            "rote": [{"test": t, "seed": s} for t, s in rote], "haenger": haenger, "zeilen": zeilen}
+
+
 def app_regressionen(app: Path) -> list[int] | None:
     """Die Regressions-Seeds, wie sie im geprüften App-Stand stehen; None, wenn die Zeile nicht zu finden ist."""
     try:
@@ -131,6 +159,8 @@ def rechnen(args) -> int:
         raise SystemExit(f"höchstens {MAX_GEGENPROBE} Seeds in der Liste")
     if not liste and args.erster < ERSTER_ERLAUBT:
         raise SystemExit(f"erster Seed {args.erster} < {ERSTER_ERLAUBT}")
+    if not 0 <= args.a148 <= MAX_A148_JE_JOB:
+        raise SystemExit(f"--a148 zwischen 0 und {MAX_A148_JE_JOB}")
     watch = app / ".github" / "scripts" / "swift_test_watch.py"
     ergebnis = {
         "schema": SCHEMA, "art": "gegenprobe" if liste else "bereich", "arch": args.arch, "maschine": platform.machine(),
@@ -160,9 +190,48 @@ def rechnen(args) -> int:
                 ergebnis["bloecke"][-2]["status"] == "rechnerfehler":
             print("Zwei Rechnerfehler nacheinander: Job hört auf, Rest bleibt ungerechnet", flush=True)
             break
-    (aus / f"ergebnis-{args.arch}-{ergebnis['erster'] or 'liste'}.json").write_text(
-        json.dumps(ergebnis, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    ziel = aus / f"ergebnis-{args.arch}-{ergebnis['erster'] or 'liste'}.json"
+    ziel.write_text(json.dumps(ergebnis, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    if args.a148 and not liste:  # erst nach dem Haupt-Ergebnis: bricht der Job hier ab, bleibt jenes erhalten
+        ergebnis["a148"] = a148_rechnen(args, app, aus, watch)
+        ziel.write_text(json.dumps(ergebnis, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return 0  # das Urteil fällt in „befund“; ein roter Seed macht diesen Job nicht rot
+
+
+def a148_rechnen(args, app: Path, aus: Path, watch: Path) -> dict:
+    """Die ersten --a148 Seeds des Bereichs durch die A148-Regeln, in Blöcken, mit Zeitgrenze für den ganzen Teil."""
+    a148 = {"erster": args.erster, "anzahl": args.a148, "schrumpfen_sekunden": args.a148_schrumpfen,
+            "minuten_gesamt": args.a148_minuten_gesamt, "abgebrochen_bei": None, "bloecke": []}
+    funde = aus / f"a148-funde-{args.arch}"
+    funde.mkdir(parents=True, exist_ok=True)  # der Test schreibt jeden Fund als JSON hierher (Lauf 23: fehlte)
+    beginn = time.monotonic()
+    for erster, anzahl in bloecke(args.erster, args.a148, args.a148_block, []):
+        if time.monotonic() - beginn > args.a148_minuten_gesamt * 60:
+            a148["abgebrochen_bei"] = erster
+            print(f"A148 {args.arch}: Zeitgrenze {args.a148_minuten_gesamt} min erreicht, Rest ab {erster} ungerechnet",
+                  flush=True)
+            break
+        log = aus / f"a148-{args.arch}-{erster}.log"
+        env = dict(os.environ, ALBUMIST_PROPERTY_FIRST_SEED=str(erster), ALBUMIST_PROPERTY_SEEDS=str(anzahl),
+                   ALBUMIST_PROPERTY_SHRINK_SECONDS=str(args.a148_schrumpfen),
+                   ALBUMIST_PROPERTY_FINDINGS=str(funde),
+                   SWT_EXPERIMENTAL_MAXIMUM_PARALLELIZATION_WIDTH=str(args.breite))
+        befehl = [sys.executable, str(watch), "--minutes", str(args.minuten), "--quiet", "--log", str(log), "--",
+                  "swift", "test", "--skip-build", "--filter", A148_FILTER]
+        start = time.monotonic()
+        code = subprocess.run(befehl, cwd=app, env=env).returncode
+        sekunden = round(time.monotonic() - start, 1)
+        text = log.read_text(encoding="utf-8", errors="replace") if log.exists() else ""
+        block = {"erster": erster, "anzahl": anzahl, "sekunden": sekunden, **lies_a148(text, code)}
+        a148["bloecke"].append(block)
+        rot = [f"{r['test']}@{r['seed']}" for r in block["rote"]]
+        print(f"A148 {args.arch} {erster}+{anzahl}: {block['status']} in {sekunden} s, Fälle {block['faelle']}, rot {rot}",
+              flush=True)
+        if block["status"] == "rechnerfehler" and len(a148["bloecke"]) >= 2 and \
+                a148["bloecke"][-2]["status"] == "rechnerfehler":
+            print("A148: zwei Rechnerfehler nacheinander, Rest bleibt ungerechnet", flush=True)
+            break
+    return a148
 
 
 def lade(verzeichnis: Path, art: str) -> list[dict]:
@@ -175,7 +244,19 @@ def zusammenfassen(ergebnisse: list[dict]) -> dict:
     for e in ergebnisse:
         a = je_arch.setdefault(e["arch"], {"neue_seeds": 0, "neue_seeds_gruen_geprueft": 0, "rot": set(),
                                            "regression_rot": set(), "haenger": [], "absturz": [], "rechnerfehler": [],
-                                           "sekunden": 0.0, "max_rss_mb": 0})
+                                           "sekunden": 0.0, "max_rss_mb": 0, "a148_verlangt": 0, "a148_geprueft": 0,
+                                           "a148_faelle": 0, "a148_rot": set(), "a148_haenger": [], "a148_absturz": [],
+                                           "a148_rechnerfehler": [], "a148_sekunden": 0.0})
+        x = e.get("a148") or {}
+        a["a148_verlangt"] += x.get("anzahl", 0)
+        for b in x.get("bloecke", []):
+            a["a148_faelle"] += b["faelle"]
+            a["a148_sekunden"] += b["sekunden"]
+            a["a148_rot"].update(f"{r['test']}@{r['seed']}" for r in b["rote"])
+            if b["status"] in ("gruen", "rot"):
+                a["a148_geprueft"] += b["anzahl"]
+            else:
+                a[f"a148_{b['status']}"].append(f"{b['erster']}+{b['anzahl']}")
         for b in e["bloecke"]:
             neue = list(range(b["erster"], b["erster"] + b["anzahl"])) if e["art"] == "bereich" else []
             a["neue_seeds"] += len(neue)
@@ -189,6 +270,7 @@ def zusammenfassen(ergebnisse: list[dict]) -> dict:
                 a[b["status"]].append(f"{b['erster']}+{b['anzahl']}")
     for a in je_arch.values():
         a["rot"], a["regression_rot"] = sorted(a["rot"]), sorted(a["regression_rot"])
+        a["a148_rot"], a["a148_sekunden"] = sorted(a["a148_rot"]), round(a["a148_sekunden"], 1)
         a["sekunden"] = round(a["sekunden"], 1)
         a["faelle_je_sekunde"] = round(a["neue_seeds"] / a["sekunden"], 2) if a["sekunden"] else None
     return je_arch
@@ -239,13 +321,17 @@ def befund(args) -> int:
             else:
                 stufe = "unbestätigt"
             funde.append({"seed": s, "arch": arch, "stufe": stufe, "regression": s in alle_regressionen})
-    app_befund = bool(funde) or any(a["haenger"] or a["absturz"] for a in je_arch.values())
+    a148_funde = [{"fall": f, "arch": arch} for arch, a in sorted(je_arch.items()) for f in a["a148_rot"]]
+    app_befund = bool(funde) or bool(a148_funde) or any(
+        a["haenger"] or a["absturz"] or a["a148_haenger"] or a["a148_absturz"] for a in je_arch.values())
+    a148_verlangt = any(a["a148_verlangt"] for a in je_arch.values())
+    a148_luecke = any(a["a148_geprueft"] < a["a148_verlangt"] for a in je_arch.values())
     rechner = any(a["rechnerfehler"] for a in je_arch.values()) or not je_arch
     # Ergebnisse vor dem Feld „patch“ hatten den Patch immer angewendet.
     patch = sorted({e.get("patch") or "angewendet" for e in lade(verzeichnis, "bereich") + gegen})
     gesamt = {"schema": SCHEMA, "je_arch": je_arch, "funde": funde, "app_befund": app_befund,
               "rechnerfehler": rechner, "ergebnisse": len(lade(verzeichnis, "bereich")), "gegenproben": len(gegen),
-              "patch": patch}
+              "patch": patch, "a148_funde": a148_funde, "a148_luecke": a148_luecke}
     Path(args.aus).write_text(json.dumps(gesamt, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     zeilen = ["## A137 Kampagne Linux (RandomLibraryTests)", "",
               "| Architektur | neue Seeds | davon grün geprüft | rot | Regression rot | Hänger | Absturz | "
@@ -256,8 +342,18 @@ def befund(args) -> int:
                       f"{a['rechnerfehler'] or '—'} | {a['sekunden']} | {a['faelle_je_sekunde']} | {a['max_rss_mb']} |")
     zeilen += ["", "Funde: " + (", ".join(f"Seed {f['seed']} ({f['arch']}, {f['stufe']})" for f in funde) or "keine")]
     zeilen.append("Startwert-Patch: " + (", ".join(patch) or "—"))
+    if a148_verlangt:
+        zeilen += ["", "## A148-Regeln (LibraryPropertyTests, LibraryRuleTests; ohne Gegenprobe)", "",
+                   "| Architektur | Seeds verlangt | geprüft | Fälle | rot (Test@Seed) | Hänger | Absturz | "
+                   "Rechnerfehler | Sekunden |", "|---|---|---|---|---|---|---|---|---|"]
+        for arch, a in sorted(je_arch.items()):
+            zeilen.append(f"| {arch} | {a['a148_verlangt']} | {a['a148_geprueft']} | {a['a148_faelle']} | "
+                          f"{a['a148_rot'] or '—'} | {a['a148_haenger'] or '—'} | {a['a148_absturz'] or '—'} | "
+                          f"{a['a148_rechnerfehler'] or '—'} | {a['a148_sekunden']} |")
+        zeilen += ["", "A148-Funde: " + (", ".join(f"{f['fall']} ({f['arch']})" for f in a148_funde) or "keine")]
     zeilen.append("Urteil: " + ("BEFUND für den Bau-Strang" if app_befund else
-                                "RECHNERFEHLER, kein Urteil über die App" if rechner else "grün"))
+                                "RECHNERFEHLER, kein Urteil über die App" if rechner else
+                                "grün; A148 nicht vollständig geprüft" if a148_luecke else "grün"))
     text = "\n".join(zeilen) + "\n"
     print(text)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
@@ -288,6 +384,10 @@ def main(argv=None) -> int:
     r.add_argument("--block", type=int, default=1000)
     r.add_argument("--breite", type=int, default=4)
     r.add_argument("--minuten", type=int, default=25)
+    r.add_argument("--a148", type=int, default=0, help="Seeds je Job zusätzlich durch die A148-Regeln (0 = aus)")
+    r.add_argument("--a148-block", type=int, default=25)
+    r.add_argument("--a148-schrumpfen", type=int, default=20, help="Sekunden zum Verkleinern je rotem Fall")
+    r.add_argument("--a148-minuten-gesamt", type=int, default=45, help="Zeitgrenze für den ganzen A148-Teil")
     a = sub.add_parser("auswerten")
     a.add_argument("--verzeichnis", required=True)
     b = sub.add_parser("befund")

@@ -1,8 +1,8 @@
 # Ein Kampagnen-Job (A137-VERBUND/r1): App am gepinnten Commit holen, Test-Patch prüfen und anwenden, bauen,
-# Seeds in Blöcken rechnen, Ergebnis als Artefakt. Läuft im Container swift:6.4-noble wie die Linux-Jobs der App-CI.
+# Seeds in Blöcken rechnen, Ergebnis als Artefakt. Läuft im Container swift:6.4-noble (vom AWS-Spiegel, gleiche Prüfsumme) wie die App-CI.
 # Nur künstliche Daten; die Logs sind öffentlich und enthalten nur Seeds, Zahlen und Fehlertexte.
 name: Kampagne Linux, ein Job
-description: RandomLibraryTests für einen Seed-Bereich oder eine Seed-Liste
+description: RandomLibraryTests für einen Seed-Bereich oder eine Seed-Liste, auf Wunsch dazu die A148-Regeln, die neuen Arten (E30-101) und A141
 inputs:
   app_commit:
     description: App-Commit (40 Zeichen)
@@ -23,6 +23,26 @@ inputs:
   artefakt:
     description: Name des Artefakts
     required: true
+  a148:
+    description: die ersten Seeds des Bereichs zusätzlich durch die A148-Regeln (0 = aus, höchstens 2000)
+    required: false
+    default: '0'
+  arten_erster:
+    description: erster Seed der neuen Arten von Mediatheken (E30-101)
+    required: false
+    default: '0'
+  arten:
+    description: Seeds je Art durch LibraryKindTests (0 = aus)
+    required: false
+    default: '0'
+  a141_erster:
+    description: erster Seed von ChatGPTs realistischen Mediatheken (A141)
+    required: false
+    default: '0'
+  a141:
+    description: Seeds durch A141 (0 = aus)
+    required: false
+    default: '0'
 runs:
   using: composite
   steps:
@@ -72,11 +92,34 @@ runs:
         ANZAHL: ${{ inputs.anzahl }}
         LISTE: ${{ inputs.liste }}
         PATCH: ${{ steps.patch.outputs.patch }}
+        A148: ${{ inputs.a148 }}
       run: |
         python3 research/.github/scripts/kampagne_linux.py rechnen --app app --aus ergebnis \
           --arch "$ARCH" --app-commit "$APP_COMMIT" \
           --patch-sha256 d8a1852763a78533406a26c8b5971f1892ba02b864c43f18130cf443a4b93f2e --patch "$PATCH" \
-          --erster "$ERSTER" --anzahl "$ANZAHL" --liste "$LISTE"
+          --erster "$ERSTER" --anzahl "$ANZAHL" --liste "$LISTE" --a148 "$A148"
+    # ChatGPTs Generator A141 r3 liegt nur auf seinem Zweig; der Harness prüft die Prüfsummen seiner Dateien selbst.
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      if: inputs.a141 != '0'
+      with:
+        ref: b710436171c3caa46d0db9065bf62de7b2b2c22c
+        path: generator
+        persist-credentials: false
+    - name: Neue Arten von Mediatheken und A141 (E30-101)
+      if: inputs.arten != '0' || inputs.a141 != '0'
+      shell: bash
+      env:
+        APP_COMMIT: ${{ inputs.app_commit }}
+        ARCH: ${{ inputs.arch }}
+        ARTEN_ERSTER: ${{ inputs.arten_erster }}
+        ARTEN: ${{ inputs.arten }}
+        A141_ERSTER: ${{ inputs.a141_erster }}
+        A141: ${{ inputs.a141 }}
+      run: |
+        python3 research/.github/scripts/dauertest.py rechnen --app app --aus ergebnis --arch "$ARCH" \
+          --app-commit "$APP_COMMIT" --research research --generator generator/kampagnen/generator-v2 \
+          --bekannt research/kampagnen/linux/bekannt.json --arten-erster "$ARTEN_ERSTER" --arten "$ARTEN" \
+          --a141-erster "$A141_ERSTER" --a141 "$A141"
     - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       if: always()
       with:

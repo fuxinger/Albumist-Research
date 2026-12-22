@@ -1,13 +1,12 @@
 name: Kampagne Linux Dauerlauf (A137)
-# Bestellt den nächsten Lauf von kampagne-linux.yml, sobald keiner mehr wartet, damit der Dauertest ohne Claude-Strang
-# weiterläuft (Fuchs 17.12.2026, 23:58: „Es sollte noch mehr in die Warteschlange … Der Limit reset ist erst in 8 tagen“).
-# Je Bestellung 80.000 Seeds auf dem jeweils aktuellen App-main; Bereich ab 2.000.001, gezählt über die Laufnummer
-# dieses Ablaufs (Lücken sind gewollt: eine Laufnummer ohne Bestellung lässt nur einen Seed-Bereich frei).
-# Schutz: nichts, solange ein Lauf wartet (GitHub hält je Gruppe nur einen wartenden Lauf); nichts nach zwei schnellen
-# Fehlschlägen hintereinander (kaputter Stand); A137 endet am 06.01.2027.
+# Bestellt je App-Stand genau einen Lauf von kampagne-linux.yml (Fuchs 21.12.2026, E30-101 „Ja, beides“). Bis dahin
+# bestellte dieser Ablauf ohne Ende je 80.000 Seeds der alten Art, auch für denselben App-Code.
+# Der Stand ist der Fingerabdruck von Kern, Analyse und Speicher auf main (.github/scripts/dauertest.py, `stand`); er
+# steht im Titel des Laufs. Umfang je Lauf: kampagnen/linux/dauertest.json, bekannte Befunde: kampagnen/linux/bekannt.json.
+# Schutz: nichts, solange ein Lauf rechnet oder wartet; nichts nach zwei schnellen Fehlschlägen hintereinander (kaputter
+# Stand); ein abgebrochener Lauf wird einmal nachbestellt; A137 endet am 06.01.2027. Nie ein Tor (E30-49).
 on:
-  # Direkt nach jedem fertigen Lauf der Kampagne (GitHub startete den Zeitplan in den ersten 3 Stunden kein Mal);
-  # der Zeitplan bleibt als Rückfall.
+  # Direkt nach jedem fertigen Lauf der Kampagne; der Zeitplan findet neue App-Stände.
   workflow_run:
     workflows: ['Kampagne Linux (A137)']
     types: [completed]
@@ -27,27 +26,44 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       REPO: ${{ github.repository }}
-      NUMMER: ${{ github.run_number }}
     steps:
-      - name: Nächsten Lauf bestellen
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: App-Stand und bisherige Läufe lesen
         run: |
           set -euo pipefail
-          if [ "$(date -u +%Y%m%d)" -gt 20270106 ]; then echo "A137 endet am 06.01.2027, keine Bestellung."; exit 0; fi
-          liste=$(gh api "repos/$REPO/actions/workflows/kampagne-linux.yml/runs?per_page=30")
-          offen=$(jq '[.workflow_runs[] | select(.status != "completed")] | length' <<<"$liste")
-          wartend=$(jq '[.workflow_runs[] | select(.status == "pending" or .status == "queued" or .status == "waiting" or .status == "requested")] | length' <<<"$liste")
-          echo "nicht fertig: $offen, davon wartend: $wartend"
-          if [ "$wartend" -gt 0 ] || [ "$offen" -ge 2 ]; then echo "Es wartet schon ein Lauf, keine Bestellung."; exit 0; fi
-          kurz=$(jq '[.workflow_runs[] | select(.status == "completed")][0:2] | map(select(.conclusion != "success" and ((.updated_at | fromdateiso8601) - (.run_started_at | fromdateiso8601)) < 1200)) | length' <<<"$liste")
-          if [ "$kurz" -ge 2 ]; then
-            echo "::warning::Die letzten zwei Läufe endeten nach unter 20 Minuten ohne Erfolg (kaputter Stand?). Keine Bestellung."
-            exit 0
-          fi
           app=$(git ls-remote https://github.com/fuxinger/albumist-ios refs/heads/main | cut -f1)
-          [ ${#app} -eq 40 ] || { echo "::error::App-main nicht lesbar"; exit 1; }
-          erster=$(( 2000001 + 80000 * (NUMMER - 1) ))
-          echo "Bestelle: App $app, Seeds $erster bis $(( erster + 79999 ))"
-          gh api -X POST "repos/$REPO/actions/workflows/kampagne-linux.yml/dispatches" -f ref=claude/project-thread-15x6ew \
-            -f "inputs[app_commit]=$app" -f "inputs[erster_seed]=$erster" -f "inputs[seeds_je_job]=10000" \
-            -f "inputs[jobs_je_architektur]=4" -f "inputs[architekturen]=beide" -f "inputs[a148_je_job]=250"
-          echo "Bestellt." >> "$GITHUB_STEP_SUMMARY"
+          [[ "$app" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::App-main nicht lesbar"; exit 1; }
+          echo "APP=$app" >> "$GITHUB_ENV"
+          gh api "repos/fuxinger/albumist-ios/git/trees/$app" > wurzel.json
+          quellen=$(jq -er '.tree[] | select(.path == "Sources") | .sha' wurzel.json)
+          gh api "repos/fuxinger/albumist-ios/git/trees/$quellen" > quellen.json
+          # Alle Läufe seit dem Umbau; die Titel älterer Läufe tragen keinen Stand.
+          for seite in 1 2 3; do
+            gh api "repos/$REPO/actions/workflows/kampagne-linux.yml/runs?per_page=100&page=$seite"
+          done | jq -s '[.[].workflow_runs[] | {display_title, status, conclusion, run_started_at, updated_at}]' > laeufe.json
+          jq -r '"\(length) Läufe gelesen"' laeufe.json
+      - name: Entscheiden
+        id: e
+        run: |
+          python3 .github/scripts/dauertest.py bestellen --laeufe laeufe.json --wurzel wurzel.json --quellen quellen.json \
+            --umfang kampagnen/linux/dauertest.json | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Lauf bestellen
+        if: steps.e.outputs.bestellen == 'ja'
+        env:
+          STAND: ${{ steps.e.outputs.stand }}
+          LAUF_NR: ${{ steps.e.outputs.lauf_nr }}
+          ERSTER: ${{ steps.e.outputs.erster_seed }}
+          SEEDS: ${{ steps.e.outputs.seeds_je_job }}
+          JOBS: ${{ steps.e.outputs.jobs_je_architektur }}
+          A148: ${{ steps.e.outputs.a148_je_job }}
+          ARTEN: ${{ steps.e.outputs.arten_je_job }}
+          A141: ${{ steps.e.outputs.a141_je_job }}
+        run: |
+          set -euo pipefail
+          gh api -X POST "repos/$REPO/actions/workflows/kampagne-linux.yml/dispatches" -f ref=main \
+            -f "inputs[app_commit]=$APP" -f "inputs[erster_seed]=$ERSTER" -f "inputs[seeds_je_job]=$SEEDS" \
+            -f "inputs[jobs_je_architektur]=$JOBS" -f "inputs[architekturen]=beide" -f "inputs[a148_je_job]=$A148" \
+            -f "inputs[stand]=$STAND" -f "inputs[lauf_nr]=$LAUF_NR" -f "inputs[arten_je_job]=$ARTEN" -f "inputs[a141_je_job]=$A141"
+          echo "Bestellt: Stand $STAND, Lauf $LAUF_NR, App $APP" >> "$GITHUB_STEP_SUMMARY"

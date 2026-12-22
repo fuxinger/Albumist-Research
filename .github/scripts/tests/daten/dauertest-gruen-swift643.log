@@ -1,0 +1,16 @@
+◇ Test run started.
+↳ Testing Library Version: 6.4.3 (ba0861fb203553c)
+↳ Target Platform: x86_64-unknown-linux-gnu
+◇ Suite "Kinds of libraries (E30-101)" started.
+◇ Test everyKindOfLibraryKeepsTheRules(_:) started.
+◇ Test case passing 1 argument one → sparse 3 to everyKindOfLibraryKeepsTheRules(_:) started.
+◇ Test case passing 1 argument one → move 3 to everyKindOfLibraryKeepsTheRules(_:) started.
+◇ Test case passing 1 argument one → move 4 to everyKindOfLibraryKeepsTheRules(_:) started.
+◇ Test case passing 1 argument one → sparse 4 to everyKindOfLibraryKeepsTheRules(_:) started.
+KIND|move|4|ok|9 s|home found|move seed 4: 1600 photos, 5 trips, home Straßburg, from day 322 Como|
+KIND|sparse|4|ok|11 s|home found|sparse seed 4: 638 photos, 8 trips, home Lima|
+KIND|sparse|3|ok|11 s|home found|sparse seed 3: 615 photos, 7 trips, home Istanbul|
+KIND|move|3|ok|12 s|home found|move seed 3: 1439 photos, 5 trips, home Salzburg, from day 413 Istanbul|
+✔ Test everyKindOfLibraryKeepsTheRules(_:) with 4 test cases passed after 12.769 seconds.
+✔ Suite "Kinds of libraries (E30-101)" passed after 12.770 seconds.
+✔ Test run with 1 test in 1 suite passed after 12.770 seconds.
