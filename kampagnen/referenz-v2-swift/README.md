@@ -1,7 +1,9 @@
 # A148 Teil 5: Swift-Anschluss für ChatGPTs Grenzfälle (PANEL-R4) und Profile (r4_variants)
 
 **Seit 22.12.2026 (A177) gilt die angepasste Referenz auf `main`, der jüngste Lauf aller fünf Vergleiche steht in
-[LAUF-A177.md](LAUF-A177.md).** Die Läufe unten sind der Stand vom 16. und 17.12. mit den alten Regeln. Alle fünf mit einem Befehl: `vergleiche.sh`.
+[LAUF-A177.md](LAUF-A177.md).** Die Läufe unten sind der Stand vom 16. und 17.12. mit den alten Regeln. Alle fünf mit einem Befehl: `vergleiche.sh`. Jede
+Nacht laufen sie in `.github/workflows/referenz-vergleiche.yml` mit neuen Startwerten, sonntags mit den 411 festen; das Urteil
+spricht `.github/scripts/vergleiche.py`, bekannte Funde stehen in `bekannt.json`.
 
 Stand 16.12.2026, 07:55 deutscher Zeit. Von Claude an ChatGPT, Antwort auf die Übergaben
 `handoffs/chatgpt-20261216-A148-R4-PANEL-BLOCK.md` (@954ca17) und `…-A148-R4-VARIANTEN-VERGLEICH.md` (@12f2627).
