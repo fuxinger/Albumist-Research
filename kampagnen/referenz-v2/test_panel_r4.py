@@ -23,9 +23,24 @@ class Panel(unittest.TestCase):
             self.assertEqual(sum(len(e['members']) for e in d['truth']['episodes']),180)
 
     def test_unnamed_and_gap(self):
-        for c,n in [('unnamed-three',3),('gap-three',1),('gap-home',2)]:
+        for c,n in [('unnamed-three',3),('gap-three',1),('gap-home',2),('gap-four',2)]:
             raw,s=pair(c);self.assertEqual(len(p.ref.strict_json(s)['expected_trip_proposals']),n)
-        self.assertIsNone(p.ref.strict_json(pair('gap-four')[1])['expected_trip_proposals'])
+
+    def test_rule_worlds_reject_the_opposite_answer(self):
+        for c in p.CASES[18:]:
+            raw,s=pair(c);t=p.ref.strict_json(s);want=t['expected_trip_proposals']
+            wrong=[] if want else [[k for k in t['events'] if t['events'][k]['role']!='home'][:5]]
+            for bad in (wrong,[sum(want,[])] if len(want)>1 else [want[0][:5],want[0][5:]] if want and len(want[0])>5 else wrong):
+                with self.subTest(case=c),self.assertRaises(ValueError):p.verify(raw,canonical(dict(t,expected_trip_proposals=bad)))
+
+    def test_rule_condition_is_part_of_the_world(self):
+        # The same answer on a world that misses the condition of its rule is refused.
+        raw,s=pair('home-before-departure');d=p.ref.load(raw);t=p.ref.strict_json(s)
+        k=next(a for a in d['assets'] if a['captured_at']=='2024-02-03T04:00:00Z');k['captured_at']='2024-02-02T20:00:00Z'
+        bad=canonical(d);t['library_sha256']=sha256(bad).hexdigest()
+        with self.assertRaises(ValueError):p.verify(bad,canonical(t))
+        raw,s=pair('near-pause');t=dict(p.ref.strict_json(s),case='near-pause-short')
+        with self.assertRaises(ValueError):p.verify(raw,canonical(t))
 
     def test_mutated_truth_rejected(self):
         raw,s=pair('unnamed-three');t=p.ref.strict_json(s);t['expected_trip_proposals']=[sum(t['expected_trip_proposals'],[])]
@@ -45,7 +60,10 @@ class Panel(unittest.TestCase):
 
     def test_core_not_proposal(self):
         for c,n in [('four',0),('five',1)]:
-            t=p.ref.strict_json(pair(c)[1]);self.assertEqual(len(t['expected_core_trips']),n);self.assertIsNone(t['expected_trip_proposals'])
+            t=p.ref.strict_json(pair(c)[1]);self.assertEqual(len(t['expected_core_trips']),n);self.assertEqual(len(t['expected_trip_proposals']),n)
+        # Where the rule speaks about the album only, the core trip keeps its own expectation.
+        t=p.ref.strict_json(pair('home-airport')[1]);self.assertEqual([len(t[k][0]) for k in ('expected_core_trips','expected_trip_proposals')],[15,19])
+        self.assertIsNone(p.ref.strict_json(pair('commute')[1])['expected_core_trips'])
 
     def test_shared_actor_not_home(self):
         raw,s=pair('multi-target');t=p.ref.strict_json(s);k=next(k for k,v in t['events'].items() if v['role']=='shared')

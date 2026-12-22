@@ -1,4 +1,7 @@
 # A141 r4 / A148 — ausführbares Grenzfallpanel und Offline-Blockvergleich
+
+> Stand 22.12.2026 (A177): Sollwerte, die durch die Regeln vom 17. bis 22.12.2026 anders sind, stehen in
+> [REGELN-A177.md](REGELN-A177.md). Wo dieser Text abweicht, gilt jene Tabelle. Pins und Testzahlen unten sind der alte Stand.
 16.12.2026 · Research-Deltalieferung · synthetische Metadaten, keine Fotos, keine externen Jobs, keine App- oder Toränderung. Aufbau auf [GENERATOR-R4-PLAN.md](GENERATOR-R4-PLAN.md), nicht Ersatz der bestehenden r3-Pins und 130k Rohreferenz.
 
 ## Tatsächlich implementiert

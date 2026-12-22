@@ -21,9 +21,11 @@ class RepeatedCity(unittest.TestCase):
         self.assertEqual(self.compare(self.ids), 'PASS')
 
     def test_trips_without_city(self):
+        # E30-90 (5) and E30-91 F-30: the city album of two trips is an extra, its
+        # absence leaves no photo unsorted. Until A177 the expectation was the reverse.
         del self.inv[w.CITY]
-        self.assertEqual(self.compare([]), 'PASS')
-        self.assertEqual(self.compare(self.ids), 'FINDING')
+        self.assertEqual(self.compare(self.ids), 'PASS')
+        self.assertEqual(self.compare([]), 'FINDING')
 
     def test_city_without_second_trip(self):
         del self.inv[w.TRIPS[1]]
@@ -32,8 +34,8 @@ class RepeatedCity(unittest.TestCase):
 
     def test_partial_city(self):
         self.inv[w.CITY] = list(w.SECOND)
-        self.assertEqual(self.compare(w.SECOND), 'PASS')
-        self.assertEqual(self.compare(w.FIRST), 'FINDING')
+        self.assertEqual(self.compare(self.ids), 'PASS')
+        self.assertEqual(self.compare(w.SECOND), 'FINDING')
 
     def test_context_and_inventory(self):
         self.assertEqual(self.compare(self.ids, verified=False), 'UNMEASURED')

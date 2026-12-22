@@ -18,6 +18,10 @@ def fixture(*,gap=8,home_between=False,unnamed=False):
     def asset(k,dt,l):return dict(id=k,kind='photo',subtypes=[],captured_at=dt.isoformat().replace('+00:00','Z'),offset_minutes=0,location=copy.deepcopy(l),ignored=False,excluded=False)
     assets=[asset('s-h1',start-timedelta(days=5),h),asset('s-h2',start+timedelta(days=gap+6),h)]
     homes=[a['id'] for a in assets]
+    if unnamed:
+        # Since E30-91 R3 a long pause at one far place needs a home photo to be three visits.
+        for i in (1,2):
+            k=f's-between{i}';assets.append(asset(k,start+timedelta(days=(gap+1)*(2*i-1)-4),h));homes.append(k)
     if home_between:
         assets.append(asset('s-h3',start+timedelta(days=2),h));homes.append('s-h3')
     episodes=[]
@@ -80,6 +84,60 @@ class Properties(unittest.TestCase):
         self.assertEqual(p.rm7(r,obs(r,trip_proposals=[]),app=APP,context=EXACT)['status'],'FINDING')
         self.assertEqual(p.rm7(r,obs(r,place_proposals=[groups(r)[0]]),app=APP,context=EXACT)['findings'],['UNNAMED_PLACE_ALBUM'])
         self.assertEqual(p.rm7(r,obs(r,place_proposals=None),app=APP,context=EXACT)['status'],'UNMEASURED')
+
+    # A177: per rule the correct grouping and the deliberately wrong one.
+    def visits(self,places,homes=(),counts=None):
+        base=datetime(2025,3,1,12,tzinfo=timezone.utc);where={'home':(20,10),'far':(40,30),'other':(-10,70),'near':(21.5,10)}
+        def loc(p):return dict(lat=where[p][0],lon=where[p][1],city='s-'+p,country='s-country')
+        def asset(k,h,p):return dict(id=k,kind='photo',subtypes=[],captured_at=(base+timedelta(hours=h)).isoformat().replace('+00:00','Z'),offset_minutes=0,location=loc(p),ignored=False,excluded=False)
+        d=p.ref.load(fixture());d['assets']=[];home=[]
+        for i,h in enumerate((-720,*homes,2400)):home.append('s-h%d'%i);d['assets'].append(asset(home[-1],h,'home'))
+        d['truth'].update(home_assets=home,confirmed_home_assets=home[:],episodes=[]);gs=[]
+        for i,(place,h) in enumerate(places):
+            n=(counts or [5]*len(places))[i];members=['s-v%d-%d'%(i,j) for j in range(n)];gs.append(members)
+            for j,k in enumerate(members):d['assets'].append(asset(k,h+j/20,place))
+            day=(base+timedelta(hours=h)).date().isoformat();d['truth']['episodes'].append(dict(id='s-e%d'%i,start=day,end=day,destination=loc(place),members=members,purpose='vacation',answer='none'))
+        return p.canonical(d),gs
+
+    def judge(self,world,trips):
+        raw,_=world;return p.rm7(raw,obs(raw,trip_proposals=trips),app=APP,context=EXACT)
+
+    def pair(self,world,one):
+        a,b=world[1];right,wrong=([a+b],[a,b]) if one else ([a,b],[a+b])
+        self.assertEqual(self.judge(world,right)['status'],'PASS')
+        self.assertEqual(self.judge(world,wrong)['findings'],['EXACT_TRAVEL_PROPOSALS_DIFFER'])
+
+    def open_question(self,world,why):self.assertEqual(self.judge(world,world[1])['unknown'],[why])
+
+    def test_e30_91_r3_four_blank_days_far(self):
+        self.pair(self.visits([('far',0),('far',120)]),True)
+        self.open_question(self.visits([('far',0),('far',144)]),'SAME_TARGET_LONG_PAUSE')
+
+    def test_e30_110_5_near_pause(self):
+        self.pair(self.visits([('near',0),('near',72)]),True)      # 71 h 48 min
+        self.pair(self.visits([('near',0),('near',96)]),False)
+        self.open_question(self.visits([('near',0),('far',96)]),'NEAR_AND_FAR_WITHOUT_RULE')
+
+    def test_e30_91_r17_whole_day_at_home(self):
+        self.pair(self.visits([('far',0),('far',24)],homes=(10,)),True)
+        self.pair(self.visits([('far',0),('far',96)],homes=(48,)),False)
+        self.open_question(self.visits([('far',0),('far',40)],homes=(20,)),'HOME_DAY_BOUNDARY')
+
+    def test_e30_91_r11_photo_shortly_before_departure(self):
+        self.pair(self.visits([('other',0),('far',48)],homes=(40,)),False)
+        # The same journey without the home photo is one trip, E30-69 (2).
+        self.pair(self.visits([('other',0),('far',48)]),True)
+        self.pair(self.visits([('other',0),('far',120)]),False)
+        # A photo the owner cannot have taken proves nothing.
+        self.open_question(self.visits([('other',0),('far',48)],homes=(47,)),'HOME_WITNESS_NOT_PROVEN')
+
+    def test_e30_110_6_small_visit_is_no_short_trip(self):
+        days=[('far',0),('far',480),('far',960)];homes=(240,720)
+        self.open_question(self.visits(days,homes),'NAMED_ROUTINE_OR_DISTANCE_BOUNDARY')
+        w=self.visits(days,homes,counts=[5,5,4]);a,b,c=w[1]
+        self.assertEqual(self.judge(w,[a,b])['status'],'PASS')
+        self.assertEqual(self.judge(w,[])['status'],'FINDING')
+        self.assertEqual(self.judge(w,[a,b,c])['findings'],['OWN_PROPOSAL_BELOW_FIVE'])
 
     def test_exact_context_and_missing_are_not_pass(self):
         r=fixture();self.assertEqual(p.rm7(r,obs(r),app=APP,context=dict(EXACT,independent_shots=False))['status'],'UNMEASURED')

@@ -63,7 +63,9 @@ def controls(mode):
                     sorted_ids=list(TRIP), not_sorted=[],
                     counts=dict(ring_total=10, ring_sorted=10, ring_unsorted=0))
     if mode == "trips-months":
-        return dict(memberships={"trips": list(TRIP), "months": list(HOME+TRIP[:5])},
+        # E30-90 (5), E30-92 T2-F2: the trip album alone sorts a trip photo; the month
+        # album alone does not. Five photos lie in each, so both halves are witnessed.
+        return dict(memberships={"trips": list(TRIP[:5]), "months": list(HOME+TRIP[5:])},
                     counted=list(TRIP+HOME), sorted_ids=list(HOME+TRIP[:5]),
                     not_sorted=list(TRIP[5:]),
                     counts=dict(ring_total=12, ring_sorted=7, ring_unsorted=5))

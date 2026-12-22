@@ -11,6 +11,14 @@ from contract_v2 import canonical
 def digest(raw):return sha256(raw).hexdigest()
 
 
+def confirmed_homes(d):
+    """The confirmed home of this world, once; s-home except where a rule needs another one."""
+    known=set(d['truth']['confirmed_home_assets']);out=[]
+    for a in d['assets']:
+        if a['id'] in known and a['location'] is not None and a['location'] not in out:out.append(a['location'])
+    return out
+
+
 def build(*,app_commit,generator_blob,spec_blob):
     for value in (app_commit,generator_blob,spec_blob):ref.pin(value,40)
     files={};rows=[]
@@ -25,7 +33,7 @@ def build(*,app_commit,generator_blob,spec_blob):
         # Not a native import format. The Swift harness adapts observations and
         # executes the separate scripted actions, without reading expected results.
         actions=canonical(dict(schema='a141-boundary-actions/1',data_class='synthetic',actions=truth['actions'],
-                               confirmed_home_locations=[p.loc('s-home')] if d['truth']['confirmed_home_assets'] else []))
+                               confirmed_home_locations=confirmed_homes(d)))
         input_bytes=canonical(observed)
         files['reference/'+case+'.json']=raw;files['truth/'+case+'.json']=side
         files['input/'+case+'.json']=input_bytes;files['actions/'+case+'.json']=actions

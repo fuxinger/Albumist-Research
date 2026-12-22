@@ -81,26 +81,32 @@ def evaluate(raw,truth,o,app,flags):
     # to baseline truth when actions were requested and no trace contract exists.
     if t['actions']:
         return dict(checks=0,findings=[],unknown=['NATIVE_ACTION_TRACE_REQUIRED'],status='UNMEASURED')
+    # E30-91 R10: who hardly photographs at home gets the holiday place as home until
+    # he answers. Without a confirmed home neither role is a finding, and the
+    # wording names no number: unmeasured, not passed.
+    if home and not d['truth']['confirmed_home_assets']:
+        return dict(checks=0,findings=[],unknown=['HOME_UNCONFIRMED_R10'],status='UNMEASURED')
     cls=common and flags['classification_complete']
     if travel:check('TRAVEL_PHOTO_CLASSIFIED_HOME',cls and homes is not None,homes is not None and not homes&travel)
     scope=common and flags['proposal_scope_complete'] and flags['r2_active']
-    if shared:scope=scope and flags['shared_actor_controlled']
     for code,groups in [('HOME_PHOTO_IN_TRIP_ALBUM',trips),('HOME_PHOTO_IN_PLACE_ALBUM',places)]:
         if home:check(code,scope and groups is not None,groups is not None and not any(g&home for g in groups))
+    # E30-91 R5 binds what the trip album holds, whoever took the photo: the App
+    # need not know the actor, so shared_actor_controlled no longer gates it.
+    if shared:check('SHARED_HOME_PHOTO_IN_TRIP_ALBUM',scope and trips is not None,trips is not None and not any(g&shared for g in trips))
+    # Core trips are no albums: members decided only for the album are projected away.
+    airport={k for k,e in t['events'].items() if e['role']=='airport'}
+    def without(groups,ids):return None if groups is None else [g-ids for g in groups if g-ids]
+    def same(a,b):return a is not None and sorted(map(sorted,a))==sorted(map(sorted,b))
     expected=t['expected_core_trips']
     if expected is not None:
-        check('CORE_MINIMUM_BOUNDARY' if t['schema']=='a141-variant-truth/1' else 'CORE_FOUR_FIVE_BOUNDARY',common and flags['core_scope_complete'] and flags['core_config_five'] and core is not None,
-              core is not None and sorted(map(sorted,core))==sorted(map(sorted,expected)))
+        code='CORE_MINIMUM_BOUNDARY' if t['case'].startswith('shots-') else 'CORE_FOUR_FIVE_BOUNDARY' if t['case'] in ('four','five') else 'CORE_TRIPS_DIFFER'
+        check(code,common and flags['core_scope_complete'] and flags['core_config_five'] and core is not None,same(without(core,shared|airport),expected))
     expected=t['expected_trip_proposals']
-    if expected is not None:
-        # Shared-photo membership is not decided by this panel. Project only
-        # those IDs away, never home/foreign IDs or duplicate required groups.
-        actual=None if trips is None else [g-shared for g in trips]
-        if actual is not None and shared and any(not g for g in actual):
-            unknown.append('SHARED_ONLY_GROUP_UNSPECIFIED');actual=[g for g in actual if g]
-        check('EXACT_TRAVEL_PROPOSALS_DIFFER',scope and actual is not None,
-              actual is not None and sorted(map(sorted,actual))==sorted(map(sorted,expected)))
+    if expected is not None:check('EXACT_TRAVEL_PROPOSALS_DIFFER',scope and trips is not None,same(without(trips,shared),expected))
     elif t['expected_core_trips'] is None:unknown.append('EXACT_PROPOSAL_EXPECTATION_UNSPECIFIED')
+    commute={k for k,e in t['events'].items() if e['role']=='commute'}
+    if commute:check('COMMUTE_PLACE_ALBUM_MISSING',scope and places is not None,places is not None and any(commute<=g for g in places))
     unnamed={k for e in d['truth']['episodes'] if e['destination']['city'] is None for k in e['members']}
     if unnamed:check('UNNAMED_PLACE_ALBUM',scope and places is not None,places is not None and not any(g&unnamed for g in places))
     return dict(checks=checks,findings=bad,unknown=unknown,

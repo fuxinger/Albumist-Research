@@ -46,6 +46,21 @@ class StandInTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     self.compare([])
 
+    def test_r12_one_of_two_fitting_albums_is_enough(self):
+        # E30-91 R12: a photo fits "city" and "country" and lies in one of them.
+        f, req, links = w.build('a'*40)
+        f['settings'].update(trips=False, main_areas=['cities'])
+        req = {k: ['cities'] if k in base.TRIP else [] for k in req}
+        links = {'cities': {k: ['s-city', 's-country'] for k in base.TRIP}}
+        first = list(base.TRIP[:5])
+        m = w.project(f, req, links, {'s-city': [], 's-country': first}, complete=True)
+        def status(done):
+            return rm5(base.canonical(f), requirements=req, memberships=m, counted=list(base.TRIP),
+                       sorted_ids=list(done), not_sorted=sorted(set(base.TRIP)-set(done)),
+                       counts=dict(ring_total=10, ring_sorted=len(done), ring_unsorted=10-len(done)))['status']
+        self.assertEqual(status(first), 'PASS')
+        self.assertEqual(status([]), 'FINDING')
+
     def test_no_missing_area_link(self):
         del self.links['cities'][base.TRIP[0]]
         with self.assertRaises(ValueError):

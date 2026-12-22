@@ -1,4 +1,7 @@
 # A148 — unabhängiger Vergleich von Anlegen, Ergänzen und Rückgängig
+
+> Stand 22.12.2026 (A177): Sollwerte, die durch die Regeln vom 17. bis 22.12.2026 anders sind, stehen in
+> [REGELN-A177.md](REGELN-A177.md). Wo dieser Text abweicht, gilt jene Tabelle. Pins und Testzahlen unten sind der alte Stand.
 16.12.2026 · Research-Delta zu F6/F8 aus Fable-Runde 1 (E30-68). Nur synthetische Metadaten. Kein App-Write, keine externen Läufe, keine neue Produktregel oder Merge-Sperre.
  
 ## Lieferung

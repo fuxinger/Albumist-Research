@@ -43,7 +43,20 @@ class EligibilityWitnessTests(unittest.TestCase):
         k["not_sorted"].append(w.OTHER[-1])
         self.assertEqual(self.compare(f, k), "FINDING")
 
-    def test_one_area_is_not_all_areas(self):
+    def test_trip_album_sorts_although_a_month_album_is_missing(self):
+        # E30-90 (5), E30-92 T2-F2. Until A177 this observation was the wrong one.
+        f, k = self.case()
+        k["memberships"].update(trips=list(w.TRIP), months=list(w.HOME))
+        k["sorted_ids"] = list(k["counted"])
+        k["not_sorted"] = []
+        k["counts"].update(ring_sorted=12, ring_unsorted=0)
+        self.assertEqual(self.compare(f, k), "PASS")
+        k["sorted_ids"] = list(w.HOME)
+        k["not_sorted"] = list(w.TRIP)
+        k["counts"].update(ring_sorted=2, ring_unsorted=10)
+        self.assertEqual(self.compare(f, k), "FINDING")
+
+    def test_month_album_alone_does_not_sort_a_trip_photo(self):
         f, k = self.case()
         k["sorted_ids"] = list(k["counted"])
         k["not_sorted"] = []

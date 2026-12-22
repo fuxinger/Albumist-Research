@@ -72,4 +72,24 @@ class Outcomes(unittest.TestCase):
         p,a,b=sample()
         with self.assertRaises(ValueError):run(p,a,b,right_sha256='e'*64)
 
+
+class CityOfTrips(unittest.TestCase):
+    """E30-91 F-30: the city album of two trips is an extra, no open proposal."""
+    def world(self,trips,made=True,bucket='open',mode='repeat'):
+        p,x,_=sample(mode);row=x['snapshot']['open'][0];rows=[dict(copy.deepcopy(row),id='t%d'%i,members=m,optional=[]) for i,m in enumerate(trips)]
+        city=dict(copy.deepcopy(row),id='city',kind='placeCollection(locality(s-rom))',members=['a','b'],optional=[]);city['details']['made_of_trips']=made
+        x['snapshot'].update(open=rows,standins=[],matches=[]);x['snapshot'][bucket]=x['snapshot'][bucket]+[city];return run(p,x,copy.deepcopy(x))
+
+    def test_open_is_wrong_withheld_is_right(self):
+        self.assertEqual(self.world([['a'],['b']],bucket='withheld')['status'],'PASS')
+        self.assertEqual(self.world([['a'],['b']])['findings'],dict(F30_CITY_OF_TWO_TRIPS_OPEN_LEFT=1,F30_CITY_OF_TWO_TRIPS_OPEN_RIGHT=1))
+        self.assertEqual(self.world([['a'],['b']],made=False)['status'],'PASS')
+
+    def test_three_trips_have_no_wording(self):
+        r=self.world([['a'],['b'],['a','b']]);self.assertEqual((r['status'],r['findings']),('UNMEASURED',{}))
+        self.assertIn('F30_CITY_OF_MORE_TRIPS_LEFT',r['unknown'])
+
+    def test_missing_flag_is_not_a_pass(self):
+        r=self.world([['a'],['b']],made=None);self.assertIn('F30_CITY_OF_TWO_TRIPS_OPEN_LEFT_UNMEASURED',r['unknown'])
+
 if __name__=='__main__':unittest.main()

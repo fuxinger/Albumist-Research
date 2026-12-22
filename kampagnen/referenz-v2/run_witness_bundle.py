@@ -10,12 +10,12 @@ import tempfile
 V2 = {
     'generator_r4_checks.py': 'a4e482a4bdfb7d75de60e9a85e56e2fca709d237',
     'test_generator_g2_travel.py': 'c7255913a58bb0a89edb185de7a2d3122b842e90',
-    'rm5_eligibility_witness.py': '66818b0072b8f1511091ee2ebc1233c46a992b19',
-    'test_rm5_eligibility_witness.py': '35f8d89b44fbeff22db94e4a1b08989bdb4ebf5e',
+    'rm5_eligibility_witness.py': 'e0cd920c2afda6aec7167db52148e4ce7ca1ef47',
+    'test_rm5_eligibility_witness.py': '26615558a42fe2a8565ffe0bdeccf3eb92c2a0f9',
     'rm5_standin_witness.py': '039a7addccc6ad04c99f5a836e2fae4b7c8015f3',
-    'test_rm5_standin_witness.py': '1be9935a04907413c8c523d46620c7f8fe9a7d5b',
-    'rm5_repeated_city.py': 'cca1363c27b8a13879047f5e63642e06f07264cd',
-    'test_rm5_repeated_city.py': '7142e34989080bcfd279d6a84acfdfdbc0d85ddb',
+    'test_rm5_standin_witness.py': 'c3f3edd98e37177ffd57bf269a8fc44dfbe21308',
+    'rm5_repeated_city.py': 'b36d00beaed76b0b1eb73de385fea616b02b48f4',
+    'test_rm5_repeated_city.py': 'a7ec83f582b7152e0601f7413d7f8bb67e8e650d',
     'rm5_withheld.py': '2bf8d9fd49e12ce67c6f7a1ba5dd9522730edc8b',
     'test_rm5_withheld.py': '254f6220463b4ae790b89ee744485deb34cac09c',
     'generator_g10_dst.py': 'd1a119b13bd75bef6aa965623be2eb14823fb413',
@@ -29,7 +29,7 @@ V2 = {
     'test_generator_g9_flow.py': 'cb2bb4003839615fdbd474816e31a5a4104779a0',
     'test_generator_g8_size.py': '0b051f015c72a01789c3eff5e74c1bc1c718384e',
     'test_generator_g7_metadata.py': '0c8c021bd805e5bdc46f497eb3fe74fa7542f5bc',
-    'test_generator_g6_user_albums.py': '9968efb7038a3d155430e31af7a9800345c8f9c7',
+    'test_generator_g6_user_albums.py': '458c95cc59c58d090e414ae471d3eb2ccd271e5c',
     'test_generator_g5_move.py': '7914ae151228ee1cdcce777254fe3314c502fdc2',
     'test_generator_g5_proposal_switches.py': '610c7c4ae306e6d1c829d5cef87b5547a64511f5',
     'test_generator_g5_language.py': '5b40b7aaeca7405cd1f2309e010567d1d768b897',
@@ -50,48 +50,44 @@ F12 = {
     'proposal_facts.py': '59f09cde298f69ee38aee9016e8d4a7e372a1590',
     'test_proposal_facts.py': 'b63bb92d9dd19672650f112c8fbae840217d130b',
 }
-ISOLATED = {
-    'contract_policy.py': '94d891abf8603174e3afd1535c52377c3a566856',
-    'reference.py': '6eaa6a6046ec93ff173e0c9a20e4f56e862a78c7',
-    'properties.py': '24a2752fb6ed50e3fcb2161443cb93858640859f',
-}
 FULL_V1 = {
     'reference.py': '764244dd9a04a4141ee68c3e513d2b5049c52c11',
     'contract_policy.py': '94d891abf8603174e3afd1535c52377c3a566856',
 }
 FULL_V2 = {
-    'properties_r2.py': '40057f43c193b3852140749a97222cf0737d9990',
-    'test_properties_r2.py': '7896669350d3647dcd1a30482cbf38ccda84ef44',
+    'properties_r2.py': 'a4c98670d16cad77e5640b589d5b5a6d14624084',
+    'test_properties_r2.py': 'db1688a9c4f16b9a15361af7f66cbf5d90a5c325',
     'test_r2_mutant_boundaries.py': 'e8d06e688cb063877ae5ef9eb56ef15b1d73ff9c',
     'aggregate.py': '56474941cd566520824a43e9e95f3d09c6642a51',
-    'boundary_compare.py': '55b3fc2908f6007e5a8d82a3da9ba899972901f2',
-    'panel_r4.py': '03a094aa86c1442cefae047e9e50a480789158e0',
-    'test_panel_r4.py': '0b386def6f38f4dee543bd3a3a157911de30fe7e',
-    'r4_variants.py': 'f1907b9c9ca5539807d9043a1dd373330a6a35f1',
+    'boundary_compare.py': 'fa10e297ee07dae40aef8e0c6dce97f3f923e744',
+    'panel_r4.py': 'a56ccff63c8cbb7d2853b77e83cc4bcb2ae27723',
+    'test_panel_r4.py': '7b9001169ebe967f039704e76a8fdec6a57409c3',
+    'r4_variants.py': 'de6980cbf92409e1c4e33b35a76822c686c73632',
     'test_r4_variants.py': '231cc660b71d2fc41d3552b3aa40a87eca15610b',
     'test_generator_g3_route.py': '7abd99fc3775f1c07a42b3702b8451d304086cf2',
-    'properties.py': 'ad1a5aca8df8cf21e5a759b939246635e5543777',
+    'properties.py': '831a53153e2218bba915b6bdd8d60dffd9f8b805',
     'contract_v2.py': 'ca9daca7223ce4a1bc7d13b1c4ee82af468264c4',
+    'lifecycle_compare.py': '79c1bcf8a076a75fb7a93bfa945fe54686fc025b',
 }
 GROUPS = {
     'G2': (['test_generator_g2_travel'], 5),
     'F12': (['test_proposal_facts'], 15),
     'R-M5': (['test_rm5_eligibility_witness', 'test_rm5_standin_witness',
-              'test_rm5_repeated_city', 'test_rm5_withheld'], 26),
+              'test_rm5_repeated_city', 'test_rm5_withheld'], 28),
     'G1': (['test_generator_g1_unnamed'], 6),
     'G5': (['test_generator_g5_answers', 'test_generator_g5_preferences', 'test_generator_g5_home', 'test_generator_g5_workshop', 'test_generator_g5_workshop_late', 'test_generator_g5_album_edits', 'test_generator_g5_settings', 'test_generator_g5_language', 'test_generator_g5_proposal_switches', 'test_generator_g5_move'], 60),
     'G9': (['test_generator_g9_flow'], 6),
     'G8': (['test_generator_g8_size'], 6),
     'G7': (['test_generator_g7_metadata'], 6),
-    'G6': (['test_generator_g6_user_albums'], 7),
+    'G6': (['test_generator_g6_user_albums'], 8),
     'G4': (['test_generator_g4_years', 'test_generator_g4_residence'], 12),
     'G10': (['test_generator_g10_dst', 'test_generator_g10_sparse_home',
              'test_generator_g10_boundary'], 18),
 }
 FULL_GROUPS = {
-    'R-M4b-6-7-8': (['test_properties_r2'], 10),
+    'R-M4b-6-7-8': (['test_properties_r2'], 15),
     'mutant-boundaries': (['test_r2_mutant_boundaries'], 4),
-    'r4': (['test_panel_r4', 'test_r4_variants'], 14),
+    'r4': (['test_panel_r4', 'test_r4_variants'], 16),
     'G3': (['test_generator_g3_route'], 4),
 }
 CHILD = '''import sys, unittest, json
@@ -134,14 +130,9 @@ def run(args):
             target = Path(tmp)
             stage(args.v2_dir, V2, target, report['pins'])
             stage(args.f12_dir or args.v2_dir, F12, target, report['pins'])
-            if args.profile == 'isolated':
-                stage(args.reference_dir, ISOLATED, target, report['pins'])
-            else:
-                stage(args.reference_dir, FULL_V1, target, report['pins'])
-                stage(args.v2_dir, FULL_V2, target, report['pins'])
-            groups = dict(GROUPS)
-            if args.profile == 'full':
-                groups.update(FULL_GROUPS)
+            stage(args.reference_dir, FULL_V1, target, report['pins'])
+            stage(args.v2_dir, FULL_V2, target, report['pins'])
+            groups = dict(GROUPS, **FULL_GROUPS)
             for name, (modules, expected) in groups.items():
                 p = subprocess.run([sys.executable, '-I', '-B', '-c', CHILD,
                                     str(target), str(expected), *modules], cwd=target,
@@ -161,7 +152,7 @@ def run(args):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--profile', required=True, choices=('isolated', 'full'))
+    p.add_argument('--profile', required=True, choices=('full',))
     p.add_argument('--v2-dir', required=True, type=Path)
     p.add_argument('--reference-dir', required=True, type=Path)
     p.add_argument('--f12-dir', type=Path)

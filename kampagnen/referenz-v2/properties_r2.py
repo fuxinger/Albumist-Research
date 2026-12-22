@@ -5,7 +5,7 @@ from hashlib import sha256
 import reference as ref
 from contract_v2 import canonical
 from properties import normalize_library
-from contract_policy import home_observations, separated
+from contract_policy import home_observations, leg_possible, minimum_hours, separated
 
 
 def require(ok, msg):
@@ -106,12 +106,49 @@ def rm6(raw,o,*,app,context):
     return verdict('R-M6',bad,missing,n)
 
 
+def boundary(prev,e,A,home):
+    """Do two consecutive visits form one trip? 'one', 'two', or the open question.
+
+    Every number is one of the rules, none is measured in the App. Between two rules
+    (for example far away, same place, five blank days) the answer stays open.
+    """
+    lo=max(ref.timestamp(A[k]['captured_at']) for k in prev['members'])
+    hi=min(ref.timestamp(A[k]['captured_at']) for k in e['members'])
+    hours=(hi-lo).total_seconds()/3600;blank=(ref.day(e['start'])-ref.day(prev['end'])).days-1
+    if blank<0:return 'OVERLAPPING_EPISODES'
+    apart=ref.km(prev['destination'],e['destination'])
+    if not home:return 'HOME_PLACE_UNKNOWN'
+    base=home[0][1]['location'];reach=[ref.km(base,x['destination']) for x in (prev,e)]
+    far=min(reach)>300;near=max(reach)<300
+    between=[(day,h) for day,h in home if lo<ref.timestamp(h['captured_at'])<hi]
+    if between:
+        possible=any(leg_possible(A[a],h) and leg_possible(h,A[b]) for _,h in between for a in prev['members'][-1:] for b in e['members'][:1])
+        if far and apart<=5.01:
+            # E30-91 R17: only a whole possible day at home makes two trips. Between the two
+            # sure answers (no day fits; a day fits at half the model speed) it stays open.
+            if hours<24:return 'one'
+            travel=2*minimum_hours(base,e['destination'])
+            return 'two' if possible and hours>=36+2*travel else 'HOME_DAY_BOUNDARY'
+        # E30-91 R11: one feasible home photo separates, however short before departure.
+        if far and apart>=150 and possible:return 'two'
+        return 'two' if separated(prev,e,between,A) else 'HOME_WITNESS_NOT_PROVEN'
+    # E30-110 (5): less than 300 km from home more than 72 hours without a photo separate.
+    if near:return 'two' if hours>72 else 'one'
+    if not far:return 'NEAR_AND_FAR_WITHOUT_RULE'
+    # E30-91 R3: four blank days at the same far place stay one trip; longer has no rule.
+    if apart<=5.01:return 'one' if blank<=4 else 'SAME_TARGET_LONG_PAUSE'
+    # E30-69 (2): two far places stay one trip as long as at most three days are blank.
+    if apart>=150:return 'one' if blank<=3 else 'two'
+    return 'NEIGHBOUR_TARGETS_WITHOUT_RULE'
+
+
 def rm7(raw,o,*,app,context):
     """Exact travel proposals only in a clean independently controlled world.
 
     All photos are single independent shots; no named routine/place-album cases.
-    A short gap without possible home evidence between different targets is E30-69.
-    Ambiguous same-target short gaps and infeasible home witnesses remain unmeasured.
+    Which consecutive visits form one trip decides boundary(); an open question
+    there leaves the world unmeasured. Since A177 with E30-91 R3, R11, R17 and
+    E30-110 (5), (6).
     """
     d,_,_,places,albums=observed(raw,o,app)
     if not controls(context,('truth_independent','independent_shots','travel_feasible','home_evidence_complete','proposal_scope_complete')) or not clean(d):
@@ -122,34 +159,25 @@ def rm7(raw,o,*,app,context):
     if any(min(dates[k] for k in e['members'])!=ref.day(e['start']) or
            max(dates[k] for k in e['members'])!=ref.day(e['end']) for e in es):
         return verdict('R-M7',unknown=['SHOT_THRESHOLD_OR_BOUNDARY_UNPROVEN'])
-    # Isolate R2's four/five boundary; small visits in a multi-trip world may be covered by another trip.
-    if any(len(e['members'])<5 for e in es):
-        if len(es)!=1:return verdict('R-M7',unknown=['SMALL_VISIT_MERGE_UNPROVEN'])
-        return verdict('R-M7',['OWN_PROPOSAL_BELOW_FIVE'] if albums else [],checks=1)
-    short,edge=ref.group_candidates(es,True)
+    for e in es:e['members'].sort(key=lambda k:ref.timestamp(A[k]['captured_at']))
+    # E30-110 (6): a visit with fewer than five photos is no short trip, so it does
+    # not help to make a place routine.
+    short,edge=ref.group_candidates([e for e in es if len(e['members'])>=5],True)
     if edge or any(e['id'] in short and e['destination']['city'] is not None for e in es):
         return verdict('R-M7',unknown=['NAMED_ROUTINE_OR_DISTANCE_BOUNDARY'])
     if len(es)>1 and len({v['offset_minutes'] for v in A.values()})>1:
         return verdict('R-M7',unknown=['GAP_CALENDAR_UNCONTROLLED'])
     home=home_observations(d,dates,set(A)); expected=[]; prev=None
     for e in es:
-        if prev is None:expected.append(set(e['members']))
-        else:
-            gap=(ref.day(e['start'])-ref.day(prev['end'])).days-1
-            if gap<0:return verdict('R-M7',unknown=['OVERLAPPING_EPISODES'])
-            lo=max(ref.timestamp(A[k]['captured_at']) for k in prev['members'])
-            hi=min(ref.timestamp(A[k]['captured_at']) for k in e['members'])
-            between=[(day,h) for day,h in home if lo<ref.timestamp(h['captured_at'])<hi]
-            if between:
-                if not separated(prev,e,between,A):return verdict('R-M7',unknown=['HOME_WITNESS_NOT_PROVEN'])
-                expected.append(set(e['members']))
-            elif gap<=3:
-                if ref.km(prev['destination'],e['destination'])<=5.01:
-                    return verdict('R-M7',unknown=['SAME_TARGET_SHORT_GAP'])
-                expected[-1].update(e['members'])
-            else:expected.append(set(e['members']))
+        answer='two' if prev is None else boundary(prev,e,A,home)
+        if answer=='two':expected.append(set(e['members']))
+        elif answer=='one':expected[-1].update(e['members'])
+        else:return verdict('R-M7',unknown=[answer])
         prev=e
+    # E30-58 R2: no own proposal below five independent shots.
+    small=[g for g in expected if len(g)<5];expected=[g for g in expected if len(g)>=5]
     bad=[] if sorted(map(sorted,expected))==sorted(map(sorted,albums)) else ['EXACT_TRAVEL_PROPOSALS_DIFFER']
+    if any(g<=s for g in albums for s in small):bad=['OWN_PROPOSAL_BELOW_FIVE']
     missing=[]; n=1
     unnamed={k for e in es if e['destination']['city'] is None for k in e['members']}
     if unnamed:

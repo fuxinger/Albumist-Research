@@ -96,8 +96,9 @@ def rm5(raw, *, requirements, memberships, counted, sorted_ids, not_sorted, coun
         if a['excluded'] or a['ignored'] or (d['settings']['scope_year'] is not None and (ref.local_day(a) is None or ref.local_day(a).year!=d['settings']['scope_year'])):continue
         if req:
             expected.add(k)
-            if all(k in covered[area] for area in req):done.add(k)
+            # E30-90 (5), E30-92 T2-F2: a photo in its trip album is sorted, whatever else it fits.
+            if 'trips' in req and k in covered['trips'] or all(k in covered[area] for area in req):done.add(k)
     C,S,U=(ref.unique(x,ids) for x in (counted,sorted_ids,not_sorted))
     actual=(counts['ring_total'],counts['ring_sorted'],counts['ring_unsorted'])
     if any(v is None for v in actual):return result('R-M5',None,'missing ring counts')
-    return result('R-M5',C==expected and S==done and U==expected-done and actual==(len(expected),len(done),len(expected-done)),'distinct IDs satisfying every required active area; not sum of albums')
+    return result('R-M5',C==expected and S==done and U==expected-done and actual==(len(expected),len(done),len(expected-done)),'distinct IDs in their trip album or in every required active area; not sum of albums')

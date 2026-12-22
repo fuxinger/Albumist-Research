@@ -1,4 +1,7 @@
 # A148 / A141 r4: Grenzfallvergleich und seedbare Varianten
+
+> Stand 22.12.2026 (A177): Sollwerte, die durch die Regeln vom 17. bis 22.12.2026 anders sind, stehen in
+> [REGELN-A177.md](REGELN-A177.md). Wo dieser Text abweicht, gilt jene Tabelle. Pins und Testzahlen unten sind der alte Stand.
 16.12.2026. Nur synthetische Metadaten, lokale Research-Prüfung. Keine App-Ausführung, kein Testtor, keine Kosten. Aufbau auf PANEL-R4.md @3c33531; dessen 18 Fälle und Pins bleiben unverändert.
 
 ## Vergleich

@@ -59,6 +59,8 @@ def generate(profile,seed,*,app_commit,generator_blob,spec_blob):
         home('2024-01-01');home('2024-12-01')
         for month in (2,5,8):trip('2024-%02d-%02d'%(month,day),'s-unnamed');home('2024-%02d-25'%month)
         trip('2024-10-%02d'%day,'s-other');proposal=[e['members'] for e in world.d['truth']['episodes']]
+    if proposal is None:proposal=core
+    else:core=proposal
     raw=canonical(world.d);ref.load(raw)
     t=dict(schema='a141-variant-truth/1',data_class='synthetic',case=profile,seed=str(seed),library_sha256=digest(raw),
            assignment=world.assignment,events=world.events,actions=[],test_clock='2025-01-01T00:00:00Z',
@@ -98,6 +100,8 @@ def verify(raw,side):
         n=int(case.split('-')[1]);ref.need(len(home_days)==4 and len(E)==6 and not d['truth']['confirmed_home_assets'] and all((ref.day(b['start'])-ref.day(a['start'])).days==n for a,b in zip(E,E[1:])),'sparse home coverage')
     elif case=='unnamed-varied':
         unnamed=[e for e in E if e['destination']['city'] is None];ref.need(len(E)==4 and len(unnamed)==3 and all(e['destination']==unnamed[0]['destination'] for e in unnamed),'unnamed coverage');proposal=groups
+    if proposal is None:proposal=core
+    else:core=proposal
     for field,want in [('expected_core_trips',core),('expected_trip_proposals',proposal)]:
         got=t[field]
         if want is None:ref.need(got is None,'unjustified expected group')

@@ -86,21 +86,22 @@ class Witnesses(unittest.TestCase):
                 codes = {f['rule'] for f in ref.compare(raw, encode(b))['findings']}
                 self.assertIn('E30-53', codes)
 
-    def test_rm5_all_required_not_any(self):
+    def test_rm5_trip_album_or_all_required(self):
+        # E30-90 (5): the trip album alone is enough, any other single area is not.
         from test_a148 import fixture
         from properties import rm5
         d = fixture()
         raw = encode(d)
         req = {a['id']: [] for a in d['assets']}
         req['s-a2'] = ['trips', 'cities']
-        kw = dict(requirements=req, memberships={'trips': ['s-a2'], 'cities': []},
+        kw = dict(requirements=req, memberships={'trips': [], 'cities': ['s-a2']},
                   counted=['s-a2'], sorted_ids=[], not_sorted=['s-a2'],
                   counts=dict(ring_total=1, ring_sorted=0, ring_unsorted=1))
         self.assertEqual(rm5(raw, **kw)['status'], 'PASS')
         kw.update(sorted_ids=['s-a2'], not_sorted=[],
                   counts=dict(ring_total=1, ring_sorted=1, ring_unsorted=0))
         self.assertEqual(rm5(raw, **kw)['status'], 'FINDING')
-        kw['memberships']['cities'] = ['s-a2']
+        kw['memberships'].update(trips=['s-a2'], cities=[])
         self.assertEqual(rm5(raw, **kw)['status'], 'PASS')
 
 

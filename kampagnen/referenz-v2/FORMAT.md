@@ -1,4 +1,7 @@
 # A148 Teil 1/2 — Vergleichsvertrag v2 und fünf unabhängige Eigenschaften
+
+> Stand 22.12.2026 (A177): Sollwerte, die durch die Regeln vom 17. bis 22.12.2026 anders sind, stehen in
+> [REGELN-A177.md](REGELN-A177.md). Wo dieser Text abweicht, gilt jene Tabelle. Pins und Testzahlen unten sind der alte Stand.
 16.12.2026 · Fuchs im Chat „Passt“ · [A148-SOLLWERTE/r1](../../anfragen/offen/A148-SOLLWERTE-r1.md) am Main 5c7ee3581c7a080d67be154dc74e2894722e5653. App-Entscheidungen gelesen am Pin 0f435b55f174a7968a0ea4de5acfb346c955b422 (E30-23/50/52/53/58/59, Zählentscheidungen 18./20.11.). **Teillieferung, REVIEW_REQUIRED, nicht in Swift/Kampagnen integriert.** Keine neue Produktentscheidung, kein Tor, keine App-Ausführung. Nur ausgedachte Daten. E30-63 ändert nicht die fachliche Abnahme.
 
 ## 1 Austausch je Seed

@@ -2,7 +2,7 @@
 import argparse
 from collections import Counter
 from pathlib import Path
-from lifecycle_compare import obj, need, string, pin, seq, unique, path, parse, digest, canonical, read
+from lifecycle_compare import obj, need, string, pin, seq, unique, path, parse, digest, canonical, read, is_city, is_trip
 
 MODES=('repeat','append','permutation','delete','resume','timezone')
 FLAGS=('build_verified','same_final_input','same_settings_and_decisions','complete_analysis','cooldown_complete','same_controlled_geocoder')
@@ -14,7 +14,7 @@ DETAILS=('reliability','reasons','date_range','place_keys','cover','sensitive','
 def project(s,strict,full):
     if s is None:return None
     obj(s,(*BUCKETS,'standins','matches'))
-    known={};buckets={};photos=set();bad=[]
+    known={};buckets={};photos=set();bad=[];trips=[];cities=[]
     for bucket in BUCKETS:
         rows=s[bucket];buckets[bucket]=None if rows is None else []
         if rows is None:continue
@@ -34,12 +34,18 @@ def project(s,strict,full):
                 need(dr is None or type(dr) is list and len(dr)==2 and all(type(v) is int for v in dr) and dr[0]<=dr[1],'invalid date range')
                 # Structured values are actual observations, not oracle reconstructions.
                 canonical(d)
+            if is_trip(string(row['kind'])):trips.append(members)
+            if bucket=='open' and is_city(row['kind']):cities.append((members,None if d is None else d['made_of_trips']))
             v=dict(kind=string(row['kind']),title=string(row['title']),folder=list(path(row['folder'])),members=sorted(members),optional=sorted(optional))
             if strict:v['id']=i
             if full:v['details']=d
             key=canonical(v);known[i]=(key,members|optional,d is not None)
             buckets[bucket].append(key)
     complete=all(s[k] is not None for k in BUCKETS)
+    # E30-91 F-30: "aus zwei Reisen in dieselbe Stadt" the city album is an extra beside the
+    # trips and no open proposal. Three and more trips have no wording: open question.
+    extra=[sum(1 for g in trips if g&m) for m,made in cities if made is True]
+    f30=dict(measured=all(made is not None for _,made in cities),two=extra.count(2),more=sum(n>2 for n in extra))
     standins=None if s['standins'] is None else [];unresolved=False;standchecks=0
     if standins is not None:
         for row in seq(s['standins']):
@@ -69,7 +75,7 @@ def project(s,strict,full):
             c=dict(c,same_name_albums=sorted(c['same_name_albums']))
             if i not in known:match_unresolved=True;continue
             matches.append(canonical([known[i][0].decode(),c]))
-    return dict(buckets=buckets,photos=photos,bad=bad,standchecks=standchecks,standins=standins,matches=matches,
+    return dict(f30=f30,buckets=buckets,photos=photos,bad=bad,standchecks=standchecks,standins=standins,matches=matches,
                 complete=complete,details=all(v[2] for v in known.values()),unresolved=unresolved,match_unresolved=match_unresolved)
 
 
@@ -98,6 +104,9 @@ def compare(plan_raw,left_raw,right_raw,context_raw,*,expected_plan_sha256,compa
         if not ready or v is None or v['standins'] is None or not v['complete']:unknown.append('F7_'+label+'_UNMEASURED')
         else:
             checks+=max(1,v['standchecks']);findings.update(v['bad'])
+        if ready and v is not None and v['complete'] and (full or v['f30']['measured']):
+            check('F30_CITY_OF_TWO_TRIPS_OPEN_'+label,v['f30']['measured'],not v['f30']['two'])
+            if v['f30']['more']:unknown.append('F30_CITY_OF_MORE_TRIPS_'+label)
     both=ready and a is not None and b is not None
     for k in BUCKETS:
         measured=both and a['buckets'][k] is not None and b['buckets'][k] is not None and (not full or a['details'] and b['details'])

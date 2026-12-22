@@ -6,6 +6,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import re
+import unicodedata
 
 STAGES=('before','applied','reanalyzed','undone','final')
 FLAGS=('build_verified','synthetic_input_replayed','action_plan_executed',
@@ -60,6 +61,28 @@ def digest(raw):return sha256(raw).hexdigest()
 def canonical(x):return json.dumps(x,sort_keys=True,separators=(',',':'),allow_nan=False).encode()
 
 
+def is_trip(kind):return kind=='trip'
+
+
+def is_city(kind):return kind=='city' or kind.startswith('placeCollection(') and 'locality' in kind
+
+
+def name_key(title):
+    """E30-92 T3-F6: equal without regard to case, accents, edge and double spaces."""
+    s=unicodedata.normalize('NFKD',title.lower())
+    return ' '.join(''.join(c for c in s if not unicodedata.combining(c)).split())
+
+
+def with_period(title,new):
+    """E30-90 (16), E30-92 T3-F2: the proposal's name followed by a period with its year.
+
+    Only the shape is compared. The trace holds no dates, so whether days, months or
+    years are the right ones stays with the App's own expected values (T3).
+    """
+    a,b=name_key(title),name_key(new);rest=b[len(a):]
+    return b.startswith(a) and rest[:1] in (' ',',') and re.search(r'(?<!\d)(19|20)\d\d(?!\d)',rest) is not None
+
+
 def snapshot(s,assets):
     if s is None:return None
     obj(s,('albums','folders','proposals','ring','pending_safe_ids','remembered_album_ids'))
@@ -112,7 +135,7 @@ def compare(plan_raw,trace_raw,context_raw,*,expected_plan_sha256,comparison_com
     c=obj(parse(context_raw),('schema','data_class','app_commit','fixture_sha256','plan_sha256','trace_sha256','evidence_kind','flags'))
     need(c['schema']=='a148-lifecycle-context/1' and c['data_class']=='synthetic' and c['app_commit']==app and c['fixture_sha256']==fixture and c['plan_sha256']==expected_plan_sha256 and c['trace_sha256']==digest(trace_raw),'context binding')
     need(c['evidence_kind'] in ('native_reported','test_double'),'invalid evidence kind');flags=obj(c['flags'],FLAGS);need(all(type(v) is bool for v in flags.values()),'invalid flag')
-    s={k:snapshot(v,assets) for k,v in obj(t['snapshots'],STAGES).items()};bad=[];unknown=[];checks=0
+    s={k:snapshot(v,assets) for k,v in obj(t['snapshots'],STAGES).items()};bad=[];unknown=[];checks=0;witnessed=dict(same_name=0,city_of_trips=0,trip_album_photos=0)
     def check(code,ready,ok):
         nonlocal checks
         if not ready:unknown.append(code+'_UNMEASURED');return
@@ -132,12 +155,41 @@ def compare(plan_raw,trace_raw,context_raw,*,expected_plan_sha256,comparison_com
                 i=op['album_id'];old_title,old_f,old_m=want[i];want[i]=(old_title,old_f,old_m|m)
             else:
                 creates.append((title,f,m));new_folders.update(f[:i] for i in range(1,len(f)+1))
-        def norm(values):return sorted((x[0],x[1],sorted(x[2])) for x in values)
         check('F6_EXISTING_ALBUMS_PRESERVED',True,all(a.get(i)==v for i,v in want.items()))
-        check('F6_EXACT_NEW_ALBUMS',True,norm(v for i,v in a.items() if i not in b)==norm(creates))
+        # E30-90 (16): the plan names no title, so every name here is Albumist's own choice;
+        # E30-91 R8 (a second album beside the first) is only for names the user typed.
+        old_names=[name_key(v[0]) for v in b.values()];new_names=[name_key(c[0]) for c in creates]
+        def taken(title):return name_key(title) in old_names or new_names.count(name_key(title))>1
+        left=[v for i,v in a.items() if i not in b];exact=len(left)==len(creates)
+        for title,f,m in creates:
+            hit=next((v for v in left if v==(title,f,m)),None) or next((v for v in left if v[1:]==(f,m) and taken(title) and with_period(title,v[0])),None)
+            if hit is None:exact=False
+            else:left.remove(hit)
+        check('F6_EXACT_NEW_ALBUMS',True,exact)
+        names=[name_key(v[0]) for v in a.values()]
+        check('P16_NEW_ALBUM_HAS_A_TAKEN_NAME',True,all(names.count(name_key(v[0]))==1 for i,v in a.items() if i not in b))
+        own=get('before','remembered') or set();filled=unused=0
+        for op in actions:
+            title,_,_,m=pr[op['proposal_id']];same={i for i,v in b.items() if name_key(v[0])==name_key(title)}-own
+            witnessed['same_name']+=bool(same)
+            if op['op']=='extend':filled+=op['album_id'] in same and not b[op['album_id']][2]&m
+            else:unused+=any(b[i][2]&m for i in same-targets)
+        # T3-F1: one photo of the trip is enough and needed; T3-F4: in any folder.
+        check('P16_ALBUM_WITHOUT_TRIP_PHOTO_FILLED',True,not filled)
+        check('P16_ALBUM_WITH_TRIP_PHOTO_NOT_USED',True,not unused)
+        # E30-91 F-30: a city album made of exactly two trips is no part of the starter
+        # selection. For three and more trips the wording is open, so they are only counted.
+        trips=[x[3] for x in pr.values() if is_trip(x[2])];extra=0
+        for i in chosen:
+            if not is_city(pr[i][2]):continue
+            inside=[g for g in trips if g&pr[i][3]]
+            if inside and pr[i][3]<=frozenset().union(*inside):
+                witnessed['city_of_trips']+=1;extra+=len(inside)==2
+        check('F30_CITY_OF_TWO_TRIPS_IN_SELECTION',True,not extra)
         check('F6_EXACT_FOLDER_CHANGES',True,set(af)==new_folders and all(af.get(k)==i for k,i in bf.items()))
     else:
-        for code in ('F6_EXISTING_ALBUMS_PRESERVED','F6_EXACT_NEW_ALBUMS','F6_EXACT_FOLDER_CHANGES'):check(code,False,False)
+        for code in ('F6_EXISTING_ALBUMS_PRESERVED','F6_EXACT_NEW_ALBUMS','P16_NEW_ALBUM_HAS_A_TAKEN_NAME','P16_ALBUM_WITHOUT_TRIP_PHOTO_FILLED',
+                     'P16_ALBUM_WITH_TRIP_PHOTO_NOT_USED','F30_CITY_OF_TWO_TRIPS_IN_SELECTION','F6_EXACT_FOLDER_CHANGES'):check(code,False,False)
     for stage,baseline in (('reanalyzed','applied'),('undone','before'),('final','before')):
         for field in ('albums','folders'):
             x,y=get(stage,field),get(baseline,field)
@@ -157,11 +209,17 @@ def compare(plan_raw,trace_raw,context_raw,*,expected_plan_sha256,comparison_com
         check('F8_SORTED_LIST_'+stage.upper(),ringok and r is not None and r['fully_ids'] is not None,r is not None and r['fully_ids'] is not None and len(r['fully_ids'])==r['fully'])
     r0,r1=get('before','ring'),get('applied','ring')
     check('F8_APPLY_NOT_DECREASE',ringok and r0 is not None and r1 is not None,r0 is not None and r1 is not None and r1['fully']>=r0['fully'])
+    # E30-90 (5), E30-92 T2-F2: every photo in its trip album is sorted, whatever else it
+    # fits. The trace names no ignored or out-of-scope photo, so their number is the slack.
+    sorted_in_trip=set() if pr is None or not chosen<=set(pr) else frozenset().union(*(pr[i][3] for i in chosen if is_trip(pr[i][2])))
+    if sorted_in_trip:
+        witnessed['trip_album_photos']=len(sorted_in_trip);ready=ringok and r1 is not None and r1['fully_ids'] is not None
+        check('P5_TRIP_ALBUM_PHOTOS_SORTED',ready,ready and len(sorted_in_trip-r1['fully_ids'])<=r1['outside']+r1['ignored']+r1['excluded'])
     for stage,baseline in (('applied','before'),('reanalyzed','before'),('undone','before'),('final','before')):
         x,y=get(stage,'ring'),get(baseline,'ring');check('F8_TOTAL_'+stage.upper(),ringok and x is not None and y is not None,x is not None and y is not None and x['total']==y['total'])
     for stage,baseline in (('reanalyzed','applied'),('undone','before'),('final','before')):
         x,y=get(stage,'ring'),get(baseline,'ring');check('F8_RING_'+stage.upper(),ringok and x is not None and y is not None and x['fully_ids'] is not None and y['fully_ids'] is not None,x==y)
-    return dict(schema='a148-lifecycle-report/1',data_class='synthetic',not_a_gate=True,app_commit=app,fixture_sha256=fixture,comparison_commit=comparison_commit,plan_sha256=expected_plan_sha256,trace_sha256=digest(trace_raw),context_sha256=digest(context_raw),evidence_kind=c['evidence_kind'],checks=checks,findings=bad,unknown=unknown,status='FINDING' if bad else 'UNMEASURED' if unknown or not checks else 'PASS')
+    return dict(schema='a148-lifecycle-report/1',data_class='synthetic',not_a_gate=True,app_commit=app,fixture_sha256=fixture,comparison_commit=comparison_commit,plan_sha256=expected_plan_sha256,trace_sha256=digest(trace_raw),context_sha256=digest(context_raw),evidence_kind=c['evidence_kind'],checks=checks,witnessed=witnessed,findings=bad,unknown=unknown,status='FINDING' if bad else 'UNMEASURED' if unknown or not checks else 'PASS')
 
 
 def read(p):

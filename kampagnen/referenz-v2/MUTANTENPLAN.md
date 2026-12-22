@@ -1,4 +1,7 @@
 # A148 Teil 4 – zehn gezielte Mutanten (K3, Präregistrierung)
+
+> Stand 22.12.2026 (A177): Bei M10 genügt seit E30-90 (5) das Reise-Album allein; falsch ist nur noch, dass irgendein
+> anderer einzelner Bereich genügt. Siehe [REGELN-A177.md](REGELN-A177.md).
 16.12.2026 · Aufbau auf FORMAT.md @e006159, A137 v1 @4ebb3d9, A141 r3 @b710436. Lead Research für Sollwerte: ChatGPT; Swift-Mutanten und echte Läufe: Claude. **Nicht ausgeführt, kein Mutation-Score, kein Tor.** Jeweils nur eine Änderung im App- oder Testadapter-Code, nie am unabhängigen Oracle. Reale Fotos, Kosten und neue Produktregeln ausgeschlossen.
 
 ## Zehn geplante Änderungen und unabhängige Zeugen

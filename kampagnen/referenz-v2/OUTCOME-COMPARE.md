@@ -1,4 +1,7 @@
 # A148 — unabhängiger Inhalts-, Historien- und Spätimportvergleich
+
+> Stand 22.12.2026 (A177): Sollwerte, die durch die Regeln vom 17. bis 22.12.2026 anders sind, stehen in
+> [REGELN-A177.md](REGELN-A177.md). Wo dieser Text abweicht, gilt jene Tabelle. Pins und Testzahlen unten sind der alte Stand.
 16.12.2026 · Research-Delta zu F5/F7/F9/F10/F11 (Fable-Runde, E30-68). Ergänzt LIFECYCLE-COMPARE.md; kein App-Write, kein Tor, kein externer Lauf. Nur synthetische Daten.
 
 ## Lieferung

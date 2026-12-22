@@ -14,6 +14,8 @@ def build(app_commit):
 
     City switch on, same named destination, enough photos, controlled home
     and two distinct visits; actual collection roles must be bound beforehand.
+    Since E30-90 (5) the trip album alone sorts its photos; since E30-91 F-30 the
+    city album is an extra that the user may add.
     No numeric city threshold or general matching rule is inferred here.
     """
     f, req = base.build(app_commit, 'trips')

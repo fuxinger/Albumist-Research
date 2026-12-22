@@ -6,6 +6,7 @@ from datetime import datetime, timedelta, timezone
 
 import generator_g4_years as g4
 import reference as ref
+from lifecycle_compare import with_period
 from rm5_eligibility_witness import canonical
 
 MODES = ('complete', 'partial', 'collision', 'nested', 'empty', 'large')
@@ -51,6 +52,44 @@ def build(app_commit, mode):
     return raw, dict(mode=mode, folders=folders, albums=albums, target=list(members),
                      target_folder='s-country', target_album='s-existing' if mode in ('complete','partial','empty') else None,
                      steps=list(STEPS))
+
+
+def recommendation(plan):
+    """What Albumist itself must offer for a proposal named like the existing album.
+
+    E30-90 (16) with E30-92 T3-F1 and T3-F4: only an album that already holds a photo of
+    the trip is filled, in whatever folder it lies; an empty or foreign one gets a new
+    neighbour with the period in its name. This is not the user's own choice: that one
+    is `target_album`, and E30-91 R8 lets the user keep a name that is taken.
+    """
+    own = plan['albums'].get('s-existing')
+    if own is None:
+        return dict(kind='create', album=None, period=False)
+    if set(own['members']) & set(plan['target']):
+        return dict(kind='extend', album='s-existing', period=False)
+    return dict(kind='create', album=None, period=True)
+
+
+def compare_recommendation(raw, plan, offer, *, complete, context_verified):
+    """offer: kind, album, title and proposal_title as shown before the user chooses.
+
+    proposal_title is the name without any period; only with proposal_title equal to
+    the name of the existing album does the rule speak about this world.
+    """
+    f = ref.load(raw)
+    if (raw,plan) != build(f['provenance']['app_commit'],plan['mode']):
+        raise ValueError('invalid plan')
+    if complete is not True or context_verified is not True or type(offer) is not dict:
+        return 'UNMEASURED'
+    if not {'kind','album','title','proposal_title'} <= set(offer) or offer['proposal_title'] != TITLE:
+        return 'UNMEASURED'
+    want = recommendation(plan)
+    if (offer['kind'],offer['album']) != (want['kind'],want['album']):
+        return 'FINDING'
+    if want['kind'] == 'extend':
+        return 'PASS'
+    right = with_period(TITLE,offer['title']) if want['period'] else offer['title'] == TITLE
+    return 'PASS' if right else 'FINDING'
 
 
 def compare(raw, plan, trace, *, complete, context_verified):
@@ -196,6 +235,28 @@ class UserAlbums(unittest.TestCase):
         self.check(d,'FINDING')
         d=self.make('nested'); d[2][5]['folders']['s-leftover']=['Unused',None]
         self.check(d,'FINDING')
+
+    def offer(self, mode, **changes):
+        raw, plan = build('a'*40, mode)
+        new = dict(kind='create', album=None, title='Travel, 10.–12. Mai 2024')
+        first = dict(complete=dict(kind='extend', album='s-existing', title=TITLE),
+                     large=dict(kind='create', album=None, title=TITLE))
+        first['partial'] = first['complete']
+        o = dict(first.get(mode, new), proposal_title=TITLE)
+        o.update(changes)
+        return compare_recommendation(raw, plan, o, complete=True, context_verified=True)
+
+    def test_own_recommendation_per_world(self):
+        for mode in MODES:
+            with self.subTest(mode=mode):
+                self.assertEqual(self.offer(mode), 'PASS')
+        # Until E30-90 (16) the same name alone won: exactly that is the wrong answer now.
+        for mode in ('collision', 'nested', 'empty'):
+            self.assertEqual(self.offer(mode, kind='extend', album='s-existing', title=TITLE), 'FINDING')
+            self.assertEqual(self.offer(mode, title=TITLE), 'FINDING')
+        self.assertEqual(self.offer('partial', kind='create', album=None, title='Travel 2024'), 'FINDING')
+        self.assertEqual(self.offer('large', title='Travel 2024'), 'FINDING')
+        self.assertEqual(self.offer('empty', proposal_title='Other name'), 'UNMEASURED')
 
     def test_missing_approval_and_inventory(self):
         for i,key in ((2,'executed'),(3,'albums'),(4,'repeat_operations'),(5,'fixture_sha256')):
