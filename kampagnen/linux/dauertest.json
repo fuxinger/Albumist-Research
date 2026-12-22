@@ -1,0 +1,9 @@
+{
+ "_comment": "Umfang eines Laufs je App-Stand (dauertest.py bestellen). Der Name steht im Titel des Laufs hinter dem Stand: Mit einem neuen Namen wird derselbe App-Stand noch einmal bestellt. Drei Stufen: „alt“ (arten_je_job 0), bis LibraryKindTests auf main der App ist; „vorab“ (arten_je_job 13), bis der Bau Z330, Z326 und Z313 behoben hat (Fuchs 21.12.2026: erst die offenen Fehler, dann der große Lauf); dann „voll“ (arten_je_job 105 = 840 je Art, 10.080 zusammen).",
+ "name": "alt",
+ "jobs_je_architektur": 4,
+ "seeds_je_job": 1250,
+ "a148_je_job": 50,
+ "arten_je_job": 0,
+ "a141_je_job": 125
+}

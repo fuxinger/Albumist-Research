@@ -1,0 +1,52 @@
+◇ Test run started.
+↳ Testing Library Version: 6.4.3 (ba0861fb203553c)
+↳ Target Platform: x86_64-unknown-linux-gnu
+◇ Suite "Kinds of libraries (E30-101)" started.
+◇ Test everyKindOfLibraryKeepsTheRules(_:) started.
+◇ Test case passing 1 argument one → clock 12 to everyKindOfLibraryKeepsTheRules(_:) started.
+KIND|clock|12|Nn|3 s|home found|clock seed 12: 1491 photos, 6 trips, home Singapur|„Westkap-Roadtrip, März 2026“ in ["Reisen", "Südafrika"]: is not named after Kapstadt, where most of its 51 photos were taken
+✘ Test everyKindOfLibraryKeepsTheRules(_:) recorded an issue with 1 argument one → clock 12 at LibraryPropertyTests+Shrinking.swift:19:21: Issue recorded
+↳ clock keeps rule Nn: Nn: „Westkap-Roadtrip, März 2026“ in ["Reisen", "Südafrika"]: is not named after Kapstadt, where most of its 51 photos were taken. clock seed 12: 1491 photos, 6 trips, home Singapur
+  Smallest library still red after 27 checks: Nn: „Westkap-Roadtrip, März 2026“ in ["Reisen", "Südafrika"]: is not named after Kapstadt, where most of its 15 photos were taken
+  24 photos, 1 trips, 0 albums
+  2026-03-12 11:24 -33.93,18.44
+  2026-03-12 11:44 -33.93,18.44
+  2026-03-12 13:40 -33.91,18.44
+  2026-03-12 13:59 -33.94,18.41
+  2026-03-12 14:55 no place
+  2026-03-12 16:19 -33.91,18.44
+  2026-03-12 17:33 -33.93,18.44
+  2026-03-12 18:28 -33.92,18.41
+  2026-03-13 05:45 -33.94,18.71
+  2026-03-13 07:57 -33.91,18.41
+  2026-03-13 15:18 -33.94,18.41
+  2026-03-14 04:17 -33.93,18.44
+  2026-03-14 05:38 -33.84,18.65
+  2026-03-14 06:15 -33.94,18.41
+  2026-03-14 06:19 -33.83,18.65
+  2026-03-14 06:43 -33.92,18.44
+  2026-03-15 00:41 1.29,103.85
+  2026-03-15 03:43 1.29,103.85
+  2026-04-12 23:18 1.29,103.85
+  2026-04-13 07:10 1.29,103.85
+  2026-04-15 23:46 1.29,103.85
+  2026-04-17 05:28 1.29,103.85
+  2026-04-17 10:30 1.29,103.85
+  2026-04-17 11:59 1.29,103.85
+  trip from 2026-03-08, 7 days, 16 photos
+  Again: ALBUMIST_KINDS=clock ALBUMIST_KINDS_FIRST_SEED=12 ALBUMIST_KINDS_SEEDS=1 swift test --filter LibraryKindTests
+✘ Test everyKindOfLibraryKeepsTheRules(_:) with 1 test case failed after 20.783 seconds with 1 issue.
+✘ Suite "Kinds of libraries (E30-101)" failed after 20.784 seconds with 1 issue.
+↳ /// Twelve kinds of libraries that `RandomLibraryTests` never builds, through the rules of `LibraryRuleTests` (Fuchs
+↳ /// 21.12.2026, E30-101: „Danach prüfen neue Arten von Mediatheken und strengere Regeln auf echten Verläufen“). Over a
+↳ /// million libraries of the old kind had found nothing new since 400,000 of them; 82 of new kinds found within minutes
+↳ /// that photos of repeated weekends were in no album (BEFUNDE Z330), because every trip there stays at one point.
+↳ ///
+↳ /// On each library: every planned trip is found (K1), the rules F1, F3, F4, F7 and F12 after the first analysis and again
+↳ /// after the night's refinement with every town known (F1n …), F5 for a second analysis, F2 and F13 for the trip
+↳ /// detection, and the names (`LibraryKindTests+Names`). A red library is made smaller while the same rule stays red.
+↳ ///
+↳ /// Every run checks one library per kind; campaigns check more (`ALBUMIST_KINDS=route,weekends`,
+↳ /// `ALBUMIST_KINDS_FIRST_SEED=1000 ALBUMIST_KINDS_SEEDS=200`). A suite of its own on purpose: the campaigns pick
+↳ /// `RandomLibraryTests`, `LibraryPropertyTests` and `LibraryRuleTests` by name and count their cases.
+✘ Test run with 1 test in 1 suite failed after 20.784 seconds with 1 issue.

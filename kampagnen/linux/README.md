@@ -27,6 +27,24 @@ Architektur einmal. Ein Fund geht an den Bau-Strang (Befunde-Liste), der ihn mit
 **Seeds:** GitHub-Linux ab 100.001, nie überlappend; Oracle rechnet K2 ab 2.001 (bis ~32.000), der A136-Pilot 2.001 bis
 2.300.
 
+## Je App-Stand ein Lauf (seit 22.12.2026, E30-101)
+
+Nach 1,8 Millionen Seeds der alten Art kam nichts Neues mehr; 82 Mediatheken neuer Arten fanden in Minuten einen Fehler
+(Z330). Darum gibt es je App-Stand genau einen Lauf, dafür mit mehr Arten:
+
+- **Stand:** Fingerabdruck der Ordner `AlbumistCore`, `AlbumistEngine`, `AlbumistStore` und der Paketversionen auf main der
+  App. Er steht im Titel des Laufs. `kampagne-dauer.yml` fragt alle 30 Minuten und bestellt nur einen Stand, den noch kein
+  Lauf gerechnet hat, und nur, wenn gerade keiner rechnet. Änderungen nur an der Oberfläche oder an Tests bestellen nichts.
+- **Inhalt je Lauf** (`dauertest.json`): 10.000 Seeds `RandomLibraryTests`, 400 Seeds A148-Regeln, 1.000 Seeds A141 ab 1000
+  und in voller Größe 10.080 Mediatheken der zwölf neuen Arten (`LibraryKindTests` der App, 840 je Art). Jeder Lauf hat neue
+  Seeds. Acht Jobs, höchstens drei zugleich.
+- **Bekannte Befunde** (`bekannt.json`): ein roter Fall mit offener Befundnummer wird gezählt und benannt, macht den Lauf aber
+  nicht rot. Jeder Eintrag hat eine Frist und fällt mit dem Fix weg. Unerklärte rote Fälle rechnet derselbe Job noch einmal
+  einzeln und verkleinert sie.
+- **Nie grün** ohne alle Jobs, alle verlangten Mediatheken je Art und alle A141-Seeds: dann „UNVOLLSTÄNDIG“.
+
+Skript `.github/scripts/dauertest.py`, Tests `.github/scripts/tests/test_dauertest.py` (echte Swift-Ausgaben).
+
 ## Läufe
 
 | Datum | Lauf | App-Commit | Seeds | Jobs | Ergebnis |
