@@ -1,0 +1,147 @@
+{
+ "app": {
+  "export_test": true,
+  "kopf": "e3d7f4a5cb1da799f0ffd69ecd5ce4dd63d8bce1",
+  "sauber": true
+ },
+ "data_class": "synthetic",
+ "ergebnisse": [
+  {
+   "app": {
+    "created": [],
+    "decision": "keepExisting(s-existing)",
+    "filled": [],
+    "match_status": "alreadyComplete",
+    "proposal_title": "s-away, Dezember 2022 – Januar 2023",
+    "safe_unseen": false
+   },
+   "case": "g6-complete",
+   "ist": {
+    "album": "s-existing",
+    "kind": "extend",
+    "proposal_title": "Travel",
+    "title": "Travel"
+   },
+   "soll": {
+    "album": "s-existing",
+    "kind": "extend",
+    "period": false
+   },
+   "status": "PASS"
+  },
+  {
+   "app": {
+    "created": [],
+    "decision": "extendExisting(s-existing)",
+    "filled": [
+     "s-existing"
+    ],
+    "match_status": "extendable",
+    "proposal_title": "s-away, Dezember 2022 – Januar 2023",
+    "safe_unseen": true
+   },
+   "case": "g6-partial",
+   "ist": {
+    "album": "s-existing",
+    "kind": "extend",
+    "proposal_title": "Travel",
+    "title": "Travel"
+   },
+   "soll": {
+    "album": "s-existing",
+    "kind": "extend",
+    "period": false
+   },
+   "status": "PASS"
+  },
+  {
+   "app": {
+    "created": [],
+    "decision": "extendExisting(s-existing)",
+    "filled": [
+     "s-existing"
+    ],
+    "match_status": "extendable",
+    "proposal_title": "s-away, Dezember 2022 – Januar 2023",
+    "safe_unseen": false
+   },
+   "case": "g6-collision",
+   "ist": {
+    "album": "s-existing",
+    "kind": "extend",
+    "proposal_title": "Travel",
+    "title": "Travel"
+   },
+   "soll": {
+    "album": null,
+    "kind": "create",
+    "period": true
+   },
+   "status": "FINDING"
+  },
+  {
+   "app": {
+    "created": [],
+    "decision": "extendExisting(s-existing)",
+    "filled": [
+     "s-existing"
+    ],
+    "match_status": "extendable",
+    "proposal_title": "s-away, Dezember 2022 – Januar 2023",
+    "safe_unseen": false
+   },
+   "case": "g6-nested",
+   "ist": {
+    "album": "s-existing",
+    "kind": "extend",
+    "proposal_title": "Travel",
+    "title": "Travel"
+   },
+   "soll": {
+    "album": null,
+    "kind": "create",
+    "period": true
+   },
+   "status": "FINDING"
+  },
+  {
+   "app": {
+    "created": [],
+    "decision": "extendExisting(s-existing)",
+    "filled": [
+     "s-existing"
+    ],
+    "match_status": "extendable",
+    "proposal_title": "s-away, Dezember 2022 – Januar 2023",
+    "safe_unseen": false
+   },
+   "case": "g6-empty",
+   "ist": {
+    "album": "s-existing",
+    "kind": "extend",
+    "proposal_title": "Travel",
+    "title": "Travel"
+   },
+   "soll": {
+    "album": null,
+    "kind": "create",
+    "period": true
+   },
+   "status": "FINDING"
+  }
+ ],
+ "not_a_gate": true,
+ "pins": {
+  "contract_policy.py": "94d891abf8603174e3afd1535c52377c3a566856",
+  "generator_g4_years.py": "983447f79d424e8fd4c74f6336a0e15c2ab5e502",
+  "reference.py": "764244dd9a04a4141ee68c3e513d2b5049c52c11",
+  "rm5_eligibility_witness.py": "e0cd920c2afda6aec7167db52148e4ce7ca1ef47",
+  "run_witness_bundle.py": "bd3253b2eadcbc878c8e87e3dacda28539131093",
+  "test_generator_g6_user_albums.py": "458c95cc59c58d090e414ae471d3eb2ccd271e5c"
+ },
+ "schema": "a177-namen-bericht/1",
+ "swift": {
+  "rc": 0,
+  "sekunden": 11.0
+ }
+}

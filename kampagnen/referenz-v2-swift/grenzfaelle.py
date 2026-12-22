@@ -4,6 +4,11 @@ Unabhängiger Harness zu `BoundaryPanelExportTests` im App-Repo: prüft die Pins
 manifest.json, input/ und actions/ (reference/ und truth/ fehlen dort wirklich), baut und exportiert, belegt je Fall
 den Kontext (`a148-boundary-context/1`) und lässt ChatGPTs `boundary_compare.py` vergleichen. Kein Tor, keine
 Kosten, nur synthetische Daten. Aufruf und Flag-Regeln: README.md.
+
+`BoundaryPanelExportTests` kennt nur die Reiseerkennung, keine Alben. Mit `--vorschlaege` gehen dieselben Welten auch
+durch die ganze Analyse (`WorldExportTests`, wie in `welten.py`), und ihre Album-Vorschläge ergänzen die Beobachtung.
+Erst damit messen die Regeln, die von Alben sprechen (E30-91 R4, R5, R7; E30-58 R2). Swift sieht auch dabei weder
+`truth` noch `provenance`.
 """
 import argparse
 import hashlib
@@ -21,6 +26,7 @@ SHA_RE = re.compile(r'^[0-9a-f]{40}$')
 HEX64_RE = re.compile(r'^[0-9a-f]{64}$')
 # Quellstellen, die die App am gepinnten Stand haben muss, damit ein Flag gilt (gelesen, nie angenommen).
 KERN_FUENF = ('Sources/AlbumistCore/Trips/TripDetector.swift', re.compile(r'public var minPhotos: Int = 5\b'))
+ALBUM_FUENF = ('Sources/AlbumistCore/Proposals/OrganizationSettings.swift', re.compile(r'public var minShots = 5\b'))
 EXPORT_TEST = 'Tests/AlbumistEngineTests/BoundaryPanelExportTests.swift'
 HEIM_RADIUS_M = 1_000
 
@@ -70,10 +76,11 @@ def app_pruefen(app: Path, commit: str) -> dict:
     """Kopf und sauberer Baum am Manifest-Pin; die Quellstellen der Flags werden gelesen."""
     kopf = git(app, 'rev-parse', 'HEAD')
     sauber = git(app, 'status', '--porcelain') == ''
-    pfad, muster = KERN_FUENF
-    kern_fuenf = bool(muster.search((app / pfad).read_text(encoding='utf-8')))
-    return {'kopf': kopf, 'kopf_gleich': kopf == commit, 'sauber': sauber, 'kern_fuenf': kern_fuenf,
-            'export_test': (app / EXPORT_TEST).is_file()}
+    def steht(stelle):
+        datei = app / stelle[0]
+        return datei.is_file() and bool(stelle[1].search(datei.read_text(encoding='utf-8')))
+    return {'kopf': kopf, 'kopf_gleich': kopf == commit, 'sauber': sauber, 'kern_fuenf': steht(KERN_FUENF),
+            'album_fuenf': steht(ALBUM_FUENF), 'export_test': (app / EXPORT_TEST).is_file()}
 
 
 def abstand_m(a: dict, b: dict) -> float:
@@ -95,7 +102,44 @@ def heimuhr_utc(eingabe: dict, aktionen: dict) -> bool:
     return True
 
 
-def kontext(zeile: dict, commit: str, beobachtung: bytes, eingabe: dict, aktionen: dict, app: dict, bau_ok: bool) -> dict:
+def welten_schreiben(panel: Path, m: dict, ziel: Path) -> dict:
+    """Der Satz als Eingabe von `WorldExportTests`: je Fall die Mediathek ohne `truth` und `provenance`, dazu das
+    bestätigte Zuhause aus actions/. Rückgabe je Fall: Manifestzeile und Rohbytes für `welten.kontext`."""
+    from welten import nur_eingabe as ohne_wahrheit
+    (ziel / 'fixtures').mkdir(parents=True)
+    faelle, uhren = {}, set()
+    for zeile in m['cases']:
+        name = zeile['case']
+        roh = (panel / 'reference' / (name + '.json')).read_bytes()
+        if sha256(roh) != zeile['fixture_sha256']:
+            raise Abbruch('DATEI_PIN:reference/%s' % name)
+        heime = json.loads((panel / 'actions' / (name + '.json')).read_bytes()).get('confirmed_home_locations') or []
+        uhren.add(json.loads((panel / 'input' / (name + '.json')).read_bytes())['test_clock'])
+        (ziel / 'fixtures' / (name + '.json')).write_bytes(ohne_wahrheit(roh))
+        faelle[name] = {'zeile': {'case': name, 'fixture': name, 'fixture_sha256': zeile['fixture_sha256'],
+                                  'confirmed_home': heime[0] if heime else None}, 'roh': roh}
+    if len(uhren) != 1:
+        raise Abbruch('UHR_NICHT_EINDEUTIG')
+    uhr = uhren.pop()
+    (ziel / 'manifest.json').write_bytes(kanonisch({'schema': 'a148-world-manifest/1', 'clock': uhr,
+                                                    'cases': [f['zeile'] for f in faelle.values()]}))
+    return {'uhr': uhr, 'faelle': faelle}
+
+
+def vorschlaege_ergaenzen(kern: bytes, welt, probleme: list):
+    """Die Album-Vorschläge der ganzen Analyse in die Beobachtung der Reiseerkennung. Stimmt an der Analyse etwas
+    nicht (pausiert, andere Uhr, falsche Namen, andere Tage), bleiben sie `null`, also ungemessen."""
+    if welt is None or probleme:
+        return kern, False
+    beob = json.loads(kern)
+    beob['trip_proposals'] = [v['members'] for v in welt['proposals'] if v['kind'] == 'trip' and v['members']]
+    beob['place_proposals'] = [v['members'] for v in welt['proposals'] if v['members'] and
+                               (v['kind'].startswith('placeCollection(') or v['kind'] == 'frequentPlace')]
+    return kanonisch(beob), True
+
+
+def kontext(zeile: dict, commit: str, beobachtung: bytes, eingabe: dict, aktionen: dict, app: dict, bau_ok: bool,
+            vorschlaege: bool = False) -> dict:
     flags = {
         'build_verified': bau_ok and app['kopf_gleich'] and app['sauber'],
         'input_replayed': True,
@@ -104,9 +148,10 @@ def kontext(zeile: dict, commit: str, beobachtung: bytes, eingabe: dict, aktione
         'classification_complete': True,
         'core_scope_complete': True,
         'core_config_five': app['kern_fuenf'],
-        # Vorschläge exportiert der Test nicht (null); R2 hat die App noch nicht; Akteure kennt die App nicht.
-        'proposal_scope_complete': False,
-        'r2_active': False,
+        # Vorschläge liefert nur `--vorschlaege` (sonst null); die Schwelle R2 wird im Quelltext gelesen.
+        'proposal_scope_complete': vorschlaege,
+        'r2_active': app['album_fuenf'],
+        # Wer ein Foto gemacht hat, kennt die App nicht.
         'shared_actor_controlled': False,
     }
     return {'schema': 'a148-boundary-context/1', 'data_class': 'synthetic', 'case': zeile['case'], 'app_commit': commit,
@@ -114,11 +159,14 @@ def kontext(zeile: dict, commit: str, beobachtung: bytes, eingabe: dict, aktione
             'observation_sha256': sha256(beobachtung), 'evidence_kind': 'native_reported', 'flags': flags}
 
 
-def swift(app: Path, logs: Path, umgebung: dict) -> dict:
+def swift(app: Path, logs: Path, umgebung: dict, vorschlaege: bool = False) -> dict:
     """Bauen und exportieren; Rückgabe-Codes und Dauer, die Logs als Dateien."""
     erg = {}
-    for name, befehl in (('bau', ['swift', 'build', '--build-tests']),
-                         ('export', ['swift', 'test', '--skip-build', '--filter', 'BoundaryPanelExportTests/exportPanel'])):
+    schritte = [('bau', ['swift', 'build', '--build-tests']),
+                ('export', ['swift', 'test', '--skip-build', '--filter', 'BoundaryPanelExportTests/exportPanel'])]
+    if vorschlaege:
+        schritte.append(('vorschlaege', ['swift', 'test', '--skip-build', '--filter', 'WorldExportTests/exportWorlds']))
+    for name, befehl in schritte:
         start = time.monotonic()
         with (logs / (name + '.log')).open('wb') as log:
             rc = subprocess.run(befehl, cwd=app, env=umgebung, stdout=log, stderr=subprocess.STDOUT, timeout=3600).returncode
@@ -137,6 +185,7 @@ def main(argv=None) -> int:
     p.add_argument('--vergleich', type=Path, required=True, help='kampagnen/referenz-v2 am Vergleichs-Commit')
     p.add_argument('--referenz', type=Path, required=True, help='Ordner mit reference.py und contract_policy.py (Pins)')
     p.add_argument('--comparison-commit', required=True)
+    p.add_argument('--vorschlaege', action='store_true', help='dieselben Welten auch durch die ganze Analyse (Alben)')
     a = p.parse_args(argv)
     a.out.mkdir(parents=True)  # neu, nie überschreiben
     m = satz_pruefen(a.panel, a.manifest_sha256)
@@ -149,15 +198,38 @@ def main(argv=None) -> int:
         (a.out / ordner).mkdir()
     umgebung = dict(os.environ, ALBUMIST_BOUNDARY_PANEL=str(a.out / 'eingabe'),
                     ALBUMIST_BOUNDARY_OUT=str(a.out / 'beobachtungen'), ALBUMIST_BOUNDARY_APP_COMMIT=app['kopf'])
-    laeufe = swift(a.app, a.out / 'logs', umgebung)
+    if a.vorschlaege:
+        import welten
+        satz = welten_schreiben(a.panel, m, a.out / 'welten')
+        (a.out / 'welten-beobachtungen').mkdir()
+        umgebung.update(ALBUMIST_WORLDS_IN=str(a.out / 'welten'), ALBUMIST_WORLDS_OUT=str(a.out / 'welten-beobachtungen'),
+                        ALBUMIST_WORLDS_APP_COMMIT=app['kopf'], ALBUMIST_WORLDS_SHARDS='4')
+        referenz = welten.module_laden(a.vergleich, a.referenz, module=())['reference']
+    laeufe = swift(a.app, a.out / 'logs', umgebung, a.vorschlaege)
     bau_ok = laeufe['bau']['rc'] == 0 and 'export' in laeufe
+    alben = {}
     for zeile in m['cases']:
         datei = a.out / 'beobachtungen' / (zeile['case'] + '.json')
         if not datei.is_file():
             continue  # fehlt: der Vergleich zählt MISSING_EXPORT
         eingabe = json.loads((a.panel / 'input' / (zeile['case'] + '.json')).read_bytes())
         aktionen = json.loads((a.panel / 'actions' / (zeile['case'] + '.json')).read_bytes())
-        k = kontext(zeile, commit, datei.read_bytes(), eingabe, aktionen, app, bau_ok)
+        mit = False
+        if a.vorschlaege:
+            fall = satz['faelle'][zeile['case']]
+            pfad = a.out / 'welten-beobachtungen' / (zeile['case'] + '.json')
+            welt = json.loads(pfad.read_bytes()) if pfad.is_file() else None
+            probleme, zahlen = welten.kontext(referenz, fall['zeile'], welt, fall['roh'], app['kopf'], satz['uhr'])
+            kern = datei.read_bytes()
+            ganz, mit = vorschlaege_ergaenzen(kern, welt, probleme)
+            (a.out / 'kern').mkdir(exist_ok=True)
+            (a.out / 'kern' / datei.name).write_bytes(kern)
+            datei.write_bytes(ganz)
+            # Beide Wege der App müssen dieselben Reisen erkennen, sonst vergleicht der Satz zwei verschiedene Dinge.
+            alben[zeile['case']] = {'gemessen': mit, 'probleme': probleme, **zahlen, 'reisen_wie_erkennung':
+                                    welt is not None and welten.mengen(welt['core_trips']) ==
+                                    welten.mengen(json.loads(kern)['core_trips'])}
+        k = kontext(zeile, commit, datei.read_bytes(), eingabe, aktionen, app, bau_ok, mit)
         (a.out / 'kontexte' / (zeile['case'] + '.json')).write_bytes(kanonisch(k) + b'\n')
     pfad = os.pathsep.join([str(a.referenz), str(a.vergleich)])
     vergleich = subprocess.run(
@@ -167,6 +239,7 @@ def main(argv=None) -> int:
         cwd=a.vergleich, env=dict(os.environ, PYTHONPATH=pfad), capture_output=True, text=True, timeout=1800)
     lauf = {'schema': 'a148-grenzfall-lauf/1', 'data_class': 'synthetic', 'not_a_gate': True, 'app': app,
             'manifest_sha256': a.manifest_sha256, 'comparison_commit': a.comparison_commit, 'swift': laeufe,
+            'alben': alben if a.vorschlaege else None,
             'vergleich_rc': vergleich.returncode, 'vergleich_fehler': vergleich.stderr[-2000:]}
     (a.out / 'lauf.json').write_bytes(kanonisch(lauf) + b'\n')
     print(vergleich.stdout.strip() or vergleich.stderr[-2000:])

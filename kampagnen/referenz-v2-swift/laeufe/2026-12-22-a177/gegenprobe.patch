@@ -1,0 +1,156 @@
+diff --git a/Sources/AlbumistCore/Execution/ChangeExecutor.swift b/Sources/AlbumistCore/Execution/ChangeExecutor.swift
+index 6a585c9..a60cfaa 100644
+--- a/Sources/AlbumistCore/Execution/ChangeExecutor.swift
++++ b/Sources/AlbumistCore/Execution/ChangeExecutor.swift
+@@ -1400,7 +1400,7 @@ public struct UndoPlanner: Sendable {
+         }
+         let ownFolders = Set(createdFolders)
+         let folders = createdFolders.reversed() + foldersByAlbumist.subtracting(ownFolders).sorted()
+-        var more = true
++        var more = !Probe.ist("ordner")
+         while more {
+             more = false
+             for folderID in folders where !goingAway.contains(folderID) {
+diff --git a/Sources/AlbumistCore/Planning/OrganizationPlanner.swift b/Sources/AlbumistCore/Planning/OrganizationPlanner.swift
+index 8aeffa7..18209c2 100644
+--- a/Sources/AlbumistCore/Planning/OrganizationPlanner.swift
++++ b/Sources/AlbumistCore/Planning/OrganizationPlanner.swift
+@@ -118,7 +118,7 @@ public struct OrganizationPlanner: Sendable {
+                 if overrides.mustNotRecreate(sourceID) { notes.append(.skippedDeletedByUser(sourceID)); continue }
+                 let albumTitle = AlbumTitle.sanitize(title ?? item.proposal.title)
+                 let folderPath = path ?? item.proposal.folderPath
+-                let parent = builder.folder(for: folderPath, source: sourceID)
++                let parent = builder.folder(for: Probe.ist("oben") ? [] : folderPath, source: sourceID)
+                 if let existing = builder.existingAlbum(titled: albumTitle, in: parent) {
+                     conflicts.append(.titleExistsInFolder(title: albumTitle, existing: existing))
+                 }
+@@ -301,7 +301,8 @@ public struct OrganizationPlanner: Sendable {
+             return key
+         }
+ 
+-        mutating func add(_ assets: [AssetID], to album: AlbumRef, source: AlbumistID?) {
++        mutating func add(_ alle: [AssetID], to album: AlbumRef, source: AlbumistID?) {
++            let assets = Probe.ist("letztes") ? Array(alle.dropLast()) : alle
+             guard !assets.isEmpty else { return }
+             var start = 0
+             while start < assets.count {
+@@ -328,7 +329,7 @@ extension ProposalDecision {
+         case .alreadyComplete:
+             if let id = match?.best?.albumID { return .keepExisting(id) }
+         case .extendable:
+-            if let best = match?.best, best.isEditable { return .extendExisting(best.albumID) }
++            if let best = match?.best, best.isEditable, !Probe.ist("neu") { return .extendExisting(best.albumID) }
+         case .multipleMatches, .ambiguous:
+             return .undecided
+         default:
+diff --git a/Sources/AlbumistCore/Probe.swift b/Sources/AlbumistCore/Probe.swift
+new file mode 100644
+index 0000000..9fde5df
+--- /dev/null
++++ b/Sources/AlbumistCore/Probe.swift
+@@ -0,0 +1,7 @@
++import Foundation
++
++/// Nur für die Gegenprobe (A177), nie im App-Repo: ein eingepflanzter Fehler je Name in `ALBUMIST_PROBE`.
++public enum Probe {
++    public static let name = ProcessInfo.processInfo.environment["ALBUMIST_PROBE"] ?? ""
++    public static func ist(_ fehler: String) -> Bool { name == fehler }
++}
+diff --git a/Sources/AlbumistCore/Proposals/ProposalEngine.swift b/Sources/AlbumistCore/Proposals/ProposalEngine.swift
+index 80b7447..92dac96 100644
+--- a/Sources/AlbumistCore/Proposals/ProposalEngine.swift
++++ b/Sources/AlbumistCore/Proposals/ProposalEngine.swift
+@@ -325,7 +325,7 @@ public struct ProposalEngine: Sendable {
+             // Only shots with a place count, without the excluded and ignored ones (E30-58, R2). Not only those in
+             // `facts`: in the trial year a trip over New Year comes whole, but its facts only for the year.
+             let usableShots = profile.shots(in: trip.geotaggedAssetIDs.filter { !overrides.isExcluded($0) && !overrides.isIgnored($0) })
+-            guard usableShots >= settings.trips.minShots else { continue }
++            guard usableShots >= settings.trips.minShots + (Probe.ist("fuenf") ? 1 : 0) else { continue }
+             if trip.kind == .dayTrip && !settings.trips.includeDayTrips { continue }
+             // A routine visit (the parents' town, the lake every summer Sunday) is not a trip of
+             // its own: its photos go to the one album of that destination below. Only where that
+@@ -366,7 +366,9 @@ public struct ProposalEngine: Sendable {
+                 kind: .trip,
+                 title: d.title,
+                 folderPath: d.path,
+-                assetIDs: Set(d.trip.albumAssetIDs),
++                assetIDs: Set(d.trip.albumAssetIDs).union(Probe.ist("zugeschickt") ? facts.filter {
++                    $0.asset.creationDate.map { $0 >= d.trip.start && $0 <= d.trip.end } ?? false
++                }.map(\.id) : []),
+                 optionalAssetIDs: Set(d.trip.inferredAssetIDs),
+                 reliability: d.name == labels.unknownPlace ? .plausible : .likely,
+                 reasons: [.photosInPlaceDuringPeriod(count: d.trip.albumAssetIDs.count, place: visited, start: d.trip.start, end: d.trip.end)]
+diff --git a/Sources/AlbumistCore/Time/LocalTime.swift b/Sources/AlbumistCore/Time/LocalTime.swift
+index 193d604..a545be4 100644
+--- a/Sources/AlbumistCore/Time/LocalTime.swift
++++ b/Sources/AlbumistCore/Time/LocalTime.swift
+@@ -144,6 +144,6 @@ extension AssetFacts {
+     /// The capture date on the photo's own clock (`LocalTime.wallClock`): in its time zone, or in
+     /// `fallback` (the calendar's zone) for facts made without zones.
+     public func wallClock(or fallback: TimeZone) -> Date? {
+-        asset.creationDate.map { LocalTime.wallClock($0, in: timeZone ?? fallback) }
++        asset.creationDate.map { LocalTime.wallClock($0, in: Probe.ist("iphoneuhr") ? fallback : timeZone ?? fallback) }
+     }
+ }
+diff --git a/Sources/AlbumistCore/Trips/TripDetector+HomeAirports.swift b/Sources/AlbumistCore/Trips/TripDetector+HomeAirports.swift
+index 37e480d..cc62d09 100644
+--- a/Sources/AlbumistCore/Trips/TripDetector+HomeAirports.swift
++++ b/Sources/AlbumistCore/Trips/TripDetector+HomeAirports.swift
+@@ -23,6 +23,7 @@ extension TripDetector {
+         }
+         /// The row of such photos next to `edge`, the trip's first (`step` -1) or last photo (`step` 1), nearest first.
+         func row(beside edge: Int, in trip: ClosedRange<Int>, step: Int) -> [Int] {
++            if Probe.ist("flughafen") { return [] }
+             guard photos.indices.contains(edge + step), isAtHomeAirport(edge + step) else { return [] }
+             let from = photos[edge + step].usableLocation!
+             var far = edge
+diff --git a/Sources/AlbumistCore/Trips/TripDetector.swift b/Sources/AlbumistCore/Trips/TripDetector.swift
+index df45b81..4548599 100644
+--- a/Sources/AlbumistCore/Trips/TripDetector.swift
++++ b/Sources/AlbumistCore/Trips/TripDetector.swift
+@@ -400,7 +400,7 @@ public struct TripDetector: Sendable {
+         guard let first = possible.first else { return false }
+         if anyPhotoEndsIt, possible.contains(where: { Airports.airport(at: $0.coordinate) == nil }) { return true }
+         guard next.timeIntervalSince(first.date) > configuration.homeInterludeTolerance else { return false }
+-        guard resuming else { return true }
++        guard resuming, !Probe.ist("abend") else { return true }
+         // Rome on Friday and Sunday with photos at home only on the Saturday is two trips (third
+         // review), whenever on that day they were taken: the user can have been home all day.
+         // Photos from home on the afternoon of the trip's last photo with Rome again the next day
+diff --git a/Sources/AlbumistCore/Trips/TripIdentity.swift b/Sources/AlbumistCore/Trips/TripIdentity.swift
+index f5d82ec..1db31eb 100644
+--- a/Sources/AlbumistCore/Trips/TripIdentity.swift
++++ b/Sources/AlbumistCore/Trips/TripIdentity.swift
+@@ -31,7 +31,7 @@ public struct TripIdentity: Hashable, Sendable, Codable {
+     /// one remembered: with more than half of the trip's photos it took the id, the next
+     /// analysis gave it back, and the trip lost its album and decisions (B12, Z326).
+     public static func carryOver(_ trips: [Trip], from previous: [TripIdentity]) -> [Trip] {
+-        guard !previous.isEmpty, !trips.isEmpty else { return trips }
++        guard !previous.isEmpty, !trips.isEmpty, !Probe.ist("kennung") else { return trips }
+         var holders: [AssetID: [Int]] = [:]
+         for (index, identity) in previous.enumerated() {
+             for asset in Set(identity.members) { holders[asset, default: []].append(index) }
+diff --git a/Sources/AlbumistEngine/AnalysisPipeline.swift b/Sources/AlbumistEngine/AnalysisPipeline.swift
+index e0c31fe..035f912 100644
+--- a/Sources/AlbumistEngine/AnalysisPipeline.swift
++++ b/Sources/AlbumistEngine/AnalysisPipeline.swift
+@@ -684,6 +684,7 @@ public actor AnalysisPipeline {
+     /// - no home known: the iPhone's, stored only when nothing is stored.
+     /// `all`: the library, where a run or `resuggest()` has it read (`placeTimeZones`).
+     private func homeTimeZoneInEffect(all: [AssetSnapshot]?) async throws -> (zone: TimeZone, store: Bool) {
++        if Probe.ist("iphoneuhr") { return (calendar.timeZone, false) }
+         let stored = try await storedHomeTimeZone()
+         let home = try await homeSettings()
+         if home.currentMode == .confirmed, let place = home.confirmed,
+@@ -1000,9 +1001,10 @@ public actor AnalysisPipeline {
+         let expected = try await store.assetCount() - storedAsked.intersection(gone).count + readIDs.subtracting(storedAsked).count
+         guard expected == read.libraryCount else { return nil }
+         report.newOrChanged = try await store.upsertAssets(read.assets).count
+-        report.removed = try await store.removeAssets(gone)
++        report.removed = Probe.ist("geloescht") ? 0 : try await store.removeAssets(gone)
+         if changes.isEmpty {
+             // Nothing changed: the stored albums are the library's; the mark stays (no write).
++            if Probe.ist("unveraendert") { return (CollectionInventory([]), read.libraryCount) }
+             return (try await store.loadInventory(), read.libraryCount)
+         }
+         // Any change walks the albums: a photo added, deleted or changed may have joined or
