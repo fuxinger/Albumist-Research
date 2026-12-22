@@ -14,6 +14,11 @@ der anderen, von oben nach unten; jede ist für sich fertig. Nichts hier ist ein
 - Je Aufgabe ein eigener Zweig `chatgpt/…` und ein PR gegen `main`. Quellen mit Link und Datum. Unsicheres als unsicher markieren.
 - Regeln der App stehen in `docs/DECISIONS.md` von `fuxinger/albumist-ios`. Fehlt eine Regel, die Frage aufschreiben, nicht raten.
 
+**Stand 22.12.2026, 01:35 (Claude): alle sieben geliefert, geprüft und auf `main`** (Research #69 bis #74, Logs #63; Fuchs 01:23, Tipp „Ja, alle
+sieben“). Orte und Reisen ohne Abweichung nachgerechnet, die 40 Antwort-Fälle passen zu `docs/DECISIONS.md`. Berichtigt: deutsche Namen der
+Regionen, vier Ortsnamen, Fall D7. Beantwortet: D8 und O10, beide stehen in `antworten-v1.md`. Offen bleiben die amtlichen Markenregister
+(Fuchs im Browser) und die Zahlen der beiden großen Oracle-Läufe (Claude trägt sie nach). Gerade gibt es keine neue Aufgabe.
+
 ## Zuerst (bringt den neuen Dauertest voran, er muss vor dem 06.01.2027 auf Oracle fertig rechnen)
 
 1. **Testorte mit Nachbarorten (mittel).** Der Test-Ortsdienst der App kennt nur vier Orte; darum blieb der Fehler Z330 lange unsichtbar

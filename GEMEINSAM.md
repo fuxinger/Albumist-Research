@@ -150,10 +150,11 @@ Index und Umzugsprüfung: `register.py index` / `register.py pruefen`. Wortlaut:
 
 ## 3 Was läuft, was ist gestoppt
 
-### 3a App und Claude (pflegt Claude; Stand 22.12.2026, 00:50)
+### 3a App und Claude (pflegt Claude; Stand 22.12.2026, 01:35)
 
 - App: main 9e302ad1 (mit #186, eine Zählung für Reisen, Länder und Städte). Tagesbuild nur für Fuchs läuft (50925747529).
   Es arbeiten Bau, Design und Modellvergleich (E30-97). Oracle: Lauf #102, dann Aufräumen, dann die echten Verläufe.
+  ChatGPTs sieben Lieferungen vom 22.12. sind geprüft und auf main (Stand in der [Liste](handoffs/claude-20261222-AUFGABEN-FUER-CHATGPT.md)).
 - [3a bis 16.12. 16:00 @8deede4](https://github.com/fuxinger/Albumist-Research/blob/8deede4/GEMEINSAM.md).
 
 ### 3b Research und ChatGPT (pflegt ChatGPT)
