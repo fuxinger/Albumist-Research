@@ -1,0 +1,584 @@
+name: A139 Apple, letzter Teil
+
+# Teil 4 von 12 des Apple-Hauptlaufs. GitHub fand dafür dreimal 15 Minuten lang keinen Mac („not acquired by Runner“); dabei lief kein einziger
+# Schritt. Darum bis zu 8 Versuche nacheinander, jeder wartet zuerst, bis die App keinen Mac braucht. Ein neuer Versuch startet nur, wenn bisher kein Mac
+# kam oder das Warten ablief; nach einem Ergebnis oder einem echten Fehler ist Schluss. Schritte wie im eingefrorenen a139-apple.yml.
+on:
+  push:
+    branches: ['claude/project-thread-u1f2hv']
+    paths: ['research/a139/klein/mac-letzter.json']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: a139-apple
+  cancel-in-progress: false
+
+jobs:
+  frei1:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - name: Warten, bis die App keinen Mac braucht
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # frei = drei Prüfungen in Folge (je eine Minute): kein Mac-Auftrag der App wartet und höchstens einer läuft. Fehler gelten als belegt.
+          app=repos/fuxinger/albumist-ios/actions/runs
+          zaehle() {
+            for s in queued in_progress; do
+              liste=$(gh api "$app?status=$s&per_page=50" -q '.workflow_runs[].id') || { echo fehler; continue; }
+              for r in $liste; do
+                gh api "$app/$r/jobs?per_page=100" -q '.jobs[] | select(.status != "completed") | select(.labels | join(",") | test("xcode")) | .status' || echo fehler
+              done
+            done
+          }
+          ruhig=0
+          while [ "$ruhig" -lt 3 ]; do
+            z=$(zaehle 2>&1)
+            wartet=$(grep -cv '^in_progress$\|^$' <<< "$z" || true); laeuft=$(grep -c '^in_progress$' <<< "$z" || true)
+            if [ "$wartet" = 0 ] && [ "$laeuft" -le 1 ]; then ruhig=$((ruhig + 1)); else ruhig=0; fi
+            echo "$(date -u +%T) wartet $wartet, läuft $laeuft, ruhig $ruhig"
+            [ "$ruhig" -ge 3 ] || sleep 60
+          done
+  mac1:
+    needs: frei1
+    if: ${{ always() && needs.frei1.result == 'success' }}
+    runs-on: xcode-27
+    timeout-minutes: 30
+    env:
+      TEIL: 4
+      VON: 12
+      LISTE: bilder.tsv
+    defaults:
+      run:
+        shell: bash
+        working-directory: research/a139/klein
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Werkzeug bauen
+        run: |
+          sudo xcode-select -s /Applications/Xcode_27.2.app
+          sw_vers; sysctl -n machdep.cpu.brand_string hw.ncpu; xcrun swift --version 2>&1 | head -1
+          xcrun swiftc -O -parse-as-library -swift-version 6 -target arm64-apple-macosx26.0 apple_arm.swift -o "$RUNNER_TEMP/apple_arm"
+      - name: Bilder laden
+        run: |
+          python3 -m venv "$RUNNER_TEMP/pil"
+          "$RUNNER_TEMP/pil/bin/pip" install -q pillow==12.3.0
+          awk -v n="$VON" -v k="$TEIL" 'NR == 1 || (NR - 2) % n == k' "$LISTE" > "$RUNNER_TEMP/teil.tsv"
+          "$RUNNER_TEMP/pil/bin/python3" bilder_holen.py "$RUNNER_TEMP/teil.tsv" "$RUNNER_TEMP/bilder" 24
+          # Anker: dieselben 50 Bilder auf jedem Mac, damit Unterschiede zwischen den Macs auffallen
+          "$RUNNER_TEMP/pil/bin/python3" bilder_holen.py kurzbeweis.tsv "$RUNNER_TEMP/anker" 24
+      - name: Rechnen
+        run: |
+          cd "$RUNNER_TEMP"
+          ./apple_arm anker erg/anker 3 0 50
+          ./apple_arm bilder erg/teil 3
+          cp bilder/liste.tsv erg/teil/liste.tsv
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: a139-apple-${{ github.run_id }}-4
+          path: ${{ runner.temp }}/erg
+          retention-days: 90
+          if-no-files-found: ignore
+  frei2:
+    needs: [mac1]
+    if: ${{ always() && !contains(needs.*.result, 'success') && !contains(needs.*.result, 'failure') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - name: Warten, bis die App keinen Mac braucht
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # frei = drei Prüfungen in Folge (je eine Minute): kein Mac-Auftrag der App wartet und höchstens einer läuft. Fehler gelten als belegt.
+          app=repos/fuxinger/albumist-ios/actions/runs
+          zaehle() {
+            for s in queued in_progress; do
+              liste=$(gh api "$app?status=$s&per_page=50" -q '.workflow_runs[].id') || { echo fehler; continue; }
+              for r in $liste; do
+                gh api "$app/$r/jobs?per_page=100" -q '.jobs[] | select(.status != "completed") | select(.labels | join(",") | test("xcode")) | .status' || echo fehler
+              done
+            done
+          }
+          ruhig=0
+          while [ "$ruhig" -lt 3 ]; do
+            z=$(zaehle 2>&1)
+            wartet=$(grep -cv '^in_progress$\|^$' <<< "$z" || true); laeuft=$(grep -c '^in_progress$' <<< "$z" || true)
+            if [ "$wartet" = 0 ] && [ "$laeuft" -le 1 ]; then ruhig=$((ruhig + 1)); else ruhig=0; fi
+            echo "$(date -u +%T) wartet $wartet, läuft $laeuft, ruhig $ruhig"
+            [ "$ruhig" -ge 3 ] || sleep 60
+          done
+  mac2:
+    needs: frei2
+    if: ${{ always() && needs.frei2.result == 'success' }}
+    runs-on: xcode-27
+    timeout-minutes: 30
+    env:
+      TEIL: 4
+      VON: 12
+      LISTE: bilder.tsv
+    defaults:
+      run:
+        shell: bash
+        working-directory: research/a139/klein
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Werkzeug bauen
+        run: |
+          sudo xcode-select -s /Applications/Xcode_27.2.app
+          sw_vers; sysctl -n machdep.cpu.brand_string hw.ncpu; xcrun swift --version 2>&1 | head -1
+          xcrun swiftc -O -parse-as-library -swift-version 6 -target arm64-apple-macosx26.0 apple_arm.swift -o "$RUNNER_TEMP/apple_arm"
+      - name: Bilder laden
+        run: |
+          python3 -m venv "$RUNNER_TEMP/pil"
+          "$RUNNER_TEMP/pil/bin/pip" install -q pillow==12.3.0
+          awk -v n="$VON" -v k="$TEIL" 'NR == 1 || (NR - 2) % n == k' "$LISTE" > "$RUNNER_TEMP/teil.tsv"
+          "$RUNNER_TEMP/pil/bin/python3" bilder_holen.py "$RUNNER_TEMP/teil.tsv" "$RUNNER_TEMP/bilder" 24
+          # Anker: dieselben 50 Bilder auf jedem Mac, damit Unterschiede zwischen den Macs auffallen
+          "$RUNNER_TEMP/pil/bin/python3" bilder_holen.py kurzbeweis.tsv "$RUNNER_TEMP/anker" 24
+      - name: Rechnen
+        run: |
+          cd "$RUNNER_TEMP"
+          ./apple_arm anker erg/anker 3 0 50
+          ./apple_arm bilder erg/teil 3
+          cp bilder/liste.tsv erg/teil/liste.tsv
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: a139-apple-${{ github.run_id }}-4
+          path: ${{ runner.temp }}/erg
+          retention-days: 90
+          if-no-files-found: ignore
+  frei3:
+    needs: [mac1, mac2]
+    if: ${{ always() && !contains(needs.*.result, 'success') && !contains(needs.*.result, 'failure') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - name: Warten, bis die App keinen Mac braucht
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # frei = drei Prüfungen in Folge (je eine Minute): kein Mac-Auftrag der App wartet und höchstens einer läuft. Fehler gelten als belegt.
+          app=repos/fuxinger/albumist-ios/actions/runs
+          zaehle() {
+            for s in queued in_progress; do
+              liste=$(gh api "$app?status=$s&per_page=50" -q '.workflow_runs[].id') || { echo fehler; continue; }
+              for r in $liste; do
+                gh api "$app/$r/jobs?per_page=100" -q '.jobs[] | select(.status != "completed") | select(.labels | join(",") | test("xcode")) | .status' || echo fehler
+              done
+            done
+          }
+          ruhig=0
+          while [ "$ruhig" -lt 3 ]; do
+            z=$(zaehle 2>&1)
+            wartet=$(grep -cv '^in_progress$\|^$' <<< "$z" || true); laeuft=$(grep -c '^in_progress$' <<< "$z" || true)
+            if [ "$wartet" = 0 ] && [ "$laeuft" -le 1 ]; then ruhig=$((ruhig + 1)); else ruhig=0; fi
+            echo "$(date -u +%T) wartet $wartet, läuft $laeuft, ruhig $ruhig"
+            [ "$ruhig" -ge 3 ] || sleep 60
+          done
+  mac3:
+    needs: frei3
+    if: ${{ always() && needs.frei3.result == 'success' }}
+    runs-on: xcode-27
+    timeout-minutes: 30
+    env:
+      TEIL: 4
+      VON: 12
+      LISTE: bilder.tsv
+    defaults:
+      run:
+        shell: bash
+        working-directory: research/a139/klein
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Werkzeug bauen
+        run: |
+          sudo xcode-select -s /Applications/Xcode_27.2.app
+          sw_vers; sysctl -n machdep.cpu.brand_string hw.ncpu; xcrun swift --version 2>&1 | head -1
+          xcrun swiftc -O -parse-as-library -swift-version 6 -target arm64-apple-macosx26.0 apple_arm.swift -o "$RUNNER_TEMP/apple_arm"
+      - name: Bilder laden
+        run: |
+          python3 -m venv "$RUNNER_TEMP/pil"
+          "$RUNNER_TEMP/pil/bin/pip" install -q pillow==12.3.0
+          awk -v n="$VON" -v k="$TEIL" 'NR == 1 || (NR - 2) % n == k' "$LISTE" > "$RUNNER_TEMP/teil.tsv"
+          "$RUNNER_TEMP/pil/bin/python3" bilder_holen.py "$RUNNER_TEMP/teil.tsv" "$RUNNER_TEMP/bilder" 24
+          # Anker: dieselben 50 Bilder auf jedem Mac, damit Unterschiede zwischen den Macs auffallen
+          "$RUNNER_TEMP/pil/bin/python3" bilder_holen.py kurzbeweis.tsv "$RUNNER_TEMP/anker" 24
+      - name: Rechnen
+        run: |
+          cd "$RUNNER_TEMP"
+          ./apple_arm anker erg/anker 3 0 50
+          ./apple_arm bilder erg/teil 3
+          cp bilder/liste.tsv erg/teil/liste.tsv
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: a139-apple-${{ github.run_id }}-4
+          path: ${{ runner.temp }}/erg
+          retention-days: 90
+          if-no-files-found: ignore
+  frei4:
+    needs: [mac1, mac2, mac3]
+    if: ${{ always() && !contains(needs.*.result, 'success') && !contains(needs.*.result, 'failure') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - name: Warten, bis die App keinen Mac braucht
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # frei = drei Prüfungen in Folge (je eine Minute): kein Mac-Auftrag der App wartet und höchstens einer läuft. Fehler gelten als belegt.
+          app=repos/fuxinger/albumist-ios/actions/runs
+          zaehle() {
+            for s in queued in_progress; do
+              liste=$(gh api "$app?status=$s&per_page=50" -q '.workflow_runs[].id') || { echo fehler; continue; }
+              for r in $liste; do
+                gh api "$app/$r/jobs?per_page=100" -q '.jobs[] | select(.status != "completed") | select(.labels | join(",") | test("xcode")) | .status' || echo fehler
+              done
+            done
+          }
+          ruhig=0
+          while [ "$ruhig" -lt 3 ]; do
+            z=$(zaehle 2>&1)
+            wartet=$(grep -cv '^in_progress$\|^$' <<< "$z" || true); laeuft=$(grep -c '^in_progress$' <<< "$z" || true)
+            if [ "$wartet" = 0 ] && [ "$laeuft" -le 1 ]; then ruhig=$((ruhig + 1)); else ruhig=0; fi
+            echo "$(date -u +%T) wartet $wartet, läuft $laeuft, ruhig $ruhig"
+            [ "$ruhig" -ge 3 ] || sleep 60
+          done
+  mac4:
+    needs: frei4
+    if: ${{ always() && needs.frei4.result == 'success' }}
+    runs-on: xcode-27
+    timeout-minutes: 30
+    env:
+      TEIL: 4
+      VON: 12
+      LISTE: bilder.tsv
+    defaults:
+      run:
+        shell: bash
+        working-directory: research/a139/klein
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Werkzeug bauen
+        run: |
+          sudo xcode-select -s /Applications/Xcode_27.2.app
+          sw_vers; sysctl -n machdep.cpu.brand_string hw.ncpu; xcrun swift --version 2>&1 | head -1
+          xcrun swiftc -O -parse-as-library -swift-version 6 -target arm64-apple-macosx26.0 apple_arm.swift -o "$RUNNER_TEMP/apple_arm"
+      - name: Bilder laden
+        run: |
+          python3 -m venv "$RUNNER_TEMP/pil"
+          "$RUNNER_TEMP/pil/bin/pip" install -q pillow==12.3.0
+          awk -v n="$VON" -v k="$TEIL" 'NR == 1 || (NR - 2) % n == k' "$LISTE" > "$RUNNER_TEMP/teil.tsv"
+          "$RUNNER_TEMP/pil/bin/python3" bilder_holen.py "$RUNNER_TEMP/teil.tsv" "$RUNNER_TEMP/bilder" 24
+          # Anker: dieselben 50 Bilder auf jedem Mac, damit Unterschiede zwischen den Macs auffallen
+          "$RUNNER_TEMP/pil/bin/python3" bilder_holen.py kurzbeweis.tsv "$RUNNER_TEMP/anker" 24
+      - name: Rechnen
+        run: |
+          cd "$RUNNER_TEMP"
+          ./apple_arm anker erg/anker 3 0 50
+          ./apple_arm bilder erg/teil 3
+          cp bilder/liste.tsv erg/teil/liste.tsv
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: a139-apple-${{ github.run_id }}-4
+          path: ${{ runner.temp }}/erg
+          retention-days: 90
+          if-no-files-found: ignore
+  frei5:
+    needs: [mac1, mac2, mac3, mac4]
+    if: ${{ always() && !contains(needs.*.result, 'success') && !contains(needs.*.result, 'failure') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - name: Warten, bis die App keinen Mac braucht
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # frei = drei Prüfungen in Folge (je eine Minute): kein Mac-Auftrag der App wartet und höchstens einer läuft. Fehler gelten als belegt.
+          app=repos/fuxinger/albumist-ios/actions/runs
+          zaehle() {
+            for s in queued in_progress; do
+              liste=$(gh api "$app?status=$s&per_page=50" -q '.workflow_runs[].id') || { echo fehler; continue; }
+              for r in $liste; do
+                gh api "$app/$r/jobs?per_page=100" -q '.jobs[] | select(.status != "completed") | select(.labels | join(",") | test("xcode")) | .status' || echo fehler
+              done
+            done
+          }
+          ruhig=0
+          while [ "$ruhig" -lt 3 ]; do
+            z=$(zaehle 2>&1)
+            wartet=$(grep -cv '^in_progress$\|^$' <<< "$z" || true); laeuft=$(grep -c '^in_progress$' <<< "$z" || true)
+            if [ "$wartet" = 0 ] && [ "$laeuft" -le 1 ]; then ruhig=$((ruhig + 1)); else ruhig=0; fi
+            echo "$(date -u +%T) wartet $wartet, läuft $laeuft, ruhig $ruhig"
+            [ "$ruhig" -ge 3 ] || sleep 60
+          done
+  mac5:
+    needs: frei5
+    if: ${{ always() && needs.frei5.result == 'success' }}
+    runs-on: xcode-27
+    timeout-minutes: 30
+    env:
+      TEIL: 4
+      VON: 12
+      LISTE: bilder.tsv
+    defaults:
+      run:
+        shell: bash
+        working-directory: research/a139/klein
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Werkzeug bauen
+        run: |
+          sudo xcode-select -s /Applications/Xcode_27.2.app
+          sw_vers; sysctl -n machdep.cpu.brand_string hw.ncpu; xcrun swift --version 2>&1 | head -1
+          xcrun swiftc -O -parse-as-library -swift-version 6 -target arm64-apple-macosx26.0 apple_arm.swift -o "$RUNNER_TEMP/apple_arm"
+      - name: Bilder laden
+        run: |
+          python3 -m venv "$RUNNER_TEMP/pil"
+          "$RUNNER_TEMP/pil/bin/pip" install -q pillow==12.3.0
+          awk -v n="$VON" -v k="$TEIL" 'NR == 1 || (NR - 2) % n == k' "$LISTE" > "$RUNNER_TEMP/teil.tsv"
+          "$RUNNER_TEMP/pil/bin/python3" bilder_holen.py "$RUNNER_TEMP/teil.tsv" "$RUNNER_TEMP/bilder" 24
+          # Anker: dieselben 50 Bilder auf jedem Mac, damit Unterschiede zwischen den Macs auffallen
+          "$RUNNER_TEMP/pil/bin/python3" bilder_holen.py kurzbeweis.tsv "$RUNNER_TEMP/anker" 24
+      - name: Rechnen
+        run: |
+          cd "$RUNNER_TEMP"
+          ./apple_arm anker erg/anker 3 0 50
+          ./apple_arm bilder erg/teil 3
+          cp bilder/liste.tsv erg/teil/liste.tsv
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: a139-apple-${{ github.run_id }}-4
+          path: ${{ runner.temp }}/erg
+          retention-days: 90
+          if-no-files-found: ignore
+  frei6:
+    needs: [mac1, mac2, mac3, mac4, mac5]
+    if: ${{ always() && !contains(needs.*.result, 'success') && !contains(needs.*.result, 'failure') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - name: Warten, bis die App keinen Mac braucht
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # frei = drei Prüfungen in Folge (je eine Minute): kein Mac-Auftrag der App wartet und höchstens einer läuft. Fehler gelten als belegt.
+          app=repos/fuxinger/albumist-ios/actions/runs
+          zaehle() {
+            for s in queued in_progress; do
+              liste=$(gh api "$app?status=$s&per_page=50" -q '.workflow_runs[].id') || { echo fehler; continue; }
+              for r in $liste; do
+                gh api "$app/$r/jobs?per_page=100" -q '.jobs[] | select(.status != "completed") | select(.labels | join(",") | test("xcode")) | .status' || echo fehler
+              done
+            done
+          }
+          ruhig=0
+          while [ "$ruhig" -lt 3 ]; do
+            z=$(zaehle 2>&1)
+            wartet=$(grep -cv '^in_progress$\|^$' <<< "$z" || true); laeuft=$(grep -c '^in_progress$' <<< "$z" || true)
+            if [ "$wartet" = 0 ] && [ "$laeuft" -le 1 ]; then ruhig=$((ruhig + 1)); else ruhig=0; fi
+            echo "$(date -u +%T) wartet $wartet, läuft $laeuft, ruhig $ruhig"
+            [ "$ruhig" -ge 3 ] || sleep 60
+          done
+  mac6:
+    needs: frei6
+    if: ${{ always() && needs.frei6.result == 'success' }}
+    runs-on: xcode-27
+    timeout-minutes: 30
+    env:
+      TEIL: 4
+      VON: 12
+      LISTE: bilder.tsv
+    defaults:
+      run:
+        shell: bash
+        working-directory: research/a139/klein
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Werkzeug bauen
+        run: |
+          sudo xcode-select -s /Applications/Xcode_27.2.app
+          sw_vers; sysctl -n machdep.cpu.brand_string hw.ncpu; xcrun swift --version 2>&1 | head -1
+          xcrun swiftc -O -parse-as-library -swift-version 6 -target arm64-apple-macosx26.0 apple_arm.swift -o "$RUNNER_TEMP/apple_arm"
+      - name: Bilder laden
+        run: |
+          python3 -m venv "$RUNNER_TEMP/pil"
+          "$RUNNER_TEMP/pil/bin/pip" install -q pillow==12.3.0
+          awk -v n="$VON" -v k="$TEIL" 'NR == 1 || (NR - 2) % n == k' "$LISTE" > "$RUNNER_TEMP/teil.tsv"
+          "$RUNNER_TEMP/pil/bin/python3" bilder_holen.py "$RUNNER_TEMP/teil.tsv" "$RUNNER_TEMP/bilder" 24
+          # Anker: dieselben 50 Bilder auf jedem Mac, damit Unterschiede zwischen den Macs auffallen
+          "$RUNNER_TEMP/pil/bin/python3" bilder_holen.py kurzbeweis.tsv "$RUNNER_TEMP/anker" 24
+      - name: Rechnen
+        run: |
+          cd "$RUNNER_TEMP"
+          ./apple_arm anker erg/anker 3 0 50
+          ./apple_arm bilder erg/teil 3
+          cp bilder/liste.tsv erg/teil/liste.tsv
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: a139-apple-${{ github.run_id }}-4
+          path: ${{ runner.temp }}/erg
+          retention-days: 90
+          if-no-files-found: ignore
+  frei7:
+    needs: [mac1, mac2, mac3, mac4, mac5, mac6]
+    if: ${{ always() && !contains(needs.*.result, 'success') && !contains(needs.*.result, 'failure') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - name: Warten, bis die App keinen Mac braucht
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # frei = drei Prüfungen in Folge (je eine Minute): kein Mac-Auftrag der App wartet und höchstens einer läuft. Fehler gelten als belegt.
+          app=repos/fuxinger/albumist-ios/actions/runs
+          zaehle() {
+            for s in queued in_progress; do
+              liste=$(gh api "$app?status=$s&per_page=50" -q '.workflow_runs[].id') || { echo fehler; continue; }
+              for r in $liste; do
+                gh api "$app/$r/jobs?per_page=100" -q '.jobs[] | select(.status != "completed") | select(.labels | join(",") | test("xcode")) | .status' || echo fehler
+              done
+            done
+          }
+          ruhig=0
+          while [ "$ruhig" -lt 3 ]; do
+            z=$(zaehle 2>&1)
+            wartet=$(grep -cv '^in_progress$\|^$' <<< "$z" || true); laeuft=$(grep -c '^in_progress$' <<< "$z" || true)
+            if [ "$wartet" = 0 ] && [ "$laeuft" -le 1 ]; then ruhig=$((ruhig + 1)); else ruhig=0; fi
+            echo "$(date -u +%T) wartet $wartet, läuft $laeuft, ruhig $ruhig"
+            [ "$ruhig" -ge 3 ] || sleep 60
+          done
+  mac7:
+    needs: frei7
+    if: ${{ always() && needs.frei7.result == 'success' }}
+    runs-on: xcode-27
+    timeout-minutes: 30
+    env:
+      TEIL: 4
+      VON: 12
+      LISTE: bilder.tsv
+    defaults:
+      run:
+        shell: bash
+        working-directory: research/a139/klein
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Werkzeug bauen
+        run: |
+          sudo xcode-select -s /Applications/Xcode_27.2.app
+          sw_vers; sysctl -n machdep.cpu.brand_string hw.ncpu; xcrun swift --version 2>&1 | head -1
+          xcrun swiftc -O -parse-as-library -swift-version 6 -target arm64-apple-macosx26.0 apple_arm.swift -o "$RUNNER_TEMP/apple_arm"
+      - name: Bilder laden
+        run: |
+          python3 -m venv "$RUNNER_TEMP/pil"
+          "$RUNNER_TEMP/pil/bin/pip" install -q pillow==12.3.0
+          awk -v n="$VON" -v k="$TEIL" 'NR == 1 || (NR - 2) % n == k' "$LISTE" > "$RUNNER_TEMP/teil.tsv"
+          "$RUNNER_TEMP/pil/bin/python3" bilder_holen.py "$RUNNER_TEMP/teil.tsv" "$RUNNER_TEMP/bilder" 24
+          # Anker: dieselben 50 Bilder auf jedem Mac, damit Unterschiede zwischen den Macs auffallen
+          "$RUNNER_TEMP/pil/bin/python3" bilder_holen.py kurzbeweis.tsv "$RUNNER_TEMP/anker" 24
+      - name: Rechnen
+        run: |
+          cd "$RUNNER_TEMP"
+          ./apple_arm anker erg/anker 3 0 50
+          ./apple_arm bilder erg/teil 3
+          cp bilder/liste.tsv erg/teil/liste.tsv
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: a139-apple-${{ github.run_id }}-4
+          path: ${{ runner.temp }}/erg
+          retention-days: 90
+          if-no-files-found: ignore
+  frei8:
+    needs: [mac1, mac2, mac3, mac4, mac5, mac6, mac7]
+    if: ${{ always() && !contains(needs.*.result, 'success') && !contains(needs.*.result, 'failure') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - name: Warten, bis die App keinen Mac braucht
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # frei = drei Prüfungen in Folge (je eine Minute): kein Mac-Auftrag der App wartet und höchstens einer läuft. Fehler gelten als belegt.
+          app=repos/fuxinger/albumist-ios/actions/runs
+          zaehle() {
+            for s in queued in_progress; do
+              liste=$(gh api "$app?status=$s&per_page=50" -q '.workflow_runs[].id') || { echo fehler; continue; }
+              for r in $liste; do
+                gh api "$app/$r/jobs?per_page=100" -q '.jobs[] | select(.status != "completed") | select(.labels | join(",") | test("xcode")) | .status' || echo fehler
+              done
+            done
+          }
+          ruhig=0
+          while [ "$ruhig" -lt 3 ]; do
+            z=$(zaehle 2>&1)
+            wartet=$(grep -cv '^in_progress$\|^$' <<< "$z" || true); laeuft=$(grep -c '^in_progress$' <<< "$z" || true)
+            if [ "$wartet" = 0 ] && [ "$laeuft" -le 1 ]; then ruhig=$((ruhig + 1)); else ruhig=0; fi
+            echo "$(date -u +%T) wartet $wartet, läuft $laeuft, ruhig $ruhig"
+            [ "$ruhig" -ge 3 ] || sleep 60
+          done
+  mac8:
+    needs: frei8
+    if: ${{ always() && needs.frei8.result == 'success' }}
+    runs-on: xcode-27
+    timeout-minutes: 30
+    env:
+      TEIL: 4
+      VON: 12
+      LISTE: bilder.tsv
+    defaults:
+      run:
+        shell: bash
+        working-directory: research/a139/klein
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Werkzeug bauen
+        run: |
+          sudo xcode-select -s /Applications/Xcode_27.2.app
+          sw_vers; sysctl -n machdep.cpu.brand_string hw.ncpu; xcrun swift --version 2>&1 | head -1
+          xcrun swiftc -O -parse-as-library -swift-version 6 -target arm64-apple-macosx26.0 apple_arm.swift -o "$RUNNER_TEMP/apple_arm"
+      - name: Bilder laden
+        run: |
+          python3 -m venv "$RUNNER_TEMP/pil"
+          "$RUNNER_TEMP/pil/bin/pip" install -q pillow==12.3.0
+          awk -v n="$VON" -v k="$TEIL" 'NR == 1 || (NR - 2) % n == k' "$LISTE" > "$RUNNER_TEMP/teil.tsv"
+          "$RUNNER_TEMP/pil/bin/python3" bilder_holen.py "$RUNNER_TEMP/teil.tsv" "$RUNNER_TEMP/bilder" 24
+          # Anker: dieselben 50 Bilder auf jedem Mac, damit Unterschiede zwischen den Macs auffallen
+          "$RUNNER_TEMP/pil/bin/python3" bilder_holen.py kurzbeweis.tsv "$RUNNER_TEMP/anker" 24
+      - name: Rechnen
+        run: |
+          cd "$RUNNER_TEMP"
+          ./apple_arm anker erg/anker 3 0 50
+          ./apple_arm bilder erg/teil 3
+          cp bilder/liste.tsv erg/teil/liste.tsv
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: a139-apple-${{ github.run_id }}-4
+          path: ${{ runner.temp }}/erg
+          retention-days: 90
+          if-no-files-found: ignore
