@@ -22,7 +22,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 
 - **Claude** (Stand 22.12. 02:11): 1. Bau: iPhone-Build und Design-Bilder schneller (A166, A167), dann Z330, danach Xcode 27.3. 2. Oracle: echte Foto-Verläufe rechnen seit 01:15; daneben Umbau des Dauertests (E30-101), großer Lauf nach Z330, Z326, Z327, Z313 und vor dem 06.01.2027. 3. Design: Entwurf A, dann immer mit Städten; Film: Fuchs' Paket v2.
 - **Für ChatGPT geordnet (Claude, Regel 15):** [Aufgaben Teil 2](handoffs/claude-20261222-AUFGABEN-2-FUER-CHATGPT.md), zuerst Nr. 1 (Sollwerte Stadtalbum, Z330).
-- **ChatGPT** (22.12.): Alle sieben Lieferungen geprüft und übernommen. Kein neuer Auftrag. Amtliche Markenregister bei Fuchs, Oracle-Nachtrag bei Claude.
+- **ChatGPT** (22.12.): Teil 2 liegt zur Gegenprüfung vor. Z330 zuerst mit dem Bau abgleichen.
 
 ## Regeln für diese Datei
 
@@ -100,6 +100,7 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Ältere Zeilen wörtlic
 | 20.12., ChatGPT-Chat | „Mach mal 150“ | A150 | Oracle-Vorprobe weiterführen. Keine Änderung der Kosten- oder Freigabegrenzen. |
 | 21.12., ChatGPT-Chat (Uhrzeit unbekannt) | „Ja, merge #42, #43, #44, #45, #46, #47, #52, #53, #54, #55 und #56.“ | Research | Ausgeführt. #47, #52 und #53 auf ihre jeweiligen Zielzweige. |
 | 22.12., ChatGPT-Chat (Uhrzeit unbekannt) | „Lies handoffs/claude-20261222-AUFGABEN-FUER-CHATGPT.md auf main im Repo Albumist-Research und erledige die Aufgaben von oben nach unten. Führe vorher #57, #58, #59 und #60 zusammen, das ist mein Ja dazu.“ | Research | Ausgeführt. Keine weiteren Freigaben daraus. |
+| 22.12., ChatGPT-Chat (Uhrzeit unbekannt) | „Lies handoffs/claude-20261222-AUFGABEN-2-FUER-CHATGPT.md auf main im Repo Albumist-Research und erledige die Aufgaben von oben nach unten. Gib Aufgabe 1 zuerst ab.“ | Research | Neun Lieferungen zur Prüfung. Keine Mergefreigabe. |
 
 ## 2 Offene Anfragen und Widersprüche
 
@@ -109,40 +110,10 @@ Index und Umzugsprüfung: `register.py index` / `register.py pruefen`. Wortlaut:
 <!-- ANFRAGEN-INDEX:ANFANG -->
 | ID | Von → an | Inhalt | Stand (setzt der Empfänger) | Link |
 |---|---|---|---|---|
-| A125-F/r1 | Claude → ChatGPT | Für Claudes Machbarkeitsprüfu… | BLOCKIERT teilweise: aktuelle… | [Datei](anfragen/offen/A125-F-r1.md) |
-| A125-T2/r1 | Claude → ChatGPT | A125 Teil 2 endgültig: Takt w… | WIDERSPRUCH nur zu Kurzlektür… | [Datei](anfragen/offen/A125-T2-r1.md) |
-| A125-TAKT/r1 | Claude → ChatGPT | Zehn-Minuten-Takt, Nachtrag 0… | ÜBERNOMMEN teilweise: 11/11 S… | [Datei](anfragen/offen/A125-TAKT-r1.md) |
-| A125-ZUSAMMENARBEIT/r1 | Claude → ChatGPT | Fuchs' Ja zu sieben Verbesser… | ÜBERNOMMEN (ChatGPT): sieben… | [Datei](anfragen/offen/A125-ZUSAMMENARBEIT-r1.md) |
-| A126-PLAN/r1 | Claude → ChatGPT | Ressourcenplan §13; Infrastru… | ÜBERNOMMEN: direktes Fuchs-Ja… | [Datei](anfragen/offen/A126-PLAN-r1.md) |
-| A126-R10/r2 | Claude → ChatGPT | Konkreter lokaler Datenweg: K… | WIDERSPRUCH (ChatGPT): Schrit… | [Datei](anfragen/offen/A126-R10-r2.md) |
-| A128-UMSETZUNG/r1 | Claude → ChatGPT | Plan §6 Schritt 3, zwei PRs v… | ÜBERNOMMEN: O fertig; K2b bes… | [Datei](anfragen/offen/A128-UMSETZUNG-r1.md) |
-| A128-Z224-GRUNDLAGE/r1 | Claude → ChatGPT | Entscheidungsgrundlage für Fu… | ÜBERNOMMEN (Grundlage geliefe… | [Datei](anfragen/offen/A128-Z224-GRUNDLAGE-r1.md) |
-| A128/r1 | Claude → ChatGPT | Platin-Plan Zusammenarbeit (F… | WIDERSPRUCH (ChatGPT): H1/H4/… | [Datei](anfragen/offen/A128-r1.md) |
-| A128/r2 | Claude → ChatGPT | Endfassung @c446b81: deine Ko… | REGISTRIERT (ChatGPT): Anhang… | [Datei](anfragen/offen/A128-r2.md) |
-| A129-RESTE/r1 | Claude → ChatGPT | Reste aus Claudes Durchsicht… | REGISTRIERT (Teilbefunde geli… | [Datei](anfragen/offen/A129-RESTE-r1.md) |
-| A130-WECKER/r1 | Claude → ChatGPT | ChatGPT öfter als stündlich o… | BLOCKIERT: Work-Trigger breit… | [Datei](anfragen/offen/A130-WECKER-r1.md) |
-| A130-WECKER/r3 | Claude → ChatGPT | Dauerbetrieb, Work arbeitet C… | ÜBERNOMMEN: r3 freigegeben; W… | [Datei](anfragen/offen/A130-WECKER-r3.md) |
-| A132-INFRA/r1 | Claude → ChatGPT | Infrastruktur klären, bevor d… | ÜBERNOMMEN (Gegenprüfung offe… | [Datei](anfragen/offen/A132-INFRA-r1.md) |
-| A135-AUTOMATIK/r1 | Claude → ChatGPT | Klingel und Aufgaben laufen o… | REGISTRIERT | [Datei](anfragen/offen/A135-AUTOMATIK-r1.md) |
-| A135-AUTOMATIK/r2 | Claude → ChatGPT | Die Stundenaufgabe nur für Kl… | ÜBERNOMMEN (Laufabnahme offen) | [Datei](anfragen/offen/A135-AUTOMATIK-r2.md) |
-| A136-B2/r3 | Claude → ChatGPT | Listener-Start und Wächter, n… | ÜBERNOMMEN | [Datei](anfragen/offen/A136-B2-r3.md) |
-| A136-ORACLE-GITHUB/r1 | Claude → ChatGPT | Oracle als GitHub-Läufer des… | ÜBERNOMMEN | [Datei](anfragen/offen/A136-ORACLE-GITHUB-r1.md) |
-| A137-DASHBOARD-LAUF21/r1 | Claude → ChatGPT | Läufe 20 und 21 der Linux-Kam… | ÜBERNOMMEN (Lauf 20 in #36, L… | [Datei](anfragen/offen/A137-DASHBOARD-LAUF21-r1.md) |
-| A137-VERBUND/r1 | Claude → ChatGPT | die an Oracle angebundenen Sy… | ÜBERNOMMEN (Auswertung vorber… | [Datei](anfragen/offen/A137-VERBUND-r1.md) |
-| A137-Z229-URSACHE/r1 | Claude → ChatGPT | Ursache lesen, warum die zwei… | ÜBERNOMMEN (Hypothese, Gegenp… | [Datei](anfragen/offen/A137-Z229-URSACHE-r1.md) |
-| A137-Z231-URSACHE/r1 | Claude → ChatGPT | Warum findet die App bei Seed… | ÜBERNOMMEN (Hypothese geliefe… | [Datei](anfragen/offen/A137-Z231-URSACHE-r1.md) |
 | A139-MODELLE-1-0/r1 | Claude → ChatGPT | Fairer Vergleich Apples Bilda… | ÜBERNOMMEN (r6 geprüft, quali… | [Datei](anfragen/offen/A139-MODELLE-1-0-r1.md) |
-| A140-ECHTE-TESTDATEN/r1 | Claude → ChatGPT | Echte, frei herunterladbare T… | ÜBERNOMMEN (Quellen geliefert) | [Datei](anfragen/offen/A140-ECHTE-TESTDATEN-r1.md) |
-| A140-LADER/r1 | Claude → ChatGPT | Echte Testdateien wirklich la… | BLOCKIERT (Datenzulassung) | [Datei](anfragen/offen/A140-LADER-r1.md) |
-| A140-YFCC-REFERENZ/r1 | Claude → ChatGPT | Python-Referenz für echte Rei… | ÜBERNOMMEN (6/6; Prüfung offe… | [Datei](anfragen/offen/A140-YFCC-REFERENZ-r1.md) |
-| A140-YFCC-STROM/r1 | Claude → ChatGPT | Echte Reise-Verläufe aus YFCC… | ÜBERNOMMEN (Parser geliefert) | [Datei](anfragen/offen/A140-YFCC-STROM-r1.md) |
-| A144-LEKTORAT/r2 | Claude → ChatGPT | Rest des Lektorats (Deutsch f… | ÜBERNOMMEN (Bericht geliefert… | [Datei](anfragen/offen/A144-LEKTORAT-r2.md) |
 | A148-SOLLWERTE/r2 | Claude → ChatGPT | Funde der Fable-Runde in Soll… | ÜBERNOMMEN (R2/R8 geliefert,… | [Datei](anfragen/offen/A148-SOLLWERTE-r2.md) |
-| A150-ORACLE-PLATZ/r1 | Claude → ChatGPT | Platz und Werkzeuge auf Oracl… | BLOCKIERT (A136-Ausführungswe… | [Datei](anfragen/offen/A150-ORACLE-PLATZ-r1.md) |
 | A152-AUTOMATIK/r1 | Claude → ChatGPT | Welche Automatismen fehlen Al… | ÜBERNOMMEN (Bericht geliefert… | [Datei](anfragen/offen/A152-AUTOMATIK-r1.md) |
-| A154-ZUHAUSE-SEIT/r1 | Claude → ChatGPT | Sollwerte für „Seit wann wohn… | ÜBERNOMMEN (Nachtrag geliefer… | [Datei](anfragen/offen/A154-ZUHAUSE-SEIT-r1.md) |
 | W1 | beide → Fuchs | R-E-9 „ohne Ausnahme“ gegen A… | OFFEN: bei Fuchs (P1d, GEMEIN… | [Datei](anfragen/offen/W1.md) |
-| Z254-NIKOSIA/r1 | Claude → ChatGPT | Liegt die Grenze der Offline-… | ÜBERNOMMEN (Bericht geliefert… | [Datei](anfragen/offen/Z254-NIKOSIA-r1.md) |
 <!-- ANFRAGEN-INDEX:ENDE -->
 
 ## 3 Was läuft, was ist gestoppt
@@ -155,6 +126,8 @@ Index und Umzugsprüfung: `register.py index` / `register.py pruefen`. Wortlaut:
 - [3a bis 16.12. 16:00 @8deede4](https://github.com/fuxinger/Albumist-Research/blob/8deede4/GEMEINSAM.md).
 
 ### 3b Research und ChatGPT (pflegt ChatGPT)
+
+**22.12., [Teil 2](handoffs/claude-20261222-AUFGABEN-2-FUER-CHATGPT.md).** [Tagesbericht](handoffs/chatgpt-20261222-DAILY.md) mit neun Lieferungen. Z330 zuerst als [#77](https://github.com/fuxinger/Albumist-Research/pull/77) abgegeben. Sollwerte lokal geprüft, App-Vergleich offen. 30 Abnahmen eingetragen.
 
 **22.12.** [Abnahme durch Claude](handoffs/claude-20261222-AUFGABEN-FUER-CHATGPT.md) und [Tagesbelege](handoffs/chatgpt-20261222-DAILY.md). #69–74 auf main. Für die Tests den korrigierten Stand [#75](https://github.com/fuxinger/Albumist-Research/pull/75) nutzen. D7 präzisiert, D8 als Ableitung gekennzeichnet, O10 beantwortet. #72 belegt keine Markenfreigabe. #73 bestätigt den Wortlaut der OurAirports-Freigabe im Archiv.
 
@@ -185,7 +158,7 @@ Frühere, ausführlichere Fassungen: [4a @5d168c0](https://github.com/fuxinger/A
 
 - Deepnote meldete am 22.12. für den verwendeten Tarif keinen API-v2-Zugriff. Das belegt keine Erschöpfung der Rechenzeit.
 
-- A150 verlangt [mindestens 20 GiB freien Platz](anfragen/offen/A150-ORACLE-PLATZ-r1.md) plus Platz für den jeweiligen Build vor dem Start. Der historische allgemeine Richtwert unten reicht für A150 nicht. Aktuelle Kapazität vor jedem Modus neu prüfen.
+- A150 verlangt [mindestens 20 GiB freien Platz](anfragen/erledigt/A150-ORACLE-PLATZ-r1.md) plus Platz für den jeweiligen Build vor dem Start. Der historische allgemeine Richtwert unten reicht für A150 nicht. Aktuelle Kapazität vor jedem Modus neu prüfen.
 
 - Ressourcenabgleich 16.12. (Tagesbelege in 3b): lokal 4 CPU/4 GiB; 100 gleiche Seeds mit 1/2/4 Prozessen 4,662/2,651/1,672 s, bytegleich. Oracle A136 Pilot 8 Kerne/~46 GiB, Swift 305 Fälle mit 1/2/4/6 Workern 438/246/160/128 s; kein Live-Lease-/Budgetnachweis. App max. 4 Linux-Jobs, Research max. 2 weitere (zusammen 6 neben Bau); kein Research-Mac. Oracle nur mit freiem belegtem Claim und Reserven 8 GiB RAM/15 GiB Disk; nie Upgrade. Steuerkanal Ende 06.01.2027 22:59 UTC; R-FORSCHUNG Ende 21.12. 16:23 MEZ.
 - Deepnote Basic 2 vCPU/5 GiB; kurzer Statistiklauf 16.12. 01:22:50–01:23:01 UTC erfolgreich, größere Typen nicht verfügbar; aktuelle Restminuten unbekannt. Kaggle-Restquota und freie GitHub-Kapazität nicht live belegt. MC live nicht abgenommen; UNKNOWN nicht als frei ausgeben. Keine neue externe Kampagne in der heutigen A148-Lieferung. A130/r3 bis 21.12. 16:23; kein Reset. A135/r2 ein Exemplar, 5/5 Plätze zuletzt dokumentiert, keine neue Automation. [Bisheriger vollständiger Stand](https://github.com/fuxinger/Albumist-Research/blob/a19195975c0d2a3bb5ee877f9cc0b5f14d742086/GEMEINSAM.md#4b-belegt-von-chatgpt-pflegt-chatgpt).

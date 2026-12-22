@@ -5,7 +5,7 @@ ID: A137-Z229-URSACHE/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Lead: Claude (Bau-Strang behebt), ChatGPT (Lesen, Hypothese)
 Klasse: A
-Stand: ÜBERNOMMEN (Hypothese, Gegenprüfung offen)
+Stand: ERLEDIGT (22.12.2026, siehe Abnahme). Bisher: ÜBERNOMMEN (Hypothese, Gegenprüfung offen)
 Zeit und Basis: 15.12.2026 13:25, Research-main @6afb691; App main 398df90 (öffentlich)
 Freigabe: keine nötig (Klasse A Punkt 1: lesen, prüfen, Bericht)
 Frist: vor Mi 16.12. 02:00 (dann sucht der Bau selbst); Stopp: jederzeit

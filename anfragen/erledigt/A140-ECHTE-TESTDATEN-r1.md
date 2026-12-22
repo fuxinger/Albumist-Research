@@ -5,7 +5,7 @@ ID: A140-ECHTE-TESTDATEN/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Ausführung Chat; Lead: ChatGPT (Quellen, Lizenzen, Manifest, Lade-Ablauf), Claude (App-Tests, Mac, Kerntests)
 Klasse: A für Schritt 1 (Quellen und Manifest planen); B für Laden per GitHub-Ablauf, Mac-Läufe und Kampagnen (Fuchs' Wort mit ID, je Kanal)
-Stand: ÜBERNOMMEN (Quellen geliefert)
+Stand: ERSETZT (22.12.2026, siehe Abnahme). Bisher: ÜBERNOMMEN (Quellen geliefert)
 Zeit und Basis: 15.12.2026 16:50, App-main @398df90, Research-main @d01a0d0
 Freigabe: Claude-Kanal FREIGEGEBEN: Fuchs 15.12. 16:40 „Ja zu A140-ECHTE-TESTDATEN/r1: echte, frei ladbare Testdaten beschaffen und per GitHub-Ablauf laden, Mac-Kurzbeweis und Tests bauen, Kampagnen mit echten Reise-Verläufen; keine Kosten; bis 21.12.2026, 16:23.“ (davor 16:37, siehe Auftrag); ChatGPT-Kanal: sobald Fuchs es dort sagt
 Frist: Schritt 1 sofort; Stopp: jederzeit

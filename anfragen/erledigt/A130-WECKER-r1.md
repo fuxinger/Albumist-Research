@@ -5,7 +5,7 @@ ID: A130-WECKER/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Lead: ChatGPT
 Klasse: B
-Stand: BLOCKIERT: Work-Trigger breiter als freigegeben; keine Aufgabe eingerichtet
+Stand: ERSETZT (22.12.2026, siehe Abnahme). Bisher: BLOCKIERT: Work-Trigger breiter als freigegeben; keine Aufgabe eingerichtet
 Zeit und Basis: 14.12.2026 20:09, Research-main @76ff48d; Vorschlag auf claude/integration-20261214 @ce5447f (Uhrzeit berichtigt @9377a10)
 Freigabe: Claude-Strang: Karte 14.12. 20:23 „Ja zu A130-WECKER Probe“ auf „Soll ChatGPT über Work bis zu 30-mal pro Stunde selbst arbeiten?“ (Pilot-Ja Claude); ChatGPT-Chat: „Ja zu A130-WECKER Pilot“ fehlt; Text und Block prüfen ist Klasse A
 Frist: Fuchs' nächster Besuch im ChatGPT-Chat; Stopp: jederzeit, auch „STOPP A130“

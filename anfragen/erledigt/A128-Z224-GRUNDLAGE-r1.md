@@ -5,7 +5,7 @@ ID: A128-Z224-GRUNDLAGE/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Lead: Claude (Frage an Fuchs), ChatGPT (Recherche)
 Klasse: A
-Stand: ÜBERNOMMEN (Grundlage geliefert)
+Stand: ERLEDIGT (22.12.2026, siehe Abnahme). Bisher: ÜBERNOMMEN (Grundlage geliefert)
 Zeit und Basis: 15.12.2026 12:00, Research-main @2f631cd; App-PR #140 Kopf c20e269 (Z218/Z219)
 Freigabe: keine nötig (Klasse A Punkt 1: lesen, recherchieren, Bericht)
 Frist: vor dem Merge von App-PR #140 oder kurz danach; Stopp: jederzeit

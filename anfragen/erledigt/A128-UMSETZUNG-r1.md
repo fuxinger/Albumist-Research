@@ -5,7 +5,7 @@ ID: A128-UMSETZUNG/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Lead: Claude
 Klasse: B
-Stand: ÜBERNOMMEN: O fertig; K2b bestanden, Pilot freigegeben; Live-Probe und Startpunkt ausstehend.
+Stand: ERLEDIGT (22.12.2026, siehe Abnahme). Bisher: ÜBERNOMMEN: O fertig; K2b bestanden, Pilot freigegeben; Live-Probe und Startpunkt ausstehend.
 Zeit und Basis: 14.12.2026 18:53 (Umzug A128-O), Research-main @81b0230
 Freigabe: Fuchs' Satz im ChatGPT-Chat (1b, erfasst 16:39) nennt A128-O und A128-K; A128-K zusätzlich erst nach P1 und mit gespeichertem Freigabe-Block samt Pilot-Ja
 Frist: Fuchs' nächster Besuch im ChatGPT-Chat; Stopp: jederzeit

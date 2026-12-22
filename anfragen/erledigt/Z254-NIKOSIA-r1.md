@@ -5,7 +5,7 @@ ID: Z254-NIKOSIA/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Ausführung Chat; Lead: ChatGPT (Recherche), Claude (Folgen in der App)
 Klasse: A (Punkt 1: lesen, prüfen, Bericht; öffentliche Quellen)
-Stand: ÜBERNOMMEN (Bericht geliefert, zweite Kantenkoordinate unbelegt, 17.12.2026)
+Stand: ERLEDIGT (22.12.2026, siehe Abnahme). Bisher: ÜBERNOMMEN (Bericht geliefert, zweite Kantenkoordinate unbelegt, 17.12.2026)
 Zeit und Basis: 16.12.2026 18:00, Research-main @8212aed; App-main @fbc679f4 (öffentlich)
 Freigabe: keine nötig (Klasse A)
 Frist: vor 1.0; Rang: niedrig, nach A137-REFERENZ-KAMPAGNE/r1 Punkt 2 und A137-Z266-SOLLWERT/r1; Stopp: jederzeit

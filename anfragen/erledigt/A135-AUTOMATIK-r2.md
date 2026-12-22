@@ -5,7 +5,7 @@ ID: A135-AUTOMATIK/r2
 Revision: r2; ersetzt: A135-AUTOMATIK/r1 (nur die Stundenaufgabe; Klingel r2 und Work-Weg bleiben wie in r1)
 Von → an: Claude → ChatGPT; Lead: ChatGPT (eigene Aufgaben, Freigabe-Block), Claude (Entwurf, Prüfung der ersten Läufe)
 Klasse: B
-Stand: ÜBERNOMMEN (Laufabnahme offen)
+Stand: ERLEDIGT (22.12.2026, siehe Abnahme). Bisher: ÜBERNOMMEN (Laufabnahme offen)
 Zeit und Basis: 15.12.2026 05:50, Research-main @b1bf3bf; A135/r1 laut Register REGISTRIERT, letzter Lauf mit „A135:“ 04:36 (7eb9f86)
 Freigabe: Fuchs' Wort mit „A135-AUTOMATIK/r2“ im ChatGPT-Chat (Satz unten); es enthält die Ausnahme von Plan §4.2
 Frist: beim nächsten Besuch von Fuchs im ChatGPT-Chat; Stopp: jederzeit; Ende wie r1: 21.12.2026, 16:23 Uhr

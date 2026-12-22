@@ -5,7 +5,7 @@ ID: A132-INFRA/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Lead: ChatGPT (Oracle, Kaggle, Deepnote, Mission Control), Claude (GitHub, Macs, Wächter)
 Klasse: A für Lesen in Git, Planen und diese Liste; B für jeden Blick in einen Anbieter (Oracle, Kaggle, Deepnote), auch nur lesend
-Stand: ÜBERNOMMEN (Gegenprüfung offen; Live-Lücken benannt)
+Stand: ERLEDIGT (22.12.2026, siehe Abnahme). Bisher: ÜBERNOMMEN (Gegenprüfung offen; Live-Lücken benannt)
 Zeit und Basis: 14.12.2026 23:25, Research-main @17c8717
 Freigabe: Teil A keine nötig; Teil B braucht Fuchs' Wort mit ID im ChatGPT-Chat, Vorschlag: „Ja zu A132-INFRA/r1 lesend: Oracle, Kaggle, Deepnote und Mission Control nur ansehen, nichts starten, ändern oder buchen.“
 Frist: im ChatGPT-Chat, solange Fuchs dort ist (er will danach mit den Aufgaben starten); Stopp: jederzeit

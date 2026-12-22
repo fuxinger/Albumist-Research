@@ -5,7 +5,7 @@ ID: A137-DASHBOARD-LAUF21/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Ausführung Work (vorbereitet); Lead: ChatGPT (Dashboard)
 Klasse: A (E30-63: Auswertung fertiger kostenloser Läufe, nur kompakte Ergebnisdateien, eigener Zweig)
-Stand: ÜBERNOMMEN (Lauf 20 in #36, Lauf 21 geliefert, Prüfung offen, 17.12.2026)
+Stand: ERLEDIGT (22.12.2026, siehe Abnahme). Bisher: ÜBERNOMMEN (Lauf 20 in #36, Lauf 21 geliefert, Prüfung offen, 17.12.2026)
 Zeit und Basis: 16.12.2026 17:30, Research-main @8deede4
 Freigabe: keine nötig (E30-63); Fuchs 16.12. 17:17 im Claude-Strang „Noch was für work?“
 Frist: keine; Stopp: jederzeit
