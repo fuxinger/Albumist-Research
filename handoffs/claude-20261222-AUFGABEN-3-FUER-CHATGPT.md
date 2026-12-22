@@ -51,6 +51,18 @@ Eine Aufgabe nach der anderen, von oben nach unten; jede ist für sich fertig. N
    für externe TestFlight-Tester und die Angaben zum Datenschutz lesen. Nur Abweichungen und seit dem 1.12.2026 Geändertes auflisten, je mit Regelnummer und Link.
    Nicht anfassen: die Sätze zur Städte-Frage beim ersten Start; sie ändern sich gerade mit E30-98.
 
+8. **Testfälle für alte, eingescannte Fotos (klein bis mittel, A169, E30-107; ergänzt 22.12.2026, 03:20).** Albumist soll das Datum alter Scans später von selbst
+   vorschlagen. Fuchs: „Die scans habe aber keine prio. Allerdings sollten dafür Tests gemacht werden.“ Regel: Das Datum kommt nur aus einem Aufdruck auf dem Bild oder
+   aus dem Dateinamen; ist es nicht eindeutig, wird es nie geraten. Gebraucht werden erfundene Fälle nur als Text, keine Bilder:
+   a) rund 40 aufgedruckte Daten, so wie Kameras und Labore sie druckten ('98 7 14, 14 7 '98, 7/14/98, 14.07.98, JUL 98, nur ein Jahr, mit Uhrzeit, mit typischen
+   Lesefehlern wie O statt 0), mit öffentlicher Quelle für die Schreibweisen; Soll: genaues Datum, nur Monat, nur Jahr oder „unklar“ (etwa 03 04 98 ohne weiteren Hinweis,
+   unmögliche Tage, Jahre in der Zukunft);
+   b) rund 20 Dateinamen von Scannern und Foto-Apps; Soll wie oben, eine laufende Nummer ist kein Datum;
+   c) rund 15 kleine Mediatheken (nur Zeit, Ort ja oder nein, Aufdruck ja oder nein); Soll: Frage kommt oder nicht. Keine Frage bei normalen Fotos ohne Ort (Party in
+   Innenräumen, Bildschirmfotos, zugeschickte Bilder aus einem Chat), genau eine Frage bei einem Stapel Scans.
+   Fehlt eine Regel, etwa ab wie vielen Bildern gefragt wird, die Frage mit Empfehlung aufschreiben. Ergebnis: `kampagnen/linux/scans-v1.json` mit Beschreibung
+   und Prüfskript.
+
 ## Nicht deine Aufgabe
 
 App-Code, Oberfläche, Film, Oracle-Läufe, Builds, Läufe auf den Macs und alles, was Fuchs' Fotos braucht. Die Auswertung der echten Foto-Verläufe macht Claude.
