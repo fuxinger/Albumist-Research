@@ -1,7 +1,7 @@
 {
-  "version": 1,
+  "version": 2,
   "stand": "2026-12-22",
-  "status": "Vorschlag",
+  "status": "Vorschlag, Nr. 11, 14–17 und 22–24 von Claude korrigiert (22.12.2026)",
   "punkte": [
     {
       "id": 1,
@@ -15,6 +15,11 @@
         "mitLand": "mit",
         "ohneLand": "ohne",
         "ausfall": "wiederholen"
+      },
+      "appKarte": {
+        "land": null,
+        "sicher": false,
+        "umstritten": false
       }
     },
     {
@@ -29,6 +34,11 @@
         "mitLand": "mit",
         "ohneLand": "ohne",
         "ausfall": "wiederholen"
+      },
+      "appKarte": {
+        "land": null,
+        "sicher": false,
+        "umstritten": false
       }
     },
     {
@@ -43,6 +53,11 @@
         "mitLand": "mit",
         "ohneLand": "ohne",
         "ausfall": "wiederholen"
+      },
+      "appKarte": {
+        "land": null,
+        "sicher": false,
+        "umstritten": false
       }
     },
     {
@@ -57,6 +72,11 @@
         "mitLand": "mit",
         "ohneLand": "ohne",
         "ausfall": "wiederholen"
+      },
+      "appKarte": {
+        "land": null,
+        "sicher": false,
+        "umstritten": false
       }
     },
     {
@@ -71,6 +91,11 @@
         "mitLand": "mit",
         "ohneLand": "ohne",
         "ausfall": "wiederholen"
+      },
+      "appKarte": {
+        "land": null,
+        "sicher": false,
+        "umstritten": false
       }
     },
     {
@@ -85,6 +110,11 @@
         "mitLand": "mit",
         "ohneLand": "ohne",
         "ausfall": "wiederholen"
+      },
+      "appKarte": {
+        "land": null,
+        "sicher": false,
+        "umstritten": false
       }
     },
     {
@@ -99,6 +129,11 @@
         "mitLand": "mit",
         "ohneLand": "ohne",
         "ausfall": "wiederholen"
+      },
+      "appKarte": {
+        "land": null,
+        "sicher": false,
+        "umstritten": false
       }
     },
     {
@@ -113,6 +148,11 @@
         "mitLand": "mit",
         "ohneLand": "ohne",
         "ausfall": "wiederholen"
+      },
+      "appKarte": {
+        "land": null,
+        "sicher": false,
+        "umstritten": false
       }
     },
     {
@@ -127,6 +167,11 @@
         "mitLand": "mit",
         "ohneLand": "ohne",
         "ausfall": "wiederholen"
+      },
+      "appKarte": {
+        "land": null,
+        "sicher": false,
+        "umstritten": false
       }
     },
     {
@@ -141,6 +186,11 @@
         "mitLand": "mit",
         "ohneLand": "ohne",
         "ausfall": "wiederholen"
+      },
+      "appKarte": {
+        "land": null,
+        "sicher": false,
+        "umstritten": false
       }
     },
     {
@@ -153,8 +203,13 @@
       "quelle": "https://www.openstreetmap.org/?mlat=51.119&mlon=1.338#map=12/51.119/1.338",
       "soll": {
         "mitLand": "mit",
-        "ohneLand": "wiederholen",
+        "ohneLand": "mit",
         "ausfall": "wiederholen"
+      },
+      "appKarte": {
+        "land": "GB",
+        "sicher": true,
+        "umstritten": false
       }
     },
     {
@@ -169,6 +224,11 @@
         "mitLand": "mit",
         "ohneLand": "wiederholen",
         "ausfall": "wiederholen"
+      },
+      "appKarte": {
+        "land": null,
+        "sicher": false,
+        "umstritten": false
       }
     },
     {
@@ -183,6 +243,11 @@
         "mitLand": "mit",
         "ohneLand": "wiederholen",
         "ausfall": "wiederholen"
+      },
+      "appKarte": {
+        "land": "DE",
+        "sicher": false,
+        "umstritten": false
       }
     },
     {
@@ -195,8 +260,13 @@
       "quelle": "https://www.openstreetmap.org/?mlat=53.544&mlon=9.97#map=12/53.544/9.97",
       "soll": {
         "mitLand": "mit",
-        "ohneLand": "wiederholen",
+        "ohneLand": "mit",
         "ausfall": "wiederholen"
+      },
+      "appKarte": {
+        "land": "DE",
+        "sicher": true,
+        "umstritten": false
       }
     },
     {
@@ -209,8 +279,13 @@
       "quelle": "https://www.openstreetmap.org/?mlat=43.295&mlon=5.374#map=12/43.295/5.374",
       "soll": {
         "mitLand": "mit",
-        "ohneLand": "wiederholen",
+        "ohneLand": "mit",
         "ausfall": "wiederholen"
+      },
+      "appKarte": {
+        "land": "FR",
+        "sicher": true,
+        "umstritten": false
       }
     },
     {
@@ -223,8 +298,13 @@
       "quelle": "https://www.openstreetmap.org/?mlat=54.182&mlon=12.086#map=12/54.182/12.086",
       "soll": {
         "mitLand": "mit",
-        "ohneLand": "wiederholen",
+        "ohneLand": "mit",
         "ausfall": "wiederholen"
+      },
+      "appKarte": {
+        "land": "DE",
+        "sicher": true,
+        "umstritten": false
       }
     },
     {
@@ -237,8 +317,13 @@
       "quelle": "https://www.openstreetmap.org/?mlat=41.141&mlon=-8.678#map=12/41.141/-8.678",
       "soll": {
         "mitLand": "mit",
-        "ohneLand": "wiederholen",
+        "ohneLand": "mit",
         "ausfall": "wiederholen"
+      },
+      "appKarte": {
+        "land": "PT",
+        "sicher": true,
+        "umstritten": false
       }
     },
     {
@@ -253,6 +338,11 @@
         "mitLand": "mit",
         "ohneLand": "wiederholen",
         "ausfall": "wiederholen"
+      },
+      "appKarte": {
+        "land": null,
+        "sicher": false,
+        "umstritten": false
       }
     },
     {
@@ -267,6 +357,11 @@
         "mitLand": "mit",
         "ohneLand": "wiederholen",
         "ausfall": "wiederholen"
+      },
+      "appKarte": {
+        "land": null,
+        "sicher": false,
+        "umstritten": false
       }
     },
     {
@@ -281,6 +376,11 @@
         "mitLand": "mit",
         "ohneLand": "wiederholen",
         "ausfall": "wiederholen"
+      },
+      "appKarte": {
+        "land": "DE",
+        "sicher": false,
+        "umstritten": false
       }
     },
     {
@@ -295,6 +395,11 @@
         "mitLand": "mit",
         "ohneLand": "wiederholen",
         "ausfall": "wiederholen"
+      },
+      "appKarte": {
+        "land": "FR",
+        "sicher": false,
+        "umstritten": false
       }
     },
     {
@@ -307,8 +412,13 @@
       "quelle": "https://www.openstreetmap.org/?mlat=43.6&mlon=-78.5#map=12/43.6/-78.5",
       "soll": {
         "mitLand": "mit",
-        "ohneLand": "wiederholen",
+        "ohneLand": "mit",
         "ausfall": "wiederholen"
+      },
+      "appKarte": {
+        "land": "US",
+        "sicher": true,
+        "umstritten": false
       }
     },
     {
@@ -321,8 +431,13 @@
       "quelle": "https://www.openstreetmap.org/?mlat=-89&mlon=0#map=12/-89/0",
       "soll": {
         "mitLand": "mit",
-        "ohneLand": "wiederholen",
+        "ohneLand": "mit",
         "ausfall": "wiederholen"
+      },
+      "appKarte": {
+        "land": "AQ",
+        "sicher": true,
+        "umstritten": false
       }
     },
     {
@@ -335,8 +450,13 @@
       "quelle": "https://www.openstreetmap.org/?mlat=-79&mlon=160#map=12/-79/160",
       "soll": {
         "mitLand": "mit",
-        "ohneLand": "wiederholen",
+        "ohneLand": "mit",
         "ausfall": "wiederholen"
+      },
+      "appKarte": {
+        "land": "AQ",
+        "sicher": true,
+        "umstritten": false
       }
     },
     {
@@ -351,6 +471,11 @@
         "mitLand": "unsicher",
         "ohneLand": "unsicher",
         "ausfall": "wiederholen"
+      },
+      "appKarte": {
+        "land": null,
+        "sicher": true,
+        "umstritten": true
       }
     },
     {
@@ -365,6 +490,11 @@
         "mitLand": "unsicher",
         "ohneLand": "unsicher",
         "ausfall": "wiederholen"
+      },
+      "appKarte": {
+        "land": null,
+        "sicher": true,
+        "umstritten": true
       }
     },
     {
@@ -379,6 +509,11 @@
         "mitLand": "unsicher",
         "ohneLand": "unsicher",
         "ausfall": "wiederholen"
+      },
+      "appKarte": {
+        "land": null,
+        "sicher": true,
+        "umstritten": true
       }
     },
     {
@@ -393,6 +528,11 @@
         "mitLand": "unsicher",
         "ohneLand": "unsicher",
         "ausfall": "wiederholen"
+      },
+      "appKarte": {
+        "land": null,
+        "sicher": true,
+        "umstritten": true
       }
     },
     {
@@ -407,6 +547,11 @@
         "mitLand": "unsicher",
         "ohneLand": "unsicher",
         "ausfall": "wiederholen"
+      },
+      "appKarte": {
+        "land": null,
+        "sicher": true,
+        "umstritten": true
       }
     },
     {
@@ -421,6 +566,11 @@
         "mitLand": "unsicher",
         "ohneLand": "unsicher",
         "ausfall": "wiederholen"
+      },
+      "appKarte": {
+        "land": null,
+        "sicher": true,
+        "umstritten": true
       }
     }
   ]

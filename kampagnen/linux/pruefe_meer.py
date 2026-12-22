@@ -17,8 +17,13 @@ def check(rows):
         special=i>=25
         if i<=10 and p['karte']!='Lücke':
             raise ValueError(f"{i}: Wasserprobe")
+        karte=p['appKarte']
+        if karte['umstritten']!=special or (i<=10 and (karte['land'] or karte['sicher'])):
+            raise ValueError(f"{i}: Karte der App")
+        # Kennt die Karte der App das Land sicher, gilt sie auch ohne Land in der Antwort (PlaceResolution.merge).
+        sicher=bool(karte['land'] and karte['sicher'])
         expected={'mitLand':'unsicher' if special else 'mit',
-                  'ohneLand':'ohne' if i<=10 else 'unsicher' if special else 'wiederholen',
+                  'ohneLand':'ohne' if i<=10 else 'unsicher' if special else 'mit' if sicher else 'wiederholen',
                   'ausfall':'wiederholen'}
         if p['soll']!=expected:
             raise ValueError(f"{i}: erwartet {expected}, erhalten {p['soll']}")

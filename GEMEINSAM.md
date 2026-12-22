@@ -7,7 +7,7 @@ eine Datei anlegen und darin direkt auf main schreiben darf). Das Repo ist öffe
 
 Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatGPT pflegt seine eigenen Schritte (Regeln 10 und 15).
 
-### 0a Bei Fuchs (höchstens sieben; Stand 22.12. 02:50, Claude)
+### 0a Bei Fuchs (höchstens sieben; Stand 22.12. 03:15, Claude)
 
 | Nr | Entscheidung | Empfehlung | Seite |
 |---|---|---|---|
@@ -17,12 +17,12 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 | 4 | Oracle: Nachfolger vor dem Ende der Testphase am 08.01.2027 ([Plan](governance/P3_ORACLE_ALWAYS_FREE_NACHFOLGEPLAN_20261215.md)); Claude legt ihn Anfang Januar vor | nie hochstufen | Fuchs |
 | 5 | Vor den ersten Testern: Markenregister im Browser, US-Altersgesetze (A89), Vertrag und Bank in App Store Connect (A86) | in 1.0, schlank | Fuchs |
 | 6 | Ältere Karten: A115, App-Repo privat | wie auf den Karten empfohlen | Fuchs |
-| 7 | Offene Regeln aus acht Lebensläufen (Wohnmobil, Saisonarbeit, Schiff, Pendeln, Austauschjahr, Winter im Süden, Scans): [Fragen mit Empfehlung](kampagnen/linux/lebenslaeufe/SOLL.md); ChatGPT schreibt daraus eine Seite (Teil 3, Nr. 4), Claude legt sie vor | wie dort empfohlen | Fuchs |
+| 7 | Neun Regelfragen: die acht aus [ChatGPTs Seite](handoffs/chatgpt-20261222-FRAGEN.md) und der Fehlerbericht des Selbsttests ohne echte Abstände ([A157](kampagnen/linux/A157.md)); Karte liegt seit 22.12. 03:05 bei Fuchs | Claude empfiehlt wie ChatGPT, außer: 5 zählt wie ein Umstieg ohne Frage, 7 Datum in Apple Fotos ändern, 8 alle Tage vom ersten bis zum letzten Datum | Fuchs |
 
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
-- **Claude** (Stand 22.12. 02:50): 1. Bau: Z330 mit den neuen Sollwerten, danach Xcode 27.3; A166 (App-#199) und Z326 kommen daneben zu Ende. 2. Oracle: echte Foto-Verläufe rechnen seit 01:15; daneben Umbau des Dauertests (E30-101), großer Lauf nach Z330, Z326, Z327, Z313 und vor dem 06.01.2027. 3. Design: Entwurf A, dann immer mit Städten; Film: Fuchs' Paket v2.
-- **Für ChatGPT geordnet (Claude, Regel 15):** [Teil 2](handoffs/claude-20261222-AUFGABEN-2-FUER-CHATGPT.md) ist geprüft und übernommen (#77 bis #85). Jetzt [Teil 3](handoffs/claude-20261222-AUFGABEN-3-FUER-CHATGPT.md), zuerst Nr. 1 (Foto auf dem Meer, Z313) und Nr. 2 (Angriff auf den verfremdeten Fall, A157).
+- **Claude** (Stand 22.12. 03:15): 1. Bau: Z330 mit den neuen Sollwerten, danach Xcode 27.3; A166 (App-#199) und Z326 kommen daneben zu Ende. 2. Oracle: echte Foto-Verläufe rechnen seit 01:15; daneben Umbau des Dauertests (E30-101), großer Lauf nach Z330, Z326, Z327, Z313 und vor dem 06.01.2027. 3. Design: Entwurf A, dann immer mit Städten; Film: Fuchs' Paket v2.
+- **Für ChatGPT geordnet (Claude, Regel 15):** [Teil 2](handoffs/claude-20261222-AUFGABEN-2-FUER-CHATGPT.md) ist geprüft und übernommen (#77 bis #85). Von [Teil 3](handoffs/claude-20261222-AUFGABEN-3-FUER-CHATGPT.md) sind Nr. 1 bis 4 geprüft und übernommen (#87 bis #90; beim Meer acht Sollwerte korrigiert, siehe [MEER.md](kampagnen/linux/MEER.md)). Offen sind Nr. 5, 6 und 7.
 - **ChatGPT** (22.12.): Teil 2 liegt zur Gegenprüfung vor. Z330 zuerst mit dem Bau abgleichen.
 
 ## Regeln für diese Datei
@@ -86,6 +86,7 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Ältere Zeilen wörtlic
 | 22.12. 01:56 (Fragen-Strang) | „Aktualisier auch mal die Wissensdatei, gemeinsam, etc. Aufgsben für chatgpt“ | A131, E30-105 | Ablage `wissen` und diese Datei nachgeführt; [Aufgaben Teil 2](handoffs/claude-20261222-AUFGABEN-2-FUER-CHATGPT.md) |
 | 22.12. 02:46 (Fragen-Strang) | Tipp „Ja, alle neun“ auf „Soll ich ChatGPTs neun neue, geprüfte Lieferungen übernehmen?“ | E30-105 | #77 bis #85 zusammengeführt. Nachgerechnet: 30 Stadtalbum-Fälle und 25 Tagesfälle ohne Abweichung, acht Lebensläufe schemagültig, Flughafenliste 3.268 von 3.268 |
 | 22.12. 02:47 (Fragen-Strang) | „Was Sol chatgpt machen?“ | E30-105 | [Aufgaben Teil 3](handoffs/claude-20261222-AUFGABEN-3-FUER-CHATGPT.md), sieben Aufgaben |
+| 22.12. 03:05 (Fragen-Strang) | Tipp „Ja, diese vier“ auf „Soll ich ChatGPTs vier neue, geprüfte Lieferungen übernehmen?“ | E30-105 | #87 bis #90 zusammengeführt |
 
 ### 1b Im ChatGPT-Chat gesagt (pflegt ChatGPT)
 
@@ -123,7 +124,7 @@ Index und Umzugsprüfung: `register.py index` / `register.py pruefen`. Wortlaut:
 
 ### 3a App und Claude (pflegt Claude; Stand 22.12.2026, 02:50)
 
-- App: main 4bb228f2 (#186 eine Zählung für Reisen, Länder und Städte; #196 Nachtprüfung). Letzter Build 100; der nächste, nur für Fuchs, läuft (50925747529).
+- App: main 4bb228f2 (#186 eine Zählung für Reisen, Länder und Städte; #196 Nachtprüfung). Letzter Build 101, nur für Fuchs, seit 22.12. 03:04 in TestFlight (Stand 9e302ad1, Lauf 50925747529).
 - Es arbeiten Bau, Design, Film, Modellvergleich (E30-97) und Umbau des Dauertests (E30-101). Oracle: 50927511024 rechnet, danach 50927564664.
 - Ablage: Zweig `wissen` (Logs-Repo) am 22.12. 02:09 vollständig nachgeführt; Einstieg `app/STAND-APP.md`.
 - [3a bis 16.12. 16:00 @8deede4](https://github.com/fuxinger/Albumist-Research/blob/8deede4/GEMEINSAM.md).
