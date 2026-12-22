@@ -27,8 +27,8 @@
 |D4 A seit 2018, genau ein Jahr B|A bestätigen|2018 vorgeschlagen, Grenze eingeschlossen|
 |D5 A seit 2018, 13 Monate B bis Juli 2023|A bestätigen|Rückkehr Juli 2023 vorgeschlagen|
 |D6 A seit 2018, drei Jahre B bis Juni 2025|A bestätigen|Juni 2025 vorgeschlagen|
-|D7 Wenige A-Fotos, B in mehr Kalendermonaten, letzte B-Phase endet August 2023|A wählen|Im Zweifel späterer Termin August 2023, Jahr einstellbar|
-|D8 Gleich viele Monate A und B, unklare Vorgeschichte|A wählen|Frage: Welches Datum gewinnt ohne Monatsmehrheit? E30-89 legt diesen Gleichstand nicht fest.|
+|D7 Wenige A-Fotos, B in mindestens drei Kalendermonaten mehr als A und über ein Jahr lang, letzte B-Phase endet August 2023|A wählen|Im Zweifel späterer Termin August 2023, Jahr einstellbar|
+|D8 Gleich viele Monate A und B, unklare Vorgeschichte|A wählen|Erster Einzug, sichtbar und änderbar: E30-89 greift erst bei „mehr Kalendermonaten“, sonst gelten E30-77 und E30-83. Abgeleitet (Claude 22.12.2026), im Test nur melden|
 |D9 April 2022 Urlaub in A|März 2022 → Juni 2022|April liegt danach vor Wohnbeginn und zählt als Reise|
 |D10 April 2022 Alltag in A|Juni 2022 → Januar 2022|April liegt danach im Wohnzeitraum, keine Reise allein wegen A|
 
@@ -45,7 +45,7 @@
 |O7 Vier getrennte längere Urlaube in A binnen zehn Monaten|Nein|Urlaube bleiben Reisen|
 |O8 Vierter längerer A-Aufenthalt binnen zehn Monaten als Teil einer Rundreise|Ja|Vierter Aufenthalt zählt für Rückfrage, bestätigter häufiger Ort nicht als eigene Reise mitzählen|
 |O9 Vier längere Urlaube, kein Pendeln|Nein → Ja, hier öfter|Nach Korrektur Ort statt eigenständiger A-Reisen in der Reisezahl|
-|O10 Gleiche Lage, Irrtum beim Bestätigen|Ja → Nein|Urlaube wieder als Reisen bewerten. Frage: Wo wird die frühere Antwort widerrufen?|
+|O10 Gleiche Lage, Irrtum beim Bestätigen|Ja → Nein|Urlaube wieder als Reisen bewerten. Widerruf: Einstellungen, „Dein Zuhause“, „Andere Orte“, Entfernen, „Als Reisen zeigen“ (Claude 22.12.2026)|
 
 ## Werkstatt · I07 Z. 33 und Z. 89–91, E30-91 R3/R17, E30-92 T1-F7
 
