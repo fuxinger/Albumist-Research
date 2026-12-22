@@ -21,8 +21,8 @@ EXPORT_TEST = 'Tests/AlbumistEngineTests/OutcomeExportTests.swift'
 ANALYSE = 'Tests/AlbumistEngineTests/LibraryPropertyTests.swift'
 PIPELINE = 'Sources/AlbumistEngine/AnalysisPipeline.swift'
 # outcome_compare.py @7938096 und der gemeinsame lifecycle_compare.py, den er lädt (OUTCOME-COMPARE.md).
-VERGLEICH_BLOBS = {'outcome_compare.py': '7e8b404562a03517a59ab8df67ea4a808378e8ab',
-                   'lifecycle_compare.py': 'be1b72d8cf619af7f9e6e3c47c6156f0e86d7d39'}
+VERGLEICH_BLOBS = {'outcome_compare.py': '22ccdbfdca1704f27f48ff3f9a5cbc991ba70bca',
+                   'lifecycle_compare.py': '79c1bcf8a076a75fb7a93bfa945fe54686fc025b'}
 MODI = ('repeat', 'permutation', 'timezone', 'append', 'delete', 'resume')
 ZONEN = ('Asia/Tokyo', 'America/Los_Angeles', 'Pacific/Kiritimati', 'Pacific/Pago_Pago')
 PAUSEN = 60  # LibraryPropertyTests.maximumRuns
@@ -34,6 +34,7 @@ WEG_FELDER = {'repeat': {'later_seconds'}, 'permutation': {'asset_order', 'album
 UHR_FELDER = ('clock_start', 'clock_end', 'time_start', 'time_end')
 SPRACHE = {'german': 'de'}  # OrganizationSettings.TitleLanguage, wie die App sie speichert
 GEOCODER = 'geocoder: FakeGeocoder()'
+GEOCODER_VORGABE = 'geocoder: any ReverseGeocoding = FakeGeocoder()'
 WELT = 'typealias Analysis = LibraryPropertyTests.Analysis'
 
 
@@ -55,8 +56,13 @@ def pause_stunde(app: Path) -> int:
 
 
 def welt_belegt(app: Path) -> bool:
-    """Beide Seiten laufen in der Welt der Eigenschaftstests, und die fragt nur den Test-Geocoder."""
-    return ((app / ANALYSE).read_text().count(GEOCODER) == 1 and WELT in (app / EXPORT_TEST).read_text())
+    """Beide Seiten laufen in der Welt der Eigenschaftstests, und die fragt nur den Test-Geocoder: fest eingetragen wie
+    bis 17.12.2026 oder seither als Vorgabe, die kein Teil dieses Exports überschreibt."""
+    quelle, export = (app / ANALYSE).read_text(), app / EXPORT_TEST
+    teile = [d.read_text() for d in sorted(export.parent.glob(export.stem + '*.swift'))]
+    vorgabe = (quelle.count(GEOCODER_VORGABE) == 1 and quelle.count('geocoder: geocoder,') == 1
+               and not any('geocoder:' in t for t in teile))
+    return (quelle.count(GEOCODER) == 1 or vorgabe) and WELT in export.read_text()
 
 
 def weg_pruefen(fixture: dict, weg: dict, modus: str, commit: str, stunde: int):
@@ -346,7 +352,7 @@ def main(argv=None) -> int:
             'zaehlung': zaehlung}
     (a.out / 'lauf.json').write_bytes(lz.kanonisch(lauf) + b'\n')
     print(json.dumps({'zaehlung': zaehlung, 'swift': laeufe}, ensure_ascii=False))
-    return 0 if gut and zaehlung and set(zaehlung) <= {'PASS', 'NICHT_IM_VERTRAG'} else 1
+    return 0 if lz.bestanden(gut, zaehlung) else 1
 
 
 if __name__ == '__main__':

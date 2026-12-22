@@ -65,12 +65,13 @@ class Heimuhr(unittest.TestCase):
 
 
 class Kontext(unittest.TestCase):
-    APP = {'kopf': 'a' * 40, 'kopf_gleich': True, 'sauber': True, 'kern_fuenf': True, 'export_test': True}
+    APP = {'kopf': 'a' * 40, 'kopf_gleich': True, 'sauber': True, 'kern_fuenf': True, 'album_fuenf': True,
+           'export_test': True}
     ZEILE = {'case': 'fall', 'input_sha256': 'c' * 64, 'actions_sha256': 'd' * 64}
 
-    def kontext(self, app=None, bau_ok=True, heime=(HEIM,)):
+    def kontext(self, app=None, bau_ok=True, heime=(HEIM,), vorschlaege=False):
         return g.kontext(self.ZEILE, 'a' * 40, b'{"x":1}', {'assets': [foto('h', 0)]},
-                         {'confirmed_home_locations': list(heime)}, app or self.APP, bau_ok)
+                         {'confirmed_home_locations': list(heime)}, app or self.APP, bau_ok, vorschlaege)
 
     def test_bindung_an_eingabe_und_export(self):
         k = self.kontext()
@@ -85,10 +86,14 @@ class Kontext(unittest.TestCase):
         self.assertEqual(set(f), set('build_verified input_replayed clock_geocoder_controlled home_context_controlled '
                                      'classification_complete core_scope_complete core_config_five '
                                      'proposal_scope_complete r2_active shared_actor_controlled'.split()))
-        self.assertFalse(f['proposal_scope_complete'] or f['r2_active'] or f['shared_actor_controlled'])
+        self.assertFalse(f['proposal_scope_complete'] or f['shared_actor_controlled'])
         self.assertTrue(all(f[k] for k in ('build_verified', 'input_replayed', 'clock_geocoder_controlled',
                                            'home_context_controlled', 'classification_complete', 'core_scope_complete',
-                                           'core_config_five')))
+                                           'core_config_five', 'r2_active')))
+
+    def test_alben_nur_mit_der_ganzen_analyse_und_der_schwelle_im_quelltext(self):
+        self.assertTrue(self.kontext(vorschlaege=True)['flags']['proposal_scope_complete'])
+        self.assertFalse(self.kontext(app=dict(self.APP, album_fuenf=False))['flags']['r2_active'])
 
     def test_fremder_stand_oder_roter_bau_ist_nicht_belegt(self):
         self.assertFalse(self.kontext(app=dict(self.APP, kopf_gleich=False))['flags']['build_verified'])
@@ -96,6 +101,41 @@ class Kontext(unittest.TestCase):
         self.assertFalse(self.kontext(bau_ok=False)['flags']['build_verified'])
         self.assertFalse(self.kontext(app=dict(self.APP, kern_fuenf=False))['flags']['core_config_five'])
         self.assertFalse(self.kontext(heime=(HEIM, HEIM))['flags']['home_context_controlled'])
+
+
+class Alben(unittest.TestCase):
+    KERN = g.kanonisch({'core_trips': [['a', 'b']], 'place_proposals': None, 'trip_proposals': None})
+    WELT = {'proposals': [{'kind': 'trip', 'members': ['a', 'b']}, {'kind': 'trip', 'members': []},
+                          {'kind': 'placeCollection(AlbumistCore.PlaceLevel.locality)', 'members': ['a']},
+                          {'kind': 'frequentPlace', 'members': ['c']},
+                          {'kind': 'chronology(AlbumistCore.ChronologyGranularity.month)', 'members': ['a', 'b', 'c']}]}
+
+    def test_vorschlaege_ergaenzen_die_erkennung(self):
+        roh, mit = g.vorschlaege_ergaenzen(self.KERN, self.WELT, [])
+        self.assertTrue(mit)
+        self.assertEqual(json.loads(roh), {'core_trips': [['a', 'b']], 'trip_proposals': [['a', 'b']],
+                                           'place_proposals': [['a'], ['c']]})
+
+    def test_gestoerte_oder_fehlende_analyse_bleibt_ungemessen(self):
+        self.assertEqual(g.vorschlaege_ergaenzen(self.KERN, self.WELT, ['PAUSIERT']), (self.KERN, False))
+        self.assertEqual(g.vorschlaege_ergaenzen(self.KERN, None, []), (self.KERN, False))
+
+    def test_auch_die_ganze_analyse_bekommt_keine_wahrheit(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            panel, ziel = Path(tmp) / 'panel', Path(tmp) / 'welten'
+            dateien = {'reference': {'assets': [], 'truth': {'home_assets': ['h']}, 'provenance': {'seed': '0'}},
+                       'actions': {'confirmed_home_locations': [HEIM]}, 'input': {'test_clock': '2025-01-01T00:00:00Z'}}
+            for ordner, inhalt in dateien.items():
+                (panel / ordner).mkdir(parents=True)
+                (panel / ordner / 'fall.json').write_bytes(g.kanonisch(inhalt))
+            pin = g.sha256((panel / 'reference' / 'fall.json').read_bytes())
+            satz = g.welten_schreiben(panel, {'cases': [{'case': 'fall', 'fixture_sha256': pin}]}, ziel)
+            self.assertEqual(json.loads((ziel / 'fixtures' / 'fall.json').read_bytes()), {'assets': []})
+            zeile = json.loads((ziel / 'manifest.json').read_bytes())
+            self.assertEqual((zeile['clock'], zeile['cases'][0]['confirmed_home']), ('2025-01-01T00:00:00Z', HEIM))
+            self.assertEqual(satz['uhr'], '2025-01-01T00:00:00Z')
+            with self.assertRaisesRegex(g.Abbruch, 'DATEI_PIN:reference/fall'):
+                g.welten_schreiben(panel, {'cases': [{'case': 'fall', 'fixture_sha256': 'e' * 64}]}, Path(tmp) / 'zwei')
 
 
 if __name__ == '__main__':

@@ -2,13 +2,14 @@
 """Tests für alben.py (A148 G6: eigene Alben des Nutzers durch die App), ohne Swift.
 
 Die Spuren sind erfunden: so, wie `AlbumWorldExportTests` sie schreibt, wenn die App alles richtig macht, oder gezielt
-falsch. ChatGPTs Code kommt von den gepinnten Commits (git archive, wie test_welten.py). Aufruf:
+falsch. Die Referenz kommt aus dem Ordner daneben (`kampagnen/referenz-v2`, seit A177 auf main). Aufruf:
 `python3 -I -m unittest discover -s kampagnen/referenz-v2-swift -p 'test_alben.py'`.
 """
 import copy
 import importlib.util
 import json
 from pathlib import Path
+import shutil
 import sys
 import tempfile
 import unittest
@@ -25,7 +26,9 @@ def setUpModule():
     global A, M, ORDNER
     ORDNER = tempfile.TemporaryDirectory()
     ziel = Path(ORDNER.name)
-    v2, v1 = tw.auspacken(ziel, '3258cccacfd3f76e3dade930f87e04e4fa9efacd', tw.V2[1]), tw.auspacken(ziel, *tw.V1)
+    # Seit A177 liegt die Referenz mit ihren beiden alten Modulen daneben; eine Kopie, damit nichts in den Ordner schreibt.
+    v2 = Path(shutil.copytree(HIER.parent / 'referenz-v2', ziel / 'referenz-v2'))
+    v1 = v2 / 'v1'
     spec = importlib.util.spec_from_file_location('alben', HIER / 'alben.py')
     A = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(A)

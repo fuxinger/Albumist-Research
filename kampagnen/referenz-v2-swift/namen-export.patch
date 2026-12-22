@@ -1,0 +1,93 @@
+diff --git a/Tests/AlbumistEngineTests/AlbumNameOfferTests.swift b/Tests/AlbumistEngineTests/AlbumNameOfferTests.swift
+new file mode 100644
+index 0000000..57fcd2b
+--- /dev/null
++++ b/Tests/AlbumistEngineTests/AlbumNameOfferTests.swift
+@@ -0,0 +1,87 @@
++import Foundation
++import Testing
++@testable import AlbumistEngine
++import AlbumistCore
++import AlbumistTestSupport
++
++/// A177: what Albumist offers by itself for a trip whose name an album of the user already has (E30-90 (16), E30-92 T3).
++/// The six album worlds of `AlbumWorldExportTests` cannot show it: there the user's own choice is carried out, and the
++/// app's name for the trip is not the name of the world's album. So every world is analysed twice: once to read the
++/// app's name for the trip, then with the album `s-existing` renamed to exactly that name. For every case it writes
++/// `<case>.json` (`a177-name-offer/1`): the app's own recommendation (`ProposalDecision.recommended`), as the plan of
++/// "Übernehmen" would carry it out, before anything is changed. Which offer the rules want says the harness (Research
++/// `kampagnen/referenz-v2-swift/namen.py`), not this test. Synthetic data only.
++@Suite("Album name offer export (A177)")
++struct AlbumNameOfferTests {
++    typealias Worlds = AlbumWorldExportTests
++    static let environment = ProcessInfo.processInfo.environment
++    static let input = environment["ALBUMIST_NAMEOFFER_IN"].map { URL(fileURLWithPath: $0) }
++    static let output = environment["ALBUMIST_NAMEOFFER_OUT"].map { URL(fileURLWithPath: $0) }
++
++    @Test(.enabled(if: input != nil && output != nil))
++    func exportOffers() async throws {
++        let root = try #require(Self.input), out = try #require(Self.output)
++        let commit = try #require(Self.environment["ALBUMIST_NAMEOFFER_APP_COMMIT"])
++        try #require(commit.count == 40 && commit.allSatisfy(\.isHexDigit), "ALBUMIST_NAMEOFFER_APP_COMMIT: a full commit")
++        let manifest = try WorldExportTests.decode(Worlds.Manifest.self, Data(contentsOf: root.appendingPathComponent("manifest.json")))
++        try #require(manifest.schema == "a148-album-manifest/1")
++        let clock = try #require(ISO8601DateFormatter().date(from: manifest.clock), "clock: an instant like 2026-12-17T00:00:00Z")
++        try FileManager.default.createDirectory(at: out, withIntermediateDirectories: true)
++        for row in manifest.cases {
++            let library = try WorldExportTests.decode(WorldExportTests.Library.self,
++                                                      Data(contentsOf: root.appendingPathComponent("fixtures/\(row.fixture).json")))
++            var object: [String: Any]
++            do {
++                object = try await Self.offer(library, row: row, clock: clock)
++            } catch let refused as Worlds.Refused {
++                object = ["error": refused.reason]
++            }
++            object["schema"] = "a177-name-offer/1"
++            object["data_class"] = "synthetic"
++            object["case"] = row.`case`
++            object["app_commit"] = commit
++            object["fixture_sha256"] = row.fixtureSha256
++            try JSONSerialization.data(withJSONObject: object, options: [.sortedKeys])
++                .write(to: out.appendingPathComponent("\(row.case).json"), options: .withoutOverwriting)
++        }
++    }
++
++    static func offer(_ library: WorldExportTests.Library, row: Worlds.Row, clock: Date) async throws -> [String: Any] {
++        let title = try await analysed(library, row: row, clock: clock).proposal.title
++        var renamed = row
++        guard renamed.collections.albums["s-existing"] != nil else { throw Worlds.Refused(reason: "no album s-existing") }
++        renamed.collections.albums["s-existing"]?.title = title
++        let (w, proposal, match) = try await analysed(library, row: renamed, clock: clock)
++        guard proposal.title == title else { throw Worlds.Refused(reason: "the suggestion has another name beside the album") }
++        let decision = ProposalDecision.recommended(for: proposal, match: match)
++        let check = try await ManagedAlbumCheck(store: w.store, library: w.photos).run(access: .full)
++        let plan = OrganizationPlanner(rootFolderTitle: w.settings.rootFolderTitle)
++            .makePlan(from: [ConfirmedProposal(proposal: proposal, decision: decision)], inventory: check.inventory,
++                      overrides: OverrideSet(try await w.store.overrides()))
++        var created: [String] = [], filled: [String] = []
++        for step in plan.steps {
++            switch step.operation {
++            case .createAlbum(_, let name, _): created.append(name)
++            case .addAssets(.existing(let id), _): filled.append(id.rawValue)
++            default: break
++            }
++        }
++        return ["proposal_title": title, "decision": String(describing: decision), "match_status": match?.status.rawValue ?? "none",
++                "created": created, "filled": Set(filled).sorted(), "conflicts": plan.conflicts.map { String(describing: $0) },
++                "safe_unseen": ProposalDecision.isSafeToAcceptUnseen(proposal, match: match)]
++    }
++
++    static func analysed(_ library: WorldExportTests.Library, row: Worlds.Row,
++                         clock: Date) async throws -> (w: Worlds.World, proposal: AlbumProposal, match: MatchResult?) {
++        let w = try await Worlds.world(library, row: row, clock: clock)
++        guard try await w.pipeline.run(scope: library.settings.scopeYear.map(OrganizationScope.year)).isComplete else {
++            throw Worlds.Refused(reason: "the analysis did not finish")
++        }
++        let target = Set(row.selection.target.map { AssetID($0) })
++        guard let snapshot = try await w.pipeline.latestProposals(),
++              let proposal = snapshot.proposals.first(where: { $0.assetIDs == target }) else {
++            throw Worlds.Refused(reason: "no suggestion holds exactly the target's photos")
++        }
++        return (w, proposal, snapshot.matches[proposal.id])
++    }
++}

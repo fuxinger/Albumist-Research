@@ -225,6 +225,29 @@ class Flaggen(unittest.TestCase):
         self.assertFalse(ih.einstellungen_wie_fixture({'titleLanguage': 'de', 'rootFolderTitle': ''}, fremd))
 
 
+class Geocoder(unittest.TestCase):
+    """Beide Schreibweisen des Test-Geocoders sind ein Beleg, ein anderer Geocoder im Export nicht."""
+    VORGABE = 'init(calendar: Calendar, geocoder: any ReverseGeocoding = FakeGeocoder()) {\n  geocoder: geocoder, map: m\n}'
+
+    def belegt(self, quelle, export=ih.WELT, teil=''):
+        with tempfile.TemporaryDirectory() as tmp:
+            app = Path(tmp)
+            (app / ih.ANALYSE).parent.mkdir(parents=True)
+            (app / ih.ANALYSE).write_text(quelle)
+            (app / ih.EXPORT_TEST).write_text(export)
+            (app / ih.EXPORT_TEST.replace('.swift', '+Way.swift')).write_text(teil)
+            return ih.welt_belegt(app)
+
+    def test_fest_eingetragen_oder_vorgabe(self):
+        self.assertTrue(self.belegt('geocoder: FakeGeocoder(), map: m'))
+        self.assertTrue(self.belegt(self.VORGABE, teil='try Analysis(assets, albums: albums)'))
+
+    def test_anderer_geocoder_oder_andere_welt_ist_kein_beleg(self):
+        self.assertFalse(self.belegt(self.VORGABE, teil='try Analysis(assets, geocoder: Echt())'))
+        self.assertFalse(self.belegt(self.VORGABE.replace('FakeGeocoder', 'Echt')))
+        self.assertFalse(self.belegt(self.VORGABE, export='kein typealias'))
+
+
 class Umfang(unittest.TestCase):
     def test_zaehlt_was_der_vergleich_sah(self):
         album = {'albumID': 'user-0'}
