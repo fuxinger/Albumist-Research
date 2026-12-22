@@ -1,6 +1,9 @@
 {
  "_comment": "Offene Befunde, die der Dauertest (dauertest.py) erkennt und zählt, statt sie jedes Mal als neu zu melden. Je Eintrag: Nummer aus der Befunde-Liste, die gebrochenen Regeln, der Text (regulärer Ausdruck), auf Wunsch nur bestimmte Arten, und eine Frist. Nach dem Fix den Eintrag löschen; nach der Frist zählt der Fall wieder als unerklärt.",
  "bekannt": [
-  {"befund": "Z348", "regeln": ["N", "Nn"], "text": "^„[^“]*Roadtrip, [^“]*“ in .*: is not named after ", "bis": "2027-01-06"}
+  {"befund": "Z348", "regeln": ["N", "Nn"], "text": "^„[^“]*Roadtrip, [^“]*“ in .*: is not named after ", "bis": "2027-01-06"},
+  {"befund": "Z373", "regeln": ["F3", "F3n"], "text": "^„Häufiger Ort in [^“]*“ holds .* everyday photos from home", "arten": ["twoHomes"], "bis": "2027-01-06"},
+  {"befund": "Z374", "regeln": ["F4", "F4n"], "text": "joins two trips: \\d+ photos from home between ", "bis": "2027-01-06"},
+  {"befund": "Z375", "regeln": ["N", "Nn"], "text": ": names .* twice$", "bis": "2027-01-06"}
  ]
 }
