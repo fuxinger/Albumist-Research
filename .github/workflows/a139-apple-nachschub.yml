@@ -1,0 +1,43 @@
+name: A139 Apple-Nachschub
+
+# Die restlichen Teile des Apple-Hauptlaufs, streng nacheinander. Vor jedem Teil wird gewartet, bis die App keinen Mac braucht.
+# Startet nur, wenn sich mac-nachschub.json ändert.
+on:
+  push:
+    branches: ['claude/project-thread-u1f2hv']
+    paths: ['research/a139/klein/mac-nachschub.json']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: a139-apple
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    outputs:
+      teile: ${{ steps.plan.outputs.teile }}
+      von: ${{ steps.plan.outputs.von }}
+      liste: ${{ steps.plan.outputs.liste }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: plan
+        working-directory: research/a139/klein
+        run: python3 -c 'import json; a = json.load(open("mac-nachschub.json")); print("teile=" + json.dumps(a["nur"]), "von=" + str(a["teile"]), "liste=" + a["liste"], sep="\n")' >> "$GITHUB_OUTPUT"
+  teil:
+    needs: plan
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        teil: ${{ fromJSON(needs.plan.outputs.teile) }}
+    uses: ./.github/workflows/a139-apple-teil.yml
+    with:
+      teil: ${{ format('{0}', matrix.teil) }}
+      von: ${{ needs.plan.outputs.von }}
+      liste: ${{ needs.plan.outputs.liste }}
