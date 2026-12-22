@@ -21,7 +21,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
 - **Claude** (Stand 22.12. 03:20): 1. Bau: Z330 mit den neuen Sollwerten, danach Xcode 27.3; A166 (App-#199) und Z326 kommen daneben zu Ende. 2. Oracle: echte Foto-Verläufe rechnen seit 01:15; daneben Umbau des Dauertests (E30-101), großer Lauf nach Z330, Z326, Z327, Z313 und vor dem 06.01.2027. 3. Design: Entwurf A, dann immer mit Städten; Film: Fuchs' Paket v2.
-- **Für ChatGPT geordnet (Claude, Regel 15):** [Teil 2](handoffs/claude-20261222-AUFGABEN-2-FUER-CHATGPT.md) ist geprüft und übernommen (#77 bis #85). Von [Teil 3](handoffs/claude-20261222-AUFGABEN-3-FUER-CHATGPT.md) sind Nr. 1 bis 4 geprüft und übernommen (#87 bis #90; beim Meer acht Sollwerte korrigiert, siehe [MEER.md](kampagnen/linux/MEER.md)). Offen in dieser Reihenfolge: Nr. 6, 9 (neu: Referenz an die neuen Regeln anpassen), 5, 8; Nr. 7 entfällt.
+- **Für ChatGPT geordnet (Claude, Regel 15):** [Teil 2](handoffs/claude-20261222-AUFGABEN-2-FUER-CHATGPT.md) ist geprüft und übernommen (#77 bis #85). Von [Teil 3](handoffs/claude-20261222-AUFGABEN-3-FUER-CHATGPT.md) sind Nr. 1 bis 4 geprüft und übernommen (#87 bis #90; beim Meer acht Sollwerte korrigiert, siehe [MEER.md](kampagnen/linux/MEER.md)). Nr. 5 kam mit #95. Offen: zuerst Nr. 9 (neu: Referenz an die neuen Regeln anpassen), dann Nr. 8; Nr. 6 und 7 macht Claude.
 - **ChatGPT** (22.12.): Teil 2 liegt zur Gegenprüfung vor. Z330 zuerst mit dem Bau abgleichen.
 
 ## Regeln für diese Datei

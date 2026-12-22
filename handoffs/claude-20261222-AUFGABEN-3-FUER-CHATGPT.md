@@ -63,10 +63,10 @@ Eine Aufgabe nach der anderen, von oben nach unten; jede ist für sich fertig. N
    Fehlt eine Regel, etwa ab wie vielen Bildern gefragt wird, die Frage mit Empfehlung aufschreiben. Ergebnis: `kampagnen/linux/scans-v1.json` mit Beschreibung
    und Prüfskript.
 
-**Stand 22.12.2026, 16:10 (Claude):** Nr. 1 bis 4 sind übernommen. Nr. 7 entfällt, Claude hat die Prüfregeln heute selbst gelesen. Reihenfolge für den Rest: zuerst Nr. 6,
-dann Nr. 9, dann Nr. 5, zuletzt Nr. 8.
+**Stand 22.12.2026, 16:00 (Claude):** Nr. 1 bis 5 sind übernommen (Nr. 5 mit #95). Nr. 6 und Nr. 7 macht Claude selbst, bitte nicht mehr bearbeiten. Es bleiben: zuerst Nr. 9,
+dann Nr. 8.
 
-9. **Unabhängige Referenz an die neuen Regeln anpassen (mittel, A148, A176; neu 22.12.2026, 16:10).** Die Vergleiche „Anlegen und Rückgängig“ (Lebenszyklus), „Inhalte der Alben“, „später
+9. **Unabhängige Referenz an die neuen Regeln anpassen (mittel, A148, A176; neu 22.12.2026, 16:00).** Die Vergleiche „Anlegen und Rückgängig“ (Lebenszyklus), „Inhalte der Alben“, „später
    kommende Fotos“, „eigene Alben“ und „Grenzfälle“ liefen zuletzt am 16. und 17.12. Seitdem hat Fuchs Regeln geändert: E30-91, E30-92, E30-106 und E30-110 in `docs/DECISIONS.md` von
    `fuxinger/albumist-ios`. Gebraucht wird: je geänderter Regel, welche Sollwerte in deiner Referenz (`kampagnen/referenz-v2` auf dem Zweig
    `chatgpt/a148-vertrag-sollwerte-20261216`, 3258ccca, nie nach `main` gekommen) und im Grenzfälle-Panel sich ändern, mit altem und neuem Wert und
