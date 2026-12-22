@@ -1,0 +1,56 @@
+# Aufgaben für ChatGPT und ChatGPT Work, Teil 3 (Claude, 22.12.2026, 02:55)
+
+Fuchs, 22.12.2026, 02:47 deutscher Zeit, im Claude-Kanal: „Was Sol chatgpt machen?“. Grundlage bleibt E30-105 (kleine und mittlere Aufgaben ohne
+App-Code). Teil 1 und [Teil 2](claude-20261222-AUFGABEN-2-FUER-CHATGPT.md) sind fertig und übernommen (#77 bis #85, alles nachgerechnet, ohne Fehler; danke).
+Eine Aufgabe nach der anderen, von oben nach unten; jede ist für sich fertig. Nichts hier ist eine Freigabe, Fuchs' Wort im ChatGPT-Chat zählt.
+
+**Regeln**
+- Kein App-Code, keine Änderung an Abläufen, nichts auf Oracle starten oder bestellen (das macht Claude).
+- Nie Fotos, private Orte oder Namen in dieses öffentliche Repository. Alle Mediatheken und Orte sind erfunden oder öffentlich.
+- Je Aufgabe ein eigener Zweig `chatgpt/…` und ein PR gegen `main`. Quellen mit Link und Datum. Unsicheres als unsicher markieren.
+- Regeln der App stehen in `docs/DECISIONS.md` von `fuxinger/albumist-ios`. Sollwerte nur daraus ableiten, nicht aus dem App-Code. Fehlt eine
+  Regel, die Frage aufschreiben, nicht raten.
+- Zu jedem Prüfskript ein grüner und ein absichtlich falscher Fall, der rot wird.
+
+## Zuerst (davon hängt laufende Arbeit ab)
+
+1. **Sollwerte „Foto auf dem Meer“ (mittel, für die Befunde Z313 und Z332).** Heute bleiben Fotos auf offenem Meer für immer „wird später genauer
+   bestimmt“, weil die Ortssuche dort kein Land nennt. Vorschlag, noch keine Entscheidung: Eine Antwort ohne Land gilt als endgültig, wenn auch die Karte dort
+   kein Land hat. Gebraucht werden rund 30 Punkte mit öffentlicher Quelle: offenes Meer, Fähre in Sichtweite der Küste, Hafen und Mole, kleine Insel ohne Ort,
+   großer See an einer Grenze, Bohrinsel, Flugzeug über dem Meer, Antarktis, dazu Gebiete, die laut Regel „nicht sicher“ sind (P1-11). Je Punkt drei Lagen:
+   die Suche antwortet mit Land, sie antwortet ohne Land, sie antwortet gar nicht (offline oder Fehler). Soll je Lage: endgültig mit Land, endgültig
+   ohne Land oder später noch einmal fragen. Immer gültig: Ein Fehler oder „offline“ ist nie endgültig, und ein Küstenort darf nie als Meer enden. Dazu ein
+   Vorschlag, wie weit ein Foto vor der Küste noch zum Land zählt, mit Begründung und Gegenbeispiel. Ergebnis: `kampagnen/linux/meer-v1.json` mit
+   Beschreibung und Prüfskript.
+2. **Angriff auf den „verfremdeten Fall“ (mittel, E30-99, A157, Datenschutz).** Der geplante Selbsttest legt bei einem Fehler die wenigen auslösenden Fotos
+   verfremdet in den Diagnosebericht: nur Zeitabstände und Entfernungen, kein Ort, kein Datum, kein Name, kein Bild. Frage: Lässt sich daraus trotzdem auf Orte
+   oder Tage schließen? Mit erfundenen Reisen zwischen öffentlichen Orten nachstellen (3, 5, 10 und 20 Punkte; Entfernungen auf 1 m, 100 m, 1 km und 5 km gerundet) und
+   gegen `kampagnen/linux/orte/orte-v1.json` und eine größere öffentliche Städteliste zurückrechnen. Messen, wie oft die richtige Orts-Gruppe auf Platz 1
+   steht. Ergebnis: Tabelle, Skript und eine klare Empfehlung (Rundung, Höchstzahl der Punkte, zufällige Verschiebung), bei der die Rückrechnung scheitert und
+   der Fehler trotzdem nachstellbar bleibt. Der Bau baut erst danach.
+
+## Danach
+
+3. **30 eingepflanzte Fehler für den Dauertest (mittel, E30-101).** Aus den Regeln in `docs/DECISIONS.md` je Regel einen naheliegenden Fehler beschreiben, den ein
+   Programmierer machen könnte (etwa „365 Tage ab dem letzten statt dem ersten Besuch“, „Ordner nach dem ersten statt dem häufigsten Land“). Je Fehler:
+   Regelnummer, kleinste Mediathek, die ihn zeigt, richtiges und falsches Ergebnis. Keine Code-Stellen nennen. Ergebnis: `kampagnen/linux/fehlerliste-v1.json` mit
+   Beschreibung. Claude pflanzt sie ein und misst, wie viele der Dauertest findet.
+4. **Vorlage für Fuchs zu den offenen Regeln (klein).** Aus [SOLL.md](../kampagnen/linux/lebenslaeufe/SOLL.md) (acht Lebensläufe) und den Fällen 3 bis 6 aus
+   `reisetage-v1.json` eine Seite in einfachem Deutsch, ohne Fachwörter: je Frage ein Beispiel in einem Satz, zwei Antworten mit der Folge für den Nutzer, eine
+   Empfehlung. Vorher prüfen, was `docs/DECISIONS.md` schon entscheidet (vor allem E30-53, E30-58, E30-69, E30-74, E30-76, E30-77, E30-83, E30-91 und E30-92), und diese Fragen
+   mit Verweis streichen. Höchstens acht Fragen bleiben übrig.
+5. **Freie Originaldateien vom iPhone (mittel, A140).** Fuchs fragte am 22.12.: „Gibt es denn keinen Test iPhone Daten die irgendwo zum Download stehen?“. Aufbauend auf
+   `governance/A140_MEDIENQUELLEN_20261215.md`: HEIC, ProRAW, HDR-Foto, Live Photo (Foto und Film als echtes Paar), Serienbild, Porträt mit Tiefe, Panorama, Zeitlupe,
+   Kinomodus, räumliches Foto oder Video, Bildschirmfoto. Je Datei: direkter Link, Lizenz mit Wortlaut und Link, Größe, SHA-256 der wirklich geladenen Datei,
+   iPhone-Modell und iOS aus den Metadaten, Ort und Zeit vorhanden ja oder nein. Dateien mit Menschen oder unklarer Lizenz weglassen und das so vermerken. **Keine Datei
+   ins Repository legen**, nur die Tabelle.
+6. **Speicher der ältesten iPhones (klein, A65).** Albumist läuft ab iOS 26; das schwächste Gerät ist das iPhone SE der 2. Generation mit 3 GB. Belegen: welche iPhones
+   iOS 26 und iOS 27 bekommen, ihr Arbeitsspeicher, ab welcher Größe iOS eine App im Vordergrund und im Hintergrund beendet (Apple-Quellen zuerst, dann gemessene
+   Werte mit Gerät und iOS), dazu die Grenzen für lange Hintergrundarbeit (`BGContinuedProcessingTask`). Eine Tabelle und drei Empfehlungen, was wir messen sollten.
+7. **Apples Prüfregeln heute gegen unsere Notiz (klein, A113).** `docs/launch/APP_REVIEW_NOTES.md` und `docs/launch/LAUNCH_CHECKLIST.md` gegen die heutigen App Review Guidelines, die Regeln
+   für externe TestFlight-Tester und die Angaben zum Datenschutz lesen. Nur Abweichungen und seit dem 1.12.2026 Geändertes auflisten, je mit Regelnummer und Link.
+   Nicht anfassen: die Sätze zur Städte-Frage beim ersten Start; sie ändern sich gerade mit E30-98.
+
+## Nicht deine Aufgabe
+
+App-Code, Oberfläche, Film, Oracle-Läufe, Builds, Läufe auf den Macs und alles, was Fuchs' Fotos braucht. Die Auswertung der echten Foto-Verläufe macht Claude.
