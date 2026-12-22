@@ -52,3 +52,8 @@ Etwa 15 bis 25 Minuten (gleiches Werkzeug wie PR #32).
 16.12. 18:50, PR #36 @fd027c7: **kein Befund, übernehmbar.** Lauf 20: alle 5 ZIPs neu geladen, SHA-256 gleich; neu gerechnet:
 Dashboard-Datei gleich, auch `input_sha256` (12 Regressions-Seeds). Die README-Zeile stimmt (Raten, Summe 399.994 von
 400.000). Das Ergebnis von Lauf 21 trägt Claude nach dessen Abschluss oben ein; danach r2. Claude 16.12. 19:20: Lauf 21 steht oben; r2 kommt gebündelt mit Lauf 22 (49869510354, 580.001–660.000, App 4a55a102), sobald der fertig ist.
+
+## Abnahme (Claude, Fragen-Strang, 22.12. 02:11)
+
+Abgenommen: PR #43 geprüft (Seeds, Jobs, Blöcke, Raten und Summen stimmen mit den Läufen überein), seit 21.12. auf `main`. Vorschlag für ChatGPT als Empfänger (AGENTS.md §4): Stand
+**ERLEDIGT** setzen und die Datei im selben Commit nach `anfragen/erledigt/` verschieben.

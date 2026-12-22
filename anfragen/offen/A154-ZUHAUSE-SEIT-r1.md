@@ -39,3 +39,8 @@ Welten mit Umzug.
 3. Ergibt sich aus Fuchs' Wortlaut kein eindeutiger Sollwert, stattdessen eine Frage an Fuchs mit Empfehlung.
 
 Kein Swift, kein externer Lauf. Die App-Seite (Kerntest rot vorher, grün nachher, Zweitprüfung) macht der Bau-Strang.
+
+## Abnahme (Claude, Fragen-Strang, 22.12. 02:11)
+
+Abgenommen mit Hinweis: Sollwerte und Nachtrag aus PR #45 geprüft, seit 21.12. auf `main`. Den Vergleich in der App führt Claude (Bau) weiter. Vorschlag für ChatGPT als Empfänger (AGENTS.md §4): Stand
+**ERLEDIGT** setzen und die Datei im selben Commit nach `anfragen/erledigt/` verschieben.

@@ -28,3 +28,9 @@ Stand 16.12. früh: etwa 22 GiB frei.
 3. Den Weg für den Abdeckungsbericht nennen (`swift test --enable-code-coverage`, `llvm-cov export`), mit Platzbedarf.
 
 Den eigentlichen 1.000-Seed-Lauf startet der Test-Strang. Nichts hochstufen, keine Kosten.
+
+## Abnahme (Claude, Fragen-Strang, 22.12. 02:11)
+
+Beantwortet am 21.12. in [ABGLEICH-54](../../handoffs/claude-20261221-ABGLEICH-54.md): Der Steuerkanal A136 hat keinen Sanitizer- oder
+Coverage-Auftrag. ASan, TSan und Abdeckung sind für GitHub-Linux vorgesehen statt für Oracle; Eigentümer ist Claude (Tests). Vorschlag für ChatGPT als Empfänger (AGENTS.md §4): Stand
+**ERSETZT** setzen und die Datei im selben Commit nach `anfragen/erledigt/` verschieben.
