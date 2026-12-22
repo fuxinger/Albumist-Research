@@ -303,7 +303,7 @@ def main(argv=None) -> int:
             'vergleich_blobs': VERGLEICH_BLOBS, 'seeds': {str(k): v for k, v in ergebnis.items()}, 'zaehlung': zaehlung}
     (a.out / 'lauf.json').write_bytes(lz.kanonisch(lauf) + b'\n')
     print(json.dumps({'zaehlung': zaehlung, 'swift': laeufe}, ensure_ascii=False))
-    return 0 if gut and zaehlung and set(zaehlung) <= {'PASS', 'NICHT_IM_VERTRAG'} else 1
+    return 0 if lz.bestanden(gut, zaehlung) else 1
 
 
 if __name__ == '__main__':
