@@ -1,7 +1,5 @@
 # Teil 13: Die fünf Vergleiche mit den neuen Regeln (A177)
 
-**ENTWURF, 22.12.2026, 17:46: Es fehlen noch die Zeile „Inhalte“ und die unten beschriebene F-30-Änderung in `outcome_compare.py`.**
-
 Stand 22.12.2026, App `main` 3882334d (App-Code wie 3746b7b0), Referenz und Regeln: `../referenz-v2/REGELN-A177.md`. Nur
 Linux, nur ausgedachte Daten, kein Tor. Auftrag: Fuchs, 22.12.2026, 16:06 deutscher Zeit: „Das wichtigste von chatgpt können
 wir hier oder in einem anderen Strang übernehmen“.
@@ -16,7 +14,7 @@ wir hier oder in einem anderen Strang übernehmen“.
 | eigene Empfehlung bei gleichem Namen (`namen.py`, neu) | 5 Welten | 2 bestanden, **3 Abweichungen** (Punkt 16) |
 | Anlegen und Rückgängig (`lebenszyklus.py`) | 211 Mediatheken, 155 im Vertrag, je 35 Prüfungen | 127 bestanden, **28 Abweichungen**, alle von einer Art (F-30) |
 | späte Fotos (`spaetfotos.py`) | 411 Mediatheken, 84 im Vertrag | alle 84 bestanden |
-| Inhalte (`inhalte.py`) | 411 Mediatheken auf 6 Wegen, 2.466 Wege | @@INHALTE@@ |
+| Inhalte (`inhalte.py`) | 411 Mediatheken auf 6 Wegen, 2.466 Wege | in 350 Mediatheken keine Abweichung, in **61 Mediatheken F-30**, auf allen sechs Wegen gleich. Der Inhalt selbst ist auf jedem Weg derselbe. Auf fünf Wegen bleiben die Stellvertreter wie im Dezember in 291 von 411 Mediatheken ungemessen |
 
 „Nicht messbar“ bei den Grenzfällen: R10 ohne Antwort auf die Zuhause-Frage (Fuchs nennt keine Zahl), Welten mit
 Nutzer-Aktionen (kein Vertrag für die Spur), Welten ohne festen Sollwert für die ganze Reise und die sehr großen Welten,
@@ -42,6 +40,11 @@ Zusatz bei den Reisen, kein offener Vorschlag, nicht im Startpaket. In 28 von 15
   das meint, sagt der Wortlaut nicht ausdrücklich.
 - Dazu 4 mit drei Reisen (93, 125, 146, 158): nur gezählt, die Frage liegt bei Fuchs.
 
+Der Vergleich „Inhalte“ bestätigt es unabhängig über 411 Mediatheken: 61 mit einem offenen Stadt-Album aus genau zwei Reisen,
+darunter dieselben 28. In 51 waren beide Reisen ganz in der Stadt, in 10 (die sieben oben und 299, 329, 371) mindestens eine nur
+zum Teil; 7 mit drei Reisen sind nur gezählt. Dazu stehen 90 **Regions**-Alben aus zwei Reisen offen (zum Beispiel
+„Katalonien“ in 14). Der Wortlaut sagt „dieselbe Stadt“, darum ohne Urteil.
+
 ## Was vorher blind war
 
 - **Inhalte maß seit dem 18.12. nichts mehr.** Ein Umbau im App-Test (App-PR #182: der Test-Geocoder ist jetzt eine
@@ -53,16 +56,19 @@ Zusatz bei den Reisen, kein offener Vorschlag, nicht im Startpaket. In 28 von 15
   ganze Analyse (`WorldExportTests`); erst damit messen R4, R5, R7 und die Grenze von 5 Aufnahmen.
 - **Punkt 16 kam nirgends vor.** In allen 155 Mediatheken hatte kein gewählter Vorschlag ein gleichnamiges Album (`witnessed.same_name` 0), und
   in den Album-Welten wählt der Satz selbst. Darum `namen.py` mit eigenem Export (`namen-export.patch`, nicht im App-Repo).
-- **F-30 war bei den Inhalten an ein Etikett der App gebunden.** Die Prüfung sah nur Alben an, die die App selbst
-  `made_of_trips` nennt; das normale Stadt-Album trägt es nicht. Vor dem letzten Lauf geändert: Jetzt entscheiden die Fotos, wie im
-  Lebenszyklus und wie der Wortlaut („aus zwei Reisen in dieselbe Stadt“). Das ist die einzige Änderung an der Referenz, die
-  nach dem Blick auf die App kam.
+- **F-30 lief bei den Inhalten aus zwei Gründen leer.** Die Prüfung sah nur Alben an, die die App selbst `made_of_trips` nennt,
+  und sie kannte die Schreibweise des Exports nicht (`{"placeCollection":{"_0":4}}` statt `placeCollection(locality)`). Der erste
+  volle Lauf meldete darum 0 Funde; aufgefallen ist es, weil der Lebenszyklus für dieselben Mediatheken 28 nannte. Jetzt
+  entscheiden die Fotos, wie im Wortlaut („aus zwei Reisen in dieselbe Stadt“), und eine unbekannte Schreibweise gilt als
+  ungemessen. Das ist die einzige Änderung an der Referenz, die nach dem Blick auf die App kam. Die Beobachtungen des Laufs
+  blieben gleich, nur der Vergleich lief neu (`neu_vergleichen.py`, 30 Sekunden statt 33 Minuten).
 
 ## Gegenprobe: zwölf eingepflanzte Fehler
 
 Schaltbar über `ALBUMIST_PROBE` (`laeufe/2026-12-22-a177/gegenprobe.patch`), nur in einem Wegwerf-Klon ohne Verbindung zu
 GitHub, nie im App-Repo: Die Programme verlangen einen festen Stand, darum gab es dort einen lokalen Commit. Ohne Schalter
-liefert dieselbe App dieselben Ergebnisse wie `main`. Die Proben zu den Inhalten liefen mit dem Vergleicher vor der F-30-Änderung.
+liefert dieselbe App dieselben Ergebnisse wie `main`. F-30 steht auch
+ohne Fehler in 3 der 10 Mediatheken der Inhalte und zählt unten nicht mit.
 
 | Vergleich | Fehler | Ergebnis |
 |---|---|---|
@@ -96,6 +102,12 @@ Befehle wie in `README.md` und `ALBEN.md`, dazu:
 
 ```sh
 python3 grenzfaelle.py … --vorschlaege
+# nur der Vergleicher geändert: fertigen Lauf von inhalte.py ohne Swift neu vergleichen
+python3 neu_vergleichen.py --lauf <fertig> --out <neu> --vergleich ../referenz-v2 --comparison-commit <SHA>
 # eigene Empfehlung: Wegwerf-Checkout der App, git apply namen-export.patch, dort committen (nie pushen), bauen, dann
 python3 namen.py --app <checkout> --chatgpt ../referenz-v2 --referenz ../referenz-v2/v1 --out <neu>
 ```
+
+Dauer allein auf 4 Kernen: Grenzfälle 25 s, eigene Alben 16 s, Inhalte 33 Minuten; Lebenszyklus 16 und späte Fotos 23 Minuten,
+beide nebeneinander gerechnet. Dazu einmal der Bau der App (14 Minuten). Belege in `laeufe/2026-12-22-a177/`; die Rohausgaben
+(alle Fotos und Vorschläge je Mediathek) liegen nicht im Repo, weil sie aus App-Stand und Startwert neu entstehen.

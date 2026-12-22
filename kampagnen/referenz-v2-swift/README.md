@@ -16,6 +16,7 @@ Urlaubsziel für das Zuhause (sparse-home, home-14, home-30). Mit Bestätigung s
 | Datei | Inhalt |
 |---|---|
 | `grenzfaelle.py` | unabhängiger Harness: Pins prüfen, Swift nur eine Kopie aus `manifest.json`, `input/`, `actions/` geben, bauen, exportieren, je Fall `a148-boundary-context/1` belegen, `boundary_compare.py` vergleichen lassen |
+| `neu_vergleichen.py`, `test_neu_vergleichen.py` | A177: einen fertigen Lauf von `inhalte.py` ohne Swift neu vergleichen, wenn sich nur der Vergleicher geändert hat (30 s) |
 | `namen.py`, `test_namen.py`, `namen-export.patch` | A177: was die App von sich aus anbietet, wenn ein Album schon so heißt wie ihr Vorschlag (E30-90 Punkt 16); der Export liegt nur hier, nicht im App-Repo |
 | `test_grenzfaelle.py` | 14 Tests ohne Swift (Pins, Kopie ohne Wahrheit, Uhr am Zuhause, Bindung und Flags, Alben aus der ganzen Analyse), 0,03 s |
 | `laeufe/2026-12-16-1/` | Lauf 1: `panel/` (18 Fälle) und `profile/<profil>/` (14 Profile, Seeds 0–13): `lauf.json`, `bericht.json`, `kontexte/`, `beobachtungen/` (beim 50k-Profil weggelassen, 532 KB; Hash im Bericht, nachrechenbar) |

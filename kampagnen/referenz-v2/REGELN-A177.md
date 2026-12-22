@@ -32,10 +32,11 @@ meinen.
 | E30-69 (2) zwei ferne Orte „solange höchstens drei Kalendertage ohne Foto dazwischen liegen“ (KNOWN_LIMITATIONS, 22.12.2026) | vier Tage offen | zwei Reisen | Welt `gap-four` | `test_separate_trips_reject_a_merge` |
 | E30-91 R1 Ausflug ab 30 km ist eine Reise (bleibt wie heute) | keine Welt | 40 km eine, 20 km keine | Welten `outing-40`, `outing-20` | `test_e30_110_airport_day_and_r1_outings` |
 
-Nachtrag nach dem ersten Blick in die App (22.12.2026): Zuerst sah `outcome_compare` für F-30 nur Alben an, die die App selbst
-`made_of_trips` nennt. Das normale Stadt-Album trägt dieses Etikett nicht, die Prüfung lief also leer. Jetzt entscheiden die
-Fotos (jedes Foto des Stadt-Albums gehört zu genau zwei Reisen), wie im Lebenszyklus und wie im Wortlaut „aus zwei Reisen in
-dieselbe Stadt“. Es ist die einzige Änderung eines Sollwerts nach dem ersten Lauf.
+Nachtrag nach dem ersten Blick in die App (22.12.2026): `outcome_compare` sah für F-30 zuerst nur Alben an, die die App selbst
+`made_of_trips` nennt, und erkannte die Schreibweise der Album-Arten im Export nicht. Die Prüfung lief also leer. Jetzt
+entscheiden die Fotos (jedes Foto des Stadt-Albums gehört zu einer von genau zwei Reisen), wie im Lebenszyklus und wie im Wortlaut
+„aus zwei Reisen in dieselbe Stadt“; eine unbekannte Schreibweise ist ungemessen. Es ist die einzige Änderung eines Sollwerts nach
+dem ersten Lauf.
 
 Dazu eine Verschärfung ohne neue Regel: Der Export der App nennt erkannte Reisen, aber keine Vorschläge. Bisher hatten nur
 die Welten `four` und `five` einen Sollwert dafür, alle anderen blieben „nicht gemessen“. Jetzt hat jede Welt, deren Regel
@@ -85,7 +86,7 @@ Das Profil `isolated` in `run_witness_bundle.py` ist entfallen: Es band eine äl
 
 ## Tests nachrechnen
 
-329 Tests, rund 40 Sekunden. Neun davon brauchen zwei gepinnte Beispiele und den Generator, der noch nur auf dem Zweig
+331 Tests, rund 40 Sekunden. Neun davon brauchen zwei gepinnte Beispiele und den Generator, der noch nur auf dem Zweig
 `chatgpt/a141-generator-v2-r3-20261216` liegt; ohne beides brechen sie laut ab, die übrigen laufen.
 
 ```sh
