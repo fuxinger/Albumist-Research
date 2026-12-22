@@ -182,6 +182,14 @@ class Bekannt(unittest.TestCase):
             with self.subTest(fall=fall):
                 self.assertIsNone(d.befundnummer(fall, self.liste))
 
+    def test_nur_in_der_genannten_mediathek(self):
+        fall = d.lies_arten("KIND|backToBack|1113|F13a|0 s|home found|backToBack seed 1113: 1425 photos, 12 trips, home Salzburg, "
+                            "2 days there and back by plane|turned 95° west: 11 trips before, 12 after", 1, 1)["rot"][0]
+        eintrag = {"befund": "Z416", "regeln": ["F13a"], "text": "^turned ", "mediathek": ", home Salzburg,", "bis": "2027-01-06"}
+        self.assertEqual(d.befundnummer(fall, [eintrag]), "Z416")
+        self.assertIsNone(d.befundnummer({**fall, "mediathek": fall["mediathek"].replace("Salzburg", "Wien")}, [eintrag]))
+        self.assertIsNone(d.befundnummer({k: v for k, v in fall.items() if k != "mediathek"}, [eintrag]))
+
     def test_nach_der_frist_wieder_unerklaert(self):
         self.assertEqual(d.lade_bekannt(BEKANNT, "2027-01-07"), [])
 

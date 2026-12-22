@@ -104,7 +104,8 @@ def plan(erster: int, je_job: int, jobs_je_arch: int, architekturen: str, lauf_n
 def lies_arten(text: str, exit_code: int, erwartet: int) -> dict:
     """Ein Block der Arten. Nie grün ohne die Abschlusszeile von Swift Testing und ohne alle erwarteten Mediatheken."""
     faelle = [m.groupdict() for m in ZEILE.finditer(text)]
-    rot = [{"art": f["art"], "seed": int(f["seed"]), "regel": f["regel"], "text": f["text"][:400]}
+    rot = [{"art": f["art"], "seed": int(f["seed"]), "regel": f["regel"], "text": f["text"][:400],
+            "mediathek": f["beschreibung"][:200]}
            for f in faelle if f["regel"] != "ok"]
     if exit_code == 124:
         status = "haenger"
@@ -207,12 +208,14 @@ def lade_bekannt(pfad: str | Path, heute: str | None = None) -> list[dict]:
                 re.fullmatch(r"\d{4}-\d\d-\d\d", e.get("bis", ""))) or not set(e.get("arten", ARTEN)) <= set(ARTEN):
             raise SystemExit(f"bekannt.json: unvollständiger Eintrag {e}")
         re.compile(e["text"])
+        re.compile(e.get("mediathek", ""))
     return [e for e in eintraege if heute <= e["bis"]]
 
 
 def befundnummer(rot: dict, bekannt: list[dict]) -> str | None:
     for e in bekannt:
-        if rot["regel"] in e["regeln"] and rot["art"] in e.get("arten", ARTEN) and re.search(e["text"], rot["text"]):
+        if (rot["regel"] in e["regeln"] and rot["art"] in e.get("arten", ARTEN) and re.search(e["text"], rot["text"]) and
+                re.search(e.get("mediathek", ""), rot.get("mediathek", ""))):
             return e["befund"]
     return None
 
