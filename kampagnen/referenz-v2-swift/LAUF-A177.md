@@ -54,14 +54,15 @@ Zusatz bei den Reisen, kein offener Vorschlag, nicht im Startpaket. In 28 von 15
 - **Punkt 16 kam nirgends vor.** In allen 155 Mediatheken hatte kein gewählter Vorschlag ein gleichnamiges Album (`witnessed.same_name` 0), und
   in den Album-Welten wählt der Satz selbst. Darum `namen.py` mit eigenem Export (`namen-export.patch`, nicht im App-Repo).
 - **F-30 war bei den Inhalten an ein Etikett der App gebunden.** Die Prüfung sah nur Alben an, die die App selbst
-  `made_of_trips` nennt; das normale Stadt-Album trägt es nicht. Nach dem Lauf geändert: Jetzt entscheiden die Fotos, wie im
+  `made_of_trips` nennt; das normale Stadt-Album trägt es nicht. Vor dem letzten Lauf geändert: Jetzt entscheiden die Fotos, wie im
   Lebenszyklus und wie der Wortlaut („aus zwei Reisen in dieselbe Stadt“). Das ist die einzige Änderung an der Referenz, die
   nach dem Blick auf die App kam.
 
 ## Gegenprobe: zwölf eingepflanzte Fehler
 
 Schaltbar über `ALBUMIST_PROBE` (`laeufe/2026-12-22-a177/gegenprobe.patch`), nur in einem Wegwerf-Klon ohne Verbindung zu
-GitHub, nie im App-Repo. Ohne Schalter liefert dieselbe App dieselben Ergebnisse wie `main`.
+GitHub, nie im App-Repo: Die Programme verlangen einen festen Stand, darum gab es dort einen lokalen Commit. Ohne Schalter
+liefert dieselbe App dieselben Ergebnisse wie `main`. Die Proben zu den Inhalten liefen mit dem Vergleicher vor der F-30-Änderung.
 
 | Vergleich | Fehler | Ergebnis |
 |---|---|---|
