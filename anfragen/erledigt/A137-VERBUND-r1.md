@@ -5,7 +5,7 @@ ID: A137-VERBUND/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Lead: ChatGPT (Deepnote, Oracle-Referenz, Dashboard), Claude (GitHub-Linux-Abläufe, App-Auswertung)
 Klasse: B für die Umsetzung (externe Jobs); das Gegenlesen ist Klasse A
-Stand: ÜBERNOMMEN (Auswertung vorbereitet)
+Stand: ERLEDIGT (22.12.2026, siehe Abnahme). Bisher: ÜBERNOMMEN (Auswertung vorbereitet)
 Zeit und Basis: 15.12.2026 05:00, Research-main @8a3eae2; A136 freigegeben, B1 angemeldet
 Freigabe: Umsetzung nur mit Fuchs' Satz unten, im ChatGPT-Chat und im Claude-Strang
 Frist: Gegenlesen im nächsten Stundenlauf (A135) oder bei Fuchs' nächstem Besuch im ChatGPT-Chat; Stopp: jederzeit

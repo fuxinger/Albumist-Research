@@ -5,7 +5,7 @@ ID: A140-YFCC-REFERENZ/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Ausführung Chat; Lead: ChatGPT (Referenz, Regeln), Claude (Swift-Export, Kerntests)
 Klasse: A (Punkt 1 bis 3: planen, Sollwerte und Simulation mit öffentlichen Daten, eigener Zweig)
-Stand: ÜBERNOMMEN (6/6; Prüfung offen)
+Stand: ERLEDIGT (22.12.2026, siehe Abnahme). Bisher: ÜBERNOMMEN (6/6; Prüfung offen)
 Zeit und Basis: 15.12.2026 17:00, Research-main @11f481a; Referenz kampagnen/linux/referenz-v1/ (FORMAT.md, reference.py, contract_policy.py)
 Freigabe: keine nötig (Klasse A); Daten laden und Kampagnen unter A140-ECHTE-TESTDATEN/r1 (Fuchs' Ja im Claude-Kanal 16:40; im ChatGPT-Chat, sobald Fuchs es dort sagt)
 Frist: vor dem ersten Lauf mit echten Verläufen; Stopp: jederzeit

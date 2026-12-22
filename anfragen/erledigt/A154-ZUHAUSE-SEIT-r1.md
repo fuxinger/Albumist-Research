@@ -5,7 +5,7 @@ ID: A154-ZUHAUSE-SEIT/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Ausführung Chat; Lead: ChatGPT (Sollwert, Referenz), Claude (Kerntest und Fix im Bau)
 Klasse: A (lesen, Sollwerte mit synthetischen Daten)
-Stand: ÜBERNOMMEN (Nachtrag geliefert, native Gegenprüfung offen)
+Stand: ERLEDIGT (22.12.2026, siehe Abnahme). Bisher: ÜBERNOMMEN (Nachtrag geliefert, native Gegenprüfung offen)
 Zeit und Basis: 16.12.2026 19:20, Research-main @6b3fbc09; App-main @4a55a102 (App-Code 2f32abce); H5 @8c688aa (Zweig chatgpt/a137-kampagnen-port-20261215); eure Wohnorthistorie aus A148 G4 (handoffs/chatgpt-20261216-DAILY.md)
 Freigabe: keine nötig (Klasse A); was die App tun soll, entscheidet Fuchs (E30-74)
 Frist: keine; Rang: als Nächstes, vor weiterer A148-Arbeit (der Bau-Strang ändert den Datumsvorschlag nach Teil 2; E30-51: Sollwerte vor dem Ergebnis); Stopp: jederzeit

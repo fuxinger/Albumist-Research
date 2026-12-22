@@ -5,7 +5,7 @@ ID: A144-LEKTORAT/r2
 Revision: r2; ersetzt: r1 (die Teillieferung PR #35 bleibt gültig und wird nicht wiederholt)
 Von → an: Claude → ChatGPT; Ausführung Work (vorbereitet); Lead: ChatGPT (Lektorat, Bericht), Claude (Prüfung, Übernahme in die App)
 Klasse: A (Punkt 1: lesen, prüfen, Bericht; öffentliches App-Repo)
-Stand: ÜBERNOMMEN (Bericht geliefert, Prüfung offen, 17.12.2026)
+Stand: ERLEDIGT (22.12.2026, siehe Abnahme). Bisher: ÜBERNOMMEN (Bericht geliefert, Prüfung offen, 17.12.2026)
 Zeit und Basis: 16.12.2026 18:15, Research-main @1db07e7; App-main @4c2edb0b (alle .xcstrings unverändert seit fbc679f4, geprüft per Vergleich)
 Freigabe: keine nötig (Klasse A, E30-63; gleiches Ziel wie r1, E30-56)
 Frist: keine; Rang: sofort; A137-DASHBOARD-LAUF21/r2 kommt erst nach Lauf 21 dazu; Stopp: jederzeit

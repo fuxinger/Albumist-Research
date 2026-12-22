@@ -5,7 +5,7 @@ ID: A129-RESTE/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Lead: ChatGPT
 Klasse: A
-Stand: REGISTRIERT (Teilbefunde geliefert)
+Stand: ERLEDIGT (22.12.2026, siehe Abnahme). Bisher: REGISTRIERT (Teilbefunde geliefert)
 Zeit und Basis: 14.12.2026 19:16, Research-main @1491a49
 Freigabe: keine nötig (Klasse A Punkt 1 und 3: prüfen, planen, Vorschläge an Fuchs); PR #4 schließen, Deepnote-Rechte ändern und die Sicherung ausführen sind Klasse B oder P3 und brauchen Fuchs' Wort mit ID
 Frist: Punkte 1 und 2 bei Fuchs' nächstem Besuch im ChatGPT-Chat; Punkt 3 rechtzeitig Anfang Januar 2027; Stopp: jederzeit

@@ -5,7 +5,7 @@ ID: A150-ORACLE-PLATZ/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Ausführung Chat; Lead: ChatGPT (Oracle-Host), Claude (Test-Strang: Lauf und Auswertung)
 Klasse: A nach E30-63 (kostenlos im Startguthaben, nie hochstufen)
-Stand: BLOCKIERT (A136-Ausführungsweg offen, 20.12.)
+Stand: ERSETZT (22.12.2026, siehe Abnahme). Bisher: BLOCKIERT (A136-Ausführungsweg offen, 20.12.)
 Zeit und Basis: 16.12.2026 18:00, Research-main @8212aed; Aufgabe A150 (Fuchs 16.12. 04:56 im Claude-Strang: „Würdest du die toolchain auf dem Oracle Server auch noch erweitern ?“)
 Freigabe: E30-63 (kostenlose Läufe ohne Einzel-Wort); löschen nur Bau-Ordner, die sich neu erzeugen lassen
 Frist: keine; Rang: niedrig, fertig vor dem A150-Lauf des Test-Strangs (nach den A148-Teilen); Stopp: jederzeit

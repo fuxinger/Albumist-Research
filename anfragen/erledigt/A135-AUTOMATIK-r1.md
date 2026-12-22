@@ -5,7 +5,7 @@ ID: A135-AUTOMATIK/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Lead: ChatGPT (eigene Aufgaben, Freigabe-Blöcke, Merge PR #9), Claude (Entwurf, Klingel r2)
 Klasse: B
-Stand: REGISTRIERT
+Stand: ERSETZT (22.12.2026, siehe Abnahme). Bisher: REGISTRIERT
 Zeit und Basis: 15.12.2026 02:55, Research-main @d68c8f9; PR #9 Kopf 1be09a1 (80/80 Klingel-Tests grün gegen main)
 Freigabe: Fuchs' Wort mit „A135-AUTOMATIK/r1“ im ChatGPT-Chat (Stundenaufgabe) und mit „A128-K/r2“ in beiden Kanälen (Klingel)
 Frist: sofort (Fuchs 15.12. 02:43: „Löse das jetzt bitte“); Stopp: jederzeit

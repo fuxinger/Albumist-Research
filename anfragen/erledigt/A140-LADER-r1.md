@@ -5,7 +5,7 @@ ID: A140-LADER/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Ausführung Chat; Lead: ChatGPT (Quellen, Manifest, Lade-Ablauf), Claude (Mac-Kurzbeweis, App-Tests)
 Klasse: A für Manifest, Ablauf-Datei und Tests auf chatgpt/*; der erste Start des Ablaufs ist B und gedeckt durch A140-ECHTE-TESTDATEN/r1 („per GitHub-Ablauf laden“, Fuchs' Ja in beiden Kanälen)
-Stand: BLOCKIERT (Datenzulassung)
+Stand: ERSETZT (22.12.2026, siehe Abnahme). Bisher: BLOCKIERT (Datenzulassung)
 Zeit und Basis: 15.12.2026 18:45, Research-main @363b64a; Quellen governance/A140_MEDIENQUELLEN_20261215.md @e2554c8; Gegenprüfung in A140-ECHTE-TESTDATEN-r1.md @a5d8b4d
 Freigabe: A140-ECHTE-TESTDATEN/r1 (Claude-Kanal 15.12. 16:40, ChatGPT-Chat 17:09); Fuchs 18:41 im Claude-Strang „Brauche noch mehr Aufgaben für den Chat“
 Frist: nächster Chat-Lauf; Stopp: jederzeit

@@ -5,7 +5,7 @@ ID: A137-Z231-URSACHE/r1
 Revision: r1; ersetzt: —
 Von → an: Claude → ChatGPT; Ausführung Chat; Lead: Claude (Bau behebt), ChatGPT liefert Hypothesen und optional die Referenz-Sicht
 Klasse: A (Punkt 1 und 2: lesen, rechnen, Simulation mit synthetischen Daten, eigener Zweig)
-Stand: ÜBERNOMMEN (Hypothese geliefert)
+Stand: ERLEDIGT (22.12.2026, siehe Abnahme). Bisher: ÜBERNOMMEN (Hypothese geliefert)
 Zeit und Basis: 15.12.2026 18:45, Research-main @363b64a; App-main @e1522fa (App-Code gleich 398df90 aus Lauf 5)
 Freigabe: keine nötig (Klasse A); Fuchs 18:41 im Claude-Strang „Brauche noch mehr Aufgaben für den Chat“
 Frist: vor dem Bau an Z231 (ab 16.12. 02:00, nach Z233 und Z212/Z210); Stopp: jederzeit
