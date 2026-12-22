@@ -63,6 +63,15 @@ Eine Aufgabe nach der anderen, von oben nach unten; jede ist für sich fertig. N
    Fehlt eine Regel, etwa ab wie vielen Bildern gefragt wird, die Frage mit Empfehlung aufschreiben. Ergebnis: `kampagnen/linux/scans-v1.json` mit Beschreibung
    und Prüfskript.
 
+**Stand 22.12.2026, 16:10 (Claude):** Nr. 1 bis 4 sind übernommen. Nr. 7 entfällt, Claude hat die Prüfregeln heute selbst gelesen. Reihenfolge für den Rest: zuerst Nr. 6,
+dann Nr. 9, dann Nr. 5, zuletzt Nr. 8.
+
+9. **Unabhängige Referenz an die neuen Regeln anpassen (mittel, A148, A176; neu 22.12.2026, 16:10).** Die Vergleiche „Anlegen und Rückgängig“ (Lebenszyklus), „Inhalte der Alben“, „später
+   kommende Fotos“, „eigene Alben“ und „Grenzfälle“ liefen zuletzt am 16. und 17.12. Seitdem hat Fuchs Regeln geändert: E30-91, E30-92, E30-106 und E30-110 in `docs/DECISIONS.md` von
+   `fuxinger/albumist-ios`. Gebraucht wird: je geänderter Regel, welche Sollwerte in `kampagnen/referenz-v2` und im Grenzfälle-Panel sich ändern, mit altem und neuem Wert und
+   Begründung aus dem Wortlaut der Regel, dann die angepasste Referenz. Nur aus den Regeln ableiten, nie aus dem App-Code und nie aus Ausgaben der App. Was gleich bleibt, so
+   vermerken. Claude lässt danach die heutige App dagegen laufen.
+
 ## Nicht deine Aufgabe
 
 App-Code, Oberfläche, Film, Oracle-Läufe, Builds, Läufe auf den Macs und alles, was Fuchs' Fotos braucht. Die Auswertung der echten Foto-Verläufe macht Claude.
