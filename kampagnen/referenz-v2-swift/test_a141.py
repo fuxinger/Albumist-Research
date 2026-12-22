@@ -238,6 +238,23 @@ class Regeln(unittest.TestCase):
         b['proposals'].append({'kind': 'trip', 'members': sorted(e6 | e7)})
         self.assertIn('ROUTINE_VERLOREN', funde(w, b))
 
+    def test_besuche_mit_weniger_als_fuenf_aufnahmen(self):
+        library, truth, w = welt(1719)
+        ort = w.ort['s-e1']
+        gleich = [i for i in w.reihe if w.ort[i] == ort and w.soll[i]['decision'].startswith('routine_city')]
+        self.assertEqual([len(w.soll[i]['required_clean_members']) >= A.REISE_AB for i in gleich], [True, True, False, False])
+        # Zwei Reisen und zwei Besuche mit vier Aufnahmen: für die App keine drei kurzen Reisen (Lauf 50978193054).
+        e1, e2 = (set(w.soll[i]['required_clean_members']) for i in gleich[:2])
+        b = perfekt(w)
+        b['proposals'] += [{'kind': 'trip', 'members': sorted(e1)}, {'kind': 'trip', 'members': sorted(e2)}]
+        self.assertEqual(funde(w, b), set())
+        offen = [p for p in unbestimmt(w, b) if p[0] == 'ROUTINE']
+        self.assertEqual([p[1] for p in offen], gleich[:2])
+        self.assertIn('2 mit weniger als 5 Aufnahmen: 2 kurze Besuche', offen[0][3]['grund'])
+        # Verlorene Fotos bleiben ein Fund.
+        b['proposals'] = [p for p in b['proposals'] if not set(p['members']) & e1]
+        self.assertIn('ROUTINE_VERLOREN', funde(w, b))
+
     def test_pendeln_und_zwei_wohnorte_bleiben_offen(self):
         library, truth, w = welt(1)
         b = perfekt(w)

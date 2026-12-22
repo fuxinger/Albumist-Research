@@ -1,0 +1,7 @@
+{
+ "_comment": "Die Liste kampagnen/linux/bekannt.json vom 22.12.2026, fest für die Tests: Sie prüfen das Erkennen, nicht welche Befunde gerade offen sind.",
+ "bekannt": [
+  {"befund": "Z330", "regeln": ["F1", "F1n"], "arten": ["weekends"], "text": "^the (weekendTrip|shortTrip) from .* has no album; [1-9]\\d* of them are in an album that stands for it$", "bis": "2027-01-06"},
+  {"befund": "Z348", "regeln": ["N", "Nn"], "text": "^„[^“]*Roadtrip, [^“]*“ in .*: is not named after ", "bis": "2027-01-06"}
+ ]
+}

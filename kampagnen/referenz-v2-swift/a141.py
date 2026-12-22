@@ -280,6 +280,10 @@ def reise(w: Welt, i: str, entscheidung: str, reisen: list, folge: bool):
     raise ValueError(entscheidung)
 
 
+# E30-58, R2: ein eigenes Reisealbum ab so vielen Aufnahmen mit Ort.
+REISE_AB = 5
+
+
 def weniger_ankuenfte(w: Welt, i: str, reisen: list):
     """R1 (E30-58) fragt ab vier getrennten Aufenthalten am selben Ort binnen eines Jahres. Legt die App zwei Aufenthalte
     am selben Ort in eine Reise, ohne dass ein Foto zu Hause dazwischen liegt (`Welt.paar` ERLAUBT nach E30-69 (2) oder
@@ -314,23 +318,26 @@ def zusammengelegt(w: Welt, gleich: list, reisen: list) -> list:
 
 
 def weniger_kurze_besuche(w: Welt, i: str, reisen: list):
-    """E30-50: drei kurze Reisen (bis drei Tage) an einen Ort, die binnen eines Jahres beginnen, sind Routine-Besuche; für
-    sie steht das Ortsalbum. Legt die App zwei Routine-Aufenthalte am selben Ort in eine Reise, ohne dass ein Foto zu
-    Hause dazwischen liegt, ist das für sie ein Aufenthalt, der länger als drei Tage sein kann. Bleiben dann keine drei
-    kurzen binnen eines Jahres, sind die Besuche dieses Ortes für die App keine Routine, und eine Reise für einen von
-    ihnen ist unbestimmt. Gibt den Grund zurück, sonst None."""
+    """E30-50: drei kurze Reisen (bis drei Tage) an einen Ort, die binnen eines Jahres beginnen, sind Routine-Besuche;
+    für sie steht das Ortsalbum. Legt die App zwei Routine-Aufenthalte am selben Ort in eine Reise, ohne dass ein Foto
+    zu Hause dazwischen liegt, ist das für sie ein Aufenthalt, der länger als drei Tage sein kann. Ein Besuch mit
+    weniger als fünf Aufnahmen ist für sie keine Reise (E30-58, R2) und zählt darum nicht als kurzer Besuch (Fuchs
+    22.12.2026, E30-110; Befund Z378, Seed 1719). Bleiben ohne diese beiden keine drei kurzen binnen eines Jahres, sind die
+    Besuche dieses Ortes für die App keine Routine, und eine Reise für einen von ihnen ist unbestimmt. Gibt den Grund
+    zurück, sonst None."""
     gleich = [j for j in w.reihe if w.ort[j] == w.ort[i] and w.soll[j]['decision'].startswith('routine_city')]
     gruppen = zusammengelegt(w, gleich, reisen)
-    if len(gruppen) == len(gleich):
+    winzig = [g for g in gruppen if sum(len(w.soll[j]['required_clean_members']) for j in g) < REISE_AB]
+    if len(gruppen) == len(gleich) and not winzig:
         return None
 
     def tage(g):
         return (date.fromisoformat(w.reisen[g[-1]]['end']) - date.fromisoformat(w.reisen[g[0]]['start'])).days + 1
-    kurz = sorted(date.fromisoformat(w.reisen[g[0]]['start']) for g in gruppen if tage(g) <= 3)
+    kurz = sorted(date.fromisoformat(w.reisen[g[0]]['start']) for g in gruppen if tage(g) <= 3 and g not in winzig)
     if any((kurz[n + 2] - kurz[n]).days <= 366 for n in range(len(kurz) - 2)):
         return None
     return (f'{len(gleich)} Routine-Aufenthalte, {len(gleich) - len(gruppen)} davon ohne Foto zu Hause mit dem vorigen in '
-            f'einer Reise: {len(kurz)} kurze Besuche')
+            f'einer Reise, {len(winzig)} mit weniger als {REISE_AB} Aufnahmen: {len(kurz)} kurze Besuche')
 
 def pruefen(w: Welt, beob: dict, modus: str) -> list:
     """Alle Prüfungen eines Falls: Liste von (Art, Reise oder Ort, Status, Einzelheiten)."""

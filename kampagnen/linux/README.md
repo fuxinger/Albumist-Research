@@ -29,7 +29,8 @@ Architektur einmal. Ein Fund geht an den Bau-Strang (Befunde-Liste), der ihn mit
 
 ## Je App-Stand ein Lauf (seit 22.12.2026, E30-101)
 
-Nach 1,8 Millionen Seeds der alten Art kam nichts Neues mehr; 82 Mediatheken neuer Arten fanden in Minuten einen Fehler
+Nach rund 3,5 Millionen Seeds der alten Art (100.001 bis 3.680.000, abgebrochene Läufe nicht abgezogen) kam nichts Neues
+mehr; 82 Mediatheken neuer Arten fanden in Minuten einen Fehler
 (Z330). Darum gibt es je App-Stand genau einen Lauf, dafür mit mehr Arten:
 
 - **Stand:** Fingerabdruck der Ordner `AlbumistCore`, `AlbumistEngine`, `AlbumistStore` und der Paketversionen auf main der

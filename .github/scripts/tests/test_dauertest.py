@@ -16,7 +16,9 @@ import dauertest as d  # noqa: E402
 
 DATEN = Path(__file__).parent / "daten"
 REPO = Path(__file__).resolve().parents[3]
-BEKANNT = REPO / "kampagnen" / "linux" / "bekannt.json"
+OFFEN = REPO / "kampagnen" / "linux" / "bekannt.json"
+# fest: Fällt ein behobener Befund aus der echten Liste weg, prüfen die Tests hier weiter beide Arten von Einträgen
+BEKANNT = DATEN / "dauertest-bekannt-20261222.json"
 GRUEN, ROT, KLEIN = ((DATEN / f"dauertest-{n}-swift643.log").read_text(encoding="utf-8") for n in ("gruen", "rot", "klein"))
 STAND = "0123456789ab/voll"
 
@@ -182,6 +184,9 @@ class Bekannt(unittest.TestCase):
 
     def test_nach_der_frist_wieder_unerklaert(self):
         self.assertEqual(d.lade_bekannt(BEKANNT, "2027-01-07"), [])
+
+    def test_die_echte_liste_ist_vollstaendig(self):
+        self.assertEqual(len(d.lade_bekannt(OFFEN, "2026-12-22")), len(json.loads(OFFEN.read_text(encoding="utf-8"))["bekannt"]))
 
     def test_unvollstaendiger_eintrag_bricht_ab(self):
         gut = {"befund": "Z1", "regeln": ["F1"], "text": "x", "bis": "2027-01-01"}
