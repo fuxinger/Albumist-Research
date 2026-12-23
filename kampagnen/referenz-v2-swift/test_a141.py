@@ -277,6 +277,29 @@ class Regeln(unittest.TestCase):
         # Getrennt sind es vier Ankünfte und drei kurze Besuche: Dann fehlt die Frage wirklich.
         self.assertEqual(funde(w, beob(False)), {'FRAGE_FEHLT', 'ROUTINE_AUCH_ALS_REISE'})
 
+    def test_besuch_am_ende_einer_reise_anderswohin(self):
+        library, truth, w = welt(4635)
+        paris = A.am_selben_ort(w, 's-e0')
+        self.assertEqual([(w.reisen[i]['start'], w.reisen[i]['end'], w.soll[i]['decision']) for i in paris],
+                         [('2024-02-07', '2024-02-09', 'routine_city'), ('2024-06-26', '2024-06-27', 'routine_city'),
+                          ('2024-09-06', '2024-09-14', 'own_trip'), ('2024-12-11', '2024-12-12', 'routine_city')])
+        rom = w.reihe[w.reihe.index(paris[1]) - 1]
+        self.assertNotEqual(w.ort[rom], w.ort[paris[1]])
+        eigen = {i: set(w.soll[i]['required_clean_members']) for i in w.reihe}
+
+        # Rom bis 24. Juni, Paris am 26. und 27., kein Foto zu Hause dazwischen: für die App eine Reise von 16 Tagen, und
+        # Paris hat nur zwei kurze Besuche, jeder eine Reise (Dauertest-Lauf 51279711610, Seed 4635).
+        def beob(zusammen: bool) -> dict:
+            b = perfekt(w)
+            b['proposals'] = [p for p in b['proposals'] if not (p['kind'] == 'trip' and set(p['members']) & eigen[rom])]
+            juni = [eigen[rom] | eigen[paris[1]]] if zusammen else [eigen[rom], eigen[paris[1]]]
+            b['proposals'] += [{'kind': 'trip', 'members': sorted(m)} for m in [eigen['s-e0'], eigen['s-e7'], *juni]]
+            return b
+        self.assertEqual(funde(w, beob(True)), set())
+        self.assertIn(('ROUTINE', 's-e0'), {(p[0], p[1]) for p in unbestimmt(w, beob(True))})
+        # Getrennt sind es drei kurze Besuche in einem Jahr: Dann steht das Ortsalbum für sie, eine Reise ist zu viel.
+        self.assertEqual(funde(w, beob(False)), {'ROUTINE_AUCH_ALS_REISE'})
+
     def test_routine_besuch_waehrend_des_zweiten_wohnorts(self):
         library, truth, w = welt(2484)
         self.assertFalse(w.ein_wohnort)

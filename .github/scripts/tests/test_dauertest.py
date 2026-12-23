@@ -190,6 +190,26 @@ class Bekannt(unittest.TestCase):
         self.assertIsNone(d.befundnummer({**fall, "mediathek": fall["mediathek"].replace("Salzburg", "Wien")}, [eintrag]))
         self.assertIsNone(d.befundnummer({k: v for k, v in fall.items() if k != "mediathek"}, [eintrag]))
 
+    def test_z416_mit_und_ohne_flughafentag(self):
+        # Lauf 51279711610: Ohne einen Tag am Flughafen endet die Beschreibung mit dem Zuhause; gespiegelt ist wie gedreht.
+        zeile = ("KIND|backToBack|{}|F13a|0 s|home found|backToBack seed {}: 1941 photos, 12 trips, home {}|{}: 11 trips before, "
+                 "12 after; with [134] photos only before, with [28, 106] only after")
+        liste = d.lade_bekannt(OFFEN, "2026-12-23")
+        for seed, ort, wie, nummer in ((1335, "San José", "mirrored at the equator", "Z416"), (1344, "Salzburg", "turned 95° west", "Z416"),
+                                       (1335, "San José de Maipo", "mirrored at the equator", None), (1344, "Wien", "turned 95° west", None)):
+            with self.subTest(ort=ort):
+                rot = d.lies_arten(zeile.format(seed, seed, ort, wie), 1, 1)["rot"][0]
+                self.assertEqual(d.befundnummer(rot, liste), nummer)
+
+    def test_z466_die_reise_fehlt_direkt_nach_ihrem_ende(self):
+        zeile = ("KIND|years|5004|{}|19 s|home found|years seed 5004: 5458 photos, 21 trips, home Nairobi|{} the trip from 2025-12-02 "
+                 "(12 days, 70 photos away) only 0 of them are in a trip; days with photos in the four months before: 57 at home, 22 elsewhere")
+        liste = d.lade_bekannt(OFFEN, "2026-12-23")
+        for regel, anfang, nummer in (("K3", "right after", "Z466"), ("K1", "right after", None), ("K3", "long after", None)):
+            with self.subTest(regel=regel, anfang=anfang):
+                rot = d.lies_arten(zeile.format(regel, anfang), 1, 1)["rot"][0]
+                self.assertEqual(d.befundnummer(rot, liste), nummer)
+
     def test_nach_der_frist_wieder_unerklaert(self):
         self.assertEqual(d.lade_bekannt(BEKANNT, "2027-01-07"), [])
 
