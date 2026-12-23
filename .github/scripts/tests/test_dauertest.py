@@ -201,6 +201,15 @@ class Bekannt(unittest.TestCase):
                 rot = d.lies_arten(zeile.format(seed, seed, ort, wie), 1, 1)["rot"][0]
                 self.assertEqual(d.befundnummer(rot, liste), nummer)
 
+    def test_z466_die_reise_fehlt_direkt_nach_ihrem_ende(self):
+        zeile = ("KIND|years|5004|{}|19 s|home found|years seed 5004: 5458 photos, 21 trips, home Nairobi|{} the trip from 2025-12-02 "
+                 "(12 days, 70 photos away) only 0 of them are in a trip; days with photos in the four months before: 57 at home, 22 elsewhere")
+        liste = d.lade_bekannt(OFFEN, "2026-12-23")
+        for regel, anfang, nummer in (("K3", "right after", "Z466"), ("K1", "right after", None), ("K3", "long after", None)):
+            with self.subTest(regel=regel, anfang=anfang):
+                rot = d.lies_arten(zeile.format(regel, anfang), 1, 1)["rot"][0]
+                self.assertEqual(d.befundnummer(rot, liste), nummer)
+
     def test_nach_der_frist_wieder_unerklaert(self):
         self.assertEqual(d.lade_bekannt(BEKANNT, "2027-01-07"), [])
 
