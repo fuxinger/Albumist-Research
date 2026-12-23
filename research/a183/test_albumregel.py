@@ -3,7 +3,8 @@ import json, unittest
 import numpy as np
 
 from albumregel import punkte, punkte_einzeln
-from daten import Tabelle
+from daten import MOTIVE, Tabelle
+from lernen import grenze
 from pruefen import urteil, urteil_stoerer
 
 
@@ -29,33 +30,86 @@ class Regel(unittest.TestCase):
         self.assertEqual(punkte_einzeln({"achse": -4., "gewichte": {"beach": 2.}, "hoechstes_von": ["beach"], "hoechstes_gewicht": 1.}, {}), -4.)
 
 
-def teil(ja, gewinn, unten, falsch=.001, richtig=.95, vorher=1.):
-    k = lambda w: {"wert": w}
-    return {"ja": ja, "gewinn": {"wert": gewinn, "intervall": [unten, 1]}, "fest": {"falsch": k(falsch), "richtig_im_album": k(richtig)}, "heute": {"richtig_im_album": k(vorher)}}
+def satz(ja, unklar, nein, alle_ja, alle_nein):
+    """Zahlen im Album und Zahl aller richtigen und falschen Fotos → wie vergleich()."""
+    v = lambda a, b: {"wert": a / b, "von": b} if b else None
+    return {"gefunden": v(ja, alle_ja), "falsch": v(nein, alle_nein), "richtig_im_album": v(ja, ja + nein), "klar_im_album": v(ja, ja + unklar + nein), "ja_unklar_nein": [ja, unklar, nein]}
+
+
+def paar(neu, heute=(0, 0, 0), alle=(100, 1900)):
+    return {"neu": satz(*neu, *alle), "heute": satz(*heute, *alle)}
+
+
+def gewinn(wert, unten):
+    return {"wert": wert, "intervall": [unten, 1]}
 
 
 class Urteil(unittest.TestCase):
-    def test_umstellen_nur_mit_allen_bedingungen(self):
-        self.assertEqual(urteil(teil(100, .4, .2), None)[0], "umstellen")
-        self.assertEqual(urteil(teil(100, .4, -.01), None)[1], "findet nicht sicher mehr")
-        self.assertEqual(urteil(teil(100, .09, .05), None)[1], "findet nicht sicher mehr")
-        self.assertEqual(urteil(teil(100, .4, .2, falsch=.0055), None)[1], "zu viele falsche Fotos")
-        self.assertEqual(urteil(teil(100, .4, .2, richtig=.8), None)[1], "zu wenige richtige im Album")
-        self.assertEqual(urteil(teil(100, .4, .2, richtig=.8, vorher=.7), None)[0], "umstellen")
+    def pruefe(self, erwartet, *a, **k):
+        name, dagegen = urteil(*a, **k)
+        self.assertEqual((name, dagegen), ("bleibt wie heute" if erwartet else "umstellen", erwartet))
 
-    def test_seltene_motive_brauchen_ihren_eigenen_satz(self):
-        self.assertEqual(urteil(teil(10, .4, .2), None)[1], "zu wenige Fotos für ein Urteil")
-        self.assertEqual(urteil(teil(10, .4, .2), teil(20, .4, .2))[1], "zu wenige Fotos für ein Urteil")
-        self.assertEqual(urteil(teil(10, .0, .0), teil(50, .4, .2)), ("umstellen", "Satz seltener Motive"))
-        # falsche Fotos zählen auch dann im Reise-Satz
-        self.assertEqual(urteil(teil(10, .4, .2, falsch=.006), teil(50, .4, .2))[1], "zu viele falsche Fotos")
+    def test_haeufige_motive(self):
+        gut = gewinn(.4, .2)
+        self.pruefe([], False, gut, paar((60, 10, 4)))
+        self.pruefe(["findet nicht sicher mehr"], False, gewinn(.4, -.01), paar((60, 10, 4)))
+        self.pruefe(["findet nicht sicher mehr"], False, gewinn(.09, .05), paar((60, 10, 4)))
+        self.pruefe(["findet nicht sicher mehr"], False, None, paar((60, 10, 4)))
+        self.pruefe(["zu viele falsche Fotos"], False, gut, paar((90, 0, 8)))
+        self.pruefe(["zu wenige richtige im Album"], False, gut, paar((30, 0, 7)))
+
+    def test_so_gut_wie_heute_reicht_nur_bei_grossem_album(self):
+        self.pruefe([], False, gewinn(.4, .2), paar((30, 0, 7), heute=(16, 0, 6)))
+        self.pruefe(["zu wenige richtige im Album"], False, gewinn(.4, .2), paar((30, 0, 7), heute=(5, 0, 5)))
+
+    def test_unklare_fotos_fuellen_kein_album(self):
+        self.pruefe(["Motiv oft nur klein oder im Hintergrund"], False, gewinn(.4, .2), paar((48, 64, 5)))
+        self.pruefe([], False, gewinn(.4, .2), paar((48, 40, 5)))
+
+    def test_seltene_motive_brauchen_ein_stimmiges_album(self):
+        gut, sauber, rar = gewinn(.6, .4), paar((40, 5, 3), alle=(50, 490)), (5, 1985)
+        self.pruefe([], True, gut, paar((4, 0, 3), alle=rar), sauber)
+        # die Fälle der Zweitprüfung: vier richtige Pferde neben neun falschen; Hunde im Katzen-Album
+        self.pruefe(["zu viele falsche Fotos", "nicht mehr richtige als falsche Fotos"], True, gut, paar((4, 0, 9), alle=rar), sauber)
+        self.pruefe(["nicht mehr richtige als falsche Fotos"], True, gut, paar((4, 0, 4), alle=rar), sauber)
+        self.pruefe(["fremde Motive im Album"], True, gut, paar((4, 0, 1), alle=rar), paar((40, 5, 10), alle=(50, 490)))
+        self.pruefe(["fremde Motive im Album"], True, gut, paar((4, 0, 1), alle=rar), None)
+        self.pruefe([], True, gut, paar((0, 0, 0), alle=rar), sauber)
 
     def test_stoerer(self):
-        k = lambda weniger, unten, mehr: urteil_stoerer({"weniger_gute_verloren": {"wert": weniger, "intervall": [unten, .1]}, "mehr_erkannt": {"wert": mehr}})
-        self.assertEqual(k(.04, .02, .05), "umstellen")
-        self.assertEqual(k(.04, .02, -.04), "umstellen")
-        self.assertEqual(k(.04, .02, -.06), "bleibt wie heute")
-        self.assertEqual(k(.04, -.01, .2), "bleibt wie heute")
+        k = lambda unten, heute, neu, mehr: urteil_stoerer(gewinn(.03, unten), heute, neu, {"wert": mehr})[1]
+        self.assertEqual(k(.02, 20, 18, .05), [])
+        self.assertEqual(k(.02, 20, 17, .05), ["erkennt weniger Dokumente"])
+        self.assertEqual(k(.02, 20, 20, -.01), ["erkennt weniger Störer"])
+        self.assertEqual(k(0., 20, 20, .05), ["verliert nicht sicher weniger gute Fotos"])
+
+
+def tafel(quelle, wahr):
+    """Tabelle mit den Überkreuz-Punkten n, n-1, …, 1: das erste Foto passt am besten."""
+    n = len(quelle)
+    w = np.zeros((n, len(MOTIVE)), np.int8)
+    for t, v in wahr.items():
+        w[:, MOTIVE.index(t)] = v
+    return Tabelle(namen=[], id=np.arange(n), quelle=np.array(quelle), wahr=w), np.arange(n, 0, -1.)
+
+
+class Grenze(unittest.TestCase):
+    def test_falsche_reisefotos(self):
+        d, p = tafel(["reise"] * 3000, {"meer": [1] * 50 + [0] * 2950, "pferd": [1] * 50 + [0] * 2950})
+        r = np.ones(3000, bool)
+        self.assertEqual(int((p > grenze(d, "meer", p, r)).sum()), 50 + 5)  # höchstens 2 je 1.000
+        self.assertEqual(int((p > grenze(d, "pferd", p, r)).sum()), 50 + 2)  # selten: höchstens 1 je 1.000
+
+    def test_hunde_nicht_ins_katzen_album(self):
+        hund = [0] * 100 + [1] * 200 + [0] * 29700
+        d, p = tafel(["coco"] * 30000 + ["reise"] * 3000, {"katze": [1] * 100 + [0] * 32900, "hund": hund + [0] * 3000})
+        drin = p > grenze(d, "katze", p, d.quelle == "reise")
+        self.assertEqual(int(drin[100:300].sum()), 4)  # 2 von 100 Hunden, nicht 2 von 1.000 aller Bilder
+        self.assertTrue(drin[:100].all())
+
+    def test_unklare_heben_die_schwelle(self):
+        d, p = tafel(["reise"] * 2000, {"auto": [1] * 30 + [-1] * 60 + [1] * 5 + [0] * 1905})
+        self.assertEqual(int((p > grenze(d, "auto", p, np.ones(2000, bool))).sum()), 50)  # 30 von 50 klar
 
 
 if __name__ == "__main__":

@@ -4,7 +4,7 @@
 Je Album eine logistische Regression auf den gespeicherten Labels: erst wählt eine L1-Dämpfung wenige Labels, dann werden nur diese neu gewichtet.
 Alles fünffach überkreuz, ganze Konten bleiben zusammen. Zwei Fragen entscheidet die Überkreuz-Probe auf den beschrifteten Reisefotos für alle
 Alben gemeinsam: Helfen die Open-Images-Fotos, und helfen unbeschriftete Reisefotos, die ein stärkerer Lehrer (alle Labels und Fingerabdruck)
-beschriftet? Die Schwellen setzen die Überkreuz-Punkte: „fest“ höchstens 2, „locker“ höchstens 5 falsche je 1.000 Reisefotos.
+beschriftet? Die Schwelle setzen die Überkreuz-Punkte (grenze). „Unklar“ (klein oder im Hintergrund) lernt mit kleinem Gewicht als „gehört nicht ins Album“.
 
 Aufruf: python3 lernen.py <Apple-Werte A139> <Apple-Werte A183> <Ausgabeordner> <nahe.json von sammeln.py>
         python3 lernen.py <Apple-Werte A139> - <Ausgabeordner> --probe
@@ -23,14 +23,18 @@ from sklearn.preprocessing import StandardScaler
 
 from albumregel import mass
 from beschriften import los
-from daten import DOKUMENT_LABELS, KATEGORIE, LABELS, MOTIVE, ist, lade
+from daten import DOKUMENT_LABELS, HIER, KATEGORIE, LABELS, MOTIVE, SELTEN, STOERER, THEMEN, ist, lade, tsv
 
 FALTEN, MIN_FOTOS = 5, 15
 GEWICHT = {"reise": 5., "coco": 1., "stoerer": 1.}
-ZUTATEN = [(oi, lehrer) for oi in (0., 1., 3.) for lehrer in (0., 2.5)]  # Gewicht der Open-Images-Fotos, der vom Lehrer beschrifteten Reisefotos
-STUFEN = {"fest": .002, "locker": .005}  # falsche je Reisefoto ohne das Motiv
-ALLTAG = 2.5  # COCO zeigt viel mehr Tiere, Fahrzeuge und Essen als eine Mediathek: dort sind 2,5-mal so viele falsche erlaubt
-STOERER_VERLUST = {"fest": .01, "locker": .02}  # gute Reisefotos, die als Störer gelten
+UNKLAR = .3  # Gewicht unklarer Fotos beim Lernen, als „gehört nicht ins Album“
+ZUTATEN = [(oi, lehrer) for lehrer in (0., 2.5) for oi in (0., 1., 3.)]  # Gewicht der Open-Images-Fotos, der vom Lehrer beschrifteten Reisefotos; einfachste zuerst
+VORSPRUNG = .005  # so viel mittlere Präzision muss eine aufwendigere Zutat besser sein
+FALSCH_REISE = {False: .002, True: .001}  # falsche je Reisefoto ohne das Motiv: häufige, seltene Motive
+FALSCH_ALLTAG = .002  # dasselbe auf COCO
+VERWANDT, MIN_VERWANDT = .02, 100  # je anderem COCO-Motiv (Hunde im Katzen-Album) höchstens dieser Anteil seiner Fotos
+KLAR, MIN_ALBUM = .6, 10  # so viele Reisefotos im Album zeigen das Motiv klar, wenn überhaupt so viele darin sind
+STOERER_VERLUST = .02  # gute Reisefotos, die als Störer gelten
 MIN_JA = 40  # Alben mit mindestens so vielen Reisefotos entscheiden über die Zutaten
 
 
@@ -56,8 +60,8 @@ class Lerner:
         w, b = logit(s.transform(self.voll[klar]), y[klar], np.array([GEWICHT.get(q, 1.) for q in self.d.quelle[klar]]), .003)
         return 1 / (1 + np.exp(-(s.transform(self.voll[self.offen]) @ w + b)))
 
-    def eins(self, y, klar, zutat, dazu, c1=.15):
-        """Lernt aus den Fotos `klar`; dazu: weitere Spalten (n × k). Rückgabe: gewählte Labels, Gewichte (Labels, dann dazu), Achse."""
+    def eins(self, y, klar, zutat, dazu, unklar=(), c1=.15):
+        """Lernt aus den Fotos `klar` und mit kleinem Gewicht aus `unklar`; dazu: weitere Spalten (n × k). Rückgabe: gewählte Labels, Gewichte (Labels, dann dazu), Achse."""
         oi, lehrer = zutat
         x = np.concatenate([self.m[:, self.kandidaten], dazu], 1)
         g = np.array([oi if q == "oi" else GEWICHT[q] for q in self.d.quelle])
@@ -68,6 +72,8 @@ class Lerner:
             xs = np.concatenate([xs, x[self.offen], x[self.offen]])
             ys = np.concatenate([ys, np.ones(len(p), int), np.zeros(len(p), int)])
             gs = np.concatenate([gs, lehrer * p, lehrer * (1 - p)])
+        if len(unklar):
+            xs, ys, gs = np.concatenate([xs, x[unklar]]), np.concatenate([ys, np.zeros(len(unklar), int)]), np.concatenate([gs, UNKLAR * g[unklar]])
         w, _ = logit(xs, ys, gs, c1, l1=True)
         s = np.flatnonzero(np.abs(w[:len(self.kandidaten)]) > 1e-6)
         spalten = [*s, *range(len(self.kandidaten), x.shape[1])]
@@ -78,13 +84,13 @@ class Lerner:
         s, w, b = modell
         return np.concatenate([self.m[np.ix_(wo, s)], dazu[wo]], 1) @ w + b
 
-    def kreuz(self, y, klar, zutat, dazu):
-        """Überkreuz-Punkte aller Fotos mit bekannter Wahrheit; das Modell einer Falte hat ihre Konten nie gesehen, auch der Lehrer nicht."""
-        p = np.full(len(y), np.nan)
+    def kreuz(self, y, klar, zutat, dazu, unklar=()):
+        """Überkreuz-Punkte der Fotos `klar` und `unklar`; das Modell einer Falte hat ihre Konten nie gesehen, auch der Lehrer nicht."""
+        p, unklar = np.full(len(y), np.nan), np.asarray(unklar, int)
         for f in range(FALTEN):
-            aus = klar[self.falte[klar] == f]
+            aus = np.concatenate([m[self.falte[m] == f] for m in (klar, unklar)])
             if len(aus):
-                p[aus] = self.wert(self.eins(y, klar[self.falte[klar] != f], zutat, dazu), dazu, aus)
+                p[aus] = self.wert(self.eins(y, klar[self.falte[klar] != f], zutat, dazu, unklar[self.falte[unklar] != f]), dazu, aus)
         return p
 
 
@@ -94,28 +100,49 @@ def schwelle(p_nein, anteil):
     return float(n[min(int(anteil * len(n)), len(n) - 1)])
 
 
+def grenze(d, t, p, reise):
+    """Schwelle eines Albums aus den Überkreuz-Punkten p: die kleinste, die alle vier Grenzen einhält (PLAN.md, „Lernen“)."""
+    w, coco = ist(d, t), d.quelle == "coco"
+    s = schwelle(p[reise & (w == 0)], FALSCH_REISE[t in SELTEN])
+    if (coco & (w != -1)).any():
+        s = max(s, schwelle(p[coco & (w == 0)], FALSCH_ALLTAG))
+        for anderes in MOTIVE:
+            m = coco & (w == 0) & (ist(d, anderes) == 1)
+            if anderes != t and m.sum() >= MIN_VERWANDT:
+                s = max(s, schwelle(p[m], VERWANDT))
+    r = np.flatnonzero(reise & (p > s))
+    r = r[np.argsort(-p[r])]
+    klar = np.cumsum(w[r] == 1) / np.arange(1, len(r) + 1)
+    gut = np.flatnonzero(klar >= KLAR)
+    if len(r) >= MIN_ALBUM and len(gut) and gut[-1] + 1 >= MIN_ALBUM and gut[-1] + 1 < len(r):
+        s = float(p[r[gut[-1] + 1]])
+    return s
+
+
 def album(auftrag):
     lerner, (t, zutat, fertig) = album.lerner, auftrag
-    d, y = lerner.d, (ist(lerner.d, t) == 1).astype(int)
-    klar = np.flatnonzero(ist(d, t) != -1)
+    d, w = lerner.d, ist(lerner.d, t)
+    y, klar = (w == 1).astype(int), np.flatnonzero(w != -1)
+    coco = d.quelle == "coco"
+    unklar = np.flatnonzero((w == -1) & (lerner.reise | (coco & (coco & (w != -1)).any())))
     dazu = mass(d.label(LABELS[t]))[:, None].astype("f4") * 3
-    p = lerner.kreuz(y, klar, zutat, dazu)
-    r, c = klar[lerner.reise[klar]], klar[d.quelle[klar] == "coco"]
-    aus = {"motiv": t, "zutat": zutat, "ja": int(y[r].sum()), "guete": float(average_precision_score(y[r], p[r])) if y[r].any() else None, "stufen": {}}
-    for name, anteil in STUFEN.items():
-        s = schwelle(p[r][y[r] == 0], anteil)
-        if len(c):
-            s = max(s, schwelle(p[c][y[c] == 0], ALLTAG * anteil))
-        drin, cd = p[r] > s, p[c] > s
-        aus["stufen"][name] = {"schwelle": s, "gefunden": float(drin[y[r] == 1].mean()), "richtig": float(y[r][drin].mean()) if drin.any() else None,
-                               "falsch_je_1000": float(1000 * drin[y[r] == 0].mean()), "alltag_gefunden": float(cd[y[c] == 1].mean()) if len(c) else None,
-                               "alltag_falsch_je_1000": float(1000 * cd[y[c] == 0].mean()) if len(c) else None}
-    h = d.label(LABELS[t])[r] >= .8
-    aus["heute"] = {"gefunden": float(h[y[r] == 1].mean()), "richtig": float(y[r][h].mean()) if h.any() else None, "falsch_je_1000": float(1000 * h[y[r] == 0].mean())}
+    p = lerner.kreuz(y, klar, zutat, dazu, unklar)
+    r, c = klar[lerner.reise[klar]], klar[coco[klar]]
+    s = grenze(d, t, p, lerner.reise)
+    heute = d.label(LABELS[t]) >= .8
+
+    def zahlen(drin):
+        im = lerner.reise & drin
+        verwandt = {a: float(drin[m].mean()) for a in MOTIVE if a != t and (m := coco & (w == 0) & (ist(d, a) == 1)).sum() >= MIN_VERWANDT} if len(c) else {}
+        return {"gefunden": float(drin[r][y[r] == 1].mean()), "ja_unklar_nein": [int((im & (w == k)).sum()) for k in (1, -1, 0)], "falsch_je_1000": float(1000 * drin[r][y[r] == 0].mean()),
+                "alltag_gefunden": float(drin[c][y[c] == 1].mean()) if len(c) else None, "alltag_falsch_je_1000": float(1000 * drin[c][y[c] == 0].mean()) if len(c) else None,
+                "verwandt": max(verwandt.items(), key=lambda v: v[1]) if verwandt else None}
+    aus = {"motiv": t, "zutat": zutat, "ja": int(y[r].sum()), "guete": float(average_precision_score(y[r], p[r])) if y[r].any() else None,
+           "schwelle": s, "neu": zahlen(np.nan_to_num(p, nan=-99.) > s), "heute": zahlen(heute)}
     if fertig:
-        s, w, b = lerner.eins(y, klar, zutat, dazu)
-        aus["regel"] = {"album": KATEGORIE[t], "achse": b, "gewichte": {d.namen[k]: float(v) for k, v in zip(s, w)}, "hoechstes_von": [n for n in LABELS[t] if n in d.namen],
-                        "hoechstes_gewicht": float(3 * w[-1]), "schwelle": {n: v["schwelle"] for n, v in aus["stufen"].items()}}
+        k, g, b = lerner.eins(y, klar, zutat, dazu, unklar)
+        aus["regel"] = {"album": KATEGORIE[t], "achse": b, "gewichte": {d.namen[n]: float(v) for n, v in zip(k, g)}, "hoechstes_von": [n for n in LABELS[t] if n in d.namen],
+                        "hoechstes_gewicht": float(3 * g[-1]), "schwelle": s}
     return aus
 
 
@@ -124,8 +151,16 @@ def stoerer(lerner):
     d, y = lerner.d, (lerner.d.stoerer == 1).astype(int)
     klar = np.flatnonzero((d.stoerer != -1) & np.isin(d.quelle, ["reise", "stoerer"]))
     dazu = np.stack([2 * d.utility, 3 * d.aesthetik], 1).astype("f4")
-    g = {q: {a: (d.quelle[klar] == q).sum() / 2 / max(((d.quelle[klar] == q) & (y[klar] == a)).sum(), 1) for a in (0, 1)} for q in ("reise", "stoerer")}
-    gewicht = np.array([g[q][a] for q, a in zip(d.quelle[klar], y[klar])])
+    # Beide Quellen gleich viel, darin Störer und gute Fotos gleich viel, unter den Störern jede Art nach der Wurzel ihrer Zahl: Sonst entscheiden die Schilder.
+    arten = d.wahr[klar, len(THEMEN):len(THEMEN) + len(STOERER)] == 1
+    art = np.where(arten.any(1), arten.argmax(1), -1)
+    gewicht = np.zeros(len(klar))
+    for q in ("reise", "stoerer"):
+        m = d.quelle[klar] == q
+        gewicht[m & (art == -1)] = m.sum() / 2 / (m & (art == -1)).sum()
+        zahl = {a: (m & (art == a)).sum() for a in np.unique(art[m]) if a >= 0}
+        for a, n in zahl.items():
+            gewicht[m & (art == a)] = m.sum() / 2 * n ** .5 / sum(v ** .5 for v in zahl.values()) / n
     x = np.concatenate([lerner.m[:, lerner.kandidaten], dazu], 1)
 
     def lerne(wo):
@@ -141,13 +176,13 @@ def stoerer(lerner):
     sp, w, b = lerne(np.ones(len(klar), bool))
     r, yk = d.quelle[klar] == "reise", y[klar] == 1
     heute = d.utility[klar] | (d.label(DOKUMENT_LABELS)[klar] >= .5)
-    bericht = {"heute": {"erkannt": float(heute[r & yk].mean()), "gute_verloren": float(heute[r & ~yk].mean())}, "stufen": {}}
-    for name, anteil in STOERER_VERLUST.items():
-        s = schwelle(p[r & ~yk], anteil)
-        bericht["stufen"][name] = {"schwelle": s, "erkannt": float((p[r & yk] > s).mean()), "gute_verloren": float((p[r & ~yk] > s).mean()),
-                                   "sammlung_erkannt": float((p[~r & yk] > s).mean()), "sammlung_gute_verloren": float((p[~r & ~yk] > s).mean())}
-    return bericht, {"achse": b, "gewichte": {d.namen[lerner.kandidaten[k]]: float(v) for k, v in zip(sp[:-2], w)}, "utility": float(2 * w[-2]), "aesthetik": float(3 * w[-1]),
-                     "schwelle": {n: v["schwelle"] for n, v in bericht["stufen"].items()}}
+    s = schwelle(p[r & ~yk], STOERER_VERLUST)
+
+    def zahlen(drin):
+        return {n: {"gute_verloren": float(drin[m & ~yk].mean()), "erkannt": {a: [int((drin & m & (art == k)).sum()), int((m & (art == k)).sum())] for k, a in enumerate(STOERER)}}
+                for n, m in (("reise", r), ("sammlung", ~r))}
+    return {"heute": zahlen(heute), "neu": zahlen(p > s)}, {
+        "achse": b, "gewichte": {d.namen[lerner.kandidaten[k]]: float(v) for k, v in zip(sp[:-2], w)}, "utility": float(2 * w[-2]), "aesthetik": float(3 * w[-1]), "schwelle": s}
 
 
 def main():
@@ -155,6 +190,7 @@ def main():
     start, ziel = time.time(), Path(sys.argv[3])
     ziel.mkdir(parents=True, exist_ok=True)
     d = lade(sys.argv[1], None if sys.argv[2] == "-" else sys.argv[2], pruefteil=False)
+    d = d.auswahl(~np.isin(d.id, [z["id"] for z in tsv(HIER / "ausschluss.tsv")]))  # dieselben Fotografen wie im Prüfteil
     if "--probe" in sys.argv:
         draussen = np.array([q == "reise" and los("probe", g) % 3 == 0 for q, g in zip(d.quelle, d.gruppe)])
         (ziel / "probe.json").write_text(json.dumps(sorted(d.id[draussen].tolist())))
@@ -167,19 +203,23 @@ def main():
     with get_context("fork").Pool(int(os.environ.get("KERNE", os.cpu_count()))) as pool:
         alle = pool.map(album, [(t, z, len(zutaten) == 1) for z in zutaten for t in MOTIVE], chunksize=1)
         guete = {z: float(np.mean([a["guete"] for a in alle if a["zutat"] == z and a["ja"] >= MIN_JA])) for z in zutaten}
-        beste = max(guete, key=guete.get)
+        beste = next(z for z in zutaten if guete[z] >= max(guete.values()) - VORSPRUNG)  # die einfachste, die fast so gut ist wie die beste
         print("Zutaten (Open Images, Lehrer) und mittlere Güte:", {str(z): round(100 * v, 2) for z, v in guete.items()}, "→", beste, flush=True)
         fertig = [a for a in alle if a["zutat"] == beste] if len(zutaten) == 1 else pool.map(album, [(t, beste, True) for t in MOTIVE], chunksize=1)
     bericht_s, regel_s = stoerer(lerner)
-    regel = {"fassung": "a183-1", "vision": "ClassifyImageRequest revision2", "zutat": beste, "alben": {a["motiv"]: a.pop("regel") for a in fertig}, "stoerer": regel_s}
+    regel = {"fassung": "a183-2", "vision": "ClassifyImageRequest revision2", "zutat": beste, "alben": {a["motiv"]: a.pop("regel") for a in fertig}, "stoerer": regel_s}
     (ziel / "regel.json").write_text(json.dumps(regel, indent=1, ensure_ascii=False) + "\n")
     (ziel / "lernen.json").write_text(json.dumps({"guete": {str(k): v for k, v in guete.items()}, "alben": fertig, "stoerer": bericht_s, "alle_zutaten": alle}, indent=1, default=str) + "\n")
     z = lambda v, f=100: "  –" if v is None else f"{f * v:5.1f}" if f == 1 else f"{f * v:3.0f}"
-    print(f"{'':9}  ja Labels | heute gef/richtig | " + " | ".join(f"{n}: gef/richtig, falsch je 1.000, Alltag gef/falsch" for n in STUFEN))
+
+    def kurz(k):
+        fremd = f"{k['verwandt'][0]} {z(k['verwandt'][1])}" if k["verwandt"] else ""
+        return f"{z(k['gefunden'])}  {'/'.join(map(str, k['ja_unklar_nein'])):11} {z(k['falsch_je_1000'], 1)} | {z(k['alltag_gefunden'])} {z(k['alltag_falsch_je_1000'], 1)} {fremd:12}"
+    print("Überkreuz: gefunden von 100, im Album ja/unklar/nein, falsch je 1.000 | Alltag gefunden, falsch je 1.000, am meisten Fotos (von 100) aus einem fremden Motiv")
     for a in fertig:
-        print(f"{a['motiv']:9}{a['ja']:4} {len(regel['alben'][a['motiv']]['gewichte']):5}  | {z(a['heute']['gefunden'])}/{z(a['heute']['richtig'])}        | " + " | ".join(
-            f"{z(s['gefunden'])}/{z(s['richtig'])} {z(s['falsch_je_1000'], 1)}  {z(s['alltag_gefunden'])}/{z(s['alltag_falsch_je_1000'], 1)}" for s in a["stufen"].values()))
-    print("Störer", json.dumps(bericht_s), len(regel_s["gewichte"]), "Labels")
+        print(f"{a['motiv']:9}{a['ja']:4} ja, {len(regel['alben'][a['motiv']]['gewichte']):2} Labels || heute {kurz(a['heute'])} || neu {kurz(a['neu'])}")
+    for n, b in bericht_s.items():
+        print("Störer", n, {q: (f"gute verloren {1000 * v['gute_verloren']:.0f} je 1.000", " ".join(f"{a} {x}/{y}" for a, (x, y) in v["erkannt"].items())) for q, v in b.items()})
     print(round(time.time() - start), "s")
 
 

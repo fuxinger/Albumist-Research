@@ -4,9 +4,10 @@
   python3 zusatz.py alltag <regel.json> <Apple-Werte A139> <alltag.tsv>
       Motive ohne COCO-Angaben: wie viele der 32.112 COCO-Bilder nimmt die neue Regel ins Album, und je Motiv bis zu 40 davon zum Beschriften
   python3 zusatz.py mac26 <regel.json> <Apple-Werte A139> <Ordner a183-apple-mac26>
-      dieselben 1.000 Reisefotos auf macOS 26 und 27: gleiche Labels, gleiche Alben?
+      dieselben 1.000 Reisefotos auf macOS 26 und 27: gleiche Labels, gleiche Alben? Eine Regel trägt auf 26, wenn sich höchstens zwei Fotos oder
+      10 % ihres Albums ändern; sonst bleibt dort die Regel von heute
   python3 zusatz.py stufe2 <Apple-Werte A139> <Apple-Werte A183> <nahe.json> <Ausgabe.json> --pruefteil
-      alle 1.303 Labels und Fingerabdruck, gelernt aus denselben Fotos, bei 2 falschen je 1.000 (überkreuz gesetzt) auf dem Prüfteil
+      alle 1.303 Labels und Fingerabdruck, gelernt aus denselben Fotos, dieselben Grenzen für die Schwelle, auf dem Prüfteil
 """
 import csv, json, sys
 from pathlib import Path
@@ -30,7 +31,7 @@ def alltag(regel, werte, aus):
         if THEMEN[t][0]:
             continue
         a = regel["alben"][t]
-        neu, heute = punkte(a, d) > a["schwelle"]["fest"], d.label(LABELS[t]) >= .8
+        neu, heute = punkte(a, d) > a["schwelle"], d.label(LABELS[t]) >= .8
         wahl = sorted(d.id[neu], key=lambda i: los("alltag", t, i))[:JE_MOTIV]
         zeilen += [[f"{i}", t, bild[i]["adresse"], bild[i]["lizenz"], bild[i]["sha256"], bild[i]["pixel"]] for i in wahl]
         print(f"{t:9} im Album neu {1000 * neu.mean():5.1f} je 1.000 Alltagsbilder ({neu.sum()}), heute {1000 * heute.mean():5.1f}; zum Beschriften {len(wahl)}")
@@ -58,14 +59,15 @@ def mac26(regel, alt, neu):
     x, y = a.labels[:, [ka["labels"].index(n) for n in gemeinsam]], b.labels[:, [kb["labels"].index(n) for n in gemeinsam]]
     print("Labels: größte Abweichung", float(np.abs(x - y).max()), "| Anteil über 0,05 bei gespeicherten Werten", float((np.abs(x - y)[(x >= .1) | (y >= .1)] > .05).mean()))
     print("isUtility verschieden", int((a.utility != b.utility).sum()), "| Fingerabdruck größter Abstand", float(np.linalg.norm(a.abdruck - b.abdruck, axis=1).max()) if a.abdruck.shape == b.abdruck.shape else "andere Länge")
-    fehlt = {n for r in regel["alben"].values() for n in [*r["gewichte"], *r["hoechstes_von"]]} - set(kb["labels"])
-    print("Labels der Regel, die macOS 26 nicht kennt:", sorted(fehlt))
-    if fehlt:
-        return
-    for t in MOTIVE:
-        r = regel["alben"][t]
-        p, q = punkte(r, a) > r["schwelle"]["fest"], punkte(r, b) > r["schwelle"]["fest"]
-        print(f"{t:9} im Album 27: {p.sum():3}  26: {q.sum():3}  verschieden: {(p != q).sum():3}")
+    kennt, regeln = set(kb["labels"]), regel["alben"] | {"Störer": regel["stoerer"]}
+    for t, r in regeln.items():
+        fehlt = sorted({*r["gewichte"], *r.get("hoechstes_von", [])} - kennt)
+        if fehlt:
+            print(f"{t:9} trägt nicht: macOS 26 kennt {fehlt} nicht")
+            continue
+        p, q = punkte(r, a) > r["schwelle"], punkte(r, b) > r["schwelle"]
+        anders = int((p != q).sum())
+        print(f"{t:9} im Album 27: {p.sum():3}  26: {q.sum():3}  verschieden: {anders:3}  {'trägt' if anders <= max(2, .1 * p.sum()) else 'trägt nicht'}")
 
 
 def stufe2(alt, neu, nahe, aus):
@@ -73,7 +75,7 @@ def stufe2(alt, neu, nahe, aus):
     warnings.filterwarnings("ignore")
     from multiprocessing import get_context
     d = lade(alt, neu, pruefteil=False)
-    d = d.auswahl(~np.isin(d.id, list(json.loads(Path(nahe).read_text()))))
+    d = d.auswahl(~np.isin(d.id, [*json.loads(Path(nahe).read_text()), *(z["id"] for z in tsv(Path(__file__).with_name("ausschluss.tsv")))]))
     p = lade(None, neu, pruefteil=True)
     stufe2_eins.daten = (d, p)
     with get_context("fork").Pool(int(os.environ.get("KERNE", os.cpu_count()))) as pool:
@@ -85,7 +87,7 @@ def stufe2(alt, neu, nahe, aus):
 
 def stufe2_eins(t):
     from sklearn.preprocessing import StandardScaler
-    from lernen import ALLTAG, GEWICHT, STUFEN, logit, schwelle, FALTEN
+    from lernen import FALTEN, GEWICHT, grenze, logit
     d, p = stufe2_eins.daten
     y, klar = (ist(d, t) == 1).astype(int), np.flatnonzero((ist(d, t) != -1) & (d.quelle != "oi"))
     voll = lambda x: np.concatenate([np.log(x.labels + 1e-4), x.abdruck], 1).astype("f4")
@@ -100,10 +102,7 @@ def stufe2_eins(t):
     for f in range(FALTEN):
         a = klar[falte[klar] == f]
         k[a] = lerne(klar[falte[klar] != f])(x[a])
-    r, c = klar[(d.quelle[klar] == "reise")], klar[d.quelle[klar] == "coco"]
-    s = schwelle(k[r][y[r] == 0], STUFEN["fest"])
-    if len(c):
-        s = max(s, schwelle(k[c][y[c] == 0], ALLTAG * STUFEN["fest"]))
+    s = grenze(d, t, k, (d.quelle == "reise") & d.beschriftet)
     drin, yp, reise = lerne(klar)(voll(p)) > s, ist(p, t), p.quelle == "reise"
     teil = lambda m: {"ja": int((yp[m] == 1).sum()), "gefunden": float(drin[m & (yp == 1)].mean()) if (yp[m] == 1).any() else None, "falsch": int((drin & m & (yp == 0)).sum())}
     return t, {"reise": teil(reise), "selten": teil(~reise)}

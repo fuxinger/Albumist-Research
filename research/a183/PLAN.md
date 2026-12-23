@@ -1,6 +1,6 @@
 # A183: Findet Albumist mehr richtige Fotos je Album, ohne ein einziges Foto neu zu lesen?
 
-Fassung 1 · 23.12.2026 · Strang „Bilderkennung gegen Apple auswerten“ · Auftrag Fuchs 23.12., 01:31: Tipp „Ja, vorbereiten“ (E30-122): „Ich lerne sie mit mehr
+Fassung 2 · 23.12.2026 · Strang „Bilderkennung gegen Apple auswerten“ · Auftrag Fuchs 23.12., 01:31: Tipp „Ja, vorbereiten“ (E30-122): „Ich lerne sie mit mehr
 Fotos und zeige dir vorher und nachher je Album. In die App kommt sie erst mit deinem Ja.“
 
 Grundlage ist der Modelltest A139 (`research/a139/klein`): Apples Bilderkennung reicht, aber unsere Regel ist zu streng. Heute kommt ein Foto erst ins Album, wenn eins
@@ -28,8 +28,10 @@ Gleiche Form für die **Störer-Regel** (Schilder, Dokumente, Tickets, Belege, S
 | **Prüfteil, seltene Motive** | je rund 50 Bilder für elf Motive aus Open Images, andere Fotografen als beim Lernen | **541** | gefundene Fotos seltener Motive |
 
 - Der Prüfteil von A139 ist verbraucht und zählt hier zum Lernen. Der neue Prüfteil besteht aus den Konten 301 bis 500 derselben zufälligen Reihenfolge (`ziehen.py`).
-- Kein Konto und kein Fotograf liegt auf beiden Seiten; Kopien mit gleichen Bildpunkten sind entfernt, ein Lernfoto weicht dabei dem Prüffoto.
-  Fast gleiche Fotos zwischen Lern- und Prüfteil (Fingerabdruck-Abstand höchstens 0,40) werden vor dem Lernen entfernt, wieder auf der Lernseite.
+- **Niemand auf beiden Seiten, soweit bekannt.** Reisekonten und Fotografen sind je Quelle getrennt. Zwischen den Quellen half ein Abgleich der Fotonummern: 297 Lernfotos von Menschen, die auch
+  im Prüfteil fotografierten, fallen vor dem Lernen weg, dazu 101 von Menschen aus den beschrifteten Reisefotos, damit niemand in zwei Falten steht (`ausschluss.py`, `ausschluss.tsv`).
+  Nur 7.456 von 36.422 Fotografen ließen sich zuordnen; einzelne Überschneidungen können bleiben.
+- Kopien mit gleichen Bildpunkten sind entfernt; fast gleiche Fotos (Fingerabdruck-Abstand höchstens 0,40) fallen vor dem Lernen weg, immer auf der Lernseite (`sammeln.py nahe`).
 - **Beschriftung** nach den unveränderten Regeln von A139, blind und gemischt, bevor ein Apple-Wert vorlag: der erste sah alles, ein zweiter ein Drittel, ein dritter entschied
   286 von 23.140 Feldern. Kein Ja stand gegen ein Nein, Kappa je Motiv 0,85 bis 1,0. 100 untergemischte Fotos aus A139 bekamen dieselbe Beschriftung wie damals (2.561 von
   2.600 Feldern, kein Ja gegen Nein). **Sehenswürdigkeiten und Architektur**, die in A139 kein Urteil trugen, bestehen jetzt die Probe gegen Menschen: 14 von 14 und 13 von 14
@@ -39,43 +41,58 @@ Gleiche Form für die **Störer-Regel** (Schilder, Dokumente, Tickets, Belege, S
 ## Lernen (`lernen.py`), sieht den Prüfteil nie
 
 1. Kandidaten sind Labels, die auf mindestens 15 Reise- oder COCO-Fotos gespeichert wären. Eine L1-Dämpfung wählt je Album wenige aus, eine zweite Rechnung gewichtet nur diese neu.
+   Ein Reisefoto zählt so viel wie fünf COCO-Bilder.
 2. Alles fünffach überkreuz; ganze Konten bleiben zusammen, auch beim Lehrer.
-3. **Welche Fotos beim Lernen helfen,** entscheidet die mittlere Präzision auf den beschrifteten Reisefotos, für alle Alben gemeinsam: Open Images mit Gewicht 0, 1 oder 3; Reisefotos
-   vom Lehrer (alle 1.303 Labels und Fingerabdruck) mit Gewicht 0 oder 2,5. Sechs Möglichkeiten, eine Entscheidung.
-4. **Schwelle „fest“:** überkreuz höchstens 2 falsche je 1.000 Reisefotos ohne das Motiv (und höchstens 5 je 1.000 bei COCO, das viel mehr Tiere, Fahrzeuge und Essen zeigt als eine
-   Mediathek). Grund: Albumist legt ein Album ab 15 Fotos und 2,5 je 1.000 an; eine Regel darunter macht aus Fehlern allein in der Regel kein Album. **„locker“:** 5 je 1.000, nur zum Vergleich.
-5. Störer: überkreuz höchstens 10 je 1.000 gute Reisefotos verloren (heute sind es 53).
+3. „Unklar“ (klein, im Hintergrund, nicht sicher) lernt mit Gewicht 0,3 als „gehört nicht ins Album“.
+4. **Welche Fotos beim Lernen helfen,** entscheidet die mittlere Präzision auf den beschrifteten Reisefotos, für alle Alben mit mindestens 40 richtigen gemeinsam: Open Images mit Gewicht 0, 1 oder 3;
+   Reisefotos vom Lehrer (alle 1.303 Labels und Fingerabdruck) mit Gewicht 0 oder 2,5. Gewählt wird die einfachste, die höchstens 0,5 Punkte unter der besten liegt.
+5. **Die Schwelle** ist die kleinste, die überkreuz alles einhält:
+   - höchstens **2 falsche je 1.000 Reisefotos** ohne das Motiv, bei den elf seltenen Motiven (Seen, Sonnenuntergang, Gerichte, Flugzeuge, Züge, Tiere, Zweiräder) höchstens **1 je 1.000**.
+     Albumist legt ein Album ab 15 Fotos und 2,5 je 1.000 an: Darunter macht eine Regel aus Fehlern allein in der Regel kein Album.
+   - höchstens 2 falsche je 1.000 COCO-Bilder ohne das Motiv
+   - **höchstens 2 von 100 Bildern jedes anderen COCO-Motivs**, damit nicht Hunde das Album „Katzen“ füllen
+   - mindestens 60 von 100 Reisefotos im Album zeigen das Motiv klar (sofern überhaupt zehn darin sind)
+6. **Störer:** überkreuz höchstens 20 je 1.000 gute Reisefotos verloren (heute sind es 53). Jede Art zählt nach der Wurzel ihrer Zahl, sonst entscheiden die vielen Schilder allein.
 
 ## Prüfen (`pruefen.py`), genau einmal
 
-Verglichen wird „fest“ mit der App von heute, je Album. „Unklar“ beschriftete Fotos zählen weder richtig noch falsch, ihre Zahl steht dabei. 99-%-Intervalle, 10.000 Ziehungen über
-ganze Konten, weil 20 Alben nebeneinander stehen.
+Verglichen wird die neue Regel mit der App von heute, je Album, mit 99-%-Intervallen aus 10.000 Ziehungen über ganze Konten, weil 20 Alben nebeneinander stehen. Fehlt mehr als 1 % der
+Prüffotos, wird nichts gerechnet; ein zweites Mal rechnet das Programm nicht.
 
 **Ein Album wird zum Umstellen vorgeschlagen, wenn alles zutrifft** (vor dem Ergebnis festgelegt):
 
-- Es findet mindestens 10 von 100 richtigen Fotos mehr als heute, untere Grenze über 0. Gemessen auf den Reisefotos; hat ein Motiv dort weniger als 40 richtige, auf dem Satz seltener
-  Motive (mindestens 30).
-- Auf den Reisefotos höchstens 5 falsche je 1.000.
-- Bei mindestens 40 richtigen Reisefotos: mindestens 85 von 100 Fotos im Album stimmen, oder mindestens so viele wie heute.
+| Bedingung | Neun häufige Motive | Elf seltene Motive |
+|---|---|---|
+| findet mindestens 10 von 100 richtigen Fotos mehr, untere Grenze über 0 | auf den Reisefotos | auf Reisefotos und dem Satz seltener Motive zusammen (45 bis 80 richtige) |
+| falsche Fotos auf den Reisefotos | höchstens 4 je 1.000 | höchstens 2,5 je 1.000 |
+| Album stimmt | mindestens 85 von 100 eindeutigen Fotos richtig, oder so gut wie heute | auf den Reisefotos mehr richtige als falsche |
+| fremde Motive | – | im Satz seltener Motive höchstens 2 von 100 Fotos ohne das Motiv |
+| Motiv klar zu sehen, sobald das Album 20 Reisefotos hat | mindestens 50 von 100, oder so gut wie heute | ebenso |
 
-Sonst bleibt das Album, wie es ist. Schwelle, Gewichte und Bedingungen ändern sich nach dem Ergebnis nicht mehr.
+„So gut wie heute“ zählt nur, wenn das Album von heute mindestens 20 Fotos zum Vergleichen hat. Sonst bleibt das Album, wie es ist. Schwellen, Gewichte und Bedingungen ändern sich nach dem Ergebnis
+nicht mehr. „Seen“ hat nur 48 richtige Fotos und in den Vorproben kaum Gewinn: Das Album bleibt voraussichtlich, wie es ist.
 
-**Störer:** umstellen, wenn sicher weniger gute Reisefotos als Störer gelten (untere Grenze über 0) und höchstens 5 von 100 Störern weniger erkannt werden als heute.
+**Störer:** umstellen, wenn sicher weniger gute Reisefotos als Störer gelten (untere Grenze über 0), höchstens zwei Dokumente, Belege, Tickets oder Speisekarten weniger erkannt werden als heute (24 gibt es) und
+alle Störer zusammen nicht seltener. Die neue Regel gilt nur für die Auswahl schöner Fotos (Titelbild, Film). **Von welchen Fotos die App Text liest, bleibt bei der Prüfung von heute.**
 
 **Danach, nur beschreibend:** die Regel mit Fingerabdruck (Ausblick Stufe 2); für Wald, Seen, Sonnenuntergang, Sehenswürdigkeiten, Architektur und Kunst zusätzlich Alltagsbilder: die
 neue Regel läuft über die COCO-Bilder, von den gefundenen werden je Motiv bis zu 40 blind beschriftet (für diese Motive hat COCO keine Angaben, sie waren nie Teil des Lernens).
 
 ## Mac (`a183-apple.yml`)
 
-Programm und Schritte wie im eingefrorenen Lauf von A139. Vier Teile zu rund 14 Minuten, immer nur ein Mac, erst wenn die App keinen braucht, nur nachts. Auf jedem Mac dieselben 50 Anker-Bilder:
-Weichen sie von A139 ab, wird nicht gelernt. Dazu einmal 1.000 Reisefotos aus A139 auf **macOS 26**: Liefert das ältere System andere Labels, zeigt derselbe Vergleich, ob die Regel dort
-trägt. Trägt sie dort nicht, gilt auf iOS 26 die Regel von heute weiter.
+Programm und Schritte wie im eingefrorenen Lauf von A139. Vier Teile zu rund 14 Minuten, immer nur ein Mac, erst nach dem Wort des Fragen-Strangs, und vor jedem Teil wartet ein Linux-Rechner, bis kein Auftrag der
+App auf einen Mac wartet und höchstens einer läuft. Nach `ende` wird keiner mehr bestellt; ein schon bestellter kann bis rund 45 Minuten danach laufen. Auf jedem Mac dieselben 50 Anker-Bilder:
+Weichen sie von A139 ab, wird nicht gelernt. Dazu einmal 1.000 Reisefotos aus A139 auf **macOS 26**: Eine Regel trägt
+dort, wenn sich höchstens zwei Fotos oder 10 % ihres Albums ändern; sonst gilt auf iOS 26 für dieses Album die Regel von heute weiter.
 
 ## Was dieser Test nicht sagt
 
 - Er misst auf Reisefotos fremder Menschen aus den Jahren 2005 bis 2014 in kleiner Größe, nicht auf Fuchs' Mediathek und nicht auf einem iPhone. Ob das iPhone dieselben Labels liefert wie ein Mac, zeigt
   erst der Selbsttest.
 - Er misst Fotos, nicht Alben: Ab 15 Fotos an fünf Tagen und für höchstens acht Motive legt Albumist ein Album an. Findet es mehr, erscheinen mehr und andere Alben.
+- Der Satz seltener Motive zeigt von Menschen bestätigte Bilder, oft deutlicher als der Alltag, und stammt aus derselben Sammlung wie die Open-Images-Lernfotos: Der Gewinn kann etwas zu hoch
+  ausfallen. Falsche Fotos misst deshalb zuerst der Reise-Satz.
+- Videos, gedreht gespeicherte Bilder (5 der 541) und Fotos ohne gespeicherten Ästhetik-Wert sind nicht eigens geprüft; beim Einbau gilt ohne Wert „nicht utility, Ästhetik 0“.
 - Zehn weitere Motive der App (Wildtiere, Restaurants, Sport, Veranstaltungen) bleiben unverändert; für sie gibt es keine Beschriftung.
 - Alle Beschrifter sind dasselbe Modell. Gegen gemeinsame Irrtümer stehen die Probe gegen Menschen und COCO.
 
@@ -88,4 +105,13 @@ trägt. Trägt sie dort nicht, gilt auf iOS 26 die Regel von heute weiter.
 - **Alltagsbilder:** Die Regel der Generalprobe auf 32.112 COCO-Bildern, je Motiv bis zu 40 ihrer Treffer blind beschriftet (ein Beschrifter). Ja / unklar / nein: Wald 28/12/0,
   Sonnenuntergang 31/9/0, Sehenswürdigkeiten 30/4/6, Architektur 29/7/4, Seen 5/6/2, Kunst 14/16/10. Kunst ist im Alltag die schwächste, nimmt dort aber weniger auf als heute
   (5,7 statt 13,5 je 1.000). Mit der endgültigen Regel wird das wiederholt.
-- **Störer:** heute 53 von 1.000 guten Reisefotos verloren; gelernt rund 10 bei gleich vielen erkannten Störern.
+- **Strengere Grenzen nach der unabhängigen Prüfung** (Überkreuz-Probe, vorher → jetzt): Hunde im Album „Katzen“ 16 → 2 von 100, Katzen bei „Hunde“ 8 → 2, Motorräder bei „Fahrräder“ 11 → 2. Preis, gefunden von
+  100 auf COCO: Katzen 94 → 84, Hunde 72 → 40, Fahrräder 92 → 82, Pferde 93 → 89. Autos: klar zu sehen 41 → 60 von 100 Fotos im Album (heute 78), weil vorher viele nur im Hintergrund standen.
+- **Störer:** heute 53 von 1.000 guten Reisefotos verloren, neu 20. Dabei erkannt, heute → neu: Dokumente auf Reisefotos 26 → 24 von 28, Schilder 56 → 78 von 110; in der Sammlung Belege 19 → 19 von 20,
+  Tickets 56 → 56 von 66, Speisekarten 42 → 52 von 61, Dokumente 332 → 339 von 356.
+
+## Unabhängige Prüfung
+
+Runde 1, 23.12., 16:04 bis 16:25, frischer Opus-Agent, Denkstufe max, Commit `1cef42f`: zwei schwere Funde in den Entscheidungsregeln (seltene Alben durften überwiegend falsche Fotos enthalten; Hunde
+landeten im Album „Katzen“, ohne dass das Urteil es sah), sechs mittlere, elf kleine. Kein Datenleck im Code, Zahlen unabhängig nachgerechnet. Fassung 2 behebt die schweren und mittleren Funde mit
+Tests, bevor es einen Apple-Wert des Prüfteils gibt.

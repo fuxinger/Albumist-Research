@@ -116,6 +116,8 @@ def lade(apple139, apple183, pruefteil):
 
 
 MOTIVE = list(THEMEN)
+# Diese elf Motive sind auf Reisen selten: Der Prüfteil hat für sie einen eigenen Satz (oi_liste.py), und für sie gelten strengere Grenzen (PLAN.md).
+SELTEN = "seen sonne essen flug zug hund katze pferd vogel motorrad fahrrad".split()
 
 
 def ist(d, motiv):
