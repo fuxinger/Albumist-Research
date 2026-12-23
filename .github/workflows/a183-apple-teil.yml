@@ -26,14 +26,19 @@ jobs:
           ENDE: ${{ inputs.ende }}
         run: |
           # frei = drei Prüfungen in Folge (je eine Minute): kein Mac-Auftrag der App wartet und höchstens einer läuft. Fehler gelten als belegt.
+          # Ein wartender Kurzbeweis (mac-proof.yml) hält nicht auf: Er bestellt den ganzen Abend neu, und Vorrang haben nur die großen Läufe
+          # (Fragen-Strang 23.12., 18:59). Ein laufender zählt mit.
           # Nach ENDE (UTC) wird kein Mac mehr bestellt: Tagsüber gehören sie den Builds.
           app=repos/fuxinger/albumist-ios/actions/runs
           zaehle() {
             for s in queued in_progress; do
-              liste=$(gh api "$app?status=$s&per_page=50" -q '.workflow_runs[].id') || { echo fehler; continue; }
-              for r in $liste; do
-                gh api "$app/$r/jobs?per_page=100" -q '.jobs[] | select(.status != "completed") | select(.labels | join(",") | test("xcode|macos")) | .status' || echo fehler
-              done
+              liste=$(gh api "$app?status=$s&per_page=50" -q '.workflow_runs[] | "\(.id) \(.path)"') || { echo fehler; continue; }
+              while read -r r pfad; do
+                [ -n "$r" ] || continue
+                offen=$(gh api "$app/$r/jobs?per_page=100" -q '.jobs[] | select(.status != "completed") | select(.labels | join(",") | test("xcode|macos")) | .status') || { echo fehler; continue; }
+                case "$pfad" in */mac-proof.yml*) offen=$(grep '^in_progress$' <<< "$offen" || true) ;; esac
+                echo "$offen"
+              done <<< "$liste"
             done
           }
           ruhig=0
