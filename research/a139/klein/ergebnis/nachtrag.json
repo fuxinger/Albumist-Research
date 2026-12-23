@@ -1,0 +1,143 @@
+{
+ "hinweis": "nachträglich, nur beschreibend, kein Urteil",
+ "ohne_urteil": {
+  "sehen": {
+   "richtige": 233,
+   "erlaubte_falsche": 0,
+   "unter": 1584,
+   "A1": 10.3,
+   "A1s": 12.9,
+   "A2": 36.1,
+   "A3": 49.4,
+   "A4": 51.5,
+   "B": 32.6,
+   "C": 32.2,
+   "D": 21.0
+  },
+  "archi": {
+   "richtige": 424,
+   "erlaubte_falsche": 0,
+   "unter": 1328,
+   "A1": 3.3,
+   "A1s": 3.5,
+   "A2": 41.7,
+   "A3": 38.4,
+   "A4": 61.1,
+   "B": 63.7,
+   "C": 55.2,
+   "D": 53.3
+  },
+  "sonne": {
+   "richtige": 32,
+   "erlaubte_falsche": 0,
+   "unter": 1936,
+   "A1": 40.6,
+   "A1s": 93.8,
+   "A2": 15.6,
+   "A3": 81.2,
+   "A4": 62.5,
+   "B": 90.6,
+   "C": 53.1,
+   "D": 40.6
+  }
+ },
+ "meer": {
+  "wie_im_plan_reise": {
+   "richtige": 141,
+   "erlaubte_falsche": 0,
+   "unter": 15910,
+   "A1": 29.1,
+   "A1s": 34.0,
+   "A2": 5.7,
+   "A3": 2.8,
+   "A4": 9.2,
+   "B": 2.8,
+   "C": 12.1,
+   "D": 23.4
+  },
+  "wie_im_plan_coco": {
+   "richtige": 690,
+   "erlaubte_falsche": 0,
+   "unter": 15910,
+   "A1": 19.6,
+   "A1s": 21.7,
+   "A2": 14.6,
+   "A3": 19.3,
+   "A4": 16.7,
+   "B": 11.9,
+   "C": 19.7,
+   "D": 24.1
+  },
+  "ohne_zwei_strittige_reise": {
+   "richtige": 141,
+   "erlaubte_falsche": 0,
+   "unter": 15908,
+   "A1": 29.1,
+   "A1s": 46.8,
+   "A2": 22.0,
+   "A3": 39.7,
+   "A4": 51.8,
+   "B": 45.4,
+   "C": 34.0,
+   "D": 43.3
+  },
+  "ohne_zwei_strittige_coco": {
+   "richtige": 690,
+   "erlaubte_falsche": 0,
+   "unter": 15908,
+   "A1": 19.6,
+   "A1s": 30.4,
+   "A2": 32.6,
+   "A3": 57.0,
+   "A4": 62.2,
+   "B": 61.6,
+   "C": 50.4,
+   "D": 49.6
+  }
+ },
+ "stoerer_1_von_100": {
+  "ticket": {
+   "heute_bei_mehr_verlust": 84.0,
+   "richtige": 50,
+   "erlaubte_falsche": 17,
+   "unter": 1758,
+   "A1s": 84.0,
+   "A2": 88.0,
+   "A3": 94.0,
+   "A4": 94.0,
+   "B": 96.0,
+   "C": 98.0,
+   "D": 94.0
+  },
+  "dokument": {
+   "heute_bei_mehr_verlust": 92.5,
+   "richtige": 281,
+   "erlaubte_falsche": 17,
+   "unter": 1758,
+   "A1s": 91.8,
+   "A2": 94.7,
+   "A3": 90.7,
+   "A4": 96.8,
+   "B": 97.2,
+   "C": 92.5,
+   "D": 92.2
+  },
+  "schild": {
+   "heute_bei_mehr_verlust": 45.0,
+   "richtige": 260,
+   "erlaubte_falsche": 17,
+   "unter": 1758,
+   "A1s": 27.3,
+   "A2": 88.5,
+   "A3": 93.5,
+   "A4": 94.6,
+   "B": 99.6,
+   "C": 96.5,
+   "D": 89.6
+  }
+ },
+ "gute_reisefotos_heute_verloren": [
+  95,
+  1758
+ ]
+}

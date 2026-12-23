@@ -1,0 +1,74 @@
+name: A139 Eigene Modelle
+
+# A139 klein (Plan research/a139/klein/PLAN.md, Fuchs 21.12.2026, E30-97): die drei eigenen Modelle über öffentliche Bilder rechnen,
+# auf kostenlosen Linux-Rechnern, in gleich großen Teilen nebeneinander. Startet nur, wenn sich modell-auftrag.json auf dem Zweig des
+# Strangs ändert. Keine Schlüssel, keine Bilder im Ergebnis.
+on:
+  push:
+    branches: ['claude/project-thread-u1f2hv']
+    paths: ['research/a139/klein/modell-auftrag.json']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: a139-modelle
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+    working-directory: research/a139/klein
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    outputs:
+      teile: ${{ steps.plan.outputs.teile }}
+      von: ${{ steps.plan.outputs.von }}
+      liste: ${{ steps.plan.outputs.liste }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: plan
+        run: python3 -c 'import json; a = json.load(open("modell-auftrag.json")); print("teile=" + json.dumps(a.get("nur", list(range(a["teile"])))), "von=" + str(a["teile"]), "liste=" + a["liste"], sep="\n")' >> "$GITHUB_OUTPUT"
+  modelle:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        teil: ${{ fromJSON(needs.plan.outputs.teile) }}
+    env:
+      TEIL: ${{ matrix.teil }}
+      VON: ${{ needs.plan.outputs.von }}
+      LISTE: ${{ needs.plan.outputs.liste }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Pakete
+        run: |
+          python3 -m venv "$RUNNER_TEMP/v"
+          "$RUNNER_TEMP/v/bin/pip" install -q --index-url https://download.pytorch.org/whl/cpu torch==2.16.0 torchvision==0.29.2
+          "$RUNNER_TEMP/v/bin/pip" install -q -r modelle-pakete.txt
+          "$RUNNER_TEMP/v/bin/pip" freeze | grep -i "^torch\|^transformers\|^open\|^timm\|^pillow\|^numpy\|^huggingface"
+      - name: Bilder laden
+        run: |
+          awk -v n="$VON" -v k="$TEIL" 'NR == 1 || (NR - 2) % n == k' "$LISTE" > "$RUNNER_TEMP/teil.tsv"
+          "$RUNNER_TEMP/v/bin/python3" bilder_holen.py "$RUNNER_TEMP/teil.tsv" "$RUNNER_TEMP/bilder" 24
+      - name: Rechnen
+        run: |
+          "$RUNNER_TEMP/v/bin/python3" modelle.py "$RUNNER_TEMP/bilder" "$RUNNER_TEMP/erg"
+          "$RUNNER_TEMP/v/bin/python3" -c 'import json, sys; b = json.load(open(sys.argv[1])); sys.exit(any("sekunden" not in m or "fehler" in m for m in b["modelle"].values()))' "$RUNNER_TEMP/erg/bericht.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: a139-modelle-${{ github.run_id }}-${{ matrix.teil }}
+          path: ${{ runner.temp }}/erg
+          retention-days: 90
+          if-no-files-found: ignore

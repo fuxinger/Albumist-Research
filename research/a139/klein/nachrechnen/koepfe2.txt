@@ -1,0 +1,91 @@
+Arm Thema | gefunden eigen/offiziell je Quelle | mittlere Praezision eigen, offiziell | Rang-Uebereinstimmung | s
+A4 meer {'reise': (np.float32(1.4), np.float32(9.2)), 'coco': (np.float32(7.8), np.float32(16.7))} 0.976 0.981 0.705 3
+B meer {'reise': (np.float32(4.3), np.float32(2.8)), 'coco': (np.float32(16.1), np.float32(11.9))} 0.984 0.985 0.765 1
+C meer {'reise': (np.float32(22.0), np.float32(12.1)), 'coco': (np.float32(36.4), np.float32(19.7))} 0.982 0.983 0.929 0
+D meer {'reise': (np.float32(24.1), np.float32(23.4)), 'coco': (np.float32(24.1), np.float32(24.1))} 0.974 0.975 0.936 0
+A3 meer {'reise': (np.float32(17.7), np.float32(2.8)), 'coco': (np.float32(39.1), np.float32(19.3))} 0.979 0.979 0.748 1
+A2 meer {'reise': (np.float32(0.0), np.float32(5.7)), 'coco': (np.float32(4.9), np.float32(14.6))} 0.959 0.976 0.604 1
+A4 essen {'coco': (np.float32(67.1), np.float32(66.5))} 0.99 0.991 0.675 3
+B essen {'coco': (np.float32(71.6), np.float32(47.7))} 0.995 0.994 0.736 1
+C essen {'coco': (np.float32(45.8), np.float32(78.4))} 0.991 0.995 0.871 0
+D essen {'coco': (np.float32(69.3), np.float32(52.3))} 0.99 0.991 0.946 0
+A3 essen {'coco': (np.float32(55.7), np.float32(68.4))} 0.989 0.991 0.873 1
+A2 essen {'coco': (np.float32(57.8), np.float32(48.0))} 0.98 0.987 0.484 1
+A4 berge {'reise': (np.float32(43.4), np.float32(63.6)), 'coco': (np.float32(23.0), np.float32(33.6))} 0.877 0.895 0.782 3
+B berge {'reise': (np.float32(71.3), np.float32(58.9)), 'coco': (np.float32(33.6), np.float32(29.3))} 0.897 0.904 0.881 1
+C berge {'reise': (np.float32(45.0), np.float32(48.1)), 'coco': (np.float32(13.6), np.float32(20.6))} 0.865 0.874 0.957 0
+D berge {'reise': (np.float32(38.0), np.float32(50.4)), 'coco': (np.float32(13.0), np.float32(23.3))} 0.79 0.81 0.962 0
+A3 berge {'reise': (np.float32(65.1), np.float32(54.3)), 'coco': (np.float32(30.4), np.float32(34.1))} 0.876 0.88 0.869 1
+A2 berge {'reise': (np.float32(37.2), np.float32(67.4)), 'coco': (np.float32(17.1), np.float32(29.3))} 0.852 0.89 0.693 1
+A4 hund {'coco': (np.float32(39.4), np.float32(23.6))} 0.904 0.902 0.623 3
+B hund {'coco': (np.float32(81.4), np.float32(83.5))} 0.987 0.986 0.868 0
+C hund {'coco': (np.float32(79.5), np.float32(82.3))} 0.975 0.979 0.927 0
+D hund {'coco': (np.float32(57.1), np.float32(68.0))} 0.956 0.958 0.945 0
+A3 hund {'coco': (np.float32(33.2), np.float32(43.8))} 0.893 0.899 0.872 1
+A2 hund {'coco': (np.float32(18.9), np.float32(5.9))} 0.796 0.878 0.339 1
+A4 auto {'coco': (np.float32(73.2), np.float32(49.1))} 0.946 0.946 0.69 3
+B auto {'coco': (np.float32(24.6), np.float32(37.3))} 0.928 0.94 0.922 1
+C auto {'coco': (np.float32(10.9), np.float32(25.4))} 0.892 0.903 0.951 1
+D auto {'coco': (np.float32(40.4), np.float32(41.7))} 0.862 0.87 0.965 0
+A3 auto {'coco': (np.float32(27.2), np.float32(40.2))} 0.899 0.904 0.894 1
+A2 auto {'coco': (np.float32(65.0), np.float32(35.3))} 0.927 0.944 0.475 1
+A4 katze {'coco': (np.float32(51.9), np.float32(55.1))} 0.966 0.97 0.598 2
+B katze {'coco': (np.float32(41.9), np.float32(74.9))} 0.993 0.994 0.559 1
+C katze {'coco': (np.float32(32.8), np.float32(32.6))} 0.989 0.987 0.874 0
+D katze {'coco': (np.float32(55.4), np.float32(66.4))} 0.981 0.982 0.882 0
+A3 katze {'coco': (np.float32(34.6), np.float32(35.1))} 0.951 0.956 0.832 1
+A2 katze {'coco': (np.float32(40.6), np.float32(42.9))} 0.941 0.967 0.392 0
+A4 pferd {'coco': (np.float32(56.4), np.float32(53.7))} 0.967 0.97 0.66 2
+B pferd {'coco': (np.float32(74.1), np.float32(89.0))} 0.997 0.998 0.919 1
+C pferd {'coco': (np.float32(36.9), np.float32(64.9))} 0.99 0.992 0.949 0
+D pferd {'coco': (np.float32(89.9), np.float32(88.1))} 0.991 0.991 0.951 0
+A3 pferd {'coco': (np.float32(34.1), np.float32(34.8))} 0.954 0.958 0.853 1
+A2 pferd {'coco': (np.float32(70.1), np.float32(60.4))} 0.949 0.962 0.527 1
+A4 motorrad {'coco': (np.float32(80.7), np.float32(81.7))} 0.97 0.971 0.553 2
+B motorrad {'coco': (np.float32(64.7), np.float32(69.9))} 0.988 0.991 0.871 1
+C motorrad {'coco': (np.float32(68.3), np.float32(69.9))} 0.979 0.984 0.9 0
+D motorrad {'coco': (np.float32(75.2), np.float32(85.6))} 0.954 0.96 0.88 0
+A3 motorrad {'coco': (np.float32(51.3), np.float32(57.5))} 0.965 0.967 0.847 1
+A2 motorrad {'coco': (np.float32(80.7), np.float32(61.8))} 0.94 0.957 0.159 0
+A4 flug {'coco': (np.float32(91.4), np.float32(95.8))} 0.991 0.995 0.436 2
+B flug {'coco': (np.float32(97.3), np.float32(98.0))} 0.999 0.999 0.735 0
+C flug {'coco': (np.float32(96.6), np.float32(97.0))} 0.999 0.999 0.921 0
+D flug {'coco': (np.float32(98.0), np.float32(98.5))} 0.997 0.997 0.909 0
+A3 flug {'coco': (np.float32(92.1), np.float32(93.3))} 0.994 0.994 0.811 1
+A2 flug {'coco': (np.float32(89.9), np.float32(93.6))} 0.984 0.994 0.262 0
+A4 zug {'coco': (np.float32(69.6), np.float32(69.3))} 0.958 0.958 0.711 2
+B zug {'coco': (np.float32(87.3), np.float32(91.1))} 0.993 0.994 0.863 1
+C zug {'coco': (np.float32(86.3), np.float32(87.9))} 0.987 0.986 0.942 0
+D zug {'coco': (np.float32(85.6), np.float32(89.9))} 0.986 0.987 0.957 0
+A3 zug {'coco': (np.float32(72.9), np.float32(67.9))} 0.96 0.962 0.857 1
+A2 zug {'coco': (np.float32(74.6), np.float32(47.4))} 0.924 0.947 0.488 1
+A4 boote {'reise': (np.float32(69.5), np.float32(54.2)), 'coco': (np.float32(64.3), np.float32(61.5))} 0.918 0.927 0.603 2
+B boote {'reise': (np.float32(25.4), np.float32(49.2)), 'coco': (np.float32(49.8), np.float32(64.3))} 0.966 0.978 0.718 0
+C boote {'reise': (np.float32(61.0), np.float32(67.8)), 'coco': (np.float32(55.2), np.float32(64.3))} 0.956 0.959 0.94 0
+D boote {'reise': (np.float32(45.8), np.float32(42.4)), 'coco': (np.float32(61.5), np.float32(56.6))} 0.946 0.943 0.961 0
+A3 boote {'reise': (np.float32(62.7), np.float32(59.3)), 'coco': (np.float32(62.9), np.float32(56.1))} 0.92 0.922 0.876 1
+A2 boote {'reise': (np.float32(62.7), np.float32(55.9)), 'coco': (np.float32(36.2), np.float32(61.5))} 0.842 0.918 0.385 1
+A4 kunst {'reise': (np.float32(63.5), np.float32(52.1))} 0.758 0.739 0.638 0
+B kunst {'reise': (np.float32(82.3), np.float32(79.2))} 0.902 0.897 0.92 0
+C kunst {'reise': (np.float32(71.9), np.float32(69.8))} 0.85 0.841 0.964 0
+D kunst {'reise': (np.float32(63.5), np.float32(59.4))} 0.782 0.76 0.969 0
+A3 kunst {'reise': (np.float32(62.5), np.float32(54.2))} 0.777 0.712 0.883 0
+A2 kunst {'reise': (np.float32(50.0), np.float32(41.7))} 0.689 0.663 0.395 0
+A4 wald {'reise': (np.float32(60.7), np.float32(75.4))} 0.914 0.951 0.784 1
+B wald {'reise': (np.float32(77.0), np.float32(68.9))} 0.954 0.934 0.915 0
+C wald {'reise': (np.float32(59.0), np.float32(60.7))} 0.939 0.922 0.951 0
+D wald {'reise': (np.float32(54.1), np.float32(54.1))} 0.922 0.923 0.988 0
+A3 wald {'reise': (np.float32(60.7), np.float32(57.4))} 0.935 0.923 0.851 0
+A2 wald {'reise': (np.float32(34.4), np.float32(54.1))} 0.669 0.906 0.456 0
+A4 blumen {'reise': (np.float32(15.9), np.float32(36.4)), 'coco': (np.float32(32.6), np.float32(47.8))} 0.82 0.882 0.649 2
+B blumen {'reise': (np.float32(50.0), np.float32(43.2)), 'coco': (np.float32(37.0), np.float32(50.7))} 0.851 0.867 0.898 1
+C blumen {'reise': (np.float32(56.8), np.float32(65.9)), 'coco': (np.float32(49.3), np.float32(52.9))} 0.829 0.844 0.947 0
+D blumen {'reise': (np.float32(22.7), np.float32(27.3)), 'coco': (np.float32(39.1), np.float32(44.2))} 0.765 0.77 0.97 0
+A3 blumen {'reise': (np.float32(27.3), np.float32(40.9)), 'coco': (np.float32(39.1), np.float32(45.7))} 0.841 0.845 0.829 1
+A2 blumen {'reise': (np.float32(11.4), np.float32(34.1)), 'coco': (np.float32(26.8), np.float32(42.8))} 0.698 0.875 0.449 1
+A4 stoerer {'reise': (np.float32(98.9), np.float32(98.9)), 'stoerer': (np.float32(99.6), np.float32(99.8))} 0.991 0.987 0.859 1
+B stoerer {'reise': (np.float32(100.0), np.float32(100.0)), 'stoerer': (np.float32(100.0), np.float32(100.0))} 0.995 0.993 0.954 0
+C stoerer {'reise': (np.float32(100.0), np.float32(100.0)), 'stoerer': (np.float32(100.0), np.float32(99.8))} 0.993 0.991 0.963 0
+D stoerer {'reise': (np.float32(97.7), np.float32(96.6)), 'stoerer': (np.float32(98.2), np.float32(97.4))} 0.983 0.977 0.965 0
+A3 stoerer {'reise': (np.float32(98.9), np.float32(100.0)), 'stoerer': (np.float32(100.0), np.float32(99.1))} 0.992 0.984 0.896 0
+A2 stoerer {'reise': (np.float32(87.5), np.float32(96.6)), 'stoerer': (np.float32(97.1), np.float32(98.7))} 0.961 0.972 0.654 0
