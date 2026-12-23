@@ -7,9 +7,11 @@ Start: python3 -m unittest discover -s .github/scripts/tests
 import contextlib
 import copy
 import datetime as dt
+import hashlib
 import io
 import json
 import os
+import re
 import sys
 import tempfile
 import unittest
@@ -23,6 +25,9 @@ BEKANNT = os.path.join(WURZEL, 'kampagnen', 'referenz-v2-swift', 'bekannt.json')
 HEUTE = dt.date(2026, 12, 23)
 RC = {'bau': {'rc': 0, 'sekunden': 3.1}, 'run': {'rc': 0, 'sekunden': 60.0}}
 E116 = 'E116_PLACE_OF_TRIPS_'
+# Ein bekannter Fund als Beispiel; die echte Liste ist seit A178 leer und darf es bleiben.
+BEISPIEL = {'bekannt': [{'befund': 'A178 (E30-116)', 'arten': [E116 + 'IN_SELECTION', E116 + 'OPEN_LEFT', E116 + 'OPEN_RIGHT'],
+                         'bis': '2027-01-31'}]}
 
 
 def eintraege(**je):
@@ -46,16 +51,17 @@ def vorlage():
 
 
 class UrteilTests(unittest.TestCase):
-    def urteil(self, dateien, heute=HEUTE):
+    def urteil(self, dateien, heute=HEUTE, bekannt=None):
         with tempfile.TemporaryDirectory() as ordner:
-            for name, inhalt in dateien.items():
+            liste = bekannt or os.path.join(ordner, 'beispiel.json')
+            for name, inhalt in {**dateien, 'beispiel.json': BEISPIEL}.items():
                 pfad = os.path.join(ordner, name)
                 os.makedirs(os.path.dirname(pfad), exist_ok=True)
                 with open(pfad, 'w', encoding='utf-8') as datei:
                     json.dump(inhalt, datei)
             aus, fehler = io.StringIO(), io.StringIO()
             with contextlib.redirect_stdout(aus), contextlib.redirect_stderr(fehler):
-                ende = vergleiche.main(['urteil', ordner, '--bekannt', BEKANNT, '--tag', heute.isoformat()])
+                ende = vergleiche.main(['urteil', ordner, '--bekannt', liste, '--tag', heute.isoformat()])
             return ende, aus.getvalue(), fehler.getvalue()
 
     def test_der_lauf_vom_22_12_ist_in_ordnung_und_nennt_das_bekannte(self):
@@ -101,11 +107,18 @@ class UrteilTests(unittest.TestCase):
                 self.assertIn('::error title=Vergleich mit der Referenz (A177)::' + grund, fehler)
 
     def test_ein_bekannter_fund_ist_nach_seinem_datum_wieder_ein_befund(self):
-        letzter = min(dt.date.fromisoformat(eintrag['bis']) for eintrag in vergleiche.bekannte(BEKANNT).values())
+        letzter = dt.date(2027, 1, 31)
         self.assertEqual(self.urteil(vorlage(), letzter)[0], 0)
         ende, aus, _ = self.urteil(vorlage(), letzter + dt.timedelta(days=1))
         self.assertEqual(ende, 1)
         self.assertIn(f'war als A178 (E30-116) nur bis {letzter} bekannt', aus)
+
+    def test_die_echte_liste_ist_lesbar_und_ein_orts_album_nur_aus_reisen_ist_wieder_ein_befund(self):
+        for eintrag in vergleiche.bekannte(BEKANNT).values():
+            self.assertTrue(eintrag['befund'] and dt.date.fromisoformat(eintrag['bis']))
+        ende, aus, _ = self.urteil(vorlage(), bekannt=BEKANNT)
+        self.assertEqual(ende, 1)
+        self.assertIn(f'lebenszyklus: neue Art von Fund: {E116}IN_SELECTION (7)', aus)
 
 
 class UmfangTests(unittest.TestCase):
@@ -114,6 +127,24 @@ class UmfangTests(unittest.TestCase):
         self.assertEqual(vergleiche.umfang(dt.date(2026, 12, 24)), '1121-1240')
         self.assertEqual(vergleiche.umfang(dt.date(2026, 12, 27)), '1-411')
         self.assertEqual(vergleiche.umfang(dt.date(2026, 12, 28)), '1601-1720')
+
+
+class PruefsummenTests(unittest.TestCase):
+    def test_die_vergleiche_kennen_den_stand_der_vergleicher(self):
+        # Sonst bricht jede Nacht mit VERGLEICH_BLOB ab: Am 23.12.2026 fehlte das nach der neuen Regel E30-116.
+        ordner = os.path.join(WURZEL, 'kampagnen')
+        gefunden = 0
+        for programm in ('lebenszyklus.py', 'inhalte.py', 'spaetfotos.py'):
+            with open(os.path.join(ordner, 'referenz-v2-swift', programm), encoding='utf-8') as datei:
+                text = datei.read()
+            paare = re.findall(r"'(\w+_compare\.py)': '([0-9a-f]{40})'", text)
+            paare += [('lifecycle_compare.py', summe) for summe in re.findall(r"^VERGLEICH_BLOB = '([0-9a-f]{40})'", text, re.M)]
+            for name, summe in paare:
+                with self.subTest(f'{programm}: {name}'), open(os.path.join(ordner, 'referenz-v2', name), 'rb') as datei:
+                    inhalt = datei.read()
+                    self.assertEqual(summe, hashlib.sha1(b'blob %d\0' % len(inhalt) + inhalt).hexdigest())
+                gefunden += 1
+        self.assertEqual(gefunden, 5)
 
 
 class AblaufTests(unittest.TestCase):
