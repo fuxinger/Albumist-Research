@@ -79,14 +79,25 @@ def name_key(title):
     return ' '.join(''.join(c for c in s if not unicodedata.combining(c)).split())
 
 
-def with_period(title,new):
-    """E30-90 (16), E30-92 T3-F2: the proposal's name followed by a period with its year.
+YEAR=r'(?<!\d)(19|20)\d\d(?!\d)'
 
+
+def with_period(title,new):
+    """E30-90 (16), E30-92 T3-F2: the proposal's name with a period and its year.
+
+    A trip's name often ends with its month already ("Lisbon, May 2024"): the days take its
+    place ("Lisbon, 10.-12. May 2024"), they do not follow it. Where the name says its period
+    as finely as it can, or the name with it is taken too, a number in brackets follows.
     Only the shape is compared. The trace holds no dates, so whether days, months or
     years are the right ones stays with the App's own expected values (T3).
     """
     a,b=name_key(title),name_key(new);rest=b[len(a):]
-    return b.startswith(a) and rest[:1] in (' ',',') and re.search(r'(?<!\d)(19|20)\d\d(?!\d)',rest) is not None
+    if b.startswith(a) and rest[:1] in (' ',',') and re.search(YEAR,rest):return True
+    if not re.search(YEAR,a):return False
+    if b.startswith(a) and re.fullmatch(r' \(\d+\)',rest):return True
+    # The name without its own period: what stands before its first comma, "lisbon" here.
+    place,comma,_=a.partition(',')
+    return bool(comma) and b!=a and b.startswith(place+',') and re.search(YEAR,b[len(place):]) is not None
 
 
 def snapshot(s,assets):

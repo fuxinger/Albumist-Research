@@ -126,6 +126,16 @@ class RulesOfDecember(unittest.TestCase):
         for title in ('Trip (2)','Trip Mai','Trip2024','Other 2024'):
             self.assertIn('F6_EXACT_NEW_ALBUMS',self.codes(('Trip',['a']),title)[1])
 
+    def test_the_days_take_the_place_of_the_month(self):
+        ok=lambda title,new:self.assertTrue(l.with_period(title,new),(title,new))
+        no=lambda title,new:self.assertFalse(l.with_period(title,new),(title,new))
+        ok('Lissabon, Mai 2024','Lissabon, 10.–12. Mai 2024');ok('Lisbon, May 2024','Lisbon, May 10–12, 2024')
+        ok('Rom','Rom, Mai–August 2024');ok('Rom','Rom 2024–2025')
+        ok('Rom, 4. Mai 2024','Rom, 4. Mai 2024 (2)');ok('2024','2024 (2)')      # nothing finer to say
+        ok('Rom','Rom 2024–2025 (2)')                                            # the name with its years is taken too
+        no('Lissabon, Mai 2024','Lissabon, Mai 2024');no('Lissabon, Mai 2024','Porto, 10.–12. Mai 2024')
+        no('Lissabon, Mai 2024','Lissabon');no('Lissabon, Mai 2024','Lissabonner, 10. Mai 2024');no('Rom','Rom (2)')
+
     def test_album_of_another_proposal_is_no_own_album(self):
         # T3-F5: it is not taken, and the new one still needs a name of its own.
         self.assertEqual(self.codes(('Trip',['a','c']),'Trip 2024',remembered=['own']),('PASS',[]))

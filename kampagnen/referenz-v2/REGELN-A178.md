@@ -20,5 +20,16 @@ von dem Ort anlegen“, 21:27 „Ja“ auf den ausformulierten Satz) ersetzt F-3
 Gewählte Lesart: Eine Reise, zu der der Nutzer „Nicht jetzt“ gesagt hat, zählt hier als Reise („zu keiner Reise gehören“).
 Der Wortlaut „schon in Reise-Alben liegen“ ließe auch das Gegenteil zu. Umkehrbar; offene Frage an den Fragen-Strang.
 
-Punkt 16 aus E30-90 (gleichnamige eigene Alben) hat seine Sollwerte seit A177 (`P16_…`, `test_own_recommendation_per_world`);
-daran ändert sich nichts.
+## Punkt 16 aus E30-90 (gleichnamige eigene Alben)
+
+Die Sollwerte stehen seit A177 (`P16_…`, `test_own_recommendation_per_world`). Geändert ist nur die Form des neuen Namens
+(`with_period`), bevor der erste Code dafür geschrieben war: A177 verlangte den ganzen alten Namen und dahinter den Zeitraum. Das
+passt nicht zum Beispiel aus T3-F2: Eine Reise heißt in der App „Lissabon, Mai 2024“, das neue Album „Lissabon, 10.–12. Mai 2024“.
+
+| Fall | richtig | falsch |
+|---|---|---|
+| der Name nennt schon den Monat | die Tage stehen an seiner Stelle | Monat und Tage hintereinander nötig, oder gleicher Name |
+| der Name hat keinen Zeitraum | Name plus Zeitraum mit Jahr | „Rom (2)“ |
+| der Name nennt seinen Zeitraum schon so genau es geht („4. Mai 2024“, „2024“), oder auch der Name mit Zeitraum ist vergeben | eine Zahl in Klammern dahinter | ein vergebener Name |
+
+Die Zahl in Klammern steht in keiner Regel; sie ist gewählt, weil kein neues Album einen vergebenen Namen tragen darf.
