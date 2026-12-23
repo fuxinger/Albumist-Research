@@ -18,4 +18,16 @@ Anker auf 12 Macs ohne Abweichung (`zusammen.log`).
 | 4 Fast gleiche Fotos | Unklar |
 | 5 Freie Suche | nur Hinweis, kein Urteil |
 
-Das unabhängige Nachrechnen steht noch aus.
+## Unabhängig nachgerechnet
+
+Der Fragen-Strang hat am 23.12.2026 mit eigenem Programm nachgerechnet (`../nachrechnen/ERGEBNIS.md`): alle Urteile bestätigt, Punktwerte von 1a, 1b, 2 und 4
+gleich, Intervalle höchstens rund 2 Punkte anders. Nicht nachgerechnet sind bei Aufgabe 5 die Suche der App (A1), A1s und A2.
+
+Beim Lesen zu beachten:
+
+- Aufgabe 2 mittelt über Ticket, Dokument und Schild; das steht nicht in `PLAN.md`. Zählt man alle Störer zusammen, erfüllen auch A2 und A3 die Bedingung.
+- Bei Aufgabe 1 gilt die Grenze für falsche Fotos für Reise-Satz und COCO zusammen; das steht nur unter „Was dieser Test nicht sagt“. Je Quelle gerechnet erfüllt auch A1s
+  bei 1a die Bedingung.
+- Bei Aufgabe 5 fallen Fotos mit unklarem Thema aus der Reihe; das steht nirgends im Plan.
+- Bei null oder einem erlaubten falschen Foto springen die Zahlen je Thema stark. Mit neu gelernten Köpfen sinkt der Vorsprung von SigLIP2 vor der besten Apple-Regel bei 1b von
+  18 auf minus 3 Punkte. Belastbar ist „Apple mit besserer Regel, ein eigenes Modell ist nicht gesichert besser“, nicht ein einzelnes Thema und nicht, welche Apple-Regel die beste ist.
