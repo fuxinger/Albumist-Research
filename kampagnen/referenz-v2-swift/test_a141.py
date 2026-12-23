@@ -213,6 +213,15 @@ class Regeln(unittest.TestCase):
         b['questions'] = []
         self.assertEqual(funde(w, b), {'REISEN_VERMISCHT', 'FRAGE_FEHLT'})
 
+    def test_bildschirmfoto_ohne_ort_trennt_keine_reisen(self):
+        """Seed 5459: zwischen zwei Aufenthalten in einer Stadt liegt in sechs Tagen nur ein Bildschirmfoto ohne Ort."""
+        library, truth, w = welt(5459)
+        ende = max(w.zeit[k] for k in w.mitglieder('s-e3') if k in w.zeit)
+        start = min(w.zeit[k] for k in w.mitglieder('s-e4') if k in w.zeit)
+        dazwischen = [k for k in w.heim if k in w.zeit and ende < w.zeit[k] < start]
+        self.assertEqual([w.assets[k]['location'] for k in dazwischen], [None])
+        self.assertEqual(w.paar('s-e3', 's-e4'), 'OFFEN')
+
     def test_zusammengelegte_routine_besuche(self):
         library, truth, w = welt(629)
         self.assertEqual(w.paar('s-e6', 's-e7'), 'ERLAUBT')

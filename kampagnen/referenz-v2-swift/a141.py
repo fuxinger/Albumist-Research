@@ -213,7 +213,9 @@ class Welt:
         self.tage_mit_foto = {ev['day'] for ev in truth['events']}
         self.mit_ort = {k for k, a in self.assets.items() if a['location'] is not None}
         self.zeit = {k: zeitpunkt(a['captured_at']) for k, a in self.assets.items() if a['captured_at']}
-        self.heim_zeiten = sorted(self.zeit[k] for k in self.heim if k in self.zeit)
+        # Nur mit Ort zeigt ein Foto der App, dass man zu Hause war (E30-69 (2)); ein Bildschirmfoto ohne Ort tut es nicht
+        # (Dauertest 23.12.2026, Seed 5459).
+        self.heim_zeiten = sorted(self.zeit[k] for k in self.heim & self.mit_ort if k in self.zeit)
         self.ort = {i: e['destination']['city'] for i, e in self.reisen.items()}
 
     def mitglieder(self, i: str) -> set:

@@ -210,6 +210,19 @@ class Bekannt(unittest.TestCase):
                 rot = d.lies_arten(zeile.format(regel, anfang), 1, 1)["rot"][0]
                 self.assertEqual(d.befundnummer(rot, liste), nummer)
 
+    def test_selten_zu_hause_fotografiert(self):
+        """Z497 und Z498 nur bei `sparse`; ein Album, das auch Reisefotos hält, bleibt unerklärt, und Z375 ist behoben."""
+        zeile = "KIND|{}|4978|{}|1 s|home found|{} seed 4978: 442 photos, 6 trips, home Perth|{}"
+        uhr = "23 hours later: 5 trips before, 6 after; with [] photos only before, with [55] only after"
+        zu_hause = "„Lima, Januar 2025“ holds 7 everyday photos from home among its {}"
+        liste = d.lade_bekannt(OFFEN, "2026-12-23")
+        for art, regel, text, nummer in (("sparse", "F2", uhr, "Z497"), ("clock", "F2", uhr, None), ("sparse", "F3", zu_hause.format(7), "Z498"),
+                                         ("sparse", "F3", zu_hause.format(70), None), ("long", "F3", zu_hause.format(7), None),
+                                         ("route", "N", "„Singapur & Singapur, Mai 2025“: names Singapur twice", None)):
+            with self.subTest(art=art, regel=regel, text=text):
+                rot = d.lies_arten(zeile.format(art, regel, art, text), 1, 1)["rot"][0]
+                self.assertEqual(d.befundnummer(rot, liste), nummer)
+
     def test_nach_der_frist_wieder_unerklaert(self):
         self.assertEqual(d.lade_bekannt(BEKANNT, "2027-01-07"), [])
 
