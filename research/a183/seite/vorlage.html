@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Alben vorher und nachher</title>
+<meta name="claude:search" content="Vergleich je Album: welche passenden Fotos eine Foto-App heute findet und welche sie mit einer neuen Regel fände. Oben ein Mosaik aus 100 Fotos zum Umschalten zwischen heute und neu, darunter je Album Balken, neu gefundene und falsch einsortierte Beispielfotos.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1214);--ink:light-dark(#10191b,#eef4f4);--leise:light-dark(#536063,#9fb0b2);--linie:light-dark(#dde4e4,#26343a);--see:#00535c;--sonne:#ffc62e;--heute:light-dark(#9db0b3,#5d7175);--neu:light-dark(#00737f,#3fc1cc);--falsch:light-dark(#c8321f,#ff7f6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Figtree",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}.band>*{max-width:1160px;margin-inline:auto}
+h1{font-size:clamp(32px,5.4vw,52px);line-height:1.06;margin:0 0 14px;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 10px;letter-spacing:-.01em}h3{font-size:24px;line-height:1.15;margin:0}
+p{margin:0 0 12px;max-width:62ch}a{color:inherit}
+.oben{background:var(--see);color:#fff}.oben>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.wahl{display:inline-flex;border:1.5px solid #fff;border-radius:99px;overflow:hidden;margin:10px 0 14px}
+.wahl button{font:600 16px "Figtree",system-ui,sans-serif;min-height:44px;padding:0 22px;border:0;background:none;color:#fff;cursor:pointer}.wahl button[aria-pressed=true]{background:#fff;color:var(--see)}
+.wahl button:focus-visible,.fotos a:focus-visible{outline:3px solid var(--sonne);outline-offset:-3px}
+.mosaik{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;aspect-ratio:1}
+.mosaik i{background:url(img/mosaik.jpg) 0 0/1000% 1000%;filter:grayscale(1) brightness(.55);opacity:.38;transition:opacity .25s,filter .25s}
+.mosaik i.an{filter:none;opacity:1}.mosaik i.dazu{box-shadow:0 0 0 2px var(--sonne)}
+@media(prefers-reduced-motion:reduce){.mosaik i{transition:none}}
+.zaehler{font-size:20px;font-weight:600;min-height:3em}
+.album{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:8px 36px;padding-block:26px;border-top:1px solid var(--linie)}
+.balken{display:grid;grid-template-columns:52px minmax(0,1fr) 34px;gap:5px 10px;align-items:center;margin:12px 0 8px;font-size:15px}.balken b{text-align:right;font-size:17px;font-variant-numeric:tabular-nums}
+.balken span{height:14px;border-radius:3px;background:var(--linie);display:block}.balken span i{display:block;height:100%;border-radius:3px}
+.klein{font-size:15px;color:var(--leise);margin:0}
+.fotos{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:8px;margin-bottom:6px}.fotos a{flex:none;scroll-snap-align:start}.fotos img{display:block;height:128px;width:auto;border-radius:4px}
+.was{font-size:15px;font-weight:600;margin:0 0 6px;color:var(--neu)}.was.f{color:var(--falsch)}.was.k{color:var(--leise)}.fotos.f img{outline:3px solid var(--falsch);outline-offset:-3px}
+.gleich{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px 32px}.gleich h3{font-size:19px;margin-bottom:2px}
+.wissen{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px 40px}.wissen h3{font-size:20px;margin-bottom:6px}
+.stumm{background:light-dark(#eef3f2,#131d20)}details{font-size:14px;color:var(--leise)}summary{cursor:pointer;min-height:44px;display:flex;align-items:center}details a{margin-right:8px}
+.entwurf{background:var(--sonne);color:#1b1500;padding:10px max(5vw,16px);font-weight:600}
+@media(max-width:760px){.oben>div,.album{grid-template-columns:minmax(0,1fr)}.zaehler{min-height:0}.fotos img{height:116px}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap"></head><body>
+<p class="entwurf" id="entwurf" hidden style="margin:0;max-width:none">Entwurf mit nachgebauten Zahlen. Nur das Aussehen zählt.</p>
+<header class="band oben"><div><div>
+<h1 id="titel"></h1><p id="unter"></p>
+<div class="wahl" role="group" aria-label="Regel wählen"><button id="b-heute" aria-pressed="false">Heute</button><button id="b-neu" aria-pressed="true">Neu</button></div>
+<p class="zaehler" id="zaehler" aria-live="polite"></p></div>
+<div class="mosaik" id="mosaik" role="img" aria-label="100 Fotos, hell sind die gefundenen"></div></div></header>
+<main><section class="band"><div><h2 id="t-besser"></h2><p>Die Balken zeigen, wie viele von 100 passenden Fotos im Album landen. Die Bilder daneben sind zufällig gezogen, nicht ausgesucht.</p></div><div id="besser"></div></section>
+<section class="band stumm" id="s-gleich"><div><h2 id="t-gleich"></h2><p>Hier war der Vorteil nicht sicher genug oder es kämen zu viele falsche Fotos dazu. Diese Alben fasse ich nicht an.</p></div><div class="gleich" id="gleich"></div></section>
+<section class="band"><h2>Was sich in der App ändert</h2><div class="wissen">
+<div><h3>Kein Foto wird neu gelesen</h3><p>Die neue Regel rechnet nur mit Werten, die Albumist schon gespeichert hat. Das kostet keinen Akku und nichts verlässt dein iPhone.</p></div>
+<div><h3>Du siehst alles vorher</h3><p>Neue Fotos kommen erst in ein Album, wenn du es wie bisher bestätigst. Rückgängig geht auch wie bisher.</p></div>
+<div id="stoerer"></div>
+<div><h3>Manche Fotos liegen doppelt</h3><p>Ein Schloss gehört zu Architektur und zu Sehenswürdigkeiten. Das ist gewollt, fällt aber jetzt öfter auf.</p></div>
+<div><h3>Was ich nicht weiß</h3><p>Gemessen habe ich mit <span id="fotos"></span> freien Reisefotos fremder Menschen, nicht mit deinen. Wie es bei dir aussieht, zeigt erst ein Build.</p></div></div>
+<details><summary>Quellen der Fotos</summary><p>Freie Fotos aus der Sammlung YFCC100M (Flickr, Creative Commons). Jedes Foto in den Reihen führt beim Antippen zu seiner Seite. Mosaik: <span id="quellen"></span></p></details></section></main>
+<script>{
+const D=/*DATEN*/null,$=i=>document.getElementById(i),pro=([a,b])=>b?Math.round(100*a/b):0;
+const hoch=(n,z)=>`${n} von ${z}`,[alle,h0,n0]=D.summe,ph=pro([h0,alle]),pn=pro([n0,alle]);
+$('entwurf').hidden=!D.entwurf;
+$('titel').textContent=`Albumist könnte ${pn} statt ${ph} von 100 passenden Fotos finden`;
+$('unter').textContent='So viele Fotos landen im richtigen Album, wenn du der neuen Regel zustimmst. Hell heißt gefunden, der gelbe Rand heißt neu dazugekommen.';
+$('mosaik').innerHTML=D.mosaik.map((m,k)=>`<i title="${m.t}" style="background-position:${k%10*100/9}% ${Math.floor(k/10)*100/9}%"></i>`).join('');
+const zeig=neu=>{[...$('mosaik').children].forEach((e,k)=>{const m=D.mosaik[k];e.className=(neu?m.n:m.h)?(neu&&!m.h?'an dazu':'an'):''});
+ $('b-neu').setAttribute('aria-pressed',neu);$('b-heute').setAttribute('aria-pressed',!neu);
+ $('zaehler').textContent=`In diesen 100 zufälligen Fotos: ${D.mosaik.filter(m=>neu?m.n:m.h).length} ${neu?'mit der neuen Regel gefunden':'heute gefunden'}`};
+$('b-neu').onclick=()=>zeig(true);$('b-heute').onclick=()=>zeig(false);zeig(true);
+const fotos=(l,k,alt)=>`<div class="fotos ${k}">${l.map(f=>`<a href="${f.q}"><img loading="lazy" src="${f.d}" width="${f.b}" height="320" alt="${alt}"></a>`).join('')}</div>`;
+const balken=a=>`<div class="balken"><div>heute</div><span><i style="width:${pro(a.heute)}%;background:var(--heute)"></i></span><b>${pro(a.heute)}</b><div>neu</div><span><i style="width:${pro(a.neu)}%;background:var(--neu)"></i></span><b>${pro(a.neu)}</b></div>`;
+const besser=D.alben.filter(a=>a.um).sort((a,b)=>(pro(b.neu)-pro(b.heute))-(pro(a.neu)-pro(a.heute))),gleich=D.alben.filter(a=>!a.um);
+const rest=a=>{const[j,u,n]=a.im_neu;return `Im neuen Album liegen ${j+u+n} der ${D.fotos.toLocaleString('de')} Reisefotos: ${[`${j} ${j==1?'passt':'passen'}`,u?`bei ${u} ist das Motiv nur klein`:'',n?`${n} ${n==1?'ist':'sind'} falsch`:'keins ist falsch'].filter(Boolean).join(', ')}.`};
+$('t-besser').textContent=`${besser.length} Alben werden besser`;
+$('besser').innerHTML=besser.map(a=>`<article class="album"><div><h3>${a.name}</h3>${balken(a)}<p class="klein">${rest(a)}</p></div><div>
+${a.richtig.length?`<p class="was">Neu gefunden</p>${fotos(a.richtig,'','Neu gefunden: '+a.name)}`:''}
+${a.klein.length?`<p class="was k">Auch neu, Motiv nur klein</p>${fotos(a.klein,'','Motiv klein: '+a.name)}`:''}
+${a.falsch.length||a.falsch_menschen?`<p class="was f">Neu und falsch${a.falsch_menschen?` (${a.falsch_menschen} mit Menschen nicht gezeigt)`:''}</p>${fotos(a.falsch,'f','Falsch: '+a.name)}`:'<p class="was k">Kein neues falsches Foto</p>'}</div></article>`).join('');
+const warum={'findet nicht sicher mehr':'findet nicht sicher mehr als heute','zu viele falsche Fotos':'es kämen zu viele falsche Fotos dazu','zu wenige richtige im Album':'es kämen zu viele falsche Fotos dazu','nicht mehr richtige als falsche Fotos':'es kämen zu viele falsche Fotos dazu','fremde Motive im Album':'ähnliche Motive kämen mit hinein','Motiv oft nur klein oder im Hintergrund':'das Motiv ist oft nur klein zu sehen'};
+$('s-gleich').hidden=!gleich.length;$('t-gleich').textContent=`${gleich.length} Alben bleiben, wie sie sind`;
+$('gleich').innerHTML=gleich.map(a=>`<div><h3>${a.name}</h3><p class="klein">${[...new Set(a.dagegen.map(g=>warum[g]||g))].join(', ')}. Findet heute ${pro(a.heute)} von 100.</p></div>`).join('');
+const S=D.stoerer;$('stoerer').innerHTML=S.urteil=='umstellen'?`<h3>Schöne Fotos gehen seltener verloren</h3><p>Heute hält Albumist ${S.gute[0]} von 1.000 guten Reisefotos für Belege oder Schilder und zeigt sie nicht als Titelbild oder im Film. Neu sind es ${S.gute[1]}. Echte Schilder erkennt es ${S.arten.schild[1]>S.arten.schild[0]?'dabei öfter':'gleich gut'}.</p>`:`<h3>Belege und Schilder</h3><p>Die Erkennung von Belegen und Schildern bleibt, wie sie ist.</p>`;
+$('fotos').textContent=D.fotos.toLocaleString('de');
+$('quellen').innerHTML=D.mosaik.map((m,k)=>`<a href="${m.q}">${k+1}</a>`).join(' ');
+}</script></body></html>
