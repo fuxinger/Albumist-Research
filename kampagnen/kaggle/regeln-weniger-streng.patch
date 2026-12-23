@@ -1,0 +1,196 @@
+From 6a84d799046927351a6f411bc9112fea4ce6b93f Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 18:46:25 +0000
+Subject: [PATCH] Dauertest: vier Regeln weniger streng, wo die App es nicht
+ wissen kann (Z467, erste Kampagne)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Fünf Fälle: ein Tag in der Stadt mit Hin- und Rückflug, zugeschickte Fotos und eine Stunde im
+Nachbarort zählen als Besuch (K1); ein abgeteilter Rest unter fünf Aufnahmen ist keine Reise und
+Fotos im Orts-Album gelten als vorgeschlagen (K2); das Land der Zweitwohnung ist Zuhause, und vor
+der Nacht trägt ein Feld an der Grenze den Namen eines seiner Fotos (C).
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_011EX7Cu75E6FoZZSEJJW1bm
+
+diff --git a/Tests/AlbumistEngineTests/LibraryKindTests+Countries.swift b/Tests/AlbumistEngineTests/LibraryKindTests+Countries.swift
+index 4c4ef6a59..4b79a21ec 100644
+--- a/Tests/AlbumistEngineTests/LibraryKindTests+Countries.swift
++++ b/Tests/AlbumistEngineTests/LibraryKindTests+Countries.swift
+@@ -14,7 +14,9 @@ extension LibraryKindTests {
+     /// and never the home country: not today's, nor the one the trip was made from. „Clearly“: the place search and the
+     /// app's own map name the same country; near a border, where the map draws coarser, either is right. The first analysis
+     /// leaves places near a border for the night: until then a country with a photo there need not count, and with a home there
+-    /// the rule waits. A photo too fast after or before the next one may be taken in flight (`FlightJudgement`), and a stay
++    /// the rule waits; and one with a photo or two may count, as a field of a few kilometres has the name of one of its photos
++    /// until then (Z467, route 4887). The country of a second home is home too: the weeks before a trip may have been spent there
++    /// (T1-F2 b, twoHomes 4534). A photo too fast after or before the next one may be taken in flight (`FlightJudgement`), and a stay
+     /// next to an airport may be a change of planes (T1-F8; Rio's centre lies next to one, BEFUNDE Z311).
+     static func countriesFit(_ count: TravelCount, _ result: Result, in scene: Scene, night: Bool) -> String? {
+         let today = scene.moved?.home.code ?? scene.home.code
+@@ -27,7 +29,8 @@ extension LibraryKindTests {
+             let text = "„\(trip.title)“ with \(trip.assetIDs.count) photos"
+             guard let read = counted[trip.id] else { return text + " is not counted" }
+             let photos = PhotosPerCountry(of: trip.assetIDs.subtracting(onTheWay), result, night: night, hurried: hurried)
+-            if let fault = photos.missing(in: read, homes: [today, scene.home.code]) ?? photos.tooMany(in: read, today: today) { return text + fault }
++            let homes = Set([today, scene.home.code, scene.second?.code].compactMap { $0 })
++            if let fault = photos.missing(in: read, homes: homes) ?? photos.tooMany(in: read, today: today) { return text + fault }
+         }
+         return nil
+     }
+@@ -37,6 +40,8 @@ extension LibraryKindTests {
+         /// Clearly there; `possible`: by the place search or by the app's map.
+         var clear: [String: Int] = [:], possible: [String: Int] = [:]
+         var notAtAnAirport = Set<String>(), nearABorder = Set<String>()
++        /// Photos near a border before the night, on either side.
++        var unsure = 0
+         /// Farther than 1.5 km from any airport, and when the first and the last photo there was taken.
+         var notAtTheBuilding = Set<String>(), times: [String: ClosedRange<Date>] = [:]
+ 
+@@ -51,7 +56,10 @@ extension LibraryKindTests {
+                     guard let date = result.dates[id] else { continue }
+                     times[code] = times[code].map { min($0.lowerBound, date)...max($0.upperBound, date) } ?? date...date
+                 }
+-                if !night, !spot.mapIsCertain { nearABorder.formUnion(codes) }
++                if !night, !spot.mapIsCertain {
++                    nearABorder.formUnion(codes)
++                    unsure += 1
++                }
+                 if codes.count == 1, let code = codes.first, !hurried.contains(id) { clear[code, default: 0] += 1 }
+             }
+         }
+@@ -75,11 +83,12 @@ extension LibraryKindTests {
+             return !notAtTheBuilding.contains(code) && times[code].map { $0.upperBound.timeIntervalSince($0.lowerBound) <= 6 * 3_600 } ?? false
+         }
+ 
+-        /// The home country, or one with fewer than three photos, that counts all the same.
++        /// The home country, or one with fewer than three photos, those near a border before the night with them, that counts.
+         func tooMany(in read: TravelCount.CountedTrip, today: String) -> String? {
+             for code in read.countries.keys.sorted() {
+                 if code == today { return ": the home country \(code) counts" }
+-                if possible[code, default: 0] < 3 { return ": \(code) counts with \(possible[code, default: 0]) photos" }
++                let photos = possible[code, default: 0]
++                if photos == 0 || photos + unsure < 3 { return ": \(code) counts with \(possible[code, default: 0]) photos" }
+             }
+             return nil
+         }
+diff --git a/Tests/AlbumistEngineTests/LibraryKindTests+Extras.swift b/Tests/AlbumistEngineTests/LibraryKindTests+Extras.swift
+index 0703c8a44..42d78fb60 100644
+--- a/Tests/AlbumistEngineTests/LibraryKindTests+Extras.swift
++++ b/Tests/AlbumistEngineTests/LibraryKindTests+Extras.swift
+@@ -40,6 +40,7 @@ extension LibraryKindTests.Maker {
+     /// Every weekend, or every other one, two or three days at the second home, and never just before or after a trip.
+     /// Without the user's answer to „Bist du hier öfter?“ nobody knows whether these are trips (E30-53, E30-72).
+     mutating func secondHome(_ plans: [Plan], _ scene: inout Scene) {
++        scene.second = other
+         let rhythm = chance(0.5) ? 7 : 14, length = number(2...3)
+         for start in stride(from: number(5...12), to: totalDays - length, by: rhythm) {
+             guard isFree(start..<(start + length), of: plans, margin: 3), !chance(0.1) else { continue }
+diff --git a/Tests/AlbumistEngineTests/LibraryKindTests+Libraries.swift b/Tests/AlbumistEngineTests/LibraryKindTests+Libraries.swift
+index 503d9770e..5cec86da6 100644
+--- a/Tests/AlbumistEngineTests/LibraryKindTests+Libraries.swift
++++ b/Tests/AlbumistEngineTests/LibraryKindTests+Libraries.swift
+@@ -46,6 +46,8 @@ extension LibraryKindTests {
+         let home: Town
+         /// The new home and its first day (`move`).
+         var moved: (home: Town, day: Date)?
++        /// The second home (`twoHomes`).
++        var second: Town?
+         /// Photos nobody can say of whether they are the user's trips: sent ones, a second home, a camera a year off.
+         var unsettled = Set<AssetID>()
+         /// Photos of somebody far away, visit by visit: they stay suggested as trips (E30-76).
+diff --git a/Tests/AlbumistEngineTests/LibraryKindTests.swift b/Tests/AlbumistEngineTests/LibraryKindTests.swift
+index a5f7f79b4..d092b3844 100644
+--- a/Tests/AlbumistEngineTests/LibraryKindTests.swift
++++ b/Tests/AlbumistEngineTests/LibraryKindTests.swift
+@@ -148,8 +148,8 @@ struct LibraryKindTests {
+ 
+     static func brokenRules(_ result: Result, count: TravelCount, in scene: Scene, night: Bool, only rule: String?) -> Violation? {
+         let checks: [(String, (Result) -> String?)] = [
+-            ("F1", LibraryRuleTests.everyTripHasAnAlbum), ("K1", everyPlannedTripIsFound), ("K2", { sentPhotosStaySuggested($0, in: scene) }),
+-            ("R4", { airportPhotosAreInTheTrip($0, in: scene) }),
++            ("F1", LibraryRuleTests.everyTripHasAnAlbum), ("K1", { everyPlannedTripIsFound($0, in: scene) }),
++            ("K2", { sentPhotosStaySuggested($0, in: scene) }), ("R4", { airportPhotosAreInTheTrip($0, in: scene) }),
+             ("F3", LibraryRuleTests.homeIsHome), ("F4", LibraryRuleTests.oneTripWhole), ("F7", LibraryRuleTests.standInsHoldTheirPhotos),
+             ("F12", LibraryRuleTests.namesAndDatesFit), ("C", { countriesFit(count, $0, in: scene, night: night) }),
+             ("A", { airportDaysAreJudged(count, $0, in: scene) }), ("N", { namesFit($0, night: night) }),
+@@ -167,11 +167,9 @@ struct LibraryKindTests {
+     /// photos, or, as the third or later stay of up to three days at one place within a year (E30-50), in the albums of the
+     /// places that stand for them (Segovia and the village next to it, Z330). A trip of fewer shots is no trip suggestion.
+     /// As rule 3 of `RandomLibraryTests`.
+-    static func everyPlannedTripIsFound(_ result: Result) -> String? {
+-        let library = result.library, open = Set(result.snapshot.proposals.map(\.id))
+-        let albums = result.snapshot.standIns.filter { $0.reason == .routineVisit && open.contains($0.suggestion) }
+-            .reduce(into: Set<AssetID>()) { $0.formUnion($1.assetIDs) }
+-        for trip in library.trips {
++    static func everyPlannedTripIsFound(_ result: Result, in scene: Scene) -> String? {
++        let albums = inAlbumsOfPlacesOftenVisited(result)
++        for trip in result.library.trips {
+             let photos = Set(trip.photos).intersection(result.located)
+             let shots = result.shots(in: photos)
+             let text = "the trip from \(RandomLibraryTests.iso(trip.start)) (\(trip.days) days, \(photos.count) photos with a place, "
+@@ -181,19 +179,37 @@ struct LibraryKindTests {
+                 if let alone { return text + " is too small for „\(alone.title)“" }
+                 continue
+             }
+-            let holders = result.tripSuggestions.map(\.assetIDs) + (isRoutineVisit(trip, in: library) ? [albums] : [])
++            let holders = result.tripSuggestions.map(\.assetIDs) + (isRoutineVisit(trip, result, in: scene) ? [albums] : [])
+             let best = holders.map { $0.intersection(photos).count }.max() ?? 0
+             if best * 5 < photos.count * 4 { return text + " is found with only \(best) of them" }
+         }
+         return nil
+     }
+ 
++    /// The photos of the routine visits, in the albums of their places that are suggested.
++    private static func inAlbumsOfPlacesOftenVisited(_ result: Result) -> Set<AssetID> {
++        let open = Set(result.snapshot.proposals.map(\.id))
++        return result.snapshot.standIns.filter { $0.reason == .routineVisit && open.contains($0.suggestion) }
++            .reduce(into: []) { $0.formUnion($1.assetIDs) }
++    }
++
+     /// One of three stays of up to three days at one place that begin within a year (a day more, the app counts the days on
+-    /// the photos' clocks).
+-    static func isRoutineVisit(_ trip: RandomLibraryTests.PlannedTrip, in library: Library) -> Bool {
++    /// the photos' clocks). A day with a flight there and back is one, and so are photos somebody sent from there, whose trip
++    /// they were only the user knows, and an hour there on a trip to the next town (first campaign on 10,080 libraries,
++    /// 23.12.2026: bursts 4835, foreign 4620, weekends 5183).
++    static func isRoutineVisit(_ trip: RandomLibraryTests.PlannedTrip, _ result: Result, in scene: Scene) -> Bool {
+         guard trip.days <= 3 else { return false }
+         let year: TimeInterval = 366 * 86_400
+-        let starts = library.trips.filter { $0.days <= 3 && GeoMath.distance($0.destination, trip.destination) <= 5_000 }.map(\.start)
++        func isThere(_ id: AssetID) -> Bool { result.places[id].map { GeoMath.distance($0, trip.destination) <= 5_000 } ?? false }
++        let planned = result.library.trips.filter { other in
++            other.days <= 3 && (GeoMath.distance(other.destination, trip.destination) <= 5_000 || other.photos.contains(where: isThere))
++        }.map(\.start)
++        let others = (scene.airportDays.filter(\.inTown).map(\.there) + scene.foreign).compactMap { photos -> Date? in
++            let dates = photos.compactMap { result.dates[$0] }
++            guard photos.contains(where: isThere), let first = dates.min(), let last = dates.max() else { return nil }
++            return last.timeIntervalSince(first) <= 3 * 86_400 ? first : nil
++        }
++        let starts = planned + others
+         return starts.contains { first in
+             first <= trip.start && trip.start.timeIntervalSince(first) <= year
+                 && starts.filter { $0 >= first && $0.timeIntervalSince(first) <= year }.count >= 3
+@@ -203,14 +219,16 @@ struct LibraryKindTests {
+     // MARK: K2 photos of somebody else
+ 
+     /// Photos taken far away while the user takes photos at home stay suggested as trips until the user says otherwise
+-    /// (E30-76). A day of photos from home between them may split them (E30-91, R6), so all the trips together count.
++    /// (E30-76), or in the album of a place the user was at twice for a few days (E30-50, foreign 4620). A day of photos from
++    /// home between them may split them (E30-91, R6), so all the trips together count, and what it splits off with fewer than
++    /// five shots is no trip (E30-58, R2; foreign 5176).
+     static func sentPhotosStaySuggested(_ result: Result, in scene: Scene) -> String? {
+         for visit in scene.foreign {
+             let photos = visit.intersection(result.located)
+             guard photos.count >= OrganizationSettings().trips.minShots else { continue }
+-            let held = result.tripSuggestions.reduce(into: Set<AssetID>()) { $0.formUnion($1.assetIDs) }.intersection(photos)
+-            if held.count * 5 < photos.count * 4 {
+-                return "of \(photos.count) photos somebody sent from far away only \(held.count) are in a trip suggestion"
++            let held = result.tripSuggestions.reduce(into: inAlbumsOfPlacesOftenVisited(result)) { $0.formUnion($1.assetIDs) }.intersection(photos)
++            if held.count * 5 < photos.count * 4, result.shots(in: photos.subtracting(held)) >= OrganizationSettings().trips.minShots {
++                return "of \(photos.count) photos somebody sent from far away only \(held.count) are in a suggestion"
+             }
+         }
+         return nil
