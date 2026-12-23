@@ -22,8 +22,8 @@ SHA_RE = re.compile(r'^[0-9a-f]{40}$')
 EXPORT_TEST = 'Tests/AlbumistEngineTests/LifecycleExportTests.swift'
 STUFEN = ('before', 'applied', 'reanalyzed', 'undone', 'final')
 BERICHT_STATUS = ('PASS', 'FINDING', 'UNMEASURED')
-# lifecycle_compare.py, wie LIFECYCLE-COMPARE.md ihn pinnt (@c3683b0); ein anderer Stand wird nicht verwendet.
-VERGLEICH_BLOB = '79c1bcf8a076a75fb7a93bfa945fe54686fc025b'
+# lifecycle_compare.py mit der Regel E30-116 (REGELN-A178.md, A178, 23.12.2026); ein anderer Stand wird nicht verwendet.
+VERGLEICH_BLOB = '06756130bea33534f92ba06ee1538dbf60e3eaf3'
 
 
 class Abbruch(Exception):

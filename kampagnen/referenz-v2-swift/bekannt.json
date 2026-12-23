@@ -1,6 +1,4 @@
 {
- "_comment": "Arten von Funden, die die Vergleiche (A177) zählen statt jede Nacht neu zu melden (.github/scripts/vergleiche.py). Nach dem Datum in „bis“ ist die Art wieder ein Befund. Nach A178 müssen die F30-Zeilen auf null gehen; dann den Eintrag löschen.",
- "bekannt": [
-  {"befund": "A178 (F-30)", "arten": ["F30_CITY_OF_TWO_TRIPS_IN_SELECTION", "F30_CITY_OF_TWO_TRIPS_OPEN_LEFT", "F30_CITY_OF_TWO_TRIPS_OPEN_RIGHT"], "bis": "2027-01-31"}
- ]
+ "_comment": "Arten von Funden, die die Vergleiche (A177) zählen statt jede Nacht neu zu melden (.github/scripts/vergleiche.py), je Eintrag „befund“, „arten“ und „bis“. Nach dem Datum in „bis“ ist die Art wieder ein Befund. Leer seit A178 (App PR #219).",
+ "bekannt": []
 }

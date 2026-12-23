@@ -14,8 +14,8 @@ V2 = {
     'test_rm5_eligibility_witness.py': '26615558a42fe2a8565ffe0bdeccf3eb92c2a0f9',
     'rm5_standin_witness.py': '039a7addccc6ad04c99f5a836e2fae4b7c8015f3',
     'test_rm5_standin_witness.py': 'c3f3edd98e37177ffd57bf269a8fc44dfbe21308',
-    'rm5_repeated_city.py': 'b36d00beaed76b0b1eb73de385fea616b02b48f4',
-    'test_rm5_repeated_city.py': 'a7ec83f582b7152e0601f7413d7f8bb67e8e650d',
+    'rm5_repeated_city.py': 'ce68edf2de625ec061627d09ce75a09e87c85715',
+    'test_rm5_repeated_city.py': '60eab1173c3b50a66cbf39aba6350d6f1382990d',
     'rm5_withheld.py': '2bf8d9fd49e12ce67c6f7a1ba5dd9522730edc8b',
     'test_rm5_withheld.py': '254f6220463b4ae790b89ee744485deb34cac09c',
     'generator_g10_dst.py': 'd1a119b13bd75bef6aa965623be2eb14823fb413',
@@ -67,7 +67,7 @@ FULL_V2 = {
     'test_generator_g3_route.py': '7abd99fc3775f1c07a42b3702b8451d304086cf2',
     'properties.py': '831a53153e2218bba915b6bdd8d60dffd9f8b805',
     'contract_v2.py': 'ca9daca7223ce4a1bc7d13b1c4ee82af468264c4',
-    'lifecycle_compare.py': '79c1bcf8a076a75fb7a93bfa945fe54686fc025b',
+    'lifecycle_compare.py': '06756130bea33534f92ba06ee1538dbf60e3eaf3',
 }
 GROUPS = {
     'G2': (['test_generator_g2_travel'], 5),

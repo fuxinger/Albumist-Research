@@ -21,7 +21,7 @@ class RepeatedCity(unittest.TestCase):
         self.assertEqual(self.compare(self.ids), 'PASS')
 
     def test_trips_without_city(self):
-        # E30-90 (5) and E30-91 F-30: the city album of two trips is an extra, its
+        # E30-90 (5) and E30-116: a city whose photos all lie in trips gets no album, its
         # absence leaves no photo unsorted. Until A177 the expectation was the reverse.
         del self.inv[w.CITY]
         self.assertEqual(self.compare(self.ids), 'PASS')

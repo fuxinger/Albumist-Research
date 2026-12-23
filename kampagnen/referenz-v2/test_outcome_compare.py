@@ -73,35 +73,44 @@ class Outcomes(unittest.TestCase):
         with self.assertRaises(ValueError):run(p,a,b,right_sha256='e'*64)
 
 
-class CityOfTrips(unittest.TestCase):
-    """E30-91 F-30: the city album of two trips is an extra, no open proposal."""
-    def world(self,trips,made=True,bucket='open',mode='repeat',trip='trip',city='placeCollection(locality(s-rom))'):
+class PlaceOfTrips(unittest.TestCase):
+    """E30-116: no city or region album whose photos all lie in trips; replaces E30-91 F-30."""
+    WRONG=dict(E116_PLACE_OF_TRIPS_OPEN_LEFT=1,E116_PLACE_OF_TRIPS_OPEN_RIGHT=1)
+    def world(self,trips,made=True,bucket='open',mode='repeat',trip='trip',place='placeCollection(locality(s-rom))',dismissed=False):
         p,x,_=sample(mode);row=x['snapshot']['open'][0];rows=[dict(copy.deepcopy(row),id='t%d'%i,kind=trip,members=m,optional=[]) for i,m in enumerate(trips)]
-        city=dict(copy.deepcopy(row),id='city',kind=city,members=['a','b'],optional=[]);city['details']['made_of_trips']=made
-        x['snapshot'].update(open=rows,standins=[],matches=[]);x['snapshot'][bucket]=x['snapshot'][bucket]+[city];return run(p,x,copy.deepcopy(x))
+        album=dict(copy.deepcopy(row),id='place',kind=place,members=['a','b'],optional=[]);album['details']['made_of_trips']=made
+        x['snapshot'].update(open=rows,standins=[],matches=[])
+        if dismissed:x['snapshot'].update(open=[],dismissed=rows)
+        x['snapshot'][bucket]=x['snapshot'][bucket]+[album];return run(p,x,copy.deepcopy(x))
 
     def test_open_is_wrong_withheld_is_right(self):
         self.assertEqual(self.world([['a'],['b']],bucket='withheld')['status'],'PASS')
-        self.assertEqual(self.world([['a'],['b']])['findings'],dict(F30_CITY_OF_TWO_TRIPS_OPEN_LEFT=1,F30_CITY_OF_TWO_TRIPS_OPEN_RIGHT=1))
+        self.assertEqual(self.world([['a'],['b']])['findings'],self.WRONG)
         self.assertEqual(self.world([['a'],['c']])['status'],'PASS')  # holds a photo of no trip
-        self.assertEqual(self.world([['a','b']])['status'],'PASS')  # one trip: no wording
+        self.assertEqual(self.world([])['status'],'PASS')
 
-    def test_three_trips_have_no_wording(self):
-        r=self.world([['a'],['b'],['a','b']]);self.assertEqual((r['status'],r['findings']),('UNMEASURED',{}))
-        self.assertIn('F30_CITY_OF_MORE_TRIPS_LEFT',r['unknown'])
+    def test_however_many_trips_and_only_in_part(self):
+        for trips in ([['a','b']],[['a'],['b'],['a','b']],[['a','c'],['b']],[['a','b','c']]):
+            with self.subTest(trips=trips):self.assertEqual(self.world(trips)['findings'],self.WRONG)
+
+    def test_a_trip_the_user_said_no_to_still_holds_its_photos(self):
+        # "Fotos hält, die zu keiner Reise gehören": the photos belong to the trip all the same.
+        self.assertEqual(self.world([['a'],['b']],dismissed=True)['findings'],self.WRONG)
 
     def test_the_photos_decide_not_the_label_of_the_app(self):
-        for made in (False,None):self.assertEqual(self.world([['a'],['b']],made=made)['findings'],dict(F30_CITY_OF_TWO_TRIPS_OPEN_LEFT=1,F30_CITY_OF_TWO_TRIPS_OPEN_RIGHT=1))
+        for made in (False,None):self.assertEqual(self.world([['a'],['b']],made=made)['findings'],self.WRONG)
 
-    def test_the_spelling_of_the_real_export(self):
-        # Copied from an export of the App: kinds are JSON there. Until 22.12.2026 neither was recognised and F-30 passed unseen.
+    def test_cities_and_regions_but_no_countries(self):
+        # Kinds copied from an export of the App: they are JSON there.
         trip,level='{"trip":{}}','{"placeCollection":{"_0":%d}}'
-        self.assertEqual(self.world([['a'],['b']],trip=trip,city=level%4)['findings'],dict(F30_CITY_OF_TWO_TRIPS_OPEN_LEFT=1,F30_CITY_OF_TWO_TRIPS_OPEN_RIGHT=1))
-        self.assertEqual(self.world([['a'],['b']],trip=trip,city=level%2)['status'],'PASS')  # a region: no wording
+        for n in (2,3,4,5,7):self.assertEqual(self.world([['a'],['b']],trip=trip,place=level%n)['findings'],self.WRONG,n)
+        for n in (0,1):self.assertEqual(self.world([['a'],['b']],trip=trip,place=level%n)['status'],'PASS',n)
+        self.assertEqual(self.world([['a'],['b']],place='placeCollection(administrativeArea(s-latium))')['findings'],self.WRONG)
+        self.assertEqual(self.world([['a'],['b']],place='placeCollection(country(s-locality))')['status'],'PASS')
 
     def test_an_unknown_spelling_is_not_a_pass(self):
         for kind in ('{"journey":{}}','{"placeCollection":{}}','journey','[]','{}'):
             r=self.world([['a'],['b']],trip=kind);self.assertEqual((r['status'],r['findings']),('UNMEASURED',{}),kind)
-            self.assertIn('F30_CITY_OF_TWO_TRIPS_OPEN_LEFT_UNMEASURED',r['unknown'])
+            self.assertIn('E116_PLACE_OF_TRIPS_OPEN_LEFT_UNMEASURED',r['unknown'])
 
 if __name__=='__main__':unittest.main()
