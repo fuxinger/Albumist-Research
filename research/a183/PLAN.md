@@ -11,7 +11,7 @@ kein Akku, kein Netz. **Stufe 2** (Apples Fingerabdruck dazu, jedes Foto noch ei
 
 ## Die Regel (`albumregel.py`, `regel.json`)
 
-Je Album eine kleine Tabelle: rund 5 bis 70 Labels mit je einem Gewicht, dazu das höchste der heutigen Labels und eine Achse. Die Summe über der Schwelle heißt „gehört ins Album“.
+Je Album eine kleine Tabelle: rund 5 bis 95 Labels mit je einem Gewicht, dazu das höchste der heutigen Labels und eine Achse. Die Summe über der Schwelle heißt „gehört ins Album“.
 Bäume und größere Modelle wurden an den alten Fotos probiert und bringen kaum etwas dazu („Vorproben“).
 
 Gleiche Form für die **Störer-Regel** (Schilder, Dokumente, Tickets, Belege, Speisekarten: schlechtes Titelbild, nicht in den Film).
@@ -50,14 +50,14 @@ Gleiche Form für die **Störer-Regel** (Schilder, Dokumente, Tickets, Belege, S
    - höchstens **2 falsche je 1.000 Reisefotos** ohne das Motiv, bei den elf seltenen Motiven (Seen, Sonnenuntergang, Gerichte, Flugzeuge, Züge, Tiere, Zweiräder) höchstens **1 je 1.000**.
      Albumist legt ein Album ab 15 Fotos und 2,5 je 1.000 an: Darunter macht eine Regel aus Fehlern allein in der Regel kein Album.
    - höchstens 2 falsche je 1.000 COCO-Bilder ohne das Motiv
-   - **höchstens 2 von 100 Bildern jedes anderen COCO-Motivs**, damit nicht Hunde das Album „Katzen“ füllen
-   - mindestens 60 von 100 Reisefotos im Album zeigen das Motiv klar (sofern überhaupt zehn darin sind)
+   - **höchstens 2 von 100 Bildern jedes anderen COCO-Motivs** (mit mindestens 100 Bildern), damit nicht Hunde das Album „Katzen“ füllen; bei Pferden dasselbe für Kühe
+   - mindestens 60 von 100 Reisefotos im Album zeigen das Motiv klar; ist das nicht zu erreichen, kommen weniger als zehn hinein
 6. **Störer:** überkreuz höchstens 20 je 1.000 gute Reisefotos verloren (heute sind es 53). Jede Art zählt nach der Wurzel ihrer Zahl, sonst entscheiden die vielen Schilder allein.
 
 ## Prüfen (`pruefen.py`), genau einmal
 
 Verglichen wird die neue Regel mit der App von heute, je Album, mit 99-%-Intervallen aus 10.000 Ziehungen über ganze Konten, weil 20 Alben nebeneinander stehen. Fehlt mehr als 1 % der
-Prüffotos, wird nichts gerechnet; ein zweites Mal rechnet das Programm nicht.
+Prüffotos, wird nichts gerechnet; ein vorhandenes Ergebnis überschreibt das Programm nicht, und es hält die Prüfsummen von Regel und Werten fest.
 
 **Ein Album wird zum Umstellen vorgeschlagen, wenn alles zutrifft** (vor dem Ergebnis festgelegt):
 
@@ -66,7 +66,7 @@ Prüffotos, wird nichts gerechnet; ein zweites Mal rechnet das Programm nicht.
 | findet mindestens 10 von 100 richtigen Fotos mehr, untere Grenze über 0 | auf den Reisefotos | auf Reisefotos und dem Satz seltener Motive zusammen (45 bis 80 richtige) |
 | falsche Fotos auf den Reisefotos | höchstens 4 je 1.000 | höchstens 2,5 je 1.000 |
 | Album stimmt | mindestens 85 von 100 eindeutigen Fotos richtig, oder so gut wie heute | auf den Reisefotos mehr richtige als falsche |
-| fremde Motive | – | im Satz seltener Motive höchstens 2 von 100 Fotos ohne das Motiv |
+| fremde Motive | – | im Satz seltener Motive höchstens 2 von 100 Fotos ohne das Motiv und höchstens 3 je anderem seltenen Motiv (rund 50) |
 | Motiv klar zu sehen, sobald das Album 20 Reisefotos hat | mindestens 50 von 100, oder so gut wie heute | ebenso |
 
 „So gut wie heute“ zählt nur, wenn das Album von heute mindestens 20 Fotos zum Vergleichen hat. Sonst bleibt das Album, wie es ist. Schwellen, Gewichte und Bedingungen ändern sich nach dem Ergebnis
@@ -106,7 +106,7 @@ dort, wenn sich höchstens zwei Fotos oder 10 % ihres Albums ändern; sonst gilt
   Sonnenuntergang 31/9/0, Sehenswürdigkeiten 30/4/6, Architektur 29/7/4, Seen 5/6/2, Kunst 14/16/10. Kunst ist im Alltag die schwächste, nimmt dort aber weniger auf als heute
   (5,7 statt 13,5 je 1.000). Mit der endgültigen Regel wird das wiederholt.
 - **Strengere Grenzen nach der unabhängigen Prüfung** (Überkreuz-Probe, vorher → jetzt): Hunde im Album „Katzen“ 16 → 2 von 100, Katzen bei „Hunde“ 8 → 2, Motorräder bei „Fahrräder“ 11 → 2. Preis, gefunden von
-  100 auf COCO: Katzen 94 → 84, Hunde 72 → 40, Fahrräder 92 → 82, Pferde 93 → 89. Autos: klar zu sehen 41 → 60 von 100 Fotos im Album (heute 78), weil vorher viele nur im Hintergrund standen.
+  100 auf COCO: Katzen 94 → 84, Hunde 72 → 40, Fahrräder 92 → 82, Pferde 93 → 85. Autos: klar zu sehen 41 → 60 von 100 Fotos im Album (heute 78), weil vorher viele nur im Hintergrund standen.
 - **Störer:** heute 53 von 1.000 guten Reisefotos verloren, neu 20. Dabei erkannt, heute → neu: Dokumente auf Reisefotos 26 → 24 von 28, Schilder 56 → 78 von 110; in der Sammlung Belege 19 → 19 von 20,
   Tickets 56 → 56 von 66, Speisekarten 42 → 52 von 61, Dokumente 332 → 339 von 356.
 
@@ -115,3 +115,8 @@ dort, wenn sich höchstens zwei Fotos oder 10 % ihres Albums ändern; sonst gilt
 Runde 1, 23.12., 16:04 bis 16:25, frischer Opus-Agent, Denkstufe max, Commit `1cef42f`: zwei schwere Funde in den Entscheidungsregeln (seltene Alben durften überwiegend falsche Fotos enthalten; Hunde
 landeten im Album „Katzen“, ohne dass das Urteil es sah), sechs mittlere, elf kleine. Kein Datenleck im Code, Zahlen unabhängig nachgerechnet. Fassung 2 behebt die schweren und mittleren Funde mit
 Tests, bevor es einen Apple-Wert des Prüfteils gibt.
+
+Runde 2, 23.12., 16:38 bis 16:48, frischer Opus-Agent, Denkstufe max, nur die Korrekturen (Commit `4c8113d`): nichts Schweres. Drei mittlere Punkte sind danach mit Tests behoben, ohne weitere Prüfung: höchstens 3
+Fotos je fremdem Motiv im Urteil (vorher hätten 8 von 51 Hunden im Album „Katzen“ genügt), eine nicht erreichbare Klarheit füllt kein Album mehr, Kühe zählen bei Pferden als verwandt.
+Bekannt und so gelassen: Bei sehr seltenen Motiven kann ein kleines Album auf den Reisefotos bis zu 44 von 100 falsche enthalten (5 richtige, 4 falsche) und trotzdem bestehen; überkreuz waren es 6 zu 1
+(Pferde) und 16 zu 2 (Motorräder). Raubkatzen bei „Katzen“ sind nicht messbar, es gibt nur drei Fotos.

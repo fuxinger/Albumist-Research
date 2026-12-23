@@ -33,6 +33,7 @@ VORSPRUNG = .005  # so viel mittlere Präzision muss eine aufwendigere Zutat bes
 FALSCH_REISE = {False: .002, True: .001}  # falsche je Reisefoto ohne das Motiv: häufige, seltene Motive
 FALSCH_ALLTAG = .002  # dasselbe auf COCO
 VERWANDT, MIN_VERWANDT = .02, 100  # je anderem COCO-Motiv (Hunde im Katzen-Album) höchstens dieser Anteil seiner Fotos
+VERWANDTE_LABELS = {"pferd": "cow"}  # kein Album, aber leicht zu verwechseln: COCO-Bilder, auf denen Apple das mindestens zur Hälfte sieht
 KLAR, MIN_ALBUM = .6, 10  # so viele Reisefotos im Album zeigen das Motiv klar, wenn überhaupt so viele darin sind
 STOERER_VERLUST = .02  # gute Reisefotos, die als Störer gelten
 MIN_JA = 40  # Alben mit mindestens so vielen Reisefotos entscheiden über die Zutaten
@@ -110,13 +111,16 @@ def grenze(d, t, p, reise):
             m = coco & (w == 0) & (ist(d, anderes) == 1)
             if anderes != t and m.sum() >= MIN_VERWANDT:
                 s = max(s, schwelle(p[m], VERWANDT))
+        if t in VERWANDTE_LABELS:
+            m = coco & (w == 0) & (d.label([VERWANDTE_LABELS[t]]) >= .5)
+            if m.any():
+                s = max(s, schwelle(p[m], VERWANDT))
     r = np.flatnonzero(reise & (p > s))
     r = r[np.argsort(-p[r])]
     klar = np.cumsum(w[r] == 1) / np.arange(1, len(r) + 1)
     gut = np.flatnonzero(klar >= KLAR)
-    if len(r) >= MIN_ALBUM and len(gut) and gut[-1] + 1 >= MIN_ALBUM and gut[-1] + 1 < len(r):
-        s = float(p[r[gut[-1] + 1]])
-    return s
+    behalten = max(gut[-1] + 1 if len(gut) else 0, MIN_ALBUM - 1)  # nirgends klar genug: weniger als zehn Reisefotos im Album
+    return float(p[r[behalten]]) if behalten < len(r) else s
 
 
 def album(auftrag):
@@ -151,7 +155,7 @@ def stoerer(lerner):
     d, y = lerner.d, (lerner.d.stoerer == 1).astype(int)
     klar = np.flatnonzero((d.stoerer != -1) & np.isin(d.quelle, ["reise", "stoerer"]))
     dazu = np.stack([2 * d.utility, 3 * d.aesthetik], 1).astype("f4")
-    # Beide Quellen gleich viel, darin Störer und gute Fotos gleich viel, unter den Störern jede Art nach der Wurzel ihrer Zahl: Sonst entscheiden die Schilder.
+    # Je Quelle nach der Zahl ihrer Fotos, darin Störer und gute Fotos gleich viel, unter den Störern jede Art nach der Wurzel ihrer Zahl: Sonst entscheiden die Schilder.
     arten = d.wahr[klar, len(THEMEN):len(THEMEN) + len(STOERER)] == 1
     art = np.where(arten.any(1), arten.argmax(1), -1)
     gewicht = np.zeros(len(klar))

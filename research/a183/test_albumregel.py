@@ -36,8 +36,8 @@ def satz(ja, unklar, nein, alle_ja, alle_nein):
     return {"gefunden": v(ja, alle_ja), "falsch": v(nein, alle_nein), "richtig_im_album": v(ja, ja + nein), "klar_im_album": v(ja, ja + unklar + nein), "ja_unklar_nein": [ja, unklar, nein]}
 
 
-def paar(neu, heute=(0, 0, 0), alle=(100, 1900)):
-    return {"neu": satz(*neu, *alle), "heute": satz(*heute, *alle)}
+def paar(neu, heute=(0, 0, 0), alle=(100, 1900), fremd=0):
+    return {"neu": satz(*neu, *alle), "heute": satz(*heute, *alle), "fremd": {"hund": fremd}}
 
 
 def gewinn(wert, unten):
@@ -73,6 +73,8 @@ class Urteil(unittest.TestCase):
         self.pruefe(["zu viele falsche Fotos", "nicht mehr richtige als falsche Fotos"], True, gut, paar((4, 0, 9), alle=rar), sauber)
         self.pruefe(["nicht mehr richtige als falsche Fotos"], True, gut, paar((4, 0, 4), alle=rar), sauber)
         self.pruefe(["fremde Motive im Album"], True, gut, paar((4, 0, 1), alle=rar), paar((40, 5, 10), alle=(50, 490)))
+        self.pruefe(["fremde Motive im Album"], True, gut, paar((4, 0, 1), alle=rar), paar((40, 5, 8), alle=(50, 490), fremd=8))  # 8 von 51 Hunden
+        self.pruefe([], True, gut, paar((4, 0, 1), alle=rar), paar((40, 5, 8), alle=(50, 490), fremd=3))
         self.pruefe(["fremde Motive im Album"], True, gut, paar((4, 0, 1), alle=rar), None)
         self.pruefe([], True, gut, paar((0, 0, 0), alle=rar), sauber)
 
@@ -84,13 +86,13 @@ class Urteil(unittest.TestCase):
         self.assertEqual(k(0., 20, 20, .05), ["verliert nicht sicher weniger gute Fotos"])
 
 
-def tafel(quelle, wahr):
-    """Tabelle mit den Überkreuz-Punkten n, n-1, …, 1: das erste Foto passt am besten."""
+def tafel(quelle, wahr, kuh=0):
+    """Tabelle mit den Überkreuz-Punkten n, n-1, …, 1: das erste Foto passt am besten. Die Fotos vor `kuh` haben das Label cow."""
     n = len(quelle)
     w = np.zeros((n, len(MOTIVE)), np.int8)
     for t, v in wahr.items():
         w[:, MOTIVE.index(t)] = v
-    return Tabelle(namen=[], id=np.arange(n), quelle=np.array(quelle), wahr=w), np.arange(n, 0, -1.)
+    return Tabelle(namen=["cow"], id=np.arange(n), quelle=np.array(quelle), wahr=w, gespeichert=(np.arange(n)[:, None] < kuh).astype("f4")), np.arange(n, 0, -1.)
 
 
 class Grenze(unittest.TestCase):
@@ -106,6 +108,16 @@ class Grenze(unittest.TestCase):
         drin = p > grenze(d, "katze", p, d.quelle == "reise")
         self.assertEqual(int(drin[100:300].sum()), 4)  # 2 von 100 Hunden, nicht 2 von 1.000 aller Bilder
         self.assertTrue(drin[:100].all())
+
+    def test_kuehe_nicht_ins_pferde_album(self):
+        d, p = tafel(["coco"] * 30000 + ["reise"] * 3000, {"pferd": [0] * 33000}, kuh=200)
+        self.assertEqual(int((p > grenze(d, "pferd", p, d.quelle == "reise")).sum()), 4)
+
+    def test_nirgends_klar_genug(self):
+        d, p = tafel(["reise"] * 2000, {"seen": [1] * 4 + [-1] * 40 + [0] * 1956})
+        self.assertEqual(int((p > grenze(d, "seen", p, np.ones(2000, bool))).sum()), 9)
+        d, p = tafel(["reise"] * 2000, {"seen": [-1] * 5 + [0] * 1995})  # kleines Album: bleibt bei der Grenze für falsche Fotos
+        self.assertEqual(int((p > grenze(d, "seen", p, np.ones(2000, bool))).sum()), 5 + 1)
 
     def test_unklare_heben_die_schwelle(self):
         d, p = tafel(["reise"] * 2000, {"auto": [1] * 30 + [-1] * 60 + [1] * 5 + [0] * 1905})

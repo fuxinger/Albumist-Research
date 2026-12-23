@@ -51,8 +51,8 @@ def mac26(regel, alt, neu):
     ids = [z["id"] for z in tsv(Path(__file__).with_name("mac26.tsv"))]
     ka, a = tabelle(alt, ids)
     kb, b = tabelle(Path(neu) / "teil", ids)
-    if list(a.id) != list(b.id):
-        raise SystemExit("nicht dieselben Fotos")
+    a, b = a.auswahl(np.isin(a.id, b.id)), b.auswahl(np.isin(b.id, a.id))
+    print(len(a), "von", len(ids), "Fotos auf beiden Systemen")
     print("macOS", ka["macos"], "gegen", kb["macos"], "| Labels", ka["revision_labels"], kb["revision_labels"], "| Fingerabdruck", ka["revision_abdruck"], kb["revision_abdruck"])
     print("nur auf 27:", sorted(set(ka["labels"]) - set(kb["labels"])), "| nur auf 26:", sorted(set(kb["labels"]) - set(ka["labels"])))
     gemeinsam = [n for n in ka["labels"] if n in set(kb["labels"])]
@@ -100,7 +100,7 @@ def stufe2_eins(t):
         return lambda z: s.transform(z) @ w + b
     k = np.full(len(y), np.nan)
     for f in range(FALTEN):
-        a = klar[falte[klar] == f]
+        a = np.flatnonzero((falte == f) & ((ist(d, t) != -1) | d.beschriftet))
         k[a] = lerne(klar[falte[klar] != f])(x[a])
     s = grenze(d, t, k, (d.quelle == "reise") & d.beschriftet)
     drin, yp, reise = lerne(klar)(voll(p)) > s, ist(p, t), p.quelle == "reise"

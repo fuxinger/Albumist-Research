@@ -22,7 +22,7 @@ GEWINN = .10
 FALSCH_JE_1000 = {False: 4., True: 2.5}  # auf den Reisefotos: häufige, seltene Motive; 2,5 je 1.000 reichen der App für ein Album
 RICHTIG, KLAR = .85, .50  # Anteil richtiger an den eindeutigen, klar richtiger an allen Fotos im Album; es reicht auch, so gut zu sein wie heute ...
 MIN_ALBUM = 20  # ... wenn das Album von heute mindestens so viele Fotos hat; KLAR gilt ab so vielen Fotos im neuen Album
-FALSCH_SELTEN = .02  # im Satz seltener Motive: hier liegen Hunde neben Katzen und Motorräder neben Fahrrädern
+FALSCH_SELTEN, JE_MOTIV = .02, 3  # im Satz seltener Motive: Anteil falscher, und Fotos je anderem seltenen Motiv (rund 50 je Motiv: Hunde bei „Katzen“)
 DOKUMENTE, DOKUMENTE_WENIGER = ("beleg", "ticket", "karte", "dokument"), 2  # so viele Dokumente darf die Störer-Regel weniger erkennen als heute
 MIN_WERTE = .99
 
@@ -62,7 +62,8 @@ def vergleich(drin, y, z):
 
 
 def urteil(selten, gewinn, reise, satz=None):
-    """„umstellen“ oder „bleibt wie heute“ und alle Gründe. reise, satz: {"heute": vergleich, "neu": vergleich} auf Reisefotos und dem Satz seltener Motive."""
+    """„umstellen“ oder „bleibt wie heute“ und alle Gründe. reise, satz: {"heute": vergleich, "neu": vergleich} auf Reisefotos und dem Satz seltener Motive;
+    satz["fremd"] zählt die Fotos im neuen Album, die ein anderes seltenes Motiv zeigen und dieses nicht."""
     neu, heute, dagegen = reise["neu"], reise["heute"], []
     wert = lambda v: v["wert"] if v else 1.
 
@@ -78,7 +79,7 @@ def urteil(selten, gewinn, reise, satz=None):
     if selten:
         if nein and nein >= ja:
             dagegen.append("nicht mehr richtige als falsche Fotos")
-        if satz is None or wert(satz["neu"]["falsch"]) > FALSCH_SELTEN:
+        if satz is None or wert(satz["neu"]["falsch"]) > FALSCH_SELTEN or max(satz["fremd"].values(), default=0) > JE_MOTIV:
             dagegen.append("fremde Motive im Album")
     elif wert(neu["richtig_im_album"]) < grund("richtig_im_album", RICHTIG):
         dagegen.append("zu wenige richtige im Album")
@@ -135,6 +136,7 @@ def main():
             y, p, heute = ist(x, t), punkte(a, x), x.label(LABELS[t]) >= .8
             neu = p > a["schwelle"]
             teile[name] = {"ja": int((y == 1).sum()), "heute": vergleich(heute, y, z), "neu": vergleich(neu, y, z)}
+            teile[name]["fremd"] = {a: int((neu & (y == 0) & (ist(x, a) == 1)).sum()) for a in SELTEN if a != t}
             if name == "reise" or t in SELTEN:
                 alle.append((neu, heute, y == 1, z))
             werte[f"{name}_{t}_punkte"], werte[f"{name}_{t}_heute"] = p.astype("f4"), heute
@@ -161,6 +163,8 @@ def main():
         for name in saetze:
             print(f"{t:9}{name:7}{a[name]['ja']:4} | " + " | ".join(f"{q(a[name][n]['gefunden'])}  {'/'.join(map(str, a[name][n]['ja_unklar_nein'])):11}" for n in ("heute", "neu")))
         g = a["gewinn"]
+        if "selten" in a and t in SELTEN and any(a["selten"]["fremd"].values()):
+            print(f"{'':9}fremde Motive im Satz seltener Motive:", {k: v for k, v in a["selten"]["fremd"].items() if v})
         print(f"{'':9}→ {a['urteil']}", f"(+{100 * g['wert']:.0f}, sicher {100 * g['intervall'][0]:.0f} bis {100 * g['intervall'][1]:.0f}, {a['ja']} Fotos)" if g else "", "; ".join(a["dagegen"]))
     print("Störer heute/neu/alle", b["arten"], "gute verloren je 1.000", [round(1000 * b[n]["falsch"]["wert"]) for n in ("heute", "neu")], b["weniger_gute_verloren"], "→", b["urteil"], "; ".join(b["dagegen"]))
 
