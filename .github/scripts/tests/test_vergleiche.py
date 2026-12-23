@@ -22,7 +22,7 @@ WURZEL = os.path.join(HIER, '..', '..', '..')
 BEKANNT = os.path.join(WURZEL, 'kampagnen', 'referenz-v2-swift', 'bekannt.json')
 HEUTE = dt.date(2026, 12, 23)
 RC = {'bau': {'rc': 0, 'sekunden': 3.1}, 'run': {'rc': 0, 'sekunden': 60.0}}
-F30 = 'F30_CITY_OF_TWO_TRIPS_'
+E116 = 'E116_PLACE_OF_TRIPS_'
 
 
 def eintraege(**je):
@@ -39,9 +39,9 @@ def vorlage():
         'grenzfaelle/lauf.json': {'swift': RC, 'vergleich_rc': 0},
         'grenzfaelle/bericht.json': {'records': [{'status': 'PASS', 'findings': []}] * 24 + [{'status': 'UNMEASURED', 'findings': []}] * 7},
         'alben/bericht.json': {'lauf': RC, 'ergebnisse': [{'status': 'PASS', 'gruende': []}] * 6},
-        'lebenszyklus/lauf.json': {'swift_ok': True, 'seeds': eintraege(PASS=35, NICHT_IM_VERTRAG=18, FINDING=(7, [F30 + 'IN_SELECTION']))},
+        'lebenszyklus/lauf.json': {'swift_ok': True, 'seeds': eintraege(PASS=35, NICHT_IM_VERTRAG=18, FINDING=(7, [E116 + 'IN_SELECTION']))},
         'spaetfotos/lauf.json': {'swift_ok': True, 'seeds': eintraege(PASS=10, NICHT_IM_VERTRAG=50)},
-        'inhalte/lauf.json': {'swift_ok': True, 'wege': eintraege(PASS=163, UNMEASURED=155, FINDING=(42, {F30 + 'OPEN_LEFT': 1, F30 + 'OPEN_RIGHT': 1}))},
+        'inhalte/lauf.json': {'swift_ok': True, 'wege': eintraege(PASS=163, UNMEASURED=155, FINDING=(42, {E116 + 'OPEN_LEFT': 1, E116 + 'OPEN_RIGHT': 1}))},
     }
 
 
@@ -62,8 +62,8 @@ class UrteilTests(unittest.TestCase):
         ende, aus, fehler = self.urteil(vorlage())
         self.assertEqual((ende, fehler), (0, ''))
         self.assertIn('Referenz: OK', aus)
-        self.assertIn('| lebenszyklus | 35 | 7 | 0 | A178 (F-30) 7 | in Ordnung |', aus)
-        self.assertIn('| inhalte | 163 | 42 | 155 | A178 (F-30) 42, A178 (F-30) 42 | in Ordnung |', aus)
+        self.assertIn('| lebenszyklus | 35 | 7 | 0 | A178 (E30-116) 7 | in Ordnung |', aus)
+        self.assertIn('| inhalte | 163 | 42 | 155 | A178 (E30-116) 42, A178 (E30-116) 42 | in Ordnung |', aus)
 
     def test_jeder_grund_ist_ein_befund(self):
         def ohne(name):
@@ -105,7 +105,7 @@ class UrteilTests(unittest.TestCase):
         self.assertEqual(self.urteil(vorlage(), letzter)[0], 0)
         ende, aus, _ = self.urteil(vorlage(), letzter + dt.timedelta(days=1))
         self.assertEqual(ende, 1)
-        self.assertIn(f'war als A178 (F-30) nur bis {letzter} bekannt', aus)
+        self.assertIn(f'war als A178 (E30-116) nur bis {letzter} bekannt', aus)
 
 
 class UmfangTests(unittest.TestCase):

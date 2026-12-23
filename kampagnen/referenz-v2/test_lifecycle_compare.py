@@ -97,7 +97,7 @@ def named(existing,new_title='Trip',op='create',folder=('Other',),remembered=())
 
 
 class RulesOfDecember(unittest.TestCase):
-    """A177: E30-90 (5) and (16), E30-91 F-30, E30-92 T2-F2 and T3; correct and wrong case each."""
+    """A177: E30-90 (5) and (16), E30-116, E30-92 T2-F2 and T3; correct and wrong case each."""
     def codes(self,*args,**kw):
         r=run(*named(*args,**kw));return r['status'],r['findings']
 
@@ -141,15 +141,18 @@ class RulesOfDecember(unittest.TestCase):
         for k in ('applied','reanalyzed'):s[k]['ring']=ring(['a'])
         self.assertEqual(run(p,t)['findings'],['P5_TRIP_ALBUM_PHOTOS_SORTED'])
 
-    def city(self,trips,members):
-        p,t=named(('Else',['a']));b=t['snapshots']['before'];kind='placeCollection(locality(s-rom))'
+    def place(self,trips,members,kind='placeCollection(locality(s-rom))'):
+        p,t=named(('Else',['a']));b=t['snapshots']['before']
         b['proposals']=[proposal('t%d'%i,'T%d'%i,['Trips'],m) for i,m in enumerate(trips)]+[dict(proposal('p1','Trip',['Trips','Country'],members),kind=kind)]
         t['snapshots']['final']=copy.deepcopy(b);return run(p,t)
 
-    def test_city_of_two_trips_is_not_in_the_selection(self):
-        self.assertEqual(self.city([['c'],['d']],['c','d'])['findings'],['F30_CITY_OF_TWO_TRIPS_IN_SELECTION'])
-        self.assertEqual(self.city([['c'],['b']],['c','d'])['findings'],[])          # d comes from no trip
-        r=self.city([['c'],['d'],['c','d']],['c','d']);self.assertEqual((r['findings'],r['witnessed']['city_of_trips']),([],1))
+    def test_place_of_trips_is_not_in_the_selection(self):
+        wrong=['E116_PLACE_OF_TRIPS_IN_SELECTION']
+        for trips in ([['c'],['d']],[['c','d']],[['c'],['d'],['c','d']],[['b','c'],['d']]):
+            r=self.place(trips,['c','d']);self.assertEqual((r['findings'],r['witnessed']['place_of_trips']),(wrong,1),trips)
+        self.assertEqual(self.place([['c'],['b']],['c','d'])['findings'],[])          # d comes from no trip
+        self.assertEqual(self.place([['c'],['d']],['c','d'],'placeCollection(administrativeArea(s-latium))')['findings'],wrong)
+        self.assertEqual(self.place([['c'],['d']],['c','d'],'placeCollection(country(s-locality))')['findings'],[])
 
 
 if __name__=='__main__':unittest.main()

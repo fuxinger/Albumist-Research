@@ -64,7 +64,13 @@ def canonical(x):return json.dumps(x,sort_keys=True,separators=(',',':'),allow_n
 def is_trip(kind):return kind=='trip'
 
 
-def is_city(kind):return kind=='city' or kind.startswith('placeCollection(') and 'locality' in kind
+PLACES=('city','region','administrativeArea','subAdministrativeArea','locality','subLocality','thoroughfare','pointOfInterest')
+
+
+def is_place(kind):
+    """A city or region album (E30-116): every place finer than a country. Countries are the
+    user's own switch and not meant."""
+    return kind in PLACES or kind.startswith('placeCollection(') and kind[len('placeCollection('):].split('(')[0].rstrip(')') in PLACES
 
 
 def name_key(title):
@@ -135,7 +141,7 @@ def compare(plan_raw,trace_raw,context_raw,*,expected_plan_sha256,comparison_com
     c=obj(parse(context_raw),('schema','data_class','app_commit','fixture_sha256','plan_sha256','trace_sha256','evidence_kind','flags'))
     need(c['schema']=='a148-lifecycle-context/1' and c['data_class']=='synthetic' and c['app_commit']==app and c['fixture_sha256']==fixture and c['plan_sha256']==expected_plan_sha256 and c['trace_sha256']==digest(trace_raw),'context binding')
     need(c['evidence_kind'] in ('native_reported','test_double'),'invalid evidence kind');flags=obj(c['flags'],FLAGS);need(all(type(v) is bool for v in flags.values()),'invalid flag')
-    s={k:snapshot(v,assets) for k,v in obj(t['snapshots'],STAGES).items()};bad=[];unknown=[];checks=0;witnessed=dict(same_name=0,city_of_trips=0,trip_album_photos=0)
+    s={k:snapshot(v,assets) for k,v in obj(t['snapshots'],STAGES).items()};bad=[];unknown=[];checks=0;witnessed=dict(same_name=0,place_of_trips=0,trip_album_photos=0)
     def check(code,ready,ok):
         nonlocal checks
         if not ready:unknown.append(code+'_UNMEASURED');return
@@ -177,19 +183,17 @@ def compare(plan_raw,trace_raw,context_raw,*,expected_plan_sha256,comparison_com
         # T3-F1: one photo of the trip is enough and needed; T3-F4: in any folder.
         check('P16_ALBUM_WITHOUT_TRIP_PHOTO_FILLED',True,not filled)
         check('P16_ALBUM_WITH_TRIP_PHOTO_NOT_USED',True,not unused)
-        # E30-91 F-30: a city album made of exactly two trips is no part of the starter
-        # selection. For three and more trips the wording is open, so they are only counted.
-        trips=[x[3] for x in pr.values() if is_trip(x[2])];extra=0
+        # E30-116 (22.12.2026, replaces F-30): no album of a city or region whose photos all lie
+        # in trips, however many trips there are and even if a trip was there only in part.
+        trips=[x[3] for x in pr.values() if is_trip(x[2])];union=frozenset().union(*trips);extra=0
         for i in chosen:
-            if not is_city(pr[i][2]):continue
-            inside=[g for g in trips if g&pr[i][3]]
-            if inside and pr[i][3]<=frozenset().union(*inside):
-                witnessed['city_of_trips']+=1;extra+=len(inside)==2
-        check('F30_CITY_OF_TWO_TRIPS_IN_SELECTION',True,not extra)
+            if is_place(pr[i][2]) and pr[i][3] and pr[i][3]<=union:extra+=1
+        witnessed['place_of_trips']+=extra
+        check('E116_PLACE_OF_TRIPS_IN_SELECTION',True,not extra)
         check('F6_EXACT_FOLDER_CHANGES',True,set(af)==new_folders and all(af.get(k)==i for k,i in bf.items()))
     else:
         for code in ('F6_EXISTING_ALBUMS_PRESERVED','F6_EXACT_NEW_ALBUMS','P16_NEW_ALBUM_HAS_A_TAKEN_NAME','P16_ALBUM_WITHOUT_TRIP_PHOTO_FILLED',
-                     'P16_ALBUM_WITH_TRIP_PHOTO_NOT_USED','F30_CITY_OF_TWO_TRIPS_IN_SELECTION','F6_EXACT_FOLDER_CHANGES'):check(code,False,False)
+                     'P16_ALBUM_WITH_TRIP_PHOTO_NOT_USED','E116_PLACE_OF_TRIPS_IN_SELECTION','F6_EXACT_FOLDER_CHANGES'):check(code,False,False)
     for stage,baseline in (('reanalyzed','applied'),('undone','before'),('final','before')):
         for field in ('albums','folders'):
             x,y=get(stage,field),get(baseline,field)

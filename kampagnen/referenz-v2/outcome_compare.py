@@ -3,23 +3,23 @@ import argparse
 import json
 from collections import Counter
 from pathlib import Path
-from lifecycle_compare import obj, need, string, pin, seq, unique, path, parse, digest, canonical, read, is_city, is_trip
+from lifecycle_compare import obj, need, string, pin, seq, unique, path, parse, digest, canonical, read, is_place, is_trip
 
 MODES=('repeat','append','permutation','delete','resume','timezone')
 FLAGS=('build_verified','same_final_input','same_settings_and_decisions','complete_analysis','cooldown_complete','same_controlled_geocoder')
 BUCKETS=('open','dismissed','withheld')
 FIELDS=('id','kind','title','folder','members','optional','details')
 DETAILS=('reliability','reasons','date_range','place_keys','cover','sensitive','requires_name','made_of_trips')
-LOCALITY=4  # PlaceLevel.locality in the App, written as {"placeCollection":{"_0":4}}
+PLACE_LEVELS=range(2,8)  # finer than a country: PlaceLevel in the App, a city is written as {"placeCollection":{"_0":4}}
 KINDS=('trip','placeCollection','frequentPlace','chronology','customPeriod','imageCategory','screenshotCategory','documentCategory',
        'messenger','mediaType','personOrPet','personalCategory','rule')
 
 
 def kind_of(text):
-    """trip, city or other, from the JSON spelling of this export or the words of the lifecycle trace.
-    None for an unknown spelling: F-30 is then unmeasured and never passes by not recognising anything."""
+    """trip, place (city or region) or other, from the JSON spelling of this export or the words of the lifecycle trace.
+    None for an unknown spelling: E30-116 is then unmeasured and never passes by not recognising anything."""
     if is_trip(text):return 'trip'
-    if is_city(text):return 'city'
+    if is_place(text):return 'place'
     if text.split('(')[0] in KINDS:return 'other'
     try:value=json.loads(text)
     except ValueError:return None
@@ -29,13 +29,13 @@ def kind_of(text):
     if name=='trip':return 'trip'
     if name!='placeCollection':return 'other'
     level=inner.get('_0') if type(inner) is dict else None
-    return None if type(level) is not int else 'city' if level==LOCALITY else 'other'
+    return None if type(level) is not int else 'place' if level in PLACE_LEVELS else 'other'
 
 
 def project(s,strict,full):
     if s is None:return None
     obj(s,(*BUCKETS,'standins','matches'))
-    known={};buckets={};photos=set();bad=[];trips=[];cities=[];readable=True
+    known={};buckets={};photos=set();bad=[];trips=[];places=[];readable=True
     for bucket in BUCKETS:
         rows=s[bucket];buckets[bucket]=None if rows is None else []
         if rows is None:continue
@@ -57,21 +57,19 @@ def project(s,strict,full):
                 canonical(d)
             what=kind_of(string(row['kind']));readable=readable and what is not None
             if what=='trip':trips.append(members)
-            if bucket=='open' and what=='city':cities.append(members)
+            if bucket=='open' and what=='place':places.append(members)
             v=dict(kind=string(row['kind']),title=string(row['title']),folder=list(path(row['folder'])),members=sorted(members),optional=sorted(optional))
             if strict:v['id']=i
             if full:v['details']=d
             key=canonical(v);known[i]=(key,members|optional,d is not None)
             buckets[bucket].append(key)
     complete=all(s[k] is not None for k in BUCKETS)
-    # E30-91 F-30: "aus zwei Reisen in dieselbe Stadt" the city album is an extra beside the
-    # trips and no open proposal. Three and more trips have no wording: open question.
+    # E30-116 (22.12.2026, replaces F-30): a city or region album exists only if it holds a photo of
+    # no trip. However many trips, and even if a trip was there only in part. A suggestion kept
+    # back ("withheld") is none: it only keeps the photos of an album made earlier sorted.
     # The photos decide, as in lifecycle_compare, never the App's own label made_of_trips.
-    extra=[]
-    for m in cities:
-        inside=[g for g in trips if g&m]
-        if inside and m<=frozenset().union(*inside):extra.append(len(inside))
-    f30=dict(measured=readable,two=extra.count(2),more=sum(n>2 for n in extra))
+    union=frozenset().union(*trips)
+    e116=dict(measured=readable,extra=sum(bool(m) and m<=union for m in places))
     standins=None if s['standins'] is None else [];unresolved=False;standchecks=0
     if standins is not None:
         for row in seq(s['standins']):
@@ -101,7 +99,7 @@ def project(s,strict,full):
             c=dict(c,same_name_albums=sorted(c['same_name_albums']))
             if i not in known:match_unresolved=True;continue
             matches.append(canonical([known[i][0].decode(),c]))
-    return dict(f30=f30,buckets=buckets,photos=photos,bad=bad,standchecks=standchecks,standins=standins,matches=matches,
+    return dict(e116=e116,buckets=buckets,photos=photos,bad=bad,standchecks=standchecks,standins=standins,matches=matches,
                 complete=complete,details=all(v[2] for v in known.values()),unresolved=unresolved,match_unresolved=match_unresolved)
 
 
@@ -131,8 +129,7 @@ def compare(plan_raw,left_raw,right_raw,context_raw,*,expected_plan_sha256,compa
         else:
             checks+=max(1,v['standchecks']);findings.update(v['bad'])
         if ready and v is not None and v['complete']:
-            check('F30_CITY_OF_TWO_TRIPS_OPEN_'+label,v['f30']['measured'],not v['f30']['two'])
-            if v['f30']['more']:unknown.append('F30_CITY_OF_MORE_TRIPS_'+label)
+            check('E116_PLACE_OF_TRIPS_OPEN_'+label,v['e116']['measured'],not v['e116']['extra'])
     both=ready and a is not None and b is not None
     for k in BUCKETS:
         measured=both and a['buckets'][k] is not None and b['buckets'][k] is not None and (not full or a['details'] and b['details'])
