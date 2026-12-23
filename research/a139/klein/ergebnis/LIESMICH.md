@@ -7,6 +7,7 @@ Anker auf 12 Macs ohne Abweichung (`zusammen.log`).
 - `ergebnis.json`: Kennzahlen, Intervalle und Urteile, wie `auswerten.py` sie ausgibt. Nichts daran ist nachbearbeitet.
 - `ergebnis.npz`: Werte je Bild des Prüfteils und Teilnehmer, dazu die Wahrheit je Thema (1 ja, 0 nein, -1 unklar).
 - `ergebnis.sha256`: Prüfsummen beider Dateien.
+- `nachtrag.json`: nachträglich und nur beschreibend (`nachtrag.py`), nicht Teil des Plans und ohne Einfluss auf ein Urteil.
 
 | Aufgabe | Urteil nach der festgelegten Regel |
 |---|---|
