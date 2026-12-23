@@ -34,8 +34,8 @@ def main():
     for t in ("sehen", "archi", "sonne"):
         i = themen.index(t)
         aus["ohne_urteil"][t] = gefunden(i, (wahr[t] == 1) & reise, (wahr[t] == 0) & reise, z["A1s"][:, i] >= np.float32(.8))
-    i, ohne = themen.index("meer"), ~np.isin(z["id"], STRITTIG)
-    for name, m in (("wie_im_plan", np.ones(len(ohne), bool)), ("ohne_zwei_strittige", ohne)):
+    i, ohne = themen.index("meer"), ~np.isin(z["id"], STRITTIG) & np.isin(quelle, ("reise", "coco"))
+    for name, m in (("wie_im_plan", np.isin(quelle, ("reise", "coco"))), ("ohne_zwei_strittige", ohne)):
         for q in ("reise", "coco"):
             aus["meer"][f"{name}_{q}"] = gefunden(i, (wahr["meer"] == 1) & (quelle == q), (wahr["meer"] == 0) & m, z["A1s"][:, i] >= np.float32(.8))
     arten = np.stack([wahr[t] for t in ("beleg", "ticket", "karte", "dokument", "schild")])
