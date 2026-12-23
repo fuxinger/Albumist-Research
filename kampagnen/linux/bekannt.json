@@ -1,8 +1,7 @@
 {
- "_comment": "Offene Befunde, die der Dauertest (dauertest.py) erkennt und zählt, statt sie jedes Mal als neu zu melden. Je Eintrag: Nummer aus der Befunde-Liste, die gebrochenen Regeln, der Text (regulärer Ausdruck), auf Wunsch nur bestimmte Arten, und eine Frist. Nach dem Fix den Eintrag löschen; nach der Frist zählt der Fall wieder als unerklärt.",
+ "_comment": "Offene Befunde, die der Dauertest (dauertest.py) erkennt und zählt, statt sie jedes Mal als neu zu melden. Je Eintrag: Nummer aus der Befunde-Liste, die gebrochenen Regeln, der Text (regulärer Ausdruck), auf Wunsch nur bestimmte Arten oder Mediatheken (`mediathek`, regulärer Ausdruck auf ihre Beschreibung), und eine Frist. Nach dem Fix den Eintrag löschen; nach der Frist zählt der Fall wieder als unerklärt.",
  "bekannt": [
-  {"befund": "Z327", "regeln": ["K1"], "arten": ["sparse"], "text": " is found with only 0 of them$", "bis": "2027-01-06"},
   {"befund": "Z375", "regeln": ["N", "Nn"], "text": ": names .* twice$", "bis": "2027-01-06"},
-  {"befund": "Z391", "regeln": ["R4", "R4n"], "arten": ["backToBack"], "text": "^the photo at the airport near home on .* is not in „", "bis": "2027-01-06"}
+  {"befund": "Z416", "regeln": ["F13a", "F4", "F4n"], "arten": ["backToBack"], "mediathek": ", home (Salzburg|Rio de Janeiro|San José)(,|$)", "text": "^(turned|mirrored) |“ joins two trips: ", "bis": "2027-01-06"}
  ]
 }

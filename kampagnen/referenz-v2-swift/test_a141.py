@@ -255,6 +255,64 @@ class Regeln(unittest.TestCase):
         b['proposals'] = [p for p in b['proposals'] if not set(p['members']) & e1]
         self.assertIn('ROUTINE_VERLOREN', funde(w, b))
 
+    def test_reise_und_routine_besuch_in_einer_reise(self):
+        library, truth, w = welt(2355)
+        ort = w.ort['s-e6']
+        self.assertEqual([(i, w.soll[i]['decision']) for i in w.reihe if w.ort[i] == ort],
+                         [('s-e2', 'routine_city'), ('s-e4', 'routine_city'), ('s-e6', 'own_trip'), ('s-e7', 'routine_city')])
+        self.assertEqual(w.paar('s-e6', 's-e7'), 'ERLAUBT')
+        e2, e4, e6, e7 = (set(w.soll[i]['required_clean_members']) for i in ('s-e2', 's-e4', 's-e6', 's-e7'))
+        # Zwischen e6 (Reise) und e7 (Besuch) liegt kein Foto: für die App ein Aufenthalt von neun Tagen. Es bleiben drei
+        # Ankünfte und zwei kurze Besuche (Dauertest-Lauf 51080520904, Seed 2355).
+        def beob(zusammen: bool) -> dict:
+            b = perfekt(w)
+            b['proposals'] = [p for p in b['proposals'] if not (p['kind'] == 'trip' and set(p['members']) & e6)]
+            b['proposals'] += [{'kind': 'trip', 'members': sorted(m)} for m in
+                               ([e2, e4, e6 | e7] if zusammen else [e2, e4, e6, e7])]
+            b['questions'] = [q for q in b['questions'] if not set(q['members']) & e6]
+            return b
+        self.assertEqual(funde(w, beob(True)), set())
+        self.assertEqual({(p[0], p[1]) for p in unbestimmt(w, beob(True))},
+                         {('ROUTINE', 's-e2'), ('ROUTINE', 's-e4'), ('FRAGE', 's-e6')})
+        # Getrennt sind es vier Ankünfte und drei kurze Besuche: Dann fehlt die Frage wirklich.
+        self.assertEqual(funde(w, beob(False)), {'FRAGE_FEHLT', 'ROUTINE_AUCH_ALS_REISE'})
+
+    def test_besuch_am_ende_einer_reise_anderswohin(self):
+        library, truth, w = welt(4635)
+        paris = A.am_selben_ort(w, 's-e0')
+        self.assertEqual([(w.reisen[i]['start'], w.reisen[i]['end'], w.soll[i]['decision']) for i in paris],
+                         [('2024-02-07', '2024-02-09', 'routine_city'), ('2024-06-26', '2024-06-27', 'routine_city'),
+                          ('2024-09-06', '2024-09-14', 'own_trip'), ('2024-12-11', '2024-12-12', 'routine_city')])
+        rom = w.reihe[w.reihe.index(paris[1]) - 1]
+        self.assertNotEqual(w.ort[rom], w.ort[paris[1]])
+        eigen = {i: set(w.soll[i]['required_clean_members']) for i in w.reihe}
+
+        # Rom bis 24. Juni, Paris am 26. und 27., kein Foto zu Hause dazwischen: für die App eine Reise von 16 Tagen, und
+        # Paris hat nur zwei kurze Besuche, jeder eine Reise (Dauertest-Lauf 51279711610, Seed 4635).
+        def beob(zusammen: bool) -> dict:
+            b = perfekt(w)
+            b['proposals'] = [p for p in b['proposals'] if not (p['kind'] == 'trip' and set(p['members']) & eigen[rom])]
+            juni = [eigen[rom] | eigen[paris[1]]] if zusammen else [eigen[rom], eigen[paris[1]]]
+            b['proposals'] += [{'kind': 'trip', 'members': sorted(m)} for m in [eigen['s-e0'], eigen['s-e7'], *juni]]
+            return b
+        self.assertEqual(funde(w, beob(True)), set())
+        self.assertIn(('ROUTINE', 's-e0'), {(p[0], p[1]) for p in unbestimmt(w, beob(True))})
+        # Getrennt sind es drei kurze Besuche in einem Jahr: Dann steht das Ortsalbum für sie, eine Reise ist zu viel.
+        self.assertEqual(funde(w, beob(False)), {'ROUTINE_AUCH_ALS_REISE'})
+
+    def test_routine_besuch_waehrend_des_zweiten_wohnorts(self):
+        library, truth, w = welt(2484)
+        self.assertFalse(w.ein_wohnort)
+        e1, e3 = (set(w.soll[i]['required_clean_members']) for i in ('s-e1', 's-e3'))
+        # Ohne Antworten ist das Semester in der anderen Stadt für die App eine lange Reise, der Besuch e3 liegt darin
+        # (Dauertest-Lauf 51080520904, Seed 2484). Verlorene Fotos bleiben ein Fund.
+        b = perfekt(w)
+        b['proposals'].append({'kind': 'trip', 'members': sorted(e1)})
+        self.assertEqual(funde(w, b), set())
+        self.assertIn(('ROUTINE', 's-e1', 'UNBESTIMMT'), {tuple(p[:3]) for p in unbestimmt(w, b)})
+        b['proposals'] = [p for p in b['proposals'] if not set(p['members']) & e3]
+        self.assertIn('ROUTINE_VERLOREN', funde(w, b))
+
     def test_pendeln_und_zwei_wohnorte_bleiben_offen(self):
         library, truth, w = welt(1)
         b = perfekt(w)

@@ -1,0 +1,79 @@
+name: A139 Apple-Arm
+
+# A139 klein (Plan research/a139/klein/PLAN.md, Fuchs 21.12.2026, E30-97): Apples Bilderkennung auf einem Mac über öffentliche
+# Bilder. Startet nur, wenn sich mac-auftrag.json auf dem Zweig des Strangs ändert, also bewusst und nur bei leerer
+# Mac-Warteschlange der App; die Bau-Strecke hat Vorrang. Immer nur ein Mac, feste Zeitgrenze, keine Schlüssel, keine Bilder im Ergebnis.
+on:
+  push:
+    branches: ['claude/project-thread-u1f2hv']
+    paths: ['research/a139/klein/mac-auftrag.json']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: a139-apple
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    outputs:
+      teile: ${{ steps.plan.outputs.teile }}
+      von: ${{ steps.plan.outputs.von }}
+      liste: ${{ steps.plan.outputs.liste }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: plan
+        working-directory: research/a139/klein
+        run: python3 -c 'import json; a = json.load(open("mac-auftrag.json")); print("teile=" + json.dumps(a.get("nur", list(range(a["teile"])))), "von=" + str(a["teile"]), "liste=" + a["liste"], sep="\n")' >> "$GITHUB_OUTPUT"
+  apple:
+    needs: plan
+    runs-on: xcode-27
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 1  # nur einer der fünf Macs und kurze Teile, damit die Bau-Strecke höchstens einen Teil lang wartet
+      matrix:
+        teil: ${{ fromJSON(needs.plan.outputs.teile) }}
+    env:
+      TEIL: ${{ matrix.teil }}
+      VON: ${{ needs.plan.outputs.von }}
+      LISTE: ${{ needs.plan.outputs.liste }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: research/a139/klein
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Werkzeug bauen
+        run: |
+          sudo xcode-select -s /Applications/Xcode_27.2.app
+          sw_vers; sysctl -n machdep.cpu.brand_string hw.ncpu; xcrun swift --version 2>&1 | head -1
+          xcrun swiftc -O -parse-as-library -swift-version 6 -target arm64-apple-macosx26.0 apple_arm.swift -o "$RUNNER_TEMP/apple_arm"
+      - name: Bilder laden
+        run: |
+          python3 -m venv "$RUNNER_TEMP/pil"
+          "$RUNNER_TEMP/pil/bin/pip" install -q pillow==12.3.0
+          awk -v n="$VON" -v k="$TEIL" 'NR == 1 || (NR - 2) % n == k' "$LISTE" > "$RUNNER_TEMP/teil.tsv"
+          "$RUNNER_TEMP/pil/bin/python3" bilder_holen.py "$RUNNER_TEMP/teil.tsv" "$RUNNER_TEMP/bilder" 24
+          # Anker: dieselben 50 Bilder auf jedem Mac, damit Unterschiede zwischen den Macs auffallen
+          "$RUNNER_TEMP/pil/bin/python3" bilder_holen.py kurzbeweis.tsv "$RUNNER_TEMP/anker" 24
+      - name: Rechnen
+        run: |
+          cd "$RUNNER_TEMP"
+          ./apple_arm anker erg/anker 3 0 50
+          ./apple_arm bilder erg/teil 3
+          cp bilder/liste.tsv erg/teil/liste.tsv
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: a139-apple-${{ github.run_id }}-${{ matrix.teil }}
+          path: ${{ runner.temp }}/erg
+          retention-days: 90
+          if-no-files-found: ignore

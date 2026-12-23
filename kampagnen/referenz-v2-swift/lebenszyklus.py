@@ -23,7 +23,7 @@ EXPORT_TEST = 'Tests/AlbumistEngineTests/LifecycleExportTests.swift'
 STUFEN = ('before', 'applied', 'reanalyzed', 'undone', 'final')
 BERICHT_STATUS = ('PASS', 'FINDING', 'UNMEASURED')
 # lifecycle_compare.py, wie LIFECYCLE-COMPARE.md ihn pinnt (@c3683b0); ein anderer Stand wird nicht verwendet.
-VERGLEICH_BLOB = 'be1b72d8cf619af7f9e6e3c47c6156f0e86d7d39'
+VERGLEICH_BLOB = '79c1bcf8a076a75fb7a93bfa945fe54686fc025b'
 
 
 class Abbruch(Exception):
@@ -204,6 +204,11 @@ def vergleichen(export: Path, seed: int, eintrag: dict, app: dict, swift_gut: bo
                 ungemessen=bericht['unknown'])
 
 
+def bestanden(gut: bool, zaehlung: dict) -> bool:
+    """Ein Lauf besteht nur, wenn er etwas gemessen hat: Passt keine Mediathek in den Vertrag, ist das kein Bestehen."""
+    return gut and bool(zaehlung.get('PASS')) and set(zaehlung) <= {'PASS', 'NICHT_IM_VERTRAG'}
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--app', type=Path, required=True)
@@ -250,8 +255,7 @@ def main(argv=None) -> int:
             'zaehlung': zaehlung}
     (a.out / 'lauf.json').write_bytes(kanonisch(lauf) + b'\n')
     print(json.dumps({'zaehlung': zaehlung, 'swift': laeufe}, ensure_ascii=False))
-    fertig = gut and zaehlung and set(zaehlung) <= {'PASS', 'NICHT_IM_VERTRAG'}
-    return 0 if fertig else 1
+    return 0 if bestanden(gut, zaehlung) else 1
 
 
 if __name__ == '__main__':

@@ -33,7 +33,8 @@ anlegen), Anlegen, zweite Analyse, Rückgängig. Jeder Moment wird als ganzer Be
 In allen sechs Welten ändert die Vorschau nichts, nach dem Anlegen plant die zweite Analyse nichts mehr
 („alreadyComplete“), und Rückgängig stellt den alten Stand genau her, auch beim Album des Nutzers.
 
-**Die Abweichung ist eine Regelfrage, kein Fehler:** Wählt der Nutzer einen Namen, den es im selben Ordner schon gibt,
+**Entschieden am 17.12. (E30-91 R8: so lassen, wie es ist); seit A177 besteht die Welt, siehe [LAUF-A177.md](LAUF-A177.md).**
+Damals galt: **Die Abweichung ist eine Regelfrage, kein Fehler:** Wählt der Nutzer einen Namen, den es im selben Ordner schon gibt,
 legt die App das Album daneben an und sagt vorher „Es gibt schon ein anderes Album „Travel“. Danach hast du zwei Alben mit
 diesem Namen.“ (Befund P2-02, so gewollt seit PR #12). ChatGPTs Regel (nach Fable G6: „kein zweites Album gleichen Namens
 im selben Ordner“) verbietet das. Ob es so bleibt, einen Zusatz bekommt oder ins vorhandene Album führt, entscheidet

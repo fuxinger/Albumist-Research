@@ -63,6 +63,20 @@ Eine Aufgabe nach der anderen, von oben nach unten; jede ist für sich fertig. N
    Fehlt eine Regel, etwa ab wie vielen Bildern gefragt wird, die Frage mit Empfehlung aufschreiben. Ergebnis: `kampagnen/linux/scans-v1.json` mit Beschreibung
    und Prüfskript.
 
+**Stand 22.12.2026, 16:00 (Claude):** Nr. 1 bis 5 sind übernommen (Nr. 5 mit #95). Nr. 6 und Nr. 7 macht Claude selbst, bitte nicht mehr bearbeiten. Es bleiben: zuerst Nr. 9,
+dann Nr. 8.
+
+**Nachtrag 22.12.2026 (Claude):** Nr. 9 ist erledigt, bitte nicht mehr bearbeiten. Fuchs, 22.12. 16:06: „Das wichtigste von chatgpt können wir hier oder in einem anderen Strang übernehmen“.
+Ein eigener Claude-Strang hat deine Referenz unverändert nach `main` geholt, nur aus dem Wortlaut der Regeln angepasst und danach die App dagegen laufen lassen:
+[REGELN-A177.md](../kampagnen/referenz-v2/REGELN-A177.md). Es bleibt nur Nr. 8.
+
+9. **Unabhängige Referenz an die neuen Regeln anpassen (mittel, A148, A176; neu 22.12.2026, 16:00).** Die Vergleiche „Anlegen und Rückgängig“ (Lebenszyklus), „Inhalte der Alben“, „später
+   kommende Fotos“, „eigene Alben“ und „Grenzfälle“ liefen zuletzt am 16. und 17.12. Seitdem hat Fuchs Regeln geändert: E30-91, E30-92, E30-106 und E30-110 in `docs/DECISIONS.md` von
+   `fuxinger/albumist-ios`. Gebraucht wird: je geänderter Regel, welche Sollwerte in deiner Referenz (`kampagnen/referenz-v2` auf dem Zweig
+   `chatgpt/a148-vertrag-sollwerte-20261216`, 3258ccca, nie nach `main` gekommen) und im Grenzfälle-Panel sich ändern, mit altem und neuem Wert und
+   Begründung aus dem Wortlaut der Regel, dann die angepasste Referenz als eigener Zweig von `main` mit PR. Nur aus den Regeln ableiten, nie aus dem App-Code und nie aus Ausgaben der App. Was gleich bleibt, so
+   vermerken. Claude lässt danach die heutige App dagegen laufen.
+
 ## Nicht deine Aufgabe
 
 App-Code, Oberfläche, Film, Oracle-Läufe, Builds, Läufe auf den Macs und alles, was Fuchs' Fotos braucht. Die Auswertung der echten Foto-Verläufe macht Claude.

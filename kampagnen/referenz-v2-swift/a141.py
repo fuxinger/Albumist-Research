@@ -290,7 +290,7 @@ def weniger_ankuenfte(w: Welt, i: str, reisen: list):
     OFFEN bei mehr als drei Tagen ohne Foto), sind es für sie einer: Niemand kann an den Fotos zwei Aufenthalte erkennen.
     Bleiben dann keine vier binnen eines Jahres, ist die fehlende Frage unbestimmt. Gibt den Grund zurück, sonst None
     (die Frage fehlt wirklich, auch wenn ein Foto zu Hause die zwei Aufenthalte trennt)."""
-    gleich = [j for j in w.reihe if w.ort[j] == w.ort[i] and w.soll[j]['decision'] == 'own_trip']
+    gleich = am_selben_ort(w, i)
     gruppen = zusammengelegt(w, gleich, reisen)
     if len(gruppen) == len(gleich):
         return None
@@ -300,6 +300,13 @@ def weniger_ankuenfte(w: Welt, i: str, reisen: list):
     return (f'{len(gleich)} Aufenthalte, {len(gleich) - len(gruppen)} davon ohne Foto zu Hause mit dem vorigen in einer '
             f'Reise: {len(gruppen)} Ankünfte')
 
+
+
+def am_selben_ort(w: Welt, i: str) -> list:
+    """Alle Aufenthalte am Ort von i mit eigenen Fotos, eigene Reisen und Routine-Besuche zusammen: Die App kann auch eine
+    Reise und einen Routine-Besuch zu einem Aufenthalt machen (Dauertest 22.12.2026, Seed 2355)."""
+    return [j for j in w.reihe if w.ort[j] == w.ort[i] and w.soll[j]['required_clean_members']
+            and w.soll[j]['decision'].startswith(('own_trip', 'routine_city'))]
 
 
 def zusammengelegt(w: Welt, gleich: list, reisen: list) -> list:
@@ -317,27 +324,46 @@ def zusammengelegt(w: Welt, gleich: list, reisen: list) -> list:
     return gruppen
 
 
+def ganze_reise(w: Welt, gruppe: list, reisen: list) -> list:
+    """`gruppe` (Aufenthalte an einem Ort) samt den Aufenthalten davor und danach, die die App mit ihr in eine Reise legt,
+    solange kein Foto zu Hause dazwischen liegt (`Welt.paar` nicht VERBOTEN), in Reihenfolge."""
+    eigen = lambda j: set(w.soll[j]['required_clean_members'])  # noqa: E731
+    mit = [r for r in reisen if any(r & eigen(j) for j in gruppe)]
+    kette = [j for j in w.reihe if j in gruppe or any(r & eigen(j) for r in mit)]
+    von, bis = kette.index(gruppe[0]), kette.index(gruppe[-1])
+    while von > 0 and w.paar(kette[von - 1], kette[von]) != 'VERBOTEN':
+        von -= 1
+    while bis < len(kette) - 1 and w.paar(kette[bis], kette[bis + 1]) != 'VERBOTEN':
+        bis += 1
+    return kette[von:bis + 1]
+
+
 def weniger_kurze_besuche(w: Welt, i: str, reisen: list):
     """E30-50: drei kurze Reisen (bis drei Tage) an einen Ort, die binnen eines Jahres beginnen, sind Routine-Besuche;
     für sie steht das Ortsalbum. Legt die App zwei Routine-Aufenthalte am selben Ort in eine Reise, ohne dass ein Foto
     zu Hause dazwischen liegt, ist das für sie ein Aufenthalt, der länger als drei Tage sein kann. Ein Besuch mit
     weniger als fünf Aufnahmen ist für sie keine Reise (E30-58, R2) und zählt darum nicht als kurzer Besuch (Fuchs
-    22.12.2026, E30-110; Befund Z378, Seed 1719). Bleiben ohne diese beiden keine drei kurzen binnen eines Jahres, sind die
+    22.12.2026, E30-110; Befund Z378, Seed 1719). Geht der Besuch ohne ein Foto zu Hause aus einer Reise anderswohin hervor
+    oder in eine über (Rom bis 24. Juni, Paris am 26. und 27.), ist er ein Teil von ihr, und die ganze Reise zählt
+    (Dauertest-Lauf 51279711610, Seed 4635). Bleiben ohne diese drei keine drei kurzen binnen eines Jahres, sind die
     Besuche dieses Ortes für die App keine Routine, und eine Reise für einen von ihnen ist unbestimmt. Gibt den Grund
     zurück, sonst None."""
-    gleich = [j for j in w.reihe if w.ort[j] == w.ort[i] and w.soll[j]['decision'].startswith('routine_city')]
+    gleich = am_selben_ort(w, i)
     gruppen = zusammengelegt(w, gleich, reisen)
     winzig = [g for g in gruppen if sum(len(w.soll[j]['required_clean_members']) for j in g) < REISE_AB]
-    if len(gruppen) == len(gleich) and not winzig:
+    ganz = [ganze_reise(w, g, reisen) for g in gruppen]
+    weiter = sum(1 for g, r in zip(gruppen, ganz) if not set(r) <= set(g))
+    if len(gruppen) == len(gleich) and not winzig and not weiter:
         return None
 
     def tage(g):
         return (date.fromisoformat(w.reisen[g[-1]]['end']) - date.fromisoformat(w.reisen[g[0]]['start'])).days + 1
-    kurz = sorted(date.fromisoformat(w.reisen[g[0]]['start']) for g in gruppen if tage(g) <= 3 and g not in winzig)
+    kurz = sorted(date.fromisoformat(w.reisen[g[0]]['start']) for g, r in zip(gruppen, ganz) if tage(r) <= 3 and g not in winzig)
     if any((kurz[n + 2] - kurz[n]).days <= 366 for n in range(len(kurz) - 2)):
         return None
-    return (f'{len(gleich)} Routine-Aufenthalte, {len(gleich) - len(gruppen)} davon ohne Foto zu Hause mit dem vorigen in '
-            f'einer Reise, {len(winzig)} mit weniger als {REISE_AB} Aufnahmen: {len(kurz)} kurze Besuche')
+    return (f'{len(gleich)} Aufenthalte, {len(gleich) - len(gruppen)} davon ohne Foto zu Hause mit dem vorigen in '
+            f'einer Reise, {weiter} in einer Reise mit einem anderen Ort, {len(winzig)} mit weniger als {REISE_AB} '
+            f'Aufnahmen: {len(kurz)} kurze Besuche')
 
 def pruefen(w: Welt, beob: dict, modus: str) -> list:
     """Alle Prüfungen eines Falls: Liste von (Art, Reise oder Ort, Status, Einzelheiten)."""
@@ -383,7 +409,11 @@ def pruefen(w: Welt, beob: dict, modus: str) -> list:
             else:
                 art = None
             # Verlorene Fotos sind immer ein Fund; sonst kann das Zusammenlegen ohne Foto zu Hause die Routine aufheben.
-            grund = weniger_kurze_besuche(w, i, reisen) if art not in (None, 'ROUTINE_VERLOREN') else None
+            # Ohne Antworten hält die App den zweiten Wohnort für eine lange Reise; ein Besuch darin ist dann kein eigener
+            # (Dauertest 22.12.2026, Seed 2484), wie bei den Reisen unten.
+            grund = None
+            if art not in (None, 'ROUTINE_VERLOREN'):
+                grund = weniger_kurze_besuche(w, i, reisen) if w.ein_wohnort else 'zwei Wohnorte ohne Antworten'
             if art is None:
                 erg.append(('ROUTINE', i, 'PASS', {}))
             elif grund:

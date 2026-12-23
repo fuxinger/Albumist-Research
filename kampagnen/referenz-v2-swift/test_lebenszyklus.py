@@ -197,5 +197,15 @@ class SwiftUndBericht(unittest.TestCase):
         self.assertFalse(lz.bericht_vollstaendig(ohne, *rest))
 
 
+class Bestanden(unittest.TestCase):
+    def test_nur_mit_gemessenem_ergebnis(self):
+        self.assertTrue(lz.bestanden(True, {'PASS': 3, 'NICHT_IM_VERTRAG': 9}))
+        self.assertFalse(lz.bestanden(True, {'NICHT_IM_VERTRAG': 12}))
+        self.assertFalse(lz.bestanden(True, {}))
+        self.assertFalse(lz.bestanden(True, {'PASS': 3, 'UNMEASURED': 1}))
+        self.assertFalse(lz.bestanden(True, {'PASS': 3, 'FINDING': 1}))
+        self.assertFalse(lz.bestanden(False, {'PASS': 3}))
+
+
 if __name__ == '__main__':
     unittest.main()

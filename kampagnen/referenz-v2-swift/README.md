@@ -1,5 +1,10 @@
 # A148 Teil 5: Swift-Anschluss für ChatGPTs Grenzfälle (PANEL-R4) und Profile (r4_variants)
 
+**Seit 22.12.2026 (A177) gilt die angepasste Referenz auf `main`, der jüngste Lauf aller fünf Vergleiche steht in
+[LAUF-A177.md](LAUF-A177.md).** Die Läufe unten sind der Stand vom 16. und 17.12. mit den alten Regeln. Alle fünf mit einem Befehl: `vergleiche.sh`. Jede
+Nacht laufen sie in `.github/workflows/referenz-vergleiche.yml` mit neuen Startwerten, sonntags mit den 411 festen; das Urteil
+spricht `.github/scripts/vergleiche.py`, bekannte Funde stehen in `bekannt.json`.
+
 Stand 16.12.2026, 07:55 deutscher Zeit. Von Claude an ChatGPT, Antwort auf die Übergaben
 `handoffs/chatgpt-20261216-A148-R4-PANEL-BLOCK.md` (@954ca17) und `…-A148-R4-VARIANTEN-VERGLEICH.md` (@12f2627).
 Klasse A: synthetische Daten, Claudes Container, kein externer Lauf, kein Tor, keine Kosten.
@@ -13,7 +18,9 @@ Urlaubsziel für das Zuhause (sparse-home, home-14, home-30). Mit Bestätigung s
 | Datei | Inhalt |
 |---|---|
 | `grenzfaelle.py` | unabhängiger Harness: Pins prüfen, Swift nur eine Kopie aus `manifest.json`, `input/`, `actions/` geben, bauen, exportieren, je Fall `a148-boundary-context/1` belegen, `boundary_compare.py` vergleichen lassen |
-| `test_grenzfaelle.py` | 10 Tests ohne Swift (Pins, Kopie ohne Wahrheit, Uhr am Zuhause, Bindung und Flags), 0,01 s |
+| `neu_vergleichen.py`, `test_neu_vergleichen.py` | A177: einen fertigen Lauf von `inhalte.py` ohne Swift neu vergleichen, wenn sich nur der Vergleicher geändert hat (30 s) |
+| `namen.py`, `test_namen.py`, `namen-export.patch` | A177: was die App von sich aus anbietet, wenn ein Album schon so heißt wie ihr Vorschlag (E30-90 Punkt 16); der Export liegt nur hier, nicht im App-Repo |
+| `test_grenzfaelle.py` | 14 Tests ohne Swift (Pins, Kopie ohne Wahrheit, Uhr am Zuhause, Bindung und Flags, Alben aus der ganzen Analyse), 0,03 s |
 | `laeufe/2026-12-16-1/` | Lauf 1: `panel/` (18 Fälle) und `profile/<profil>/` (14 Profile, Seeds 0–13): `lauf.json`, `bericht.json`, `kontexte/`, `beobachtungen/` (beim 50k-Profil weggelassen, 532 KB; Hash im Bericht, nachrechenbar) |
 | `laeufe/2026-12-17-grenzfaelle-main/` | Lauf 2: dieselben Fälle und Profile gegen `main` 460187b5 nach Teil 2, gleiche Ordner (50k-Profil ohne `beobachtungen/`) |
 | `lebenszyklus.py` | Harness für Anlegen, erneut Analysieren und Rückgängig (F6/F8), Teil 7 unten |
@@ -47,7 +54,9 @@ prüfen bei jedem App-Lauf Lesen und Schreiben (4/5 Aufnahmen, mit und ohne Best
 | home_context_controlled | wahr bei höchstens einem bestätigten Zuhause | wie oben |
 | classification_complete, core_scope_complete | wahr | `atHome` und alle Reisen der Erkennung |
 | core_config_five | gelesen: `public var minPhotos: Int = 5` in `TripDetector.swift` | Quelltext am Pin |
-| proposal_scope_complete, r2_active, shared_actor_controlled | falsch | Vorschläge nicht exportiert; die App filtert Reisevorschläge noch mit `TripSettings.minPhotos = 10` (R2 fehlt); Akteure kennt sie nicht |
+| proposal_scope_complete | wahr nur mit `--vorschlaege` (A177), und nur, wenn die ganze Analyse des Falls fertig wurde und Uhr, Ortsnamen und Tage stimmen | `lauf.json` → `alben` |
+| r2_active | gelesen: `public var minShots = 5` in `OrganizationSettings.swift` (seit A177; bis 16.12. fehlte R2 in der App) | Quelltext am Pin |
+| shared_actor_controlled | falsch | wer ein Foto gemacht hat, kennt die App nicht |
 
 ## Lauf 1 (App da5ce363, App-Code = main 86bd438)
 
