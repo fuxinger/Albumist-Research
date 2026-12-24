@@ -1,0 +1,26 @@
+{np.str_('coco'): 32094, np.str_('oi'): 7676, np.str_('reise'): 5834, np.str_('stoerer'): 1672} beschriftete Reisefotos 2946 Labels zur Wahl 765
+Zutaten (Open Images, Lehrer) und mittlere Güte: {'(0.0, 0.0)': 81.45, '(1.0, 0.0)': 81.84, '(3.0, 0.0)': 81.27, '(0.0, 2.5)': 82.77, '(1.0, 2.5)': 82.84, '(3.0, 2.5)': 82.19} → (0.0, 2.5)
+Überkreuz: gefunden von 100, im Album ja/unklar/nein, falsch je 1.000 | Alltag gefunden, falsch je 1.000, am meisten Fotos (von 100) aus einem fremden Motiv
+meer      232 ja, 71 Labels || heute  32  74/2/0        0.0 |  20   0.1 berge   0    || neu  72  166/18/5      2.0 |  72   0.3 berge   0   
+berge     207 ja, 48 Labels || heute  28  57/23/3       1.2 |  15   0.1 zug   0      || neu  71  147/25/5      2.0 |  46   1.5 boote   0   
+seen       42 ja, 23 Labels || heute  24  10/9/4        1.5 |   –   –              || neu   2  1/5/2         0.7 |   –   –             
+wald      118 ja, 53 Labels || heute   2  2/0/0         0.0 |   –   –              || neu  47  55/25/5       1.9 |   –   –             
+sonne      51 ja, 12 Labels || heute  37  19/0/0        0.0 |   –   –              || neu  92  47/5/2        0.7 |   –   –             
+sehen     343 ja, 77 Labels || heute  12  40/9/0        0.0 |   –   –              || neu  43  146/22/4      1.7 |   –   –             
+archi     593 ja, 105 Labels || heute   5  27/1/2        1.0 |   –   –              || neu  60  357/44/3      1.5 |   –   –             
+kunst     141 ja, 44 Labels || heute  29  41/11/17      6.4 |   –   –              || neu  33  46/7/5        1.9 |   –   –             
+essen      45 ja, 59 Labels || heute   9  4/0/0         0.0 |  19   0.2 meer   0     || neu  60  27/1/2        0.7 |  85   1.3 blumen   0  
+boote      86 ja, 47 Labels || heute   8  7/0/0         0.0 |   8   0.0 meer   0     || neu  76  65/5/5        1.8 |  70   0.6 meer   1    
+flug       17 ja,  7 Labels || heute  71  12/0/1        0.3 |  74   0.2 berge   0    || neu  94  16/3/2        0.7 |  96   0.8 boote   0   
+zug        36 ja, 31 Labels || heute  33  12/7/0        0.0 |  37   0.1 meer   0     || neu  72  26/8/2        0.7 |  79   0.3 boote   0   
+hund       13 ja, 30 Labels || heute   8  1/0/0         0.0 |   5   0.0 katze   0    || neu  23  3/0/0         0.0 |  42   0.9 katze   2   
+katze      11 ja, 15 Labels || heute  18  2/0/0         0.0 |  33   0.1 hund   0     || neu  64  7/0/0         0.0 |  82   0.6 hund   2    
+pferd       8 ja, 14 Labels || heute  12  1/0/0         0.0 |  59   0.0 meer   0     || neu  75  6/0/1         0.3 |  83   0.6 meer   0    
+vogel      48 ja, 22 Labels || heute  33  16/0/0        0.0 |  22   0.0 meer   0     || neu  71  34/1/2        0.7 |  74   0.4 meer   0    
+auto       61 ja, 48 Labels || heute  30  18/4/0        0.0 |  12   0.0 meer   0     || neu  77  47/30/1       0.4 |  66   0.5 motorrad   1
+motorrad   20 ja, 18 Labels || heute  20  4/0/0         0.0 |  18   0.0 meer   0     || neu  80  16/0/2        0.7 |  91   0.6 fahrrad   2 
+fahrrad    32 ja, 13 Labels || heute  34  11/2/0        0.0 |  42   0.0 meer   0     || neu  84  27/2/0        0.0 |  82   0.8 motorrad   2
+blumen     67 ja, 44 Labels || heute   6  4/0/0         0.0 |   4   0.0 meer   0     || neu  42  28/10/5       1.8 |  48   0.3 essen   0   
+Störer heute {'reise': ('gute verloren 54 je 1.000', 'beleg 0/0 ticket 2/2 karte 1/1 dokument 26/28 schild 56/110'), 'sammlung': ('gute verloren 176 je 1.000', 'beleg 19/20 ticket 56/66 karte 42/61 dokument 332/356 schild 121/271')}
+Störer neu {'reise': ('gute verloren 20 je 1.000', 'beleg 0/0 ticket 2/2 karte 1/1 dokument 24/28 schild 78/110'), 'sammlung': ('gute verloren 61 je 1.000', 'beleg 19/20 ticket 56/66 karte 52/61 dokument 339/356 schild 242/271')}
+352 s
