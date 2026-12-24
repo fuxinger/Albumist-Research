@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """A183: die Seite „vorher und nachher je Album“ für Fuchs aus dem einmaligen Ergebnis bauen. Rechnet keine Regel und kein Urteil, zeigt nur, was in ergebnis.json/.npz steht.
 
-Gezeigt werden nur freie Reisefotos ohne Menschen (Beschriftung „mensch“ weder ja noch unklar), zufällig gezogen (los), höchstens eins je Konto und Reihe.
-Falsche Fotos werden alle gezeigt; wie viele wegen Menschen fehlen, steht dabei. Jedes Foto verlinkt seine Quelle.
-
-Bei seltenen Motiven (SELTEN) kommen die Fotos des Zusatzsatzes aus Open Images dazu, sonst zählen nur die Reisefotos.
+Gezeigt werden nur Fotos ohne erkennbare Menschen (Beschriftung „mensch“ weder ja noch unklar und nicht in gesperrt.tsv), zufällig gezogen (los), höchstens eins je
+Konto und Reihe. Falsche Fotos werden sonst alle gezeigt. Jedes Foto verlinkt seine Quelle. Motive mit weniger als WENIG passenden Reisefotos stehen in einer
+eigenen Gruppe: Dort zählen die Fotos des Zusatzsatzes aus Open Images mit, und die Zahl nur auf Reisefotos steht daneben.
 
   python3 bauen.py <regel.json> <ergebnis.json> <alltag.json> <PNG Reise> <PNG Open Images> <reisesatz.tsv> <Ordner bilder-*.csv von Open Images> <Ausgabeordner> [--entwurf]
 """
@@ -17,11 +16,11 @@ from PIL import Image, ImageOps
 HIER = Path(__file__).resolve().parent
 sys.path.insert(0, str(HIER.parent))
 from beschriften import los  # noqa: E402
-from daten import MOTIVE, SELTEN, tsv  # noqa: E402
+from daten import MOTIVE, tsv  # noqa: E402
 
 NAME = dict(meer="Meer", berge="Berge", seen="Seen", wald="Wald", sonne="Sonnenuntergänge", sehen="Sehenswürdigkeiten", archi="Architektur", kunst="Kunst", essen="Gerichte", boote="Boote",
             flug="Flugzeuge", zug="Züge", hund="Hunde", katze="Katzen", pferd="Pferde", vogel="Vögel", auto="Autos", motorrad="Motorräder", fahrrad="Fahrräder", blumen="Blumen")
-MOSAIK, FELD, HOEHE, JE_REIHE = 100, 132, 320, 8
+MOSAIK, FELD, HOEHE, JE_REIHE, WENIG = 100, 132, 320, 8, 30
 
 
 def main(regel, ergebnis, alltag, png_reise, png_oi, reisesatz, oi, ziel, entwurf):
@@ -42,7 +41,8 @@ def main(regel, ergebnis, alltag, png_reise, png_oi, reisesatz, oi, ziel, entwur
         raise SystemExit(f"ohne Quelle: {fehlt[:5]}")
     quelle = lambda i: "https://www.flickr.com/photo.gne?id=" + (landung.get(i) or foto[zeile[i]["adresse"]])
     bild = lambda i: Path(png_oi if i in landung else png_reise) / f"{i}.png"
-    ohne_menschen = {i for i in ids + zusatz if "mensch" not in themen[i]}
+    gesperrt = {z["id"] for z in tsv(HIER / "gesperrt.tsv")}
+    ohne_menschen = {i for i in ids + zusatz if "mensch" not in themen[i] and i not in gesperrt}
     drin = {}
     for t in MOTIVE:
         drin[t] = {}
@@ -51,13 +51,20 @@ def main(regel, ergebnis, alltag, png_reise, png_oi, reisesatz, oi, ziel, entwur
             drin[t] |= {i: (bool(h), bool(n)) for i, h, n in zip(wer, heute, neu, strict=True)}
 
     def datei(i):
-        name = f"img/{i}.jpg"
-        if not (ziel / name).exists():
-            with Image.open(bild(i)) as b:
-                b = b.convert("RGB")
-                b.resize((round(b.width * HOEHE / b.height), HOEHE), Image.Resampling.LANCZOS).save(ziel / name, quality=80)
-        with Image.open(ziel / name) as b:
-            return {"d": name, "b": b.width, "q": quelle(i)}
+        with Image.open(bild(i)) as b:
+            return {"i": i, "b": round(b.width * HOEHE / b.height), "q": quelle(i)}
+
+    def streifen(t, reihen):
+        """Alle Fotos eines Albums nebeneinander in einer Datei; jedes Foto merkt sich seinen Abstand von links."""
+        links = 0
+        for f in (f for r in reihen for f in r):
+            f["x"], links = links, links + f["b"]
+        bogen = Image.new("RGB", (links, HOEHE))
+        for f in (f for r in reihen for f in r):
+            with Image.open(bild(f.pop("i"))) as b:
+                bogen.paste(b.convert("RGB").resize((f["b"], HOEHE), Image.Resampling.LANCZOS), (f["x"], 0))
+        bogen.save(ziel / f"img/{t}.jpg", quality=80)
+        return {"richtig": reihen[0], "klein": reihen[1], "falsch": reihen[2]}
 
     def reihe(t, auswahl, zahl):
         """Zufällig, höchstens ein Foto je Konto."""
@@ -68,22 +75,25 @@ def main(regel, ergebnis, alltag, png_reise, png_oi, reisesatz, oi, ziel, entwur
                 aus.append(datei(i))
         return aus
     alben, summe = [], np.zeros(3, int)
+    album = lambda t, wer, k, was: [i for i in wer if themen[i].get(t, "n") == k and was(*drin[t][i])]
+    alt, neu, dazu, heraus = lambda h, n: h, lambda h, n: n, lambda h, n: n and not h, lambda h, n: h and not n
     for t in MOTIVE:
         a, um = bericht["alben"][t], bericht["alben"][t]["urteil"] == "umstellen"
-        ja = [i for i in ids if themen[i].get(t) == "j"]
-        h, n = sum(drin[t][i][0] for i in ja), sum(drin[t][i][1] for i in ja)
-        summe += [len(ja), h, n if um else h]
-        saetze, wer = (("reise", "selten"), ids + zusatz) if t in SELTEN else (("reise",), ids)
-        album = lambda k, was: [i for i in wer if themen[i].get(t, "n") == k and was(*drin[t][i])]
-        dazu = {k: album(k, lambda h, n: n and not h) for k in "jun"}
-        zahl = lambda was: [sum(a[s][was]["gefunden"]["zahl"] for s in saetze if a[s][was]["gefunden"]), sum(a[s]["ja"] for s in saetze)]
-        inhalt = {was: [len(album(k, lambda h, n: n if was == "neu" else h)) for k in "jun"] for was in ("heute", "neu")}
-        if any(inhalt[was][0] != zahl(was)[0] for was in inhalt):
-            raise SystemExit(f"{t}: Zählung passt nicht zu ergebnis.json")
-        alben.append({"t": t, "name": NAME[t], "um": um, "dagegen": a["dagegen"], "heute": zahl("heute"), "neu": zahl("neu"), "im_heute": inhalt["heute"], "im_neu": inhalt["neu"], "von": len(wer),
-                      "heraus": len(album("j", lambda h, n: h and not n)), "selten": t in SELTEN, "dazu": {k: len(v) for k, v in dazu.items()},
-                      "richtig": reihe(t, [i for i in dazu["j"] if i in ohne_menschen], JE_REIHE), "klein": reihe(t, [i for i in dazu["u"] if i in ohne_menschen], 3),
-                      "falsch": [datei(i) for i in dazu["n"] if i in ohne_menschen]})
+        stand = {}
+        for satz, wer in (("reise", ids), ("beide", ids + zusatz)):
+            stand[satz] = {"ja": sum(themen[i].get(t) == "j" for i in wer), "heraus": len(album(t, wer, "j", heraus)), "heute": [len(album(t, wer, k, alt)) for k in "jun"],
+                           "neu": [len(album(t, wer, k, neu)) for k in "jun"]}
+        r = stand["reise"]
+        for was in ("heute", "neu"):
+            if a["reise"][was]["ja_unklar_nein"] != r[was] or a["selten"][was]["ja_unklar_nein"] != [b - x for b, x in zip(stand["beide"][was], r[was])]:
+                raise SystemExit(f"{t}: Zählung passt nicht zu ergebnis.json")
+        summe += [r["ja"], r["heute"][0], r["neu" if um else "heute"][0]]
+        selten = r["ja"] < WENIG
+        zeig = {k: album(t, ids + zusatz if selten else ids, k, dazu) for k in "jun"}
+        frei = {k: [i for i in v if i in ohne_menschen] for k, v in zeig.items()}
+        alben.append({"t": t, "name": NAME[t], "um": um, "selten": selten, "reise": r, "beide": stand["beide"], "dazu": {k: len(v) for k, v in zeig.items()}}
+                     | (streifen(t, [reihe(t, frei["j"], JE_REIHE), reihe(t, frei["u"], 3), [datei(i) for i in frei["n"]]]) if um else {}))
+    beide = [[sum(drin["sehen"][i][k] and drin["archi"][i][k] for i in ids), sum(drin["sehen"][i][k] for i in ids)] for k in (0, 1)]
     paare = [(i, t) for t in MOTIVE for i in ids if i in ohne_menschen and themen[i].get(t) == "j"]
     je_foto, mosaik = set(), []
     for i, t in sorted(paare, key=lambda p: los("mosaik", *p)):
@@ -98,7 +108,8 @@ def main(regel, ergebnis, alltag, png_reise, png_oi, reisesatz, oi, ziel, entwur
             bogen.paste(ImageOps.fit(b.convert("RGB"), (FELD, FELD), Image.Resampling.LANCZOS), (k % 10 * FELD, k // 10 * FELD))
     bogen.save(ziel / "img/mosaik.jpg", quality=82)
     s = bericht["stoerer"]
-    daten = {"entwurf": entwurf, "alben": alben, "mosaik": mosaik, "summe": [int(v) for v in summe], "fotos": bericht["fotos"]["reise"], "alltag": [sum(v[k] for t, v in json.loads(Path(alltag).read_text()).items() if bericht["alben"][t]["urteil"] == "umstellen") for k in range(3)], "konten": bericht["konten"],
+    daten = {"entwurf": entwurf, "alben": alben, "mosaik": mosaik, "summe": [int(v) for v in summe], "fotos": bericht["fotos"]["reise"], "schloss": beide,
+             "alltag": {t: v for t, v in json.loads(Path(alltag).read_text()).items() if bericht["alben"][t]["urteil"] == "umstellen"},
              "stoerer": {"urteil": s["urteil"], "gute": [round(1000 * s[n]["falsch"]["wert"]) for n in ("heute", "neu")], "arten": s["arten"]}}
     html = (HIER / "vorlage.html").read_text(encoding="utf-8").replace("/*DATEN*/null", json.dumps(daten, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"))
     (ziel / "index.html").write_text(html, encoding="utf-8")
