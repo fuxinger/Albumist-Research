@@ -27,9 +27,9 @@ p{margin:0 0 12px;max-width:62ch}a{color:inherit}
 .klein{font-size:15px;color:var(--leise);margin:0}
 .fotos{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:8px;margin-bottom:6px}.fotos a{flex:none;scroll-snap-align:start}.fotos img{display:block;height:128px;width:auto;border-radius:4px}
 .was{font-size:15px;font-weight:600;margin:0 0 6px;color:var(--neu)}.was.f{color:var(--falsch)}.was.k{color:var(--leise)}.fotos.f img{outline:3px solid var(--falsch);outline-offset:-3px}
-.gleich{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px 32px}.gleich h3{font-size:19px;margin-bottom:2px}
-.wissen{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px 40px}.wissen h3{font-size:20px;margin-bottom:6px}
-.stumm{background:light-dark(#eef3f2,#131d20)}details{font-size:14px;color:var(--leise)}summary{cursor:pointer;min-height:44px;display:flex;align-items:center}details a{margin-right:8px}
+.gleich{margin-top:18px!important;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px 32px}.gleich h3{font-size:19px;margin-bottom:2px}
+.wissen{margin-top:22px!important;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px 40px}.wissen h3{font-size:20px;margin-bottom:6px}
+.stumm{background:light-dark(#eef3f2,#131d20)}details{font-size:14px;color:var(--leise)}summary{cursor:pointer;padding:12px 0}details a{margin-right:8px}
 .entwurf{background:var(--sonne);color:#1b1500;padding:10px max(5vw,16px);font-weight:600}
 @media(max-width:760px){.oben>div,.album{grid-template-columns:minmax(0,1fr)}.zaehler{min-height:0}.fotos img{height:116px}}
 </style>
@@ -40,14 +40,14 @@ p{margin:0 0 12px;max-width:62ch}a{color:inherit}
 <div class="wahl" role="group" aria-label="Regel wählen"><button id="b-heute" aria-pressed="false">Heute</button><button id="b-neu" aria-pressed="true">Neu</button></div>
 <p class="zaehler" id="zaehler" aria-live="polite"></p></div>
 <div class="mosaik" id="mosaik" role="img" aria-label="100 Fotos, hell sind die gefundenen"></div></div></header>
-<main><section class="band"><div><h2 id="t-besser"></h2><p>Die Balken zeigen, wie viele von 100 passenden Fotos im Album landen. Die Bilder daneben sind zufällig gezogen, nicht ausgesucht.</p></div><div id="besser"></div></section>
-<section class="band stumm" id="s-gleich"><div><h2 id="t-gleich"></h2><p>Hier war der Vorteil nicht sicher genug oder es kämen zu viele falsche Fotos dazu. Diese Alben fasse ich nicht an.</p></div><div class="gleich" id="gleich"></div></section>
+<main><section class="band"><div><h2 id="t-besser"></h2><p>Die Balken zeigen, wie viele von 100 passenden Fotos im Album landen. Die Bilder daneben sind zufällig gezogen; Fotos mit Menschen zeige ich nicht. Bei seltenen Motiven wie Pferden zählt eine zweite freie Sammlung mit. „Unklar“ heißt: Das Motiv ist nur klein zu sehen, oder man kann darüber streiten.</p><p id="preis"></p></div><div id="besser"></div></section>
+<section class="band stumm" id="s-gleich"><div><h2 id="t-gleich"></h2><p>Diese Alben fasse ich nicht an.</p></div><div class="gleich" id="gleich"></div></section>
 <section class="band"><h2>Was sich in der App ändert</h2><div class="wissen">
-<div><h3>Kein Foto wird neu gelesen</h3><p>Die neue Regel rechnet nur mit Werten, die Albumist schon gespeichert hat. Das kostet keinen Akku und nichts verlässt dein iPhone.</p></div>
-<div><h3>Du siehst alles vorher</h3><p>Neue Fotos kommen erst in ein Album, wenn du es wie bisher bestätigst. Rückgängig geht auch wie bisher.</p></div>
+<div><h3>Kein Foto wird neu gelesen</h3><p>Die neue Regel rechnet nur mit Werten, die Albumist schon gespeichert hat. Das kostet kaum Akku, und nichts verlässt dein iPhone. Auf Macs mit System 26 und 27 kam bei 1.000 Fotos bis auf ein einziges dasselbe heraus.</p></div>
+<div><h3>Du siehst alles vorher</h3><p>Neue Fotos kommen erst in ein Album, wenn du es bestätigst. Was schon in deinen Alben liegt, bleibt dort. Rückgängig geht wie bisher.</p></div>
 <div id="stoerer"></div>
 <div><h3>Manche Fotos liegen doppelt</h3><p>Ein Schloss gehört zu Architektur und zu Sehenswürdigkeiten. Das ist gewollt, fällt aber jetzt öfter auf.</p></div>
-<div><h3>Was ich nicht weiß</h3><p>Gemessen habe ich mit <span id="fotos"></span> freien Reisefotos fremder Menschen, nicht mit deinen. Wie es bei dir aussieht, zeigt erst ein Build.</p></div></div>
+<div><h3>Was ich nicht weiß</h3><p>Gemessen habe ich mit <span id="fotos"></span> freien Reisefotos fremder Menschen und 541 Fotos seltener Motive, nicht mit deinen. Wie es bei dir aussieht, zeigt erst ein Build. Bei <span id="alltag"></span></p></div></div>
 <details><summary>Quellen der Fotos</summary><p>Freie Fotos aus der Sammlung YFCC100M (Flickr, Creative Commons). Jedes Foto in den Reihen führt beim Antippen zu seiner Seite. Mosaik: <span id="quellen"></span></p></details></section></main>
 <script>{
 const D=/*DATEN*/null,$=i=>document.getElementById(i),pro=([a,b])=>b?Math.round(100*a/b):0;
@@ -63,15 +63,17 @@ $('b-neu').onclick=()=>zeig(true);$('b-heute').onclick=()=>zeig(false);zeig(true
 const fotos=(l,k,alt)=>`<div class="fotos ${k}">${l.map(f=>`<a href="${f.q}"><img loading="lazy" src="${f.d}" width="${f.b}" height="320" alt="${alt}"></a>`).join('')}</div>`;
 const balken=a=>`<div class="balken"><div>heute</div><span><i style="width:${pro(a.heute)}%;background:var(--heute)"></i></span><b>${pro(a.heute)}</b><div>neu</div><span><i style="width:${pro(a.neu)}%;background:var(--neu)"></i></span><b>${pro(a.neu)}</b></div>`;
 const besser=D.alben.filter(a=>a.um).sort((a,b)=>(pro(b.neu)-pro(b.heute))-(pro(a.neu)-pro(a.heute))),gleich=D.alben.filter(a=>!a.um);
-const rest=a=>{const[j,u,n]=a.im_neu;return `Im neuen Album liegen ${j+u+n} der ${D.fotos.toLocaleString('de')} Reisefotos: ${[`${j} ${j==1?'passt':'passen'}`,u?`bei ${u} ist das Motiv nur klein`:'',n?`${n} ${n==1?'ist':'sind'} falsch`:'keins ist falsch'].filter(Boolean).join(', ')}.`};
+const inhalt=([j,u,n])=>`${j} ${j==1?'passt':'passen'}, ${u} unklar, ${n} falsch`;
+const rest=a=>`<p class="klein">Heute im Album: ${inhalt(a.im_heute)}.<br>Neu im Album: ${inhalt(a.im_neu)}.</p>${a.heraus?`<p class="klein">${a.heraus==1?'Ein passendes Foto von heute findet':a.heraus+' passende Fotos von heute findet'} die neue Regel nicht mehr.</p>`:''}`;
+const reihe=(l,z,k,was,kl,alt)=>z?`<p class="was ${kl}">${was} (${!l.length?`${z}, mit Menschen, nicht gezeigt`:l.length<z?`${l.length} von ${z}`:z})</p>${l.length?fotos(l,k,alt):''}`:'';
 $('t-besser').textContent=`${besser.length} Alben werden besser`;
-$('besser').innerHTML=besser.map(a=>`<article class="album"><div><h3>${a.name}</h3>${balken(a)}<p class="klein">${rest(a)}</p></div><div>
-${a.richtig.length?`<p class="was">Neu gefunden</p>${fotos(a.richtig,'','Neu gefunden: '+a.name)}`:''}
-${a.klein.length?`<p class="was k">Auch neu, Motiv nur klein</p>${fotos(a.klein,'','Motiv klein: '+a.name)}`:''}
-${a.falsch.length||a.falsch_menschen?`<p class="was f">Neu und falsch${a.falsch_menschen?` (${a.falsch_menschen} mit Menschen nicht gezeigt)`:''}</p>${fotos(a.falsch,'f','Falsch: '+a.name)}`:'<p class="was k">Kein neues falsches Foto</p>'}</div></article>`).join('');
-const warum={'findet nicht sicher mehr':'findet nicht sicher mehr als heute','zu viele falsche Fotos':'es kämen zu viele falsche Fotos dazu','zu wenige richtige im Album':'es kämen zu viele falsche Fotos dazu','nicht mehr richtige als falsche Fotos':'es kämen zu viele falsche Fotos dazu','fremde Motive im Album':'ähnliche Motive kämen mit hinein','Motiv oft nur klein oder im Hintergrund':'das Motiv ist oft nur klein zu sehen'};
+$('besser').innerHTML=besser.map(a=>`<article class="album"><div><h3>${a.name}</h3>${balken(a)}${rest(a)}</div><div>${reihe(a.richtig,a.dazu.j,'','Neu gefunden','','Neu gefunden: '+a.name)}${reihe(a.klein,a.dazu.u,'','Auch neu, Motiv klein oder unklar','k','Motiv klein oder unklar: '+a.name)}${reihe(a.falsch,a.dazu.n,'f','Neu und falsch','f','Falsch: '+a.name)||'<p class="was k">Kein neues falsches Foto</p>'}</div></article>`).join('');
+const su=w=>besser.reduce((s,a)=>[s[0]+a[w][2],s[1]+a[w][0]+a[w][1]+a[w][2]],[0,0]),[fh,gh]=su('im_heute'),[fn,gn]=su('im_neu');
+$('preis').textContent=`Falsche Fotos: heute ${fh} von ${gh}, neu ${fn} von ${gn.toLocaleString('de')}. Von 100 Fotos im Album sind also etwa ${Math.round(100*fn/gn)} falsch statt ${Math.round(100*fh/gh)}.`;
+$('alltag').textContent=`Alltagsfotos habe ich ${D.alltag.reduce((a,b)=>a+b)} Treffer nachgesehen: ${D.alltag[2]} waren falsch, ${D.alltag[1]} unklar.`;
+const warum={'findet nicht sicher mehr':'Der Vorteil ist nicht sicher','zu viele falsche Fotos':'Es kämen zu viele falsche Fotos dazu','zu wenige richtige im Album':'Es kämen zu viele falsche Fotos dazu','nicht mehr richtige als falsche Fotos':'Es kämen zu viele falsche Fotos dazu','fremde Motive im Album':'Ähnliche Motive kämen mit hinein','Motiv oft nur klein oder im Hintergrund':'Das Motiv ist oft nur klein zu sehen'};
 $('s-gleich').hidden=!gleich.length;$('t-gleich').textContent=`${gleich.length} Alben bleiben, wie sie sind`;
-$('gleich').innerHTML=gleich.map(a=>`<div><h3>${a.name}</h3><p class="klein">${[...new Set(a.dagegen.map(g=>warum[g]||g))].join(', ')}. Findet heute ${pro(a.heute)} von 100.</p></div>`).join('');
+$('gleich').innerHTML=gleich.map(a=>`<div><h3>${a.name}</h3><p class="klein">${[...new Set(a.dagegen.map(g=>warum[g]||g))].join('. ')}. Das Album findet weiter ${pro(a.heute)} von 100.</p></div>`).join('');
 const S=D.stoerer;$('stoerer').innerHTML=S.urteil=='umstellen'?`<h3>Schöne Fotos gehen seltener verloren</h3><p>Heute hält Albumist ${S.gute[0]} von 1.000 guten Reisefotos für Belege oder Schilder und zeigt sie nicht als Titelbild oder im Film. Neu sind es ${S.gute[1]}. Echte Schilder erkennt es ${S.arten.schild[1]>S.arten.schild[0]?'dabei öfter':'gleich gut'}.</p>`:`<h3>Belege und Schilder</h3><p>Die Erkennung von Belegen und Schildern bleibt, wie sie ist.</p>`;
 $('fotos').textContent=D.fotos.toLocaleString('de');
 $('quellen').innerHTML=D.mosaik.map((m,k)=>`<a href="${m.q}">${k+1}</a>`).join(' ');
