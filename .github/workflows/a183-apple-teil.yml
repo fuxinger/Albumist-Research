@@ -1,0 +1,95 @@
+name: A183 Apple-Teil
+
+# Ein Teil der Bildliste (oder „mac26“: Vergleich mit macOS 26), aufgerufen von a183-apple.yml. Zuerst wartet ein kostenloser Linux-Rechner, bis die
+# App keinen Mac braucht; erst dann bestellt der zweite Job einen Mac. Rechenschritte und Programm wie im eingefrorenen Lauf von A139.
+on:
+  workflow_call:
+    inputs:
+      teil: {type: string, required: true}
+      von: {type: string, required: true}
+      ende: {type: string, required: true}
+
+permissions:
+  contents: read
+
+jobs:
+  frei:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    outputs:
+      frei: ${{ steps.warten.outputs.frei }}
+    steps:
+      - id: warten
+        name: Warten, bis die App keinen Mac braucht
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ENDE: ${{ inputs.ende }}
+        run: |
+          # frei = drei Prüfungen in Folge (je eine Minute): kein Mac-Auftrag der App wartet und höchstens einer läuft. Fehler gelten als belegt.
+          # Ein wartender Kurzbeweis (mac-proof.yml) hält nicht auf: Er bestellt den ganzen Abend neu, und Vorrang haben nur die großen Läufe
+          # (Fragen-Strang 23.12., 18:59). Ein laufender zählt mit.
+          # Nach ENDE (UTC) wird kein Mac mehr bestellt: Tagsüber gehören sie den Builds.
+          app=repos/fuxinger/albumist-ios/actions/runs
+          zaehle() {
+            for s in queued in_progress; do
+              liste=$(gh api "$app?status=$s&per_page=50" -q '.workflow_runs[] | "\(.id) \(.path)"') || { echo fehler; continue; }
+              while read -r r pfad; do
+                [ -n "$r" ] || continue
+                offen=$(gh api "$app/$r/jobs?per_page=100" -q '.jobs[] | select(.status != "completed") | select(.labels | join(",") | test("xcode|macos")) | .status') || { echo fehler; continue; }
+                case "$pfad" in */mac-proof.yml*) offen=$(grep '^in_progress$' <<< "$offen" || true) ;; esac
+                echo "$offen"
+              done <<< "$liste"
+            done
+          }
+          ruhig=0
+          while [ "$ruhig" -lt 3 ]; do
+            if [[ "$(date -u +%FT%H:%M)" > "$ENDE" ]]; then echo "Zeit um"; echo "frei=nein" >> "$GITHUB_OUTPUT"; exit 0; fi
+            z=$(zaehle 2>&1)
+            wartet=$(grep -cv '^in_progress$\|^$' <<< "$z" || true); laeuft=$(grep -c '^in_progress$' <<< "$z" || true)
+            if [ "$wartet" = 0 ] && [ "$laeuft" -le 1 ]; then ruhig=$((ruhig + 1)); else ruhig=0; fi
+            echo "$(date -u +%T) wartet $wartet, läuft $laeuft, ruhig $ruhig"
+            [ "$ruhig" -ge 3 ] || sleep 60
+          done
+          echo "frei=ja" >> "$GITHUB_OUTPUT"
+  apple:
+    needs: frei
+    if: ${{ needs.frei.outputs.frei == 'ja' }}
+    runs-on: ${{ inputs.teil == 'mac26' && 'macos-26' || 'xcode-27' }}
+    timeout-minutes: 30
+    env:
+      TEIL: ${{ inputs.teil }}
+      VON: ${{ inputs.von }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: research/a139/klein
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Werkzeug bauen
+        run: |
+          [ "$TEIL" = mac26 ] || sudo xcode-select -s /Applications/Xcode_27.2.app
+          sw_vers; sysctl -n machdep.cpu.brand_string hw.ncpu; xcodebuild -version; xcrun swift --version 2>&1 | head -1
+          xcrun swiftc -O -parse-as-library -swift-version 6 -target arm64-apple-macosx26.0 apple_arm.swift -o "$RUNNER_TEMP/apple_arm"
+      - name: Bilder laden
+        run: |
+          python3 -m venv "$RUNNER_TEMP/pil"
+          "$RUNNER_TEMP/pil/bin/pip" install -q pillow==12.3.0
+          if [ "$TEIL" = mac26 ]; then cp ../../a183/mac26.tsv "$RUNNER_TEMP/teil.tsv"
+          else awk -v n="$VON" -v k="$TEIL" 'NR == 1 || (NR - 2) % n == k' ../../a183/bilder.tsv > "$RUNNER_TEMP/teil.tsv"; fi
+          "$RUNNER_TEMP/pil/bin/python3" bilder_holen.py "$RUNNER_TEMP/teil.tsv" "$RUNNER_TEMP/bilder" 24
+          # Anker: dieselben 50 Bilder wie in A139 auf jedem Mac, damit Unterschiede zwischen den Macs und zu A139 auffallen
+          "$RUNNER_TEMP/pil/bin/python3" bilder_holen.py kurzbeweis.tsv "$RUNNER_TEMP/anker" 24
+      - name: Rechnen
+        run: |
+          cd "$RUNNER_TEMP"
+          ./apple_arm anker erg/anker 3 0 50
+          ./apple_arm bilder erg/teil 3
+          cp bilder/liste.tsv erg/teil/liste.tsv
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: a183-apple-${{ inputs.teil }}
+          path: ${{ runner.temp }}/erg
+          retention-days: 90
+          if-no-files-found: error

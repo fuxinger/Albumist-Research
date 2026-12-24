@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Alben vorher und nachher</title>
+<meta name="claude:search" content="Vergleich je Album: welche passenden Fotos eine Foto-App heute erkennt und welche sie mit einer neuen Regel erkennen würde. Oben ein Mosaik aus 100 Fotos zum Umschalten, darunter eine Zeile je Album mit Beispielfotos, dann Folgen, Grenzen und die Entscheidung.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1214);--ink:light-dark(#10191b,#eef4f4);--leise:light-dark(#536063,#a4b4b6);--linie:light-dark(#dde4e4,#26343a);--see:#00535c;--sonne:#ffc62e;--spur:light-dark(#e9efef,#1a262a);--heute:light-dark(#00363c,#e3f6f7);--neu:light-dark(#008591,#2f9aa5);--falsch:light-dark(#c8321f,#ff7f6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.5 "Figtree",system-ui,sans-serif;overflow-x:clip;overflow-wrap:break-word}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}.band>*{max-width:1080px;margin-inline:auto}
+h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.06;margin:0 0 14px;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(1.55rem,3.2vw,2.1rem);line-height:1.12;margin:0 0 10px;letter-spacing:-.01em;text-wrap:balance}h3{font-size:1.2rem;line-height:1.2;margin:0 0 4px}
+p{margin:0 0 12px;max-width:62ch}a{color:inherit}
+:focus-visible{outline:3px solid var(--sonne);outline-offset:2px}
+.oben{background:var(--see);color:#fff}.oben>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.wahl{display:inline-flex;border:1.5px solid #fff;border-radius:99px;overflow:hidden;margin:6px 0 12px}
+.wahl button{font:600 1rem "Figtree",system-ui,sans-serif;min-height:44px;padding:0 24px;border:0;background:none;color:#fff;cursor:pointer}.wahl button[aria-pressed=true]{background:#fff;color:var(--see)}
+.wahl button:focus-visible{outline-offset:-5px}
+.mosaik{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;aspect-ratio:1}
+.mosaik i{background:url(img/mosaik.jpg) 0 0/1000% 1000%;filter:grayscale(1) brightness(.55);opacity:.38;transition:opacity .25s,filter .25s}
+.mosaik i.an{filter:none;opacity:1}.mosaik i.dazu{box-shadow:0 0 0 2px var(--sonne)}
+@media(prefers-reduced-motion:reduce){.mosaik i{transition:none}}
+.zaehler{font-size:1.15rem;font-weight:600;margin:0}
+.liste{margin-top:14px;border-top:1px solid var(--linie)}
+.liste details{border-bottom:1px solid var(--linie)}
+.liste summary{display:grid;grid-template-columns:minmax(0,1fr) auto 18px;gap:6px 12px;align-items:baseline;padding:12px 0 14px;cursor:pointer;list-style:none}.liste summary::-webkit-details-marker{display:none}
+.liste summary::after{content:"";width:9px;height:9px;border:solid var(--leise);border-width:0 2px 2px 0;transform:rotate(45deg);justify-self:center;align-self:center;grid-area:1/3}.liste details[open] summary::after{transform:rotate(225deg)}
+.name{hyphens:auto;font-weight:600;font-size:1.15rem;line-height:1.2}.zahl{font-variant-numeric:tabular-nums;font-size:1.15rem;white-space:nowrap}.zahl b{font-weight:800}
+.strich{grid-column:1/-1;height:10px;border-radius:5px;background:var(--spur);position:relative;overflow:hidden}.strich i{position:absolute;inset:0 auto 0 0;background:var(--neu)}.strich i+i{background:var(--heute);border-right:2px solid var(--bg)}
+.neben{grid-column:1/-1;font-size:.94rem;color:var(--leise)}
+.legende{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.94rem;color:var(--leise);margin:0}.legende i{display:inline-block;width:22px;height:10px;border-radius:5px;margin-right:7px}
+.innen{padding:0 0 18px}.klein{font-size:.94rem;color:var(--leise);margin:0 0 10px}
+.fotos{--h:128px;display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;padding:3px 3px 10px;margin:0 -3px 6px}.fotos a{flex:none;scroll-snap-align:start;height:var(--h);width:calc(var(--h)*var(--b)/320);background-size:auto var(--h);background-position:calc(var(--h)*var(--x)/-320) 0;background-repeat:no-repeat;border-radius:4px}
+.was{font-size:.94rem;font-weight:600;margin:0 0 4px;color:light-dark(#00737f,#4cc7d1)}.was.f{color:var(--falsch)}.was.k{color:var(--leise)}.fotos.f a{box-shadow:inset 0 0 0 3px var(--falsch)}
+.gitter{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 40px;margin-top:18px!important}.gitter p{margin:0}
+.stumm{background:light-dark(#eef3f2,#131d20)}
+.quellen{font-size:.94rem;color:var(--leise)}.quellen summary{cursor:pointer;padding:12px 0}.quellen span a{display:inline-flex;min-width:44px;min-height:44px;align-items:center;justify-content:center}
+.entwurf{background:var(--sonne);color:#1b1500;padding:10px max(5vw,16px);font-weight:600;margin:0;max-width:none}
+@media(max-width:760px){.oben>div{grid-template-columns:minmax(0,1fr)}.fotos{--h:116px}}
+@media(min-width:761px){.zwei{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;align-items:start}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap"></head><body>
+<p class="entwurf" id="entwurf" hidden>Entwurf mit nachgebauten Zahlen. Nur das Aussehen zählt.</p>
+<header class="band oben"><div><div>
+<h1 id="titel"></h1><p>Heute nimmt Albumist ein Foto nur dann in ein Motiv-Album, wenn Apples Bilderkennung sich fast sicher ist. Die neue Regel zählt mehrere Hinweise zusammen. Getestet habe ich sie an <span class="nfotos"></span> freien Reisefotos.</p>
+<div class="wahl" role="group" aria-label="Regel wählen"><button id="b-heute" aria-pressed="false">Heute</button><button id="b-neu" aria-pressed="true">Neu</button></div>
+<p class="zaehler" id="zaehler" aria-live="polite"></p></div>
+<div class="mosaik" id="mosaik" role="img" aria-label="100 zufällige passende Fotos, die erkannten sind hell"></div></div></header>
+<main>
+<section class="band"><div><h2 id="t-besser"></h2><p>So viele von 100 passenden Fotos erkennt Albumist, heute und mit der neuen Regel. Tippe auf ein Album, dann siehst du Beispiele, auch die falschen. Sie sind zufällig gezogen. Fotos, auf denen Menschen gut zu erkennen sind, zeige ich nicht.</p>
+<p class="legende"><span><i style="background:var(--heute)"></i>heute</span><span><i style="background:var(--neu)"></i>kommt dazu</span></p></div><div class="liste" id="haeufig"></div></section>
+<section class="band" style="padding-top:0"><div><h2 id="t-selten"></h2><p>Auf den Reisefotos kamen sie kaum vor. Darum zählen hier Fotos aus einer zweiten Sammlung mit, auf denen das Motiv oft deutlicher zu sehen ist. Bei dir dürfte der Gewinn kleiner sein.</p></div><div class="liste" id="selten"></div></section>
+<section class="band stumm"><h2>Was dir auffallen wird</h2><div class="gitter">
+<div><h3>Es werden andere Alben</h3><p>Albumist schlägt höchstens acht Motiv-Alben vor, die größten, jedes ab 15 Fotos an fünf Tagen. Mit der neuen Regel schaffen das mehr Motive. Neue Vorschläge kommen dazu, andere können dafür wegfallen.</p></div>
+<div><h3>Die Alben bleiben so sauber wie heute</h3><p id="sauber"></p></div>
+<div><h3>Viele Fotos liegen in zwei Alben</h3><p id="schloss"></p></div>
+<div><h3>Einige Fotos erkennt sie nicht mehr</h3><p id="heraus"></p></div>
+<div id="stoerer"></div>
+<div><h3>Kein Foto wird neu gelesen</h3><p>Die neue Regel rechnet mit Werten, die Albumist schon gespeichert hat. Nichts verlässt dein iPhone. In ein Album kommen Fotos wie bisher erst, wenn du es bestätigst.</p></div>
+</div></section>
+<section class="band"><h2 id="t-gleich"></h2><div class="gitter" id="gleich"></div></section>
+<section class="band" style="padding-top:0"><h2>Was ich nicht weiß</h2><p>Wie es mit deinen Fotos aussieht, zeigt erst ein Test auf deinem iPhone. Gemessen habe ich auf Macs, mit Fotos fremder Menschen, die Reisefotos sind von vor 2015. <span id="alltag"></span></p></section>
+<section class="band stumm"><h2>Deine Entscheidung</h2><div class="gitter">
+<div><h3>Ja</h3><p>Ich baue die neue Regel für die <span class="numstellen"></span> Alben ein, mit Tests und einer unabhängigen Prüfung. Danach siehst du sie in einem Build an deinen eigenen Fotos.</p></div>
+<div><h3>Ja, aber</h3><p>Einzelne Alben kannst du ausnehmen, zum Beispiel Hunde. Sag mir einfach, welche.</p></div>
+<div><h3>Nein</h3><p>Alles bleibt, wie es ist.</p></div></div>
+<p style="margin-top:18px">Antworten kannst du auf der Karte im Chat.</p>
+<details class="quellen"><summary>Quellen der Fotos</summary><p>Freie Fotos (Creative Commons) aus zwei Sammlungen, YFCC100M und Open Images, ursprünglich von Flickr. Ein Tipp auf ein Foto öffnet seine Seite in einem neuen Fenster. Fotos im Mosaik:</p><span id="quellen"></span></details></section></main>
+<script>{
+const D=/*DATEN*/null,$=i=>document.getElementById(i),pro=(a,b)=>b?Math.round(100*a/b):0,sum=l=>l.reduce((a,b)=>a+b,0),z=n=>n.toLocaleString('de');
+const [alle,h0,n0]=D.summe,um=D.alben.filter(a=>a.um),gewinn=(a,s)=>pro(a[s].neu[0],a[s].ja)-pro(a[s].heute[0],a[s].ja);
+const haeufig=um.filter(a=>!a.selten).sort((a,b)=>gewinn(b,'reise')-gewinn(a,'reise')),selten=um.filter(a=>a.selten).sort((a,b)=>gewinn(b,'beide')-gewinn(a,'beide')),gleich=D.alben.filter(a=>!a.um);
+const wort=['null','ein','zwei','drei','vier','fünf','sechs','sieben','acht','neun'];
+$('entwurf').hidden=!D.entwurf;
+$('titel').textContent=`Albumist könnte ${pro(n0,alle)} statt ${pro(h0,alle)} von 100 passenden Fotos erkennen`;
+document.querySelectorAll('.nfotos').forEach(e=>e.textContent=z(D.fotos));document.querySelectorAll('.numstellen').forEach(e=>e.textContent=um.length);
+$('mosaik').innerHTML=D.mosaik.map((m,k)=>`<i title="${m.t}" style="background-position:${k%10*100/9}% ${Math.floor(k/10)*100/9}%"></i>`).join('');
+const M=D.mosaik,dazu=M.filter(m=>m.n&&!m.h).length,weg=M.filter(m=>m.h&&!m.n).length;
+const zeig=neu=>{[...$('mosaik').children].forEach((e,k)=>{const m=M[k];e.className=(neu?m.n:m.h)?(neu&&!m.h?'an dazu':'an'):''});
+ $('b-neu').setAttribute('aria-pressed',neu);$('b-heute').setAttribute('aria-pressed',!neu);
+ $('zaehler').textContent=neu?`Von diesen ${M.length} passenden Fotos erkennt sie ${M.filter(m=>m.n).length}. ${dazu} sind neu (gelber Rand), ${weg} erkennt sie nicht mehr.`:`Von diesen ${M.length} passenden Fotos erkennt Albumist heute ${M.filter(m=>m.h).length}.`};
+$('b-neu').onclick=()=>zeig(true);$('b-heute').onclick=()=>zeig(false);zeig(true);
+const fotos=(l,k,alt,t)=>l.length?`<div class="fotos ${k}">${l.map((f,i)=>`<a href="${f.q}" target="_blank" rel="noopener" aria-label="${alt}, Beispiel ${i+1}" style="--b:${f.b};--x:${f.x};background-image:url(img/${t}.jpg)"></a>`).join('')}</div>`:'';
+const reihe=(l,n,k,was,kl,alt,t)=>n?`<p class="was ${kl}">${n} ${was}${l.length==n?'':l.length?`, ${l.length} davon hier`:', mit Menschen, darum nicht gezeigt'}</p>${fotos(l,k,alt,t)}`:'';
+const inhalt=([j,u,n])=>`${j} ${j==1?'passt':'passen'}, ${u} unklar, ${n} falsch`;
+const dabei={hund:'Hunde auf Reisefotos erkennt Albumist weiter kaum.',pferd:'Auf den Reisefotos gab es keinen Gewinn.',sehen:'Naturwunder zählen hier nicht als Sehenswürdigkeit, darum steht ein Felsbogen unter „falsch“.'};
+const zeile=(a,offen)=>{const s=a.selten?'beide':'reise',d=a[s],h=pro(d.heute[0],d.ja),n=pro(d.neu[0],d.ja),r=a.reise;
+return `<details${offen?' open':''}><summary><span class="name">${a.name}</span><span class="zahl" role="img" aria-label="heute ${h} von 100, neu ${n} von 100">${h} → <b>${n}</b></span><span class="strich" aria-hidden="true"><i style="width:${n}%"></i><i style="width:${h}%"></i></span>${a.selten?`<span class="neben">nur auf Reisefotos: ${r.heute[0]} → ${r.neu[0]} von ${r.ja}</span>`:''}</summary>
+<div class="innen"><p class="klein">Heute im Album: ${inhalt(d.heute)}.<br>Neu im Album: ${inhalt(d.neu)}.${d.heraus?`<br>${d.heraus} von ${d.heute[0]} passenden Fotos von heute erkennt die neue Regel nicht mehr.`:''}${dabei[a.t]?`<br>${dabei[a.t]}`:''}</p>
+${reihe(a.richtig,a.dazu.j,'','neu gefunden','',a.name,a.t)}${reihe(a.klein,a.dazu.u,'','neu, aber Motiv klein oder unklar','k',a.name+', unklar',a.t)}${reihe(a.falsch,a.dazu.n,'f','neu und falsch','f',a.name+', falsch',a.t)||'<p class="was k">Kein neues falsches Foto</p>'}</div></details>`};
+$('t-besser').textContent=`${um.length} von ${D.alben.length} Alben werden besser`;
+$('haeufig').innerHTML=haeufig.map((a,i)=>zeile(a,!i)).join('');
+$('t-selten').textContent=`Darunter ${wort[selten.length]} seltene Motive, da bin ich weniger sicher`;
+$('selten').innerHTML=selten.map(a=>zeile(a)).join('');
+const ges=w=>[0,1,2].map(k=>sum(um.map(a=>a.reise[w][k]))),H=ges('heute'),N=ges('neu'),von=l=>l.map(v=>pro(v,sum(l)));
+const [hj,hu,hf]=von(H),[nj,nu,nf]=von(N);
+$('sauber').textContent=`Von 100 Reisefotos in diesen Alben passen ${nj}, bei ${nu} ist das Motiv klein oder unklar, ${nf} sind falsch. ${[hj-nj,hu-nu,hf-nf].every(v=>Math.abs(v)<=1)?'Heute ist es fast genauso.':`Heute sind es ${hj}, ${hu} und ${hf}.`}`;
+$('heraus').textContent=`${sum(um.map(a=>a.reise.heraus))} von ${H[0]} passenden Reisefotos, die Albumist heute erkennt, fallen bei der neuen Regel durch. Was schon in deinen Alben liegt, bleibt dort.`;
+const [sh,sn]=D.schloss;$('schloss').textContent=`Ein Schloss ist Sehenswürdigkeit und Architektur. Von ${sn[1]} Fotos in „Sehenswürdigkeiten“ liegen ${sn[0]} auch in „Architektur“, heute ${sh[0]} von ${sh[1]}. Kopiert wird dabei nichts.`;
+const S=D.stoerer,A=S.arten;$('stoerer').innerHTML=S.urteil=='umstellen'?`<h3>Schöne Fotos gehen seltener verloren</h3><p>Heute hält Albumist ${S.gute[0]} von 1.000 guten Reisefotos für Belege, Dokumente oder Schilder und zeigt sie nicht als Titelbild oder im Film. Neu sind es ${S.gute[1]}. Echte Schilder erkennt es öfter (${A.schild[1]} statt ${A.schild[0]} von ${A.schild[2]}), Dokumente fast gleich gut (${A.dokument[1]} statt ${A.dokument[0]} von ${A.dokument[2]}).</p>`:`<h3>Belege und Schilder</h3><p>Die Erkennung von Belegen und Schildern bleibt, wie sie ist.</p>`;
+const G=(a)=>{const d=a[a.selten?'beide':'reise'],n=pro(d.neu[0],d.ja),h=pro(d.heute[0],d.ja),im=sum(d.neu);return {seen:`Die neue Regel fände weniger: ${n} statt ${h} von 100.`,kunst:`Es wären ${n} statt ${h} von 100. Der Unterschied ist so klein, dass er Zufall sein kann.`}[a.t]||`Es wären ${n} statt ${h} von 100. Aber von ${im} Fotos im Album wären ${d.neu[2]} falsch${d.neu[1]?` und ${d.neu[1]} unklar`:''}, das ist mir zu viel.`};
+$('t-gleich').textContent=`${gleich.length} Alben bleiben, wie sie sind`;
+$('gleich').innerHTML=gleich.map(a=>`<div><h3>${a.name}</h3><p>${G(a)}</p></div>`).join('');
+const al=Object.entries(D.alltag),af=al.map(([t,v])=>v[2]),an=sum(al.map(([t,v])=>sum(v)));
+$('alltag').textContent=`Alltagsfotos habe ich nur bei ${wort[al.length]} Alben nachgesehen: ${sum(af)} von ${an} waren falsch, ${D.alltag.sehen[2]} davon bei Sehenswürdigkeiten.`;
+$('quellen').innerHTML=M.map((m,k)=>`<a href="${m.q}" target="_blank" rel="noopener" aria-label="Quelle von Foto ${k+1}">${k+1}</a>`).join('');
+}</script></body></html>

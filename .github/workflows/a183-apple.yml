@@ -1,0 +1,59 @@
+name: A183 Apple
+
+# A183 (Fuchs 23.12.2026, E30-122): Apples Bilderkennung auf Macs über freie, öffentliche Bilder, damit eine bessere Regel lernen kann.
+# Startet nur, wenn sich mac-auftrag.json auf dem Zweig des Strangs ändert. Immer nur ein Mac zur Zeit; vor jedem Teil wartet ein Linux-Rechner,
+# bis die App keinen Mac braucht (a183-apple-teil.yml). GitHub findet manchmal 15 Minuten lang keinen Mac, dann lief kein einziger Schritt:
+# Darum bis zu vier Runden, jede nur mit den Teilen, die noch fehlen (offene_teile.py). Nach einem echten Fehler wird ein Teil nicht wiederholt.
+# Wer den Lauf abbricht, stoppt auch die weiteren Runden (!cancelled(), nicht always()). Keine Schlüssel, keine Bilder im Ergebnis.
+on:
+  push:
+    branches: ['claude/project-thread-jqe3hh']
+    paths: ['research/a183/mac-auftrag.json']
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: a183-apple
+  cancel-in-progress: false
+
+jobs:
+  plan1:
+    uses: ./.github/workflows/a183-plan.yml
+  runde1:
+    needs: plan1
+    if: ${{ needs.plan1.outputs.teile != '[]' }}
+    strategy: {fail-fast: false, max-parallel: 1, matrix: {teil: "${{ fromJSON(needs.plan1.outputs.teile) }}"}}
+    uses: ./.github/workflows/a183-apple-teil.yml
+    with: {teil: "${{ matrix.teil }}", von: "${{ needs.plan1.outputs.von }}", ende: "${{ needs.plan1.outputs.ende }}"}
+  plan2:
+    needs: runde1
+    if: ${{ !cancelled() && needs.runde1.result != 'success' && needs.runde1.result != 'skipped' }}
+    uses: ./.github/workflows/a183-plan.yml
+  runde2:
+    needs: plan2
+    if: ${{ !cancelled() && needs.plan2.result == 'success' && needs.plan2.outputs.teile != '[]' }}
+    strategy: {fail-fast: false, max-parallel: 1, matrix: {teil: "${{ fromJSON(needs.plan2.outputs.teile) }}"}}
+    uses: ./.github/workflows/a183-apple-teil.yml
+    with: {teil: "${{ matrix.teil }}", von: "${{ needs.plan2.outputs.von }}", ende: "${{ needs.plan2.outputs.ende }}"}
+  plan3:
+    needs: runde2
+    if: ${{ !cancelled() && needs.runde2.result != 'success' && needs.runde2.result != 'skipped' }}
+    uses: ./.github/workflows/a183-plan.yml
+  runde3:
+    needs: plan3
+    if: ${{ !cancelled() && needs.plan3.result == 'success' && needs.plan3.outputs.teile != '[]' }}
+    strategy: {fail-fast: false, max-parallel: 1, matrix: {teil: "${{ fromJSON(needs.plan3.outputs.teile) }}"}}
+    uses: ./.github/workflows/a183-apple-teil.yml
+    with: {teil: "${{ matrix.teil }}", von: "${{ needs.plan3.outputs.von }}", ende: "${{ needs.plan3.outputs.ende }}"}
+  plan4:
+    needs: runde3
+    if: ${{ !cancelled() && needs.runde3.result != 'success' && needs.runde3.result != 'skipped' }}
+    uses: ./.github/workflows/a183-plan.yml
+  runde4:
+    needs: plan4
+    if: ${{ !cancelled() && needs.plan4.result == 'success' && needs.plan4.outputs.teile != '[]' }}
+    strategy: {fail-fast: false, max-parallel: 1, matrix: {teil: "${{ fromJSON(needs.plan4.outputs.teile) }}"}}
+    uses: ./.github/workflows/a183-apple-teil.yml
+    with: {teil: "${{ matrix.teil }}", von: "${{ needs.plan4.outputs.von }}", ende: "${{ needs.plan4.outputs.ende }}"}

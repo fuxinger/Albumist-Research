@@ -1,0 +1,34 @@
+name: A183 offene Teile
+
+# Welche Teile von mac-auftrag.json haben in diesem Lauf noch kein Ergebnis und sind auch nicht an einem echten Fehler gescheitert?
+on:
+  workflow_call:
+    outputs:
+      teile: {value: "${{ jobs.offen.outputs.teile }}"}
+      von: {value: "${{ jobs.offen.outputs.von }}"}
+      ende: {value: "${{ jobs.offen.outputs.ende }}"}
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  offen:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      teile: ${{ steps.offen.outputs.teile }}
+      von: ${{ steps.offen.outputs.von }}
+      ende: ${{ steps.offen.outputs.ende }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: offen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LAUF: repos/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          for p in 1 2; do gh api "$LAUF/artifacts?per_page=100&page=$p"; done > artefakte.json
+          for p in 1 2 3; do gh api "$LAUF/jobs?per_page=100&page=$p"; done > jobs.json
+          python3 research/a183/offene_teile.py research/a183/mac-auftrag.json artefakte.json jobs.json | tee -a "$GITHUB_OUTPUT"

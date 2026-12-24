@@ -1,0 +1,4362 @@
+{
+ "probe": false,
+ "regel": "6614affc37751e1f32cc7729afcc334acb88540d257d4d5755fb6362c251d79a",
+ "apple": "600ccf5d1c9f078cfd775dca251160fcaa5620c5efdee9dfc652046306cfc57c",
+ "fotos": {
+  "reise": 1997,
+  "selten": 541,
+  "soll": 2538
+ },
+ "konten": 200,
+ "alben": {
+  "meer": {
+   "reise": {
+    "ja": 116,
+    "heute": {
+     "gefunden": {
+      "wert": 0.3103,
+      "von": 116,
+      "zahl": 36,
+      "intervall": [
+       0.188,
+       0.4386
+      ]
+     },
+     "falsch": {
+      "wert": 0.0,
+      "von": 1753,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 1.0,
+      "von": 36,
+      "zahl": 36,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 0.9474,
+      "von": 38,
+      "zahl": 36,
+      "intervall": [
+       0.8148,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      36,
+      2,
+      0
+     ]
+    },
+    "neu": {
+     "gefunden": {
+      "wert": 0.7155,
+      "von": 116,
+      "zahl": 83,
+      "intervall": [
+       0.5957,
+       0.8182
+      ]
+     },
+     "falsch": {
+      "wert": 0.0029,
+      "von": 1753,
+      "zahl": 5,
+      "intervall": [
+       0.0,
+       0.0065
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 0.9432,
+      "von": 88,
+      "zahl": 83,
+      "intervall": [
+       0.8592,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 0.783,
+      "von": 106,
+      "zahl": 83,
+      "intervall": [
+       0.6154,
+       0.913
+      ]
+     },
+     "ja_unklar_nein": [
+      83,
+      18,
+      5
+     ]
+    },
+    "fremd": {
+     "seen": 2,
+     "sonne": 0,
+     "essen": 0,
+     "flug": 0,
+     "zug": 0,
+     "hund": 0,
+     "katze": 0,
+     "pferd": 0,
+     "vogel": 0,
+     "motorrad": 0,
+     "fahrrad": 0
+    }
+   },
+   "selten": {
+    "ja": 8,
+    "heute": {
+     "gefunden": {
+      "wert": 0.125,
+      "von": 8,
+      "zahl": 1,
+      "intervall": [
+       0.0,
+       0.5556
+      ]
+     },
+     "falsch": {
+      "wert": 0.0,
+      "von": 515,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 1.0,
+      "von": 1,
+      "zahl": 1,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 1.0,
+      "von": 1,
+      "zahl": 1,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      1,
+      0,
+      0
+     ]
+    },
+    "neu": {
+     "gefunden": {
+      "wert": 0.5,
+      "von": 8,
+      "zahl": 4,
+      "intervall": [
+       0.0,
+       1.0
+      ]
+     },
+     "falsch": {
+      "wert": 0.0,
+      "von": 515,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 1.0,
+      "von": 4,
+      "zahl": 4,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 0.8,
+      "von": 5,
+      "zahl": 4,
+      "intervall": [
+       0.0,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      4,
+      1,
+      0
+     ]
+    },
+    "fremd": {
+     "seen": 0,
+     "sonne": 0,
+     "essen": 0,
+     "flug": 0,
+     "zug": 0,
+     "hund": 0,
+     "katze": 0,
+     "pferd": 0,
+     "vogel": 0,
+     "motorrad": 0,
+     "fahrrad": 0
+    }
+   },
+   "ja": 116,
+   "gewinn": {
+    "wert": 0.4052,
+    "intervall": [
+     0.2782,
+     0.5333
+    ]
+   },
+   "urteil": "umstellen",
+   "dagegen": []
+  },
+  "berge": {
+   "reise": {
+    "ja": 103,
+    "heute": {
+     "gefunden": {
+      "wert": 0.2718,
+      "von": 103,
+      "zahl": 28,
+      "intervall": [
+       0.13,
+       0.4744
+      ]
+     },
+     "falsch": {
+      "wert": 0.0006,
+      "von": 1739,
+      "zahl": 1,
+      "intervall": [
+       0.0,
+       0.0023
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 0.9655,
+      "von": 29,
+      "zahl": 28,
+      "intervall": [
+       0.8235,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 0.5283,
+      "von": 53,
+      "zahl": 28,
+      "intervall": [
+       0.3,
+       0.7432
+      ]
+     },
+     "ja_unklar_nein": [
+      28,
+      24,
+      1
+     ]
+    },
+    "neu": {
+     "gefunden": {
+      "wert": 0.7184,
+      "von": 103,
+      "zahl": 74,
+      "intervall": [
+       0.5638,
+       0.8391
+      ]
+     },
+     "falsch": {
+      "wert": 0.0006,
+      "von": 1739,
+      "zahl": 1,
+      "intervall": [
+       0.0,
+       0.0023
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 0.9867,
+      "von": 75,
+      "zahl": 74,
+      "intervall": [
+       0.9351,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 0.7872,
+      "von": 94,
+      "zahl": 74,
+      "intervall": [
+       0.6463,
+       0.8901
+      ]
+     },
+     "ja_unklar_nein": [
+      74,
+      19,
+      1
+     ]
+    },
+    "fremd": {
+     "seen": 0,
+     "sonne": 0,
+     "essen": 0,
+     "flug": 0,
+     "zug": 0,
+     "hund": 0,
+     "katze": 0,
+     "pferd": 0,
+     "vogel": 0,
+     "motorrad": 0,
+     "fahrrad": 0
+    }
+   },
+   "selten": {
+    "ja": 15,
+    "heute": {
+     "gefunden": {
+      "wert": 0.3333,
+      "von": 15,
+      "zahl": 5,
+      "intervall": [
+       0.0526,
+       0.6667
+      ]
+     },
+     "falsch": {
+      "wert": 0.0,
+      "von": 505,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 1.0,
+      "von": 5,
+      "zahl": 5,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 0.625,
+      "von": 8,
+      "zahl": 5,
+      "intervall": [
+       0.125,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      5,
+      3,
+      0
+     ]
+    },
+    "neu": {
+     "gefunden": {
+      "wert": 0.6667,
+      "von": 15,
+      "zahl": 10,
+      "intervall": [
+       0.3,
+       1.0
+      ]
+     },
+     "falsch": {
+      "wert": 0.002,
+      "von": 505,
+      "zahl": 1,
+      "intervall": [
+       0.0,
+       0.0082
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 0.9091,
+      "von": 11,
+      "zahl": 10,
+      "intervall": [
+       0.6,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 0.6667,
+      "von": 15,
+      "zahl": 10,
+      "intervall": [
+       0.3077,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      10,
+      4,
+      1
+     ]
+    },
+    "fremd": {
+     "seen": 0,
+     "sonne": 0,
+     "essen": 0,
+     "flug": 0,
+     "zug": 0,
+     "hund": 0,
+     "katze": 0,
+     "pferd": 0,
+     "vogel": 0,
+     "motorrad": 0,
+     "fahrrad": 0
+    }
+   },
+   "ja": 103,
+   "gewinn": {
+    "wert": 0.4466,
+    "intervall": [
+     0.1519,
+     0.6566
+    ]
+   },
+   "urteil": "umstellen",
+   "dagegen": []
+  },
+  "seen": {
+   "reise": {
+    "ja": 30,
+    "heute": {
+     "gefunden": {
+      "wert": 0.1333,
+      "von": 30,
+      "zahl": 4,
+      "intervall": [
+       0.0,
+       0.3333
+      ]
+     },
+     "falsch": {
+      "wert": 0.0005,
+      "von": 1843,
+      "zahl": 1,
+      "intervall": [
+       0.0,
+       0.0022
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 0.8,
+      "von": 5,
+      "zahl": 4,
+      "intervall": [
+       0.0,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 0.5,
+      "von": 8,
+      "zahl": 4,
+      "intervall": [
+       0.0,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      4,
+      3,
+      1
+     ]
+    },
+    "neu": {
+     "gefunden": {
+      "wert": 0.0667,
+      "von": 30,
+      "zahl": 2,
+      "intervall": [
+       0.0,
+       0.2222
+      ]
+     },
+     "falsch": {
+      "wert": 0.0,
+      "von": 1843,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 1.0,
+      "von": 2,
+      "zahl": 2,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 0.4,
+      "von": 5,
+      "zahl": 2,
+      "intervall": [
+       0.0,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      2,
+      3,
+      0
+     ]
+    },
+    "fremd": {
+     "sonne": 0,
+     "essen": 0,
+     "flug": 0,
+     "zug": 0,
+     "hund": 0,
+     "katze": 0,
+     "pferd": 0,
+     "vogel": 0,
+     "motorrad": 0,
+     "fahrrad": 0
+    }
+   },
+   "selten": {
+    "ja": 18,
+    "heute": {
+     "gefunden": {
+      "wert": 0.1667,
+      "von": 18,
+      "zahl": 3,
+      "intervall": [
+       0.0,
+       0.4444
+      ]
+     },
+     "falsch": {
+      "wert": 0.0,
+      "von": 480,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 1.0,
+      "von": 3,
+      "zahl": 3,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 0.75,
+      "von": 4,
+      "zahl": 3,
+      "intervall": [
+       0.0,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      3,
+      1,
+      0
+     ]
+    },
+    "neu": {
+     "gefunden": {
+      "wert": 0.1111,
+      "von": 18,
+      "zahl": 2,
+      "intervall": [
+       0.0,
+       0.35
+      ]
+     },
+     "falsch": {
+      "wert": 0.0,
+      "von": 480,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 1.0,
+      "von": 2,
+      "zahl": 2,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 1.0,
+      "von": 2,
+      "zahl": 2,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      2,
+      0,
+      0
+     ]
+    },
+    "fremd": {
+     "sonne": 0,
+     "essen": 0,
+     "flug": 0,
+     "zug": 0,
+     "hund": 0,
+     "katze": 0,
+     "pferd": 0,
+     "vogel": 0,
+     "motorrad": 0,
+     "fahrrad": 0
+    }
+   },
+   "ja": 48,
+   "gewinn": {
+    "wert": -0.0625,
+    "intervall": [
+     -0.2414,
+     0.1064
+    ]
+   },
+   "urteil": "bleibt wie heute",
+   "dagegen": [
+    "findet nicht sicher mehr"
+   ]
+  },
+  "wald": {
+   "reise": {
+    "ja": 71,
+    "heute": {
+     "gefunden": {
+      "wert": 0.0423,
+      "von": 71,
+      "zahl": 3,
+      "intervall": [
+       0.0,
+       0.1429
+      ]
+     },
+     "falsch": {
+      "wert": 0.0,
+      "von": 1788,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 1.0,
+      "von": 3,
+      "zahl": 3,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 1.0,
+      "von": 3,
+      "zahl": 3,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      3,
+      0,
+      0
+     ]
+    },
+    "neu": {
+     "gefunden": {
+      "wert": 0.5634,
+      "von": 71,
+      "zahl": 40,
+      "intervall": [
+       0.3509,
+       0.7273
+      ]
+     },
+     "falsch": {
+      "wert": 0.0022,
+      "von": 1788,
+      "zahl": 4,
+      "intervall": [
+       0.0,
+       0.0068
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 0.9091,
+      "von": 44,
+      "zahl": 40,
+      "intervall": [
+       0.7115,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 0.6557,
+      "von": 61,
+      "zahl": 40,
+      "intervall": [
+       0.4091,
+       0.8243
+      ]
+     },
+     "ja_unklar_nein": [
+      40,
+      17,
+      4
+     ]
+    },
+    "fremd": {
+     "seen": 0,
+     "sonne": 0,
+     "essen": 0,
+     "flug": 0,
+     "zug": 0,
+     "hund": 1,
+     "katze": 0,
+     "pferd": 0,
+     "vogel": 0,
+     "motorrad": 0,
+     "fahrrad": 0
+    }
+   },
+   "selten": {
+    "ja": 11,
+    "heute": {
+     "gefunden": {
+      "wert": 0.0,
+      "von": 11,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "falsch": {
+      "wert": 0.0,
+      "von": 506,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "richtig_im_album": null,
+     "klar_im_album": null,
+     "ja_unklar_nein": [
+      0,
+      0,
+      0
+     ]
+    },
+    "neu": {
+     "gefunden": {
+      "wert": 0.7273,
+      "von": 11,
+      "zahl": 8,
+      "intervall": [
+       0.3,
+       1.0
+      ]
+     },
+     "falsch": {
+      "wert": 0.0,
+      "von": 506,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 1.0,
+      "von": 8,
+      "zahl": 8,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 0.7273,
+      "von": 11,
+      "zahl": 8,
+      "intervall": [
+       0.3,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      8,
+      3,
+      0
+     ]
+    },
+    "fremd": {
+     "seen": 0,
+     "sonne": 0,
+     "essen": 0,
+     "flug": 0,
+     "zug": 0,
+     "hund": 0,
+     "katze": 0,
+     "pferd": 0,
+     "vogel": 0,
+     "motorrad": 0,
+     "fahrrad": 0
+    }
+   },
+   "ja": 71,
+   "gewinn": {
+    "wert": 0.5211,
+    "intervall": [
+     0.3208,
+     0.6761
+    ]
+   },
+   "urteil": "umstellen",
+   "dagegen": []
+  },
+  "sonne": {
+   "reise": {
+    "ja": 36,
+    "heute": {
+     "gefunden": {
+      "wert": 0.25,
+      "von": 36,
+      "zahl": 9,
+      "intervall": [
+       0.0323,
+       0.4872
+      ]
+     },
+     "falsch": {
+      "wert": 0.0,
+      "von": 1912,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 1.0,
+      "von": 9,
+      "zahl": 9,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 1.0,
+      "von": 9,
+      "zahl": 9,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      9,
+      0,
+      0
+     ]
+    },
+    "neu": {
+     "gefunden": {
+      "wert": 0.8611,
+      "von": 36,
+      "zahl": 31,
+      "intervall": [
+       0.6774,
+       1.0
+      ]
+     },
+     "falsch": {
+      "wert": 0.0,
+      "von": 1912,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 1.0,
+      "von": 31,
+      "zahl": 31,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 0.8378,
+      "von": 37,
+      "zahl": 31,
+      "intervall": [
+       0.6452,
+       0.975
+      ]
+     },
+     "ja_unklar_nein": [
+      31,
+      6,
+      0
+     ]
+    },
+    "fremd": {
+     "seen": 0,
+     "essen": 0,
+     "flug": 0,
+     "zug": 0,
+     "hund": 0,
+     "katze": 0,
+     "pferd": 0,
+     "vogel": 0,
+     "motorrad": 0,
+     "fahrrad": 0
+    }
+   },
+   "selten": {
+    "ja": 36,
+    "heute": {
+     "gefunden": {
+      "wert": 0.0833,
+      "von": 36,
+      "zahl": 3,
+      "intervall": [
+       0.0,
+       0.2258
+      ]
+     },
+     "falsch": {
+      "wert": 0.0,
+      "von": 498,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 1.0,
+      "von": 3,
+      "zahl": 3,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 1.0,
+      "von": 3,
+      "zahl": 3,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      3,
+      0,
+      0
+     ]
+    },
+    "neu": {
+     "gefunden": {
+      "wert": 0.7778,
+      "von": 36,
+      "zahl": 28,
+      "intervall": [
+       0.5806,
+       0.9429
+      ]
+     },
+     "falsch": {
+      "wert": 0.0,
+      "von": 498,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 1.0,
+      "von": 28,
+      "zahl": 28,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 0.9333,
+      "von": 30,
+      "zahl": 28,
+      "intervall": [
+       0.7826,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      28,
+      2,
+      0
+     ]
+    },
+    "fremd": {
+     "seen": 0,
+     "essen": 0,
+     "flug": 0,
+     "zug": 0,
+     "hund": 0,
+     "katze": 0,
+     "pferd": 0,
+     "vogel": 0,
+     "motorrad": 0,
+     "fahrrad": 0
+    }
+   },
+   "ja": 72,
+   "gewinn": {
+    "wert": 0.6528,
+    "intervall": [
+     0.4938,
+     0.8039
+    ]
+   },
+   "urteil": "umstellen",
+   "dagegen": []
+  },
+  "sehen": {
+   "reise": {
+    "ja": 237,
+    "heute": {
+     "gefunden": {
+      "wert": 0.0886,
+      "von": 237,
+      "zahl": 21,
+      "intervall": [
+       0.0385,
+       0.151
+      ]
+     },
+     "falsch": {
+      "wert": 0.0,
+      "von": 1603,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 1.0,
+      "von": 21,
+      "zahl": 21,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 0.9545,
+      "von": 22,
+      "zahl": 21,
+      "intervall": [
+       0.8095,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      21,
+      1,
+      0
+     ]
+    },
+    "neu": {
+     "gefunden": {
+      "wert": 0.4135,
+      "von": 237,
+      "zahl": 98,
+      "intervall": [
+       0.313,
+       0.5088
+      ]
+     },
+     "falsch": {
+      "wert": 0.0025,
+      "von": 1603,
+      "zahl": 4,
+      "intervall": [
+       0.0,
+       0.0063
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 0.9608,
+      "von": 102,
+      "zahl": 98,
+      "intervall": [
+       0.8889,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 0.8448,
+      "von": 116,
+      "zahl": 98,
+      "intervall": [
+       0.7347,
+       0.93
+      ]
+     },
+     "ja_unklar_nein": [
+      98,
+      14,
+      4
+     ]
+    },
+    "fremd": {
+     "seen": 0,
+     "sonne": 0,
+     "essen": 0,
+     "flug": 0,
+     "zug": 0,
+     "hund": 0,
+     "katze": 0,
+     "pferd": 0,
+     "vogel": 0,
+     "motorrad": 0,
+     "fahrrad": 0
+    }
+   },
+   "selten": {
+    "ja": 5,
+    "heute": {
+     "gefunden": {
+      "wert": 0.0,
+      "von": 5,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "falsch": {
+      "wert": 0.0,
+      "von": 534,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "richtig_im_album": null,
+     "klar_im_album": null,
+     "ja_unklar_nein": [
+      0,
+      0,
+      0
+     ]
+    },
+    "neu": {
+     "gefunden": {
+      "wert": 0.0,
+      "von": 5,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "falsch": {
+      "wert": 0.0037,
+      "von": 534,
+      "zahl": 2,
+      "intervall": [
+       0.0,
+       0.0115
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 0.0,
+      "von": 2,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 0.0,
+      "von": 2,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "ja_unklar_nein": [
+      0,
+      0,
+      2
+     ]
+    },
+    "fremd": {
+     "seen": 1,
+     "sonne": 0,
+     "essen": 0,
+     "flug": 0,
+     "zug": 0,
+     "hund": 0,
+     "katze": 0,
+     "pferd": 0,
+     "vogel": 0,
+     "motorrad": 0,
+     "fahrrad": 0
+    }
+   },
+   "ja": 237,
+   "gewinn": {
+    "wert": 0.3249,
+    "intervall": [
+     0.2025,
+     0.4378
+    ]
+   },
+   "urteil": "umstellen",
+   "dagegen": []
+  },
+  "archi": {
+   "reise": {
+    "ja": 362,
+    "heute": {
+     "gefunden": {
+      "wert": 0.0746,
+      "von": 362,
+      "zahl": 27,
+      "intervall": [
+       0.036,
+       0.1204
+      ]
+     },
+     "falsch": {
+      "wert": 0.0023,
+      "von": 1331,
+      "zahl": 3,
+      "intervall": [
+       0.0,
+       0.0061
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 0.9,
+      "von": 30,
+      "zahl": 27,
+      "intervall": [
+       0.7037,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 0.7714,
+      "von": 35,
+      "zahl": 27,
+      "intervall": [
+       0.5357,
+       0.9474
+      ]
+     },
+     "ja_unklar_nein": [
+      27,
+      5,
+      3
+     ]
+    },
+    "neu": {
+     "gefunden": {
+      "wert": 0.5856,
+      "von": 362,
+      "zahl": 212,
+      "intervall": [
+       0.4968,
+       0.6657
+      ]
+     },
+     "falsch": {
+      "wert": 0.0008,
+      "von": 1331,
+      "zahl": 1,
+      "intervall": [
+       0.0,
+       0.0032
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 0.9953,
+      "von": 213,
+      "zahl": 212,
+      "intervall": [
+       0.9789,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 0.8346,
+      "von": 254,
+      "zahl": 212,
+      "intervall": [
+       0.75,
+       0.8993
+      ]
+     },
+     "ja_unklar_nein": [
+      212,
+      41,
+      1
+     ]
+    },
+    "fremd": {
+     "seen": 0,
+     "sonne": 0,
+     "essen": 0,
+     "flug": 0,
+     "zug": 0,
+     "hund": 0,
+     "katze": 0,
+     "pferd": 0,
+     "vogel": 0,
+     "motorrad": 0,
+     "fahrrad": 0
+    }
+   },
+   "selten": {
+    "ja": 11,
+    "heute": {
+     "gefunden": {
+      "wert": 0.2727,
+      "von": 11,
+      "zahl": 3,
+      "intervall": [
+       0.0,
+       0.6923
+      ]
+     },
+     "falsch": {
+      "wert": 0.0,
+      "von": 502,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 1.0,
+      "von": 3,
+      "zahl": 3,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 1.0,
+      "von": 3,
+      "zahl": 3,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      3,
+      0,
+      0
+     ]
+    },
+    "neu": {
+     "gefunden": {
+      "wert": 0.4545,
+      "von": 11,
+      "zahl": 5,
+      "intervall": [
+       0.0,
+       0.9
+      ]
+     },
+     "falsch": {
+      "wert": 0.0,
+      "von": 502,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 1.0,
+      "von": 5,
+      "zahl": 5,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 0.625,
+      "von": 8,
+      "zahl": 5,
+      "intervall": [
+       0.0,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      5,
+      3,
+      0
+     ]
+    },
+    "fremd": {
+     "seen": 0,
+     "sonne": 0,
+     "essen": 0,
+     "flug": 0,
+     "zug": 0,
+     "hund": 0,
+     "katze": 0,
+     "pferd": 0,
+     "vogel": 0,
+     "motorrad": 0,
+     "fahrrad": 0
+    }
+   },
+   "ja": 362,
+   "gewinn": {
+    "wert": 0.511,
+    "intervall": [
+     0.4229,
+     0.593
+    ]
+   },
+   "urteil": "umstellen",
+   "dagegen": []
+  },
+  "kunst": {
+   "reise": {
+    "ja": 115,
+    "heute": {
+     "gefunden": {
+      "wert": 0.3391,
+      "von": 115,
+      "zahl": 39,
+      "intervall": [
+       0.2222,
+       0.4621
+      ]
+     },
+     "falsch": {
+      "wert": 0.0068,
+      "von": 1767,
+      "zahl": 12,
+      "intervall": [
+       0.0022,
+       0.0124
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 0.7647,
+      "von": 51,
+      "zahl": 39,
+      "intervall": [
+       0.5714,
+       0.9189
+      ]
+     },
+     "klar_im_album": {
+      "wert": 0.6724,
+      "von": 58,
+      "zahl": 39,
+      "intervall": [
+       0.4783,
+       0.84
+      ]
+     },
+     "ja_unklar_nein": [
+      39,
+      7,
+      12
+     ]
+    },
+    "neu": {
+     "gefunden": {
+      "wert": 0.4609,
+      "von": 115,
+      "zahl": 53,
+      "intervall": [
+       0.3232,
+       0.6
+      ]
+     },
+     "falsch": {
+      "wert": 0.0028,
+      "von": 1767,
+      "zahl": 5,
+      "intervall": [
+       0.0,
+       0.0063
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 0.9138,
+      "von": 58,
+      "zahl": 53,
+      "intervall": [
+       0.7955,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 0.8689,
+      "von": 61,
+      "zahl": 53,
+      "intervall": [
+       0.7297,
+       0.9667
+      ]
+     },
+     "ja_unklar_nein": [
+      53,
+      3,
+      5
+     ]
+    },
+    "fremd": {
+     "seen": 0,
+     "sonne": 0,
+     "essen": 1,
+     "flug": 0,
+     "zug": 0,
+     "hund": 0,
+     "katze": 0,
+     "pferd": 0,
+     "vogel": 0,
+     "motorrad": 0,
+     "fahrrad": 0
+    }
+   },
+   "selten": {
+    "ja": 1,
+    "heute": {
+     "gefunden": {
+      "wert": 0.0,
+      "von": 1,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "falsch": {
+      "wert": 0.0,
+      "von": 530,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "richtig_im_album": null,
+     "klar_im_album": {
+      "wert": 0.0,
+      "von": 1,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "ja_unklar_nein": [
+      0,
+      1,
+      0
+     ]
+    },
+    "neu": {
+     "gefunden": {
+      "wert": 0.0,
+      "von": 1,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "falsch": {
+      "wert": 0.0,
+      "von": 530,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "richtig_im_album": null,
+     "klar_im_album": null,
+     "ja_unklar_nein": [
+      0,
+      0,
+      0
+     ]
+    },
+    "fremd": {
+     "seen": 0,
+     "sonne": 0,
+     "essen": 0,
+     "flug": 0,
+     "zug": 0,
+     "hund": 0,
+     "katze": 0,
+     "pferd": 0,
+     "vogel": 0,
+     "motorrad": 0,
+     "fahrrad": 0
+    }
+   },
+   "ja": 115,
+   "gewinn": {
+    "wert": 0.1217,
+    "intervall": [
+     -0.0522,
+     0.3044
+    ]
+   },
+   "urteil": "bleibt wie heute",
+   "dagegen": [
+    "findet nicht sicher mehr"
+   ]
+  },
+  "essen": {
+   "reise": {
+    "ja": 30,
+    "heute": {
+     "gefunden": {
+      "wert": 0.0667,
+      "von": 30,
+      "zahl": 2,
+      "intervall": [
+       0.0,
+       0.2308
+      ]
+     },
+     "falsch": {
+      "wert": 0.0,
+      "von": 1936,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 1.0,
+      "von": 2,
+      "zahl": 2,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 1.0,
+      "von": 2,
+      "zahl": 2,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      2,
+      0,
+      0
+     ]
+    },
+    "neu": {
+     "gefunden": {
+      "wert": 0.8,
+      "von": 30,
+      "zahl": 24,
+      "intervall": [
+       0.6154,
+       0.9583
+      ]
+     },
+     "falsch": {
+      "wert": 0.001,
+      "von": 1936,
+      "zahl": 2,
+      "intervall": [
+       0.0,
+       0.0031
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 0.9231,
+      "von": 26,
+      "zahl": 24,
+      "intervall": [
+       0.7143,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 0.8889,
+      "von": 27,
+      "zahl": 24,
+      "intervall": [
+       0.6667,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      24,
+      1,
+      2
+     ]
+    },
+    "fremd": {
+     "seen": 0,
+     "sonne": 0,
+     "flug": 0,
+     "zug": 0,
+     "hund": 0,
+     "katze": 0,
+     "pferd": 0,
+     "vogel": 0,
+     "motorrad": 0,
+     "fahrrad": 0
+    }
+   },
+   "selten": {
+    "ja": 46,
+    "heute": {
+     "gefunden": {
+      "wert": 0.1087,
+      "von": 46,
+      "zahl": 5,
+      "intervall": [
+       0.0,
+       0.24
+      ]
+     },
+     "falsch": {
+      "wert": 0.0,
+      "von": 492,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 1.0,
+      "von": 5,
+      "zahl": 5,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 1.0,
+      "von": 5,
+      "zahl": 5,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      5,
+      0,
+      0
+     ]
+    },
+    "neu": {
+     "gefunden": {
+      "wert": 0.8913,
+      "von": 46,
+      "zahl": 41,
+      "intervall": [
+       0.75,
+       1.0
+      ]
+     },
+     "falsch": {
+      "wert": 0.0,
+      "von": 492,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 1.0,
+      "von": 41,
+      "zahl": 41,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 1.0,
+      "von": 41,
+      "zahl": 41,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      41,
+      0,
+      0
+     ]
+    },
+    "fremd": {
+     "seen": 0,
+     "sonne": 0,
+     "flug": 0,
+     "zug": 0,
+     "hund": 0,
+     "katze": 0,
+     "pferd": 0,
+     "vogel": 0,
+     "motorrad": 0,
+     "fahrrad": 0
+    }
+   },
+   "ja": 76,
+   "gewinn": {
+    "wert": 0.7632,
+    "intervall": [
+     0.6349,
+     0.875
+    ]
+   },
+   "urteil": "umstellen",
+   "dagegen": []
+  },
+  "boote": {
+   "reise": {
+    "ja": 61,
+    "heute": {
+     "gefunden": {
+      "wert": 0.0656,
+      "von": 61,
+      "zahl": 4,
+      "intervall": [
+       0.0,
+       0.1702
+      ]
+     },
+     "falsch": {
+      "wert": 0.0,
+      "von": 1887,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 1.0,
+      "von": 4,
+      "zahl": 4,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 1.0,
+      "von": 4,
+      "zahl": 4,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      4,
+      0,
+      0
+     ]
+    },
+    "neu": {
+     "gefunden": {
+      "wert": 0.7049,
+      "von": 61,
+      "zahl": 43,
+      "intervall": [
+       0.5263,
+       0.9057
+      ]
+     },
+     "falsch": {
+      "wert": 0.0011,
+      "von": 1887,
+      "zahl": 2,
+      "intervall": [
+       0.0,
+       0.0032
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 0.9556,
+      "von": 45,
+      "zahl": 43,
+      "intervall": [
+       0.8627,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 0.8269,
+      "von": 52,
+      "zahl": 43,
+      "intervall": [
+       0.6818,
+       0.963
+      ]
+     },
+     "ja_unklar_nein": [
+      43,
+      7,
+      2
+     ]
+    },
+    "fremd": {
+     "seen": 0,
+     "sonne": 0,
+     "essen": 0,
+     "flug": 0,
+     "zug": 0,
+     "hund": 0,
+     "katze": 0,
+     "pferd": 0,
+     "vogel": 0,
+     "motorrad": 0,
+     "fahrrad": 0
+    }
+   },
+   "selten": {
+    "ja": 4,
+    "heute": {
+     "gefunden": {
+      "wert": 0.25,
+      "von": 4,
+      "zahl": 1,
+      "intervall": [
+       0.0,
+       1.0
+      ]
+     },
+     "falsch": {
+      "wert": 0.0,
+      "von": 530,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 1.0,
+      "von": 1,
+      "zahl": 1,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 1.0,
+      "von": 1,
+      "zahl": 1,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      1,
+      0,
+      0
+     ]
+    },
+    "neu": {
+     "gefunden": {
+      "wert": 0.75,
+      "von": 4,
+      "zahl": 3,
+      "intervall": [
+       0.0,
+       1.0
+      ]
+     },
+     "falsch": {
+      "wert": 0.0,
+      "von": 530,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 1.0,
+      "von": 3,
+      "zahl": 3,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 1.0,
+      "von": 3,
+      "zahl": 3,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      3,
+      0,
+      0
+     ]
+    },
+    "fremd": {
+     "seen": 0,
+     "sonne": 0,
+     "essen": 0,
+     "flug": 0,
+     "zug": 0,
+     "hund": 0,
+     "katze": 0,
+     "pferd": 0,
+     "vogel": 0,
+     "motorrad": 0,
+     "fahrrad": 0
+    }
+   },
+   "ja": 61,
+   "gewinn": {
+    "wert": 0.6393,
+    "intervall": [
+     0.4754,
+     0.84
+    ]
+   },
+   "urteil": "umstellen",
+   "dagegen": []
+  },
+  "flug": {
+   "reise": {
+    "ja": 16,
+    "heute": {
+     "gefunden": {
+      "wert": 0.375,
+      "von": 16,
+      "zahl": 6,
+      "intervall": [
+       0.0,
+       1.0
+      ]
+     },
+     "falsch": {
+      "wert": 0.0005,
+      "von": 1974,
+      "zahl": 1,
+      "intervall": [
+       0.0,
+       0.002
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 0.8571,
+      "von": 7,
+      "zahl": 6,
+      "intervall": [
+       0.25,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 0.75,
+      "von": 8,
+      "zahl": 6,
+      "intervall": [
+       0.0,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      6,
+      1,
+      1
+     ]
+    },
+    "neu": {
+     "gefunden": {
+      "wert": 0.6875,
+      "von": 16,
+      "zahl": 11,
+      "intervall": [
+       0.4286,
+       1.0
+      ]
+     },
+     "falsch": {
+      "wert": 0.001,
+      "von": 1974,
+      "zahl": 2,
+      "intervall": [
+       0.0,
+       0.0031
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 0.8462,
+      "von": 13,
+      "zahl": 11,
+      "intervall": [
+       0.4,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 0.7857,
+      "von": 14,
+      "zahl": 11,
+      "intervall": [
+       0.3333,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      11,
+      1,
+      2
+     ]
+    },
+    "fremd": {
+     "seen": 0,
+     "sonne": 0,
+     "essen": 0,
+     "zug": 0,
+     "hund": 0,
+     "katze": 0,
+     "pferd": 0,
+     "vogel": 1,
+     "motorrad": 0,
+     "fahrrad": 0
+    }
+   },
+   "selten": {
+    "ja": 50,
+    "heute": {
+     "gefunden": {
+      "wert": 0.84,
+      "von": 50,
+      "zahl": 42,
+      "intervall": [
+       0.6818,
+       0.9592
+      ]
+     },
+     "falsch": {
+      "wert": 0.0,
+      "von": 488,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 1.0,
+      "von": 42,
+      "zahl": 42,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 0.9767,
+      "von": 43,
+      "zahl": 42,
+      "intervall": [
+       0.8958,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      42,
+      1,
+      0
+     ]
+    },
+    "neu": {
+     "gefunden": {
+      "wert": 1.0,
+      "von": 50,
+      "zahl": 50,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "falsch": {
+      "wert": 0.0,
+      "von": 488,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 1.0,
+      "von": 50,
+      "zahl": 50,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 0.9434,
+      "von": 53,
+      "zahl": 50,
+      "intervall": [
+       0.8448,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      50,
+      3,
+      0
+     ]
+    },
+    "fremd": {
+     "seen": 0,
+     "sonne": 0,
+     "essen": 0,
+     "zug": 0,
+     "hund": 0,
+     "katze": 0,
+     "pferd": 0,
+     "vogel": 0,
+     "motorrad": 0,
+     "fahrrad": 0
+    }
+   },
+   "ja": 66,
+   "gewinn": {
+    "wert": 0.197,
+    "intervall": [
+     0.0702,
+     0.3194
+    ]
+   },
+   "urteil": "umstellen",
+   "dagegen": []
+  },
+  "zug": {
+   "reise": {
+    "ja": 13,
+    "heute": {
+     "gefunden": {
+      "wert": 0.2308,
+      "von": 13,
+      "zahl": 3,
+      "intervall": [
+       0.0,
+       0.5294
+      ]
+     },
+     "falsch": {
+      "wert": 0.0,
+      "von": 1968,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 1.0,
+      "von": 3,
+      "zahl": 3,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 1.0,
+      "von": 3,
+      "zahl": 3,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      3,
+      0,
+      0
+     ]
+    },
+    "neu": {
+     "gefunden": {
+      "wert": 0.6154,
+      "von": 13,
+      "zahl": 8,
+      "intervall": [
+       0.0,
+       1.0
+      ]
+     },
+     "falsch": {
+      "wert": 0.0,
+      "von": 1968,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 1.0,
+      "von": 8,
+      "zahl": 8,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 0.8,
+      "von": 10,
+      "zahl": 8,
+      "intervall": [
+       0.0,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      8,
+      2,
+      0
+     ]
+    },
+    "fremd": {
+     "seen": 0,
+     "sonne": 0,
+     "essen": 0,
+     "flug": 0,
+     "hund": 0,
+     "katze": 0,
+     "pferd": 0,
+     "vogel": 0,
+     "motorrad": 0,
+     "fahrrad": 0
+    }
+   },
+   "selten": {
+    "ja": 32,
+    "heute": {
+     "gefunden": {
+      "wert": 0.4062,
+      "von": 32,
+      "zahl": 13,
+      "intervall": [
+       0.1818,
+       0.6471
+      ]
+     },
+     "falsch": {
+      "wert": 0.0,
+      "von": 504,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 1.0,
+      "von": 13,
+      "zahl": 13,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 1.0,
+      "von": 13,
+      "zahl": 13,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      13,
+      0,
+      0
+     ]
+    },
+    "neu": {
+     "gefunden": {
+      "wert": 0.8125,
+      "von": 32,
+      "zahl": 26,
+      "intervall": [
+       0.6154,
+       0.9677
+      ]
+     },
+     "falsch": {
+      "wert": 0.0,
+      "von": 504,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 1.0,
+      "von": 26,
+      "zahl": 26,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 1.0,
+      "von": 26,
+      "zahl": 26,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      26,
+      0,
+      0
+     ]
+    },
+    "fremd": {
+     "seen": 0,
+     "sonne": 0,
+     "essen": 0,
+     "flug": 0,
+     "hund": 0,
+     "katze": 0,
+     "pferd": 0,
+     "vogel": 0,
+     "motorrad": 0,
+     "fahrrad": 0
+    }
+   },
+   "ja": 45,
+   "gewinn": {
+    "wert": 0.4,
+    "intervall": [
+     0.2195,
+     0.5946
+    ]
+   },
+   "urteil": "umstellen",
+   "dagegen": []
+  },
+  "hund": {
+   "reise": {
+    "ja": 17,
+    "heute": {
+     "gefunden": {
+      "wert": 0.0,
+      "von": 17,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "falsch": {
+      "wert": 0.0,
+      "von": 1975,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "richtig_im_album": null,
+     "klar_im_album": null,
+     "ja_unklar_nein": [
+      0,
+      0,
+      0
+     ]
+    },
+    "neu": {
+     "gefunden": {
+      "wert": 0.1176,
+      "von": 17,
+      "zahl": 2,
+      "intervall": [
+       0.0,
+       0.4
+      ]
+     },
+     "falsch": {
+      "wert": 0.0,
+      "von": 1975,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 1.0,
+      "von": 2,
+      "zahl": 2,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 1.0,
+      "von": 2,
+      "zahl": 2,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      2,
+      0,
+      0
+     ]
+    },
+    "fremd": {
+     "seen": 0,
+     "sonne": 0,
+     "essen": 0,
+     "flug": 0,
+     "zug": 0,
+     "katze": 0,
+     "pferd": 0,
+     "vogel": 0,
+     "motorrad": 0,
+     "fahrrad": 0
+    }
+   },
+   "selten": {
+    "ja": 52,
+    "heute": {
+     "gefunden": {
+      "wert": 0.2308,
+      "von": 52,
+      "zahl": 12,
+      "intervall": [
+       0.0926,
+       0.3818
+      ]
+     },
+     "falsch": {
+      "wert": 0.0,
+      "von": 488,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 1.0,
+      "von": 12,
+      "zahl": 12,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 1.0,
+      "von": 12,
+      "zahl": 12,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      12,
+      0,
+      0
+     ]
+    },
+    "neu": {
+     "gefunden": {
+      "wert": 0.7885,
+      "von": 52,
+      "zahl": 41,
+      "intervall": [
+       0.625,
+       0.9245
+      ]
+     },
+     "falsch": {
+      "wert": 0.0061,
+      "von": 488,
+      "zahl": 3,
+      "intervall": [
+       0.0,
+       0.0166
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 0.9318,
+      "von": 44,
+      "zahl": 41,
+      "intervall": [
+       0.8158,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 0.9318,
+      "von": 44,
+      "zahl": 41,
+      "intervall": [
+       0.8158,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      41,
+      0,
+      3
+     ]
+    },
+    "fremd": {
+     "seen": 0,
+     "sonne": 0,
+     "essen": 0,
+     "flug": 0,
+     "zug": 0,
+     "katze": 2,
+     "pferd": 0,
+     "vogel": 0,
+     "motorrad": 0,
+     "fahrrad": 0
+    }
+   },
+   "ja": 69,
+   "gewinn": {
+    "wert": 0.4493,
+    "intervall": [
+     0.3038,
+     0.6184
+    ]
+   },
+   "urteil": "umstellen",
+   "dagegen": []
+  },
+  "katze": {
+   "reise": {
+    "ja": 9,
+    "heute": {
+     "gefunden": {
+      "wert": 0.4444,
+      "von": 9,
+      "zahl": 4,
+      "intervall": [
+       0.0,
+       1.0
+      ]
+     },
+     "falsch": {
+      "wert": 0.0,
+      "von": 1987,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 1.0,
+      "von": 4,
+      "zahl": 4,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 1.0,
+      "von": 4,
+      "zahl": 4,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      4,
+      0,
+      0
+     ]
+    },
+    "neu": {
+     "gefunden": {
+      "wert": 0.6667,
+      "von": 9,
+      "zahl": 6,
+      "intervall": [
+       0.3333,
+       1.0
+      ]
+     },
+     "falsch": {
+      "wert": 0.0005,
+      "von": 1987,
+      "zahl": 1,
+      "intervall": [
+       0.0,
+       0.002
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 0.8571,
+      "von": 7,
+      "zahl": 6,
+      "intervall": [
+       0.0,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 0.8571,
+      "von": 7,
+      "zahl": 6,
+      "intervall": [
+       0.0,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      6,
+      0,
+      1
+     ]
+    },
+    "fremd": {
+     "seen": 0,
+     "sonne": 0,
+     "essen": 0,
+     "flug": 0,
+     "zug": 0,
+     "hund": 0,
+     "pferd": 0,
+     "vogel": 0,
+     "motorrad": 0,
+     "fahrrad": 0
+    }
+   },
+   "selten": {
+    "ja": 44,
+    "heute": {
+     "gefunden": {
+      "wert": 0.2955,
+      "von": 44,
+      "zahl": 13,
+      "intervall": [
+       0.125,
+       0.4878
+      ]
+     },
+     "falsch": {
+      "wert": 0.0,
+      "von": 493,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 1.0,
+      "von": 13,
+      "zahl": 13,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 1.0,
+      "von": 13,
+      "zahl": 13,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      13,
+      0,
+      0
+     ]
+    },
+    "neu": {
+     "gefunden": {
+      "wert": 0.8182,
+      "von": 44,
+      "zahl": 36,
+      "intervall": [
+       0.6571,
+       0.9524
+      ]
+     },
+     "falsch": {
+      "wert": 0.0,
+      "von": 493,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 1.0,
+      "von": 36,
+      "zahl": 36,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 1.0,
+      "von": 36,
+      "zahl": 36,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      36,
+      0,
+      0
+     ]
+    },
+    "fremd": {
+     "seen": 0,
+     "sonne": 0,
+     "essen": 0,
+     "flug": 0,
+     "zug": 0,
+     "hund": 0,
+     "pferd": 0,
+     "vogel": 0,
+     "motorrad": 0,
+     "fahrrad": 0
+    }
+   },
+   "ja": 53,
+   "gewinn": {
+    "wert": 0.4717,
+    "intervall": [
+     0.2909,
+     0.6667
+    ]
+   },
+   "urteil": "umstellen",
+   "dagegen": []
+  },
+  "pferd": {
+   "reise": {
+    "ja": 5,
+    "heute": {
+     "gefunden": {
+      "wert": 0.6,
+      "von": 5,
+      "zahl": 3,
+      "intervall": [
+       0.0,
+       1.0
+      ]
+     },
+     "falsch": {
+      "wert": 0.0,
+      "von": 1991,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 1.0,
+      "von": 3,
+      "zahl": 3,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 1.0,
+      "von": 3,
+      "zahl": 3,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      3,
+      0,
+      0
+     ]
+    },
+    "neu": {
+     "gefunden": {
+      "wert": 0.6,
+      "von": 5,
+      "zahl": 3,
+      "intervall": [
+       0.0,
+       1.0
+      ]
+     },
+     "falsch": {
+      "wert": 0.0005,
+      "von": 1991,
+      "zahl": 1,
+      "intervall": [
+       0.0,
+       0.002
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 0.75,
+      "von": 4,
+      "zahl": 3,
+      "intervall": [
+       0.0,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 0.75,
+      "von": 4,
+      "zahl": 3,
+      "intervall": [
+       0.0,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      3,
+      0,
+      1
+     ]
+    },
+    "fremd": {
+     "seen": 0,
+     "sonne": 0,
+     "essen": 0,
+     "flug": 0,
+     "zug": 0,
+     "hund": 0,
+     "katze": 0,
+     "vogel": 0,
+     "motorrad": 0,
+     "fahrrad": 0
+    }
+   },
+   "selten": {
+    "ja": 48,
+    "heute": {
+     "gefunden": {
+      "wert": 0.6875,
+      "von": 48,
+      "zahl": 33,
+      "intervall": [
+       0.5,
+       0.8667
+      ]
+     },
+     "falsch": {
+      "wert": 0.0,
+      "von": 492,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 1.0,
+      "von": 33,
+      "zahl": 33,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 1.0,
+      "von": 33,
+      "zahl": 33,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      33,
+      0,
+      0
+     ]
+    },
+    "neu": {
+     "gefunden": {
+      "wert": 0.9167,
+      "von": 48,
+      "zahl": 44,
+      "intervall": [
+       0.7941,
+       1.0
+      ]
+     },
+     "falsch": {
+      "wert": 0.0,
+      "von": 492,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 1.0,
+      "von": 44,
+      "zahl": 44,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 0.9778,
+      "von": 45,
+      "zahl": 44,
+      "intervall": [
+       0.9,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      44,
+      1,
+      0
+     ]
+    },
+    "fremd": {
+     "seen": 0,
+     "sonne": 0,
+     "essen": 0,
+     "flug": 0,
+     "zug": 0,
+     "hund": 0,
+     "katze": 0,
+     "vogel": 0,
+     "motorrad": 0,
+     "fahrrad": 0
+    }
+   },
+   "ja": 53,
+   "gewinn": {
+    "wert": 0.2075,
+    "intervall": [
+     0.0667,
+     0.3696
+    ]
+   },
+   "urteil": "umstellen",
+   "dagegen": []
+  },
+  "vogel": {
+   "reise": {
+    "ja": 29,
+    "heute": {
+     "gefunden": {
+      "wert": 0.2414,
+      "von": 29,
+      "zahl": 7,
+      "intervall": [
+       0.0,
+       0.56
+      ]
+     },
+     "falsch": {
+      "wert": 0.0,
+      "von": 1960,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 1.0,
+      "von": 7,
+      "zahl": 7,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 1.0,
+      "von": 7,
+      "zahl": 7,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      7,
+      0,
+      0
+     ]
+    },
+    "neu": {
+     "gefunden": {
+      "wert": 0.6552,
+      "von": 29,
+      "zahl": 19,
+      "intervall": [
+       0.3704,
+       0.875
+      ]
+     },
+     "falsch": {
+      "wert": 0.0026,
+      "von": 1960,
+      "zahl": 5,
+      "intervall": [
+       0.0,
+       0.0056
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 0.7917,
+      "von": 24,
+      "zahl": 19,
+      "intervall": [
+       0.5,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 0.7917,
+      "von": 24,
+      "zahl": 19,
+      "intervall": [
+       0.5,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      19,
+      0,
+      5
+     ]
+    },
+    "fremd": {
+     "seen": 0,
+     "sonne": 0,
+     "essen": 0,
+     "flug": 0,
+     "zug": 0,
+     "hund": 0,
+     "katze": 0,
+     "pferd": 0,
+     "motorrad": 0,
+     "fahrrad": 0
+    }
+   },
+   "selten": {
+    "ja": 51,
+    "heute": {
+     "gefunden": {
+      "wert": 0.4118,
+      "von": 51,
+      "zahl": 21,
+      "intervall": [
+       0.2308,
+       0.5965
+      ]
+     },
+     "falsch": {
+      "wert": 0.0,
+      "von": 488,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 1.0,
+      "von": 21,
+      "zahl": 21,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 1.0,
+      "von": 21,
+      "zahl": 21,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      21,
+      0,
+      0
+     ]
+    },
+    "neu": {
+     "gefunden": {
+      "wert": 0.8627,
+      "von": 51,
+      "zahl": 44,
+      "intervall": [
+       0.7234,
+       0.9744
+      ]
+     },
+     "falsch": {
+      "wert": 0.002,
+      "von": 488,
+      "zahl": 1,
+      "intervall": [
+       0.0,
+       0.0085
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 0.9778,
+      "von": 45,
+      "zahl": 44,
+      "intervall": [
+       0.9,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 0.9778,
+      "von": 45,
+      "zahl": 44,
+      "intervall": [
+       0.9,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      44,
+      0,
+      1
+     ]
+    },
+    "fremd": {
+     "seen": 0,
+     "sonne": 0,
+     "essen": 0,
+     "flug": 0,
+     "zug": 0,
+     "hund": 0,
+     "katze": 0,
+     "pferd": 0,
+     "motorrad": 0,
+     "fahrrad": 0
+    }
+   },
+   "ja": 80,
+   "gewinn": {
+    "wert": 0.4375,
+    "intervall": [
+     0.2877,
+     0.5915
+    ]
+   },
+   "urteil": "bleibt wie heute",
+   "dagegen": [
+    "zu viele falsche Fotos"
+   ]
+  },
+  "auto": {
+   "reise": {
+    "ja": 61,
+    "heute": {
+     "gefunden": {
+      "wert": 0.1967,
+      "von": 61,
+      "zahl": 12,
+      "intervall": [
+       0.0517,
+       0.3585
+      ]
+     },
+     "falsch": {
+      "wert": 0.0,
+      "von": 1835,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 1.0,
+      "von": 12,
+      "zahl": 12,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 0.8,
+      "von": 15,
+      "zahl": 12,
+      "intervall": [
+       0.375,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      12,
+      3,
+      0
+     ]
+    },
+    "neu": {
+     "gefunden": {
+      "wert": 0.7049,
+      "von": 61,
+      "zahl": 43,
+      "intervall": [
+       0.493,
+       0.8929
+      ]
+     },
+     "falsch": {
+      "wert": 0.0,
+      "von": 1835,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 1.0,
+      "von": 43,
+      "zahl": 43,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 0.6418,
+      "von": 67,
+      "zahl": 43,
+      "intervall": [
+       0.4182,
+       0.8226
+      ]
+     },
+     "ja_unklar_nein": [
+      43,
+      24,
+      0
+     ]
+    },
+    "fremd": {
+     "seen": 0,
+     "sonne": 0,
+     "essen": 0,
+     "flug": 0,
+     "zug": 0,
+     "hund": 0,
+     "katze": 0,
+     "pferd": 0,
+     "vogel": 0,
+     "motorrad": 0,
+     "fahrrad": 0
+    }
+   },
+   "selten": {
+    "ja": 14,
+    "heute": {
+     "gefunden": {
+      "wert": 0.2857,
+      "von": 14,
+      "zahl": 4,
+      "intervall": [
+       0.0,
+       0.6429
+      ]
+     },
+     "falsch": {
+      "wert": 0.0,
+      "von": 507,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 1.0,
+      "von": 4,
+      "zahl": 4,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 0.8,
+      "von": 5,
+      "zahl": 4,
+      "intervall": [
+       0.0,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      4,
+      1,
+      0
+     ]
+    },
+    "neu": {
+     "gefunden": {
+      "wert": 0.7143,
+      "von": 14,
+      "zahl": 10,
+      "intervall": [
+       0.3636,
+       1.0
+      ]
+     },
+     "falsch": {
+      "wert": 0.0,
+      "von": 507,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 1.0,
+      "von": 10,
+      "zahl": 10,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 0.625,
+      "von": 16,
+      "zahl": 10,
+      "intervall": [
+       0.2727,
+       0.9231
+      ]
+     },
+     "ja_unklar_nein": [
+      10,
+      6,
+      0
+     ]
+    },
+    "fremd": {
+     "seen": 0,
+     "sonne": 0,
+     "essen": 0,
+     "flug": 0,
+     "zug": 0,
+     "hund": 0,
+     "katze": 0,
+     "pferd": 0,
+     "vogel": 0,
+     "motorrad": 0,
+     "fahrrad": 0
+    }
+   },
+   "ja": 61,
+   "gewinn": {
+    "wert": 0.5082,
+    "intervall": [
+     0.3191,
+     0.6909
+    ]
+   },
+   "urteil": "umstellen",
+   "dagegen": []
+  },
+  "motorrad": {
+   "reise": {
+    "ja": 5,
+    "heute": {
+     "gefunden": {
+      "wert": 0.0,
+      "von": 5,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "falsch": {
+      "wert": 0.0,
+      "von": 1982,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "richtig_im_album": null,
+     "klar_im_album": null,
+     "ja_unklar_nein": [
+      0,
+      0,
+      0
+     ]
+    },
+    "neu": {
+     "gefunden": {
+      "wert": 0.6,
+      "von": 5,
+      "zahl": 3,
+      "intervall": [
+       0.0,
+       1.0
+      ]
+     },
+     "falsch": {
+      "wert": 0.0,
+      "von": 1982,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 1.0,
+      "von": 3,
+      "zahl": 3,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 0.5,
+      "von": 6,
+      "zahl": 3,
+      "intervall": [
+       0.0,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      3,
+      3,
+      0
+     ]
+    },
+    "fremd": {
+     "seen": 0,
+     "sonne": 0,
+     "essen": 0,
+     "flug": 0,
+     "zug": 0,
+     "hund": 0,
+     "katze": 0,
+     "pferd": 0,
+     "vogel": 0,
+     "fahrrad": 0
+    }
+   },
+   "selten": {
+    "ja": 44,
+    "heute": {
+     "gefunden": {
+      "wert": 0.1818,
+      "von": 44,
+      "zahl": 8,
+      "intervall": [
+       0.0476,
+       0.3462
+      ]
+     },
+     "falsch": {
+      "wert": 0.0,
+      "von": 490,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 1.0,
+      "von": 8,
+      "zahl": 8,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 1.0,
+      "von": 8,
+      "zahl": 8,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      8,
+      0,
+      0
+     ]
+    },
+    "neu": {
+     "gefunden": {
+      "wert": 0.9091,
+      "von": 44,
+      "zahl": 40,
+      "intervall": [
+       0.7778,
+       1.0
+      ]
+     },
+     "falsch": {
+      "wert": 0.002,
+      "von": 490,
+      "zahl": 1,
+      "intervall": [
+       0.0,
+       0.0083
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 0.9756,
+      "von": 41,
+      "zahl": 40,
+      "intervall": [
+       0.8947,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 0.9524,
+      "von": 42,
+      "zahl": 40,
+      "intervall": [
+       0.8485,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      40,
+      1,
+      1
+     ]
+    },
+    "fremd": {
+     "seen": 0,
+     "sonne": 0,
+     "essen": 0,
+     "flug": 0,
+     "zug": 0,
+     "hund": 0,
+     "katze": 0,
+     "pferd": 0,
+     "vogel": 0,
+     "fahrrad": 0
+    }
+   },
+   "ja": 49,
+   "gewinn": {
+    "wert": 0.7143,
+    "intervall": [
+     0.5333,
+     0.875
+    ]
+   },
+   "urteil": "umstellen",
+   "dagegen": []
+  },
+  "fahrrad": {
+   "reise": {
+    "ja": 8,
+    "heute": {
+     "gefunden": {
+      "wert": 0.5,
+      "von": 8,
+      "zahl": 4,
+      "intervall": [
+       0.0,
+       1.0
+      ]
+     },
+     "falsch": {
+      "wert": 0.0,
+      "von": 1975,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 1.0,
+      "von": 4,
+      "zahl": 4,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 0.8,
+      "von": 5,
+      "zahl": 4,
+      "intervall": [
+       0.0,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      4,
+      1,
+      0
+     ]
+    },
+    "neu": {
+     "gefunden": {
+      "wert": 0.875,
+      "von": 8,
+      "zahl": 7,
+      "intervall": [
+       0.4,
+       1.0
+      ]
+     },
+     "falsch": {
+      "wert": 0.0,
+      "von": 1975,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 1.0,
+      "von": 7,
+      "zahl": 7,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 0.5833,
+      "von": 12,
+      "zahl": 7,
+      "intervall": [
+       0.1667,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      7,
+      5,
+      0
+     ]
+    },
+    "fremd": {
+     "seen": 0,
+     "sonne": 0,
+     "essen": 0,
+     "flug": 0,
+     "zug": 0,
+     "hund": 0,
+     "katze": 0,
+     "pferd": 0,
+     "vogel": 0,
+     "motorrad": 0
+    }
+   },
+   "selten": {
+    "ja": 40,
+    "heute": {
+     "gefunden": {
+      "wert": 0.425,
+      "von": 40,
+      "zahl": 17,
+      "intervall": [
+       0.2222,
+       0.625
+      ]
+     },
+     "falsch": {
+      "wert": 0.0,
+      "von": 491,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 1.0,
+      "von": 17,
+      "zahl": 17,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 0.9444,
+      "von": 18,
+      "zahl": 17,
+      "intervall": [
+       0.7333,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      17,
+      1,
+      0
+     ]
+    },
+    "neu": {
+     "gefunden": {
+      "wert": 0.925,
+      "von": 40,
+      "zahl": 37,
+      "intervall": [
+       0.7931,
+       1.0
+      ]
+     },
+     "falsch": {
+      "wert": 0.002,
+      "von": 491,
+      "zahl": 1,
+      "intervall": [
+       0.0,
+       0.0085
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 0.9737,
+      "von": 38,
+      "zahl": 37,
+      "intervall": [
+       0.8788,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 0.881,
+      "von": 42,
+      "zahl": 37,
+      "intervall": [
+       0.7368,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      37,
+      4,
+      1
+     ]
+    },
+    "fremd": {
+     "seen": 0,
+     "sonne": 0,
+     "essen": 0,
+     "flug": 0,
+     "zug": 0,
+     "hund": 0,
+     "katze": 0,
+     "pferd": 0,
+     "vogel": 0,
+     "motorrad": 0
+    }
+   },
+   "ja": 48,
+   "gewinn": {
+    "wert": 0.4792,
+    "intervall": [
+     0.2917,
+     0.6735
+    ]
+   },
+   "urteil": "umstellen",
+   "dagegen": []
+  },
+  "blumen": {
+   "reise": {
+    "ja": 40,
+    "heute": {
+     "gefunden": {
+      "wert": 0.075,
+      "von": 40,
+      "zahl": 3,
+      "intervall": [
+       0.0,
+       0.2069
+      ]
+     },
+     "falsch": {
+      "wert": 0.0,
+      "von": 1897,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 1.0,
+      "von": 3,
+      "zahl": 3,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 1.0,
+      "von": 3,
+      "zahl": 3,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      3,
+      0,
+      0
+     ]
+    },
+    "neu": {
+     "gefunden": {
+      "wert": 0.475,
+      "von": 40,
+      "zahl": 19,
+      "intervall": [
+       0.2581,
+       0.6667
+      ]
+     },
+     "falsch": {
+      "wert": 0.0021,
+      "von": 1897,
+      "zahl": 4,
+      "intervall": [
+       0.0,
+       0.0053
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 0.8261,
+      "von": 23,
+      "zahl": 19,
+      "intervall": [
+       0.5714,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 0.6786,
+      "von": 28,
+      "zahl": 19,
+      "intervall": [
+       0.4,
+       0.8929
+      ]
+     },
+     "ja_unklar_nein": [
+      19,
+      5,
+      4
+     ]
+    },
+    "fremd": {
+     "seen": 0,
+     "sonne": 0,
+     "essen": 0,
+     "flug": 0,
+     "zug": 0,
+     "hund": 0,
+     "katze": 0,
+     "pferd": 0,
+     "vogel": 0,
+     "motorrad": 0,
+     "fahrrad": 0
+    }
+   },
+   "selten": {
+    "ja": 3,
+    "heute": {
+     "gefunden": {
+      "wert": 0.3333,
+      "von": 3,
+      "zahl": 1,
+      "intervall": [
+       0.0,
+       1.0
+      ]
+     },
+     "falsch": {
+      "wert": 0.0,
+      "von": 529,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 1.0,
+      "von": 1,
+      "zahl": 1,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 1.0,
+      "von": 1,
+      "zahl": 1,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      1,
+      0,
+      0
+     ]
+    },
+    "neu": {
+     "gefunden": {
+      "wert": 0.6667,
+      "von": 3,
+      "zahl": 2,
+      "intervall": [
+       0.0,
+       1.0
+      ]
+     },
+     "falsch": {
+      "wert": 0.0,
+      "von": 529,
+      "zahl": 0,
+      "intervall": [
+       0.0,
+       0.0
+      ]
+     },
+     "richtig_im_album": {
+      "wert": 1.0,
+      "von": 2,
+      "zahl": 2,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "klar_im_album": {
+      "wert": 1.0,
+      "von": 2,
+      "zahl": 2,
+      "intervall": [
+       1.0,
+       1.0
+      ]
+     },
+     "ja_unklar_nein": [
+      2,
+      0,
+      0
+     ]
+    },
+    "fremd": {
+     "seen": 0,
+     "sonne": 0,
+     "essen": 0,
+     "flug": 0,
+     "zug": 0,
+     "hund": 0,
+     "katze": 0,
+     "pferd": 0,
+     "vogel": 0,
+     "motorrad": 0,
+     "fahrrad": 0
+    }
+   },
+   "ja": 40,
+   "gewinn": {
+    "wert": 0.4,
+    "intervall": [
+     0.1667,
+     0.6098
+    ]
+   },
+   "urteil": "bleibt wie heute",
+   "dagegen": [
+    "zu wenige richtige im Album"
+   ]
+  }
+ },
+ "stoerer": {
+  "heute": {
+   "gefunden": {
+    "wert": 0.6139,
+    "von": 101,
+    "zahl": 62,
+    "intervall": [
+     0.4773,
+     0.7395
+    ]
+   },
+   "falsch": {
+    "wert": 0.06,
+    "von": 1716,
+    "zahl": 103,
+    "intervall": [
+     0.0417,
+     0.0813
+    ]
+   },
+   "richtig_im_album": {
+    "wert": 0.3758,
+    "von": 165,
+    "zahl": 62,
+    "intervall": [
+     0.2606,
+     0.4908
+    ]
+   },
+   "klar_im_album": {
+    "wert": 0.2995,
+    "von": 207,
+    "zahl": 62,
+    "intervall": [
+     0.2057,
+     0.399
+    ]
+   },
+   "ja_unklar_nein": [
+    62,
+    42,
+    103
+   ]
+  },
+  "neu": {
+   "gefunden": {
+    "wert": 0.7426,
+    "von": 101,
+    "zahl": 75,
+    "intervall": [
+     0.6322,
+     0.8471
+    ]
+   },
+   "falsch": {
+    "wert": 0.0245,
+    "von": 1716,
+    "zahl": 42,
+    "intervall": [
+     0.0144,
+     0.0364
+    ]
+   },
+   "richtig_im_album": {
+    "wert": 0.641,
+    "von": 117,
+    "zahl": 75,
+    "intervall": [
+     0.5149,
+     0.7614
+    ]
+   },
+   "klar_im_album": {
+    "wert": 0.4213,
+    "von": 178,
+    "zahl": 75,
+    "intervall": [
+     0.32,
+     0.5256
+    ]
+   },
+   "ja_unklar_nein": [
+    75,
+    61,
+    42
+   ]
+  },
+  "arten": {
+   "beleg": [
+    0,
+    0,
+    0
+   ],
+   "ticket": [
+    1,
+    1,
+    1
+   ],
+   "karte": [
+    0,
+    1,
+    2
+   ],
+   "dokument": [
+    19,
+    18,
+    21
+   ],
+   "schild": [
+    43,
+    56,
+    78
+   ]
+  },
+  "mehr_erkannt": {
+   "wert": 0.1287,
+   "intervall": [
+    0.0088,
+    0.266
+   ]
+  },
+  "weniger_gute_verloren": {
+   "wert": 0.0355,
+   "intervall": [
+    0.0176,
+    0.0558
+   ]
+  },
+  "urteil": "umstellen",
+  "dagegen": []
+ }
+}

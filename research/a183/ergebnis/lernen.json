@@ -1,0 +1,5468 @@
+{
+ "guete": {
+  "(0.0, 0.0)": 0.814521435222431,
+  "(1.0, 0.0)": 0.818416544720914,
+  "(3.0, 0.0)": 0.8126795028305998,
+  "(0.0, 2.5)": 0.8277076845982811,
+  "(1.0, 2.5)": 0.8283979602385596,
+  "(3.0, 2.5)": 0.8219482729226446
+ },
+ "alben": [
+  {
+   "motiv": "meer",
+   "zutat": [
+    0.0,
+    2.5
+   ],
+   "ja": 232,
+   "guete": 0.9192324326698569,
+   "schwelle": 1.558088779449463,
+   "neu": {
+    "gefunden": 0.7155172413793104,
+    "ja_unklar_nein": [
+     166,
+     18,
+     5
+    ],
+    "falsch_je_1000": 1.9778481012658229,
+    "alltag_gefunden": 0.7167590027700831,
+    "alltag_falsch_je_1000": 0.3138075313807531,
+    "verwandt": [
+     "berge",
+     0.0019120458891013384
+    ]
+   },
+   "heute": {
+    "gefunden": 0.31896551724137934,
+    "ja_unklar_nein": [
+     74,
+     2,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.19598337950138503,
+    "alltag_falsch_je_1000": 0.0697350069735007,
+    "verwandt": [
+     "berge",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "berge",
+   "zutat": [
+    0.0,
+    2.5
+   ],
+   "ja": 207,
+   "guete": 0.9546180179091215,
+   "schwelle": 0.8606805801391602,
+   "neu": {
+    "gefunden": 0.7101449275362319,
+    "ja_unklar_nein": [
+     147,
+     25,
+     5
+    ],
+    "falsch_je_1000": 1.9638648860958365,
+    "alltag_gefunden": 0.46272855133614627,
+    "alltag_falsch_je_1000": 1.471393375307966,
+    "verwandt": [
+     "boote",
+     0.003236245954692557
+    ]
+   },
+   "heute": {
+    "gefunden": 0.2753623188405797,
+    "ja_unklar_nein": [
+     57,
+     23,
+     3
+    ],
+    "falsch_je_1000": 1.178318931657502,
+    "alltag_gefunden": 0.14627285513361463,
+    "alltag_falsch_je_1000": 0.10265535176567205,
+    "verwandt": [
+     "zug",
+     0.0012062726176115801
+    ]
+   }
+  },
+  {
+   "motiv": "seen",
+   "zutat": [
+    0.0,
+    2.5
+   ],
+   "ja": 42,
+   "guete": 0.5297434502797744,
+   "schwelle": 0.9748392105102539,
+   "neu": {
+    "gefunden": 0.023809523809523808,
+    "ja_unklar_nein": [
+     1,
+     5,
+     2
+    ],
+    "falsch_je_1000": 0.731528895391368,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   },
+   "heute": {
+    "gefunden": 0.23809523809523808,
+    "ja_unklar_nein": [
+     10,
+     9,
+     4
+    ],
+    "falsch_je_1000": 1.463057790782736,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   }
+  },
+  {
+   "motiv": "wald",
+   "zutat": [
+    0.0,
+    2.5
+   ],
+   "ja": 118,
+   "guete": 0.756425322914828,
+   "schwelle": 0.5847411155700684,
+   "neu": {
+    "gefunden": 0.4661016949152542,
+    "ja_unklar_nein": [
+     55,
+     25,
+     5
+    ],
+    "falsch_je_1000": 1.89897455374098,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   },
+   "heute": {
+    "gefunden": 0.01694915254237288,
+    "ja_unklar_nein": [
+     2,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   }
+  },
+  {
+   "motiv": "sonne",
+   "zutat": [
+    0.0,
+    2.5
+   ],
+   "ja": 51,
+   "guete": 0.9586054047117216,
+   "schwelle": -0.5612678527832031,
+   "neu": {
+    "gefunden": 0.9215686274509803,
+    "ja_unklar_nein": [
+     47,
+     5,
+     2
+    ],
+    "falsch_je_1000": 0.7017543859649122,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   },
+   "heute": {
+    "gefunden": 0.37254901960784315,
+    "ja_unklar_nein": [
+     19,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   }
+  },
+  {
+   "motiv": "sehen",
+   "zutat": [
+    0.0,
+    2.5
+   ],
+   "ja": 343,
+   "guete": 0.8569811168264865,
+   "schwelle": 1.7530021667480469,
+   "neu": {
+    "gefunden": 0.42565597667638483,
+    "ja_unklar_nein": [
+     146,
+     22,
+     4
+    ],
+    "falsch_je_1000": 1.6941973739940703,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   },
+   "heute": {
+    "gefunden": 0.11661807580174927,
+    "ja_unklar_nein": [
+     40,
+     9,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   }
+  },
+  {
+   "motiv": "archi",
+   "zutat": [
+    0.0,
+    2.5
+   ],
+   "ja": 593,
+   "guete": 0.949404130392876,
+   "schwelle": 1.79288649559021,
+   "neu": {
+    "gefunden": 0.6020236087689713,
+    "ja_unklar_nein": [
+     357,
+     44,
+     3
+    ],
+    "falsch_je_1000": 1.5090543259557343,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   },
+   "heute": {
+    "gefunden": 0.045531197301854974,
+    "ja_unklar_nein": [
+     27,
+     1,
+     2
+    ],
+    "falsch_je_1000": 1.006036217303823,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   }
+  },
+  {
+   "motiv": "kunst",
+   "zutat": [
+    0.0,
+    2.5
+   ],
+   "ja": 141,
+   "guete": 0.7406088708818143,
+   "schwelle": 1.0867574214935303,
+   "neu": {
+    "gefunden": 0.3262411347517731,
+    "ja_unklar_nein": [
+     46,
+     7,
+     5
+    ],
+    "falsch_je_1000": 1.8882175226586104,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   },
+   "heute": {
+    "gefunden": 0.2907801418439716,
+    "ja_unklar_nein": [
+     41,
+     11,
+     17
+    ],
+    "falsch_je_1000": 6.419939577039275,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   }
+  },
+  {
+   "motiv": "essen",
+   "zutat": [
+    0.0,
+    2.5
+   ],
+   "ja": 45,
+   "guete": 0.8704398087878836,
+   "schwelle": -0.08075594902038574,
+   "neu": {
+    "gefunden": 0.6,
+    "ja_unklar_nein": [
+     27,
+     1,
+     2
+    ],
+    "falsch_je_1000": 0.6946856547412296,
+    "alltag_gefunden": 0.8518518518518519,
+    "alltag_falsch_je_1000": 1.3130252100840336,
+    "verwandt": [
+     "blumen",
+     0.004878048780487805
+    ]
+   },
+   "heute": {
+    "gefunden": 0.08888888888888889,
+    "ja_unklar_nein": [
+     4,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.18619989852866564,
+    "alltag_falsch_je_1000": 0.15006002400960383,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "boote",
+   "zutat": [
+    0.0,
+    2.5
+   ],
+   "ja": 86,
+   "guete": 0.8101869732572661,
+   "schwelle": -0.5339946746826172,
+   "neu": {
+    "gefunden": 0.7558139534883721,
+    "ja_unklar_nein": [
+     65,
+     5,
+     5
+    ],
+    "falsch_je_1000": 1.779359430604982,
+    "alltag_gefunden": 0.700228832951945,
+    "alltag_falsch_je_1000": 0.6405739542630197,
+    "verwandt": [
+     "meer",
+     0.011527377521613832
+    ]
+   },
+   "heute": {
+    "gefunden": 0.08139534883720931,
+    "ja_unklar_nein": [
+     7,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.07551487414187644,
+    "alltag_falsch_je_1000": 0.0,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "flug",
+   "zutat": [
+    0.0,
+    2.5
+   ],
+   "ja": 17,
+   "guete": 0.9383491743681835,
+   "schwelle": -1.474562644958496,
+   "neu": {
+    "gefunden": 0.9411764705882353,
+    "ja_unklar_nein": [
+     16,
+     3,
+     2
+    ],
+    "falsch_je_1000": 0.6846970215679561,
+    "alltag_gefunden": 0.9575835475578406,
+    "alltag_falsch_je_1000": 0.7731460601765351,
+    "verwandt": [
+     "boote",
+     0.004618937644341801
+    ]
+   },
+   "heute": {
+    "gefunden": 0.7058823529411765,
+    "ja_unklar_nein": [
+     12,
+     0,
+     1
+    ],
+    "falsch_je_1000": 0.34234851078397804,
+    "alltag_gefunden": 0.7416452442159382,
+    "alltag_falsch_je_1000": 0.19328651504413377,
+    "verwandt": [
+     "berge",
+     0.0031645569620253164
+    ]
+   }
+  },
+  {
+   "motiv": "zug",
+   "zutat": [
+    0.0,
+    2.5
+   ],
+   "ja": 36,
+   "guete": 0.8802599322024599,
+   "schwelle": 1.2290329933166504,
+   "neu": {
+    "gefunden": 0.7222222222222222,
+    "ja_unklar_nein": [
+     26,
+     8,
+     2
+    ],
+    "falsch_je_1000": 0.6954102920723226,
+    "alltag_gefunden": 0.7929240374609782,
+    "alltag_falsch_je_1000": 0.2908103916246607,
+    "verwandt": [
+     "boote",
+     0.002331002331002331
+    ]
+   },
+   "heute": {
+    "gefunden": 0.3333333333333333,
+    "ja_unklar_nein": [
+     12,
+     7,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.37356919875130074,
+    "alltag_falsch_je_1000": 0.06462453147214683,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "hund",
+   "zutat": [
+    0.0,
+    2.5
+   ],
+   "ja": 13,
+   "guete": 0.683453737923719,
+   "schwelle": 1.8473219871520996,
+   "neu": {
+    "gefunden": 0.23076923076923078,
+    "ja_unklar_nein": [
+     3,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.42128935532233885,
+    "alltag_falsch_je_1000": 0.8736450412554603,
+    "verwandt": [
+     "katze",
+     0.01968503937007874
+    ]
+   },
+   "heute": {
+    "gefunden": 0.07692307692307693,
+    "ja_unklar_nein": [
+     1,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.047976011994003,
+    "alltag_falsch_je_1000": 0.03235722375020223,
+    "verwandt": [
+     "katze",
+     0.0013123359580052493
+    ]
+   }
+  },
+  {
+   "motiv": "katze",
+   "zutat": [
+    0.0,
+    2.5
+   ],
+   "ja": 11,
+   "guete": 0.8299476691591569,
+   "schwelle": 1.260866641998291,
+   "neu": {
+    "gefunden": 0.6363636363636364,
+    "ja_unklar_nein": [
+     7,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.8228004956629492,
+    "alltag_falsch_je_1000": 0.6118177427145387,
+    "verwandt": [
+     "hund",
+     0.019543973941368076
+    ]
+   },
+   "heute": {
+    "gefunden": 0.18181818181818182,
+    "ja_unklar_nein": [
+     2,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.3345724907063197,
+    "alltag_falsch_je_1000": 0.09660280148124295,
+    "verwandt": [
+     "hund",
+     0.0016286644951140066
+    ]
+   }
+  },
+  {
+   "motiv": "pferd",
+   "zutat": [
+    0.0,
+    2.5
+   ],
+   "ja": 8,
+   "guete": 0.8418753830634864,
+   "schwelle": 0.48383045196533203,
+   "neu": {
+    "gefunden": 0.75,
+    "ja_unklar_nein": [
+     6,
+     0,
+     1
+    ],
+    "falsch_je_1000": 0.34071550255536626,
+    "alltag_gefunden": 0.828393135725429,
+    "alltag_falsch_je_1000": 0.6413751082320496,
+    "verwandt": [
+     "meer",
+     0.0007199424046076314
+    ]
+   },
+   "heute": {
+    "gefunden": 0.125,
+    "ja_unklar_nein": [
+     1,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.5912636505460218,
+    "alltag_falsch_je_1000": 0.0,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "vogel",
+   "zutat": [
+    0.0,
+    2.5
+   ],
+   "ja": 48,
+   "guete": 0.8225233020932459,
+   "schwelle": -0.3001861572265625,
+   "neu": {
+    "gefunden": 0.7083333333333334,
+    "ja_unklar_nein": [
+     34,
+     1,
+     2
+    ],
+    "falsch_je_1000": 0.6932409012131716,
+    "alltag_gefunden": 0.7395498392282959,
+    "alltag_falsch_je_1000": 0.4166800217955704,
+    "verwandt": [
+     "meer",
+     0.003028009084027252
+    ]
+   },
+   "heute": {
+    "gefunden": 0.3333333333333333,
+    "ja_unklar_nein": [
+     16,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.22186495176848875,
+    "alltag_falsch_je_1000": 0.0,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "auto",
+   "zutat": [
+    0.0,
+    2.5
+   ],
+   "ja": 61,
+   "guete": 0.9309968153785919,
+   "schwelle": 0.1735982894897461,
+   "neu": {
+    "gefunden": 0.7704918032786885,
+    "ja_unklar_nein": [
+     47,
+     30,
+     1
+    ],
+    "falsch_je_1000": 0.36523009495982467,
+    "alltag_gefunden": 0.6644591611479028,
+    "alltag_falsch_je_1000": 0.5452166327420761,
+    "verwandt": [
+     "motorrad",
+     0.01488833746898263
+    ]
+   },
+   "heute": {
+    "gefunden": 0.29508196721311475,
+    "ja_unklar_nein": [
+     18,
+     4,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.11699779249448124,
+    "alltag_falsch_je_1000": 0.0,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "motorrad",
+   "zutat": [
+    0.0,
+    2.5
+   ],
+   "ja": 20,
+   "guete": 0.8189179587063515,
+   "schwelle": -0.646357536315918,
+   "neu": {
+    "gefunden": 0.8,
+    "ja_unklar_nein": [
+     16,
+     0,
+     2
+    ],
+    "falsch_je_1000": 0.6846970215679561,
+    "alltag_gefunden": 0.9071661237785016,
+    "alltag_falsch_je_1000": 0.6090133982947624,
+    "verwandt": [
+     "fahrrad",
+     0.019011406844106463
+    ]
+   },
+   "heute": {
+    "gefunden": 0.2,
+    "ja_unklar_nein": [
+     4,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.18078175895765472,
+    "alltag_falsch_je_1000": 0.0,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "fahrrad",
+   "zutat": [
+    0.0,
+    2.5
+   ],
+   "ja": 32,
+   "guete": 0.9652462243118621,
+   "schwelle": 0.060771942138671875,
+   "neu": {
+    "gefunden": 0.84375,
+    "ja_unklar_nein": [
+     27,
+     2,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.8166089965397924,
+    "alltag_falsch_je_1000": 0.8004354368776615,
+    "verwandt": [
+     "motorrad",
+     0.01950354609929078
+    ]
+   },
+   "heute": {
+    "gefunden": 0.34375,
+    "ja_unklar_nein": [
+     11,
+     2,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.4186851211072664,
+    "alltag_falsch_je_1000": 0.0,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "blumen",
+   "zutat": [
+    0.0,
+    2.5
+   ],
+   "ja": 67,
+   "guete": 0.6604342536741878,
+   "schwelle": -0.21507525444030762,
+   "neu": {
+    "gefunden": 0.417910447761194,
+    "ja_unklar_nein": [
+     28,
+     10,
+     5
+    ],
+    "falsch_je_1000": 1.78826895565093,
+    "alltag_gefunden": 0.4793388429752066,
+    "alltag_falsch_je_1000": 0.329477229462586,
+    "verwandt": [
+     "essen",
+     0.0005577244841048522
+    ]
+   },
+   "heute": {
+    "gefunden": 0.05970149253731343,
+    "ja_unklar_nein": [
+     4,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.0371900826446281,
+    "alltag_falsch_je_1000": 0.0,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  }
+ ],
+ "stoerer": {
+  "heute": {
+   "reise": {
+    "gute_verloren": 0.05419103313840156,
+    "erkannt": {
+     "beleg": [
+      0,
+      0
+     ],
+     "ticket": [
+      2,
+      2
+     ],
+     "karte": [
+      1,
+      1
+     ],
+     "dokument": [
+      26,
+      28
+     ],
+     "schild": [
+      56,
+      110
+     ]
+    }
+   },
+   "sammlung": {
+    "gute_verloren": 0.17647058823529413,
+    "erkannt": {
+     "beleg": [
+      19,
+      20
+     ],
+     "ticket": [
+      56,
+      66
+     ],
+     "karte": [
+      42,
+      61
+     ],
+     "dokument": [
+      332,
+      356
+     ],
+     "schild": [
+      121,
+      271
+     ]
+    }
+   }
+  },
+  "neu": {
+   "reise": {
+    "gute_verloren": 0.019883040935672516,
+    "erkannt": {
+     "beleg": [
+      0,
+      0
+     ],
+     "ticket": [
+      2,
+      2
+     ],
+     "karte": [
+      1,
+      1
+     ],
+     "dokument": [
+      24,
+      28
+     ],
+     "schild": [
+      78,
+      110
+     ]
+    }
+   },
+   "sammlung": {
+    "gute_verloren": 0.06055363321799308,
+    "erkannt": {
+     "beleg": [
+      19,
+      20
+     ],
+     "ticket": [
+      56,
+      66
+     ],
+     "karte": [
+      52,
+      61
+     ],
+     "dokument": [
+      339,
+      356
+     ],
+     "schild": [
+      242,
+      271
+     ]
+    }
+   }
+  }
+ },
+ "alle_zutaten": [
+  {
+   "motiv": "meer",
+   "zutat": [
+    0.0,
+    0.0
+   ],
+   "ja": 232,
+   "guete": 0.917786101672177,
+   "schwelle": 1.2534418106079102,
+   "neu": {
+    "gefunden": 0.7241379310344828,
+    "ja_unklar_nein": [
+     168,
+     23,
+     5
+    ],
+    "falsch_je_1000": 1.9778481012658229,
+    "alltag_gefunden": 0.7333795013850416,
+    "alltag_falsch_je_1000": 0.34867503486750345,
+    "verwandt": [
+     "berge",
+     0.0019120458891013384
+    ]
+   },
+   "heute": {
+    "gefunden": 0.31896551724137934,
+    "ja_unklar_nein": [
+     74,
+     2,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.19598337950138503,
+    "alltag_falsch_je_1000": 0.0697350069735007,
+    "verwandt": [
+     "berge",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "berge",
+   "zutat": [
+    0.0,
+    0.0
+   ],
+   "ja": 207,
+   "guete": 0.9509205316757071,
+   "schwelle": 0.8920297622680664,
+   "neu": {
+    "gefunden": 0.6521739130434783,
+    "ja_unklar_nein": [
+     135,
+     23,
+     5
+    ],
+    "falsch_je_1000": 1.9638648860958365,
+    "alltag_gefunden": 0.44163150492264414,
+    "alltag_falsch_je_1000": 1.4371749247194088,
+    "verwandt": [
+     "boote",
+     0.003236245954692557
+    ]
+   },
+   "heute": {
+    "gefunden": 0.2753623188405797,
+    "ja_unklar_nein": [
+     57,
+     23,
+     3
+    ],
+    "falsch_je_1000": 1.178318931657502,
+    "alltag_gefunden": 0.14627285513361463,
+    "alltag_falsch_je_1000": 0.10265535176567205,
+    "verwandt": [
+     "zug",
+     0.0012062726176115801
+    ]
+   }
+  },
+  {
+   "motiv": "seen",
+   "zutat": [
+    0.0,
+    0.0
+   ],
+   "ja": 42,
+   "guete": 0.5296951947708103,
+   "schwelle": 1.1464152336120605,
+   "neu": {
+    "gefunden": 0.09523809523809523,
+    "ja_unklar_nein": [
+     4,
+     3,
+     2
+    ],
+    "falsch_je_1000": 0.731528895391368,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   },
+   "heute": {
+    "gefunden": 0.23809523809523808,
+    "ja_unklar_nein": [
+     10,
+     9,
+     4
+    ],
+    "falsch_je_1000": 1.463057790782736,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   }
+  },
+  {
+   "motiv": "wald",
+   "zutat": [
+    0.0,
+    0.0
+   ],
+   "ja": 118,
+   "guete": 0.7418187343759313,
+   "schwelle": 0.6507673263549805,
+   "neu": {
+    "gefunden": 0.4915254237288136,
+    "ja_unklar_nein": [
+     58,
+     25,
+     5
+    ],
+    "falsch_je_1000": 1.89897455374098,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   },
+   "heute": {
+    "gefunden": 0.01694915254237288,
+    "ja_unklar_nein": [
+     2,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   }
+  },
+  {
+   "motiv": "sonne",
+   "zutat": [
+    0.0,
+    0.0
+   ],
+   "ja": 51,
+   "guete": 0.9518209545802289,
+   "schwelle": 0.7873492240905762,
+   "neu": {
+    "gefunden": 0.8627450980392157,
+    "ja_unklar_nein": [
+     44,
+     4,
+     2
+    ],
+    "falsch_je_1000": 0.7017543859649122,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   },
+   "heute": {
+    "gefunden": 0.37254901960784315,
+    "ja_unklar_nein": [
+     19,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   }
+  },
+  {
+   "motiv": "sehen",
+   "zutat": [
+    0.0,
+    0.0
+   ],
+   "ja": 343,
+   "guete": 0.8410396494410867,
+   "schwelle": 2.1247472763061523,
+   "neu": {
+    "gefunden": 0.3965014577259475,
+    "ja_unklar_nein": [
+     136,
+     17,
+     4
+    ],
+    "falsch_je_1000": 1.6941973739940703,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   },
+   "heute": {
+    "gefunden": 0.11661807580174927,
+    "ja_unklar_nein": [
+     40,
+     9,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   }
+  },
+  {
+   "motiv": "archi",
+   "zutat": [
+    0.0,
+    0.0
+   ],
+   "ja": 593,
+   "guete": 0.9398386846685217,
+   "schwelle": 1.8727145195007324,
+   "neu": {
+    "gefunden": 0.5784148397976391,
+    "ja_unklar_nein": [
+     343,
+     40,
+     3
+    ],
+    "falsch_je_1000": 1.5090543259557343,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   },
+   "heute": {
+    "gefunden": 0.045531197301854974,
+    "ja_unklar_nein": [
+     27,
+     1,
+     2
+    ],
+    "falsch_je_1000": 1.006036217303823,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   }
+  },
+  {
+   "motiv": "kunst",
+   "zutat": [
+    0.0,
+    0.0
+   ],
+   "ja": 141,
+   "guete": 0.7237635263872614,
+   "schwelle": 1.0051853656768799,
+   "neu": {
+    "gefunden": 0.3971631205673759,
+    "ja_unklar_nein": [
+     56,
+     9,
+     5
+    ],
+    "falsch_je_1000": 1.8882175226586104,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   },
+   "heute": {
+    "gefunden": 0.2907801418439716,
+    "ja_unklar_nein": [
+     41,
+     11,
+     17
+    ],
+    "falsch_je_1000": 6.419939577039275,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   }
+  },
+  {
+   "motiv": "essen",
+   "zutat": [
+    0.0,
+    0.0
+   ],
+   "ja": 45,
+   "guete": 0.8488494811738055,
+   "schwelle": -0.09524226188659668,
+   "neu": {
+    "gefunden": 0.5555555555555556,
+    "ja_unklar_nein": [
+     25,
+     2,
+     2
+    ],
+    "falsch_je_1000": 0.6946856547412296,
+    "alltag_gefunden": 0.8508371385083714,
+    "alltag_falsch_je_1000": 1.3880552220888356,
+    "verwandt": [
+     "blumen",
+     0.004878048780487805
+    ]
+   },
+   "heute": {
+    "gefunden": 0.08888888888888889,
+    "ja_unklar_nein": [
+     4,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.18619989852866564,
+    "alltag_falsch_je_1000": 0.15006002400960383,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "boote",
+   "zutat": [
+    0.0,
+    0.0
+   ],
+   "ja": 86,
+   "guete": 0.7989942783663566,
+   "schwelle": -0.7391386032104492,
+   "neu": {
+    "gefunden": 0.7441860465116279,
+    "ja_unklar_nein": [
+     64,
+     4,
+     5
+    ],
+    "falsch_je_1000": 1.779359430604982,
+    "alltag_gefunden": 0.7025171624713958,
+    "alltag_falsch_je_1000": 0.6405739542630197,
+    "verwandt": [
+     "meer",
+     0.011527377521613832
+    ]
+   },
+   "heute": {
+    "gefunden": 0.08139534883720931,
+    "ja_unklar_nein": [
+     7,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.07551487414187644,
+    "alltag_falsch_je_1000": 0.0,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "flug",
+   "zutat": [
+    0.0,
+    0.0
+   ],
+   "ja": 17,
+   "guete": 0.9382327919013983,
+   "schwelle": -1.6162528991699219,
+   "neu": {
+    "gefunden": 0.9411764705882353,
+    "ja_unklar_nein": [
+     16,
+     3,
+     2
+    ],
+    "falsch_je_1000": 0.6846970215679561,
+    "alltag_gefunden": 0.9588688946015425,
+    "alltag_falsch_je_1000": 0.8375748985245796,
+    "verwandt": [
+     "boote",
+     0.004618937644341801
+    ]
+   },
+   "heute": {
+    "gefunden": 0.7058823529411765,
+    "ja_unklar_nein": [
+     12,
+     0,
+     1
+    ],
+    "falsch_je_1000": 0.34234851078397804,
+    "alltag_gefunden": 0.7416452442159382,
+    "alltag_falsch_je_1000": 0.19328651504413377,
+    "verwandt": [
+     "berge",
+     0.0031645569620253164
+    ]
+   }
+  },
+  {
+   "motiv": "zug",
+   "zutat": [
+    0.0,
+    0.0
+   ],
+   "ja": 36,
+   "guete": 0.8795184181769254,
+   "schwelle": 0.9862213134765625,
+   "neu": {
+    "gefunden": 0.6944444444444444,
+    "ja_unklar_nein": [
+     25,
+     8,
+     2
+    ],
+    "falsch_je_1000": 0.6954102920723226,
+    "alltag_gefunden": 0.8126951092611863,
+    "alltag_falsch_je_1000": 0.45237172030502776,
+    "verwandt": [
+     "boote",
+     0.004662004662004662
+    ]
+   },
+   "heute": {
+    "gefunden": 0.3333333333333333,
+    "ja_unklar_nein": [
+     12,
+     7,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.37356919875130074,
+    "alltag_falsch_je_1000": 0.06462453147214683,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "hund",
+   "zutat": [
+    0.0,
+    0.0
+   ],
+   "ja": 13,
+   "guete": 0.662153055722213,
+   "schwelle": 1.9800190925598145,
+   "neu": {
+    "gefunden": 0.23076923076923078,
+    "ja_unklar_nein": [
+     3,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.4062968515742129,
+    "alltag_falsch_je_1000": 0.841287817505258,
+    "verwandt": [
+     "katze",
+     0.01968503937007874
+    ]
+   },
+   "heute": {
+    "gefunden": 0.07692307692307693,
+    "ja_unklar_nein": [
+     1,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.047976011994003,
+    "alltag_falsch_je_1000": 0.03235722375020223,
+    "verwandt": [
+     "katze",
+     0.0013123359580052493
+    ]
+   }
+  },
+  {
+   "motiv": "katze",
+   "zutat": [
+    0.0,
+    0.0
+   ],
+   "ja": 11,
+   "guete": 0.833524684270953,
+   "schwelle": 1.1376748085021973,
+   "neu": {
+    "gefunden": 0.6363636363636364,
+    "ja_unklar_nein": [
+     7,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.838909541511772,
+    "alltag_falsch_je_1000": 0.6440186765416197,
+    "verwandt": [
+     "hund",
+     0.019543973941368076
+    ]
+   },
+   "heute": {
+    "gefunden": 0.18181818181818182,
+    "ja_unklar_nein": [
+     2,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.3345724907063197,
+    "alltag_falsch_je_1000": 0.09660280148124295,
+    "verwandt": [
+     "hund",
+     0.0016286644951140066
+    ]
+   }
+  },
+  {
+   "motiv": "pferd",
+   "zutat": [
+    0.0,
+    0.0
+   ],
+   "ja": 8,
+   "guete": 0.841862922705314,
+   "schwelle": 0.2953505516052246,
+   "neu": {
+    "gefunden": 0.75,
+    "ja_unklar_nein": [
+     6,
+     0,
+     1
+    ],
+    "falsch_je_1000": 0.34071550255536626,
+    "alltag_gefunden": 0.8455538221528861,
+    "alltag_falsch_je_1000": 0.8337876407016643,
+    "verwandt": [
+     "berge",
+     0.0015105740181268882
+    ]
+   },
+   "heute": {
+    "gefunden": 0.125,
+    "ja_unklar_nein": [
+     1,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.5912636505460218,
+    "alltag_falsch_je_1000": 0.0,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "vogel",
+   "zutat": [
+    0.0,
+    0.0
+   ],
+   "ja": 48,
+   "guete": 0.8185497671546504,
+   "schwelle": -0.3924872875213623,
+   "neu": {
+    "gefunden": 0.7291666666666666,
+    "ja_unklar_nein": [
+     35,
+     1,
+     2
+    ],
+    "falsch_je_1000": 0.6932409012131716,
+    "alltag_gefunden": 0.7395498392282959,
+    "alltag_falsch_je_1000": 0.44873233116446043,
+    "verwandt": [
+     "meer",
+     0.003028009084027252
+    ]
+   },
+   "heute": {
+    "gefunden": 0.3333333333333333,
+    "ja_unklar_nein": [
+     16,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.22186495176848875,
+    "alltag_falsch_je_1000": 0.0,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "auto",
+   "zutat": [
+    0.0,
+    0.0
+   ],
+   "ja": 61,
+   "guete": 0.917539535744475,
+   "schwelle": 0.08177042007446289,
+   "neu": {
+    "gefunden": 0.7377049180327869,
+    "ja_unklar_nein": [
+     45,
+     29,
+     1
+    ],
+    "falsch_je_1000": 0.36523009495982467,
+    "alltag_gefunden": 0.6666666666666666,
+    "alltag_falsch_je_1000": 0.5088688572259378,
+    "verwandt": [
+     "motorrad",
+     0.017369727047146403
+    ]
+   },
+   "heute": {
+    "gefunden": 0.29508196721311475,
+    "ja_unklar_nein": [
+     18,
+     4,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.11699779249448124,
+    "alltag_falsch_je_1000": 0.0,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "motorrad",
+   "zutat": [
+    0.0,
+    0.0
+   ],
+   "ja": 20,
+   "guete": 0.8152124383560141,
+   "schwelle": -0.5632328987121582,
+   "neu": {
+    "gefunden": 0.8,
+    "ja_unklar_nein": [
+     16,
+     0,
+     2
+    ],
+    "falsch_je_1000": 0.6846970215679561,
+    "alltag_gefunden": 0.9006514657980456,
+    "alltag_falsch_je_1000": 0.6410667350471184,
+    "verwandt": [
+     "fahrrad",
+     0.015209125475285171
+    ]
+   },
+   "heute": {
+    "gefunden": 0.2,
+    "ja_unklar_nein": [
+     4,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.18078175895765472,
+    "alltag_falsch_je_1000": 0.0,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "fahrrad",
+   "zutat": [
+    0.0,
+    0.0
+   ],
+   "ja": 32,
+   "guete": 0.9652458711341813,
+   "schwelle": -0.13233613967895508,
+   "neu": {
+    "gefunden": 0.90625,
+    "ja_unklar_nein": [
+     29,
+     3,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.8304498269896193,
+    "alltag_falsch_je_1000": 0.9605225242531937,
+    "verwandt": [
+     "motorrad",
+     0.01950354609929078
+    ]
+   },
+   "heute": {
+    "gefunden": 0.34375,
+    "ja_unklar_nein": [
+     11,
+     2,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.4186851211072664,
+    "alltag_falsch_je_1000": 0.0,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "blumen",
+   "zutat": [
+    0.0,
+    0.0
+   ],
+   "ja": 67,
+   "guete": 0.6081622178805944,
+   "schwelle": -0.6039791107177734,
+   "neu": {
+    "gefunden": 0.43283582089552236,
+    "ja_unklar_nein": [
+     29,
+     4,
+     5
+    ],
+    "falsch_je_1000": 1.78826895565093,
+    "alltag_gefunden": 0.48760330578512395,
+    "alltag_falsch_je_1000": 0.329477229462586,
+    "verwandt": [
+     "essen",
+     0.0005577244841048522
+    ]
+   },
+   "heute": {
+    "gefunden": 0.05970149253731343,
+    "ja_unklar_nein": [
+     4,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.0371900826446281,
+    "alltag_falsch_je_1000": 0.0,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "meer",
+   "zutat": [
+    1.0,
+    0.0
+   ],
+   "ja": 232,
+   "guete": 0.9152873737238396,
+   "schwelle": 1.5022292137145996,
+   "neu": {
+    "gefunden": 0.7155172413793104,
+    "ja_unklar_nein": [
+     166,
+     22,
+     5
+    ],
+    "falsch_je_1000": 1.9778481012658229,
+    "alltag_gefunden": 0.7188365650969529,
+    "alltag_falsch_je_1000": 0.34867503486750345,
+    "verwandt": [
+     "berge",
+     0.0019120458891013384
+    ]
+   },
+   "heute": {
+    "gefunden": 0.31896551724137934,
+    "ja_unklar_nein": [
+     74,
+     2,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.19598337950138503,
+    "alltag_falsch_je_1000": 0.0697350069735007,
+    "verwandt": [
+     "berge",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "berge",
+   "zutat": [
+    1.0,
+    0.0
+   ],
+   "ja": 207,
+   "guete": 0.954429674886661,
+   "schwelle": 1.2065653800964355,
+   "neu": {
+    "gefunden": 0.6618357487922706,
+    "ja_unklar_nein": [
+     137,
+     21,
+     5
+    ],
+    "falsch_je_1000": 1.9638648860958365,
+    "alltag_gefunden": 0.4022503516174402,
+    "alltag_falsch_je_1000": 1.1976457705995072,
+    "verwandt": [
+     "boote",
+     0.003236245954692557
+    ]
+   },
+   "heute": {
+    "gefunden": 0.2753623188405797,
+    "ja_unklar_nein": [
+     57,
+     23,
+     3
+    ],
+    "falsch_je_1000": 1.178318931657502,
+    "alltag_gefunden": 0.14627285513361463,
+    "alltag_falsch_je_1000": 0.10265535176567205,
+    "verwandt": [
+     "zug",
+     0.0012062726176115801
+    ]
+   }
+  },
+  {
+   "motiv": "seen",
+   "zutat": [
+    1.0,
+    0.0
+   ],
+   "ja": 42,
+   "guete": 0.4817902050427036,
+   "schwelle": 2.197392225265503,
+   "neu": {
+    "gefunden": 0.047619047619047616,
+    "ja_unklar_nein": [
+     2,
+     5,
+     2
+    ],
+    "falsch_je_1000": 0.731528895391368,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   },
+   "heute": {
+    "gefunden": 0.23809523809523808,
+    "ja_unklar_nein": [
+     10,
+     9,
+     4
+    ],
+    "falsch_je_1000": 1.463057790782736,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   }
+  },
+  {
+   "motiv": "wald",
+   "zutat": [
+    1.0,
+    0.0
+   ],
+   "ja": 118,
+   "guete": 0.7382218758694813,
+   "schwelle": 0.8106575012207031,
+   "neu": {
+    "gefunden": 0.4915254237288136,
+    "ja_unklar_nein": [
+     58,
+     29,
+     5
+    ],
+    "falsch_je_1000": 1.89897455374098,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   },
+   "heute": {
+    "gefunden": 0.01694915254237288,
+    "ja_unklar_nein": [
+     2,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   }
+  },
+  {
+   "motiv": "sonne",
+   "zutat": [
+    1.0,
+    0.0
+   ],
+   "ja": 51,
+   "guete": 0.954335570892084,
+   "schwelle": 0.7148532867431641,
+   "neu": {
+    "gefunden": 0.9019607843137255,
+    "ja_unklar_nein": [
+     46,
+     5,
+     2
+    ],
+    "falsch_je_1000": 0.7017543859649122,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   },
+   "heute": {
+    "gefunden": 0.37254901960784315,
+    "ja_unklar_nein": [
+     19,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   }
+  },
+  {
+   "motiv": "sehen",
+   "zutat": [
+    1.0,
+    0.0
+   ],
+   "ja": 343,
+   "guete": 0.8432716076468678,
+   "schwelle": 1.6145613193511963,
+   "neu": {
+    "gefunden": 0.4489795918367347,
+    "ja_unklar_nein": [
+     154,
+     19,
+     4
+    ],
+    "falsch_je_1000": 1.6941973739940703,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   },
+   "heute": {
+    "gefunden": 0.11661807580174927,
+    "ja_unklar_nein": [
+     40,
+     9,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   }
+  },
+  {
+   "motiv": "archi",
+   "zutat": [
+    1.0,
+    0.0
+   ],
+   "ja": 593,
+   "guete": 0.9402120770342917,
+   "schwelle": 1.9019830226898193,
+   "neu": {
+    "gefunden": 0.5885328836424958,
+    "ja_unklar_nein": [
+     349,
+     44,
+     3
+    ],
+    "falsch_je_1000": 1.5090543259557343,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   },
+   "heute": {
+    "gefunden": 0.045531197301854974,
+    "ja_unklar_nein": [
+     27,
+     1,
+     2
+    ],
+    "falsch_je_1000": 1.006036217303823,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   }
+  },
+  {
+   "motiv": "kunst",
+   "zutat": [
+    1.0,
+    0.0
+   ],
+   "ja": 141,
+   "guete": 0.7374652775386155,
+   "schwelle": 1.2654914855957031,
+   "neu": {
+    "gefunden": 0.4397163120567376,
+    "ja_unklar_nein": [
+     62,
+     12,
+     5
+    ],
+    "falsch_je_1000": 1.8882175226586104,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   },
+   "heute": {
+    "gefunden": 0.2907801418439716,
+    "ja_unklar_nein": [
+     41,
+     11,
+     17
+    ],
+    "falsch_je_1000": 6.419939577039275,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   }
+  },
+  {
+   "motiv": "essen",
+   "zutat": [
+    1.0,
+    0.0
+   ],
+   "ja": 45,
+   "guete": 0.8559473380191783,
+   "schwelle": -0.09935379028320312,
+   "neu": {
+    "gefunden": 0.6222222222222222,
+    "ja_unklar_nein": [
+     28,
+     1,
+     2
+    ],
+    "falsch_je_1000": 0.6946856547412296,
+    "alltag_gefunden": 0.8513444951801116,
+    "alltag_falsch_je_1000": 1.3880552220888356,
+    "verwandt": [
+     "blumen",
+     0.004878048780487805
+    ]
+   },
+   "heute": {
+    "gefunden": 0.08888888888888889,
+    "ja_unklar_nein": [
+     4,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.18619989852866564,
+    "alltag_falsch_je_1000": 0.15006002400960383,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "boote",
+   "zutat": [
+    1.0,
+    0.0
+   ],
+   "ja": 86,
+   "guete": 0.8085267527948686,
+   "schwelle": -0.06999778747558594,
+   "neu": {
+    "gefunden": 0.7558139534883721,
+    "ja_unklar_nein": [
+     65,
+     4,
+     5
+    ],
+    "falsch_je_1000": 1.779359430604982,
+    "alltag_gefunden": 0.6887871853546911,
+    "alltag_falsch_je_1000": 0.4804304656972648,
+    "verwandt": [
+     "meer",
+     0.009606147934678195
+    ]
+   },
+   "heute": {
+    "gefunden": 0.08139534883720931,
+    "ja_unklar_nein": [
+     7,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.07551487414187644,
+    "alltag_falsch_je_1000": 0.0,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "flug",
+   "zutat": [
+    1.0,
+    0.0
+   ],
+   "ja": 17,
+   "guete": 0.9382019356324081,
+   "schwelle": -1.4770560264587402,
+   "neu": {
+    "gefunden": 0.9411764705882353,
+    "ja_unklar_nein": [
+     16,
+     2,
+     2
+    ],
+    "falsch_je_1000": 0.6846970215679561,
+    "alltag_gefunden": 0.9562982005141388,
+    "alltag_falsch_je_1000": 0.7409316410025127,
+    "verwandt": [
+     "boote",
+     0.004618937644341801
+    ]
+   },
+   "heute": {
+    "gefunden": 0.7058823529411765,
+    "ja_unklar_nein": [
+     12,
+     0,
+     1
+    ],
+    "falsch_je_1000": 0.34234851078397804,
+    "alltag_gefunden": 0.7416452442159382,
+    "alltag_falsch_je_1000": 0.19328651504413377,
+    "verwandt": [
+     "berge",
+     0.0031645569620253164
+    ]
+   }
+  },
+  {
+   "motiv": "zug",
+   "zutat": [
+    1.0,
+    0.0
+   ],
+   "ja": 36,
+   "guete": 0.8840579399126969,
+   "schwelle": 1.267289638519287,
+   "neu": {
+    "gefunden": 0.7777777777777778,
+    "ja_unklar_nein": [
+     28,
+     7,
+     2
+    ],
+    "falsch_je_1000": 0.6954102920723226,
+    "alltag_gefunden": 0.8054110301768991,
+    "alltag_falsch_je_1000": 0.3554349230968076,
+    "verwandt": [
+     "boote",
+     0.002331002331002331
+    ]
+   },
+   "heute": {
+    "gefunden": 0.3333333333333333,
+    "ja_unklar_nein": [
+     12,
+     7,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.37356919875130074,
+    "alltag_falsch_je_1000": 0.06462453147214683,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "hund",
+   "zutat": [
+    1.0,
+    0.0
+   ],
+   "ja": 13,
+   "guete": 0.6650895185059218,
+   "schwelle": 2.041038990020752,
+   "neu": {
+    "gefunden": 0.23076923076923078,
+    "ja_unklar_nein": [
+     3,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.41379310344827586,
+    "alltag_falsch_je_1000": 0.8736450412554603,
+    "verwandt": [
+     "katze",
+     0.01968503937007874
+    ]
+   },
+   "heute": {
+    "gefunden": 0.07692307692307693,
+    "ja_unklar_nein": [
+     1,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.047976011994003,
+    "alltag_falsch_je_1000": 0.03235722375020223,
+    "verwandt": [
+     "katze",
+     0.0013123359580052493
+    ]
+   }
+  },
+  {
+   "motiv": "katze",
+   "zutat": [
+    1.0,
+    0.0
+   ],
+   "ja": 11,
+   "guete": 0.8153673121116775,
+   "schwelle": 1.2681879997253418,
+   "neu": {
+    "gefunden": 0.5454545454545454,
+    "ja_unklar_nein": [
+     6,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.8277571251548946,
+    "alltag_falsch_je_1000": 0.6440186765416197,
+    "verwandt": [
+     "hund",
+     0.019543973941368076
+    ]
+   },
+   "heute": {
+    "gefunden": 0.18181818181818182,
+    "ja_unklar_nein": [
+     2,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.3345724907063197,
+    "alltag_falsch_je_1000": 0.09660280148124295,
+    "verwandt": [
+     "hund",
+     0.0016286644951140066
+    ]
+   }
+  },
+  {
+   "motiv": "pferd",
+   "zutat": [
+    1.0,
+    0.0
+   ],
+   "ja": 8,
+   "guete": 0.8200098296199213,
+   "schwelle": 0.30190277099609375,
+   "neu": {
+    "gefunden": 0.75,
+    "ja_unklar_nein": [
+     6,
+     0,
+     2
+    ],
+    "falsch_je_1000": 0.6814310051107325,
+    "alltag_gefunden": 0.84399375975039,
+    "alltag_falsch_je_1000": 0.801718885290062,
+    "verwandt": [
+     "berge",
+     0.0015105740181268882
+    ]
+   },
+   "heute": {
+    "gefunden": 0.125,
+    "ja_unklar_nein": [
+     1,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.5912636505460218,
+    "alltag_falsch_je_1000": 0.0,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "vogel",
+   "zutat": [
+    1.0,
+    0.0
+   ],
+   "ja": 48,
+   "guete": 0.8189567671113765,
+   "schwelle": 0.042644500732421875,
+   "neu": {
+    "gefunden": 0.7083333333333334,
+    "ja_unklar_nein": [
+     34,
+     1,
+     2
+    ],
+    "falsch_je_1000": 0.6932409012131716,
+    "alltag_gefunden": 0.729903536977492,
+    "alltag_falsch_je_1000": 0.35257540305779034,
+    "verwandt": [
+     "meer",
+     0.003028009084027252
+    ]
+   },
+   "heute": {
+    "gefunden": 0.3333333333333333,
+    "ja_unklar_nein": [
+     16,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.22186495176848875,
+    "alltag_falsch_je_1000": 0.0,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "auto",
+   "zutat": [
+    1.0,
+    0.0
+   ],
+   "ja": 61,
+   "guete": 0.9238248044040943,
+   "schwelle": 0.27983522415161133,
+   "neu": {
+    "gefunden": 0.7540983606557377,
+    "ja_unklar_nein": [
+     46,
+     29,
+     1
+    ],
+    "falsch_je_1000": 0.36523009495982467,
+    "alltag_gefunden": 0.6534216335540839,
+    "alltag_falsch_je_1000": 0.5815644082582145,
+    "verwandt": [
+     "motorrad",
+     0.019851116625310174
+    ]
+   },
+   "heute": {
+    "gefunden": 0.29508196721311475,
+    "ja_unklar_nein": [
+     18,
+     4,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.11699779249448124,
+    "alltag_falsch_je_1000": 0.0,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "motorrad",
+   "zutat": [
+    1.0,
+    0.0
+   ],
+   "ja": 20,
+   "guete": 0.821292120399285,
+   "schwelle": -1.1388201713562012,
+   "neu": {
+    "gefunden": 0.8,
+    "ja_unklar_nein": [
+     16,
+     0,
+     2
+    ],
+    "falsch_je_1000": 0.6846970215679561,
+    "alltag_gefunden": 0.9120521172638436,
+    "alltag_falsch_je_1000": 0.833386755561254,
+    "verwandt": [
+     "fahrrad",
+     0.019011406844106463
+    ]
+   },
+   "heute": {
+    "gefunden": 0.2,
+    "ja_unklar_nein": [
+     4,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.18078175895765472,
+    "alltag_falsch_je_1000": 0.0,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "fahrrad",
+   "zutat": [
+    1.0,
+    0.0
+   ],
+   "ja": 32,
+   "guete": 0.9671073702478928,
+   "schwelle": 0.46634626388549805,
+   "neu": {
+    "gefunden": 0.84375,
+    "ja_unklar_nein": [
+     27,
+     2,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.7681660899653979,
+    "alltag_falsch_je_1000": 0.6403483495021292,
+    "verwandt": [
+     "motorrad",
+     0.01950354609929078
+    ]
+   },
+   "heute": {
+    "gefunden": 0.34375,
+    "ja_unklar_nein": [
+     11,
+     2,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.4186851211072664,
+    "alltag_falsch_je_1000": 0.0,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "blumen",
+   "zutat": [
+    1.0,
+    0.0
+   ],
+   "ja": 67,
+   "guete": 0.6671457564078177,
+   "schwelle": -0.1019294261932373,
+   "neu": {
+    "gefunden": 0.44776119402985076,
+    "ja_unklar_nein": [
+     30,
+     10,
+     5
+    ],
+    "falsch_je_1000": 1.78826895565093,
+    "alltag_gefunden": 0.47520661157024796,
+    "alltag_falsch_je_1000": 0.43930297261678136,
+    "verwandt": [
+     "essen",
+     0.0011154489682097045
+    ]
+   },
+   "heute": {
+    "gefunden": 0.05970149253731343,
+    "ja_unklar_nein": [
+     4,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.0371900826446281,
+    "alltag_falsch_je_1000": 0.0,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "meer",
+   "zutat": [
+    3.0,
+    0.0
+   ],
+   "ja": 232,
+   "guete": 0.9115092882354395,
+   "schwelle": 2.1074769496917725,
+   "neu": {
+    "gefunden": 0.6551724137931034,
+    "ja_unklar_nein": [
+     152,
+     15,
+     5
+    ],
+    "falsch_je_1000": 1.9778481012658229,
+    "alltag_gefunden": 0.639196675900277,
+    "alltag_falsch_je_1000": 0.24407252440725244,
+    "verwandt": [
+     "berge",
+     0.0
+    ]
+   },
+   "heute": {
+    "gefunden": 0.31896551724137934,
+    "ja_unklar_nein": [
+     74,
+     2,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.19598337950138503,
+    "alltag_falsch_je_1000": 0.0697350069735007,
+    "verwandt": [
+     "berge",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "berge",
+   "zutat": [
+    3.0,
+    0.0
+   ],
+   "ja": 207,
+   "guete": 0.946983422607683,
+   "schwelle": 1.5924396514892578,
+   "neu": {
+    "gefunden": 0.642512077294686,
+    "ja_unklar_nein": [
+     133,
+     20,
+     5
+    ],
+    "falsch_je_1000": 1.9638648860958365,
+    "alltag_gefunden": 0.3150492264416315,
+    "alltag_falsch_je_1000": 0.787024363536819,
+    "verwandt": [
+     "meer",
+     0.0009416195856873823
+    ]
+   },
+   "heute": {
+    "gefunden": 0.2753623188405797,
+    "ja_unklar_nein": [
+     57,
+     23,
+     3
+    ],
+    "falsch_je_1000": 1.178318931657502,
+    "alltag_gefunden": 0.14627285513361463,
+    "alltag_falsch_je_1000": 0.10265535176567205,
+    "verwandt": [
+     "zug",
+     0.0012062726176115801
+    ]
+   }
+  },
+  {
+   "motiv": "seen",
+   "zutat": [
+    3.0,
+    0.0
+   ],
+   "ja": 42,
+   "guete": 0.46088573154955503,
+   "schwelle": 3.064464807510376,
+   "neu": {
+    "gefunden": 0.047619047619047616,
+    "ja_unklar_nein": [
+     2,
+     4,
+     2
+    ],
+    "falsch_je_1000": 0.731528895391368,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   },
+   "heute": {
+    "gefunden": 0.23809523809523808,
+    "ja_unklar_nein": [
+     10,
+     9,
+     4
+    ],
+    "falsch_je_1000": 1.463057790782736,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   }
+  },
+  {
+   "motiv": "wald",
+   "zutat": [
+    3.0,
+    0.0
+   ],
+   "ja": 118,
+   "guete": 0.7251797176977035,
+   "schwelle": 1.4406001567840576,
+   "neu": {
+    "gefunden": 0.4745762711864407,
+    "ja_unklar_nein": [
+     56,
+     26,
+     5
+    ],
+    "falsch_je_1000": 1.89897455374098,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   },
+   "heute": {
+    "gefunden": 0.01694915254237288,
+    "ja_unklar_nein": [
+     2,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   }
+  },
+  {
+   "motiv": "sonne",
+   "zutat": [
+    3.0,
+    0.0
+   ],
+   "ja": 51,
+   "guete": 0.9456901863478078,
+   "schwelle": 1.639439582824707,
+   "neu": {
+    "gefunden": 0.8431372549019608,
+    "ja_unklar_nein": [
+     43,
+     3,
+     2
+    ],
+    "falsch_je_1000": 0.7017543859649122,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   },
+   "heute": {
+    "gefunden": 0.37254901960784315,
+    "ja_unklar_nein": [
+     19,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   }
+  },
+  {
+   "motiv": "sehen",
+   "zutat": [
+    3.0,
+    0.0
+   ],
+   "ja": 343,
+   "guete": 0.836382278232669,
+   "schwelle": 2.255916118621826,
+   "neu": {
+    "gefunden": 0.35276967930029157,
+    "ja_unklar_nein": [
+     121,
+     13,
+     4
+    ],
+    "falsch_je_1000": 1.6941973739940703,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   },
+   "heute": {
+    "gefunden": 0.11661807580174927,
+    "ja_unklar_nein": [
+     40,
+     9,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   }
+  },
+  {
+   "motiv": "archi",
+   "zutat": [
+    3.0,
+    0.0
+   ],
+   "ja": 593,
+   "guete": 0.9379139011479073,
+   "schwelle": 1.6612238883972168,
+   "neu": {
+    "gefunden": 0.6138279932546374,
+    "ja_unklar_nein": [
+     364,
+     55,
+     3
+    ],
+    "falsch_je_1000": 1.5090543259557343,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   },
+   "heute": {
+    "gefunden": 0.045531197301854974,
+    "ja_unklar_nein": [
+     27,
+     1,
+     2
+    ],
+    "falsch_je_1000": 1.006036217303823,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   }
+  },
+  {
+   "motiv": "kunst",
+   "zutat": [
+    3.0,
+    0.0
+   ],
+   "ja": 141,
+   "guete": 0.7326767153144769,
+   "schwelle": 1.8503150939941406,
+   "neu": {
+    "gefunden": 0.40425531914893614,
+    "ja_unklar_nein": [
+     57,
+     7,
+     5
+    ],
+    "falsch_je_1000": 1.8882175226586104,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   },
+   "heute": {
+    "gefunden": 0.2907801418439716,
+    "ja_unklar_nein": [
+     41,
+     11,
+     17
+    ],
+    "falsch_je_1000": 6.419939577039275,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   }
+  },
+  {
+   "motiv": "essen",
+   "zutat": [
+    3.0,
+    0.0
+   ],
+   "ja": 45,
+   "guete": 0.8575390659246274,
+   "schwelle": -0.03515362739562988,
+   "neu": {
+    "gefunden": 0.6444444444444445,
+    "ja_unklar_nein": [
+     29,
+     1,
+     2
+    ],
+    "falsch_je_1000": 0.6946856547412296,
+    "alltag_gefunden": 0.8483003551496702,
+    "alltag_falsch_je_1000": 1.3880552220888356,
+    "verwandt": [
+     "blumen",
+     0.004878048780487805
+    ]
+   },
+   "heute": {
+    "gefunden": 0.08888888888888889,
+    "ja_unklar_nein": [
+     4,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.18619989852866564,
+    "alltag_falsch_je_1000": 0.15006002400960383,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "boote",
+   "zutat": [
+    3.0,
+    0.0
+   ],
+   "ja": 86,
+   "guete": 0.8141882174075925,
+   "schwelle": -0.41217565536499023,
+   "neu": {
+    "gefunden": 0.7558139534883721,
+    "ja_unklar_nein": [
+     65,
+     4,
+     5
+    ],
+    "falsch_je_1000": 1.779359430604982,
+    "alltag_gefunden": 0.7208237986270023,
+    "alltag_falsch_je_1000": 0.8647748382550766,
+    "verwandt": [
+     "meer",
+     0.01536983669548511
+    ]
+   },
+   "heute": {
+    "gefunden": 0.08139534883720931,
+    "ja_unklar_nein": [
+     7,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.07551487414187644,
+    "alltag_falsch_je_1000": 0.0,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "flug",
+   "zutat": [
+    3.0,
+    0.0
+   ],
+   "ja": 17,
+   "guete": 0.9383331661219845,
+   "schwelle": -1.079336166381836,
+   "neu": {
+    "gefunden": 0.9411764705882353,
+    "ja_unklar_nein": [
+     16,
+     2,
+     2
+    ],
+    "falsch_je_1000": 0.6846970215679561,
+    "alltag_gefunden": 0.9485861182519281,
+    "alltag_falsch_je_1000": 0.45100186843631207,
+    "verwandt": [
+     "boote",
+     0.004618937644341801
+    ]
+   },
+   "heute": {
+    "gefunden": 0.7058823529411765,
+    "ja_unklar_nein": [
+     12,
+     0,
+     1
+    ],
+    "falsch_je_1000": 0.34234851078397804,
+    "alltag_gefunden": 0.7416452442159382,
+    "alltag_falsch_je_1000": 0.19328651504413377,
+    "verwandt": [
+     "berge",
+     0.0031645569620253164
+    ]
+   }
+  },
+  {
+   "motiv": "zug",
+   "zutat": [
+    3.0,
+    0.0
+   ],
+   "ja": 36,
+   "guete": 0.8729605823147567,
+   "schwelle": 1.5995798110961914,
+   "neu": {
+    "gefunden": 0.7777777777777778,
+    "ja_unklar_nein": [
+     28,
+     6,
+     2
+    ],
+    "falsch_je_1000": 0.6954102920723226,
+    "alltag_gefunden": 0.7887617065556711,
+    "alltag_falsch_je_1000": 0.2908103916246607,
+    "verwandt": [
+     "fahrrad",
+     0.0036496350364963502
+    ]
+   },
+   "heute": {
+    "gefunden": 0.3333333333333333,
+    "ja_unklar_nein": [
+     12,
+     7,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.37356919875130074,
+    "alltag_falsch_je_1000": 0.06462453147214683,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "hund",
+   "zutat": [
+    3.0,
+    0.0
+   ],
+   "ja": 13,
+   "guete": 0.6662608500756014,
+   "schwelle": 2.398122787475586,
+   "neu": {
+    "gefunden": 0.23076923076923078,
+    "ja_unklar_nein": [
+     3,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.4062968515742129,
+    "alltag_falsch_je_1000": 0.9383594887558647,
+    "verwandt": [
+     "katze",
+     0.01968503937007874
+    ]
+   },
+   "heute": {
+    "gefunden": 0.07692307692307693,
+    "ja_unklar_nein": [
+     1,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.047976011994003,
+    "alltag_falsch_je_1000": 0.03235722375020223,
+    "verwandt": [
+     "katze",
+     0.0013123359580052493
+    ]
+   }
+  },
+  {
+   "motiv": "katze",
+   "zutat": [
+    3.0,
+    0.0
+   ],
+   "ja": 11,
+   "guete": 0.8183378060559684,
+   "schwelle": 1.4274888038635254,
+   "neu": {
+    "gefunden": 0.5454545454545454,
+    "ja_unklar_nein": [
+     6,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.8066914498141264,
+    "alltag_falsch_je_1000": 0.6440186765416197,
+    "verwandt": [
+     "hund",
+     0.019543973941368076
+    ]
+   },
+   "heute": {
+    "gefunden": 0.18181818181818182,
+    "ja_unklar_nein": [
+     2,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.3345724907063197,
+    "alltag_falsch_je_1000": 0.09660280148124295,
+    "verwandt": [
+     "hund",
+     0.0016286644951140066
+    ]
+   }
+  },
+  {
+   "motiv": "pferd",
+   "zutat": [
+    3.0,
+    0.0
+   ],
+   "ja": 8,
+   "guete": 0.8165115965480043,
+   "schwelle": 0.44272375106811523,
+   "neu": {
+    "gefunden": 0.875,
+    "ja_unklar_nein": [
+     7,
+     0,
+     2
+    ],
+    "falsch_je_1000": 0.6814310051107325,
+    "alltag_gefunden": 0.8361934477379095,
+    "alltag_falsch_je_1000": 0.8337876407016643,
+    "verwandt": [
+     "berge",
+     0.0030211480362537764
+    ]
+   },
+   "heute": {
+    "gefunden": 0.125,
+    "ja_unklar_nein": [
+     1,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.5912636505460218,
+    "alltag_falsch_je_1000": 0.0,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "vogel",
+   "zutat": [
+    3.0,
+    0.0
+   ],
+   "ja": 48,
+   "guete": 0.8005365878475111,
+   "schwelle": 0.2602825164794922,
+   "neu": {
+    "gefunden": 0.7083333333333334,
+    "ja_unklar_nein": [
+     34,
+     1,
+     2
+    ],
+    "falsch_je_1000": 0.6932409012131716,
+    "alltag_gefunden": 0.7138263665594855,
+    "alltag_falsch_je_1000": 0.35257540305779034,
+    "verwandt": [
+     "berge",
+     0.002894356005788712
+    ]
+   },
+   "heute": {
+    "gefunden": 0.3333333333333333,
+    "ja_unklar_nein": [
+     16,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.22186495176848875,
+    "alltag_falsch_je_1000": 0.0,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "auto",
+   "zutat": [
+    3.0,
+    0.0
+   ],
+   "ja": 61,
+   "guete": 0.918204693297443,
+   "schwelle": 0.7539496421813965,
+   "neu": {
+    "gefunden": 0.7704918032786885,
+    "ja_unklar_nein": [
+     47,
+     30,
+     1
+    ],
+    "falsch_je_1000": 0.36523009495982467,
+    "alltag_gefunden": 0.5607064017660044,
+    "alltag_falsch_je_1000": 0.47252108170979934,
+    "verwandt": [
+     "motorrad",
+     0.01488833746898263
+    ]
+   },
+   "heute": {
+    "gefunden": 0.29508196721311475,
+    "ja_unklar_nein": [
+     18,
+     4,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.11699779249448124,
+    "alltag_falsch_je_1000": 0.0,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "motorrad",
+   "zutat": [
+    3.0,
+    0.0
+   ],
+   "ja": 20,
+   "guete": 0.809365027040061,
+   "schwelle": -1.127119541168213,
+   "neu": {
+    "gefunden": 0.8,
+    "ja_unklar_nein": [
+     16,
+     0,
+     2
+    ],
+    "falsch_je_1000": 0.6846970215679561,
+    "alltag_gefunden": 0.9104234527687296,
+    "alltag_falsch_je_1000": 0.9616001025706776,
+    "verwandt": [
+     "fahrrad",
+     0.019011406844106463
+    ]
+   },
+   "heute": {
+    "gefunden": 0.2,
+    "ja_unklar_nein": [
+     4,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.18078175895765472,
+    "alltag_falsch_je_1000": 0.0,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "fahrrad",
+   "zutat": [
+    3.0,
+    0.0
+   ],
+   "ja": 32,
+   "guete": 0.9671074872500359,
+   "schwelle": 0.45240259170532227,
+   "neu": {
+    "gefunden": 0.875,
+    "ja_unklar_nein": [
+     28,
+     2,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.7750865051903114,
+    "alltag_falsch_je_1000": 0.8644702718278743,
+    "verwandt": [
+     "motorrad",
+     0.01950354609929078
+    ]
+   },
+   "heute": {
+    "gefunden": 0.34375,
+    "ja_unklar_nein": [
+     11,
+     2,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.4186851211072664,
+    "alltag_falsch_je_1000": 0.0,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "blumen",
+   "zutat": [
+    3.0,
+    0.0
+   ],
+   "ja": 67,
+   "guete": 0.6771437311873814,
+   "schwelle": 0.3439779281616211,
+   "neu": {
+    "gefunden": 0.4626865671641791,
+    "ja_unklar_nein": [
+     31,
+     10,
+     5
+    ],
+    "falsch_je_1000": 1.78826895565093,
+    "alltag_gefunden": 0.45867768595041325,
+    "alltag_falsch_je_1000": 0.4026943915653829,
+    "verwandt": [
+     "essen",
+     0.0005577244841048522
+    ]
+   },
+   "heute": {
+    "gefunden": 0.05970149253731343,
+    "ja_unklar_nein": [
+     4,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.0371900826446281,
+    "alltag_falsch_je_1000": 0.0,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "meer",
+   "zutat": [
+    0.0,
+    2.5
+   ],
+   "ja": 232,
+   "guete": 0.9192324326698569,
+   "schwelle": 1.558088779449463,
+   "neu": {
+    "gefunden": 0.7155172413793104,
+    "ja_unklar_nein": [
+     166,
+     18,
+     5
+    ],
+    "falsch_je_1000": 1.9778481012658229,
+    "alltag_gefunden": 0.7167590027700831,
+    "alltag_falsch_je_1000": 0.3138075313807531,
+    "verwandt": [
+     "berge",
+     0.0019120458891013384
+    ]
+   },
+   "heute": {
+    "gefunden": 0.31896551724137934,
+    "ja_unklar_nein": [
+     74,
+     2,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.19598337950138503,
+    "alltag_falsch_je_1000": 0.0697350069735007,
+    "verwandt": [
+     "berge",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "berge",
+   "zutat": [
+    0.0,
+    2.5
+   ],
+   "ja": 207,
+   "guete": 0.9546180179091215,
+   "schwelle": 0.8606805801391602,
+   "neu": {
+    "gefunden": 0.7101449275362319,
+    "ja_unklar_nein": [
+     147,
+     25,
+     5
+    ],
+    "falsch_je_1000": 1.9638648860958365,
+    "alltag_gefunden": 0.46272855133614627,
+    "alltag_falsch_je_1000": 1.471393375307966,
+    "verwandt": [
+     "boote",
+     0.003236245954692557
+    ]
+   },
+   "heute": {
+    "gefunden": 0.2753623188405797,
+    "ja_unklar_nein": [
+     57,
+     23,
+     3
+    ],
+    "falsch_je_1000": 1.178318931657502,
+    "alltag_gefunden": 0.14627285513361463,
+    "alltag_falsch_je_1000": 0.10265535176567205,
+    "verwandt": [
+     "zug",
+     0.0012062726176115801
+    ]
+   }
+  },
+  {
+   "motiv": "seen",
+   "zutat": [
+    0.0,
+    2.5
+   ],
+   "ja": 42,
+   "guete": 0.5297434502797744,
+   "schwelle": 0.9748392105102539,
+   "neu": {
+    "gefunden": 0.023809523809523808,
+    "ja_unklar_nein": [
+     1,
+     5,
+     2
+    ],
+    "falsch_je_1000": 0.731528895391368,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   },
+   "heute": {
+    "gefunden": 0.23809523809523808,
+    "ja_unklar_nein": [
+     10,
+     9,
+     4
+    ],
+    "falsch_je_1000": 1.463057790782736,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   }
+  },
+  {
+   "motiv": "wald",
+   "zutat": [
+    0.0,
+    2.5
+   ],
+   "ja": 118,
+   "guete": 0.756425322914828,
+   "schwelle": 0.5847411155700684,
+   "neu": {
+    "gefunden": 0.4661016949152542,
+    "ja_unklar_nein": [
+     55,
+     25,
+     5
+    ],
+    "falsch_je_1000": 1.89897455374098,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   },
+   "heute": {
+    "gefunden": 0.01694915254237288,
+    "ja_unklar_nein": [
+     2,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   }
+  },
+  {
+   "motiv": "sonne",
+   "zutat": [
+    0.0,
+    2.5
+   ],
+   "ja": 51,
+   "guete": 0.9586054047117216,
+   "schwelle": -0.5612678527832031,
+   "neu": {
+    "gefunden": 0.9215686274509803,
+    "ja_unklar_nein": [
+     47,
+     5,
+     2
+    ],
+    "falsch_je_1000": 0.7017543859649122,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   },
+   "heute": {
+    "gefunden": 0.37254901960784315,
+    "ja_unklar_nein": [
+     19,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   }
+  },
+  {
+   "motiv": "sehen",
+   "zutat": [
+    0.0,
+    2.5
+   ],
+   "ja": 343,
+   "guete": 0.8569811168264865,
+   "schwelle": 1.7530021667480469,
+   "neu": {
+    "gefunden": 0.42565597667638483,
+    "ja_unklar_nein": [
+     146,
+     22,
+     4
+    ],
+    "falsch_je_1000": 1.6941973739940703,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   },
+   "heute": {
+    "gefunden": 0.11661807580174927,
+    "ja_unklar_nein": [
+     40,
+     9,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   }
+  },
+  {
+   "motiv": "archi",
+   "zutat": [
+    0.0,
+    2.5
+   ],
+   "ja": 593,
+   "guete": 0.949404130392876,
+   "schwelle": 1.79288649559021,
+   "neu": {
+    "gefunden": 0.6020236087689713,
+    "ja_unklar_nein": [
+     357,
+     44,
+     3
+    ],
+    "falsch_je_1000": 1.5090543259557343,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   },
+   "heute": {
+    "gefunden": 0.045531197301854974,
+    "ja_unklar_nein": [
+     27,
+     1,
+     2
+    ],
+    "falsch_je_1000": 1.006036217303823,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   }
+  },
+  {
+   "motiv": "kunst",
+   "zutat": [
+    0.0,
+    2.5
+   ],
+   "ja": 141,
+   "guete": 0.7406088708818143,
+   "schwelle": 1.0867574214935303,
+   "neu": {
+    "gefunden": 0.3262411347517731,
+    "ja_unklar_nein": [
+     46,
+     7,
+     5
+    ],
+    "falsch_je_1000": 1.8882175226586104,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   },
+   "heute": {
+    "gefunden": 0.2907801418439716,
+    "ja_unklar_nein": [
+     41,
+     11,
+     17
+    ],
+    "falsch_je_1000": 6.419939577039275,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   }
+  },
+  {
+   "motiv": "essen",
+   "zutat": [
+    0.0,
+    2.5
+   ],
+   "ja": 45,
+   "guete": 0.8704398087878836,
+   "schwelle": -0.08075594902038574,
+   "neu": {
+    "gefunden": 0.6,
+    "ja_unklar_nein": [
+     27,
+     1,
+     2
+    ],
+    "falsch_je_1000": 0.6946856547412296,
+    "alltag_gefunden": 0.8518518518518519,
+    "alltag_falsch_je_1000": 1.3130252100840336,
+    "verwandt": [
+     "blumen",
+     0.004878048780487805
+    ]
+   },
+   "heute": {
+    "gefunden": 0.08888888888888889,
+    "ja_unklar_nein": [
+     4,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.18619989852866564,
+    "alltag_falsch_je_1000": 0.15006002400960383,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "boote",
+   "zutat": [
+    0.0,
+    2.5
+   ],
+   "ja": 86,
+   "guete": 0.8101869732572661,
+   "schwelle": -0.5339946746826172,
+   "neu": {
+    "gefunden": 0.7558139534883721,
+    "ja_unklar_nein": [
+     65,
+     5,
+     5
+    ],
+    "falsch_je_1000": 1.779359430604982,
+    "alltag_gefunden": 0.700228832951945,
+    "alltag_falsch_je_1000": 0.6405739542630197,
+    "verwandt": [
+     "meer",
+     0.011527377521613832
+    ]
+   },
+   "heute": {
+    "gefunden": 0.08139534883720931,
+    "ja_unklar_nein": [
+     7,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.07551487414187644,
+    "alltag_falsch_je_1000": 0.0,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "flug",
+   "zutat": [
+    0.0,
+    2.5
+   ],
+   "ja": 17,
+   "guete": 0.9383491743681835,
+   "schwelle": -1.474562644958496,
+   "neu": {
+    "gefunden": 0.9411764705882353,
+    "ja_unklar_nein": [
+     16,
+     3,
+     2
+    ],
+    "falsch_je_1000": 0.6846970215679561,
+    "alltag_gefunden": 0.9575835475578406,
+    "alltag_falsch_je_1000": 0.7731460601765351,
+    "verwandt": [
+     "boote",
+     0.004618937644341801
+    ]
+   },
+   "heute": {
+    "gefunden": 0.7058823529411765,
+    "ja_unklar_nein": [
+     12,
+     0,
+     1
+    ],
+    "falsch_je_1000": 0.34234851078397804,
+    "alltag_gefunden": 0.7416452442159382,
+    "alltag_falsch_je_1000": 0.19328651504413377,
+    "verwandt": [
+     "berge",
+     0.0031645569620253164
+    ]
+   }
+  },
+  {
+   "motiv": "zug",
+   "zutat": [
+    0.0,
+    2.5
+   ],
+   "ja": 36,
+   "guete": 0.8802599322024599,
+   "schwelle": 1.2290329933166504,
+   "neu": {
+    "gefunden": 0.7222222222222222,
+    "ja_unklar_nein": [
+     26,
+     8,
+     2
+    ],
+    "falsch_je_1000": 0.6954102920723226,
+    "alltag_gefunden": 0.7929240374609782,
+    "alltag_falsch_je_1000": 0.2908103916246607,
+    "verwandt": [
+     "boote",
+     0.002331002331002331
+    ]
+   },
+   "heute": {
+    "gefunden": 0.3333333333333333,
+    "ja_unklar_nein": [
+     12,
+     7,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.37356919875130074,
+    "alltag_falsch_je_1000": 0.06462453147214683,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "hund",
+   "zutat": [
+    0.0,
+    2.5
+   ],
+   "ja": 13,
+   "guete": 0.683453737923719,
+   "schwelle": 1.8473219871520996,
+   "neu": {
+    "gefunden": 0.23076923076923078,
+    "ja_unklar_nein": [
+     3,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.42128935532233885,
+    "alltag_falsch_je_1000": 0.8736450412554603,
+    "verwandt": [
+     "katze",
+     0.01968503937007874
+    ]
+   },
+   "heute": {
+    "gefunden": 0.07692307692307693,
+    "ja_unklar_nein": [
+     1,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.047976011994003,
+    "alltag_falsch_je_1000": 0.03235722375020223,
+    "verwandt": [
+     "katze",
+     0.0013123359580052493
+    ]
+   }
+  },
+  {
+   "motiv": "katze",
+   "zutat": [
+    0.0,
+    2.5
+   ],
+   "ja": 11,
+   "guete": 0.8299476691591569,
+   "schwelle": 1.260866641998291,
+   "neu": {
+    "gefunden": 0.6363636363636364,
+    "ja_unklar_nein": [
+     7,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.8228004956629492,
+    "alltag_falsch_je_1000": 0.6118177427145387,
+    "verwandt": [
+     "hund",
+     0.019543973941368076
+    ]
+   },
+   "heute": {
+    "gefunden": 0.18181818181818182,
+    "ja_unklar_nein": [
+     2,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.3345724907063197,
+    "alltag_falsch_je_1000": 0.09660280148124295,
+    "verwandt": [
+     "hund",
+     0.0016286644951140066
+    ]
+   }
+  },
+  {
+   "motiv": "pferd",
+   "zutat": [
+    0.0,
+    2.5
+   ],
+   "ja": 8,
+   "guete": 0.8418753830634864,
+   "schwelle": 0.48383045196533203,
+   "neu": {
+    "gefunden": 0.75,
+    "ja_unklar_nein": [
+     6,
+     0,
+     1
+    ],
+    "falsch_je_1000": 0.34071550255536626,
+    "alltag_gefunden": 0.828393135725429,
+    "alltag_falsch_je_1000": 0.6413751082320496,
+    "verwandt": [
+     "meer",
+     0.0007199424046076314
+    ]
+   },
+   "heute": {
+    "gefunden": 0.125,
+    "ja_unklar_nein": [
+     1,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.5912636505460218,
+    "alltag_falsch_je_1000": 0.0,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "vogel",
+   "zutat": [
+    0.0,
+    2.5
+   ],
+   "ja": 48,
+   "guete": 0.8225233020932459,
+   "schwelle": -0.3001861572265625,
+   "neu": {
+    "gefunden": 0.7083333333333334,
+    "ja_unklar_nein": [
+     34,
+     1,
+     2
+    ],
+    "falsch_je_1000": 0.6932409012131716,
+    "alltag_gefunden": 0.7395498392282959,
+    "alltag_falsch_je_1000": 0.4166800217955704,
+    "verwandt": [
+     "meer",
+     0.003028009084027252
+    ]
+   },
+   "heute": {
+    "gefunden": 0.3333333333333333,
+    "ja_unklar_nein": [
+     16,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.22186495176848875,
+    "alltag_falsch_je_1000": 0.0,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "auto",
+   "zutat": [
+    0.0,
+    2.5
+   ],
+   "ja": 61,
+   "guete": 0.9309968153785919,
+   "schwelle": 0.1735982894897461,
+   "neu": {
+    "gefunden": 0.7704918032786885,
+    "ja_unklar_nein": [
+     47,
+     30,
+     1
+    ],
+    "falsch_je_1000": 0.36523009495982467,
+    "alltag_gefunden": 0.6644591611479028,
+    "alltag_falsch_je_1000": 0.5452166327420761,
+    "verwandt": [
+     "motorrad",
+     0.01488833746898263
+    ]
+   },
+   "heute": {
+    "gefunden": 0.29508196721311475,
+    "ja_unklar_nein": [
+     18,
+     4,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.11699779249448124,
+    "alltag_falsch_je_1000": 0.0,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "motorrad",
+   "zutat": [
+    0.0,
+    2.5
+   ],
+   "ja": 20,
+   "guete": 0.8189179587063515,
+   "schwelle": -0.646357536315918,
+   "neu": {
+    "gefunden": 0.8,
+    "ja_unklar_nein": [
+     16,
+     0,
+     2
+    ],
+    "falsch_je_1000": 0.6846970215679561,
+    "alltag_gefunden": 0.9071661237785016,
+    "alltag_falsch_je_1000": 0.6090133982947624,
+    "verwandt": [
+     "fahrrad",
+     0.019011406844106463
+    ]
+   },
+   "heute": {
+    "gefunden": 0.2,
+    "ja_unklar_nein": [
+     4,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.18078175895765472,
+    "alltag_falsch_je_1000": 0.0,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "fahrrad",
+   "zutat": [
+    0.0,
+    2.5
+   ],
+   "ja": 32,
+   "guete": 0.9652462243118621,
+   "schwelle": 0.060771942138671875,
+   "neu": {
+    "gefunden": 0.84375,
+    "ja_unklar_nein": [
+     27,
+     2,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.8166089965397924,
+    "alltag_falsch_je_1000": 0.8004354368776615,
+    "verwandt": [
+     "motorrad",
+     0.01950354609929078
+    ]
+   },
+   "heute": {
+    "gefunden": 0.34375,
+    "ja_unklar_nein": [
+     11,
+     2,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.4186851211072664,
+    "alltag_falsch_je_1000": 0.0,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "blumen",
+   "zutat": [
+    0.0,
+    2.5
+   ],
+   "ja": 67,
+   "guete": 0.6604342536741878,
+   "schwelle": -0.21507525444030762,
+   "neu": {
+    "gefunden": 0.417910447761194,
+    "ja_unklar_nein": [
+     28,
+     10,
+     5
+    ],
+    "falsch_je_1000": 1.78826895565093,
+    "alltag_gefunden": 0.4793388429752066,
+    "alltag_falsch_je_1000": 0.329477229462586,
+    "verwandt": [
+     "essen",
+     0.0005577244841048522
+    ]
+   },
+   "heute": {
+    "gefunden": 0.05970149253731343,
+    "ja_unklar_nein": [
+     4,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.0371900826446281,
+    "alltag_falsch_je_1000": 0.0,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "meer",
+   "zutat": [
+    1.0,
+    2.5
+   ],
+   "ja": 232,
+   "guete": 0.919535214667238,
+   "schwelle": 1.5900075435638428,
+   "neu": {
+    "gefunden": 0.7413793103448276,
+    "ja_unklar_nein": [
+     172,
+     22,
+     5
+    ],
+    "falsch_je_1000": 1.9778481012658229,
+    "alltag_gefunden": 0.7153739612188366,
+    "alltag_falsch_je_1000": 0.34867503486750345,
+    "verwandt": [
+     "berge",
+     0.0019120458891013384
+    ]
+   },
+   "heute": {
+    "gefunden": 0.31896551724137934,
+    "ja_unklar_nein": [
+     74,
+     2,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.19598337950138503,
+    "alltag_falsch_je_1000": 0.0697350069735007,
+    "verwandt": [
+     "berge",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "berge",
+   "zutat": [
+    1.0,
+    2.5
+   ],
+   "ja": 207,
+   "guete": 0.9560320396494929,
+   "schwelle": 1.158517837524414,
+   "neu": {
+    "gefunden": 0.7053140096618358,
+    "ja_unklar_nein": [
+     146,
+     26,
+     5
+    ],
+    "falsch_je_1000": 1.9638648860958365,
+    "alltag_gefunden": 0.4177215189873418,
+    "alltag_falsch_je_1000": 1.16342732001095,
+    "verwandt": [
+     "pferd",
+     0.0018248175182481751
+    ]
+   },
+   "heute": {
+    "gefunden": 0.2753623188405797,
+    "ja_unklar_nein": [
+     57,
+     23,
+     3
+    ],
+    "falsch_je_1000": 1.178318931657502,
+    "alltag_gefunden": 0.14627285513361463,
+    "alltag_falsch_je_1000": 0.10265535176567205,
+    "verwandt": [
+     "zug",
+     0.0012062726176115801
+    ]
+   }
+  },
+  {
+   "motiv": "seen",
+   "zutat": [
+    1.0,
+    2.5
+   ],
+   "ja": 42,
+   "guete": 0.514130343772647,
+   "schwelle": 2.0148940086364746,
+   "neu": {
+    "gefunden": 0.047619047619047616,
+    "ja_unklar_nein": [
+     2,
+     5,
+     2
+    ],
+    "falsch_je_1000": 0.731528895391368,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   },
+   "heute": {
+    "gefunden": 0.23809523809523808,
+    "ja_unklar_nein": [
+     10,
+     9,
+     4
+    ],
+    "falsch_je_1000": 1.463057790782736,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   }
+  },
+  {
+   "motiv": "wald",
+   "zutat": [
+    1.0,
+    2.5
+   ],
+   "ja": 118,
+   "guete": 0.7615485705102782,
+   "schwelle": 0.8350987434387207,
+   "neu": {
+    "gefunden": 0.5254237288135594,
+    "ja_unklar_nein": [
+     62,
+     29,
+     5
+    ],
+    "falsch_je_1000": 1.89897455374098,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   },
+   "heute": {
+    "gefunden": 0.01694915254237288,
+    "ja_unklar_nein": [
+     2,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   }
+  },
+  {
+   "motiv": "sonne",
+   "zutat": [
+    1.0,
+    2.5
+   ],
+   "ja": 51,
+   "guete": 0.9552312019166781,
+   "schwelle": 0.18151378631591797,
+   "neu": {
+    "gefunden": 0.9019607843137255,
+    "ja_unklar_nein": [
+     46,
+     6,
+     2
+    ],
+    "falsch_je_1000": 0.7017543859649122,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   },
+   "heute": {
+    "gefunden": 0.37254901960784315,
+    "ja_unklar_nein": [
+     19,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   }
+  },
+  {
+   "motiv": "sehen",
+   "zutat": [
+    1.0,
+    2.5
+   ],
+   "ja": 343,
+   "guete": 0.853922824463895,
+   "schwelle": 1.5731704235076904,
+   "neu": {
+    "gefunden": 0.4314868804664723,
+    "ja_unklar_nein": [
+     148,
+     20,
+     4
+    ],
+    "falsch_je_1000": 1.6941973739940703,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   },
+   "heute": {
+    "gefunden": 0.11661807580174927,
+    "ja_unklar_nein": [
+     40,
+     9,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   }
+  },
+  {
+   "motiv": "archi",
+   "zutat": [
+    1.0,
+    2.5
+   ],
+   "ja": 593,
+   "guete": 0.9482524350515981,
+   "schwelle": 1.9191534519195557,
+   "neu": {
+    "gefunden": 0.5767284991568297,
+    "ja_unklar_nein": [
+     342,
+     38,
+     3
+    ],
+    "falsch_je_1000": 1.5090543259557343,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   },
+   "heute": {
+    "gefunden": 0.045531197301854974,
+    "ja_unklar_nein": [
+     27,
+     1,
+     2
+    ],
+    "falsch_je_1000": 1.006036217303823,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   }
+  },
+  {
+   "motiv": "kunst",
+   "zutat": [
+    1.0,
+    2.5
+   ],
+   "ja": 141,
+   "guete": 0.7558065435932143,
+   "schwelle": 1.1399052143096924,
+   "neu": {
+    "gefunden": 0.4326241134751773,
+    "ja_unklar_nein": [
+     61,
+     11,
+     5
+    ],
+    "falsch_je_1000": 1.8882175226586104,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   },
+   "heute": {
+    "gefunden": 0.2907801418439716,
+    "ja_unklar_nein": [
+     41,
+     11,
+     17
+    ],
+    "falsch_je_1000": 6.419939577039275,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   }
+  },
+  {
+   "motiv": "essen",
+   "zutat": [
+    1.0,
+    2.5
+   ],
+   "ja": 45,
+   "guete": 0.8635276004231717,
+   "schwelle": -0.02485203742980957,
+   "neu": {
+    "gefunden": 0.6,
+    "ja_unklar_nein": [
+     27,
+     1,
+     2
+    ],
+    "falsch_je_1000": 0.6946856547412296,
+    "alltag_gefunden": 0.8503297818366311,
+    "alltag_falsch_je_1000": 1.3130252100840336,
+    "verwandt": [
+     "blumen",
+     0.004878048780487805
+    ]
+   },
+   "heute": {
+    "gefunden": 0.08888888888888889,
+    "ja_unklar_nein": [
+     4,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.18619989852866564,
+    "alltag_falsch_je_1000": 0.15006002400960383,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "boote",
+   "zutat": [
+    1.0,
+    2.5
+   ],
+   "ja": 86,
+   "guete": 0.8136718099218871,
+   "schwelle": -0.5024232864379883,
+   "neu": {
+    "gefunden": 0.7558139534883721,
+    "ja_unklar_nein": [
+     65,
+     5,
+     5
+    ],
+    "falsch_je_1000": 1.779359430604982,
+    "alltag_gefunden": 0.7276887871853547,
+    "alltag_falsch_je_1000": 0.8327461405419255,
+    "verwandt": [
+     "meer",
+     0.01536983669548511
+    ]
+   },
+   "heute": {
+    "gefunden": 0.08139534883720931,
+    "ja_unklar_nein": [
+     7,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.07551487414187644,
+    "alltag_falsch_je_1000": 0.0,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "flug",
+   "zutat": [
+    1.0,
+    2.5
+   ],
+   "ja": 17,
+   "guete": 0.9361176277502631,
+   "schwelle": -1.309664249420166,
+   "neu": {
+    "gefunden": 0.9411764705882353,
+    "ja_unklar_nein": [
+     16,
+     2,
+     2
+    ],
+    "falsch_je_1000": 0.6846970215679561,
+    "alltag_gefunden": 0.9537275064267352,
+    "alltag_falsch_je_1000": 0.6442883834804459,
+    "verwandt": [
+     "boote",
+     0.004618937644341801
+    ]
+   },
+   "heute": {
+    "gefunden": 0.7058823529411765,
+    "ja_unklar_nein": [
+     12,
+     0,
+     1
+    ],
+    "falsch_je_1000": 0.34234851078397804,
+    "alltag_gefunden": 0.7416452442159382,
+    "alltag_falsch_je_1000": 0.19328651504413377,
+    "verwandt": [
+     "berge",
+     0.0031645569620253164
+    ]
+   }
+  },
+  {
+   "motiv": "zug",
+   "zutat": [
+    1.0,
+    2.5
+   ],
+   "ja": 36,
+   "guete": 0.8906132316704868,
+   "schwelle": 1.2624034881591797,
+   "neu": {
+    "gefunden": 0.7777777777777778,
+    "ja_unklar_nein": [
+     28,
+     7,
+     2
+    ],
+    "falsch_je_1000": 0.6954102920723226,
+    "alltag_gefunden": 0.8012486992715921,
+    "alltag_falsch_je_1000": 0.3554349230968076,
+    "verwandt": [
+     "boote",
+     0.002331002331002331
+    ]
+   },
+   "heute": {
+    "gefunden": 0.3333333333333333,
+    "ja_unklar_nein": [
+     12,
+     7,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.37356919875130074,
+    "alltag_falsch_je_1000": 0.06462453147214683,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "hund",
+   "zutat": [
+    1.0,
+    2.5
+   ],
+   "ja": 13,
+   "guete": 0.6678232572300449,
+   "schwelle": 2.0318055152893066,
+   "neu": {
+    "gefunden": 0.23076923076923078,
+    "ja_unklar_nein": [
+     3,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.4122938530734633,
+    "alltag_falsch_je_1000": 0.841287817505258,
+    "verwandt": [
+     "katze",
+     0.01968503937007874
+    ]
+   },
+   "heute": {
+    "gefunden": 0.07692307692307693,
+    "ja_unklar_nein": [
+     1,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.047976011994003,
+    "alltag_falsch_je_1000": 0.03235722375020223,
+    "verwandt": [
+     "katze",
+     0.0013123359580052493
+    ]
+   }
+  },
+  {
+   "motiv": "katze",
+   "zutat": [
+    1.0,
+    2.5
+   ],
+   "ja": 11,
+   "guete": 0.8140882820017828,
+   "schwelle": 1.2448992729187012,
+   "neu": {
+    "gefunden": 0.5454545454545454,
+    "ja_unklar_nein": [
+     6,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.828996282527881,
+    "alltag_falsch_je_1000": 0.6762196103687007,
+    "verwandt": [
+     "hund",
+     0.019543973941368076
+    ]
+   },
+   "heute": {
+    "gefunden": 0.18181818181818182,
+    "ja_unklar_nein": [
+     2,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.3345724907063197,
+    "alltag_falsch_je_1000": 0.09660280148124295,
+    "verwandt": [
+     "hund",
+     0.0016286644951140066
+    ]
+   }
+  },
+  {
+   "motiv": "pferd",
+   "zutat": [
+    1.0,
+    2.5
+   ],
+   "ja": 8,
+   "guete": 0.8066519292604502,
+   "schwelle": 0.32572507858276367,
+   "neu": {
+    "gefunden": 0.75,
+    "ja_unklar_nein": [
+     6,
+     0,
+     2
+    ],
+    "falsch_je_1000": 0.6814310051107325,
+    "alltag_gefunden": 0.8424336973478939,
+    "alltag_falsch_je_1000": 0.8979251515248693,
+    "verwandt": [
+     "meer",
+     0.0007199424046076314
+    ]
+   },
+   "heute": {
+    "gefunden": 0.125,
+    "ja_unklar_nein": [
+     1,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.5912636505460218,
+    "alltag_falsch_je_1000": 0.0,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "vogel",
+   "zutat": [
+    1.0,
+    2.5
+   ],
+   "ja": 48,
+   "guete": 0.8228797276243408,
+   "schwelle": 0.1109316349029541,
+   "neu": {
+    "gefunden": 0.6875,
+    "ja_unklar_nein": [
+     33,
+     1,
+     2
+    ],
+    "falsch_je_1000": 0.6932409012131716,
+    "alltag_gefunden": 0.7234726688102894,
+    "alltag_falsch_je_1000": 0.3846277124266803,
+    "verwandt": [
+     "meer",
+     0.003028009084027252
+    ]
+   },
+   "heute": {
+    "gefunden": 0.3333333333333333,
+    "ja_unklar_nein": [
+     16,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.22186495176848875,
+    "alltag_falsch_je_1000": 0.0,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "auto",
+   "zutat": [
+    1.0,
+    2.5
+   ],
+   "ja": 61,
+   "guete": 0.9320519905725889,
+   "schwelle": 0.5422329902648926,
+   "neu": {
+    "gefunden": 0.7377049180327869,
+    "ja_unklar_nein": [
+     45,
+     29,
+     1
+    ],
+    "falsch_je_1000": 0.36523009495982467,
+    "alltag_gefunden": 0.609271523178808,
+    "alltag_falsch_je_1000": 0.32712997964524576,
+    "verwandt": [
+     "motorrad",
+     0.01240694789081886
+    ]
+   },
+   "heute": {
+    "gefunden": 0.29508196721311475,
+    "ja_unklar_nein": [
+     18,
+     4,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.11699779249448124,
+    "alltag_falsch_je_1000": 0.0,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "motorrad",
+   "zutat": [
+    1.0,
+    2.5
+   ],
+   "ja": 20,
+   "guete": 0.8245952390142338,
+   "schwelle": -0.8592510223388672,
+   "neu": {
+    "gefunden": 0.8,
+    "ja_unklar_nein": [
+     16,
+     0,
+     2
+    ],
+    "falsch_je_1000": 0.6846970215679561,
+    "alltag_gefunden": 0.9071661237785016,
+    "alltag_falsch_je_1000": 0.7051734085518303,
+    "verwandt": [
+     "fahrrad",
+     0.019011406844106463
+    ]
+   },
+   "heute": {
+    "gefunden": 0.2,
+    "ja_unklar_nein": [
+     4,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.18078175895765472,
+    "alltag_falsch_je_1000": 0.0,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "fahrrad",
+   "zutat": [
+    1.0,
+    2.5
+   ],
+   "ja": 32,
+   "guete": 0.9652451669544521,
+   "schwelle": 0.44351911544799805,
+   "neu": {
+    "gefunden": 0.8125,
+    "ja_unklar_nein": [
+     26,
+     2,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.7750865051903114,
+    "alltag_falsch_je_1000": 0.6403483495021292,
+    "verwandt": [
+     "motorrad",
+     0.01950354609929078
+    ]
+   },
+   "heute": {
+    "gefunden": 0.34375,
+    "ja_unklar_nein": [
+     11,
+     2,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.4186851211072664,
+    "alltag_falsch_je_1000": 0.0,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "blumen",
+   "zutat": [
+    1.0,
+    2.5
+   ],
+   "ja": 67,
+   "guete": 0.6725831809342433,
+   "schwelle": 0.26372218132019043,
+   "neu": {
+    "gefunden": 0.40298507462686567,
+    "ja_unklar_nein": [
+     27,
+     9,
+     5
+    ],
+    "falsch_je_1000": 1.78826895565093,
+    "alltag_gefunden": 0.4462809917355372,
+    "alltag_falsch_je_1000": 0.329477229462586,
+    "verwandt": [
+     "essen",
+     0.0005577244841048522
+    ]
+   },
+   "heute": {
+    "gefunden": 0.05970149253731343,
+    "ja_unklar_nein": [
+     4,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.0371900826446281,
+    "alltag_falsch_je_1000": 0.0,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "meer",
+   "zutat": [
+    3.0,
+    2.5
+   ],
+   "ja": 232,
+   "guete": 0.9136405044553281,
+   "schwelle": 2.0581748485565186,
+   "neu": {
+    "gefunden": 0.6681034482758621,
+    "ja_unklar_nein": [
+     155,
+     18,
+     5
+    ],
+    "falsch_je_1000": 1.9778481012658229,
+    "alltag_gefunden": 0.6578947368421053,
+    "alltag_falsch_je_1000": 0.2789400278940028,
+    "verwandt": [
+     "berge",
+     0.0
+    ]
+   },
+   "heute": {
+    "gefunden": 0.31896551724137934,
+    "ja_unklar_nein": [
+     74,
+     2,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.19598337950138503,
+    "alltag_falsch_je_1000": 0.0697350069735007,
+    "verwandt": [
+     "berge",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "berge",
+   "zutat": [
+    3.0,
+    2.5
+   ],
+   "ja": 207,
+   "guete": 0.9528930674869129,
+   "schwelle": 1.4524297714233398,
+   "neu": {
+    "gefunden": 0.6811594202898551,
+    "ja_unklar_nein": [
+     141,
+     22,
+     5
+    ],
+    "falsch_je_1000": 1.9638648860958365,
+    "alltag_gefunden": 0.360056258790436,
+    "alltag_falsch_je_1000": 1.0607719682452779,
+    "verwandt": [
+     "flug",
+     0.0015723270440251573
+    ]
+   },
+   "heute": {
+    "gefunden": 0.2753623188405797,
+    "ja_unklar_nein": [
+     57,
+     23,
+     3
+    ],
+    "falsch_je_1000": 1.178318931657502,
+    "alltag_gefunden": 0.14627285513361463,
+    "alltag_falsch_je_1000": 0.10265535176567205,
+    "verwandt": [
+     "zug",
+     0.0012062726176115801
+    ]
+   }
+  },
+  {
+   "motiv": "seen",
+   "zutat": [
+    3.0,
+    2.5
+   ],
+   "ja": 42,
+   "guete": 0.47378638889534047,
+   "schwelle": 2.6866860389709473,
+   "neu": {
+    "gefunden": 0.047619047619047616,
+    "ja_unklar_nein": [
+     2,
+     4,
+     2
+    ],
+    "falsch_je_1000": 0.731528895391368,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   },
+   "heute": {
+    "gefunden": 0.23809523809523808,
+    "ja_unklar_nein": [
+     10,
+     9,
+     4
+    ],
+    "falsch_je_1000": 1.463057790782736,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   }
+  },
+  {
+   "motiv": "wald",
+   "zutat": [
+    3.0,
+    2.5
+   ],
+   "ja": 118,
+   "guete": 0.7443514427544973,
+   "schwelle": 1.2847929000854492,
+   "neu": {
+    "gefunden": 0.5084745762711864,
+    "ja_unklar_nein": [
+     60,
+     25,
+     5
+    ],
+    "falsch_je_1000": 1.89897455374098,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   },
+   "heute": {
+    "gefunden": 0.01694915254237288,
+    "ja_unklar_nein": [
+     2,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   }
+  },
+  {
+   "motiv": "sonne",
+   "zutat": [
+    3.0,
+    2.5
+   ],
+   "ja": 51,
+   "guete": 0.9486643010072396,
+   "schwelle": 0.3062715530395508,
+   "neu": {
+    "gefunden": 0.9019607843137255,
+    "ja_unklar_nein": [
+     46,
+     5,
+     2
+    ],
+    "falsch_je_1000": 0.7017543859649122,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   },
+   "heute": {
+    "gefunden": 0.37254901960784315,
+    "ja_unklar_nein": [
+     19,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   }
+  },
+  {
+   "motiv": "sehen",
+   "zutat": [
+    3.0,
+    2.5
+   ],
+   "ja": 343,
+   "guete": 0.8481758308066962,
+   "schwelle": 2.2897462844848633,
+   "neu": {
+    "gefunden": 0.3498542274052478,
+    "ja_unklar_nein": [
+     120,
+     11,
+     4
+    ],
+    "falsch_je_1000": 1.6941973739940703,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   },
+   "heute": {
+    "gefunden": 0.11661807580174927,
+    "ja_unklar_nein": [
+     40,
+     9,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   }
+  },
+  {
+   "motiv": "archi",
+   "zutat": [
+    3.0,
+    2.5
+   ],
+   "ja": 593,
+   "guete": 0.9454816260693989,
+   "schwelle": 1.8208262920379639,
+   "neu": {
+    "gefunden": 0.5868465430016864,
+    "ja_unklar_nein": [
+     348,
+     46,
+     3
+    ],
+    "falsch_je_1000": 1.5090543259557343,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   },
+   "heute": {
+    "gefunden": 0.045531197301854974,
+    "ja_unklar_nein": [
+     27,
+     1,
+     2
+    ],
+    "falsch_je_1000": 1.006036217303823,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   }
+  },
+  {
+   "motiv": "kunst",
+   "zutat": [
+    3.0,
+    2.5
+   ],
+   "ja": 141,
+   "guete": 0.7467213693412376,
+   "schwelle": 1.353882074356079,
+   "neu": {
+    "gefunden": 0.425531914893617,
+    "ja_unklar_nein": [
+     60,
+     11,
+     5
+    ],
+    "falsch_je_1000": 1.8882175226586104,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   },
+   "heute": {
+    "gefunden": 0.2907801418439716,
+    "ja_unklar_nein": [
+     41,
+     11,
+     17
+    ],
+    "falsch_je_1000": 6.419939577039275,
+    "alltag_gefunden": null,
+    "alltag_falsch_je_1000": null,
+    "verwandt": null
+   }
+  },
+  {
+   "motiv": "essen",
+   "zutat": [
+    3.0,
+    2.5
+   ],
+   "ja": 45,
+   "guete": 0.8771176238668199,
+   "schwelle": -0.2078542709350586,
+   "neu": {
+    "gefunden": 0.7111111111111111,
+    "ja_unklar_nein": [
+     32,
+     2,
+     2
+    ],
+    "falsch_je_1000": 0.6946856547412296,
+    "alltag_gefunden": 0.8655504819888381,
+    "alltag_falsch_je_1000": 1.3880552220888356,
+    "verwandt": [
+     "blumen",
+     0.004878048780487805
+    ]
+   },
+   "heute": {
+    "gefunden": 0.08888888888888889,
+    "ja_unklar_nein": [
+     4,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.18619989852866564,
+    "alltag_falsch_je_1000": 0.15006002400960383,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "boote",
+   "zutat": [
+    3.0,
+    2.5
+   ],
+   "ja": 86,
+   "guete": 0.8157299717483418,
+   "schwelle": -0.44886255264282227,
+   "neu": {
+    "gefunden": 0.7558139534883721,
+    "ja_unklar_nein": [
+     65,
+     4,
+     5
+    ],
+    "falsch_je_1000": 1.779359430604982,
+    "alltag_gefunden": 0.7276887871853547,
+    "alltag_falsch_je_1000": 0.8968035359682275,
+    "verwandt": [
+     "meer",
+     0.01536983669548511
+    ]
+   },
+   "heute": {
+    "gefunden": 0.08139534883720931,
+    "ja_unklar_nein": [
+     7,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.07551487414187644,
+    "alltag_falsch_je_1000": 0.0,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "flug",
+   "zutat": [
+    3.0,
+    2.5
+   ],
+   "ja": 17,
+   "guete": 0.9383487740447222,
+   "schwelle": -0.8086280822753906,
+   "neu": {
+    "gefunden": 0.9411764705882353,
+    "ja_unklar_nein": [
+     16,
+     2,
+     2
+    ],
+    "falsch_je_1000": 0.6846970215679561,
+    "alltag_gefunden": 0.9473007712082262,
+    "alltag_falsch_je_1000": 0.32214419174022296,
+    "verwandt": [
+     "boote",
+     0.004618937644341801
+    ]
+   },
+   "heute": {
+    "gefunden": 0.7058823529411765,
+    "ja_unklar_nein": [
+     12,
+     0,
+     1
+    ],
+    "falsch_je_1000": 0.34234851078397804,
+    "alltag_gefunden": 0.7416452442159382,
+    "alltag_falsch_je_1000": 0.19328651504413377,
+    "verwandt": [
+     "berge",
+     0.0031645569620253164
+    ]
+   }
+  },
+  {
+   "motiv": "zug",
+   "zutat": [
+    3.0,
+    2.5
+   ],
+   "ja": 36,
+   "guete": 0.8874050101762258,
+   "schwelle": 1.5094971656799316,
+   "neu": {
+    "gefunden": 0.8055555555555556,
+    "ja_unklar_nein": [
+     29,
+     6,
+     2
+    ],
+    "falsch_je_1000": 0.6954102920723226,
+    "alltag_gefunden": 0.7918834547346514,
+    "alltag_falsch_je_1000": 0.3554349230968076,
+    "verwandt": [
+     "fahrrad",
+     0.0036496350364963502
+    ]
+   },
+   "heute": {
+    "gefunden": 0.3333333333333333,
+    "ja_unklar_nein": [
+     12,
+     7,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.37356919875130074,
+    "alltag_falsch_je_1000": 0.06462453147214683,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "hund",
+   "zutat": [
+    3.0,
+    2.5
+   ],
+   "ja": 13,
+   "guete": 0.666470745193326,
+   "schwelle": 2.402566909790039,
+   "neu": {
+    "gefunden": 0.23076923076923078,
+    "ja_unklar_nein": [
+     3,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.3868065967016492,
+    "alltag_falsch_je_1000": 0.841287817505258,
+    "verwandt": [
+     "katze",
+     0.01968503937007874
+    ]
+   },
+   "heute": {
+    "gefunden": 0.07692307692307693,
+    "ja_unklar_nein": [
+     1,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.047976011994003,
+    "alltag_falsch_je_1000": 0.03235722375020223,
+    "verwandt": [
+     "katze",
+     0.0013123359580052493
+    ]
+   }
+  },
+  {
+   "motiv": "katze",
+   "zutat": [
+    3.0,
+    2.5
+   ],
+   "ja": 11,
+   "guete": 0.8076013753544962,
+   "schwelle": 1.4228076934814453,
+   "neu": {
+    "gefunden": 0.6363636363636364,
+    "ja_unklar_nein": [
+     7,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.8116480793060719,
+    "alltag_falsch_je_1000": 0.6118177427145387,
+    "verwandt": [
+     "hund",
+     0.019543973941368076
+    ]
+   },
+   "heute": {
+    "gefunden": 0.18181818181818182,
+    "ja_unklar_nein": [
+     2,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.3345724907063197,
+    "alltag_falsch_je_1000": 0.09660280148124295,
+    "verwandt": [
+     "hund",
+     0.0016286644951140066
+    ]
+   }
+  },
+  {
+   "motiv": "pferd",
+   "zutat": [
+    3.0,
+    2.5
+   ],
+   "ja": 8,
+   "guete": 0.8165157004830917,
+   "schwelle": 0.5580449104309082,
+   "neu": {
+    "gefunden": 0.75,
+    "ja_unklar_nein": [
+     6,
+     0,
+     2
+    ],
+    "falsch_je_1000": 0.6814310051107325,
+    "alltag_gefunden": 0.8159126365054602,
+    "alltag_falsch_je_1000": 0.8658563961132669,
+    "verwandt": [
+     "boote",
+     0.0022988505747126436
+    ]
+   },
+   "heute": {
+    "gefunden": 0.125,
+    "ja_unklar_nein": [
+     1,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.5912636505460218,
+    "alltag_falsch_je_1000": 0.0,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "vogel",
+   "zutat": [
+    3.0,
+    2.5
+   ],
+   "ja": 48,
+   "guete": 0.8066310896646801,
+   "schwelle": 0.1887967586517334,
+   "neu": {
+    "gefunden": 0.6666666666666666,
+    "ja_unklar_nein": [
+     32,
+     1,
+     2
+    ],
+    "falsch_je_1000": 0.6932409012131716,
+    "alltag_gefunden": 0.7202572347266881,
+    "alltag_falsch_je_1000": 0.3205230936889003,
+    "verwandt": [
+     "meer",
+     0.001514004542013626
+    ]
+   },
+   "heute": {
+    "gefunden": 0.3333333333333333,
+    "ja_unklar_nein": [
+     16,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.22186495176848875,
+    "alltag_falsch_je_1000": 0.0,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "auto",
+   "zutat": [
+    3.0,
+    2.5
+   ],
+   "ja": 61,
+   "guete": 0.9194843377814266,
+   "schwelle": 1.0855021476745605,
+   "neu": {
+    "gefunden": 0.6885245901639344,
+    "ja_unklar_nein": [
+     42,
+     27,
+     1
+    ],
+    "falsch_je_1000": 0.36523009495982467,
+    "alltag_gefunden": 0.4955849889624724,
+    "alltag_falsch_je_1000": 0.29078220412910727,
+    "verwandt": [
+     "motorrad",
+     0.009925558312655087
+    ]
+   },
+   "heute": {
+    "gefunden": 0.29508196721311475,
+    "ja_unklar_nein": [
+     18,
+     4,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.11699779249448124,
+    "alltag_falsch_je_1000": 0.0,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "motorrad",
+   "zutat": [
+    3.0,
+    2.5
+   ],
+   "ja": 20,
+   "guete": 0.8166024491816791,
+   "schwelle": -0.8303413391113281,
+   "neu": {
+    "gefunden": 0.8,
+    "ja_unklar_nein": [
+     16,
+     0,
+     2
+    ],
+    "falsch_je_1000": 0.6846970215679561,
+    "alltag_gefunden": 0.9039087947882736,
+    "alltag_falsch_je_1000": 0.6731200717994743,
+    "verwandt": [
+     "fahrrad",
+     0.019011406844106463
+    ]
+   },
+   "heute": {
+    "gefunden": 0.2,
+    "ja_unklar_nein": [
+     4,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.18078175895765472,
+    "alltag_falsch_je_1000": 0.0,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "fahrrad",
+   "zutat": [
+    3.0,
+    2.5
+   ],
+   "ja": 32,
+   "guete": 0.9671073702478928,
+   "schwelle": 0.5401449203491211,
+   "neu": {
+    "gefunden": 0.84375,
+    "ja_unklar_nein": [
+     27,
+     2,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.7785467128027682,
+    "alltag_falsch_je_1000": 0.832452854352768,
+    "verwandt": [
+     "motorrad",
+     0.01950354609929078
+    ]
+   },
+   "heute": {
+    "gefunden": 0.34375,
+    "ja_unklar_nein": [
+     11,
+     2,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.4186851211072664,
+    "alltag_falsch_je_1000": 0.0,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  },
+  {
+   "motiv": "blumen",
+   "zutat": [
+    3.0,
+    2.5
+   ],
+   "ja": 67,
+   "guete": 0.6926499941164591,
+   "schwelle": 0.3060882091522217,
+   "neu": {
+    "gefunden": 0.4626865671641791,
+    "ja_unklar_nein": [
+     31,
+     11,
+     5
+    ],
+    "falsch_je_1000": 1.78826895565093,
+    "alltag_gefunden": 0.4669421487603306,
+    "alltag_falsch_je_1000": 0.3660858105139845,
+    "verwandt": [
+     "essen",
+     0.0005577244841048522
+    ]
+   },
+   "heute": {
+    "gefunden": 0.05970149253731343,
+    "ja_unklar_nein": [
+     4,
+     0,
+     0
+    ],
+    "falsch_je_1000": 0.0,
+    "alltag_gefunden": 0.0371900826446281,
+    "alltag_falsch_je_1000": 0.0,
+    "verwandt": [
+     "meer",
+     0.0
+    ]
+   }
+  }
+ ]
+}
