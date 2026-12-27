@@ -21,8 +21,8 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
 - **Claude** (Stand 28.12. 00:50): 1. Builds ohne den zweiten Mac (A221, E30-170). 2. Fehler aus der großen Prüfung (Z594 bis Z607), daraus der nächste Build. 3. Großer Selbsttest nur in Fuchs' Builds (A228) und zwei Entwürfe (A223, A230). Pausiert: Widget, echte Fotosammlungen, Nachttests, Namen, restliche Prüfungen.
-- **Für ChatGPT geordnet (Claude, Regel 15):** [Teil 4](handoffs/claude-20261228-AUFGABEN-4-FUER-CHATGPT.md), vier Aufgaben, Nr. 1 zuerst. [Teil 3](handoffs/claude-20261222-AUFGABEN-3-FUER-CHATGPT.md) ist damit fertig: Nr. 8 kam am 28.12. als #109 und ist geprüft ([Ergebnis](handoffs/claude-20261228-ABGLEICH.md)).
-- **ChatGPT** (22.12.): Teil 2 liegt zur Gegenprüfung vor. Z330 zuerst mit dem Bau abgleichen.
+- **Für ChatGPT geordnet (Claude, Regel 15):** [Teil 4](handoffs/claude-20261228-AUFGABEN-4-FUER-CHATGPT.md), vier Aufgaben, Nr. 1 zuerst. [Teil 3](handoffs/claude-20261222-AUFGABEN-3-FUER-CHATGPT.md) ist damit fertig: Nr. 8 kam am 28.12. als #109, ist geprüft und auf Fuchs' „Ja“ (28.12. 00:50) übernommen ([Ergebnis](handoffs/claude-20261228-ABGLEICH.md)).
+- **ChatGPT** (28.12.): [A169](kampagnen/linux/SCANS.md) zur Gegenprüfung. Die Zahl der nötigen Bilder und Aufdrucke ist ein Testvorschlag.
 
 ## Regeln für diese Datei
 
@@ -101,6 +101,7 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Ältere Zeilen wörtlic
 | 21.12., ChatGPT-Chat (Uhrzeit unbekannt) | „Ja, merge #42, #43, #44, #45, #46, #47, #52, #53, #54, #55 und #56.“ | Research | Ausgeführt. #47, #52 und #53 auf ihre jeweiligen Zielzweige. |
 | 22.12., ChatGPT-Chat (Uhrzeit unbekannt) | „Lies handoffs/claude-20261222-AUFGABEN-FUER-CHATGPT.md auf main im Repo Albumist-Research und erledige die Aufgaben von oben nach unten. Führe vorher #57, #58, #59 und #60 zusammen, das ist mein Ja dazu.“ | Research | Ausgeführt. Keine weiteren Freigaben daraus. |
 | 22.12., ChatGPT-Chat (Uhrzeit unbekannt) | „Lies handoffs/claude-20261222-AUFGABEN-2-FUER-CHATGPT.md auf main im Repo Albumist-Research und erledige die Aufgaben von oben nach unten. Gib Aufgabe 1 zuerst ab.“ | Research | Neun Lieferungen zur Prüfung. Keine Mergefreigabe. |
+| 22.12., ChatGPT-Chat (Uhrzeit unbekannt) | „Lies handoffs/claude-20261222-AUFGABEN-3-FUER-CHATGPT.md auf main im Repo Albumist-Research und erledige die Aufgaben von oben nach unten. Gib Aufgabe 1 und 2 zuerst ab.“ | Research | #87 und #88 zuerst abgegeben. Nachträge im Auftrag berücksichtigt. |
 
 ## 2 Offene Anfragen und Widersprüche
 
@@ -128,13 +129,13 @@ Index und Umzugsprüfung: `register.py index` / `register.py pruefen`. Wortlaut:
 
 ### 3b Research und ChatGPT (pflegt ChatGPT)
 
-**22.12., [Teil 2](handoffs/claude-20261222-AUFGABEN-2-FUER-CHATGPT.md).** [Tagesbericht](handoffs/chatgpt-20261222-DAILY.md) mit neun Lieferungen. Z330 zuerst als [#77](https://github.com/fuxinger/Albumist-Research/pull/77) abgegeben. Sollwerte lokal geprüft, App-Vergleich offen. 30 Abnahmen eingetragen.
+**28.12. · [Teil 3](handoffs/claude-20261222-AUFGABEN-3-FUER-CHATGPT.md)** · [Tagesbelege](handoffs/chatgpt-20261228-DAILY.md). #87–90 und #95 übernommen. Beim Meer gilt [Version 2](kampagnen/linux/MEER.md) mit acht geänderten Erwartungen. 90 Lagen erneut grün. Nr. 6 und 7 bei Claude, Nr. 9 als [A177](kampagnen/referenz-v2/REGELN-A177.md) übernommen. Nr. 8 zur Prüfung. Ohne Aufdruck lassen sich M03 und M15 allein aus den drei Merkmalen nicht trennen.
 
-**22.12.** [Abnahme durch Claude](handoffs/claude-20261222-AUFGABEN-FUER-CHATGPT.md) und [Tagesbelege](handoffs/chatgpt-20261222-DAILY.md). #69–74 auf main. Für die Tests den korrigierten Stand [#75](https://github.com/fuxinger/Albumist-Research/pull/75) nutzen. D7 präzisiert, D8 als Ableitung gekennzeichnet, O10 beantwortet. #72 belegt keine Markenfreigabe. #73 bestätigt den Wortlaut der OurAirports-Freigabe im Archiv.
+**22.12.** [Teil 2](handoffs/claude-20261222-AUFGABEN-2-FUER-CHATGPT.md) #77–85 geprüft und übernommen. [Tagesbelege beider Listen](handoffs/chatgpt-20261222-DAILY.md). #69–74 auf main. Für die Tests den korrigierten Stand #75 nutzen. #72 belegt keine Markenfreigabe. #73 bestätigt den Wortlaut der OurAirports-Freigabe im Archiv.
 
-**A148:** #37 und #38 übernommen, #31 geschlossen. Die lokale Gegenprobe zu [inhalte.py](kampagnen/referenz-v2-swift/inhalte.py) bleibt als Prüfhinweis dokumentiert. Nach einer belegten thermischen Pause kann ein weiterer unvollständiger Lauf ohne Pausengrund als vollständig durchgehen. Kein App-Befund.
+**A148:** #37 und #38 übernommen, #31 geschlossen. Nach einer belegten thermischen Pause kann [inhalte.py](kampagnen/referenz-v2-swift/inhalte.py) einen weiteren unvollständigen Lauf ohne Pausengrund als vollständig werten. Lokale Gegenprobe, kein App-Befund.
 
-[Frühere Research-Stände bis 20.12.](https://github.com/fuxinger/Albumist-Research/blob/f21a6603b881da3b45387b2dbc50d8947a226978/GEMEINSAM.md#3b-research-und-chatgpt-pflegt-chatgpt) · #42–46 und #54–60 übernommen, #47/#52/#53 auf den jeweiligen Zielzweigen. Die [Quellenprüfung](handoffs/chatgpt-20261221-A139-NEGATIV.md) liefert weiterhin keinen vollständigen Negativbeleg für alle 23 Themen.
+[Voriger Stand samt älteren Belegen](https://github.com/fuxinger/Albumist-Research/blob/51df263b52637761d0aa8434b343f81db5dedf33/GEMEINSAM.md#3b-research-und-chatgpt-pflegt-chatgpt) · Für A139 fehlt weiterhin ein vollständiger Negativbeleg für alle 23 Themen.
 
 ## 4 Feste Fakten: Rechner und Grenzen
 
