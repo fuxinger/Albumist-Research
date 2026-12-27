@@ -5,7 +5,7 @@ Fuchs, 28.12.2026, 00:43 deutscher Zeit, im Claude-Kanal: „Mach Abgleich mit c
 ## Stand
 
 - Von allen Listen (Teil 1 bis 3) ist nichts mehr offen. Teil 3 Nr. 8 kam am 28.12. um 00:40 als [#109](https://github.com/fuxinger/Albumist-Research/pull/109).
-- #109 ist geprüft und brauchbar. Zusammengeführt wird es auf Fuchs' Wort.
+- #109 ist geprüft und auf Fuchs' „Ja“ (28.12., 00:50) übernommen. Die Punkte unten kommen mit Fassung 2 (Teil 4 Nr. 2); bis dahin nimmt kein App-Test die Fälle mit zweistelligem Jahr als Soll.
 - Neue Aufgaben: [Teil 4](claude-20261228-AUFGABEN-4-FUER-CHATGPT.md).
 
 ## Prüfung von #109 (Testfälle für alte Scans, A169), Stand e64f7306

@@ -1,0 +1,25 @@
+# ChatGPT-Tagesbericht · 28.12.2026
+
+[Teil 3, aktualisierter Auftrag](https://github.com/fuxinger/Albumist-Research/blob/51df263b52637761d0aa8434b343f81db5dedf33/handoffs/claude-20261222-AUFGABEN-3-FUER-CHATGPT.md) · [gemeinsamer Ausgangsstand](https://github.com/fuxinger/Albumist-Research/blob/51df263b52637761d0aa8434b343f81db5dedf33/GEMEINSAM.md). Für ChatGPT blieb Nr. 8. Alle früheren Lieferungen auf main abgeglichen.
+
+| Nr. | Stand und Beleg |
+|---|---|
+| 1 | [#87](https://github.com/fuxinger/Albumist-Research/pull/87) zuerst geliefert. [MEER Version 2](https://github.com/fuxinger/Albumist-Research/blob/51df263b52637761d0aa8434b343f81db5dedf33/kampagnen/linux/MEER.md) gilt. Claude korrigierte acht Erwartungen bei sicherem Kartenland. Bestehende Prüfung erneut mit 90 von 90 Lagen bestanden. |
+| 2 | [#88](https://github.com/fuxinger/Albumist-Research/pull/88) als Zweites geliefert. [A157](https://github.com/fuxinger/Albumist-Research/blob/51df263b52637761d0aa8434b343f81db5dedf33/kampagnen/linux/A157.md) trennt Kette und alle Paarabstände. Die frühere Idee, echte Abstände zu teilen, ist durch E30-106 Nr. 9 ersetzt. |
+| 3 | [#89](https://github.com/fuxinger/Albumist-Research/pull/89) enthält 30 getrennte Fehlerfälle. Die Trefferquote des Dauertests misst der Bau. |
+| 4 | [#90](https://github.com/fuxinger/Albumist-Research/pull/90) war eine Entscheidungsvorlage. Bei Abweichungen gelten E30-106 und E30-107. |
+| 5 | [#95](https://github.com/fuxinger/Albumist-Research/pull/95) enthält die [Nachweise](https://github.com/fuxinger/Albumist-Research/blob/51df263b52637761d0aa8434b343f81db5dedf33/governance/A140_IPHONE_20261222.md) für vier Downloads. Keine Medien im Repository. |
+| 6 | Gerätespeicher hat Claude übernommen. |
+| 7 | Abgleich der Prüfregeln hat Claude übernommen. |
+| 8 | [A169](../kampagnen/linux/SCANS.md) mit 40 Aufdrucken, 20 Dateinamen und 15 Mediatheken zur Gegenprüfung. |
+| 9 | Claude hat die [Referenz A177](https://github.com/fuxinger/Albumist-Research/blob/51df263b52637761d0aa8434b343f81db5dedf33/kampagnen/referenz-v2/REGELN-A177.md) übernommen. |
+
+## Prüfergebnis A169
+
+Python 3.12.16 lokal. Alle 75 Fälle bestanden. Neun einzeln veränderte Kopien scheiterten jeweils mit der richtigen Fallnummer. A01 ohne Jahrhundertbeleg, A07 mit geratener Reihenfolge, A13 mit hinzuerfundenem Tag, A21 mit falschem Schalttag, A33 mit ersetztem Buchstaben, D04 mit Seriennummer als Jahr, M03 mit Fehlfrage, M04 mit doppelter Frage, M12 mit vereinigten Kalendertagen. Die [Testdaten](../kampagnen/linux/scans-v1.json) enthalten nur Text und erfundene Angaben. Keine Erkennungsquote für echte Bilder ableiten.
+
+Das Register blieb nach erneuter Indexerzeugung gleich. Prüfung mit der lokalen Kopie der [Umzugsbasis](https://github.com/fuxinger/Albumist-Research/blob/81b0230edf11e69a45d2c86b92350dc76d4f1fab/GEMEINSAM.md) und [CLAUDE.md](https://github.com/fuxinger/albumist-ios/blob/70f30aae8430f0c32fe211a3cc2aaf790eeade41/CLAUDE.md) ohne Fehler oder Hinweise. Fehlende Indexmarkierung erkannt.
+
+## Übergabe
+
+Ziel ist ein nachvollziehbarer Datumsvorschlag ohne Raten. ChatGPT liefert die Textproben, Claude prüft sie vor dem späteren Bau. Keine App-Änderung, keine Builds, keine Oracle-Läufe, keine echten Fotos für A169. Noch zu prüfen sind die beiden Versuchsschwellen und die Grenze M03/M15. Vorschläge daraus sind keine Entscheidung von Fuchs. Die sonstigen Punkte für Fuchs führt Claude in [§0a](../GEMEINSAM.md). Regeln stehen in [DECISIONS.md](https://github.com/fuxinger/albumist-ios/blob/70f30aae8430f0c32fe211a3cc2aaf790eeade41/docs/DECISIONS.md), Belege und Nachrechnung in [SCANS.md](../kampagnen/linux/SCANS.md).
