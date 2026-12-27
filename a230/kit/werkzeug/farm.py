@@ -15,7 +15,7 @@ def gh(p,roh=False):
 t0=time.time(); L=open('/tmp/h/farm.lock','w'); fcntl.flock(L,fcntl.LOCK_EX); w=time.time()-t0
 if w>2: print(f'{w:.0f} s in der Schlange gewartet',flush=True)
 t0=time.time(); d=REPO+'/a230'; os.makedirs(d,exist_ok=True)
-AUS=('.mp4','.wav','.m4a','.log','.pyc','.zip','.tar'); WEG={'bilder','stills','tmp','__pycache__','node_modules','.git'}
+AUS=('.onnx','.mp4','.wav','.m4a','.log','.pyc','.zip','.tar'); WEG={'bilder','stills','tmp','__pycache__','node_modules','.git'}
 def spiegel(q,z):
     da=set()
     for o,ds,fs in os.walk(q):
@@ -29,9 +29,13 @@ def spiegel(q,z):
             r=os.path.relpath(os.path.join(o,f),z)
             if r not in da: os.remove(os.path.join(z,r))
 for q in('/tmp/h/kit',os.path.abspath(A.ordner)): spiegel(q,f'{d}/{os.path.basename(q)}')
+# Bilder nur, wenn ihre Herkunft geprüft ist (kit/herkunft.json); eigene Zeichnungen des Ordners nennt er selbst in bilder.json {"datei":"woher"}
+H=json.load(open('/tmp/h/kit/herkunft.json')); ok={'kit/foto/'+f for x in H['fotos'] for f in x['dateien']}|{'kit/'+f for f in H['eigene']}|{'kit/'+f for f in H['titelfotos']}; e=os.path.abspath(A.ordner)+'/bilder.json'; ok|={n+'/'+f for f in(json.load(open(e)) if os.path.exists(e) else {})}
+fremd=[os.path.relpath(os.path.join(o,f),d) for o,_,fs in os.walk(d) for f in fs if f.lower().endswith(('.jpg','.jpeg','.png','.webp','.heic','.gif'))]; fremd=[f for f in fremd if f.split('/')[0] in('kit',n) and f not in ok and '/lib/' not in f]
+if fremd: sys.exit('Diese Bilder haben keinen Herkunftsnachweis (in '+n+'/bilder.json eintragen, nur eigene Zeichnungen oder Ableitungen der Kit-Fotos): '+', '.join(fremd[:12]))
 json.dump(dict(id=time.time(),seite=n+'/'+A.seite,von=A.von,bis=A.bis,fps=A.fps,proben=A.proben,b=A.b,h=A.h,dpr=A.dpr,jobs=min(8,A.jobs)),open(d+'/auftrag.json','w'))
 msg='Entwurf A230: Bilder rechnen\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_011EX7CxftWxyUBZouSQp927'
-r=lauf(['git','-C',REPO,'add','-A','a230','.github/workflows/a230-render.yml']); r=lauf(['git','-C',REPO,'commit','-q','-m',msg]); r.returncode and sys.exit('commit: '+r.stdout+r.stderr)
+r=lauf(['git','-C',REPO,'add','-A','-f','a230']); r.returncode and sys.exit(r.stderr); lauf(['git','-C',REPO,'add','.github/workflows/a230-render.yml']); r=lauf(['git','-C',REPO,'commit','-q','-m',msg]); r.returncode and sys.exit('commit: '+r.stdout+r.stderr)
 for i in range(4):
     r=lauf(['git','-C',REPO,'push','-q','-u','origin',Z])
     if r.returncode==0: break

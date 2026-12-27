@@ -34,4 +34,14 @@ import re as _r
 m=_r.search(r"c=s\(1\.-exp\(-c\)\);",s); assert m,'Ausgang'; s=s.replace("c=s(1.-exp(-c));","c=s(1.-exp(-c*bel))*(1.-schwarz);",1)
 r("aus.uniforms.a.value=r2.texture;","aus.uniforms.a.value=r2.texture; aus.uniforms.bel.value=AUS.bel; aus.uniforms.schwarz.value=AUS.schwarz;")
 r("export async function lade(n){ if(reisen[n])return reisen[n];","export async function lade(n,fein=0){ if(reisen[n])return reisen[n];"); r("tex(`tex/${n}-c.jpg`)","tex(`tex/${n}-c${fein?3:''}.jpg`,1,0,false,fein?12:4)")
+
+FELD="""uniform float feld; vec2 fh2(vec2 p){p=vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3))); return fract(sin(p)*43758.5453);}
+vec3 felder(vec2 p,vec3 c,float weg){ if(feld*weg<=.01)return c; vec2 q=p/27.+vec2(sin(p.y/61.),cos(p.x/71.))*.35,i=floor(q),f=fract(q); float d1=9.,d2=9.; vec2 id=i; for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 g=vec2(float(x),float(y)),r=g+fh2(i+g)*.8+.1-f; float a=(fh2(i+g+4.7).x-.5)*.9; r=vec2(r.x*cos(a)-r.y*sin(a),r.x*sin(a)+r.y*cos(a)); float d=max(abs(r.x),abs(r.y)*1.25); if(d<d1){d2=d1;d1=d;id=i+g;}else if(d<d2)d2=d;}
+ vec2 h=fh2(id+7.3); float a=h.x*3.1416,cl=dot(c,vec3(.3,.6,.1)); vec2 di=vec2(cos(a),sin(a)); vec3 t=h.y<.22?vec3(1.34,1.10,.62):h.y<.42?vec3(.80,1.08,.52):h.y<.58?vec3(1.30,.88,.60):h.y<.80?vec3(.92,1.12,.60):vec3(.74,.96,.54); float fu=sin(dot(p,di)*2.4); vec3 k=mix(c,vec3(cl)*t*1.05,.80); k*=1.+.13*fu*step(.30,h.x)*step(h.y,.72); k*=mix(.60,1.,smoothstep(.0,.10,d2-d1)); {float ko=texture2D(papier,p/17.).a*.55+texture2D(papier,p/5.3+.37).a*.45; k*=.70+.60*ko;} return mix(c,k,feld*weg);}
+"""
+r("const kopf='uniform vec3 dunstF;","const FELD=`"+FELD.replace("\n"," ")+"`;\nexport {FELD};\nconst kopf='uniform vec3 dunstF;")
+r("const U={dunstF:","const U={feld:{value:0},dunstF:")
+r("const landF=`{vec2 p=vS,","const landF=`{vec2 p=vS,") 
+r("c*=landH; wasser=see*da;","c*=landH; {float e3=3.; float sl=length(vec2(hochF(p+vec2(e3,0.))-hochF(p-vec2(e3,0.)),hochF(p+vec2(0.,e3))-hochF(p-vec2(0.,e3))))/(2.*e3); c=felder(p,c,(1.-see)*(1.-.75*smoothstep(.45,1.1,sl)));} wasser=see*da;")
+r(" float hochF(vec2 p){return"," '+FELD+' float hochF(vec2 p){return")
 open('/tmp/h/kit/buch.js','w').write(s); print('ok',len(s))

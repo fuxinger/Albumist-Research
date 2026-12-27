@@ -1,0 +1,1 @@
+ton=[dict(t=0,n='songbirds',db=-6,bis=4,ein=1,aus=2),dict(t=.3,n='wings',db=-6),dict(t=1.2,n='wind',db=2,bis=6,ein=1.5,aus=2),dict(t=2.5,n='summerHills',db=2,bis=10,ein=2,aus=1),dict(t=4.5,n='pop1'),dict(t=4.7,n='papers1',db=-4),dict(t=.2,n='music',ab=13.1,bis=10,db=-3,ein=.8,aus=1.2)]

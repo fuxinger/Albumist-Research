@@ -13,9 +13,9 @@ def metres(sh,xs,ys):
             if p is None: continue
             r0,r1=max(ty*256,top),min((ty+1)*256,top+tall); c0,c1=max(tx*256,left),min((tx+1)*256,left+wide); v=p[r0-ty*256:r1-ty*256,c0-tx*256:c1-tx*256].astype(np.float32)/255; land[r0-top:r1-top,c0-left:c1-left]=v*v*8500
     cx,wx=R.bw(px); cy,wy=R.bw(py); cx-=left; cy-=top; a=sum(land[:,np.clip(cx+k,0,wide-1)]*wx[:,k] for k in range(4)); return sum(a[np.clip(cy+k,0,tall-1)]*wy[:,k][:,None] for k in range(4)).astype(np.float32)
-def mass(sh,high=84.):
+def mass(sh):
     m=metres(sh,(np.arange(621)-310)*2.,(np.arange(451)-225)*2.); s=np.sort(m.ravel()[::7][m.ravel()[::7]>1]); al=m.size//7; sea=len(s)<al*97//100; ground=0 if sea else s[len(s)//50]; top=s[len(s)*98//100]
-    return ground,min(high/max(top-ground,1),17*min(1/sh.mpp(),322/14000))
+    rng=max(top-ground,1); high=54+34*min(max((rng-900)/1700,0),1); return ground,min(high/rng,17*min(1/sh.mpp(),322/14000))
 class Gross:   # ein groesseres Blatt um dieselbe Mitte: so rechnet daten.farbe das Umland
     def __init__(s,sh,f): s.mx,s.my,s.f=sh.mx,sh.my,f; s.scale=sh.scale/f
     def mpp(s): return R.metres_at(s.my)/s.scale
