@@ -1,0 +1,29 @@
+name: A227 Mac
+
+# A227 (Fuchs 27.12.2026, E30-163 und E30-165): Apples Bilderkennung auf Macs über öffentlich verfügbare Bilder, damit die App-Logik mit echten Antworten
+# rechnen kann. Startet nur, wenn sich auftrag.json auf dem Zweig des Strangs ändert. GitHub findet manchmal 15 Minuten lang keinen Mac, dann lief
+# kein Schritt: darum bis zu drei Runden, jede nur mit dem, was noch fehlt. Wer den Lauf abbricht, stoppt auch die weiteren Runden.
+on:
+  push:
+    branches: ['claude/project-thread-oi9kvr']
+    paths: ['research/a227/auftrag.json']
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: a227-mac
+  cancel-in-progress: false
+
+jobs:
+  runde1:
+    uses: ./.github/workflows/a227-runde.yml
+  runde2:
+    needs: runde1
+    if: ${{ !cancelled() && needs.runde1.result != 'success' }}
+    uses: ./.github/workflows/a227-runde.yml
+  runde3:
+    needs: runde2
+    if: ${{ !cancelled() && needs.runde2.result != 'success' && needs.runde2.result != 'skipped' }}
+    uses: ./.github/workflows/a227-runde.yml

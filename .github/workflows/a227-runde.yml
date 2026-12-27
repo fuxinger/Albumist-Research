@@ -1,0 +1,43 @@
+name: A227 Runde
+
+# Alle Stücke von auftrag.json, die in diesem Lauf noch kein Ergebnis haben und an keinem echten Fehler gescheitert sind.
+on:
+  workflow_call:
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  offen:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      stuecke: ${{ steps.offen.outputs.stuecke }}
+      zugleich: ${{ steps.offen.outputs.zugleich }}
+      schloss: ${{ steps.offen.outputs.schloss }}
+      ende: ${{ steps.offen.outputs.ende }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: offen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LAUF: repos/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          for p in 1 2; do gh api "$LAUF/artifacts?per_page=100&page=$p"; done > artefakte.json
+          for p in 1 2 3; do gh api "$LAUF/jobs?per_page=100&page=$p"; done > jobs.json
+          python3 research/a227/offene_stuecke.py research/a227/auftrag.json artefakte.json jobs.json | tee -a "$GITHUB_OUTPUT"
+  stueck:
+    needs: offen
+    if: ${{ needs.offen.outputs.stuecke != '[]' }}
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(needs.offen.outputs.zugleich) }}
+      matrix: {stueck: "${{ fromJSON(needs.offen.outputs.stuecke) }}"}
+    uses: ./.github/workflows/a227-stueck.yml
+    with:
+      stueck: "${{ matrix.stueck }}"
+      schloss: "${{ needs.offen.outputs.schloss }}"
+      ende: "${{ needs.offen.outputs.ende }}"
