@@ -27,8 +27,6 @@ jobs:
   vergleichen:
     name: Fünf Vergleiche
     runs-on: ubuntu-24.04
-    # Dasselbe Abbild wie in kampagne-linux.yml (swift:6.4-noble vom AWS-Spiegel).
-    container: public.ecr.aws/docker/library/swift@sha256:bebbd782deedca01bba833c13bc9c59fdedfe021d6ef297d257e2ea316998a64
     # Bau 7 min, je 60 Startwerte rund 7 min: nachts rund 20 min, sonntags rund 55 (Container, 4 Kerne, 22.12.2026).
     timeout-minutes: 120
     defaults:
@@ -46,9 +44,13 @@ jobs:
           path: app
           # Der getestete Code sieht nie ein Token in .git/config.
           persist-credentials: false
+      - name: Swift-Abbild holen (drei Quellen, Z605)
+        run: bash research/.github/scripts/swift_abbild.sh holen
       - name: SQLite-Header und Python
+        shell: bash research/.github/scripts/swift_abbild.sh {0}
         run: bash app/.github/scripts/apt_install.sh libsqlite3-dev python3
       - name: Vergleichen
+        shell: bash research/.github/scripts/swift_abbild.sh {0}
         env:
           STARTWERTE: ${{ inputs.startwerte }}
         # Der Exitcode ist kein Urteil („Inhalte“ endet immer mit 1); das spricht der nächste Schritt aus den Berichten.
@@ -62,6 +64,7 @@ jobs:
           echo "App $(git -C app rev-parse HEAD), Startwerte $startwerte" | tee -a "$GITHUB_STEP_SUMMARY"
           bash research/kampagnen/referenz-v2-swift/vergleiche.sh app research ergebnis "$startwerte" || true
       - name: Urteil
+        shell: bash research/.github/scripts/swift_abbild.sh {0}
         run: |
           set -o pipefail
           python3 research/.github/scripts/vergleiche.py urteil ergebnis \
