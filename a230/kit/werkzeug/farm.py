@@ -23,7 +23,7 @@ def spiegel(q,z):
         for f in fs:
             if f.endswith(AUS): continue
             v=os.path.join(o,f); r=os.path.relpath(v,q); w=os.path.join(z,r); da.add(r); os.makedirs(os.path.dirname(w),exist_ok=True)
-            if not os.path.exists(w) or os.path.getsize(w)!=os.path.getsize(v) or os.path.getmtime(v)>os.path.getmtime(w): shutil.copyfile(v,w)
+            if not os.path.exists(w) or os.path.getsize(w)!=os.path.getsize(v) or os.path.getmtime(v)>os.path.getmtime(w): shutil.copy(v,w)
     for o,ds,fs in os.walk(z):
         for f in fs:
             r=os.path.relpath(os.path.join(o,f),z)

@@ -40,7 +40,7 @@ jobs:
       - name: Werkzeug
         run: (mkdir -p /tmp/nm && cd /tmp/nm && npm i --no-audit --no-fund --silent playwright-core@1.57.0) & pip install -q imageio-ffmpeg; wait
       - name: Rechnen
-        run: a230/kit/werkzeug/farm-lauf.sh ${{ matrix.teil }} ${{ needs.plan.outputs.n }}
+        run: bash a230/kit/werkzeug/farm-lauf.sh ${{ matrix.teil }} ${{ needs.plan.outputs.n }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: teil-${{ matrix.teil }}
