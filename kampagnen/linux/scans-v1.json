@@ -1,0 +1,1805 @@
+{
+  "version": 1,
+  "stichtag": "2026-12-28",
+  "aufdrucke": [
+    {
+      "id": "A01",
+      "text": "'98 7 14",
+      "quelle": "C",
+      "soll": {
+        "stufe": "tag",
+        "wert": "1998-07-14"
+      },
+      "hinweis": "Jahr vorne markiert, 14 kein Monat",
+      "profil": "Kamera",
+      "ohneProfil": {
+        "stufe": "unklar",
+        "wert": null
+      }
+    },
+    {
+      "id": "A02",
+      "text": "14 7 '98",
+      "quelle": "C",
+      "soll": {
+        "stufe": "tag",
+        "wert": "1998-07-14"
+      },
+      "hinweis": "Jahr hinten, 14 kein Monat",
+      "profil": "Kamera",
+      "ohneProfil": {
+        "stufe": "unklar",
+        "wert": null
+      }
+    },
+    {
+      "id": "A03",
+      "text": "7 14 ’98",
+      "quelle": "C",
+      "soll": {
+        "stufe": "tag",
+        "wert": "1998-07-14"
+      },
+      "hinweis": "Monat zuerst, typografisches Zeichen",
+      "profil": "Kamera",
+      "ohneProfil": {
+        "stufe": "unklar",
+        "wert": null
+      }
+    },
+    {
+      "id": "A04",
+      "text": "7/14/98",
+      "quelle": "U",
+      "soll": {
+        "stufe": "tag",
+        "wert": "1998-07-14"
+      },
+      "hinweis": "Nur Monat vor Tag möglich",
+      "profil": "Kamera",
+      "ohneProfil": {
+        "stufe": "unklar",
+        "wert": null
+      }
+    },
+    {
+      "id": "A05",
+      "text": "14.07.98",
+      "quelle": "U",
+      "soll": {
+        "stufe": "tag",
+        "wert": "1998-07-14"
+      },
+      "hinweis": "Nur Tag vor Monat möglich",
+      "profil": "Kamera",
+      "ohneProfil": {
+        "stufe": "unklar",
+        "wert": null
+      }
+    },
+    {
+      "id": "A06",
+      "text": "'98 5 1",
+      "quelle": "C",
+      "soll": {
+        "stufe": "tag",
+        "wert": "1998-05-01"
+      },
+      "hinweis": "Jahr zuerst im belegten Kameraformat",
+      "profil": "Kamera",
+      "ohneProfil": {
+        "stufe": "unklar",
+        "wert": null
+      }
+    },
+    {
+      "id": "A07",
+      "text": "03 04 98",
+      "quelle": "C",
+      "soll": {
+        "stufe": "unklar",
+        "wert": null
+      },
+      "hinweis": "Reihenfolge offen"
+    },
+    {
+      "id": "A08",
+      "text": "03/04/1998",
+      "quelle": "U",
+      "soll": {
+        "stufe": "unklar",
+        "wert": null
+      },
+      "hinweis": "Dritter April oder vierter März"
+    },
+    {
+      "id": "A09",
+      "text": "04 04 '98",
+      "quelle": "C",
+      "soll": {
+        "stufe": "tag",
+        "wert": "1998-04-04"
+      },
+      "hinweis": "Beide Lesarten identisch",
+      "profil": "Kamera",
+      "ohneProfil": {
+        "stufe": "unklar",
+        "wert": null
+      }
+    },
+    {
+      "id": "A10",
+      "text": "7 1 '98",
+      "quelle": "C",
+      "soll": {
+        "stufe": "unklar",
+        "wert": null
+      },
+      "hinweis": "Monatsmarkierung fehlt"
+    },
+    {
+      "id": "A11",
+      "text": "14 16:45",
+      "quelle": "N",
+      "soll": {
+        "stufe": "unklar",
+        "wert": null
+      },
+      "hinweis": "Tag und Uhrzeit, kein Monat oder Jahr"
+    },
+    {
+      "id": "A12",
+      "text": "-- -- --",
+      "quelle": "C",
+      "soll": {
+        "stufe": "unklar",
+        "wert": null
+      },
+      "hinweis": "Datumsdruck ausgeschaltet"
+    },
+    {
+      "id": "A13",
+      "text": "JUL 98",
+      "quelle": "L",
+      "soll": {
+        "stufe": "monat",
+        "wert": "1998-07"
+      },
+      "hinweis": "Nur der gedruckte Monat",
+      "profil": "Labor",
+      "ohneProfil": {
+        "stufe": "unklar",
+        "wert": null
+      }
+    },
+    {
+      "id": "A14",
+      "text": "Jul . 59",
+      "quelle": "L",
+      "soll": {
+        "stufe": "monat",
+        "wert": "1959-07"
+      },
+      "hinweis": "Punkt nach Monatskürzel",
+      "profil": "Labor",
+      "ohneProfil": {
+        "stufe": "unklar",
+        "wert": null
+      }
+    },
+    {
+      "id": "A15",
+      "text": "DEC 1998",
+      "quelle": "U",
+      "soll": {
+        "stufe": "monat",
+        "wert": "1998-12"
+      },
+      "hinweis": "Kein Tag"
+    },
+    {
+      "id": "A16",
+      "text": "März 1986",
+      "quelle": "U",
+      "soll": {
+        "stufe": "monat",
+        "wert": "1986-03"
+      },
+      "hinweis": "Deutscher Monatsname"
+    },
+    {
+      "id": "A17",
+      "text": "1976",
+      "quelle": "W",
+      "soll": {
+        "stufe": "jahr",
+        "wert": "1976"
+      },
+      "hinweis": "Jahresaufdruck ohne Monat"
+    },
+    {
+      "id": "A18",
+      "text": "1999-02",
+      "quelle": "W",
+      "soll": {
+        "stufe": "monat",
+        "wert": "1999-02"
+      },
+      "hinweis": "Monat ohne Tag"
+    },
+    {
+      "id": "A19",
+      "text": "1980-12-31",
+      "quelle": "W",
+      "soll": {
+        "stufe": "tag",
+        "wert": "1980-12-31"
+      },
+      "hinweis": "Jahresende"
+    },
+    {
+      "id": "A20",
+      "text": "2000-02-29",
+      "quelle": "W",
+      "soll": {
+        "stufe": "tag",
+        "wert": "2000-02-29"
+      },
+      "hinweis": "Durch 400 teilbar"
+    },
+    {
+      "id": "A21",
+      "text": "1900-02-29",
+      "quelle": "W",
+      "soll": {
+        "stufe": "unklar",
+        "wert": null
+      },
+      "hinweis": "Kein Schalttag"
+    },
+    {
+      "id": "A22",
+      "text": "29.02.1999",
+      "quelle": "U",
+      "soll": {
+        "stufe": "unklar",
+        "wert": null
+      },
+      "hinweis": "Kein Schaltjahr"
+    },
+    {
+      "id": "A23",
+      "text": "31.04.1998",
+      "quelle": "U",
+      "soll": {
+        "stufe": "unklar",
+        "wert": null
+      },
+      "hinweis": "April hat 30 Tage"
+    },
+    {
+      "id": "A24",
+      "text": "1998-00-15",
+      "quelle": "W",
+      "soll": {
+        "stufe": "unklar",
+        "wert": null
+      },
+      "hinweis": "Monat null"
+    },
+    {
+      "id": "A25",
+      "text": "1998-13",
+      "quelle": "W",
+      "soll": {
+        "stufe": "unklar",
+        "wert": null
+      },
+      "hinweis": "Monat 13"
+    },
+    {
+      "id": "A26",
+      "text": "1998-01-00",
+      "quelle": "W",
+      "soll": {
+        "stufe": "unklar",
+        "wert": null
+      },
+      "hinweis": "Tag null"
+    },
+    {
+      "id": "A27",
+      "text": "2032",
+      "quelle": "W",
+      "soll": {
+        "stufe": "unklar",
+        "wert": null
+      },
+      "hinweis": "Zukunft"
+    },
+    {
+      "id": "A28",
+      "text": "2026-12-29",
+      "quelle": "W",
+      "soll": {
+        "stufe": "unklar",
+        "wert": null
+      },
+      "hinweis": "Morgen am Stichtag"
+    },
+    {
+      "id": "A29",
+      "text": "2026-12-28",
+      "quelle": "W",
+      "soll": {
+        "stufe": "tag",
+        "wert": "2026-12-28"
+      },
+      "hinweis": "Stichtag selbst"
+    },
+    {
+      "id": "A30",
+      "text": "1998-07-14 23:59",
+      "quelle": "W",
+      "soll": {
+        "stufe": "tag",
+        "wert": "1998-07-14"
+      },
+      "hinweis": "Uhrzeit nicht ins Soll übernehmen"
+    },
+    {
+      "id": "A31",
+      "text": "14.07.1998 08:04:59",
+      "quelle": "U",
+      "soll": {
+        "stufe": "tag",
+        "wert": "1998-07-14"
+      },
+      "hinweis": "Sekunden vorhanden"
+    },
+    {
+      "id": "A32",
+      "text": "1998-07-14 24:61",
+      "quelle": "W",
+      "soll": {
+        "stufe": "unklar",
+        "wert": null
+      },
+      "hinweis": "Widersprüchliche Uhr"
+    },
+    {
+      "id": "A33",
+      "text": "14.O7.98",
+      "quelle": "U",
+      "soll": {
+        "stufe": "unklar",
+        "wert": null
+      },
+      "hinweis": "Buchstabe O darf keine Null ergänzen"
+    },
+    {
+      "id": "A34",
+      "text": "I4.07.1998",
+      "quelle": "U",
+      "soll": {
+        "stufe": "unklar",
+        "wert": null
+      },
+      "hinweis": "Großes i oder Eins"
+    },
+    {
+      "id": "A35",
+      "text": "'9B 7 14",
+      "quelle": "C",
+      "soll": {
+        "stufe": "unklar",
+        "wert": null
+      },
+      "hinweis": "B oder Acht"
+    },
+    {
+      "id": "A36",
+      "text": "1998-0?-14",
+      "quelle": "W",
+      "soll": {
+        "stufe": "unklar",
+        "wert": null
+      },
+      "hinweis": "Fehlende Ziffer"
+    },
+    {
+      "id": "A37",
+      "text": "14.07.1998 / 15.07.1998",
+      "quelle": "U",
+      "soll": {
+        "stufe": "unklar",
+        "wert": null
+      },
+      "hinweis": "Widerspruch"
+    },
+    {
+      "id": "A38",
+      "text": "14.07.05",
+      "quelle": "U",
+      "soll": {
+        "stufe": "unklar",
+        "wert": null
+      },
+      "hinweis": "Jahrhundert offen"
+    },
+    {
+      "id": "A39",
+      "text": "PRINTED 1998-07-14",
+      "quelle": "L",
+      "soll": {
+        "stufe": "unklar",
+        "wert": null
+      },
+      "hinweis": "Ausdrückliches Druckdatum"
+    },
+    {
+      "id": "A40",
+      "text": "14 JUL 1998",
+      "quelle": "U",
+      "soll": {
+        "stufe": "tag",
+        "wert": "1998-07-14"
+      },
+      "hinweis": "Ausgeschriebene Reihenfolge"
+    }
+  ],
+  "dateinamen": [
+    {
+      "id": "D01",
+      "text": "img001.jpg",
+      "quelle": "E",
+      "soll": {
+        "stufe": "unklar",
+        "wert": null
+      },
+      "hinweis": "Epson-Nummer"
+    },
+    {
+      "id": "D02",
+      "text": "img098.tif",
+      "quelle": "E",
+      "soll": {
+        "stufe": "unklar",
+        "wert": null
+      },
+      "hinweis": "Kein Jahr"
+    },
+    {
+      "id": "D03",
+      "text": "FastFoto_0001.jpg",
+      "quelle": "F",
+      "soll": {
+        "stufe": "unklar",
+        "wert": null
+      },
+      "hinweis": "Stapelposition"
+    },
+    {
+      "id": "D04",
+      "text": "FastFoto_1998_a.jpg",
+      "quelle": "F",
+      "soll": {
+        "stufe": "unklar",
+        "wert": null
+      },
+      "hinweis": "Verbesserte Kopie mit vierstelliger Nummer"
+    },
+    {
+      "id": "D05",
+      "text": "FastFoto_0714.jpg",
+      "quelle": "F",
+      "soll": {
+        "stufe": "unklar",
+        "wert": null
+      },
+      "hinweis": "Keine Monatsangabe"
+    },
+    {
+      "id": "D06",
+      "text": "Urlaub - 1998.jpeg",
+      "quelle": "P",
+      "soll": {
+        "stufe": "unklar",
+        "wert": null
+      },
+      "hinweis": "Laufende Exportnummer"
+    },
+    {
+      "id": "D07",
+      "text": "IMG_1998.HEIC",
+      "quelle": "P",
+      "soll": {
+        "stufe": "unklar",
+        "wert": null
+      },
+      "hinweis": "Nummer allein genügt nicht"
+    },
+    {
+      "id": "D08",
+      "text": "Scan_2026-12-28_001.tif",
+      "quelle": "E",
+      "soll": {
+        "stufe": "unklar",
+        "wert": null
+      },
+      "hinweis": "Mögliches Scandatum"
+    },
+    {
+      "id": "D09",
+      "text": "Scan_19980714.jpg",
+      "quelle": "E",
+      "soll": {
+        "stufe": "unklar",
+        "wert": null
+      },
+      "hinweis": "Ziffernfolge ohne Kennzeichnung"
+    },
+    {
+      "id": "D10",
+      "text": "1998-07-14 - 1.jpeg",
+      "quelle": "P",
+      "soll": {
+        "stufe": "tag",
+        "wert": "1998-07-14"
+      },
+      "hinweis": "Titel als Datum, danach Bildnummer"
+    },
+    {
+      "id": "D11",
+      "text": "1998-07 - 14.jpeg",
+      "quelle": "P",
+      "soll": {
+        "stufe": "monat",
+        "wert": "1998-07"
+      },
+      "hinweis": "Letzte Zahl ist kein Tag"
+    },
+    {
+      "id": "D12",
+      "text": "1998 - 7.jpeg",
+      "quelle": "P",
+      "soll": {
+        "stufe": "jahr",
+        "wert": "1998"
+      },
+      "hinweis": "Jahrestitel vor Exportnummer"
+    },
+    {
+      "id": "D13",
+      "text": "Aufnahme_1998-07-14_001.tif",
+      "quelle": "E",
+      "soll": {
+        "stufe": "tag",
+        "wert": "1998-07-14"
+      },
+      "hinweis": "Manuell benannter Scan"
+    },
+    {
+      "id": "D14",
+      "text": "Aufnahme_1998-07_002.tif",
+      "quelle": "E",
+      "soll": {
+        "stufe": "monat",
+        "wert": "1998-07"
+      },
+      "hinweis": "Keinen Tag ergänzen"
+    },
+    {
+      "id": "D15",
+      "text": "Aufnahme_1998_003.tif",
+      "quelle": "E",
+      "soll": {
+        "stufe": "jahr",
+        "wert": "1998"
+      },
+      "hinweis": "Keine Monatsangabe"
+    },
+    {
+      "id": "D16",
+      "text": "Aufnahme_03.04.98_004.tif",
+      "quelle": "E",
+      "soll": {
+        "stufe": "unklar",
+        "wert": null
+      },
+      "hinweis": "Tag und Monat offen"
+    },
+    {
+      "id": "D17",
+      "text": "Aufnahme_1999-02-29_005.tif",
+      "quelle": "E",
+      "soll": {
+        "stufe": "unklar",
+        "wert": null
+      },
+      "hinweis": "Ungültiges Datum"
+    },
+    {
+      "id": "D18",
+      "text": "Aufnahme_2040_006.tif",
+      "quelle": "E",
+      "soll": {
+        "stufe": "unklar",
+        "wert": null
+      },
+      "hinweis": "Zukunft"
+    },
+    {
+      "id": "D19",
+      "text": "1998-07-14_2001-08-03.jpg",
+      "quelle": "P",
+      "soll": {
+        "stufe": "unklar",
+        "wert": null
+      },
+      "hinweis": "Zwei mögliche Daten"
+    },
+    {
+      "id": "D20",
+      "text": "Aufnahme_1998-O7-14_007.tif",
+      "quelle": "E",
+      "soll": {
+        "stufe": "unklar",
+        "wert": null
+      },
+      "hinweis": "Buchstabe im Datumsfeld"
+    }
+  ],
+  "mediatheken": [
+    {
+      "id": "M01",
+      "szenario": "Party im Innenraum",
+      "bilder": [
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:02",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:04",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:06",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:08",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:10",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:12",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:14",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:16",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:18",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:20",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:22",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:24",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:26",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:28",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:30",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:32",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:34",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:36",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:38",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:40",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:42",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:44",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:46",
+          "ort": false,
+          "aufdruck": false
+        }
+      ],
+      "fragen": 0,
+      "basis": "Auftrag"
+    },
+    {
+      "id": "M02",
+      "szenario": "Bildschirmfotos",
+      "bilder": [
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:01",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:02",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:03",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:04",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:05",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:06",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:07",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:08",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:09",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:10",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:11",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:12",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:13",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:14",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:15",
+          "ort": false,
+          "aufdruck": false
+        }
+      ],
+      "fragen": 0,
+      "basis": "Auftrag"
+    },
+    {
+      "id": "M03",
+      "szenario": "Chat-Bilder",
+      "bilder": [
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": false
+        }
+      ],
+      "fragen": 0,
+      "basis": "Auftrag"
+    },
+    {
+      "id": "M04",
+      "szenario": "Ein Stapel mit Aufdrucken",
+      "bilder": [
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": true
+        }
+      ],
+      "fragen": 1,
+      "basis": "Auftrag"
+    },
+    {
+      "id": "M05",
+      "szenario": "Ein Einzelbild",
+      "bilder": [
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": true
+        }
+      ],
+      "fragen": 0,
+      "basis": "Vorschlag"
+    },
+    {
+      "id": "M06",
+      "szenario": "Knapp unter zehn",
+      "bilder": [
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T12:02",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T12:04",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T12:06",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T12:08",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T12:10",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T12:12",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T12:14",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T12:16",
+          "ort": false,
+          "aufdruck": true
+        }
+      ],
+      "fragen": 0,
+      "basis": "Vorschlag"
+    },
+    {
+      "id": "M07",
+      "szenario": "Zehn mit drei Aufdrucken",
+      "bilder": [
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T12:02",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T12:04",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T12:06",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:08",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:10",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:12",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:14",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:16",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:18",
+          "ort": false,
+          "aufdruck": false
+        }
+      ],
+      "fragen": 1,
+      "basis": "Vorschlag"
+    },
+    {
+      "id": "M08",
+      "szenario": "Zehn mit nur zwei Aufdrucken",
+      "bilder": [
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T12:02",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T12:04",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:06",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:08",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:10",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:12",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:14",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:16",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:18",
+          "ort": false,
+          "aufdruck": false
+        }
+      ],
+      "fragen": 0,
+      "basis": "Vorschlag"
+    },
+    {
+      "id": "M09",
+      "szenario": "Alle mit Ort",
+      "bilder": [
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": true,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T12:02",
+          "ort": true,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T12:04",
+          "ort": true,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T12:06",
+          "ort": true,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T12:08",
+          "ort": true,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T12:10",
+          "ort": true,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T12:12",
+          "ort": true,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T12:14",
+          "ort": true,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T12:16",
+          "ort": true,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T12:18",
+          "ort": true,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T12:20",
+          "ort": true,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T12:22",
+          "ort": true,
+          "aufdruck": true
+        }
+      ],
+      "fragen": 0,
+      "basis": "Vorschlag"
+    },
+    {
+      "id": "M10",
+      "szenario": "Aufdruck nur auf Bildern mit Ort",
+      "bilder": [
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": true,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T12:02",
+          "ort": true,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T12:04",
+          "ort": true,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T12:06",
+          "ort": true,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T12:08",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:10",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:12",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:14",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:16",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:18",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:20",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:22",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:24",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:26",
+          "ort": false,
+          "aufdruck": false
+        }
+      ],
+      "fragen": 0,
+      "basis": "Vorschlag"
+    },
+    {
+      "id": "M11",
+      "szenario": "Zehn ohne Ort neben vier mit Ort",
+      "bilder": [
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": true,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:02",
+          "ort": true,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:04",
+          "ort": true,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:06",
+          "ort": true,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:08",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T12:10",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T12:12",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T12:14",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:16",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:18",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:20",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:22",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:24",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:26",
+          "ort": false,
+          "aufdruck": false
+        }
+      ],
+      "fragen": 1,
+      "basis": "Vorschlag"
+    },
+    {
+      "id": "M12",
+      "szenario": "Je sechs vor und nach Mitternacht",
+      "bilder": [
+        {
+          "zeit": "2026-12-20T23:54",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T23:55",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T23:56",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T23:57",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T23:58",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T23:59",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-21T00:00",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-21T00:01",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-21T00:02",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-21T00:03",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-21T00:04",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-21T00:05",
+          "ort": false,
+          "aufdruck": true
+        }
+      ],
+      "fragen": 0,
+      "basis": "Vorschlag"
+    },
+    {
+      "id": "M13",
+      "szenario": "Genau zehn bis 23:59",
+      "bilder": [
+        {
+          "zeit": "2026-12-20T23:50",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T23:51",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T23:52",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T23:53",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T23:54",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T23:55",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T23:56",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T23:57",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T23:58",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T23:59",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-21T00:00",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-21T00:01",
+          "ort": false,
+          "aufdruck": true
+        }
+      ],
+      "fragen": 1,
+      "basis": "Vorschlag"
+    },
+    {
+      "id": "M14",
+      "szenario": "Am selben Tag mit Pausen",
+      "bilder": [
+        {
+          "zeit": "2026-12-20T00:01",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T02:01",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T04:01",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T06:01",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T08:01",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T10:01",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:01",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T14:01",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T16:01",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T18:01",
+          "ort": false,
+          "aufdruck": true
+        },
+        {
+          "zeit": "2026-12-20T20:01",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T22:01",
+          "ort": false,
+          "aufdruck": false
+        }
+      ],
+      "fragen": 1,
+      "basis": "Vorschlag"
+    },
+    {
+      "id": "M15",
+      "szenario": "Stapel ohne Aufdruck, gleiches Muster wie Chat",
+      "bilder": [
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": false
+        },
+        {
+          "zeit": "2026-12-20T12:00",
+          "ort": false,
+          "aufdruck": false
+        }
+      ],
+      "fragen": 0,
+      "basis": "Vorschlag"
+    }
+  ]
+}
