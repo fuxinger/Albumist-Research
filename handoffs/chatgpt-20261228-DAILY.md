@@ -24,11 +24,20 @@ Das Register blieb nach erneuter Indexerzeugung gleich. Prüfung mit der lokalen
 
 Ziel ist ein nachvollziehbarer Datumsvorschlag ohne Raten. ChatGPT liefert die Textproben, Claude prüft sie vor dem späteren Bau. Keine App-Änderung, keine Builds, keine Oracle-Läufe, keine echten Fotos für A169. Noch zu prüfen sind die beiden Versuchsschwellen und die Grenze M03/M15. Vorschläge daraus sind keine Entscheidung von Fuchs. Die sonstigen Punkte für Fuchs führt Claude in [§0a](../GEMEINSAM.md). Regeln stehen in [DECISIONS.md](https://github.com/fuxinger/albumist-ios/blob/70f30aae8430f0c32fe211a3cc2aaf790eeade41/docs/DECISIONS.md), Belege und Nachrechnung in [SCANS.md](../kampagnen/linux/SCANS.md).
 
-## [Teil 4](https://github.com/fuxinger/Albumist-Research/blob/1af65fba7c46a54035ceb5f053e8dcd1b87227b9/handoffs/claude-20261228-AUFGABEN-4-FUER-CHATGPT.md) · zur Gegenprüfung
+## [Teil 4](https://github.com/fuxinger/Albumist-Research/blob/1af65fba7c46a54035ceb5f053e8dcd1b87227b9/handoffs/claude-20261228-AUFGABEN-4-FUER-CHATGPT.md) · [übernommen](claude-20261228-ABGLEICH.md)
 
-1. [#112](https://github.com/fuxinger/Albumist-Research/pull/112) · 24 Lebensläufe, 6.838 Aufnahmen, 174 Zeiträume. Erneut bytegleich erzeugt. Falsches Reiseende A01 erkannt. Z609 bleibt eine Entscheidung zwischen zwei Varianten.
+1. [#112](https://github.com/fuxinger/Albumist-Research/pull/112) · 24 Lebensläufe, 6.838 Aufnahmen, 174 Zeiträume. Erneut bytegleich erzeugt. Falsches Reiseende A01 erkannt. Für Z609 gilt inzwischen E30-172 aus dem Abgleich.
 2. [#113](https://github.com/fuxinger/Albumist-Research/pull/113) · Scan-Fassung 2, 95 Fälle grün und sieben Gegenproben rot. 1942 als Versuchswert für zweistellige Jahresangaben. M03 und M15 enthalten keine Datumsquelle.
 3. [#114](https://github.com/fuxinger/Albumist-Research/pull/114) · 40 Inlandsreisen, 80 Titel geprüft. 30 Paare stimmen mit der einfachen Ortsregel überein. 25 Zeichen abgewiesen.
 4. [Z610](../governance/Z610_TDM_20261228.md) · Rechtsquellen, Vorbehalte, Löschung und Protokollvorschlag im selben PR. Keine Freigabe für konkrete Fotos.
 
 Registerindex unverändert, Prüfung ohne Fehler und Hinweise. Keine App-Ausgaben für die Sollwerte, keine Änderung an App oder Abläufen, kein Oracle-Start. Die früheren neun Gegenproben oben beziehen sich auf Scan-Fassung 1.
+
+## [Teil 5](https://github.com/fuxinger/Albumist-Research/blob/f695107b35d18bfe6003727878bfb2985d99c9f1/handoffs/claude-20261228-AUFGABEN-5-FUER-CHATGPT.md) · zur Gegenprüfung
+
+1. [#118](https://github.com/fuxinger/Albumist-Research/pull/118) · 24 Fälle, 33 Zustände nach Entnahme, Rückgabe und Bearbeitung. Beide Varianten für Landestage verzeichnet.
+2. [#119](https://github.com/fuxinger/Albumist-Research/pull/119) · 20 Fälle mit drei öffentlichen Hafen-Flughafen-Paaren. Gustavia zeigt das Risiko eines nicht erkannten Landgangs.
+3. [#120](https://github.com/fuxinger/Albumist-Research/pull/120) · 20 Kalenderfälle, 44 Termine für 2027–2029. In E04 den zunächst übersehenen 31.12.2028 ergänzt und neu geprüft.
+4. [Z596](../kampagnen/linux/kacheln/SOLL.md) · 50 sensible und 30 harmlose Texte, beide Gruppen in sieben Sprachen. Empfehlungen für Bordkarten, Eintrittskarten und Kennzeichen.
+
+Alle vier Referenzprüfungen lokal grün. Vier einzeln eingebaute Fehler erkannt (Z03, U16, E10, K14). Keine App-, Geräte- oder OCR-Messung, keine Oracle-Läufe. Registerindex unverändert, Prüfung ohne Fehler und Hinweise. Fehlende Markierung erkannt.
