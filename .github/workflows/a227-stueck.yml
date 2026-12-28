@@ -28,7 +28,7 @@ jobs:
           ENDE: ${{ inputs.ende }}
           VORRANG: ${{ inputs.vorrang }}
         run: |
-          # frei = zweimal hintereinander wartet kein Mac-Auftrag der App, laufen höchstens drei von fünf Macs und lädt kein Build hoch. Fehler
+          # frei = zweimal hintereinander wartet kein Mac-Auftrag der App, laufen höchstens zwei von fünf Macs und lädt kein Build hoch. Fehler
           # gelten als belegt. Ein wartender Kurzbeweis (mac-proof.yml) hält nicht auf, ein laufender zählt mit. Nach ENDE (UTC) kein Mac mehr.
           # Mit VORRANG zählen nur ein voller Lauf eines Pull Requests auf „Ready“, der noch auf einen Mac wartet, und ein Build mit Mac.
           app=repos/fuxinger/albumist-ios/actions/runs
@@ -67,7 +67,7 @@ jobs:
           ruhig=0
           while true; do
             if [[ "$(date -u +%FT%H:%M)" > "$ENDE" ]]; then echo "Zeit um"; echo "frei=nein" >> "$GITHUB_OUTPUT"; exit 0; fi
-            if [ "$VORRANG" = ja ]; then z=$(vorrang 2>&1); hoechstens=4; else z=$(zaehle 2>&1); hoechstens=3; fi
+            if [ "$VORRANG" = ja ]; then z=$(vorrang 2>&1); hoechstens=4; else z=$(zaehle 2>&1); hoechstens=2; fi
             wartet=$(grep -cv '^in_progress$\|^$' <<< "$z" || true); laeuft=$(grep -c '^in_progress$' <<< "$z" || true)
             if [ "$wartet" = 0 ] && [ "$laeuft" -le "$hoechstens" ]; then ruhig=$((ruhig + 1)); else ruhig=0; fi
             echo "$(date -u +%T) wartet $wartet, läuft $laeuft, ruhig $ruhig"
