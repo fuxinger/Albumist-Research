@@ -1,0 +1,78 @@
+{
+  "id": "U12",
+  "fall": "Hin- und Rückflug, zwei getrennte Umstiege",
+  "land": "GI",
+  "flughafen": "LXGB",
+  "mitte": [
+    36.151679,
+    -5.34978
+  ],
+  "hafen": [
+    36.147591,
+    -5.365775
+  ],
+  "hafenMeter": 1506,
+  "aufenthalte": [
+    [
+      {
+        "zeit": "2025-05-01T08:00:00",
+        "punkt": [
+          36.151679,
+          -5.34978
+        ],
+        "see": false
+      },
+      {
+        "zeit": "2025-05-01T09:00:00",
+        "punkt": [
+          36.151679,
+          -5.34978
+        ],
+        "see": false
+      },
+      {
+        "zeit": "2025-05-01T10:00:00",
+        "punkt": [
+          36.151679,
+          -5.34978
+        ],
+        "see": false
+      }
+    ],
+    [
+      {
+        "zeit": "2025-05-10T08:00:00",
+        "punkt": [
+          36.151679,
+          -5.34978
+        ],
+        "see": false
+      },
+      {
+        "zeit": "2025-05-10T09:00:00",
+        "punkt": [
+          36.151679,
+          -5.34978
+        ],
+        "see": false
+      },
+      {
+        "zeit": "2025-05-10T10:00:00",
+        "punkt": [
+          36.151679,
+          -5.34978
+        ],
+        "see": false
+      }
+    ]
+  ],
+  "soll": {
+    "landGezaehlt": false,
+    "jeAufenthalt": [
+      false,
+      false
+    ],
+    "regel": "E30-110.1",
+    "status": "Auslegung"
+  }
+}

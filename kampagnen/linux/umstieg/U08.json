@@ -1,0 +1,51 @@
+{
+  "id": "U08",
+  "fall": "Ganzer Tag auf der Insel",
+  "land": "BL",
+  "flughafen": "TFFJ",
+  "mitte": [
+    17.904398,
+    -62.843333
+  ],
+  "hafen": [
+    17.898381666666666,
+    -62.85111
+  ],
+  "hafenMeter": 1061,
+  "aufenthalte": [
+    [
+      {
+        "zeit": "2025-05-01T08:00:00",
+        "punkt": [
+          17.898381666666666,
+          -62.85111
+        ],
+        "see": false
+      },
+      {
+        "zeit": "2025-05-01T13:00:00",
+        "punkt": [
+          17.898381666666666,
+          -62.85111
+        ],
+        "see": false
+      },
+      {
+        "zeit": "2025-05-01T18:00:00",
+        "punkt": [
+          17.898381666666666,
+          -62.85111
+        ],
+        "see": false
+      }
+    ]
+  ],
+  "soll": {
+    "landGezaehlt": true,
+    "jeAufenthalt": [
+      true
+    ],
+    "regel": "E30-110.1 / E30-110.3",
+    "status": "Regel"
+  }
+}
