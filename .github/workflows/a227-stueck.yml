@@ -9,6 +9,7 @@ on:
       stueck: {type: string, required: true}
       schloss: {type: string, required: true}
       ende: {type: string, required: true}
+      vorrang: {type: string, required: false, default: nein}   # „ja“ nur auf das Wort des Strangs, der die Macs verteilt, für genau einen Auftrag
 
 permissions:
   contents: read
@@ -25,9 +26,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           ENDE: ${{ inputs.ende }}
+          VORRANG: ${{ inputs.vorrang }}
         run: |
           # frei = zweimal hintereinander wartet kein Mac-Auftrag der App, laufen höchstens drei von fünf Macs und lädt kein Build hoch. Fehler
           # gelten als belegt. Ein wartender Kurzbeweis (mac-proof.yml) hält nicht auf, ein laufender zählt mit. Nach ENDE (UTC) kein Mac mehr.
+          # Mit VORRANG zählen nur ein voller Lauf eines Pull Requests auf „Ready“ und ein Build, die einen Mac brauchen; ein Mac muss frei sein.
           app=repos/fuxinger/albumist-ios/actions/runs
           zaehle() {
             for s in queued in_progress; do
@@ -43,12 +46,29 @@ jobs:
               done <<< "$liste"
             done
           }
+          vorrang() {
+            for s in queued in_progress; do
+              liste=$(gh api "$app?status=$s&per_page=50" -q '.workflow_runs[] | "\(.id) \(.path) \(.pull_requests[0].number // 0)"') || { echo fehler; continue; }
+              while read -r r pfad pr; do
+                [ -n "$r" ] || continue
+                offen=$(gh api "$app/$r/jobs?per_page=100" -q '.jobs[] | select(.status != "completed") | select(.labels | join(",") | test("xcode|macos")) | .status') || { echo fehler; continue; }
+                [ -n "$offen" ] || continue
+                grep '^in_progress$' <<< "$offen" || true
+                case "$pfad" in
+                  */testflight*.yml*) echo build ;;
+                  */ui.yml*)
+                    entwurf=$([ "$pr" = 0 ] && echo false || gh api "${app%/actions/runs}/pulls/$pr" -q .draft) || entwurf=fehler
+                    [ "$entwurf" = true ] || echo voll ;;
+                esac
+              done <<< "$liste"
+            done
+          }
           ruhig=0
           while true; do
             if [[ "$(date -u +%FT%H:%M)" > "$ENDE" ]]; then echo "Zeit um"; echo "frei=nein" >> "$GITHUB_OUTPUT"; exit 0; fi
-            z=$(zaehle 2>&1)
+            if [ "$VORRANG" = ja ]; then z=$(vorrang 2>&1); hoechstens=4; else z=$(zaehle 2>&1); hoechstens=3; fi
             wartet=$(grep -cv '^in_progress$\|^$' <<< "$z" || true); laeuft=$(grep -c '^in_progress$' <<< "$z" || true)
-            if [ "$wartet" = 0 ] && [ "$laeuft" -le 3 ]; then ruhig=$((ruhig + 1)); else ruhig=0; fi
+            if [ "$wartet" = 0 ] && [ "$laeuft" -le "$hoechstens" ]; then ruhig=$((ruhig + 1)); else ruhig=0; fi
             echo "$(date -u +%T) wartet $wartet, läuft $laeuft, ruhig $ruhig"
             [ "$ruhig" -lt 2 ] || break
             if [ "$ruhig" = 1 ]; then sleep 90; else sleep 300; fi

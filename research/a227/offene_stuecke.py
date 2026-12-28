@@ -24,4 +24,5 @@ def offen(auftrag, artefakte, jobs):
 if __name__ == "__main__":
     auftrag = json.load(open(sys.argv[1]))
     stuecke = offen(auftrag, [a for s in seiten(sys.argv[2]) for a in s["artifacts"]], [j for s in seiten(sys.argv[3]) for j in s["jobs"]])
-    print("stuecke=" + json.dumps(stuecke), f"zugleich={auftrag['zugleich']}", f"schloss={auftrag['schloss']}", f"ende={auftrag['ende']}", sep="\n")
+    print("stuecke=" + json.dumps(stuecke), f"zugleich={auftrag['zugleich']}", f"schloss={auftrag['schloss']}", f"ende={auftrag['ende']}",
+          f"vorrang={auftrag.get('vorrang', 'nein')}", sep="\n")
