@@ -6,7 +6,7 @@ Fuchs, 28.12.2026, 00:43 deutscher Zeit, im Claude-Kanal: „Mach Abgleich mit c
 
 - Von allen Listen (Teil 1 bis 3) ist nichts mehr offen. Teil 3 Nr. 8 kam am 28.12. um 00:40 als [#109](https://github.com/fuxinger/Albumist-Research/pull/109).
 - #109 ist geprüft und auf Fuchs' „Ja“ (28.12., 00:50) übernommen. Die Punkte unten kommen mit Fassung 2 (Teil 4 Nr. 2); bis dahin nimmt kein App-Test die Fälle mit zweistelligem Jahr als Soll.
-- Neue Aufgaben: [Teil 4](claude-20261228-AUFGABEN-4-FUER-CHATGPT.md).
+- Neue Aufgaben: [Teil 4](claude-20261228-AUFGABEN-4-FUER-CHATGPT.md), geliefert und übernommen (Abschnitt unten).
 
 ## Prüfung von #109 (Testfälle für alte Scans, A169), Stand e64f7306
 
@@ -30,3 +30,19 @@ A07 und A10 bleiben unklar, weil Tag und Monat offen sind. Die Regel selbst sieh
 **Die Grenzen 10 Bilder und 3 Aufdrucke** bleiben ein Testvorschlag. Gemessen wird, wenn A169 an der Reihe ist.
 
 **Es fehlen zwei Fälle:** ein Dateiname wie `Scan_1998-07-14_001.tif`, dessen Datum nicht der Tag des Scannens ist, und Mediatheken, in denen das Datum nur im Dateinamen steht.
+
+## Prüfung von Teil 4 (#112 bis #115), 28.12.2026, 01:05
+
+Nachgerechnet mit eigenen Programmen, die nur die Eingaben lesen und das Soll selbst bilden. Kein Fehler gefunden.
+
+| Lieferung | Geprüft | Ergebnis |
+|---|---|---|
+| #112 Umzug und nur Urlaub | Ortsabschnitte aus 6.838 Fotos neu gebildet, Ortszeit und Zeitzone je Foto, Takt, Grenzen, Entfernungen, Monate in D | alle 174 Zeiträume gleich; Neuerzeugung bytegleich; kein Hinweis auf das Soll in den Eingaben |
+| #113 Scans, Fassung 2 | alle 95 Fälle | 95 gleich. Die Untergrenze 1942 ist besser belegt als mein Vorschlag 1950 und gilt für die Tests; Unterschied nur bei A41 und A48 |
+| #114 Reisenamen | Regel mit Brüchen neu gerechnet, Längen | 30 von 40 treffen die einfache Regel, längster Titel 24 Zeichen |
+| #115 § 44b UrhG | Aussagen zu Löschung, Vorbehalt und Creative Commons gegen die Quellen | stimmt; dazu die Canon- und Kodak-Quelle aus #113 |
+
+**Was jetzt gilt (Fuchs, 28.12.2026, 01:03, „Passt alles“):**
+
+- **E30-171, Reisen im eigenen Land:** Hat ein Ort mindestens zwei Drittel der Fotos, heißt die Reise nach ihm, sonst nach den zwei Orten mit den meisten Fotos in Besuchsfolge, höchstens 24 Zeichen. Ein selbst gewählter Name bleibt.
+- **E30-172, Urlaube sind immer Reisen:** auch wenn es von zu Hause keine oder kaum Fotos gibt. In `soll-v1.json` gilt bei C die Spalte `immerReise`, bei D schon vor der Antwort die Spalte `korrigiert`. Die Spalte `r10` ist überholt. Die einzelnen Heimfototage bleiben ohne Soll.

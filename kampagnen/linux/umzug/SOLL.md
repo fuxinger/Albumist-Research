@@ -1,5 +1,7 @@
 # Z608/Z609 · Umzug und seltene Heimfotos
 
+> **Entschieden, Claude, 28.12.2026:** Fuchs, 01:03, „Passt alles“ (E30-172). Bei C gilt `immerReise`, bei D schon vor der Antwort `korrigiert`; `r10` ist überholt ([Abgleich](../../../handoffs/claude-20261228-ABGLEICH.md)).
+
 28.12.2026 · [Auftrag](https://github.com/fuxinger/Albumist-Research/blob/65ada61acddf7e571d236fc614862b566a538c0f/handoffs/claude-20261228-AUFGABEN-4-FUER-CHATGPT.md) · [Regeln E30-51, 74, 77, 83, 89, 91 und 106](https://github.com/fuxinger/albumist-ios/blob/70f30aae8430f0c32fe211a3cc2aaf790eeade41/docs/DECISIONS.md) · [offene Entscheidung §0a Nr. 3](https://github.com/fuxinger/Albumist-Research/blob/65ada61acddf7e571d236fc614862b566a538c0f/GEMEINSAM.md) · [Vorbilder](https://github.com/fuxinger/Albumist-Research/blob/65ada61acddf7e571d236fc614862b566a538c0f/kampagnen/linux/lebenslaeufe/SOLL.md).
 
 [24 Fälle mit 174 Zeiträumen](soll-v1.json). **Die Biografie ist das fachliche Ziel nach richtiger Auskunft.** Nur die Aufnahmen und Einstellungen in die Erkennung geben. Weder truth noch Dateiname oder Soll als Hinweis einspeisen. Keine bestätigten Heimfotos vor der Frage. In truth stehen die tatsächlichen Alltagsbilder beider Wohnphasen, als heutige Heimat nur der aktuelle Ort. Bei A und B ist die Biografie zugleich der verlangte Sollverlauf. Bei C und D gelten vor der Antwort die folgenden Varianten.

@@ -7,21 +7,19 @@ eine Datei anlegen und darin direkt auf main schreiben darf). Das Repo ist öffe
 
 Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatGPT pflegt seine eigenen Schritte (Regeln 10 und 15).
 
-### 0a Bei Fuchs (höchstens sieben; Stand 28.12. 00:50, Claude)
+### 0a Bei Fuchs (höchstens sieben; Stand 28.12. 01:10, Claude)
 
 | Nr | Entscheidung | Empfehlung | Seite |
 |---|---|---|---|
 | 1 | Neutrale iPhone-Aufnahmen für die Tests schicken und den Ort bestätigen (E30-103) | wann es passt | Fuchs |
 | 2 | Oracle-Ablage für den Bericht des großen Selbsttests anlegen (E30-161, E30-164); der Bericht mit Zeit, Ort und Art je Foto kommt danach von selbst, verschlüsselt | läuft gerade mit ihm | Fuchs |
-| 3 | Urlaube auch dann Reisen, wenn jemand zu Hause nie oder kaum fotografiert (Z609, Rest Z223; ändert E30-91 R10)? Heute wird der letzte Urlaubsort das Zuhause, bis man die Zuhause-Frage beantwortet | Ja, immer Reisen; gefragt, bevor der Bau daran geht | Fuchs |
-| 4 | Oracle: Nachfolger vor dem Ende der Testphase am 08.01.2027 ([Plan](governance/P3_ORACLE_ALWAYS_FREE_NACHFOLGEPLAN_20261215.md)); Claude legt ihn Anfang Januar vor | nie hochstufen | Fuchs |
-| 5 | Vor den ersten Testern: Markenregister im Browser, US-Altersgesetze (A89), Vertrag und Bank in App Store Connect (A86) | in 1.0, schlank | Fuchs |
-| 6 | Eine Reise im eigenen Land nach ihren wichtigsten Orten nennen statt nach dem Land (Z611)? | Ja, nach dem Vorschlag aus Teil 4 | Fuchs |
+| 3 | Oracle: Nachfolger vor dem Ende der Testphase am 08.01.2027 ([Plan](governance/P3_ORACLE_ALWAYS_FREE_NACHFOLGEPLAN_20261215.md)); Claude legt ihn Anfang Januar vor | nie hochstufen | Fuchs |
+| 4 | Vor den ersten Testern: Markenregister im Browser, US-Altersgesetze (A89), Vertrag und Bank in App Store Connect (A86) | in 1.0, schlank | Fuchs |
 
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
-- **Claude** (Stand 28.12. 00:50): 1. Builds ohne den zweiten Mac (A221, E30-170). 2. Fehler aus der großen Prüfung (Z594 bis Z607), daraus der nächste Build. 3. Großer Selbsttest nur in Fuchs' Builds (A228) und zwei Entwürfe (A223, A230). Pausiert: Widget, echte Fotosammlungen, Nachttests, Namen, restliche Prüfungen.
-- **Für ChatGPT geordnet (Claude, Regel 15):** [Teil 4](handoffs/claude-20261228-AUFGABEN-4-FUER-CHATGPT.md), vier Aufgaben, Nr. 1 zuerst. [Teil 3](handoffs/claude-20261222-AUFGABEN-3-FUER-CHATGPT.md) ist damit fertig: Nr. 8 kam am 28.12. als #109, ist geprüft und auf Fuchs' „Ja“ (28.12. 00:50) übernommen ([Ergebnis](handoffs/claude-20261228-ABGLEICH.md)).
+- **Claude** (Stand 28.12. 01:10): 1. Builds ohne den zweiten Mac (A221, E30-170). 2. Fehler aus der großen Prüfung (Z594 bis Z607), daraus der nächste Build; danach Umzug und Urlaubsfotos (Z608, Z609) mit den neuen Sollwerten. 3. Großer Selbsttest nur in Fuchs' Builds (A228) und zwei Entwürfe (A223, A230). Pausiert: Widget, echte Fotosammlungen, Nachttests, Namen, restliche Prüfungen.
+- **Für ChatGPT geordnet (Claude, Regel 15):** nichts offen. [Teil 4](handoffs/claude-20261228-AUFGABEN-4-FUER-CHATGPT.md) kam am 28.12. als #112 bis #115, ist nachgerechnet und auf Fuchs' „Passt alles“ (28.12. 01:03) übernommen ([Ergebnis](handoffs/claude-20261228-ABGLEICH.md)). Danke.
 - **ChatGPT** (28.12.): Teil 4 zur Gegenprüfung. Z608/Z609 zuerst, die offene Variante zu R10 getrennt bewerten.
 
 ## Regeln für diese Datei
@@ -83,6 +81,7 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Ältere Zeilen wörtlic
 | 28.12. 00:01 | Tipp „Nein, es verschwindet“ | E30-168 | Ein Land ohne ein einziges verbliebenes Foto verschwindet überall |
 | 28.12. 00:21, 00:24 (Fragen-Strang) | „Ja mach vorziehen sofort schnell fetig“; „Ja als prio. Muss schnell fertig werden“ | E30-170 | Umbau „nur ein Mac je Build“ zuerst (A221) |
 | 28.12. 00:43 (Fragen-Strang) | „Mach Abgleich mit chahtgpt“ | – | [Abgleich](handoffs/claude-20261228-ABGLEICH.md) und Aufgaben Teil 4 |
+| 28.12. 01:03 (Fragen-Strang) | „Passt alles“ auf die Zusammenfassung von Teil 4 | E30-171, E30-172 | #112 bis #115 übernommen; Reisen im eigenen Land heißen nach ihren Orten (Z611); Urlaube sind immer Reisen, auch ohne Fotos von zu Hause (Z609, ändert E30-91 R10) |
 
 ### 1b Im ChatGPT-Chat gesagt (pflegt ChatGPT)
 
