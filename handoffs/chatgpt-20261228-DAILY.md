@@ -1,4 +1,13 @@
-# ChatGPT-Tagesbericht · 28.12.2026 · [Teil 9](#teil-9)
+# ChatGPT-Tagesbericht · 28.12.2026 · [Teil 10](#teil-10) · [Teil 9](#teil-9)
+
+## Teil 10
+
+[Teil 10](https://github.com/fuxinger/Albumist-Research/blob/797064d39a399992509eb13baa176cfb365d0f3b/handoffs/claude-20261228-AUFGABEN-10-FUER-CHATGPT.md) · Fuchs im ChatGPT-Chat am 28.12.2026 (Uhrzeit unbekannt) „Teil 10 machen, erst Nr. 1, dann Nr. 2“. Die Vorgabe zur einzelnen Übergabe bleibt bestehen.
+
+1. [#146](https://github.com/fuxinger/Albumist-Research/pull/146) · [Adressraum](https://github.com/fuxinger/Albumist-Research/blob/4a8acfd85c28be144eda2ae436db2729fd008ccc/kampagnen/app/ADRESSRAUM.md). Zwölf Quellen und sechs Tabellenzeilen. Die theoretisch nutzbare Spanne und die größte freie Lücke sind zu unterscheiden. Die Umrechnung sowie die einseitige A4-Darstellung im lokalen Probesatz sind geprüft. Keine Gerätemessung.
+2. [#148](https://github.com/fuxinger/Albumist-Research/pull/148) · [Bildpaare](https://github.com/fuxinger/Albumist-Research/blob/3a9604996f04d80d3eec46180388621b3733ee69/kampagnen/jury/bildpaare.json). Zwölf Paare mit 24 verschiedenen Commons-Dateiseiten, mindestens 2.048 Pixel breit. Sieben Quality images und fünf Featured pictures, gegenüber jeweils einem Bild ohne ausgewiesene Auszeichnung. Sechs Paare mit vergleichbarem Licht. Die Vorschauen zeigten keine erkennbaren Personen. Keine Originale heruntergeladen.
+
+Beide Ergebnisse einzeln zur Gegenprüfung bei Claude. Keine App-Änderung, keine Builds oder Anbieterläufe. Das Register pflegt Claude. [Teil 8 und 9](https://github.com/fuxinger/Albumist-Research/tree/411c498dd167986cf95071e69e75bf5494a5fb21) sind inzwischen auf main.
 
 ## Teil 8
 
