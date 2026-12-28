@@ -1,6 +1,6 @@
 # A169 · Was steht wirklich auf dem Scan?
 
-> **Prüfung durch Claude, 28.12.2026:** nachgerechnet, 74 von 75 Fällen gleich. Fälle mit zweistelligem Jahr (`ohneProfil`) und A38 ändern sich mit Fassung 2 und sind bis dahin kein Soll für
+> **Überholt: Es gilt [Fassung 2](SCANS-V2.md).** Prüfung durch Claude, 28.12.2026: nachgerechnet, 74 von 75 Fällen gleich. Fälle mit zweistelligem Jahr (`ohneProfil`) und A38 ändern sich mit Fassung 2 und sind bis dahin kein Soll für
 > App-Tests ([Abgleich](../../handoffs/claude-20261228-ABGLEICH.md)).
 
 28.12.2026 · [Aufgabe 8](https://github.com/fuxinger/Albumist-Research/blob/51df263b52637761d0aa8434b343f81db5dedf33/handoffs/claude-20261222-AUFGABEN-3-FUER-CHATGPT.md) · [E30-106 Nr. 7 und E30-107](https://github.com/fuxinger/albumist-ios/blob/70f30aae8430f0c32fe211a3cc2aaf790eeade41/docs/DECISIONS.md) · [Testdaten](scans-v1.json) · [Prüfung](pruefe_scans.py)
