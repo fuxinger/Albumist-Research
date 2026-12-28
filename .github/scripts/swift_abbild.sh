@@ -24,7 +24,10 @@ holen() {
     for quelle in "${QUELLEN[@]}"; do
       if docker pull --quiet "$quelle@$SUMME"; then
         echo "SWIFT_ABBILD von $quelle (Runde $runde)"
-        docker run --detach --init --name swift --volume "$GITHUB_WORKSPACE:$GITHUB_WORKSPACE" --volume "$RUNNER_TEMP:$RUNNER_TEMP" \
+        # Im Container rechnet root, die Ordner gehören dem Läufer: Ohne den Vermerk lehnt git sie ab („dubious ownership“, Ende 128),
+        # und A141 lieferte in Lauf 13 nichts (28.12.2026). Bei `container:` hatte GitHub den Vermerk selbst gesetzt.
+        docker run --detach --init --name swift --env GIT_CONFIG_COUNT=1 --env GIT_CONFIG_KEY_0=safe.directory \
+          --env GIT_CONFIG_VALUE_0='*' --volume "$GITHUB_WORKSPACE:$GITHUB_WORKSPACE" --volume "$RUNNER_TEMP:$RUNNER_TEMP" \
           "$quelle@$SUMME" sleep infinity
         return
       fi

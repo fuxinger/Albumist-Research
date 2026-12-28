@@ -37,7 +37,8 @@ import kampagne_linux as alt  # noqa: E402
 
 SCHEMA = "e30-101-dauertest/1"
 ARTEN = ("clock", "route", "long", "sparse", "years", "move", "backToBack", "weekends", "foreign", "wrongClock", "bursts",
-         "twoHomes")
+         "twoHomes", "justMoved")
+ARTEN_DATEI = "Tests/AlbumistEngineTests/LibraryKindTests+Libraries.swift"
 TEST = "LibraryKindTests/everyKindOfLibraryKeepsTheRules"
 # Der Code, den diese Tests ausführen. Ändert sich nur die Oberfläche (App/), ein Test oder ein Text, bleibt der Stand.
 CODE = ("AlbumistCore", "AlbumistEngine", "AlbumistStore")
@@ -101,6 +102,16 @@ def plan(erster: int, je_job: int, jobs_je_arch: int, architekturen: str, lauf_n
 
 # MARK: Rechnen
 
+def arten_der_app(app: Path) -> list[str]:
+    """Die Arten, die der geprüfte App-Stand kennt: Eine neue Art ist sofort dabei, und eine, die er noch nicht kennt, macht
+    den Block nicht zum Rechnerfehler (die App übergeht unbekannte Namen, dann fehlten Fälle)."""
+    m = re.search(r"\benum Kind\b[^{]*\{(.*?)^    \}", (app / ARTEN_DATEI).read_text(encoding="utf-8"), re.S | re.M)
+    arten = re.findall(r"^\s+case (\w+)\s*$", m.group(1), re.M) if m else []
+    if not arten:
+        raise SystemExit(f"Keine Arten in {ARTEN_DATEI} gefunden")
+    return arten
+
+
 def lies_arten(text: str, exit_code: int, erwartet: int) -> dict:
     """Ein Block der Arten. Nie grün ohne die Abschlusszeile von Swift Testing und ohne alle erwarteten Mediatheken."""
     faelle = [m.groupdict() for m in ZEILE.finditer(text)]
@@ -141,8 +152,8 @@ def kleinster_fall(text: str) -> str | None:
 def rechnen(args) -> int:
     app, aus = Path(args.app).resolve(), Path(args.aus).resolve()
     aus.mkdir(parents=True, exist_ok=True)
-    bekannt = lade_bekannt(args.bekannt)
-    ergebnis = {"schema": SCHEMA, "arch": args.arch, "app_commit": args.app_commit, "arten_verlangt": args.arten,
+    bekannt, arten = lade_bekannt(args.bekannt), arten_der_app(app)
+    ergebnis = {"schema": SCHEMA, "arch": args.arch, "app_commit": args.app_commit, "arten_verlangt": args.arten, "arten": arten,
                 "bloecke": [], "nachgerechnet": [], "a141_verlangt": args.a141, "a141": None}
     ziel = aus / f"dauertest-{args.arch}-{args.arten_erster}.json"
 
@@ -154,7 +165,7 @@ def rechnen(args) -> int:
         if time.monotonic() - beginn > args.minuten_gesamt * 60:
             print(f"Zeitgrenze {args.minuten_gesamt} min, Rest ab Seed {erster} ungerechnet", flush=True)
             break
-        b = swift_arten(app, aus / f"arten-{args.arch}-{erster}.log", ARTEN, erster, anzahl, 0, args.minuten)
+        b = swift_arten(app, aus / f"arten-{args.arch}-{erster}.log", arten, erster, anzahl, 0, args.minuten)
         ergebnis["bloecke"].append(b)
         sichern()
         neu = [f"{r['art']}@{r['seed']}:{r['regel']}" for r in b["rot"] if not befundnummer(r, bekannt)]
@@ -221,7 +232,7 @@ def befundnummer(rot: dict, bekannt: list[dict]) -> str | None:
 
 
 def zusammen(ergebnisse: list[dict], bekannt: list[dict]) -> dict:
-    je_art = {a: {"gerechnet": 0, "bekannt": 0, "neu": 0} for a in ARTEN}
+    je_art = {a: {"gerechnet": 0, "bekannt": 0, "neu": 0} for e in ergebnisse or [{}] for a in e.get("arten", ARTEN)}
     bekannte, neue, kaputte = Counter(), [], []
     a141 = {"verlangt": 0, "urteile": Counter(), "funde": Counter(), "beispiele": [], "ohne_ergebnis": []}
     verlangt = 0

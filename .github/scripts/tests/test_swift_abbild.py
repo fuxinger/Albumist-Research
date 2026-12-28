@@ -67,6 +67,23 @@ class SwiftAbbild(unittest.TestCase):
         (start,) = self.befehle("run")
         self.assertIn(f"--volume /arbeit:/arbeit --volume /zwischen:/zwischen {HUB}@{hub[1]} sleep infinity", start)
 
+    def test_git_liest_die_ordner_des_laeufers(self):
+        """Lauf 13 (28.12.2026): root im Container, die Ordner gehören dem Läufer, `git rev-parse` endete mit 128 und A141 blieb leer."""
+        self.lauf("holen")
+        (start,) = self.befehle("run")
+        vermerk = dict(w.split("=", 1) for w in start.split() if w.startswith("GIT_CONFIG_"))
+        fremd = self.ordner / "fremd"
+        fremd.mkdir()
+        subprocess.run(["git", "init", "-q", str(fremd)], check=True)
+        if os.getuid() == 0:   # nur root kann den Ordner einem anderen geben
+            os.chown(fremd, 1001, 1001)
+            os.chown(fremd / ".git", 1001, 1001)
+            ohne = {k: v for k, v in os.environ.items() if not k.startswith("GIT_CONFIG")}
+            ohne |= {"GIT_CONFIG_GLOBAL": "/dev/null", "GIT_CONFIG_SYSTEM": "/dev/null"}
+            self.assertEqual(subprocess.run(["git", "-C", str(fremd), "rev-parse", "--git-dir"], capture_output=True, env=ohne).returncode, 128)
+            self.assertEqual(subprocess.run(["git", "-C", str(fremd), "rev-parse", "--git-dir"], capture_output=True, env=ohne | vermerk).returncode, 0)
+        self.assertEqual(vermerk, {"GIT_CONFIG_COUNT": "1", "GIT_CONFIG_KEY_0": "safe.directory", "GIT_CONFIG_VALUE_0": "*"})
+
     def test_auch_die_dritte(self):
         self.assertIn(f"SWIFT_ABBILD von {GOOGLE}", self.lauf("holen", ablehnen=[AWS, HUB]).stdout)
 

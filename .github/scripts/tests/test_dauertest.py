@@ -311,6 +311,10 @@ class Rechnen(unittest.TestCase):
             app.mkdir(parents=True)
             for name, text in (("rot", unbekannt), ("nach", unbekannt.replace("KIND|clock", "KEIN|clock"))):
                 (Path(t) / name).write_text(text, encoding="utf-8")
+            kinds = Path(t) / "app" / d.ARTEN_DATEI
+            kinds.parent.mkdir(parents=True)
+            kinds.write_text("    enum Kind: String, CaseIterable {\n        /// Weekends.\n        case weekends\n        case clock\n\n"
+                             "        var testDescription: String { rawValue }\n    }\n    enum Other {\n        case nothing\n    }\n", encoding="utf-8")
             (app / "swift_test_watch.py").write_text(
                 "import os, sys\n"
                 f"einzeln = ',' not in os.environ['ALBUMIST_KINDS']\n"
@@ -320,11 +324,14 @@ class Rechnen(unittest.TestCase):
             args = ["rechnen", "--app", str(Path(t) / "app"), "--aus", str(Path(t) / "aus"), "--arch", "x64", "--app-commit", "a" * 40,
                     "--research", str(REPO), "--generator", t, "--bekannt", str(BEKANNT), "--arten-erster", "12", "--arten", "1",
                     "--a141-erster", "1000", "--a141", "0", "--block", "1"]
-            with mock.patch.object(d, "ARTEN", ("weekends", "clock")), mock.patch("builtins.print"), \
+            with mock.patch("builtins.print"), \
                     mock.patch.object(d, "lade_bekannt", return_value=d.lade_bekannt(BEKANNT, "2026-12-22")):
                 self.assertEqual(d.main(args), 0)
             e = json.loads((Path(t) / "aus" / "dauertest-x64-12.json").read_text(encoding="utf-8"))
         self.assertEqual([b["status"] for b in e["bloecke"]], ["rot"])
+        # Die Arten kommen aus dem App-Stand, der Befund verlangt genau diese.
+        self.assertEqual(e["arten"], ["weekends", "clock"])
+        self.assertEqual(list(d.zusammen([e], [])["je_art"]), ["weekends", "clock"])
         # Nur der unerklärte Fall wird noch einmal gerechnet, der bekannte Name (Z348) nicht.
         self.assertEqual([(n["art"], n["seed"], n["regel"], n["wieder_rot"]) for n in e["nachgerechnet"]], [("weekends", 12, "F7", True)])
 
