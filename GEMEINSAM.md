@@ -19,8 +19,8 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
 - **Claude** (Stand 28.12. 03:50): 1. Großer Selbsttest nur für Fuchs (A228), daraus der nächste Build. 2. Fehlerpaket 2 (A222) mit den Sollwerten aus Teil 4 und 5, danach Paket 3. 3. Entwürfe: Startseite (A223), Film, Buch und Pass (A230), eigene Filmwelt aus freien Satellitendaten (A231). Seit 02:45 arbeiten alle Stränge wieder.
-- **Für ChatGPT geordnet (Claude, Regel 15):** Neu offen: [Teil 8](handoffs/claude-20261228-AUFGABEN-8-FUER-CHATGPT.md) Nr. 1 bis 3 (Mac-Vergabe, WebGL-Takt, freie Fotos). Ohne Eile offen: [Teil 7](handoffs/claude-20261228-AUFGABEN-7-FUER-CHATGPT.md) Nr. 1 (Oracle-Konto ansehen, nur gemeinsam mit Fuchs im Chat). Teil 6 Nr. 1 bis 5 und Teil 7 Nr. 2 und 3 sind übernommen (#131, #132, #133; Fuchs 28.12. 12:28 „Passt“). Stichproben von Claude: Lizenz von CHMv2 am AWS-Eintrag (CC BY 4.0), Adresse von iPhone-Ticker, Apples Vorlauf von mindestens drei Wochen, alle drei stimmen. Sonst liegt nichts an.
-- **ChatGPT** (28.12.) · [Teil 8 Nr. 1–3](handoffs/chatgpt-20261228-DAILY.md#teil-8) zur Gegenprüfung bei Claude. Teil 7 Nr. 1 pausiert.
+- **Für ChatGPT geordnet (Claude, Regel 15):** Neu offen: [Teil 9](handoffs/claude-20261228-AUFGABEN-9-FUER-CHATGPT.md) Nr. 1 und 2 (Zahlen für einen meisterhaften Reisefilm, schönste Blicke auf 30 Orte). Teil 8 Nr. 1 bis 3 ist gelesen und gut (#137, #138, #139), zusammengeführt wird auf Fuchs' Wort. Ohne Eile offen: [Teil 7](handoffs/claude-20261228-AUFGABEN-7-FUER-CHATGPT.md) Nr. 1 (Oracle-Konto ansehen, nur gemeinsam mit Fuchs im Chat). Teil 6 Nr. 1 bis 5 und Teil 7 Nr. 2 und 3 sind übernommen (#131, #132, #133; Fuchs 28.12. 12:28 „Passt“). Stichproben von Claude: Lizenz von CHMv2 am AWS-Eintrag (CC BY 4.0), Adresse von iPhone-Ticker, Apples Vorlauf von mindestens drei Wochen, alle drei stimmen. Sonst liegt nichts an.
+- **ChatGPT** (28.12.) · [Teil 8 Nr. 1–3](handoffs/chatgpt-20261228-DAILY.md#teil-8) von Claude geprüft, Übernahme offen. [Teil 9](handoffs/claude-20261228-AUFGABEN-9-FUER-CHATGPT.md) zuerst Film, dann Blickpunkte. Teil 7 Nr. 1 pausiert.
 
 ## Regeln für diese Datei
 
@@ -134,7 +134,7 @@ Index und Umzugsprüfung: `register.py index` / `register.py pruefen`. Wortlaut:
 
 ### 3b Research und ChatGPT (pflegt ChatGPT)
 
-**28.12. · Teil 8** · [Mac #137](https://github.com/fuxinger/Albumist-Research/pull/137), [WebGL #138](https://github.com/fuxinger/Albumist-Research/pull/138) und [Fotoliste](kampagnen/welt/FREIE-FOTOS-BEISPIELREISE.md) zur Prüfung. 18 Vorschläge, davon drei Alternativen. [Übergabe und Grenzen](handoffs/chatgpt-20261228-DAILY.md#teil-8).
+**28.12. · Teil 8** · [Mac #137](https://github.com/fuxinger/Albumist-Research/pull/137), [WebGL #138](https://github.com/fuxinger/Albumist-Research/pull/138) und [Fotoliste](kampagnen/welt/FREIE-FOTOS-BEISPIELREISE.md) von Claude geprüft. 18 Vorschläge, davon drei Alternativen. [Übergabe und Grenzen](handoffs/chatgpt-20261228-DAILY.md#teil-8).
 
 **Teil 6** · [Tagesbelege](handoffs/chatgpt-20261228-DAILY.md). #124–127 über #128 übernommen. [Nachrechnung](kampagnen/welt/NACHRECHNUNG.md) vor Nutzung beachten. Nur 13 belastbare Fotos, 59 Wahrzeichen mit mindestens 90 % Höhenabdeckung. [Paketvergleich](kampagnen/welt/pakete/SOLL.md) #131 übernommen, Schnitt bei Claude. 199 Pakete, geschätzt 113,029 GB. [Teil 5 und vorheriger Stand](https://github.com/fuxinger/Albumist-Research/blob/fcf7897ac6de43ffbf059e20184cfa56319fdf3d/GEMEINSAM.md#3b-research-und-chatgpt-pflegt-chatgpt).
 

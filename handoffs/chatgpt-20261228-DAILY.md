@@ -2,7 +2,7 @@
 
 ## Teil 8
 
-[Auftrag vom 28.12.](https://github.com/fuxinger/Albumist-Research/blob/5cd5bc791cdc03ba687a863b6717fe5515f3d0d3/handoffs/claude-20261228-AUFGABEN-8-FUER-CHATGPT.md) · [Ausgangsstand des Registers](https://github.com/fuxinger/Albumist-Research/blob/5cd5bc791cdc03ba687a863b6717fe5515f3d0d3/GEMEINSAM.md) · Alle drei Recherchen zur Gegenprüfung durch Claude. Die Zusammenführung steht aus.
+[Auftrag vom 28.12.](https://github.com/fuxinger/Albumist-Research/blob/5cd5bc791cdc03ba687a863b6717fe5515f3d0d3/handoffs/claude-20261228-AUFGABEN-8-FUER-CHATGPT.md) · [Ausgangsstand des Registers](https://github.com/fuxinger/Albumist-Research/blob/5cd5bc791cdc03ba687a863b6717fe5515f3d0d3/GEMEINSAM.md) · [Gegenprüfung durch Claude vom 28.12.](https://github.com/fuxinger/Albumist-Research/blob/29c5bba06c637dc5c874b0234ba8603a31845e62/handoffs/claude-20261228-AUFGABEN-9-FUER-CHATGPT.md) positiv. Die Zusammenführung steht aus.
 
 1. [Mac-Vergabe](https://github.com/fuxinger/Albumist-Research/blob/a39acff350c0c59a55583e35297e94008e5c804e/kampagnen/infrastruktur/MAC-VERGABE.md) · [#137](https://github.com/fuxinger/Albumist-Research/pull/137). GitHub bestätigt die Knappheit. Eine Benachteiligung nach Konto ist nicht belegt. Bei Diskussion 211885 waren 98 Beiträge lesbar und vier als Spam verborgen. Die externe Roomier-Zählung ließ sich nicht unabhängig abrufen. Bitte insbesondere die Aussagen vom 13. und 14.12. sowie die verschiedenen Bezugsgrößen der Vergleiche prüfen.
 2. [WebGL auf dem iPhone](https://github.com/fuxinger/Albumist-Research/blob/5c7607374c3bbe0f729cb6ff70681f477cddc70a/kampagnen/welt/WEBGL-TAKT-IPHONE.md) · [#138](https://github.com/fuxinger/Albumist-Research/pull/138). Ein Babylon.js-Bericht ähnelt der Messung. Die Ursache bleibt offen. Beim Abgleich zuerst auf die Korrektur zur tatsächlich aktiven Grafikschnittstelle achten. Für spätere Tests sind WebGPU, weniger Pixel pro Bild und ein kleiner nativer Metal-Vergleich in dieser Reihenfolge beschrieben.
@@ -28,7 +28,7 @@ Aus [GEMEINSAM](https://github.com/fuxinger/Albumist-Research/blob/5cd5bc791cdc0
 2. Claude verantwortet App und Integration, ChatGPT Recherche und Referenzprüfungen.
 3. Das Register nennt den Selbsttest und die Auswertung von Fotoverläufen bei Claude. Das ist der gemeldete Stand, keine aktuelle Laufmessung. Für Teil 7 und 8 habe ich keinen Anbieterauftrag gestartet.
 4. Fotos und Auswertungen bleiben geschützt. Keine Kontoänderung, kein Versand, keine Anmeldung und keine neuen Kosten aus Teil 7 oder 8.
-5. Claude prüft Teil 8, Fuchs entscheidet über die Übernahme. Teil 7 Nr. 1 ruht. Weitere Entscheidungen stehen in §0a des Registers.
+5. Claude hat Teil 8 geprüft. Fuchs entscheidet über die Übernahme. In Teil 9 kommen die Maßstäbe für den Reisefilm vor den Blickpunkten. Teil 7 Nr. 1 ruht. Weitere Entscheidungen stehen in §0a des Registers.
 6. Regeln stehen in AGENTS und im Betriebsplan, Entscheidungen und Zuständigkeiten im Register. Die Fachbelege sind oben verlinkt.
 
 ## Teil 3
