@@ -1,0 +1,122 @@
+{
+  "id": "Z03",
+  "fall": "Mittleren Tag entfernen",
+  "heimatland": "DE",
+  "fotos": [
+    {
+      "id": "f01",
+      "reise": "A",
+      "ort": "Paris",
+      "land": "FR",
+      "umstieg": false,
+      "tag": "2024-05-01"
+    },
+    {
+      "id": "f02",
+      "reise": "A",
+      "ort": "Paris",
+      "land": "FR",
+      "umstieg": false,
+      "tag": "2024-05-01"
+    },
+    {
+      "id": "f03",
+      "reise": "A",
+      "ort": "Paris",
+      "land": "FR",
+      "umstieg": false,
+      "tag": "2024-05-01"
+    },
+    {
+      "id": "f04",
+      "reise": "A",
+      "ort": "Paris",
+      "land": "FR",
+      "umstieg": false,
+      "tag": "2024-05-02"
+    },
+    {
+      "id": "f05",
+      "reise": "A",
+      "ort": "Paris",
+      "land": "FR",
+      "umstieg": false,
+      "tag": "2024-05-02"
+    },
+    {
+      "id": "f06",
+      "reise": "A",
+      "ort": "Paris",
+      "land": "FR",
+      "umstieg": false,
+      "tag": "2024-05-02"
+    },
+    {
+      "id": "f07",
+      "reise": "A",
+      "ort": "Paris",
+      "land": "FR",
+      "umstieg": false,
+      "tag": "2024-05-03"
+    },
+    {
+      "id": "f08",
+      "reise": "A",
+      "ort": "Paris",
+      "land": "FR",
+      "umstieg": false,
+      "tag": "2024-05-03"
+    },
+    {
+      "id": "f09",
+      "reise": "A",
+      "ort": "Paris",
+      "land": "FR",
+      "umstieg": false,
+      "tag": "2024-05-03"
+    }
+  ],
+  "aktionen": [
+    [
+      "entfernen",
+      "f04",
+      "f05",
+      "f06"
+    ]
+  ],
+  "soll": [
+    {
+      "reisen": {
+        "A": {
+          "fotos": 6,
+          "ids": [
+            "f01",
+            "f02",
+            "f03",
+            "f07",
+            "f08",
+            "f09"
+          ],
+          "von": "2024-05-01",
+          "bis": "2024-05-03",
+          "tage": 3,
+          "orte": [
+            "Paris"
+          ],
+          "laender": [
+            "FR"
+          ]
+        }
+      },
+      "reisepass": {
+        "FR": {
+          "fotos": 6,
+          "von": "2024-05-01",
+          "bis": "2024-05-03",
+          "tageMitFoto": 2,
+          "tageMitLuecke": 3
+        }
+      }
+    }
+  ]
+}

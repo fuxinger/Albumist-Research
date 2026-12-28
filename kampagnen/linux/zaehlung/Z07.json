@@ -1,0 +1,113 @@
+{
+  "id": "Z07",
+  "fall": "Einziges Umstiegsfoto entfernen",
+  "heimatland": "DE",
+  "fotos": [
+    {
+      "id": "f01",
+      "reise": "A",
+      "ort": "Paris",
+      "land": "FR",
+      "umstieg": false,
+      "tag": "2024-05-01"
+    },
+    {
+      "id": "f02",
+      "reise": "A",
+      "ort": "Paris",
+      "land": "FR",
+      "umstieg": false,
+      "tag": "2024-05-01"
+    },
+    {
+      "id": "f03",
+      "reise": "A",
+      "ort": "Paris",
+      "land": "FR",
+      "umstieg": false,
+      "tag": "2024-05-01"
+    },
+    {
+      "id": "f04",
+      "reise": "A",
+      "ort": "Zürich",
+      "land": "CH",
+      "umstieg": true,
+      "tag": "2024-05-02"
+    },
+    {
+      "id": "f05",
+      "reise": "A",
+      "ort": "Rom",
+      "land": "IT",
+      "umstieg": false,
+      "tag": "2024-05-03"
+    },
+    {
+      "id": "f06",
+      "reise": "A",
+      "ort": "Rom",
+      "land": "IT",
+      "umstieg": false,
+      "tag": "2024-05-03"
+    },
+    {
+      "id": "f07",
+      "reise": "A",
+      "ort": "Rom",
+      "land": "IT",
+      "umstieg": false,
+      "tag": "2024-05-03"
+    }
+  ],
+  "aktionen": [
+    [
+      "entfernen",
+      "f04"
+    ]
+  ],
+  "soll": [
+    {
+      "reisen": {
+        "A": {
+          "fotos": 6,
+          "ids": [
+            "f01",
+            "f02",
+            "f03",
+            "f05",
+            "f06",
+            "f07"
+          ],
+          "von": "2024-05-01",
+          "bis": "2024-05-03",
+          "tage": 3,
+          "orte": [
+            "Paris",
+            "Rom"
+          ],
+          "laender": [
+            "FR",
+            "IT"
+          ]
+        }
+      },
+      "reisepass": {
+        "FR": {
+          "fotos": 3,
+          "von": "2024-05-01",
+          "bis": "2024-05-01",
+          "tageMitFoto": 1,
+          "tageMitLuecke": 1
+        },
+        "IT": {
+          "fotos": 3,
+          "von": "2024-05-03",
+          "bis": "2024-05-03",
+          "tageMitFoto": 1,
+          "tageMitLuecke": 1
+        }
+      }
+    }
+  ]
+}

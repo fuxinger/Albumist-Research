@@ -1,0 +1,51 @@
+{
+  "id": "U05",
+  "fall": "Stadtbesuch ab Kreuzfahrtschiff",
+  "land": "FR",
+  "flughafen": "LFMN",
+  "mitte": [
+    43.658401,
+    7.21587
+  ],
+  "hafen": [
+    43.696666666666665,
+    7.285
+  ],
+  "hafenMeter": 7001,
+  "aufenthalte": [
+    [
+      {
+        "zeit": "2025-05-01T08:00:00",
+        "punkt": [
+          43.696666666666665,
+          7.285
+        ],
+        "see": false
+      },
+      {
+        "zeit": "2025-05-01T13:00:00",
+        "punkt": [
+          43.696666666666665,
+          7.285
+        ],
+        "see": false
+      },
+      {
+        "zeit": "2025-05-01T18:00:00",
+        "punkt": [
+          43.696666666666665,
+          7.285
+        ],
+        "see": false
+      }
+    ]
+  ],
+  "soll": {
+    "landGezaehlt": true,
+    "jeAufenthalt": [
+      true
+    ],
+    "regel": "E30-110.1 / E30-110.3",
+    "status": "Regel"
+  }
+}

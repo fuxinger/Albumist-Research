@@ -1,0 +1,39 @@
+{
+  "id": "E09",
+  "fall": "Doppelte Stunde im Herbst",
+  "telefonzone": "Europe/Berlin",
+  "aufnahmen": {
+    "A": [
+      "2021-10-31T02:15:00+02:00",
+      "2021-10-31T02:15:00+01:00"
+    ]
+  },
+  "aktionen": [],
+  "jahre": [
+    2027,
+    2028,
+    2029
+  ],
+  "soll": [
+    {
+      "reise": "A",
+      "datum": "2027-10-31",
+      "uhr": "09:00",
+      "anzahl": 1
+    },
+    {
+      "reise": "A",
+      "datum": "2028-10-31",
+      "uhr": "09:00",
+      "anzahl": 1
+    },
+    {
+      "reise": "A",
+      "datum": "2029-10-31",
+      "uhr": "09:00",
+      "anzahl": 1
+    }
+  ],
+  "gesamt": 3,
+  "offen": ""
+}

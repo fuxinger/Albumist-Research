@@ -1,0 +1,39 @@
+{
+  "id": "E06",
+  "fall": "Datumsgrenze Richtung Osten",
+  "telefonzone": "Pacific/Pago_Pago",
+  "aufnahmen": {
+    "A": [
+      "2024-03-01T01:00:00+13:00",
+      "2024-02-29T04:00:00-11:00"
+    ]
+  },
+  "aktionen": [],
+  "jahre": [
+    2027,
+    2028,
+    2029
+  ],
+  "soll": [
+    {
+      "reise": "A",
+      "datum": "2027-03-01",
+      "uhr": "09:00",
+      "anzahl": 1
+    },
+    {
+      "reise": "A",
+      "datum": "2028-03-01",
+      "uhr": "09:00",
+      "anzahl": 1
+    },
+    {
+      "reise": "A",
+      "datum": "2029-03-01",
+      "uhr": "09:00",
+      "anzahl": 1
+    }
+  ],
+  "gesamt": 3,
+  "offen": "Erste Aufnahme in Zeitfolge, nicht kleinstes Datum"
+}

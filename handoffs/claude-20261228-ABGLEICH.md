@@ -46,3 +46,21 @@ Nachgerechnet mit eigenen Programmen, die nur die Eingaben lesen und das Soll se
 
 - **E30-171, Reisen im eigenen Land:** Hat ein Ort mindestens zwei Drittel der Fotos, heißt die Reise nach ihm, sonst nach den zwei Orten mit den meisten Fotos in Besuchsfolge, höchstens 24 Zeichen. Ein selbst gewählter Name bleibt.
 - **E30-172, Urlaube sind immer Reisen:** auch wenn es von zu Hause keine oder kaum Fotos gibt. In `soll-v1.json` gilt bei C die Spalte `immerReise`, bei D schon vor der Antwort die Spalte `korrigiert`. Die Spalte `r10` ist überholt. Die einzelnen Heimfototage bleiben ohne Soll.
+
+## Prüfung von Teil 5 (#118 bis #121), 28.12.2026, 03:46
+
+Nachgerechnet mit eigenen Programmen, die nur die Eingaben lesen und das Soll selbst bilden. Kein Fehler gefunden.
+
+| Lieferung | Geprüft | Ergebnis |
+|---|---|---|
+| #118 Zählen nach dem Herausnehmen | 24 Fälle, 33 Zustände: Fotos, erster und letzter Tag, Tage, Länder, Reisepass | alle gleich |
+| #119 Umgestiegen oder besucht | 20 Fälle: Entfernung, Dauer, beide Grenzen, Hafenabstände | alle gleich |
+| #120 Erinnerungen | 20 Fälle, 44 Mitteilungen über drei Jahre samt Rotation | alle gleich |
+| #121 Texte auf Kacheln | Verteilung, Sprachen, alle 30 harmlosen Texte gelesen | brauchbar; misst die Texte, nicht die App |
+
+**Was jetzt gilt (Fuchs, 28.12.2026, 03:49, „Passt“):**
+
+- **E30-174, Land nur vom Wasser aus oder nur neben dem Flughafen:** Es fällt nicht still weg, sondern bekommt den blassen Stempel „Warst du hier?“ (E30-173). Ein Tipp bestätigt, dann zählt es überall. U06, U07, U12 und U13 bleiben damit „nicht gezählt“, bis jemand bestätigt.
+- **E30-177, Bordkarten und Eintrittskarten:** nicht groß auf einer Kachel oder als Titelbild, sobald ein Name oder ein Code lesbar ist. Reine Angaben wie Gate, Uhrzeit und Preis stören nicht. Kennzeichen allein sperren nicht.
+
+**Von Claude entschieden, umkehrbar:** Der 29. Februar erinnert in normalen Jahren am 28. Februar. Im Reisepass gilt `tageMitLuecke`, weil Reise und Pass dieselbe Zahl zeigen müssen (E30-90 Punkt 4). **Offen:** Liegt ein Tag in einem anderen Land dazwischen, zählt die App heute durch, das Soll unterbricht; das prüft der Bau.

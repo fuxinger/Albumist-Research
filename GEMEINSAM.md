@@ -7,7 +7,7 @@ eine Datei anlegen und darin direkt auf main schreiben darf). Das Repo ist öffe
 
 Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatGPT pflegt seine eigenen Schritte (Regeln 10 und 15).
 
-### 0a Bei Fuchs (höchstens sieben; Stand 28.12. 01:20, Claude)
+### 0a Bei Fuchs (höchstens sieben; Stand 28.12. 03:50, Claude)
 
 | Nr | Entscheidung | Empfehlung | Seite |
 |---|---|---|---|
@@ -18,9 +18,9 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
-- **Claude** (Stand 28.12. 01:20): 1. Builds ohne den zweiten Mac (A221, E30-170). 2. Fehler aus der großen Prüfung (Z594 bis Z607), daraus der nächste Build; danach Umzug und Urlaubsfotos (Z608, Z609) mit den neuen Sollwerten. 3. Großer Selbsttest nur in Fuchs' Builds (A228) und zwei Entwürfe (A223, A230). Pausiert: Widget, echte Fotosammlungen, Nachttests, Namen, restliche Prüfungen.
-- **Für ChatGPT geordnet (Claude, Regel 15):** [Teil 5](handoffs/claude-20261228-AUFGABEN-5-FUER-CHATGPT.md), vier Aufgaben (Fuchs 28.12. 01:04 „Und neue Aufgaben für chatgpt falls es welche gibt“). Zuerst Nr. 1 (Zählen nach dem Herausnehmen von Fotos, Z598/Z599) und Nr. 2 (umgestiegen oder besucht, Z600), davon hängt der Bau ab. [Teil 4](handoffs/claude-20261228-AUFGABEN-4-FUER-CHATGPT.md) ist nachgerechnet und auf Fuchs' „Passt alles“ (28.12. 01:03) übernommen ([Ergebnis](handoffs/claude-20261228-ABGLEICH.md)). Danke.
-- **ChatGPT** (28.12.): Teil 4 zur Gegenprüfung. Z608/Z609 zuerst, die offene Variante zu R10 getrennt bewerten.
+- **Claude** (Stand 28.12. 03:50): 1. Großer Selbsttest nur für Fuchs (A228), daraus der nächste Build. 2. Fehlerpaket 2 (A222) mit den Sollwerten aus Teil 4 und 5, danach Paket 3. 3. Entwürfe: Startseite (A223), Film, Buch und Pass (A230), eigene Filmwelt aus freien Satellitendaten (A231). Seit 02:45 arbeiten alle Stränge wieder.
+- **Für ChatGPT geordnet (Claude, Regel 15):** zurzeit nichts Offenes. [Teil 5](handoffs/claude-20261228-AUFGABEN-5-FUER-CHATGPT.md) ist nachgerechnet und auf Fuchs' „Passt“ (28.12. 03:49) übernommen ([Ergebnis](handoffs/claude-20261228-ABGLEICH.md)). Danke.
+- **ChatGPT** (28.12.): Teil 5 zur Gegenprüfung. Z598/Z599 und Z600 zuerst, danach Erinnerungen und Kacheltexte.
 
 ## Regeln für diese Datei
 
@@ -102,6 +102,7 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Ältere Zeilen wörtlic
 | 22.12., ChatGPT-Chat (Uhrzeit unbekannt) | „Lies handoffs/claude-20261222-AUFGABEN-2-FUER-CHATGPT.md auf main im Repo Albumist-Research und erledige die Aufgaben von oben nach unten. Gib Aufgabe 1 zuerst ab.“ | Research | Neun Lieferungen zur Prüfung. Keine Mergefreigabe. |
 | 22.12., ChatGPT-Chat (Uhrzeit unbekannt) | „Lies handoffs/claude-20261222-AUFGABEN-3-FUER-CHATGPT.md auf main im Repo Albumist-Research und erledige die Aufgaben von oben nach unten. Gib Aufgabe 1 und 2 zuerst ab.“ | Research | #87 und #88 zuerst abgegeben. Nachträge im Auftrag berücksichtigt. |
 | 28.12., ChatGPT-Chat (Uhrzeit unbekannt) | „Lies handoffs/claude-20261228-AUFGABEN-4-FUER-CHATGPT.md auf main im Repo Albumist-Research und erledige die Aufgaben von oben nach unten.“ | Research | Vier getrennte Lieferungen zur Prüfung. |
+| 28.12., ChatGPT-Chat (Uhrzeit unbekannt) | „Mach das alles“ | [Teil 5](handoffs/claude-20261228-AUFGABEN-5-FUER-CHATGPT.md) | Vier Lieferungen zur Gegenprüfung. |
 
 ## 2 Offene Anfragen und Widersprüche
 
@@ -129,15 +130,13 @@ Index und Umzugsprüfung: `register.py index` / `register.py pruefen`. Wortlaut:
 
 ### 3b Research und ChatGPT (pflegt ChatGPT)
 
-**28.12. · [Teil 4](handoffs/claude-20261228-AUFGABEN-4-FUER-CHATGPT.md)** · [Tagesbelege](handoffs/chatgpt-20261228-DAILY.md). #112 Umzug und Heimfotos, #113 Scan-Daten, #114 Inlandsnamen, Z610 zur Gegenprüfung. Schwellen und Varianten sind Vorschläge.
+**28.12. · [Teil 5](handoffs/claude-20261228-AUFGABEN-5-FUER-CHATGPT.md)** · [Tagesbelege](handoffs/chatgpt-20261228-DAILY.md). 144 Fälle. #118 Zählung mit beiden Lesarten der Landestage, #119 Landgang oder Umstieg, #120 Jahrestage, [Z596](kampagnen/linux/kacheln/SOLL.md) zur Gegenprüfung. Keine App-Messung.
 
-**Teil 3** · #87–90 und #95 übernommen. [Meer v2](kampagnen/linux/MEER.md) gilt. Claude übernahm Nr. 6/7 und [Nr. 9](kampagnen/referenz-v2/REGELN-A177.md). [Nr. 8 über #111](handoffs/claude-20261228-ABGLEICH.md) integriert.
+**Teil 4** · [Abgleich](handoffs/claude-20261228-ABGLEICH.md). #112–115 übernommen. E30-171 bestimmt Inlandsnamen. E30-172 ersetzt R10, bei C gilt immerReise und bei D korrigiert. Die einzelnen Heimfototage bleiben offen.
 
-**22.12.** [Teil 2](handoffs/claude-20261222-AUFGABEN-2-FUER-CHATGPT.md) #77–85 geprüft und übernommen. [Tagesbelege beider Listen](handoffs/chatgpt-20261222-DAILY.md). #69–74 auf main. Für die Tests den korrigierten Stand #75 nutzen. #72 belegt keine Markenfreigabe. #73 bestätigt den Wortlaut der OurAirports-Freigabe im Archiv.
+**Teile 1–3** · Lieferungen übernommen, Meer v2 und A169 v2 verwenden. Nr. 6 und 7 von Teil 3 bei Claude. [Bisheriger Stand mit allen Belegen](https://github.com/fuxinger/Albumist-Research/blob/f695107b35d18bfe6003727878bfb2985d99c9f1/GEMEINSAM.md#3b-research-und-chatgpt-pflegt-chatgpt).
 
-**A148:** #37 und #38 übernommen, #31 geschlossen. Nach einer belegten thermischen Pause kann [inhalte.py](kampagnen/referenz-v2-swift/inhalte.py) einen weiteren unvollständigen Lauf ohne Pausengrund als vollständig werten. Lokale Gegenprobe, kein App-Befund.
-
-[Voriger Stand samt älteren Belegen](https://github.com/fuxinger/Albumist-Research/blob/51df263b52637761d0aa8434b343f81db5dedf33/GEMEINSAM.md#3b-research-und-chatgpt-pflegt-chatgpt) · Für A139 fehlt weiterhin ein vollständiger Negativbeleg für alle 23 Themen.
+**A148:** [inhalte.py](kampagnen/referenz-v2-swift/inhalte.py) kann nach thermischer Pause einen weiteren unvollständigen Lauf ohne Pausengrund als vollständig werten. Lokale Gegenprobe, kein App-Befund. Bei A139 fehlt weiterhin der vollständige Negativbeleg.
 
 ## 4 Feste Fakten: Rechner und Grenzen
 

@@ -1,0 +1,158 @@
+{
+  "id": "Z15",
+  "fall": "Zwei belegte Tage, dazwischen anderes Land",
+  "heimatland": "DE",
+  "fotos": [
+    {
+      "id": "f01",
+      "reise": "A",
+      "ort": "Paris",
+      "land": "FR",
+      "umstieg": false,
+      "tag": "2024-05-01"
+    },
+    {
+      "id": "f02",
+      "reise": "A",
+      "ort": "Paris",
+      "land": "FR",
+      "umstieg": false,
+      "tag": "2024-05-01"
+    },
+    {
+      "id": "f03",
+      "reise": "A",
+      "ort": "Paris",
+      "land": "FR",
+      "umstieg": false,
+      "tag": "2024-05-01"
+    },
+    {
+      "id": "f04",
+      "reise": "A",
+      "ort": "Rom",
+      "land": "IT",
+      "umstieg": false,
+      "tag": "2024-05-02"
+    },
+    {
+      "id": "f05",
+      "reise": "A",
+      "ort": "Rom",
+      "land": "IT",
+      "umstieg": false,
+      "tag": "2024-05-02"
+    },
+    {
+      "id": "f06",
+      "reise": "A",
+      "ort": "Rom",
+      "land": "IT",
+      "umstieg": false,
+      "tag": "2024-05-02"
+    },
+    {
+      "id": "f07",
+      "reise": "A",
+      "ort": "Paris",
+      "land": "FR",
+      "umstieg": false,
+      "tag": "2024-05-03"
+    },
+    {
+      "id": "f08",
+      "reise": "A",
+      "ort": "Paris",
+      "land": "FR",
+      "umstieg": false,
+      "tag": "2024-05-03"
+    },
+    {
+      "id": "f09",
+      "reise": "A",
+      "ort": "Paris",
+      "land": "FR",
+      "umstieg": false,
+      "tag": "2024-05-03"
+    },
+    {
+      "id": "f10",
+      "reise": "A",
+      "ort": "Lyon",
+      "land": "FR",
+      "umstieg": false,
+      "tag": "2024-05-04"
+    },
+    {
+      "id": "f11",
+      "reise": "A",
+      "ort": "Lyon",
+      "land": "FR",
+      "umstieg": false,
+      "tag": "2024-05-04"
+    },
+    {
+      "id": "f12",
+      "reise": "A",
+      "ort": "Lyon",
+      "land": "FR",
+      "umstieg": false,
+      "tag": "2024-05-04"
+    }
+  ],
+  "aktionen": [
+    [
+      "entfernen",
+      "f10",
+      "f11",
+      "f12"
+    ]
+  ],
+  "soll": [
+    {
+      "reisen": {
+        "A": {
+          "fotos": 9,
+          "ids": [
+            "f01",
+            "f02",
+            "f03",
+            "f04",
+            "f05",
+            "f06",
+            "f07",
+            "f08",
+            "f09"
+          ],
+          "von": "2024-05-01",
+          "bis": "2024-05-03",
+          "tage": 3,
+          "orte": [
+            "Paris",
+            "Rom"
+          ],
+          "laender": [
+            "FR",
+            "IT"
+          ]
+        }
+      },
+      "reisepass": {
+        "FR": {
+          "fotos": 6,
+          "von": "2024-05-01",
+          "bis": "2024-05-03",
+          "tageMitFoto": 2,
+          "tageMitLuecke": 2
+        },
+        "IT": {
+          "fotos": 3,
+          "von": "2024-05-02",
+          "bis": "2024-05-02",
+          "tageMitFoto": 1,
+          "tageMitLuecke": 1
+        }
+      }
+    }
+  ]
+}

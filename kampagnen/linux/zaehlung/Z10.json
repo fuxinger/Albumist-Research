@@ -1,0 +1,170 @@
+{
+  "id": "Z10",
+  "fall": "Land in zweiter Reise behalten",
+  "heimatland": "DE",
+  "fotos": [
+    {
+      "id": "f01",
+      "reise": "A",
+      "ort": "Paris",
+      "land": "FR",
+      "umstieg": false,
+      "tag": "2024-05-01"
+    },
+    {
+      "id": "f02",
+      "reise": "A",
+      "ort": "Paris",
+      "land": "FR",
+      "umstieg": false,
+      "tag": "2024-05-01"
+    },
+    {
+      "id": "f03",
+      "reise": "A",
+      "ort": "Paris",
+      "land": "FR",
+      "umstieg": false,
+      "tag": "2024-05-01"
+    },
+    {
+      "id": "f04",
+      "reise": "A",
+      "ort": "Rom",
+      "land": "IT",
+      "umstieg": false,
+      "tag": "2024-05-02"
+    },
+    {
+      "id": "f05",
+      "reise": "A",
+      "ort": "Rom",
+      "land": "IT",
+      "umstieg": false,
+      "tag": "2024-05-02"
+    },
+    {
+      "id": "f06",
+      "reise": "A",
+      "ort": "Rom",
+      "land": "IT",
+      "umstieg": false,
+      "tag": "2024-05-02"
+    },
+    {
+      "id": "f07",
+      "reise": "B",
+      "ort": "Lyon",
+      "land": "FR",
+      "umstieg": false,
+      "tag": "2024-05-08"
+    },
+    {
+      "id": "f08",
+      "reise": "B",
+      "ort": "Lyon",
+      "land": "FR",
+      "umstieg": false,
+      "tag": "2024-05-08"
+    },
+    {
+      "id": "f09",
+      "reise": "B",
+      "ort": "Lyon",
+      "land": "FR",
+      "umstieg": false,
+      "tag": "2024-05-08"
+    },
+    {
+      "id": "f10",
+      "reise": "B",
+      "ort": "Lyon",
+      "land": "FR",
+      "umstieg": false,
+      "tag": "2024-05-09"
+    },
+    {
+      "id": "f11",
+      "reise": "B",
+      "ort": "Lyon",
+      "land": "FR",
+      "umstieg": false,
+      "tag": "2024-05-09"
+    },
+    {
+      "id": "f12",
+      "reise": "B",
+      "ort": "Lyon",
+      "land": "FR",
+      "umstieg": false,
+      "tag": "2024-05-09"
+    }
+  ],
+  "aktionen": [
+    [
+      "entfernen",
+      "f01",
+      "f02",
+      "f03"
+    ]
+  ],
+  "soll": [
+    {
+      "reisen": {
+        "A": {
+          "fotos": 3,
+          "ids": [
+            "f04",
+            "f05",
+            "f06"
+          ],
+          "von": "2024-05-02",
+          "bis": "2024-05-02",
+          "tage": 1,
+          "orte": [
+            "Rom"
+          ],
+          "laender": [
+            "IT"
+          ]
+        },
+        "B": {
+          "fotos": 6,
+          "ids": [
+            "f07",
+            "f08",
+            "f09",
+            "f10",
+            "f11",
+            "f12"
+          ],
+          "von": "2024-05-08",
+          "bis": "2024-05-09",
+          "tage": 2,
+          "orte": [
+            "Lyon"
+          ],
+          "laender": [
+            "FR"
+          ]
+        }
+      },
+      "reisepass": {
+        "IT": {
+          "fotos": 3,
+          "von": "2024-05-02",
+          "bis": "2024-05-02",
+          "tageMitFoto": 1,
+          "tageMitLuecke": 1
+        },
+        "FR": {
+          "fotos": 6,
+          "von": "2024-05-08",
+          "bis": "2024-05-09",
+          "tageMitFoto": 2,
+          "tageMitLuecke": 2
+        }
+      }
+    }
+  ]
+}

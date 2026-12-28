@@ -1,0 +1,53 @@
+{
+  "id": "E20",
+  "fall": "Vereinigen und neu planen",
+  "telefonzone": "Europe/Berlin",
+  "aufnahmen": {
+    "A": [
+      "2024-08-20T12:00:00+00:00"
+    ],
+    "B": [
+      "2024-08-01T12:00:00+00:00"
+    ]
+  },
+  "aktionen": [
+    [
+      "verbinden",
+      "A",
+      "B"
+    ],
+    [
+      "planen"
+    ],
+    [
+      "planen"
+    ]
+  ],
+  "jahre": [
+    2027,
+    2028,
+    2029
+  ],
+  "soll": [
+    {
+      "reise": "A",
+      "datum": "2027-08-01",
+      "uhr": "09:00",
+      "anzahl": 1
+    },
+    {
+      "reise": "A",
+      "datum": "2028-08-01",
+      "uhr": "09:00",
+      "anzahl": 1
+    },
+    {
+      "reise": "A",
+      "datum": "2029-08-01",
+      "uhr": "09:00",
+      "anzahl": 1
+    }
+  ],
+  "gesamt": 3,
+  "offen": ""
+}

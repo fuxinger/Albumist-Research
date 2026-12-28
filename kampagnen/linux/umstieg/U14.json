@@ -1,0 +1,51 @@
+{
+  "id": "U14",
+  "fall": "Nur Meer zwischen zwei Häfen",
+  "land": "BL",
+  "flughafen": "TFFJ",
+  "mitte": [
+    17.904398,
+    -62.843333
+  ],
+  "hafen": [
+    17.898381666666666,
+    -62.85111
+  ],
+  "hafenMeter": 1061,
+  "aufenthalte": [
+    [
+      {
+        "zeit": "2025-05-01T08:00:00",
+        "punkt": [
+          17.75,
+          -62.9
+        ],
+        "see": true
+      },
+      {
+        "zeit": "2025-05-01T10:00:00",
+        "punkt": [
+          17.75,
+          -62.9
+        ],
+        "see": true
+      },
+      {
+        "zeit": "2025-05-01T12:00:00",
+        "punkt": [
+          17.75,
+          -62.9
+        ],
+        "see": true
+      }
+    ]
+  ],
+  "soll": {
+    "landGezaehlt": false,
+    "jeAufenthalt": [
+      false
+    ],
+    "regel": "E30-106.4",
+    "status": "Regel"
+  }
+}

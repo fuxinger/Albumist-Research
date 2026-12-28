@@ -1,0 +1,51 @@
+{
+  "id": "U01",
+  "fall": "Drei Stunden Landgang",
+  "land": "GI",
+  "flughafen": "LXGB",
+  "mitte": [
+    36.151679,
+    -5.34978
+  ],
+  "hafen": [
+    36.147591,
+    -5.365775
+  ],
+  "hafenMeter": 1506,
+  "aufenthalte": [
+    [
+      {
+        "zeit": "2025-05-01T08:00:00",
+        "punkt": [
+          36.147591,
+          -5.365775
+        ],
+        "see": false
+      },
+      {
+        "zeit": "2025-05-01T09:30:00",
+        "punkt": [
+          36.147591,
+          -5.365775
+        ],
+        "see": false
+      },
+      {
+        "zeit": "2025-05-01T11:00:00",
+        "punkt": [
+          36.147591,
+          -5.365775
+        ],
+        "see": false
+      }
+    ]
+  ],
+  "soll": {
+    "landGezaehlt": true,
+    "jeAufenthalt": [
+      true
+    ],
+    "regel": "E30-110.1",
+    "status": "Regel"
+  }
+}

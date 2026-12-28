@@ -1,0 +1,68 @@
+{
+  "id": "U09",
+  "fall": "Nur Terminal, Diensthalt mit fünf Fotos",
+  "land": "FR",
+  "flughafen": "LFMN",
+  "mitte": [
+    43.658401,
+    7.21587
+  ],
+  "hafen": [
+    43.696666666666665,
+    7.285
+  ],
+  "hafenMeter": 7001,
+  "aufenthalte": [
+    [
+      {
+        "zeit": "2025-05-01T08:00:00",
+        "punkt": [
+          43.658401,
+          7.21587
+        ],
+        "see": false
+      },
+      {
+        "zeit": "2025-05-01T08:45:00",
+        "punkt": [
+          43.658401,
+          7.21587
+        ],
+        "see": false
+      },
+      {
+        "zeit": "2025-05-01T09:30:00",
+        "punkt": [
+          43.658401,
+          7.21587
+        ],
+        "see": false
+      },
+      {
+        "zeit": "2025-05-01T10:15:00",
+        "punkt": [
+          43.658401,
+          7.21587
+        ],
+        "see": false
+      },
+      {
+        "zeit": "2025-05-01T11:00:00",
+        "punkt": [
+          43.658401,
+          7.21587
+        ],
+        "see": false
+      }
+    ]
+  ],
+  "soll": {
+    "landGezaehlt": false,
+    "jeAufenthalt": [
+      false
+    ],
+    "regel": "E30-106.5 / E30-110.1–2",
+    "status": "Regel",
+    "eigeneReise": true
+  }
+}
