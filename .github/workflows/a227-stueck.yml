@@ -97,6 +97,8 @@ jobs:
       - name: Werkzeug bauen
         working-directory: research/a227
         run: |
+          # Erst prüfen, ob das Ergebnis am Ende verschlossen werden kann (28.12.2026: Der Schlüssel fehlte im Repo, ein ganzer Lauf war verloren)
+          printf probe | openssl pkeyutl -encrypt -pubin -inkey schluessel-oeffentlich.txt -pkeyopt rsa_padding_mode:oaep -out /dev/null
           sudo xcode-select -s /Applications/Xcode_27.2.app
           sw_vers; sysctl -n machdep.cpu.brand_string hw.ncpu; xcrun swift --version 2>&1 | head -1
           xcrun swiftc -O -parse-as-library -swift-version 6 -target arm64-apple-macosx26.0 mac_antworten.swift -o "$RUNNER_TEMP/mac_antworten"
@@ -152,7 +154,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/zu"
           K=$(openssl rand -hex 32); IV=$(openssl rand -hex 16)
           tar -C "$RUNNER_TEMP/erg" -czf - . | openssl enc -aes-256-cbc -K "$K" -iv "$IV" -out "$RUNNER_TEMP/zu/antworten.enc"
-          printf '%s %s' "$K" "$IV" | openssl pkeyutl -encrypt -pubin -inkey research/a227/schluessel.pem -pkeyopt rsa_padding_mode:oaep -out "$RUNNER_TEMP/zu/key.enc"
+          printf '%s %s' "$K" "$IV" | openssl pkeyutl -encrypt -pubin -inkey research/a227/schluessel-oeffentlich.txt -pkeyopt rsa_padding_mode:oaep -out "$RUNNER_TEMP/zu/key.enc"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ !cancelled() && steps.bilder.outcome != 'skipped' }}
         with:
