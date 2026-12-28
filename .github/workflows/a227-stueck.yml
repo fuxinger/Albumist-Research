@@ -26,8 +26,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           ENDE: ${{ inputs.ende }}
         run: |
-          # frei = zweimal hintereinander wartet kein Mac-Auftrag der App und läuft höchstens einer. Fehler gelten als belegt. Ein wartender
-          # Kurzbeweis (mac-proof.yml) hält nicht auf, ein laufender zählt mit. Nach ENDE (UTC) wird kein Mac mehr bestellt.
+          # frei = zweimal hintereinander wartet kein Mac-Auftrag der App, laufen höchstens drei von fünf Macs und lädt kein Build hoch. Fehler
+          # gelten als belegt. Ein wartender Kurzbeweis (mac-proof.yml) hält nicht auf, ein laufender zählt mit. Nach ENDE (UTC) kein Mac mehr.
           app=repos/fuxinger/albumist-ios/actions/runs
           zaehle() {
             for s in queued in_progress; do
@@ -35,7 +35,10 @@ jobs:
               while read -r r pfad; do
                 [ -n "$r" ] || continue
                 offen=$(gh api "$app/$r/jobs?per_page=100" -q '.jobs[] | select(.status != "completed") | select(.labels | join(",") | test("xcode|macos")) | .status') || { echo fehler; continue; }
-                case "$pfad" in */mac-proof.yml*) offen=$(grep '^in_progress$' <<< "$offen" || true) ;; esac
+                case "$pfad" in
+                  */mac-proof.yml*) offen=$(grep '^in_progress$' <<< "$offen" || true) ;;
+                  */testflight*.yml*) echo build ;;
+                esac
                 echo "$offen"
               done <<< "$liste"
             done
@@ -45,7 +48,7 @@ jobs:
             if [[ "$(date -u +%FT%H:%M)" > "$ENDE" ]]; then echo "Zeit um"; echo "frei=nein" >> "$GITHUB_OUTPUT"; exit 0; fi
             z=$(zaehle 2>&1)
             wartet=$(grep -cv '^in_progress$\|^$' <<< "$z" || true); laeuft=$(grep -c '^in_progress$' <<< "$z" || true)
-            if [ "$wartet" = 0 ] && [ "$laeuft" -le 1 ]; then ruhig=$((ruhig + 1)); else ruhig=0; fi
+            if [ "$wartet" = 0 ] && [ "$laeuft" -le 3 ]; then ruhig=$((ruhig + 1)); else ruhig=0; fi
             echo "$(date -u +%T) wartet $wartet, läuft $laeuft, ruhig $ruhig"
             [ "$ruhig" -lt 2 ] || break
             if [ "$ruhig" = 1 ]; then sleep 90; else sleep 300; fi

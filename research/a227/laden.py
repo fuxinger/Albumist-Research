@@ -5,11 +5,13 @@ Der Auftrag kommt verschlüsselt (auftrag.enc) und nennt je Stück nur Byte-Bere
 danach nur noch 0.jpg, 1.jpg …; was im Archiv über sie steht (auch ihr Name), wird überlesen und nirgends geschrieben.
 Aufruf: python3 laden.py <auftrag.json> <Stück> <Ordner>
 """
-import json, struct, sys, time, urllib.request, zlib
+import json, re, struct, sys, time, urllib.request, zlib
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 BLOCK = 32 << 20
+# Maschinenlesbare Vorbehalte gegen automatisierte Auswertung im Kopf eines Bildes (TDM Reservation Protocol, PLUS/IPTC Data Mining, „noai“)
+VORBEHALT = re.compile(rb"tdm[:-]reservation\W{1,4}1|DMI-PROHIBITED|\bno(?:image)?ai\b", re.IGNORECASE)
 
 
 def holen(adresse, anfang, laenge):
@@ -49,15 +51,23 @@ def dateien(daten, anzahl):
         k += gepackt
 
 
+def vorbehalten(roh):
+    """Ob das Bild selbst sagt, dass es nicht automatisiert ausgewertet werden soll (nur der Kopf vor den Bilddaten)."""
+    return bool(VORBEHALT.search(roh[:max(0, roh.find(b"\xff\xda"))]))
+
+
 def main():
     auftrag, ordner = json.load(open(sys.argv[1])), Path(sys.argv[3])
     ordner.mkdir(parents=True)
-    zahl = groesse = 0
+    zahl = groesse = ausgelassen = 0
     for erste, anzahl, anfang, laenge in auftrag["stuecke"][int(sys.argv[2])]:
         for i, roh in enumerate(dateien(bereich(auftrag["quelle"], anfang, laenge), anzahl)):
+            if vorbehalten(roh):
+                ausgelassen += 1
+                continue
             (ordner / f"{erste + i}.jpg").write_bytes(roh)
             zahl, groesse = zahl + 1, groesse + len(roh)
-    print(f"A227 geladen={zahl} MB={groesse >> 20}")
+    print(f"A227 geladen={zahl} MB={groesse >> 20} vorbehalten={ausgelassen}")
 
 
 if __name__ == "__main__":

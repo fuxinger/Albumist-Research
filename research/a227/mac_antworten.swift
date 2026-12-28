@@ -18,6 +18,7 @@ struct Zeile: Codable, Sendable {
     var t: String?
     var b: [String]?
     var q: Bool?
+    var o: String?   // `TextAnalysis.OpenCode`: ein Code, den niemand lesen kann (unread), oder die Suche nach Codes ging nicht (checkFailed)
     var e: [String] = []
 }
 
@@ -68,7 +69,9 @@ func rechne(_ n: Int, _ ordner: String) async -> Zeile {
     do {
         let gross = lade(pfad, 2_400) ?? bild
         z.t = try await textAnfrage().perform(on: gross, orientation: .up).compactMap { $0.topCandidates(1).first?.string }.joined(separator: "\n")
-        z.b = ((try? await DetectBarcodesRequest().perform(on: gross, orientation: .up)) ?? []).compactMap(\.payloadString)
+        let codes = (try? await DetectBarcodesRequest().perform(on: gross, orientation: .up))?.map(\.payloadString)
+        z.b = (codes ?? []).compactMap(\.self)
+        if let codes { z.o = codes.contains(nil) ? "unread" : nil } else { z.o = "checkFailed" }
         let leer = try await textAnfrage().perform(on: bild, orientation: .up).isEmpty
         z.q = leer ? (try await DetectBarcodesRequest().perform(on: bild, orientation: .up)).isEmpty : false
     } catch { z.e.append("text") }

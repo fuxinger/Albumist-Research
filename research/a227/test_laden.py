@@ -34,6 +34,14 @@ class Laden(unittest.TestCase):
         with self.assertRaises(SystemExit):
             list(laden.dateien(b"x" * 100, 1))
 
+    def test_vorbehalt_nur_im_kopf(self):
+        kopf, daten = b"\xff\xd8\xff\xe1", b"\xff\xda" + b"x" * 50
+        for wort in (b'tdm:reservation="1"', b"<tdm:reservation>1<", b"plus:DataMining>DMI-PROHIBITED", b"keywords: noai,"):
+            self.assertTrue(laden.vorbehalten(kopf + wort + daten), wort)
+            self.assertFalse(laden.vorbehalten(kopf + daten + wort), wort)
+        for wort in (b'tdm:reservation="0"', b"DMI-ALLOWED", b"Hanoain", b""):
+            self.assertFalse(laden.vorbehalten(kopf + wort + daten), wort)
+
 
 if __name__ == "__main__":
     unittest.main()
