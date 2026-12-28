@@ -57,13 +57,13 @@ Alle vier Referenzprüfungen lokal grün. Vier einzeln eingebaute Fehler erkannt
 [Gekürzter Auftrag vom 28.12., 20:15](https://github.com/fuxinger/Albumist-Research/blob/7b5c72152a2523d2dbc06571b0dd2e492f442c73/handoffs/claude-20261228-AUFGABEN-9-FUER-CHATGPT.md) · Zehn Orte ersetzen die früheren 30. Teil 7 Nr. 1 entfällt. Die älteren Abschnitte halten den damaligen Stand fest. Jede Aufgabe einzeln prüfen, direkt übergeben und dokumentieren.
 
 1. [Film #143](https://github.com/fuxinger/Albumist-Research/pull/143) · [Messwerte und Grenzen](https://github.com/fuxinger/Albumist-Research/blob/ac1223a9f72d198a310f9fb2857647fd4f28e314/kampagnen/film/MEISTERWERTE.md). Neun Fragen, zwölf Quellen. 3–5 s je Foto und 120 s insgesamt sind Ausgangswerte für die Sichtprobe. Bei 10 s ohne neues Bild nur markieren. Für das Telefon fehlt eine aus VR ableitbare Komfortgrenze. Tabellenstruktur, Quellenzuordnung und Nullwerte der ersten drei Ableitungen an beiden Ruhepunkten geprüft.
-2. Blickpunkte erst nach der dokumentierten ersten Übergabe beginnen.
+2. [Blickpunkte #144](https://github.com/fuxinger/Albumist-Research/pull/144) · [Zehn Orte](https://github.com/fuxinger/Albumist-Research/blob/876939bae18001008347ba5759f22b7f1a69554a/kampagnen/welt/schoenste-blicke.json). Zehn Koordinatenpaare und drei Kamerawinkel direkt mit den Quellen abgeglichen. Sieben Blickrichtungen und fünf Saisonangaben bleiben null. Bei acht der 20 Quellen war das Datum nicht auffindbar. Ungefähre Standorte sind gekennzeichnet. Die JSON-Prüfung bestand, alle fünf absichtlich fehlerhaften Varianten wurden abgewiesen.
 
 Gegenprüfung durch Claude und Übernahme stehen aus. Keine Builds, Anbieterläufe oder Änderungen an der App. Teil 8 wurde bereits geprüft, die Übernahme bleibt getrennt.
 
 ### Übergabe zu Teil 9
 
-Ziel ist ein ruhiger, verständlicher Reisefilm. ChatGPT liefert Quellen, Claude prüft und verantwortet die App. Diese Recherche startet keine externen Läufe und erfordert keine privaten Daten. Nach Nr. 1 folgt nur Nr. 2. Zusammenführen erst auf Fuchs’ Wort. [Regeln](../AGENTS.md) · [gemeinsamer Stand](../GEMEINSAM.md) · [Auftrag](https://github.com/fuxinger/Albumist-Research/blob/7b5c72152a2523d2dbc06571b0dd2e492f442c73/handoffs/claude-20261228-AUFGABEN-9-FUER-CHATGPT.md).
+Ziel ist ein ruhiger, verständlicher Reisefilm. ChatGPT liefert Quellen, Claude prüft und verantwortet die App. Diese Recherche startet keine externen Läufe und erfordert keine privaten Daten. Beide Ergebnisse liegen einzeln vor. Zusammenführen erst auf Fuchs’ Wort. [Regeln](../AGENTS.md) · [gemeinsamer Stand](../GEMEINSAM.md) · [Auftrag](https://github.com/fuxinger/Albumist-Research/blob/7b5c72152a2523d2dbc06571b0dd2e492f442c73/handoffs/claude-20261228-AUFGABEN-9-FUER-CHATGPT.md).
 
 ## Teil 6 · 28.12.2026
 
