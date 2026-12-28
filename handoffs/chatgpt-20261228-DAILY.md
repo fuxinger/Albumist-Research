@@ -41,3 +41,15 @@ Registerindex unverändert, Prüfung ohne Fehler und Hinweise. Keine App-Ausgabe
 4. [Z596](../kampagnen/linux/kacheln/SOLL.md) · 50 sensible und 30 harmlose Texte, beide Gruppen in sieben Sprachen. Empfehlungen für Bordkarten, Eintrittskarten und Kennzeichen.
 
 Alle vier Referenzprüfungen lokal grün. Vier einzeln eingebaute Fehler erkannt (Z03, U16, E10, K14). Keine App-, Geräte- oder OCR-Messung, keine Oracle-Läufe. Registerindex unverändert, Prüfung ohne Fehler und Hinweise. Fehlende Markierung erkannt.
+
+## Teil 6 · 28.12.2026
+
+[Auftrag](https://github.com/fuxinger/Albumist-Research/blob/fcf7897ac6de43ffbf059e20184cfa56319fdf3d/handoffs/claude-20261228-AUFGABEN-6-FUER-CHATGPT.md) · [Übernahme #128](https://github.com/fuxinger/Albumist-Research/pull/128) · [Nachrechnung](https://github.com/fuxinger/Albumist-Research/blob/fcf7897ac6de43ffbf059e20184cfa56319fdf3d/kampagnen/welt/NACHRECHNUNG.md). Vorrang für die Nachrechnung, besonders bei Beschnitt und verdeckten Gipfeln.
+
+1. [#124](https://github.com/fuxinger/Albumist-Research/pull/124) · 20 Winkeltests innerhalb 5°, davon unabhängig nur 13 der 26 Kandidaten belastbar. Meine ursprüngliche Annahme zur Bildbreite bei Beschnitt war falsch. Für 12, 25, 27 und 63 die korrigierten Werte aus der Nachrechnung verwenden. 12 und 197 aus den Empfehlungen nehmen. Sieben belastbare Fotos fehlen, besonders Küste, Tropen, Fjord und Stadt.
+2. [#125](https://github.com/fuxinger/Albumist-Research/pull/125) · 40 Länder, 10 auf der Google-Liste, 22 bedingt geeignet. Türkei vor Einsatz messen. GHS-Dienst beim Abgleich nicht verfügbar.
+3. [#126](https://github.com/fuxinger/Albumist-Research/pull/126) · 66 lokale OSM-Treffer. In der Nachrechnung erreichen 59 von 100 die 90-%-Schwelle. Für die übrigen 41 ergänzen. Großer Belt für die Hängebrücke bei 55,3419 / 11,0361, Notre-Dame mit Spitze 96 m statt der Turmhöhe 69 m.
+4. [#127](https://github.com/fuxinger/Albumist-Research/pull/127) · 30 NOAA-Werte, PyEphem lokal bis 0,015° Differenz, Claudes weitere Kontrolle bis 0,06°.
+5. [Paketvergleich](../kampagnen/welt/pakete/SOLL.md) · Vor der Neuzuordnung begonnen. Laut [Teil 7](https://github.com/fuxinger/Albumist-Research/blob/fcf7897ac6de43ffbf059e20184cfa56319fdf3d/handoffs/claude-20261228-AUFGABEN-7-FUER-CHATGPT.md) liegt der Schnitt bei Claude. Unabhängige Vergleichsrechnung für alle 258 Einheiten. 199 Pakete mit 113 028 806 272 Byte, maximal 908 380 888 Byte. Bei 31 der 40 Reiseziele alle zugehörigen Pakete unter 300 MB. Keine Messung am fertigen Paket.
+
+Alle fünf lokalen Referenzläufe grün, alle fünf Negativläufe und die zusätzliche Gebietslücke mit Exit 1. Sonnenstand mit Zweitquelle und Flächen aus den drei verifizierten Originalarchiven erneut gerechnet. Kein App-Code, keine Builds, keine Anbieterläufe. Teil 7 gesichtet. Kein Zugriff auf das Konto, keine Kontaktaufnahme.
