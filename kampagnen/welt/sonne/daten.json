@@ -1,0 +1,579 @@
+{
+  "abruf": "2026-12-28",
+  "reihenfolge": [
+    "Höhe",
+    "Azimut"
+  ],
+  "faelle": [
+    {
+      "ort": "Tromsø",
+      "lat": 69.649,
+      "lon": 18.955,
+      "zone": "Europe/Oslo",
+      "lokal": "2026-06-21T00:30:00+02:00",
+      "soll_grad": [
+        3.1,
+        356.4
+      ],
+      "ephem_grad": [
+        3.127866,
+        356.353891
+      ],
+      "delta_abs_grad": [
+        0.00263,
+        0.001764
+      ]
+    },
+    {
+      "ort": "Tromsø",
+      "lat": 69.649,
+      "lon": 18.955,
+      "zone": "Europe/Oslo",
+      "lokal": "2026-12-21T11:45:00+01:00",
+      "soll_grad": [
+        -3.1,
+        180.6
+      ],
+      "ephem_grad": [
+        -3.089561,
+        180.63871
+      ],
+      "delta_abs_grad": [
+        0.002077,
+        0.002703
+      ]
+    },
+    {
+      "ort": "Longyearbyen",
+      "lat": 78.22,
+      "lon": 15.65,
+      "zone": "Arctic/Longyearbyen",
+      "lokal": "2026-06-21T01:00:00+02:00",
+      "soll_grad": [
+        11.7,
+        0.2
+      ],
+      "ephem_grad": [
+        11.655153,
+        0.211072
+      ],
+      "delta_abs_grad": [
+        0.00254,
+        0.001792
+      ]
+    },
+    {
+      "ort": "Longyearbyen",
+      "lat": 78.22,
+      "lon": 15.65,
+      "zone": "Arctic/Longyearbyen",
+      "lokal": "2026-12-21T12:00:00+01:00",
+      "soll_grad": [
+        -11.7,
+        181.1
+      ],
+      "ephem_grad": [
+        -11.661365,
+        181.066894
+      ],
+      "delta_abs_grad": [
+        0.002029,
+        0.002758
+      ]
+    },
+    {
+      "ort": "Berlin",
+      "lat": 52.52,
+      "lon": 13.405,
+      "zone": "Europe/Berlin",
+      "lokal": "2026-03-29T01:59:00+01:00",
+      "soll_grad": [
+        -29.7,
+        31.4
+      ],
+      "ephem_grad": [
+        -29.718378,
+        31.381144
+      ],
+      "delta_abs_grad": [
+        0.004427,
+        0.000895
+      ]
+    },
+    {
+      "ort": "Berlin",
+      "lat": 52.52,
+      "lon": 13.405,
+      "zone": "Europe/Berlin",
+      "lokal": "2026-03-29T03:00:00+02:00",
+      "soll_grad": [
+        -29.6,
+        31.7
+      ],
+      "ephem_grad": [
+        -29.638585,
+        31.653392
+      ],
+      "delta_abs_grad": [
+        0.004431,
+        0.000886
+      ]
+    },
+    {
+      "ort": "Berlin",
+      "lat": 52.52,
+      "lon": 13.405,
+      "zone": "Europe/Berlin",
+      "lokal": "2026-10-25T02:30:00+02:00",
+      "soll_grad": [
+        -44.9,
+        35.5
+      ],
+      "ephem_grad": [
+        -44.861027,
+        35.471764
+      ],
+      "delta_abs_grad": [
+        0.006193,
+        0.014956
+      ]
+    },
+    {
+      "ort": "Berlin",
+      "lat": 52.52,
+      "lon": 13.405,
+      "zone": "Europe/Berlin",
+      "lokal": "2026-10-25T02:30:00+01:00",
+      "soll_grad": [
+        -38.5,
+        53.2
+      ],
+      "ephem_grad": [
+        -38.489977,
+        53.224464
+      ],
+      "delta_abs_grad": [
+        0.007925,
+        0.012534
+      ]
+    },
+    {
+      "ort": "New York",
+      "lat": 40.75,
+      "lon": -73.98,
+      "zone": "America/New_York",
+      "lokal": "2026-03-08T01:59:00-05:00",
+      "soll_grad": [
+        -46.2,
+        42.6
+      ],
+      "ephem_grad": [
+        -46.163008,
+        42.612242
+      ],
+      "delta_abs_grad": [
+        0.002115,
+        0.007162
+      ]
+    },
+    {
+      "ort": "New York",
+      "lat": 40.75,
+      "lon": -73.98,
+      "zone": "America/New_York",
+      "lokal": "2026-03-08T03:00:00-04:00",
+      "soll_grad": [
+        -46.0,
+        42.9
+      ],
+      "ephem_grad": [
+        -46.03416,
+        42.919751
+      ],
+      "delta_abs_grad": [
+        0.002101,
+        0.007149
+      ]
+    },
+    {
+      "ort": "Quito",
+      "lat": -0.18,
+      "lon": -78.47,
+      "zone": "America/Guayaquil",
+      "lokal": "2026-03-20T09:00:00-05:00",
+      "soll_grad": [
+        39.7,
+        89.9
+      ],
+      "ephem_grad": [
+        39.674889,
+        89.866909
+      ],
+      "delta_abs_grad": [
+        0.00284,
+        0.002772
+      ]
+    },
+    {
+      "ort": "Quito",
+      "lat": -0.18,
+      "lon": -78.47,
+      "zone": "America/Guayaquil",
+      "lokal": "2026-09-23T16:00:00-05:00",
+      "soll_grad": [
+        31.5,
+        269.7
+      ],
+      "ephem_grad": [
+        31.528519,
+        269.712586
+      ],
+      "delta_abs_grad": [
+        0.005825,
+        0.001322
+      ]
+    },
+    {
+      "ort": "Äquator · Golf von Guinea",
+      "lat": 0,
+      "lon": 0,
+      "zone": "Etc/UTC",
+      "lokal": "2026-03-20T06:06:00+00:00",
+      "soll_grad": [
+        -0.4,
+        90.1
+      ],
+      "ephem_grad": [
+        -0.379698,
+        90.142658
+      ],
+      "delta_abs_grad": [
+        0.003272,
+        0.002178
+      ]
+    },
+    {
+      "ort": "Äquator · Golf von Guinea",
+      "lat": 0,
+      "lon": 0,
+      "zone": "Etc/UTC",
+      "lokal": "2026-03-20T06:09:00+00:00",
+      "soll_grad": [
+        0.4,
+        90.1
+      ],
+      "ephem_grad": [
+        0.370453,
+        90.141838
+      ],
+      "delta_abs_grad": [
+        0.003273,
+        0.002182
+      ]
+    },
+    {
+      "ort": "Äquator · Golf von Guinea",
+      "lat": 0,
+      "lon": 0,
+      "zone": "Etc/UTC",
+      "lokal": "2026-03-20T18:06:00+00:00",
+      "soll_grad": [
+        0.3,
+        270.1
+      ],
+      "ephem_grad": [
+        0.337997,
+        270.055052
+      ],
+      "delta_abs_grad": [
+        0.001423,
+        0.002111
+      ]
+    },
+    {
+      "ort": "Äquator · Golf von Guinea",
+      "lat": 0,
+      "lon": 0,
+      "zone": "Etc/UTC",
+      "lokal": "2026-03-20T18:09:00+00:00",
+      "soll_grad": [
+        -0.4,
+        270.1
+      ],
+      "ephem_grad": [
+        -0.412156,
+        270.055872
+      ],
+      "delta_abs_grad": [
+        0.001422,
+        0.002115
+      ]
+    },
+    {
+      "ort": "Kiritimati",
+      "lat": 1.87,
+      "lon": -157.43,
+      "zone": "Pacific/Kiritimati",
+      "lokal": "2026-01-01T10:00:00+14:00",
+      "soll_grad": [
+        45.2,
+        126.0
+      ],
+      "ephem_grad": [
+        45.204094,
+        126.047166
+      ],
+      "delta_abs_grad": [
+        0.001346,
+        0.000207
+      ]
+    },
+    {
+      "ort": "Honolulu",
+      "lat": 21.31,
+      "lon": -157.86,
+      "zone": "Pacific/Honolulu",
+      "lokal": "2026-12-31T10:00:00-10:00",
+      "soll_grad": [
+        31.8,
+        137.4
+      ],
+      "ephem_grad": [
+        31.820304,
+        137.449456
+      ],
+      "delta_abs_grad": [
+        0.000595,
+        0.002194
+      ]
+    },
+    {
+      "ort": "Pago Pago",
+      "lat": -14.28,
+      "lon": -170.7,
+      "zone": "Pacific/Pago_Pago",
+      "lokal": "2026-06-20T15:00:00-11:00",
+      "soll_grad": [
+        36.5,
+        314.3
+      ],
+      "ephem_grad": [
+        36.451405,
+        314.290035
+      ],
+      "delta_abs_grad": [
+        0.003108,
+        0.00158
+      ]
+    },
+    {
+      "ort": "Apia",
+      "lat": -13.83,
+      "lon": -171.75,
+      "zone": "Pacific/Apia",
+      "lokal": "2026-06-21T15:00:00+13:00",
+      "soll_grad": [
+        37.5,
+        314.8
+      ],
+      "ephem_grad": [
+        37.492879,
+        314.841777
+      ],
+      "delta_abs_grad": [
+        0.003072,
+        0.001634
+      ]
+    },
+    {
+      "ort": "Sydney",
+      "lat": -33.86,
+      "lon": 151.21,
+      "zone": "Australia/Sydney",
+      "lokal": "2026-12-21T10:00:00+11:00",
+      "soll_grad": [
+        51.0,
+        86.2
+      ],
+      "ephem_grad": [
+        50.951623,
+        86.161839
+      ],
+      "delta_abs_grad": [
+        0.000681,
+        0.002381
+      ]
+    },
+    {
+      "ort": "Sydney",
+      "lat": -33.86,
+      "lon": 151.21,
+      "zone": "Australia/Sydney",
+      "lokal": "2026-06-21T15:00:00+10:00",
+      "soll_grad": [
+        18.0,
+        316.3
+      ],
+      "ephem_grad": [
+        18.045864,
+        316.253769
+      ],
+      "delta_abs_grad": [
+        0.00319,
+        0.001522
+      ]
+    },
+    {
+      "ort": "Kapstadt",
+      "lat": -33.93,
+      "lon": 18.42,
+      "zone": "Africa/Johannesburg",
+      "lokal": "2026-12-21T17:00:00+02:00",
+      "soll_grad": [
+        33.9,
+        262.8
+      ],
+      "ephem_grad": [
+        33.850909,
+        262.763087
+      ],
+      "delta_abs_grad": [
+        0.004667,
+        0.001007
+      ]
+    },
+    {
+      "ort": "Ushuaia",
+      "lat": -54.8,
+      "lon": -68.3,
+      "zone": "America/Argentina/Ushuaia",
+      "lokal": "2026-06-21T13:00:00-03:00",
+      "soll_grad": [
+        11.4,
+        8.2
+      ],
+      "ephem_grad": [
+        11.398971,
+        8.198211
+      ],
+      "delta_abs_grad": [
+        0.002003,
+        0.001609
+      ]
+    },
+    {
+      "ort": "Kathmandu",
+      "lat": 27.72,
+      "lon": 85.32,
+      "zone": "Asia/Kathmandu",
+      "lokal": "2026-05-17T08:13:00+05:45",
+      "soll_grad": [
+        37.7,
+        86.2
+      ],
+      "ephem_grad": [
+        37.701343,
+        86.222812
+      ],
+      "delta_abs_grad": [
+        0.00398,
+        0.004849
+      ]
+    },
+    {
+      "ort": "Delhi",
+      "lat": 28.61,
+      "lon": 77.21,
+      "zone": "Asia/Kolkata",
+      "lokal": "2026-11-01T15:10:00+05:30",
+      "soll_grad": [
+        27.8,
+        232.4
+      ],
+      "ephem_grad": [
+        27.854452,
+        232.36503
+      ],
+      "delta_abs_grad": [
+        0.006086,
+        0.008305
+      ]
+    },
+    {
+      "ort": "Chathaminseln",
+      "lat": -43.95,
+      "lon": -176.55,
+      "zone": "Pacific/Chatham",
+      "lokal": "2026-01-15T16:00:00+13:45",
+      "soll_grad": [
+        53.2,
+        297.0
+      ],
+      "ephem_grad": [
+        53.237394,
+        296.954905
+      ],
+      "delta_abs_grad": [
+        0.003119,
+        0.004545
+      ]
+    },
+    {
+      "ort": "Florenz",
+      "lat": 43.77,
+      "lon": 11.26,
+      "zone": "Europe/Rome",
+      "lokal": "2026-09-15T18:30:00+02:00",
+      "soll_grad": [
+        9.2,
+        265.1
+      ],
+      "ephem_grad": [
+        9.193244,
+        265.084232
+      ],
+      "delta_abs_grad": [
+        0.00579,
+        0.00139
+      ]
+    },
+    {
+      "ort": "Tokio",
+      "lat": 35.68,
+      "lon": 139.76,
+      "zone": "Asia/Tokyo",
+      "lokal": "2026-04-01T07:00:00+09:00",
+      "soll_grad": [
+        17.8,
+        97.5
+      ],
+      "ephem_grad": [
+        17.783687,
+        97.499297
+      ],
+      "delta_abs_grad": [
+        0.003968,
+        0.00191
+      ]
+    },
+    {
+      "ort": "Reykjavík",
+      "lat": 64.15,
+      "lon": -21.94,
+      "zone": "Atlantic/Reykjavik",
+      "lokal": "2026-06-21T01:30:00+00:00",
+      "soll_grad": [
+        -2.4,
+        0.1
+      ],
+      "ephem_grad": [
+        -2.41468,
+        0.119023
+      ],
+      "delta_abs_grad": [
+        0.002589,
+        0.001732
+      ]
+    }
+  ]
+}

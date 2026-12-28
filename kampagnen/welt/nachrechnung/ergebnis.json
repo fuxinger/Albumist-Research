@@ -1,0 +1,785 @@
+{
+ "stand": "2026-12-28",
+ "blick": {
+  "12": {
+   "belastbar": false,
+   "breite_durch_f": 0.9227,
+   "richtung_abweichung_grad": -3.5,
+   "streuung_grad": 5.9,
+   "verdeckt_grad": 0.0,
+   "hoehen_rest_grad": 0.3,
+   "grund": [
+    "seitlich beschnitten, Bildmitte unbekannt",
+    "Punkte passen nicht zusammen"
+   ]
+  },
+  "23": {
+   "belastbar": true,
+   "breite_durch_f": 1.3313,
+   "richtung_abweichung_grad": 0.6,
+   "streuung_grad": 3.0,
+   "verdeckt_grad": 0.0,
+   "hoehen_rest_grad": 1.5,
+   "grund": []
+  },
+  "24": {
+   "belastbar": true,
+   "breite_durch_f": 1.3313,
+   "richtung_abweichung_grad": 0.1,
+   "streuung_grad": 1.4,
+   "verdeckt_grad": 0.0,
+   "hoehen_rest_grad": 0.9,
+   "grund": []
+  },
+  "25": {
+   "belastbar": true,
+   "breite_durch_f": 1.3313,
+   "richtung_abweichung_grad": -1.2,
+   "streuung_grad": 1.0,
+   "verdeckt_grad": 0.0,
+   "hoehen_rest_grad": 0.5,
+   "grund": []
+  },
+  "26": {
+   "belastbar": true,
+   "breite_durch_f": 1.3313,
+   "richtung_abweichung_grad": 0.8,
+   "streuung_grad": 0.3,
+   "verdeckt_grad": 0.0,
+   "hoehen_rest_grad": 0.2,
+   "grund": []
+  },
+  "27": {
+   "belastbar": true,
+   "breite_durch_f": 2.6625,
+   "richtung_abweichung_grad": -1.6,
+   "streuung_grad": 0.6,
+   "verdeckt_grad": 0.0,
+   "hoehen_rest_grad": 1.8,
+   "grund": []
+  },
+  "29": {
+   "belastbar": true,
+   "breite_durch_f": 2.6626,
+   "richtung_abweichung_grad": 1.4,
+   "streuung_grad": 1.0,
+   "verdeckt_grad": 0.0,
+   "hoehen_rest_grad": 0.1,
+   "grund": []
+  },
+  "44": {
+   "belastbar": true,
+   "breite_durch_f": 1.3313,
+   "richtung_abweichung_grad": -0.3,
+   "streuung_grad": 0.6,
+   "verdeckt_grad": 0.0,
+   "hoehen_rest_grad": 0.2,
+   "grund": []
+  },
+  "63": {
+   "belastbar": false,
+   "breite_durch_f": 1.1133,
+   "richtung_abweichung_grad": -1.3,
+   "streuung_grad": 3.2,
+   "verdeckt_grad": 1.45,
+   "hoehen_rest_grad": 1.2,
+   "grund": [
+    "seitlich beschnitten, Bildmitte unbekannt",
+    "Punkt vom Standort aus verdeckt"
+   ]
+  },
+  "93": {
+   "belastbar": false,
+   "breite_durch_f": 1.282,
+   "richtung_abweichung_grad": -5.3,
+   "streuung_grad": 1.4,
+   "verdeckt_grad": 0.62,
+   "hoehen_rest_grad": 2.7,
+   "grund": [
+    "Richtung weicht ab",
+    "Punkt vom Standort aus verdeckt",
+    "Höhen im Bild passen nicht"
+   ]
+  },
+  "94": {
+   "belastbar": true,
+   "breite_durch_f": 1.5049,
+   "richtung_abweichung_grad": 0.1,
+   "streuung_grad": 3.6,
+   "verdeckt_grad": 0.0,
+   "hoehen_rest_grad": 0.2,
+   "grund": []
+  },
+  "96": {
+   "belastbar": true,
+   "breite_durch_f": 2.4724,
+   "richtung_abweichung_grad": -1.4,
+   "streuung_grad": 3.3,
+   "verdeckt_grad": 0.0,
+   "hoehen_rest_grad": 1.7,
+   "grund": []
+  },
+  "125": {
+   "belastbar": true,
+   "breite_durch_f": 0.4495,
+   "richtung_abweichung_grad": -1.7,
+   "streuung_grad": 0.5,
+   "verdeckt_grad": 0.0,
+   "hoehen_rest_grad": 0.1,
+   "grund": []
+  },
+  "132": {
+   "belastbar": false,
+   "breite_durch_f": 2.4724,
+   "richtung_abweichung_grad": -1.0,
+   "streuung_grad": 8.9,
+   "verdeckt_grad": 0.11,
+   "hoehen_rest_grad": 12.8,
+   "grund": [
+    "Punkte passen nicht zusammen",
+    "Höhen im Bild passen nicht"
+   ]
+  },
+  "147": {
+   "belastbar": false,
+   "breite_durch_f": 0.9985,
+   "richtung_abweichung_grad": 3.6,
+   "streuung_grad": 4.7,
+   "verdeckt_grad": 11.56,
+   "hoehen_rest_grad": 3.3,
+   "grund": [
+    "Punkte passen nicht zusammen",
+    "Punkt vom Standort aus verdeckt",
+    "Höhen im Bild passen nicht"
+   ]
+  },
+  "155": {
+   "belastbar": true,
+   "breite_durch_f": 1.3313,
+   "richtung_abweichung_grad": 0.4,
+   "streuung_grad": 2.6,
+   "verdeckt_grad": 0.0,
+   "hoehen_rest_grad": 0.5,
+   "grund": []
+  },
+  "190": {
+   "belastbar": true,
+   "breite_durch_f": 0.7692,
+   "richtung_abweichung_grad": 3.2,
+   "streuung_grad": 1.1,
+   "verdeckt_grad": 0.0,
+   "hoehen_rest_grad": 0.8,
+   "grund": []
+  },
+  "193": {
+   "belastbar": false,
+   "breite_durch_f": 1.3313,
+   "richtung_abweichung_grad": -1.8,
+   "streuung_grad": 5.0,
+   "verdeckt_grad": 0.0,
+   "hoehen_rest_grad": 0.4,
+   "grund": [
+    "Punkte passen nicht zusammen"
+   ]
+  },
+  "197": {
+   "belastbar": false,
+   "breite_durch_f": 1.1936,
+   "richtung_abweichung_grad": 2.3,
+   "streuung_grad": 1.8,
+   "verdeckt_grad": 2.23,
+   "hoehen_rest_grad": 3.6,
+   "grund": [
+    "Punkt vom Standort aus verdeckt",
+    "Höhen im Bild passen nicht"
+   ]
+  },
+  "31": {
+   "belastbar": false,
+   "breite_durch_f": 1.0,
+   "richtung_abweichung_grad": -8.5,
+   "streuung_grad": 2.5,
+   "verdeckt_grad": 0.19,
+   "hoehen_rest_grad": 0.2,
+   "grund": [
+    "Brennweite geschätzt",
+    "Richtung weicht ab"
+   ]
+  },
+  "80": {
+   "belastbar": false,
+   "breite_durch_f": 1.45,
+   "richtung_abweichung_grad": 4.8,
+   "streuung_grad": 4.2,
+   "verdeckt_grad": 0.0,
+   "hoehen_rest_grad": 0.1,
+   "grund": [
+    "Brennweite geschätzt",
+    "Punkte passen nicht zusammen"
+   ]
+  },
+  "95": {
+   "belastbar": false,
+   "breite_durch_f": 1.26,
+   "richtung_abweichung_grad": 13.8,
+   "streuung_grad": 0.4,
+   "verdeckt_grad": 0.0,
+   "hoehen_rest_grad": 0.5,
+   "grund": [
+    "Brennweite geschätzt",
+    "Richtung weicht ab"
+   ]
+  },
+  "42": {
+   "belastbar": true,
+   "breite_durch_f": 1.3313,
+   "richtung_abweichung_grad": -4.6,
+   "streuung_grad": 2.3,
+   "verdeckt_grad": 0.01,
+   "hoehen_rest_grad": 0.8,
+   "grund": []
+  },
+  "1": {
+   "belastbar": false,
+   "breite_durch_f": 0.6073,
+   "richtung_abweichung_grad": -49.0,
+   "streuung_grad": 0.7,
+   "verdeckt_grad": 0.09,
+   "hoehen_rest_grad": 1.3,
+   "grund": [
+    "Richtung weicht ab"
+   ]
+  },
+  "55": {
+   "belastbar": false,
+   "breite_durch_f": 1.1166,
+   "richtung_abweichung_grad": -12.1,
+   "streuung_grad": 5.6,
+   "verdeckt_grad": 9.89,
+   "hoehen_rest_grad": 2.9,
+   "grund": [
+    "Richtung weicht ab",
+    "Punkte passen nicht zusammen",
+    "Punkt vom Standort aus verdeckt",
+    "Höhen im Bild passen nicht"
+   ]
+  },
+  "104": {
+   "belastbar": false,
+   "breite_durch_f": 1.3637,
+   "richtung_abweichung_grad": -146.8,
+   "streuung_grad": 32.6,
+   "verdeckt_grad": 30.5,
+   "hoehen_rest_grad": 2.0,
+   "grund": [
+    "Richtung weicht ab",
+    "Punkte passen nicht zusammen",
+    "Punkt vom Standort aus verdeckt"
+   ]
+  }
+ },
+ "wahrzeichen_lizenz": "© OpenStreetMap contributors, ODbL 1.0, über Overture Maps 2026-12-16.0",
+ "wahrzeichen": {
+  "Q243": {
+   "name": "Eiffelturm",
+   "hoechstes_teil_m": 330.0,
+   "anteil": 1.0
+  },
+  "Q183536": {
+   "name": "Tokio-Turm",
+   "hoechstes_teil_m": 150.0,
+   "anteil": 0.45
+  },
+  "Q57965": {
+   "name": "Tokyo Skytree",
+   "hoechstes_teil_m": 634.0,
+   "anteil": 1.0
+  },
+  "Q134883": {
+   "name": "CN Tower",
+   "hoechstes_teil_m": 553.0,
+   "anteil": 1.0
+  },
+  "Q151356": {
+   "name": "Berliner Fernsehturm",
+   "hoechstes_teil_m": 374.0,
+   "anteil": 1.02
+  },
+  "Q168400": {
+   "name": "Canton Tower",
+   "hoechstes_teil_m": 600.0,
+   "anteil": 1.0
+  },
+  "Q223207": {
+   "name": "Oriental Pearl Tower",
+   "hoechstes_teil_m": 468.0,
+   "anteil": 1.0
+  },
+  "Q181324": {
+   "name": "Fernsehturm Ostankino",
+   "hoechstes_teil_m": 540.0,
+   "anteil": 1.0
+  },
+  "Q5317": {
+   "name": "Space Needle",
+   "hoechstes_teil_m": 170.307,
+   "anteil": 0.93
+  },
+  "Q1568304": {
+   "name": "Macau Tower",
+   "hoechstes_teil_m": 338.0,
+   "anteil": 1.0
+  },
+  "Q622796": {
+   "name": "Bordsch-e Milad",
+   "hoechstes_teil_m": 435.0,
+   "anteil": 1.0
+  },
+  "Q745016": {
+   "name": "Menara Kuala Lumpur",
+   "hoechstes_teil_m": 360.0,
+   "anteil": 0.86
+  },
+  "Q599148": {
+   "name": "Olympiaturm",
+   "hoechstes_teil_m": 291.0,
+   "anteil": 1.0
+  },
+  "Q679491": {
+   "name": "Rheinturm",
+   "hoechstes_teil_m": 240.5,
+   "anteil": 1.0
+  },
+  "Q39054": {
+   "name": "Schiefer Turm von Pisa",
+   "hoechstes_teil_m": 56.0,
+   "anteil": 0.96
+  },
+  "Q41225": {
+   "name": "Big Ben",
+   "hoechstes_teil_m": 96.0,
+   "anteil": 1.0
+  },
+  "Q722125": {
+   "name": "Sky Tower",
+   "hoechstes_teil_m": 328.0,
+   "anteil": 1.0
+  },
+  "Q187635": {
+   "name": "Qutb Minar",
+   "hoechstes_teil_m": 0,
+   "anteil": 0.0
+  },
+  "Q12495": {
+   "name": "Burj Khalifa",
+   "hoechstes_teil_m": 828.0,
+   "anteil": 1.0
+  },
+  "Q83101": {
+   "name": "Taipei 101",
+   "hoechstes_teil_m": 508.0,
+   "anteil": 1.0
+  },
+  "Q18547": {
+   "name": "Shanghai Tower",
+   "hoechstes_teil_m": 630.0,
+   "anteil": 1.0
+  },
+  "Q7969454": {
+   "name": "Merdeka 118",
+   "hoechstes_teil_m": 635.0,
+   "anteil": 0.94
+  },
+  "Q62939": {
+   "name": "Burj al Arab",
+   "hoechstes_teil_m": 0,
+   "anteil": 0.0
+  },
+  "Q18536": {
+   "name": "The Shard",
+   "hoechstes_teil_m": 310.0,
+   "anteil": 1.0
+  },
+  "Q191161": {
+   "name": "30 St Mary Axe",
+   "hoechstes_teil_m": 180.0,
+   "anteil": 1.0
+  },
+  "Q11245": {
+   "name": "One World Trade Center",
+   "hoechstes_teil_m": 541.0,
+   "anteil": 1.0
+  },
+  "Q11274": {
+   "name": "Chrysler Building",
+   "hoechstes_teil_m": 319.0,
+   "anteil": 1.0
+  },
+  "Q216865": {
+   "name": "Transamerica Pyramid",
+   "hoechstes_teil_m": 260.0,
+   "anteil": 1.0
+  },
+  "Q656743": {
+   "name": "Kingdom Centre",
+   "hoechstes_teil_m": 302.0,
+   "anteil": 1.0
+  },
+  "Q206435": {
+   "name": "Turning Torso",
+   "hoechstes_teil_m": 190.0,
+   "anteil": 1.0
+  },
+  "Q83063": {
+   "name": "Petronas Towers",
+   "hoechstes_teil_m": 452.0,
+   "anteil": 1.0
+  },
+  "Q80852": {
+   "name": "Shanghai World Financial Center",
+   "hoechstes_teil_m": 492.0,
+   "anteil": 1.0
+  },
+  "Q214855": {
+   "name": "Bank of China Tower",
+   "hoechstes_teil_m": 367.5,
+   "anteil": 1.0
+  },
+  "Q12512": {
+   "name": "Petersdom",
+   "hoechstes_teil_m": 136.5,
+   "anteil": 1.0
+  },
+  "Q12506": {
+   "name": "Hagia Sophia",
+   "hoechstes_teil_m": 72.0,
+   "anteil": 1.31
+  },
+  "Q9141": {
+   "name": "Taj Mahal",
+   "hoechstes_teil_m": 68.0,
+   "anteil": 0.93
+  },
+  "Q99309": {
+   "name": "Pantheon",
+   "hoechstes_teil_m": 44.0,
+   "anteil": 1.02
+  },
+  "Q191739": {
+   "name": "Kathedrale von Florenz",
+   "hoechstes_teil_m": 114.5,
+   "anteil": 1.0
+  },
+  "Q173882": {
+   "name": "St Paul’s Cathedral",
+   "hoechstes_teil_m": 111.0,
+   "anteil": 1.0
+  },
+  "Q54109": {
+   "name": "Kapitol der Vereinigten Staaten",
+   "hoechstes_teil_m": 87.6,
+   "anteil": 1.0
+  },
+  "Q28785": {
+   "name": "Sacré-Cœur de Montmartre",
+   "hoechstes_teil_m": 84.0,
+   "anteil": 1.01
+  },
+  "Q215423": {
+   "name": "Isaakskathedrale",
+   "hoechstes_teil_m": 101.5,
+   "anteil": 1.0
+  },
+  "Q180901": {
+   "name": "Atomium",
+   "hoechstes_teil_m": 110.0,
+   "anteil": 1.08
+  },
+  "Q2027162": {
+   "name": "Gateway Arch",
+   "hoechstes_teil_m": 192.0,
+   "anteil": 1.0
+  },
+  "Q64436": {
+   "name": "Triumphbogen",
+   "hoechstes_teil_m": 50.0,
+   "anteil": 1.01
+  },
+  "Q82425": {
+   "name": "Brandenburger Tor",
+   "hoechstes_teil_m": 20.0,
+   "anteil": 0.77
+  },
+  "Q245347": {
+   "name": "India Gate",
+   "hoechstes_teil_m": 45.0,
+   "anteil": 1.07
+  },
+  "Q864862": {
+   "name": "Gateway of India",
+   "hoechstes_teil_m": 26.0,
+   "anteil": 1.0
+  },
+  "Q723887": {
+   "name": "Titusbogen",
+   "hoechstes_teil_m": 41.0,
+   "anteil": 2.66
+  },
+  "Q37200": {
+   "name": "Cheops-Pyramide",
+   "hoechstes_teil_m": 0,
+   "anteil": 0.0
+  },
+  "Q238623": {
+   "name": "Mykerinos-Pyramide",
+   "hoechstes_teil_m": 0,
+   "anteil": 0.0
+  },
+  "Q192418": {
+   "name": "Djoser-Pyramide",
+   "hoechstes_teil_m": 62.5,
+   "anteil": 1.04
+  },
+  "Q459608": {
+   "name": "Knickpyramide",
+   "hoechstes_teil_m": 104.71,
+   "anteil": 1.0
+  },
+  "Q29238": {
+   "name": "Sonnenpyramide von Teotihuacán",
+   "hoechstes_teil_m": 65.0,
+   "anteil": 1.0
+  },
+  "Q13397": {
+   "name": "Glaspyramide im Innenhof des Louvre",
+   "hoechstes_teil_m": 0,
+   "anteil": 0.0
+  },
+  "Q637389": {
+   "name": "Luxor Hotel and Casino",
+   "hoechstes_teil_m": 0,
+   "anteil": 0.0
+  },
+  "Q10285": {
+   "name": "Kolosseum",
+   "hoechstes_teil_m": 48.5,
+   "anteil": 1.01
+  },
+  "Q189764": {
+   "name": "Pont du Gard",
+   "hoechstes_teil_m": 0,
+   "anteil": 0.0
+  },
+  "Q130958": {
+   "name": "Große Sphinx von Gizeh",
+   "hoechstes_teil_m": 20.0,
+   "anteil": 0.99
+  },
+  "Q1259626": {
+   "name": "Chasnat al-Firʿaun",
+   "hoechstes_teil_m": 0,
+   "anteil": 0.0
+  },
+  "Q2185890": {
+   "name": "Tikal Temple I",
+   "hoechstes_teil_m": 0,
+   "anteil": 0.0
+  },
+  "Q44440": {
+   "name": "Golden Gate Bridge",
+   "hoechstes_teil_m": 0,
+   "anteil": 0.0
+  },
+  "Q125006": {
+   "name": "Brooklyn Bridge",
+   "hoechstes_teil_m": 0,
+   "anteil": 0.0
+  },
+  "Q83125": {
+   "name": "Tower Bridge",
+   "hoechstes_teil_m": 65.0,
+   "anteil": 1.0
+  },
+  "Q54495": {
+   "name": "Sydney Harbour Bridge",
+   "hoechstes_teil_m": 0,
+   "anteil": 0.0
+  },
+  "Q99236": {
+   "name": "Viaduc de Millau",
+   "hoechstes_teil_m": 0,
+   "anteil": 0.0
+  },
+  "Q184213": {
+   "name": "Akashi-Kaikyō-Brücke",
+   "hoechstes_teil_m": 0,
+   "anteil": 0.0
+  },
+  "Q8077503": {
+   "name": "Çanakkale-1915-Brücke",
+   "hoechstes_teil_m": 0,
+   "anteil": 0.0
+  },
+  "Q297871": {
+   "name": "Öresundbrücke",
+   "hoechstes_teil_m": 204,
+   "anteil": 1.0,
+   "hinweis": "Pylone 115 m neben dem Punkt"
+  },
+  "Q275": {
+   "name": "Forth Bridge",
+   "hoechstes_teil_m": 0,
+   "anteil": 0.0
+  },
+  "Q233737": {
+   "name": "Ponte Vasco da Gama",
+   "hoechstes_teil_m": 0,
+   "anteil": 0.0
+  },
+  "Q213962": {
+   "name": "Großer-Belt-Verbindung",
+   "hoechstes_teil_m": 0,
+   "anteil": 0.0
+  },
+  "Q1348188": {
+   "name": "Erasmusbrücke",
+   "hoechstes_teil_m": 0,
+   "anteil": 0.0
+  },
+  "Q4484": {
+   "name": "Bosporus-Brücke",
+   "hoechstes_teil_m": 0,
+   "anteil": 0.0
+  },
+  "Q125050": {
+   "name": "Manhattan Bridge",
+   "hoechstes_teil_m": 0,
+   "anteil": 0.0
+  },
+  "Q125673": {
+   "name": "Verrazzano-Narrows Bridge",
+   "hoechstes_teil_m": 0,
+   "anteil": 0.0
+  },
+  "Q160659": {
+   "name": "London Eye",
+   "hoechstes_teil_m": 136.4,
+   "anteil": 1.01
+  },
+  "Q752407": {
+   "name": "Singapore Flyer",
+   "hoechstes_teil_m": 165.0,
+   "anteil": 1.0
+  },
+  "Q892103": {
+   "name": "The High Roller",
+   "hoechstes_teil_m": 0,
+   "anteil": 0.0
+  },
+  "Q40132250": {
+   "name": "Ain Dubai",
+   "hoechstes_teil_m": 0,
+   "anteil": 0.0
+  },
+  "Q201422": {
+   "name": "Stern von Nanchang",
+   "hoechstes_teil_m": 0,
+   "anteil": 0.0
+  },
+  "Q750548": {
+   "name": "Tianjin Eye",
+   "hoechstes_teil_m": 0,
+   "anteil": 0.0
+  },
+  "Q18119458": {
+   "name": "Hong Kong Observation Wheel",
+   "hoechstes_teil_m": 0,
+   "anteil": 0.0
+  },
+  "Q128468": {
+   "name": "Wembley-Stadion",
+   "hoechstes_teil_m": 0,
+   "anteil": 0.0
+  },
+  "Q133525": {
+   "name": "Nationalstadion Peking",
+   "hoechstes_teil_m": 56.5,
+   "anteil": 0.82
+  },
+  "Q155174": {
+   "name": "Maracanã",
+   "hoechstes_teil_m": 32.0,
+   "anteil": 1.0
+  },
+  "Q45178": {
+   "name": "Sydney Opera House",
+   "hoechstes_teil_m": 0,
+   "anteil": 0.0
+  },
+  "Q940843": {
+   "name": "Lotustempel",
+   "hoechstes_teil_m": 33.6,
+   "anteil": 0.82
+  },
+  "Q42798": {
+   "name": "Borobudur",
+   "hoechstes_teil_m": 0,
+   "anteil": 0.0
+  },
+  "Q43473": {
+   "name": "Angkor Wat",
+   "hoechstes_teil_m": 62.0,
+   "anteil": 0.95
+  },
+  "Q47721": {
+   "name": "Prambanan",
+   "hoechstes_teil_m": 0,
+   "anteil": 0.0
+  },
+  "Q48435": {
+   "name": "Sagrada Família",
+   "hoechstes_teil_m": 185.0,
+   "anteil": 1.07
+  },
+  "Q4176": {
+   "name": "Kölner Dom",
+   "hoechstes_teil_m": 105.0,
+   "anteil": 0.67
+  },
+  "Q44562": {
+   "name": "Ulmer Münster",
+   "hoechstes_teil_m": 161.53,
+   "anteil": 1.0
+  },
+  "Q2981": {
+   "name": "Notre-Dame de Paris",
+   "hoechstes_teil_m": 96.0,
+   "anteil": 1.39
+  },
+  "Q18068": {
+   "name": "Mailänder Dom",
+   "hoechstes_teil_m": 60.0,
+   "anteil": 0.55
+  },
+  "Q9202": {
+   "name": "Freiheitsstatue",
+   "hoechstes_teil_m": 46.9,
+   "anteil": 0.5
+  },
+  "Q7604504": {
+   "name": "Statue der Einheit",
+   "hoechstes_teil_m": 182.0,
+   "anteil": 1.0
+  },
+  "Q1601986": {
+   "name": "Mutter-Heimat-Statue",
+   "hoechstes_teil_m": 0,
+   "anteil": 0.0
+  },
+  "Q2083114": {
+   "name": "Great Buddha of Thailand",
+   "hoechstes_teil_m": 0,
+   "anteil": 0.0
+  }
+ }
+}

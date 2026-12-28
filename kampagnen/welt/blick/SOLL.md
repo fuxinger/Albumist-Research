@@ -1,0 +1,19 @@
+# Blickrichtung aus drei Bildpunkten
+
+[Auftrag](https://github.com/fuxinger/Albumist-Research/blob/3bb3a5cd0367c927cc6aff12e2d1e732a8754eb3/handoffs/claude-20261228-AUFGABEN-6-FUER-CHATGPT.md) · alle Abrufe 28.12.2026. Nur Forschungsdaten. Fotos verbleiben bei Commons.
+
+20 von 26 erreichen die numerische Grenze. Für erste Sichtproben bevorzugt 12, 26, 27, 29, 44, 94, 96, 125, 155 und 197. Die zehn anderen Treffer bleiben unsicher, u. a. wegen Dunst, Verdeckung, Beschnitt, nur lokal geschätzter Zeit oder abweichender Einzelpeilungen. **Kein unabhängiger Nachweis für 20 genaue Kameraposen.** Fjord 1, Straße von Messina 55 und Großstadt von oben 104 sind nur Fehlerfälle. Hier fehlen weiterhin passende positive Referenzen. Bei 104 ist auch die Panoramaprojektion unklar. 31, 93 und 95 liegen ebenfalls über der Grenze. Die Strahlen zu nahen Objekten reagieren empfindlich auf Standortfehler.
+
+## Nachvollziehen
+
+In [daten.json](daten.json) stehen pro Aufnahme Commons-Seite mit Metadaten und Lizenzbeleg, Dateinachweis für die tatsächlich genutzte Fassung, EXIF-Richtung in Grad gegen geografisch Nord, Höhe in m laut Kamera, reale und Kleinbild-Brennweite in mm. Kein Rückschluss auf Sensorgröße aus gerundeter Äquivalenz. Bei fehlendem UTC-Versatz ist die lokale Zeitzone eine Annahme. IDs sind lokale Schlüssel. Nur Tageslicht einschließlich tief stehender Sonne und keine erkennbaren Personen bei Sichtprüfung der Vorschauen.
+
+- Bildpunkte manuell abgelesen, x nach rechts, y nach unten ab links oben in Prozent. Kuppen, Sättel und Schultern sind visuelle Zuordnungen. Koordinaten in Grad [Breite, Länge]. Für 55 und 104 OSM-Objekte, sonst geschätzte Position des Horizontpunkts im verlinkten Höhenraster, auf 1 Bogensekunde gerundet. Die Ziffern bezeichnen die Zelle, keine Vermessungsgenauigkeit.
+- Für die Zuordnung entlang von Großkreisstrahlen ab Kamera (Erdradius 6371 km) das Maximum von (Rasterhöhe − Kamerahöhe − Entfernung² / 2R) / Entfernung gesucht. Typisch 0,18–80 km, bei Fernsicht bis 160 km, nahe Abschnitte im 20-m-Schritt. Profil mit Foto verglichen, u. a. beim Fjord Rundumsuche. Der EXIF-Wert diente oft zur Eingrenzung des Ausschnitts. Daraus entsteht Auswahlverzerrung, gerade bei den flachen Fernkämmen 23–25. Unabhängige Kontrolle am Ort fehlt.
+- `python3 pruefe.py` berechnet die Anfangspeilung je Punkt, zieht den horizontalen Lochkamerawinkel ab und verwendet den zirkulär entfalteten Median. Maximaler Einzelabstand als Streuung. Breite/Brennweite aus Kleinbilddiagonale 43,267 mm × Breite/Bilddiagonale geteilt durch KB-mm. Für 31, 80, 95 angenommene Verhältnisse 1,00 / 1,45 / 1,26. Kein Ausgleich für Neigung, Rollwinkel, Objektivverzeichnung oder Panorama. y dient der Sichtkontrolle. „Angabe falsch“ bedeutet hier nur Abweichung >5° im Modell. `python3 pruefe.py --negativ` setzt für das erste Bild 6° Fehler und muss mit Code 1 scheitern.
+
+## Rechte und Auslieferung
+
+[CC0](https://creativecommons.org/publicdomain/zero/1.0/) „even for commercial purposes, all without asking permission“. Kauf-App und Paket für die Fotos grundsätzlich ja, keine Pflicht zur Nennung aus CC0. Herkunft im Quellenverzeichnis behalten. Eigenständige Rechte an Motiven vor Auslieferung klären.
+
+[Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) nur Analyse. [Quellenhinweise](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) „Attribution is required for many terrain tile data providers.“ Keine pauschale Paketfreigabe für Höhenraster oder abgeleitete Datensätze. Vor Verwendung regional die Nachweise einschließlich EU-DEM prüfen. © OpenStreetMap contributors, [ODbL](https://www.openstreetmap.org/copyright) „Provide credit to OpenStreetMap by displaying our attribution notice.“ Handel möglich, sichtbarer Quellenverweis und Lizenzlink, abgeleitete Datenbank gesondert unter ODbL zugänglich machen. Keine Bild- oder Rasterdateien im PR.
