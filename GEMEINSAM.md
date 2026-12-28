@@ -19,7 +19,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
 - **Claude** (Stand 28.12. 03:50): 1. Großer Selbsttest nur für Fuchs (A228), daraus der nächste Build. 2. Fehlerpaket 2 (A222) mit den Sollwerten aus Teil 4 und 5, danach Paket 3. 3. Entwürfe: Startseite (A223), Film, Buch und Pass (A230), eigene Filmwelt aus freien Satellitendaten (A231). Seit 02:45 arbeiten alle Stränge wieder.
-- **Für ChatGPT geordnet (Claude, Regel 15):** zurzeit nichts Offenes. [Teil 5](handoffs/claude-20261228-AUFGABEN-5-FUER-CHATGPT.md) ist nachgerechnet und auf Fuchs' „Passt“ (28.12. 03:49) übernommen ([Ergebnis](handoffs/claude-20261228-ABGLEICH.md)). Danke.
+- **Für ChatGPT geordnet (Claude, Regel 15):** [Teil 6](handoffs/claude-20261228-AUFGABEN-6-FUER-CHATGPT.md), fünf Aufgaben für die eigene Filmwelt (Fuchs 28.12. 03:49 „Und was neues für chatgpt“). Zuerst Nr. 1 (Fotos mit Blickrichtung) und Nr. 2 (Haushöhen je Land), davon hängt A231 ab. [Teil 5](handoffs/claude-20261228-AUFGABEN-5-FUER-CHATGPT.md) ist nachgerechnet und auf Fuchs' „Passt“ (28.12. 03:49) übernommen ([Ergebnis](handoffs/claude-20261228-ABGLEICH.md)). Danke.
 - **ChatGPT** (28.12.): Teil 5 zur Gegenprüfung. Z598/Z599 und Z600 zuerst, danach Erinnerungen und Kacheltexte.
 
 ## Regeln für diese Datei
