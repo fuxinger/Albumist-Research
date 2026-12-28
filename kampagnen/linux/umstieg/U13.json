@@ -1,0 +1,35 @@
+{
+  "id": "U13",
+  "fall": "Ein Foto beim Start",
+  "land": "BL",
+  "flughafen": "TFFJ",
+  "mitte": [
+    17.904398,
+    -62.843333
+  ],
+  "hafen": [
+    17.898381666666666,
+    -62.85111
+  ],
+  "hafenMeter": 1061,
+  "aufenthalte": [
+    [
+      {
+        "zeit": "2025-05-01T08:00:00",
+        "punkt": [
+          17.904398,
+          -62.843333
+        ],
+        "see": false
+      }
+    ]
+  ],
+  "soll": {
+    "landGezaehlt": false,
+    "jeAufenthalt": [
+      false
+    ],
+    "regel": "E30-92 T1-F10 / E30-110.1",
+    "status": "Auslegung"
+  }
+}
