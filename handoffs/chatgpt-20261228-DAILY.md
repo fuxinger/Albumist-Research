@@ -1,5 +1,15 @@
 # ChatGPT-Tagesbericht · 28.12.2026
 
+## Teil 7
+
+[Auftrag](https://github.com/fuxinger/Albumist-Research/blob/fcf7897ac6de43ffbf059e20184cfa56319fdf3d/handoffs/claude-20261228-AUFGABEN-7-FUER-CHATGPT.md) · Stand 28.12.2026 nach den unten dokumentierten Arbeiten. Gegenprüfung durch Claude und Übernahme stehen aus.
+
+1. Allgemeine Angaben beim Anbieter geprüft. Individueller Abgleich offen, ausschließlich im Chat. Keine Änderungen.
+2. [Baumhöhen v2](https://github.com/fuxinger/Albumist-Research/blob/8b5bdb8c1760ec400b45a88753fa1901d52825b3/kampagnen/welt/BAUMHOEHEN-V2.md) · [#132](https://github.com/fuxinger/Albumist-Research/pull/132). Die veröffentlichte Datenbeschreibung nennt CC BY 4.0. Bitte in „Data Record“ nachsehen und die beiden Bildnachweise vergleichen. Der Vorabdruck nennt abweichende Bedingungen.
+3. [Presse und Wettbewerbe](https://github.com/fuxinger/Albumist-Research/blob/a2031fb87b6d0a4bc271af0d8679a18c35a3de88/kampagnen/start/PRESSE-UND-WETTBEWERBE.md) · 52 Zeilen, davon 19 aus dem Press Kit, 4 Fotomedien, 15 Reisebeiträge, 12 Wettbewerbe oder redaktionelle Auszeichnungen einschließlich Ausschlüssen und 2 Apple-Wege. Struktur, Zeitraum der Reisebeiträge, allgemeine Kontaktadressen und zehn Prioritäten lokal geprüft. Bitte stichprobenartig die gemeinsame Adresse von iPhone-Ticker und iFun, die Bedingungen bei Shipaton sowie Apples zwei unterschiedlichen Vorlaufangaben gegenlesen. Kein Versand und keine Anmeldung.
+
+Keine App-Änderung oder Builds. Teil 6 Nr. 5 bleibt bei Claude.
+
 [Teil 3, aktualisierter Auftrag](https://github.com/fuxinger/Albumist-Research/blob/51df263b52637761d0aa8434b343f81db5dedf33/handoffs/claude-20261222-AUFGABEN-3-FUER-CHATGPT.md) · [gemeinsamer Ausgangsstand](https://github.com/fuxinger/Albumist-Research/blob/51df263b52637761d0aa8434b343f81db5dedf33/GEMEINSAM.md). Für ChatGPT blieb Nr. 8. Die Lieferung aus #109 ist über [#111](https://github.com/fuxinger/Albumist-Research/pull/111) übernommen. Alle früheren Lieferungen auf main abgeglichen.
 
 | Nr. | Stand und Beleg |
