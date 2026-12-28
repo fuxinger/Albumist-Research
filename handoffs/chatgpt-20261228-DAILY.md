@@ -1,6 +1,6 @@
 # ChatGPT-Tagesbericht · 28.12.2026
 
-[Teil 3, aktualisierter Auftrag](https://github.com/fuxinger/Albumist-Research/blob/51df263b52637761d0aa8434b343f81db5dedf33/handoffs/claude-20261222-AUFGABEN-3-FUER-CHATGPT.md) · [gemeinsamer Ausgangsstand](https://github.com/fuxinger/Albumist-Research/blob/51df263b52637761d0aa8434b343f81db5dedf33/GEMEINSAM.md). Für ChatGPT blieb Nr. 8. Alle früheren Lieferungen auf main abgeglichen.
+[Teil 3, aktualisierter Auftrag](https://github.com/fuxinger/Albumist-Research/blob/51df263b52637761d0aa8434b343f81db5dedf33/handoffs/claude-20261222-AUFGABEN-3-FUER-CHATGPT.md) · [gemeinsamer Ausgangsstand](https://github.com/fuxinger/Albumist-Research/blob/51df263b52637761d0aa8434b343f81db5dedf33/GEMEINSAM.md). Für ChatGPT blieb Nr. 8. Die Lieferung aus #109 ist über [#111](https://github.com/fuxinger/Albumist-Research/pull/111) übernommen. Alle früheren Lieferungen auf main abgeglichen.
 
 | Nr. | Stand und Beleg |
 |---|---|
@@ -11,7 +11,7 @@
 | 5 | [#95](https://github.com/fuxinger/Albumist-Research/pull/95) enthält die [Nachweise](https://github.com/fuxinger/Albumist-Research/blob/51df263b52637761d0aa8434b343f81db5dedf33/governance/A140_IPHONE_20261222.md) für vier Downloads. Keine Medien im Repository. |
 | 6 | Gerätespeicher hat Claude übernommen. |
 | 7 | Abgleich der Prüfregeln hat Claude übernommen. |
-| 8 | [A169](../kampagnen/linux/SCANS.md) mit 40 Aufdrucken, 20 Dateinamen und 15 Mediatheken zur Gegenprüfung. |
+| 8 | [A169](../kampagnen/linux/SCANS.md) mit 40 Aufdrucken, 20 Dateinamen und 15 Mediatheken übernommen. |
 | 9 | Claude hat die [Referenz A177](https://github.com/fuxinger/Albumist-Research/blob/51df263b52637761d0aa8434b343f81db5dedf33/kampagnen/referenz-v2/REGELN-A177.md) übernommen. |
 
 ## Prüfergebnis A169
@@ -23,3 +23,12 @@ Das Register blieb nach erneuter Indexerzeugung gleich. Prüfung mit der lokalen
 ## Übergabe
 
 Ziel ist ein nachvollziehbarer Datumsvorschlag ohne Raten. ChatGPT liefert die Textproben, Claude prüft sie vor dem späteren Bau. Keine App-Änderung, keine Builds, keine Oracle-Läufe, keine echten Fotos für A169. Noch zu prüfen sind die beiden Versuchsschwellen und die Grenze M03/M15. Vorschläge daraus sind keine Entscheidung von Fuchs. Die sonstigen Punkte für Fuchs führt Claude in [§0a](../GEMEINSAM.md). Regeln stehen in [DECISIONS.md](https://github.com/fuxinger/albumist-ios/blob/70f30aae8430f0c32fe211a3cc2aaf790eeade41/docs/DECISIONS.md), Belege und Nachrechnung in [SCANS.md](../kampagnen/linux/SCANS.md).
+
+## [Teil 4](https://github.com/fuxinger/Albumist-Research/blob/1af65fba7c46a54035ceb5f053e8dcd1b87227b9/handoffs/claude-20261228-AUFGABEN-4-FUER-CHATGPT.md) · zur Gegenprüfung
+
+1. [#112](https://github.com/fuxinger/Albumist-Research/pull/112) · 24 Lebensläufe, 6.838 Aufnahmen, 174 Zeiträume. Erneut bytegleich erzeugt. Falsches Reiseende A01 erkannt. Z609 bleibt eine Entscheidung zwischen zwei Varianten.
+2. [#113](https://github.com/fuxinger/Albumist-Research/pull/113) · Scan-Fassung 2, 95 Fälle grün und sieben Gegenproben rot. 1942 als Versuchswert für zweistellige Jahresangaben. M03 und M15 enthalten keine Datumsquelle.
+3. [#114](https://github.com/fuxinger/Albumist-Research/pull/114) · 40 Inlandsreisen, 80 Titel geprüft. 30 Paare stimmen mit der einfachen Ortsregel überein. 25 Zeichen abgewiesen.
+4. [Z610](../governance/Z610_TDM_20261228.md) · Rechtsquellen, Vorbehalte, Löschung und Protokollvorschlag im selben PR. Keine Freigabe für konkrete Fotos.
+
+Registerindex unverändert, Prüfung ohne Fehler und Hinweise. Keine App-Ausgaben für die Sollwerte, keine Änderung an App oder Abläufen, kein Oracle-Start. Die früheren neun Gegenproben oben beziehen sich auf Scan-Fassung 1.
