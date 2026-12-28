@@ -22,10 +22,11 @@ def holen(adresse, anfang, laenge):
                 daten = antwort.read()
             if antwort.status == 206 and len(daten) == laenge:
                 return daten
-        except OSError:
-            pass
+            grund = f"Antwort {antwort.status}, {len(daten)} Bytes"
+        except OSError as fehler:
+            grund = f"{type(fehler).__name__} {getattr(fehler, 'code', '')} {type(getattr(fehler, 'reason', None)).__name__}"
         time.sleep(2 ** versuch)
-    raise SystemExit("Quelle antwortet nicht")   # ohne Adresse: das Log ist öffentlich
+    raise SystemExit(f"Quelle antwortet nicht: {grund}")   # ohne Adresse: das Log ist öffentlich
 
 
 def bereich(adresse, anfang, laenge, faeden=6):

@@ -103,9 +103,10 @@ jobs:
         working-directory: research/a227
         run: |
           openssl pkeyutl -decrypt -inkey ../../a227-schloss/geheim.pem -pkeyopt rsa_padding_mode:oaep -in auftrag.key.enc -out "$RUNNER_TEMP/k"
-          read -r K IV < "$RUNNER_TEMP/k"
+          read -r K IV < "$RUNNER_TEMP/k" || [ -n "$IV" ]   # ohne Zeilenende meldet read sonst einen Fehler
           openssl enc -d -aes-256-cbc -K "$K" -iv "$IV" -in auftrag.enc -out "$RUNNER_TEMP/auftrag.json"
           rm -rf ../../a227-schloss "$RUNNER_TEMP/k"
+          export SSL_CERT_FILE=/etc/ssl/cert.pem
           python3 laden.py "$RUNNER_TEMP/auftrag.json" "$STUECK" "$RUNNER_TEMP/bilder"
       - name: Antworten
         run: |
@@ -117,7 +118,8 @@ jobs:
           # 140 freie, öffentliche Bilder (Open Images) mit 1024 Punkten, einmal so und einmal auf 500 Punkte verkleinert wie im Archiv
           mkdir -p "$RUNNER_TEMP/gross" "$RUNNER_TEMP/klein"
           tail -n +2 research/a227/groesse.tsv | while IFS=$'\t' read -r nr _ adresse; do echo "url = \"$adresse\""; echo "output = \"$RUNNER_TEMP/gross/$nr.jpg\""; done > "$RUNNER_TEMP/curl"
-          curl -sS --fail --retry 4 --parallel --parallel-max 12 -K "$RUNNER_TEMP/curl"
+          curl -sS --fail --retry 4 --parallel --parallel-max 12 -K "$RUNNER_TEMP/curl" || echo "nicht alle geladen"
+          ls "$RUNNER_TEMP/gross" | wc -l
           sips -Z 500 -s format jpeg -s formatOptions 85 "$RUNNER_TEMP"/gross/*.jpg --out "$RUNNER_TEMP/klein" > /dev/null
           cd "$RUNNER_TEMP"
           ./mac_antworten gross erg/gross.jsonl 3
