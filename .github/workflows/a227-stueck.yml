@@ -30,7 +30,7 @@ jobs:
         run: |
           # frei = zweimal hintereinander wartet kein Mac-Auftrag der App, laufen höchstens drei von fünf Macs und lädt kein Build hoch. Fehler
           # gelten als belegt. Ein wartender Kurzbeweis (mac-proof.yml) hält nicht auf, ein laufender zählt mit. Nach ENDE (UTC) kein Mac mehr.
-          # Mit VORRANG zählen nur ein voller Lauf eines Pull Requests auf „Ready“ und ein Build, die einen Mac brauchen; ein Mac muss frei sein.
+          # Mit VORRANG zählen nur ein voller Lauf eines Pull Requests auf „Ready“, der noch auf einen Mac wartet, und ein Build mit Mac.
           app=repos/fuxinger/albumist-ios/actions/runs
           zaehle() {
             for s in queued in_progress; do
@@ -57,6 +57,7 @@ jobs:
                 case "$pfad" in
                   */testflight*.yml*) echo build ;;
                   */ui.yml*)
+                    grep -qv '^in_progress$' <<< "$offen" || continue   # hat seine Macs schon
                     entwurf=$([ "$pr" = 0 ] && echo false || gh api "${app%/actions/runs}/pulls/$pr" -q .draft) || entwurf=fehler
                     [ "$entwurf" = true ] || echo voll ;;
                 esac
@@ -111,7 +112,7 @@ jobs:
       - name: Freie Bilder und Leseprobe
         if: ${{ inputs.stueck == '0' }}
         continue-on-error: true
-        timeout-minutes: 8
+        timeout-minutes: 6
         run: |
           echo -1 > "$RUNNER_TEMP/lesart"
           # 140 freie, öffentliche Bilder (Open Images) mit 1024 Punkten, einmal so und einmal auf 500 Punkte verkleinert wie im Archiv
