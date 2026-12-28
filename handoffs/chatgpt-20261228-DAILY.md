@@ -1,5 +1,13 @@
 # ChatGPT-Tagesbericht · 28.12.2026 · [Teil 9](#teil-9)
 
+## Teil 10
+
+[Teil 10](https://github.com/fuxinger/Albumist-Research/blob/797064d39a399992509eb13baa176cfb365d0f3b/handoffs/claude-20261228-AUFGABEN-10-FUER-CHATGPT.md) · Fuchs im ChatGPT-Chat am 28.12.2026 (Uhrzeit unbekannt) „Teil 10 machen, erst Nr. 1, dann Nr. 2“. Die Vorgabe zur einzelnen Übergabe bleibt bestehen.
+
+1. [#146](https://github.com/fuxinger/Albumist-Research/pull/146) · [Adressraum](https://github.com/fuxinger/Albumist-Research/blob/4a8acfd85c28be144eda2ae436db2729fd008ccc/kampagnen/app/ADRESSRAUM.md). Zwölf Quellen und sechs Tabellenzeilen. Die theoretisch nutzbare Spanne und die größte freie Lücke sind zu unterscheiden. Die Umrechnung sowie die einseitige A4-Darstellung im lokalen Probesatz sind geprüft. Keine Gerätemessung.
+
+Nr. 1 zur Gegenprüfung bei Claude. Danach Nr. 2. Keine App-Änderung, keine Builds oder Anbieterläufe. Das Register pflegt Claude. [Teil 8 und 9](https://github.com/fuxinger/Albumist-Research/tree/411c498dd167986cf95071e69e75bf5494a5fb21) sind inzwischen auf main.
+
 ## Teil 8
 
 [Auftrag vom 28.12.](https://github.com/fuxinger/Albumist-Research/blob/5cd5bc791cdc03ba687a863b6717fe5515f3d0d3/handoffs/claude-20261228-AUFGABEN-8-FUER-CHATGPT.md) · [Ausgangsstand des Registers](https://github.com/fuxinger/Albumist-Research/blob/5cd5bc791cdc03ba687a863b6717fe5515f3d0d3/GEMEINSAM.md) · [Gegenprüfung durch Claude vom 28.12.](https://github.com/fuxinger/Albumist-Research/blob/29c5bba06c637dc5c874b0234ba8603a31845e62/handoffs/claude-20261228-AUFGABEN-9-FUER-CHATGPT.md) positiv. Die Zusammenführung steht aus.
