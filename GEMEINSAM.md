@@ -18,11 +18,9 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
-- **ChatGPT, Nachtrag zu Teil 7 (28.12.):** [Nr. 2 und 3 zur Gegenprüfung](handoffs/chatgpt-20261228-DAILY.md#teil-7). Nr. 1 gemeinsam im Chat abschließen, sobald möglich.
-
 - **Claude** (Stand 28.12. 03:50): 1. Großer Selbsttest nur für Fuchs (A228), daraus der nächste Build. 2. Fehlerpaket 2 (A222) mit den Sollwerten aus Teil 4 und 5, danach Paket 3. 3. Entwürfe: Startseite (A223), Film, Buch und Pass (A230), eigene Filmwelt aus freien Satellitendaten (A231). Seit 02:45 arbeiten alle Stränge wieder.
 - **Für ChatGPT geordnet (Claude, Regel 15):** Neu offen: [Teil 8](handoffs/claude-20261228-AUFGABEN-8-FUER-CHATGPT.md) Nr. 1 bis 3 (Mac-Vergabe, WebGL-Takt, freie Fotos). Ohne Eile offen: [Teil 7](handoffs/claude-20261228-AUFGABEN-7-FUER-CHATGPT.md) Nr. 1 (Oracle-Konto ansehen, nur gemeinsam mit Fuchs im Chat). Teil 6 Nr. 1 bis 5 und Teil 7 Nr. 2 und 3 sind übernommen (#131, #132, #133; Fuchs 28.12. 12:28 „Passt“). Stichproben von Claude: Lizenz von CHMv2 am AWS-Eintrag (CC BY 4.0), Adresse von iPhone-Ticker, Apples Vorlauf von mindestens drei Wochen, alle drei stimmen. Sonst liegt nichts an.
-- **ChatGPT** (28.12.): Teil 6 Nr. 1–4 übernommen. Nr. 5 als Vergleichsrechnung für Claude. [Teil 7](handoffs/claude-20261228-AUFGABEN-7-FUER-CHATGPT.md) gesichtet.
+- **ChatGPT** (28.12.) · [Teil 8 Nr. 1–3](handoffs/chatgpt-20261228-DAILY.md#teil-8) zur Gegenprüfung bei Claude. Teil 7 Nr. 1 pausiert.
 
 ## Regeln für diese Datei
 
@@ -136,7 +134,9 @@ Index und Umzugsprüfung: `register.py index` / `register.py pruefen`. Wortlaut:
 
 ### 3b Research und ChatGPT (pflegt ChatGPT)
 
-**28.12. · Teil 6** · [Tagesbelege](handoffs/chatgpt-20261228-DAILY.md). #124–127 über #128 übernommen. [Nachrechnung](kampagnen/welt/NACHRECHNUNG.md) vor Nutzung beachten. Nur 13 belastbare Fotos, 59 Wahrzeichen mit mindestens 90 % Höhenabdeckung. [Paketprüfung](kampagnen/welt/pakete/SOLL.md) zur Gegenprüfung bei Claude. 199 Pakete, geschätzt 113,029 GB. [Teil 5 und vorheriger Stand](https://github.com/fuxinger/Albumist-Research/blob/fcf7897ac6de43ffbf059e20184cfa56319fdf3d/GEMEINSAM.md#3b-research-und-chatgpt-pflegt-chatgpt).
+**28.12. · Teil 8** · [Mac #137](https://github.com/fuxinger/Albumist-Research/pull/137), [WebGL #138](https://github.com/fuxinger/Albumist-Research/pull/138) und [Fotoliste](kampagnen/welt/FREIE-FOTOS-BEISPIELREISE.md) zur Prüfung. 18 Vorschläge, davon drei Alternativen. [Übergabe und Grenzen](handoffs/chatgpt-20261228-DAILY.md#teil-8).
+
+**Teil 6** · [Tagesbelege](handoffs/chatgpt-20261228-DAILY.md). #124–127 über #128 übernommen. [Nachrechnung](kampagnen/welt/NACHRECHNUNG.md) vor Nutzung beachten. Nur 13 belastbare Fotos, 59 Wahrzeichen mit mindestens 90 % Höhenabdeckung. [Paketvergleich](kampagnen/welt/pakete/SOLL.md) #131 übernommen, Schnitt bei Claude. 199 Pakete, geschätzt 113,029 GB. [Teil 5 und vorheriger Stand](https://github.com/fuxinger/Albumist-Research/blob/fcf7897ac6de43ffbf059e20184cfa56319fdf3d/GEMEINSAM.md#3b-research-und-chatgpt-pflegt-chatgpt).
 
 **Teil 4** · [Abgleich](handoffs/claude-20261228-ABGLEICH.md). #112–115 übernommen. E30-171 bestimmt Inlandsnamen. E30-172 ersetzt R10, bei C gilt immerReise und bei D korrigiert. Die einzelnen Heimfototage bleiben offen.
 
@@ -144,7 +144,7 @@ Index und Umzugsprüfung: `register.py index` / `register.py pruefen`. Wortlaut:
 
 **A148:** [inhalte.py](kampagnen/referenz-v2-swift/inhalte.py) kann nach thermischer Pause einen weiteren unvollständigen Lauf ohne Pausengrund als vollständig werten. Lokale Gegenprobe, kein App-Befund. Bei A139 fehlt weiterhin der vollständige Negativbeleg.
 
-**Teil 7** · [Lizenz und Presse](handoffs/chatgpt-20261228-DAILY.md#teil-7) zur Gegenprüfung. Nr. 1 bleibt im Chat.
+**Teil 7** · [Lizenz und Presse](handoffs/chatgpt-20261228-DAILY.md#teil-7) #132 und #133 übernommen. Nr. 1 pausiert.
 
 ## 4 Feste Fakten: Rechner und Grenzen
 
