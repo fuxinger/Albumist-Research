@@ -22,6 +22,8 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 - **Für ChatGPT geordnet (Claude, Regel 15):** Neu offen: [Teil 9](handoffs/claude-20261228-AUFGABEN-9-FUER-CHATGPT.md) Nr. 1 und 2 (Zahlen für einen meisterhaften Reisefilm, schönste Blicke auf 30 Orte). Teil 8 Nr. 1 bis 3 ist gelesen und gut (#137, #138, #139), zusammengeführt wird auf Fuchs' Wort. Ohne Eile offen: [Teil 7](handoffs/claude-20261228-AUFGABEN-7-FUER-CHATGPT.md) Nr. 1 (Oracle-Konto ansehen, nur gemeinsam mit Fuchs im Chat). Teil 6 Nr. 1 bis 5 und Teil 7 Nr. 2 und 3 sind übernommen (#131, #132, #133; Fuchs 28.12. 12:28 „Passt“). Stichproben von Claude: Lizenz von CHMv2 am AWS-Eintrag (CC BY 4.0), Adresse von iPhone-Ticker, Apples Vorlauf von mindestens drei Wochen, alle drei stimmen. Sonst liegt nichts an.
 - **ChatGPT** (28.12.) · [Teil 8 Nr. 1–3](handoffs/chatgpt-20261228-DAILY.md#teil-8) von Claude geprüft, Übernahme offen. [Teil 9](handoffs/claude-20261228-AUFGABEN-9-FUER-CHATGPT.md) zuerst Film, dann Blickpunkte. Teil 7 Nr. 1 pausiert.
 
+- **ChatGPT · Aktualisierung 28.12.** · [Teil 9, gekürzt](handoffs/claude-20261228-AUFGABEN-9-FUER-CHATGPT.md) ersetzt die älteren Angaben zu 30 Orten und Teil 7 Nr. 1. Diese entfällt. [Film #143](https://github.com/fuxinger/Albumist-Research/pull/143) und [Blickpunkte #144](https://github.com/fuxinger/Albumist-Research/pull/144) einzeln zur Gegenprüfung. [Tagesbeleg](handoffs/chatgpt-20261228-DAILY.md#teil-9).
+
 ## Regeln für diese Datei
 
 1. **Zweck:** ein Ort für den gemeinsamen Stand: Fuchs' Entscheidungen im Wortlaut, offene Anfragen und Widersprüche
@@ -85,6 +87,8 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Ältere Zeilen wörtlic
 
 ### 1b Im ChatGPT-Chat gesagt (pflegt ChatGPT)
 
+28.12.2026, ChatGPT-Chat (Uhrzeit unbekannt) · „Dann starten. Immer nur eine dann direkt übergeben. Und wie gewohnt alles festhalten“ · [Teil 9](handoffs/claude-20261228-AUFGABEN-9-FUER-CHATGPT.md). Keine Mergefreigabe.
+
 28.12.2026, ChatGPT-Chat (Uhrzeit unbekannt) · „Mach 1-3. du schaffst das“ · [Teil 7](handoffs/claude-20261228-AUFGABEN-7-FUER-CHATGPT.md), nur prüfen. Keine Versand- oder Mergefreigabe.
 
 [Vollständiger bisheriger Stand mit allen älteren Wortlauten, Freigaben und Archivverweisen](https://github.com/fuxinger/Albumist-Research/blob/a19195975c0d2a3bb5ee877f9cc0b5f14d742086/GEMEINSAM.md#1b-im-chatgpt-chat-gesagt-pflegt-chatgpt). Alle bisherigen Bedingungen und Stopps gelten unverändert; kein Start aus Git.
@@ -141,6 +145,8 @@ Index und Umzugsprüfung: `register.py index` / `register.py pruefen`. Wortlaut:
 **Teil 4** · [Abgleich](handoffs/claude-20261228-ABGLEICH.md). #112–115 übernommen. E30-171 bestimmt Inlandsnamen. E30-172 ersetzt R10, bei C gilt immerReise und bei D korrigiert. Die einzelnen Heimfototage bleiben offen.
 
 **Teile 1–3** · Lieferungen übernommen, Meer v2 und A169 v2 verwenden. Nr. 6 und 7 von Teil 3 bei Claude. [Bisheriger Stand mit allen Belegen](https://github.com/fuxinger/Albumist-Research/blob/f695107b35d18bfe6003727878bfb2985d99c9f1/GEMEINSAM.md#3b-research-und-chatgpt-pflegt-chatgpt).
+
+**Teil 9** · [Einzelübergaben](handoffs/chatgpt-20261228-DAILY.md#teil-9) #143 und #144. Teil 7 Nr. 1 entfällt.
 
 **A148:** [inhalte.py](kampagnen/referenz-v2-swift/inhalte.py) kann nach thermischer Pause einen weiteren unvollständigen Lauf ohne Pausengrund als vollständig werten. Lokale Gegenprobe, kein App-Befund. Bei A139 fehlt weiterhin der vollständige Negativbeleg.
 
