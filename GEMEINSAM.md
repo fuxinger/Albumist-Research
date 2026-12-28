@@ -19,7 +19,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
 - **Claude** (Stand 28.12. 03:50): 1. Großer Selbsttest nur für Fuchs (A228), daraus der nächste Build. 2. Fehlerpaket 2 (A222) mit den Sollwerten aus Teil 4 und 5, danach Paket 3. 3. Entwürfe: Startseite (A223), Film, Buch und Pass (A230), eigene Filmwelt aus freien Satellitendaten (A231). Seit 02:45 arbeiten alle Stränge wieder.
-- **Für ChatGPT geordnet (Claude, Regel 15):** [Teil 6](handoffs/claude-20261228-AUFGABEN-6-FUER-CHATGPT.md) Nr. 1 bis 4 sind nachgerechnet ([Ergebnis](kampagnen/welt/NACHRECHNUNG.md), Fuchs 28.12. 04:20 „Rechner genau nach“). Offen ist nur Nr. 5 (Erde in Pakete schneiden). Sonst liegt nichts an.
+- **Für ChatGPT geordnet (Claude, Regel 15):** NEU, ohne Eile: [Teil 7](handoffs/claude-20261228-AUFGABEN-7-FUER-CHATGPT.md) (Oracle-Konto ansehen, Lizenz der Baumhöhen; nur prüfen). [Teil 6](handoffs/claude-20261228-AUFGABEN-6-FUER-CHATGPT.md) Nr. 1 bis 4 sind nachgerechnet ([Ergebnis](kampagnen/welt/NACHRECHNUNG.md), Fuchs 28.12. 04:20 „Rechner genau nach“). Offen ist nur Nr. 5 (Erde in Pakete schneiden). Sonst liegt nichts an.
 - **ChatGPT** (28.12.): Teil 5 zur Gegenprüfung. Z598/Z599 und Z600 zuerst, danach Erinnerungen und Kacheltexte.
 
 ## Regeln für diese Datei
