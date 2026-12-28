@@ -1,0 +1,222 @@
+{
+  "id": "Z12",
+  "fall": "Erst entfernen, dann vereinen",
+  "heimatland": "DE",
+  "fotos": [
+    {
+      "id": "f01",
+      "reise": "A",
+      "ort": "Paris",
+      "land": "FR",
+      "umstieg": false,
+      "tag": "2024-05-01"
+    },
+    {
+      "id": "f02",
+      "reise": "A",
+      "ort": "Paris",
+      "land": "FR",
+      "umstieg": false,
+      "tag": "2024-05-01"
+    },
+    {
+      "id": "f03",
+      "reise": "A",
+      "ort": "Paris",
+      "land": "FR",
+      "umstieg": false,
+      "tag": "2024-05-01"
+    },
+    {
+      "id": "f04",
+      "reise": "A",
+      "ort": "Lyon",
+      "land": "FR",
+      "umstieg": false,
+      "tag": "2024-05-02"
+    },
+    {
+      "id": "f05",
+      "reise": "A",
+      "ort": "Lyon",
+      "land": "FR",
+      "umstieg": false,
+      "tag": "2024-05-02"
+    },
+    {
+      "id": "f06",
+      "reise": "A",
+      "ort": "Lyon",
+      "land": "FR",
+      "umstieg": false,
+      "tag": "2024-05-02"
+    },
+    {
+      "id": "f07",
+      "reise": "B",
+      "ort": "Rom",
+      "land": "IT",
+      "umstieg": false,
+      "tag": "2024-05-04"
+    },
+    {
+      "id": "f08",
+      "reise": "B",
+      "ort": "Rom",
+      "land": "IT",
+      "umstieg": false,
+      "tag": "2024-05-04"
+    },
+    {
+      "id": "f09",
+      "reise": "B",
+      "ort": "Rom",
+      "land": "IT",
+      "umstieg": false,
+      "tag": "2024-05-04"
+    },
+    {
+      "id": "f10",
+      "reise": "B",
+      "ort": "Venedig",
+      "land": "IT",
+      "umstieg": false,
+      "tag": "2024-05-05"
+    },
+    {
+      "id": "f11",
+      "reise": "B",
+      "ort": "Venedig",
+      "land": "IT",
+      "umstieg": false,
+      "tag": "2024-05-05"
+    },
+    {
+      "id": "f12",
+      "reise": "B",
+      "ort": "Venedig",
+      "land": "IT",
+      "umstieg": false,
+      "tag": "2024-05-05"
+    }
+  ],
+  "aktionen": [
+    [
+      "entfernen",
+      "f07",
+      "f08",
+      "f09"
+    ],
+    [
+      "vereinen",
+      "A",
+      "B"
+    ]
+  ],
+  "soll": [
+    {
+      "reisen": {
+        "A": {
+          "fotos": 6,
+          "ids": [
+            "f01",
+            "f02",
+            "f03",
+            "f04",
+            "f05",
+            "f06"
+          ],
+          "von": "2024-05-01",
+          "bis": "2024-05-02",
+          "tage": 2,
+          "orte": [
+            "Lyon",
+            "Paris"
+          ],
+          "laender": [
+            "FR"
+          ]
+        },
+        "B": {
+          "fotos": 3,
+          "ids": [
+            "f10",
+            "f11",
+            "f12"
+          ],
+          "von": "2024-05-05",
+          "bis": "2024-05-05",
+          "tage": 1,
+          "orte": [
+            "Venedig"
+          ],
+          "laender": [
+            "IT"
+          ]
+        }
+      },
+      "reisepass": {
+        "FR": {
+          "fotos": 6,
+          "von": "2024-05-01",
+          "bis": "2024-05-02",
+          "tageMitFoto": 2,
+          "tageMitLuecke": 2
+        },
+        "IT": {
+          "fotos": 3,
+          "von": "2024-05-05",
+          "bis": "2024-05-05",
+          "tageMitFoto": 1,
+          "tageMitLuecke": 1
+        }
+      }
+    },
+    {
+      "reisen": {
+        "A": {
+          "fotos": 9,
+          "ids": [
+            "f01",
+            "f02",
+            "f03",
+            "f04",
+            "f05",
+            "f06",
+            "f10",
+            "f11",
+            "f12"
+          ],
+          "von": "2024-05-01",
+          "bis": "2024-05-05",
+          "tage": 5,
+          "orte": [
+            "Lyon",
+            "Paris",
+            "Venedig"
+          ],
+          "laender": [
+            "FR",
+            "IT"
+          ]
+        }
+      },
+      "reisepass": {
+        "FR": {
+          "fotos": 6,
+          "von": "2024-05-01",
+          "bis": "2024-05-02",
+          "tageMitFoto": 2,
+          "tageMitLuecke": 2
+        },
+        "IT": {
+          "fotos": 3,
+          "von": "2024-05-05",
+          "bis": "2024-05-05",
+          "tageMitFoto": 1,
+          "tageMitLuecke": 1
+        }
+      }
+    }
+  ]
+}
