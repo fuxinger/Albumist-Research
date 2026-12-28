@@ -10,7 +10,7 @@
 
 | Ursache | Beleg | Abhilfe | Wie sicher? |
 |---|---|---|---|
-| JavaScriptCore-Reservierung | [Apple DTS, Juni 2026](https://developer.apple.com/forums/thread/826325) und Kim § 6.6. iPhone SE 2, iOS 26.4 ca. 1 GB reserviert | Adresserweiterung half. Unter 26.6.1 nur noch 512 MB, Einbruch behoben | Apple und Messung |
+| JavaScriptCore-Reservierung | [Apple DTS, Juni 2026](https://developer.apple.com/forums/thread/826325) und Kim § 6.6. iPhone SE 2, iOS 26.4 ca. 1 GB reserviert | Adresserweiterung half in der Messung eines Entwicklers (859 MB gegen 1,17 GB), Apples Ingenieur bestätigte das nicht. Unter 26.6.1 nur noch 512 MB, Einbruch behoben | Fehler von Apple bestätigt, Abhilfe nur gemessen |
 | Vision | [OCR, 20.03.2023](https://stackoverflow.com/questions/75792122), iOS 15.6, ca. +25 MB pro Bild. Gesichtssuche ohne passenden Fund | Autorelease-Pool half dort nicht. Bildumwandlung separat messen (Vorschlag) | Einzelbericht, Ursache offen |
 | Core ML | [A13, Dez. 2022](https://developer.apple.com/forums/thread/721756), iOS 16.1.2, GPU-Spitze über 2 GB | CPU allein ca. 750 MB | Gemessen, modellspezifisch |
 | Core Image | [Apple, WWDC 2020](https://developer.apple.com/videos/play/wwdc2020/10008/), Aufwand pro CIContext, keine iOS-Version genannt | Kontext wiederverwenden, bei Bildfolgen `cacheIntermediates: false` testen | Apple, kein Lecknachweis |
