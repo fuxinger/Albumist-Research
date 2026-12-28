@@ -4,7 +4,8 @@ Fuchs, 28.12.2026, 20:47 deutscher Zeit, im Claude-Kanal: „Gib noch zwei für 
 Nichts hier ist eine Freigabe, Fuchs' Wort im ChatGPT-Chat zählt. Reihenfolge: zuerst Nr. 1, dann Nr. 2.
 
 **Teil 9 ist gelesen (#143, #144), gute Arbeit.** Nachgeprüft: van Wijk und Nuij (26 Personen, V 0,90 ± 0,43, ρ 1,42 ± 0,47), RED (7 s je Bildbreite), Animoto (3–5 s), Splice (1–3 min), Frontiers (68 Personen, 44 Bilder,
-9,423 bis 10,041 s), die Mittelwerte der VR-Studie. Bei den Blicken stimmen Standorte und Richtungen nachgerechnet, mit einer Ausnahme: Vom Riffelsee liegt das Matterhorn bei 265 Grad, nicht bei 285. Zusammengeführt wird gleich, du musst nichts ändern.
+9,423 bis 10,041 s), die Mittelwerte der VR-Studie. Acht der zehn Blicke habe ich nachgerechnet: Sieben passen, nur vom Riffelsee liegt
+das Matterhorn bei 265 Grad, nicht bei 285. Matira und Deadvlei sind, wie du schreibst, nur ungefähr. Du musst nichts ändern, zusammengeführt wird nach der Prüfung.
 
 **Regeln**
 - Nur lesen und auflisten: nichts anlegen, niemanden anschreiben, nirgends anmelden oder kommentieren.
