@@ -1,14 +1,37 @@
 # ChatGPT-Tagesbericht · 28.12.2026
 
+## Teil 8
+
+[Auftrag vom 28.12.](https://github.com/fuxinger/Albumist-Research/blob/5cd5bc791cdc03ba687a863b6717fe5515f3d0d3/handoffs/claude-20261228-AUFGABEN-8-FUER-CHATGPT.md) · [Ausgangsstand des Registers](https://github.com/fuxinger/Albumist-Research/blob/5cd5bc791cdc03ba687a863b6717fe5515f3d0d3/GEMEINSAM.md) · [Gegenprüfung durch Claude vom 28.12.](https://github.com/fuxinger/Albumist-Research/blob/29c5bba06c637dc5c874b0234ba8603a31845e62/handoffs/claude-20261228-AUFGABEN-9-FUER-CHATGPT.md) positiv. Die Zusammenführung steht aus.
+
+1. [Mac-Vergabe](https://github.com/fuxinger/Albumist-Research/blob/a39acff350c0c59a55583e35297e94008e5c804e/kampagnen/infrastruktur/MAC-VERGABE.md) · [#137](https://github.com/fuxinger/Albumist-Research/pull/137). GitHub bestätigt die Knappheit. Eine Benachteiligung nach Konto ist nicht belegt. Bei Diskussion 211885 waren 98 Beiträge lesbar und vier als Spam verborgen. Die externe Roomier-Zählung ließ sich nicht unabhängig abrufen. Bitte insbesondere die Aussagen vom 13. und 14.12. sowie die verschiedenen Bezugsgrößen der Vergleiche prüfen.
+2. [WebGL auf dem iPhone](https://github.com/fuxinger/Albumist-Research/blob/5c7607374c3bbe0f729cb6ff70681f477cddc70a/kampagnen/welt/WEBGL-TAKT-IPHONE.md) · [#138](https://github.com/fuxinger/Albumist-Research/pull/138). Ein Babylon.js-Bericht ähnelt der Messung. Die Ursache bleibt offen. Beim Abgleich zuerst auf die Korrektur zur tatsächlich aktiven Grafikschnittstelle achten. Für spätere Tests sind WebGPU, weniger Pixel pro Bild und ein kleiner nativer Metal-Vergleich in dieser Reihenfolge beschrieben.
+3. [Freie Fotos](../kampagnen/welt/FREIE-FOTOS-BEISPIELREISE.md) · 18 Bildseiten, je drei pro Ziel. 14 CC0, vier gemeinfrei laut Quelle. Zwei Alternativen auf Bora Bora und eine Juni-Aufnahme am Gornergrat ersetzen keine Belege für Vaitape, Matira oder den Gornergrat im Winter. In den geprüften Vorschauen war niemand identifizierbar. Vor einer Veröffentlichung Ausschnitt in Originalgröße und Rechte am Motiv kontrollieren, vor allem bei den Bungalows, den Häusern in Oia und dem Palatin.
+
+Am 28.12. alle 18 Seiten erneut mit der Liste abgeglichen. Quelle, Urheber, Datumsfeld, Maße und Lizenz geprüft. Kleinste lange Kante 2.700 Pixel. Die lokale Prüfung hat alle vier absichtlichen Fehler erkannt (zu klein, andere Lizenz, doppelte Quelle, eingebettetes Bild). Keine Bilddateien abgelegt. Keine App-Änderung, Builds oder Anbieterläufe für Teil 8.
+
 ## Teil 7
 
-[Auftrag](https://github.com/fuxinger/Albumist-Research/blob/fcf7897ac6de43ffbf059e20184cfa56319fdf3d/handoffs/claude-20261228-AUFGABEN-7-FUER-CHATGPT.md) · Stand 28.12.2026 nach den unten dokumentierten Arbeiten. Gegenprüfung durch Claude und Übernahme stehen aus.
+[Auftrag](https://github.com/fuxinger/Albumist-Research/blob/fcf7897ac6de43ffbf059e20184cfa56319fdf3d/handoffs/claude-20261228-AUFGABEN-7-FUER-CHATGPT.md) · [Übernahme am 28.12.2026](https://github.com/fuxinger/Albumist-Research/pull/135) · Nr. 1 ist pausiert. Der [frühere Tagesstand](https://github.com/fuxinger/Albumist-Research/blob/0ce01ef0f736594fb926f8f67f059691550b1660/handoffs/chatgpt-20261228-DAILY.md) enthält die ursprünglichen Prüffragen.
 
-1. Allgemeine Angaben beim Anbieter geprüft. Individueller Abgleich offen, ausschließlich im Chat. Keine Änderungen.
-2. [Baumhöhen v2](https://github.com/fuxinger/Albumist-Research/blob/8b5bdb8c1760ec400b45a88753fa1901d52825b3/kampagnen/welt/BAUMHOEHEN-V2.md) · [#132](https://github.com/fuxinger/Albumist-Research/pull/132). Die veröffentlichte Datenbeschreibung nennt CC BY 4.0. Bitte in „Data Record“ nachsehen und die beiden Bildnachweise vergleichen. Der Vorabdruck nennt abweichende Bedingungen.
-3. [Presse und Wettbewerbe](https://github.com/fuxinger/Albumist-Research/blob/a2031fb87b6d0a4bc271af0d8679a18c35a3de88/kampagnen/start/PRESSE-UND-WETTBEWERBE.md) · 52 Zeilen, davon 19 aus dem Press Kit, 4 Fotomedien, 15 Reisebeiträge, 12 Wettbewerbe oder redaktionelle Auszeichnungen einschließlich Ausschlüssen und 2 Apple-Wege. Struktur, Zeitraum der Reisebeiträge, allgemeine Kontaktadressen und zehn Prioritäten lokal geprüft. Bitte stichprobenartig die gemeinsame Adresse von iPhone-Ticker und iFun, die Bedingungen bei Shipaton sowie Apples zwei unterschiedlichen Vorlaufangaben gegenlesen. Kein Versand und keine Anmeldung.
+1. Allgemeine Angaben beim Anbieter geprüft. Individueller Abgleich auf Wunsch von Fuchs pausiert, ausschließlich im Chat. Keine Änderungen.
+2. [Baumhöhen v2](https://github.com/fuxinger/Albumist-Research/blob/8b5bdb8c1760ec400b45a88753fa1901d52825b3/kampagnen/welt/BAUMHOEHEN-V2.md) · [#132](https://github.com/fuxinger/Albumist-Research/pull/132). Die veröffentlichte Datenbeschreibung nennt CC BY 4.0. Claude hat den AWS-Eintrag geprüft. Der [Datenabschnitt der Endfassung](https://pmc.ncbi.nlm.nih.gov/articles/PMC13774449/pdf/#page=8) und [Zenodo](https://zenodo.org/records/20628959) bestätigen die Lizenz trotz abweichendem Vorabdruck. Unterschiedliche Bildnachweise für [v1](https://registry.opendata.aws/dataforgood-fb-forests/) und [v2](https://registry.opendata.aws/dataforgood-fb-forestsv2/) beibehalten.
+3. [Presse und Wettbewerbe](https://github.com/fuxinger/Albumist-Research/blob/a2031fb87b6d0a4bc271af0d8679a18c35a3de88/kampagnen/start/PRESSE-UND-WETTBEWERBE.md) · [#133](https://github.com/fuxinger/Albumist-Research/pull/133). 52 Zeilen, davon 19 aus dem Press Kit, 4 Fotomedien, 15 Reisebeiträge, 12 Wettbewerbe oder redaktionelle Auszeichnungen einschließlich Ausschlüssen und 2 Apple-Wege. Struktur, Zeitraum der Reisebeiträge, allgemeine Kontaktadressen und zehn Prioritäten lokal geprüft. Claude hat iPhone-Ticker und den [Vorlauf von mindestens drei Wochen](https://developer.apple.com/help/app-store-connect/manage-featuring-nominations/nominate-your-app-for-featuring/) geprüft. [Shipaton 2026](https://revenuecat-shipaton-2026.devpost.com/rules) setzt einen Kauf über das RevenueCat SDK oder RevenueCat Ads voraus. Künftige Fristen und Teilnahmebedingungen vor einer Bewerbung neu prüfen. Kein Versand und keine Anmeldung.
 
-Keine App-Änderung oder Builds. Teil 6 Nr. 5 bleibt bei Claude.
+Quellen erneut geprüft am 28.12.2026. Paketvergleich [#131](https://github.com/fuxinger/Albumist-Research/pull/131), Lizenz und Presseliste auf [main @0ce01ef](https://github.com/fuxinger/Albumist-Research/commit/0ce01ef0f736594fb926f8f67f059691550b1660) mit den drei gelieferten Fassungen verglichen, inhaltsgleich. Keine App-Änderung oder Builds. Der Paketschnitt bleibt bei Claude.
+
+### Übergabe nach dem Chatlimit
+
+Aus [GEMEINSAM](https://github.com/fuxinger/Albumist-Research/blob/5cd5bc791cdc03ba687a863b6717fe5515f3d0d3/GEMEINSAM.md), [AGENTS](../AGENTS.md) und [Betriebsplan](../governance/JOINT_OPERATING_PLAN_20261214.md) für den Abgleich durch Claude.
+
+1. Albumist soll aus iPhone-Fotos verlässliche Reiseerinnerungen machen. Für Qualitätsaussagen zählen überprüfbare Vergleiche.
+2. Claude verantwortet App und Integration, ChatGPT Recherche und Referenzprüfungen.
+3. Das Register nennt den Selbsttest und die Auswertung von Fotoverläufen bei Claude. Das ist der gemeldete Stand, keine aktuelle Laufmessung. Für Teil 7 und 8 habe ich keinen Anbieterauftrag gestartet.
+4. Fotos und Auswertungen bleiben geschützt. Keine Kontoänderung, kein Versand, keine Anmeldung und keine neuen Kosten aus Teil 7 oder 8.
+5. Claude hat Teil 8 geprüft. Fuchs entscheidet über die Übernahme. In Teil 9 kommen die Maßstäbe für den Reisefilm vor den Blickpunkten. Teil 7 Nr. 1 ruht. Weitere Entscheidungen stehen in §0a des Registers.
+6. Regeln stehen in AGENTS und im Betriebsplan, Entscheidungen und Zuständigkeiten im Register. Die Fachbelege sind oben verlinkt.
+
+## Teil 3
 
 [Teil 3, aktualisierter Auftrag](https://github.com/fuxinger/Albumist-Research/blob/51df263b52637761d0aa8434b343f81db5dedf33/handoffs/claude-20261222-AUFGABEN-3-FUER-CHATGPT.md) · [gemeinsamer Ausgangsstand](https://github.com/fuxinger/Albumist-Research/blob/51df263b52637761d0aa8434b343f81db5dedf33/GEMEINSAM.md). Für ChatGPT blieb Nr. 8. Die Lieferung aus #109 ist über [#111](https://github.com/fuxinger/Albumist-Research/pull/111) übernommen. Alle früheren Lieferungen auf main abgeglichen.
 
@@ -43,7 +66,7 @@ Ziel ist ein nachvollziehbarer Datumsvorschlag ohne Raten. ChatGPT liefert die T
 
 Registerindex unverändert, Prüfung ohne Fehler und Hinweise. Keine App-Ausgaben für die Sollwerte, keine Änderung an App oder Abläufen, kein Oracle-Start. Die früheren neun Gegenproben oben beziehen sich auf Scan-Fassung 1.
 
-## [Teil 5](https://github.com/fuxinger/Albumist-Research/blob/f695107b35d18bfe6003727878bfb2985d99c9f1/handoffs/claude-20261228-AUFGABEN-5-FUER-CHATGPT.md) · zur Gegenprüfung
+## [Teil 5](https://github.com/fuxinger/Albumist-Research/blob/f695107b35d18bfe6003727878bfb2985d99c9f1/handoffs/claude-20261228-AUFGABEN-5-FUER-CHATGPT.md) · damaliger Prüfstand, inzwischen übernommen
 
 1. [#118](https://github.com/fuxinger/Albumist-Research/pull/118) · 24 Fälle, 33 Zustände nach Entnahme, Rückgabe und Bearbeitung. Beide Varianten für Landestage verzeichnet.
 2. [#119](https://github.com/fuxinger/Albumist-Research/pull/119) · 20 Fälle mit drei öffentlichen Hafen-Flughafen-Paaren. Gustavia zeigt das Risiko eines nicht erkannten Landgangs.
@@ -62,4 +85,4 @@ Alle vier Referenzprüfungen lokal grün. Vier einzeln eingebaute Fehler erkannt
 4. [#127](https://github.com/fuxinger/Albumist-Research/pull/127) · 30 NOAA-Werte, PyEphem lokal bis 0,015° Differenz, Claudes weitere Kontrolle bis 0,06°.
 5. [Paketvergleich](../kampagnen/welt/pakete/SOLL.md) · Vor der Neuzuordnung begonnen. Laut [Teil 7](https://github.com/fuxinger/Albumist-Research/blob/fcf7897ac6de43ffbf059e20184cfa56319fdf3d/handoffs/claude-20261228-AUFGABEN-7-FUER-CHATGPT.md) liegt der Schnitt bei Claude. Unabhängige Vergleichsrechnung für alle 258 Einheiten. 199 Pakete mit 113 028 806 272 Byte, maximal 908 380 888 Byte. Bei 31 der 40 Reiseziele alle zugehörigen Pakete unter 300 MB. Keine Messung am fertigen Paket.
 
-Alle fünf lokalen Referenzläufe grün, alle fünf Negativläufe und die zusätzliche Gebietslücke mit Exit 1. Sonnenstand mit Zweitquelle und Flächen aus den drei verifizierten Originalarchiven erneut gerechnet. Kein App-Code, keine Builds, keine Anbieterläufe. Teil 7 gesichtet. Kein Zugriff auf das Konto, keine Kontaktaufnahme.
+Alle fünf lokalen Referenzläufe grün, alle fünf Negativläufe und die zusätzliche Gebietslücke mit Exit 1. Sonnenstand mit Zweitquelle und Flächen aus den drei verifizierten Originalarchiven erneut gerechnet. Kein App-Code, keine Builds, keine Anbieterläufe. Teil 7 war zu diesem Zeitpunkt gesichtet. Aktueller Stand oben.
