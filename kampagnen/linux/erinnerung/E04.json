@@ -1,0 +1,53 @@
+{
+  "id": "E04",
+  "fall": "Gemeinsame Woche über den Jahreswechsel",
+  "telefonzone": "Europe/Berlin",
+  "aufnahmen": {
+    "A": [
+      "2024-12-31T12:00:00+00:00"
+    ],
+    "B": [
+      "2024-01-01T12:00:00+00:00"
+    ]
+  },
+  "aktionen": [],
+  "jahre": [
+    2027,
+    2028,
+    2029
+  ],
+  "soll": [
+    {
+      "reise": "B",
+      "datum": "2027-01-01",
+      "uhr": "09:00",
+      "anzahl": 1
+    },
+    {
+      "reise": "A",
+      "datum": "2027-12-31",
+      "uhr": "09:00",
+      "anzahl": 1
+    },
+    {
+      "reise": "A",
+      "datum": "2028-12-31",
+      "uhr": "09:00",
+      "anzahl": 1
+    },
+    {
+      "reise": "B",
+      "datum": "2029-01-01",
+      "uhr": "09:00",
+      "anzahl": 1
+    },
+    {
+      "reise": "A",
+      "datum": "2029-12-31",
+      "uhr": "09:00",
+      "anzahl": 1
+    }
+  ],
+  "gesamt": 5,
+  "offen": "Früherer Termin der ISO-Woche gewinnt"
+}

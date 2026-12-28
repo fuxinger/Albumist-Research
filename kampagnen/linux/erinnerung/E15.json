@@ -1,0 +1,32 @@
+{
+  "id": "E15",
+  "fall": "Abwahl vor Zusammenlegung",
+  "telefonzone": "Europe/Berlin",
+  "aufnahmen": {
+    "A": [
+      "2024-06-01T12:00:00+00:00"
+    ],
+    "B": [
+      "2024-06-18T12:00:00+00:00"
+    ]
+  },
+  "aktionen": [
+    [
+      "aus",
+      "B"
+    ],
+    [
+      "verbinden",
+      "A",
+      "B"
+    ]
+  ],
+  "jahre": [
+    2027,
+    2028,
+    2029
+  ],
+  "soll": [],
+  "gesamt": 0,
+  "offen": "Ganze vereinte Reise schützen"
+}

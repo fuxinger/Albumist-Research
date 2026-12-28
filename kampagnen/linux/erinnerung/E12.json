@@ -1,0 +1,46 @@
+{
+  "id": "E12",
+  "fall": "Abgewählt, in derselben Woche andere Reise",
+  "telefonzone": "Europe/Berlin",
+  "aufnahmen": {
+    "A": [
+      "2024-05-03T12:00:00+00:00"
+    ],
+    "B": [
+      "2024-05-04T12:00:00+00:00"
+    ]
+  },
+  "aktionen": [
+    [
+      "aus",
+      "A"
+    ]
+  ],
+  "jahre": [
+    2027,
+    2028,
+    2029
+  ],
+  "soll": [
+    {
+      "reise": "B",
+      "datum": "2027-05-04",
+      "uhr": "09:00",
+      "anzahl": 1
+    },
+    {
+      "reise": "B",
+      "datum": "2028-05-04",
+      "uhr": "09:00",
+      "anzahl": 1
+    },
+    {
+      "reise": "B",
+      "datum": "2029-05-04",
+      "uhr": "09:00",
+      "anzahl": 1
+    }
+  ],
+  "gesamt": 3,
+  "offen": ""
+}

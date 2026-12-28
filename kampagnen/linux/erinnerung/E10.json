@@ -1,0 +1,44 @@
+{
+  "id": "E10",
+  "fall": "Drei Reisen in derselben Maiwoche",
+  "telefonzone": "Europe/Berlin",
+  "aufnahmen": {
+    "A": [
+      "2021-05-03T09:00:00+00:00"
+    ],
+    "B": [
+      "2022-05-04T09:00:00+00:00"
+    ],
+    "C": [
+      "2023-05-05T09:00:00+00:00"
+    ]
+  },
+  "aktionen": [],
+  "jahre": [
+    2027,
+    2028,
+    2029
+  ],
+  "soll": [
+    {
+      "reise": "A",
+      "datum": "2027-05-03",
+      "uhr": "09:00",
+      "anzahl": 1
+    },
+    {
+      "reise": "B",
+      "datum": "2028-05-04",
+      "uhr": "09:00",
+      "anzahl": 1
+    },
+    {
+      "reise": "C",
+      "datum": "2029-05-05",
+      "uhr": "09:00",
+      "anzahl": 1
+    }
+  ],
+  "gesamt": 3,
+  "offen": "Rotation, zuerst die älteste Reise"
+}
