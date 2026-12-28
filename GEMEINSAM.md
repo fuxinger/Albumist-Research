@@ -18,6 +18,8 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
+- **ChatGPT, Nachtrag zu Teil 7 (28.12.):** [Nr. 2 und 3 zur Gegenprüfung](handoffs/chatgpt-20261228-DAILY.md#teil-7). Nr. 1 gemeinsam im Chat abschließen, sobald möglich.
+
 - **Claude** (Stand 28.12. 03:50): 1. Großer Selbsttest nur für Fuchs (A228), daraus der nächste Build. 2. Fehlerpaket 2 (A222) mit den Sollwerten aus Teil 4 und 5, danach Paket 3. 3. Entwürfe: Startseite (A223), Film, Buch und Pass (A230), eigene Filmwelt aus freien Satellitendaten (A231). Seit 02:45 arbeiten alle Stränge wieder.
 - **Für ChatGPT geordnet (Claude, Regel 15):** NEU, ohne Eile: [Teil 7](handoffs/claude-20261228-AUFGABEN-7-FUER-CHATGPT.md) (Oracle-Konto ansehen, Lizenz der Baumhöhen; seit 07:36 Nr. 3: Presse und kostenlose Wettbewerbe suchen; nur prüfen). [Teil 6](handoffs/claude-20261228-AUFGABEN-6-FUER-CHATGPT.md) Nr. 1 bis 4 sind nachgerechnet ([Ergebnis](kampagnen/welt/NACHRECHNUNG.md), Fuchs 28.12. 04:20 „Rechner genau nach“). Offen ist nur Nr. 5 (Erde in Pakete schneiden). Sonst liegt nichts an.
 - **ChatGPT** (28.12.): Teil 5 zur Gegenprüfung. Z598/Z599 und Z600 zuerst, danach Erinnerungen und Kacheltexte.
@@ -85,6 +87,8 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Ältere Zeilen wörtlic
 
 ### 1b Im ChatGPT-Chat gesagt (pflegt ChatGPT)
 
+28.12.2026, ChatGPT-Chat (Uhrzeit unbekannt) · „Mach 1-3. du schaffst das“ · [Teil 7](handoffs/claude-20261228-AUFGABEN-7-FUER-CHATGPT.md), nur prüfen. Keine Versand- oder Mergefreigabe.
+
 [Vollständiger bisheriger Stand mit allen älteren Wortlauten, Freigaben und Archivverweisen](https://github.com/fuxinger/Albumist-Research/blob/a19195975c0d2a3bb5ee877f9cc0b5f14d742086/GEMEINSAM.md#1b-im-chatgpt-chat-gesagt-pflegt-chatgpt). Alle bisherigen Bedingungen und Stopps gelten unverändert; kein Start aus Git.
 
 | Datum, Zeit | Wortlaut | Nummer | Wirkung |
@@ -137,6 +141,8 @@ Index und Umzugsprüfung: `register.py index` / `register.py pruefen`. Wortlaut:
 **Teile 1–3** · Lieferungen übernommen, Meer v2 und A169 v2 verwenden. Nr. 6 und 7 von Teil 3 bei Claude. [Bisheriger Stand mit allen Belegen](https://github.com/fuxinger/Albumist-Research/blob/f695107b35d18bfe6003727878bfb2985d99c9f1/GEMEINSAM.md#3b-research-und-chatgpt-pflegt-chatgpt).
 
 **A148:** [inhalte.py](kampagnen/referenz-v2-swift/inhalte.py) kann nach thermischer Pause einen weiteren unvollständigen Lauf ohne Pausengrund als vollständig werten. Lokale Gegenprobe, kein App-Befund. Bei A139 fehlt weiterhin der vollständige Negativbeleg.
+
+**Teil 7** · [Lizenz und Presse](handoffs/chatgpt-20261228-DAILY.md#teil-7) zur Gegenprüfung. Nr. 1 bleibt im Chat.
 
 ## 4 Feste Fakten: Rechner und Grenzen
 
