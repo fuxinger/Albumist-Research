@@ -1,0 +1,63 @@
+name: A231 Werkstatt
+
+# A231 (Fuchs 28.12.2026, E30-175): Entwürfe für eine eigene Filmwelt aus freien Satellitendaten. Holt freie Daten und rechnet Bilder
+# auf kostenlosen Linux-Rechnern, in Teilen nebeneinander. Startet nur, wenn sich auftrag.json auf dem Zweig des Strangs ändert.
+# Keine Schlüssel, keine privaten Fotos oder Orte.
+on:
+  push:
+    branches: ['claude/project-thread-151xir']
+    paths: ['research/a231/auftrag.json']
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+    working-directory: research/a231
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    outputs:
+      teile: ${{ steps.plan.outputs.teile }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: plan
+        run: python3 -c 'import json; print("teile=" + json.dumps(json.load(open("auftrag.json"))["teile"]))' >> "$GITHUB_OUTPUT"
+  teil:
+    needs: plan
+    name: ${{ matrix.teil.name }}
+    runs-on: ${{ matrix.teil.auf }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        teil: ${{ fromJSON(needs.plan.outputs.teile) }}
+    env:
+      ARG: ${{ matrix.teil.arg }}
+      SKRIPT: ${{ matrix.teil.skript }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Pakete
+        run: |
+          python3 -m venv "$RUNNER_TEMP/v"
+          "$RUNNER_TEMP/v/bin/pip" install -q -r pakete.txt
+      - name: Arbeiten
+        run: |
+          mkdir -p aus
+          export PATH="$RUNNER_TEMP/v/bin:$PATH"
+          case "$SKRIPT" in *.py) python3 "$SKRIPT" $ARG;; *.sh) bash "$SKRIPT" $ARG;; *) echo "unbekannt: $SKRIPT"; exit 1;; esac
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: ${{ matrix.teil.name }}
+          path: research/a231/aus/
+          retention-days: 14
+          compression-level: 1
