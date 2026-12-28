@@ -8,5 +8,6 @@ den Mac nicht, und niemand sieht sie an.
 - `auftrag.json` nennt nur Stücknummern, wie viele Macs zugleich, das Schloss und das Ende (UTC). Eine Änderung startet `a227-mac.yml`.
 - `laden.py` holt Byte-Bereiche aus einem Archiv und nennt die Bilder nur noch nach Nummern.
 - `mac_antworten.swift` fragt Apples Bilderkennung dasselbe wie die App. `groesse.tsv`: 140 freie Bilder (Open Images) für den Vergleich der Bildgröße.
+- `eigene.enc`: 120 selbst gezeichnete Sprüche, Grüße und erfundene Bildschirmfotos, verschlüsselt, weil in diesem Repository keine Bilder liegen sollen.
 - Ergebnisse verschlüsselt mit `schluessel-oeffentlich.txt`; der geheime Teil liegt auf dem Projektlaufwerk.
 - Tests: `python3 -m unittest` in diesem Ordner (ohne Netz).

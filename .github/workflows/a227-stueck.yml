@@ -138,6 +138,19 @@ jobs:
           lesart=$(cat lesart 2>/dev/null || python3 -c 'import json; print(json.load(open("'"$GITHUB_WORKSPACE"'/research/a227/auftrag.json")).get("lesart", 0))')
           [ "$lesart" != -1 ] || { echo "Text geht auf diesem Mac nicht"; exit 0; }
           ./mac_antworten text bilder "erg/stueck-$STUECK.jsonl" 2 "$lesart" 780
+      - name: Eigene Sprüche und Grußkarten
+        if: ${{ !cancelled() && steps.bilder.outcome != 'skipped' }}
+        continue-on-error: true
+        timeout-minutes: 5
+        run: |
+          # 120 selbst gezeichnete Bilder (eigene.enc); der Schlüssel steht im Auftrag, nur wenn sie in diesem Stück mitlaufen sollen
+          cd "$RUNNER_TEMP"
+          python3 -c 'import json; print(json.load(open("auftrag.json")).get("eigene", ""))' > e; read -r K IV < e || true; rm e
+          [ -n "$K" ] || { echo "nicht in diesem Stück"; exit 0; }
+          mkdir -p eigene
+          openssl enc -d -aes-256-cbc -K "$K" -iv "$IV" -in "$GITHUB_WORKSPACE/research/a227/eigene.enc" | tar xz -C eigene
+          ./mac_antworten bilder eigene erg/eigene.jsonl 3
+          ./mac_antworten text eigene erg/eigene.jsonl 2 3 120
       - name: Vergleich der Bildgröße mit freien Bildern
         if: ${{ !cancelled() && steps.bilder.outcome != 'skipped' && inputs.stueck == '0' }}
         continue-on-error: true
