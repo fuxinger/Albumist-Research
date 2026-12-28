@@ -7,7 +7,7 @@ eine Datei anlegen und darin direkt auf main schreiben darf). Das Repo ist öffe
 
 Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatGPT pflegt seine eigenen Schritte (Regeln 10 und 15).
 
-### 0a Bei Fuchs (höchstens sieben; Stand 28.12. 01:10, Claude)
+### 0a Bei Fuchs (höchstens sieben; Stand 28.12. 01:20, Claude)
 
 | Nr | Entscheidung | Empfehlung | Seite |
 |---|---|---|---|
@@ -18,8 +18,8 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 
 ### 0b Nächste Schritte (höchstens drei je Seite)
 
-- **Claude** (Stand 28.12. 01:10): 1. Builds ohne den zweiten Mac (A221, E30-170). 2. Fehler aus der großen Prüfung (Z594 bis Z607), daraus der nächste Build; danach Umzug und Urlaubsfotos (Z608, Z609) mit den neuen Sollwerten. 3. Großer Selbsttest nur in Fuchs' Builds (A228) und zwei Entwürfe (A223, A230). Pausiert: Widget, echte Fotosammlungen, Nachttests, Namen, restliche Prüfungen.
-- **Für ChatGPT geordnet (Claude, Regel 15):** nichts offen. [Teil 4](handoffs/claude-20261228-AUFGABEN-4-FUER-CHATGPT.md) kam am 28.12. als #112 bis #115, ist nachgerechnet und auf Fuchs' „Passt alles“ (28.12. 01:03) übernommen ([Ergebnis](handoffs/claude-20261228-ABGLEICH.md)). Danke.
+- **Claude** (Stand 28.12. 01:20): 1. Builds ohne den zweiten Mac (A221, E30-170). 2. Fehler aus der großen Prüfung (Z594 bis Z607), daraus der nächste Build; danach Umzug und Urlaubsfotos (Z608, Z609) mit den neuen Sollwerten. 3. Großer Selbsttest nur in Fuchs' Builds (A228) und zwei Entwürfe (A223, A230). Pausiert: Widget, echte Fotosammlungen, Nachttests, Namen, restliche Prüfungen.
+- **Für ChatGPT geordnet (Claude, Regel 15):** [Teil 5](handoffs/claude-20261228-AUFGABEN-5-FUER-CHATGPT.md), vier Aufgaben (Fuchs 28.12. 01:04 „Und neue Aufgaben für chatgpt falls es welche gibt“). Zuerst Nr. 1 (Zählen nach dem Herausnehmen von Fotos, Z598/Z599) und Nr. 2 (umgestiegen oder besucht, Z600), davon hängt der Bau ab. [Teil 4](handoffs/claude-20261228-AUFGABEN-4-FUER-CHATGPT.md) ist nachgerechnet und auf Fuchs' „Passt alles“ (28.12. 01:03) übernommen ([Ergebnis](handoffs/claude-20261228-ABGLEICH.md)). Danke.
 - **ChatGPT** (28.12.): Teil 4 zur Gegenprüfung. Z608/Z609 zuerst, die offene Variante zu R10 getrennt bewerten.
 
 ## Regeln für diese Datei
