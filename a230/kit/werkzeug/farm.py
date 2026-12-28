@@ -4,7 +4,7 @@
 Der Ordner liegt neben kit/ (also ../kit/buch.js). Er wird samt kit/ in das öffentliche Repo gelegt: nur eigene Zeichnungen, freie Daten, CC0-Fotos.
 Es läuft immer nur ein Auftrag; weitere warten hier in der Schlange. Ergebnis: Bilder ohne Ton, fast verlustfrei."""
 import sys,os,json,subprocess as sp,time,fcntl,io,zipfile,argparse,shutil
-a=argparse.ArgumentParser(); [a.add_argument(x) for x in('ordner','seite')]; a.add_argument('von',type=float); a.add_argument('bis',type=float); a.add_argument('ziel'); a.add_argument('--fps',type=float,default=30); a.add_argument('--proben',type=int,default=4); a.add_argument('--dpr',type=float,default=2); a.add_argument('--b',type=int,default=402); a.add_argument('--h',type=int,default=874); a.add_argument('--jobs',type=int,default=8); A=a.parse_args()
+a=argparse.ArgumentParser(); [a.add_argument(x) for x in('ordner','seite')]; a.add_argument('von',type=float); a.add_argument('bis',type=float); a.add_argument('ziel'); a.add_argument('--fps',type=float,default=30); a.add_argument('--proben',type=int,default=4); a.add_argument('--dpr',type=float,default=1.5); a.add_argument('--b',type=int,default=402); a.add_argument('--h',type=int,default=874); a.add_argument('--jobs',type=int,default=8); A=a.parse_args()
 REPO='/home/user/albumist-research'; Z='claude/project-thread-ymmeb7'; API='repos/fuxinger/albumist-research'; n=os.path.basename(os.path.abspath(A.ordner)); lauf=lambda c,**k:sp.run(c,shell=isinstance(c,str),capture_output=True,text=True,**k)
 def gh(p,roh=False):
     for i in range(5):
@@ -15,13 +15,13 @@ def gh(p,roh=False):
 t0=time.time(); L=open('/tmp/h/farm.lock','w'); fcntl.flock(L,fcntl.LOCK_EX); w=time.time()-t0
 if w>2: print(f'{w:.0f} s in der Schlange gewartet',flush=True)
 t0=time.time(); d=REPO+'/a230'; os.makedirs(d,exist_ok=True)
-AUS=('.onnx','.mp4','.wav','.m4a','.log','.pyc','.zip','.tar'); WEG={'bilder','stills','tmp','__pycache__','node_modules','.git'}
+AUS=('.onnx','.mp4','.wav','.m4a','.log','.pyc','.zip','.tar'); WEG={'bilder','stills','tmp','b','ablauf-quelle','__pycache__','node_modules','.git'}
 def spiegel(q,z):
     da=set()
     for o,ds,fs in os.walk(q):
         ds[:]=[x for x in ds if x not in WEG]
         for f in fs:
-            if f.endswith(AUS): continue
+            if f.endswith(AUS) or f.startswith(('ablauf.jpg','ablauf.html','ablauf.py','seite.md')): continue
             v=os.path.join(o,f); r=os.path.relpath(v,q); w=os.path.join(z,r); da.add(r); os.makedirs(os.path.dirname(w),exist_ok=True)
             if not os.path.exists(w) or os.path.getsize(w)!=os.path.getsize(v) or os.path.getmtime(v)>os.path.getmtime(w): shutil.copy(v,w)
     for o,ds,fs in os.walk(z):
@@ -42,7 +42,7 @@ for i in range(4):
     time.sleep(2**(i+1))
 else: sys.exit('push: '+r.stderr)
 sha=lauf(['git','-C',REPO,'rev-parse','HEAD']).stdout.strip(); print('gepusht nach',round(time.time()-t0),'s',flush=True); id=None
-while time.time()-t0<1500:
+while time.time()-t0<3300:
     time.sleep(8)
     if not id:
         q=[x for x in gh(f'{API}/actions/runs?head_sha={sha}&per_page=5')['workflow_runs'] if 'A230' in x['name']]; id=q[0]['id'] if q else None; continue
