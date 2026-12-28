@@ -1,5 +1,5 @@
 # Ein Kampagnen-Job (A137-VERBUND/r1): App am gepinnten Commit holen, Test-Patch prüfen und anwenden, bauen,
-# Seeds in Blöcken rechnen, Ergebnis als Artefakt. Läuft im Container swift:6.4-noble (vom AWS-Spiegel, gleiche Prüfsumme) wie die App-CI.
+# Seeds in Blöcken rechnen, Ergebnis als Artefakt. Gebaut und gerechnet wird im Abbild swift:6.4-noble wie in der App-CI (swift_abbild.sh).
 # Nur künstliche Daten; die Logs sind öffentlich und enthalten nur Seeds, Zahlen und Fehlertexte.
 name: Kampagne Linux, ein Job
 description: RandomLibraryTests für einen Seed-Bereich oder eine Seed-Liste, auf Wunsch dazu die A148-Regeln, die neuen Arten (E30-101) und A141
@@ -46,6 +46,9 @@ inputs:
 runs:
   using: composite
   steps:
+    - name: Swift-Abbild holen (drei Quellen, Z605)
+      shell: bash
+      run: bash research/.github/scripts/swift_abbild.sh holen
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         repository: fuxinger/albumist-ios
@@ -77,14 +80,14 @@ runs:
         fi
         test "$(git -C app rev-parse HEAD)" = "$APP_COMMIT"
     - name: SQLite-Header und Python
-      shell: bash
+      shell: bash research/.github/scripts/swift_abbild.sh {0}
       run: bash app/.github/scripts/apt_install.sh libsqlite3-dev python3
     - name: Bauen (Kern und Tests)
-      shell: bash
+      shell: bash ../research/.github/scripts/swift_abbild.sh {0}
       working-directory: app
       run: swift --version && swift build --build-tests
     - name: Seeds rechnen
-      shell: bash
+      shell: bash research/.github/scripts/swift_abbild.sh {0}
       env:
         APP_COMMIT: ${{ inputs.app_commit }}
         ARCH: ${{ inputs.arch }}
@@ -107,7 +110,7 @@ runs:
         persist-credentials: false
     - name: Neue Arten von Mediatheken und A141 (E30-101)
       if: inputs.arten != '0' || inputs.a141 != '0'
-      shell: bash
+      shell: bash research/.github/scripts/swift_abbild.sh {0}
       env:
         APP_COMMIT: ${{ inputs.app_commit }}
         ARCH: ${{ inputs.arch }}
