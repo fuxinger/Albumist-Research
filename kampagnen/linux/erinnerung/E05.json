@@ -1,0 +1,39 @@
+{
+  "id": "E05",
+  "fall": "Datumsgrenze Richtung Westen",
+  "telefonzone": "Pacific/Apia",
+  "aufnahmen": {
+    "A": [
+      "2024-01-01T23:30:00-11:00",
+      "2024-01-03T02:30:00+13:00"
+    ]
+  },
+  "aktionen": [],
+  "jahre": [
+    2027,
+    2028,
+    2029
+  ],
+  "soll": [
+    {
+      "reise": "A",
+      "datum": "2027-01-01",
+      "uhr": "09:00",
+      "anzahl": 1
+    },
+    {
+      "reise": "A",
+      "datum": "2028-01-01",
+      "uhr": "09:00",
+      "anzahl": 1
+    },
+    {
+      "reise": "A",
+      "datum": "2029-01-01",
+      "uhr": "09:00",
+      "anzahl": 1
+    }
+  ],
+  "gesamt": 3,
+  "offen": ""
+}

@@ -1,0 +1,50 @@
+{
+  "id": "E14",
+  "fall": "Abwahl erst nach Teilung",
+  "telefonzone": "Europe/Berlin",
+  "aufnahmen": {
+    "A": [
+      "2024-06-01T12:00:00+00:00",
+      "2024-06-18T12:00:00+00:00"
+    ]
+  },
+  "aktionen": [
+    [
+      "teilen",
+      "A",
+      "B",
+      "1"
+    ],
+    [
+      "aus",
+      "A"
+    ]
+  ],
+  "jahre": [
+    2027,
+    2028,
+    2029
+  ],
+  "soll": [
+    {
+      "reise": "B",
+      "datum": "2027-06-18",
+      "uhr": "09:00",
+      "anzahl": 1
+    },
+    {
+      "reise": "B",
+      "datum": "2028-06-18",
+      "uhr": "09:00",
+      "anzahl": 1
+    },
+    {
+      "reise": "B",
+      "datum": "2029-06-18",
+      "uhr": "09:00",
+      "anzahl": 1
+    }
+  ],
+  "gesamt": 3,
+  "offen": "Die Abwahl nach dem Schnitt betrifft nur A"
+}
