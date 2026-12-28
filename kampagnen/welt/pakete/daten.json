@@ -1,0 +1,4513 @@
+{
+ "abruf": "2026-12-28",
+ "quellen": [
+  {
+   "url": "https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_admin_0_countries.zip",
+   "version": "5.1.1",
+   "byte": 4930492,
+   "sha256": "ce1ac7036499a0edd641fbc093cd209a98f96a49d2eca8480aaacad35138a7f6"
+  },
+  {
+   "url": "https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_urban_areas.zip",
+   "version": "4.1.0",
+   "byte": 13097698,
+   "sha256": "2c593114e954ce1adb297ddee5465f05d9e81fa0a26deb13f8500d58a00d7051"
+  },
+  {
+   "url": "https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_roads.zip",
+   "version": "5.0.0",
+   "byte": 9075919,
+   "sha256": "880b235383a1e1ccf33f4ea6f82b6755a2ffbce07e3974e412b43e88fe954ae9"
+  }
+ ],
+ "einheiten": {
+  "ABW": [
+   "Aruba",
+   169.766
+  ],
+  "AFG": [
+   "Afghanistan",
+   642181.113
+  ],
+  "AGO": [
+   "Angola",
+   1244652.166
+  ],
+  "AIA": [
+   "Anguilla",
+   87.42
+  ],
+  "ALB": [
+   "Albanien",
+   28335.79
+  ],
+  "ALD": [
+   "Åland",
+   942.066
+  ],
+  "AND": [
+   "Andorra",
+   452.239
+  ],
+  "ARE": [
+   "Vereinigte Arabische Emirate",
+   71085.004
+  ],
+  "ARG": [
+   "Argentinien",
+   2782896.368
+  ],
+  "ARM": [
+   "Armenien",
+   29588.238
+  ],
+  "ASM": [
+   "Amerikanisch-Samoa",
+   180.304
+  ],
+  "ATA": [
+   "Antarktika",
+   12358225.047
+  ],
+  "ATC": [
+   "Ashmore- und Cartierinseln",
+   2.695
+  ],
+  "ATF": [
+   "Französische Süd- und Antarktisgebiete",
+   7279.963
+  ],
+  "ATG": [
+   "Antigua und Barbuda",
+   451.85
+  ],
+  "AUS": [
+   "Australien",
+   7691170.174
+  ],
+  "AUT": [
+   "Österreich",
+   83993.195
+  ],
+  "AZE": [
+   "Aserbaidschan",
+   86249.86
+  ],
+  "BDI": [
+   "Burundi",
+   27041.228
+  ],
+  "BEL": [
+   "Belgien",
+   30669.542
+  ],
+  "BEN": [
+   "Benin",
+   116113.364
+  ],
+  "BFA": [
+   "Burkina Faso",
+   272768.764
+  ],
+  "BGD": [
+   "Bangladesch",
+   136903.706
+  ],
+  "BGR": [
+   "Bulgarien",
+   112759.883
+  ],
+  "BHR": [
+   "Bahrain",
+   688.118
+  ],
+  "BHS": [
+   "Bahamas",
+   12603.873
+  ],
+  "BIH": [
+   "Bosnien und Herzegowina",
+   51826.71
+  ],
+  "BJN": [
+   "Bajo-Nuevo-Bank",
+   0.036
+  ],
+  "BLM": [
+   "Saint-Barthélemy",
+   24.422
+  ],
+  "BLR": [
+   "Belarus",
+   207499.423
+  ],
+  "BLZ": [
+   "Belize",
+   22299.376
+  ],
+  "BMU": [
+   "Bermuda",
+   62.302
+  ],
+  "BOL": [
+   "Bolivien",
+   1086807.827
+  ],
+  "BRA": [
+   "Brasilien",
+   8472661.82
+  ],
+  "BRB": [
+   "Barbados",
+   444.223
+  ],
+  "BRI": [
+   "Isla Brasilera",
+   2.825
+  ],
+  "BRN": [
+   "Brunei",
+   5716.636
+  ],
+  "BRT": [
+   "Bir Tawil",
+   2019.458
+  ],
+  "BTN": [
+   "Bhutan",
+   40421.323
+  ],
+  "BWA": [
+   "Botswana",
+   579029.287
+  ],
+  "CAF": [
+   "Zentralafrikanische Republik",
+   617983.559
+  ],
+  "CAN": [
+   "Kanada",
+   9945627.617
+  ],
+  "CHE": [
+   "Schweiz",
+   41435.487
+  ],
+  "CHL": [
+   "Chile",
+   736595.044
+  ],
+  "CHN": [
+   "Volksrepublik China",
+   9375215.382
+  ],
+  "CIV": [
+   "Elfenbeinküste",
+   320677.267
+  ],
+  "CLP": [
+   "Clipperton-Insel",
+   5.002
+  ],
+  "CMR": [
+   "Kamerun",
+   464318.469
+  ],
+  "CNM": [
+   "UN-Pufferzone in Zypern",
+   340.999
+  ],
+  "COD": [
+   "Demokratische Republik Kongo",
+   2325240.134
+  ],
+  "COG": [
+   "Republik Kongo",
+   344888.658
+  ],
+  "COK": [
+   "Cookinseln",
+   191.133
+  ],
+  "COL": [
+   "Kolumbien",
+   1135117.69
+  ],
+  "COM": [
+   "Komoren",
+   1672.228
+  ],
+  "CPV": [
+   "Kap Verde",
+   3926.716
+  ],
+  "CRI": [
+   "Costa Rica",
+   51151.046
+  ],
+  "CSI": [
+   "Korallenmeerinseln",
+   0.021
+  ],
+  "CUB": [
+   "Kuba",
+   109929.3
+  ],
+  "CUW": [
+   "Curaçao",
+   463.243
+  ],
+  "CYM": [
+   "Cayman Islands",
+   309.202
+  ],
+  "CYN": [
+   "Türkische Republik Nordzypern",
+   3319.429
+  ],
+  "CYP": [
+   "Republik Zypern",
+   5395.038
+  ],
+  "CZE": [
+   "Tschechien",
+   78758.987
+  ],
+  "DEU": [
+   "Deutschland",
+   357673.536
+  ],
+  "DJI": [
+   "Dschibuti",
+   21847.959
+  ],
+  "DMA": [
+   "Dominica",
+   730.312
+  ],
+  "DNK": [
+   "Dänemark",
+   42695.871
+  ],
+  "DOM": [
+   "Dominikanische Republik",
+   48439.876
+  ],
+  "DZA": [
+   "Algerien",
+   2308857.926
+  ],
+  "ECU": [
+   "Ecuador",
+   255014.168
+  ],
+  "EGY": [
+   "Ägypten",
+   1001058.323
+  ],
+  "ERI": [
+   "Eritrea",
+   122537.888
+  ],
+  "ESB": [
+   "Dekelia",
+   127.423
+  ],
+  "ESP": [
+   "Spanien",
+   506884.929
+  ],
+  "EST": [
+   "Estland",
+   45818.953
+  ],
+  "ETH": [
+   "Äthiopien",
+   1127374.814
+  ],
+  "FIN": [
+   "Finnland",
+   333059.5
+  ],
+  "FJI": [
+   "Fidschi",
+   18930.063
+  ],
+  "FLK": [
+   "Falklandinseln",
+   11597.226
+  ],
+  "FRA": [
+   "Frankreich",
+   636756.723
+  ],
+  "FRO": [
+   "Färöer",
+   1328.532
+  ],
+  "FSM": [
+   "Föderierte Staaten von Mikronesien",
+   633.849
+  ],
+  "GAB": [
+   "Gabun",
+   259968.285
+  ],
+  "GBR": [
+   "Vereinigtes Königreich",
+   243782.509
+  ],
+  "GEO": [
+   "Georgien",
+   69570.876
+  ],
+  "GGY": [
+   "Guernsey",
+   73.985
+  ],
+  "GHA": [
+   "Ghana",
+   238668.67
+  ],
+  "GIB": [
+   "Gibraltar",
+   3.692
+  ],
+  "GIN": [
+   "Guinea",
+   244302.086
+  ],
+  "GMB": [
+   "Gambia",
+   10501.078
+  ],
+  "GNB": [
+   "Guinea-Bissau",
+   32829.076
+  ],
+  "GNQ": [
+   "Äquatorialguinea",
+   26671.654
+  ],
+  "GRC": [
+   "Griechenland",
+   131353.326
+  ],
+  "GRD": [
+   "Grenada",
+   347.259
+  ],
+  "GRL": [
+   "Grönland",
+   2154380.051
+  ],
+  "GTM": [
+   "Guatemala",
+   108810.825
+  ],
+  "GUM": [
+   "Guam",
+   564.205
+  ],
+  "GUY": [
+   "Guyana",
+   211213.614
+  ],
+  "HKG": [
+   "Hongkong",
+   1036.204
+  ],
+  "HMD": [
+   "Heard und McDonaldinseln",
+   394.833
+  ],
+  "HND": [
+   "Honduras",
+   112236.448
+  ],
+  "HRV": [
+   "Kroatien",
+   55023.264
+  ],
+  "HTI": [
+   "Haiti",
+   26891.573
+  ],
+  "HUN": [
+   "Ungarn",
+   93200.705
+  ],
+  "IDN": [
+   "Indonesien",
+   1879826.219
+  ],
+  "IMN": [
+   "Isle of Man",
+   574.809
+  ],
+  "IND": [
+   "Indien",
+   3150744.47
+  ],
+  "IOA": [
+   "Australische Territorien im Indischen Ozean",
+   111.929
+  ],
+  "IOT": [
+   "Britisches Territorium im Indischen Ozean",
+   49.061
+  ],
+  "IRL": [
+   "Irland",
+   69445.203
+  ],
+  "IRN": [
+   "Iran",
+   1622508.765
+  ],
+  "IRQ": [
+   "Irak",
+   437366.879
+  ],
+  "ISL": [
+   "Island",
+   102390.325
+  ],
+  "ISR": [
+   "Israel",
+   22101.373
+  ],
+  "ITA": [
+   "Italien",
+   301184.484
+  ],
+  "JAM": [
+   "Jamaika",
+   11032.904
+  ],
+  "JEY": [
+   "Jersey",
+   119.05
+  ],
+  "JOR": [
+   "Jordanien",
+   88862.656
+  ],
+  "JPN": [
+   "Japan",
+   373506.747
+  ],
+  "KAB": [
+   "Baikonur",
+   6501.492
+  ],
+  "KAS": [
+   "Siachen-Gletscher",
+   2088.062
+  ],
+  "KAZ": [
+   "Kasachstan",
+   2714265.364
+  ],
+  "KEN": [
+   "Kenia",
+   585702.254
+  ],
+  "KGZ": [
+   "Kirgisistan",
+   198990.023
+  ],
+  "KHM": [
+   "Kambodscha",
+   181059.669
+  ],
+  "KIR": [
+   "Kiribati",
+   949.863
+  ],
+  "KNA": [
+   "St. Kitts und Nevis",
+   264.122
+  ],
+  "KOR": [
+   "Südkorea",
+   98543.938
+  ],
+  "KOS": [
+   "Kosovo",
+   10913.119
+  ],
+  "KWT": [
+   "Kuwait",
+   17473.546
+  ],
+  "LAO": [
+   "Laos",
+   228113.969
+  ],
+  "LBN": [
+   "Libanon",
+   10004.077
+  ],
+  "LBR": [
+   "Liberia",
+   95298.219
+  ],
+  "LBY": [
+   "Libyen",
+   1623758.916
+  ],
+  "LCA": [
+   "St. Lucia",
+   605.133
+  ],
+  "LIE": [
+   "Liechtenstein",
+   137.25
+  ],
+  "LKA": [
+   "Sri Lanka",
+   66291.147
+  ],
+  "LSO": [
+   "Lesotho",
+   30106.436
+  ],
+  "LTU": [
+   "Litauen",
+   64938.836
+  ],
+  "LUX": [
+   "Luxemburg",
+   2608.476
+  ],
+  "LVA": [
+   "Lettland",
+   64576.28
+  ],
+  "MAC": [
+   "Macau",
+   30.076
+  ],
+  "MAF": [
+   "Saint-Martin",
+   68.282
+  ],
+  "MAR": [
+   "Marokko",
+   591742.623
+  ],
+  "MCO": [
+   "Monaco",
+   18.84
+  ],
+  "MDA": [
+   "Republik Moldau",
+   33206.552
+  ],
+  "MDG": [
+   "Madagaskar",
+   592981.346
+  ],
+  "MDV": [
+   "Malediven",
+   108.742
+  ],
+  "MEX": [
+   "Mexiko",
+   1957845.089
+  ],
+  "MHL": [
+   "Marshallinseln",
+   164.814
+  ],
+  "MKD": [
+   "Nordmazedonien",
+   25385.201
+  ],
+  "MLI": [
+   "Mali",
+   1252722.904
+  ],
+  "MLT": [
+   "Malta",
+   325.684
+  ],
+  "MMR": [
+   "Myanmar",
+   663159.447
+  ],
+  "MNE": [
+   "Montenegro",
+   13727.482
+  ],
+  "MNG": [
+   "Mongolei",
+   1564663.966
+  ],
+  "MNP": [
+   "Nördliche Marianen",
+   579.305
+  ],
+  "MOZ": [
+   "Mosambik",
+   788446.862
+  ],
+  "MRT": [
+   "Mauretanien",
+   1036388.88
+  ],
+  "MSR": [
+   "Montserrat",
+   99.597
+  ],
+  "MUS": [
+   "Mauritius",
+   2014.43
+  ],
+  "MWI": [
+   "Malawi",
+   119397.803
+  ],
+  "MYS": [
+   "Malaysia",
+   327884.639
+  ],
+  "NAM": [
+   "Namibia",
+   822713.466
+  ],
+  "NCL": [
+   "Neukaledonien",
+   18841.069
+  ],
+  "NER": [
+   "Niger",
+   1181302.54
+  ],
+  "NFK": [
+   "Norfolkinsel",
+   41.147
+  ],
+  "NGA": [
+   "Nigeria",
+   907498.236
+  ],
+  "NIC": [
+   "Nicaragua",
+   128684.728
+  ],
+  "NIU": [
+   "Niue",
+   220.574
+  ],
+  "NLD": [
+   "Niederlande",
+   37396.994
+  ],
+  "NOR": [
+   "Norwegen",
+   382073.739
+  ],
+  "NPL": [
+   "Nepal",
+   147105.823
+  ],
+  "NRU": [
+   "Nauru",
+   28.767
+  ],
+  "NZL": [
+   "Neuseeland",
+   268498.639
+  ],
+  "OMN": [
+   "Oman",
+   311213.08
+  ],
+  "PAK": [
+   "Pakistan",
+   872939.068
+  ],
+  "PAN": [
+   "Panama",
+   74530.325
+  ],
+  "PCN": [
+   "Pitcairninseln",
+   42.57
+  ],
+  "PER": [
+   "Peru",
+   1289866.565
+  ],
+  "PGA": [
+   "Wake",
+   11.98
+  ],
+  "PHL": [
+   "Philippinen",
+   293290.675
+  ],
+  "PLW": [
+   "Palau",
+   491.931
+  ],
+  "PNG": [
+   "Papua-Neuguinea",
+   465147.234
+  ],
+  "POL": [
+   "Polen",
+   313427.831
+  ],
+  "PRI": [
+   "Puerto Rico",
+   9005.956
+  ],
+  "PRK": [
+   "Nordkorea",
+   122379.345
+  ],
+  "PRT": [
+   "Portugal",
+   91390.153
+  ],
+  "PRY": [
+   "Paraguay",
+   399901.282
+  ],
+  "PSX": [
+   "Palästina",
+   6074.378
+  ],
+  "PYF": [
+   "Französisch-Polynesien",
+   3336.503
+  ],
+  "QAT": [
+   "Katar",
+   11150.14
+  ],
+  "ROU": [
+   "Rumänien",
+   236377.053
+  ],
+  "RUS": [
+   "Russland",
+   16980189.528
+  ],
+  "RWA": [
+   "Ruanda",
+   25305.052
+  ],
+  "SAH": [
+   "Westsahara",
+   90495.404
+  ],
+  "SAU": [
+   "Saudi-Arabien",
+   1921725.085
+  ],
+  "SCR": [
+   "Scarborough-Riff",
+   0.098
+  ],
+  "SDN": [
+   "Sudan",
+   1855615.997
+  ],
+  "SDS": [
+   "Südsudan",
+   626859.09
+  ],
+  "SEN": [
+   "Senegal",
+   196224.579
+  ],
+  "SER": [
+   "Serranilla Bank",
+   0.105
+  ],
+  "SGP": [
+   "Singapur",
+   510.503
+  ],
+  "SGS": [
+   "Südgeorgien und die Südlichen Sandwichinseln",
+   3921.497
+  ],
+  "SHN": [
+   "St. Helena",
+   366.653
+  ],
+  "SLB": [
+   "Salomonen",
+   27198.825
+  ],
+  "SLE": [
+   "Sierra Leone",
+   71611.589
+  ],
+  "SLV": [
+   "El Salvador",
+   20539.44
+  ],
+  "SMR": [
+   "San Marino",
+   60.317
+  ],
+  "SOL": [
+   "Somaliland",
+   167406.507
+  ],
+  "SOM": [
+   "Somalia",
+   471815.437
+  ],
+  "SPI": [
+   "Südpatagonisches Eisfeld",
+   1408.883
+  ],
+  "SPM": [
+   "Saint-Pierre und Miquelon",
+   242.763
+  ],
+  "SRB": [
+   "Serbien",
+   77628.662
+  ],
+  "STP": [
+   "São Tomé und Príncipe",
+   1037.156
+  ],
+  "SUR": [
+   "Suriname",
+   145123.46
+  ],
+  "SVK": [
+   "Slowakei",
+   48457.915
+  ],
+  "SVN": [
+   "Slowenien",
+   20327.01
+  ],
+  "SWE": [
+   "Schweden",
+   446172.742
+  ],
+  "SWZ": [
+   "Eswatini",
+   17111.926
+  ],
+  "SXM": [
+   "Sint Maarten",
+   23.358
+  ],
+  "SYC": [
+   "Seychellen",
+   435.664
+  ],
+  "SYR": [
+   "Syrien",
+   185939.6
+  ],
+  "TCA": [
+   "Turks- und Caicosinseln",
+   445.213
+  ],
+  "TCD": [
+   "Tschad",
+   1266282.774
+  ],
+  "TGO": [
+   "Togo",
+   56863.39
+  ],
+  "THA": [
+   "Thailand",
+   514453.471
+  ],
+  "TJK": [
+   "Tadschikistan",
+   142238.731
+  ],
+  "TKM": [
+   "Turkmenistan",
+   470849.115
+  ],
+  "TLS": [
+   "Osttimor",
+   15082.166
+  ],
+  "TON": [
+   "Tonga",
+   603.109
+  ],
+  "TTO": [
+   "Trinidad und Tobago",
+   5122.918
+  ],
+  "TUN": [
+   "Tunesien",
+   156613.015
+  ],
+  "TUR": [
+   "Türkei",
+   780080.236
+  ],
+  "TUV": [
+   "Tuvalu",
+   23.018
+  ],
+  "TWN": [
+   "Republik China",
+   36197.859
+  ],
+  "TZA": [
+   "Tansania",
+   941505.4
+  ],
+  "UGA": [
+   "Uganda",
+   241853.502
+  ],
+  "UKR": [
+   "Ukraine",
+   571999.266
+  ],
+  "UMI": [
+   "United States Minor Outlying Islands",
+   28.005
+  ],
+  "URY": [
+   "Uruguay",
+   177342.161
+  ],
+  "USA": [
+   "Vereinigte Staaten",
+   9464215.516
+  ],
+  "USG": [
+   "Guantanamo Bay Naval Base",
+   65.353
+  ],
+  "UZB": [
+   "Usbekistan",
+   447831.489
+  ],
+  "VAT": [
+   "Vatikanstadt",
+   0.012
+  ],
+  "VCT": [
+   "St. Vincent und die Grenadinen",
+   367.728
+  ],
+  "VEN": [
+   "Venezuela",
+   912683.98
+  ],
+  "VGB": [
+   "Britische Jungferninseln",
+   144.938
+  ],
+  "VIR": [
+   "Amerikanische Jungferninseln",
+   354.793
+  ],
+  "VNM": [
+   "Vietnam",
+   328891.925
+  ],
+  "VUT": [
+   "Vanuatu",
+   12296.639
+  ],
+  "WLF": [
+   "Wallis und Futuna",
+   139.33
+  ],
+  "WSB": [
+   "Akrotiri",
+   98.685
+  ],
+  "WSM": [
+   "Samoa",
+   2780.425
+  ],
+  "YEM": [
+   "Jemen",
+   453074.828
+  ],
+  "ZAF": [
+   "Südafrika",
+   1219824.635
+  ],
+  "ZMB": [
+   "Sambia",
+   751914.281
+  ],
+  "ZWE": [
+   "Simbabwe",
+   389338.221
+  ]
+ },
+ "pakete": [
+  {
+   "nr": 1,
+   "name": "Benelux",
+   "gebiete": [
+    [
+     "NLD"
+    ],
+    [
+     "BEL"
+    ],
+    [
+     "LUX"
+    ]
+   ],
+   "km2": 70675.013,
+   "besiedelt_km2": 42811.396,
+   "byte": 91597475
+  },
+  {
+   "nr": 2,
+   "name": "Alpen",
+   "gebiete": [
+    [
+     "AUT"
+    ],
+    [
+     "CHE"
+    ],
+    [
+     "LIE"
+    ]
+   ],
+   "km2": 125565.932,
+   "besiedelt_km2": 38311.132,
+   "byte": 123100204
+  },
+  {
+   "nr": 3,
+   "name": "Großbritannien und Kanalinseln",
+   "gebiete": [
+    [
+     "GBR"
+    ],
+    [
+     "JEY"
+    ],
+    [
+     "GGY"
+    ],
+    [
+     "IMN"
+    ]
+   ],
+   "km2": 244550.353,
+   "besiedelt_km2": 97853.234,
+   "byte": 264149129
+  },
+  {
+   "nr": 4,
+   "name": "Irland, Dänemark und Nordatlantik",
+   "gebiete": [
+    [
+     "ISL"
+    ],
+    [
+     "FRO"
+    ],
+    [
+     "DNK"
+    ],
+    [
+     "IRL"
+    ]
+   ],
+   "km2": 215859.932,
+   "besiedelt_km2": 56822.696,
+   "byte": 202131386
+  },
+  {
+   "nr": 5,
+   "name": "Baltikum",
+   "gebiete": [
+    [
+     "LTU"
+    ],
+    [
+     "LVA"
+    ],
+    [
+     "EST"
+    ]
+   ],
+   "km2": 175334.069,
+   "besiedelt_km2": 41237.833,
+   "byte": 159020211
+  },
+  {
+   "nr": 6,
+   "name": "Finnland und Åland",
+   "gebiete": [
+    [
+     "FIN"
+    ],
+    [
+     "ALD"
+    ]
+   ],
+   "km2": 334001.566,
+   "besiedelt_km2": 71932.633,
+   "byte": 295970299
+  },
+  {
+   "nr": 7,
+   "name": "Polen",
+   "gebiete": [
+    [
+     "POL"
+    ]
+   ],
+   "km2": 313427.831,
+   "besiedelt_km2": 87221.461,
+   "byte": 298444903
+  },
+  {
+   "nr": 8,
+   "name": "Mitteleuropa",
+   "gebiete": [
+    [
+     "HUN"
+    ],
+    [
+     "CZE"
+    ],
+    [
+     "SVK"
+    ]
+   ],
+   "km2": 220417.607,
+   "besiedelt_km2": 68494.358,
+   "byte": 217394697
+  },
+  {
+   "nr": 9,
+   "name": "Adria und Westbalkan",
+   "gebiete": [
+    [
+     "SVN"
+    ],
+    [
+     "HRV"
+    ],
+    [
+     "BIH"
+    ],
+    [
+     "MNE"
+    ],
+    [
+     "ALB"
+    ],
+    [
+     "SRB"
+    ],
+    [
+     "MKD"
+    ],
+    [
+     "KOS"
+    ]
+   ],
+   "km2": 283167.239,
+   "besiedelt_km2": 85377.808,
+   "byte": 276537077
+  },
+  {
+   "nr": 10,
+   "name": "Griechenland und Zypern",
+   "gebiete": [
+    [
+     "GRC"
+    ],
+    [
+     "CYP"
+    ],
+    [
+     "CYN"
+    ],
+    [
+     "CNM"
+    ],
+    [
+     "WSB"
+    ],
+    [
+     "ESB"
+    ]
+   ],
+   "km2": 140634.9,
+   "besiedelt_km2": 44356.394,
+   "byte": 139393248
+  },
+  {
+   "nr": 11,
+   "name": "Unteres Donaubecken",
+   "gebiete": [
+    [
+     "ROU"
+    ],
+    [
+     "BGR"
+    ],
+    [
+     "MDA"
+    ]
+   ],
+   "km2": 382343.487,
+   "besiedelt_km2": 107042.69,
+   "byte": 364741526
+  },
+  {
+   "nr": 12,
+   "name": "Belarus und Ukraine",
+   "gebiete": [
+    [
+     "BLR"
+    ],
+    [
+     "UKR"
+    ]
+   ],
+   "km2": 779498.689,
+   "besiedelt_km2": 189976.489,
+   "byte": 713944449
+  },
+  {
+   "nr": 13,
+   "name": "Portugal",
+   "gebiete": [
+    [
+     "PRT"
+    ]
+   ],
+   "km2": 91390.153,
+   "besiedelt_km2": 29375.526,
+   "byte": 91161804
+  },
+  {
+   "nr": 14,
+   "name": "Kaukasus",
+   "gebiete": [
+    [
+     "AZE"
+    ],
+    [
+     "GEO"
+    ],
+    [
+     "ARM"
+    ]
+   ],
+   "km2": 185408.974,
+   "besiedelt_km2": 55764.644,
+   "byte": 180922800
+  },
+  {
+   "nr": 15,
+   "name": "Levante",
+   "gebiete": [
+    [
+     "ISR"
+    ],
+    [
+     "PSX"
+    ],
+    [
+     "LBN"
+    ],
+    [
+     "SYR"
+    ],
+    [
+     "JOR"
+    ]
+   ],
+   "km2": 312982.084,
+   "besiedelt_km2": 98539.654,
+   "byte": 310034813
+  },
+  {
+   "nr": 16,
+   "name": "Emirate, Katar, Bahrain und Kuwait",
+   "gebiete": [
+    [
+     "ARE"
+    ],
+    [
+     "QAT"
+    ],
+    [
+     "BHR"
+    ],
+    [
+     "KWT"
+    ]
+   ],
+   "km2": 100396.808,
+   "besiedelt_km2": 22291.953,
+   "byte": 89668444
+  },
+  {
+   "nr": 17,
+   "name": "Jemen und Irak",
+   "gebiete": [
+    [
+     "YEM"
+    ],
+    [
+     "IRQ"
+    ]
+   ],
+   "km2": 890441.706,
+   "besiedelt_km2": 132542.603,
+   "byte": 726861260
+  },
+  {
+   "nr": 18,
+   "name": "Westliches Zentralasien",
+   "gebiete": [
+    [
+     "UZB"
+    ],
+    [
+     "TKM"
+    ]
+   ],
+   "km2": 918680.604,
+   "besiedelt_km2": 113079.204,
+   "byte": 725062363
+  },
+  {
+   "nr": 19,
+   "name": "Pamir und Afghanistan",
+   "gebiete": [
+    [
+     "TJK"
+    ],
+    [
+     "KGZ"
+    ],
+    [
+     "AFG"
+    ]
+   ],
+   "km2": 983409.866,
+   "besiedelt_km2": 114126.403,
+   "byte": 768883235
+  },
+  {
+   "nr": 20,
+   "name": "Pakistan und Karakorum",
+   "gebiete": [
+    [
+     "PAK"
+    ],
+    [
+     "KAS"
+    ]
+   ],
+   "km2": 875027.13,
+   "besiedelt_km2": 151552.21,
+   "byte": 736647727
+  },
+  {
+   "nr": 21,
+   "name": "Himalaya und Bengalen",
+   "gebiete": [
+    [
+     "NPL"
+    ],
+    [
+     "BTN"
+    ],
+    [
+     "BGD"
+    ]
+   ],
+   "km2": 324430.853,
+   "besiedelt_km2": 31901.066,
+   "byte": 247620483
+  },
+  {
+   "nr": 22,
+   "name": "Sri Lanka und Malediven",
+   "gebiete": [
+    [
+     "LKA"
+    ],
+    [
+     "MDV"
+    ],
+    [
+     "IOT"
+    ]
+   ],
+   "km2": 66448.951,
+   "besiedelt_km2": 16046.181,
+   "byte": 60704798
+  },
+  {
+   "nr": 23,
+   "name": "Koreanische Halbinsel",
+   "gebiete": [
+    [
+     "KOR"
+    ],
+    [
+     "PRK"
+    ]
+   ],
+   "km2": 220923.283,
+   "besiedelt_km2": 92095.732,
+   "byte": 242509886
+  },
+  {
+   "nr": 24,
+   "name": "Taiwan und Perlflussdelta",
+   "gebiete": [
+    [
+     "TWN"
+    ],
+    [
+     "HKG"
+    ],
+    [
+     "MAC"
+    ]
+   ],
+   "km2": 37264.139,
+   "besiedelt_km2": 19590.394,
+   "byte": 45164246
+  },
+  {
+   "nr": 25,
+   "name": "Malaysia und Singapur",
+   "gebiete": [
+    [
+     "MYS"
+    ],
+    [
+     "BRN"
+    ],
+    [
+     "SGP"
+    ]
+   ],
+   "km2": 334111.778,
+   "besiedelt_km2": 56215.186,
+   "byte": 279539719
+  },
+  {
+   "nr": 26,
+   "name": "Philippinen",
+   "gebiete": [
+    [
+     "PHL"
+    ],
+    [
+     "SCR"
+    ]
+   ],
+   "km2": 293290.773,
+   "besiedelt_km2": 113468.114,
+   "byte": 312713430
+  },
+  {
+   "nr": 27,
+   "name": "Laos und Kambodscha",
+   "gebiete": [
+    [
+     "LAO"
+    ],
+    [
+     "KHM"
+    ]
+   ],
+   "km2": 409173.638,
+   "besiedelt_km2": 96672.511,
+   "byte": 371560738
+  },
+  {
+   "nr": 28,
+   "name": "Myanmar",
+   "gebiete": [
+    [
+     "MMR"
+    ]
+   ],
+   "km2": 663159.447,
+   "besiedelt_km2": 78508.671,
+   "byte": 520119340
+  },
+  {
+   "nr": 29,
+   "name": "Neuguinea und Salomonen",
+   "gebiete": [
+    [
+     "PNG"
+    ],
+    [
+     "SLB"
+    ]
+   ],
+   "km2": 492346.059,
+   "besiedelt_km2": 30964.842,
+   "byte": 357461484
+  },
+  {
+   "nr": 30,
+   "name": "Neuseeland",
+   "gebiete": [
+    [
+     "NZL"
+    ]
+   ],
+   "km2": 268498.639,
+   "besiedelt_km2": 59372.838,
+   "byte": 239550582
+  },
+  {
+   "nr": 31,
+   "name": "Pazifische Inselstaaten und Territorien",
+   "gebiete": [
+    [
+     "FJI"
+    ],
+    [
+     "VUT"
+    ],
+    [
+     "NCL"
+    ],
+    [
+     "TON"
+    ],
+    [
+     "WLF"
+    ],
+    [
+     "WSM"
+    ],
+    [
+     "TUV"
+    ],
+    [
+     "COK"
+    ],
+    [
+     "NIU"
+    ],
+    [
+     "ASM"
+    ],
+    [
+     "PCN"
+    ],
+    [
+     "PYF"
+    ],
+    [
+     "NFK"
+    ],
+    [
+     "KIR"
+    ],
+    [
+     "MHL"
+    ],
+    [
+     "UMI"
+    ],
+    [
+     "NRU"
+    ],
+    [
+     "FSM"
+    ],
+    [
+     "PLW"
+    ],
+    [
+     "GUM"
+    ],
+    [
+     "MNP"
+    ],
+    [
+     "PGA"
+    ]
+   ],
+   "km2": 61078.602,
+   "besiedelt_km2": 2324.935,
+   "byte": 42753060
+  },
+  {
+   "nr": 32,
+   "name": "Tunesien",
+   "gebiete": [
+    [
+     "TUN"
+    ]
+   ],
+   "km2": 156613.015,
+   "besiedelt_km2": 30494.705,
+   "byte": 135384031
+  },
+  {
+   "nr": 33,
+   "name": "Mauretanien",
+   "gebiete": [
+    [
+     "MRT"
+    ]
+   ],
+   "km2": 1036388.88,
+   "besiedelt_km2": 54987.39,
+   "byte": 741753421
+  },
+  {
+   "nr": 34,
+   "name": "Senegambien und Guineaküste",
+   "gebiete": [
+    [
+     "SEN"
+    ],
+    [
+     "GMB"
+    ],
+    [
+     "GNB"
+    ],
+    [
+     "GIN"
+    ],
+    [
+     "SLE"
+    ],
+    [
+     "LBR"
+    ],
+    [
+     "CPV"
+    ]
+   ],
+   "km2": 654693.342,
+   "besiedelt_km2": 96520.136,
+   "byte": 533443749
+  },
+  {
+   "nr": 35,
+   "name": "Westafrika am Golf",
+   "gebiete": [
+    [
+     "CIV"
+    ],
+    [
+     "GHA"
+    ],
+    [
+     "TGO"
+    ],
+    [
+     "BEN"
+    ],
+    [
+     "BFA"
+    ]
+   ],
+   "km2": 1005091.455,
+   "besiedelt_km2": 141754.287,
+   "byte": 812202362
+  },
+  {
+   "nr": 36,
+   "name": "Nigeria",
+   "gebiete": [
+    [
+     "NGA"
+    ]
+   ],
+   "km2": 907498.236,
+   "besiedelt_km2": 146046.4,
+   "byte": 752297556
+  },
+  {
+   "nr": 37,
+   "name": "Kamerun und Gabun",
+   "gebiete": [
+    [
+     "CMR"
+    ],
+    [
+     "GNQ"
+    ],
+    [
+     "GAB"
+    ],
+    [
+     "STP"
+    ]
+   ],
+   "km2": 751995.564,
+   "besiedelt_km2": 90720.734,
+   "byte": 591573843
+  },
+  {
+   "nr": 38,
+   "name": "Kongo und Zentralafrikanische Republik",
+   "gebiete": [
+    [
+     "COG"
+    ],
+    [
+     "CAF"
+    ]
+   ],
+   "km2": 962872.217,
+   "besiedelt_km2": 72572.056,
+   "byte": 711696323
+  },
+  {
+   "nr": 39,
+   "name": "Horn von Afrika",
+   "gebiete": [
+    [
+     "ERI"
+    ],
+    [
+     "DJI"
+    ],
+    [
+     "SOM"
+    ],
+    [
+     "SOL"
+    ]
+   ],
+   "km2": 783607.791,
+   "besiedelt_km2": 85839.213,
+   "byte": 607312316
+  },
+  {
+   "nr": 40,
+   "name": "Kenia und Große Seen",
+   "gebiete": [
+    [
+     "KEN"
+    ],
+    [
+     "UGA"
+    ],
+    [
+     "RWA"
+    ],
+    [
+     "BDI"
+    ]
+   ],
+   "km2": 879902.036,
+   "besiedelt_km2": 143026.726,
+   "byte": 730913407
+  },
+  {
+   "nr": 41,
+   "name": "Südsudan",
+   "gebiete": [
+    [
+     "SDS"
+    ]
+   ],
+   "km2": 626859.09,
+   "besiedelt_km2": 53228.305,
+   "byte": 469616720
+  },
+  {
+   "nr": 42,
+   "name": "Tansania und Malawi",
+   "gebiete": [
+    [
+     "TZA"
+    ],
+    [
+     "MWI"
+    ]
+   ],
+   "km2": 1060903.204,
+   "besiedelt_km2": 125365.166,
+   "byte": 831829539
+  },
+  {
+   "nr": 43,
+   "name": "Sambia und Simbabwe",
+   "gebiete": [
+    [
+     "ZMB"
+    ],
+    [
+     "ZWE"
+    ]
+   ],
+   "km2": 1141252.502,
+   "besiedelt_km2": 96235.897,
+   "byte": 854274344
+  },
+  {
+   "nr": 44,
+   "name": "Mosambik",
+   "gebiete": [
+    [
+     "MOZ"
+    ]
+   ],
+   "km2": 788446.862,
+   "besiedelt_km2": 75795.981,
+   "byte": 599960709
+  },
+  {
+   "nr": 45,
+   "name": "Namibia",
+   "gebiete": [
+    [
+     "NAM"
+    ]
+   ],
+   "km2": 822713.466,
+   "besiedelt_km2": 71336.099,
+   "byte": 617893792
+  },
+  {
+   "nr": 46,
+   "name": "Botswana und südliches Bergland",
+   "gebiete": [
+    [
+     "BWA"
+    ],
+    [
+     "LSO"
+    ],
+    [
+     "SWZ"
+    ]
+   ],
+   "km2": 626247.649,
+   "besiedelt_km2": 51415.599,
+   "byte": 467309828
+  },
+  {
+   "nr": 47,
+   "name": "Madagaskar und Indischer Ozean",
+   "gebiete": [
+    [
+     "MDG"
+    ],
+    [
+     "COM"
+    ],
+    [
+     "MUS"
+    ],
+    [
+     "SYC"
+    ],
+    [
+     "ATF"
+    ],
+    [
+     "HMD"
+    ],
+    [
+     "SHN"
+    ]
+   ],
+   "km2": 605145.117,
+   "besiedelt_km2": 68586.889,
+   "byte": 471412011
+  },
+  {
+   "nr": 48,
+   "name": "Karibik und Bahamas",
+   "gebiete": [
+    [
+     "CUB"
+    ],
+    [
+     "USG"
+    ],
+    [
+     "HTI"
+    ],
+    [
+     "DOM"
+    ],
+    [
+     "JAM"
+    ],
+    [
+     "PRI"
+    ],
+    [
+     "VIR"
+    ],
+    [
+     "VGB"
+    ],
+    [
+     "BHS"
+    ],
+    [
+     "TCA"
+    ],
+    [
+     "MAF"
+    ],
+    [
+     "SXM"
+    ],
+    [
+     "CUW"
+    ],
+    [
+     "ABW"
+    ],
+    [
+     "TTO"
+    ],
+    [
+     "GRD"
+    ],
+    [
+     "VCT"
+    ],
+    [
+     "BRB"
+    ],
+    [
+     "LCA"
+    ],
+    [
+     "DMA"
+    ],
+    [
+     "MSR"
+    ],
+    [
+     "ATG"
+    ],
+    [
+     "KNA"
+    ],
+    [
+     "BLM"
+    ],
+    [
+     "AIA"
+    ],
+    [
+     "CYM"
+    ],
+    [
+     "BMU"
+    ],
+    [
+     "BJN"
+    ],
+    [
+     "SER"
+    ],
+    [
+     "FRA",
+     -180,
+     10,
+     -20,
+     90
+    ]
+   ],
+   "km2": 231309.835,
+   "besiedelt_km2": 31778.435,
+   "byte": 186031848
+  },
+  {
+   "nr": 49,
+   "name": "Mittelamerika",
+   "gebiete": [
+    [
+     "GTM"
+    ],
+    [
+     "BLZ"
+    ],
+    [
+     "SLV"
+    ],
+    [
+     "HND"
+    ],
+    [
+     "NIC"
+    ],
+    [
+     "CRI"
+    ],
+    [
+     "PAN"
+    ],
+    [
+     "CLP"
+    ]
+   ],
+   "km2": 518257.191,
+   "besiedelt_km2": 57870.102,
+   "byte": 402813354
+  },
+  {
+   "nr": 50,
+   "name": "Kolumbien",
+   "gebiete": [
+    [
+     "COL"
+    ]
+   ],
+   "km2": 1135117.69,
+   "besiedelt_km2": 98915.584,
+   "byte": 853039039
+  },
+  {
+   "nr": 51,
+   "name": "Venezuela und Guyana",
+   "gebiete": [
+    [
+     "VEN"
+    ],
+    [
+     "GUY"
+    ]
+   ],
+   "km2": 1123897.594,
+   "besiedelt_km2": 104846.627,
+   "byte": 851861371
+  },
+  {
+   "nr": 52,
+   "name": "Französisch-Guayana und Suriname",
+   "gebiete": [
+    [
+     "SUR"
+    ],
+    [
+     "FRA",
+     -180,
+     -90,
+     -20,
+     10
+    ]
+   ],
+   "km2": 228307.163,
+   "besiedelt_km2": 12903.818,
+   "byte": 164231737
+  },
+  {
+   "nr": 53,
+   "name": "Ecuador",
+   "gebiete": [
+    [
+     "ECU"
+    ]
+   ],
+   "km2": 255014.168,
+   "besiedelt_km2": 38041.034,
+   "byte": 208252437
+  },
+  {
+   "nr": 54,
+   "name": "Bolivien",
+   "gebiete": [
+    [
+     "BOL"
+    ]
+   ],
+   "km2": 1086807.827,
+   "besiedelt_km2": 78287.077,
+   "byte": 799494597
+  },
+  {
+   "nr": 55,
+   "name": "Paraguay und Uruguay",
+   "gebiete": [
+    [
+     "PRY"
+    ],
+    [
+     "URY"
+    ],
+    [
+     "BRI"
+    ]
+   ],
+   "km2": 577246.268,
+   "besiedelt_km2": 63846.569,
+   "byte": 448021435
+  },
+  {
+   "nr": 56,
+   "name": "Chile und südlicher Atlantik",
+   "gebiete": [
+    [
+     "CHL"
+    ],
+    [
+     "SPI"
+    ],
+    [
+     "FLK"
+    ],
+    [
+     "SGS"
+    ]
+   ],
+   "km2": 753522.65,
+   "besiedelt_km2": 87654.044,
+   "byte": 589361696
+  },
+  {
+   "nr": 57,
+   "name": "Peru · Süd",
+   "gebiete": [
+    [
+     "PER",
+     -180,
+     -90,
+     180,
+     -9.5
+    ]
+   ],
+   "km2": 625676.735,
+   "besiedelt_km2": 58860.171,
+   "byte": 474749825
+  },
+  {
+   "nr": 58,
+   "name": "Peru · Nord",
+   "gebiete": [
+    [
+     "PER",
+     -180,
+     -9.5,
+     180,
+     90
+    ]
+   ],
+   "km2": 664189.83,
+   "besiedelt_km2": 37573.864,
+   "byte": 477817845
+  },
+  {
+   "nr": 59,
+   "name": "Argentinien · Süden",
+   "gebiete": [
+    [
+     "ARG",
+     -180,
+     -90,
+     180,
+     -37.4
+    ]
+   ],
+   "km2": 931269.209,
+   "besiedelt_km2": 104920.073,
+   "byte": 724803755
+  },
+  {
+   "nr": 60,
+   "name": "Argentinien · Mitte",
+   "gebiete": [
+    [
+     "ARG",
+     -180,
+     -37.4,
+     180,
+     -30.4
+    ]
+   ],
+   "km2": 902514.1,
+   "besiedelt_km2": 115985.256,
+   "byte": 717443825
+  },
+  {
+   "nr": 61,
+   "name": "Argentinien · Norden",
+   "gebiete": [
+    [
+     "ARG",
+     -180,
+     -30.4,
+     180,
+     90
+    ]
+   ],
+   "km2": 949113.059,
+   "besiedelt_km2": 91866.268,
+   "byte": 722874201
+  },
+  {
+   "nr": 62,
+   "name": "Indien · Süd",
+   "gebiete": [
+    [
+     "IND",
+     -180,
+     -90,
+     180,
+     21.0
+    ]
+   ],
+   "km2": 1078005.501,
+   "besiedelt_km2": 120500.192,
+   "byte": 838008833
+  },
+  {
+   "nr": 63,
+   "name": "Indien · Nordwesten",
+   "gebiete": [
+    [
+     "IND",
+     -180,
+     21.0,
+     78.4,
+     90
+    ]
+   ],
+   "km2": 997203.461,
+   "besiedelt_km2": 173252.466,
+   "byte": 840069374
+  },
+  {
+   "nr": 64,
+   "name": "Indien · Nordosten",
+   "gebiete": [
+    [
+     "IND",
+     78.4,
+     21.0,
+     180,
+     90
+    ]
+   ],
+   "km2": 1075535.507,
+   "besiedelt_km2": 127553.637,
+   "byte": 843784754
+  },
+  {
+   "nr": 65,
+   "name": "Volksrepublik China 01 · bis 90,3°O / bis 37,7°N",
+   "gebiete": [
+    [
+     "CHN",
+     -180,
+     -90,
+     90.3,
+     37.7
+    ]
+   ],
+   "km2": 1091123.898,
+   "besiedelt_km2": 87298.589,
+   "byte": 811805292
+  },
+  {
+   "nr": 66,
+   "name": "Volksrepublik China 02 · bis 90,3°O / ab 37,7°N",
+   "gebiete": [
+    [
+     "CHN",
+     -180,
+     37.7,
+     90.3,
+     90
+    ]
+   ],
+   "km2": 1061705.564,
+   "besiedelt_km2": 109300.273,
+   "byte": 815490959
+  },
+  {
+   "nr": 67,
+   "name": "Volksrepublik China 03 · 90,3°O–106,7°O / bis 30,6°N",
+   "gebiete": [
+    [
+     "CHN",
+     90.3,
+     -90,
+     106.7,
+     30.6
+    ]
+   ],
+   "km2": 927669.493,
+   "besiedelt_km2": 189250.898,
+   "byte": 810975309
+  },
+  {
+   "nr": 68,
+   "name": "Volksrepublik China 04 · 90,3°O–106,7°O / 30,6°N–36,6°N",
+   "gebiete": [
+    [
+     "CHN",
+     90.3,
+     30.6,
+     106.7,
+     36.6
+    ]
+   ],
+   "km2": 1012528.518,
+   "besiedelt_km2": 136260.732,
+   "byte": 811342591
+  },
+  {
+   "nr": 69,
+   "name": "Volksrepublik China 05 · 90,3°O–106,7°O / ab 36,6°N",
+   "gebiete": [
+    [
+     "CHN",
+     90.3,
+     36.6,
+     106.7,
+     90
+    ]
+   ],
+   "km2": 1031152.341,
+   "besiedelt_km2": 113511.66,
+   "byte": 799747789
+  },
+  {
+   "nr": 70,
+   "name": "Volksrepublik China 06 · 106,7°O–113,2°O / bis 33°N",
+   "gebiete": [
+    [
+     "CHN",
+     106.7,
+     -90,
+     113.2,
+     33.0
+    ]
+   ],
+   "km2": 851120.554,
+   "besiedelt_km2": 236333.408,
+   "byte": 809889645
+  },
+  {
+   "nr": 71,
+   "name": "Volksrepublik China 07 · ab 113,2°O / bis 33°N",
+   "gebiete": [
+    [
+     "CHN",
+     113.2,
+     -90,
+     180,
+     33.0
+    ]
+   ],
+   "km2": 776196.825,
+   "besiedelt_km2": 276428.103,
+   "byte": 802539413
+  },
+  {
+   "nr": 72,
+   "name": "Volksrepublik China 08 · ab 106,7°O / 33°N–38,9°N",
+   "gebiete": [
+    [
+     "CHN",
+     106.7,
+     33.0,
+     180,
+     38.9
+    ]
+   ],
+   "km2": 785266.525,
+   "besiedelt_km2": 277116.078,
+   "byte": 809247789
+  },
+  {
+   "nr": 73,
+   "name": "Volksrepublik China 09 · 106,7°O–121,5°O / ab 38,9°N",
+   "gebiete": [
+    [
+     "CHN",
+     106.7,
+     38.9,
+     121.5,
+     90
+    ]
+   ],
+   "km2": 917914.087,
+   "besiedelt_km2": 192585.682,
+   "byte": 808038264
+  },
+  {
+   "nr": 74,
+   "name": "Volksrepublik China 10 · ab 121,5°O / ab 38,9°N",
+   "gebiete": [
+    [
+     "CHN",
+     121.5,
+     38.9,
+     180,
+     90
+    ]
+   ],
+   "km2": 920537.576,
+   "besiedelt_km2": 183344.353,
+   "byte": 800066371
+  },
+  {
+   "nr": 75,
+   "name": "Äthiopien",
+   "gebiete": [
+    [
+     "ETH"
+    ]
+   ],
+   "km2": 1127374.814,
+   "besiedelt_km2": 109682.145,
+   "byte": 859233630
+  },
+  {
+   "nr": 76,
+   "name": "Demokratische Republik Kongo · Süd",
+   "gebiete": [
+    [
+     "COD",
+     -180,
+     -90,
+     180,
+     -2.8
+    ]
+   ],
+   "km2": 1185237.394,
+   "besiedelt_km2": 59065.469,
+   "byte": 844275423
+  },
+  {
+   "nr": 77,
+   "name": "Demokratische Republik Kongo · Nord",
+   "gebiete": [
+    [
+     "COD",
+     -180,
+     -2.8,
+     180,
+     90
+    ]
+   ],
+   "km2": 1140002.741,
+   "besiedelt_km2": 84981.725,
+   "byte": 841632621
+  },
+  {
+   "nr": 78,
+   "name": "Südafrika · West",
+   "gebiete": [
+    [
+     "ZAF",
+     -180,
+     -90,
+     25.6,
+     90
+    ]
+   ],
+   "km2": 635510.877,
+   "besiedelt_km2": 95167.88,
+   "byte": 519363453
+  },
+  {
+   "nr": 79,
+   "name": "Südafrika · Ost",
+   "gebiete": [
+    [
+     "ZAF",
+     25.6,
+     -90,
+     180,
+     90
+    ]
+   ],
+   "km2": 584313.758,
+   "besiedelt_km2": 122175.395,
+   "byte": 513931246
+  },
+  {
+   "nr": 80,
+   "name": "Kasachstan · Westen",
+   "gebiete": [
+    [
+     "KAZ",
+     -180,
+     -90,
+     63.5,
+     90
+    ],
+    [
+     "KAB"
+    ]
+   ],
+   "km2": 918737.096,
+   "besiedelt_km2": 81357.284,
+   "byte": 691791632
+  },
+  {
+   "nr": 81,
+   "name": "Kasachstan · Mitte und Baikonur",
+   "gebiete": [
+    [
+     "KAZ",
+     63.5,
+     -90,
+     72.4,
+     90
+    ]
+   ],
+   "km2": 911899.855,
+   "besiedelt_km2": 76781.102,
+   "byte": 682474062
+  },
+  {
+   "nr": 82,
+   "name": "Kasachstan · Osten",
+   "gebiete": [
+    [
+     "KAZ",
+     72.4,
+     -90,
+     180,
+     90
+    ]
+   ],
+   "km2": 890129.905,
+   "besiedelt_km2": 91046.692,
+   "byte": 683084764
+  },
+  {
+   "nr": 83,
+   "name": "Brasilien 01 · bis 52,1°W / bis 13,5°S",
+   "gebiete": [
+    [
+     "BRA",
+     -180,
+     -90,
+     -52.1,
+     -13.5
+    ]
+   ],
+   "km2": 1026432.82,
+   "besiedelt_km2": 112670.318,
+   "byte": 795749496
+  },
+  {
+   "nr": 84,
+   "name": "Brasilien 02 · bis 52,1°W / 13,5°S–7,7°S",
+   "gebiete": [
+    [
+     "BRA",
+     -180,
+     -13.5,
+     -52.1,
+     -7.7
+    ]
+   ],
+   "km2": 1139563.594,
+   "besiedelt_km2": 47596.705,
+   "byte": 802088513
+  },
+  {
+   "nr": 85,
+   "name": "Brasilien 03 · bis 61,2°W / ab 7,7°S",
+   "gebiete": [
+    [
+     "BRA",
+     -180,
+     -7.7,
+     -61.2,
+     90
+    ]
+   ],
+   "km2": 1186095.993,
+   "besiedelt_km2": 9369.474,
+   "byte": 792661304
+  },
+  {
+   "nr": 86,
+   "name": "Brasilien 04 · 61,2°W–52,1°W / ab 7,7°S",
+   "gebiete": [
+    [
+     "BRA",
+     -61.2,
+     -7.7,
+     -52.1,
+     90
+    ]
+   ],
+   "km2": 1137034.787,
+   "besiedelt_km2": 36784.503,
+   "byte": 789066688
+  },
+  {
+   "nr": 87,
+   "name": "Brasilien 05 · ab 52,1°W / bis 18,6°S",
+   "gebiete": [
+    [
+     "BRA",
+     -52.1,
+     -90,
+     180,
+     -18.6
+    ]
+   ],
+   "km2": 909609.528,
+   "besiedelt_km2": 194363.82,
+   "byte": 804424300
+  },
+  {
+   "nr": 88,
+   "name": "Brasilien 06 · ab 52,1°W / 18,6°S–12,1°S",
+   "gebiete": [
+    [
+     "BRA",
+     -52.1,
+     -18.6,
+     180,
+     -12.1
+    ]
+   ],
+   "km2": 1014241.453,
+   "besiedelt_km2": 127340.935,
+   "byte": 803107341
+  },
+  {
+   "nr": 89,
+   "name": "Brasilien 07 · 52,1°W–44,9°W / ab 12,1°S",
+   "gebiete": [
+    [
+     "BRA",
+     -52.1,
+     -12.1,
+     -44.9,
+     90
+    ]
+   ],
+   "km2": 1079647.95,
+   "besiedelt_km2": 80014.535,
+   "byte": 796582909
+  },
+  {
+   "nr": 90,
+   "name": "Brasilien 08 · ab 44,9°W / ab 12,1°S",
+   "gebiete": [
+    [
+     "BRA",
+     -44.9,
+     -12.1,
+     180,
+     90
+    ]
+   ],
+   "km2": 980035.693,
+   "besiedelt_km2": 144625.454,
+   "byte": 798680285
+  },
+  {
+   "nr": 91,
+   "name": "Mongolei · West",
+   "gebiete": [
+    [
+     "MNG",
+     -180,
+     -90,
+     103.0,
+     90
+    ]
+   ],
+   "km2": 790425.046,
+   "besiedelt_km2": 57579.72,
+   "byte": 582139237
+  },
+  {
+   "nr": 92,
+   "name": "Mongolei · Ost",
+   "gebiete": [
+    [
+     "MNG",
+     103.0,
+     -90,
+     180,
+     90
+    ]
+   ],
+   "km2": 774238.92,
+   "besiedelt_km2": 69496.529,
+   "byte": 583969043
+  },
+  {
+   "nr": 93,
+   "name": "Russland · Moskau, Nordwesten und Kaliningrad",
+   "gebiete": [
+    [
+     "RUS",
+     0,
+     -90,
+     38.2,
+     90
+    ]
+   ],
+   "km2": 942785.553,
+   "besiedelt_km2": 176122.975,
+   "byte": 807167589
+  },
+  {
+   "nr": 94,
+   "name": "Russland 01 · 38,2°O–50,2°O / bis 53,9°N",
+   "gebiete": [
+    [
+     "RUS",
+     38.2,
+     -90,
+     50.2,
+     53.9
+    ]
+   ],
+   "km2": 885287.084,
+   "besiedelt_km2": 206753.416,
+   "byte": 801380563
+  },
+  {
+   "nr": 95,
+   "name": "Russland 02 · 38,2°O–50,2°O / ab 53,9°N",
+   "gebiete": [
+    [
+     "RUS",
+     38.2,
+     53.9,
+     50.2,
+     90
+    ]
+   ],
+   "km2": 978093.808,
+   "besiedelt_km2": 129937.26,
+   "byte": 781976037
+  },
+  {
+   "nr": 96,
+   "name": "Russland 03 · 50,2°O–71,1°O / bis 59,7°N",
+   "gebiete": [
+    [
+     "RUS",
+     50.2,
+     -90,
+     71.1,
+     59.7
+    ]
+   ],
+   "km2": 1003479.076,
+   "besiedelt_km2": 152637.336,
+   "byte": 822565393
+  },
+  {
+   "nr": 97,
+   "name": "Russland 04 · 71,1°O–90,3°O / bis 59,7°N",
+   "gebiete": [
+    [
+     "RUS",
+     71.1,
+     -90,
+     90.3,
+     59.7
+    ]
+   ],
+   "km2": 1081231.109,
+   "besiedelt_km2": 103175.633,
+   "byte": 821946947
+  },
+  {
+   "nr": 98,
+   "name": "Russland 05 · 50,2°O–90,3°O / 59,7°N–64,8°N",
+   "gebiete": [
+    [
+     "RUS",
+     50.2,
+     59.7,
+     90.3,
+     64.8
+    ]
+   ],
+   "km2": 1184079.441,
+   "besiedelt_km2": 38949.893,
+   "byte": 822389819
+  },
+  {
+   "nr": 99,
+   "name": "Russland 06 · 50,2°O–90,3°O / ab 64,8°N",
+   "gebiete": [
+    [
+     "RUS",
+     50.2,
+     64.8,
+     90.3,
+     90
+    ]
+   ],
+   "km2": 1238768.841,
+   "besiedelt_km2": 12290.006,
+   "byte": 830491942
+  },
+  {
+   "nr": 100,
+   "name": "Russland 07 · 90,3°O–107,2°O / bis 60,1°N",
+   "gebiete": [
+    [
+     "RUS",
+     90.3,
+     -90,
+     107.2,
+     60.1
+    ]
+   ],
+   "km2": 1129039.372,
+   "besiedelt_km2": 75017.246,
+   "byte": 823934094
+  },
+  {
+   "nr": 101,
+   "name": "Russland 08 · 107,2°O–124,4°O / bis 60,1°N",
+   "gebiete": [
+    [
+     "RUS",
+     107.2,
+     -90,
+     124.4,
+     60.1
+    ]
+   ],
+   "km2": 1151113.236,
+   "besiedelt_km2": 58699.441,
+   "byte": 821369149
+  },
+  {
+   "nr": 102,
+   "name": "Russland 09 · 90,3°O–124,4°O / 60,1°N–66,6°N",
+   "gebiete": [
+    [
+     "RUS",
+     90.3,
+     60.1,
+     124.4,
+     66.6
+    ]
+   ],
+   "km2": 1236243.82,
+   "besiedelt_km2": 9766.773,
+   "byte": 826176033
+  },
+  {
+   "nr": 103,
+   "name": "Russland 10 · 90,3°O–124,4°O / ab 66,6°N",
+   "gebiete": [
+    [
+     "RUS",
+     90.3,
+     66.6,
+     124.4,
+     90
+    ]
+   ],
+   "km2": 1242027.656,
+   "besiedelt_km2": 0.0,
+   "byte": 819738253
+  },
+  {
+   "nr": 104,
+   "name": "Russland 11 · 124,4°O–136°O / bis 62,1°N",
+   "gebiete": [
+    [
+     "RUS",
+     124.4,
+     -90,
+     136.0,
+     62.1
+    ]
+   ],
+   "km2": 1153667.598,
+   "besiedelt_km2": 63494.56,
+   "byte": 828089903
+  },
+  {
+   "nr": 105,
+   "name": "Russland 12 · ab 136°O / bis 62,1°N",
+   "gebiete": [
+    [
+     "RUS",
+     136.0,
+     -90,
+     180,
+     62.1
+    ]
+   ],
+   "km2": 1178390.887,
+   "besiedelt_km2": 42951.495,
+   "byte": 822837056
+  },
+  {
+   "nr": 106,
+   "name": "Russland 13 · 124,4°O–148,8°O / ab 62,1°N",
+   "gebiete": [
+    [
+     "RUS",
+     124.4,
+     62.1,
+     148.8,
+     90
+    ]
+   ],
+   "km2": 1222601.366,
+   "besiedelt_km2": 14601.133,
+   "byte": 822248092
+  },
+  {
+   "nr": 107,
+   "name": "Russland · Nordostsibirien und Tschukotka",
+   "gebiete": [
+    [
+     "RUS",
+     148.8,
+     62.1,
+     180,
+     90
+    ],
+    [
+     "RUS",
+     -180,
+     -90,
+     0,
+     90
+    ]
+   ],
+   "km2": 1353380.68,
+   "besiedelt_km2": 5424.518,
+   "byte": 898926993
+  },
+  {
+   "nr": 108,
+   "name": "Deutschland · Süd",
+   "gebiete": [
+    [
+     "DEU",
+     -180,
+     -90,
+     180,
+     51.2
+    ]
+   ],
+   "km2": 183760.155,
+   "besiedelt_km2": 73775.47,
+   "byte": 198745946
+  },
+  {
+   "nr": 109,
+   "name": "Deutschland · Nord",
+   "gebiete": [
+    [
+     "DEU",
+     -180,
+     51.2,
+     180,
+     90
+    ]
+   ],
+   "km2": 173913.382,
+   "besiedelt_km2": 76845.569,
+   "byte": 195470680
+  },
+  {
+   "nr": 110,
+   "name": "Norwegen · Süd",
+   "gebiete": [
+    [
+     "NOR",
+     -180,
+     -90,
+     180,
+     63.1
+    ]
+   ],
+   "km2": 176603.111,
+   "besiedelt_km2": 35720.961,
+   "byte": 154065063
+  },
+  {
+   "nr": 111,
+   "name": "Norwegen · Nord",
+   "gebiete": [
+    [
+     "NOR",
+     -180,
+     63.1,
+     180,
+     90
+    ]
+   ],
+   "km2": 205470.628,
+   "besiedelt_km2": 18681.517,
+   "byte": 155226208
+  },
+  {
+   "nr": 112,
+   "name": "Schweden · Süd",
+   "gebiete": [
+    [
+     "SWE",
+     -180,
+     -90,
+     180,
+     62.0
+    ]
+   ],
+   "km2": 204567.581,
+   "besiedelt_km2": 51680.846,
+   "byte": 189279492
+  },
+  {
+   "nr": 113,
+   "name": "Schweden · Nord",
+   "gebiete": [
+    [
+     "SWE",
+     -180,
+     62.0,
+     180,
+     90
+    ]
+   ],
+   "km2": 241605.161,
+   "besiedelt_km2": 29678.019,
+   "byte": 190621327
+  },
+  {
+   "nr": 114,
+   "name": "Türkei · Westen",
+   "gebiete": [
+    [
+     "TUR",
+     -180,
+     -90,
+     32.3,
+     90
+    ]
+   ],
+   "km2": 248502.464,
+   "besiedelt_km2": 72960.662,
+   "byte": 240620322
+  },
+  {
+   "nr": 115,
+   "name": "Türkei · Mitte",
+   "gebiete": [
+    [
+     "TUR",
+     32.3,
+     -90,
+     37.4,
+     90
+    ]
+   ],
+   "km2": 259556.006,
+   "besiedelt_km2": 67655.341,
+   "byte": 242345073
+  },
+  {
+   "nr": 116,
+   "name": "Türkei · Osten",
+   "gebiete": [
+    [
+     "TUR",
+     37.4,
+     -90,
+     180,
+     90
+    ]
+   ],
+   "km2": 272021.767,
+   "besiedelt_km2": 61587.392,
+   "byte": 244201128
+  },
+  {
+   "nr": 117,
+   "name": "Spanien · West",
+   "gebiete": [
+    [
+     "ESP",
+     -180,
+     -90,
+     -3.3,
+     90
+    ],
+    [
+     "GIB"
+    ]
+   ],
+   "km2": 280527.44,
+   "besiedelt_km2": 76768.735,
+   "byte": 265755283
+  },
+  {
+   "nr": 118,
+   "name": "Spanien · Ost",
+   "gebiete": [
+    [
+     "ESP",
+     -3.3,
+     -90,
+     180,
+     90
+    ],
+    [
+     "AND"
+    ]
+   ],
+   "km2": 226813.421,
+   "besiedelt_km2": 69425.488,
+   "byte": 222593621
+  },
+  {
+   "nr": 119,
+   "name": "Libyen · West",
+   "gebiete": [
+    [
+     "LBY",
+     -180,
+     -90,
+     18.4,
+     90
+    ]
+   ],
+   "km2": 810177.284,
+   "besiedelt_km2": 65057.7,
+   "byte": 603027593
+  },
+  {
+   "nr": 120,
+   "name": "Libyen · Ost",
+   "gebiete": [
+    [
+     "LBY",
+     18.4,
+     -90,
+     180,
+     90
+    ]
+   ],
+   "km2": 813581.632,
+   "besiedelt_km2": 61169.055,
+   "byte": 601191385
+  },
+  {
+   "nr": 121,
+   "name": "Sudan · West",
+   "gebiete": [
+    [
+     "SDN",
+     -180,
+     -90,
+     30.0,
+     90
+    ]
+   ],
+   "km2": 955179.359,
+   "besiedelt_km2": 60353.872,
+   "byte": 693789943
+  },
+  {
+   "nr": 122,
+   "name": "Sudan · Ost",
+   "gebiete": [
+    [
+     "SDN",
+     30.0,
+     -90,
+     180,
+     90
+    ]
+   ],
+   "km2": 900436.638,
+   "besiedelt_km2": 86121.369,
+   "byte": 684715619
+  },
+  {
+   "nr": 123,
+   "name": "Italien · Süd",
+   "gebiete": [
+    [
+     "ITA",
+     -180,
+     -90,
+     180,
+     43.0
+    ],
+    [
+     "VAT"
+    ],
+    [
+     "MLT"
+    ]
+   ],
+   "km2": 152078.112,
+   "besiedelt_km2": 68188.229,
+   "byte": 171969195
+  },
+  {
+   "nr": 124,
+   "name": "Italien · Nord",
+   "gebiete": [
+    [
+     "ITA",
+     -180,
+     43.0,
+     180,
+     90
+    ],
+    [
+     "SMR"
+    ]
+   ],
+   "km2": 149492.386,
+   "besiedelt_km2": 71873.112,
+   "byte": 174131743
+  },
+  {
+   "nr": 125,
+   "name": "Iran · West",
+   "gebiete": [
+    [
+     "IRN",
+     -180,
+     -90,
+     54.4,
+     90
+    ]
+   ],
+   "km2": 761614.725,
+   "besiedelt_km2": 160917.883,
+   "byte": 671629496
+  },
+  {
+   "nr": 126,
+   "name": "Iran · Ost",
+   "gebiete": [
+    [
+     "IRN",
+     54.4,
+     -90,
+     180,
+     90
+    ]
+   ],
+   "km2": 860894.039,
+   "besiedelt_km2": 101011.548,
+   "byte": 674252192
+  },
+  {
+   "nr": 127,
+   "name": "Mali",
+   "gebiete": [
+    [
+     "MLI"
+    ]
+   ],
+   "km2": 1252722.904,
+   "besiedelt_km2": 77698.829,
+   "byte": 908380888
+  },
+  {
+   "nr": 128,
+   "name": "Angola",
+   "gebiete": [
+    [
+     "AGO"
+    ]
+   ],
+   "km2": 1244652.166,
+   "besiedelt_km2": 76370.58,
+   "byte": 901659539
+  },
+  {
+   "nr": 129,
+   "name": "Saudi-Arabien 01 · bis 44,1°O / bis 23,7°N",
+   "gebiete": [
+    [
+     "SAU",
+     -180,
+     -90,
+     44.1,
+     23.7
+    ]
+   ],
+   "km2": 299899.244,
+   "besiedelt_km2": 41303.085,
+   "byte": 241301741
+  },
+  {
+   "nr": 130,
+   "name": "Saudi-Arabien 02 · bis 44,1°O / 23,7°N–27,6°N",
+   "gebiete": [
+    [
+     "SAU",
+     -180,
+     23.7,
+     44.1,
+     27.6
+    ]
+   ],
+   "km2": 314621.399,
+   "besiedelt_km2": 28981.948,
+   "byte": 238081169
+  },
+  {
+   "nr": 131,
+   "name": "Saudi-Arabien 03 · bis 44,1°O / ab 27,6°N",
+   "gebiete": [
+    [
+     "SAU",
+     -180,
+     27.6,
+     44.1,
+     90
+    ]
+   ],
+   "km2": 317441.18,
+   "besiedelt_km2": 30333.79,
+   "byte": 241361659
+  },
+  {
+   "nr": 132,
+   "name": "Saudi-Arabien 04 · ab 44,1°O / bis 21,2°N",
+   "gebiete": [
+    [
+     "SAU",
+     44.1,
+     -90,
+     180,
+     21.2
+    ]
+   ],
+   "km2": 354571.292,
+   "besiedelt_km2": 11533.665,
+   "byte": 246127401
+  },
+  {
+   "nr": 133,
+   "name": "Saudi-Arabien 05 · 44,1°O–47,7°O / ab 21,2°N",
+   "gebiete": [
+    [
+     "SAU",
+     44.1,
+     21.2,
+     47.7,
+     90
+    ]
+   ],
+   "km2": 318266.459,
+   "besiedelt_km2": 32269.832,
+   "byte": 243939187
+  },
+  {
+   "nr": 134,
+   "name": "Saudi-Arabien 06 · ab 47,7°O / ab 21,2°N",
+   "gebiete": [
+    [
+     "SAU",
+     47.7,
+     21.2,
+     180,
+     90
+    ]
+   ],
+   "km2": 316925.511,
+   "besiedelt_km2": 27949.977,
+   "byte": 238518314
+  },
+  {
+   "nr": 135,
+   "name": "Thailand · Süd",
+   "gebiete": [
+    [
+     "THA",
+     -180,
+     -90,
+     180,
+     15.6
+    ]
+   ],
+   "km2": 250476.505,
+   "besiedelt_km2": 71372.822,
+   "byte": 240255957
+  },
+  {
+   "nr": 136,
+   "name": "Thailand · Nord",
+   "gebiete": [
+    [
+     "THA",
+     -180,
+     15.6,
+     180,
+     90
+    ]
+   ],
+   "km2": 263976.965,
+   "besiedelt_km2": 64565.223,
+   "byte": 242018282
+  },
+  {
+   "nr": 137,
+   "name": "Algerien · Süd",
+   "gebiete": [
+    [
+     "DZA",
+     -180,
+     -90,
+     180,
+     28.0
+    ]
+   ],
+   "km2": 1198767.145,
+   "besiedelt_km2": 60629.983,
+   "byte": 854847798
+  },
+  {
+   "nr": 138,
+   "name": "Algerien · Nord",
+   "gebiete": [
+    [
+     "DZA",
+     -180,
+     28.0,
+     180,
+     90
+    ]
+   ],
+   "km2": 1110090.782,
+   "besiedelt_km2": 111129.225,
+   "byte": 849345603
+  },
+  {
+   "nr": 139,
+   "name": "Niger",
+   "gebiete": [
+    [
+     "NER"
+    ]
+   ],
+   "km2": 1181302.54,
+   "besiedelt_km2": 75950.085,
+   "byte": 859407266
+  },
+  {
+   "nr": 140,
+   "name": "Kanada 01 · bis 114,1°W / bis 59,4°N",
+   "gebiete": [
+    [
+     "CAN",
+     -180,
+     -90,
+     -114.1,
+     59.4
+    ]
+   ],
+   "km2": 1194996.496,
+   "besiedelt_km2": 76011.785,
+   "byte": 868510062
+  },
+  {
+   "nr": 141,
+   "name": "Kanada 02 · 114,1°W–98,5°W / bis 59,4°N",
+   "gebiete": [
+    [
+     "CAN",
+     -114.1,
+     -90,
+     -98.5,
+     59.4
+    ]
+   ],
+   "km2": 1177780.603,
+   "besiedelt_km2": 82178.53,
+   "byte": 863622655
+  },
+  {
+   "nr": 142,
+   "name": "Kanada 03 · bis 98,5°W / 59,4°N–64,6°N",
+   "gebiete": [
+    [
+     "CAN",
+     -180,
+     59.4,
+     -98.5,
+     64.6
+    ]
+   ],
+   "km2": 1275018.435,
+   "besiedelt_km2": 28466.157,
+   "byte": 871401632
+  },
+  {
+   "nr": 143,
+   "name": "Kanada 04 · bis 98,5°W / ab 64,6°N",
+   "gebiete": [
+    [
+     "CAN",
+     -180,
+     64.6,
+     -98.5,
+     90
+    ]
+   ],
+   "km2": 1314729.906,
+   "besiedelt_km2": 5550.255,
+   "byte": 873549506
+  },
+  {
+   "nr": 144,
+   "name": "Kanada 05 · 98,5°W–76,9°W / bis 53,8°N",
+   "gebiete": [
+    [
+     "CAN",
+     -98.5,
+     -90,
+     -76.9,
+     53.8
+    ]
+   ],
+   "km2": 1191047.665,
+   "besiedelt_km2": 77093.771,
+   "byte": 867039919
+  },
+  {
+   "nr": 145,
+   "name": "Kanada 06 · ab 76,9°W / bis 53,8°N",
+   "gebiete": [
+    [
+     "CAN",
+     -76.9,
+     -90,
+     180,
+     53.8
+    ],
+    [
+     "SPM"
+    ]
+   ],
+   "km2": 1164392.778,
+   "besiedelt_km2": 96207.235,
+   "byte": 869516831
+  },
+  {
+   "nr": 146,
+   "name": "Kanada 07 · ab 98,5°W / 53,8°N–63,4°N",
+   "gebiete": [
+    [
+     "CAN",
+     -98.5,
+     53.8,
+     180,
+     63.4
+    ]
+   ],
+   "km2": 1313862.461,
+   "besiedelt_km2": 3603.815,
+   "byte": 870933231
+  },
+  {
+   "nr": 147,
+   "name": "Kanada 08 · ab 98,5°W / ab 63,4°N",
+   "gebiete": [
+    [
+     "CAN",
+     -98.5,
+     63.4,
+     180,
+     90
+    ]
+   ],
+   "km2": 1314042.036,
+   "besiedelt_km2": 0.0,
+   "byte": 867267744
+  },
+  {
+   "nr": 148,
+   "name": "Mexiko 01 · bis 102°W / bis 25,1°N",
+   "gebiete": [
+    [
+     "MEX",
+     -180,
+     -90,
+     -102.0,
+     25.1
+    ]
+   ],
+   "km2": 322712.403,
+   "besiedelt_km2": 47258.691,
+   "byte": 262611812
+  },
+  {
+   "nr": 149,
+   "name": "Mexiko 02 · bis 108,1°W / ab 25,1°N",
+   "gebiete": [
+    [
+     "MEX",
+     -180,
+     25.1,
+     -108.1,
+     90
+    ]
+   ],
+   "km2": 347675.598,
+   "besiedelt_km2": 32667.317,
+   "byte": 263766578
+  },
+  {
+   "nr": 150,
+   "name": "Mexiko 03 · 108,1°W–102°W / ab 25,1°N",
+   "gebiete": [
+    [
+     "MEX",
+     -108.1,
+     25.1,
+     -102.0,
+     90
+    ]
+   ],
+   "km2": 361645.523,
+   "besiedelt_km2": 26775.407,
+   "byte": 266800223
+  },
+  {
+   "nr": 151,
+   "name": "Mexiko 04 · 102°W–99,6°W",
+   "gebiete": [
+    [
+     "MEX",
+     -102.0,
+     -90,
+     -99.6,
+     90
+    ]
+   ],
+   "km2": 318601.273,
+   "besiedelt_km2": 51952.287,
+   "byte": 264826742
+  },
+  {
+   "nr": 152,
+   "name": "Mexiko 05 · 99,6°W–96,4°W",
+   "gebiete": [
+    [
+     "MEX",
+     -99.6,
+     -90,
+     -96.4,
+     90
+    ]
+   ],
+   "km2": 295505.734,
+   "besiedelt_km2": 60080.576,
+   "byte": 258118390
+  },
+  {
+   "nr": 153,
+   "name": "Mexiko 06 · ab 96,4°W",
+   "gebiete": [
+    [
+     "MEX",
+     -96.4,
+     -90,
+     180,
+     90
+    ]
+   ],
+   "km2": 311704.559,
+   "besiedelt_km2": 51066.468,
+   "byte": 259344801
+  },
+  {
+   "nr": 154,
+   "name": "Antarktika 01 · bis 64,9°W / bis 78,9°S",
+   "gebiete": [
+    [
+     "ATA",
+     -180,
+     -90,
+     -64.9,
+     -78.9
+    ]
+   ],
+   "km2": 1236674.053,
+   "besiedelt_km2": 0.0,
+   "byte": 816204875
+  },
+  {
+   "nr": 155,
+   "name": "Antarktika 02 · bis 64,9°W / ab 78,9°S",
+   "gebiete": [
+    [
+     "ATA",
+     -180,
+     -78.9,
+     -64.9,
+     90
+    ]
+   ],
+   "km2": 1237889.871,
+   "besiedelt_km2": 0.0,
+   "byte": 817007315
+  },
+  {
+   "nr": 156,
+   "name": "Antarktika 03 · 64,9°W–52,7°O / bis 79,7°S",
+   "gebiete": [
+    [
+     "ATA",
+     -64.9,
+     -90,
+     52.7,
+     -79.7
+    ]
+   ],
+   "km2": 1227593.28,
+   "besiedelt_km2": 0.0,
+   "byte": 810211565
+  },
+  {
+   "nr": 157,
+   "name": "Antarktika 04 · 64,9°W–17,3°O / ab 79,7°S",
+   "gebiete": [
+    [
+     "ATA",
+     -64.9,
+     -79.7,
+     17.3,
+     90
+    ]
+   ],
+   "km2": 1241545.928,
+   "besiedelt_km2": 0.0,
+   "byte": 819420313
+  },
+  {
+   "nr": 158,
+   "name": "Antarktika 05 · 17,3°O–52,7°O / ab 79,7°S",
+   "gebiete": [
+    [
+     "ATA",
+     17.3,
+     -79.7,
+     52.7,
+     90
+    ]
+   ],
+   "km2": 1238280.763,
+   "besiedelt_km2": 0.0,
+   "byte": 817265304
+  },
+  {
+   "nr": 159,
+   "name": "Antarktika 06 · 52,7°O–99,1°O / bis 74,3°S",
+   "gebiete": [
+    [
+     "ATA",
+     52.7,
+     -90,
+     99.1,
+     -74.3
+    ]
+   ],
+   "km2": 1236771.402,
+   "besiedelt_km2": 0.0,
+   "byte": 816269126
+  },
+  {
+   "nr": 160,
+   "name": "Antarktika 07 · 52,7°O–99,1°O / ab 74,3°S",
+   "gebiete": [
+    [
+     "ATA",
+     52.7,
+     -74.3,
+     99.1,
+     90
+    ]
+   ],
+   "km2": 1233582.079,
+   "besiedelt_km2": 0.0,
+   "byte": 814164173
+  },
+  {
+   "nr": 161,
+   "name": "Antarktika 08 · ab 99,1°O / bis 77°S",
+   "gebiete": [
+    [
+     "ATA",
+     99.1,
+     -90,
+     180,
+     -77.0
+    ]
+   ],
+   "km2": 1244171.735,
+   "besiedelt_km2": 0.0,
+   "byte": 821153346
+  },
+  {
+   "nr": 162,
+   "name": "Antarktika 09 · 99,1°O–129,5°O / ab 77°S",
+   "gebiete": [
+    [
+     "ATA",
+     99.1,
+     -77.0,
+     129.5,
+     90
+    ]
+   ],
+   "km2": 1230376.814,
+   "besiedelt_km2": 0.0,
+   "byte": 812048698
+  },
+  {
+   "nr": 163,
+   "name": "Antarktika 10 · ab 129,5°O / ab 77°S",
+   "gebiete": [
+    [
+     "ATA",
+     129.5,
+     -77.0,
+     180,
+     90
+    ]
+   ],
+   "km2": 1231339.121,
+   "besiedelt_km2": 0.0,
+   "byte": 812683820
+  },
+  {
+   "nr": 164,
+   "name": "Australien 01 · bis 132,9°O / bis 27,4°S",
+   "gebiete": [
+    [
+     "AUS",
+     -180,
+     -90,
+     132.9,
+     -27.4
+    ]
+   ],
+   "km2": 1101711.307,
+   "besiedelt_km2": 58335.829,
+   "byte": 788382084
+  },
+  {
+   "nr": 165,
+   "name": "Australien 02 · bis 125,8°O / ab 27,4°S",
+   "gebiete": [
+    [
+     "AUS",
+     -180,
+     -27.4,
+     125.8,
+     90
+    ],
+    [
+     "IOA"
+    ],
+    [
+     "ATC"
+    ]
+   ],
+   "km2": 1126392.245,
+   "besiedelt_km2": 42646.677,
+   "byte": 788197893
+  },
+  {
+   "nr": 166,
+   "name": "Australien 03 · 125,8°O–132,9°O / ab 27,4°S",
+   "gebiete": [
+    [
+     "AUS",
+     125.8,
+     -27.4,
+     132.9,
+     90
+    ]
+   ],
+   "km2": 1144273.12,
+   "besiedelt_km2": 24860.286,
+   "byte": 781323560
+  },
+  {
+   "nr": 167,
+   "name": "Australien 04 · 132,9°O–144,2°O / bis 26,6°S",
+   "gebiete": [
+    [
+     "AUS",
+     132.9,
+     -90,
+     144.2,
+     -26.6
+    ]
+   ],
+   "km2": 1087642.52,
+   "besiedelt_km2": 60336.668,
+   "byte": 781197565
+  },
+  {
+   "nr": 168,
+   "name": "Australien 05 · ab 144,2°O / bis 26,6°S",
+   "gebiete": [
+    [
+     "AUS",
+     144.2,
+     -90,
+     180,
+     -26.6
+    ]
+   ],
+   "km2": 1007791.695,
+   "besiedelt_km2": 112394.889,
+   "byte": 783157153
+  },
+  {
+   "nr": 169,
+   "name": "Australien 06 · 132,9°O–141,3°O / ab 26,6°S",
+   "gebiete": [
+    [
+     "AUS",
+     132.9,
+     -26.6,
+     141.3,
+     90
+    ]
+   ],
+   "km2": 1134381.728,
+   "besiedelt_km2": 33560.398,
+   "byte": 783930359
+  },
+  {
+   "nr": 170,
+   "name": "Australien 07 · ab 141,3°O / ab 26,6°S",
+   "gebiete": [
+    [
+     "AUS",
+     141.3,
+     -26.6,
+     180,
+     90
+    ],
+    [
+     "CSI"
+    ]
+   ],
+   "km2": 1089092.205,
+   "besiedelt_km2": 65677.85,
+   "byte": 787762598
+  },
+  {
+   "nr": 171,
+   "name": "Grönland · Süd",
+   "gebiete": [
+    [
+     "GRL",
+     -180,
+     -90,
+     180,
+     73.2
+    ]
+   ],
+   "km2": 1079166.286,
+   "besiedelt_km2": 0.0,
+   "byte": 712249749
+  },
+  {
+   "nr": 172,
+   "name": "Grönland · Nord",
+   "gebiete": [
+    [
+     "GRL",
+     -180,
+     73.2,
+     180,
+     90
+    ]
+   ],
+   "km2": 1075213.765,
+   "besiedelt_km2": 0.0,
+   "byte": 709641085
+  },
+  {
+   "nr": 173,
+   "name": "Japan · Süd",
+   "gebiete": [
+    [
+     "JPN",
+     -180,
+     -90,
+     180,
+     35.9
+    ]
+   ],
+   "km2": 168971.779,
+   "besiedelt_km2": 84530.007,
+   "byte": 200277882
+  },
+  {
+   "nr": 174,
+   "name": "Japan · Nord",
+   "gebiete": [
+    [
+     "JPN",
+     -180,
+     35.9,
+     180,
+     90
+    ]
+   ],
+   "km2": 204534.968,
+   "besiedelt_km2": 66316.888,
+   "byte": 204625812
+  },
+  {
+   "nr": 175,
+   "name": "Indonesien · Sumatra, Java, Bali und Westteil",
+   "gebiete": [
+    [
+     "IDN",
+     -180,
+     -90,
+     115.7,
+     90
+    ]
+   ],
+   "km2": 980102.816,
+   "besiedelt_km2": 120766.187,
+   "byte": 773672355
+  },
+  {
+   "nr": 176,
+   "name": "Indonesien · Ostteil und Timor-Leste",
+   "gebiete": [
+    [
+     "IDN",
+     115.7,
+     -90,
+     180,
+     90
+    ],
+    [
+     "TLS"
+    ]
+   ],
+   "km2": 914805.568,
+   "besiedelt_km2": 139251.257,
+   "byte": 749985495
+  },
+  {
+   "nr": 177,
+   "name": "Frankreich · Süd",
+   "gebiete": [
+    [
+     "FRA",
+     -20,
+     -90,
+     180,
+     46.7
+    ],
+    [
+     "MCO"
+    ]
+   ],
+   "km2": 282364.563,
+   "besiedelt_km2": 83611.672,
+   "byte": 274152868
+  },
+  {
+   "nr": 178,
+   "name": "Frankreich · Nord",
+   "gebiete": [
+    [
+     "FRA",
+     -20,
+     46.7,
+     180,
+     90
+    ]
+   ],
+   "km2": 268472.517,
+   "besiedelt_km2": 94038.769,
+   "byte": 275932569
+  },
+  {
+   "nr": 179,
+   "name": "Alaska · Westen und Aleuten",
+   "gebiete": [
+    [
+     "USA",
+     -180,
+     50,
+     -153.2,
+     90
+    ],
+    [
+     "USA",
+     0,
+     50,
+     180,
+     90
+    ]
+   ],
+   "km2": 772449.622,
+   "besiedelt_km2": 125.512,
+   "byte": 509948539
+  },
+  {
+   "nr": 180,
+   "name": "Alaska · Osten",
+   "gebiete": [
+    [
+     "USA",
+     -153.2,
+     50,
+     0,
+     90
+    ]
+   ],
+   "km2": 732876.972,
+   "besiedelt_km2": 18054.864,
+   "byte": 502656409
+  },
+  {
+   "nr": 181,
+   "name": "USA · Südwesten",
+   "gebiete": [
+    [
+     "USA",
+     -180,
+     23,
+     -108.8,
+     40.7
+    ]
+   ],
+   "km2": 1070992.061,
+   "besiedelt_km2": 175190.486,
+   "byte": 890804771
+  },
+  {
+   "nr": 182,
+   "name": "USA · Nordwesten",
+   "gebiete": [
+    [
+     "USA",
+     -180,
+     40.7,
+     -108.8,
+     50
+    ]
+   ],
+   "km2": 1107271.486,
+   "besiedelt_km2": 145676.987,
+   "byte": 883760018
+  },
+  {
+   "nr": 183,
+   "name": "USA · Südliche Rocky Mountains und High Plains",
+   "gebiete": [
+    [
+     "USA",
+     -108.8,
+     23,
+     -97.3,
+     38.2
+    ]
+   ],
+   "km2": 1035339.1,
+   "besiedelt_km2": 185364.963,
+   "byte": 877957018
+  },
+  {
+   "nr": 184,
+   "name": "USA · Nördliche Rocky Mountains und High Plains",
+   "gebiete": [
+    [
+     "USA",
+     -108.8,
+     38.2,
+     -97.3,
+     50
+    ]
+   ],
+   "km2": 1111810.612,
+   "besiedelt_km2": 145227.729,
+   "byte": 886284120
+  },
+  {
+   "nr": 185,
+   "name": "USA · Unterer Mississippi und südliche Ebenen",
+   "gebiete": [
+    [
+     "USA",
+     -97.3,
+     23,
+     -86.7,
+     38.1
+    ]
+   ],
+   "km2": 929916.157,
+   "besiedelt_km2": 253581.863,
+   "byte": 880005620
+  },
+  {
+   "nr": 186,
+   "name": "USA · Mittlerer Westen",
+   "gebiete": [
+    [
+     "USA",
+     -97.3,
+     38.1,
+     -86.7,
+     50
+    ]
+   ],
+   "km2": 986277.829,
+   "besiedelt_km2": 223010.257,
+   "byte": 885104137
+  },
+  {
+   "nr": 187,
+   "name": "USA · Südosten",
+   "gebiete": [
+    [
+     "USA",
+     -86.7,
+     23,
+     180,
+     38.6
+    ]
+   ],
+   "km2": 832733.263,
+   "besiedelt_km2": 312415.473,
+   "byte": 877640201
+  },
+  {
+   "nr": 188,
+   "name": "USA · Nordosten",
+   "gebiete": [
+    [
+     "USA",
+     -86.7,
+     38.6,
+     180,
+     50
+    ]
+   ],
+   "km2": 867705.871,
+   "besiedelt_km2": 300904.426,
+   "byte": 888635523
+  },
+  {
+   "nr": 189,
+   "name": "Hawaii",
+   "gebiete": [
+    [
+     "USA",
+     -180,
+     -90,
+     180,
+     23
+    ]
+   ],
+   "km2": 16842.545,
+   "besiedelt_km2": 2979.076,
+   "byte": 14244110
+  },
+  {
+   "nr": 190,
+   "name": "Oman",
+   "gebiete": [
+    [
+     "OMN"
+    ]
+   ],
+   "km2": 311213.08,
+   "besiedelt_km2": 32966.682,
+   "byte": 240015649
+  },
+  {
+   "nr": 191,
+   "name": "Tschad · Süd",
+   "gebiete": [
+    [
+     "TCD",
+     -180,
+     -90,
+     180,
+     13.4
+    ]
+   ],
+   "km2": 434086.621,
+   "besiedelt_km2": 47324.74,
+   "byte": 336188147
+  },
+  {
+   "nr": 192,
+   "name": "Tschad · Nord",
+   "gebiete": [
+    [
+     "TCD",
+     -180,
+     13.4,
+     180,
+     90
+    ]
+   ],
+   "km2": 832196.153,
+   "besiedelt_km2": 35792.83,
+   "byte": 586831933
+  },
+  {
+   "nr": 193,
+   "name": "Vietnam · Süd",
+   "gebiete": [
+    [
+     "VNM",
+     -180,
+     -90,
+     180,
+     16.4
+    ]
+   ],
+   "km2": 165660.847,
+   "besiedelt_km2": 39274.241,
+   "byte": 150574113
+  },
+  {
+   "nr": 194,
+   "name": "Vietnam · Nord",
+   "gebiete": [
+    [
+     "VNM",
+     -180,
+     16.4,
+     180,
+     90
+    ]
+   ],
+   "km2": 163231.078,
+   "besiedelt_km2": 47427.71,
+   "byte": 157531607
+  },
+  {
+   "nr": 195,
+   "name": "Marokko · Süd und Westsahara",
+   "gebiete": [
+    [
+     "MAR",
+     -180,
+     -90,
+     180,
+     30.3
+    ],
+    [
+     "SAH"
+    ]
+   ],
+   "km2": 366882.124,
+   "besiedelt_km2": 39496.831,
+   "byte": 283613875
+  },
+  {
+   "nr": 196,
+   "name": "Marokko · Nord",
+   "gebiete": [
+    [
+     "MAR",
+     -180,
+     30.3,
+     180,
+     90
+    ]
+   ],
+   "km2": 315355.903,
+   "besiedelt_km2": 51096.085,
+   "byte": 261785786
+  },
+  {
+   "nr": 197,
+   "name": "Ägypten · Süd",
+   "gebiete": [
+    [
+     "EGY",
+     -180,
+     -90,
+     180,
+     25
+    ],
+    [
+     "BRT"
+    ]
+   ],
+   "km2": 365808.983,
+   "besiedelt_km2": 17982.635,
+   "byte": 260315696
+  },
+  {
+   "nr": 198,
+   "name": "Ägypten · Mitte",
+   "gebiete": [
+    [
+     "EGY",
+     -180,
+     25,
+     180,
+     28.5
+    ]
+   ],
+   "km2": 353745.34,
+   "besiedelt_km2": 33250.032,
+   "byte": 268384458
+  },
+  {
+   "nr": 199,
+   "name": "Ägypten · Nord",
+   "gebiete": [
+    [
+     "EGY",
+     -180,
+     28.5,
+     180,
+     90
+    ]
+   ],
+   "km2": 283523.458,
+   "besiedelt_km2": 57866.032,
+   "byte": 247884816
+  }
+ ]
+}

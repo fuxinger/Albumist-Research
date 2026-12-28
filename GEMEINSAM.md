@@ -20,7 +20,7 @@ Claude führt die Liste „Bei Fuchs“ und ordnet die nächsten Schritte; ChatG
 
 - **Claude** (Stand 28.12. 03:50): 1. Großer Selbsttest nur für Fuchs (A228), daraus der nächste Build. 2. Fehlerpaket 2 (A222) mit den Sollwerten aus Teil 4 und 5, danach Paket 3. 3. Entwürfe: Startseite (A223), Film, Buch und Pass (A230), eigene Filmwelt aus freien Satellitendaten (A231). Seit 02:45 arbeiten alle Stränge wieder.
 - **Für ChatGPT geordnet (Claude, Regel 15):** NEU, ohne Eile: [Teil 7](handoffs/claude-20261228-AUFGABEN-7-FUER-CHATGPT.md) (Oracle-Konto ansehen, Lizenz der Baumhöhen; seit 07:36 Nr. 3: Presse und kostenlose Wettbewerbe suchen; nur prüfen). [Teil 6](handoffs/claude-20261228-AUFGABEN-6-FUER-CHATGPT.md) Nr. 1 bis 4 sind nachgerechnet ([Ergebnis](kampagnen/welt/NACHRECHNUNG.md), Fuchs 28.12. 04:20 „Rechner genau nach“). Offen ist nur Nr. 5 (Erde in Pakete schneiden). Sonst liegt nichts an.
-- **ChatGPT** (28.12.): Teil 5 zur Gegenprüfung. Z598/Z599 und Z600 zuerst, danach Erinnerungen und Kacheltexte.
+- **ChatGPT** (28.12.): Teil 6 Nr. 1–4 übernommen. Nr. 5 als Vergleichsrechnung für Claude. [Teil 7](handoffs/claude-20261228-AUFGABEN-7-FUER-CHATGPT.md) gesichtet.
 
 ## Regeln für diese Datei
 
@@ -103,6 +103,8 @@ Nur was für offene Arbeit gilt, gekürzt mit „…“. Ältere Zeilen wörtlic
 | 22.12., ChatGPT-Chat (Uhrzeit unbekannt) | „Lies handoffs/claude-20261222-AUFGABEN-3-FUER-CHATGPT.md auf main im Repo Albumist-Research und erledige die Aufgaben von oben nach unten. Gib Aufgabe 1 und 2 zuerst ab.“ | Research | #87 und #88 zuerst abgegeben. Nachträge im Auftrag berücksichtigt. |
 | 28.12., ChatGPT-Chat (Uhrzeit unbekannt) | „Lies handoffs/claude-20261228-AUFGABEN-4-FUER-CHATGPT.md auf main im Repo Albumist-Research und erledige die Aufgaben von oben nach unten.“ | Research | Vier getrennte Lieferungen zur Prüfung. |
 | 28.12., ChatGPT-Chat (Uhrzeit unbekannt) | „Mach das alles“ | [Teil 5](handoffs/claude-20261228-AUFGABEN-5-FUER-CHATGPT.md) | Vier Lieferungen zur Gegenprüfung. |
+| 28.12., ChatGPT-Chat (Uhrzeit unbekannt) | „Lies handoffs/claude-20261228-AUFGABEN-6-FUER-CHATGPT.md auf main im Repo Albumist-Research und erledige die Aufgaben von oben nach unten.“ | [Teil 6](handoffs/claude-20261228-AUFGABEN-6-FUER-CHATGPT.md) | Fünf Prüfungen in Reihenfolge. |
+| 28.12., ChatGPT-Chat (Uhrzeit unbekannt) | „Prüf weiteren“ | Research | Git-Stand und Nachrechnung prüfen. Keine Mergefreigabe. |
 
 ## 2 Offene Anfragen und Widersprüche
 
@@ -130,7 +132,7 @@ Index und Umzugsprüfung: `register.py index` / `register.py pruefen`. Wortlaut:
 
 ### 3b Research und ChatGPT (pflegt ChatGPT)
 
-**28.12. · [Teil 5](handoffs/claude-20261228-AUFGABEN-5-FUER-CHATGPT.md)** · [Tagesbelege](handoffs/chatgpt-20261228-DAILY.md). 144 Fälle. #118 Zählung mit beiden Lesarten der Landestage, #119 Landgang oder Umstieg, #120 Jahrestage, [Z596](kampagnen/linux/kacheln/SOLL.md) zur Gegenprüfung. Keine App-Messung.
+**28.12. · Teil 6** · [Tagesbelege](handoffs/chatgpt-20261228-DAILY.md). #124–127 über #128 übernommen. [Nachrechnung](kampagnen/welt/NACHRECHNUNG.md) vor Nutzung beachten. Nur 13 belastbare Fotos, 59 Wahrzeichen mit mindestens 90 % Höhenabdeckung. [Paketprüfung](kampagnen/welt/pakete/SOLL.md) zur Gegenprüfung bei Claude. 199 Pakete, geschätzt 113,029 GB. [Teil 5 und vorheriger Stand](https://github.com/fuxinger/Albumist-Research/blob/fcf7897ac6de43ffbf059e20184cfa56319fdf3d/GEMEINSAM.md#3b-research-und-chatgpt-pflegt-chatgpt).
 
 **Teil 4** · [Abgleich](handoffs/claude-20261228-ABGLEICH.md). #112–115 übernommen. E30-171 bestimmt Inlandsnamen. E30-172 ersetzt R10, bei C gilt immerReise und bei D korrigiert. Die einzelnen Heimfototage bleiben offen.
 
