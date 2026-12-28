@@ -1,6 +1,6 @@
 # Entwurf A230 (Fuchs 28.12.2026, E30-169): rechnet Bilder von Entwurfs-Filmen auf freien Linux-Läufern, damit der eigene
 # Container frei bleibt. Nur eigene Zeichnungen, freie Kartendaten und CC0-Fotos. Kein Tor, kein Bezug zur App.
-# Start nur durch einen Push von a230/auftrag.json auf diesem Zweig; höchstens 8 Jobs zugleich, keine Macs, keine Kosten.
+# Start nur durch einen Push von a230/auftrag.json auf diesem Zweig; höchstens 4 Jobs zugleich, keine Macs, keine Kosten.
 name: Entwurf A230 rendern
 on:
   push:
@@ -22,14 +22,14 @@ jobs:
           sparse-checkout: a230/auftrag.json
           sparse-checkout-cone-mode: false
       - id: p
-        run: python3 -c "import json;n=min(8,json.load(open('a230/auftrag.json'))['jobs']);print('teile='+json.dumps(list(range(n))));print('n=%d'%n)" >> "$GITHUB_OUTPUT"
+        run: python3 -c "import json;n=min(4,json.load(open('a230/auftrag.json'))['jobs']);print('teile='+json.dumps(list(range(n))));print('n=%d'%n)" >> "$GITHUB_OUTPUT"
   bild:
     needs: plan
     runs-on: ubuntu-24.04
     timeout-minutes: 50
     strategy:
       fail-fast: true
-      max-parallel: 8
+      max-parallel: 4
       matrix:
         teil: ${{ fromJson(needs.plan.outputs.teile) }}
     steps:
@@ -40,7 +40,7 @@ jobs:
       - name: Werkzeug
         run: (mkdir -p /tmp/nm && cd /tmp/nm && npm i --no-audit --no-fund --silent playwright-core@1.57.0) & pip install -q imageio-ffmpeg; wait
       - name: Rechnen
-        run: bash a230/kit/werkzeug/farm-lauf.sh ${{ matrix.teil }} ${{ needs.plan.outputs.n }}
+        run: bash a230/kit2/werkzeug/farm-lauf.sh ${{ matrix.teil }} ${{ needs.plan.outputs.n }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: teil-${{ matrix.teil }}
