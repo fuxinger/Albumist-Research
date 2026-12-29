@@ -1,0 +1,410 @@
+{
+  "abruf": "2026-12-29",
+  "laender": [
+    {
+      "land": "Indien",
+      "ergebnis": "nichts Freies gefunden",
+      "geprueft": [
+        "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2150133&lang=2&reg=48",
+        "https://www.india.gov.in/category/science-it-communication/subcategory/research-development/details/aerial-photography-transaction-registry-by-survey-of-india",
+        "https://data.mendeley.com/datasets/nmxysw8ybx/1",
+        "https://zenodo.org/records/19349895",
+        "https://zenodo.org/records/16567549"
+      ],
+      "quellen": []
+    },
+    {
+      "land": "Thailand",
+      "ergebnis": "unklar",
+      "geprueft": [
+        "https://www.ldd.go.th/ldd-data/mapsoilD2.html",
+        "https://data.go.th/th/dataset/aerial-photo-database",
+        "https://webportal.bangkok.go.th/cpud/page/sub/27736"
+      ],
+      "quellen": [
+        {
+          "name": "ภาพถ่ายออร์โธสีเชิงเลข มาตราส่วน 1:25,000",
+          "herausgeber": "Land Development Department (กรมพัฒนาที่ดิน)",
+          "flaeche": "Etwa 90 % Thailands laut Behörde. Lücken u. a. im Süden und an der Grenze zu Laos.",
+          "jahr": null,
+          "meter_je_bildpunkt": null,
+          "lizenz": "unklar",
+          "lizenz_satz": null,
+          "lizenz_link": null,
+          "daten_link": "https://www.ldd.go.th/ldd-data/mapsoilD2.html",
+          "nennung": null,
+          "haken": "Keine Freigabe. Das Amt beschreibt digitale Farborthofotos. Der Maßstab 1:25.000 belegt keine Pixelgröße. Kein Nachweis für freien Rasterbezug, Bearbeitung und kommerzielle Nutzung."
+        }
+      ]
+    },
+    {
+      "land": "Australien",
+      "ergebnis": "frei",
+      "geprueft": [
+        "https://discover.data.vic.gov.au/dataset/2019-aerial-imagery",
+        "https://www.data.nsw.gov.au/data/dataset/nsw-imagery",
+        "https://www.thelist.tas.gov.au/app/content/data/geo-meta-data-record?detailRecordUID=58f8fc22-26fa-4084-ad37-c169f5935e3e",
+        "https://www.environment.sa.gov.au/topics/science/mapland/aerial-photography",
+        "https://www.ntlis.nt.gov.au/metadata/export_data?metadata_id=2DBCB771210A06B6E040CD9B0F274EFE&type=html"
+      ],
+      "quellen": [
+        {
+          "name": "2019 Aerial Imagery",
+          "herausgeber": "City of Melbourne (Aufnahme und Mosaik durch ArborCarbon)",
+          "flaeche": "Victoria, Gemeindegebiet der City of Melbourne. Der übrige Großraum ist nicht abgedeckt.",
+          "jahr": 2019,
+          "meter_je_bildpunkt": 0.05,
+          "lizenz": "CC BY 4.0",
+          "lizenz_satz": "CC BY",
+          "lizenz_link": "https://discover.data.vic.gov.au/dataset/2019-aerial-imagery",
+          "daten_link": "https://gis-aerialimage2019-03-02.s3-ap-southeast-2.amazonaws.com/AerialImagery_190203.ecw",
+          "nennung": "City of Melbourne, 2019 Aerial Imagery, ArborCarbon, https://discover.data.vic.gov.au/dataset/2019-aerial-imagery – CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ – Änderungen angeben.",
+          "haken": "Flug am 2. und 3. Februar 2019. Das RGB-Mosaik in MGA Zone 55 hat 5 cm je Pixel. Die Aufnahme hat je Band 6 bis 25 cm Bodenabtastung. DataVic verlinkt im Lizenzfeld https://creativecommons.org/licenses/by/4.0/legalcode und bietet den direkten ECW-Link (6 GB) öffentlich ohne Schlüssel an. Nennung als Vorschlag. Datei nicht abgerufen."
+        }
+      ]
+    },
+    {
+      "land": "Indonesien",
+      "ergebnis": "unklar",
+      "geprueft": [
+        "https://geoservices.big.go.id/raster/rest/services/IMAGERY/FU_1993_Bali/ImageServer/info/iteminfo",
+        "https://tarubali.baliprov.go.id/peta-dan-data-tata-ruang",
+        "https://map.badungkab.go.id/",
+        "https://zenodo.org/records/22008924"
+      ],
+      "quellen": [
+        {
+          "name": "FU_Bali (FU_1993_Bali)",
+          "herausgeber": "Badan Informasi Geospasial (BIG)",
+          "flaeche": "Insel Bali",
+          "jahr": 1993,
+          "meter_je_bildpunkt": null,
+          "lizenz": "unklar",
+          "lizenz_satz": null,
+          "lizenz_link": null,
+          "daten_link": "https://geoservices.big.go.id/raster/rest/services/IMAGERY/FU_1993_Bali/ImageServer/info/iteminfo",
+          "nennung": null,
+          "haken": "Keine Freigabe. Die Metadaten des ImageServer beschreiben ein Mosaik aus digitalisierten analogen Luftbildern im Maßstab 1:50.000. Das Feld licenseInfo ist leer. RGB, Pixelgröße und anonymer Rasterzugriff bleiben offen."
+        }
+      ]
+    },
+    {
+      "land": "Philippinen",
+      "ergebnis": "unklar",
+      "geprueft": [
+        "https://philsa.gov.ph/open-drone-ph/",
+        "https://lipad.dream.upd.edu.ph/",
+        "https://zenodo.org/records/10679387"
+      ],
+      "quellen": [
+        {
+          "name": "2020 Masbate surface rupture drone data, v1",
+          "herausgeber": "Deo Carlo Llamas, Bryan Marfito und Ronald Dela Cruz, Philippine Institute of Volcanology and Seismology",
+          "flaeche": "Abschnitte entlang der Bruchzone des Erdbebens auf Masbate",
+          "jahr": null,
+          "meter_je_bildpunkt": null,
+          "lizenz": "unklar",
+          "lizenz_satz": null,
+          "lizenz_link": null,
+          "daten_link": "https://zenodo.org/records/10679387",
+          "nennung": null,
+          "haken": "Keine Freigabe. 2020 bezeichnet das Beben, 2024 die Veröffentlichung. Orthomosaike nur im gemischten Archiv ausgewiesen. Farbe, Bodenauflösung und konkrete Lizenz für die Bilder sind im gelesenen Eintrag offen."
+        }
+      ]
+    },
+    {
+      "land": "Vietnam",
+      "ergebnis": "nichts Freies gefunden",
+      "geprueft": [
+        "https://vbpq.mof.gov.vn/DKC.FileManagement/FileStorage/File/328690#page=5",
+        "https://dulieuvientham.gov.vn/web/vien-tham/du-lieu-ban-o-vien-tham",
+        "https://vnsdi.mae.gov.vn/infomation",
+        "https://dosmvn.mae.gov.vn/noidung/Lists/VanBanDieuHanh/Attachments/180/TT27%20BTNMT%20BanhanhquytrinhXDCSDLnendialyQG2K5K10K%2029.11.2024.pdf#page=24"
+      ],
+      "quellen": []
+    },
+    {
+      "land": "Malaysia",
+      "ergebnis": "nichts Freies gefunden",
+      "geprueft": [
+        "https://www.jupem.gov.my/storage/upload/pdf/Katalog-Sumber-Tanah-1729126208-1729486406.pdf#page=16",
+        "https://landsurvey.sarawak.gov.my/web/subpage/webpage_view/157",
+        "https://service.sarawak.gov.my/web/web/home/sla_view/307/320/",
+        "https://www.sciencedirect.com/science/article/pii/S1385110126000523"
+      ],
+      "quellen": []
+    },
+    {
+      "land": "Singapur",
+      "ergebnis": "nichts Freies gefunden",
+      "geprueft": [
+        "https://www.sla.gov.sg/singapore-open-data-licence/",
+        "https://www.sla.gov.sg/geospatial/digitised-land-information/",
+        "https://www.onemap.gov.sg/termsofuse",
+        "https://isomer-user-content.by.gov.sg/73/a1bfa140-8c6f-4966-beb4-6ec06bc6bd68/Standard_and_Specifications_for_Survey_Using_Unmanned_Aerial_System_in_Singapore_Ver1_Jan_2023.pdf#page=28"
+      ],
+      "quellen": []
+    },
+    {
+      "land": "Sri Lanka",
+      "ergebnis": "nichts Freies gefunden",
+      "geprueft": [
+        "https://survey.gov.lk/sdweb/pdf/documents/Action_Plan_2026.pdf#page=7",
+        "https://survey.gov.lk/sdweb/pages_service_geo_information.php?id=17e363e75e809c6bffecc90f08626544e057280a",
+        "https://nsdi.gov.lk/faq",
+        "https://www.nsdi.gov.lk/spatial-data-services"
+      ],
+      "quellen": []
+    },
+    {
+      "land": "China",
+      "ergebnis": "unklar",
+      "geprueft": [
+        "https://www.sz.gov.cn/szzt2010/wgkzl/glgk/jgxxgk/gtzy/content/post_12759230.html",
+        "https://www.gov.mo/zh-hant/news/1218524/",
+        "https://portal.csdi.gov.hk/csdi-webpage/metadata/landsd_rcd_1701762716904_4826/html",
+        "https://portal.csdi.gov.hk/csdi-webpage/doc/TNC",
+        "https://data.gov.hk/en-data/dataset/hk-landsd-openmap-true-digital-orthophoto"
+      ],
+      "quellen": [
+        {
+          "name": "True Digital Orthophoto (TDOP) Series",
+          "herausgeber": "Lands Department, Hong Kong SAR",
+          "flaeche": "Gesamte Sonderverwaltungsregion Hongkong, 192 GeoTIFF-Kacheln",
+          "jahr": null,
+          "meter_je_bildpunkt": 0.25,
+          "lizenz": "CSDI Portal Terms and Conditions of Use, Ziffer 3",
+          "lizenz_satz": "You are allowed to browse, download, distribute, reproduce, hyperlink to and print the Data for both commercial and non-commercial purposes",
+          "lizenz_link": "https://portal.csdi.gov.hk/csdi-webpage/doc/TNC",
+          "daten_link": "https://portal.csdi.gov.hk/geoportal/?lang=en&datasetId=landsd_rcd_1701762716904_4826",
+          "nennung": "Regierung der Sonderverwaltungsregion Hongkong und CSDI Portal als Quelle nennen. Rechte der Regierung und der beteiligten Organisationen an den Daten und allen Kopien anerkennen.",
+          "haken": "Keine Freigabe. Ziffer 3 erlaubt die genannten Nutzungen unter Bedingungen, enthält eine Freistellungspflicht und nennt Bearbeitungen nicht ausdrücklich. RGB und Flugjahr sind für diese Ausgabe offen. Der FeatureServer mit dem Kachelindex belegt keinen Rasterzugriff."
+        }
+      ]
+    },
+    {
+      "land": "Vereinigte Arabische Emirate",
+      "ergebnis": "nichts Freies gefunden",
+      "geprueft": [
+        "https://sdtps.gov.ae/webcenter/wccproxy/d?dDocName=UM_INDIVIDUALS#page=45",
+        "https://www.dmt.gov.ae/en/adm/Media-Centre/News/11Mar2024",
+        "https://zenodo.org/records/10280929",
+        "https://www.dm.gov.ae/survey-department/dubai-municipality-survey-department/"
+      ],
+      "quellen": []
+    },
+    {
+      "land": "Ägypten",
+      "ergebnis": "nichts Freies gefunden",
+      "geprueft": [
+        "https://www.esa.gov.eg/sellingmaproomdigital.aspx",
+        "https://www.emra.gov.eg/de/%D8%A7%D8%AF%D8%A7%D8%B1%D8%A9-%D8%A7%D8%B9%D8%AF%D8%A7%D8%AF-%D8%A7%D9%84%D8%AE%D8%B1%D8%A7%D8%A6%D8%B7",
+        "https://sis.gov.eg/en/media-center/news/planning-ministry-issues-report-on-nsdi-projects-achievements-till-january-2022/",
+        "https://zenodo.org/records/8019843"
+      ],
+      "quellen": []
+    },
+    {
+      "land": "Marokko",
+      "ergebnis": "nichts Freies gefunden",
+      "geprueft": [
+        "https://www.ancfcc.gov.ma/Content/carto/PLAN-CATALOGUE-2022.pdf#page=2",
+        "https://ancfcc.gov.ma/produits-et-formalit%C3%A9s/produits/cartographie/",
+        "https://data.mendeley.com/datasets/jrh8jxwv2t/1"
+      ],
+      "quellen": []
+    },
+    {
+      "land": "Tunesien",
+      "ergebnis": "nichts Freies gefunden",
+      "geprueft": [
+        "https://otc.nat.tn/pva",
+        "https://www.mehat.gov.tn/fr/principaux-secteurs/urbanisme/activites/",
+        "https://zenodo.org/records/21060189"
+      ],
+      "quellen": []
+    },
+    {
+      "land": "Kenia",
+      "ergebnis": "nichts Freies gefunden",
+      "geprueft": [
+        "https://ksaforms.ksa.go.ke/request_imagery/",
+        "https://erepository.uonbi.ac.ke/server/api/core/bitstreams/77f5fd41-15a5-4e26-8eaf-fea7ba74071d/content#page=18",
+        "https://zenodo.org/records/15467063"
+      ],
+      "quellen": []
+    },
+    {
+      "land": "Tansania",
+      "ergebnis": "unklar",
+      "geprueft": [
+        "https://crd.resilienceacademy.ac.tz/groups/group/the-commission-for-lands-zanzibar/",
+        "https://crd.resilienceacademy.ac.tz/groups/group/state-university-of-zanzibar/",
+        "https://zenodo.org/record/1470781"
+      ],
+      "quellen": [
+        {
+          "name": "Unguja Island Orthophoto_ 7cm 2017",
+          "herausgeber": "Zanzibar Commission for Lands",
+          "flaeche": "Sansibar, Insel Unguja laut Katalogtitel",
+          "jahr": 2017,
+          "meter_je_bildpunkt": 0.07,
+          "lizenz": "unklar",
+          "lizenz_satz": null,
+          "lizenz_link": null,
+          "daten_link": "https://crd.resilienceacademy.ac.tz/groups/group/the-commission-for-lands-zanzibar/",
+          "nennung": null,
+          "haken": "Keine Freigabe. Jahr und Auflösung stehen nur im Titel. Die Behörde führt den Eintrag als „Vector“. Der Detailverweis führte zum allgemeinen Katalog. Kein Nachweis für ein verfügbares Farbraster oder dessen Lizenz."
+        },
+        {
+          "name": "Pemba Island Orthophoto_ 7cm 2018",
+          "herausgeber": "Zanzibar Commission for Lands",
+          "flaeche": "Sansibar, Insel Pemba laut Katalogtitel",
+          "jahr": 2018,
+          "meter_je_bildpunkt": 0.07,
+          "lizenz": "unklar",
+          "lizenz_satz": null,
+          "lizenz_link": null,
+          "daten_link": "https://crd.resilienceacademy.ac.tz/groups/group/the-commission-for-lands-zanzibar/",
+          "nennung": null,
+          "haken": "Keine Freigabe. Jahr und Auflösung stehen nur im Titel. Die Behörde führt den Eintrag als „Vector“. Der Detailverweis führte zum allgemeinen Katalog. Kein Nachweis für ein verfügbares Farbraster oder dessen Lizenz."
+        },
+        {
+          "name": "Collaborative UAV-based Orthomosaic of Isimila, Tanzania, V1",
+          "herausgeber": "Kersten Bergstrom u. a., Zenodo",
+          "flaeche": "Archäologische Fundstelle Isimila",
+          "jahr": null,
+          "meter_je_bildpunkt": null,
+          "lizenz": "unklar",
+          "lizenz_satz": null,
+          "lizenz_link": null,
+          "daten_link": "https://zenodo.org/record/1470781",
+          "nennung": null,
+          "haken": "Keine Freigabe. Der Eintrag von 2018 nennt ein TIFF und verweist auf eine neuere Fassung. Farbe, Pixelgröße und Lizenz für kommerzielle Änderungen bleiben in der gelesenen Fassung offen."
+        }
+      ]
+    },
+    {
+      "land": "Chile",
+      "ergebnis": "unklar",
+      "geprueft": [
+        "https://www.sectra.gob.cl/info-territorial/region-metropolitana-de-santiago/",
+        "https://www.igm.cl/?menu=4&page=ortofoto-igm",
+        "https://lineasdebasepublicas.mma.gob.cl/datos_abiertos/dataset/dataset-informacion-primaria-medio-fisico-humedales",
+        "https://kataix.umag.cl/udv-r/recurso.php?id=+479"
+      ],
+      "quellen": [
+        {
+          "name": "Ortofotomosaico del Gran Santiago, año 2012",
+          "herausgeber": "SECTRA, Ministerio de Transportes y Telecomunicaciones",
+          "flaeche": "Großraum Santiago de Chile",
+          "jahr": 2012,
+          "meter_je_bildpunkt": 0.16,
+          "lizenz": "unklar",
+          "lizenz_satz": null,
+          "lizenz_link": null,
+          "daten_link": "https://www.sectra.gob.cl/info-territorial/region-metropolitana-de-santiago/",
+          "nennung": null,
+          "haken": "Keine Freigabe. SECTRA beschreibt das Echtfarbmosaik und bietet ECW-Blöcke über eine Übersicht an. Für diese Blöcke fehlt eine ausdrückliche Erlaubnis zur Bearbeitung und kommerziellen Nutzung."
+        }
+      ]
+    },
+    {
+      "land": "Peru",
+      "ergebnis": "unklar",
+      "geprueft": [
+        "https://www.gob.pe/9039",
+        "https://www.geoidep.gob.pe/catalogo-nacional-de-servicios-web/servicio-de-visualizacion-wms",
+        "https://www.datosabiertos.gob.pe/dataset/resource/7266ff8d-4a81-490c-ae0c-1699ca38c2fb",
+        "https://www.datosabiertos.gob.pe/dataset/resource/6acdc25e-ec6c-4c34-8224-c06dba7059d3"
+      ],
+      "quellen": [
+        {
+          "name": "Ortofoto de Machu Picchu",
+          "herausgeber": "Instituto Geográfico Nacional (IGN), Peru",
+          "flaeche": "Machu Picchu, Ausschnitt des gleichnamigen Layers",
+          "jahr": null,
+          "meter_je_bildpunkt": null,
+          "lizenz": "unklar",
+          "lizenz_satz": null,
+          "lizenz_link": null,
+          "daten_link": "https://www.geoidep.gob.pe/catalogo-nacional-de-servicios-web/servicio-de-visualizacion-wms",
+          "nennung": null,
+          "haken": "Keine Freigabe. IDEP listet WMS und ArcGIS MapServer ohne Zugangsbeschränkung. Eine Lizenz für Bearbeitung und kommerzielle Nutzung sowie Farbkanäle, Flugjahr und Pixelgröße bleiben offen."
+        }
+      ]
+    },
+    {
+      "land": "Costa Rica",
+      "ergebnis": "unklar",
+      "geprueft": [
+        "https://www.rnp.go.cr/institucion/documentos/informe_labores/Informe%20Labores%20RN%202019-2020.pdf#page=209",
+        "https://idesca.munisc.go.cr/developer/",
+        "https://www.snitcr.go.cr/pdfs/tutoriales_presentaciones/Consejos%20para%20las%20conexiones%20a%20los%20Servicios%20OGC%20disponibles%20en%20el%20SNIT.pdf#page=23",
+        "https://pruebas.snitcr.go.cr/ico_servicios_ogc"
+      ],
+      "quellen": [
+        {
+          "name": "Ortofoto 2014-2017 5k",
+          "herausgeber": "Instituto Geográfico Nacional (IGN), Registro Nacional de Costa Rica",
+          "flaeche": "Gesamtes Festland Costa Ricas laut Registro Nacional, Mosaik 1:5.000",
+          "jahr": "2014–2017",
+          "meter_je_bildpunkt": null,
+          "lizenz": "unklar",
+          "lizenz_satz": null,
+          "lizenz_link": null,
+          "daten_link": "https://idesca.munisc.go.cr/developer/",
+          "nennung": null,
+          "haken": "Keine Freigabe. San Carlos listet WMS und WMTS für diese Serie. Der Maßstab belegt keine Pixelgröße. Weder Farbkanäle noch eine Freigabe für Bearbeitung und kommerzielle Nutzung sind der Serie eindeutig zugeordnet."
+        }
+      ]
+    },
+    {
+      "land": "Kuba",
+      "ergebnis": "nichts Freies gefunden",
+      "geprueft": [
+        "https://www.citmatel.cu/es/noticias/alasoluciones-cubanos-que-hacen-drones",
+        "https://www.citmatel.cu/es/noticias/cuba-ya-dispone-de-un-atlas-nacional-en-formato-digital-y-genuinamente-cubano",
+        "https://www.academia.edu/79160419/Sistema_de_procesamiento_de_im%C3%A1genes_multiespectrales_a%C3%A9reas_para_agricultura_de_precisi%C3%B3n"
+      ],
+      "quellen": []
+    },
+    {
+      "land": "Dominikanische Republik",
+      "ergebnis": "unklar",
+      "geprueft": [
+        "https://ign.gob.do/el-instituto-geografico-nacional-jose-joaquin-hungria-morell-ign-jjhm-pone-a-disposicion-centro-de-descarga-con-los-documentos-y-archivos-de-la-primera-fase-del-proyecto-cartografi/",
+        "https://descargas.ign.gob.do/LicenciaUso_IGN_JJHM.pdf#page=2",
+        "https://inventariovial.mopc.gob.do/gvsigonline/"
+      ],
+      "quellen": [
+        {
+          "name": "Cartografía Base, fase 1 – ORTO-RD (Städte)",
+          "herausgeber": "Instituto Geográfico Nacional José Joaquín Hungría Morell (IGN-JJHM)",
+          "flaeche": "14 Provinzhauptstädte im Norden sowie Pepillo Salcedo und Las Terrenas",
+          "jahr": null,
+          "meter_je_bildpunkt": 0.3,
+          "lizenz": "CC BY 4.0",
+          "lizenz_satz": "implica la aceptación, por parte del usuario, de una licencia CC-BY 4.0",
+          "lizenz_link": "https://descargas.ign.gob.do/LicenciaUso_IGN_JJHM.pdf#page=2",
+          "daten_link": "https://descargas.ign.gob.do/",
+          "nennung": "Obra derivada de ORTO-RD <fecha> CC-BY 4.0 ign.gob.do – Produktdatum einsetzen, gut lesbar am unteren Bildrand, möglichst verlinken. Bei verändertem Datensatz auch in vorhandene Metadaten aufnehmen.",
+          "haken": "Keine Freigabe. Das IGN kündigt kostenlosen Bezug an. Das Downloadportal war beim Abgleich nicht erreichbar. RGB, Flugjahr und Zugang ohne Konto oder Antrag sind offen. 2023 ist ein Beispiel im Lizenztext."
+        },
+        {
+          "name": "Cartografía Base, fase 1 – ORTO-RD (Provinzen)",
+          "herausgeber": "Instituto Geográfico Nacional José Joaquín Hungría Morell (IGN-JJHM)",
+          "flaeche": "14 Provinzen der Nordregion",
+          "jahr": null,
+          "meter_je_bildpunkt": 1.5,
+          "lizenz": "CC BY 4.0",
+          "lizenz_satz": "implica la aceptación, por parte del usuario, de una licencia CC-BY 4.0",
+          "lizenz_link": "https://descargas.ign.gob.do/LicenciaUso_IGN_JJHM.pdf#page=2",
+          "daten_link": "https://descargas.ign.gob.do/",
+          "nennung": "Obra derivada de ORTO-RD <fecha> CC-BY 4.0 ign.gob.do – Produktdatum einsetzen, gut lesbar am unteren Bildrand, möglichst verlinken. Bei verändertem Datensatz auch in vorhandene Metadaten aufnehmen.",
+          "haken": "Keine Freigabe. Das IGN kündigt kostenlosen Bezug an. Das Downloadportal war beim Abgleich nicht erreichbar. RGB, Flugjahr und Zugang ohne Konto oder Antrag sind offen. 2023 ist ein Beispiel im Lizenztext."
+        }
+      ]
+    }
+  ]
+}
