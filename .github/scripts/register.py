@@ -8,7 +8,8 @@
 abgeschlossene §2-Zeile muss als Datei existieren, mit gleicher Richtung und gleichem „Stand vor dem Umzug“.
 
 Die Prüfung ist kein Tor: Sie meldet nur. Optionen: --repo PFAD (Wurzel des Research-Repos, Standard: zwei Ebenen über
-diesem Skript), --claude-md PFAD_ODER_URL (Standard: CLAUDE.md auf main des App-Repos), --ohne-netz (Rahmenvergleich
+diesem Skript), --claude-md PFAD_ODER_URL (Standard: docs/CHATGPT.md auf main des App-Repos,
+seit 29.12.2026; vorher CLAUDE.md), --ohne-netz (Rahmenvergleich
 überspringen, dann HINWEIS statt Vergleich).
 """
 from __future__ import annotations
@@ -45,7 +46,7 @@ UMZUG_LINK = re.compile(r"\[§2 bis zum Umzug @[0-9a-f]{7,40}\]\(https://github\
 UMBENANNT = {"FF1 / Z190": "FF1", "FF2 Karte": "FF2", "Master-Übergabe": "A123-MASTER"}  # alte §2-ID → Datei-ID
 RAHMEN_ANFANG = "<!-- A128-RAHMEN:ANFANG -->"
 RAHMEN_ENDE = "<!-- A128-RAHMEN:ENDE -->"
-CLAUDE_MD_URL = "https://raw.githubusercontent.com/fuxinger/albumist-ios/main/CLAUDE.md"
+CLAUDE_MD_URL = "https://raw.githubusercontent.com/fuxinger/albumist-ios/main/docs/CHATGPT.md"
 
 
 @dataclass
@@ -335,17 +336,17 @@ def pruefe(wurzel: str, claude_md: str | None, lade_basis=None) -> tuple[list[st
     if rahmen_agents is None:
         fehler.append(f"AGENTS.md fehlt oder hat keinen Rahmen zwischen {RAHMEN_ANFANG} und {RAHMEN_ENDE}")
     elif claude_md is None:
-        hinweise.append("Rahmen nicht mit CLAUDE.md verglichen (ohne Netz)")
+        hinweise.append("Rahmen nicht mit docs/CHATGPT.md im App-Repo verglichen (ohne Netz)")
     else:
         try:
             rahmen_claude = rahmen_normal(lade_claude_md(claude_md))
         except Exception as e:  # Netzfehler: melden, aber nicht als Verstoß werten
-            hinweise.append(f"CLAUDE.md nicht lesbar ({type(e).__name__}), Rahmen nicht verglichen")
+            hinweise.append(f"docs/CHATGPT.md im App-Repo nicht lesbar ({type(e).__name__}), Rahmen nicht verglichen")
         else:
             if rahmen_claude is None:
-                fehler.append("CLAUDE.md im App-Repo hat keinen Rahmen zwischen den Markierungen")
+                fehler.append("docs/CHATGPT.md im App-Repo hat keinen Rahmen zwischen den Markierungen")
             elif rahmen_claude != rahmen_agents:
-                fehler.append("Rahmen in AGENTS.md und CLAUDE.md verschieden (SHA-256 "
+                fehler.append("Rahmen in AGENTS.md und docs/CHATGPT.md (App-Repo) verschieden (SHA-256 "
                               f"{hashlib.sha256(rahmen_agents.encode()).hexdigest()[:12]} gegen "
                               f"{hashlib.sha256(rahmen_claude.encode()).hexdigest()[:12]})")
     return fehler, hinweise

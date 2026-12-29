@@ -163,11 +163,11 @@ class Pruefung(unittest.TestCase):
 
     def test_rahmen_verschieden(self):
         self.schreibe("CLAUDE.md", RAHMEN.replace("rechnen", "rechnen, starten"))
-        self.assertFehler("Rahmen in AGENTS.md und CLAUDE.md verschieden")
+        self.assertFehler("Rahmen in AGENTS.md und docs/CHATGPT.md (App-Repo) verschieden")
 
     def test_rahmen_fehlt_in_claude_md(self):
         self.schreibe("CLAUDE.md", "# CLAUDE\n")
-        self.assertFehler("CLAUDE.md im App-Repo hat keinen Rahmen")
+        self.assertFehler("docs/CHATGPT.md im App-Repo hat keinen Rahmen")
 
     def test_ohne_netz_nur_hinweis(self):
         fehler, hinweise = self.pruefe(claude_md=None)

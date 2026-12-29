@@ -1,10 +1,10 @@
 # AGENTS.md: Einstieg für jeden Agenten im Research-Repo
 
 Wegweiser für ChatGPT, Codex und Claude. Diese Datei regelt nichts Neues: Sie verweist auf die maßgeblichen Stellen und
-trägt den Freigabe-Rahmen A128-R wortgleich wie `CLAUDE.md` im App-Repo (`fuxinger/albumist-ios`). Gerüst von Claude
+trägt den Freigabe-Rahmen A128-R wortgleich wie `docs/CHATGPT.md` im App-Repo (`fuxinger/albumist-ios`). Gerüst von Claude
 (A128-O, Plan [@c446b81](https://github.com/fuxinger/Albumist-Research/blob/c446b8181338f14e749ee9197651de60a719b249/handoffs/claude-20261214-A128-PLATIN-PLAN.md), H4); Lead für diese Datei ist ChatGPT. Den Text
 zwischen den Rahmen-Markierungen ändert niemand ohne Fuchs' Wort mit ID (Klasse B); die Register-Prüfung vergleicht ihn
-mit `CLAUDE.md`.
+mit `docs/CHATGPT.md` (bis 29.12.2026 stand er in `CLAUDE.md`).
 
 ## 1 Lesereihenfolge vor jeder Arbeit
 
@@ -32,7 +32,7 @@ mit `CLAUDE.md`.
 Ausnahme ist E30-44, nur für Tests (Wortlaut in `CLAUDE.md` des App-Repos); jeder Weg dafür braucht Fuchs' Ja zu genau
 diesem Weg. Dieses Repo ist öffentlich: keine Fotos, Orte, Namen, Konto- oder anderen privaten Daten.
 
-## 3 Freigabe-Rahmen A128-R (wortgleich mit CLAUDE.md im App-Repo)
+## 3 Freigabe-Rahmen A128-R (wortgleich mit docs/CHATGPT.md im App-Repo)
 
 **Aktueller Eigentümerbeschluss E30-63:** [FREIGABE-SCHLANK, Betriebsplan §13](governance/JOINT_OPERATING_PLAN_20261214.md#13-e30-63--freigabe-schlank-direkte-bestätigung-im-chatgpt-kanal) ist am 16.12.2026 auch im ChatGPT-Kanal ausdrücklich bestätigt und hat Vorrang vor den insoweit überholten Einzel-Ja-/Befristungsregeln unten. Der alte markierte Block bleibt bis zum abgestimmten wortgleichen Abgleich mit CLAUDE.md erhalten. Keine Änderung der Schutz-/Kosten-/Produktgrenzen oder fachlichen Prüfungen.
 
@@ -87,7 +87,7 @@ Abnahme: woran der Absender erkennt, dass es erledigt ist
   gehen immer; REGISTRIERT ist kein Umweg um die Grenze.
 - **Nach jeder Änderung** an `anfragen/` oder `GEMEINSAM.md`: `python3 .github/scripts/register.py index` erzeugt die
   Übersicht in GEMEINSAM §2 (nie von Hand pflegen), `python3 .github/scripts/register.py pruefen` meldet Verstöße
-  (Größe, Zeilenlängen, Kopf, Stand, Ordner, Umzug, Rahmen gegen `CLAUDE.md`). Rot heißt beheben; ein Tor ist die
+  (Größe, Zeilenlängen, Kopf, Stand, Ordner, Umzug, Rahmen gegen `docs/CHATGPT.md` im App-Repo). Rot heißt beheben; ein Tor ist die
   Prüfung nicht.
 - **Umzug (A128-O, 14.12.2026):** Jede §2-Zeile, die bis zum Umzug nicht ERLEDIGT oder ERSETZT war, ist eine Datei mit
   dem Abschnitt „Stand vor dem Umzug“ im Wortlaut; alle alten Zeilen stehen am Archiv-Link in §2. `pruefen` liest diese
