@@ -1,0 +1,347 @@
+{
+  "abruf": "2026-12-29",
+  "laender": [
+    {
+      "land": "Großbritannien",
+      "ergebnis": "unklar",
+      "geprueft": [
+        "https://southwest.coastalmonitoring.org/data/aerial-photography/",
+        "https://www.coastalmonitoring.org/ccoresources/wms/",
+        "https://data.london.gov.uk/dataset/london-green-and-blue-cover-emqzm",
+        "https://southwest.coastalmonitoring.org/blog/fourth-set-of-aerial-orthophotography-now-available/",
+        "https://datamap.gov.wales/maps/digital-aerial-photography-historical-sortie-infor/"
+      ],
+      "quellen": [
+        {
+          "name": "South West Coastal Monitoring – RGB Orthophotography, vierte Serie",
+          "herausgeber": "South West Coastal Monitoring / Plymouth Coastal Observatory",
+          "flaeche": "Südwestenglische Küste einschließlich Cornwall, meist rund 100 m landeinwärts und tidebeeinflusste Flussmündungen",
+          "jahr": null,
+          "meter_je_bildpunkt": 0.1,
+          "lizenz": "unklar",
+          "lizenz_satz": null,
+          "lizenz_link": null,
+          "daten_link": "https://www.coastalmonitoring.org/",
+          "nennung": null,
+          "haken": "Keine Freigabe. Abschluss 2025 gemeldet, Flugjahr je Abschnitt offen. WMS erfordert ein Konto. Gratis-Download angekündigt, aber keine eindeutige Lizenzzuordnung und kein anonymer Bezug für die konkrete RGB-Serie nachgewiesen. Die allgemeine OGL des Netzes genügt dafür nicht."
+        }
+      ]
+    },
+    {
+      "land": "Türkei",
+      "ergebnis": "nichts Freies gefunden",
+      "geprueft": [
+        "https://uploads.ibb.istanbul/uploads/Cografi_Bilgi_Sistemleri_Sube_Mueduerluegue_307504f193.pdf#page=1",
+        "https://keos.nevsehir.bel.tr/imardurumu/index.aspx",
+        "https://antalya.bel.tr/Content/UserFiles/Files/KentselBolgesel%2Felmal%C4%B1_plan%2FElmal%C4%B1%20%C4%B0l%C3%A7esi%20100000_PLAN_ACIKLAMA_RAPORU.pdf#page=1",
+        "https://panel.mugla.bel.tr/uploads/mecliskarartr/101-Ek%202023%20Y%C4%B1l%C4%B1%20Faaliyet%20Raporu.pdf#page=57",
+        "https://www.harita.gov.tr/urun/ortofoto-goruntulerin-wms-uzerinden-sunulmasi/20"
+      ],
+      "quellen": []
+    },
+    {
+      "land": "Griechenland",
+      "ergebnis": "frei",
+      "geprueft": [
+        "https://doi.pangaea.de/10.1594/PANGAEA.973651",
+        "https://doi.pangaea.de/10.1594/PANGAEA.973651?format=html",
+        "https://zenodo.org/records/15390608",
+        "https://opendatacorfu.gr/en_GB/dataset/op0oqwtoypaqies-ttoju-yynjns-kjiuakas-vlso",
+        "https://satellite.cityofathens.gr/"
+      ],
+      "quellen": [
+        {
+          "name": "Episkopi Beach – Temporal (monthly) RGB orthomosaics",
+          "herausgeber": "Evangelos Alevizos / PANGAEA",
+          "flaeche": "Kreta, Nordküste bei Episkopi Beach, ca. 2 km lang und über 200 m breit",
+          "jahr": "2022–2023",
+          "meter_je_bildpunkt": 0.2,
+          "lizenz": "CC BY 4.0",
+          "lizenz_satz": "Creative Commons Attribution 4.0 International (CC-BY-4.0)",
+          "lizenz_link": "https://doi.pangaea.de/10.1594/PANGAEA.973651",
+          "daten_link": "https://doi.pangaea.de/10.1594/PANGAEA.973651?format=html",
+          "nennung": "Alevizos, Evangelos (2024): Temporal (monthly) RGB orthomosaics from Episkopi Beach (north Crete, Greece) using the DJI Mavic Air 2 drone [dataset]. PANGAEA, https://doi.org/10.1594/PANGAEA.973651 · CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/ · Datenquelle verlinken und Änderungen angeben.",
+          "haken": "Öffentliche GeoTIFF-Links in der Tabelle. 0,20 m ist die ungefähre Bodenauflösung der Aufnahmen laut Autor. Der Abstand einzelner Merkmale zwischen Mosaiken kann bis zu 4 m betragen. Keine Inselabdeckung."
+        }
+      ]
+    },
+    {
+      "land": "Schweden",
+      "ergebnis": "unklar",
+      "geprueft": [
+        "https://etjanster.stockholm.se/Geodatabutiken/produkter/kartor/1003070",
+        "https://dataportalen.stockholm.se/dataportalen/Data/Stadsbyggnadskontoret/Allm%C3%A4n_produktspecifikation_Ortofoto.pdf#page=3",
+        "https://helsingborg.se/bo-bygga-och-miljo/kartor-lantmateri-och-matning/kartor/flygfotoortofoto/",
+        "https://www.mynewsdesk.com/se/helsingborg/documents/helsingborg-fraan-ovan-slaepps-som-oeppen-data-297996",
+        "https://opendata.umea.se/explore/assets/ortofoton/"
+      ],
+      "quellen": [
+        {
+          "name": "Ortofoto 2016",
+          "herausgeber": "Helsingborgs stad",
+          "flaeche": "Gemeinde Helsingborg",
+          "jahr": 2016,
+          "meter_je_bildpunkt": null,
+          "lizenz": "CC BY laut Stadt, Version offen",
+          "lizenz_satz": "Bilderna är tagna i april 2016 och är helt fria att ladda ner och använda med en Creative Commons By Attribution licens.",
+          "lizenz_link": "https://www.mynewsdesk.com/se/helsingborg/documents/helsingborg-fraan-ovan-slaepps-som-oeppen-data-297996",
+          "daten_link": "https://helsingborg.se/bo-bygga-och-miljo/kartor-lantmateri-och-matning/kartor/flygfotoortofoto/",
+          "nennung": "Helsingborgs stad, Ortofoto 2016",
+          "haken": "Keine Freigabe. Stadt meldet mögliche Lücken im Datenportal. Aktuelle Datei, Farbbänder und Pixelgröße nicht belegt. Aussage gilt für die Aufnahmen von 2016, nicht für die Pressemitteilung selbst."
+        },
+        {
+          "name": "Ortofoto 2024",
+          "herausgeber": "Stockholms stadsbyggnadskontor",
+          "flaeche": "Stockholm",
+          "jahr": 2024,
+          "meter_je_bildpunkt": 0.08,
+          "lizenz": "unklar",
+          "lizenz_satz": null,
+          "lizenz_link": null,
+          "daten_link": "https://dataportalen.stockholm.se/dataportalen/Data/Stadsbyggnadskontoret/Allm%C3%A4n_produktspecifikation_Ortofoto.pdf#page=3",
+          "nennung": null,
+          "haken": "Keine Freigabe. Produktblatt vom 01.04.2025 nennt WMS und Rasterdateien. Ältere Jahrgänge werden allgemein als offene Geodaten bezeichnet. Kein Nachweis von Farbbändern, offener Lizenz und anonymem Dienst für genau 2024."
+        }
+      ]
+    },
+    {
+      "land": "Irland",
+      "ergebnis": "frei",
+      "geprueft": [
+        "https://www.floodinfo.ie/open-spatial-data-portal/data-catalogue/",
+        "https://www.floodinfo.ie/open-spatial-data-portal/aerial-survey-imagery-data-finder/",
+        "https://www.floodinfo.ie/open-spatial-data-portal/",
+        "https://data.gov.ie/dataset/3d-data-hack-dublin-resources"
+      ],
+      "quellen": [
+        {
+          "name": "Pilot Coastal Monitoring Survey Programme – Aerial Photography Spring 2023 – Orthorectified Red, Green and Blue Band Images (Tiled)",
+          "herausgeber": "Office of Public Works (OPW) / Bluesky International Ltd",
+          "flaeche": "Dublin Bay North und South, Rosslare, Tramore, Dungarvan, Ardmore, Youghal, Strandhill, Rosses Point und Slodden bis Binbane Head",
+          "jahr": 2023,
+          "meter_je_bildpunkt": 0.05,
+          "lizenz": "CC BY 4.0",
+          "lizenz_satz": "Creative Commons Attribution 4.0",
+          "lizenz_link": "https://www.floodinfo.ie/open-spatial-data-portal/data-catalogue/",
+          "daten_link": "https://www.floodinfo.ie/open-spatial-data-portal/aerial-survey-imagery-data-finder/",
+          "nennung": "Contains Irish Public Sector Data (Office of Public Works) licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence. Bluesky International Ltd, Aerial Photography Spring 2023. · https://creativecommons.org/licenses/by/4.0/ · Datenquelle verlinken und Änderungen angeben.",
+          "haken": "Im Data Finder die Frühjahrskampagne 2023 wählen. Rot, Grün und Blau der gleichen Kachel kombinieren. Die Schrägbilder unter „Coastal Pilot Oblique Imagery“ sind ausgeschlossen. Die 5 cm für RGB sind die Programmspezifikation im Data Finder. Im Katalog ohne öffentliche Zugangsbeschränkung. Nur die jeweiligen Küstenabschnitte."
+        },
+        {
+          "name": "Pilot Coastal Monitoring Survey Programme – Aerial Photography Spring 2020 – Orthorectified Images",
+          "herausgeber": "Office of Public Works (OPW) / Murphy Surveys Ltd.",
+          "flaeche": "Portrane, Rosslare, Ballyheigue, Lahinch, Rosses Point und Inishmurray",
+          "jahr": 2020,
+          "meter_je_bildpunkt": 0.05,
+          "lizenz": "CC BY 4.0",
+          "lizenz_satz": "Creative Commons Attribution 4.0",
+          "lizenz_link": "https://www.floodinfo.ie/open-spatial-data-portal/data-catalogue/",
+          "daten_link": "https://www.floodinfo.ie/open-spatial-data-portal/aerial-survey-imagery-data-finder/",
+          "nennung": "Contains Irish Public Sector Data (Office of Public Works) licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence. Murphy Surveys Ltd., Aerial Photography Spring 2020. · https://creativecommons.org/licenses/by/4.0/ · Datenquelle verlinken und Änderungen angeben.",
+          "haken": "Im Data Finder die Frühjahrskampagne 2020 und Orthorectified Images wählen. Die RGB-Kanäle sind nur in der Programmbeschreibung ausgewiesen. Kanalfolge vor Einsatz kontrollieren. Die 5 cm für RGB sind die Programmspezifikation im Data Finder. Im Katalog ohne öffentliche Zugangsbeschränkung. Nur die jeweiligen Küstenabschnitte."
+        }
+      ]
+    },
+    {
+      "land": "Ungarn",
+      "ergebnis": "nichts Freies gefunden",
+      "geprueft": [
+        "https://kapu.budapestkozut.hu/WebOffice/",
+        "https://www.budapestkozut.hu/ut-hid-mutargy-igazgatosag/ugyfelszolgalat/terkepszelvenyek-igenylese/",
+        "https://terinformatika.jozsefvaros.hu/docs/Felhaszn%C3%A1l%C3%B3i%20K%C3%A9zik%C3%B6nyv_BP8ker_Lakossagi_20250911.pdf#page=11",
+        "https://interspect.hu/ortofoto.html"
+      ],
+      "quellen": []
+    },
+    {
+      "land": "Rumänien",
+      "ergebnis": "unklar",
+      "geprueft": [
+        "https://geoportal.ancpi.ro/portal/sharing/rest/content/items/5f942261430841d8a0e7fb7821961329/data#page=1",
+        "https://geoportal.ancpi.ro/portal/sharing/rest/content/items/5f942261430841d8a0e7fb7821961329/data#page=4",
+        "https://www.cartografie.ro/index.php/en/component/k2/item/247-informatii-geografice-pentru-mediu-schimbari-climatice-si-integrare-ue-laki-ii-laki-ii-land-administration-knowledge-improvement",
+        "https://geoportal.ancpi.ro/portal/apps/webappviewer/index.html?id=2873d5b4707749349f6ad78e5c6b239e",
+        "https://geoportal.ancpi.ro/hosted_services/rest/services/Descarcare/LAKI/MapServer"
+      ],
+      "quellen": [
+        {
+          "name": "LAKI II Ortofotoplan",
+          "herausgeber": "Agenția Națională de Cadastru și Publicitate Imobiliară (ANCPI)",
+          "flaeche": "10.000 km² in Teilen der Kreise Arad und Bihor",
+          "jahr": 2017,
+          "meter_je_bildpunkt": 0.19,
+          "lizenz": "Licența de utilizare a informațiilor deschise – LAKI II Ortofotoplan",
+          "lizenz_satz": "Să adaptați informația\nSă re-folosiți informația în scop comercial sau necomercial",
+          "lizenz_link": "https://geoportal.ancpi.ro/portal/sharing/rest/content/items/5f942261430841d8a0e7fb7821961329/data#page=1",
+          "daten_link": "https://geoportal.ancpi.ro/portal/apps/webappviewer/index.html?id=2873d5b4707749349f6ad78e5c6b239e",
+          "nennung": "Date realizate de ANCPI · www.geoportal.gov.ro",
+          "haken": "Keine Freigabe. Der Downloadviewer meldet einen fehlenden Eintrag, der bisherige MapServer lieferte HTTP 404. Kein aktueller anonymer Abruf belegt. Die Lizenz auf S. 4 nennt 19 cm für den Orthofotoplan. CNC nennt RGB-Aufnahmen und 20 cm für das ECW-Mosaik. Keine Gleichsetzung. Unverfälscht darstellen, keine amtliche Empfehlung suggerieren und keine Personen identifizieren."
+        }
+      ]
+    },
+    {
+      "land": "Bulgarien",
+      "ergebnis": "unklar",
+      "geprueft": [
+        "https://www.mzh.government.bg/bg/uslugi/administrativni-uslugi/izdavane-na-administrativni-aktove/kopiya-ot-cifrovata-ortofoto-karta/",
+        "https://www.cadastre.bg/en/node/55464",
+        "https://gis-sofia.bg/bg/post/novo-v-isofmap-ortofotoplan-na-stolichna-obshtina",
+        "https://zenodo.org/records/13980662"
+      ],
+      "quellen": [
+        {
+          "name": "RGB orthophoto mosaic – Karavelovo und Bogdan",
+          "herausgeber": "Stelian Dimitrov, Martin Iliev, Stefan Petrov, Stoyan Valchev, Universität Sofia / Zenodo",
+          "flaeche": "Schadensgebiet bei Karavelovo und Bogdan, Gemeinde Karlovo",
+          "jahr": 2022,
+          "meter_je_bildpunkt": null,
+          "lizenz": "CC BY 4.0",
+          "lizenz_satz": "Creative Commons Attribution 4.0 International",
+          "lizenz_link": "https://zenodo.org/records/13980662",
+          "daten_link": "https://zenodo.org/records/13980662",
+          "nennung": "Dimitrov, Iliev, Petrov & Valchev (2024), RGB orthophoto mosaic, Karavelovo and Bogdan, https://doi.org/10.5281/zenodo.13980662 · CC BY 4.0",
+          "haken": "Keine Freigabe. Nur Bogdan_karavelovo_all_transparent_mosaic_group1.tif ist relevant. Keine numerische Pixelgröße im Eintrag. Aufnahme unmittelbar nach der Sturzflut, daher kaum repräsentativ für eine Reise."
+        }
+      ]
+    },
+    {
+      "land": "Serbien",
+      "ergebnis": "unklar",
+      "geprueft": [
+        "https://www.rgz.gov.rs/digital-orthophoto",
+        "https://zenodo.org/records/14169485",
+        "https://zenodo.org/records/11085385",
+        "https://zenodo.org/records/14223291"
+      ],
+      "quellen": [
+        {
+          "name": "Comprehensive dataset from high resolution UAV land cover mapping of diverse natural environments in Serbia – Raw-images.rar",
+          "herausgeber": "Bojana Ivošević, Nina Pajević, Sanja Brdar, Rana Waqar, João Valente / Zenodo",
+          "flaeche": "27 Untersuchungsgebiete in Serbien",
+          "jahr": null,
+          "meter_je_bildpunkt": null,
+          "lizenz": "unklar",
+          "lizenz_satz": null,
+          "lizenz_link": null,
+          "daten_link": "https://zenodo.org/records/14169485",
+          "nennung": null,
+          "haken": "Keine Freigabe. Nur RGB- und NIR-Rohbilder offen gelistet. Keine Lizenzangabe im lesbaren Datensatztext. Die 3–4 cm GSD beziehen sich auf die Aufnahme. Kein freies fertiges Orthomosaik belegt. Der separate Eintrag 11085385 für verarbeitete Ergebnisse ist zugangsbeschränkt. 2024 ist das Publikationsjahr."
+        }
+      ]
+    },
+    {
+      "land": "Montenegro",
+      "ergebnis": "unklar",
+      "geprueft": [
+        "https://www.gov.me/clanak/novi-ortofoto-crne-gore-dostupan-na-geoportalu",
+        "https://www.gov.me/mdup/uredenje-prostora-i-izgradnja-objekata/vertikalni-i-kosi-orto-foto-snimci",
+        "https://www.gov.me/clanak/202351--od-danas-dostupan-novi-orto-foto-snimak-ministarstva-odrzivog-razvoja-i-turizma",
+        "https://geoportal.co.me/uputstvo.pdf#page=4"
+      ],
+      "quellen": [
+        {
+          "name": "Digitalni ortofoto Crne Gore 2026",
+          "herausgeber": "Uprava za nekretnine",
+          "flaeche": "Montenegro landesweit",
+          "jahr": 2026,
+          "meter_je_bildpunkt": 0.2,
+          "lizenz": "unklar",
+          "lizenz_satz": null,
+          "lizenz_link": null,
+          "daten_link": "https://geoportal.co.me/",
+          "nennung": null,
+          "haken": "Keine Freigabe. Befliegung im Juni/Juli 2026. Seit Dezember zur öffentlichen Ansicht im Geoportal. Farbbänder, anonymer Rasterbezug und Rechte für kommerzielle Bearbeitung sind nicht belegt."
+        }
+      ]
+    },
+    {
+      "land": "Albanien",
+      "ergebnis": "frei",
+      "geprueft": [
+        "https://geoportal.asig.gov.al/en/services?category=geology",
+        "https://geoportal.asig.gov.al/sq/node/234",
+        "https://geoportal.asig.gov.al/en/help/qgis",
+        "https://geoportal.asig.gov.al/en/info/terms",
+        "https://asig.gov.al/njoftim-i-rendesishem/"
+      ],
+      "quellen": [
+        {
+          "name": "Orthophoto 2015 20cm – RGB",
+          "herausgeber": "Autoriteti Shtetëror për Informacionin Gjeohapësinor (ASIG)",
+          "flaeche": "Ganz Albanien",
+          "jahr": "2015–2017",
+          "meter_je_bildpunkt": 0.2,
+          "lizenz": "CC BY 4.0",
+          "lizenz_satz": "The data is licensed under the Creative Commons Attribution 4.0 International (CC BY 4.0)",
+          "lizenz_link": "https://geoportal.asig.gov.al/en/info/terms",
+          "daten_link": "https://geoportal.asig.gov.al/service/wmts?request=getCapabilities",
+          "nennung": "ASIG – Orthophoto 2015 20cm, Gjeoportali Kombëtar, CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/ · Datenquelle verlinken und Änderungen angeben.",
+          "haken": "WMTS 1.0.0, Layer orthophoto_2015:OrthoImagery_20cm im öffentlichen GetCapabilities bestätigt. Lizenz gilt laut Portal für die Daten. Keine CIR-Bilder verwenden. ATOM-Downloads erfordern Registrierung und sind ausgeschlossen. Der Jahrgang im Layernamen umfasst Aufnahmen aus mehreren Jahren."
+        },
+        {
+          "name": "Orthophoto 2015 8cm – RGB",
+          "herausgeber": "Autoriteti Shtetëror për Informacionin Gjeohapësinor (ASIG)",
+          "flaeche": "Stadtgebiete von 59 Städten, zusammen 1.028 km²",
+          "jahr": 2015,
+          "meter_je_bildpunkt": 0.08,
+          "lizenz": "CC BY 4.0",
+          "lizenz_satz": "The data is licensed under the Creative Commons Attribution 4.0 International (CC BY 4.0)",
+          "lizenz_link": "https://geoportal.asig.gov.al/en/info/terms",
+          "daten_link": "https://geoportal.asig.gov.al/service/wmts?request=getCapabilities",
+          "nennung": "ASIG – Orthophoto 2015 8cm, Gjeoportali Kombëtar, CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/ · Datenquelle verlinken und Änderungen angeben.",
+          "haken": "WMTS 1.0.0, Layer orthophoto_2015:OrthoImagery_8cm im öffentlichen GetCapabilities bestätigt. Lizenz gilt laut Portal für die Daten. Keine CIR-Bilder verwenden. ATOM-Downloads erfordern Registrierung und sind ausgeschlossen. 2015 ist die Bezeichnung der Ausgabe. Einzelne Flugtage nicht angegeben."
+        }
+      ]
+    },
+    {
+      "land": "Zypern",
+      "ergebnis": "frei",
+      "geprueft": [
+        "https://data.gov.cy/index.php/en/dataset/1118",
+        "https://eservices.dls.moi.gov.cy/arcgis/rest/services/BASEMAPS/Imagery_Orthophoto_2014_10cm/MapServer",
+        "https://www.geoportal.gov.cy/moi/DLS/geoportal/geoportal.nsf/page11_en/418D3DFFF5A6C137C2257B86002F76C5/%24file/CY_INSPIRE_Strategic_Plan_Eng.pdf#page=24",
+        "https://www.data.gov.cy/el/dataset/orthofotografia-orthoimagery-inspire",
+        "https://eservices.dls.moi.gov.cy/inspire/rest/services/INSPIRE/OI_Orthoimagery/MapServer/0"
+      ],
+      "quellen": [
+        {
+          "name": "Imagery Orthophoto Map 2014 (resolution) 10cm",
+          "herausgeber": "Department of Lands and Surveys, Republik Zypern",
+          "flaeche": "Von der Republik Zypern kontrollierte Gebiete („Free areas of Cyprus“)",
+          "jahr": 2014,
+          "meter_je_bildpunkt": 0.1,
+          "lizenz": "CC BY 4.0",
+          "lizenz_satz": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+          "lizenz_link": "https://data.gov.cy/index.php/en/dataset/1118",
+          "daten_link": "https://eservices.dls.moi.gov.cy/arcgis/rest/services/BASEMAPS/Imagery_Orthophoto_2014_10cm/MapServer",
+          "nennung": "Department of Lands and Surveys, Cyprus – Orthophoto Imagery 2014, 10 cm, CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/ · Datenquelle verlinken und Änderungen angeben.",
+          "haken": "Farborthofoto. Öffentlicher BASEMAPS-MapServer mit WMS und Export Map, höchstens 4096 × 4096 Pixel pro Export. Keine Aussage über die gesamte Insel."
+        },
+        {
+          "name": "Orthoimagery (INSPIRE) – OI.OrthoimageCoverage_Orthophotos",
+          "herausgeber": "Department of Lands and Surveys, Republik Zypern",
+          "flaeche": "Von der Republik Zypern kontrollierte Gebiete („Free areas of Cyprus“)",
+          "jahr": 2014,
+          "meter_je_bildpunkt": 0.5,
+          "lizenz": "CC BY 4.0",
+          "lizenz_satz": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+          "lizenz_link": "https://www.data.gov.cy/el/dataset/orthofotografia-orthoimagery-inspire",
+          "daten_link": "https://eservices.dls.moi.gov.cy/inspire/rest/services/INSPIRE/OI_Orthoimagery/MapServer/0",
+          "nennung": "Department of Lands and Surveys, Cyprus – Orthophoto Imagery 2014, 50 cm, CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/ · Datenquelle verlinken und Änderungen angeben.",
+          "haken": "Farborthofoto, INSPIRE-Rasterlayer 0. Kein True Ortho, Versatz am Fuß hoher Gebäude möglich. Beschreibung und Dienst nennen die Befliegung 2014. Das Zeitfeld im Katalog nennt abweichend den 18.09.2015."
+        }
+      ]
+    },
+    {
+      "land": "Georgien",
+      "ergebnis": "nichts Freies gefunden",
+      "geprueft": [
+        "https://napr.gov.ge/EN/news/104",
+        "https://nsdi.gov.ge/en/terms-of-use",
+        "https://napr.gov.ge/EN/page/fees-and-terms/informational-services-fee",
+        "https://napr.gov.ge/EN/page/fees-and-terms/cadastral-geodetic"
+      ],
+      "quellen": []
+    }
+  ]
+}
