@@ -1,0 +1,24 @@
+{
+  "id": "K24",
+  "fall": "„Ja“, lose Fotos nach der Reise: Der erste Besuch bleibt die Reise, die losen Fotos zählen mit.",
+  "heimatland": "DE",
+  "ja": ["ES"],
+  "nein": [],
+  "fotos": [
+    {"id": "f01", "reise": "A", "ort": "Segovia", "land": "ES", "zeit": "2022-04-19T10:05:12.317+02:00", "breite": 40.9472, "laenge": -4.1214, "px": [4032, 3024], "art": "bild", "herausgenommen": false},
+    {"id": "f02", "reise": "A", "ort": "Segovia", "land": "ES", "zeit": "2022-04-19T12:41:55.082+02:00", "breite": 40.9481, "laenge": -4.1207, "px": [4032, 3024], "art": "bild", "herausgenommen": false},
+    {"id": "f03", "reise": "A", "ort": "Segovia", "land": "ES", "zeit": "2022-04-19T17:20:31.644+02:00", "breite": 40.949, "laenge": -4.12, "px": [4032, 3024], "art": "bild", "herausgenommen": false},
+    {"id": "f04", "reise": "A", "ort": "Segovia", "land": "ES", "zeit": "2022-04-20T09:48:07.901+02:00", "breite": 40.9499, "laenge": -4.1193, "px": [4032, 3024], "art": "bild", "herausgenommen": false},
+    {"id": "f05", "reise": "A", "ort": "Segovia", "land": "ES", "zeit": "2022-04-20T13:15:40.256+02:00", "breite": 40.9508, "laenge": -4.1186, "px": [4032, 3024], "art": "bild", "herausgenommen": false},
+    {"id": "f06", "reise": "A", "ort": "Segovia", "land": "ES", "zeit": "2022-04-20T18:02:23.518+02:00", "breite": 40.9517, "laenge": -4.1179, "px": [4032, 3024], "art": "bild", "herausgenommen": false},
+    {"id": "f07", "reise": "", "ort": "Cuenca", "land": "ES", "zeit": "2024-09-07T12:06:33.175+02:00", "breite": 40.072, "laenge": -2.136, "px": [4032, 3024], "art": "bild", "herausgenommen": false},
+    {"id": "f08", "reise": "", "ort": "Cuenca", "land": "ES", "zeit": "2024-09-07T18:29:01.946+02:00", "breite": 40.0738, "laenge": -2.1346, "px": [4032, 3024], "art": "bild", "herausgenommen": false}
+  ],
+  "soll": {
+    "laender": {
+      "ES": {"erster_tag": "2022-04-19", "fotos": 8, "reisen": ["A"]}
+    },
+    "staedte": {"A": {"Segovia": 6}},
+    "gefragt": {}
+  }
+}

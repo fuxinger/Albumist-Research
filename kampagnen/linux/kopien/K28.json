@@ -1,0 +1,27 @@
+{
+  "id": "K28",
+  "fall": "„Ja“, zwei lose Fotos und eine Reise mit nur zwei Aufnahmen dort: Alle 4 Fotos zählen, die Reise steht beim Land, eine Stadt entsteht nicht.",
+  "heimatland": "DE",
+  "ja": ["ES"],
+  "nein": [],
+  "fotos": [
+    {"id": "f01", "reise": "", "ort": "Toledo", "land": "ES", "zeit": "2021-03-13T11:08:54.302+01:00", "breite": 39.858, "laenge": -4.023, "px": [4032, 3024], "art": "bild", "herausgenommen": false},
+    {"id": "f02", "reise": "", "ort": "Toledo", "land": "ES", "zeit": "2021-03-13T16:37:20.765+01:00", "breite": 39.8598, "laenge": -4.0216, "px": [4032, 3024], "art": "bild", "herausgenommen": false},
+    {"id": "f03", "reise": "A", "ort": "Moulins", "land": "FR", "zeit": "2024-05-06T10:05:12.317+02:00", "breite": 46.5645, "laenge": 3.3319, "px": [4032, 3024], "art": "bild", "herausgenommen": false},
+    {"id": "f04", "reise": "A", "ort": "Moulins", "land": "FR", "zeit": "2024-05-06T12:41:55.082+02:00", "breite": 46.5654, "laenge": 3.3326, "px": [4032, 3024], "art": "bild", "herausgenommen": false},
+    {"id": "f05", "reise": "A", "ort": "Moulins", "land": "FR", "zeit": "2024-05-06T17:20:31.644+02:00", "breite": 46.5663, "laenge": 3.3333, "px": [4032, 3024], "art": "bild", "herausgenommen": false},
+    {"id": "f06", "reise": "A", "ort": "Moulins", "land": "FR", "zeit": "2024-05-07T09:48:07.901+02:00", "breite": 46.5672, "laenge": 3.334, "px": [4032, 3024], "art": "bild", "herausgenommen": false},
+    {"id": "f07", "reise": "A", "ort": "Moulins", "land": "FR", "zeit": "2024-05-07T13:15:40.256+02:00", "breite": 46.5681, "laenge": 3.3347, "px": [4032, 3024], "art": "bild", "herausgenommen": false},
+    {"id": "f08", "reise": "A", "ort": "Moulins", "land": "FR", "zeit": "2024-05-07T18:02:23.518+02:00", "breite": 46.569, "laenge": 3.3354, "px": [4032, 3024], "art": "bild", "herausgenommen": false},
+    {"id": "f09", "reise": "A", "ort": "Soria", "land": "ES", "zeit": "2024-05-09T11:12:30.417+02:00", "breite": 41.764, "laenge": -2.466, "px": [4032, 3024], "art": "bild", "herausgenommen": false},
+    {"id": "f10", "reise": "A", "ort": "Soria", "land": "ES", "zeit": "2024-05-09T15:44:08.733+02:00", "breite": 41.7658, "laenge": -2.4646, "px": [4032, 3024], "art": "bild", "herausgenommen": false}
+  ],
+  "soll": {
+    "laender": {
+      "FR": {"erster_tag": "2024-05-06", "fotos": 6, "reisen": ["A"]},
+      "ES": {"erster_tag": "2021-03-13", "fotos": 4, "reisen": ["A"]}
+    },
+    "staedte": {"A": {"Moulins": 6}},
+    "gefragt": {}
+  }
+}

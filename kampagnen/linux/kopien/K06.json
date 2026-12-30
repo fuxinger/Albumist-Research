@@ -1,0 +1,25 @@
+{
+  "id": "K06",
+  "fall": "Zwei Aufnahmen, eine davon doppelt: zwei Aufnahmen, gefragt mit 3 Fotos.",
+  "heimatland": "DE",
+  "ja": [],
+  "nein": [],
+  "fotos": [
+    {"id": "f01", "reise": "A", "ort": "Moulins", "land": "FR", "zeit": "2024-05-06T10:05:12.317+02:00", "breite": 46.5645, "laenge": 3.3319, "px": [4032, 3024], "art": "bild", "herausgenommen": false},
+    {"id": "f02", "reise": "A", "ort": "Moulins", "land": "FR", "zeit": "2024-05-06T12:41:55.082+02:00", "breite": 46.5654, "laenge": 3.3326, "px": [4032, 3024], "art": "bild", "herausgenommen": false},
+    {"id": "f03", "reise": "A", "ort": "Moulins", "land": "FR", "zeit": "2024-05-06T17:20:31.644+02:00", "breite": 46.5663, "laenge": 3.3333, "px": [4032, 3024], "art": "bild", "herausgenommen": false},
+    {"id": "f04", "reise": "A", "ort": "Moulins", "land": "FR", "zeit": "2024-05-07T09:48:07.901+02:00", "breite": 46.5672, "laenge": 3.334, "px": [4032, 3024], "art": "bild", "herausgenommen": false},
+    {"id": "f05", "reise": "A", "ort": "Moulins", "land": "FR", "zeit": "2024-05-07T13:15:40.256+02:00", "breite": 46.5681, "laenge": 3.3347, "px": [4032, 3024], "art": "bild", "herausgenommen": false},
+    {"id": "f06", "reise": "A", "ort": "Moulins", "land": "FR", "zeit": "2024-05-07T18:02:23.518+02:00", "breite": 46.569, "laenge": 3.3354, "px": [4032, 3024], "art": "bild", "herausgenommen": false},
+    {"id": "f07", "reise": "A", "ort": "Segovia", "land": "ES", "zeit": "2024-05-09T11:12:30.417+02:00", "breite": 40.949, "laenge": -4.12, "px": [4032, 3024], "art": "bild", "herausgenommen": false},
+    {"id": "f08", "reise": "A", "ort": "Segovia", "land": "ES", "zeit": "2024-05-09T11:12:30.417+02:00", "breite": 40.949, "laenge": -4.12, "px": [4032, 3024], "art": "bild", "herausgenommen": false},
+    {"id": "f09", "reise": "A", "ort": "Segovia", "land": "ES", "zeit": "2024-05-09T15:44:08.733+02:00", "breite": 40.9508, "laenge": -4.1186, "px": [4032, 3024], "art": "bild", "herausgenommen": false}
+  ],
+  "soll": {
+    "laender": {
+      "FR": {"erster_tag": "2024-05-06", "fotos": 6, "reisen": ["A"]}
+    },
+    "staedte": {"A": {"Moulins": 6}},
+    "gefragt": {"ES": 3}
+  }
+}

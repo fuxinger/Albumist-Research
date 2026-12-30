@@ -1,0 +1,26 @@
+{
+  "id": "K29",
+  "fall": "„Ja“, lose Fotos und Reise mit Kopien: Gezeigt wird jede Kopie, 3 lose und 7 von der Reise.",
+  "heimatland": "DE",
+  "ja": ["AT"],
+  "nein": [],
+  "fotos": [
+    {"id": "f01", "reise": "", "ort": "Leoben", "land": "AT", "zeit": "2020-12-30T00:20:48.159+01:00", "breite": 47.38, "laenge": 15.093, "px": [4032, 3024], "art": "bild", "herausgenommen": false},
+    {"id": "f02", "reise": "", "ort": "Leoben", "land": "AT", "zeit": "2020-12-30T00:20:48.159+01:00", "breite": 47.38, "laenge": 15.093, "px": [4032, 3024], "art": "bild", "herausgenommen": false},
+    {"id": "f03", "reise": "", "ort": "Leoben", "land": "AT", "zeit": "2020-12-30T00:20:48.159+01:00", "breite": 47.38, "laenge": 15.093, "px": [4032, 3024], "art": "bild", "herausgenommen": false},
+    {"id": "f04", "reise": "A", "ort": "Steyr", "land": "AT", "zeit": "2023-07-17T10:05:12.317+02:00", "breite": 48.0372, "laenge": 14.4176, "px": [4032, 3024], "art": "bild", "herausgenommen": false},
+    {"id": "f05", "reise": "A", "ort": "Steyr", "land": "AT", "zeit": "2023-07-17T12:41:55.082+02:00", "breite": 48.0381, "laenge": 14.4183, "px": [4032, 3024], "art": "bild", "herausgenommen": false},
+    {"id": "f06", "reise": "A", "ort": "Steyr", "land": "AT", "zeit": "2023-07-17T17:20:31.644+02:00", "breite": 48.039, "laenge": 14.419, "px": [4032, 3024], "art": "bild", "herausgenommen": false},
+    {"id": "f07", "reise": "A", "ort": "Steyr", "land": "AT", "zeit": "2023-07-18T09:48:07.901+02:00", "breite": 48.0399, "laenge": 14.4197, "px": [4032, 3024], "art": "bild", "herausgenommen": false},
+    {"id": "f08", "reise": "A", "ort": "Steyr", "land": "AT", "zeit": "2023-07-18T13:15:40.256+02:00", "breite": 48.0408, "laenge": 14.4204, "px": [4032, 3024], "art": "bild", "herausgenommen": false},
+    {"id": "f09", "reise": "A", "ort": "Steyr", "land": "AT", "zeit": "2023-07-18T18:02:23.518+02:00", "breite": 48.0417, "laenge": 14.4211, "px": [4032, 3024], "art": "bild", "herausgenommen": false},
+    {"id": "f10", "reise": "A", "ort": "Steyr", "land": "AT", "zeit": "2023-07-17T12:41:55.082+02:00", "breite": 48.0381, "laenge": 14.4183, "px": [4032, 3024], "art": "bild", "herausgenommen": false}
+  ],
+  "soll": {
+    "laender": {
+      "AT": {"erster_tag": "2020-12-30", "fotos": 10, "reisen": ["A"]}
+    },
+    "staedte": {"A": {"Steyr": 7}},
+    "gefragt": {}
+  }
+}

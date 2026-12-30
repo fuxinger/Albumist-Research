@@ -1,0 +1,29 @@
+{
+  "id": "K20",
+  "fall": "Orte im Heimatland: Göttingen mit drei Aufnahmen (eine doppelt) zählt als Stadt, Jena mit einer dreifachen nicht; Deutschland zählt nie und wird nie gefragt.",
+  "heimatland": "DE",
+  "ja": [],
+  "nein": [],
+  "fotos": [
+    {"id": "f01", "reise": "A", "ort": "Göttingen", "land": "DE", "zeit": "2024-05-04T10:15:22.841+02:00", "breite": 51.533, "laenge": 9.935, "px": [4032, 3024], "art": "bild", "herausgenommen": false},
+    {"id": "f02", "reise": "A", "ort": "Göttingen", "land": "DE", "zeit": "2024-05-04T10:15:22.841+02:00", "breite": 51.533, "laenge": 9.935, "px": [4032, 3024], "art": "bild", "herausgenommen": false},
+    {"id": "f03", "reise": "A", "ort": "Göttingen", "land": "DE", "zeit": "2024-05-04T12:30:45.112+02:00", "breite": 51.5339, "laenge": 9.9357, "px": [4032, 3024], "art": "bild", "herausgenommen": false},
+    {"id": "f04", "reise": "A", "ort": "Göttingen", "land": "DE", "zeit": "2024-05-04T16:08:03.679+02:00", "breite": 51.5357, "laenge": 9.9371, "px": [4032, 3024], "art": "bild", "herausgenommen": false},
+    {"id": "f05", "reise": "A", "ort": "Moulins", "land": "FR", "zeit": "2024-05-06T10:05:12.317+02:00", "breite": 46.5645, "laenge": 3.3319, "px": [4032, 3024], "art": "bild", "herausgenommen": false},
+    {"id": "f06", "reise": "A", "ort": "Moulins", "land": "FR", "zeit": "2024-05-06T12:41:55.082+02:00", "breite": 46.5654, "laenge": 3.3326, "px": [4032, 3024], "art": "bild", "herausgenommen": false},
+    {"id": "f07", "reise": "A", "ort": "Moulins", "land": "FR", "zeit": "2024-05-06T17:20:31.644+02:00", "breite": 46.5663, "laenge": 3.3333, "px": [4032, 3024], "art": "bild", "herausgenommen": false},
+    {"id": "f08", "reise": "A", "ort": "Moulins", "land": "FR", "zeit": "2024-05-07T09:48:07.901+02:00", "breite": 46.5672, "laenge": 3.334, "px": [4032, 3024], "art": "bild", "herausgenommen": false},
+    {"id": "f09", "reise": "A", "ort": "Moulins", "land": "FR", "zeit": "2024-05-07T13:15:40.256+02:00", "breite": 46.5681, "laenge": 3.3347, "px": [4032, 3024], "art": "bild", "herausgenommen": false},
+    {"id": "f10", "reise": "A", "ort": "Moulins", "land": "FR", "zeit": "2024-05-07T18:02:23.518+02:00", "breite": 46.569, "laenge": 3.3354, "px": [4032, 3024], "art": "bild", "herausgenommen": false},
+    {"id": "f11", "reise": "A", "ort": "Jena", "land": "DE", "zeit": "2024-05-09T13:37:29.264+02:00", "breite": 50.928, "laenge": 11.589, "px": [4032, 3024], "art": "bild", "herausgenommen": false},
+    {"id": "f12", "reise": "A", "ort": "Jena", "land": "DE", "zeit": "2024-05-09T13:37:29.264+02:00", "breite": 50.928, "laenge": 11.589, "px": [4032, 3024], "art": "bild", "herausgenommen": false},
+    {"id": "f13", "reise": "A", "ort": "Jena", "land": "DE", "zeit": "2024-05-09T13:37:29.264+02:00", "breite": 50.928, "laenge": 11.589, "px": [4032, 3024], "art": "bild", "herausgenommen": false}
+  ],
+  "soll": {
+    "laender": {
+      "FR": {"erster_tag": "2024-05-06", "fotos": 6, "reisen": ["A"]}
+    },
+    "staedte": {"A": {"Moulins": 6, "Göttingen": 4}},
+    "gefragt": {}
+  }
+}
