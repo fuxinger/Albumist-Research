@@ -8,7 +8,7 @@ Grundlage bleibt E30-105 (kleine und mittlere Aufgaben). Nichts hier ist eine Fr
 **Wofür:** Der Reisefilm zeichnet eine eigene Landschaft aus freien Daten. Man soll einen Ort auf den ersten Blick erkennen, auch ohne sein Wahrzeichen: an blauen Häusern, gelben Taxis, Wassertanks auf den Dächern, Gondeln, Zypressen. Jedes Merkmal wird ein Eintrag in der Datenbank, den das Zeichenprogramm liest.
 
 **Damit sich nichts überschneidet**
-- Deine Aufgabe ist nur das **bekannte Wissen** für die 50 Länder und 100 Städte unten. Alles übrige (Dörfer, Küsten, kleinere Orte) sucht ein Claude-Strang per Programm in der freien Karte.
+- **Geändert 30.12. 17:05 (Fuchs: Gemini übernimmt einen Teil der Merkmale):** Deine Aufgabe ist nur das **bekannte Wissen** für die 100 Städte unten. Die 50 Länder macht Gemini, Nr. 3 entfällt hier. Alles übrige (Dörfer, Küsten, kleinere Orte) sucht ein Claude-Strang per Programm in der freien Karte.
 - **Keine Wahrzeichen und keine einzelnen Gebäude.** 66.000 davon haben wir schon.
 - **Keine Felder, Baumarten, Palmen und Küstenformen als Flächen**, die kommen aus Messdaten. Eine Pflanze gehört nur hinein, wenn sie als Anblick typisch ist und an einer bestimmten Stelle steht (Zypressen an der Auffahrt, Bougainvillea an weißen Mauern).
 
@@ -24,9 +24,9 @@ Grundlage bleibt E30-105 (kleine und mittlere Aufgaben). Nichts hier ist eine Fr
 - Je Ort höchstens fünf ernsthafte Versuche, dann weiter.
 - Eigener Zweig mit Pull Request, `[skip ci]` im Commit. `GEMEINSAM.md` bitte nicht ändern, das zieht Claude nach.
 
-## 1. Zehn Orte zur Probe (klein, zuerst)
+## 1. Acht Städte zur Probe (klein, zuerst)
 
-New York, Venedig, London, Lissabon, Amsterdam, Chefchaouen, Jaipur, Bangkok, dazu die Länder Griechenland und Schweden. Je fünf bis zehn Merkmale. Ein eigener Pull Request. Claude prüft ihn Zeile für Zeile, erst danach geht es mit Nr. 2 weiter.
+New York, Venedig, London, Lissabon, Amsterdam, Chefchaouen, Jaipur, Bangkok. Je fünf bis zehn Merkmale. Ein eigener Pull Request. Claude prüft ihn Zeile für Zeile, erst danach geht es mit Nr. 2 weiter.
 
 ## 2. Hundert Städte (mittel)
 
@@ -37,17 +37,15 @@ Je fünf bis zehn Merkmale, in Portionen zu 25 Städten, je Portion ein Pull Req
 - **Asien (22):** Tokio, Kyoto, Osaka, Seoul, Peking, Shanghai, Hongkong, Taipeh, Bangkok, Chiang Mai, Hanoi, Hội An, Luang Prabang, Singapur, George Town (Penang), Ubud, Jaipur, Jodhpur, Udaipur, Varanasi, Kathmandu, Dubai.
 - **Afrika und Ozeanien (10):** Marrakesch, Fès, Chefchaouen, Kairo, Kapstadt, Sansibar-Stadt, Dakar, Sydney, Melbourne, Queenstown.
 
-## 3. Fünfzig Länder (mittel)
+## 3. Fünfzig Länder: entfällt
 
-Je fünf bis zehn Merkmale, die auf dem Land und in kleinen Orten gelten, wo keine der Städte oben liegt: Bauweise, Dächer, Zäune und Mauern, Boote, Schilder und Leitpfosten, Strommasten, Windmühlen, Briefkästen. Gilt etwas nur in einem Landesteil, dann diesen Teil nennen (Fachwerk im Elsass, nicht in ganz Frankreich). In zwei Portionen zu 25.
-
-Frankreich, Spanien, Italien, Türkei, Griechenland, Deutschland, Österreich, Schweiz, Vereinigtes Königreich, Irland, Portugal, Niederlande, Belgien, Kroatien, Slowenien, Montenegro, Albanien, Polen, Tschechien, Ungarn, Rumänien, Bulgarien, Dänemark, Norwegen, Schweden, Finnland, Island, Malta, Zypern, USA, Kanada, Mexiko, Costa Rica, Kuba, Brasilien, Argentinien, Chile, Peru, Marokko, Tunesien, Ägypten, Südafrika, Indien, Sri Lanka, Thailand, Vietnam, Indonesien, Japan, Australien, Neuseeland.
+Das macht Gemini. Bitte keine Länder bearbeiten. Ist schon etwas fertig, liefere es einfach mit ab.
 
 ## Form
 
 Die Form jedes Eintrags steht in [FORM.md](../kampagnen/welt/merkmale/FORM.md), zehn ausgefüllte Beispiele in [beispiele.json](../kampagnen/welt/merkmale/beispiele.json). Jede Lieferung ist eine JSON-Datei in genau dieser Form (`schema`, `stand`, `eintraege`).
 Vor dem Abliefern bitte selbst prüfen: `python kampagnen/welt/merkmale/schicht.py pruefen DATEI` muss „0 faults“ melden. Fehlt eine Art in der Liste, `neu.…` schreiben und im Satz erklären. Orte, zu denen du weniger als fünf belegte Merkmale findest, nennst du im Text des Pull Requests.
 
-Ablage im Ordner `kampagnen/welt/merkmale/`: `chatgpt-probe.json`, `chatgpt-staedte-1.json` bis `-4.json`, `chatgpt-laender-1.json` und `-2.json`. Im Text des Pull Requests je Datei: Zahl der Orte und der Einträge.
+Ablage im Ordner `kampagnen/welt/merkmale/`: `chatgpt-probe.json`, `chatgpt-staedte-1.json` bis `-4.json`. Im Text des Pull Requests je Datei: Zahl der Orte und der Einträge.
 
 Claude prüft jede Lieferung nach, bevor sie in die Datenbank kommt.
