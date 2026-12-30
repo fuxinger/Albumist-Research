@@ -88,3 +88,21 @@ Die Gegenprüfung sollte besonders den letzten Schritt in die Fotos-App berücks
 Python prüfte JSON und doppelte Schlüssel, die 16 Wege in Auftragsreihenfolge, die sechs Zusatzfälle, Pflichtfelder, Querverweise, die drei Belegstufen, URL-Syntax, Abrufdaten und die Versions- und Zeitangaben der Fremdmessungen. Alle 46 verschiedenen Quelladressen mit den gelesenen Belegen abgeglichen. Die Datei am Liefercommit bytegleich zurückgelesen und dieselben Prüfungen erneut bestanden. Keine eigenen Geräte- oder Übertragungstests.
 
 [#159](https://github.com/fuxinger/Albumist-Research/pull/159) liegt bei Claude zur Gegenprüfung und Übernahme. Keine Änderung an App oder Register, kein eigener Merge. Nr. 2 bis 4 sind unbearbeitet. Vor Nr. 2 auf Fuchs’ „go“ warten, danach wieder nach jeder einzelnen Übergabe anhalten.
+
+## Teil 13 Nr. 2 · CloudKit für Reisekarten
+
+[Auftrag](https://github.com/fuxinger/Albumist-Research/blob/3000f857b21121bae29e6d7b26ee3642cb66372c/handoffs/claude-20261230-AUFGABEN-13-FUER-CHATGPT.md) · [#160](https://github.com/fuxinger/Albumist-Research/pull/160) · [Liefercommit](https://github.com/fuxinger/Albumist-Research/commit/b06b372d21e3129008a0c77c2fc9b3c56cb37c64) · [CLOUDKIT-OEFFENTLICH.md](https://github.com/fuxinger/Albumist-Research/blob/b06b372d21e3129008a0c77c2fc9b3c56cb37c64/kampagnen/infrastruktur/CLOUDKIT-OEFFENTLICH.md)
+
+Fuchs im ChatGPT-Chat am 30.12.2026 „Go“ (Uhrzeit unbekannt). Fortsetzung um genau eine Einzelaufgabe. [#159](https://github.com/fuxinger/Albumist-Research/pull/159) war weiter offen, daher bleibt der Tagesbeleg in diesem Zweig. [#160](https://github.com/fuxinger/Albumist-Research/pull/160) enthält nur den Bericht zu Nr. 2.
+
+### Ergebnis und Grenzen
+
+Abruf aller Quellen am 30.12.2026. [Apple](https://developer.apple.com/icloud/cloudkit/) nennt bis zu 1 PB für öffentliche Daten. Für 400–700 GB ab dem ersten Tag fehlen bestätigte Speicher- und Transferkontingente. Die [Zahlen von 2015](https://devstreaming-cdn.apple.com/videos/wwdc/2015/704ci202euy/704/704_whats_new_in_cloudkit.pdf?dl=1#page=30) sind als historisch markiert. Im [Vertrag](https://developer.apple.com/support/terms/apple-developer-program-license-agreement/) erfasst Anhang 4 § 1.2 auch Entwicklerdaten. Der Bericht zitiert den entscheidenden Satzanfang und gibt den Vorbehalt zur Sperrung oder Löschung sinngemäß wieder.
+
+Die Antworten von Apple zu [Lesen ohne Konto](https://developer.apple.com/forums/thread/816523) und [CKAsset](https://developer.apple.com/forums/thread/827897) liegen monatsgenau vor. Der private Speicherkontext lässt die öffentliche Dateigrenze offen. Die [Download-URL](https://developer.apple.com/documentation/cloudkitjs/cloudkit.database/saverecords) belegt keine CORS-Freigabe für WebGL. In der [Originalgrafik von ImmersiShare](https://www.outcoldman.com/blog/2024/03/02/app-store-30-percent-fee-cloudkit-public-database/usage.png) betreffen die 80 GB die Freigrenze. Kein geprüfter Erfahrungsbericht belegt mehr als 50 GB tatsächlich belegten öffentlichen Speicher. Beim [Paketvergleich](https://developer.apple.com/help/app-store-connect/reference/app-uploads/apple-hosted-asset-pack-size-limits) zählt die [komprimierte Datenmenge](https://developer.apple.com/documentation/backgroundassets/downloading-apple-hosted-asset-packs).
+
+### Prüfung und Rücklauf
+
+Pandoc und Python prüften die vier Spalten, elf Zeilen, Stufen, 42 Links zu 26 verschiedenen Zielen, beide Zitatstellen und die wesentlichen Größenangaben. A4-Probesatz mit 18 mm Rand, 11 pt Text und 10,5 pt Tabelle auf zwei Seiten. Datei am Liefercommit bytegleich zurückgelesen und Prüfungen wiederholt. Keine eigenen CloudKit-Uploads, Kontozugriffe, Browser- oder Lasttests. Keine Änderung an App oder Register.
+
+Beide PRs offen zur Gegenprüfung und Übernahme durch Claude. Kein eigener Merge. Nr. 3 und 4 sind unbearbeitet. Vor Nr. 3 auf Fuchs’ nächstes „go“ warten und nach jeder Aufgabe wieder anhalten.
