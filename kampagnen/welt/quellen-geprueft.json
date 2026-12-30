@@ -1,0 +1,3082 @@
+{
+  "zaehlung": {
+    "gesamt": {
+      "anzahl": 103,
+      "lizenz_gilt": {
+        "ja": 70,
+        "nein": 1,
+        "unklar": 32
+      },
+      "verkauf": {
+        "ja": 85,
+        "nein": 0,
+        "unklar": 18
+      }
+    },
+    "Karte, Höhen, Häuser, Pflanzen": {
+      "anzahl": 69,
+      "lizenz_gilt": {
+        "ja": 44,
+        "nein": 1,
+        "unklar": 24
+      },
+      "verkauf": {
+        "ja": 54,
+        "nein": 0,
+        "unklar": 15
+      }
+    },
+    "Luftbilder": {
+      "anzahl": 34,
+      "lizenz_gilt": {
+        "ja": 26,
+        "nein": 0,
+        "unklar": 8
+      },
+      "verkauf": {
+        "ja": 31,
+        "nein": 0,
+        "unklar": 3
+      }
+    }
+  },
+  "abruf": "2026-12-30",
+  "auftrag": "https://github.com/fuxinger/Albumist-Research/blob/51ee901c8629d073c6ff603d26860254b0b54a30/handoffs/claude-20261230-AUFGABEN-14-FUER-CHATGPT.md",
+  "eingabe": "https://github.com/fuxinger/Albumist-Research/blob/51ee901c8629d073c6ff603d26860254b0b54a30/handoffs/claude-20261230-QUELLEN-14.json",
+  "lesehilfe": {
+    "schluessel": "Nummer und Reihenfolge wie in der Eingabe. Eindeutiger Schlüssel ist (gruppe, id). bev gehört sowohl zu Bauwerken als auch zu Orthophotos.",
+    "reichweite": "Vergleich der bereitgestellten Texte mit veröffentlichten Produktangaben und Lizenzbedingungen. Keine Prüfung der gebauten App, der tatsächlichen Kacheln, Dateien, Filterläufe, Jahreslisten oder Rechtekette. Keine Rechtsfreigabe. Die ursprüngliche Nennung und lizenz_url stehen in der verlinkten Eingabe.",
+    "lizenz_gilt": "ja für das bezeichnete Produkt im angegebenen Zuschnitt, nein bei widersprochener Pauschalangabe, unklar bei Lücken etwa zu Ausgabe, Gebiet oder Lieferweg. Ein aktueller Produktbeleg bestätigt keine Dateiprüfsumme.",
+    "verkauf": "Nutzung als Bestandteil einer verkauften App unter den jeweiligen Bedingungen. Kein Urteil über Weiterverkauf von Rohdaten. ja kann bei unklarer Versionsnummer stehen, wenn die belegten Varianten kommerzielle Nutzung gestatten. Unklar ist keine Untersagung.",
+    "stufe": "H = Aussage der zuständigen Stelle, des Datenanbieters oder seines veröffentlichten Katalogs, auch wenn sie nur einen Teil belegt. G = Messung oder Gerichtsentscheidung. B = Zuordnung nur behauptet. Keine Messung und kein Gerichtsurteil als Ersatz für ein fehlendes Produktrecht.",
+    "nennung": "Originaltexte in nennung_verlangt sind belegte Formeln oder Teile davon. Mehrere Angaben nach tatsächlicher Verwendung auswählen, Platzhalter und Beispieldaten ersetzen. null bedeutet keine belegte feste Formel. Maßgeblich bleiben ort_der_nennung, aenderung und regeln. Empfehlungen, Beispiele und Ersatztexte sind gesondert bezeichnet. Zeilenumbrüche und Abstände vereinheitlicht.",
+    "belege": "quelle enthält die Produktbelege. Schlüssel in regeln verweisen zusätzlich auf die gleichnamigen Einträge mit Lizenztext, Zitaten und Datum. Bei unklarer Zuordnung ist die Regel bedingt zu lesen. Die Abweichung beschreibt den Abgleich mit der Eingabe. Ein separat gespeicherter Lizenzlink hilft nur, wenn er tatsächlich mit ausgegeben wird.",
+    "ausgabe": "Ort und Änderung trennen konkrete Pflichten von der Anwendung auf die Ausgaben. Wo nur von Veröffentlichung, Weitergabe oder Produkt die Rede ist, ist die Mitgabe beim Teilen der Umsetzungshinweis. Keine allgemeine Pflicht zur dauernden Einblendung abgeleitet. Wo ein Link genügt, muss er beim Empfänger ankommen.",
+    "dach": "Nr. 32–54 enthalten als ersten Vermerk die OSM-Formel aus Nr. 6. Für die verwendeten Gebäudequellen zusätzlich Nr. 6 auflösen. Weitere Vermerke betreffen die Höhen. Bewertung der einzelnen Eingangslizenzen, keine Bestätigung der Vereinbarkeit beim Zusammenführen.",
+    "offen": "Für eine abschließende Paketprüfung fehlen je Region Herkunft, Ausgabe und Filter, die übernommenen Geometrien und Attribute, der Anteil je Datenbank, die Extraktionsmöglichkeiten und die tatsächlich sichtbaren Vermerke. Bei öffentlicher Ableitung auch Empfänger und Angebot nach §4.6 dokumentieren."
+  },
+  "regeln": {
+    "BY4": {
+      "inhalt": "CC BY 4.0 §3(a). Kommerziell zulässig. Urheber und Benannte wie angemessen verlangt, mitgelieferte Copyright-, Lizenz- und Haftungshinweise erhalten. Material-URI soweit praktikabel, Lizenztext oder Link. Keine feste Bildecke vorgeschrieben. Keine zusätzlichen rechtlichen oder wirksamen technischen Einschränkungen der lizenzierten Rechte.",
+      "ort_der_nennung": "Bei Weitergabe in App und beim Teilen von Film/Bild angemessen zuordnen. Ein mitgegebener Link kann genügen.",
+      "aenderung": "Änderungen und frühere Änderungen kennzeichnen.",
+      "wortlaut": [
+        "indicate if You modified the Licensed Material and retain an indication of any previous modifications",
+        "reasonable manner based on the medium, means, and context"
+      ],
+      "quelle": [
+        "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+        "https://creativecommons.org/licenses/by/4.0/deed.en"
+      ],
+      "abruf": "2026-12-30"
+    },
+    "BY3": {
+      "inhalt": "CC BY 3.0 §§3,4. Kommerziell möglich. Autor, gelieferter Titel, URI soweit praktikabel, Lizenz oder Link und Rechtehinweise. Landesfassung laut Datensatz prüfen.",
+      "ort_der_nennung": "App und geteiltes Werk. Bei Sammelcredits mindestens gleichrangig.",
+      "aenderung": "Adaption kenntlich machen und Art der Verwendung nennen.",
+      "wortlaut": [
+        "identify that changes were made to the original Work"
+      ],
+      "quelle": [
+        "https://creativecommons.org/licenses/by/3.0/legalcode.en",
+        "https://creativecommons.org/licenses/by/3.0/es/deed.en"
+      ],
+      "abruf": "2026-12-30"
+    },
+    "CC0": {
+      "inhalt": "CC0 1.0 gestattet kommerzielle Nutzung im Umfang der freigegebenen Rechte. Rechte Dritter bleiben gesondert.",
+      "ort_der_nennung": "Keine Pflicht in App oder Export.",
+      "aenderung": "Keine Pflicht.",
+      "wortlaut": [
+        "even for commercial purposes"
+      ],
+      "quelle": [
+        "https://creativecommons.org/publicdomain/zero/1.0/"
+      ],
+      "abruf": "2026-12-30"
+    },
+    "DL": {
+      "inhalt": "DL-DE BY 2.0 Abs. 1–3. Kommerziell zugelassen. Bereitsteller nach Vorgabe, Lizenzname oder dl-de/by-2-0 mit Lizenzverweis und Datensatz-URI, soweit vom Bereitsteller geliefert.",
+      "ort_der_nennung": "Quellenvermerk bei Nutzung. Bei getrenntem Film/Bild mitgeben. Keine feste Position genannt.",
+      "aenderung": "Änderung im Vermerk nennen.",
+      "wortlaut": [
+        "Veränderungen, Bearbeitungen, neue Gestaltungen oder sonstige Abwandlungen sind im Quellenvermerk mit dem Hinweis zu versehen, dass die Daten geändert wurden."
+      ],
+      "quelle": [
+        "https://www.govdata.de/dl-de/by-2-0"
+      ],
+      "abruf": "2026-12-30"
+    },
+    "ZERO": {
+      "inhalt": "DL-DE Zero 2.0. Auch kommerzielle Nutzung.",
+      "ort_der_nennung": "Keine Pflicht in App oder Export.",
+      "aenderung": "Keine Pflicht.",
+      "wortlaut": [
+        "Jede Nutzung ist ohne Einschränkungen oder Bedingungen zulässig."
+      ],
+      "quelle": [
+        "https://www.govdata.de/dl-de/zero-2-0"
+      ],
+      "abruf": "2026-12-30"
+    },
+    "OGL": {
+      "inhalt": "UK OGL v3 erlaubt kommerzielle Verwendung. Spezifische Nennung des Anbieters oder Verweis darauf, Lizenz möglichst verlinken. Zweites Zitat ist Ersatz bei fehlender Vorgabe oder unpraktikabler Vielzahl.",
+      "ort_der_nennung": "Im Produkt bzw. in der App. Für ein eigenes Film- oder Bildprodukt Vermerk oder Link mitgeben.",
+      "aenderung": "Kein besonderer Änderungsvermerk in der OGL.",
+      "wortlaut": [
+        "acknowledge the source of the Information in your product or application",
+        "Contains public sector information licensed under the Open Government Licence v3.0."
+      ],
+      "quelle": [
+        "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+      ],
+      "abruf": "2026-12-30"
+    },
+    "CA": {
+      "inhalt": "OGL Canada. Kommerziell möglich. Vorgabe des Anbieters verwenden und möglichst Lizenz verlinken. Ersatzformel bei fehlender Vorgabe oder unpraktikabler Vielzahl.",
+      "ort_der_nennung": "Im Produkt oder in der App. Film/Bild bei eigener Weitergabe mit Quellenangabe versehen.",
+      "aenderung": "Kein besonderer Änderungsvermerk belegt.",
+      "wortlaut": [
+        "Contains information licensed under the Open Government Licence – Canada."
+      ],
+      "quelle": [
+        "https://open.canada.ca/en/open-government-licence-canada/?wbdisable=true"
+      ],
+      "abruf": "2026-12-30"
+    },
+    "LO": {
+      "inhalt": "Licence Ouverte 2.0 gestattet kommerzielle Nutzung. Mindestens Lizenzgeber und letzte Aktualisierung angeben, Abrufdatum allein ersetzt diese nicht.",
+      "ort_der_nennung": "Bei Wiederverwendung, auch für den geteilten Film oder das Bild. Wirksamer Link kann genügen.",
+      "aenderung": "Keine ausdrückliche Pflicht. Keine amtliche Billigung suggerieren.",
+      "wortlaut": [
+        "sa source (a minima le nom du « Concédant ») et la date de la dernière mise à jour"
+      ],
+      "quelle": [
+        "https://www.data.gouv.fr/pages/legal/licences/etalab-2-0"
+      ],
+      "abruf": "2026-12-30"
+    },
+    "CH": {
+      "inhalt": "swisstopo OGD. Kommerziell nutzbar. Eine zulässige Form wählen, z. B. ©swisstopo. Sonderfälle wie swissALTIRegio gesondert prüfen.",
+      "ort_der_nennung": "Jeder digitalen oder analogen Darstellung, Veröffentlichung und Weitergabe beifügen, auch Film/Bild.",
+      "aenderung": "Kein allgemeiner Änderungsvermerk belegt.",
+      "wortlaut": [
+        "one of the following source references must be attached in any case"
+      ],
+      "quelle": [
+        "https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices"
+      ],
+      "abruf": "2026-12-30"
+    },
+    "EE": {
+      "inhalt": "Maa- ja Ruumiamet. Kommerziell zulässig. Lizenzgeber, Datentitel, Alter oder Entnahmedatum. Bedingungen für Ursprungsdaten erhalten.",
+      "ort_der_nennung": "Veröffentlichung und Weitergabe einschließlich Film/Bild. Daten mit Lizenz oder Verweis weitergeben.",
+      "aenderung": "Kein allgemeiner Änderungsvermerk belegt.",
+      "wortlaut": [
+        "The licensee obliges to refer to the origin of data when publishing and redistributing data."
+      ],
+      "quelle": [
+        "https://geoportaal.maaruum.ee/opendata-licence"
+      ],
+      "abruf": "2026-12-30"
+    },
+    "HK": {
+      "inhalt": "CSDI §3 erlaubt kommerzielle Verwendung unter Bedingungen einschließlich Quellenangabe und Anerkennung der Rechte der Regierung und beteiligter Organisationen. Auch Freistellung und produktbezogene Hinweise prüfen.",
+      "ort_der_nennung": "Jede Kopie der Daten, selbständig oder integriert. Bei reinem Renderbild keine ausdrückliche Platzierungsvorgabe gefunden.",
+      "aenderung": "Kein fester Änderungswortlaut belegt.",
+      "wortlaut": [
+        "you shall identify clearly the Government and the CSDI Portal as the source of the Data"
+      ],
+      "quelle": [
+        "https://portal.csdi.gov.hk/csdi-webpage/doc/TNC"
+      ],
+      "abruf": "2026-12-30"
+    },
+    "OD": {
+      "inhalt": "ODbL 1.0. Kommerzielle Verwendung möglich. Datenbank, Einzelinhalte und Ausgabe gesondert beurteilen. Die Zitate folgen §1 und §4.6.",
+      "ort_der_nennung": "Paket mit Hinweisen und Lizenz. Bei öffentlichem Film/Bild Quellen- und Lizenzhinweis nach §4.3. Einzelheiten unter odbl.",
+      "aenderung": "Kein fixes Wort. Bei öffentlicher Ableitung Angebot nach §4.6 prüfen.",
+      "wortlaut": [
+        "such as an image, audiovisual material, text, or sounds",
+        "You must also offer to recipients",
+        "free of charge if distributed over the internet"
+      ],
+      "quelle": [
+        "https://opendatacommons.org/licenses/odbl/1-0/",
+        "https://osmfoundation.org/wiki/Licence/Attribution_Guidelines",
+        "https://www.openstreetmap.org/copyright"
+      ],
+      "abruf": "2026-12-30"
+    },
+    "OFFEN": {
+      "inhalt": "Die angeführten Belege reichen für eine abschließende Zuordnung nicht aus.",
+      "ort_der_nennung": "Für App und Export ungeklärt.",
+      "aenderung": "Ungeklärt.",
+      "wortlaut": [],
+      "quelle": [],
+      "abruf": "2026-12-30"
+    },
+    "FREI": {
+      "inhalt": "Reichweite nur wie in der jeweiligen Produktquelle belegt.",
+      "ort_der_nennung": "Keine Nennung für App oder Export in der angeführten Freigabe gefunden.",
+      "aenderung": "Keine Pflicht im angeführten Beleg gefunden.",
+      "wortlaut": [],
+      "quelle": [],
+      "abruf": "2026-12-30"
+    },
+    "S2": {
+      "inhalt": "Die Sentinel-Mitteilung erlaubt auch kommerzielle Bearbeitung und Verbreitung. Das Zitat hier gilt für unveränderte Daten. Die Fassung für Bearbeitungen steht in Nr. 1.",
+      "ort_der_nennung": "Bei öffentlicher Ausgabe.",
+      "aenderung": "Änderung in der Quellenformel.",
+      "wortlaut": [
+        "Copernicus Sentinel data [Year]"
+      ],
+      "quelle": [
+        "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice"
+      ],
+      "abruf": "2026-12-30"
+    },
+    "HE": {
+      "inhalt": "HVBG erlaubt kommerzielle Nutzung. Zusatzregel siehe Nr. 24.",
+      "ort_der_nennung": "Freiwillig.",
+      "aenderung": "Bei freiwilligem Quellenvermerk auf Änderungen hinweisen.",
+      "wortlaut": [
+        "ist in diesem auf Veränderungen, Bearbeitungen, neue Gestaltungen oder sonstige Abwandlungen der Geobasisdaten oder Metadaten hinzuweisen."
+      ],
+      "quelle": [
+        "https://hvbg.hessen.de/open-data"
+      ],
+      "abruf": "2026-12-30"
+    },
+    "VL": {
+      "inhalt": "Flämische Modelllizenz. Anwendbarkeit auf das Produkt offen.",
+      "ort_der_nennung": "Jede Wiederverwendung.",
+      "aenderung": "Keine feste Formel belegt.",
+      "wortlaut": [],
+      "quelle": [
+        "https://www.vlaanderen.be/digitaal-vlaanderen/onze-diensten-en-platformen/open-data/voorwaarden-voor-het-hergebruik-van-overheidsinformatie/modellicentie-gratis-hergebruik"
+      ],
+      "abruf": "2026-12-30"
+    },
+    "NASA": {
+      "inhalt": "Veröffentlichung als redaktioneller Bildinhalt, einschließlich kommerzieller Kontexte. Für Werbung, Logos und Fremdrechte gelten weitere Grenzen.",
+      "ort_der_nennung": "Bei Veröffentlichung gebeten.",
+      "aenderung": "Keine feste Formel.",
+      "wortlaut": [],
+      "quelle": [
+        "https://eol.jsc.nasa.gov/FAQ/",
+        "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      ],
+      "abruf": "2026-12-30"
+    },
+    "IGN": {
+      "inhalt": "IGN/CNIG bezeichnet die Bedingungen der Orden FOM/2807/2015 als mit CC BY 4.0 kompatibel. Die Formeln der Ausgabeseite sind maßgeblich. Den Verweis auf die IGN-Bedingungen mitgeben. Die Einschätzung zum Verkauf stützt sich auf die angegebene Kompatibilität.",
+      "ort_der_nennung": "Bei Wiederverwendung und Ableitung.",
+      "aenderung": "Formel des Anbieters.",
+      "wortlaut": [
+        "compatible con CC-BY 4.0"
+      ],
+      "quelle": [
+        "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=11021538",
+        "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=13181813",
+        "https://www.ign.es/web/eu/politica-datos"
+      ],
+      "abruf": "2026-12-30"
+    },
+    "MX": {
+      "inhalt": "INEGI erlaubt kommerzielle Bearbeitung unter Quellen- und Informationspflichten.",
+      "ort_der_nennung": "Endnutzer informieren.",
+      "aenderung": "Umformung angeben.",
+      "wortlaut": [],
+      "quelle": [
+        "https://www.inegi.org.mx/inegi/terminos.html"
+      ],
+      "abruf": "2026-12-30"
+    }
+  },
+  "odbl": [
+    {
+      "abschnitt": "ODbL 1.0 §1, §§2–3, §4.4(b)",
+      "befund": "Verkauf ist grundsätzlich möglich. Zu prüfen sind Datenbankrechte und separat die einzelnen Inhalte. Die Übernahme des Ganzen oder eines wesentlichen Teils in eine neue Datenbank fällt unter Derivative Database. Wesentlichkeit kann auf Menge oder Qualität beruhen. Wiederholte systematische Kleinentnahmen können zusammen wesentlich sein. Die 103 Einträge sagen nichts über die übernommene Menge je Datenbank aus.",
+      "quelle": [
+        "https://opendatacommons.org/licenses/odbl/1-0/",
+        "https://osmfoundation.org/wiki/Licence/Community_Guidelines/Substantial_-_Guideline"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "abschnitt": "Paket · ODbL §1, §§4.2, 4.4 und 4.5(a) · OSMF Collective Database und Horizontal Map Layers",
+      "befund": "Unveränderte Datenbank, abgeleitete Datenbank und unabhängige Sammlung unterscheiden. Bei einem neuen, abfragbaren Bestand aus wesentlichen Umrissen, Straßendaten und bearbeiteten Attributen §4.4(b) prüfen. Die OSMF nennt u. a. unabhängige Bestände ohne gegenseitige Bezüge und vollständig ersetzte Datentypen. Pro Eigenschaft und räumlichem Ausschnitt zählt, ob durchgängig OSM oder ausschließlich Fremddaten genutzt werden. Eine Sammlung lässt die Pflichten am ODbL-Teil bestehen. Das Dateiformat entscheidet die Abgrenzung nicht. OSMF-Leitlinien betreffen OSM, keine pauschale Zusage für Overture oder EUBUCCO.",
+      "quelle": [
+        "https://opendatacommons.org/licenses/odbl/1-0/",
+        "https://osmfoundation.org/wiki/Licence/Community_Guidelines/Collective_Database_Guideline_Guideline",
+        "https://osmfoundation.org/wiki/Licence/Licence_and_Legal_FAQ/Community_Guidelines/Horizontal_Map_Layers_-_Guideline"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "abschnitt": "Bild und Film · ODbL §1, §4.5(b) · OSMF Produced Work",
+      "befund": "Ein zur Betrachtung gerendertes Bild oder Video aus wesentlichen Daten entspricht dem Beispiel eines Produced Work, sofern die Ausgabe nicht zur Rückgewinnung der Originaldaten bestimmt ist. Ein zur Extraktion bestimmter Datenträger fällt nach der OSMF auf die Datenbankseite. Ob eine solche Datenbank verändert wurde, ist eine zweite Frage. Das bloße Rendern erzeugt keine Derivative Database. §4.4 macht den Film oder den App-Code nicht pauschal zu ODbL-Material.",
+      "wortlaut": "If the published result of your project is intended for the extraction of the original data, then it is a database",
+      "quelle": [
+        "https://opendatacommons.org/licenses/odbl/1-0/",
+        "https://osmfoundation.org/wiki/Licence/Community_Guidelines/Produced_Work_-_Guideline"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "abschnitt": "Paket an Dritte · ODbL §1, §§4.2, 4.4(a,d), 4.5(c)",
+      "befund": "Publicly erfasst auch Weitergabe an Dritte außerhalb der eigenen Kontrolle. Keine Beschränkung auf frei zugängliche Downloads. Rein interner Gebrauch ist ausgenommen. Bei öffentlicher Weitergabe der Datenbank Hinweise auf Urheber, Datenbankrecht und Lizenz erhalten. Lizenz oder URI in der Datenbank und der Dokumentation mitgeben, bei technisch ungeeigneter Datei an einem naheliegenden Fundort. Für die öffentlich genutzte Ableitung gilt ODbL, eine spätere sinngleiche Version oder eine kompatible Lizenz. Keine unvereinbaren Zusatzinhalte in die Ableitung aufnehmen. Einzelerlaubnis zum Verkauf belegt keine Kompatibilität der Kombination.",
+      "quelle": [
+        "https://opendatacommons.org/licenses/odbl/1-0/"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "abschnitt": "Auch ohne Paketversand · ODbL §§4.4(c), 4.6, 4.7",
+      "befund": "Die öffentliche Nutzung eines Produced Work aus einer Derivative Database zählt als öffentliche Nutzung dieser Ableitung. Den Empfängern der Datenbank oder des Werks ist eine maschinenlesbare Kopie anzubieten. Wahlweise die ganze Ableitung oder eine Datei mit allen Änderungen oder dem Verfahren dafür, einschließlich sämtlicher zusätzlicher Inhalte, die den Unterschied zum Ausgangsbestand ausmachen. Online kostenlos, körperlich höchstens angemessene Produktionskosten. Bei einschränkenden technischen oder vertraglichen Maßnahmen nur unter den Bedingungen der parallelen uneingeschränkten Bereitstellung ohne Zusatzentgelt. Reine Nennung ersetzt dieses Angebot nicht.",
+      "quelle": [
+        "https://opendatacommons.org/licenses/odbl/1-0/"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "abschnitt": "Ausgabe · ODbL §4.3 und OSMF Attribution Guidelines",
+      "befund": "Bei öffentlichem Produced Work den Hinweis so zuordnen, dass Betrachter die Herkunft und die ODbL erkennen. Im Lizenzbeispiel verlinken Datenbankname und Lizenz auf die jeweiligen URIs, bei fehlender Linkfunktion stehen die URIs im Klartext. Für OSM ist „© OpenStreetMap contributors“ mit https://www.openstreetmap.org/copyright eine akzeptierte Form. Weitere Datenbanken und ihre Hinweise separat erfassen. Eine ausschließlich in der App sichtbare Liste erreicht Empfänger einer losgelöst weitergegebenen Datei nicht.",
+      "quelle": [
+        "https://opendatacommons.org/licenses/odbl/1-0/",
+        "https://osmfoundation.org/wiki/Licence/Attribution_Guidelines",
+        "https://www.openstreetmap.org/copyright"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "abschnitt": "OSMF · interaktive Karte und Standbild",
+      "befund": "Üblich ist eine Kartenecke, alternativ daneben oder beim Start sichtbar. Automatisches Einklappen nach fünf Sekunden oder bei Bedienung mit weiterhin leicht auffindbarer Lizenzinformation. Standbilder grundsätzlich ebenso, bei mehreren im selben Dokument kann eine gemeinsame Nennung genügen. Ausnahmen der OSMF für statische Bilder unter 100 Objekten oder unter 10.000 m² und kleine Vorschaubilder bzw. Icons nicht als allgemeine Paket- oder Filmausnahme verwenden.",
+      "quelle": [
+        "https://osmfoundation.org/wiki/Licence/Attribution_Guidelines",
+        "https://osmfoundation.org/wiki/Licence/Community_Guidelines/Substantial_-_Guideline"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "abschnitt": "OSMF · Film und Video",
+      "befund": "Wenn die Karte einen wesentlichen Teil des Gezeigten ausmacht, empfiehlt die OSMF eine lesbare Kartenecke zusätzlich zu Abspann oder Beschreibung. Bei Schwenks und Zoom muss sie nicht durchgehend sichtbar bleiben. Bei fiktionaler Produktion oder Karte außerhalb des Schwerpunkts genügen Karte, Abspann oder mitgelieferte digitale Beschreibung. In Abspann und Beschreibung gehört openstreetmap.org/copyright. Eine nur beiläufig gefilmte fremde Karte ist ein Sonderfall. Die Leitlinie stuft Albumists selbst gezeichnete 3D-Landschaft nicht individuell ein.",
+      "wortlaut": "the attribution should typically appear in a corner of the map, in addition to attribution in the end credits or description.",
+      "quelle": [
+        "https://osmfoundation.org/wiki/Licence/Attribution_Guidelines"
+      ],
+      "abruf": "2026-12-30"
+    }
+  ],
+  "quellen": [
+    {
+      "nr": 1,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "sentinel2",
+      "produkt": "Copernicus Sentinel-2 L2A (Cloud-Optimized GeoTIFFs auf AWS, Sammlung sentinel-cogs)",
+      "stand": "Aufnahmen 2022 bis 2026, je Paket einzeln genannt",
+      "lizenz_angabe": "Copernicus Sentinel Data: freie, vollstaendige und offene Nutzung, auch kommerziell",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": [
+        "Contains modified Copernicus Sentinel data [Year]"
+      ],
+      "ort_der_nennung": "Öffentliche Verbreitung oder Mitteilung in App, Film und Bild, keine feste Position.",
+      "aenderung": "Bei Bearbeitung die Fassung mit modified verwenden.",
+      "abweichung": "Die Vorlage für bearbeitete Daten stimmt. 2022 bis 2026 nur bei passenden Aufnahmejahren des Pakets verwenden.",
+      "regeln": [
+        "S2"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+        "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 2,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "mapterhorn",
+      "produkt": "Mapterhorn Terrain (Mosaik amtlicher Gelaendemodelle und Copernicus GLO-30)",
+      "stand": "Stand der Quellenliste 2026-05-18, Kacheln 2026",
+      "lizenz_angabe": "je Teilquelle, siehe teilquellen",
+      "lizenz_gilt": "unklar",
+      "verkauf": "unklar",
+      "nennung_verlangt": null,
+      "wortlaut": [
+        "You can link to https://mapterhorn.com/attribution for a full list of used sources."
+      ],
+      "ort_der_nennung": "Für App und Export die zugehörigen Teilquellen auflösen. Link laut FAQ möglich, einzelne strengere Regeln offen.",
+      "aenderung": "Je Teilquelle.",
+      "abweichung": "Die FAQ nennt kommerzielle Nutzbarkeit als Ziel. Der Link zur Liste passt, belegt aber nicht die Zusammensetzung vom 18.05.2026. Hinweise je Kachel und Bedingungen der Teilquellen sichern.",
+      "regeln": [
+        "OFFEN"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://mapterhorn.com/attribution",
+        "https://mapterhorn.com/faq/"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 3,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "worldcover",
+      "produkt": "ESA WorldCover 10 m 2021 v200",
+      "stand": "v200",
+      "lizenz_angabe": "CC BY 4.0",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": [
+        "© ESA WorldCover project [year] / Contains modified Copernicus Sentinel data ([year]) processed by ESA WorldCover consortium"
+      ],
+      "ort_der_nennung": "Bei Weitergabe in App und beim Teilen von Film/Bild angemessen zuordnen. Ein mitgegebener Link kann genügen.",
+      "aenderung": "Änderungen und frühere Änderungen kennzeichnen.",
+      "abweichung": "Für Kartenebenen fehlt 2021 direkt hinter project. Eigene weitere Änderungen getrennt nennen. Für Publikationen, Modelle und Datenprodukte verlangt ESA auch Zitation, für v200 Zanaga et al. (2022), https://doi.org/10.5281/zenodo.7254221. Referenzartikel laut Seite in Arbeit.",
+      "regeln": [
+        "BY4"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://esa-worldcover.org/en/data-access"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 4,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "baumhoehe",
+      "produkt": "High Resolution Canopy Height Maps v1 (Meta und World Resources Institute)",
+      "stand": "v1, alsgedi_global_v6_float, 2024",
+      "lizenz_angabe": "CC BY 4.0",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": null,
+      "beispiel_oder_bitte": [
+        "High Resolution Canopy Height Maps (CHM). Source imagery for CHM © 2016 Maxar. Accessed DAY MONTH YEAR."
+      ],
+      "ort_der_nennung": "Bei Weitergabe in App und beim Teilen von Film/Bild angemessen zuordnen. Ein mitgegebener Link kann genügen.",
+      "aenderung": "Änderungen und frühere Änderungen kennzeichnen.",
+      "abweichung": "v1. Meta und WRI sowie Maxar beibehalten. Im Vergleich zur Zitierempfehlung fehlen Abrufdatum und Fundstelle. Kein separater Zwang zum Datumsformat belegt.",
+      "regeln": [
+        "BY4"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://registry.opendata.aws/dataforgood-fb-forests/"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 5,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "baumhoehe2",
+      "produkt": "High Resolution Canopy Height Maps v2, CHMv2 (Meta und World Resources Institute)",
+      "stand": "v2, dinov3_global_chm_v2_ml3, 2026",
+      "lizenz_angabe": "CC BY 4.0",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": null,
+      "beispiel_oder_bitte": [
+        "Version 2 High Resolution Canopy Height Maps (CHMv2). Source imagery for CHM © 2016 Vantor. Accessed DAY MONTH YEAR."
+      ],
+      "ort_der_nennung": "Bei Weitergabe in App und beim Teilen von Film/Bild angemessen zuordnen. Ein mitgegebener Link kann genügen.",
+      "aenderung": "Änderungen und frühere Änderungen kennzeichnen.",
+      "abweichung": "v2. Meta und WRI sowie Vantor passen. Die Zitierempfehlung sieht den ganzen Abruftag vor. Tag der Datenbeschaffung offen.",
+      "regeln": [
+        "BY4"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://registry.opendata.aws/dataforgood-fb-forestsv2/"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 6,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "overture",
+      "produkt": "Overture Maps (Gebaeude, Verkehr, Grundlagen)",
+      "stand": "2026-12-16.0",
+      "lizenz_angabe": "ODbL 1.0",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": [
+        "© OpenStreetMap contributors. Available under the Open Database License."
+      ],
+      "ort_der_nennung": "Paket mit Hinweisen und Lizenz. Bei öffentlichem Film/Bild Quellen- und Lizenzhinweis nach §4.3. Einzelheiten unter odbl.",
+      "aenderung": "Kein fixes Wort. Bei öffentlicher Ableitung Angebot nach §4.6 prüfen.",
+      "abweichung": "Base, Buildings und Transportation unter ODbL. Die Sammelzeile deckt die themenspezifischen Hinweise nicht ab. Je tatsächlicher Herkunft auch z. B. WorldCover 2020 in Base, Esri, Google, Qian Shi, BTN, Vancouver bei Gebäuden und TomTom im Verkehr prüfen. OSM-Link ersetzt die übrigen Quellen nicht.",
+      "regeln": [
+        "OD"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://docs.overturemaps.org/blog/2026/12/16/release-notes/",
+        "https://docs.overturemaps.org/attribution/"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 7,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "eubucco",
+      "produkt": "EUBUCCO, European building stock characteristics (amtliche Haushoehen)",
+      "stand": "v0.1, 2022 (Kopie auf source.coop, ohne Abruzzen und Prag)",
+      "lizenz_angabe": "ODbL 1.0",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": null,
+      "ort_der_nennung": "Paket mit Hinweisen und Lizenz. Bei öffentlichem Film/Bild Quellen- und Lizenzhinweis nach §4.3. Einzelheiten unter odbl.",
+      "aenderung": "Kein fixes Wort. Bei öffentlicher Ableitung Angebot nach §4.6 prüfen.",
+      "abweichung": "v0.1 nur im angegebenen Zuschnitt. ODbL als Standard, Prag BY-SA und Abruzzen BY-NC separat. Ausschluss auch in der Kopie kontrollieren. Lizenz verlinken.",
+      "regeln": [
+        "OD"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://dev-docs.eubucco.com/v0.1/license/"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 8,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "eubucco2",
+      "produkt": "EUBUCCO v0.2 (Haushoehen Europas, amtlich gemessen oder von einem Modell geschaetzt)",
+      "stand": "v0.2, abgerufen im Dezember 2026 von s3.eubucco.com (ohne Abruzzen und Prag)",
+      "lizenz_angabe": "ODbL 1.0",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": null,
+      "ort_der_nennung": "Paket mit Hinweisen und Lizenz. Bei öffentlichem Film/Bild Quellen- und Lizenzhinweis nach §4.3. Einzelheiten unter odbl.",
+      "aenderung": "Kein fixes Wort. Bei öffentlicher Ableitung Angebot nach §4.6 prüfen.",
+      "abweichung": "v0.2 nur mit beiden Ausschlüssen. Bei geometry_source gov-czechia-prague und gov-italy-abruzzo herausfiltern. Filterlauf unbelegt. OSM- und Lizenzverweise ergänzen.",
+      "regeln": [
+        "OD"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://dev-docs.eubucco.com/v0.2/license/"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 9,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "bev",
+      "produkt": "BEV, Digitales Landschaftsmodell Bauwerke (Haushoehen Oesterreich)",
+      "stand": "Stichtag 12.09.2023",
+      "lizenz_angabe": "CC BY 4.0",
+      "lizenz_gilt": "unklar",
+      "verkauf": "unklar",
+      "nennung_verlangt": null,
+      "ort_der_nennung": "Bei Weitergabe in App und beim Teilen von Film/Bild angemessen zuordnen. Ein mitgegebener Link kann genügen.",
+      "aenderung": "Änderungen und frühere Änderungen kennzeichnen.",
+      "abweichung": "BEV Bauwerke und CC BY für DLM belegt. Zuordnung zum Stichtag 12.09.2023 sowie feste BEV-Formel offen. DLM-Eintrag einer anderen Ausgabe reicht dafür nicht.",
+      "regeln": [
+        "BY4"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://www.bev.gv.at/Services/Produkte/Digitales-Landschaftsmodell/Bauwerke.html",
+        "https://mobilitaetsdaten.gv.at/daten/digitales-landschaftsmodell",
+        "https://www.data.gv.at/datasets/43d3b1f6-04d4-49ab-be3b-539b6ea71130"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 10,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "lod2by",
+      "produkt": "LoD2 Bayern in der Fassung von ETHOS.BUILDA (Zenodo 11845992)",
+      "stand": "2024, Stand der Quelle 2022",
+      "lizenz_angabe": "ODbL 1.0; Quelle CC BY 4.0",
+      "lizenz_gilt": "unklar",
+      "verkauf": "unklar",
+      "nennung_verlangt": [
+        "Bayerische Vermessungsverwaltung – www.geodaten.bayern.de"
+      ],
+      "wortlaut": [
+        "The licenses of the contents of the database depend on the data source."
+      ],
+      "ort_der_nennung": "Paket mit Hinweisen und Lizenz. Bei öffentlichem Film/Bild Quellen- und Lizenzhinweis nach §4.3. Einzelheiten unter odbl. Bei Weitergabe in App und beim Teilen von Film/Bild angemessen zuordnen. Ein mitgegebener Link kann genügen.",
+      "aenderung": "Kein fixes Wort. Bei öffentlicher Ableitung Angebot nach §4.6 prüfen. Änderungen und frühere Änderungen kennzeichnen.",
+      "abweichung": "ETHOS.BUILDA ist ODbL, Bayern aktuell CC BY. Beides in der Zeile getrennt. Rechte der Inhalte im Stand 2022 und Vereinbarkeit mit §4.4(d) gesondert klären.",
+      "regeln": [
+        "OD",
+        "BY4"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://zenodo.org/records/11845992",
+        "https://geodaten.bayern.de/opengeodata/OpenDataDetail.html?pn=lod2",
+        "https://geodaten.bayern.de/odd/m/3/html/nutzungsbedingungen.html"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 11,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "google25d",
+      "produkt": "Google Open Buildings 2.5D Temporal (Haushoehen aus Sentinel-2)",
+      "stand": "v1, Stand 2023-06-30",
+      "lizenz_angabe": "ODbL 1.0",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": null,
+      "ort_der_nennung": "Paket mit Hinweisen und Lizenz. Bei öffentlichem Film/Bild Quellen- und Lizenzhinweis nach §4.3. Einzelheiten unter odbl.",
+      "aenderung": "Kein fixes Wort. Bei öffentlicher Ableitung Angebot nach §4.6 prüfen.",
+      "abweichung": "Google erlaubt für V1 ausdrücklich die Wahl. ODbL gewählt. Verweis auf die Lizenz und ggf. eigene Sentinel-Angabe für tatsächlich verwendete Sentinel-Daten mitgeben.",
+      "regeln": [
+        "OD"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_Research_open-buildings-temporal_v1",
+        "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 12,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "plateau",
+      "produkt": "Project PLATEAU (amtliche Haushoehen Japans), Fassung Flateau von Pacific Spatial Solutions",
+      "stand": "2020 bis 2023, Kopie Mai 2024 auf source.coop",
+      "lizenz_angabe": "CC BY 4.0",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": null,
+      "ort_der_nennung": "Bei Weitergabe in App und beim Teilen von Film/Bild angemessen zuordnen. Ein mitgegebener Link kann genügen.",
+      "aenderung": "Änderungen und frühere Änderungen kennzeichnen.",
+      "abweichung": "Pacific Spatial Solutions nennt für Flateau 2024/05 CC BY 4.0. MLIT führt Kommunen als Rechteinhaber der Grundmodelle. Mitgelieferte kommunale Urheber und konkrete Quellseite je Stadt ergänzen.",
+      "regeln": [
+        "BY4"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://source.coop/pacificspatial/flateau/gpkg/13104_shinjuku-ku_2023.gpkg",
+        "https://www.mlit.go.jp/plateau/site-policy/",
+        "https://www.mlit.go.jp/plateau/faq/"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 13,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "schottland",
+      "produkt": "Scottish Public Sector LiDAR (Gelaende und Oberflaeche, AWS srsp-open-data)",
+      "stand": "Flug 2011 bis 2026, Kachellisten vom 28.12.2026",
+      "lizenz_angabe": "Open Government Licence v3.0, auch kommerziell; ohne die Punktwolken der Phase 2 und die Fluege von HES",
+      "lizenz_gilt": "unklar",
+      "verkauf": "unklar",
+      "nennung_verlangt": [
+        "Crown copyright Scottish Government, SEPA and Fugro (2020).",
+        "Crown copyright Scottish Government and Fugro (2020).",
+        "Crown copyright Scottish Government and Fugro (2021)."
+      ],
+      "ort_der_nennung": "Im Produkt bzw. in der App. Für ein eigenes Film- oder Bildprodukt Vermerk oder Link mitgeben.",
+      "aenderung": "Kein besonderer Änderungsvermerk in der OGL.",
+      "abweichung": "Belege für Phase 3 DSM, 4 DTM und 5 DTM. Die letzte Formel fehlt bei Nutzung von Phase 5. HES-Sperren wie bei Stirling 2010 beachten. Ausschluss der Punktwolken Phase 2 sowie komplette Liste bis 2026 nicht verifiziert.",
+      "regeln": [
+        "OGL"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://remotesensingdata.gov.scot/products?collections=scotland-gov%2Flidar%2Fphase-2%2Flaz",
+        "https://www.data.gov.uk/dataset/b9ff4967-1b8c-4f56-89b0-c9fde0c47818/lidar-for-scotland-phase-3-dsm",
+        "https://www.data.gov.uk/dataset/c55d7eb9-2222-4804-827a-b00a9d0565c3/lidar-for-scotland-phase-4-dtm",
+        "https://www.data.gov.uk/dataset/78daa005-99d9-4f9f-ac0a-29dd52c59d66/lidar-for-scotland-phase-5-dtm"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 14,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "lod2-bayern",
+      "produkt": "3D-Gebaeudemodelle LoD2 (Bayerische Vermessungsverwaltung)",
+      "stand": "Kacheln vom Dezember 2026",
+      "lizenz_angabe": "CC BY 4.0",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": [
+        "Bayerische Vermessungsverwaltung – www.geodaten.bayern.de"
+      ],
+      "ort_der_nennung": "Bei Weitergabe in App und beim Teilen von Film/Bild angemessen zuordnen. Ein mitgegebener Link kann genügen.",
+      "aenderung": "Änderungen und frühere Änderungen kennzeichnen.",
+      "abweichung": "Name stimmt. Bei Bearbeitung Hinweis ergänzen. Lizenz und Link auch ausgeben.",
+      "regeln": [
+        "BY4"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://geodaten.bayern.de/opengeodata/OpenDataDetail.html?pn=lod2",
+        "https://geodaten.bayern.de/odd/m/3/html/nutzungsbedingungen.html"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 15,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "lod2-berlin",
+      "produkt": "3D-Gebaeudemodelle LoD2 (Geoportal Berlin)",
+      "stand": "2026-06",
+      "lizenz_angabe": "Datenlizenz Deutschland Zero 2.0",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": null,
+      "ort_der_nennung": "Keine Pflicht in App oder Export.",
+      "aenderung": "Keine Pflicht.",
+      "abweichung": "Freiwilliger Hinweis für LoD2 passt.",
+      "regeln": [
+        "ZERO"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://daten.berlin.de/datensaetze/3d-gebaudemodelle-im-level-of-detail-2-lod-2-3c7c49af"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 16,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "lod2-nrw",
+      "produkt": "3D-Gebaeudemodell LoD2 (Geobasis NRW)",
+      "stand": "2026-12-18",
+      "lizenz_angabe": "Datenlizenz Deutschland Zero 2.0",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": null,
+      "ort_der_nennung": "Keine Pflicht in App oder Export.",
+      "aenderung": "Keine Pflicht.",
+      "abweichung": "LoD2 unter Zero im veröffentlichten Metadatensatz. Nennung freiwillig.",
+      "regeln": [
+        "ZERO"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://www.distributions.informationgrid.eu/freitextsuche?hvd=opendata_true&inspire=inspire_false&maintain=Nordrhein-Westfalen%3BBaden-W%C3%BCrttemberg%3BSachsen&productgroup=at7%3Bat21%3Bat30&q=view"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 17,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "lod2-baden-wuerttemberg",
+      "produkt": "3D-Gebaeudemodelle LoD2 (LGL Baden-Wuerttemberg)",
+      "stand": "laufend, Abruf Dezember 2026",
+      "lizenz_angabe": "Datenlizenz Deutschland Namensnennung 2.0",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": [
+        "Datengrundlage: LGL, www.lgl-bw.de"
+      ],
+      "wortlaut": [
+        "gut sichtbarer Stelle"
+      ],
+      "ort_der_nennung": "Gut sichtbar in der App und am weitergegebenen Werk. Keine konkrete Bildecke belegt.",
+      "aenderung": "Änderung im Vermerk nennen.",
+      "abweichung": "Formel und Änderung vorhanden. Lizenzverweis und bereitgestellte URI mitführen.",
+      "regeln": [
+        "DL"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://www.lgl-bw.de/Produkte/3D-Produkte/3D-Gebaeudemodelle/LoD2/",
+        "https://opendata.lgl-bw.de/export/sites/lgl/Galerien/Dokumente/AGB-LGL-Stand_Juni2020.pdf#page=3"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 18,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "lod2-brandenburg",
+      "produkt": "3D-Gebaeudemodelle LoD2 (LGB Brandenburg)",
+      "stand": "laufend, Abruf Dezember 2026",
+      "lizenz_angabe": "Datenlizenz Deutschland Namensnennung 2.0",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": [
+        "GeoBasis-DE / LGB"
+      ],
+      "ort_der_nennung": "Quellenvermerk bei Nutzung. Bei getrenntem Film/Bild mitgeben. Keine feste Position genannt.",
+      "aenderung": "Änderung im Vermerk nennen.",
+      "abweichung": "Bereitsteller als GeoBasis-DE / LGB führen. Änderung vorhanden. Lizenzverweis und bereitgestellte URI ausgeben.",
+      "regeln": [
+        "DL"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://data.geobasis-bb.de/geobasis/daten/3d_gebaeude/"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 19,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "lod2-mecklenburg-vorpommern",
+      "produkt": "3D-Gebaeudemodelle LoD2 (LAiV Mecklenburg-Vorpommern)",
+      "stand": "laufend, Abruf Dezember 2026",
+      "lizenz_angabe": "CC BY 4.0",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": [
+        "© GeoBasis-DE/M-V <Jahr der letzten Datenlieferung>"
+      ],
+      "wortlaut": [
+        "einen deutlich sichtbaren Quellenvermerk anzubringen"
+      ],
+      "ort_der_nennung": "Deutlich sichtbar bei externer Veröffentlichung und Bearbeitung, auch Film/Bild.",
+      "aenderung": "Änderungen und frühere Änderungen kennzeichnen.",
+      "abweichung": "2026 nur, wenn letztes Lieferjahr. Sonst anpassen.",
+      "regeln": [
+        "BY4"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://www.laiv-mv.de/static/LAIV/Geoinformation/Dateien/Kurzbeschreibungen/Kurzbeschreibung_ATOM_3DGbm.pdf#page=1"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 20,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "lod2-rheinland-pfalz",
+      "produkt": "3D-Gebaeudemodelle LoD2 (LVermGeo Rheinland-Pfalz)",
+      "stand": "laufend, Abruf Dezember 2026",
+      "lizenz_angabe": "Datenlizenz Deutschland Namensnennung 2.0",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": [
+        "©GeoBasis-DE / LVermGeoRP <Jahr des Datenbezugs>, dl-de/by-2-0, www.lvermgeo.rlp.de [Daten bearbeitet]"
+      ],
+      "ort_der_nennung": "Quellenvermerk bei Nutzung. Bei getrenntem Film/Bild mitgeben. Keine feste Position genannt.",
+      "aenderung": "Änderung im Vermerk nennen.",
+      "abweichung": "Webadresse fehlt. Datenbezugsjahr einsetzen und Bearbeitung wie im Produktvermerk nennen.",
+      "regeln": [
+        "DL"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://metaportal.rlp.de/gui/pdf/0b28684d-b2ce-4b0b-b080-928025588c61"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 21,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "lod2-schweiz",
+      "produkt": "swissBUILDINGS3D 3.0 Beta (swisstopo)",
+      "stand": "3.0 Beta, Abruf Dezember 2026",
+      "lizenz_angabe": "OGD swisstopo: freie Nutzung, auch kommerziell, Quelle Pflicht",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": [
+        "Bundesamt für Landestopografie swisstopo"
+      ],
+      "ort_der_nennung": "Jeder digitalen oder analogen Darstellung, Veröffentlichung und Weitergabe beifügen, auch Film/Bild.",
+      "aenderung": "Kein allgemeiner Änderungsvermerk belegt.",
+      "abweichung": "Zulässige Form für swissBUILDINGS3D 3.0 Beta. Auch beim Export beifügen.",
+      "regeln": [
+        "CH"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://www.swisstopo.admin.ch/en/landscape-model-swissbuildings3d-3-0-beta",
+        "https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 22,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "lod2-sachsen",
+      "produkt": "3D-Stadtmodell LoD2 (Landesamt fuer Geobasisinformation Sachsen)",
+      "stand": "laufend, Abruf Dezember 2026",
+      "lizenz_angabe": "Datenlizenz Deutschland Namensnennung 2.0",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": null,
+      "beispiel_oder_bitte": [
+        "Quelle: GeoSN, dl-de/by-2-0, [optional: URI des Datensatzes]"
+      ],
+      "ort_der_nennung": "Quellenvermerk bei Nutzung. Bei getrenntem Film/Bild mitgeben. Keine feste Position genannt.",
+      "aenderung": "Änderung im Vermerk nennen.",
+      "abweichung": "Bereitsteller und Änderung stimmen. Verweis auf die Lizenz sicherstellen, GeoSN zeigt die Datensatz-URI als optional.",
+      "regeln": [
+        "DL"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://www.landesvermessung.sachsen.de/fachliche-details-8645.html",
+        "https://www.geodaten.sachsen.de/rechtsgrundlagen-und-nutzungsbedingungen-4509.html"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 23,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "lod2-niedersachsen",
+      "produkt": "3D-Gebaeudemodell LoD2 (LGLN Niedersachsen)",
+      "stand": "laufend, Verzeichnis vom 29.12.2026",
+      "lizenz_angabe": "CC BY 4.0",
+      "lizenz_gilt": "unklar",
+      "verkauf": "ja",
+      "nennung_verlangt": null,
+      "ort_der_nennung": "Bei Weitergabe in App und beim Teilen von Film/Bild angemessen zuordnen. Ein mitgegebener Link kann genügen.",
+      "aenderung": "Änderungen und frühere Änderungen kennzeichnen.",
+      "abweichung": "LGLN-Produkt und generelle Freigabe belegt. Konkrete Fassung im Verzeichnis, verbindliche Formel und Jahresangabe bleiben offen.",
+      "regeln": [
+        "BY4"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://www.lgln.niedersachsen.de/download/129571/Produktinformation_3D-Gebaeudemodelle_LoD1_LoD2_.pdf",
+        "https://www.lgln.niedersachsen.de/download/210733/rd-bs-wob_infoveranstaltung_opendata_koverm.pdf.pdf#page=6"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 24,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "lod2-hessen",
+      "produkt": "3D-Gebaeudemodell LoD2 (HVBG Hessen)",
+      "stand": "Dateien vom 29.06.2026",
+      "lizenz_angabe": "„ohne Einschränkung oder Bedingung erlaubt“ (HVBG, Open Data)",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": null,
+      "ort_der_nennung": "Nennung in App und Export freiwillig.",
+      "aenderung": "Bei freiwilligem Quellenvermerk Änderungen darin nennen.",
+      "abweichung": "Freiwillige Nennung enthält den dann erforderlichen Änderungshinweis.",
+      "regeln": [
+        "HE"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://opendata.hessen.de/dataset/3d-gebaudemodell-he-lod2",
+        "https://hvbg.hessen.de/open-data"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 25,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "lod2-polen",
+      "produkt": "Modele 3D budynkow LoD2 (GUGiK, Polen, Projekt CAPAP)",
+      "stand": "2018, eine Datei je Kreis, 10 von 16 Woiwodschaften",
+      "lizenz_angabe": "„available free of charge and free to use“ (GUGiK, Geoportal, gelesen 29.12.2026)",
+      "lizenz_gilt": "ja",
+      "verkauf": "unklar",
+      "nennung_verlangt": null,
+      "wortlaut": [
+        "3D models of buildings are available free of charge and free to use."
+      ],
+      "ort_der_nennung": "Keine Nennung für App oder Export in der angeführten Freigabe gefunden.",
+      "aenderung": "Keine Pflicht im angeführten Beleg gefunden.",
+      "abweichung": "Freie Nutzung der Gebäude bestätigt. Keine ausdrückliche Aussage zum kommerziellen Weitervertrieb der Kreisdateien 2018 gefunden. Freiwillige Angabe beibehalten.",
+      "regeln": [
+        "FREI"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://www.geoportal.gov.pl/en/data/other-data/3d-models-of-building"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 26,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "lod2-luxemburg",
+      "produkt": "Base de donnees nationale des batiments 3D 2023 (ACT, Luxemburg)",
+      "stand": "ACT2023 v2, Ausgabe vom 25.03.2026",
+      "lizenz_angabe": "CC0 1.0",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": null,
+      "ort_der_nennung": "Keine Pflicht in App oder Export.",
+      "aenderung": "Keine Pflicht.",
+      "abweichung": "ACT 2023 v2 vom 25.03.2026 unter CC0. Nennung freiwillig.",
+      "regeln": [
+        "CC0"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://data.public.lu/fr/datasets/base-de-donnees-nationale-des-batiments-3d-2023/"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 27,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "lod2-estland",
+      "produkt": "Gebaeude LoD2 aus Laser (Maa- ja Ruumiamet, Estland)",
+      "stand": "je Gemeinde, Stand 14.11.2026",
+      "lizenz_angabe": "Open data licence des Maa- ja Ruumiamet: auch kommerziell, Nennung Pflicht",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": null,
+      "beispiel_oder_bitte": [
+        "Building 3D model data: Republic of Estonia Land and Spatial Development Board 2026"
+      ],
+      "ort_der_nennung": "Veröffentlichung und Weitergabe einschließlich Film/Bild. Daten mit Lizenz oder Verweis weitergeben.",
+      "aenderung": "Kein allgemeiner Änderungsvermerk belegt.",
+      "abweichung": "Englischen Lizenzgeber und Datentitel gemäß Vorlage angeben. Datenalter bzw. Entnahmedatum je Gemeinde, Verweis bei Weitergabe.",
+      "regeln": [
+        "EE"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://geoportaal.maaruum.ee/eng/spatial-data/geo3d/download-3d-data-p837.html",
+        "https://geoportaal.maaruum.ee/opendata-licence"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 28,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "lod2-hamburg",
+      "produkt": "3D-Gebaeudemodell LoD2-DE Hamburg (Landesbetrieb Geoinformation und Vermessung)",
+      "stand": "2026-04-28",
+      "lizenz_angabe": "Datenlizenz Deutschland Namensnennung 2.0",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": [
+        "Freie und Hansestadt Hamburg, Landesbetrieb Geoinformation und Vermessung (LGV)"
+      ],
+      "ort_der_nennung": "Quellenvermerk bei Nutzung. Bei getrenntem Film/Bild mitgeben. Keine feste Position genannt.",
+      "aenderung": "Änderung im Vermerk nennen.",
+      "abweichung": "Kürzel (LGV) ergänzen. Lizenzverweis und Datensatz-URI mitführen.",
+      "regeln": [
+        "DL"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://suche.transparenz.hamburg.de/dataset/3d-gebaeudemodell-lod2-de-hamburg2"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 29,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "lod2-niederlande",
+      "produkt": "3DBAG, LoD2.2 (TU Delft und 3DGI)",
+      "stand": "neueste Fassung beim Abruf",
+      "lizenz_angabe": "CC BY 4.0",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": [
+        "© 3DBAG by tudelft3d and 3DGI"
+      ],
+      "wortlaut": [
+        "In digital media you must also provide a link to this copyright page."
+      ],
+      "ort_der_nennung": "App und Digitalausgabe mit Copyright-Link. Wo Links unmöglich sind, empfiehlt 3DBAG die Langform. Position unten rechts ist Empfehlung.",
+      "aenderung": "Änderungen und frühere Änderungen kennzeichnen.",
+      "abweichung": "Vorgegebener Text stimmt. Zusätzlich Link auf https://docs.3dbag.nl/en/copyright/ erforderlich.",
+      "regeln": [
+        "BY4"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://docs.3dbag.nl/en/copyright/"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 30,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "lod2-japan",
+      "produkt": "3D City Model (Project PLATEAU), Gebaeude LoD2",
+      "stand": "je Stadt die neueste Fassung",
+      "lizenz_angabe": "Public Data License 1.0, wahlweise CC BY 4.0",
+      "lizenz_gilt": "unklar",
+      "verkauf": "ja",
+      "nennung_verlangt": null,
+      "beispiel_oder_bitte": [
+        "出典：国土交通省 PLATEAUウェブサイト（当該ページのURL）"
+      ],
+      "ort_der_nennung": "Bei Weitergabe in App und beim Teilen von Film/Bild angemessen zuordnen. Ein mitgegebener Link kann genügen.",
+      "aenderung": "Änderungen und frühere Änderungen kennzeichnen.",
+      "abweichung": "MLIT nennt PDL 1.0, CC BY 4.0, ODC BY und ODbL. Kommunale Rechteinhaber und konkrete Wahl pro Modell fehlen. Beispiel betrifft die Website. BY4 nur bei dieser Wahl.",
+      "regeln": [
+        "BY4"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://www.mlit.go.jp/plateau/faq/",
+        "https://www.mlit.go.jp/plateau/site-policy/"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 31,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "lod2-new-york",
+      "produkt": "NYC 3-D Building Model (NYC Office of Technology and Innovation), 2014",
+      "stand": "DA_WISE_GML.zip, Stand 2. Maerz 2023",
+      "lizenz_angabe": "NYC Open Data: „There are no restrictions on the use of Open Data.“",
+      "lizenz_gilt": "unklar",
+      "verkauf": "ja",
+      "nennung_verlangt": null,
+      "wortlaut": [
+        "There are no restrictions on the use of Open Data."
+      ],
+      "ort_der_nennung": "Keine Nennung für App oder Export in der angeführten Freigabe gefunden.",
+      "aenderung": "Keine Pflicht im angeführten Beleg gefunden.",
+      "abweichung": "Städtisches 3-D-Modell 2014 und allgemeine Freigabe bestätigt. Datum des Archivs DA_WISE_GML.zip in der Liste weicht vom Stand 02.03.2023 ab. Nennung freiwillig.",
+      "regeln": [
+        "FREI"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://www.nyc.gov/opendata/get-started/FAQs",
+        "https://data.cityofnewyork.us/d/tnru-abg2",
+        "https://maps.nyc.gov/download/3dmodel/",
+        "https://www.nyc.gov/assets/planning/download/pdf/data-maps/open-data/nyc-3d-model-metadata.pdf#page=1"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 32,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "dach-schottland",
+      "produkt": "Dachformen, selbst gebaut aus Hausumrissen (Overture Maps) und Hoehen (Scottish Remote Sensing Portal)",
+      "stand": "Overture 2026-12-16.0, Laser siehe Eintrag des Landes",
+      "lizenz_angabe": "ODbL 1.0 (Umrisse), Open Government Licence v3.0 (Hoehen)",
+      "lizenz_gilt": "unklar",
+      "verkauf": "unklar",
+      "nennung_verlangt": [
+        "© OpenStreetMap contributors. Available under the Open Database License.",
+        "Crown copyright Scottish Government, SEPA and Fugro (2020).",
+        "Crown copyright Scottish Government and Fugro (2020).",
+        "Crown copyright Scottish Government and Fugro (2021)."
+      ],
+      "ort_der_nennung": "Umrisse wie Nr. 6 und odbl. Höhen – Im Produkt bzw. in der App. Für ein eigenes Film- oder Bildprodukt Vermerk oder Link mitgeben.",
+      "aenderung": "Umrisse siehe OD. Höhen – Kein besonderer Änderungsvermerk in der OGL.",
+      "abweichung": "Auch die Lücken zu Buildings in Nr. 6 prüfen. Scottish Government and others lässt die phasenspezifischen Namen und Jahre weg. Belege für Phase 3 DSM, 4 DTM und 5 DTM. Die letzte Formel fehlt bei Nutzung von Phase 5. HES-Sperren wie bei Stirling 2010 beachten. Ausschluss der Punktwolken Phase 2 sowie komplette Liste bis 2026 nicht verifiziert.",
+      "regeln": [
+        "OD",
+        "OGL"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://remotesensingdata.gov.scot/products?collections=scotland-gov%2Flidar%2Fphase-2%2Flaz",
+        "https://www.data.gov.uk/dataset/b9ff4967-1b8c-4f56-89b0-c9fde0c47818/lidar-for-scotland-phase-3-dsm",
+        "https://www.data.gov.uk/dataset/c55d7eb9-2222-4804-827a-b00a9d0565c3/lidar-for-scotland-phase-4-dtm",
+        "https://www.data.gov.uk/dataset/78daa005-99d9-4f9f-ac0a-29dd52c59d66/lidar-for-scotland-phase-5-dtm",
+        "https://docs.overturemaps.org/blog/2026/12/16/release-notes/",
+        "https://docs.overturemaps.org/attribution/"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 33,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "dach-england",
+      "produkt": "Dachformen, selbst gebaut aus Hausumrissen (Overture Maps) und Hoehen (Environment Agency)",
+      "stand": "Overture 2026-12-16.0, Laser siehe Eintrag des Landes",
+      "lizenz_angabe": "ODbL 1.0 (Umrisse), Open Government Licence v3.0 (Hoehen)",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": [
+        "© OpenStreetMap contributors. Available under the Open Database License.",
+        "© Environment Agency copyright and/or database right 2022. All rights reserved."
+      ],
+      "ort_der_nennung": "Umrisse wie Nr. 6 und odbl. Höhen – Im Produkt bzw. in der App. Für ein eigenes Film- oder Bildprodukt Vermerk oder Link mitgeben.",
+      "aenderung": "Umrisse siehe OD. Höhen – Kein besonderer Änderungsvermerk in der OGL.",
+      "abweichung": "Auch die Lücken zu Buildings in Nr. 6 prüfen. Für DSM Last Return 2022 fehlt der zweite Satz im Dachvermerk. OGL-Verweis ergänzen.",
+      "regeln": [
+        "OD",
+        "OGL"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://environment.data.gov.uk/dataset/f083c5dc-504f-4428-9811-a1b2519fa279",
+        "https://docs.overturemaps.org/blog/2026/12/16/release-notes/",
+        "https://docs.overturemaps.org/attribution/"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 34,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "dach-norwegen",
+      "produkt": "Dachformen, selbst gebaut aus Hausumrissen (Overture Maps) und Hoehen (Kartverket)",
+      "stand": "Overture 2026-12-16.0, Laser siehe Eintrag des Landes",
+      "lizenz_angabe": "ODbL 1.0 (Umrisse), CC BY 4.0 (Hoehen)",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": [
+        "© OpenStreetMap contributors. Available under the Open Database License.",
+        "©Kartverket"
+      ],
+      "wortlaut": [
+        "It should also be linked to our websites where this is possible."
+      ],
+      "ort_der_nennung": "Umrisse wie Nr. 6 und odbl. Höhen – In allen Nutzungskontexten einschließlich App, Abbildung und Film.",
+      "aenderung": "Umrisse siehe OD. Höhen – Änderungen und frühere Änderungen kennzeichnen.",
+      "abweichung": "Auch die Lücken zu Buildings in Nr. 6 prüfen. Text passt. Kartverket nach Möglichkeit verlinken.",
+      "regeln": [
+        "OD",
+        "BY4"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://kartkatalog.geonorge.no/no/metadata/35e66707-942c-4aa2-9945-d769c2aeba35",
+        "https://kartverket.no/en/api-and-data/terms-of-use",
+        "https://docs.overturemaps.org/blog/2026/12/16/release-notes/",
+        "https://docs.overturemaps.org/attribution/"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 35,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "dach-kanada",
+      "produkt": "Dachformen, selbst gebaut aus Hausumrissen (Overture Maps) und Hoehen (Natural Resources Canada)",
+      "stand": "Overture 2026-12-16.0, Laser siehe Eintrag des Landes",
+      "lizenz_angabe": "ODbL 1.0 (Umrisse), Open Government Licence – Canada (Hoehen)",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": [
+        "© OpenStreetMap contributors. Available under the Open Database License."
+      ],
+      "beispiel_oder_bitte": [
+        "Contains information licensed under the Open Government Licence – Canada."
+      ],
+      "ort_der_nennung": "Umrisse wie Nr. 6 und odbl. Höhen – Im Produkt oder in der App. Film/Bild bei eigener Weitergabe mit Quellenangabe versehen.",
+      "aenderung": "Umrisse siehe OD. Höhen – Kein besonderer Änderungsvermerk belegt.",
+      "abweichung": "Auch die Lücken zu Buildings in Nr. 6 prüfen. HRDEM Mosaic. Ersatzformel stimmt, soweit keine speziellere Vorgabe vorliegt. Lizenz verlinken.",
+      "regeln": [
+        "OD",
+        "CA"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://open.canada.ca/data/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+        "https://docs.overturemaps.org/blog/2026/12/16/release-notes/",
+        "https://docs.overturemaps.org/attribution/"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 36,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "dach-neuseeland",
+      "produkt": "Dachformen, selbst gebaut aus Hausumrissen (Overture Maps) und Hoehen (LINZ)",
+      "stand": "Overture 2026-12-16.0, Laser siehe Eintrag des Landes",
+      "lizenz_angabe": "ODbL 1.0 (Umrisse), CC BY 4.0 (Hoehen)",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": [
+        "© OpenStreetMap contributors. Available under the Open Database License.",
+        "Sourced from the LINZ Data Service and licensed by (insert the licensor), for re-use under the Creative Commons Attribution 4.0 International licence."
+      ],
+      "ort_der_nennung": "Umrisse wie Nr. 6 und odbl. Höhen – Bei Weitergabe in App und beim Teilen von Film/Bild angemessen zuordnen. Ein mitgegebener Link kann genügen.",
+      "aenderung": "Umrisse siehe OD. Höhen – Änderungen und frühere Änderungen kennzeichnen.",
+      "abweichung": "Auch die Lücken zu Buildings in Nr. 6 prüfen. Konkreten Lizenzgeber je Lieferung einsetzen. Die verkürzte Webform braucht den Link zur LINZ-Nennungsseite.",
+      "regeln": [
+        "OD",
+        "BY4"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://data.linz.govt.nz/layer/122082-new-zealand-lidar-1m-dsm/",
+        "https://www.linz.govt.nz/products-services/data/licensing-and-using-data/attributing-elevation-or-aerial-imagery-data",
+        "https://docs.overturemaps.org/blog/2026/12/16/release-notes/",
+        "https://docs.overturemaps.org/attribution/"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 37,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "dach-tschechien",
+      "produkt": "Dachformen, selbst gebaut aus Hausumrissen (Overture Maps) und Hoehen (ČÚZK, DMP OK aus Luftbildern)",
+      "stand": "Overture 2026-12-16.0, DMP OK je Kachel neueste Fassung, Stand 16.12.2026",
+      "lizenz_angabe": "ODbL 1.0 (Umrisse), CC BY 4.0 (Hoehen)",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": [
+        "© OpenStreetMap contributors. Available under the Open Database License.",
+        "ČÚZK, [rok]"
+      ],
+      "ort_der_nennung": "Umrisse wie Nr. 6 und odbl. Höhen – BY4 beim Teilen in App und Export. Für Druck und Ansichtsservice zusätzlich das Jahr des Datenstands.",
+      "aenderung": "Umrisse siehe OD. Höhen – Änderungen und frühere Änderungen kennzeichnen.",
+      "abweichung": "Auch die Lücken zu Buildings in Nr. 6 prüfen. Bei Druck und Ansichtsservice fehlt das Jahr des Datenstands. Die Website ersetzt es nicht. Keine eigene Videoformel belegt.",
+      "regeln": [
+        "OD",
+        "BY4"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://geoportal.cuzk.gov.cz/Default.aspx?lng=CZ&mapid=8&menu=3032&metadataID=CZ-CUZK-DMPOK&mode=TextMeta&side=vyskopis",
+        "https://cuzk.gov.cz/Predpisy/Podminky-poskytovani-prostor-dat-a-sitovych-sluzeb/Podminky-poskytovani-prostorovych-dat-CUZK.aspx",
+        "https://docs.overturemaps.org/blog/2026/12/16/release-notes/",
+        "https://docs.overturemaps.org/attribution/"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 38,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "dach-oesterreich",
+      "produkt": "Dachformen, selbst gebaut aus Hausumrissen (Overture Maps) und Hoehen (BEV, ALS DSM 1 m)",
+      "stand": "Overture 2026-12-16.0, ALS DSM, Stichtag 15.09.2025, sonst die naechstaeltere Ausgabe",
+      "lizenz_angabe": "ODbL 1.0 (Umrisse), CC BY 4.0 (Hoehen)",
+      "lizenz_gilt": "unklar",
+      "verkauf": "unklar",
+      "nennung_verlangt": [
+        "© OpenStreetMap contributors. Available under the Open Database License."
+      ],
+      "ort_der_nennung": "Umrisse wie Nr. 6 und odbl. Höhen – Bei Weitergabe in App und beim Teilen von Film/Bild angemessen zuordnen. Ein mitgegebener Link kann genügen.",
+      "aenderung": "Umrisse siehe OD. Höhen – Änderungen und frühere Änderungen kennzeichnen.",
+      "abweichung": "Auch die Lücken zu Buildings in Nr. 6 prüfen. BEV ALS-Oberflächenmodell belegt. Zuordnung von CC BY 4.0 zum Stand 15.09.2025 und den Ersatzausgaben offen. Keine Bedingungen eines Landesprodukts übertragen.",
+      "regeln": [
+        "OD",
+        "BY4"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://www.bev.gv.at/Services/Produkte/Digitales-Oberflaechenmodell/ALS-Oberflaechenmodell.html",
+        "https://docs.overturemaps.org/blog/2026/12/16/release-notes/",
+        "https://docs.overturemaps.org/attribution/"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 39,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "dach-frankreich",
+      "produkt": "Dachformen, selbst gebaut aus Hausumrissen (Overture Maps) und Hoehen (IGN, MNS LiDAR HD 0,5 m)",
+      "stand": "Overture 2026-12-16.0, LiDAR HD, Abruf aus dem Kartendienst data.geopf.fr, Bestand 29.12.2026",
+      "lizenz_angabe": "ODbL 1.0 (Umrisse), Licence Ouverte / Open Licence 2.0 (Etalab) (Hoehen)",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": [
+        "© OpenStreetMap contributors. Available under the Open Database License."
+      ],
+      "ort_der_nennung": "Umrisse wie Nr. 6 und odbl. Höhen – Bei Wiederverwendung, auch für den geteilten Film oder das Bild. Wirksamer Link kann genügen.",
+      "aenderung": "Umrisse siehe OD. Höhen – Keine ausdrückliche Pflicht. Keine amtliche Billigung suggerieren.",
+      "abweichung": "Auch die Lücken zu Buildings in Nr. 6 prüfen. MNS LiDAR HD 0,5 m. Datum der letzten Aktualisierung fehlt. Stand des lokalen Verzeichnisses ist dafür kein Nachweis.",
+      "regeln": [
+        "OD",
+        "LO"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+        "https://docs.overturemaps.org/blog/2026/12/16/release-notes/",
+        "https://docs.overturemaps.org/attribution/"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 40,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "dach-flandern",
+      "produkt": "Dachformen, selbst gebaut aus Hausumrissen (Overture Maps) und Hoehen (Digitaal Vlaanderen, DHMV II, DSM 1 m)",
+      "stand": "Overture 2026-12-16.0, Laserfluege 2013 bis 2015",
+      "lizenz_angabe": "ODbL 1.0 (Umrisse), Modellicentie Gratis Hergebruik v1.0 (Hoehen)",
+      "lizenz_gilt": "unklar",
+      "verkauf": "unklar",
+      "nennung_verlangt": [
+        "© OpenStreetMap contributors. Available under the Open Database License.",
+        "Bron: Digitaal Vlaanderen"
+      ],
+      "wortlaut": [
+        "bij elk hergebruik van het product, een bronvermelding op te nemen"
+      ],
+      "ort_der_nennung": "Umrisse wie Nr. 6 und odbl. Höhen – Nach Modelllizenz bei jeder Wiederverwendung, einschließlich Film/Bild.",
+      "aenderung": "Umrisse siehe OD. Höhen – Kein gesondertes Pflichtwort belegt.",
+      "abweichung": "Auch die Lücken zu Buildings in Nr. 6 prüfen. Quellenangabe für DHMV II DSM passt. Zuordnung der Modelllizenz v1.0 zum konkreten Raster mit Rechtehinweis nicht eindeutig. Falls anwendbar, kommerziell mit Nennung, ohne konkrete Vorgabe auch Jahr soweit möglich.",
+      "regeln": [
+        "OD",
+        "VL"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://www.vlaanderen.be/datavindplaats/catalogus/digitaal-hoogtemodel-vlaanderen-ii-dsm-raster-1-m",
+        "https://www.vlaanderen.be/digitaal-vlaanderen/onze-diensten-en-platformen/open-data/voorwaarden-voor-het-hergebruik-van-overheidsinformatie/modellicentie-gratis-hergebruik",
+        "https://docs.overturemaps.org/blog/2026/12/16/release-notes/",
+        "https://docs.overturemaps.org/attribution/"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 41,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "dach-suedtirol",
+      "produkt": "Dachformen, selbst gebaut aus Hausumrissen (Overture Maps) und Hoehen (Provinz Bozen, Oberflaechenmodell 0,5 m)",
+      "stand": "Overture 2026-12-16.0, Bestand 29.12.2026",
+      "lizenz_angabe": "ODbL 1.0 (Umrisse), CC0 (Hoehen)",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": [
+        "© OpenStreetMap contributors. Available under the Open Database License."
+      ],
+      "ort_der_nennung": "Umrisse wie Nr. 6 und odbl. Höhen – Keine Pflicht in App oder Export.",
+      "aenderung": "Umrisse siehe OD. Höhen – Keine Pflicht.",
+      "abweichung": "Auch die Lücken zu Buildings in Nr. 6 prüfen. CC0 für DSM 0,5 m in den erfassten Siedlungsgebieten. Für die Höhe freiwillige Nennung.",
+      "regeln": [
+        "OD",
+        "CC0"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://dati.retecivica.bz.it/dataset/modello-digitale-della-superficie-dsm-05m",
+        "https://docs.overturemaps.org/blog/2026/12/16/release-notes/",
+        "https://docs.overturemaps.org/attribution/"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 42,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "dach-trentino",
+      "produkt": "Dachformen, selbst gebaut aus Hausumrissen (Overture Maps) und Hoehen (Provincia autonoma di Trento, LiDAR 2014, letztes Echo)",
+      "stand": "Overture 2026-12-16.0, Laserflug 2014",
+      "lizenz_angabe": "ODbL 1.0 (Umrisse), frei ohne Bedingung („noConditionsApply“ im Eintrag der Provinz) (Hoehen)",
+      "lizenz_gilt": "unklar",
+      "verkauf": "ja",
+      "nennung_verlangt": [
+        "© OpenStreetMap contributors. Available under the Open Database License."
+      ],
+      "wortlaut": [
+        "Nessuna condizione applicabile",
+        "Creative Commons Attribuzione 4.0 Internazionale (CC BY 4.0)"
+      ],
+      "ort_der_nennung": "Umrisse wie Nr. 6 und odbl. Höhen – Bei Weitergabe in App und beim Teilen von Film/Bild angemessen zuordnen. Ein mitgegebener Link kann genügen.",
+      "aenderung": "Umrisse siehe OD. Höhen – Änderungen und frühere Änderungen kennzeichnen.",
+      "abweichung": "Auch die Lücken zu Buildings in Nr. 6 prüfen. DSM Last 2014/2018 nennt zugleich keine Bedingungen und CC BY 4.0. Beide ermöglichen kommerzielle Nutzung. Bedingungsfreiheit nicht gesichert, CC BY und Link fehlen im Höhenhinweis.",
+      "regeln": [
+        "OD",
+        "BY4"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://siatservices.provincia.tn.it/geonetwork/geonetwork/api/records/p_TN%3A4966f8b8-7921-4e40-a47d-ea4fd3b4cf8f",
+        "https://docs.overturemaps.org/blog/2026/12/16/release-notes/",
+        "https://docs.overturemaps.org/attribution/"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 43,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "dach-barcelona",
+      "produkt": "Dachformen, selbst gebaut aus Hausumrissen (Overture Maps) und Hoehen (ICGC, model de superfícies LiDAR AMB 25 cm)",
+      "stand": "Overture 2026-12-16.0, Laserflug 2022, Raster 0,25 m, gelesen mit 0,5 m",
+      "lizenz_angabe": "ODbL 1.0 (Umrisse), CC BY 4.0 (Hoehen)",
+      "lizenz_gilt": "unklar",
+      "verkauf": "ja",
+      "nennung_verlangt": [
+        "© OpenStreetMap contributors. Available under the Open Database License."
+      ],
+      "ort_der_nennung": "Umrisse wie Nr. 6 und odbl. Höhen – Bei Weitergabe in App und beim Teilen von Film/Bild angemessen zuordnen. Ein mitgegebener Link kann genügen.",
+      "aenderung": "Umrisse siehe OD. Höhen – Änderungen und frühere Änderungen kennzeichnen.",
+      "abweichung": "Auch die Lücken zu Buildings in Nr. 6 prüfen. ICGC bestätigt MDS 25 cm AMB und allgemeine CC BY. Laserdatensatz 2022 ungeklärt. Produkt, Institut, Bearbeitung und Lizenz mitführen, kein festes DSM-Muster gefunden.",
+      "regeln": [
+        "OD",
+        "BY4"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://www.icgc.cat/ca/Geoinformacio-i-mapes/Dades-i-productes/Elevacions/Elevacions-territorial/Models-delevacions",
+        "https://www.icgc.cat/ca/LICGC/Informacio-publica/Transparencia/Reutilitzacio-de-la-informacio",
+        "https://docs.overturemaps.org/blog/2026/12/16/release-notes/",
+        "https://docs.overturemaps.org/attribution/"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 44,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "dach-katalonien",
+      "produkt": "Dachformen, selbst gebaut aus Hausumrissen (Overture Maps) und Hoehen (ICGC, model de superfícies LiDAR Catalunya 1 m)",
+      "stand": "Overture 2026-12-16.0, dritte Laserdeckung 2021 bis 2023, Raster 1 m",
+      "lizenz_angabe": "ODbL 1.0 (Umrisse), CC BY 4.0 (Hoehen)",
+      "lizenz_gilt": "unklar",
+      "verkauf": "ja",
+      "nennung_verlangt": [
+        "© OpenStreetMap contributors. Available under the Open Database License."
+      ],
+      "ort_der_nennung": "Umrisse wie Nr. 6 und odbl. Höhen – Bei Weitergabe in App und beim Teilen von Film/Bild angemessen zuordnen. Ein mitgegebener Link kann genügen.",
+      "aenderung": "Umrisse siehe OD. Höhen – Änderungen und frühere Änderungen kennzeichnen.",
+      "abweichung": "Auch die Lücken zu Buildings in Nr. 6 prüfen. ICGC bestätigt MDS 1 m für Katalonien. Die dritte Laserdeckung 2021–2023 ist damit nicht eindeutig zugeordnet. MDS und Ausgabe konkret nennen.",
+      "regeln": [
+        "OD",
+        "BY4"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://www.icgc.cat/ca/Geoinformacio-i-mapes/Dades-i-productes/Elevacions/Elevacions-territorial/Models-delevacions",
+        "https://www.icgc.cat/ca/LICGC/Informacio-publica/Transparencia/Reutilitzacio-de-la-informacio",
+        "https://docs.overturemaps.org/blog/2026/12/16/release-notes/",
+        "https://docs.overturemaps.org/attribution/"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 45,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "dach-polen",
+      "produkt": "Dachformen, selbst gebaut aus Hausumrissen (Overture Maps) und Hoehen (GUGiK, NMPT)",
+      "stand": "Overture 2026-12-16.0, je Blatt die neueste Fassung (2010 bis 2026), Verzeichnis vom 29.12.2026",
+      "lizenz_angabe": "ODbL 1.0 (Umrisse), frei ohne Einschraenkung („Brak ograniczeń“ im Blattverzeichnis des Amts) (Hoehen)",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": [
+        "© OpenStreetMap contributors. Available under the Open Database License."
+      ],
+      "wortlaut": [
+        "DDSM data is provided free of charge and can be used for any purpose."
+      ],
+      "ort_der_nennung": "Umrisse wie Nr. 6 und odbl. Höhen – Keine Nennung für App oder Export in der angeführten Freigabe gefunden.",
+      "aenderung": "Umrisse siehe OD. Höhen – Keine Pflicht im angeführten Beleg gefunden.",
+      "abweichung": "Auch die Lücken zu Buildings in Nr. 6 prüfen. Kommerzielle Nutzung des NMPT von der Freigabe für jeden Zweck umfasst. Für die Höhe freiwillige Nennung.",
+      "regeln": [
+        "OD",
+        "FREI"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://www.geoportal.gov.pl/en/data/digital-surface-model-dsm/",
+        "https://docs.overturemaps.org/blog/2026/12/16/release-notes/",
+        "https://docs.overturemaps.org/attribution/"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 46,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "dach-baskenland",
+      "produkt": "Dachformen, selbst gebaut aus Hausumrissen (Overture Maps) und Hoehen (Gobierno Vasco, MDS LiDAR 2012 und 2008)",
+      "stand": "Overture 2026-12-16.0, Laserfluege 2012 und 2008, Raster 1 m",
+      "lizenz_angabe": "ODbL 1.0 (Umrisse), CC BY 3.0 (Hoehen)",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": [
+        "© OpenStreetMap contributors. Available under the Open Database License.",
+        "Eusko Jaurlaritza / Gobierno Vasco"
+      ],
+      "ort_der_nennung": "Umrisse wie Nr. 6 und odbl. Höhen – App und geteiltes Werk. Bei Sammelcredits mindestens gleichrangig.",
+      "aenderung": "Umrisse siehe OD. Höhen – Adaption kenntlich machen und Art der Verwendung nennen.",
+      "abweichung": "Auch die Lücken zu Buildings in Nr. 6 prüfen. Urheberformel stimmt. Für 2008 und 2012 die einschlägige 3.0-Fassung verlinken und Art der Ableitung ausweisen.",
+      "regeln": [
+        "OD",
+        "BY3"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://www.euskadi.eus/gobierno-vasco/funcion-publica/-/modelo-digital-elevaciones-1-metro-del-pais-vasco/",
+        "https://www.euskadi.eus/informacion/productos-de-cartografia-basica-y-ortofotos/web01-a3lurme0/es/",
+        "https://docs.overturemaps.org/blog/2026/12/16/release-notes/",
+        "https://docs.overturemaps.org/attribution/"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 47,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "dach-lettland",
+      "produkt": "Dachformen, selbst gebaut aus Hausumrissen (Overture Maps) und Hoehen (LGIA, Laserpunkte des ganzen Landes)",
+      "stand": "Overture 2026-12-16.0, Bestand 29.12.2026",
+      "lizenz_angabe": "ODbL 1.0 (Umrisse), CC0 1.0 (Hoehen)",
+      "lizenz_gilt": "unklar",
+      "verkauf": "ja",
+      "nennung_verlangt": [
+        "© OpenStreetMap contributors. Available under the Open Database License."
+      ],
+      "ort_der_nennung": "Umrisse wie Nr. 6 und odbl. Höhen – Keine Pflicht in App oder Export.",
+      "aenderung": "Umrisse siehe OD. Höhen – Keine Pflicht.",
+      "abweichung": "Auch die Lücken zu Buildings in Nr. 6 prüfen. CC0 bei den klassifizierten Laserpunkten belegt. Abdeckung des ganzen Bestands Ende 2026 durch den älteren Katalogeintrag offen. Keine Lizenz des gerasterten DSM auf Punkte übertragen.",
+      "regeln": [
+        "OD",
+        "CC0"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://www.lgia.gov.lv/en/Digit%C4%81lais%20virsmas%20modelis",
+        "https://data.gov.lv/dati/dataset/digitl-augstuma-modea-pamatdati",
+        "https://docs.overturemaps.org/blog/2026/12/16/release-notes/",
+        "https://docs.overturemaps.org/attribution/"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 48,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "dach-sardinien",
+      "produkt": "Dachformen, selbst gebaut aus Hausumrissen (Overture Maps) und Hoehen (Regione Sardegna, DSM buildings 1 m, 2013 und 2008)",
+      "stand": "Overture 2026-12-16.0, Laserfluege 2013 (innere Orte) und 2008 (Kueste), Raster 1 m, Boden und Haeuser",
+      "lizenz_angabe": "ODbL 1.0 (Umrisse), CC BY 4.0 (Hoehen)",
+      "lizenz_gilt": "unklar",
+      "verkauf": "unklar",
+      "nennung_verlangt": [
+        "© OpenStreetMap contributors. Available under the Open Database License."
+      ],
+      "ort_der_nennung": "Umrisse wie Nr. 6 und odbl. Höhen – Bei Weitergabe in App und beim Teilen von Film/Bild angemessen zuordnen. Ein mitgegebener Link kann genügen.",
+      "aenderung": "Umrisse siehe OD. Höhen – Änderungen und frühere Änderungen kennzeichnen.",
+      "abweichung": "Auch die Lücken zu Buildings in Nr. 6 prüfen. CC BY 4.0 gilt für eigene Daten der Region. Inhaberschaft und etwaige Fremdrechte bei Küste 2008 und Inland 2013 je Lieferung kontrollieren.",
+      "regeln": [
+        "OD",
+        "BY4"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://www.sardegnageoportale.it/index.php?c=14469&s=396898&t=1&tb=14401&v=2&xsl=2425",
+        "https://webgis2.regione.sardegna.it/geonetwork/geonetwork/api/records/R_SARDEG%3ABFPNM",
+        "https://www.sardegnageoportale.it/documentazione/notelegali/",
+        "https://docs.overturemaps.org/blog/2026/12/16/release-notes/",
+        "https://docs.overturemaps.org/attribution/"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 49,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "dach-rioja",
+      "produkt": "Dachformen, selbst gebaut aus Hausumrissen (Overture Maps) und Hoehen (Gobierno de La Rioja, LiDAR PNOA 2016)",
+      "stand": "Overture 2026-12-16.0, Laserflug PNOA 2016, Punkte, Raster 1 m",
+      "lizenz_angabe": "ODbL 1.0 (Umrisse), CC BY 4.0 (Hoehen)",
+      "lizenz_gilt": "unklar",
+      "verkauf": "unklar",
+      "nennung_verlangt": [
+        "© OpenStreetMap contributors. Available under the Open Database License."
+      ],
+      "ort_der_nennung": "Umrisse wie Nr. 6 und odbl. Höhen – Bei Weitergabe in App und beim Teilen von Film/Bild angemessen zuordnen. Ein mitgegebener Link kann genügen.",
+      "aenderung": "Umrisse siehe OD. Höhen – Änderungen und frühere Änderungen kennzeichnen.",
+      "abweichung": "Auch die Lücken zu Buildings in Nr. 6 prüfen. Allgemeine Freigabe der Regionalregierung ersetzt keinen Nachweis für PNOA 2016 von SCNE. Konkrete Lieferquelle und deren Ableitungsformel fehlen.",
+      "regeln": [
+        "OD",
+        "BY4"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://iderioja.larioja.org/informacion/condiciones-de-utilizacion",
+        "https://centrodedescargas.cnig.es/CentroDescargas/novedades",
+        "https://docs.overturemaps.org/blog/2026/12/16/release-notes/",
+        "https://docs.overturemaps.org/attribution/"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 50,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "dach-slowakei",
+      "produkt": "Dachformen, selbst gebaut aus Hausumrissen (Overture Maps) und Hoehen (ÚGKK SR, DMP 1.0)",
+      "stand": "Overture 2026-12-16.0, DMP 1.0, Laserfluege 2017 bis 2023, Raster 1 m",
+      "lizenz_angabe": "ODbL 1.0 (Umrisse), CC BY 4.0 (Hoehen)",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": [
+        "© OpenStreetMap contributors. Available under the Open Database License.",
+        "ÚGKK SR"
+      ],
+      "ort_der_nennung": "Umrisse wie Nr. 6 und odbl. Höhen – Im eigenen Werk und bei Veröffentlichung, auch Film/Bild.",
+      "aenderung": "Umrisse siehe OD. Höhen – Änderungen und frühere Änderungen kennzeichnen.",
+      "abweichung": "Auch die Lücken zu Buildings in Nr. 6 prüfen. Vorgabe für LLS DMP 1.0 enthalten. Lizenzlink ergänzen. Namensform der Behörde auch bei Veröffentlichung erhalten.",
+      "regeln": [
+        "OD",
+        "BY4"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://www.skgeodesy.sk/gku/produkty-sluzby/na-stiahnutie/zbgis.html",
+        "https://www.skgeodesy.sk/geoportal/zbgis/lls/poskytovanie/",
+        "https://docs.overturemaps.org/blog/2026/12/16/release-notes/",
+        "https://docs.overturemaps.org/attribution/"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 51,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "dach-wallonie",
+      "produkt": "Dachformen, selbst gebaut aus Hausumrissen (Overture Maps) und Hoehen (Service public de Wallonie, MNS 2021-2022, 0,5 m)",
+      "stand": "Overture 2026-12-16.0, MNS 2021-2022, Raster 0,5 m",
+      "lizenz_angabe": "ODbL 1.0 (Umrisse), CC BY 4.0 (Hoehen)",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": [
+        "© OpenStreetMap contributors. Available under the Open Database License.",
+        "Source : Service public de Wallonie (SPW) - Relief de la Wallonie - Modèle Numérique de Surface (MNS) 2021-2022 (2024-01-23) https://geodata.wallonie.be/id/5a4c28fe-d30c-493e-861e-a80ebc703b64"
+      ],
+      "ort_der_nennung": "Umrisse wie Nr. 6 und odbl. Höhen – Bei Veröffentlichung der Daten und der Ableitung, auch Film/Bild.",
+      "aenderung": "Umrisse siehe OD. Höhen – Änderungen und frühere Änderungen kennzeichnen.",
+      "abweichung": "Auch die Lücken zu Buildings in Nr. 6 prüfen. Vollständiger Titel, Bezugsdatum und Kennungslink aus dem Katalog fehlen.",
+      "regeln": [
+        "OD",
+        "BY4"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://geoportail.wallonie.be/catalogue/5a4c28fe-d30c-493e-861e-a80ebc703b64.html",
+        "https://docs.overturemaps.org/blog/2026/12/16/release-notes/",
+        "https://docs.overturemaps.org/attribution/"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 52,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "dach-florenz",
+      "produkt": "Dachformen, selbst gebaut aus Hausumrissen (Overture Maps) und Hoehen (Comune di Firenze, LiDAR 2023)",
+      "stand": "Overture 2026-12-16.0, Laserflug 27.06.2023",
+      "lizenz_angabe": "ODbL 1.0 (Umrisse), CC BY 4.0 (Hoehen)",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": [
+        "© OpenStreetMap contributors. Available under the Open Database License."
+      ],
+      "ort_der_nennung": "Umrisse wie Nr. 6 und odbl. Höhen – Bei Weitergabe in App und beim Teilen von Film/Bild angemessen zuordnen. Ein mitgegebener Link kann genügen.",
+      "aenderung": "Umrisse siehe OD. Höhen – Änderungen und frühere Änderungen kennzeichnen.",
+      "abweichung": "Auch die Lücken zu Buildings in Nr. 6 prüfen. Katalogtitel DSM LiDAR 2023 statt MDS. Anbieter stimmt.",
+      "regeln": [
+        "OD",
+        "BY4"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://opendata.comune.fi.it/page_dataset_show?id=dsm-lidar-2023",
+        "https://docs.overturemaps.org/blog/2026/12/16/release-notes/",
+        "https://docs.overturemaps.org/attribution/"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 53,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "dach-usa",
+      "produkt": "Dachformen, selbst gebaut aus Hausumrissen (Overture Maps) und Hoehen (USGS 3DEP und NOAA Coastal Lidar, Punktwolken)",
+      "stand": "Overture 2026-12-16.0, je Ort der neueste Flug, Bestand 29.12.2026",
+      "lizenz_angabe": "ODbL 1.0 (Umrisse), gemeinfrei (US Government Public Domain); NOAA: „open to the public and can be used as desired“ (Hoehen)",
+      "lizenz_gilt": "unklar",
+      "verkauf": "unklar",
+      "nennung_verlangt": [
+        "© OpenStreetMap contributors. Available under the Open Database License."
+      ],
+      "wortlaut": [
+        "All 3DEP products are public domain."
+      ],
+      "ort_der_nennung": "Umrisse wie Nr. 6 und odbl. Höhen – Für USGS keine Pflicht aus dem Gemeinfreiheitsvermerk. NOAA je Flug für App und Film/Bild offen.",
+      "aenderung": "Umrisse siehe OD. Höhen – USGS keine, NOAA offen.",
+      "abweichung": "Auch die Lücken zu Buildings in Nr. 6 prüfen. USGS 3DEP gemeinfrei und kommerziell verwendbar. Einzelne NOAA-Metadaten belegen keine einheitlichen Bedingungen aller Coastal-Lidar-Flüge. Je Flug und Lieferant prüfen.",
+      "regeln": [
+        "OD",
+        "OFFEN"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://data.usgs.gov/datacatalog/data/USGS%3Ab7e353d2-325f-4fc6-8d95-01254705638a",
+        "https://www.usgs.gov/3d-elevation-program/about-3dep-products-services",
+        "https://coast.noaa.gov/htdata/raster2/elevation/PR_Puerto_Rico_NGS_DEM_2015_6211/pr2015_ngs_topobathy_dem_m6211_met_forHumans.html",
+        "https://docs.overturemaps.org/blog/2026/12/16/release-notes/",
+        "https://docs.overturemaps.org/attribution/"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 54,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "dach-toskana",
+      "produkt": "Dachformen, selbst gebaut aus Hausumrissen (Overture Maps) und Hoehen (Regione Toscana, DSM autocorrelazione 2021 aus Luftbildern)",
+      "stand": "Overture 2026-12-16.0, Ausgabe 2021",
+      "lizenz_angabe": "ODbL 1.0 (Umrisse), CC BY 4.0 (Hoehen)",
+      "lizenz_gilt": "unklar",
+      "verkauf": "ja",
+      "nennung_verlangt": [
+        "© OpenStreetMap contributors. Available under the Open Database License."
+      ],
+      "wortlaut": [
+        "La risorsa è liberamente accessibile e usabile con licenza CC BY"
+      ],
+      "ort_der_nennung": "Umrisse wie Nr. 6 und odbl. Höhen – Bei Weitergabe in App und beim Teilen von Film/Bild angemessen zuordnen. Ein mitgegebener Link kann genügen.",
+      "aenderung": "Umrisse siehe OD. Höhen – Änderungen und frühere Änderungen kennzeichnen.",
+      "abweichung": "Auch die Lücken zu Buildings in Nr. 6 prüfen. DSM 2021 ausdrücklich CC BY. Version 4.0 aus diesem Eintrag nicht gesichert, ebenso kein fester Wortlaut. Verknüpfte Lizenzfassung prüfen.",
+      "regeln": [
+        "OD",
+        "BY4"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://www502.regione.toscana.it/geoscopio/geometa/html/r_toscan_c5c907bf-50cc-4a76-8787-abc547509c8d.htm",
+        "https://docs.overturemaps.org/blog/2026/12/16/release-notes/",
+        "https://docs.overturemaps.org/attribution/"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 55,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "polynesien",
+      "produkt": "Lidar Polynesie francaise 2015 (Shom): Bora Bora, Moorea, Tahiti Nordwest, Taharuu",
+      "stand": "V. 20160630, Moorea V. 20171015",
+      "lizenz_angabe": "Licence Ouverte / Open Licence 2.0 (Etalab), auch kommerziell; nicht fuer die Seefahrt",
+      "lizenz_gilt": "unklar",
+      "verkauf": "ja",
+      "nennung_verlangt": [
+        "Shom-SAU, 2015. http://dx.doi.org/10.17183/LIDAR_POLYNESIE_BOR_V20160630",
+        "Shom-SAU-NSF, 2015. http://dx.doi.org/10.17183/LIDAR_POLYNESIE_MOO_V20171015",
+        "Shom-SAU, 2015. https://dx.doi.org/10.17183/LIDAR_POLYNESIE_TAHITI_V20160630",
+        "Shom-DEQ, 2015. https://dx.doi.org/10.17183/LIDAR_POLYNESIE_TAHARUU_V20160630"
+      ],
+      "ort_der_nennung": "Bei Wiederverwendung, auch für den geteilten Film oder das Bild. Wirksamer Link kann genügen.",
+      "aenderung": "Keine ausdrückliche Pflicht. Keine amtliche Billigung suggerieren.",
+      "abweichung": "Tahiti Nordwest gehört zu Shom-SAU, nur Taharuu zu Shom-DEQ. Getrennte Nachweise, DOI und Stand erhalten. Licence Ouverte belegt, Fassung 2.0 offen. Keine Navigation.",
+      "regeln": [
+        "LO"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://diffusion.shom.fr/donnees/altimetrie-littorale/autres-produits-lidar/lidar-polynesie-francaise-borabora-2015.html",
+        "https://diffusion.shom.fr/donnees/altimetrie-littorale/lidar-polynesie-francaise-taharuu-2015.html",
+        "https://diffusion.shom.fr/lidar-polynesie-francaise-moorea-2015.html",
+        "https://diffusion.shom.fr/donnees/altimetrie-littorale/lidar-polynesie-francaise-tahiti-2015.html"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 56,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "rio",
+      "produkt": "Rio de Janeiro: Modelo Digital de Terreno, 5 m, aus dem Laserflug 2019 (Instituto Pereira Passos)",
+      "stand": "LiDAR 2019, geholt 29.12.2026",
+      "lizenz_angabe": "CC BY 4.0",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": null,
+      "ort_der_nennung": "Bei Weitergabe in App und beim Teilen von Film/Bild angemessen zuordnen. Ein mitgegebener Link kann genügen.",
+      "aenderung": "Änderungen und frühere Änderungen kennzeichnen.",
+      "abweichung": "IPP Rio, MDT LiDAR 2019 auf 5 m umgerechnet. Name und Änderung vorhanden. Produktlink mitgeben.",
+      "regeln": [
+        "BY4"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://pgeo3.rio.rj.gov.br/arcgis/rest/services/Cartografia/Modelo_Digital_de_Terreno__Lidar_2019__escala_1_10_000_/MapServer/info/iteminfo",
+        "https://pgeo3.rio.rj.gov.br/arcgis/rest/services/Cartografia/Modelo_Digital_de_Terreno__Lidar_2019__escala_1_10_000_/MapServer"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 57,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "hongkong",
+      "produkt": "Hongkong: 5-m-Gelaendemodell und Hausumrisse mit Dachhoehe (Lands Department)",
+      "stand": "Gelaende geholt 28.12.2026; Building, Stand 21.12.2026",
+      "lizenz_angabe": "DATA.GOV.HK und CSDI Terms of Use: kostenlos laden, vervielfaeltigen und weitergeben, auch kommerziell; Rohdaten nicht weiterverkaufen",
+      "lizenz_gilt": "unklar",
+      "verkauf": "ja",
+      "nennung_verlangt": null,
+      "wortlaut": [
+        "you shall also give proper attribution to the Government, the Relevant Organisations and DATA.GOV.HK."
+      ],
+      "ort_der_nennung": "Jede Kopie der Daten, selbständig oder integriert. Bei reinem Renderbild keine ausdrückliche Platzierungsvorgabe gefunden.",
+      "aenderung": "Kein fester Änderungswortlaut belegt.",
+      "abweichung": "DTM und Building mit beiden Portalbedingungen abgleichen. Nur Regierung als Rechteinhaber genannt. Relevante Organisationen ergänzen. Allgemeines Rohdaten-Verkaufsverbot in diesen Klauseln nicht belegt. Einzelbedingungen bleiben offen.",
+      "regeln": [
+        "HK"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://portal.csdi.gov.hk/csdi-webpage/metadata/landsd_rcd_1637211194312_35158/html",
+        "https://data.gov.hk/en-data/dataset/hk-landsd-openmap-5m-grid-dtm",
+        "https://portal.csdi.gov.hk/csdi-webpage/doc/TNC",
+        "https://data.gov.hk/en/terms-and-conditions"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 58,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "mexiko",
+      "produkt": "INEGI, Modelos Digitales de Elevacion: Terreno 5 m und 1,5 m, Superficie 1,5 m (Laser und Stereobilder)",
+      "stand": "je Blatt 1:10.000 die beste Ausgabe von 2010 bis 2026, Verzeichnis vom 28.12.2026",
+      "lizenz_angabe": "Terminos de Libre Uso de la Informacion del INEGI: kopieren, veraendern, auch kommerziell nutzen; Quelle nennen, Aenderungen nennen",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": [
+        "Fuente: INEGI, nombre del producto de donde se extrae la información"
+      ],
+      "wortlaut": [
+        "Asegurarse de notificar al usuario final de cualquier análisis o transformación"
+      ],
+      "ort_der_nennung": "Urheber und Quelle an Endnutzer in App und bei Weitergabe einschließlich Film/Bild.",
+      "aenderung": "Analyse oder Umformung dem Endnutzer mitteilen. Keine Zuschreibung der Bearbeitung an INEGI.",
+      "abweichung": "Produktbezeichnung konkretisieren. Wo technisch möglich Aktualisierungsdatum des Produkts angeben. 2010–2026 ist ein Sammelzeitraum.",
+      "regeln": [
+        "MX"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://www.inegi.org.mx/programas/mde/",
+        "https://www.inegi.org.mx/inegi/terminos.html"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 59,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "england",
+      "produkt": "LIDAR Composite Last Return DSM 2022, 2 m (Environment Agency)",
+      "stand": "2022, geholt je Kasten beim Rechnen",
+      "lizenz_angabe": "Open Government Licence v3.0",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": [
+        "© Environment Agency copyright and/or database right 2022. All rights reserved."
+      ],
+      "ort_der_nennung": "Im Produkt bzw. in der App. Für ein eigenes Film- oder Bildprodukt Vermerk oder Link mitgeben.",
+      "aenderung": "Kein besonderer Änderungsvermerk in der OGL.",
+      "abweichung": "DSM Last Return 2022, 2 m. Beide Sätze vorhanden. Lizenzlink mit der Quellenangabe ausgeben.",
+      "regeln": [
+        "OGL"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://environment.data.gov.uk/dataset/f083c5dc-504f-4428-9811-a1b2519fa279"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 60,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "norwegen",
+      "produkt": "Hoydedata, Nasjonal hoydemodell, Digital overflatemodell (NHM DOM), 1 m (Kartverket)",
+      "stand": "laufend, Verzeichnis vom 17.11.2026",
+      "lizenz_angabe": "CC BY 4.0",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": [
+        "©Kartverket"
+      ],
+      "wortlaut": [
+        "It should also be linked to our websites where this is possible."
+      ],
+      "ort_der_nennung": "In allen Nutzungskontexten einschließlich App, Abbildung und Film.",
+      "aenderung": "Änderungen und frühere Änderungen kennzeichnen.",
+      "abweichung": "Text passt. Kartverket nach Möglichkeit verlinken.",
+      "regeln": [
+        "BY4"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://kartkatalog.geonorge.no/no/metadata/35e66707-942c-4aa2-9945-d769c2aeba35",
+        "https://kartverket.no/en/api-and-data/terms-of-use"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 61,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "spanien",
+      "produkt": "Modelo Digital de Superficies normalizado, clase edificacion (MDSnE2,5), PNOA-LiDAR 1. Abdeckung (IGN)",
+      "stand": "Fluege 2008 bis 2015, geholt je Kasten beim Rechnen",
+      "lizenz_angabe": "CC BY 4.0",
+      "lizenz_gilt": "unklar",
+      "verkauf": "ja",
+      "nennung_verlangt": [
+        "Obra derivada de MDSNE 2008-2015 CC-BY 4.0 scne.es"
+      ],
+      "wortlaut": [
+        "Esta licencia obliga a reconocer y mencionar el origen y la propiedad."
+      ],
+      "ort_der_nennung": "Herkunft und Eigentum auch bei abgeleiteten App-, Bild- und Filmprodukten angeben.",
+      "aenderung": "Ableitungsformel verwenden.",
+      "abweichung": "IGN nennt eine mit CC BY 4.0 kompatible Lizenz. Für die Ableitung die Kurzform mit Obra derivada de und MDSNE übernehmen.",
+      "regeln": [
+        "IGN"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=11021538"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 62,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "kanada",
+      "produkt": "High Resolution Digital Elevation Model Mosaic (HRDEM Mosaic), DSM 1 m, CanElevation Series (Natural Resources Canada)",
+      "stand": "Verzeichnis vom 12.11.2026",
+      "lizenz_angabe": "Open Government Licence – Canada",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": null,
+      "beispiel_oder_bitte": [
+        "Contains information licensed under the Open Government Licence – Canada."
+      ],
+      "ort_der_nennung": "Im Produkt oder in der App. Film/Bild bei eigener Weitergabe mit Quellenangabe versehen.",
+      "aenderung": "Kein besonderer Änderungsvermerk belegt.",
+      "abweichung": "HRDEM Mosaic. Ersatzformel stimmt, soweit keine speziellere Vorgabe vorliegt. Lizenz verlinken.",
+      "regeln": [
+        "CA"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://open.canada.ca/data/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 63,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "neuseeland",
+      "produkt": "New Zealand LiDAR 1m DSM (Toitu Te Whenua Land Information New Zealand)",
+      "stand": "landesweites Mosaik, Stand 17.09.2026",
+      "lizenz_angabe": "CC BY 4.0",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": [
+        "Sourced from the LINZ Data Service and licensed by (insert the licensor), for re-use under the Creative Commons Attribution 4.0 International licence."
+      ],
+      "ort_der_nennung": "Bei Weitergabe in App und beim Teilen von Film/Bild angemessen zuordnen. Ein mitgegebener Link kann genügen.",
+      "aenderung": "Änderungen und frühere Änderungen kennzeichnen.",
+      "abweichung": "Konkreten Lizenzgeber je Lieferung einsetzen. Die verkürzte Webform braucht den Link zur LINZ-Nennungsseite.",
+      "regeln": [
+        "BY4"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://data.linz.govt.nz/layer/122082-new-zealand-lidar-1m-dsm/",
+        "https://www.linz.govt.nz/products-services/data/licensing-and-using-data/attributing-elevation-or-aerial-imagery-data"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 64,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "gem15",
+      "produkt": "GEM-15, Global Elevation Model 15 m: Boden und Haushoehen aus Stereobildern von Satelliten (Google Research)",
+      "stand": "v1.1.0, 2.12.2026",
+      "lizenz_angabe": "CC BY 4.0",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": [
+        "This dataset is produced by Google"
+      ],
+      "ort_der_nennung": "Bei Weitergabe in App und beim Teilen von Film/Bild angemessen zuordnen. Ein mitgegebener Link kann genügen.",
+      "aenderung": "Änderungen und frühere Änderungen kennzeichnen.",
+      "abweichung": "Pflichtsatz vorhanden. GEM-15 v1.1.0 und Änderungsvermerk getrennt anschließen.",
+      "regeln": [
+        "BY4"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://developers.google.com/earth-engine/datasets/catalog/projects_climate-and-sustainability_assets_gem-15_v1_1"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 65,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "hrdtm5",
+      "produkt": "HR-DTM-5m, 5m Resolution Digital Terrain Model for Italy (meist Laser)",
+      "stand": "v1.3, 30.10.2026",
+      "lizenz_angabe": "CC BY 4.0",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": null,
+      "ort_der_nennung": "Bei Weitergabe in App und beim Teilen von Film/Bild angemessen zuordnen. Ein mitgegebener Link kann genügen.",
+      "aenderung": "Änderungen und frühere Änderungen kennzeichnen.",
+      "abweichung": "HR-DTM-5m v1.3, DOI und Lizenz passen. Dateidatum 30.10.2026 und Veröffentlichung 06.11.2026 unterscheiden.",
+      "regeln": [
+        "BY4"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://zenodo.org/records/24009736"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 66,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "lod2",
+      "produkt": "Amtliche Gebaeudemodelle mit Dachformen (LoD2)",
+      "stand": "je Teilquelle",
+      "lizenz_angabe": "je Teilquelle, siehe dach_teilquellen",
+      "lizenz_gilt": "unklar",
+      "verkauf": "unklar",
+      "nennung_verlangt": null,
+      "ort_der_nennung": "Je Teilquelle auch beim Export prüfen.",
+      "aenderung": "Je Teilquelle.",
+      "abweichung": "Interner Sammelverweis. Für das Paket die benutzten Gebäude- und Dachquellen einzeln auflösen. Der Schlüssel ist keine öffentliche Nennung.",
+      "regeln": [
+        "OFFEN"
+      ],
+      "stufe": "B",
+      "quelle": [
+        "https://github.com/fuxinger/Albumist-Research/blob/51ee901c8629d073c6ff603d26860254b0b54a30/handoffs/claude-20261230-QUELLEN-14.json"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 67,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "luftbild",
+      "produkt": "Amtliche Luftbilder, an die Farbe von Sentinel-2 angeglichen",
+      "stand": "je Teilquelle",
+      "lizenz_angabe": "je Teilquelle, siehe luft_teilquellen",
+      "lizenz_gilt": "unklar",
+      "verkauf": "unklar",
+      "nennung_verlangt": null,
+      "ort_der_nennung": "Je Teilquelle auch beim Export prüfen.",
+      "aenderung": "Farbe, Schatten und Fahrzeuge als Bearbeitungen je betroffener Quelle behandeln.",
+      "abweichung": "Interner Sammelverweis. In jeder Ausgabe die tatsächlich verwendeten Luftbilder aus Nr. 70–103 zuordnen. Der Schlüssel nennt keinen Urheber.",
+      "regeln": [
+        "OFFEN"
+      ],
+      "stufe": "B",
+      "quelle": [
+        "https://github.com/fuxinger/Albumist-Research/blob/51ee901c8629d073c6ff603d26860254b0b54a30/handoffs/claude-20261230-QUELLEN-14.json"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 68,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "landmarks",
+      "produkt": "landmarks (fertige Modelle beruehmter Bauwerke, Alex Wohlbruck und Mitwirkende)",
+      "stand": "landmarks-9e89e7663ab61131b992, geholt 2026-12-28",
+      "lizenz_angabe": "CC0 1.0",
+      "lizenz_gilt": "unklar",
+      "verkauf": "unklar",
+      "nennung_verlangt": null,
+      "wortlaut": [
+        "Model license",
+        "Spatial data: © OpenStreetMap contributors, ODbL-1.0."
+      ],
+      "ort_der_nennung": "Modell offen. Für enthaltene OSM-Daten zusätzlich odbl zu App, Paket und Film/Bild beachten.",
+      "aenderung": "Je Modell und Datenanteil.",
+      "abweichung": "CC0 für landmarks-9e89e7663ab61131b992 nicht beim Projekt bestätigt. Es gibt eine Modelllizenz und separat räumliche OSM-Daten unter ODbL. Modellbelege je Datei sichern.",
+      "regeln": [
+        "OFFEN"
+      ],
+      "stufe": "B",
+      "quelle": [
+        "https://landmarks.barrelman.dev/",
+        "https://terrain-viewer.iconem.com/docs/resources/building-datasets/",
+        "https://opendatacommons.org/licenses/odbl/1-0/",
+        "https://osmfoundation.org/wiki/Licence/Attribution_Guidelines"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 69,
+      "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+      "id": "openlandmarks",
+      "produkt": "Open Landmarks (fertige Modelle beruehmter Bauwerke, vor allem Paris)",
+      "stand": "preview-7bd48fe030ad21eb2280, geholt 2026-12-28",
+      "lizenz_angabe": "CC BY 4.0",
+      "lizenz_gilt": "nein",
+      "verkauf": "unklar",
+      "nennung_verlangt": null,
+      "wortlaut": [
+        "Different parts of the collection have different licenses.",
+        "Credit the named authors and identify your changes."
+      ],
+      "ort_der_nennung": "In App und Export nach Modell, zusätzlich OSM-Angabe bei relevanten Geodaten. Sammelname allein genügt nicht.",
+      "aenderung": "Änderungen zuordnen, frühere Hinweise erhalten. Für Datenbankanteil siehe odbl.",
+      "abweichung": "Pauschale Lizenz falsch. Eigene Beiträge BY 4.0, Importe u. a. BY-SA 3.0/4.0 oder CC0, räumliche OSM-Anteile und Index ODbL. Je Modell Autor, Titel, Link und Änderung erhalten. Share-Alike bei angepassten Importen beachten. Inhalt von preview-7bd48fe030ad21eb2280 offen.",
+      "regeln": [
+        "BY4",
+        "OD"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://open-landmarks.benmaps.fr/licenses/"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 70,
+      "gruppe": "Luftbilder",
+      "id": "spaceeye",
+      "produkt": "SpaceEye-T VVHR EO Open Data (Satrec Initiative)",
+      "stand": "Aufnahmen 2025 und 2026, 0,25 m",
+      "lizenz_angabe": "CC BY 4.0",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": [
+        "SpaceEye-T-derived data © [Year] Satrec Initiative (Originally licensed under CC BY 4.0)"
+      ],
+      "wortlaut": [
+        "When publicly post derivative data"
+      ],
+      "ort_der_nennung": "Bei öffentlicher Ausgabe der Ableitung, auch im Film oder Bild, nach BY4.",
+      "aenderung": "Bei Ableitung die derived-Fassung und eigene Änderungen ausweisen.",
+      "abweichung": "Vorlage für Ableitungen passt. Aufnahmejahr je eingesetztem Produkt prüfen. Maßgeblich ist der offene Bestand, nicht jede ST-1-Bestellung.",
+      "regeln": [
+        "BY4"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://registry.opendata.aws/st-open-data/",
+        "https://github.com/awslabs/open-data-registry/blob/main/datasets/st-open-data.yaml",
+        "https://si-imaging.com/page/73"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 71,
+      "gruppe": "Luftbilder",
+      "id": "raumstation",
+      "produkt": "Fotos der Raumstation ISS (NASA)",
+      "stand": "2001 bis 2026, 1,6 bis 5 m",
+      "lizenz_angabe": "gemeinfrei (US-Regierung, NASA)",
+      "lizenz_gilt": "unklar",
+      "verkauf": "ja",
+      "nennung_verlangt": null,
+      "beispiel_oder_bitte": [
+        "Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center"
+      ],
+      "wortlaut": [
+        "NASA should be acknowledged as the source of the material."
+      ],
+      "ort_der_nennung": "NASA bittet um Angabe bei Verwendung, auch beim veröffentlichten Bild oder Film. Keine Pflicht zu permanenter Einblendung gefunden.",
+      "aenderung": "Kein vorgeschriebenes Änderungswort. Keine NASA-Empfehlung suggerieren.",
+      "abweichung": "Formel für ISS-Fotos stimmt. Bildnummer (Mission-Roll-Frame) und Link empfohlen. Allgemeine Aussage zur Gemeinfreiheit in den USA bestätigt keine Rechte an jedem Foto weltweit. Fremdmaterial, Personen, Logos und Werbeeinsatz gesondert prüfen.",
+      "regeln": [
+        "NASA"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://eol.jsc.nasa.gov/FAQ/",
+        "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 72,
+      "gruppe": "Luftbilder",
+      "id": "linz",
+      "produkt": "New Zealand Aerial Imagery (LINZ und Regionen)",
+      "stand": "Befliegungen 2010 bis 2026, 0,05 bis 0,75 m",
+      "lizenz_angabe": "CC BY 4.0",
+      "lizenz_gilt": "unklar",
+      "verkauf": "ja",
+      "nennung_verlangt": [
+        "Sourced from the LINZ Data Service and licensed by (insert the licensor), for re-use under the Creative Commons Attribution 4.0 International licence."
+      ],
+      "ort_der_nennung": "Bei Weitergabe in App und beim Teilen von Film/Bild angemessen zuordnen. Ein mitgegebener Link kann genügen.",
+      "aenderung": "Änderungen und frühere Änderungen kennzeichnen.",
+      "abweichung": "Konkrete Rechteinhaber der jeweiligen Befliegung einsetzen. Toitū Te Whenua und regional councils pauschal reichen zur Zuordnung nicht aus. Alle Jahrgänge 2010–2026 einzeln offen.",
+      "regeln": [
+        "BY4"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://www.linz.govt.nz/products-services/data/types-linz-data/aerial-imagery",
+        "https://www.linz.govt.nz/products-services/data/licensing-and-using-data",
+        "https://www.linz.govt.nz/products-services/data/licensing-and-using-data/attributing-elevation-or-aerial-imagery-data",
+        "https://data.linz.govt.nz/layer/95677-nz-imagery-survey-index/"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 73,
+      "gruppe": "Luftbilder",
+      "id": "swisstopo",
+      "produkt": "SWISSIMAGE (swisstopo, Schweiz und Liechtenstein)",
+      "stand": "0,1 m, laufend",
+      "lizenz_angabe": "Open Government Data, frei auch kommerziell",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": [
+        "©swisstopo",
+        "Includes material © (2016-2018) Planet. All rights reserved"
+      ],
+      "ort_der_nennung": "Bei digitaler oder analoger Darstellung, Veröffentlichung und Weitergabe in App, Film und Bild. Planet nur bei den genannten Bildanteilen.",
+      "aenderung": "Kein allgemeiner Änderungsvermerk belegt.",
+      "abweichung": "Zweiten Vermerk bei RapidEye-Anteilen der 20 größten Schweizer Seen ab Flugjahr 2018 ergänzen. 10 cm gelten nicht überall, in den Alpen auch 20–25 cm.",
+      "regeln": [
+        "CH"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://www.swisstopo.admin.ch/de/orthobilder-swissimage-10-cm",
+        "https://www.swisstopo.admin.ch/dam/de/sd-web/WchyQCcLkyd9/Produktinfo_SWISSIMAGE10cm_DE.pdf#page=3",
+        "https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 74,
+      "gruppe": "Luftbilder",
+      "id": "ign_fr",
+      "produkt": "BD ORTHO (IGN, Frankreich)",
+      "stand": "0,2 m, laufend",
+      "lizenz_angabe": "Licence Ouverte 2.0",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": null,
+      "ort_der_nennung": "Bei Wiederverwendung, auch für den geteilten Film oder das Bild. Wirksamer Link kann genügen.",
+      "aenderung": "Keine ausdrückliche Pflicht. Keine amtliche Billigung suggerieren.",
+      "abweichung": "IGN-F und BD ORTHO ohne Datum der letzten Aktualisierung. Aktualisierung je Lieferung angeben. Der Link zur Produktseite muss den maßgeblichen Stand erkennbar machen.",
+      "regeln": [
+        "LO"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://ecologie.data.gouv.fr/datasets/bd-ortho-r"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 75,
+      "gruppe": "Luftbilder",
+      "id": "bev",
+      "produkt": "Digitales Orthophoto (BEV, Oesterreich)",
+      "stand": "0,2 m, Stichtag 27.06.2023",
+      "lizenz_angabe": "CC BY 4.0",
+      "lizenz_gilt": "unklar",
+      "verkauf": "unklar",
+      "nennung_verlangt": null,
+      "ort_der_nennung": "Bei Weitergabe in App und beim Teilen von Film/Bild angemessen zuordnen. Ein mitgegebener Link kann genügen.",
+      "aenderung": "Änderungen und frühere Änderungen kennzeichnen.",
+      "abweichung": "Orthophoto Farbe des BEV und CC BY bei einzelnen Operaten belegt. Für Stichtag 27.06.2023 fehlen eindeutige Metadaten und eine bestätigte Nennungsformel.",
+      "regeln": [
+        "BY4"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://www.bev.gv.at/Services/Produkte/Luftbildprodukte/Orthophoto-Farbe.html",
+        "https://www.data.gv.at/datasets/8499594a-43a7-476d-8826-95a1fbf064bd",
+        "https://www.data.gv.at/datasets/16ccdbc7-9e63-4d39-94af-6b911ac9a930"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 76,
+      "gruppe": "Luftbilder",
+      "id": "cuzk",
+      "produkt": "Ortofoto České republiky (ČÚZK)",
+      "stand": "0,125 bis 0,2 m, laufend",
+      "lizenz_angabe": "CC BY 4.0",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": [
+        "ČÚZK, [rok]"
+      ],
+      "ort_der_nennung": "BY4 beim Teilen in App und Export. Für Druck und Ansichtsservice zusätzlich das Jahr des Datenstands.",
+      "aenderung": "Änderungen und frühere Änderungen kennzeichnen.",
+      "abweichung": "Offene ATOM-Formate. Jahr des Datenstands bei Druck und Ansichtsservice ergänzen. Kein eigener Wortlaut für Video belegt.",
+      "regeln": [
+        "BY4"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://geoportal.cuzk.gov.cz/Default.aspx?mode=TextMeta&side=ortofoto&text=ortofoto_info",
+        "https://cuzk.gov.cz/Predpisy/Podminky-poskytovani-prostor-dat-a-sitovych-sluzeb/Podminky-poskytovani-prostorovych-dat-CUZK.aspx"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 77,
+      "gruppe": "Luftbilder",
+      "id": "maaruum",
+      "produkt": "Ortofoto (Maa- ja Ruumiamet, Estland)",
+      "stand": "laufend",
+      "lizenz_angabe": "Avaandmete litsents, frei auch kommerziell mit Quellenangabe",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": null,
+      "beispiel_oder_bitte": [
+        "Orthophoto 21.05.2024, Republic of Estonia Land and Spatial Development Board"
+      ],
+      "ort_der_nennung": "Veröffentlichung und Weitergabe einschließlich Film/Bild. Daten mit Lizenz oder Verweis weitergeben.",
+      "aenderung": "Kein allgemeiner Änderungsvermerk belegt.",
+      "abweichung": "Datenalter oder Entnahmedatum fehlt. Beispieldatum durch den tatsächlichen Wert ersetzen.",
+      "regeln": [
+        "EE"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://geoportaal.maaruum.ee/eng/spatial-data/orthophotos/download-orthophotos-p662.html",
+        "https://geoportaal.maaruum.ee/index.php?lang_id=2&page_id=309",
+        "https://geoportaal.maaruum.ee/opendata-licence"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 78,
+      "gruppe": "Luftbilder",
+      "id": "act_lu",
+      "produkt": "Orthophotos officielles (ACT, Luxemburg)",
+      "stand": "2025, 0,1 m",
+      "lizenz_angabe": "CC0 1.0",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": null,
+      "ort_der_nennung": "Keine Pflicht in App oder Export.",
+      "aenderung": "Keine Pflicht.",
+      "abweichung": "ACT-Metadaten für die Winter- und Sommerausgabe 2025 unter CC0. Nennung freiwillig.",
+      "regeln": [
+        "CC0"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://data.public.lu/en/datasets/inspire-annex-ii-theme-orthoimagery-orthoimagecoverage-2025-winter/",
+        "https://data.public.lu/fr/datasets/inspire-annex-ii-theme-orthoimagery-orthoimagecoverage-2025-summer/"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 79,
+      "gruppe": "Luftbilder",
+      "id": "gku_sk",
+      "produkt": "Ortofotomozaika SR (GKÚ, NLC, Slowakei)",
+      "stand": "2023 bis 2025, 0,15 m",
+      "lizenz_angabe": "CC BY 4.0",
+      "lizenz_gilt": "unklar",
+      "verkauf": "unklar",
+      "nennung_verlangt": [
+        "GKÚ Bratislava, NLC"
+      ],
+      "wortlaut": [
+        "Nesmie zdrojové údaje upravovať alebo pozmeňovať za akýmkoľvek účelom /komerčným, alebo nekomerčným/."
+      ],
+      "ort_der_nennung": "Nach dem älteren Blatt bei Erstellung und Veröffentlichung des Werks, nach BY4 beim Teilen.",
+      "aenderung": "Bei BY4 Änderungen angeben. Anwendbarkeit der alten Beschränkung auf den dritten Zyklus offen.",
+      "abweichung": "Dritter Zyklus 2023–2025 im aktuellen CC-BY-Angebot, Anbieter dort GKÚ Bratislava. Älteres Blatt vom 18.02.2021 nennt beide, erlaubt kommerzielle eigene Werke, beschränkt aber Änderung und Weitergabe der Quelldaten. Geltende Bedingungen der konkret bearbeiteten Lieferung offen. Das Zitat betrifft das Blatt von 2021.",
+      "regeln": [
+        "BY4"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://www.skgeodesy.sk/gku/produkty-sluzby/na-stiahnutie/zbgis.html?forceBrowserDetector=pc",
+        "https://www.skgeodesy.sk/geoportal-en/zbgis/orthophotomosaic/",
+        "https://www.skgeodesy.sk/files/geoportal/licencne-podmienky/podmienky_poskytovania_a_pouzivania_udajov_ortofotomozaiky.pdf#page=1"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 80,
+      "gruppe": "Luftbilder",
+      "id": "lgia_lv",
+      "produkt": "Ortofotokartes (LGIA, Lettland)",
+      "stand": "Zyklus 6 und spaeter, 0,25 m",
+      "lizenz_angabe": "CC BY 4.0",
+      "lizenz_gilt": "unklar",
+      "verkauf": "ja",
+      "nennung_verlangt": null,
+      "ort_der_nennung": "Für BY4 beim Teilen in App und Export, bei CC0 freiwillig.",
+      "aenderung": "Bei BY4 Pflicht, bei CC0 freiwillig.",
+      "abweichung": "LGIA nennt allgemein CC BY 4.0. Portaleinträge für Dienste des 6. und 7. Zyklus zeigen CC0. Das klärt die Lizenz der TIFF-Lieferungen ab Zyklus 6 nicht. Bei BY4 die Agentur nennen.",
+      "regeln": [
+        "BY4",
+        "CC0"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://www.lgia.gov.lv/lv/atvertie-dati",
+        "https://data.gov.lv/dati/dataset/infrasarkan-ortofotokarte-2016-2018-g-6-cikls-wms-serviss",
+        "https://data.gov.lv/dati/dataset/inspire-ortofotokartes-inspire-view1"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 81,
+      "gruppe": "Luftbilder",
+      "id": "nls_fi",
+      "produkt": "Ortokuvat (Maanmittauslaitos, Finnland)",
+      "stand": "0,5 m, laufend",
+      "lizenz_angabe": "CC BY 4.0",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": null,
+      "wortlaut": [
+        "the time when the National Land Survey has delivered the dataset(s)"
+      ],
+      "ort_der_nennung": "Bei Weitergabe in App und beim Teilen von Film/Bild angemessen zuordnen. Ein mitgegebener Link kann genügen.",
+      "aenderung": "Änderungen und frühere Änderungen kennzeichnen.",
+      "abweichung": "NLS verlangt Anbieter, Datensatz und Lieferzeitpunkt. Lieferdatum statt pauschal 2026 einsetzen, Änderungen einschließlich Farbkorrektur fehlen.",
+      "regeln": [
+        "BY4"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://www.maanmittauslaitos.fi/en/maps-and-spatial-data/datasets-and-interfaces/product-descriptions/orthophotos"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 82,
+      "gruppe": "Luftbilder",
+      "id": "beeldmateriaal",
+      "produkt": "Luchtfoto (Beeldmateriaal Nederland)",
+      "stand": "0,08 bis 0,25 m, laufend",
+      "lizenz_angabe": "CC BY 4.0",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": null,
+      "beispiel_oder_bitte": [
+        "beeldmateriaal.nl"
+      ],
+      "wortlaut": [
+        "Wel vragen wij voor publicaties te refereren aan beeldmateriaal.nl."
+      ],
+      "ort_der_nennung": "Bei Weitergabe in App und beim Teilen von Film/Bild angemessen zuordnen. Ein mitgegebener Link kann genügen.",
+      "aenderung": "Änderungen und frühere Änderungen kennzeichnen.",
+      "abweichung": "Für die offenen 7,5- und 25-cm-Bilder wird die Hauptdomain erbeten. CC BY und Änderung beibehalten, Lizenz verlinken.",
+      "regeln": [
+        "BY4"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://www.beeldmateriaal.nl/dataroom"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 83,
+      "gruppe": "Luftbilder",
+      "id": "csdi_hk",
+      "produkt": "Orthophoto (Lands Department, Hongkong)",
+      "stand": "laufend",
+      "lizenz_angabe": "CSDI Portal Terms of Use, frei auch kommerziell",
+      "lizenz_gilt": "unklar",
+      "verkauf": "unklar",
+      "nennung_verlangt": null,
+      "wortlaut": [
+        "You are required to include Lands Department logo on the map face"
+      ],
+      "ort_der_nennung": "CSDI bei allen Kopien. Nur bei Nutzung der Karten-API zusätzlich Logo auf der Karte. Für den gerenderten Film keine allgemeine Logopflicht belegt.",
+      "aenderung": "Kein fester Änderungswortlaut belegt.",
+      "abweichung": "DOP5000 als CSDI-Download von der Imagery Map API trennen. Portal und Regierung genannt, Anerkennung der Rechte der Beteiligten fehlt. Produkt und Bezugsweg offen. Für die API zusätzlich LandsD-Logo und anwendbaren Copyright-Vermerk beachten.",
+      "regeln": [
+        "HK"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://portal.csdi.gov.hk/csdi-webpage/dataset/landsd_rcd_1637306839277_11815",
+        "https://data.gov.hk/en-data/dataset/hk-landsd-openmap-development-hkms-digital-dop5k",
+        "https://portal.csdi.gov.hk/csdi-webpage/doc/TNC",
+        "https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 84,
+      "gruppe": "Luftbilder",
+      "id": "lgb_bb",
+      "produkt": "Digitale Orthophotos Brandenburg (LGB)",
+      "stand": "0,2 m, laufend",
+      "lizenz_angabe": "dl-de/by-2-0",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": [
+        "GeoBasis-DE / LGB"
+      ],
+      "ort_der_nennung": "Quellenvermerk bei Nutzung. Bei getrenntem Film/Bild mitgeben. Keine feste Position genannt.",
+      "aenderung": "Änderung im Vermerk nennen.",
+      "abweichung": "Bereitsteller als GeoBasis-DE / LGB führen. Änderung vorhanden. Lizenzverweis und bereitgestellte URI ausgeben.",
+      "regeln": [
+        "DL"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://data.geobasis-bb.de/geobasis/daten/dop/",
+        "https://geobroker.geobasis-bb.de/gbss.php?MODE=GetProductPreview&PRODUCTID=82aa32b7-3fa5-40e5-9c0e-82e113886f32"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 85,
+      "gruppe": "Luftbilder",
+      "id": "berlin",
+      "produkt": "Digitale farbige TrueOrthophotos (Geoportal Berlin)",
+      "stand": "0,2 m, laufend",
+      "lizenz_angabe": "dl-de/zero-2-0",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": null,
+      "ort_der_nennung": "Keine Pflicht in App oder Export.",
+      "aenderung": "Keine Pflicht.",
+      "abweichung": "TrueOrthophotos 2026 DOP20RGBI. Nennung freiwillig.",
+      "regeln": [
+        "ZERO"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://daten.berlin.de/datensaetze/digitale-farbige-trueorthophotos-2026-dop20rgbi-9ff3159b"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 86,
+      "gruppe": "Luftbilder",
+      "id": "laiv_mv",
+      "produkt": "Digitale Orthophotos Mecklenburg-Vorpommern (LAiV)",
+      "stand": "0,2 m, laufend",
+      "lizenz_angabe": "CC BY 4.0",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": [
+        "© GeoBasis-DE/M-V <Jahr der letzten Datenlieferung>"
+      ],
+      "wortlaut": [
+        "einen deutlich sichtbaren Quellenvermerk anzubringen"
+      ],
+      "ort_der_nennung": "Bei externer Veröffentlichung einschließlich Film/Bild deutlich sichtbar.",
+      "aenderung": "Änderungen und frühere Änderungen kennzeichnen.",
+      "abweichung": "2026 nur bei letzter Datenlieferung in diesem Jahr. Vermerk sonst anpassen.",
+      "regeln": [
+        "BY4"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://www.laiv-mv.de/static/LAIV/Geoinformation/Dateien/Geobasisdaten/Kurzbeschreibung_ATOM_DOP.pdf#page=2"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 87,
+      "gruppe": "Luftbilder",
+      "id": "hvbg_he",
+      "produkt": "ATKIS DOP 20 (HVBG, Hessen)",
+      "stand": "0,2 m, laufend",
+      "lizenz_angabe": "dl-de/zero-2-0",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": null,
+      "ort_der_nennung": "Für App und Export unter Zero freiwillig. Allgemeine HVBG-Regel bei freiwilliger Nennung beachten.",
+      "aenderung": "Zero selbst ohne Pflicht. Bei freiwilligem HVBG-Vermerk auf Änderungen hinweisen.",
+      "abweichung": "ATKIS DOP 20 ausdrücklich Zero. HVBG verlangt in der allgemeinen Regel bei freiwilliger Nennung den hier fehlenden Hinweis auf Bearbeitung.",
+      "regeln": [
+        "ZERO"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://opendata.hessen.de/dataset/atkis-dop-20",
+        "https://opendata.hessen.de/en/dataset/atkis-dop-20",
+        "https://hvbg.hessen.de/open-data"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 88,
+      "gruppe": "Luftbilder",
+      "id": "geosn_sn",
+      "produkt": "Digitale Orthophotos Sachsen (GeoSN)",
+      "stand": "0,2 m, laufend",
+      "lizenz_angabe": "dl-de/by-2-0",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": [
+        "GeoSN"
+      ],
+      "ort_der_nennung": "Quellenvermerk bei Nutzung. Bei getrenntem Film/Bild mitgeben. Keine feste Position genannt.",
+      "aenderung": "Änderung im Vermerk nennen.",
+      "abweichung": "Amtliche Kurzform GeoSN oder Landesamt für Geobasisinformation Sachsen verwenden. Änderung stimmt. Verweis auf Lizenz mitgeben.",
+      "regeln": [
+        "DL"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://www.geodaten.sachsen.de/downloadbereich-dop-4826.html",
+        "https://www.geodaten.sachsen.de/rechtsgrundlagen-und-nutzungsbedingungen-4509.html"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 89,
+      "gruppe": "Luftbilder",
+      "id": "geobasis_nw",
+      "produkt": "Digitale Orthophotos Nordrhein-Westfalen (Geobasis NRW)",
+      "stand": "0,1 m, laufend",
+      "lizenz_angabe": "dl-de/zero-2-0",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": null,
+      "ort_der_nennung": "Keine Pflicht in App oder Export.",
+      "aenderung": "Keine Pflicht.",
+      "abweichung": "DOP 10 cm unter Zero. Geobasis NRW freiwillig.",
+      "regeln": [
+        "ZERO"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://www.sig-gr.eu/dam-assets/sig-gr/convention-change-donnes/20250619-convention-annexes-vereinbarung-anhaenge.pdf#page=33",
+        "https://www.bezreg-koeln.nrw.de/system/files/media/document/file/geobasis_rb_sapos_nutzerinfo_gpps_faq.pdf#page=5"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 90,
+      "gruppe": "Luftbilder",
+      "id": "lvermgeo_rp",
+      "produkt": "Digitale Orthophotos Rheinland-Pfalz (LVermGeoRP)",
+      "stand": "0,2 m, laufend",
+      "lizenz_angabe": "dl-de/by-2-0",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": [
+        "©GeoBasis-DE / LVermGeoRP <Jahr des Datenbezugs>, dl-de/by-2-0, www.lvermgeo.rlp.de [Daten bearbeitet]"
+      ],
+      "ort_der_nennung": "Quellenvermerk bei Nutzung. Bei getrenntem Film/Bild mitgeben. Keine feste Position genannt.",
+      "aenderung": "Änderung im Vermerk nennen.",
+      "abweichung": "Vermerk entspricht dem Muster, wenn der Datenbezug 2026 war. Lizenz- und Datensatzverweise sicherstellen.",
+      "regeln": [
+        "DL"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://metaportal.rlp.de/gui/pdf/0001fb46-915d-4780-a986-a416a5bfc393#page=1"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 91,
+      "gruppe": "Luftbilder",
+      "id": "lvermgeo_st",
+      "produkt": "Digitale Orthophotos Sachsen-Anhalt (LVermGeo LSA)",
+      "stand": "0,2 m, laufend",
+      "lizenz_angabe": "dl-de/by-2-0",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": [
+        "© GeoBasis-DE / LVermGeo ST"
+      ],
+      "ort_der_nennung": "Quellenvermerk bei Nutzung. Bei getrenntem Film/Bild mitgeben. Keine feste Position genannt.",
+      "aenderung": "Änderung im Vermerk nennen.",
+      "abweichung": "ST statt LSA verwenden. Änderung vorhanden. Lizenzverweis und bereitgestellte Datensatz-URI mitgeben.",
+      "regeln": [
+        "DL"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://lvermgeo.sachsen-anhalt.de/de/gdp-digitale-orthophotos.html",
+        "https://lvermgeo.sachsen-anhalt.de/de/datei/anzeigen/id/3567%2C501/nutzungsbedingungenv5.0_b.pdf#page=1"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 92,
+      "gruppe": "Luftbilder",
+      "id": "lgl_bw",
+      "produkt": "Digitale Orthophotos Baden-Württemberg (LGL)",
+      "stand": "0,2 m, laufend",
+      "lizenz_angabe": "dl-de/by-2-0",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": [
+        "Datengrundlage: LGL, www.lgl-bw.de"
+      ],
+      "wortlaut": [
+        "gut sichtbarer Stelle"
+      ],
+      "ort_der_nennung": "Gut sichtbar in der App und am weitergegebenen Werk.",
+      "aenderung": "Änderung im Vermerk nennen.",
+      "abweichung": "Formel und Änderung stimmen. Lizenzverweis und bereitgestellte URI ergänzen.",
+      "regeln": [
+        "DL"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://www.lgl-bw.de/Produkte/Luftbildprodukte/DOP20/index.html",
+        "https://opengeodata.lgl-bw.de/",
+        "https://opendata.lgl-bw.de/export/sites/lgl/Galerien/Dokumente/AGB-LGL-Stand_Juni2020.pdf#page=3"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 93,
+      "gruppe": "Luftbilder",
+      "id": "lgi_hb",
+      "produkt": "Digitale Orthophotos Bremen (Landesamt GeoInformation Bremen)",
+      "stand": "laufend",
+      "lizenz_angabe": "CC BY 4.0",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": null,
+      "ort_der_nennung": "Bei Weitergabe in App und beim Teilen von Film/Bild angemessen zuordnen. Ein mitgegebener Link kann genügen.",
+      "aenderung": "Änderungen und frühere Änderungen kennzeichnen.",
+      "abweichung": "CC BY 4.0 für aktuelle ATKIS-DOP10, Beleg 2025. Behördenname und Änderung enthalten. Historische Bilder haben gesonderte Bedingungen.",
+      "regeln": [
+        "BY4"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://www.geoportal.de/info/E6B3CF84-DBA1-499F-9431-896DBAB2F016",
+        "https://www.distributions.informationgrid.eu/freitextsuche?hvd=opendata_true&maintain=Niedersachsen%3BBremen%3BSachsen%3BZentrale+Stellen%3BBayern&q=Orthophotos&type=tile%3Bdata%3Bservice%3Bapplication",
+        "https://www.distributions.informationgrid.eu/freitextsuche?maintain=Niedersachsen%3BTh%C3%BCringen%3BBremen&q=Orthophotos"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 94,
+      "gruppe": "Luftbilder",
+      "id": "bvv_by",
+      "produkt": "Digitales Orthophoto (Bayerische Vermessungsverwaltung)",
+      "stand": "0,2 und 0,4 m, laufend",
+      "lizenz_angabe": "CC BY 4.0",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": [
+        "Bayerische Vermessungsverwaltung – www.geodaten.bayern.de"
+      ],
+      "ort_der_nennung": "Bei Weitergabe in App und beim Teilen von Film/Bild angemessen zuordnen. Ein mitgegebener Link kann genügen.",
+      "aenderung": "Änderungen und frühere Änderungen kennzeichnen.",
+      "abweichung": "DOP20 RGB und DOP40. Vorgabe und Änderung vorhanden.",
+      "regeln": [
+        "BY4"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://geodaten.bayern.de/opengeodata/OpenDataDetail.html?pn=dop40",
+        "https://geodaten.bayern.de/opengeodata/OpenDataDetail.html?pn=dop20rgb",
+        "https://geodaten.bayern.de/odd/m/3/html/nutzungsbedingungen.html"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 95,
+      "gruppe": "Luftbilder",
+      "id": "lgln_ni",
+      "produkt": "Digitale Orthophotos Niedersachsen (LGLN)",
+      "stand": "0,2 m, laufend",
+      "lizenz_angabe": "CC BY 4.0",
+      "lizenz_gilt": "unklar",
+      "verkauf": "ja",
+      "nennung_verlangt": null,
+      "beispiel_oder_bitte": [
+        "LGLN (2024) Creative Commons Namensnennung – 4.0 International (CC BY 4.0)"
+      ],
+      "ort_der_nennung": "Bei Weitergabe in App und beim Teilen von Film/Bild angemessen zuordnen. Ein mitgegebener Link kann genügen.",
+      "aenderung": "Änderungen und frühere Änderungen kennzeichnen.",
+      "abweichung": "DOP20-Metadaten zeigen den Anbieter LGLN mit Bezugsjahr in Klammern. GeoBasis-DE/LGLN 2026 entsprechend anpassen. Abweichenden WMS-Eintrag und tatsächlichen Lieferweg prüfen.",
+      "regeln": [
+        "BY4"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://www.distributions.informationgrid.eu/freitextsuche?q=Digitale+Orthophotos",
+        "https://www.lgln.niedersachsen.de/startseite/online_angebote_services/lgln_lexikon/o/orthophotos-190347.html",
+        "https://www.distributions.informationgrid.eu/freitextsuche?maintain=Niedersachsen%3BTh%C3%BCringen%3BBremen&q=Orthophotos"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 96,
+      "gruppe": "Luftbilder",
+      "id": "tlbg_th",
+      "produkt": "Digitale Orthophotos Thüringen (TLBG)",
+      "stand": "0,2 m, alle zwei Jahre",
+      "lizenz_angabe": "CC BY 4.0",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": [
+        "© GDI-Th / CC-BY 4.0"
+      ],
+      "wortlaut": [
+        "Dabei sind die einzelnen Bestandteile des Quellenvermerks wie folgt zu verlinken:"
+      ],
+      "ort_der_nennung": "BY4 bei Weitergabe einschließlich Film/Bild. TLBG verlangt beide Links.",
+      "aenderung": "Änderungen und frühere Änderungen kennzeichnen.",
+      "abweichung": "Formel anpassen. GDI-Th mit https://geoportal.thueringen.de/gdi-th und CC-BY 4.0 mit https://creativecommons.org/licenses/by/4.0/legalcode.de verlinken.",
+      "regeln": [
+        "BY4"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://geomis.geoportal-th.de/geonetwork/inspire/api/records/3940ce6d-a2fc-44cf-9b30-916f999750ae",
+        "https://tlbg-onlineshop.thueringen.de/fileadmin/user_upload/UEbersichten/agnb-tlbg.pdf#page=1"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 97,
+      "gruppe": "Luftbilder",
+      "id": "agea_it",
+      "produkt": "Ortofoto AgEA (Italien, Mosaik von MindEarth)",
+      "stand": "Fluege 2022 bis 2024, 0,2 m",
+      "lizenz_angabe": "CC BY 4.0",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": [
+        "Contains orthophotos © AGEA – Agenzia per le Erogazioni in Agricoltura, voli 2022–2024, CC BY 4.0, modified by MindEarth."
+      ],
+      "ort_der_nennung": "Bei Weitergabe in App und beim Teilen von Film/Bild angemessen zuordnen. Ein mitgegebener Link kann genügen.",
+      "aenderung": "Änderungen und frühere Änderungen kennzeichnen.",
+      "abweichung": "MindEarth, Jahrgänge und die vorherige Bearbeitung fehlen. Eigene Änderung zusätzlich angeben.",
+      "regeln": [
+        "BY4"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://source.coop/mindearth/italy-aerial",
+        "https://geodati.gov.it/geoportal-catalog/rest/metadata/item/agea%3AOI%3AORTOIMMAGINI%3Am005%2B-%2B%2B-%2B2026-09-25%2B13%3A30%3A51/html"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 98,
+      "gruppe": "Luftbilder",
+      "id": "ngi_be",
+      "produkt": "Orthophoto (NGI/IGN, Belgien)",
+      "stand": "jaehrlich",
+      "lizenz_angabe": "CC BY 4.0",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": null,
+      "wortlaut": [
+        "you as the user must credit NGI as the creator of the data and provide a link to the licence."
+      ],
+      "ort_der_nennung": "Bei Weitergabe in App und beim Teilen von Film/Bild angemessen zuordnen. Ein mitgegebener Link kann genügen.",
+      "aenderung": "Änderungen und frühere Änderungen kennzeichnen.",
+      "abweichung": "Bestätigt für das jüngste Mosaik im offenen Download. Keine Übertragung auf bestellte Hochauflösung oder historische Jahrgänge. NGI und Änderung vorhanden, Lizenz verlinken.",
+      "regeln": [
+        "BY4"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://ngi.be/aanbod/digitale-geodata/orthofotos/",
+        "https://ngi.be/faq-open-data-en/"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 99,
+      "gruppe": "Luftbilder",
+      "id": "geodanmark",
+      "produkt": "Forårsbilleder Ortofoto (GeoDanmark, Klimadatastyrelsen)",
+      "stand": "jaehrlich im Fruehjahr",
+      "lizenz_angabe": "CC BY 4.0",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": null,
+      "wortlaut": [
+        "Du skal kreditere Klimadatastyrelsen på et passende sted."
+      ],
+      "ort_der_nennung": "Bei Weitergabe in App und beim Teilen von Film/Bild angemessen zuordnen. Ein mitgegebener Link kann genügen.",
+      "aenderung": "Änderungen und frühere Änderungen kennzeichnen.",
+      "abweichung": "Klimadatastyrelsen ist genannt. Im bearbeiteten Frühjahrsbild fehlt der Änderungshinweis. Lizenzlink mitgeben.",
+      "regeln": [
+        "BY4"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://datafordeler.dk/dataoversigt/geodanmark-ortofoto/ortofoto-foraar-wms/",
+        "https://datafordeler.dk/dataoversigt/geodanmark-ortofoto/geodanmark-ortofoto-fildownload-raster/",
+        "https://datafordeler.dk/vejledning/brugervilkaar/kds-geografiske-data/"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 100,
+      "gruppe": "Luftbilder",
+      "id": "dgt_pt",
+      "produkt": "Ortofotos 25 cm (DGT, Portugal)",
+      "stand": "2025, 0,25 m",
+      "lizenz_angabe": "CC BY 4.0",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": [
+        "Fonte: Direção-Geral do Território (DGT)"
+      ],
+      "wortlaut": [
+        "Em qualquer utilização ou divulgação da informação"
+      ],
+      "ort_der_nennung": "Bei jeder Verwendung oder Verbreitung, somit in App und Export.",
+      "aenderung": "Änderungen und frühere Änderungen kennzeichnen.",
+      "abweichung": "Für Portugal Continental 2025, 25 cm, stimmen Name, Lizenz und Änderungsvermerk.",
+      "regeln": [
+        "BY4"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://snig.dgterritorio.gov.pt/rndg/srv/api/records/96d83932-f957-40d6-a2ea-3a25751c4b2d",
+        "https://www.dgterritorio.gov.pt/novo-catalogo-de-ortofotos-de-portugal-continental-no-centro-de-dados-da-dgt"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 101,
+      "gruppe": "Luftbilder",
+      "id": "pnoa",
+      "produkt": "PNOA maxima actualidad (IGN, Spanien)",
+      "stand": "0,15 bis 0,25 m, laufend",
+      "lizenz_angabe": "CC BY 4.0",
+      "lizenz_gilt": "unklar",
+      "verkauf": "ja",
+      "nennung_verlangt": [
+        "Obra derivada de PNOA 2025 CC-BY 4.0 scne.es"
+      ],
+      "wortlaut": [
+        "Tipo 3: Cuando se genera un nuevo producto"
+      ],
+      "ort_der_nennung": "Bei neuem Produkt, auch Film/Bild, Ableitungsformel mitführen.",
+      "aenderung": "Obra derivada de ist für die Ableitung vorgesehen.",
+      "abweichung": "Für die belegte Ausgabe 2025 fehlt das Jahr. Formel der tatsächlichen Ausgabe einsetzen. IGN nennt kompatible Nutzungsbedingungen, keine pauschale Bestätigung der Kurzform ohne Jahr.",
+      "regeln": [
+        "IGN"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=13181813",
+        "https://www.ign.es/web/resources/calendario/Calendario_fototeca_2026_mesa.pdf#page=2"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 102,
+      "gruppe": "Luftbilder",
+      "id": "gugik",
+      "produkt": "Ortofotomapa (GUGiK, Polen)",
+      "stand": "0,05 bis 0,25 m, laufend",
+      "lizenz_angabe": "frei fuer jeden Zweck (Prawo geodezyjne i kartograficzne)",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": null,
+      "wortlaut": [
+        "The orthophotomap is provided free of charge and can be used for any purpose."
+      ],
+      "ort_der_nennung": "Keine Nennung für App oder Export in der angeführten Freigabe gefunden.",
+      "aenderung": "Keine Pflicht im angeführten Beleg gefunden.",
+      "abweichung": "Freigabe für jeden Zweck bestätigt. Keine feste Nennung gefunden. Die konkrete gesetzliche Fundstelle ergibt sich aus der Produktseite nicht.",
+      "regeln": [
+        "FREI"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://www.geoportal.gov.pl/en/data/orthophotomap-orto/"
+      ],
+      "abruf": "2026-12-30"
+    },
+    {
+      "nr": 103,
+      "gruppe": "Luftbilder",
+      "id": "naip",
+      "produkt": "NAIP Orthoimagery (USDA, USGS The National Map)",
+      "stand": "0,3 bis 1 m, alle zwei bis drei Jahre",
+      "lizenz_angabe": "gemeinfrei (public domain)",
+      "lizenz_gilt": "ja",
+      "verkauf": "ja",
+      "nennung_verlangt": null,
+      "beispiel_oder_bitte": [
+        "Data available from U.S. Geological Survey, National Geospatial Program."
+      ],
+      "ort_der_nennung": "USGS bittet bei Zitaten, Kopien und abgeleiteten Produkten um Angabe, auch im Export. Keine Pflicht aus der Freigabe.",
+      "aenderung": "Keine Pflicht belegt.",
+      "abweichung": "Erbetene Angabe für Daten aus The National Map vorhanden. Bei Kartendiensten gilt die gesonderte Bitte mit Map services and data. Für NAIP ist auch der USDA-Beleg vorhanden.",
+      "regeln": [
+        "FREI"
+      ],
+      "stufe": "H",
+      "quelle": [
+        "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map?qt-news_science_products=0",
+        "https://www.usda.gov/sites/default/files/documents/3_10_10_Coppess_Admin_FSA_House_Ag.pdf#page=11"
+      ],
+      "abruf": "2026-12-30"
+    }
+  ]
+}
