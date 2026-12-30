@@ -2,7 +2,7 @@
 
 Fuchs, 30.12., 23:55 deutscher Zeit, im Claude-Kanal: „Warum hören wir bei 100 auf?“, und 23:56 zur Grenze: „Nein aufhören soll er schon wieder. Ich hab ja nicht unendlich Limit.“ Grundlage bleibt E30-105. Nichts hier ist eine Freigabe, Fuchs' Wort im ChatGPT-Chat zählt.
 
-**Das ist die letzte Städteliste.** Hundert Städte in vier Portionen, danach ist Schluss, auch wenn dir weitere einfallen. Die wichtigsten stehen in Portion 1. Nach jeder Portion hältst du an und wartest auf Fuchs' „weiter“. Portion 1 und 2 bringen zusammen gut drei Viertel des Nutzens, danach kann ohne Schaden Schluss sein.
+**Fuchs sagt, wann Schluss ist** (30.12., 23:58: „Ich sag dann schon wann Schluss ist“). Hundert Städte in vier Portionen, die wichtigsten stehen in Portion 1. Nach jeder Portion hältst du an und wartest auf Fuchs' „weiter“. Portion 1 und 2 bringen zusammen gut drei Viertel des Nutzens.
 
 **Vorrang:** Teil 17 und Teil 18 gehen vor.
 
