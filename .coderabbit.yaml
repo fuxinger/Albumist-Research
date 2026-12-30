@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: en-US
+early_access: false
+reviews:
+  profile: chill
+  request_changes_workflow: false
+  high_level_summary: false
+  poem: false
+  review_status: true
+  auto_review:
+    enabled: false
+  path_instructions:
+    - path: "app-kopie/**"
+      instructions: >-
+        This is a read-only copy of a shipping iOS app (Swift 6, iOS 26 and later), imported in portions.
+        Review it as existing code, not as a change. Report only real defects with a concrete failure
+        scenario: wrong or lost photo albums, any change to the user's own photos, wrong counts, wrong or
+        missing undo, purchase errors, crashes, hangs, data races, memory growth with 50,000 photos,
+        lost progress after a restart, time zone and date line errors. No style, naming, documentation or
+        test coverage remarks. Tests live in another repository.
+chat:
+  auto_reply: false
