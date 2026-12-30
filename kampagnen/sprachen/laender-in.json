@@ -1,0 +1,701 @@
+{
+  "abruf": "2026-12-30",
+  "cldr_version": "48.0.0",
+  "sprachregionen": {
+    "fr": "fr-FR",
+    "es": "es-ES",
+    "it": "it-IT"
+  },
+  "codes": {
+    "standard": "ISO 3166-1 alpha-2",
+    "anzahl": 249,
+    "quelle": "https://www.iso.org/iso-3166-country-codes.html",
+    "stufe": "H",
+    "abgleich": "https://github.com/lukes/ISO-3166-Countries-with-Regional-Codes/blob/145f1ad3caff212ed25f42b0ee2c8b92a75af895/all/all.csv",
+    "abgleich_stufe": "B"
+  },
+  "namen": {
+    "fr": "https://github.com/unicode-org/cldr-json/blob/48.0.0/cldr-json/cldr-localenames-full/main/fr/territories.json",
+    "es": "https://github.com/unicode-org/cldr-json/blob/48.0.0/cldr-json/cldr-localenames-full/main/es/territories.json",
+    "it": "https://github.com/unicode-org/cldr-json/blob/48.0.0/cldr-json/cldr-localenames-full/main/it/territories.json",
+    "stufe": "H"
+  },
+  "lesehilfe": {
+    "name": "Unveränderter CLDR-Standardname je Sprachregion. Die Links unter namen gelten für alle Einträge der Sprache.",
+    "in": "Vollständige örtliche Suchformen. Der erste Eintrag ist die Vorzugsform. Weitere Einträge sind Suchvarianten, auch mit anderem Artikel oder gebräuchlichem Kurznamen. Einzelne Inseln und gemeinsam verwaltete Gebiete können eine umformulierte Ortsangabe brauchen.",
+    "rang": "Bei Varianten haben üblicher Sprachgebrauch und Empfehlungen der Sprachstellen Vorrang. Wo die Quellen keine Häufigkeit belegen, ist die Reihenfolge redaktionell. Keine Messung von Suchanfragen.",
+    "quelle": "Die Kürzel verweisen jeweils auf quellen. Das Abrufdatum oben gilt für alle Links. Die Quellen belegen eine Form, eine Namensvariante oder die zugrunde liegende Regel.",
+    "beleg": "Ein Buchstabe je Suchform in derselben Reihenfolge. D = Wortfolge im Beleg gefunden, auch in Beispielen oder als nachrangige Variante. Großschreibung, Apostroph und Bindestrich können abweichen. R = aus einer Regel oder einem vergleichbaren Namen abgeleitet oder an den CLDR-Namen angepasst. Kein eigener Wortlautbeleg für die ganze Form.",
+    "stufen": "H = Hersteller oder herausgebende Institution sagt es selbst. B = nur behauptet oder ergänzendes Gebrauchsbeispiel eines Dritten. M = jemand hat es gemessen, hier nicht verwendet. Die Stufe bewertet die Quelle. Abgeleitete Formen haben die Kennung R."
+  },
+  "hinweise": {
+    "fr": "FR zeigt bei Kiribati irrtümlich KG. Nach Ländernamen und ISO zugeordnet, KI für Kiribati und KG für Kirgisistan. XK gehört nicht zu den 249. Für französische Überseegebiete stehen auch Belege aus Frankreich bei den Einträgen.",
+    "es": "ES belegt en als Ortspräposition. EF und EA unterscheiden empfohlene und fakultative Artikel. Das in EF für das Vereinigte Königreich verwendete UK ist hier GB. Bei CI hat die spanische Empfehlung Costa de Marfil in der Suchform Vorrang vor dem CLDR-Anzeigenamen.",
+    "it": "IT nennt „in Francia“ und „negli Stati Uniti“. IG erklärt den Gebrauch von „in“ vor Ländernamen und führt „a Malta“ an. II erläutert die Wahl der Präposition bei Inseln sowie „alle“ und „nelle“ für Inselgruppen. Hier geht es um den Ort einer Aufnahme."
+  },
+  "quellen": {
+    "EA": {
+      "url": "https://www.fundeu.es/recomendacion/toponimos-que-llevan-articulo-409/",
+      "stufe": "H"
+    },
+    "EC": {
+      "url": "https://www.fundeu.es/recomendacion/costa-de-marfil/",
+      "stufe": "H"
+    },
+    "ECU": {
+      "url": "https://www.exteriores.gob.es/es/ServiciosAlCiudadano/PublicacionesOficiales/Cuadernos%20de%20Santa%20Cruz%20-n%C2%BA%201-.pdf#page=72",
+      "stufe": "H"
+    },
+    "ED": {
+      "url": "https://www.exteriores.gob.es/Consulados/santodomingo/es/ViajarA/Paginas/Establecerse.aspx",
+      "stufe": "H"
+    },
+    "EF": {
+      "url": "https://www.fundeu.es/documentos/JuegosOlimpicosParisGuiaFundeuRAE.pdf#page=113",
+      "stufe": "H"
+    },
+    "EFR": {
+      "url": "https://www.exteriores.gob.es/Embajadas/paris/es/ViajarA/Paginas/Establecerse.aspx",
+      "stufe": "H"
+    },
+    "EG": {
+      "url": "https://www.ign.es/web/resources/acercaDe/libDigPub/exonimos.pdf#page=42",
+      "stufe": "H"
+    },
+    "EIN": {
+      "url": "https://exteriores.gob.es/en/Paginas/TerminosRelacionados.aspx?rc=India",
+      "stufe": "H"
+    },
+    "EIT": {
+      "url": "https://www.exteriores.gob.es/Embajadas/roma/es/Embajada/Paginas/Consulados.aspx",
+      "stufe": "H"
+    },
+    "EN": {
+      "url": "https://www.fundeu.es/recomendacion/el-delito-ha-prescrito-no-ha-preescrito/",
+      "stufe": "H"
+    },
+    "EPT": {
+      "url": "https://www.exteriores.gob.es/Consulados/lisboa/es/ViajarA/Paginas/Establecerse.aspx",
+      "stufe": "H"
+    },
+    "ES": {
+      "url": "https://dle.rae.es/en",
+      "stufe": "H"
+    },
+    "ESQ": {
+      "url": "https://www.exteriores.gob.es/Embajadas/viena/es/Comunicacion/Noticias/Paginas/Articulos/11F-2024---D%C3%ADa-Internacional-de-la-Mujer-y-la-Ni%C3%B1a-en-la-Ciencia.aspx",
+      "stufe": "H"
+    },
+    "EU": {
+      "url": "https://www.exteriores.gob.es/es/Comunicacion/NotasPrensa/Paginas/Articulos/Declaraciones6.aspx",
+      "stufe": "H"
+    },
+    "EUK": {
+      "url": "https://www.fundeu.es/noticia/ignacio-peyro-instituto-cervantes-nunca-habiamos-sentido-tanto-interes-por-el-espanol/",
+      "stufe": "H"
+    },
+    "EUS": {
+      "url": "https://www.exteriores.gob.es/Embajadas/Washington/es/Paginas/index.aspx",
+      "stufe": "H"
+    },
+    "FA": {
+      "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/antigua-et-barbuda/conseils-aux-voyageurs-entree-sejour",
+      "stufe": "H"
+    },
+    "FB": {
+      "url": "https://digitallibrary.un.org/record/1306062/files/A_6700_Rev-1-FR.pdf#page=65",
+      "stufe": "H"
+    },
+    "FBQ": {
+      "url": "https://www.donneesmondiales.com/amerique/pays-bas-caribeens/index.php",
+      "stufe": "B"
+    },
+    "FC": {
+      "url": "https://www.culture.gouv.fr/content/download/93544/file/lc_13_plurilinguisme-migration_def.pdf#page=9",
+      "stufe": "H"
+    },
+    "FD": {
+      "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/dominique/conseils-aux-voyageurs-securite",
+      "stufe": "H"
+    },
+    "FG": {
+      "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/grenade/conseils-aux-voyageurs-informations-utiles",
+      "stufe": "H"
+    },
+    "FH": {
+      "url": "https://www.france-visas.gouv.fr/web/france-visas/hong-kong",
+      "stufe": "H"
+    },
+    "FHT": {
+      "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/haiti/relations-bilaterales",
+      "stufe": "H"
+    },
+    "FI": {
+      "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/23913/la-syntaxe/les-prepositions/preposition-devant-un-nom/les-prepositions-devant-un-nom-dile",
+      "stufe": "H"
+    },
+    "FJ": {
+      "url": "https://occitanie.dreets.gouv.fr/sites/occitanie.dreets.gouv.fr/IMG/pdf/les_actes_de_la_4eme_journee_du_droit_du_travail_maritime.pdf#page=18",
+      "stufe": "H"
+    },
+    "FK": {
+      "url": "https://www.diplomatie.gouv.fr/fr/services/annuaire-et-contacts/representations-fran%C3%A7aises/ambassade-de-france-au-kirghizstan",
+      "stufe": "H"
+    },
+    "FKN": {
+      "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/saint-christophe-et-nieves/conseils-aux-voyageurs-securite",
+      "stufe": "H"
+    },
+    "FL": {
+      "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/23897/la-syntaxe/les-prepositions/preposition-devant-un-nom/les-prepositions-devant-un-nom-de-pays",
+      "stufe": "H"
+    },
+    "FM": {
+      "url": "https://www.strategie-plan.gouv.fr/files/2024-12/01_synthese_0.pdf#page=6",
+      "stufe": "H"
+    },
+    "FMT": {
+      "url": "https://www.diplomatie.gouv.fr/fr/services/annuaire-et-contacts/representations-fran%C3%A7aises/section-consulaire-de-l-ambassade-de-france-a-skopje",
+      "stufe": "H"
+    },
+    "FN": {
+      "url": "https://www.defense.gouv.fr/sites/default/files/dgris/Rapport_FRS__Mai-2025.pdf#page=41",
+      "stufe": "H"
+    },
+    "FP": {
+      "url": "https://www.france-visas.gouv.fr/es/web/france-visas/etats-unis-d-amerique",
+      "stufe": "H"
+    },
+    "FQ": {
+      "url": "https://www.defense.gouv.fr/marine/actualites/lastrolabe-navigue-terres-australes-antarctiques-francaises",
+      "stufe": "H"
+    },
+    "FR": {
+      "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/21941/les-noms-propres/noms-geographiques-et-gentiles/liste-de-noms-de-pays",
+      "stufe": "H"
+    },
+    "FRS": {
+      "url": "https://www.diplomatie.gouv.fr/IMG/pdf/nuoi1_vnuj_hcdh_ramallah_fr_cle0fbb5b.pdf#page=6",
+      "stufe": "H"
+    },
+    "FS": {
+      "url": "https://www.diplomatie.gouv.fr/fr/services/annuaire-et-contacts/representations-fran%C3%A7aises/ambassade-de-france-au-soudan-du-sud",
+      "stufe": "H"
+    },
+    "FSG": {
+      "url": "https://fr.wikipedia.org/wiki/G%C3%A9orgie_du_Sud",
+      "stufe": "B"
+    },
+    "FSJ": {
+      "url": "https://kenzly.com/fr/st_location/Svalbard-et-Jan-Mayen/",
+      "stufe": "B"
+    },
+    "FT": {
+      "url": "https://www.france-visas.gouv.fr/es/web/france-visas/taiwan",
+      "stufe": "H"
+    },
+    "FTK": {
+      "url": "https://digitallibrary.un.org/record/1656138/files/A_HRC_WG-6_32_NZL_1-FR.pdf#page=2",
+      "stufe": "H"
+    },
+    "FU": {
+      "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F32134",
+      "stufe": "H"
+    },
+    "FV": {
+      "url": "https://archivesdiplomatiques.diplomatie.gouv.fr/ark%3A/14366/nh7kst08vcm5",
+      "stufe": "H"
+    },
+    "FVA": {
+      "url": "https://www.vatican.va/content/francesco/fr/apost_constitutions/documents/20220319-costituzione-ap-praedicate-evangelium.pdf#page=57",
+      "stufe": "H"
+    },
+    "FW": {
+      "url": "https://ec.europa.eu/regional_policy/sources/policy/themes/outermost-regions/rup_2024/regional_fiche_saint_martin_fr.pdf#page=5",
+      "stufe": "H"
+    },
+    "FX": {
+      "url": "https://www.un.org/webcast/pdfs/unia1247f.pdf#page=1",
+      "stufe": "H"
+    },
+    "FZ": {
+      "url": "https://francais.radio.cz/langue-tcheque",
+      "stufe": "B"
+    },
+    "IA": {
+      "url": "https://ambmadrid.esteri.it/it/chi-siamo/la-rete-consolare/",
+      "stufe": "H"
+    },
+    "IAU": {
+      "url": "https://www.esteri.it/it/sala_stampa/archivionotizie/approfondimenti/2015/07/cartoline-dall-altra-italia-l-assistant/",
+      "stufe": "H"
+    },
+    "IBB": {
+      "url": "https://www.esteri.it/it/sala_stampa/archivionotizie/retediplomatica/2024/03/missione-dellinviato-speciale-per-i-paesi-dei-caraibi-del-maeci-uberto-vanni-darchirafi-a-guyana-saint-vincent-the-grenadines-saint-lucia-e-barbados/",
+      "stufe": "H"
+    },
+    "IBH": {
+      "url": "https://ambmanama.esteri.it/it/chi-siamo/",
+      "stufe": "H"
+    },
+    "ICD": {
+      "url": "https://constoronto.esteri.it/en/news/dal_consolato/2023/02/ricordo-dell-ambasciatore-luca-2/",
+      "stufe": "H"
+    },
+    "ICF": {
+      "url": "https://www.vaticannews.va/it/chiesa/news/2026-07/repubblica-centrafricana-sacerdote-ucciso-pace-dialogo-violenza.html",
+      "stufe": "H"
+    },
+    "ICF2": {
+      "url": "https://www.vaticannews.va/it/chiesa/news/2025-06/centrafrica-missione-fame-educazione-aiuti.html",
+      "stufe": "H"
+    },
+    "ICK": {
+      "url": "https://ambwellington.esteri.it/it/servizi-consolari-e-visti/servizi-per-il-cittadino-italiano/albo-consolare-e-altri-servizi/",
+      "stufe": "H"
+    },
+    "ICO": {
+      "url": "https://ambprincipatomonaco.esteri.it/it/chi-siamo/contatti/",
+      "stufe": "H"
+    },
+    "ICV": {
+      "url": "https://ambdakar.esteri.it/it/chi-siamo/numeri-di-emergenza/",
+      "stufe": "H"
+    },
+    "ICZ": {
+      "url": "https://iicpraga.esteri.it/wp-content/uploads/2025/06/GraduatoriaPubblica.pdf#page=1",
+      "stufe": "H"
+    },
+    "ICZ2": {
+      "url": "https://ambpraga.esteri.it/wp-content/uploads/2025/12/DESTINAZIONE-REPUBBLICA-CECA-Guida-alle-opportunita-per-le-aziende-italiane-1.pdf#page=2",
+      "stufe": "H"
+    },
+    "IDJ": {
+      "url": "https://www.esteri.it/wp-content/uploads/2025/08/Stati-di-Servizio-Diplomatici-e-Dirigenti-cessati-dal-1-gennaio-2022-con-aggiornamento-al-1-luglio-2025.pdf#page=29",
+      "stufe": "H"
+    },
+    "IDJ2": {
+      "url": "https://ambaddisabeba.esteri.it/it/chi-siamo/la-rete-consolare/",
+      "stufe": "H"
+    },
+    "IDO": {
+      "url": "https://ambsantodomingo.esteri.it/it/news/dall_ambasciata/2026/04/incontro-dellambasciatore-maffettone-a-listin-diario-assieme-agli-ambasciatori-europei/",
+      "stufe": "H"
+    },
+    "IEU": {
+      "url": "https://www.esteri.it/mae/resource/doc/2021/07/asi_1-2020.pdf#page=33",
+      "stufe": "H"
+    },
+    "IG": {
+      "url": "https://www.italianoinonda.net/d005",
+      "stufe": "B"
+    },
+    "IGP": {
+      "url": "https://www.france.fr/it/destinazione/le-isole-di-guadalupa/",
+      "stufe": "H"
+    },
+    "IHK": {
+      "url": "https://ambpechino.esteri.it/it/chi-siamo/la-rete-consolare/",
+      "stufe": "H"
+    },
+    "IHT": {
+      "url": "https://www.esteri.it/it/sala_stampa/archivionotizie/comunicati/2024/09/sottosegretario-tripodi-ha-co-presieduto-il-meccanismo-di-consultazioni-politiche-bilaterali-italia-peru/",
+      "stufe": "H"
+    },
+    "II": {
+      "url": "https://accademiadellacrusca.it/it/consulenza/articoli-e-preposizioni-davanti-ai-nomi-delle-isole/1300",
+      "stufe": "H"
+    },
+    "IIF": {
+      "url": "https://www.ilexibox.com/grammar/italian/prepositions-of-place",
+      "stufe": "B"
+    },
+    "IIM": {
+      "url": "https://www.treccani.it/enciclopedia/tourist-trophy/",
+      "stufe": "H"
+    },
+    "IK": {
+      "url": "https://it.wikipedia.org/wiki/Fauna_del_Kiribati",
+      "stufe": "B"
+    },
+    "ILI": {
+      "url": "https://www.schweiz-fuerstentumliechtenstein.eda.admin.ch/it/contatti-rappresentanze-svizzere",
+      "stufe": "H"
+    },
+    "ILI2": {
+      "url": "https://www.blv.admin.ch/content/dam/blv/it/dokumente/das-blv/organisation/blk/nkp/nkp.pdf.download.pdf/Piano%20di%20controllo%20nazionale%20pluriennale%202024_2027.pdf#page=7",
+      "stufe": "H"
+    },
+    "ILU2": {
+      "url": "https://amblussemburgo.esteri.it/it/italia-e-lussemburgo/diplomazia-economica/fare-affari-in-lussemburgo/",
+      "stufe": "H"
+    },
+    "ILU3": {
+      "url": "https://europa.eu/youreurope/citizens/vehicles/registration/formalities/faq/indexamp_it.htm",
+      "stufe": "H"
+    },
+    "IM": {
+      "url": "https://www.treccani.it/magazine/lingua_italiana/domande_e_risposte/grammatica/grammatica_685.html",
+      "stufe": "H"
+    },
+    "IMO": {
+      "url": "https://conshongkong.esteri.it/wp-content/uploads/2023/03/hospitals_in_hong_kong__macao.pdf#page=2",
+      "stufe": "H"
+    },
+    "IMQ": {
+      "url": "https://www.france.fr/it/articolo/altra-francia-esotica-e-favolosa/",
+      "stufe": "H"
+    },
+    "IMU": {
+      "url": "https://www.immobiliare.it/news/vivere-a/mondo/perche-non-puoi-andare-alle-mauritius-ma-a-mauritius-si-244229/",
+      "stufe": "B"
+    },
+    "IMU2": {
+      "url": "https://www.utat.it/soggiorno-mare-mauritius-the-ravenala-attitude/",
+      "stufe": "B"
+    },
+    "INL": {
+      "url": "https://duolinguists.wordpress.com/2022/03/18/articles-and-prepositions-with-country-names-and-geographical-adjectives/",
+      "stufe": "B"
+    },
+    "INL2": {
+      "url": "https://amblaja.esteri.it/it/chi-siamo/la-rete-consolare/",
+      "stufe": "H"
+    },
+    "IOC": {
+      "url": "https://ambcanberra.esteri.it/it/news/dall_ambasciata/2020/01/referendum-costituzionale-del-29/",
+      "stufe": "H"
+    },
+    "IP": {
+      "url": "https://linguetto.com/articles/countries-in-italian-not-using-in-exceptions",
+      "stufe": "B"
+    },
+    "IPT": {
+      "url": "https://amblisbona.esteri.it/it/chi-siamo/",
+      "stufe": "H"
+    },
+    "IRE": {
+      "url": "https://www.esteri.it/wp-content/uploads/2025/03/Dal-Mar-Rosso-a-Malacca.pdf#page=36",
+      "stufe": "H"
+    },
+    "IS": {
+      "url": "https://ambsanmarino.esteri.it/it/chi-siamo/la-sede/",
+      "stufe": "H"
+    },
+    "ISG": {
+      "url": "https://ambsingapore.esteri.it/it/news/dall_ambasciata/2022/12/in-programma-una-permanenza-a-singapore/",
+      "stufe": "H"
+    },
+    "ISJ": {
+      "url": "https://www.svalbard.it/vetrine/viaggi-avventura",
+      "stufe": "B"
+    },
+    "ISL": {
+      "url": "https://www.esteri.it/mae/resource/pubblicazioni/2015/09/newsletter_n.8_settembre_2015.pdf#page=15",
+      "stufe": "H"
+    },
+    "ISS": {
+      "url": "https://www.vaticannews.va/it/papa/news/2019-04/ritiro-spirituale-sud-sudan-evento-nasce-lontano.html",
+      "stufe": "H"
+    },
+    "ISS2": {
+      "url": "https://www.vaticannews.va/it/chiesa/news/2023-06/sud-sudan.html",
+      "stufe": "H"
+    },
+    "ISV": {
+      "url": "https://www.esteri.it/it/sala_stampa/archivionotizie/comunicati/2025/03/missione-istituzionale-del-sottosegretario-silli-in-el-salvador/",
+      "stufe": "H"
+    },
+    "IT": {
+      "url": "https://accademiadellacrusca.it/it/consulenza/embenvenutiem-allaccademia-della-crusca/1561",
+      "stufe": "H"
+    },
+    "ITL": {
+      "url": "https://ambjakarta.esteri.it/it/news/dall_ambasciata/2022/08/elezioni-politiche-2022-indizione_0/",
+      "stufe": "H"
+    },
+    "ITO": {
+      "url": "https://www.vaticannews.va/it/papa/news/2022-01/tonga-papa-francesco-udienza-disastro-vicinanza.html",
+      "stufe": "H"
+    },
+    "ITO2": {
+      "url": "https://www.ansa.it/sito/notizie/mondo/2022/01/17/tonga-rilevata-nuova-grande-eruzione-vulcano_26552a09-781a-48ad-8438-521ca2d58332.html",
+      "stufe": "B"
+    },
+    "ITV": {
+      "url": "https://www.vaticannews.va/it/mondo/news/2025-07/il-cambiamento-climatico-minaccia-i-diritti-umani.html",
+      "stufe": "H"
+    },
+    "ITV2": {
+      "url": "https://www.youtube.com/watch?v=uDOatE1AZtk",
+      "stufe": "B"
+    },
+    "ITW": {
+      "url": "https://taipei.esteri.it/it/italia-a-taiwan/",
+      "stufe": "H"
+    },
+    "IV": {
+      "url": "https://press.vatican.va/content/dam/salastampa/it/bollettino/documentazione-linkata/Giro%20d%27Italia_Comunicato%202025%20.pdf#page=1",
+      "stufe": "H"
+    },
+    "IV2": {
+      "url": "https://press.vatican.va/content/dam/salastampa/it/bollettino/documentazione-linkata/Giro%20d%27Italia_Comunicato%202025%20.pdf#page=1",
+      "stufe": "H"
+    },
+    "IYT": {
+      "url": "https://www.ansa.it/amp/sito/notizie/mondo/2025/01/13/ciclone-dikeledi-spazza-il-mozambico-dopo-madagascar-e-mayotte_0eeb6619-13af-4bed-b9c3-1ee76d75a833.html",
+      "stufe": "B"
+    }
+  },
+  "laender": [
+    {"code":"AD","fr":{"name":"Andorre","in":["en Andorre"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Andorra","in":["en Andorra"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Andorra","in":["ad Andorra","in Andorra"],"quelle":["IA","IT","IG"],"beleg":"DR"}},
+    {"code":"AE","fr":{"name":"Émirats arabes unis","in":["aux Émirats arabes unis"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Emiratos Árabes Unidos","in":["en los Emiratos Árabes Unidos","en Emiratos Árabes Unidos"],"quelle":["ES","EF","EA"],"beleg":"RR"},"it":{"name":"Emirati Arabi Uniti","in":["negli Emirati Arabi Uniti"],"quelle":["IP","IG","IT"],"beleg":"D"}},
+    {"code":"AF","fr":{"name":"Afghanistan","in":["en Afghanistan"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Afganistán","in":["en Afganistán","en el Afganistán"],"quelle":["ES","EF","EA"],"beleg":"RR"},"it":{"name":"Afghanistan","in":["in Afghanistan"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"AG","fr":{"name":"Antigua-et-Barbuda","in":["à Antigua-et-Barbuda","en Antigua-et-Barbuda"],"quelle":["FA","FR"],"beleg":"DD"},"es":{"name":"Antigua y Barbuda","in":["en Antigua y Barbuda"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Antigua e Barbuda","in":["ad Antigua e Barbuda"],"quelle":["II","IA"],"beleg":"R"}},
+    {"code":"AI","fr":{"name":"Anguilla","in":["à Anguilla"],"quelle":["FI"],"beleg":"R"},"es":{"name":"Anguila","in":["en Anguila"],"quelle":["ES","EG"],"beleg":"R"},"it":{"name":"Anguilla","in":["ad Anguilla"],"quelle":["II","IA"],"beleg":"R"}},
+    {"code":"AL","fr":{"name":"Albanie","in":["en Albanie"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Albania","in":["en Albania"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Albania","in":["in Albania"],"quelle":["IT","IG","IIF"],"beleg":"D"}},
+    {"code":"AM","fr":{"name":"Arménie","in":["en Arménie"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Armenia","in":["en Armenia"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Armenia","in":["in Armenia"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"AO","fr":{"name":"Angola","in":["en Angola"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Angola","in":["en Angola"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Angola","in":["in Angola"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"AQ","fr":{"name":"Antarctique","in":["en Antarctique"],"quelle":["FQ","FL"],"beleg":"D"},"es":{"name":"Antártida","in":["en la Antártida","en Antártida"],"quelle":["ES","ESQ","EG"],"beleg":"DR"},"it":{"name":"Antartide","in":["in Antartide"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"AR","fr":{"name":"Argentine","in":["en Argentine"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Argentina","in":["en Argentina","en la Argentina"],"quelle":["ES","EF","EA"],"beleg":"DR"},"it":{"name":"Argentina","in":["in Argentina"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"AS","fr":{"name":"Samoa américaines","in":["aux Samoa américaines"],"quelle":["FR","FI"],"beleg":"R"},"es":{"name":"Samoa Americana","in":["en Samoa Americana"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Samoa Americane","in":["alle Samoa Americane","nelle Samoa Americane"],"quelle":["II","IP"],"beleg":"RR"}},
+    {"code":"AT","fr":{"name":"Autriche","in":["en Autriche"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Austria","in":["en Austria"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Austria","in":["in Austria"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"AU","fr":{"name":"Australie","in":["en Australie"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Australia","in":["en Australia"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Australia","in":["in Australia"],"quelle":["IT","IG","IAU"],"beleg":"D"}},
+    {"code":"AW","fr":{"name":"Aruba","in":["à Aruba"],"quelle":["FI"],"beleg":"R"},"es":{"name":"Aruba","in":["en Aruba"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Aruba","in":["ad Aruba"],"quelle":["II","IA"],"beleg":"R"}},
+    {"code":"AX","fr":{"name":"Îles Åland","in":["aux Îles Åland","à Åland"],"quelle":["FN","FI"],"beleg":"RD"},"es":{"name":"Islas Aland","in":["en las Islas Aland"],"quelle":["ES","EA","EF"],"beleg":"R"},"it":{"name":"Isole Åland","in":["alle Isole Åland","nelle Isole Åland"],"quelle":["II","IP"],"beleg":"RR"}},
+    {"code":"AZ","fr":{"name":"Azerbaïdjan","in":["en Azerbaïdjan"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Azerbaiyán","in":["en Azerbaiyán"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Azerbaigian","in":["in Azerbaigian"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"BA","fr":{"name":"Bosnie-Herzégovine","in":["en Bosnie-Herzégovine"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Bosnia y Herzegovina","in":["en Bosnia y Herzegovina"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Bosnia ed Erzegovina","in":["in Bosnia ed Erzegovina"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"BB","fr":{"name":"Barbade","in":["à la Barbade"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Barbados","in":["en Barbados"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Barbados","in":["a Barbados"],"quelle":["II","IG","IBB"],"beleg":"D"}},
+    {"code":"BD","fr":{"name":"Bangladesh","in":["au Bangladesh"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Bangladés","in":["en Bangladés"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Bangladesh","in":["in Bangladesh"],"quelle":["IT","IG","ISL"],"beleg":"D"}},
+    {"code":"BE","fr":{"name":"Belgique","in":["en Belgique"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Bélgica","in":["en Bélgica"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Belgio","in":["in Belgio"],"quelle":["IT","IG","IEU"],"beleg":"D"}},
+    {"code":"BF","fr":{"name":"Burkina Faso","in":["au Burkina Faso"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Burkina Faso","in":["en Burkina Faso"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Burkina Faso","in":["in Burkina Faso"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"BG","fr":{"name":"Bulgarie","in":["en Bulgarie"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Bulgaria","in":["en Bulgaria"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Bulgaria","in":["in Bulgaria"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"BH","fr":{"name":"Bahreïn","in":["à Bahreïn"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Baréin","in":["en Baréin"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Bahrein","in":["in Bahrein"],"quelle":["IT","IG","IBH"],"beleg":"D"}},
+    {"code":"BI","fr":{"name":"Burundi","in":["au Burundi"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Burundi","in":["en Burundi"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Burundi","in":["in Burundi"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"BJ","fr":{"name":"Bénin","in":["au Bénin"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Benín","in":["en Benín"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Benin","in":["in Benin"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"BL","fr":{"name":"Saint-Barthélemy","in":["à Saint-Barthélemy"],"quelle":["FU","FI"],"beleg":"D"},"es":{"name":"San Bartolomé","in":["en San Bartolomé"],"quelle":["ES","EG"],"beleg":"R"},"it":{"name":"Saint-Barthélemy","in":["a Saint-Barthélemy"],"quelle":["II","IG"],"beleg":"R"}},
+    {"code":"BM","fr":{"name":"Bermudes","in":["aux Bermudes"],"quelle":["FJ","FI"],"beleg":"D"},"es":{"name":"Bermudas","in":["en las Bermudas","en Bermudas"],"quelle":["ES","EF","EA"],"beleg":"RR"},"it":{"name":"Bermuda","in":["alle Bermuda","nelle Bermuda"],"quelle":["II","IP"],"beleg":"DR"}},
+    {"code":"BN","fr":{"name":"Brunei","in":["au Brunei"],"quelle":["FR","FL"],"beleg":"R"},"es":{"name":"Brunéi","in":["en Brunéi"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Brunei","in":["in Brunei"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"BO","fr":{"name":"Bolivie","in":["en Bolivie"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Bolivia","in":["en Bolivia"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Bolivia","in":["in Bolivia"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"BQ","fr":{"name":"Pays-Bas caribéens","in":["aux Pays-Bas caribéens"],"quelle":["FBQ","FL"],"beleg":"D"},"es":{"name":"Caribe neerlandés","in":["en el Caribe neerlandés"],"quelle":["ES","EG","EA"],"beleg":"R"},"it":{"name":"Caraibi Olandesi","in":["nei Caraibi Olandesi"],"quelle":["IP","INL2"],"beleg":"R"}},
+    {"code":"BR","fr":{"name":"Brésil","in":["au Brésil"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Brasil","in":["en Brasil","en el Brasil"],"quelle":["ES","EF","EA"],"beleg":"RR"},"it":{"name":"Brasile","in":["in Brasile"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"BS","fr":{"name":"Bahamas","in":["aux Bahamas"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Bahamas","in":["en las Bahamas","en Bahamas"],"quelle":["ES","EF","EA"],"beleg":"RR"},"it":{"name":"Bahamas","in":["alle Bahamas","nelle Bahamas"],"quelle":["II","IP"],"beleg":"DR"}},
+    {"code":"BT","fr":{"name":"Bhoutan","in":["au Bhoutan"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Bután","in":["en Bután"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Bhutan","in":["in Bhutan"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"BV","fr":{"name":"Île Bouvet","in":["à l’Île Bouvet"],"quelle":["FJ","FI"],"beleg":"R"},"es":{"name":"Isla Bouvet","in":["en la Isla Bouvet"],"quelle":["ES","EA","EF"],"beleg":"R"},"it":{"name":"Isola Bouvet","in":["sull’Isola Bouvet","nell’Isola Bouvet"],"quelle":["II","IIM","IRE"],"beleg":"RR"}},
+    {"code":"BW","fr":{"name":"Botswana","in":["au Botswana"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Botsuana","in":["en Botsuana"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Botswana","in":["in Botswana"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"BY","fr":{"name":"Biélorussie","in":["en Biélorussie","au Bélarus"],"quelle":["FR"],"beleg":"DD"},"es":{"name":"Bielorrusia","in":["en Bielorrusia"],"quelle":["ES","EG"],"beleg":"R"},"it":{"name":"Bielorussia","in":["in Bielorussia"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"BZ","fr":{"name":"Belize","in":["au Belize"],"quelle":["FR","FL"],"beleg":"R"},"es":{"name":"Belice","in":["en Belice"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Belize","in":["in Belize"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"CA","fr":{"name":"Canada","in":["au Canada"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Canadá","in":["en Canadá","en el Canadá"],"quelle":["ES","EF","EA"],"beleg":"RR"},"it":{"name":"Canada","in":["in Canada"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"CC","fr":{"name":"Îles Cocos","in":["aux Îles Cocos"],"quelle":["FI"],"beleg":"R"},"es":{"name":"Islas Cocos","in":["en las Islas Cocos"],"quelle":["ES","EA","EF"],"beleg":"R"},"it":{"name":"Isole Cocos (Keeling)","in":["alle Isole Cocos (Keeling)","nelle Isole Cocos (Keeling)"],"quelle":["II","IP"],"beleg":"RR"}},
+    {"code":"CD","fr":{"name":"Congo-Kinshasa","in":["en République démocratique du Congo","au Congo-Kinshasa"],"quelle":["FR","FC"],"beleg":"DD"},"es":{"name":"República Democrática del Congo","in":["en la República Democrática del Congo","en República Democrática del Congo"],"quelle":["ES","EF","EA"],"beleg":"RR"},"it":{"name":"Congo - Kinshasa","in":["nella Repubblica Democratica del Congo","in Congo-Kinshasa"],"quelle":["ICD","IP","IG"],"beleg":"DR"}},
+    {"code":"CF","fr":{"name":"République centrafricaine","in":["en République centrafricaine","en Centrafrique"],"quelle":["FR"],"beleg":"DD"},"es":{"name":"República Centroafricana","in":["en la República Centroafricana","en República Centroafricana"],"quelle":["ES","EF","EA"],"beleg":"RR"},"it":{"name":"Repubblica Centrafricana","in":["nella Repubblica Centrafricana","in Repubblica Centrafricana"],"quelle":["IP","IT","IG","ICF","ICF2"],"beleg":"DD"}},
+    {"code":"CG","fr":{"name":"Congo-Brazzaville","in":["au Congo-Brazzaville","en République du Congo"],"quelle":["FC","FR","FL"],"beleg":"DR"},"es":{"name":"Congo","in":["en el Congo","en Congo"],"quelle":["ES","EF","EA"],"beleg":"RR"},"it":{"name":"Congo-Brazzaville","in":["in Congo-Brazzaville","nella Repubblica del Congo"],"quelle":["IG","IP","IT"],"beleg":"RR"}},
+    {"code":"CH","fr":{"name":"Suisse","in":["en Suisse"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Suiza","in":["en Suiza"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Svizzera","in":["in Svizzera"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"CI","fr":{"name":"Côte d’Ivoire","in":["en Côte d’Ivoire"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Côte d’Ivoire","in":["en Costa de Marfil","en Côte d’Ivoire"],"quelle":["ES","EC","EF"],"beleg":"DD"},"it":{"name":"Costa d’Avorio","in":["in Costa d’Avorio"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"CK","fr":{"name":"Îles Cook","in":["aux Îles Cook"],"quelle":["FI"],"beleg":"R"},"es":{"name":"Islas Cook","in":["en las Islas Cook"],"quelle":["ES","EF"],"beleg":"R"},"it":{"name":"Isole Cook","in":["alle Isole Cook","nelle Isole Cook"],"quelle":["II","IP","ICK"],"beleg":"DR"}},
+    {"code":"CL","fr":{"name":"Chili","in":["au Chili"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Chile","in":["en Chile"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Cile","in":["in Cile"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"CM","fr":{"name":"Cameroun","in":["au Cameroun"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Camerún","in":["en Camerún","en el Camerún"],"quelle":["ES","EF","EA"],"beleg":"RR"},"it":{"name":"Camerun","in":["in Camerun"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"CN","fr":{"name":"Chine","in":["en Chine"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"China","in":["en China","en la China"],"quelle":["ES","EF","EA"],"beleg":"RR"},"it":{"name":"Cina","in":["in Cina"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"CO","fr":{"name":"Colombie","in":["en Colombie"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Colombia","in":["en Colombia"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Colombia","in":["in Colombia"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"CR","fr":{"name":"Costa Rica","in":["au Costa Rica"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Costa Rica","in":["en Costa Rica"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Costa Rica","in":["in Costa Rica"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"CU","fr":{"name":"Cuba","in":["à Cuba"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Cuba","in":["en Cuba"],"quelle":["ES","EG","EF","ECU"],"beleg":"D"},"it":{"name":"Cuba","in":["a Cuba"],"quelle":["II","IG"],"beleg":"D"}},
+    {"code":"CV","fr":{"name":"Cap-Vert","in":["au Cap-Vert"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Cabo Verde","in":["en Cabo Verde"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Capo Verde","in":["a Capo Verde"],"quelle":["ICV","II"],"beleg":"D"}},
+    {"code":"CW","fr":{"name":"Curaçao","in":["à Curaçao"],"quelle":["FI"],"beleg":"R"},"es":{"name":"Curazao","in":["en Curazao"],"quelle":["ES","EG"],"beleg":"R"},"it":{"name":"Curaçao","in":["a Curaçao"],"quelle":["II","IG"],"beleg":"R"}},
+    {"code":"CX","fr":{"name":"Île Christmas","in":["à l’Île Christmas"],"quelle":["FJ","FI"],"beleg":"R"},"es":{"name":"Isla de Navidad","in":["en la Isla de Navidad"],"quelle":["ES","EA","EF"],"beleg":"R"},"it":{"name":"Isola Christmas","in":["sull’Isola Christmas","nell’Isola Christmas"],"quelle":["II","IIM","IRE"],"beleg":"RR"}},
+    {"code":"CY","fr":{"name":"Chypre","in":["à Chypre"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Chipre","in":["en Chipre"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Cipro","in":["a Cipro"],"quelle":["II","IG"],"beleg":"D"}},
+    {"code":"CZ","fr":{"name":"Tchéquie","in":["en Tchéquie","en République tchèque"],"quelle":["FZ","FR"],"beleg":"DD"},"es":{"name":"Chequia","in":["en Chequia","en la República Checa"],"quelle":["ES","EA","EF"],"beleg":"RR"},"it":{"name":"Cechia","in":["in Cechia","in Repubblica Ceca","nella Repubblica Ceca"],"quelle":["IT","IG","ICZ","ICZ2","IP"],"beleg":"RDD"}},
+    {"code":"DE","fr":{"name":"Allemagne","in":["en Allemagne"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Alemania","in":["en Alemania"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Germania","in":["in Germania"],"quelle":["IT","IG","IEU"],"beleg":"D"}},
+    {"code":"DJ","fr":{"name":"Djibouti","in":["à Djibouti"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Yibuti","in":["en Yibuti"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Gibuti","in":["a Gibuti","in Gibuti"],"quelle":["IDJ","IG","IDJ2"],"beleg":"DD"}},
+    {"code":"DK","fr":{"name":"Danemark","in":["au Danemark"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Dinamarca","in":["en Dinamarca"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Danimarca","in":["in Danimarca"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"DM","fr":{"name":"Dominique","in":["à la Dominique","en Dominique"],"quelle":["FD","FR"],"beleg":"DD"},"es":{"name":"Dominica","in":["en Dominica"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Dominica","in":["a Dominica"],"quelle":["II","IG"],"beleg":"R"}},
+    {"code":"DO","fr":{"name":"République dominicaine","in":["en République dominicaine"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"República Dominicana","in":["en la República Dominicana","en República Dominicana"],"quelle":["ES","EF","EA","ED"],"beleg":"DR"},"it":{"name":"Repubblica Dominicana","in":["nella Repubblica Dominicana","in Repubblica Dominicana"],"quelle":["IP","IT","IG","IDO"],"beleg":"DD"}},
+    {"code":"DZ","fr":{"name":"Algérie","in":["en Algérie"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Argelia","in":["en Argelia"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Algeria","in":["in Algeria"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"EC","fr":{"name":"Équateur","in":["en Équateur"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Ecuador","in":["en Ecuador","en el Ecuador"],"quelle":["ES","EF","EA"],"beleg":"RR"},"it":{"name":"Ecuador","in":["in Ecuador"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"EE","fr":{"name":"Estonie","in":["en Estonie"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Estonia","in":["en Estonia"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Estonia","in":["in Estonia"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"EG","fr":{"name":"Égypte","in":["en Égypte"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Egipto","in":["en Egipto"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Egitto","in":["in Egitto"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"EH","fr":{"name":"Sahara occidental","in":["au Sahara occidental"],"quelle":["FL"],"beleg":"R"},"es":{"name":"Sáhara Occidental","in":["en el Sáhara Occidental"],"quelle":["ES","EG","EA"],"beleg":"R"},"it":{"name":"Sahara Occidentale","in":["nel Sahara Occidentale"],"quelle":["IP"],"beleg":"R"}},
+    {"code":"ER","fr":{"name":"Érythrée","in":["en Érythrée"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Eritrea","in":["en Eritrea"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Eritrea","in":["in Eritrea"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"ES","fr":{"name":"Espagne","in":["en Espagne"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"España","in":["en España"],"quelle":["ES","EG","EF"],"beleg":"D"},"it":{"name":"Spagna","in":["in Spagna"],"quelle":["IT","IG","IEU"],"beleg":"D"}},
+    {"code":"ET","fr":{"name":"Éthiopie","in":["en Éthiopie"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Etiopía","in":["en Etiopía"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Etiopia","in":["in Etiopia"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"FI","fr":{"name":"Finlande","in":["en Finlande"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Finlandia","in":["en Finlandia"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Finlandia","in":["in Finlandia"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"FJ","fr":{"name":"Fidji","in":["aux Fidji"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Fiyi","in":["en Fiyi","en las Fiyi"],"quelle":["ES","EF","EA"],"beleg":"RR"},"it":{"name":"Figi","in":["alle Figi","nelle Isole Figi"],"quelle":["II","IOC"],"beleg":"RD"}},
+    {"code":"FK","fr":{"name":"Îles Malouines","in":["aux Îles Malouines"],"quelle":["FI"],"beleg":"R"},"es":{"name":"Islas Malvinas","in":["en las Islas Malvinas"],"quelle":["ES","EA","EF"],"beleg":"R"},"it":{"name":"Isole Falkland","in":["alle Isole Falkland","nelle Isole Falkland"],"quelle":["II","IP"],"beleg":"RR"}},
+    {"code":"FM","fr":{"name":"Micronésie","in":["en Micronésie"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Micronesia","in":["en Micronesia"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Micronesia","in":["in Micronesia"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"FO","fr":{"name":"Îles Féroé","in":["aux Îles Féroé"],"quelle":["FN","FI"],"beleg":"D"},"es":{"name":"Islas Feroe","in":["en las Islas Feroe"],"quelle":["ES","EA","EF"],"beleg":"R"},"it":{"name":"Isole Fær Øer","in":["alle Isole Fær Øer","nelle Isole Fær Øer"],"quelle":["II","IP"],"beleg":"RR"}},
+    {"code":"FR","fr":{"name":"France","in":["en France"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Francia","in":["en Francia"],"quelle":["ES","EG","EF","EFR"],"beleg":"D"},"it":{"name":"Francia","in":["in Francia"],"quelle":["IT","IG","IEU"],"beleg":"D"}},
+    {"code":"GA","fr":{"name":"Gabon","in":["au Gabon"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Gabón","in":["en Gabón","en el Gabón"],"quelle":["ES","EF","EA"],"beleg":"RR"},"it":{"name":"Gabon","in":["in Gabon"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"GB","fr":{"name":"Royaume-Uni","in":["au Royaume-Uni"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Reino Unido","in":["en el Reino Unido","en Reino Unido"],"quelle":["ES","EA","EF","EUK"],"beleg":"DD"},"it":{"name":"Regno Unito","in":["nel Regno Unito"],"quelle":["IG","IP","IEU"],"beleg":"D"}},
+    {"code":"GD","fr":{"name":"Grenade","in":["à la Grenade","en Grenade"],"quelle":["FG","FR"],"beleg":"DD"},"es":{"name":"Granada","in":["en Granada"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Grenada","in":["a Grenada"],"quelle":["II","IG"],"beleg":"R"}},
+    {"code":"GE","fr":{"name":"Géorgie","in":["en Géorgie"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Georgia","in":["en Georgia"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Georgia","in":["in Georgia"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"GF","fr":{"name":"Guyane française","in":["en Guyane","en Guyane française"],"quelle":["FM","FL"],"beleg":"DR"},"es":{"name":"Guayana Francesa","in":["en la Guayana Francesa","en Guayana Francesa"],"quelle":["ES","EG"],"beleg":"RR"},"it":{"name":"Guyana Francese","in":["in Guyana Francese"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"GG","fr":{"name":"Guernesey","in":["à Guernesey"],"quelle":["FI"],"beleg":"R"},"es":{"name":"Guernesey","in":["en Guernesey"],"quelle":["ES","EG"],"beleg":"R"},"it":{"name":"Guernsey","in":["a Guernsey"],"quelle":["II","IG"],"beleg":"R"}},
+    {"code":"GH","fr":{"name":"Ghana","in":["au Ghana"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Ghana","in":["en Ghana"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Ghana","in":["in Ghana"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"GI","fr":{"name":"Gibraltar","in":["à Gibraltar"],"quelle":["FI","FL"],"beleg":"R"},"es":{"name":"Gibraltar","in":["en Gibraltar"],"quelle":["ES","EG"],"beleg":"R"},"it":{"name":"Gibilterra","in":["a Gibilterra"],"quelle":["IG","II"],"beleg":"R"}},
+    {"code":"GL","fr":{"name":"Groenland","in":["au Groenland"],"quelle":["FN"],"beleg":"D"},"es":{"name":"Groenlandia","in":["en Groenlandia"],"quelle":["ES","EG"],"beleg":"R"},"it":{"name":"Groenlandia","in":["in Groenlandia"],"quelle":["II","IG"],"beleg":"R"}},
+    {"code":"GM","fr":{"name":"Gambie","in":["en Gambie"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Gambia","in":["en Gambia"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Gambia","in":["in Gambia"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"GN","fr":{"name":"Guinée","in":["en Guinée"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Guinea","in":["en Guinea","en la Guinea"],"quelle":["ES","EF","EA"],"beleg":"RR"},"it":{"name":"Guinea","in":["in Guinea"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"GP","fr":{"name":"Guadeloupe","in":["en Guadeloupe","à la Guadeloupe"],"quelle":["FM","FI"],"beleg":"DD"},"es":{"name":"Guadalupe","in":["en Guadalupe"],"quelle":["ES","EG"],"beleg":"R"},"it":{"name":"Guadalupa","in":["in Guadalupa"],"quelle":["II","IG","IGP"],"beleg":"D"}},
+    {"code":"GQ","fr":{"name":"Guinée équatoriale","in":["en Guinée équatoriale"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Guinea Ecuatorial","in":["en Guinea Ecuatorial","en la Guinea Ecuatorial"],"quelle":["ES","EF","EA"],"beleg":"RR"},"it":{"name":"Guinea Equatoriale","in":["in Guinea Equatoriale"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"GR","fr":{"name":"Grèce","in":["en Grèce"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Grecia","in":["en Grecia"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Grecia","in":["in Grecia"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"GS","fr":{"name":"Géorgie du Sud-et-les Îles Sandwich du Sud","in":["en Géorgie du Sud et aux îles Sandwich du Sud"],"quelle":["FSG","FI","FL"],"beleg":"R"},"es":{"name":"Islas Georgia del Sur y Sandwich del Sur","in":["en las Islas Georgia del Sur y Sandwich del Sur"],"quelle":["ES","EA","EF"],"beleg":"R"},"it":{"name":"Georgia del Sud e Sandwich Australi","in":["nella Georgia del Sud e nelle isole Sandwich Australi"],"quelle":["II","IP"],"beleg":"R"}},
+    {"code":"GT","fr":{"name":"Guatemala","in":["au Guatemala"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Guatemala","in":["en Guatemala"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Guatemala","in":["in Guatemala"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"GU","fr":{"name":"Guam","in":["à Guam"],"quelle":["FI"],"beleg":"R"},"es":{"name":"Guam","in":["en Guam"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Guam","in":["a Guam"],"quelle":["II","IG"],"beleg":"R"}},
+    {"code":"GW","fr":{"name":"Guinée-Bissau","in":["en Guinée-Bissau"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Guinea-Bisáu","in":["en Guinea-Bisáu"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Guinea-Bissau","in":["in Guinea-Bissau"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"GY","fr":{"name":"Guyana","in":["au Guyana"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Guyana","in":["en Guyana"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Guyana","in":["in Guyana"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"HK","fr":{"name":"R.A.S. chinoise de Hong Kong","in":["à Hong Kong","dans la R.A.S. chinoise de Hong Kong"],"quelle":["FH","FL"],"beleg":"DR"},"es":{"name":"RAE de Hong Kong (China)","in":["en Hong Kong","en la RAE de Hong Kong (China)"],"quelle":["ES","EA"],"beleg":"RR"},"it":{"name":"RAS di Hong Kong","in":["a Hong Kong","nella RAS di Hong Kong"],"quelle":["IHK","IP","IG"],"beleg":"DR"}},
+    {"code":"HM","fr":{"name":"Îles Heard-et-MacDonald","in":["aux Îles Heard-et-MacDonald"],"quelle":["FI"],"beleg":"R"},"es":{"name":"Islas Heard y McDonald","in":["en las Islas Heard y McDonald"],"quelle":["ES","EA","EF"],"beleg":"R"},"it":{"name":"Isole Heard e McDonald","in":["alle Isole Heard e McDonald","nelle Isole Heard e McDonald"],"quelle":["II","IP"],"beleg":"RR"}},
+    {"code":"HN","fr":{"name":"Honduras","in":["au Honduras"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Honduras","in":["en Honduras"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Honduras","in":["in Honduras"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"HR","fr":{"name":"Croatie","in":["en Croatie"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Croacia","in":["en Croacia"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Croazia","in":["in Croazia"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"HT","fr":{"name":"Haïti","in":["en Haïti","à Haïti"],"quelle":["FR","FI","FHT"],"beleg":"DR"},"es":{"name":"Haití","in":["en Haití"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Haiti","in":["ad Haiti","a Haiti"],"quelle":["IHT","II","IP"],"beleg":"DD"}},
+    {"code":"HU","fr":{"name":"Hongrie","in":["en Hongrie"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Hungría","in":["en Hungría"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Ungheria","in":["in Ungheria"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"ID","fr":{"name":"Indonésie","in":["en Indonésie"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Indonesia","in":["en Indonesia"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Indonesia","in":["in Indonesia"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"IE","fr":{"name":"Irlande","in":["en Irlande"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Irlanda","in":["en Irlanda"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Irlanda","in":["in Irlanda"],"quelle":["II","IG"],"beleg":"R"}},
+    {"code":"IL","fr":{"name":"Israël","in":["en Israël"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Israel","in":["en Israel"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Israele","in":["in Israele"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"IM","fr":{"name":"Île de Man","in":["à l’Île de Man","sur l’Île de Man"],"quelle":["FJ","FI"],"beleg":"DR"},"es":{"name":"Isla de Man","in":["en la Isla de Man"],"quelle":["ES","EA","EF"],"beleg":"R"},"it":{"name":"Isola di Man","in":["sull’Isola di Man","nell’Isola di Man"],"quelle":["II","IIM","IRE"],"beleg":"RD"}},
+    {"code":"IN","fr":{"name":"Inde","in":["en Inde"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"India","in":["en la India","en India"],"quelle":["ES","EF","EA","EIN"],"beleg":"DR"},"it":{"name":"India","in":["in India"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"IO","fr":{"name":"Territoire britannique de l’océan Indien","in":["dans le Territoire britannique de l’océan Indien"],"quelle":["FB"],"beleg":"D"},"es":{"name":"Territorio Británico del Océano Índico","in":["en el Territorio Británico del Océano Índico"],"quelle":["ES","EG","EA"],"beleg":"R"},"it":{"name":"Territorio Britannico dell’Oceano Indiano","in":["nel Territorio Britannico dell’Oceano Indiano"],"quelle":["IP"],"beleg":"R"}},
+    {"code":"IQ","fr":{"name":"Irak","in":["en Irak"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Irak","in":["en Irak"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Iraq","in":["in Iraq"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"IR","fr":{"name":"Iran","in":["en Iran"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Irán","in":["en Irán"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Iran","in":["in Iran"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"IS","fr":{"name":"Islande","in":["en Islande"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Islandia","in":["en Islandia"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Islanda","in":["in Islanda"],"quelle":["II","IG"],"beleg":"D"}},
+    {"code":"IT","fr":{"name":"Italie","in":["en Italie"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Italia","in":["en Italia"],"quelle":["ES","EG","EF","EIT"],"beleg":"D"},"it":{"name":"Italia","in":["in Italia"],"quelle":["IT","IG"],"beleg":"D"}},
+    {"code":"JE","fr":{"name":"Jersey","in":["à Jersey"],"quelle":["FI"],"beleg":"D"},"es":{"name":"Jersey","in":["en Jersey"],"quelle":["ES","EG"],"beleg":"R"},"it":{"name":"Jersey","in":["a Jersey"],"quelle":["II","IG"],"beleg":"R"}},
+    {"code":"JM","fr":{"name":"Jamaïque","in":["en Jamaïque"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Jamaica","in":["en Jamaica"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Giamaica","in":["in Giamaica"],"quelle":["II","IG"],"beleg":"D"}},
+    {"code":"JO","fr":{"name":"Jordanie","in":["en Jordanie"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Jordania","in":["en Jordania"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Giordania","in":["in Giordania"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"JP","fr":{"name":"Japon","in":["au Japon"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Japón","in":["en Japón","en el Japón"],"quelle":["ES","EF","EA"],"beleg":"RR"},"it":{"name":"Giappone","in":["in Giappone"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"KE","fr":{"name":"Kenya","in":["au Kenya"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Kenia","in":["en Kenia"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Kenya","in":["in Kenya"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"KG","fr":{"name":"Kirghizstan","in":["au Kirghizstan"],"quelle":["FK","FR"],"beleg":"D"},"es":{"name":"Kirguistán","in":["en Kirguistán"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Kirghizistan","in":["in Kirghizistan"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"KH","fr":{"name":"Cambodge","in":["au Cambodge"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Camboya","in":["en Camboya"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Cambogia","in":["in Cambogia"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"KI","fr":{"name":"Kiribati","in":["aux Kiribati","à Kiribati"],"quelle":["FX","FR"],"beleg":"DD"},"es":{"name":"Kiribati","in":["en Kiribati"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Kiribati","in":["a Kiribati","alle Kiribati"],"quelle":["IK","II"],"beleg":"DR"}},
+    {"code":"KM","fr":{"name":"Comores","in":["aux Comores"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Comoras","in":["en las Comoras","en Comoras"],"quelle":["ES","EF","EA"],"beleg":"RR"},"it":{"name":"Comore","in":["alle Comore","nelle Comore"],"quelle":["II","IP"],"beleg":"DR"}},
+    {"code":"KN","fr":{"name":"Saint-Christophe-et-Niévès","in":["à Saint-Christophe-et-Niévès"],"quelle":["FR","FL","FKN"],"beleg":"D"},"es":{"name":"San Cristóbal y Nieves","in":["en San Cristóbal y Nieves"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Saint Kitts e Nevis","in":["a Saint Kitts e Nevis"],"quelle":["II","IG"],"beleg":"R"}},
+    {"code":"KP","fr":{"name":"Corée du Nord","in":["en Corée du Nord"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Corea del Norte","in":["en Corea del Norte"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Corea del Nord","in":["in Corea del Nord"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"KR","fr":{"name":"Corée du Sud","in":["en Corée du Sud"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Corea del Sur","in":["en Corea del Sur"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Corea del Sud","in":["in Corea del Sud"],"quelle":["IT","IG","IIF"],"beleg":"D"}},
+    {"code":"KW","fr":{"name":"Koweït","in":["au Koweït"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Kuwait","in":["en Kuwait"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Kuwait","in":["in Kuwait"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"KY","fr":{"name":"Îles Caïmans","in":["aux Îles Caïmans"],"quelle":["FI"],"beleg":"R"},"es":{"name":"Islas Caimán","in":["en las Islas Caimán"],"quelle":["ES","EF"],"beleg":"R"},"it":{"name":"Isole Cayman","in":["alle Isole Cayman","nelle Isole Cayman"],"quelle":["II","IP"],"beleg":"DR"}},
+    {"code":"KZ","fr":{"name":"Kazakhstan","in":["au Kazakhstan"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Kazajistán","in":["en Kazajistán"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Kazakistan","in":["in Kazakistan"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"LA","fr":{"name":"Laos","in":["au Laos"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Laos","in":["en Laos"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Laos","in":["in Laos"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"LB","fr":{"name":"Liban","in":["au Liban"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Líbano","in":["en el Líbano","en Líbano"],"quelle":["ES","EF","EA"],"beleg":"RR"},"it":{"name":"Libano","in":["in Libano"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"LC","fr":{"name":"Sainte-Lucie","in":["à Sainte-Lucie"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Santa Lucía","in":["en Santa Lucía"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Saint Lucia","in":["a Saint Lucia"],"quelle":["II","IG","IBB"],"beleg":"D"}},
+    {"code":"LI","fr":{"name":"Liechtenstein","in":["au Liechtenstein"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Liechtenstein","in":["en Liechtenstein"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Liechtenstein","in":["in Liechtenstein","nel Liechtenstein"],"quelle":["IG","IP","ILI","ILI2"],"beleg":"DD"}},
+    {"code":"LK","fr":{"name":"Sri Lanka","in":["au Sri Lanka"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Sri Lanka","in":["en Sri Lanka"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Sri Lanka","in":["in Sri Lanka"],"quelle":["IT","IG","ISL"],"beleg":"D"}},
+    {"code":"LR","fr":{"name":"Liberia","in":["au Liberia"],"quelle":["FR","FL"],"beleg":"R"},"es":{"name":"Liberia","in":["en Liberia"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Liberia","in":["in Liberia"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"LS","fr":{"name":"Lesotho","in":["au Lesotho"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Lesoto","in":["en Lesoto"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Lesotho","in":["in Lesotho"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"LT","fr":{"name":"Lituanie","in":["en Lituanie"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Lituania","in":["en Lituania"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Lituania","in":["in Lituania"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"LU","fr":{"name":"Luxembourg","in":["au Luxembourg"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Luxemburgo","in":["en Luxemburgo"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Lussemburgo","in":["in Lussemburgo","nel Lussemburgo"],"quelle":["ILU2","ILU3"],"beleg":"DD"}},
+    {"code":"LV","fr":{"name":"Lettonie","in":["en Lettonie"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Letonia","in":["en Letonia"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Lettonia","in":["in Lettonia"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"LY","fr":{"name":"Libye","in":["en Libye"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Libia","in":["en Libia"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Libia","in":["in Libia"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"MA","fr":{"name":"Maroc","in":["au Maroc"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Marruecos","in":["en Marruecos"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Marocco","in":["in Marocco"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"MC","fr":{"name":"Monaco","in":["à Monaco"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Mónaco","in":["en Mónaco"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Monaco","in":["a Monaco","nel Principato di Monaco"],"quelle":["ICO","IG"],"beleg":"DD"}},
+    {"code":"MD","fr":{"name":"Moldavie","in":["en Moldavie"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Moldavia","in":["en Moldavia"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Moldavia","in":["in Moldavia"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"ME","fr":{"name":"Monténégro","in":["au Monténégro"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Montenegro","in":["en Montenegro"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Montenegro","in":["in Montenegro"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"MF","fr":{"name":"Saint-Martin","in":["à Saint-Martin"],"quelle":["FU","FI"],"beleg":"D"},"es":{"name":"San Martín","in":["en San Martín"],"quelle":["ES","EG"],"beleg":"R"},"it":{"name":"Saint Martin","in":["a Saint Martin"],"quelle":["II","IG"],"beleg":"R"}},
+    {"code":"MG","fr":{"name":"Madagascar","in":["à Madagascar"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Madagascar","in":["en Madagascar"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Madagascar","in":["in Madagascar"],"quelle":["II","IG"],"beleg":"D"}},
+    {"code":"MH","fr":{"name":"Îles Marshall","in":["aux Îles Marshall"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Islas Marshall","in":["en las Islas Marshall"],"quelle":["ES","EF"],"beleg":"R"},"it":{"name":"Isole Marshall","in":["alle Isole Marshall","nelle Isole Marshall"],"quelle":["II","IP"],"beleg":"RD"}},
+    {"code":"MK","fr":{"name":"Macédoine du Nord","in":["en Macédoine du Nord"],"quelle":["FR","FL","FMT"],"beleg":"D"},"es":{"name":"Macedonia del Norte","in":["en Macedonia del Norte"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Macedonia del Nord","in":["in Macedonia del Nord"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"ML","fr":{"name":"Mali","in":["au Mali"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Mali","in":["en Mali"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Mali","in":["in Mali"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"MM","fr":{"name":"Myanmar (Birmanie)","in":["au Myanmar","en Birmanie"],"quelle":["FR"],"beleg":"DD"},"es":{"name":"Myanmar (Birmania)","in":["en Birmania","en Myanmar"],"quelle":["ES","EF"],"beleg":"RR"},"it":{"name":"Myanmar (Birmania)","in":["in Myanmar","in Birmania"],"quelle":["IT","IG"],"beleg":"RR"}},
+    {"code":"MN","fr":{"name":"Mongolie","in":["en Mongolie"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Mongolia","in":["en Mongolia"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Mongolia","in":["in Mongolia"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"MO","fr":{"name":"R.A.S. chinoise de Macao","in":["à Macao","dans la R.A.S. chinoise de Macao"],"quelle":["FH","FL"],"beleg":"DR"},"es":{"name":"RAE de Macao (China)","in":["en Macao","en la RAE de Macao (China)"],"quelle":["ES","EA"],"beleg":"RR"},"it":{"name":"RAS di Macao","in":["a Macao","nella RAS di Macao"],"quelle":["IMO","IP","IG"],"beleg":"DR"}},
+    {"code":"MP","fr":{"name":"Îles Mariannes du Nord","in":["aux Îles Mariannes du Nord"],"quelle":["FI"],"beleg":"R"},"es":{"name":"Islas Marianas del Norte","in":["en las Islas Marianas del Norte"],"quelle":["ES","EA","EF"],"beleg":"R"},"it":{"name":"Isole Marianne Settentrionali","in":["alle Isole Marianne Settentrionali","nelle Isole Marianne Settentrionali"],"quelle":["II","IP"],"beleg":"RR"}},
+    {"code":"MQ","fr":{"name":"Martinique","in":["en Martinique","à la Martinique"],"quelle":["FM","FI"],"beleg":"DD"},"es":{"name":"Martinica","in":["en Martinica"],"quelle":["ES","EG"],"beleg":"R"},"it":{"name":"Martinica","in":["in Martinica"],"quelle":["II","IG","IMQ"],"beleg":"D"}},
+    {"code":"MR","fr":{"name":"Mauritanie","in":["en Mauritanie"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Mauritania","in":["en Mauritania"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Mauritania","in":["in Mauritania"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"MS","fr":{"name":"Montserrat","in":["à Montserrat"],"quelle":["FI"],"beleg":"R"},"es":{"name":"Montserrat","in":["en Montserrat"],"quelle":["ES","EG"],"beleg":"R"},"it":{"name":"Montserrat","in":["a Montserrat"],"quelle":["II","IG"],"beleg":"R"}},
+    {"code":"MT","fr":{"name":"Malte","in":["à Malte"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Malta","in":["en Malta"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Malta","in":["a Malta"],"quelle":["II","IM","IG"],"beleg":"D"}},
+    {"code":"MU","fr":{"name":"Maurice","in":["à Maurice"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Mauricio","in":["en Mauricio"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Mauritius","in":["a Mauritius","alle Mauritius"],"quelle":["II","IMU","IMU2"],"beleg":"DD"}},
+    {"code":"MV","fr":{"name":"Maldives","in":["aux Maldives"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Maldivas","in":["en las Maldivas","en Maldivas"],"quelle":["ES","EF","EA"],"beleg":"RR"},"it":{"name":"Maldive","in":["alle Maldive","nelle Maldive"],"quelle":["II","IP"],"beleg":"DD"}},
+    {"code":"MW","fr":{"name":"Malawi","in":["au Malawi"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Malaui","in":["en Malaui"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Malawi","in":["in Malawi"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"MX","fr":{"name":"Mexique","in":["au Mexique"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"México","in":["en México"],"quelle":["ES","EG","EF"],"beleg":"D"},"it":{"name":"Messico","in":["in Messico"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"MY","fr":{"name":"Malaisie","in":["en Malaisie"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Malasia","in":["en Malasia"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Malaysia","in":["in Malaysia"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"MZ","fr":{"name":"Mozambique","in":["au Mozambique"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Mozambique","in":["en Mozambique"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Mozambico","in":["in Mozambico"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"NA","fr":{"name":"Namibie","in":["en Namibie"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Namibia","in":["en Namibia"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Namibia","in":["in Namibia"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"NC","fr":{"name":"Nouvelle-Calédonie","in":["en Nouvelle-Calédonie"],"quelle":["FU","FI"],"beleg":"D"},"es":{"name":"Nueva Caledonia","in":["en Nueva Caledonia"],"quelle":["ES","EG"],"beleg":"R"},"it":{"name":"Nuova Caledonia","in":["in Nuova Caledonia"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"NE","fr":{"name":"Niger","in":["au Niger"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Níger","in":["en Níger"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Niger","in":["in Niger"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"NF","fr":{"name":"Île Norfolk","in":["à l’Île Norfolk"],"quelle":["FJ","FI"],"beleg":"R"},"es":{"name":"Isla Norfolk","in":["en la Isla Norfolk"],"quelle":["ES","EA","EF"],"beleg":"R"},"it":{"name":"Isola Norfolk","in":["sull’Isola Norfolk","nell’Isola Norfolk"],"quelle":["II","IIM","IRE"],"beleg":"RR"}},
+    {"code":"NG","fr":{"name":"Nigeria","in":["au Nigeria"],"quelle":["FR","FL"],"beleg":"R"},"es":{"name":"Nigeria","in":["en Nigeria"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Nigeria","in":["in Nigeria"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"NI","fr":{"name":"Nicaragua","in":["au Nicaragua"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Nicaragua","in":["en Nicaragua"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Nicaragua","in":["in Nicaragua"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"NL","fr":{"name":"Pays-Bas","in":["aux Pays-Bas"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Países Bajos","in":["en los Países Bajos","en Países Bajos"],"quelle":["ES","EF","EA","EN"],"beleg":"DR"},"it":{"name":"Paesi Bassi","in":["nei Paesi Bassi"],"quelle":["IP","INL","INL2"],"beleg":"D"}},
+    {"code":"NO","fr":{"name":"Norvège","in":["en Norvège"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Noruega","in":["en Noruega"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Norvegia","in":["in Norvegia"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"NP","fr":{"name":"Népal","in":["au Népal"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Nepal","in":["en Nepal"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Nepal","in":["in Nepal"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"NR","fr":{"name":"Nauru","in":["à Nauru"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Nauru","in":["en Nauru"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Nauru","in":["a Nauru"],"quelle":["II","IG","IOC"],"beleg":"D"}},
+    {"code":"NU","fr":{"name":"Niue","in":["à Niue","à Nioué"],"quelle":["FTK","FI"],"beleg":"RR"},"es":{"name":"Niue","in":["en Niue"],"quelle":["ES","EG"],"beleg":"R"},"it":{"name":"Niue","in":["a Niue"],"quelle":["II","IG"],"beleg":"R"}},
+    {"code":"NZ","fr":{"name":"Nouvelle-Zélande","in":["en Nouvelle-Zélande"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Nueva Zelanda","in":["en Nueva Zelanda"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Nuova Zelanda","in":["in Nuova Zelanda"],"quelle":["IT","IG","IAU"],"beleg":"D"}},
+    {"code":"OM","fr":{"name":"Oman","in":["à Oman"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Omán","in":["en Omán"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Oman","in":["in Oman"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"PA","fr":{"name":"Panama","in":["au Panama"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Panamá","in":["en Panamá"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Panama","in":["in Panama"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"PE","fr":{"name":"Pérou","in":["au Pérou"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Perú","in":["en Perú","en el Perú"],"quelle":["ES","EF","EA"],"beleg":"RR"},"it":{"name":"Perù","in":["in Perù"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"PF","fr":{"name":"Polynésie française","in":["en Polynésie française"],"quelle":["FU","FI"],"beleg":"D"},"es":{"name":"Polinesia Francesa","in":["en la Polinesia Francesa","en Polinesia Francesa"],"quelle":["ES","EG"],"beleg":"RR"},"it":{"name":"Polinesia Francese","in":["in Polinesia Francese"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"PG","fr":{"name":"Papouasie-Nouvelle-Guinée","in":["en Papouasie-Nouvelle-Guinée"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Papúa Nueva Guinea","in":["en Papúa Nueva Guinea"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Papua Nuova Guinea","in":["in Papua Nuova Guinea"],"quelle":["IT","IG","IOC"],"beleg":"D"}},
+    {"code":"PH","fr":{"name":"Philippines","in":["aux Philippines"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Filipinas","in":["en Filipinas","en las Filipinas"],"quelle":["ES","EF","EA"],"beleg":"RR"},"it":{"name":"Filippine","in":["nelle Filippine"],"quelle":["II","IG","IP"],"beleg":"D"}},
+    {"code":"PK","fr":{"name":"Pakistan","in":["au Pakistan"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Pakistán","in":["en Pakistán","en el Pakistán"],"quelle":["ES","EF","EA"],"beleg":"RR"},"it":{"name":"Pakistan","in":["in Pakistan"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"PL","fr":{"name":"Pologne","in":["en Pologne"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Polonia","in":["en Polonia"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Polonia","in":["in Polonia"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"PM","fr":{"name":"Saint-Pierre-et-Miquelon","in":["à Saint-Pierre-et-Miquelon"],"quelle":["FU","FI"],"beleg":"D"},"es":{"name":"San Pedro y Miquelón","in":["en San Pedro y Miquelón"],"quelle":["ES","EG"],"beleg":"R"},"it":{"name":"Saint-Pierre e Miquelon","in":["a Saint-Pierre e Miquelon"],"quelle":["II","IG"],"beleg":"R"}},
+    {"code":"PN","fr":{"name":"Îles Pitcairn","in":["aux Îles Pitcairn"],"quelle":["FI"],"beleg":"R"},"es":{"name":"Islas Pitcairn","in":["en las Islas Pitcairn"],"quelle":["ES","EA","EF"],"beleg":"R"},"it":{"name":"Isole Pitcairn","in":["alle Isole Pitcairn","nelle Isole Pitcairn"],"quelle":["II","IP"],"beleg":"RR"}},
+    {"code":"PR","fr":{"name":"Porto Rico","in":["à Porto Rico"],"quelle":["FP","FI"],"beleg":"D"},"es":{"name":"Puerto Rico","in":["en Puerto Rico"],"quelle":["ES","EF"],"beleg":"R"},"it":{"name":"Portorico","in":["a Portorico"],"quelle":["II","IG"],"beleg":"R"}},
+    {"code":"PS","fr":{"name":"Territoires palestiniens","in":["dans les Territoires palestiniens","en Palestine"],"quelle":["FRS","FL"],"beleg":"DR"},"es":{"name":"Territorios Palestinos","in":["en los Territorios Palestinos","en Palestina"],"quelle":["ES","EA","EG"],"beleg":"RR"},"it":{"name":"Territori Palestinesi","in":["nei Territori Palestinesi","in Palestina"],"quelle":["IP","IT","IG"],"beleg":"RR"}},
+    {"code":"PT","fr":{"name":"Portugal","in":["au Portugal"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Portugal","in":["en Portugal"],"quelle":["ES","EG","EF","EPT"],"beleg":"D"},"it":{"name":"Portogallo","in":["in Portogallo"],"quelle":["IT","IG","IPT"],"beleg":"D"}},
+    {"code":"PW","fr":{"name":"Palaos","in":["aux Palaos"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Palaos","in":["en Palaos"],"quelle":["ES","EF"],"beleg":"R"},"it":{"name":"Palau","in":["a Palau"],"quelle":["II","IG"],"beleg":"R"}},
+    {"code":"PY","fr":{"name":"Paraguay","in":["au Paraguay"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Paraguay","in":["en Paraguay","en el Paraguay"],"quelle":["ES","EF","EA"],"beleg":"RR"},"it":{"name":"Paraguay","in":["in Paraguay"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"QA","fr":{"name":"Qatar","in":["au Qatar"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Catar","in":["en Catar"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Qatar","in":["in Qatar"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"RE","fr":{"name":"La Réunion","in":["à La Réunion"],"quelle":["FM","FI"],"beleg":"D"},"es":{"name":"Reunión","in":["en Reunión"],"quelle":["ES","EG"],"beleg":"R"},"it":{"name":"Riunione","in":["sull’isola della Riunione"],"quelle":["IRE","II"],"beleg":"D"}},
+    {"code":"RO","fr":{"name":"Roumanie","in":["en Roumanie"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Rumanía","in":["en Rumanía"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Romania","in":["in Romania"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"RS","fr":{"name":"Serbie","in":["en Serbie"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Serbia","in":["en Serbia"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Serbia","in":["in Serbia"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"RU","fr":{"name":"Russie","in":["en Russie"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Rusia","in":["en Rusia"],"quelle":["ES","EG"],"beleg":"R"},"it":{"name":"Russia","in":["in Russia"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"RW","fr":{"name":"Rwanda","in":["au Rwanda"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Ruanda","in":["en Ruanda"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Ruanda","in":["in Ruanda"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"SA","fr":{"name":"Arabie saoudite","in":["en Arabie saoudite"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Arabia Saudí","in":["en Arabia Saudí"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Arabia Saudita","in":["in Arabia Saudita"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"SB","fr":{"name":"Îles Salomon","in":["aux Îles Salomon"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Islas Salomón","in":["en las Islas Salomón"],"quelle":["ES","EF"],"beleg":"R"},"it":{"name":"Isole Salomone","in":["alle Isole Salomone","nelle Isole Salomone"],"quelle":["II","IP","IOC"],"beleg":"RD"}},
+    {"code":"SC","fr":{"name":"Seychelles","in":["aux Seychelles"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Seychelles","in":["en las Seychelles","en Seychelles"],"quelle":["ES","EF","EA"],"beleg":"RR"},"it":{"name":"Seychelles","in":["alle Seychelles","nelle Seychelles"],"quelle":["II","IP"],"beleg":"DR"}},
+    {"code":"SD","fr":{"name":"Soudan","in":["au Soudan"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Sudán","in":["en Sudán","en el Sudán"],"quelle":["ES","EF","EA"],"beleg":"RR"},"it":{"name":"Sudan","in":["in Sudan"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"SE","fr":{"name":"Suède","in":["en Suède"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Suecia","in":["en Suecia"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Svezia","in":["in Svezia"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"SG","fr":{"name":"Singapour","in":["à Singapour"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Singapur","in":["en Singapur"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Singapore","in":["a Singapore"],"quelle":["ISG","IP"],"beleg":"D"}},
+    {"code":"SH","fr":{"name":"Sainte-Hélène","in":["à Sainte-Hélène"],"quelle":["FI"],"beleg":"R"},"es":{"name":"Santa Elena","in":["en Santa Elena"],"quelle":["ES","EG"],"beleg":"R"},"it":{"name":"Sant’Elena","in":["a Sant’Elena"],"quelle":["II","IG"],"beleg":"R"}},
+    {"code":"SI","fr":{"name":"Slovénie","in":["en Slovénie"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Eslovenia","in":["en Eslovenia"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Slovenia","in":["in Slovenia"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"SJ","fr":{"name":"Svalbard et Jan Mayen","in":["au Svalbard et à Jan Mayen"],"quelle":["FSJ","FI"],"beleg":"D"},"es":{"name":"Svalbard y Jan Mayen","in":["en Svalbard y Jan Mayen"],"quelle":["ES","EG"],"beleg":"R"},"it":{"name":"Svalbard e Jan Mayen","in":["alle Svalbard e a Jan Mayen"],"quelle":["ISJ","II"],"beleg":"R"}},
+    {"code":"SK","fr":{"name":"Slovaquie","in":["en Slovaquie"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Eslovaquia","in":["en Eslovaquia"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Slovacchia","in":["in Slovacchia"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"SL","fr":{"name":"Sierra Leone","in":["en Sierra Leone"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Sierra Leona","in":["en Sierra Leona"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Sierra Leone","in":["in Sierra Leone"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"SM","fr":{"name":"Saint-Marin","in":["à Saint-Marin"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"San Marino","in":["en San Marino"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"San Marino","in":["a San Marino"],"quelle":["IS","IG"],"beleg":"D"}},
+    {"code":"SN","fr":{"name":"Sénégal","in":["au Sénégal"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Senegal","in":["en Senegal","en el Senegal"],"quelle":["ES","EF","EA"],"beleg":"RR"},"it":{"name":"Senegal","in":["in Senegal"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"SO","fr":{"name":"Somalie","in":["en Somalie"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Somalia","in":["en Somalia"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Somalia","in":["in Somalia"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"SR","fr":{"name":"Suriname","in":["au Suriname","au Surinam"],"quelle":["FR"],"beleg":"DD"},"es":{"name":"Surinam","in":["en Surinam"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Suriname","in":["in Suriname"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"SS","fr":{"name":"Soudan du Sud","in":["au Soudan du Sud"],"quelle":["FS","FL"],"beleg":"D"},"es":{"name":"Sudán del Sur","in":["en Sudán del Sur"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Sud Sudan","in":["in Sud Sudan","nel Sud Sudan"],"quelle":["ISS","IG","IP","ISS2"],"beleg":"DD"}},
+    {"code":"ST","fr":{"name":"Sao Tomé-et-Principe","in":["à Sao Tomé-et-Principe"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Santo Tomé y Príncipe","in":["en Santo Tomé y Príncipe"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"São Tomé e Príncipe","in":["a São Tomé e Príncipe"],"quelle":["II","IG"],"beleg":"R"}},
+    {"code":"SV","fr":{"name":"Salvador","in":["au Salvador","en El Salvador"],"quelle":["FR"],"beleg":"DD"},"es":{"name":"El Salvador","in":["en El Salvador"],"quelle":["ES","EF"],"beleg":"R"},"it":{"name":"El Salvador","in":["in El Salvador"],"quelle":["ISV","IG"],"beleg":"D"}},
+    {"code":"SX","fr":{"name":"Saint-Martin (partie néerlandaise)","in":["à Sint Maarten","à Saint-Martin (partie néerlandaise)"],"quelle":["FW","FU"],"beleg":"DR"},"es":{"name":"Sint Maarten","in":["en Sint Maarten"],"quelle":["ES","EG"],"beleg":"R"},"it":{"name":"Sint Maarten","in":["a Sint Maarten"],"quelle":["II","IG"],"beleg":"R"}},
+    {"code":"SY","fr":{"name":"Syrie","in":["en Syrie"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Siria","in":["en Siria"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Siria","in":["in Siria"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"SZ","fr":{"name":"Eswatini","in":["en Eswatini"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Esuatini","in":["en Esuatini"],"quelle":["ES","EG"],"beleg":"R"},"it":{"name":"Eswatini","in":["in Eswatini"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"TC","fr":{"name":"Îles Turques-et-Caïques","in":["aux Îles Turques-et-Caïques"],"quelle":["FI"],"beleg":"R"},"es":{"name":"Islas Turcas y Caicos","in":["en las Islas Turcas y Caicos"],"quelle":["ES","EA","EF"],"beleg":"R"},"it":{"name":"Isole Turks e Caicos","in":["alle Isole Turks e Caicos","nelle Isole Turks e Caicos"],"quelle":["II","IP"],"beleg":"RR"}},
+    {"code":"TD","fr":{"name":"Tchad","in":["au Tchad"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Chad","in":["en Chad","en el Chad"],"quelle":["ES","EF","EA"],"beleg":"RR"},"it":{"name":"Ciad","in":["in Ciad"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"TF","fr":{"name":"Terres australes françaises","in":["dans les Terres australes françaises"],"quelle":["FQ","FL"],"beleg":"R"},"es":{"name":"Territorios Australes Franceses","in":["en los Territorios Australes Franceses"],"quelle":["ES","EA"],"beleg":"R"},"it":{"name":"Terre Australi Francesi","in":["nelle Terre Australi Francesi"],"quelle":["IP","II"],"beleg":"R"}},
+    {"code":"TG","fr":{"name":"Togo","in":["au Togo"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Togo","in":["en Togo","en el Togo"],"quelle":["ES","EF","EA"],"beleg":"RR"},"it":{"name":"Togo","in":["in Togo"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"TH","fr":{"name":"Thaïlande","in":["en Thaïlande"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Tailandia","in":["en Tailandia"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Thailandia","in":["in Thailandia"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"TJ","fr":{"name":"Tadjikistan","in":["au Tadjikistan"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Tayikistán","in":["en Tayikistán"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Tagikistan","in":["in Tagikistan"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"TK","fr":{"name":"Tokelau","in":["aux Tokelau","aux Tokélaou"],"quelle":["FTK","FI"],"beleg":"RD"},"es":{"name":"Tokelau","in":["en Tokelau"],"quelle":["ES","EG"],"beleg":"R"},"it":{"name":"Tokelau","in":["alle Tokelau","nelle Tokelau"],"quelle":["II","IP"],"beleg":"RR"}},
+    {"code":"TL","fr":{"name":"Timor oriental","in":["au Timor oriental","au Timor-Leste"],"quelle":["FR"],"beleg":"DD"},"es":{"name":"Timor-Leste","in":["en Timor Oriental","en Timor-Leste"],"quelle":["ES","EF"],"beleg":"RR"},"it":{"name":"Timor Est","in":["a Timor Est"],"quelle":["ITL","II"],"beleg":"D"}},
+    {"code":"TM","fr":{"name":"Turkménistan","in":["au Turkménistan"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Turkmenistán","in":["en Turkmenistán"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Turkmenistan","in":["in Turkmenistan"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"TN","fr":{"name":"Tunisie","in":["en Tunisie"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Túnez","in":["en Túnez"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Tunisia","in":["in Tunisia"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"TO","fr":{"name":"Tonga","in":["aux Tonga"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Tonga","in":["en Tonga"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Tonga","in":["alle Tonga","a Tonga"],"quelle":["II","IG","ITO","ITO2"],"beleg":"DD"}},
+    {"code":"TR","fr":{"name":"Turquie","in":["en Turquie"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Turquía","in":["en Turquía"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Turchia","in":["in Turchia"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"TT","fr":{"name":"Trinité-et-Tobago","in":["à Trinité-et-Tobago"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Trinidad y Tobago","in":["en Trinidad y Tobago"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Trinidad e Tobago","in":["a Trinidad e Tobago"],"quelle":["II","IG"],"beleg":"R"}},
+    {"code":"TV","fr":{"name":"Tuvalu","in":["aux Tuvalu"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Tuvalu","in":["en Tuvalu"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Tuvalu","in":["a Tuvalu","alle Tuvalu"],"quelle":["II","IG","ITV","ITV2"],"beleg":"DD"}},
+    {"code":"TW","fr":{"name":"Taïwan","in":["à Taïwan"],"quelle":["FT","FI"],"beleg":"D"},"es":{"name":"Taiwán","in":["en Taiwán"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Taiwan","in":["a Taiwan"],"quelle":["ITW","II"],"beleg":"D"}},
+    {"code":"TZ","fr":{"name":"Tanzanie","in":["en Tanzanie"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Tanzania","in":["en Tanzania"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Tanzania","in":["in Tanzania"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"UA","fr":{"name":"Ukraine","in":["en Ukraine"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Ucrania","in":["en Ucrania"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Ucraina","in":["in Ucraina"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"UG","fr":{"name":"Ouganda","in":["en Ouganda"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Uganda","in":["en Uganda"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Uganda","in":["in Uganda"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"UM","fr":{"name":"Îles mineures éloignées des États-Unis","in":["aux Îles mineures éloignées des États-Unis"],"quelle":["FI"],"beleg":"R"},"es":{"name":"Islas menores alejadas de EE. UU.","in":["en las Islas menores alejadas de EE. UU."],"quelle":["ES","EA","EF"],"beleg":"R"},"it":{"name":"Isole Minori Esterne degli Stati Uniti","in":["alle Isole Minori Esterne degli Stati Uniti","nelle Isole Minori Esterne degli Stati Uniti"],"quelle":["II","IP"],"beleg":"RR"}},
+    {"code":"US","fr":{"name":"États-Unis","in":["aux États-Unis"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Estados Unidos","in":["en Estados Unidos","en los Estados Unidos"],"quelle":["ES","EF","EA","EU","EG","EUS"],"beleg":"DD"},"it":{"name":"Stati Uniti","in":["negli Stati Uniti"],"quelle":["IP","IG","IT"],"beleg":"D"}},
+    {"code":"UY","fr":{"name":"Uruguay","in":["en Uruguay"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Uruguay","in":["en Uruguay","en el Uruguay"],"quelle":["ES","EF","EA"],"beleg":"RR"},"it":{"name":"Uruguay","in":["in Uruguay"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"UZ","fr":{"name":"Ouzbékistan","in":["en Ouzbékistan"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Uzbekistán","in":["en Uzbekistán"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Uzbekistan","in":["in Uzbekistan"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"VA","fr":{"name":"État de la Cité du Vatican","in":["au Vatican","dans l’État de la Cité du Vatican"],"quelle":["FR","FL","FVA"],"beleg":"DD"},"es":{"name":"Ciudad del Vaticano","in":["en la Ciudad del Vaticano","en el Vaticano"],"quelle":["ES","EA","EG"],"beleg":"RR"},"it":{"name":"Città del Vaticano","in":["in Vaticano","nella Città del Vaticano"],"quelle":["IV2","IV","IP"],"beleg":"DD"}},
+    {"code":"VC","fr":{"name":"Saint-Vincent-et-les Grenadines","in":["à Saint-Vincent-et-les Grenadines"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"San Vicente y las Granadinas","in":["en San Vicente y las Granadinas"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Saint Vincent e Grenadine","in":["a Saint Vincent e Grenadine"],"quelle":["II","IG"],"beleg":"R"}},
+    {"code":"VE","fr":{"name":"Venezuela","in":["au Venezuela"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Venezuela","in":["en Venezuela"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Venezuela","in":["in Venezuela"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"VG","fr":{"name":"Îles Vierges britanniques","in":["aux Îles Vierges britanniques"],"quelle":["FI"],"beleg":"R"},"es":{"name":"Islas Vírgenes Británicas","in":["en las Islas Vírgenes Británicas"],"quelle":["ES","EF"],"beleg":"R"},"it":{"name":"Isole Vergini Britanniche","in":["alle Isole Vergini Britanniche","nelle Isole Vergini Britanniche"],"quelle":["II","IP"],"beleg":"RR"}},
+    {"code":"VI","fr":{"name":"Îles Vierges des États-Unis","in":["aux Îles Vierges des États-Unis"],"quelle":["FI"],"beleg":"R"},"es":{"name":"Islas Vírgenes de EE. UU.","in":["en las Islas Vírgenes de EE. UU."],"quelle":["ES","EF"],"beleg":"R"},"it":{"name":"Isole Vergini Americane","in":["alle Isole Vergini Americane","nelle Isole Vergini Americane"],"quelle":["II","IP"],"beleg":"RR"}},
+    {"code":"VN","fr":{"name":"Viêt Nam","in":["au Vietnam","au Viêt Nam","au Viet Nam"],"quelle":["FR","FL"],"beleg":"DRD"},"es":{"name":"Vietnam","in":["en Vietnam"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Vietnam","in":["in Vietnam"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"VU","fr":{"name":"Vanuatu","in":["au Vanuatu"],"quelle":["FR","FV"],"beleg":"D"},"es":{"name":"Vanuatu","in":["en Vanuatu"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Vanuatu","in":["a Vanuatu"],"quelle":["II","IG","IOC"],"beleg":"D"}},
+    {"code":"WF","fr":{"name":"Wallis-et-Futuna","in":["à Wallis-et-Futuna"],"quelle":["FU","FI"],"beleg":"R"},"es":{"name":"Wallis y Futuna","in":["en Wallis y Futuna"],"quelle":["ES","EG"],"beleg":"R"},"it":{"name":"Wallis e Futuna","in":["a Wallis e Futuna"],"quelle":["II","IG"],"beleg":"R"}},
+    {"code":"WS","fr":{"name":"Samoa","in":["aux Samoa"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Samoa","in":["en Samoa"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Samoa","in":["alle Samoa","nelle Samoa"],"quelle":["II","IP"],"beleg":"RR"}},
+    {"code":"YE","fr":{"name":"Yémen","in":["au Yémen"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Yemen","in":["en Yemen","en el Yemen"],"quelle":["ES","EF","EA"],"beleg":"RR"},"it":{"name":"Yemen","in":["in Yemen"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"YT","fr":{"name":"Mayotte","in":["à Mayotte"],"quelle":["FM","FI"],"beleg":"D"},"es":{"name":"Mayotte","in":["en Mayotte"],"quelle":["ES","EG"],"beleg":"R"},"it":{"name":"Mayotte","in":["a Mayotte","sull’isola di Mayotte"],"quelle":["II","IRE","IYT"],"beleg":"DD"}},
+    {"code":"ZA","fr":{"name":"Afrique du Sud","in":["en Afrique du Sud"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Sudáfrica","in":["en Sudáfrica"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Sudafrica","in":["in Sudafrica"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"ZM","fr":{"name":"Zambie","in":["en Zambie"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Zambia","in":["en Zambia"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Zambia","in":["in Zambia"],"quelle":["IT","IG"],"beleg":"R"}},
+    {"code":"ZW","fr":{"name":"Zimbabwe","in":["au Zimbabwe"],"quelle":["FR","FL"],"beleg":"D"},"es":{"name":"Zimbabue","in":["en Zimbabue"],"quelle":["ES","EG","EF"],"beleg":"R"},"it":{"name":"Zimbabwe","in":["in Zimbabwe"],"quelle":["IT","IG"],"beleg":"R"}}
+  ]
+}
