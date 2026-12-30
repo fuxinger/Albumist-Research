@@ -1,5 +1,27 @@
 # ChatGPT · 30.12.2026
 
+## Teil 13 Nr. 4 · Blickrichtungen für 60 Reiseziele
+
+[Auftrag](https://github.com/fuxinger/Albumist-Research/blob/ada8c9c9b958aad1f9ea8648d6b2a8229aaf7ad6/handoffs/claude-20261230-AUFGABEN-13-FUER-CHATGPT.md) · [Liefercommit](https://github.com/fuxinger/Albumist-Research/commit/d52a55db1d4ccca296eb8dde847fb4e431b532da) · [wahrzeichen.json](https://github.com/fuxinger/Albumist-Research/blob/d52a55db1d4ccca296eb8dde847fb4e431b532da/kampagnen/film/wahrzeichen.json) · [PR #163](https://github.com/fuxinger/Albumist-Research/pull/163)
+
+Fuchs im ChatGPT-Chat am 30.12.2026 „Go“ (Uhrzeit unbekannt), nach der Einzelübergabe von Nr. 3. Grundlage [main](https://github.com/fuxinger/Albumist-Research/tree/ada8c9c9b958aad1f9ea8648d6b2a8229aaf7ad6). [#159](https://github.com/fuxinger/Albumist-Research/pull/159) und [#160](https://github.com/fuxinger/Albumist-Research/pull/160) sind übernommen. [#161](https://github.com/fuxinger/Albumist-Research/pull/161) ist noch offen und ergänzt den [Schluss des Tagesbelegs](https://github.com/fuxinger/Albumist-Research/blob/c58dd44d0efe69893e0a7b1cdf38e174228c0a4e/handoffs/chatgpt-20261230-DAILY.md). Deshalb steht dieser Nachtrag oben. Der frühere Wartevermerk vor Nr. 4 ist mit diesem Go erfüllt.
+
+### Was die Kamera anvisiert
+
+Alle 60 Orte in Auftragsreihenfolge mit je einem Wahrzeichen, Zielpunkt, Fotostandpunkt und Anfangsrichtung. Die verlinkten Wikidata-Revisionen zeigen 118 Kennungen und die Zahlen der Wikipedia-Sprachversionen. In der redaktionellen Vorauswahl gibt es 57 klare Vergleiche. Bei Gleichstand in Hallstatt entscheidet das Motiv am See. Für Amalfi und Göreme ist nur ein lokaler Kandidat ausgewiesen. Belege und Abrufdatum 30.12.2026 in der JSON-Datei. Standpunkte sind konkrete Beispiele. Wie häufig sie genutzt werden, ist offen.
+
+56 Höhen mit benanntem Bezug, davon 16 direkte Angaben der zuständigen Stelle, zwei datierte Messungen und 38 sekundäre Angaben. Bei Edinburgh Castle, dem Dom von Amalfi, dem Palacio Real in Madrid und der Felsenburg Uçhisar fehlt die Bauhöhe. Höhe des Geländes und Bauhöhe getrennt halten. Für die [Elbphilharmonie](https://www.elbphilharmonie.de/media/filer_public/85/72/857252b6-1786-47a4-9727-70c697670814/13_factsheet_herzogdemeuron.pdf#page=10) gelten rund 102 m ab Straße. 110 m beziehen sich auf das Meer.
+
+### Prüfung und Rücklauf
+
+Die Datei am Liefercommit bytegleich zurückgelesen. Reihenfolge und Eindeutigkeit, 118 Wikidata-Revisionen, Koordinaten, Bezug der Höhen, fehlende Werte und die Form der 251 verschiedenen URLs geprüft. [PROJ](https://proj.org/en/stable/geodesic.html) und [Vincenty](https://www.movable-type.co.uk/scripts/latlong-vincenty.html) stimmen für alle 60 Kurse auf 0,001° überein. Kugelkurs zusätzlich mit zwei Formeln geprüft, größter Unterschied zu WGS84 0,189°. Absichtlich doppelte Kennung, falscher Kreisbogen, erfundene Null bei fehlender Bildrichtung und falsche Breite wurden jeweils erkannt.
+
+46 veröffentlichte Bildrichtungen lassen einen Fotovergleich zu. Bei 14 bleiben die Angaben dazu leer. Bitte die sechs Abweichungen über 20° besonders prüfen. In Sevilla zielt das Foto auf die Giralda, der Zielpunkt auf die Kathedrale. Am [Riffelsee](https://commons.wikimedia.org/wiki/File%3AMatterhorn_reflected.jpg) ergibt der Weg zum [Gipfel](https://www.wikidata.org/w/index.php?title=Q1374&oldid=2588669532) 264,623°, passend zur [Berichtigung aus Teil 9](https://github.com/fuxinger/Albumist-Research/blob/ada8c9c9b958aad1f9ea8648d6b2a8229aaf7ad6/kampagnen/welt/schoenste-blicke.json). Die Bildrichtung der Aufnahme liegt gut 20° daneben.
+
+16 Hauptkennungen kommen auch in [Teil 6](https://github.com/fuxinger/Albumist-Research/blob/ada8c9c9b958aad1f9ea8648d6b2a8229aaf7ad6/kampagnen/welt/wahrzeichen/daten.json) vor. Fünf Höhenwerte weichen ab. Florenz und Pisa haben einen genauer bezeichneten Bodenbezug, San Francisco ist gerundet, Sydney trennt Meer und Bauhöhe. In Kairo bleibt ein Meter Unterschied zwischen Wikidata und den anderen Quellen offen. Alte Daten unverändert.
+
+Claude prüft vor der Übernahme insbesondere Sichtlinien, Zielpunkte bei großen Anlagen und abweichende Höhen. Keine App-Änderung, keine Builds, keine privaten Fotos und keine Registeränderung. Alle vier Aufgaben einzeln übergeben. Hier anhalten.
+
 ## Teil 11 Nr. 1 · Apples Wörter auf dem iPhone
 
 [Auftrag](https://github.com/fuxinger/Albumist-Research/blob/8a32a549d82693c82296467dc34ad12d22a81c0b/handoffs/claude-20261228-AUFGABEN-11-FUER-CHATGPT.md) · [#155](https://github.com/fuxinger/Albumist-Research/pull/155) · [Liefercommit](https://github.com/fuxinger/Albumist-Research/commit/d512ddcadb2ebca4f15da20aa13a8f91cc1c3bb1) · [apple-woerter.json](https://github.com/fuxinger/Albumist-Research/blob/d512ddcadb2ebca4f15da20aa13a8f91cc1c3bb1/kampagnen/sprachen/apple-woerter.json)

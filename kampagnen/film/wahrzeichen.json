@@ -1,0 +1,2347 @@
+{
+  "abruf": "2026-12-30",
+  "auftrag": "https://github.com/fuxinger/Albumist-Research/blob/ada8c9c9b958aad1f9ea8648d6b2a8229aaf7ad6/handoffs/claude-20261230-AUFGABEN-13-FUER-CHATGPT.md",
+  "methode": {
+    "auswahl": "Ein filmisch markantes Ziel pro Halt. Redaktionelle Vorauswahl von bis zu zwei örtlich passenden, einzeln anvisierbaren Motiven. Vorrang hat die höhere Zahl der Wikipedia-Verknüpfungen im Abschnitt Wikipedia der jeweils verlinkten Wikidata-Revision. Andere Wikimedia-Projekte zählen nicht. Der Wert dient als Hinweis auf Bekanntheit innerhalb dieser Auswahl. Er misst weder Besucherzahlen noch den Rang unter allen Sehenswürdigkeiten.",
+    "vergleich": "Das Feld vergleich dokumentiert nur den zweiten Kandidaten. Bei Gleichstand entscheidet die Eignung für den dokumentierten Blick. null bedeutet, dass nur ein Kandidat für den Vergleich vorlag. 57 eindeutige Vergleiche, ein Gleichstand in Hallstatt und zwei Einzelkandidaten in Amalfi und Göreme.",
+    "quellen": "Das Abrufdatum oben gilt für alle Links. quelle am Ziel belegt Kennung, Zuordnung und Sprachzahl. koordinatenquelle belegt den tatsächlich verwendeten Zielpunkt. In den meisten Fällen ist dies P625. Namen und Auswahl der Blickpunkte sind redaktionell. Die Kennungen und strukturierten Angaben aus Wikidata stehen unter CC0. Diese Aussage zu den Rechten gilt nur für diese Daten. Keine Fotos übernommen.",
+    "stufen": {
+      "H": "Herausgeber, Betreiber oder zuständige Stelle macht die Angabe zum eigenen Objekt.",
+      "G": "Veröffentlichte Messung mit Zeitpunkt. Die Messkampagne steht im Eintrag.",
+      "B": "Nur berichtet oder in einer Datenbank eingetragen. Keine hier nachgewiesene Primärmessung.",
+      "zuordnung": "hoehe_stufe bezieht sich auf den jeweiligen Höhenwert. Koordinaten und Bildrichtungen haben Stufe B. Die Zahl der Sprachversionen ist direkt an der verlinkten Revision ablesbar. Winkel und Entfernungen sind eigene Rechnungen. iOS-Versionen sind hier ohne Belang."
+    },
+    "hoehe": "Meter, bezogen auf Boden, Meer oder bei Brücken auf Wasser. hoehenpunkt bezeichnet bei einem Ensemble den erfassten Teil. Höhe und horizontaler Zielpunkt können sich auf verschiedene Teile der Anlage beziehen. Kein automatischer Höhenversatz für die Kamera. Bei null ist keine passende Höhe belegt. geprueft_hoehe verlinkt den geprüften Eintrag.",
+    "standpunkt": "Dezimalgrad in der Reihenfolge lat, lon. Süd und West negativ. Die Standortquelle belegt eine konkrete Aufnahme über das Feld Camera location oder in Hallstatt einen Aussichtspunkt. Die Angabe dient als Beispiel für die Perspektive. Häufigkeit, freie Sicht und heutige Zugänglichkeit sind nicht vermessen. Koordinaten können gerundet, nachträglich gesetzt oder ungenau sein.",
+    "richtung": "richtung_grad ist der Anfangsazimut vom Standpunkt zum Ziel auf WGS84, im Uhrzeigersinn ab geografisch Nord in [0, 360). entfernung_m ist die geodätische Strecke. Berechnung mit PROJ geod_inverse, a = 6378137 m und 1/f = 298,257223563. Unabhängig mit dem inversen Verfahren nach Vincenty geprüft. Winkel auf 0,001° gerundet, Entfernungen auf 0,1 m. Die Stellen dienen der Nachrechnung.",
+    "abweichung": "bildrichtung_grad ist das veröffentlichte Heading der Aufnahme. abweichung_grad ist der Betrag des kürzesten Winkelabstands zur berechneten Richtung, min(|a − b|, 360° − |a − b|), vor dem Runden berechnet. Beide Felder sind null, wenn kein Wert belegt ist. Bildmitte, Aufnahmerichtung und Zielpunkt können auseinanderliegen. Magnetische Korrekturen sind nicht unterstellt.",
+    "gegenrechnung": "kugel_grad ist der Anfangskurs auf der Kugel mit denselben Koordinaten. abweichung_kugel_grad vergleicht ihn nach derselben Regel mit WGS84. Dieser Modellvergleich ist für alle Orte möglich und getrennt vom Fotovergleich ausgewiesen.",
+    "links": {
+      "wikidata": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+      "bildrichtung": "https://commons.wikimedia.org/wiki/Template:Location/attribute_documentation",
+      "wgs84": "https://proj.org/en/stable/geodesic.html",
+      "vincenty": "https://www.movable-type.co.uk/scripts/latlong-vincenty.html",
+      "kugel": "https://www.movable-type.co.uk/scripts/latlong.html"
+    }
+  },
+  "orte": [
+    {
+      "ort": "Paris",
+      "wahrzeichen": [
+        {
+          "name": "Eiffelturm",
+          "wikidata": "Q243",
+          "wikipedia_sprachen": 177,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q243&oldid=2589533602",
+          "lat": 48.8582972,
+          "lon": 2.2944778,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q243&oldid=2589533602",
+          "hoehe_m": 330,
+          "bezug": "Boden",
+          "hoehenpunkt": "Turm mit Antenne",
+          "hoehe_stufe": "H",
+          "hoehenquelle": "https://www.toureiffel.paris/en/news/history-and-culture/300-330-meters-story-towers-height",
+          "standpunkt": {
+            "name": "Trocadéro",
+            "lat": 48.862615,
+            "lon": 2.2877,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3AEiffel_Tower_from_Trocadero.jpg",
+            "bildrichtung_grad": 135,
+            "richtung_grad": 133.992,
+            "entfernung_m": 691.3,
+            "abweichung_grad": 1.008,
+            "kugel_grad": 134.075,
+            "abweichung_kugel_grad": 0.083
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Arc de Triomphe",
+        "wikidata": "Q64436",
+        "wikipedia_sprachen": 85,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q64436&oldid=2588732719"
+      }
+    },
+    {
+      "ort": "London",
+      "wahrzeichen": [
+        {
+          "name": "Elizabeth Tower (Big Ben)",
+          "wikidata": "Q41225",
+          "wikipedia_sprachen": 87,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q41225&oldid=2588346126",
+          "lat": 51.5006694,
+          "lon": -0.1245694,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q41225&oldid=2588346126",
+          "hoehe_m": 96,
+          "bezug": "Boden",
+          "hoehenpunkt": "Uhrturm",
+          "hoehe_stufe": "H",
+          "hoehenquelle": "https://www.parliament.uk/about/living-heritage/building/palace/big-ben/facts-figures/",
+          "standpunkt": {
+            "name": "Westminster Bridge",
+            "lat": 51.500757,
+            "lon": -0.122867,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3ABig_Ben_from_Westminster_Bridge_-_geograph.org.uk_-_6360786.jpg",
+            "bildrichtung_grad": 270,
+            "richtung_grad": 265.288,
+            "entfernung_m": 118.6,
+            "abweichung_grad": 4.712,
+            "kugel_grad": 265.275,
+            "abweichung_kugel_grad": 0.012
+          },
+          "hinweis": "Gemeint ist der Turm. Die Glocke allein wäre kein eigenes Kameraziel."
+        }
+      ],
+      "vergleich": {
+        "name": "London Eye",
+        "wikidata": "Q160659",
+        "wikipedia_sprachen": 77,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q160659&oldid=2586362084"
+      }
+    },
+    {
+      "ort": "Edinburgh",
+      "wahrzeichen": [
+        {
+          "name": "Edinburgh Castle",
+          "wikidata": "Q212065",
+          "wikipedia_sprachen": 57,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q212065&oldid=2588366718",
+          "lat": 55.9487,
+          "lon": -3.20073,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q212065&oldid=2588366718",
+          "hoehe_m": null,
+          "bezug": null,
+          "hoehenpunkt": "Burganlage",
+          "hoehe_stufe": null,
+          "hoehenquelle": null,
+          "standpunkt": {
+            "name": "Princes Street Gardens",
+            "lat": 55.951274,
+            "lon": -3.197834,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3AEdinburgh_Castle_from_Princes_Street_Gardens_-_geograph.org.uk_-_8390156.jpg",
+            "bildrichtung_grad": 225,
+            "richtung_grad": 212.265,
+            "entfernung_m": 338.9,
+            "abweichung_grad": 12.735,
+            "kugel_grad": 212.21,
+            "abweichung_kugel_grad": 0.055
+          },
+          "weitere_quellen": [
+            "https://en.wikipedia.org/wiki/Edinburgh_Castle"
+          ],
+          "hinweis": "Für den sichtbaren Burgkomplex fehlt eine Bauhöhe. 130 m über dem Meer beziehen sich auf den Felsen. Die Reste von David’s Tower liegen in der Batterie.",
+          "geprueft_hoehe": "https://www.edinburghcastle.scot/see-and-do/highlights/half-moon-battery/"
+        }
+      ],
+      "vergleich": {
+        "name": "Arthur's Seat",
+        "wikidata": "Q712311",
+        "wikipedia_sprachen": 29,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q712311&oldid=2554512700"
+      }
+    },
+    {
+      "ort": "Rom",
+      "wahrzeichen": [
+        {
+          "name": "Kolosseum",
+          "wikidata": "Q10285",
+          "wikipedia_sprachen": 143,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q10285&oldid=2588686469",
+          "lat": 41.8902778,
+          "lon": 12.4922222,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q10285&oldid=2588686469",
+          "hoehe_m": 48,
+          "bezug": "Boden",
+          "hoehenpunkt": "Außenwand",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.wikidata.org/w/index.php?title=Q10285&oldid=2588686469",
+          "standpunkt": {
+            "name": "Nordwestseite des Kolosseums",
+            "lat": 41.891472,
+            "lon": 12.490528,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3AColosseum_exterior.jpg",
+            "bildrichtung_grad": 135,
+            "richtung_grad": 133.33,
+            "entfernung_m": 193.3,
+            "abweichung_grad": 1.67,
+            "kugel_grad": 133.437,
+            "abweichung_kugel_grad": 0.107
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Arch of Constantine",
+        "wikidata": "Q5786",
+        "wikipedia_sprachen": 48,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q5786&oldid=2586336801"
+      }
+    },
+    {
+      "ort": "Venedig",
+      "wahrzeichen": [
+        {
+          "name": "Markusdom",
+          "wikidata": "Q172988",
+          "wikipedia_sprachen": 62,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q172988&oldid=2579313448",
+          "lat": 45.4344444,
+          "lon": 12.3397222,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q172988&oldid=2579313448",
+          "hoehe_m": 43,
+          "bezug": "Boden",
+          "hoehenpunkt": "Außenhöhe der Mittelkuppel",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://en.wikipedia.org/wiki/St_Mark%27s_Basilica",
+          "standpunkt": {
+            "name": "Markusplatz",
+            "lat": 45.434042,
+            "lon": 12.338653,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3AVenice_-_St._Marc%27s_Basilica_02.jpg",
+            "bildrichtung_grad": 67.5,
+            "richtung_grad": 61.873,
+            "entfernung_m": 94.9,
+            "abweichung_grad": 5.627,
+            "kugel_grad": 61.794,
+            "abweichung_kugel_grad": 0.079
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "St Mark's Campanile",
+        "wikidata": "Q754194",
+        "wikipedia_sprachen": 34,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q754194&oldid=2550116440"
+      }
+    },
+    {
+      "ort": "Florenz",
+      "wahrzeichen": [
+        {
+          "name": "Dom Santa Maria del Fiore",
+          "wikidata": "Q191739",
+          "wikipedia_sprachen": 69,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q191739&oldid=2588799898",
+          "lat": 43.7730556,
+          "lon": 11.2569444,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q191739&oldid=2588799898",
+          "hoehe_m": 116,
+          "bezug": "Boden",
+          "hoehenpunkt": "Kuppel mit Laterne ab Boden",
+          "hoehe_stufe": "H",
+          "hoehenquelle": "https://duomo.firenze.it/it/opera-magazine/post/5017/l-avvio-dei-lavori-della-cupola",
+          "standpunkt": {
+            "name": "Domplatz vor der Westfassade",
+            "lat": 43.77305,
+            "lon": 11.255311,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3AFlorence_Cathedral_Facade.jpg",
+            "bildrichtung_grad": 90,
+            "richtung_grad": 89.728,
+            "entfernung_m": 131.5,
+            "abweichung_grad": 0.272,
+            "kugel_grad": 89.727,
+            "abweichung_kugel_grad": 0.001
+          },
+          "hinweis": "Die Dombauhütte nennt den Bezug ab Boden einschließlich Laterne. Wikidata führt 114,5 m."
+        }
+      ],
+      "vergleich": {
+        "name": "Palazzo Vecchio",
+        "wikidata": "Q271928",
+        "wikipedia_sprachen": 46,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q271928&oldid=2566058112"
+      }
+    },
+    {
+      "ort": "Pisa",
+      "wahrzeichen": [
+        {
+          "name": "Schiefer Turm von Pisa",
+          "wikidata": "Q39054",
+          "wikipedia_sprachen": 115,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q39054&oldid=2588710065",
+          "lat": 43.72301,
+          "lon": 10.3966239,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q39054&oldid=2588710065",
+          "hoehe_m": 56.67,
+          "bezug": "Boden",
+          "hoehenpunkt": "Höhere Seite ab Gelände",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://en.wikipedia.org/w/index.php?title=Leaning_Tower_of_Pisa&oldid=1384372588",
+          "standpunkt": {
+            "name": "Piazza dei Miracoli, westlich des Turms",
+            "lat": 43.722611,
+            "lon": 10.395333,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3ALeaning_Tower_of_Pisa_JD03092007.jpg",
+            "bildrichtung_grad": 60,
+            "richtung_grad": 66.916,
+            "entfernung_m": 113.1,
+            "abweichung_grad": 6.916,
+            "kugel_grad": 66.844,
+            "abweichung_kugel_grad": 0.073
+          },
+          "weitere_quellen": [
+            "https://www.opapisa.it/wp-content/uploads/2025/06/Storia-della-Torre-in-CAA.pdf#page=23"
+          ],
+          "hinweis": "Die niedrigere Seite misst 55,86 m. Die Betreiberangabe von 58,36 m ist nicht ausdrücklich als Außenhöhe ab Gelände ausgewiesen."
+        }
+      ],
+      "vergleich": {
+        "name": "Pisa Cathedral",
+        "wikidata": "Q1754247",
+        "wikipedia_sprachen": 36,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q1754247&oldid=2573871018"
+      }
+    },
+    {
+      "ort": "Mailand",
+      "wahrzeichen": [
+        {
+          "name": "Mailänder Dom",
+          "wikidata": "Q18068",
+          "wikipedia_sprachen": 75,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q18068&oldid=2586336881",
+          "lat": 45.46417,
+          "lon": 9.19139,
+          "koordinatenquelle": "https://en.wikipedia.org/w/index.php?title=Milan_Cathedral&oldid=1384597154",
+          "hoehe_m": 108.5,
+          "bezug": "Boden",
+          "hoehenpunkt": "Höchste Spitze",
+          "hoehe_stufe": "H",
+          "hoehenquelle": "https://www.duomomilano.it/en/about-us/the-duomo-construction-site/",
+          "standpunkt": {
+            "name": "Piazza del Duomo",
+            "lat": 45.464188,
+            "lon": 9.189476,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3AMilan_Cathedral_2013-09-18.jpg",
+            "bildrichtung_grad": 90,
+            "richtung_grad": 90.765,
+            "entfernung_m": 149.7,
+            "abweichung_grad": 0.765,
+            "kugel_grad": 90.768,
+            "abweichung_kugel_grad": 0.003
+          },
+          "hinweis": "Der Artikelpunkt liegt rund 67 m vom Wikidata-Punkt entfernt. Für den frontalen Blick vom Platz ist der Artikelpunkt im Dom gewählt."
+        }
+      ],
+      "vergleich": {
+        "name": "Galleria Vittorio Emanuele II",
+        "wikidata": "Q51112",
+        "wikipedia_sprachen": 40,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q51112&oldid=2586331391"
+      }
+    },
+    {
+      "ort": "Neapel",
+      "wahrzeichen": [
+        {
+          "name": "Vesuv",
+          "wikidata": "Q524",
+          "wikipedia_sprachen": 125,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q524&oldid=2586359983",
+          "lat": 40.8226111,
+          "lon": 14.4291889,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q524&oldid=2586359983",
+          "hoehe_m": 1281,
+          "bezug": "Meer",
+          "hoehenpunkt": "Gipfel",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.wikidata.org/w/index.php?title=Q524&oldid=2586359983",
+          "standpunkt": {
+            "name": "Golf von Neapel bei Santa Lucia",
+            "lat": 40.829715,
+            "lon": 14.250128,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3A05_2023_Napoli_ITA_Golfo_di_Napoli_Vesuvio_-_photo_Paolo_Villa_FO231785.jpg",
+            "bildrichtung_grad": null,
+            "richtung_grad": 92.931,
+            "entfernung_m": 15125.4,
+            "abweichung_grad": null,
+            "kugel_grad": 92.943,
+            "abweichung_kugel_grad": 0.012
+          },
+          "hinweis": "Vulkan mit mehreren Randpunkten. Die Kamera blickt über den Golf."
+        }
+      ],
+      "vergleich": {
+        "name": "Castel dell'Ovo",
+        "wikidata": "Q645041",
+        "wikipedia_sprachen": 26,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q645041&oldid=2586339617"
+      }
+    },
+    {
+      "ort": "Amalfi",
+      "wahrzeichen": [
+        {
+          "name": "Dom Sant’Andrea",
+          "wikidata": "Q686306",
+          "wikipedia_sprachen": 21,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q686306&oldid=2584498996",
+          "lat": 40.6344444,
+          "lon": 14.6030556,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q686306&oldid=2584498996",
+          "hoehe_m": null,
+          "bezug": null,
+          "hoehenpunkt": "Kathedrale",
+          "hoehe_stufe": null,
+          "hoehenquelle": null,
+          "standpunkt": {
+            "name": "Piazza del Duomo, vor dem Dom",
+            "lat": 40.634333,
+            "lon": 14.602833,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3ACath%C3%A9drale_d%27Amalfi.jpg",
+            "bildrichtung_grad": 87.905662540119,
+            "richtung_grad": 56.699,
+            "entfernung_m": 22.5,
+            "abweichung_grad": 31.207,
+            "kugel_grad": 56.597,
+            "abweichung_kugel_grad": 0.102
+          },
+          "hinweis": "Einzelkandidat. Der gefundene Arsenal-Eintrag gehört zu Pisa. Für den Dom ist keine Bauhöhe belegt. Bei der kurzen Aufnahmeentfernung wirken sich die vollen Bogensekunden der Zielangabe stark aus.",
+          "weitere_quellen": [
+            "https://www.wikidata.org/w/index.php?title=Q3623955&oldid=2551269932",
+            "https://commons.wikimedia.org/wiki/File%3AAmalfi_Cathedral_-_Piazza_del_Duomo%2C_Amalfi_%287679646818%29.jpg"
+          ],
+          "geprueft_hoehe": "https://en.wikipedia.org/w/index.php?title=Amalfi_Cathedral&oldid=1389883411"
+        }
+      ],
+      "vergleich": null
+    },
+    {
+      "ort": "Taormina",
+      "wahrzeichen": [
+        {
+          "name": "Ätna",
+          "wikidata": "Q16990",
+          "wikipedia_sprachen": 115,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q16990&oldid=2580458912",
+          "lat": 37.7508345,
+          "lon": 14.9932203,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q16990&oldid=2580458912",
+          "hoehe_m": 3403,
+          "bezug": "Meer",
+          "hoehenpunkt": "Ostrand der Voragine, September 2024",
+          "hoehe_stufe": "G",
+          "hoehenquelle": "https://www.ct.ingv.it/joomlatools-files/docman-files/multidisciplinari/BollettinoSettimanaleEtna20240917.pdf#page=18",
+          "standpunkt": {
+            "name": "Antikes Theater von Taormina",
+            "lat": 37.852378,
+            "lon": 15.292077,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3ATaormina_BW_2025-04-27_10-06-34.jpg",
+            "bildrichtung_grad": 249.56,
+            "richtung_grad": 246.91,
+            "entfernung_m": 28631.5,
+            "abweichung_grad": 2.65,
+            "kugel_grad": 246.823,
+            "abweichung_kugel_grad": 0.087
+          },
+          "weitere_quellen": [
+            "https://commons.wikimedia.org/wiki/File%3AMt_Etna_and_Taormina_as_seen_from_the_Ancient_Theatre_of_Taormina_%2822290641726%29.jpg"
+          ],
+          "hinweis": "Der INGV-Bericht vom 17.09.2024 gibt die Höhe des Kraterrandes an. Dieser kann sich verändern. Der Zielpunkt bezeichnet den Vulkan und die Aufnahme das Theater mit Blick zum Berg."
+        }
+      ],
+      "vergleich": {
+        "name": "Ancient theatre of Taormina",
+        "wikidata": "Q747484",
+        "wikipedia_sprachen": 16,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q747484&oldid=2582161483"
+      }
+    },
+    {
+      "ort": "Barcelona",
+      "wahrzeichen": [
+        {
+          "name": "Sagrada Família",
+          "wikidata": "Q48435",
+          "wikipedia_sprachen": 103,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q48435&oldid=2588722751",
+          "lat": 41.4036889,
+          "lon": 2.1743306,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q48435&oldid=2588722751",
+          "hoehe_m": 172.5,
+          "bezug": "Boden",
+          "hoehenpunkt": "Jesusturm mit Kreuz",
+          "hoehe_stufe": "H",
+          "hoehenquelle": "https://blog.sagradafamilia.org/en/phases-construction-jesus-tower/",
+          "standpunkt": {
+            "name": "Vor der Nordostfassade",
+            "lat": 41.404065,
+            "lon": 2.17518,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3ABarcelona_-_Sagrada_Familia_-_01.jpg",
+            "bildrichtung_grad": 247.5,
+            "richtung_grad": 239.541,
+            "entfernung_m": 82.4,
+            "abweichung_grad": 7.959,
+            "kugel_grad": 239.446,
+            "abweichung_kugel_grad": 0.095
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Casa Milà",
+        "wikidata": "Q207870",
+        "wikipedia_sprachen": 49,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q207870&oldid=2588813000"
+      }
+    },
+    {
+      "ort": "Madrid",
+      "wahrzeichen": [
+        {
+          "name": "Palacio Real",
+          "wikidata": "Q171517",
+          "wikipedia_sprachen": 44,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q171517&oldid=2583140237",
+          "lat": 40.417955,
+          "lon": -3.7143119,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q171517&oldid=2583140237",
+          "hoehe_m": null,
+          "bezug": null,
+          "hoehenpunkt": "Königspalast",
+          "hoehe_stufe": null,
+          "hoehenquelle": null,
+          "standpunkt": {
+            "name": "Plaza de Oriente",
+            "lat": 40.418361,
+            "lon": -3.712639,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3APlaza_de_Oriente_%28Madrid%29._Palacio_Real.jpg",
+            "bildrichtung_grad": null,
+            "richtung_grad": 252.384,
+            "entfernung_m": 149.0,
+            "abweichung_grad": null,
+            "kugel_grad": 252.32,
+            "abweichung_kugel_grad": 0.065
+          },
+          "hinweis": "Keine Gebäudehöhe belegt. Die Flächenangabe in Wikidata hat die Einheit Quadratmeter.",
+          "geprueft_hoehe": "https://www.wikidata.org/w/index.php?title=Q171517&oldid=2583140237"
+        }
+      ],
+      "vergleich": {
+        "name": "Puerta de Alcalá",
+        "wikidata": "Q1140634",
+        "wikipedia_sprachen": 24,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q1140634&oldid=2583139676"
+      }
+    },
+    {
+      "ort": "Sevilla",
+      "wahrzeichen": [
+        {
+          "name": "Kathedrale von Sevilla",
+          "wikidata": "Q231606",
+          "wikipedia_sprachen": 61,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q231606&oldid=2590535729",
+          "lat": 37.3857389,
+          "lon": -5.9931,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q231606&oldid=2590535729",
+          "hoehe_m": 96,
+          "bezug": "Boden",
+          "hoehenpunkt": "Giralda vom Boden bis zur Wetterfahne",
+          "hoehe_stufe": "H",
+          "hoehenquelle": "https://www.catedraldesevilla.es/wp-content/uploads/2017/05/Catedral-todos-2017.pdf#page=1",
+          "standpunkt": {
+            "name": "Plaza del Triunfo",
+            "lat": 37.385278,
+            "lon": -5.991944,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3ACathedral_de_Sevilla-La_Giralda-Plaza_del_Triunfo-20110914.jpg",
+            "bildrichtung_grad": 337.5,
+            "richtung_grad": 296.55,
+            "entfernung_m": 114.4,
+            "abweichung_grad": 40.95,
+            "kugel_grad": 296.647,
+            "abweichung_kugel_grad": 0.097
+          },
+          "hinweis": "Die Kamera des Beispielfotos zielt auf die Giralda. Der Zielpunkt der Kathedrale liegt weiter westlich. Die 96 m bis zur Wetterfahne sind genauer beschrieben als die 105 m in Wikidata."
+        }
+      ],
+      "vergleich": {
+        "name": "Torre del Oro",
+        "wikidata": "Q943873",
+        "wikipedia_sprachen": 33,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q943873&oldid=2550095744"
+      }
+    },
+    {
+      "ort": "Granada",
+      "wahrzeichen": [
+        {
+          "name": "Alhambra",
+          "wikidata": "Q47476",
+          "wikipedia_sprachen": 91,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q47476&oldid=2588721306",
+          "lat": 37.1763389,
+          "lon": -3.5882111,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q47476&oldid=2588721306",
+          "hoehe_m": 45,
+          "bezug": "Boden",
+          "hoehenpunkt": "Torre de Comares",
+          "hoehe_stufe": "H",
+          "hoehenquelle": "https://www.alhambra-patronato.es/torre-de-comares-la-jaima-de-piedra",
+          "standpunkt": {
+            "name": "Mirador de San Nicolás",
+            "lat": 37.181044,
+            "lon": -3.592767,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3AAlhambra_evening_panorama_Mirador_San_Nicolas_sRGB-1.jpg",
+            "bildrichtung_grad": 157.5,
+            "richtung_grad": 142.23,
+            "entfernung_m": 660.6,
+            "abweichung_grad": 15.27,
+            "kugel_grad": 142.349,
+            "abweichung_kugel_grad": 0.118
+          },
+          "hinweis": "Zielpunkt der Anlage. Die Höhenangabe gilt nur für den Comares-Turm."
+        }
+      ],
+      "vergleich": {
+        "name": "Kathedrale von Granada",
+        "wikidata": "Q5419362",
+        "wikipedia_sprachen": 31,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q5419362&oldid=2541191710"
+      }
+    },
+    {
+      "ort": "Palma",
+      "wahrzeichen": [
+        {
+          "name": "Kathedrale La Seu",
+          "wikidata": "Q1298819",
+          "wikipedia_sprachen": 32,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q1298819&oldid=2561416241",
+          "lat": 39.5675,
+          "lon": 2.6480556,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q1298819&oldid=2561416241",
+          "hoehe_m": 52,
+          "bezug": "Boden",
+          "hoehenpunkt": "Glockenturm",
+          "hoehe_stufe": "H",
+          "hoehenquelle": "https://blog.catedraldemallorca.org/opinion/joan-bauza/tomando-medidas/",
+          "standpunkt": {
+            "name": "Am Parc de la Mar",
+            "lat": 39.565167,
+            "lon": 2.648728,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3ACatedral_de_Mallorca_2026-05-15.jpg",
+            "bildrichtung_grad": 347.46475195822,
+            "richtung_grad": 347.425,
+            "entfernung_m": 265.4,
+            "abweichung_grad": 0.04,
+            "kugel_grad": 347.474,
+            "abweichung_kugel_grad": 0.049
+          },
+          "hinweis": "Der Glockenturm ist der vermessene Teil. Die Hauptfassade ragt höher auf."
+        }
+      ],
+      "vergleich": {
+        "name": "Bellver Castle",
+        "wikidata": "Q261707",
+        "wikipedia_sprachen": 27,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q261707&oldid=2563223203"
+      }
+    },
+    {
+      "ort": "Lissabon",
+      "wahrzeichen": [
+        {
+          "name": "Torre de Belém",
+          "wikidata": "Q215003",
+          "wikipedia_sprachen": 56,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q215003&oldid=2588819688",
+          "lat": 38.6913889,
+          "lon": -9.2158333,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q215003&oldid=2588819688",
+          "hoehe_m": 30,
+          "bezug": "Boden",
+          "hoehenpunkt": "Turmkörper, ungefähr",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.municipiosefreguesias.pt/ponto-de-interesse/5011/torre-de-belem",
+          "standpunkt": {
+            "name": "Tejoufer nordwestlich des Turms",
+            "lat": 38.692139,
+            "lon": -9.216472,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3ATorre_de_Bel%C3%A9m_Lisboa_Richard_Bartz.jpg",
+            "bildrichtung_grad": 146.25,
+            "richtung_grad": 146.283,
+            "entfernung_m": 100.1,
+            "abweichung_grad": 0.033,
+            "kugel_grad": 146.392,
+            "abweichung_kugel_grad": 0.108
+          },
+          "hinweis": "Für den Turmkörper nennt die Baubeschreibung 30 m. Wikidata nennt 35 m ohne gleich klaren Bezug."
+        }
+      ],
+      "vergleich": {
+        "name": "Padrão dos Descobrimentos",
+        "wikidata": "Q1133712",
+        "wikipedia_sprachen": 31,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q1133712&oldid=2501732471"
+      }
+    },
+    {
+      "ort": "Porto",
+      "wahrzeichen": [
+        {
+          "name": "Ponte Dom Luís I",
+          "wikidata": "Q1322447",
+          "wikipedia_sprachen": 32,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q1322447&oldid=2586667223",
+          "lat": 41.1397219,
+          "lon": -8.6094439,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q1322447&oldid=2586667223",
+          "hoehe_m": 44.6,
+          "bezug": "Wasser",
+          "hoehenpunkt": "Oberes Deck über mittlerem Flusspegel, ungefähr",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.cruzeiros-douro.pt/pt/blog/historia-e-curiosidades/factos-e-mitos-sobre-as-6-pontes-do-porto",
+          "standpunkt": {
+            "name": "Cais da Ribeira",
+            "lat": 41.14051,
+            "lon": -8.611949,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3ADom_Luis_I_bridge_from_Cais_da_Ribeira.jpg",
+            "bildrichtung_grad": 111,
+            "richtung_grad": 112.594,
+            "entfernung_m": 227.8,
+            "abweichung_grad": 1.594,
+            "kugel_grad": 112.671,
+            "abweichung_kugel_grad": 0.078
+          },
+          "weitere_quellen": [
+            "https://en.wikipedia.org/w/index.php?title=Dom_Luís_I_Bridge&oldid=1391360461"
+          ],
+          "hinweis": "Gewählt ist die Höhe des oberen Decks über dem Fluss. Wikidata führt 45 m, der Artikel pauschal 70 m. Für diese 70 m fehlt der passende Bezug."
+        }
+      ],
+      "vergleich": {
+        "name": "Clérigos Church",
+        "wikidata": "Q18642",
+        "wikipedia_sprachen": 17,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q18642&oldid=2586672824"
+      }
+    },
+    {
+      "ort": "Athen",
+      "wahrzeichen": [
+        {
+          "name": "Parthenon",
+          "wikidata": "Q10288",
+          "wikipedia_sprachen": 135,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q10288&oldid=2588602196",
+          "lat": 37.9715269,
+          "lon": 23.7266011,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q10288&oldid=2588602196",
+          "hoehe_m": 13.72,
+          "bezug": "Boden",
+          "hoehenpunkt": "Tempel",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.wikidata.org/w/index.php?title=Q10288&oldid=2588602196",
+          "standpunkt": {
+            "name": "Akropolis, vor der Westfassade",
+            "lat": 37.971358,
+            "lon": 23.725572,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3AParthenon_-_facade_ouest.jpg",
+            "bildrichtung_grad": 67.5,
+            "richtung_grad": 78.287,
+            "entfernung_m": 92.3,
+            "abweichung_grad": 10.787,
+            "kugel_grad": 78.239,
+            "abweichung_kugel_grad": 0.048
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Temple of Olympian Zeus",
+        "wikidata": "Q1123019",
+        "wikipedia_sprachen": 39,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q1123019&oldid=2587762021"
+      }
+    },
+    {
+      "ort": "Santorin",
+      "wahrzeichen": [
+        {
+          "name": "Nea Kameni",
+          "wikidata": "Q1547142",
+          "wikipedia_sprachen": 23,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q1547142&oldid=2469172115",
+          "lat": 36.4,
+          "lon": 25.4,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q1547142&oldid=2469172115",
+          "hoehe_m": 114,
+          "bezug": "Meer",
+          "hoehenpunkt": "Höchster Punkt der Vulkaninsel",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.wikidata.org/w/index.php?title=Q1547142&oldid=2469172115",
+          "standpunkt": {
+            "name": "Calderarand bei Akrotiri",
+            "lat": 36.383107,
+            "lon": 25.433928,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3ANea_Kameni_-_Palea_Kameni_-_Thirasia_-_Santorini_-_Greece_-_01.jpg",
+            "bildrichtung_grad": 301.3,
+            "richtung_grad": 301.637,
+            "entfernung_m": 3574.8,
+            "abweichung_grad": 0.337,
+            "kugel_grad": 301.748,
+            "abweichung_kugel_grad": 0.112
+          },
+          "hinweis": "Der Inselpunkt ist auf ganze Bogenminuten angegeben. Für den Blick auf die Insel geeignet, für einen bestimmten Krater zu grob."
+        }
+      ],
+      "vergleich": {
+        "name": "Palea Kameni",
+        "wikidata": "Q1419053",
+        "wikipedia_sprachen": 16,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q1419053&oldid=2478956037"
+      }
+    },
+    {
+      "ort": "Rhodos",
+      "wahrzeichen": [
+        {
+          "name": "Großmeisterpalast",
+          "wikidata": "Q931371",
+          "wikipedia_sprachen": 23,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q931371&oldid=2586358057",
+          "lat": 36.4456944,
+          "lon": 28.2241111,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q931371&oldid=2586358057",
+          "hoehe_m": 40,
+          "bezug": "Boden",
+          "hoehenpunkt": "Palast, Einzelangabe",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://oldtown-rhodes.com/palace-of-the-grand-masters-of-rhodes/",
+          "standpunkt": {
+            "name": "Vor dem Haupttor",
+            "lat": 36.445228,
+            "lon": 28.223822,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3ARhodes_%E2%80%93_Palace_%E2%80%93_Main_Gate.jpg",
+            "bildrichtung_grad": 47.063492,
+            "richtung_grad": 26.602,
+            "entfernung_m": 57.9,
+            "abweichung_grad": 20.462,
+            "kugel_grad": 26.502,
+            "abweichung_kugel_grad": 0.1
+          },
+          "hinweis": "40 m stammen aus einem einzelnen Reiseführer. Primärbeleg und genauer Messpunkt fehlen. Das Foto zeigt das Tor."
+        }
+      ],
+      "vergleich": {
+        "name": "Fortifications of Rhodes",
+        "wikidata": "Q3748750",
+        "wikipedia_sprachen": 10,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q3748750&oldid=2401369476"
+      }
+    },
+    {
+      "ort": "Istanbul",
+      "wahrzeichen": [
+        {
+          "name": "Hagia Sophia",
+          "wikidata": "Q12506",
+          "wikipedia_sprachen": 141,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q12506&oldid=2588689166",
+          "lat": 41.0083333,
+          "lon": 28.98,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q12506&oldid=2588689166",
+          "hoehe_m": 55,
+          "bezug": "Boden",
+          "hoehenpunkt": "Hauptbau mit Kuppel",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.wikidata.org/w/index.php?title=Q12506&oldid=2588689166",
+          "standpunkt": {
+            "name": "Sultanahmet, Platz südwestlich der Hagia Sophia",
+            "lat": 41.006864,
+            "lon": 28.977406,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3AHagia_Sophia_Istanbul_2013_1b.jpg",
+            "bildrichtung_grad": 45,
+            "richtung_grad": 53.212,
+            "entfernung_m": 272.5,
+            "abweichung_grad": 8.212,
+            "kugel_grad": 53.107,
+            "abweichung_kugel_grad": 0.105
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Sultan Ahmed Mosque",
+        "wikidata": "Q80541",
+        "wikipedia_sprachen": 87,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q80541&oldid=2588737115"
+      }
+    },
+    {
+      "ort": "Göreme",
+      "wahrzeichen": [
+        {
+          "name": "Felsenburg Uçhisar",
+          "wikidata": "Q112865630",
+          "wikipedia_sprachen": 1,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q112865630&oldid=2579016617",
+          "lat": 38.6303333,
+          "lon": 34.8055556,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q112865630&oldid=2579016617",
+          "hoehe_m": null,
+          "bezug": null,
+          "hoehenpunkt": "Felsenburg",
+          "hoehe_stufe": null,
+          "hoehenquelle": null,
+          "standpunkt": {
+            "name": "Taubental bei Uçhisar",
+            "lat": 38.620892,
+            "lon": 34.805081,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3APigeon_Valley_and_Urchisar_Castle.jpg",
+            "bildrichtung_grad": 27.000732421875,
+            "richtung_grad": 2.258,
+            "entfernung_m": 1048.9,
+            "abweichung_grad": 24.743,
+            "kugel_grad": 2.249,
+            "abweichung_kugel_grad": 0.009
+          },
+          "hinweis": "Einzelkandidat im Umland von Göreme. Burg und Fotopunkt liegen bei Uçhisar. Die örtliche Zuordnung ist redaktionell. Eine Höhe der Burg über Grund ist nicht belegt.",
+          "geprueft_hoehe": "https://www.wikidata.org/w/index.php?title=Q112865630&oldid=2579016617"
+        }
+      ],
+      "vergleich": null
+    },
+    {
+      "ort": "Dubrovnik",
+      "wahrzeichen": [
+        {
+          "name": "Stadtmauer von Dubrovnik",
+          "wikidata": "Q931733",
+          "wikipedia_sprachen": 28,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q931733&oldid=2586332782",
+          "lat": 42.64,
+          "lon": 18.108,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q931733&oldid=2586332782",
+          "hoehe_m": 25,
+          "bezug": "Boden",
+          "hoehenpunkt": "Maximale Mauerhöhe an Land",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://en.wikipedia.org/wiki/Walls_of_Dubrovnik",
+          "standpunkt": {
+            "name": "Blick an der westlichen Stadtmauer entlang",
+            "lat": 42.642838,
+            "lon": 18.108312,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3ACity_wall_of_Dubrovnik.JPG",
+            "bildrichtung_grad": 202.5,
+            "richtung_grad": 184.64,
+            "entfernung_m": 316.3,
+            "abweichung_grad": 17.86,
+            "kugel_grad": 184.624,
+            "abweichung_kugel_grad": 0.017
+          },
+          "hinweis": "Blick entlang der westlichen Mauer. Die Maximalhöhe der Landseite gilt nicht für jeden Abschnitt."
+        }
+      ],
+      "vergleich": {
+        "name": "Lovrijenac",
+        "wikidata": "Q3396134",
+        "wikipedia_sprachen": 19,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q3396134&oldid=2561701031"
+      }
+    },
+    {
+      "ort": "Split",
+      "wahrzeichen": [
+        {
+          "name": "Diokletianpalast",
+          "wikidata": "Q322287",
+          "wikipedia_sprachen": 50,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q322287&oldid=2588858758",
+          "lat": 43.5080558,
+          "lon": 16.4402778,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q1268475&oldid=2564005568",
+          "hoehe_m": 57,
+          "bezug": "Boden",
+          "hoehenpunkt": "Glockenturm der Kathedrale im Palastareal",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://en.wikipedia.org/w/index.php?title=Cathedral_of_Saint_Domnius&oldid=1376464128",
+          "standpunkt": {
+            "name": "Hafen vor der Riva",
+            "lat": 43.505786,
+            "lon": 16.437339,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3AView_of_Diocletian%27s_Palace%2C_Split_02.jpg",
+            "bildrichtung_grad": 45,
+            "richtung_grad": 43.3,
+            "entfernung_m": 346.5,
+            "abweichung_grad": 1.7,
+            "kugel_grad": 43.199,
+            "abweichung_kugel_grad": 0.101
+          },
+          "weitere_quellen": [
+            "https://en.wikipedia.org/w/index.php?title=Diocletian%27s_Palace&oldid=1393842364"
+          ],
+          "hinweis": "Die Silhouette des Palastes enthält den späteren Glockenturm. Als Ziel dient deshalb der Punkt der Kathedrale Q1268475 innerhalb der Anlage. Die 57 m gelten nur für diesen Turm."
+        }
+      ],
+      "vergleich": {
+        "name": "Cathedral of Saint Domnius",
+        "wikidata": "Q1268475",
+        "wikipedia_sprachen": 29,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q1268475&oldid=2564005568"
+      }
+    },
+    {
+      "ort": "Kotor",
+      "wahrzeichen": [
+        {
+          "name": "Kathedrale des heiligen Tryphon",
+          "wikidata": "Q966429",
+          "wikipedia_sprachen": 22,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q966429&oldid=2563996017",
+          "lat": 42.4241,
+          "lon": 18.7719,
+          "koordinatenquelle": "https://en.wikipedia.org/w/index.php?title=Kotor_Cathedral&oldid=1388324998",
+          "hoehe_m": 35,
+          "bezug": "Boden",
+          "hoehenpunkt": "Höherer der beiden Glockentürme",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.vijesti.me/amp/745988/for-centuries-nature-created-traces-of-beauties-of-boka-kotorska-bay",
+          "standpunkt": {
+            "name": "Platz vor dem Dom",
+            "lat": 42.424043,
+            "lon": 18.77092,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3AKotor_Cathedral_of_Saint_Tryphon_01.jpg",
+            "bildrichtung_grad": null,
+            "richtung_grad": 85.511,
+            "entfernung_m": 80.9,
+            "abweichung_grad": null,
+            "kugel_grad": 85.494,
+            "abweichung_kugel_grad": 0.016
+          },
+          "hinweis": "Für den Blick vom Platz dient der weiter östliche Artikelpunkt. Die beiden Türme sind mit 33 und 35 m angegeben."
+        }
+      ],
+      "vergleich": {
+        "name": "Church of Our Lady of Remedy",
+        "wikidata": "Q4981066",
+        "wikipedia_sprachen": 6,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q4981066&oldid=2570466827"
+      }
+    },
+    {
+      "ort": "Prag",
+      "wahrzeichen": [
+        {
+          "name": "Prager Burg",
+          "wikidata": "Q193369",
+          "wikipedia_sprachen": 65,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q193369&oldid=2590586794",
+          "lat": 50.09,
+          "lon": 14.4,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q193369&oldid=2590586794",
+          "hoehe_m": 96,
+          "bezug": "Boden",
+          "hoehenpunkt": "Großer Südturm des Veitsdoms",
+          "hoehe_stufe": "H",
+          "hoehenquelle": "https://www.hrad.cz/file/edee/2017/04/5_katedrala_velka_jizni_vez.pdf#page=1",
+          "standpunkt": {
+            "name": "Karlsbrücke",
+            "lat": 50.086339,
+            "lon": 14.413592,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3ACzech-2013-Prague-View_from_Charles_Bridge_of_Prague_Castle.jpg",
+            "bildrichtung_grad": 292.5,
+            "richtung_grad": 292.721,
+            "entfernung_m": 1054.5,
+            "abweichung_grad": 0.221,
+            "kugel_grad": 292.778,
+            "abweichung_kugel_grad": 0.057
+          },
+          "hinweis": "Der Zielpunkt bezeichnet die Burganlage. Der Höhenwert gilt für den Südturm des Veitsdoms."
+        }
+      ],
+      "vergleich": {
+        "name": "Petřín Lookout Tower",
+        "wikidata": "Q12256",
+        "wikipedia_sprachen": 21,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q12256&oldid=2586336834"
+      }
+    },
+    {
+      "ort": "Wien",
+      "wahrzeichen": [
+        {
+          "name": "Stephansdom",
+          "wikidata": "Q5943",
+          "wikipedia_sprachen": 59,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q5943&oldid=2565136867",
+          "lat": 48.2084269,
+          "lon": 16.3732561,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q5943&oldid=2565136867",
+          "hoehe_m": 136.44,
+          "bezug": "Boden",
+          "hoehenpunkt": "Südturm",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.wikidata.org/w/index.php?title=Q5943&oldid=2565136867",
+          "standpunkt": {
+            "name": "Stephansplatz vor der Westfassade",
+            "lat": 48.208425,
+            "lon": 16.371997,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3AStephansdom_%28St._Stephen%27s_Cathedral%29%2C_Wien_%28Vienna%29%2C_Austria_%F0%9F%87%A6%F0%9F%87%B9.jpg",
+            "bildrichtung_grad": 91.139862068966,
+            "richtung_grad": 89.87,
+            "entfernung_m": 93.6,
+            "abweichung_grad": 1.27,
+            "kugel_grad": 89.87,
+            "abweichung_kugel_grad": 0.0
+          },
+          "weitere_quellen": [
+            "https://en.wikipedia.org/w/index.php?title=St._Stephen%27s_Cathedral,_Vienna&oldid=1389600753"
+          ],
+          "hinweis": "Der Artikel gibt 136,7 m an. Die Auswahl folgt dem Wikidata-Wert. Der Unterschied ist ungeklärt."
+        }
+      ],
+      "vergleich": {
+        "name": "Karlskirche",
+        "wikidata": "Q408847",
+        "wikipedia_sprachen": 38,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q408847&oldid=2568923419"
+      }
+    },
+    {
+      "ort": "Salzburg",
+      "wahrzeichen": [
+        {
+          "name": "Festung Hohensalzburg",
+          "wikidata": "Q679292",
+          "wikipedia_sprachen": 39,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q679292&oldid=2588931812",
+          "lat": 47.795,
+          "lon": 13.0469444,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q679292&oldid=2588931812",
+          "hoehe_m": 30,
+          "bezug": "Boden",
+          "hoehenpunkt": "Kuenburgbastei, ungefähr",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://wiki.sn.at/wiki/Kuenburgbastei_%28Festung_Hohensalzburg%29",
+          "standpunkt": {
+            "name": "Kapuzinerberg",
+            "lat": 47.801383,
+            "lon": 13.047169,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3ASalzburg_Altstadt_08.jpg",
+            "bildrichtung_grad": 175,
+            "richtung_grad": 181.358,
+            "entfernung_m": 709.9,
+            "abweichung_grad": 6.358,
+            "kugel_grad": 181.354,
+            "abweichung_kugel_grad": 0.004
+          },
+          "hinweis": "Teilmaß der Bastei. Für die gesamte Festung auf dem Hang fehlt eine einheitliche Bauhöhe."
+        }
+      ],
+      "vergleich": {
+        "name": "Salzburg Cathedral",
+        "wikidata": "Q258908",
+        "wikipedia_sprachen": 35,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q258908&oldid=2582004937"
+      }
+    },
+    {
+      "ort": "Hallstatt",
+      "wahrzeichen": [
+        {
+          "name": "Evangelische Christuskirche",
+          "wikidata": "Q19796924",
+          "wikipedia_sprachen": 3,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q19796924&oldid=2494336279",
+          "lat": 47.5627139,
+          "lon": 13.6495311,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q19796924&oldid=2494336279",
+          "hoehe_m": 54,
+          "bezug": "Boden",
+          "hoehenpunkt": "Turm mit Helmbaum und Kreuz",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.salzkammergut-rundblick.at/regional/laakirchen/000007__news__29166.htm",
+          "standpunkt": {
+            "name": "Panoramablick an der Gosaumühlstraße",
+            "lat": 47.5645953,
+            "lon": 13.6499746,
+            "quelle": "https://steller.co/p/panoramic-viewpoint---3FCJB4YWdk3pvKHKEdHJq3n",
+            "bildrichtung_grad": null,
+            "richtung_grad": 189.065,
+            "entfernung_m": 211.8,
+            "abweichung_grad": null,
+            "kugel_grad": 189.038,
+            "abweichung_kugel_grad": 0.027
+          },
+          "hinweis": "Gleichstand mit der katholischen Pfarrkirche. Redaktionelle Wahl der evangelischen Kirche für den bereits dokumentierten Panoramablick am See. Der Standpunkt ist ein Kartenpunkt.",
+          "weitere_quellen": [
+            "https://github.com/fuxinger/Albumist-Research/blob/ada8c9c9b958aad1f9ea8648d6b2a8229aaf7ad6/kampagnen/welt/schoenste-blicke.json"
+          ]
+        }
+      ],
+      "vergleich": {
+        "name": "Catholic parish church Hallstatt",
+        "wikidata": "Q14546973",
+        "wikipedia_sprachen": 3,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q14546973&oldid=2494328959"
+      }
+    },
+    {
+      "ort": "Budapest",
+      "wahrzeichen": [
+        {
+          "name": "Ungarisches Parlament",
+          "wikidata": "Q11819",
+          "wikipedia_sprachen": 56,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q11819&oldid=2585377343",
+          "lat": 47.5069444,
+          "lon": 19.0455556,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q11819&oldid=2585377343",
+          "hoehe_m": 96,
+          "bezug": "Boden",
+          "hoehenpunkt": "Kuppelspitze",
+          "hoehe_stufe": "H",
+          "hoehenquelle": "https://www.parlament.hu/documents/10181/41184/eloszo.pdf/1cf0e7cd-d083-4979-b096-b3693cb34392#page=5",
+          "standpunkt": {
+            "name": "Budaer Burgviertel",
+            "lat": 47.502383,
+            "lon": 19.0351,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3AHungarian_Parliament_Building_view.jpg",
+            "bildrichtung_grad": 58.350860646074,
+            "richtung_grad": 57.222,
+            "entfernung_m": 936.8,
+            "abweichung_grad": 1.129,
+            "kugel_grad": 57.141,
+            "abweichung_kugel_grad": 0.08
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Fisherman's Bastion",
+        "wikidata": "Q493117",
+        "wikipedia_sprachen": 36,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q493117&oldid=2586339121"
+      }
+    },
+    {
+      "ort": "Berlin",
+      "wahrzeichen": [
+        {
+          "name": "Brandenburger Tor",
+          "wikidata": "Q82425",
+          "wikipedia_sprachen": 84,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q82425&oldid=2591002730",
+          "lat": 52.5163889,
+          "lon": 13.3777778,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q82425&oldid=2591002730",
+          "hoehe_m": 26,
+          "bezug": "Boden",
+          "hoehenpunkt": "Tor",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.wikidata.org/w/index.php?title=Q82425&oldid=2591002730",
+          "standpunkt": {
+            "name": "Westseite des Tors, Richtung Pariser Platz",
+            "lat": 52.516209,
+            "lon": 13.376605,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3ABrandenburg_Gate_2015.jpg",
+            "bildrichtung_grad": 86.670013,
+            "richtung_grad": 75.886,
+            "entfernung_m": 82.1,
+            "abweichung_grad": 10.784,
+            "kugel_grad": 75.852,
+            "abweichung_kugel_grad": 0.034
+          },
+          "hinweis": "Blick von Westen. Die Koordinate des Tors ist auf ganze Bogensekunden begrenzt."
+        }
+      ],
+      "vergleich": {
+        "name": "Berlin Victory Column",
+        "wikidata": "Q154987",
+        "wikipedia_sprachen": 44,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q154987&oldid=2586352884"
+      }
+    },
+    {
+      "ort": "München",
+      "wahrzeichen": [
+        {
+          "name": "Frauenkirche",
+          "wikidata": "Q167193",
+          "wikipedia_sprachen": 44,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q167193&oldid=2574920526",
+          "lat": 48.1385789,
+          "lon": 11.5736161,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q167193&oldid=2574920526",
+          "hoehe_m": 98.57,
+          "bezug": "Boden",
+          "hoehenpunkt": "Nordturm",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.muenchen.de/sehenswuerdigkeiten/top-sehenswuerdigkeiten/frauenkirche",
+          "standpunkt": {
+            "name": "Turm von St. Peter",
+            "lat": 48.136569,
+            "lon": 11.575667,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3AFrauenkirche_Munich_-_View_from_Peterskirche_Tower.jpg",
+            "bildrichtung_grad": 315,
+            "richtung_grad": 325.668,
+            "entfernung_m": 270.6,
+            "abweichung_grad": 10.668,
+            "kugel_grad": 325.748,
+            "abweichung_kugel_grad": 0.08
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "New Town Hall",
+        "wikidata": "Q152979",
+        "wikipedia_sprachen": 31,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q152979&oldid=2542413673"
+      }
+    },
+    {
+      "ort": "Hamburg",
+      "wahrzeichen": [
+        {
+          "name": "Elbphilharmonie",
+          "wikidata": "Q673223",
+          "wikipedia_sprachen": 40,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q673223&oldid=2498262945",
+          "lat": 53.5414167,
+          "lon": 9.9841944,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q673223&oldid=2498262945",
+          "hoehe_m": 102,
+          "bezug": "Boden",
+          "hoehenpunkt": "Höchster Punkt über Straßenniveau, ungefähr",
+          "hoehe_stufe": "H",
+          "hoehenquelle": "https://www.elbphilharmonie.de/media/filer_public/85/72/857252b6-1786-47a4-9727-70c697670814/13_factsheet_herzogdemeuron.pdf#page=10",
+          "standpunkt": {
+            "name": "Am Kaiserkai",
+            "lat": 53.541561,
+            "lon": 9.988281,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3AHamburg%2C_die_Stra%C3%9Fe_Am_Kaiserkai_und_die_Elbphilharmonie.jpg",
+            "bildrichtung_grad": 261.47206114918,
+            "richtung_grad": 266.609,
+            "entfernung_m": 271.4,
+            "abweichung_grad": 5.137,
+            "kugel_grad": 266.601,
+            "abweichung_kugel_grad": 0.008
+          },
+          "hinweis": "Die Architekten unterscheiden zwischen 110 m über dem Meer und rund 102 m über Straßenniveau."
+        }
+      ],
+      "vergleich": {
+        "name": "St. Michaelis Church, Hamburg",
+        "wikidata": "Q674472",
+        "wikipedia_sprachen": 26,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q674472&oldid=2586152928"
+      }
+    },
+    {
+      "ort": "Dresden",
+      "wahrzeichen": [
+        {
+          "name": "Frauenkirche",
+          "wikidata": "Q157229",
+          "wikipedia_sprachen": 46,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q157229&oldid=2575126958",
+          "lat": 51.0519444,
+          "lon": 13.7416667,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q157229&oldid=2575126958",
+          "hoehe_m": 91.23,
+          "bezug": "Boden",
+          "hoehenpunkt": "Kirche mit Turmkreuz",
+          "hoehe_stufe": "H",
+          "hoehenquelle": "https://www.frauenkirche-dresden.de/bauwerksdaten",
+          "standpunkt": {
+            "name": "Neumarkt",
+            "lat": 51.051333,
+            "lon": 13.740917,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3ADresden-Frauenkirche1-gp.jpg",
+            "bildrichtung_grad": 45,
+            "richtung_grad": 37.699,
+            "entfernung_m": 86.0,
+            "abweichung_grad": 7.301,
+            "kugel_grad": 37.625,
+            "abweichung_kugel_grad": 0.074
+          },
+          "hinweis": "Die Stiftung gibt einschließlich Kreuz 91,23 m an. Wikidata führt 91,24 m."
+        }
+      ],
+      "vergleich": {
+        "name": "Dresden Cathedral",
+        "wikidata": "Q666935",
+        "wikipedia_sprachen": 34,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q666935&oldid=2575129879"
+      }
+    },
+    {
+      "ort": "Füssen",
+      "wahrzeichen": [
+        {
+          "name": "Schloss Neuschwanstein",
+          "wikidata": "Q4152",
+          "wikipedia_sprachen": 90,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q4152&oldid=2588679115",
+          "lat": 47.5574889,
+          "lon": 10.7494419,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q4152&oldid=2588679115",
+          "hoehe_m": 65,
+          "bezug": "Boden",
+          "hoehenpunkt": "Höchster Punkt über Grund",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.guinnessworldrecords.com/world-records/517823-tallest-castle",
+          "standpunkt": {
+            "name": "Marienbrücke",
+            "lat": 47.554945,
+            "lon": 10.7495,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3ACastle_Neuschwanstein_on_a_sunny_summer_day_as_seen_from_Marienbruecke_%28south%29.jpg",
+            "bildrichtung_grad": 5.56,
+            "richtung_grad": 359.114,
+            "entfernung_m": 282.9,
+            "abweichung_grad": 6.446,
+            "kugel_grad": 359.117,
+            "abweichung_kugel_grad": 0.003
+          },
+          "hinweis": "Die Differenz über den Norddurchgang ist der kürzere Kreisbogen."
+        }
+      ],
+      "vergleich": {
+        "name": "Hohenschwangau Castle",
+        "wikidata": "Q161988",
+        "wikipedia_sprachen": 38,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q161988&oldid=2566059225"
+      }
+    },
+    {
+      "ort": "Amsterdam",
+      "wahrzeichen": [
+        {
+          "name": "Rijksmuseum",
+          "wikidata": "Q190804",
+          "wikipedia_sprachen": 68,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q190804&oldid=2590058061",
+          "lat": 52.36,
+          "lon": 4.8852778,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q190804&oldid=2590058061",
+          "hoehe_m": 52.9,
+          "bezug": "Boden",
+          "hoehenpunkt": "Höchste Türme bei Fertigstellung",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.earguide.app/nl/audiogids-amsterdam/audiogids-rijksmuseum-amsterdam/",
+          "standpunkt": {
+            "name": "Museumbrug",
+            "lat": 52.361046,
+            "lon": 4.886619,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3ARijksmuseum%2C_Amsterdam_%282%29.JPG",
+            "bildrichtung_grad": 220,
+            "richtung_grad": 218.133,
+            "entfernung_m": 148.0,
+            "abweichung_grad": 1.867,
+            "kugel_grad": 218.063,
+            "abweichung_kugel_grad": 0.07
+          },
+          "weitere_quellen": [
+            "https://en.wikipedia.org/w/index.php?title=Rijksmuseum&oldid=1393794540"
+          ],
+          "hinweis": "Historische Angabe eines Audioguides. Eine aktuelle Primärmessung ist offen."
+        }
+      ],
+      "vergleich": {
+        "name": "Westerkerk",
+        "wikidata": "Q1130722",
+        "wikipedia_sprachen": 27,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q1130722&oldid=2569458246"
+      }
+    },
+    {
+      "ort": "Brügge",
+      "wahrzeichen": [
+        {
+          "name": "Liebfrauenkirche",
+          "wikidata": "Q917183",
+          "wikipedia_sprachen": 29,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q917183&oldid=2569418751",
+          "lat": 51.2046481,
+          "lon": 3.22447,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q917183&oldid=2569418751",
+          "hoehe_m": 115.5,
+          "bezug": "Boden",
+          "hoehenpunkt": "Kirchturm",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://press.visitbruges.be/nl/brugge-beleven/verhaallijnen/religieus-erfgoed/olv-kerk",
+          "standpunkt": {
+            "name": "Südseite der Kirche",
+            "lat": 51.204092,
+            "lon": 3.224328,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3ABrugge_OLV-kerk_R01.jpg",
+            "bildrichtung_grad": null,
+            "richtung_grad": 9.113,
+            "entfernung_m": 62.7,
+            "abweichung_grad": null,
+            "kugel_grad": 9.09,
+            "abweichung_kugel_grad": 0.024
+          },
+          "weitere_quellen": [
+            "https://en.wikipedia.org/w/index.php?title=Church_of_Our_Lady,_Bruges&oldid=1367849327"
+          ],
+          "hinweis": "Die städtische Tourismusstelle nennt 115,5 m. Der Artikel nennt 115,6 m, Wikidata 122,3 m."
+        }
+      ],
+      "vergleich": {
+        "name": "Belfry of Bruges",
+        "wikidata": "Q2441211",
+        "wikipedia_sprachen": 24,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q2441211&oldid=2485953795"
+      }
+    },
+    {
+      "ort": "Kopenhagen",
+      "wahrzeichen": [
+        {
+          "name": "Die kleine Meerjungfrau",
+          "wikidata": "Q214619",
+          "wikipedia_sprachen": 82,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q214619&oldid=2576836679",
+          "lat": 55.6928611,
+          "lon": 12.5992611,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q214619&oldid=2576836679",
+          "hoehe_m": 1.25,
+          "bezug": "Boden",
+          "hoehenpunkt": "Figur ohne Fels",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.wikidata.org/w/index.php?title=Q214619&oldid=2576836679",
+          "standpunkt": {
+            "name": "Langelinie",
+            "lat": 55.692559,
+            "lon": 12.599043,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3ALangelinie%2C_Copenhagen_2018-03-03_%2839604935190%29.jpg",
+            "bildrichtung_grad": null,
+            "richtung_grad": 22.185,
+            "entfernung_m": 36.3,
+            "abweichung_grad": null,
+            "kugel_grad": 22.142,
+            "abweichung_kugel_grad": 0.043
+          },
+          "hinweis": "Figurenhöhe. Die Höhe des Felsens über dem Wasser ist offen."
+        }
+      ],
+      "vergleich": {
+        "name": "Amalienborg",
+        "wikidata": "Q211053",
+        "wikipedia_sprachen": 44,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q211053&oldid=2588816261"
+      }
+    },
+    {
+      "ort": "Bergen",
+      "wahrzeichen": [
+        {
+          "name": "Fløyen",
+          "wikidata": "Q1420616",
+          "wikipedia_sprachen": 21,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q1420616&oldid=2454825282",
+          "lat": 60.3983861,
+          "lon": 5.3454089,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q1420616&oldid=2454825282",
+          "hoehe_m": 399,
+          "bezug": "Meer",
+          "hoehenpunkt": "Berg",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.wikidata.org/w/index.php?title=Q1420616&oldid=2454825282",
+          "standpunkt": {
+            "name": "Hafen von Bergen, Blick über Vågen",
+            "lat": 60.395273,
+            "lon": 5.322007,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3ABergen_harbour_at_night_-_panoramio.jpg",
+            "bildrichtung_grad": null,
+            "richtung_grad": 74.942,
+            "entfernung_m": 1336.0,
+            "abweichung_grad": null,
+            "kugel_grad": 74.918,
+            "abweichung_kugel_grad": 0.024
+          },
+          "weitere_quellen": [
+            "https://en.wikipedia.org/w/index.php?title=Fløyen&oldid=1356006901"
+          ],
+          "hinweis": "Wikidata ordnet die 320 m der Siedlung zu. Für den Berg stehen dort 399 m und im Artikel 400 m."
+        }
+      ],
+      "vergleich": {
+        "name": "Ulriken",
+        "wikidata": "Q386192",
+        "wikipedia_sprachen": 15,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q386192&oldid=2553603899"
+      }
+    },
+    {
+      "ort": "Reykjavík",
+      "wahrzeichen": [
+        {
+          "name": "Hallgrímskirkja",
+          "wikidata": "Q271466",
+          "wikipedia_sprachen": 41,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q271466&oldid=2584836706",
+          "lat": 64.1419444,
+          "lon": -21.9269444,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q271466&oldid=2584836706",
+          "hoehe_m": 73,
+          "bezug": "Boden",
+          "hoehenpunkt": "Kirchturm",
+          "hoehe_stufe": "H",
+          "hoehenquelle": "https://www.hallgrimskirkja.is/en-gb/husi%C3%B0-og-sagan",
+          "standpunkt": {
+            "name": "Am Leifur-Eiríksson-Denkmal",
+            "lat": 64.142494,
+            "lon": -21.927661,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3AHallgr%C3%ADmskirkja_with_Leifur_Eir%C3%ADksson_statue.jpg",
+            "bildrichtung_grad": 161.10168471721,
+            "richtung_grad": 150.343,
+            "entfernung_m": 70.5,
+            "abweichung_grad": 10.759,
+            "kugel_grad": 150.374,
+            "abweichung_kugel_grad": 0.032
+          },
+          "weitere_quellen": [
+            "https://en.wikipedia.org/w/index.php?title=Hallgrímskirkja&oldid=1374383246"
+          ],
+          "hinweis": "Die Kirchengemeinde nennt für den Turm 73 m. In Wikidata stehen 74 m, im Artikel 74,5 m."
+        }
+      ],
+      "vergleich": {
+        "name": "Harpa",
+        "wikidata": "Q1783706",
+        "wikipedia_sprachen": 21,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q1783706&oldid=2581729624"
+      }
+    },
+    {
+      "ort": "Zermatt",
+      "wahrzeichen": [
+        {
+          "name": "Matterhorn",
+          "wikidata": "Q1374",
+          "wikipedia_sprachen": 84,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q1374&oldid=2588669532",
+          "lat": 45.9763889,
+          "lon": 7.6586111,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q1374&oldid=2588669532",
+          "hoehe_m": 4478,
+          "bezug": "Meer",
+          "hoehenpunkt": "Gipfel, auf ganze Meter gerundet",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://zermatt.swiss/p/matterhorn-01tVj000005DoH6IAK",
+          "standpunkt": {
+            "name": "Ufer des Riffelsees",
+            "lat": 45.983264,
+            "lon": 7.762664,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3AMatterhorn_reflected.jpg",
+            "bildrichtung_grad": 285.13986013986,
+            "richtung_grad": 264.623,
+            "entfernung_m": 8099.3,
+            "abweichung_grad": 20.516,
+            "kugel_grad": 264.606,
+            "abweichung_kugel_grad": 0.018
+          },
+          "weitere_quellen": [
+            "https://en.wikipedia.org/w/index.php?title=Matterhorn&oldid=1393111699",
+            "https://github.com/fuxinger/Albumist-Research/blob/ada8c9c9b958aad1f9ea8648d6b2a8229aaf7ad6/kampagnen/welt/schoenste-blicke.json"
+          ],
+          "hinweis": "Die Commons-Bildrichtung weicht deutlich von der Gipfelpeilung ab. Der berechnete Kurs bestätigt die Korrektur aus Teil 9 auf 264,6°."
+        }
+      ],
+      "vergleich": {
+        "name": "Monte Rosa Massif",
+        "wikidata": "Q14668",
+        "wikipedia_sprachen": 52,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q14668&oldid=2576785173"
+      }
+    },
+    {
+      "ort": "Luzern",
+      "wahrzeichen": [
+        {
+          "name": "Kapellbrücke",
+          "wikidata": "Q25225",
+          "wikipedia_sprachen": 32,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q25225&oldid=2567263126",
+          "lat": 47.0516333,
+          "lon": 8.3075333,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q25225&oldid=2567263126",
+          "hoehe_m": 34.5,
+          "bezug": "Boden",
+          "hoehenpunkt": "Wasserturm im Brückenensemble",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.luzern.com/de/stadt/sehenswuerdigkeiten/top-sehenswuerdigkeiten/kapellbruecke/",
+          "standpunkt": {
+            "name": "Reussufer westlich der Brücke",
+            "lat": 47.050931,
+            "lon": 8.306139,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3ALuzern_Kapellbruecke.jpg",
+            "bildrichtung_grad": 60,
+            "richtung_grad": 53.611,
+            "entfernung_m": 131.6,
+            "abweichung_grad": 6.389,
+            "kugel_grad": 53.525,
+            "abweichung_kugel_grad": 0.086
+          },
+          "hinweis": "Die Höhe gehört zum Wasserturm. Der Brückenpunkt steht für das Ensemble."
+        }
+      ],
+      "vergleich": {
+        "name": "Spreuer Bridge",
+        "wikidata": "Q680284",
+        "wikipedia_sprachen": 9,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q680284&oldid=2522465089"
+      }
+    },
+    {
+      "ort": "Interlaken",
+      "wahrzeichen": [
+        {
+          "name": "Jungfrau",
+          "wikidata": "Q15312",
+          "wikipedia_sprachen": 54,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q15312&oldid=2588691316",
+          "lat": 46.5369444,
+          "lon": 7.9625,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q15312&oldid=2588691316",
+          "hoehe_m": 4158,
+          "bezug": "Meer",
+          "hoehenpunkt": "Gipfel",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.wikidata.org/w/index.php?title=Q15312&oldid=2588691316",
+          "standpunkt": {
+            "name": "Ortsmitte von Interlaken, bei der Höhematte",
+            "lat": 46.686616,
+            "lon": 7.832351,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3AJungfrau_view_from_Interlaken_-_panoramio.jpg",
+            "bildrichtung_grad": null,
+            "richtung_grad": 149.021,
+            "entfernung_m": 19396.5,
+            "abweichung_grad": null,
+            "kugel_grad": 149.101,
+            "abweichung_kugel_grad": 0.08
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Mönch",
+        "wikidata": "Q16525",
+        "wikipedia_sprachen": 47,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q16525&oldid=2588691967"
+      }
+    },
+    {
+      "ort": "Chamonix",
+      "wahrzeichen": [
+        {
+          "name": "Mont Blanc",
+          "wikidata": "Q583",
+          "wikipedia_sprachen": 114,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q583&oldid=2586261334",
+          "lat": 45.8327778,
+          "lon": 6.865,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q583&oldid=2586261334",
+          "hoehe_m": 4807.47,
+          "bezug": "Meer",
+          "hoehenpunkt": "Schneegipfel, Messkampagne September 2026",
+          "hoehe_stufe": "G",
+          "hoehenquelle": "https://radiomontblanc.fr/article/mont-blanc-4-80747-metres-est-la-nouvelle-mesure-officielle-55510",
+          "standpunkt": {
+            "name": "Station Planpraz am Brévent",
+            "lat": 45.935531,
+            "lon": 6.854181,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3AMont-Blanc_from_Planpraz_station.jpg",
+            "bildrichtung_grad": 180,
+            "richtung_grad": 175.791,
+            "entfernung_m": 11451.8,
+            "abweichung_grad": 4.209,
+            "kugel_grad": 175.804,
+            "abweichung_kugel_grad": 0.014
+          },
+          "weitere_quellen": [
+            "https://www.ign.fr/mag/une-expedition-pour-mesurer-la-pesanteur-sur-le-mont-blanc"
+          ],
+          "hinweis": "Messung vom 15. bis 17.09.2026 laut Bericht vom 14.10.2026. Schneehöhen ändern sich. Der IGN-Bericht ordnet 4.805,59 m dem Jahr 2023 zu."
+        }
+      ],
+      "vergleich": {
+        "name": "Aiguille du Midi",
+        "wikidata": "Q404728",
+        "wikipedia_sprachen": 41,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q404728&oldid=2591442942"
+      }
+    },
+    {
+      "ort": "New York",
+      "wahrzeichen": [
+        {
+          "name": "Freiheitsstatue",
+          "wikidata": "Q9202",
+          "wikipedia_sprachen": 150,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q9202&oldid=2588520733",
+          "lat": 40.6892092,
+          "lon": -74.0444253,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q9202&oldid=2588520733",
+          "hoehe_m": 93,
+          "bezug": "Boden",
+          "hoehenpunkt": "Vom Boden bis zur Fackel, mit Sockel",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://en.wikipedia.org/wiki/Statue_of_Liberty",
+          "standpunkt": {
+            "name": "Staten Island Ferry in Richtung Manhattan",
+            "lat": 40.679314,
+            "lon": -74.036142,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3AStatue_of_Liberty_looking_west_from_Manhattan_bound_Staten_Island_Ferry.jpeg",
+            "bildrichtung_grad": 338.71499644634,
+            "richtung_grad": 327.496,
+            "entfernung_m": 1303.0,
+            "abweichung_grad": 11.219,
+            "kugel_grad": 327.596,
+            "abweichung_kugel_grad": 0.1
+          },
+          "hinweis": "Beispiel für einen beweglichen Standpunkt auf der Fähre. Für die Höhe zählt der Sockel mit."
+        }
+      ],
+      "vergleich": {
+        "name": "Empire State Building",
+        "wikidata": "Q9188",
+        "wikipedia_sprachen": 119,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q9188&oldid=2589071675"
+      }
+    },
+    {
+      "ort": "San Francisco",
+      "wahrzeichen": [
+        {
+          "name": "Golden Gate Bridge",
+          "wikidata": "Q44440",
+          "wikipedia_sprachen": 107,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q44440&oldid=2584588244",
+          "lat": 37.8197222,
+          "lon": -122.4786111,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q44440&oldid=2584588244",
+          "hoehe_m": 227,
+          "bezug": "Wasser",
+          "hoehenpunkt": "Türme über dem Wasser, gerundet",
+          "hoehe_stufe": "H",
+          "hoehenquelle": "https://www.goldengate.org/exhibits/facts-and-figures-about-the-bridge/",
+          "standpunkt": {
+            "name": "Battery Spencer, Marin Headlands",
+            "lat": 37.827438,
+            "lon": -122.481756,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3AGolden_Gate_Bridge_from_Battery_Spencer.jpg",
+            "bildrichtung_grad": 165,
+            "richtung_grad": 162.082,
+            "entfernung_m": 900.0,
+            "abweichung_grad": 2.918,
+            "kugel_grad": 162.153,
+            "abweichung_kugel_grad": 0.07
+          },
+          "hinweis": "Höhe der Türme über dem Wasser. Der Zielpunkt liegt auf der Brücke zwischen den Türmen. Die Angabe von 746 Fuß ist beim Betreiber auf 227 m gerundet."
+        }
+      ],
+      "vergleich": {
+        "name": "Transamerica Pyramid",
+        "wikidata": "Q216865",
+        "wikipedia_sprachen": 38,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q216865&oldid=2559545555"
+      }
+    },
+    {
+      "ort": "Las Vegas",
+      "wahrzeichen": [
+        {
+          "name": "The STRAT",
+          "wikidata": "Q845846",
+          "wikipedia_sprachen": 31,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q845846&oldid=2541992755",
+          "lat": 36.147386,
+          "lon": -115.155389,
+          "koordinatenquelle": "https://en.wikipedia.org/wiki/The_Strat_%28Las_Vegas%29",
+          "hoehe_m": 350.2,
+          "bezug": "Boden",
+          "hoehenpunkt": "Turm, gerundet aus 1.149 Fuß",
+          "hoehe_stufe": "H",
+          "hoehenquelle": "https://thestrat.com/attractions",
+          "standpunkt": {
+            "name": "Las Vegas Boulevard, südlich des Turms",
+            "lat": 36.135083,
+            "lon": -115.162719,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3AStratosphere_Las_Vegas_Night.jpg",
+            "bildrichtung_grad": 33.599745870394,
+            "richtung_grad": 25.79,
+            "entfernung_m": 1516.2,
+            "abweichung_grad": 7.81,
+            "kugel_grad": 25.692,
+            "abweichung_kugel_grad": 0.098
+          },
+          "hinweis": "Verwendet ist der Artikelpunkt mit Nachkommastellen des Komplexes. Die Höhe gilt für den Aussichtsturm."
+        }
+      ],
+      "vergleich": {
+        "name": "High Roller",
+        "wikidata": "Q892103",
+        "wikipedia_sprachen": 18,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q892103&oldid=2513535170"
+      }
+    },
+    {
+      "ort": "Grand Canyon Village",
+      "wahrzeichen": [
+        {
+          "name": "Vishnu Temple",
+          "wikidata": "Q49087115",
+          "wikipedia_sprachen": 4,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q49087115&oldid=2541173943",
+          "lat": 36.0887641,
+          "lon": -111.9357062,
+          "koordinatenquelle": "https://en.wikipedia.org/w/index.php?title=Vishnu_Temple_(Grand_Canyon)&oldid=1288153606",
+          "hoehe_m": 2296,
+          "bezug": "Meer",
+          "hoehenpunkt": "Felsgipfel",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://en.wikipedia.org/w/index.php?title=Vishnu_Temple_(Grand_Canyon)&oldid=1288153606",
+          "standpunkt": {
+            "name": "Mather Point am South Rim",
+            "lat": 36.061708,
+            "lon": -112.107683,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3AView_from_Mather_Point%2C_Grand_Canyon.jpg",
+            "bildrichtung_grad": null,
+            "richtung_grad": 78.982,
+            "entfernung_m": 15779.5,
+            "abweichung_grad": null,
+            "kugel_grad": 78.935,
+            "abweichung_kugel_grad": 0.047
+          },
+          "weitere_quellen": [
+            "https://commons.wikimedia.org/wiki/File%3AVishnu_Temple_from_Mather_Point.jpg"
+          ],
+          "hinweis": "Der Artikelpunkt für den Gipfel liegt rund 5,1 km vom Wikidata-Punkt entfernt. Der Blick von Mather Point ist separat belegt. Die Kamerakoordinate stammt aus einer zweiten Aufnahme am Aussichtspunkt."
+        }
+      ],
+      "vergleich": {
+        "name": "Zoroaster Temple",
+        "wikidata": "Q49091489",
+        "wikipedia_sprachen": 2,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q49091489&oldid=2584340209"
+      }
+    },
+    {
+      "ort": "Rio de Janeiro",
+      "wahrzeichen": [
+        {
+          "name": "Cristo Redentor",
+          "wikidata": "Q79961",
+          "wikipedia_sprachen": 93,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q79961&oldid=2587025612",
+          "lat": -22.9519156,
+          "lon": -43.2104641,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q79961&oldid=2587025612",
+          "hoehe_m": 38,
+          "bezug": "Boden",
+          "hoehenpunkt": "Statue mit Sockel",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://en.wikipedia.org/w/index.php?title=Christ_the_Redeemer_(statue)&oldid=1393809954",
+          "standpunkt": {
+            "name": "Aussichtsterrasse auf dem Corcovado",
+            "lat": -22.951927,
+            "lon": -43.210171,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3ACristo_Redentor_vista_de_frente.jpg",
+            "bildrichtung_grad": null,
+            "richtung_grad": 272.405,
+            "entfernung_m": 30.1,
+            "abweichung_grad": null,
+            "kugel_grad": 272.419,
+            "abweichung_kugel_grad": 0.014
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Sugarloaf Mountain",
+        "wikidata": "Q210722",
+        "wikipedia_sprachen": 56,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q210722&oldid=2561031860"
+      }
+    },
+    {
+      "ort": "Cusco",
+      "wahrzeichen": [
+        {
+          "name": "Kathedrale von Cusco",
+          "wikidata": "Q2942242",
+          "wikipedia_sprachen": 13,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q2942242&oldid=2565284041",
+          "lat": -13.5163,
+          "lon": -71.9781,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q2942242&oldid=2565284041",
+          "hoehe_m": 32,
+          "bezug": "Boden",
+          "hoehenpunkt": "Fassadentürme",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.scielo.org.pe/scielo.php?pid=S2616-49492021000200137&script=sci_arttext",
+          "standpunkt": {
+            "name": "Plaza de Armas",
+            "lat": -13.516944,
+            "lon": -71.978611,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3ACusco_Cathedral_in_1997.jpg",
+            "bildrichtung_grad": null,
+            "richtung_grad": 37.826,
+            "entfernung_m": 90.2,
+            "abweichung_grad": null,
+            "kugel_grad": 37.65,
+            "abweichung_kugel_grad": 0.176
+          },
+          "weitere_quellen": [
+            "https://es.wikipedia.org/wiki/Catedral_del_Cusco"
+          ],
+          "hinweis": "Die Facharbeit nennt 32 m. Im spanischen Artikel stehen 32,97 m. Exakte Turmhöhe offen."
+        }
+      ],
+      "vergleich": {
+        "name": "Church of the Society of Jesus",
+        "wikidata": "Q10974742",
+        "wikipedia_sprachen": 7,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q10974742&oldid=2559575080"
+      }
+    },
+    {
+      "ort": "Kairo",
+      "wahrzeichen": [
+        {
+          "name": "Cheops-Pyramide",
+          "wikidata": "Q37200",
+          "wikipedia_sprachen": 123,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q37200&oldid=2579203567",
+          "lat": 29.97915,
+          "lon": 31.1342194,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q37200&oldid=2579203567",
+          "hoehe_m": 138.5,
+          "bezug": "Boden",
+          "hoehenpunkt": "Heutige Höhe ohne verlorene Spitze",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+          "standpunkt": {
+            "name": "Plateau von Gizeh südwestlich der Pyramide",
+            "lat": 29.977279,
+            "lon": 31.132293,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3AGreat_Pyramid_of_Giza_2010.jpg",
+            "bildrichtung_grad": 45,
+            "richtung_grad": 41.872,
+            "entfernung_m": 278.5,
+            "abweichung_grad": 3.128,
+            "kugel_grad": 41.728,
+            "abweichung_kugel_grad": 0.144
+          },
+          "weitere_quellen": [
+            "https://www.reuters.com/science/egypts-great-pyramid-giza-built-with-sophisticated-quake-resistance-2026-05-21/"
+          ],
+          "hinweis": "138,5 m für den heutigen Bestand laut Artikel und Reuters. Wikidata führt 137,5 m. Der Meter Unterschied ist ungeklärt."
+        }
+      ],
+      "vergleich": {
+        "name": "Pyramid of Khafre",
+        "wikidata": "Q208358",
+        "wikipedia_sprachen": 52,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q208358&oldid=2521620067"
+      }
+    },
+    {
+      "ort": "Marrakesch",
+      "wahrzeichen": [
+        {
+          "name": "Koutoubia-Moschee",
+          "wikidata": "Q1137533",
+          "wikipedia_sprachen": 42,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q1137533&oldid=2578980474",
+          "lat": 31.6241239,
+          "lon": -7.9935411,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q1137533&oldid=2578980474",
+          "hoehe_m": 77,
+          "bezug": "Boden",
+          "hoehenpunkt": "Minarett mit Spitze, ungefähr",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://en.wikipedia.org/wiki/Kutubiyya_Mosque",
+          "standpunkt": {
+            "name": "Nordöstlich des Minaretts",
+            "lat": 31.624533,
+            "lon": -7.992325,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3AKoutoubia_by_night.jpg",
+            "bildrichtung_grad": 225.65499874087,
+            "richtung_grad": 248.538,
+            "entfernung_m": 124.0,
+            "abweichung_grad": 22.883,
+            "kugel_grad": 248.443,
+            "abweichung_kugel_grad": 0.095
+          },
+          "hinweis": "Das Minarett misst laut Beschreibung rund 77 m einschließlich Spitze. Wikidata führt 68 m."
+        }
+      ],
+      "vergleich": {
+        "name": "El Badi Palace",
+        "wikidata": "Q1277747",
+        "wikipedia_sprachen": 20,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q1277747&oldid=2553575070"
+      }
+    },
+    {
+      "ort": "Kapstadt",
+      "wahrzeichen": [
+        {
+          "name": "Tafelberg",
+          "wikidata": "Q213360",
+          "wikipedia_sprachen": 69,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q213360&oldid=2586348962",
+          "lat": -33.9621611,
+          "lon": 18.4135194,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q213360&oldid=2586348962",
+          "hoehe_m": 1084.6,
+          "bezug": "Meer",
+          "hoehenpunkt": "Höchster Punkt",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://en.wikipedia.org/wiki/Table_Mountain",
+          "standpunkt": {
+            "name": "Strand von Bloubergstrand",
+            "lat": -33.810255,
+            "lon": 18.468255,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3ATable_Mountain_DanieVDM.jpg",
+            "bildrichtung_grad": null,
+            "richtung_grad": 196.711,
+            "entfernung_m": 17593.8,
+            "abweichung_grad": null,
+            "kugel_grad": 196.638,
+            "abweichung_kugel_grad": 0.073
+          },
+          "hinweis": "Die Höhe bezeichnet den höchsten Punkt des ausgedehnten Plateaus."
+        }
+      ],
+      "vergleich": {
+        "name": "Lion's Head",
+        "wikidata": "Q1718867",
+        "wikipedia_sprachen": 18,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q1718867&oldid=2585182452"
+      }
+    },
+    {
+      "ort": "Dubai",
+      "wahrzeichen": [
+        {
+          "name": "Burj Khalifa",
+          "wikidata": "Q12495",
+          "wikipedia_sprachen": 140,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q12495&oldid=2590712366",
+          "lat": 25.1972222,
+          "lon": 55.2741667,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q12495&oldid=2590712366",
+          "hoehe_m": 828,
+          "bezug": "Boden",
+          "hoehenpunkt": "Architektonische Höhe",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.wikidata.org/w/index.php?title=Q12495&oldid=2590712366",
+          "standpunkt": {
+            "name": "Safa Park",
+            "lat": 25.18488,
+            "lon": 55.246878,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3ABurj_Khalifa_from_Safa_Park.jpg",
+            "bildrichtung_grad": null,
+            "richtung_grad": 63.563,
+            "entfernung_m": 3071.6,
+            "abweichung_grad": null,
+            "kugel_grad": 63.437,
+            "abweichung_kugel_grad": 0.126
+          },
+          "hinweis": "828 m entsprechen der architektonischen Höhe. Wikidata führt weitere Messpunkte."
+        }
+      ],
+      "vergleich": {
+        "name": "Jumeirah Burj Al Arab",
+        "wikidata": "Q62939",
+        "wikipedia_sprachen": 77,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q62939&oldid=2570291712"
+      }
+    },
+    {
+      "ort": "Agra",
+      "wahrzeichen": [
+        {
+          "name": "Taj Mahal",
+          "wikidata": "Q9141",
+          "wikipedia_sprachen": 177,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q9141&oldid=2588336502",
+          "lat": 27.175,
+          "lon": 78.0419444,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q9141&oldid=2588336502",
+          "hoehe_m": 73,
+          "bezug": "Boden",
+          "hoehenpunkt": "Mausoleum",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.wikidata.org/w/index.php?title=Q9141&oldid=2588336502",
+          "standpunkt": {
+            "name": "Südliche Gartenachse",
+            "lat": 27.172056,
+            "lon": 78.0421,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3ATaj_Mahal_001.jpg",
+            "bildrichtung_grad": 359.30249023438,
+            "richtung_grad": 357.294,
+            "entfernung_m": 326.6,
+            "abweichung_grad": 2.009,
+            "kugel_grad": 357.308,
+            "abweichung_kugel_grad": 0.014
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Agra Fort",
+        "wikidata": "Q171857",
+        "wikipedia_sprachen": 77,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q171857&oldid=2578307167"
+      }
+    },
+    {
+      "ort": "Bangkok",
+      "wahrzeichen": [
+        {
+          "name": "Wat Arun",
+          "wikidata": "Q724970",
+          "wikipedia_sprachen": 45,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q724970&oldid=2588505469",
+          "lat": 13.7436111,
+          "lon": 100.4888889,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q724970&oldid=2588505469",
+          "hoehe_m": 81,
+          "bezug": "Boden",
+          "hoehenpunkt": "Zentraler Prang",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.tourismthailand.org/Articles/thai-costume-en",
+          "standpunkt": {
+            "name": "Gasse am gegenüberliegenden Flussufer",
+            "lat": 13.745333,
+            "lon": 100.491661,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3AView_of_Wat_Arun_from_an_alley-1.jpg",
+            "bildrichtung_grad": 235.85319516408,
+            "richtung_grad": 237.567,
+            "entfernung_m": 355.2,
+            "abweichung_grad": 1.714,
+            "kugel_grad": 237.403,
+            "abweichung_kugel_grad": 0.165
+          },
+          "weitere_quellen": [
+            "https://en.wikipedia.org/w/index.php?title=Wat_Arun&oldid=1388376182"
+          ],
+          "hinweis": "Die Tourismusbehörde nennt 81 m. Der Artikel dokumentiert Angaben zwischen 66,8 und 86 m. Kein einheitlich belegter Messpunkt."
+        }
+      ],
+      "vergleich": {
+        "name": "Wat Saket",
+        "wikidata": "Q2063818",
+        "wikipedia_sprachen": 17,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q2063818&oldid=2586343131"
+      }
+    },
+    {
+      "ort": "Singapur",
+      "wahrzeichen": [
+        {
+          "name": "Marina Bay Sands",
+          "wikidata": "Q548679",
+          "wikipedia_sprachen": 40,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q548679&oldid=2574012208",
+          "lat": 1.2825,
+          "lon": 103.86,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q548679&oldid=2574012208",
+          "hoehe_m": 200,
+          "bezug": "Boden",
+          "hoehenpunkt": "SkyPark",
+          "hoehe_stufe": "H",
+          "hoehenquelle": "https://www.marinabaysands.com/content/dam/singapore/marinabaysands/master/main/home/company-information/media-centre/factsheets/amenities/marina-bay-sands-hotel.pdf#page=2",
+          "standpunkt": {
+            "name": "Nordwestufer der Marina Bay",
+            "lat": 1.289111,
+            "lon": 103.851957,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3ASingapore_-_Marina_Bay_Sands_0001.jpg",
+            "bildrichtung_grad": 126.87,
+            "richtung_grad": 129.237,
+            "entfernung_m": 1155.7,
+            "abweichung_grad": 2.367,
+            "kugel_grad": 129.426,
+            "abweichung_kugel_grad": 0.189
+          },
+          "hinweis": "Die 200 m gelten für die Lage des SkyPark. Der Kartenpunkt bezeichnet das Ensemble."
+        }
+      ],
+      "vergleich": {
+        "name": "Singapore Flyer",
+        "wikidata": "Q752407",
+        "wikipedia_sprachen": 34,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q752407&oldid=2543053542"
+      }
+    },
+    {
+      "ort": "Tokio",
+      "wahrzeichen": [
+        {
+          "name": "Tokyo Skytree",
+          "wikidata": "Q57965",
+          "wikipedia_sprachen": 72,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q57965&oldid=2589952390",
+          "lat": 35.7100556,
+          "lon": 139.8107222,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q57965&oldid=2589952390",
+          "hoehe_m": 634,
+          "bezug": "Boden",
+          "hoehenpunkt": "Turm",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.wikidata.org/w/index.php?title=Q57965&oldid=2589952390",
+          "standpunkt": {
+            "name": "Azuma-Brücke am Sumida",
+            "lat": 35.710061,
+            "lon": 139.802567,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3ATokyo_Sky_Tree_from_Azumabashi%2C_Sumida.jpg",
+            "bildrichtung_grad": 104.10236220472,
+            "richtung_grad": 90.044,
+            "entfernung_m": 738.0,
+            "abweichung_grad": 14.058,
+            "kugel_grad": 90.044,
+            "abweichung_kugel_grad": 0.0
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Tokyo Tower",
+        "wikidata": "Q183536",
+        "wikipedia_sprachen": 70,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q183536&oldid=2590699982"
+      }
+    },
+    {
+      "ort": "Sydney",
+      "wahrzeichen": [
+        {
+          "name": "Opernhaus Sydney",
+          "wikidata": "Q45178",
+          "wikipedia_sprachen": 96,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q45178&oldid=2587914242",
+          "lat": -33.8570611,
+          "lon": 151.2149,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q45178&oldid=2587914242",
+          "hoehe_m": 65,
+          "bezug": "Boden",
+          "hoehenpunkt": "Bauwerk",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://en.wikipedia.org/wiki/Sydney_Opera_House",
+          "standpunkt": {
+            "name": "Mrs Macquarie’s Point",
+            "lat": -33.860705,
+            "lon": 151.221141,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3ASydney_Opera_House_%26_Sydney_Harbour_Bridge_%285105760405%29.jpg",
+            "bildrichtung_grad": null,
+            "richtung_grad": 304.985,
+            "entfernung_m": 704.9,
+            "abweichung_grad": null,
+            "kugel_grad": 305.109,
+            "abweichung_kugel_grad": 0.125
+          },
+          "hinweis": "Der Artikel unterscheidet 65 m Bauhöhe und 67 m über dem Meer."
+        }
+      ],
+      "vergleich": {
+        "name": "Sydney Harbour Bridge",
+        "wikidata": "Q54495",
+        "wikipedia_sprachen": 66,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q54495&oldid=2578598282"
+      }
+    }
+  ]
+}
