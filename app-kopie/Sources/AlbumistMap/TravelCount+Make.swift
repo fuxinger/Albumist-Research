@@ -1,0 +1,368 @@
+import Foundation
+import AlbumistCore
+
+extension TravelCount {
+    /// Counts `input` (see `TravelCount`). `facts` and `flights`: the facts with each id once (`MapSummary.uniqueFacts`)
+    /// and their flight judgement, where the caller has them already (`MapSummary.build`); else made here the same way.
+    ///
+    /// About linear in the photos: each trip's photos are gone through once (`MapSummaryLoadTests`).
+    public static func make(_ input: TravelCountInput, facts unique: [AssetFacts]? = nil, flights given: FlightJudgement? = nil) -> TravelCount {
+        let facts = unique ?? MapSummary.uniqueFacts(input.facts)
+        let flights = given ?? AirborneFilter.judge(facts.map(\.asset), altitudes: input.altitudes)
+        let homes = Homes(input: input, facts: facts)
+        var members: [AlbumistID: [AssetFacts]] = [:]
+        let known = Set(input.trips.map(\.id))
+        var loose: [AssetFacts] = []
+        for fact in facts {
+            guard let trip = fact.tripID, input.countedTrips?.contains(trip) ?? true, known.contains(trip) else {
+                loose.append(fact)
+                continue
+            }
+            members[trip, default: []].append(fact)
+        }
+        var count = TravelCount()
+        count.declined = input.declinedCountries
+        for (photo, code) in input.offshore { count.offshore[code, default: []].insert(photo) }
+        count.rules = input.rules
+        count.homeCountry = homes.today
+        var seen = Set<AlbumistID>()
+        for trip in input.trips.sorted(by: { ($0.start, $0.id.rawValue, $0.end) < ($1.start, $1.id.rawValue, $1.end) }) {
+            guard seen.insert(trip.id).inserted, let list = members[trip.id] else { continue }
+            let reading = TripReading(list, homes: homes, fromToday: homes.isFromToday(trip.id), flights: flights,
+                                      deviceTimeZone: input.deviceTimeZone, takenOut: input.takenOut[trip.id] ?? [], offshore: input.offshore)
+            if let counted = reading.counted(trip, homes: homes, input: input) {
+                count.trips.append(counted)
+            }
+        }
+        count.trips.sort { ($0.start, $0.id.rawValue) < ($1.start, $1.id.rawValue) }
+        count.gather(loose, homes: homes, flights: flights, input: input)
+        count.gatherCountries()
+        count.pickFavorite()
+        return count
+    }
+
+    /// The town with the most photos over all trips (of two as many the first by country and name) and its best photo on
+    /// them (`Cover`).
+    mutating func pickFavorite() {
+        var photos: [Town: Int] = [:]
+        for trip in trips { for (town, count) in trip.towns { photos[town, default: 0] += count } }
+        let town = photos.max { ($0.value, $1.key) < ($1.value, $0.key) }?.key
+        favoriteTown = town?.name
+        favoriteCover = town.flatMap { town in trips.compactMap { $0.covers[town] }.max()?.id }
+    }
+
+    /// Where home was: today exactly (a trip's photo nearer to it than the house's rounding counts as taken at home, as
+    /// on the map) and the home countries, today's and each trip's (T1-F2 b).
+    struct Homes {
+        let exactToday: GeoCoordinate?
+        let today: String?
+        let byTrip: [AlbumistID: String]
+        /// Each trip's home, rounded: where it came from and went back to.
+        let places: [AlbumistID: GeoCoordinate]
+        let settings: HomeSettings
+        let detected: DetectedHome?
+
+        init(input: TravelCountInput, facts: [AssetFacts]) {
+            settings = input.homeSettings
+            detected = input.detectedHome
+            exactToday = MapSummary.exactHome(settings: input.homeSettings, detected: input.detectedHome, now: input.now)
+            today = MapHome.current(facts: facts, settings: input.homeSettings, detected: input.detectedHome, now: input.now)?.countryCode
+            let homes = MapHome.homes(for: input.trips, facts: facts, settings: input.homeSettings, detected: input.detectedHome)
+            byTrip = homes.compactMapValues(\.countryCode)
+            places = homes.mapValues(\.coordinate)
+        }
+
+        /// Taken at home: so the analysis says, or, on a trip made from today's home (`fromToday`, `isFromToday`), within
+        /// the rounding of today's home.
+        func atHome(_ fact: AssetFacts, fromToday: Bool) -> Bool {
+            if fact.atHome { return true }
+            guard fromToday, let exactToday, let location = fact.asset.usableLocation else { return false }
+            return GeoMath.distance(location, exactToday) <= MapHome.maximumRoundingMeters
+        }
+
+        /// Whether `trip` was made from today's home: its home (rounded) no farther from today's than the trip detection's
+        /// home radius and the rounding, or none known. A trip from a former home to the town that is home today is a trip
+        /// there, its photos travel photos (Fable B1-F3; P4-R7 and the reference's case C9 go by the home of the time).
+        /// The map still draws none of them (`MapSummary.isDrawn`: today's home stays private).
+        func isFromToday(_ trip: AlbumistID) -> Bool {
+            guard let exactToday, let home = places[trip] else { return true }
+            return GeoMath.distance(home, exactToday) <= MapHome.countryRadiusMeters + MapHome.maximumRoundingMeters
+        }
+
+        /// The countries that never count on the trip: today's home country and the one of the home it was made from.
+        func countries(of trip: AlbumistID) -> Set<String> { Set([today, byTrip[trip]].compactMap { $0 }) }
+
+        /// Every country the user lived in as far as Albumist knows: none of them is asked about.
+        var countriesEver: Set<String> {
+            let chosen = (settings.former.map(\.place) + [settings.confirmed].compactMap { $0 }).compactMap { $0.components?.isoCountryCode?.uppercased() }
+            return Set([today].compactMap { $0 }).union(byTrip.values).union(chosen)
+        }
+
+        /// Home when `date` was (P4-R5 A10: the home of the day of a stay's first or last photo), for how far a stay at an
+        /// airport is from it (S3): where the user put it, else the home Albumist found from its move-in on, else the home
+        /// the map starts the trip from (rounded, worked out from the photos at home around it). None for „Kein Zuhause“
+        /// or when no home is known. Only ever in memory, as `exactToday`.
+        func place(at date: Date, trip: AlbumistID) -> GeoCoordinate? {
+            switch settings.home(at: date) {
+            case .none: return nil
+            case .chosen(let place): return place.center.isPlausible ? place.center : places[trip]
+            case .detected:
+                if let detected, detected.center.isPlausible, detected.since.map({ $0 <= date }) ?? true { return detected.center }
+                return places[trip]
+            }
+        }
+    }
+}
+
+/// A photo of a trip that counts for a country and a town: taken on the ground (`FlightJudgement`), away from home, no
+/// screenshot, with a date and a place from its location (`AssetFacts.gpsPlace`) in a country or disputed area.
+struct GroundPhoto {
+    var date: Date
+    var day: LocalDay
+    var coordinate: GeoCoordinate?
+    /// The country's code, or "disputed-<id>".
+    var key: String
+    var town: String?
+    var countryName: String?
+    /// The photo for a share picture, when it can be one (`TravelCount.Cover`) and has a town.
+    var cover: TravelCount.Cover?
+    /// The user took it out of the trip (`TravelCountInput.takenOut`): it only tells where the trip was, and whether that was a visit.
+    var isTakenOut = false
+    /// Taken off the country's coast (`TravelCountInput.offshore`): no visit by itself (E30-106 rule 4), but a reason to ask (E30-174).
+    var isOffshore = false
+    /// Its shot, by its place in `TripReading.ground`: its own, or that of the picture this one is, loaded again (`SameShot`).
+    var shot = 0
+
+    static func isOnTheGround(_ fact: AssetFacts, homes: TravelCount.Homes, fromToday: Bool, flights: FlightJudgement) -> Bool {
+        fact.asset.creationDate != nil && !fact.asset.isScreenshotLike && flights.isOnTheGround(fact.id)
+            && !homes.atHome(fact, fromToday: fromToday)
+    }
+}
+
+/// A photo of a trip on the ground, away from home, with a spot on the map (P4-R5 „Bodenfoto“): what the stays of a trip
+/// and the photos next to them are made of. `key`: its country or area, nil where its place has none or is not known yet;
+/// such a photo is outside every country (the reference's reading), and where it is still tells how the way went.
+struct Stop {
+    var date: Date
+    var id: AssetID
+    var coordinate: GeoCoordinate
+    var key: String?
+
+    /// Earlier, of two at the same moment the one with the smaller id (the order of the rule, P4-R5 A9).
+    static func precedes(_ a: (date: Date, id: AssetID), _ b: (date: Date, id: AssetID)) -> Bool {
+        a.date != b.date ? a.date < b.date : a.id.rawValue < b.id.rawValue
+    }
+}
+
+/// One trip's photos read once: their local days, the photo the trip begins with away from home, and the photos on the
+/// ground by country.
+struct TripReading {
+    /// The days of its photos, but for those taken out.
+    var days: Set<LocalDay> = []
+    var firstDay: LocalDay? { days.min() }
+    var lastDay: LocalDay? { days.max() }
+    private var latest: LocalDay?
+    var firstPhoto: (date: Date, day: LocalDay)?
+    var ground: [GroundPhoto] = []
+    /// The photos on the ground with a spot on the map, in time order (`Stop.precedes`).
+    var stops: [Stop] = []
+    /// Its stays, in time order: the longest runs of `stops` in one country, with none elsewhere between them (out and back
+    /// are two); photos taken in flight and photos without a spot on the map belong to none and part none.
+    var stays: [ClosedRange<Int>] = []
+    /// The trip's photos taken in flight (`FlightJudgement`, P4-R5 S1), away from home.
+    var inFlight: [(date: Date, id: AssetID)] = []
+    var drawn = false
+    var photoCount: Int
+
+    /// `fromToday`: the trip was made from today's home (`TravelCount.Homes.isFromToday`). `takenOut`: its photos the user took
+    /// out of it (`TravelCountInput.takenOut`): they tell where the trip was (`ground`, `stops`, `stays`, `inFlight`), and
+    /// nothing else of it: not how many photos it has, nor its days, its beginning, its picture, or that it is one (`drawn`).
+    init(_ list: [AssetFacts], homes: TravelCount.Homes, fromToday: Bool, flights: FlightJudgement, deviceTimeZone: TimeZone,
+         takenOut: Set<AssetID> = [], offshore: [AssetID: String] = [:]) {
+        photoCount = takenOut.isEmpty ? list.count : list.count { !takenOut.contains($0.id) }
+        let clock = TripClock(list, homes: homes, flights: flights, deviceTimeZone: deviceTimeZone, takenOut: takenOut)
+        var pictures: [AssetSnapshot] = []
+        for (index, fact) in list.enumerated() {
+            guard let date = fact.asset.creationDate else { continue }
+            let day = clock.day(of: index, date), isTakenOut = takenOut.contains(fact.id)
+            if !isTakenOut { stood(on: day) }
+            guard !homes.atHome(fact, fromToday: fromToday) else { continue }
+            if !isTakenOut, firstPhoto.map({ date < $0.date }) ?? true { firstPhoto = (date, day) }
+            if !flights.isOnTheGround(fact.id) { inFlight.append((date, fact.id)) }
+            guard GroundPhoto.isOnTheGround(fact, homes: homes, fromToday: fromToday, flights: flights) else { continue }
+            if let location = fact.asset.usableLocation {
+                if !isTakenOut { drawn = true }
+                stops.append(Stop(date: date, id: fact.id, coordinate: location, key: fact.gpsPlace.flatMap(MapCountries.countryKey(of:))))
+            }
+            if var photo = GroundPhoto(fact, date: date, day: day, isTakenOut: isTakenOut, offshore: offshore[fact.id]) {
+                photo.shot = ground.count
+                ground.append(photo)
+                pictures.append(fact.asset)
+            }
+        }
+        joinCopies(in: pictures)
+        stops.sort { Stop.precedes(($0.date, $0.id), ($1.date, $1.id)) }
+        stays = Self.stays(in: stops)
+    }
+
+    /// The pictures of `ground` that are there more than once are one shot each (`GroundPhoto.shot`).
+    private mutating func joinCopies(in pictures: [AssetSnapshot]) {
+        let copies = SameShot.copies(in: pictures)
+        guard !copies.isEmpty else { return }
+        let places = Dictionary(pictures.enumerated().map { ($1.id, $0) }, uniquingKeysWith: { first, _ in first })
+        for (copy, original) in copies {
+            if let there = places[copy], let first = places[original] { ground[there].shot = first }
+        }
+    }
+
+    /// Photo after photo is of the same day: the set is asked once for each.
+    private mutating func stood(on day: LocalDay) {
+        guard day != latest else { return }
+        latest = day
+        days.insert(day)
+    }
+
+    /// The photo for a share picture, when it can be one.
+    static func cover(_ fact: AssetFacts) -> TravelCount.Cover? {
+        let asset = fact.asset
+        guard asset.kind == .image, PreviewRank(fact) == .photo else { return nil }
+        return TravelCount.Cover(id: fact.id, favorite: asset.isFavorite, pixels: asset.pixelWidth * asset.pixelHeight)
+    }
+
+    private static func stays(in stops: [Stop]) -> [ClosedRange<Int>] {
+        var stays: [ClosedRange<Int>] = []
+        for index in stops.indices {
+            if let stay = stays.last, stops[stay.lowerBound].key == stops[index].key {
+                stays[stays.count - 1] = stay.lowerBound...index
+            } else {
+                stays.append(index...index)
+            }
+        }
+        return stays
+    }
+
+    /// The trip as counted, or nil when it has no photo on the ground away from home with a location. The countries of
+    /// `homes.countries(of:)` never count on it.
+    func counted(_ trip: Trip, homes: TravelCount.Homes, input: TravelCountInput) -> TravelCount.CountedTrip? {
+        guard drawn, let firstDay, let lastDay, let firstPhoto else { return nil }
+        let rules = input.rules, home = homes.countries(of: trip.id)
+        let there = countries(of: trip.id, homes: homes, input: input)
+        let main = MainPlace(ground)
+        let towns = towns(leavingOut: isWithinHomeAtAnAirport(trip: trip.id, homes: homes, rules: rules) ? home : Set(there.transfers),
+                          minimum: rules.minimumPhotos)
+        var covers: [TravelCount.Town: TravelCount.Cover] = [:]
+        for photo in ground {
+            guard let cover = photo.cover, let name = photo.town else { continue }
+            let town = TravelCount.Town(country: photo.key, name: name)
+            if towns[town] != nil, covers[town].map({ $0 < cover }) ?? true { covers[town] = cover }
+        }
+        return TravelCount.CountedTrip(
+            id: trip.id, start: firstPhoto.date, countries: there.counted, transfers: there.transfers.sorted(),
+            countedTransfers: there.countedTransfers, countryDays: there.days, few: there.few, tapped: there.tapped, towns: towns, covers: covers,
+            firstDay: firstDay, lastDay: lastDay, firstPhoto: TravelCount.Visit(date: firstPhoto.date, year: firstPhoto.day.year, photos: 1),
+            mainCountry: main.country, mainPlace: main.place, areaName: main.area, photoCount: photoCount)
+    }
+
+    /// A pure change of planes (P4-R5 as the Test strand put it for Fuchs' word, sortly-review/a159-sollwerte/t1/
+    /// P4-R5-NEU.md; E30-90 „reines Umsteigen zählt nicht“; F-27: „nur mit Fotos an einem Ort zwischen zwei Flügen“):
+    /// every stay in the country (`stays`) is a change of planes. How many photos does not matter.
+    ///
+    /// A trip that was nowhere else (`wasElsewhere`) went there (U5), unless it was only „ein paar Stunden beruflich an einem
+    /// Flughafen und zurück“ (Fuchs 22.12.2026, E30-106 rule 5; BEFUNDE Z361): that is judged closer (`isAFewHours`), so a
+    /// day in Salzburg's old town, 3.2 km from its airport, stays a visit.
+    func isTransfer(_ key: String, trip: AlbumistID, homes: TravelCount.Homes, rules: TravelCount.Rules) -> Bool {
+        let there = stays.filter { stops[$0.lowerBound].key == key }
+        guard !there.isEmpty, there.allSatisfy({ isChangeOfPlanes($0, trip: trip, homes: homes, rules: rules) }) else { return false }
+        return wasElsewhere(than: key, home: homes.countries(of: trip), rules: rules) || there.allSatisfy { isAFewHours($0, rules: rules) }
+    }
+
+    /// Whether the trip was somewhere else than in the country `key` (U5): in a third country, there for more than hours at
+    /// one airport. Photos in its home country (`home`) do not show that, nor hours at an airport abroad: they are on the
+    /// way there and back, at the airport one flew from or changed planes at. With such a photo a day in Salzburg's old town
+    /// was no visit to Austria (BEFUNDE Z388); now and then a long change of planes counts instead. A photo without a
+    /// country may be anywhere; a disputed area is a place like a country.
+    private func wasElsewhere(than key: String, home: Set<String>, rules: TravelCount.Rules) -> Bool {
+        stays.contains { stay in
+            guard let country = stops[stay.lowerBound].key else { return true }
+            return country != key && !home.contains(country) && !isAtOneAirport(stay, rules: rules)
+        }
+    }
+
+    /// One stay (its range in `stops`) is a change of planes: hours at one airport (`isAtOneAirport`), flown to and from (U4,
+    /// `isFlown`; T1-F11). So a day trip by land to Gibraltar or a flight out of Salzburg after the drive there is a visit,
+    /// though all its photos are next to an airport.
+    private func isChangeOfPlanes(_ stay: ClosedRange<Int>, trip: AlbumistID, homes: TravelCount.Homes, rules: TravelCount.Rules) -> Bool {
+        guard isAtOneAirport(stay, rules: rules) else { return false }
+        let first = stops[stay.lowerBound], last = stops[stay.upperBound]
+        let before = stay.lowerBound > 0 ? stops[stay.lowerBound - 1] : nil
+        let after = stay.upperBound + 1 < stops.count ? stops[stay.upperBound + 1] : nil
+        var rules = rules
+        // After only a few hours at the airport the way was flown, however long it took: no port of call (Z600).
+        if isAFewHours(stay, rules: rules) { rules.shipMetersPerSecond = 0 }
+        let flownThere = isFlown(first, neighbour: before, later: false, home: before == nil ? homes.place(at: first.date, trip: trip) : nil, rules: rules)
+        let flownAway = isFlown(last, neighbour: after, later: true, home: after == nil ? homes.place(at: last.date, trip: trip) : nil, rules: rules)
+        return rules.flightOnBothSides ? flownThere && flownAway : flownThere || flownAway
+    }
+
+    /// Hours at one airport: shorter than `Rules.transferSeconds` (U3), every photo at an airport (U1), and no two photos
+    /// farther apart than `Rules.onePlaceMeters` (U2). Two that are lie not both within half of that of the first photo, so
+    /// only the photos farther from it are measured against the others.
+    private func isAtOneAirport(_ stay: ClosedRange<Int>, rules: TravelCount.Rules) -> Bool {
+        guard seconds(of: stay) < rules.transferSeconds, stay.allSatisfy({ rules.isAtAirport(stops[$0].coordinate, alone: false) }) else {
+            return false
+        }
+        let first = stops[stay.lowerBound].coordinate
+        return stay.allSatisfy { one in
+            GeoMath.distance(first, stops[one].coordinate) <= rules.onePlaceMeters / 2
+                || stay.allSatisfy { GeoMath.distance(stops[one].coordinate, stops[$0].coordinate) <= rules.onePlaceMeters }
+        }
+    }
+
+    /// „Ein paar Stunden an einem Flughafen“ (E30-106 rule 5): no longer than `Rules.aloneSeconds`, and every photo within
+    /// `Rules.aloneMeters` of an airport.
+    private func isAFewHours(_ stay: ClosedRange<Int>, rules: TravelCount.Rules) -> Bool {
+        seconds(of: stay) <= rules.aloneSeconds && stay.allSatisfy { rules.isAtAirport(stops[$0].coordinate, alone: true) }
+    }
+
+    /// From a stay's first photo to its last.
+    private func seconds(of stay: ClosedRange<Int>) -> TimeInterval {
+        stops[stay.upperBound].date.timeIntervalSince(stops[stay.lowerBound].date)
+    }
+
+    /// Whether the way between `stop` (a stay's first photo, or with `later` its last) and the photo next to it on that
+    /// side (`neighbour`; else `home`, the home of that day) was flown (P4-R5 S1 to S4): a photo taken in flight between
+    /// them (S1; with no photo next to it: any before or after), quicker than the fastest way by land (S2), farther than
+    /// `Rules.flightMeters` (S4) and quicker than a ship (Z600), or home farther than `Rules.homeFlightMeters` (S3). With no home
+    /// known, only a photo in flight tells.
+    private func isFlown(_ stop: Stop, neighbour: Stop?, later: Bool, home: GeoCoordinate?, rules: TravelCount.Rules) -> Bool {
+        let here = (stop.date, stop.id)
+        let there = neighbour.map { ($0.date, $0.id) }
+        let photoInFlight = inFlight.contains { photo in
+            later ? Stop.precedes(here, photo) && (there.map { Stop.precedes(photo, $0) } ?? true)
+                : (there.map { Stop.precedes($0, photo) } ?? true) && Stop.precedes(photo, here)
+        }
+        if photoInFlight { return true }
+        if let neighbour {
+            let meters = GeoMath.distance(neighbour.coordinate, stop.coordinate)
+            let seconds = abs(stop.date.timeIntervalSince(neighbour.date))
+            if seconds * rules.landMetersPerSecond < meters { return true }
+            return meters > rules.flightMeters && seconds * rules.shipMetersPerSecond < meters
+        }
+        guard let home else { return false }
+        return GeoMath.distance(home, stop.coordinate) > rules.homeFlightMeters
+    }
+
+    /// The towns with at least `minimum` of the trip's shots on the ground (`shots(in:)`), not in a country it only changed planes in, and
+    /// how many of their photos the user left in the trip; none of which they took all out (E30-168).
+    func towns(leavingOut transfers: Set<String>, minimum: Int) -> [TravelCount.Town: Int] {
+        var towns: [TravelCount.Town: [Int]] = [:]
+        for (index, photo) in ground.enumerated() where !transfers.contains(photo.key) {
+            guard let name = photo.town else { continue }
+            towns[TravelCount.Town(country: photo.key, name: name), default: []].append(index)
+        }
+        return towns.compactMapValues { there in
+            let left = there.count { !ground[$0].isTakenOut }
+            return left > 0 && shots(in: there) >= minimum ? left : nil
+        }
+    }
+}
