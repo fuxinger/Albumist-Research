@@ -21,6 +21,11 @@ import Foundation
 import CoreGraphics
 public enum CGImagePropertyOrientation: Sendable { case up }
 public struct FeaturePrintObservation: Sendable { public let data: Data }
+public struct ClassificationObservation: Sendable { public let identifier: String, confidence: Float
+  public func hasMinimumRecall(_ r: Float, forPrecision p: Float) -> Bool { confidence > 0.8 } }
+public struct ClassifyImageRequest: Sendable { public init() {}
+  public func perform(on p: CGImage, orientation: CGImagePropertyOrientation?) async throws -> [ClassificationObservation] {
+    [.init(identifier: "sofa", confidence: 0.85), .init(identifier: "sky", confidence: 0.12), .init(identifier: "cat", confidence: 0.05)] } }
 public struct GenerateImageFeaturePrintRequest: Sendable { public enum Revision: Sendable { case revision2 }; public init(_ r: Revision) {}
   public func perform(on p: CGImage, orientation: CGImagePropertyOrientation?) async throws -> FeaturePrintObservation {
     .init(data: (0..<768).map { Float($0 - 384) * Float(p.width) }.withUnsafeBufferPointer { Data(buffer: $0) }) } }
@@ -37,4 +42,8 @@ for k in range(3):
     assert max(abs(f[p * 768 + i] - want[i] / l) for p in range(6) for i in range(768)) < 3e-5
 print('ok')
 P
+LD_LIBRARY_PATH=$t:$LD_LIBRARY_PATH $t/p $t/b $t/o2.bin 2 $t/w.jsonl 1; cmp <(python3 -c "import sys;print(sorted(open('$t/o.bin','rb').read()[k*9220:(k+1)*9220] for k in range(3)))") <(python3 -c "import sys;print(sorted(open('$t/o2.bin','rb').read()[k*9220:(k+1)*9220] for k in range(3)))")
+python3 -c "
+import json; w={z['n']:z['l'] for z in map(json.loads,open('$t/w.jsonl'))}; assert w=={n:[['sofa',850,1],['sky',120,0]] for n in (3,17,20000)},w; print('words ok')"
+LD_LIBRARY_PATH=$t:$LD_LIBRARY_PATH $t/p $t/b $t/o3.bin 2 $t/w3.jsonl 0 && exit 1; [ ! -s $t/w3.jsonl ]; echo 'time limit ok'
 rm -r $t

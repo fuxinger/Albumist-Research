@@ -127,7 +127,7 @@ jobs:
       - name: Abdrücke
         run: |
           cd "$RUNNER_TEMP"; mkdir -p erg zu
-          ./mac_abdruck bilder erg/abdruck.bin 3
+          ./mac_abdruck bilder erg/abdruck.bin 3 erg/worte.jsonl 26
       - name: Ergebnis verschlüsseln
         run: |
           K=$(openssl rand -hex 32); IV=$(openssl rand -hex 16)

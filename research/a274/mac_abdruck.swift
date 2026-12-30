@@ -1,7 +1,8 @@
 // A274: Apple's feature print (revision 2, as the app's film uses it, `PhotoPrint`) of every picture of a folder: of the whole picture and of five
 // parts of it. The simulator gives every picture the same print, a Mac does not. The log has numbers only.
 //
-// mac_abdruck <folder with N.jpg> <out.bin> <at once>
+// mac_abdruck <folder with N.jpg> <out.bin> <at once> [<words.jsonl> <minutes>]
+// words.jsonl: what the app keeps of Apple's classification, one line per picture; after <minutes> no new picture is begun
 // out.bin: per picture Int32 number, then `parts` rows of 768 Float16, each of length 1 (all zero: Vision gave none)
 import CoreGraphics
 import Foundation
@@ -38,7 +39,17 @@ func half(_ f: Float) -> UInt16 {
     return sign | UInt16(min(0x7bff, ((UInt32(e) << 23 | (b & 0x7f_ffff)) + 0x1000) >> 13))
 }
 
-func prints(_ n: Int, _ folder: String) async -> (Data, Int) {
+/// The labels the app keeps (`VisionAnalyzer`): from 0.1 on, or precise.
+func words(_ n: Int, _ picture: CGImage) async -> String {
+    guard let seen = try? await ClassifyImageRequest().perform(on: picture, orientation: .up) else { return "{\"n\":\(n)}\n" }
+    let kept = seen.compactMap { label -> String? in
+        let precise = label.hasMinimumRecall(0.01, forPrecision: 0.9)
+        return label.confidence >= 0.1 || precise ? "[\"\(label.identifier)\",\(Int((label.confidence * 1000).rounded())),\(precise ? 1 : 0)]" : nil
+    }
+    return "{\"n\":\(n),\"l\":[\(kept.joined(separator: ","))]}\n"
+}
+
+func prints(_ n: Int, _ folder: String, _ wantsWords: Bool) async -> (Data, Int, String) {
     var out = Data(), failed = 0
     withUnsafeBytes(of: Int32(n).littleEndian) { out.append(contentsOf: $0) }
     let picture = load("\(folder)/\(n).jpg", 512)
@@ -55,23 +66,32 @@ func prints(_ n: Int, _ folder: String) async -> (Data, Int) {
         if numbers == nil { failed += 1 }
         for f in numbers ?? Array(repeating: 0, count: length) { withUnsafeBytes(of: half(f).littleEndian) { out.append(contentsOf: $0) } }
     }
-    return (out, failed)
+    var said = ""
+    if wantsWords, let picture { said = await words(n, picture) }
+    return (out, failed, said)
 }
 
 @main struct MacAbdruck {
     static func main() async throws {
         let a = Array(CommandLine.arguments.dropFirst()), start = Date()
-        guard a.count == 3, let atOnce = Int(a[2]) else { print("see the head of the file"); exit(2) }
+        guard a.count == 3 || a.count == 5, let atOnce = Int(a[2]) else { print("see the head of the file"); exit(2) }
         let numbers = try FileManager.default.contentsOfDirectory(atPath: a[0]).filter { $0.hasSuffix(".jpg") }.compactMap { Int($0.dropLast(4)) }.sorted()
         _ = FileManager.default.createFile(atPath: a[1], contents: nil)
         let file = try FileHandle(forWritingTo: URL(fileURLWithPath: a[1]))
+        let limit = a.count == 5 ? Double(a[4]).map { $0 * 60 } ?? 0 : .infinity
+        if a.count == 5 { _ = FileManager.default.createFile(atPath: a[3], contents: nil) }
+        let list = a.count == 5 ? try FileHandle(forWritingTo: URL(fileURLWithPath: a[3])) : nil
         var done = 0, failed = 0
-        try await withThrowingTaskGroup(of: (Data, Int).self) { group in
+        try await withThrowingTaskGroup(of: (Data, Int, String).self) { group in
             var next = numbers.makeIterator()
-            func add() { if let n = next.next() { group.addTask { await prints(n, a[0]) } } }
+            func add() {
+                guard Date().timeIntervalSince(start) < limit, let n = next.next() else { return }
+                group.addTask { await prints(n, a[0], a.count == 5) }
+            }
             for _ in 0..<atOnce { add() }
-            for try await (data, bad) in group {
+            for try await (data, bad, said) in group {
                 try file.write(contentsOf: data)
+                try list?.write(contentsOf: Data(said.utf8))
                 done += 1; failed += bad
                 add()
                 if done.isMultiple(of: 2_000) { print("A274 \(done) in \(Int(Date().timeIntervalSince(start))) s") }
@@ -83,7 +103,7 @@ func prints(_ n: Int, _ folder: String) async -> (Data, Int) {
         let request = GenerateImageFeaturePrintRequest(.revision2)
         var alone = 0
         for n in numbers.prefix(200) { if let p = load("\(a[0])/\(n).jpg", 512), (try? await request.perform(on: p, orientation: .up)) != nil { alone += 1 } }
-        print("A274 pictures=\(done) parts=\(parts.count) failed=\(failed) seconds=\(Int(Date().timeIntervalSince(start))) one-alone-ms=",
+        print("A274 pictures=\(done) of=\(numbers.count) parts=\(parts.count) failed=\(failed) seconds=\(Int(Date().timeIntervalSince(start))) one-alone-ms=",
               alone > 0 ? Date().timeIntervalSince(single) * 1000 / Double(alone) : -1, "macos=\(ProcessInfo.processInfo.operatingSystemVersionString)")
         exit(done == 0 || failed * 20 > done * parts.count ? 1 : 0)
     }
