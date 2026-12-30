@@ -1,0 +1,804 @@
+{
+  "abruf": "2026-12-30",
+  "cldr_version": "48.0.0",
+  "versionen": {
+    "cldr": "https://github.com/unicode-org/cldr-json/blob/48.0.0/cldr-json/cldr-dates-full/package.json",
+    "sprachregionen": "https://github.com/unicode-org/cldr-json/blob/48.0.0/cldr-json/cldr-core/supplemental/likelySubtags.json",
+    "intervalle": "Intl.DateTimeFormat.formatRange mit ICU 78.3 und CLDR 48.0, gregorianischer Kalender, UTC",
+    "feiertagsdaten": "Unicode ICU4J 78.1, ergänzt um Wortbelege von Apple und CLDR. Suchbegriffe, kein Verzeichnis arbeitsfreier Tage."
+  },
+  "fr": {
+    "locale": "fr-FR",
+    "monate": {
+      "quelle": "https://github.com/unicode-org/cldr-json/blob/48.0.0/cldr-json/cldr-dates-full/main/fr/ca-gregorian.json",
+      "lang": [
+        "janvier",
+        "février",
+        "mars",
+        "avril",
+        "mai",
+        "juin",
+        "juillet",
+        "août",
+        "septembre",
+        "octobre",
+        "novembre",
+        "décembre"
+      ],
+      "kurz": [
+        "janv.",
+        "févr.",
+        "mars",
+        "avr.",
+        "mai",
+        "juin",
+        "juil.",
+        "août",
+        "sept.",
+        "oct.",
+        "nov.",
+        "déc."
+      ]
+    },
+    "wochentage": {
+      "quelle": "https://github.com/unicode-org/cldr-json/blob/48.0.0/cldr-json/cldr-dates-full/main/fr/ca-gregorian.json",
+      "reihenfolge": "ISO 8601, Montag bis Sonntag",
+      "lang": [
+        "lundi",
+        "mardi",
+        "mercredi",
+        "jeudi",
+        "vendredi",
+        "samedi",
+        "dimanche"
+      ],
+      "kurz": [
+        "lun.",
+        "mar.",
+        "mer.",
+        "jeu.",
+        "ven.",
+        "sam.",
+        "dim."
+      ],
+      "cldr_short": [
+        "lu",
+        "ma",
+        "me",
+        "je",
+        "ve",
+        "sa",
+        "di"
+      ]
+    },
+    "jahreszeiten": {
+      "quelle": "https://github.com/unicode-org/cldr-json/blob/48.0.0/cldr-json/cldr-annotations-full/annotations/fr/annotations.json",
+      "fruehling": "printemps",
+      "sommer": "été",
+      "herbst": "automne",
+      "winter": "hiver",
+      "fundstellen": {
+        "fruehling": "annotations.annotations[\"🌸\"].default",
+        "sommer": "annotations.annotations[\"🚤\"].default",
+        "herbst": "annotations.annotations[\"🍁\"].default",
+        "winter": "annotations.annotations[\"🌨\"].default"
+      }
+    },
+    "relativ": {
+      "quelle": "https://github.com/unicode-org/cldr-json/blob/48.0.0/cldr-json/cldr-dates-full/main/fr/dateFields.json",
+      "heute": "aujourd’hui",
+      "gestern": "hier",
+      "letzte_woche": "la semaine dernière",
+      "letzter_monat": "le mois dernier",
+      "letztes_jahr": "l’année dernière",
+      "vor_zwei_jahren": "il y a 2 ans"
+    },
+    "zeitraum": {
+      "quelle": "https://github.com/unicode-org/cldr-json/blob/48.0.0/cldr-json/cldr-dates-full/main/fr/ca-gregorian.json",
+      "einzeldatum": {
+        "lang": "d MMMM y",
+        "kurz": "dd/MM/y"
+      },
+      "intervallmuster": {
+        "yMd": {
+          "d": "dd/MM/y – dd/MM/y",
+          "M": "dd/MM/y – dd/MM/y",
+          "y": "dd/MM/y – dd/MM/y"
+        },
+        "yMMMd": {
+          "d": "d–d MMM y",
+          "M": "d MMM – d MMM y",
+          "y": "d MMM y – d MMM y"
+        }
+      },
+      "beispiele": [
+        {
+          "von": "2026-08-03",
+          "bis": "2026-08-14",
+          "lang": "3–14 août 2026",
+          "kurz": "03/08/2026 – 14/08/2026",
+          "monatskuerzel": "3–14 août 2026"
+        },
+        {
+          "von": "2026-08-28",
+          "bis": "2026-09-03",
+          "lang": "28 août – 3 septembre 2026",
+          "kurz": "28/08/2026 – 03/09/2026",
+          "monatskuerzel": "28 août – 3 sept. 2026"
+        },
+        {
+          "von": "2026-12-29",
+          "bis": "2027-01-04",
+          "lang": "29 décembre 2026 – 4 janvier 2027",
+          "kurz": "29/12/2026 – 04/01/2027",
+          "monatskuerzel": "29 déc. 2026 – 4 janv. 2027"
+        }
+      ]
+    },
+    "feiertage": {
+      "quelle": "https://github.com/unicode-org/icu/blob/release-78.1/icu4j/main/core/src/main/java/com/ibm/icu/impl/data/HolidayBundle_fr.java",
+      "datumsformat": "MM-TT, jährlich im gregorianischen Kalender",
+      "eintraege": [
+        {
+          "de": "Weihnachten",
+          "wort": "Noël",
+          "datum": "12-25",
+          "quelle": [
+            "https://github.com/unicode-org/icu/blob/release-78.1/icu4j/main/core/src/main/java/com/ibm/icu/impl/data/HolidayBundle_fr.java",
+            "https://github.com/unicode-org/icu/blob/release-78.1/icu4j/main/core/src/main/java/com/ibm/icu/util/SimpleHoliday.java",
+            "https://github.com/unicode-org/cldr-json/blob/48.0.0/cldr-json/cldr-annotations-full/annotations/fr/annotations.json"
+          ]
+        },
+        {
+          "de": "Silvester",
+          "wort": "réveillon du Nouvel An",
+          "datum": "12-31",
+          "quelle": [
+            "https://music.apple.com/fr/playlist/r%C3%A9veillon-du-nouvel-an/pl.aa7d95d6eb4f45d3879bd7ca1ea515ff",
+            "https://github.com/unicode-org/icu/blob/release-78.1/icu4j/main/core/src/main/java/com/ibm/icu/util/SimpleHoliday.java"
+          ]
+        },
+        {
+          "de": "Ostern",
+          "wort": "Pâques",
+          "regel": "Westlicher Ostersonntag im gregorianischen Kalender",
+          "osterversatz_tage": 0,
+          "beispiel_2026": "2026-04-05",
+          "quelle": [
+            "https://github.com/unicode-org/icu/blob/release-78.1/icu4j/main/core/src/main/java/com/ibm/icu/impl/data/HolidayBundle_fr.java",
+            "https://github.com/unicode-org/icu/blob/release-78.1/icu4j/main/core/src/main/java/com/ibm/icu/util/EasterHoliday.java"
+          ]
+        },
+        {
+          "de": "Karneval",
+          "wort": "Carnaval",
+          "regel": "Dienstag unmittelbar vor Aschermittwoch im westlichen Kalender",
+          "hinweis": "Suchanker ist der Faschingsdienstag. Örtliche Festzeiten können abweichen. Den widersprüchlichen Tagesversatz aus ICU4J nicht verwenden.",
+          "auch": [
+            "Mardi Gras"
+          ],
+          "quelle": [
+            "https://music.apple.com/fr/playlist/cest-carnaval/pl.f0607fa785fd4130a26f27f723ed188c",
+            "https://github.com/unicode-org/icu/blob/release-78.1/icu4j/main/core/src/main/java/com/ibm/icu/impl/data/HolidayBundle_fr.java",
+            "https://www.unicode.org/L2/L2018/18087-waffle-emoji.pdf#page=6"
+          ]
+        },
+        {
+          "de": "14. Juli",
+          "wort": "Fête de la Bastille",
+          "datum": "07-14",
+          "auch": [
+            "14 juillet"
+          ],
+          "quelle": [
+            "https://github.com/unicode-org/icu/blob/release-78.1/icu4j/main/core/src/main/java/com/ibm/icu/impl/data/HolidayBundle_fr.java",
+            "https://github.com/unicode-org/icu/blob/release-78.1/icu4j/main/core/src/main/java/com/ibm/icu/impl/data/HolidayBundle_fr_FR.java",
+            "https://github.com/unicode-org/cldr-json/blob/48.0.0/cldr-json/cldr-dates-full/main/fr/ca-gregorian.json"
+          ]
+        },
+        {
+          "de": "Allerheiligen",
+          "wort": "Toussaint",
+          "datum": "11-01",
+          "quelle": [
+            "https://github.com/unicode-org/icu/blob/release-78.1/icu4j/main/core/src/main/java/com/ibm/icu/impl/data/HolidayBundle_fr.java",
+            "https://github.com/unicode-org/icu/blob/release-78.1/icu4j/main/core/src/main/java/com/ibm/icu/util/SimpleHoliday.java"
+          ]
+        },
+        {
+          "de": "Waffenstillstand",
+          "wort": "Jour de l'Armistice",
+          "datum": "11-11",
+          "quelle": [
+            "https://github.com/unicode-org/icu/blob/release-78.1/icu4j/main/core/src/main/java/com/ibm/icu/impl/data/HolidayBundle_fr.java",
+            "https://github.com/unicode-org/icu/blob/release-78.1/icu4j/main/core/src/main/java/com/ibm/icu/impl/data/HolidayBundle_fr_FR.java"
+          ]
+        },
+        {
+          "de": "Christi Himmelfahrt",
+          "wort": "Ascension",
+          "regel": "39 Tage nach dem westlichen Ostersonntag",
+          "osterversatz_tage": 39,
+          "quelle": [
+            "https://github.com/unicode-org/icu/blob/release-78.1/icu4j/main/core/src/main/java/com/ibm/icu/impl/data/HolidayBundle_fr.java",
+            "https://github.com/unicode-org/icu/blob/release-78.1/icu4j/main/core/src/main/java/com/ibm/icu/util/EasterHoliday.java"
+          ]
+        }
+      ]
+    },
+    "orte": {
+      "quelle": [
+        "https://www.dictionnaire-academie.fr/article/A9E0424",
+        "https://www.dictionnaire-academie.fr/article/A9E2775",
+        "https://www.dictionnaire-academie.fr/article/A9S2529",
+        "https://www.dictionnaire-academie.fr/article/A9S1554",
+        "https://www.larousse.fr/encyclopedie/personnage/wd/126398",
+        "https://www.dictionnaire-academie.fr/article/A9B0124"
+      ],
+      "beispiele": [
+        {
+          "de": "Rom",
+          "ausdruck": "à Rome",
+          "beleg": "Dictionnaire de l’Académie française, édile",
+          "quelle": "https://www.dictionnaire-academie.fr/article/A9E0424"
+        },
+        {
+          "de": "Frankreich",
+          "ausdruck": "en France",
+          "beleg": "Dictionnaire de l’Académie française, établir",
+          "quelle": "https://www.dictionnaire-academie.fr/article/A9E2775"
+        },
+        {
+          "de": "USA",
+          "ausdruck": "aux États-Unis",
+          "beleg": "Dictionnaire de l’Académie française, speakeasy",
+          "quelle": "https://www.dictionnaire-academie.fr/article/A9S2529"
+        },
+        {
+          "de": "Sizilien",
+          "ausdruck": "en Sicile",
+          "beleg": "Dictionnaire de l’Académie française, sicilien",
+          "quelle": "https://www.dictionnaire-academie.fr/article/A9S1554"
+        },
+        {
+          "de": "Gardasee",
+          "ausdruck": "au bord du lac de Garde",
+          "beleg": "Larousse, Franz Kafka. Das Wörterbuch der Académie française belegt auch die allgemeine Form „au bord du lac“.",
+          "quelle": "https://www.larousse.fr/encyclopedie/personnage/wd/126398",
+          "zusatzquelle": "https://www.dictionnaire-academie.fr/article/A9B0124"
+        }
+      ]
+    }
+  },
+  "es": {
+    "locale": "es-ES",
+    "monate": {
+      "quelle": "https://github.com/unicode-org/cldr-json/blob/48.0.0/cldr-json/cldr-dates-full/main/es/ca-gregorian.json",
+      "lang": [
+        "enero",
+        "febrero",
+        "marzo",
+        "abril",
+        "mayo",
+        "junio",
+        "julio",
+        "agosto",
+        "septiembre",
+        "octubre",
+        "noviembre",
+        "diciembre"
+      ],
+      "kurz": [
+        "ene",
+        "feb",
+        "mar",
+        "abr",
+        "may",
+        "jun",
+        "jul",
+        "ago",
+        "sept",
+        "oct",
+        "nov",
+        "dic"
+      ]
+    },
+    "wochentage": {
+      "quelle": "https://github.com/unicode-org/cldr-json/blob/48.0.0/cldr-json/cldr-dates-full/main/es/ca-gregorian.json",
+      "reihenfolge": "ISO 8601, Montag bis Sonntag",
+      "lang": [
+        "lunes",
+        "martes",
+        "miércoles",
+        "jueves",
+        "viernes",
+        "sábado",
+        "domingo"
+      ],
+      "kurz": [
+        "lun",
+        "mar",
+        "mié",
+        "jue",
+        "vie",
+        "sáb",
+        "dom"
+      ],
+      "cldr_short": [
+        "LU",
+        "MA",
+        "MI",
+        "JU",
+        "VI",
+        "SA",
+        "DO"
+      ]
+    },
+    "jahreszeiten": {
+      "quelle": "https://github.com/unicode-org/cldr-json/blob/48.0.0/cldr-json/cldr-annotations-full/annotations/es/annotations.json",
+      "fruehling": "primavera",
+      "sommer": "verano",
+      "herbst": "otoño",
+      "winter": "invierno",
+      "fundstellen": {
+        "fruehling": "https://www.apple.com/es/newsroom/2018/03/new-apple-watch-bands-feature-spring-colors-and-styles/",
+        "sommer": "annotations.annotations[\"🔫\"].default",
+        "herbst": "annotations.annotations[\"🥮\"].default",
+        "winter": "annotations.annotations[\"🪾\"].default"
+      },
+      "hinweis": "Primavera ist eine Ergänzung aus Apple España. Das Wort fehlt in den geprüften spanischen CLDR-48-Annotationen."
+    },
+    "relativ": {
+      "quelle": "https://github.com/unicode-org/cldr-json/blob/48.0.0/cldr-json/cldr-dates-full/main/es/dateFields.json",
+      "heute": "hoy",
+      "gestern": "ayer",
+      "letzte_woche": "la semana pasada",
+      "letzter_monat": "el mes pasado",
+      "letztes_jahr": "el año pasado",
+      "vor_zwei_jahren": "hace 2 años"
+    },
+    "zeitraum": {
+      "quelle": "https://github.com/unicode-org/cldr-json/blob/48.0.0/cldr-json/cldr-dates-full/main/es/ca-gregorian.json",
+      "einzeldatum": {
+        "lang": "d 'de' MMMM 'de' y",
+        "kurz": "d/M/yy"
+      },
+      "intervallmuster": {
+        "yMd": {
+          "d": "d/M/y – d/M/y",
+          "M": "d/M/y – d/M/y",
+          "y": "d/M/y – d/M/y"
+        },
+        "yMMMd": {
+          "d": "d–d MMM y",
+          "M": "d MMM – d MMM y",
+          "y": "d MMM y – d MMM y"
+        },
+        "yMMMMd": {
+          "d": "d–d 'de' MMMM 'de' y",
+          "M": "d 'de' MMMM – d 'de' MMMM 'de' y",
+          "y": "d 'de' MMMM 'de' y – d 'de' MMMM 'de' y"
+        }
+      },
+      "beispiele": [
+        {
+          "von": "2026-08-03",
+          "bis": "2026-08-14",
+          "lang": "3–14 de agosto de 2026",
+          "kurz": "3/8/26 – 14/8/26",
+          "monatskuerzel": "3–14 ago 2026",
+          "numerisch_vierstellig": "3/8/2026 – 14/8/2026"
+        },
+        {
+          "von": "2026-08-28",
+          "bis": "2026-09-03",
+          "lang": "28 de agosto – 3 de septiembre de 2026",
+          "kurz": "28/8/26 – 3/9/26",
+          "monatskuerzel": "28 ago – 3 sept 2026",
+          "numerisch_vierstellig": "28/8/2026 – 3/9/2026"
+        },
+        {
+          "von": "2026-12-29",
+          "bis": "2027-01-04",
+          "lang": "29 de diciembre de 2026 – 4 de enero de 2027",
+          "kurz": "29/12/26 – 4/1/27",
+          "monatskuerzel": "29 dic 2026 – 4 ene 2027",
+          "numerisch_vierstellig": "29/12/2026 – 4/1/2027"
+        }
+      ]
+    },
+    "feiertage": {
+      "quelle": "https://github.com/unicode-org/icu/blob/release-78.1/icu4j/main/core/src/main/java/com/ibm/icu/impl/data/HolidayBundle_es.java",
+      "datumsformat": "MM-TT, jährlich im gregorianischen Kalender",
+      "eintraege": [
+        {
+          "de": "Weihnachten",
+          "wort": "Navidad",
+          "datum": "12-25",
+          "quelle": [
+            "https://github.com/unicode-org/icu/blob/release-78.1/icu4j/main/core/src/main/java/com/ibm/icu/impl/data/HolidayBundle_es.java",
+            "https://github.com/unicode-org/icu/blob/release-78.1/icu4j/main/core/src/main/java/com/ibm/icu/util/SimpleHoliday.java",
+            "https://github.com/unicode-org/cldr-json/blob/48.0.0/cldr-json/cldr-annotations-full/annotations/es/annotations.json"
+          ]
+        },
+        {
+          "de": "Silvester",
+          "wort": "Nochevieja",
+          "datum": "12-31",
+          "quelle": [
+            "https://music.apple.com/es/playlist/nochevieja-la-cuenta-atr%C3%A1s/pl.48935975f2ab4160a47b68c07ff358c3",
+            "https://github.com/unicode-org/icu/blob/release-78.1/icu4j/main/core/src/main/java/com/ibm/icu/util/SimpleHoliday.java"
+          ]
+        },
+        {
+          "de": "Ostern",
+          "wort": "Pascua",
+          "regel": "Westlicher Ostersonntag im gregorianischen Kalender",
+          "osterversatz_tage": 0,
+          "beispiel_2026": "2026-04-05",
+          "quelle": [
+            "https://github.com/unicode-org/icu/blob/release-78.1/icu4j/main/core/src/main/java/com/ibm/icu/impl/data/HolidayBundle_es.java",
+            "https://github.com/unicode-org/icu/blob/release-78.1/icu4j/main/core/src/main/java/com/ibm/icu/util/EasterHoliday.java"
+          ]
+        },
+        {
+          "de": "Karneval",
+          "wort": "Carnaval",
+          "regel": "Dienstag unmittelbar vor Aschermittwoch im westlichen Kalender",
+          "hinweis": "Suchanker ist der Faschingsdienstag. Örtliche Festzeiten können abweichen. Den widersprüchlichen Tagesversatz aus ICU4J nicht verwenden.",
+          "auch": [
+            "Martes de Carnaval"
+          ],
+          "quelle": [
+            "https://github.com/unicode-org/icu/blob/release-78.1/icu4j/main/core/src/main/java/com/ibm/icu/impl/data/HolidayBundle_es.java",
+            "https://www.unicode.org/L2/L2018/18087-waffle-emoji.pdf#page=6"
+          ]
+        },
+        {
+          "de": "Dreikönigstag",
+          "wort": "Epifanía",
+          "datum": "01-06",
+          "quelle": [
+            "https://github.com/unicode-org/icu/blob/release-78.1/icu4j/main/core/src/main/java/com/ibm/icu/impl/data/HolidayBundle_es.java",
+            "https://github.com/unicode-org/icu/blob/release-78.1/icu4j/main/core/src/main/java/com/ibm/icu/util/SimpleHoliday.java"
+          ]
+        },
+        {
+          "de": "Palmsonntag",
+          "wort": "Domingo de Ramos",
+          "regel": "7 Tage vor dem westlichen Ostersonntag",
+          "osterversatz_tage": -7,
+          "quelle": [
+            "https://github.com/unicode-org/icu/blob/release-78.1/icu4j/main/core/src/main/java/com/ibm/icu/impl/data/HolidayBundle_es.java",
+            "https://github.com/unicode-org/icu/blob/release-78.1/icu4j/main/core/src/main/java/com/ibm/icu/util/EasterHoliday.java"
+          ]
+        },
+        {
+          "de": "Karfreitag",
+          "wort": "Viernes Santo",
+          "regel": "2 Tage vor dem westlichen Ostersonntag",
+          "osterversatz_tage": -2,
+          "quelle": [
+            "https://github.com/unicode-org/icu/blob/release-78.1/icu4j/main/core/src/main/java/com/ibm/icu/impl/data/HolidayBundle_es.java",
+            "https://github.com/unicode-org/icu/blob/release-78.1/icu4j/main/core/src/main/java/com/ibm/icu/util/EasterHoliday.java"
+          ]
+        },
+        {
+          "de": "Allerheiligen",
+          "wort": "Todos los Santos",
+          "datum": "11-01",
+          "quelle": [
+            "https://github.com/unicode-org/icu/blob/release-78.1/icu4j/main/core/src/main/java/com/ibm/icu/impl/data/HolidayBundle_es.java",
+            "https://github.com/unicode-org/icu/blob/release-78.1/icu4j/main/core/src/main/java/com/ibm/icu/util/SimpleHoliday.java"
+          ]
+        }
+      ]
+    },
+    "orte": {
+      "quelle": [
+        "https://roma.cervantes.es/es/sobre_nosotros_centro_espanol.htm",
+        "https://cvc.cervantes.es/lengua/anuario/anuario_21/el_espanol_en_el_mundo_anuario_instituto_cervantes_2021.pdf#page=227",
+        "https://www.rae.es/sites/default/files/COMUNICADO_ANLE_PRESENTACION_DEL_DILE_EN_INSTITUTO_CERVANTES_1.pdf#page=2",
+        "https://palermo.cervantes.es/es/examenes_espanol/diplomas_espanol/centros_examenes_espanol.shtm",
+        "https://cvc.cervantes.es/lengua/escritor_misionero/vol_06/05_gambini.pdf#page=10",
+        "https://cvc.cervantes.es/literatura/escritores/deluis/cronologia.htm"
+      ],
+      "beispiele": [
+        {
+          "de": "Rom",
+          "ausdruck": "en Roma",
+          "beleg": "Instituto Cervantes de Roma, Presentación institucional",
+          "quelle": "https://roma.cervantes.es/es/sobre_nosotros_centro_espanol.htm"
+        },
+        {
+          "de": "Frankreich",
+          "ausdruck": "en Francia",
+          "beleg": "Instituto Cervantes, Anuario 2021, El español en Francia",
+          "quelle": "https://cvc.cervantes.es/lengua/anuario/anuario_21/el_espanol_en_el_mundo_anuario_instituto_cervantes_2021.pdf#page=227"
+        },
+        {
+          "de": "USA",
+          "ausdruck": "en Estados Unidos",
+          "beleg": "Academia Norteamericana de la Lengua Española, Mitteilung bei der RAE",
+          "quelle": "https://www.rae.es/sites/default/files/COMUNICADO_ANLE_PRESENTACION_DEL_DILE_EN_INSTITUTO_CERVANTES_1.pdf#page=2"
+        },
+        {
+          "de": "Sizilien",
+          "ausdruck": "en Sicilia",
+          "beleg": "Instituto Cervantes Palermo, Centros de exámenes DELE",
+          "quelle": "https://palermo.cervantes.es/es/examenes_espanol/diplomas_espanol/centros_examenes_espanol.shtm"
+        },
+        {
+          "de": "Gardasee",
+          "ausdruck": "en el lago de Garda",
+          "beleg": "Centro Virtual Cervantes, El intervencionismo de Gabriel D’Annunzio. Die Bildunterschrift zu Leopoldo de Luis schreibt Lago groß.",
+          "quelle": "https://cvc.cervantes.es/lengua/escritor_misionero/vol_06/05_gambini.pdf#page=10",
+          "zusatzquelle": "https://cvc.cervantes.es/literatura/escritores/deluis/cronologia.htm"
+        }
+      ]
+    }
+  },
+  "it": {
+    "locale": "it-IT",
+    "monate": {
+      "quelle": "https://github.com/unicode-org/cldr-json/blob/48.0.0/cldr-json/cldr-dates-full/main/it/ca-gregorian.json",
+      "lang": [
+        "gennaio",
+        "febbraio",
+        "marzo",
+        "aprile",
+        "maggio",
+        "giugno",
+        "luglio",
+        "agosto",
+        "settembre",
+        "ottobre",
+        "novembre",
+        "dicembre"
+      ],
+      "kurz": [
+        "gen",
+        "feb",
+        "mar",
+        "apr",
+        "mag",
+        "giu",
+        "lug",
+        "ago",
+        "set",
+        "ott",
+        "nov",
+        "dic"
+      ]
+    },
+    "wochentage": {
+      "quelle": "https://github.com/unicode-org/cldr-json/blob/48.0.0/cldr-json/cldr-dates-full/main/it/ca-gregorian.json",
+      "reihenfolge": "ISO 8601, Montag bis Sonntag",
+      "lang": [
+        "lunedì",
+        "martedì",
+        "mercoledì",
+        "giovedì",
+        "venerdì",
+        "sabato",
+        "domenica"
+      ],
+      "kurz": [
+        "lun",
+        "mar",
+        "mer",
+        "gio",
+        "ven",
+        "sab",
+        "dom"
+      ],
+      "cldr_short": [
+        "lun",
+        "mar",
+        "mer",
+        "gio",
+        "ven",
+        "sab",
+        "dom"
+      ]
+    },
+    "jahreszeiten": {
+      "quelle": "https://github.com/unicode-org/cldr-json/blob/48.0.0/cldr-json/cldr-annotations-full/annotations/it/annotations.json",
+      "fruehling": "primavera",
+      "sommer": "estate",
+      "herbst": "autunno",
+      "winter": "inverno",
+      "fundstellen": {
+        "fruehling": "annotations.annotations[\"🌸\"].default",
+        "sommer": "annotations.annotations[\"🏖\"].default",
+        "herbst": "annotations.annotations[\"🍁\"].default",
+        "winter": "annotations.annotations[\"❄\"].default"
+      }
+    },
+    "relativ": {
+      "quelle": "https://github.com/unicode-org/cldr-json/blob/48.0.0/cldr-json/cldr-dates-full/main/it/dateFields.json",
+      "heute": "oggi",
+      "gestern": "ieri",
+      "letzte_woche": "settimana scorsa",
+      "letzter_monat": "mese scorso",
+      "letztes_jahr": "anno scorso",
+      "vor_zwei_jahren": "2 anni fa"
+    },
+    "zeitraum": {
+      "quelle": "https://github.com/unicode-org/cldr-json/blob/48.0.0/cldr-json/cldr-dates-full/main/it/ca-gregorian.json",
+      "einzeldatum": {
+        "lang": "d MMMM y",
+        "kurz": "dd/MM/yy"
+      },
+      "intervallmuster": {
+        "yMd": {
+          "d": "dd/MM/y – dd/MM/y",
+          "M": "dd/MM/y – dd/MM/y",
+          "y": "dd/MM/y – dd/MM/y"
+        },
+        "yMMMd": {
+          "d": "dd–dd MMM y",
+          "M": "dd MMM – dd MMM y",
+          "y": "dd MMM y – dd MMM y"
+        }
+      },
+      "beispiele": [
+        {
+          "von": "2026-08-03",
+          "bis": "2026-08-14",
+          "lang": "03–14 agosto 2026",
+          "kurz": "03/08/26 – 14/08/26",
+          "monatskuerzel": "03–14 ago 2026",
+          "numerisch_vierstellig": "03/08/2026 – 14/08/2026"
+        },
+        {
+          "von": "2026-08-28",
+          "bis": "2026-09-03",
+          "lang": "28 agosto – 03 settembre 2026",
+          "kurz": "28/08/26 – 03/09/26",
+          "monatskuerzel": "28 ago – 03 set 2026",
+          "numerisch_vierstellig": "28/08/2026 – 03/09/2026"
+        },
+        {
+          "von": "2026-12-29",
+          "bis": "2027-01-04",
+          "lang": "29 dicembre 2026 – 04 gennaio 2027",
+          "kurz": "29/12/26 – 04/01/27",
+          "monatskuerzel": "29 dic 2026 – 04 gen 2027",
+          "numerisch_vierstellig": "29/12/2026 – 04/01/2027"
+        }
+      ]
+    },
+    "feiertage": {
+      "quelle": "https://github.com/unicode-org/icu/blob/release-78.1/icu4j/main/core/src/main/java/com/ibm/icu/impl/data/HolidayBundle_it.java",
+      "datumsformat": "MM-TT, jährlich im gregorianischen Kalender",
+      "eintraege": [
+        {
+          "de": "Weihnachten",
+          "wort": "Natale",
+          "datum": "12-25",
+          "quelle": [
+            "https://github.com/unicode-org/icu/blob/release-78.1/icu4j/main/core/src/main/java/com/ibm/icu/impl/data/HolidayBundle_it.java",
+            "https://github.com/unicode-org/icu/blob/release-78.1/icu4j/main/core/src/main/java/com/ibm/icu/util/SimpleHoliday.java",
+            "https://github.com/unicode-org/cldr-json/blob/48.0.0/cldr-json/cldr-annotations-full/annotations/it/annotations.json"
+          ]
+        },
+        {
+          "de": "Silvester",
+          "wort": "San Silvestro",
+          "datum": "12-31",
+          "quelle": [
+            "https://music.apple.com/it/playlist/capodanno-aspettando-mezzanotte/pl.48935975f2ab4160a47b68c07ff358c3",
+            "https://github.com/unicode-org/icu/blob/release-78.1/icu4j/main/core/src/main/java/com/ibm/icu/util/SimpleHoliday.java"
+          ]
+        },
+        {
+          "de": "Ostern",
+          "wort": "Pasqua",
+          "regel": "Westlicher Ostersonntag im gregorianischen Kalender",
+          "osterversatz_tage": 0,
+          "beispiel_2026": "2026-04-05",
+          "quelle": [
+            "https://github.com/unicode-org/icu/blob/release-78.1/icu4j/main/core/src/main/java/com/ibm/icu/impl/data/HolidayBundle_it.java",
+            "https://github.com/unicode-org/icu/blob/release-78.1/icu4j/main/core/src/main/java/com/ibm/icu/util/EasterHoliday.java"
+          ]
+        },
+        {
+          "de": "Karneval",
+          "wort": "carnevale",
+          "regel": "Dienstag unmittelbar vor Aschermittwoch im westlichen Kalender",
+          "hinweis": "Suchanker ist der Faschingsdienstag. Örtliche Festzeiten können abweichen. Den widersprüchlichen Tagesversatz aus ICU4J nicht verwenden.",
+          "quelle": [
+            "https://github.com/unicode-org/cldr-json/blob/48.0.0/cldr-json/cldr-annotations-full/annotations/it/annotations.json",
+            "https://github.com/unicode-org/icu/blob/release-78.1/icu4j/main/core/src/main/java/com/ibm/icu/impl/data/HolidayBundle_it.java",
+            "https://www.unicode.org/L2/L2018/18087-waffle-emoji.pdf#page=6"
+          ]
+        },
+        {
+          "de": "Dreikönigstag",
+          "wort": "Epifania",
+          "datum": "01-06",
+          "quelle": [
+            "https://github.com/unicode-org/icu/blob/release-78.1/icu4j/main/core/src/main/java/com/ibm/icu/impl/data/HolidayBundle_it.java",
+            "https://github.com/unicode-org/icu/blob/release-78.1/icu4j/main/core/src/main/java/com/ibm/icu/util/SimpleHoliday.java"
+          ]
+        },
+        {
+          "de": "Karfreitag",
+          "wort": "venerdì santo",
+          "regel": "2 Tage vor dem westlichen Ostersonntag",
+          "osterversatz_tage": -2,
+          "quelle": [
+            "https://github.com/unicode-org/icu/blob/release-78.1/icu4j/main/core/src/main/java/com/ibm/icu/impl/data/HolidayBundle_it.java",
+            "https://github.com/unicode-org/icu/blob/release-78.1/icu4j/main/core/src/main/java/com/ibm/icu/util/EasterHoliday.java"
+          ]
+        },
+        {
+          "de": "Allerheiligen",
+          "wort": "Ognissanti",
+          "datum": "11-01",
+          "quelle": [
+            "https://github.com/unicode-org/icu/blob/release-78.1/icu4j/main/core/src/main/java/com/ibm/icu/impl/data/HolidayBundle_it.java",
+            "https://github.com/unicode-org/icu/blob/release-78.1/icu4j/main/core/src/main/java/com/ibm/icu/util/SimpleHoliday.java"
+          ]
+        },
+        {
+          "de": "Stephanstag",
+          "wort": "Santo Stefano",
+          "datum": "12-26",
+          "quelle": [
+            "https://github.com/unicode-org/icu/blob/release-78.1/icu4j/main/core/src/main/java/com/ibm/icu/impl/data/HolidayBundle_it.java",
+            "https://github.com/unicode-org/icu/blob/release-78.1/icu4j/main/core/src/main/java/com/ibm/icu/util/SimpleHoliday.java",
+            "https://github.com/unicode-org/icu/blob/release-78.1/icu4j/main/core/src/main/java/com/ibm/icu/impl/data/HolidayBundle_it_IT.java"
+          ]
+        }
+      ]
+    },
+    "orte": {
+      "quelle": [
+        "https://accademiadellacrusca.it/it/consulenza/embenvenutiem-allaccademia-della-crusca/1561",
+        "https://accademiadellacrusca.it/it/contenuti/lo-stravento-soffia-dal-mare/34297",
+        "https://www.treccani.it/vocabolario/sardena/"
+      ],
+      "beispiele": [
+        {
+          "de": "Rom",
+          "ausdruck": "a Roma",
+          "beleg": "Accademia della Crusca, Benvenuti all’Accademia della Crusca",
+          "quelle": "https://accademiadellacrusca.it/it/consulenza/embenvenutiem-allaccademia-della-crusca/1561"
+        },
+        {
+          "de": "Frankreich",
+          "ausdruck": "in Francia",
+          "beleg": "Accademia della Crusca, Benvenuti all’Accademia della Crusca",
+          "quelle": "https://accademiadellacrusca.it/it/consulenza/embenvenutiem-allaccademia-della-crusca/1561"
+        },
+        {
+          "de": "USA",
+          "ausdruck": "negli Stati Uniti",
+          "beleg": "Accademia della Crusca, Benvenuti all’Accademia della Crusca",
+          "quelle": "https://accademiadellacrusca.it/it/consulenza/embenvenutiem-allaccademia-della-crusca/1561"
+        },
+        {
+          "de": "Sizilien",
+          "ausdruck": "in Sicilia",
+          "beleg": "Accademia della Crusca, Lo stravento soffia dal mare?",
+          "quelle": "https://accademiadellacrusca.it/it/contenuti/lo-stravento-soffia-dal-mare/34297"
+        },
+        {
+          "de": "Gardasee",
+          "ausdruck": "sul lago di Garda",
+          "beleg": "Vocabolario Treccani, sardéna",
+          "quelle": "https://www.treccani.it/vocabolario/sardena/"
+        }
+      ]
+    }
+  },
+  "unicode_lizenz": {
+    "quelle": [
+      "https://github.com/unicode-org/cldr-json/blob/48.0.0/cldr-json/cldr-dates-full/LICENSE",
+      "https://github.com/unicode-org/icu/blob/release-78.1/LICENSE"
+    ],
+    "text": "UNICODE LICENSE V3\n\nCOPYRIGHT AND PERMISSION NOTICE\n\nCopyright © 2004-2025 Unicode, Inc.\nCopyright © 2016-2025 Unicode, Inc.\n\nNOTICE TO USER: Carefully read the following legal agreement. BY\nDOWNLOADING, INSTALLING, COPYING OR OTHERWISE USING DATA FILES, AND/OR\nSOFTWARE, YOU UNEQUIVOCALLY ACCEPT, AND AGREE TO BE BOUND BY, ALL OF THE\nTERMS AND CONDITIONS OF THIS AGREEMENT. IF YOU DO NOT AGREE, DO NOT\nDOWNLOAD, INSTALL, COPY, DISTRIBUTE OR USE THE DATA FILES OR SOFTWARE.\n\nPermission is hereby granted, free of charge, to any person obtaining a\ncopy of data files and any associated documentation (the \"Data Files\") or\nsoftware and any associated documentation (the \"Software\") to deal in the\nData Files or Software without restriction, including without limitation\nthe rights to use, copy, modify, merge, publish, distribute, and/or sell\ncopies of the Data Files or Software, and to permit persons to whom the\nData Files or Software are furnished to do so, provided that either (a)\nthis copyright and permission notice appear with all copies of the Data\nFiles or Software, or (b) this copyright and permission notice appear in\nassociated Documentation.\n\nTHE DATA FILES AND SOFTWARE ARE PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY\nKIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF\nTHIRD PARTY RIGHTS.\n\nIN NO EVENT SHALL THE COPYRIGHT HOLDER OR HOLDERS INCLUDED IN THIS NOTICE\nBE LIABLE FOR ANY CLAIM, OR ANY SPECIAL INDIRECT OR CONSEQUENTIAL DAMAGES,\nOR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS,\nWHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,\nARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THE DATA\nFILES OR SOFTWARE.\n\nExcept as contained in this notice, the name of a copyright holder shall\nnot be used in advertising or otherwise to promote the sale, use or other\ndealings in these Data Files or Software without prior written\nauthorization of the copyright holder.\n\nSPDX-License-Identifier: Unicode-3.0"
+  }
+}
