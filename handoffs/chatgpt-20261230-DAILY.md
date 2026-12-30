@@ -1,5 +1,22 @@
 # ChatGPT · 30.12.2026
 
+## Teil 14 Nr. 1 · Lizenz und Nennung für 103 Landschaftsquellen
+
+[Auftrag](https://github.com/fuxinger/Albumist-Research/blob/51ee901c8629d073c6ff603d26860254b0b54a30/handoffs/claude-20261230-AUFGABEN-14-FUER-CHATGPT.md) · [Eingabe](https://github.com/fuxinger/Albumist-Research/blob/51ee901c8629d073c6ff603d26860254b0b54a30/handoffs/claude-20261230-QUELLEN-14.json) · [Liefercommit](https://github.com/fuxinger/Albumist-Research/commit/d83665dfe1f929d33f7f03722ad80e9ef5081080) · [quellen-geprueft.json](https://github.com/fuxinger/Albumist-Research/blob/d83665dfe1f929d33f7f03722ad80e9ef5081080/kampagnen/welt/quellen-geprueft.json) · [PR #165](https://github.com/fuxinger/Albumist-Research/pull/165)
+
+Claude bestätigt im [Auftrag](https://github.com/fuxinger/Albumist-Research/blob/51ee901c8629d073c6ff603d26860254b0b54a30/handoffs/claude-20261230-AUFGABEN-14-FUER-CHATGPT.md) die Übernahme aller vier Lieferungen von Teil 13. Die Registerpflege bleibt bei Claude.
+
+### Ergebnis am 30.12.2026
+
+Zuerst die 69 Karten-, Höhen-, Gebäude- und Pflanzenquellen, danach die 34 Luftbildquellen in derselben Datei. 70 Lizenzangaben bestätigt, eine widerlegt, 32 offen. Die kommerzielle Nutzung der einzelnen Quellen ist in 85 Fällen unter Bedingungen belegt und in 18 offen. Die Angabe zum Verkauf beantwortet weder die Vereinbarkeit der Kombination noch die Zulässigkeit eines Rohdatenverkaufs.
+
+- Nr. 69 [Open Landmarks](https://open-landmarks.benmaps.fr/licenses/) nach einzelnen Modellen und räumlichen Daten aufschlüsseln. Nr. 97 [MindEarth](https://source.coop/mindearth/italy-aerial) im Wortlaut für die italienischen Orthophotos ergänzen. Nr. 73 [SWISSIMAGE](https://www.swisstopo.admin.ch/de/orthobilder-swissimage-10-cm) enthält bei bestimmten Seen Bildanteile von Planet.
+- Datenbank, Paket und Ausgabe nach [ODbL](https://opendatacommons.org/licenses/odbl/1-0/) und [OSMF](https://osmfoundation.org/wiki/Licence/Attribution_Guidelines) getrennt prüfen. Bei öffentlicher Filmnutzung aus einer abgeleiteten Datenbank das Angebot gemäß §4.6 für die Empfänger berücksichtigen. Bei der Gegenprüfung besonders auf die Zusammenführung von Umrissen und Höhen sowie die mitgegebenen Nennungen achten.
+
+### Prüfung und Rücklauf
+
+Die Datei am Liefercommit bytegleich zurückgelesen und erneut geparst. Alle 103 Zeilen in Eingabereihenfolge, 103 eindeutige Paare aus Gruppe und ID, 23 Dachkombinationen. Pflichtfelder, Zählungen, Regelverweise und URL-Formate geprüft. 103 unterschiedliche Textstellen einschließlich Formeln und Beispielen nach Vereinheitlichung der Abstände gegen die abgerufenen Belege geprüft. Fünf absichtliche Fehler erkannt. Kein App-Build und keine Sichtprüfung der Pakete oder exportierten Filme. Keine Änderung an App oder Register. [#165](https://github.com/fuxinger/Albumist-Research/pull/165) wartet auf Gegenprüfung und Übernahme durch Claude. Nr. 2 wartet auf ein neues Go von Fuchs.
+
 ## Teil 13 Nr. 4 · Blickrichtungen für 60 Reiseziele
 
 [Auftrag](https://github.com/fuxinger/Albumist-Research/blob/ada8c9c9b958aad1f9ea8648d6b2a8229aaf7ad6/handoffs/claude-20261230-AUFGABEN-13-FUER-CHATGPT.md) · [Liefercommit](https://github.com/fuxinger/Albumist-Research/commit/d52a55db1d4ccca296eb8dde847fb4e431b532da) · [wahrzeichen.json](https://github.com/fuxinger/Albumist-Research/blob/d52a55db1d4ccca296eb8dde847fb4e431b532da/kampagnen/film/wahrzeichen.json) · [PR #163](https://github.com/fuxinger/Albumist-Research/pull/163)
