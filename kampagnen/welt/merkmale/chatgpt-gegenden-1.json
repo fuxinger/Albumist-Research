@@ -1,0 +1,4361 @@
+{
+ "schema": "albumist-merkmale/1",
+ "stand": "2026-12-30",
+ "eintraege": [
+  {
+   "id": "it-orcia-hofallee-t17",
+   "rang": 1,
+   "gebiet": {
+    "stufe": "region",
+    "land": "IT",
+    "name": "Val d’Orcia · Hügelland südlich von Pienza",
+    "wikidata": "Q91341",
+    "kreis": [
+     11.675,
+     43.058,
+     2950
+    ]
+   },
+   "art": "land.allee",
+   "werte": [
+    {
+     "form": "Schmale Zypressenreihen an Hofzufahrten",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "km_strasse",
+    "klasse": "viele",
+    "wo": "feldrand",
+    "nur": {
+     "gegend": "laendlich"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Regione Toscana · Ambito 38 Val d’Orcia",
+     "adresse": "https://www.regione.toscana.it/documents/10180/404161/ambito_38_valdorcia_1_2/298b9391-1675-4ceb-a00c-35aa7b87ca12",
+     "gelesen": "2026-12-30",
+     "wort": "filari di cipressi lungo i viali",
+     "sagt": "Das Landschaftsprofil beschreibt Zypressenreihen an den Zufahrten der Landgüter bei Pienza.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Reihen schlanker Zypressen markieren die Zufahrten zu den Höfen."
+  },
+  {
+   "id": "it-orcia-kuppen-t17",
+   "rang": 2,
+   "gebiet": {
+    "stufe": "region",
+    "land": "IT",
+    "name": "Val d’Orcia · Hügelland südlich von Pienza",
+    "wikidata": "Q91341",
+    "kreis": [
+     11.675,
+     43.058,
+     2950
+    ]
+   },
+   "art": "neu.gehoeft",
+   "werte": [
+    {
+     "form": "Einzelhof auf dem Hügelrücken",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "km2",
+    "klasse": "einige",
+    "wo": "hof",
+    "nur": {
+     "gegend": "laendlich"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Regione Toscana · Ambito 38 Val d’Orcia",
+     "adresse": "https://www.regione.toscana.it/documents/10180/404161/ambito_38_valdorcia_1_2/298b9391-1675-4ceb-a00c-35aa7b87ca12",
+     "gelesen": "2026-12-30",
+     "wort": "poderi sono disposti prevalentemente sui poggi",
+     "sagt": "Die landwirtschaftlichen Anwesen stehen überwiegend auf den Anhöhen.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Die Gehöfte sitzen einzeln oben auf den Kuppen."
+  },
+  {
+   "id": "it-orcia-hohlziegel-t17",
+   "rang": 3,
+   "gebiet": {
+    "stufe": "region",
+    "land": "IT",
+    "name": "Val d’Orcia · Hügelland südlich von Pienza",
+    "wikidata": "Q91341",
+    "kreis": [
+     11.675,
+     43.058,
+     2950
+    ]
+   },
+   "art": "dach.stoff",
+   "werte": [
+    {
+     "form": "Halbrunde Hohlziegel über den Landsitzen",
+     "stoff": "ziegel",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "viele",
+    "wo": "dach",
+    "nur": {
+     "gegend": "laendlich"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Romolini · Val d’Orcia, Architektur der Landhäuser",
+     "adresse": "https://www.romolini.com/it/page-christie-s-real-estate-news.php?id=17",
+     "gelesen": "2026-12-30",
+     "wort": "tetti in coppi",
+     "sagt": "Die Beschreibung der Landhäuser nennt für die Dächer die gerundeten Coppi.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Auf den breiten Hofdächern liegen Reihen gewölbter Tonziegel."
+  },
+  {
+   "id": "it-orcia-mauer-t17",
+   "rang": 4,
+   "gebiet": {
+    "stufe": "region",
+    "land": "IT",
+    "name": "Val d’Orcia · Hügelland südlich von Pienza",
+    "wikidata": "Q91341",
+    "kreis": [
+     11.675,
+     43.058,
+     2950
+    ]
+   },
+   "art": "wand.stoff",
+   "werte": [
+    {
+     "form": "Mauerwerk der Landhäuser",
+     "stoff": "naturstein",
+     "anteil": 0.6
+    },
+    {
+     "form": "Mauerwerk der Landhäuser",
+     "stoff": "backstein",
+     "anteil": 0.4
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "viele",
+    "wo": "wand",
+    "nur": {
+     "gegend": "laendlich"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Romolini · Val d’Orcia, Architektur der Landhäuser",
+     "adresse": "https://www.romolini.com/it/page-christie-s-real-estate-news.php?id=17",
+     "gelesen": "2026-12-30",
+     "wort": "pietra e mattoni",
+     "sagt": "Bei den restaurierten Bauernhäusern kommen Stein und Backstein zum Einsatz.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Die Außenwände der Landhäuser zeigen Naturstein und Backstein."
+  },
+  {
+   "id": "it-orcia-loggia-t17",
+   "rang": 5,
+   "gebiet": {
+    "stufe": "region",
+    "land": "IT",
+    "name": "Val d’Orcia · Hügelland südlich von Pienza",
+    "wikidata": "Q91341",
+    "kreis": [
+     11.675,
+     43.058,
+     2950
+    ]
+   },
+   "art": "balkon",
+   "werte": [
+    {
+     "form": "Offene Loggia mit Blick ins Tal",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "einige",
+    "wo": "wand",
+    "nur": {
+     "gegend": "laendlich"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Romolini · Val d’Orcia, Architektur der Landhäuser",
+     "adresse": "https://www.romolini.com/it/page-christie-s-real-estate-news.php?id=17",
+     "gelesen": "2026-12-30",
+     "wort": "le logge panoramiche",
+     "sagt": "Zu den typischen Elementen der Landhäuser gehören Loggien mit Aussicht.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Auf der Talseite öffnen sich Loggien im Mauerwerk."
+  },
+  {
+   "id": "it-riomaggiore-turm-t17",
+   "rang": 1,
+   "gebiet": {
+    "stufe": "region",
+    "land": "IT",
+    "name": "Cinque Terre · Dorfkern Riomaggiore",
+    "wikidata": "Q270295",
+    "kreis": [
+     9.7373,
+     44.099,
+     215
+    ]
+   },
+   "art": "neu.turmhaus",
+   "werte": [
+    {
+     "form": "Eng aneinandergestellte mehrgeschossige Turmhäuser auf schmalem Grundriss",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "viele",
+    "wo": "hof",
+    "nur": {
+     "gegend": "alter_ortskern"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Visit Cinque Terre · Tower Houses of Riomaggiore and Manarola",
+     "adresse": "https://www.visitcinqueterre.eu/blog/tower-houses-riomaggiore-manarola/",
+     "gelesen": "2026-12-30",
+     "wort": "Tall, narrow, closely packed together",
+     "sagt": "Die Häuser wachsen auf schmaler Grundfläche in die Höhe und bilden dichte Reihen.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Schmale hohe Wohnhäuser stehen wie Türme dicht an dicht am Steilhang."
+  },
+  {
+   "id": "it-riomaggiore-staffel-t17",
+   "rang": 2,
+   "gebiet": {
+    "stufe": "region",
+    "land": "IT",
+    "name": "Cinque Terre · Dorfkern Riomaggiore",
+    "wikidata": "Q270295",
+    "kreis": [
+     9.7373,
+     44.099,
+     215
+    ]
+   },
+   "art": "wand.farbe",
+   "werte": [
+    {
+     "farbe": "#E8BD57",
+     "farbe_von": "geschaetzt",
+     "anteil": 0.2
+    },
+    {
+     "farbe": "#D99492",
+     "farbe_von": "geschaetzt",
+     "anteil": 0.2
+    },
+    {
+     "farbe": "#BB5849",
+     "farbe_von": "geschaetzt",
+     "anteil": 0.2
+    },
+    {
+     "farbe": "#DD8B4F",
+     "farbe_von": "geschaetzt",
+     "anteil": 0.2
+    },
+    {
+     "farbe": "#C69852",
+     "farbe_von": "geschaetzt",
+     "anteil": 0.2
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "viele",
+    "wo": "wand",
+    "nur": {
+     "gegend": "alter_ortskern"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Visit Cinque Terre · Tower Houses of Riomaggiore and Manarola",
+     "adresse": "https://www.visitcinqueterre.eu/blog/tower-houses-riomaggiore-manarola/",
+     "gelesen": "2026-12-30",
+     "wort": "Red, yellow, pink, orange and ochre",
+     "sagt": "Rote, gelbe, rosa, orange und ockerfarbene Fassaden wechseln sich in der gestaffelten Bebauung ab.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Die Fassaden steigen in roten, gelben, rosa, orangefarbenen und ockerfarbenen Stufen auf."
+  },
+  {
+   "id": "it-riomaggiore-doppelzugang-t17",
+   "rang": 3,
+   "gebiet": {
+    "stufe": "region",
+    "land": "IT",
+    "name": "Cinque Terre · Dorfkern Riomaggiore",
+    "wikidata": "Q270295",
+    "kreis": [
+     9.7373,
+     44.099,
+     215
+    ]
+   },
+   "art": "neu.hauseingang",
+   "werte": [
+    {
+     "form": "Vorn unten und hinten am Hang je ein Zugang",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "viele",
+    "wo": "wand",
+    "nur": {
+     "gegend": "alter_ortskern"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Visit Cinque Terre · Tower Houses of Riomaggiore and Manarola",
+     "adresse": "https://www.visitcinqueterre.eu/blog/tower-houses-riomaggiore-manarola/",
+     "gelesen": "2026-12-30",
+     "wort": "two entrances at different levels",
+     "sagt": "Die Häuser haben oft einen unteren Vordereingang und einen erhöhten rückwärtigen Zugang.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Ins selbe Turmhaus führt vorn eine Tür unten und hinten eine zweite weiter oben am Hang."
+  },
+  {
+   "id": "it-riomaggiore-cian-t17",
+   "rang": 4,
+   "gebiet": {
+    "stufe": "region",
+    "land": "IT",
+    "name": "Cinque Terre · Terrassen oberhalb von Riomaggiore",
+    "wikidata": "Q270295",
+    "kreis": [
+     9.7404,
+     44.1014,
+     380
+    ]
+   },
+   "art": "land.trockenmauer",
+   "werte": [
+    {
+     "form": "Terrassenkanten an den Cian aus trocken gestapeltem Stein",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "km2",
+    "klasse": "viele",
+    "wo": "hang",
+    "nur": {
+     "gegend": "laendlich"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Parco Nazionale delle Cinque Terre · Itinerario insediamenti antichi",
+     "adresse": "https://www.parconazionale5terre.it/iti_dettaglio.php?id_iti=3603",
+     "gelesen": "2026-12-30",
+     "wort": "terreni terrazzati da muri a secco",
+     "sagt": "Der Nationalpark beschreibt die als Cian bezeichneten Anbauterrassen mit trocken gesetzten Mauern.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Über den Häusern ziehen sich schmale von Trockenmauern gestützte Terrassen am Hang entlang."
+  },
+  {
+   "id": "it-amalfi-pergola-t17",
+   "rang": 1,
+   "gebiet": {
+    "stufe": "region",
+    "land": "IT",
+    "name": "Amalfiküste · Zitronenterrassen im Tal hinter Amalfi",
+    "wikidata": "Q80563",
+    "kreis": [
+     14.597,
+     40.641,
+     450
+    ]
+   },
+   "art": "neu.pergola",
+   "werte": [
+    {
+     "form": "Gerüst aus Kastanienstangen über Zitronengärten",
+     "stoff": "holz",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "km2",
+    "klasse": "viele",
+    "wo": "hang",
+    "nur": {
+     "gegend": "laendlich"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Salvatore Aceto · Territorio",
+     "adresse": "https://www.salvatoreaceto.it/costiera-amalfitana/",
+     "gelesen": "2026-12-30",
+     "wort": "pergolati con pali di castagno",
+     "sagt": "Die Pergolen über den Zitronenbäumen werden durch Stangen aus Kastanienholz gestützt.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Über den Zitronengärten liegt ein Raster aus Kastanienstangen."
+  },
+  {
+   "id": "it-amalfi-macere-t17",
+   "rang": 2,
+   "gebiet": {
+    "stufe": "region",
+    "land": "IT",
+    "name": "Amalfiküste · Zitronenterrassen im Tal hinter Amalfi",
+    "wikidata": "Q80563",
+    "kreis": [
+     14.597,
+     40.641,
+     450
+    ]
+   },
+   "art": "land.trockenmauer",
+   "werte": [
+    {
+     "form": "Macere aus trocken geschichtetem Bruchstein",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "km2",
+    "klasse": "viele",
+    "wo": "hang",
+    "nur": {
+     "gegend": "laendlich"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Salvatore Aceto · Territorio",
+     "adresse": "https://www.salvatoreaceto.it/costiera-amalfitana/",
+     "gelesen": "2026-12-30",
+     "wort": "terrazzamenti di pietrame a secco",
+     "sagt": "Macere aus lose gesetzten Steinen stützen die übereinander angelegten Zitronengärten.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Die Gärten stapeln sich hinter hohen Stufen aus trocken geschichteten Steinen."
+  },
+  {
+   "id": "it-amalfi-netze-t17",
+   "rang": 3,
+   "gebiet": {
+    "stufe": "region",
+    "land": "IT",
+    "name": "Amalfiküste · Zitronenterrassen im Tal hinter Amalfi",
+    "wikidata": "Q80563",
+    "kreis": [
+     14.597,
+     40.641,
+     450
+    ]
+   },
+   "art": "neu.schutznetz",
+   "werte": [
+    {
+     "form": "Winterbespannung aus Kunststoffnetz auf den Pergolen",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "km2",
+    "klasse": "einige",
+    "wo": "hang",
+    "nur": {
+     "gegend": "laendlich"
+    }
+   },
+   "wann": {
+    "monate": [
+     12,
+     1,
+     2
+    ]
+   },
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Salvatore Aceto · Territorio",
+     "adresse": "https://www.salvatoreaceto.it/costiera-amalfitana/",
+     "gelesen": "2026-12-30",
+     "wort": "reti di plastica in inverno",
+     "sagt": "Der Anbauer schützt seine Zitronengärten im Winter mit Kunststoffnetzen.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Im Winter überspannen Netze die Gerüste auf den schmalen Terrassen."
+  },
+  {
+   "id": "it-amalfi-wasser-t17",
+   "rang": 4,
+   "gebiet": {
+    "stufe": "region",
+    "land": "IT",
+    "name": "Amalfiküste · Zitronenterrassen im Tal hinter Amalfi",
+    "wikidata": "Q80563",
+    "kreis": [
+     14.597,
+     40.641,
+     450
+    ]
+   },
+   "art": "neu.bewaesserung",
+   "werte": [
+    {
+     "form": "Sammelrinnen mit Zisternen an den Pflanzterrassen",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "km2",
+    "klasse": "einige",
+    "wo": "feldrand",
+    "nur": {
+     "gegend": "laendlich"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "FAO · I limoni di Amalfi e il loro territorio",
+     "adresse": "https://www.fao.org/newsroom/story/the-amalfi-lemon-and-its-layered-resilient-landscape/it",
+     "gelesen": "2026-12-30",
+     "wort": "canali e le cisterne",
+     "sagt": "Laut FAO leiten die Kanäle den Regen in Speicher für die trockene Jahreszeit.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Zwischen den Terrassen führen Sammelrinnen zu Zisternen."
+  },
+  {
+   "id": "it-garda-pfeiler-t17",
+   "rang": 1,
+   "gebiet": {
+    "stufe": "region",
+    "land": "IT",
+    "name": "Gardasee · Limonaie am Ufer von Limone sul Garda",
+    "wikidata": "Q104973",
+    "kreis": [
+     10.791,
+     45.816,
+     640
+    ]
+   },
+   "art": "neu.zitronenhaus",
+   "werte": [
+    {
+     "form": "Pfeilerreihen mit Kastanienträgern von etwa 30–40 cm Durchmesser",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "km2",
+    "klasse": "einige",
+    "wo": "hang"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Comune di Limone sul Garda · Tra le limonaie di Limone sul Garda, La struttura della limonaia",
+     "adresse": "https://limone-sul-garda-api.municipiumapp.it/system/attachments/attachment/attachment/1/5/3/7/6/1/Tra_le_limonaie_di_limone_sul_Garda.pdf",
+     "gelesen": "2026-12-30",
+     "wort": "grossi puntoni di castagno",
+     "sagt": "Das traditionelle Gerüst verbindet die Pfeiler der Zitronenhäuser mit rund 30 bis 40 cm starken Kastanienbalken.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Über den Ufergärten tragen frei aufragende Pfeiler dicke Balken aus Kastanienholz."
+  },
+  {
+   "id": "it-garda-rueckwand-t17",
+   "rang": 2,
+   "gebiet": {
+    "stufe": "region",
+    "land": "IT",
+    "name": "Gardasee · Limonaie am Ufer von Limone sul Garda",
+    "wikidata": "Q104973",
+    "kreis": [
+     10.791,
+     45.816,
+     640
+    ]
+   },
+   "art": "neu.gartenmauer",
+   "werte": [
+    {
+     "form": "Dreiseitige massive Einfassung zur Bergseite",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "km2",
+    "klasse": "einige",
+    "wo": "hang"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Comune di Limone sul Garda · Tra le limonaie di Limone sul Garda, La struttura della limonaia",
+     "adresse": "https://limone-sul-garda-api.municipiumapp.it/system/attachments/attachment/attachment/1/5/3/7/6/1/Tra_le_limonaie_di_limone_sul_Garda.pdf",
+     "gelesen": "2026-12-30",
+     "wort": "massiccia muraglia la chiudeva",
+     "sagt": "Die massive Einfassung der Limonaia reicht um drei Seiten.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Eine hohe Mauer schließt die Zitronenhäuser hinten und an beiden Seiten ein."
+  },
+  {
+   "id": "it-garda-stufen-t17",
+   "rang": 3,
+   "gebiet": {
+    "stufe": "region",
+    "land": "IT",
+    "name": "Gardasee · Limonaie am Ufer von Limone sul Garda",
+    "wikidata": "Q104973",
+    "kreis": [
+     10.791,
+     45.816,
+     640
+    ]
+   },
+   "art": "land.terrasse",
+   "werte": [
+    {
+     "form": "Còle mit steinernen Verbindungstreppen",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "km2",
+    "klasse": "einige",
+    "wo": "hang"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Comune di Limone sul Garda · Tra le limonaie di Limone sul Garda, La struttura della limonaia",
+     "adresse": "https://limone-sul-garda-api.municipiumapp.it/system/attachments/attachment/attachment/1/5/3/7/6/1/Tra_le_limonaie_di_limone_sul_Garda.pdf",
+     "gelesen": "2026-12-30",
+     "wort": "collegati da scale in pietra",
+     "sagt": "Die Anbauflächen liegen häufig auf mehreren durch Steintreppen verbundenen Ebenen.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Steintreppen verbinden die übereinanderliegenden Stufen der Pfeilergärten."
+  },
+  {
+   "id": "it-garda-casel-t17",
+   "rang": 4,
+   "gebiet": {
+    "stufe": "region",
+    "land": "IT",
+    "name": "Gardasee · Limonaie am Ufer von Limone sul Garda",
+    "wikidata": "Q104973",
+    "kreis": [
+     10.791,
+     45.816,
+     640
+    ]
+   },
+   "art": "bau.speicher",
+   "werte": [
+    {
+     "form": "Materialhaus im Pfeilerraster oder an dessen Ende",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "km2",
+    "klasse": "wenige",
+    "wo": "hang"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Comune di Limone sul Garda · Tra le limonaie di Limone sul Garda, La struttura della limonaia",
+     "adresse": "https://limone-sul-garda-api.municipiumapp.it/system/attachments/attachment/attachment/1/5/3/7/6/1/Tra_le_limonaie_di_limone_sul_Garda.pdf",
+     "gelesen": "2026-12-30",
+     "wort": "deposito di materiali di copertura",
+     "sagt": "Der kleine Lagerbau für die abnehmbare Abdeckung steht mittig oder an einem Ende der Anlage.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Zwischen den offenen Pfeilerreihen oder an ihrem Ende steht ein geschlossenes Lagerhäuschen."
+  },
+  {
+   "id": "it-gadertal-hof-t17",
+   "rang": 1,
+   "gebiet": {
+    "stufe": "region",
+    "land": "IT",
+    "name": "Südtiroler Dolomiten · Campill und seine Weiler im Gadertal",
+    "wikidata": "Q494793",
+    "kreis": [
+     11.853,
+     46.638,
+     1830
+    ]
+   },
+   "art": "neu.hofgruppe",
+   "werte": [
+    {
+     "form": "Enger Weiler um Gemeinschaftsbrunnen und Backofen",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "km2",
+    "klasse": "einige",
+    "wo": "hof",
+    "nur": {
+     "gegend": "laendlich"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Autonome Provinz Bozen · Naturpark Puez-Geisler, Gadertal",
+     "adresse": "https://naturparks.provinz.bz.it/de/lebensraum-naturpark-puez-geisler",
+     "gelesen": "2026-12-30",
+     "wort": "mit gemeinsamem Brunnen und Backofen",
+     "sagt": "In den Viles gruppieren sich wenige Höfe um den Platz mit gemeinsamem Ofen und Brunnen.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Wenige Höfe drängen sich um einen Platz mit Brunnen und Backofen."
+  },
+  {
+   "id": "it-gadertal-pilz-t17",
+   "rang": 2,
+   "gebiet": {
+    "stufe": "region",
+    "land": "IT",
+    "name": "Südtiroler Dolomiten · Campill und seine Weiler im Gadertal",
+    "wikidata": "Q494793",
+    "kreis": [
+     11.853,
+     46.638,
+     1830
+    ]
+   },
+   "art": "wand.stoff",
+   "werte": [
+    {
+     "form": "Weiß gekalkter Sockel unter ausladendem Holzoberbau, Keller und erste Wohnebene gemauert",
+     "stoff": "naturstein",
+     "farbe": "#F1EDE2",
+     "farbe_von": "geschaetzt",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "viele",
+    "wo": "wand",
+    "nur": {
+     "gegend": "laendlich"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Autonome Provinz Bozen · Naturpark Puez-Geisler, Gadertal",
+     "adresse": "https://naturparks.provinz.bz.it/de/lebensraum-naturpark-puez-geisler",
+     "gelesen": "2026-12-30",
+     "wort": "aus weißgetünchtem Steinmauerwerk",
+     "sagt": "Die pilzförmigen Häuser haben weiß getünchtes Steinmauerwerk im Keller und ersten Wohngeschoss sowie Holz darüber.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Über dem weiß getünchten gemauerten Unterbau verbreitert sich das Haus zu einem hölzernen Oberteil."
+  },
+  {
+   "id": "it-gadertal-soeller-t17",
+   "rang": 3,
+   "gebiet": {
+    "stufe": "region",
+    "land": "IT",
+    "name": "Südtiroler Dolomiten · Campill und seine Weiler im Gadertal",
+    "wikidata": "Q494793",
+    "kreis": [
+     11.853,
+     46.638,
+     1830
+    ]
+   },
+   "art": "balkon",
+   "werte": [
+    {
+     "form": "Mehrseitiger Söller um den Schlaf- und Speicherbereich",
+     "stoff": "holz",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "viele",
+    "wo": "wand",
+    "nur": {
+     "gegend": "laendlich"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Autonome Provinz Bozen · Naturpark Puez-Geisler, Gadertal",
+     "adresse": "https://naturparks.provinz.bz.it/de/lebensraum-naturpark-puez-geisler",
+     "gelesen": "2026-12-30",
+     "wort": "mit dem umlaufenden Söller",
+     "sagt": "Der hölzerne obere Hausteil ist auf mehreren Seiten von einer Galerie umgeben.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Eine offene Trockengalerie läuft um mehrere Seiten des hölzernen Obergeschosses."
+  },
+  {
+   "id": "it-gadertal-dach-t17",
+   "rang": 4,
+   "gebiet": {
+    "stufe": "region",
+    "land": "IT",
+    "name": "Südtiroler Dolomiten · Campill und seine Weiler im Gadertal",
+    "wikidata": "Q494793",
+    "kreis": [
+     11.853,
+     46.638,
+     1830
+    ]
+   },
+   "art": "dach.stoff",
+   "werte": [
+    {
+     "form": "Flach geneigte Schindeldeckung",
+     "stoff": "holz",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "viele",
+    "wo": "dach",
+    "nur": {
+     "gegend": "laendlich"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Autonome Provinz Bozen · Naturpark Puez-Geisler, Gadertal",
+     "adresse": "https://naturparks.provinz.bz.it/de/lebensraum-naturpark-puez-geisler",
+     "gelesen": "2026-12-30",
+     "wort": "flachgeneigtes Holzschindeldach",
+     "sagt": "Das Naturparkamt beschreibt flach geneigte Dächer mit Holzschindeln.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Flach geneigte Holzschindeldächer liegen über den breiten Obergeschossen."
+  },
+  {
+   "id": "it-gadertal-muehlen-t17",
+   "rang": 5,
+   "gebiet": {
+    "stufe": "region",
+    "land": "IT",
+    "name": "Gadertal · Mühlental bei Campill",
+    "wikidata": "Q494793",
+    "kreis": [
+     11.838,
+     46.635,
+     880
+    ]
+   },
+   "art": "bau.wassermuehle",
+   "werte": [
+    {
+     "form": "Getreidemühlen an Holzrinnen und Schleusen, acht am Bach",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "km2",
+    "klasse": "wenige",
+    "wo": "hang",
+    "nur": {
+     "gegend": "laendlich"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Autonome Provinz Bozen · Naturpark Puez-Geisler, Gadertal",
+     "adresse": "https://naturparks.provinz.bz.it/de/lebensraum-naturpark-puez-geisler",
+     "gelesen": "2026-12-30",
+     "wort": "acht Getreidemühlen",
+     "sagt": "Acht Mühlen entlang des Bachs werden über Holzrinnen, Sperren und Schleusen gespeist.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Am Bach folgen kleine Getreidemühlen mit hölzernen Wasserzuläufen aufeinander."
+  },
+  {
+   "id": "it-itria-trullo-t17",
+   "rang": 1,
+   "gebiet": {
+    "stufe": "region",
+    "land": "IT",
+    "name": "Itria-Tal · Land zwischen Locorotondo und Alberobello",
+    "wikidata": "Q722964",
+    "kreis": [
+     17.285,
+     40.78,
+     3100
+    ]
+   },
+   "art": "bau.trullo",
+   "werte": [
+    {
+     "form": "Runder bis leicht ovaler Trockensteinbau unter einem Steinkegel",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "km2",
+    "klasse": "viele",
+    "wo": "hof",
+    "nur": {
+     "gegend": "laendlich"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Naòs · I trulli, patrimonio storico e architettonico della Puglia",
+     "adresse": "https://rivistanaos.it/i-trulli-patrimonio-storico-e-architettonico-della-puglia/",
+     "gelesen": "2026-12-30",
+     "wort": "una copertura conica",
+     "sagt": "Die runden oder ovalen Bauten tragen ein kegelförmiges Dach und kommen ohne Mörtel aus.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Auf den runden Steinhäusern sitzen spitze Kegeldächer."
+  },
+  {
+   "id": "it-itria-schuppen-t17",
+   "rang": 2,
+   "gebiet": {
+    "stufe": "region",
+    "land": "IT",
+    "name": "Itria-Tal · Land zwischen Locorotondo und Alberobello",
+    "wikidata": "Q722964",
+    "kreis": [
+     17.285,
+     40.78,
+     3100
+    ]
+   },
+   "art": "dach.stoff",
+   "werte": [
+    {
+     "form": "Kleine äußere Kalksteinplatten der Kegeldächer",
+     "stoff": "stein",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "viele",
+    "wo": "dach",
+    "nur": {
+     "gegend": "laendlich"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Naòs · I trulli, patrimonio storico e architettonico della Puglia",
+     "adresse": "https://rivistanaos.it/i-trulli-patrimonio-storico-e-architettonico-della-puglia/",
+     "gelesen": "2026-12-30",
+     "wort": "per questo denominate chiancarelle",
+     "sagt": "Die Außenschale besteht aus kleineren Kalkplatten als das innere Gewölbe.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Die Dachkegel sind außen mit kleinen Kalksteinplatten gedeckt."
+  },
+  {
+   "id": "it-itria-spitze-t17",
+   "rang": 3,
+   "gebiet": {
+    "stufe": "region",
+    "land": "IT",
+    "name": "Itria-Tal · Land zwischen Locorotondo und Alberobello",
+    "wikidata": "Q722964",
+    "kreis": [
+     17.285,
+     40.78,
+     3100
+    ]
+   },
+   "art": "dach.aufsatz",
+   "werte": [
+    {
+     "form": "Skulptierter Schlussstein mit Kugel über Kelchform",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "viele",
+    "wo": "dach",
+    "nur": {
+     "gegend": "laendlich"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Naòs · I trulli, patrimonio storico e architettonico della Puglia",
+     "adresse": "https://rivistanaos.it/i-trulli-patrimonio-storico-e-architettonico-della-puglia/",
+     "gelesen": "2026-12-30",
+     "wort": "una sfera poggiante",
+     "sagt": "Viele Bekrönungen zeigen eine Kugel auf einem kelchartigen Unterteil.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Auf den Spitzen der Steinkegel sitzen oft kleine Kugeln über kelchförmigen Knäufen."
+  },
+  {
+   "id": "it-itria-kalk-t17",
+   "rang": 4,
+   "gebiet": {
+    "stufe": "region",
+    "land": "IT",
+    "name": "Itria-Tal · Land zwischen Locorotondo und Alberobello",
+    "wikidata": "Q722964",
+    "kreis": [
+     17.285,
+     40.78,
+     3100
+    ]
+   },
+   "art": "neu.dachzeichen",
+   "werte": [
+    {
+     "form": "Mit Kalk aufgemalte schlichte Kreuzform ohne Schrift",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "einige",
+    "wo": "dach",
+    "nur": {
+     "gegend": "laendlich"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Naòs · I trulli, patrimonio storico e architettonico della Puglia",
+     "adresse": "https://rivistanaos.it/i-trulli-patrimonio-storico-e-architettonico-della-puglia/",
+     "gelesen": "2026-12-30",
+     "wort": "con pennellate di calce",
+     "sagt": "Neben plastischen Spitzen verzeichnet die Quelle mit Kalk aufgemalte Motive wie Kreuze auf den Dachflächen.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Auf manchen Kegeldächern ist ein großes Kreuz mit Kalk aufgemalt."
+  },
+  {
+   "id": "fr-luberon-ockerfassaden-t17",
+   "rang": 1,
+   "gebiet": {
+    "land": "FR",
+    "stufe": "region",
+    "name": "Luberon · Roussillon, Dorfkern",
+    "wikidata": "Q321139",
+    "kreis": [
+     5.293,
+     43.903,
+     260
+    ]
+   },
+   "art": "wand.farbe",
+   "werte": [
+    {
+     "anteil": 0.3333333333333333,
+     "form": "Ockergelb",
+     "farbe": "#DBA04D",
+     "farbe_von": "geschaetzt"
+    },
+    {
+     "anteil": 0.3333333333333333,
+     "form": "Orange",
+     "farbe": "#D77942",
+     "farbe_von": "geschaetzt"
+    },
+    {
+     "anteil": 0.3333333333333333,
+     "form": "Rot",
+     "farbe": "#AD4834",
+     "farbe_von": "geschaetzt"
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "viele",
+    "wo": "wand"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Pays d’Apt Luberon Tourisme · Roussillon",
+     "adresse": "https://www.luberon-apt.fr/apt-et-les-villages/roussillon",
+     "gelesen": "2026-12-30",
+     "wort": "de jaunes, oranges, rouges",
+     "sagt": "Für diesen Dorfkern nennt das Tourismusbüro Gelb, Orange und Rot an den Häusern, während anderswo im Umland der unverputzte Stein überwiegt.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Gelbe, orange und rote Hausfronten bilden ein ganzes Ockerdorf."
+  },
+  {
+   "id": "fr-luberon-bienenkorb-t17",
+   "rang": 2,
+   "gebiet": {
+    "land": "FR",
+    "stufe": "region",
+    "name": "Luberon · Vaucluse, Plateau des Claparèdes bei Saignon",
+    "wikidata": "Q12792",
+    "kreis": [
+     5.376,
+     43.846,
+     2500
+    ]
+   },
+   "art": "neu.borie",
+   "werte": [
+    {
+     "anteil": 1,
+     "form": "Borie, bienenkorbförmige Feldhütte",
+     "stoff": "naturstein"
+    }
+   ],
+   "menge": {
+    "je": "km2",
+    "klasse": "einige",
+    "wo": "feldrand",
+    "nur": {
+     "gegend": "laendlich"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Pays d’Apt Luberon Tourisme · Les Bories en Luberon",
+     "adresse": "https://www.luberon-apt.fr/les-bories-en-luberon",
+     "gelesen": "2026-12-30",
+     "wort": "En forme de ruches",
+     "sagt": "Die Bories konzentrieren sich auf dem Plateau und stehen dort meist allein, mitunter in Form eines Bienenkorbs aus Trockenstein.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Zwischen den Feldern stehen einzeln kleine Hütten wie aufgeschichtete steinerne Bienenkörbe."
+  },
+  {
+   "id": "fr-luberon-felszisterne-t17",
+   "rang": 3,
+   "gebiet": {
+    "land": "FR",
+    "stufe": "region",
+    "name": "Luberon · Saint-Saturnin-lès-Apt, Sentier des Aiguiers",
+    "wikidata": "Q1019156",
+    "kreis": [
+     5.387,
+     43.989,
+     2100
+    ]
+   },
+   "art": "neu.aiguier",
+   "werte": [
+    {
+     "anteil": 1,
+     "form": "in Kalkstein gehauene Zisterne mit Kraggewölbe",
+     "stoff": "naturstein"
+    }
+   ],
+   "menge": {
+    "je": "km2",
+    "klasse": "wenige",
+    "wo": "hang"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Parc naturel régional du Luberon · Sentier des aiguiers",
+     "adresse": "https://www.parcduluberon.fr/geosite/aiguiers/",
+     "gelesen": "2026-12-30",
+     "wort": "voûtes en encorbellement",
+     "sagt": "In die Kalkplatten eingelassene Regenbecken haben teils ein vorkragendes Steingewölbe, andere sind offen oder tonnengewölbt.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Über einzelnen in Kalkplatten gehauenen Zisternen schließen sich die Steinlagen nach oben zu einem Gewölbe."
+  },
+  {
+   "id": "fr-luberon-restanques-t17",
+   "rang": 4,
+   "gebiet": {
+    "land": "FR",
+    "stufe": "region",
+    "name": "Luberon · Goult, Terrassen am Dorf",
+    "wikidata": "Q1019030",
+    "kreis": [
+     5.239,
+     43.861,
+     410
+    ]
+   },
+   "art": "land.terrasse",
+   "werte": [
+    {
+     "anteil": 1,
+     "form": "Restanques mit niedrigen Trockenmauern",
+     "stoff": "naturstein"
+    }
+   ],
+   "menge": {
+    "je": "feldflaeche",
+    "klasse": "viele",
+    "wo": "hang"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Parc naturel régional du Luberon · Terrasses de Goult",
+     "adresse": "https://www.parcduluberon.fr/geosite/conservatoire_terrasses/",
+     "gelesen": "2026-12-30",
+     "wort": "murets en pierres sèches",
+     "sagt": "Am windgeschützten Südhang von Goult halten niedrige Trockenmauern die gestuften Terrassen eines natürlichen Halbrunds.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Niedrige Trockenmauern folgen in vielen Stufen einer halbrunden Hangmulde."
+  },
+  {
+   "id": "fr-weinstrasse-winzerfachwerk-t17",
+   "rang": 1,
+   "gebiet": {
+    "land": "FR",
+    "stufe": "region",
+    "name": "Elsässer Weinstraße · Blienschwiller, alter Ortskern",
+    "wikidata": "Q21436",
+    "kreis": [
+     7.418,
+     48.342,
+     300
+    ]
+   },
+   "art": "wand.stoff",
+   "werte": [
+    {
+     "anteil": 1,
+     "form": "Winzerhaus mit Fachwerk ab dem ersten Obergeschoss, insgesamt 2 bis 3 Ebenen",
+     "stoff": "fachwerk"
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "viele",
+    "wo": "wand",
+    "nur": {
+     "gegend": "alter_ortskern"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "DREAL Alsace · Atlas des paysages d’Alsace, Piémont viticole",
+     "adresse": "https://www.paysages.alsace.developpement-durable.gouv.fr/IMG/pdf/Piemont_Viticole_1.pdf",
+     "gelesen": "2026-12-30",
+     "wort": "structure bois à colombage",
+     "sagt": "Bei den zwei- bis dreigeschossigen Winzerhäusern beginnt der Fachwerk-Wohnteil über einem Steinsockel mit halb versenktem Keller.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Das Fachwerk der Winzerhäuser beginnt erst über dem halb aus dem Boden ragenden steinernen Weinkeller."
+  },
+  {
+   "id": "fr-weinstrasse-hofdurchfahrt-t17",
+   "rang": 2,
+   "gebiet": {
+    "land": "FR",
+    "stufe": "region",
+    "name": "Elsässer Weinstraße · Blienschwiller, alter Ortskern",
+    "wikidata": "Q21436",
+    "kreis": [
+     7.418,
+     48.342,
+     300
+    ]
+   },
+   "art": "neu.hoftor",
+   "werte": [
+    {
+     "anteil": 1,
+     "form": "hohes Hoftor zwischen zwei Baukörpern"
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "einige",
+    "wo": "hof",
+    "nur": {
+     "gegend": "alter_ortskern"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "DREAL Alsace · Atlas des paysages d’Alsace, Piémont viticole",
+     "adresse": "https://www.paysages.alsace.developpement-durable.gouv.fr/IMG/pdf/Piemont_Viticole_1.pdf",
+     "gelesen": "2026-12-30",
+     "wort": "portail haut entre deux volumes",
+     "sagt": "Als eine der zwei Zufahrtsformen zum Innenhof beschreibt der Atlas das hohe Tor zwischen Gebäuden.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Zwischen den Häusern öffnen sich hohe Tore zu schmalen Winzerhöfen."
+  },
+  {
+   "id": "fr-weinstrasse-giebelreihe-t17",
+   "rang": 3,
+   "gebiet": {
+    "land": "FR",
+    "stufe": "region",
+    "name": "Elsässer Weinstraße · Dambach-la-Ville, alter Ortskern",
+    "wikidata": "Q317287",
+    "kreis": [
+     7.428,
+     48.324,
+     330
+    ]
+   },
+   "art": "neu.dachueberstand",
+   "werte": [
+    {
+     "anteil": 1,
+     "form": "weite Auskragung zur Straße an Giebel- und Traufhäusern"
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "viele",
+    "wo": "dach",
+    "nur": {
+     "gegend": "alter_ortskern"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "DREAL Alsace · Atlas des paysages d’Alsace, Piémont viticole",
+     "adresse": "https://www.paysages.alsace.developpement-durable.gouv.fr/IMG/pdf/Piemont_Viticole_1.pdf",
+     "gelesen": "2026-12-30",
+     "wort": "larges débords de toiture",
+     "sagt": "In Dambach wechseln straßenseitige Giebel mit Hofgebäuden entlang der Straße, oft mit breitem Dachüberstand zum öffentlichen Raum.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Über dem Wechsel von Giebeln und langen Hoffronten ragen die Dächer weit in die Straße."
+  },
+  {
+   "id": "fr-weinstrasse-tiefenhof-t17",
+   "rang": 4,
+   "gebiet": {
+    "land": "FR",
+    "stufe": "region",
+    "name": "Elsässer Weinstraße · Blienschwiller, alter Ortskern",
+    "wikidata": "Q21436",
+    "kreis": [
+     7.418,
+     48.342,
+     300
+    ]
+   },
+   "art": "neu.hofanlage",
+   "werte": [
+    {
+     "anteil": 1,
+     "form": "Winzerhof mit rückwärtigem Durchlass zu den Rebflächen"
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "einige",
+    "wo": "hof",
+    "nur": {
+     "gegend": "alter_ortskern"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "DREAL Alsace · Atlas des paysages d’Alsace, Piémont viticole",
+     "adresse": "https://www.paysages.alsace.developpement-durable.gouv.fr/IMG/pdf/Piemont_Viticole_1.pdf",
+     "gelesen": "2026-12-30",
+     "wort": "directement accès aux parcelles de vignes",
+     "sagt": "Die aneinandergebauten Wohn- und Wirtschaftsgebäude fassen tiefe Höfe ein, die hinten häufig an einen Weg zu den Reben anschließen.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Schmale Hofstreifen reichen zwischen den Wirtschaftsgebäuden bis an den Weg zu den Reben."
+  },
+  {
+   "id": "fr-finistere-kalvarienberg-t17",
+   "rang": 1,
+   "gebiet": {
+    "land": "FR",
+    "stufe": "region",
+    "name": "Bretagne · Finistère, Kirchhöfe zwischen Lampaul-Guimiliau und Saint-Thégonnec",
+    "wikidata": "Q3389",
+    "kreis": [
+     -4.016,
+     48.493,
+     6650
+    ]
+   },
+   "art": "strasse.wegkreuz",
+   "werte": [
+    {
+     "anteil": 1,
+     "form": "Kalvariengruppe oder Kreuz im ummauerten Kirchhof"
+    }
+   ],
+   "menge": {
+    "je": "km2",
+    "klasse": "wenige",
+    "wo": "platz",
+    "nur": {
+     "gegend": "alter_ortskern"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Département du Finistère · Les enclos paroissiaux, 2025",
+     "adresse": "https://www.finistere.fr/wp-content/uploads/2023/09/2025-06-12-Enclos-UNESCO-4pages.pdf",
+     "gelesen": "2026-12-30",
+     "wort": "calvaire ou d’une croix",
+     "sagt": "Die Kirchhofanlagen umfassen einen Kalvarienberg oder ein Kreuz im eingefriedeten Bereich.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Ein Kalvarienberg oder ein frei stehendes Kreuz ragt im ummauerten Kirchbezirk auf."
+  },
+  {
+   "id": "fr-finistere-triumphpforte-t17",
+   "rang": 2,
+   "gebiet": {
+    "land": "FR",
+    "stufe": "region",
+    "name": "Bretagne · Finistère, Kirchhöfe zwischen Lampaul-Guimiliau und Saint-Thégonnec",
+    "wikidata": "Q3389",
+    "kreis": [
+     -4.016,
+     48.493,
+     6650
+    ]
+   },
+   "art": "neu.kirchhoftor",
+   "werte": [
+    {
+     "anteil": 1,
+     "form": "Triumphbogen als Kirchhofportal"
+    }
+   ],
+   "menge": {
+    "je": "km2",
+    "klasse": "wenige",
+    "wo": "platz",
+    "nur": {
+     "gegend": "alter_ortskern"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Département du Finistère · Les enclos paroissiaux",
+     "adresse": "https://www.finistere.fr/le-conseil-departemental/les-grands-plans/les-enclos-paroissiaux-au-patrimoine-mondial-de-lunesco/",
+     "gelesen": "2026-12-30",
+     "wort": "d’une porte triomphale",
+     "sagt": "Zur typischen Einfriedung der Pfarrei gehört ein eigenes triumphbogenartiges Portal.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Ein Triumphbogen bildet das Tor zum Kirchhof."
+  },
+  {
+   "id": "fr-finistere-ossarium-t17",
+   "rang": 3,
+   "gebiet": {
+    "land": "FR",
+    "stufe": "region",
+    "name": "Bretagne · Finistère, Kirchhöfe zwischen Lampaul-Guimiliau und Saint-Thégonnec",
+    "wikidata": "Q3389",
+    "kreis": [
+     -4.016,
+     48.493,
+     6650
+    ]
+   },
+   "art": "neu.beinhaus",
+   "werte": [
+    {
+     "anteil": 1,
+     "form": "Beinhaus innerhalb des Pfarrbezirks"
+    }
+   ],
+   "menge": {
+    "je": "km2",
+    "klasse": "wenige",
+    "wo": "platz",
+    "nur": {
+     "gegend": "alter_ortskern"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Département du Finistère · Les enclos paroissiaux",
+     "adresse": "https://www.finistere.fr/le-conseil-departemental/les-grands-plans/les-enclos-paroissiaux-au-patrimoine-mondial-de-lunesco/",
+     "gelesen": "2026-12-30",
+     "wort": "et d’un ossuaire",
+     "sagt": "Das Département führt ein Beinhaus als weiteren Bau im ummauerten Ensemble neben Kirche und Kalvarienberg auf.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Zur Kirche gesellt sich innerhalb derselben Umfriedung ein Beinhaus."
+  },
+  {
+   "id": "fr-finistere-kuppelsilhouette-t17",
+   "rang": 4,
+   "gebiet": {
+    "land": "FR",
+    "stufe": "region",
+    "name": "Bretagne · Finistère, Kirchhöfe zwischen Lampaul-Guimiliau und Saint-Thégonnec",
+    "wikidata": "Q3389",
+    "kreis": [
+     -4.016,
+     48.493,
+     6650
+    ]
+   },
+   "art": "bau.kirchturm",
+   "werte": [
+    {
+     "anteil": 0.5,
+     "form": "Kuppelabschluss am Kirchturm"
+    },
+    {
+     "anteil": 0.5,
+     "form": "gotischer Spitzhelm"
+    }
+   ],
+   "menge": {
+    "je": "km2",
+    "klasse": "wenige",
+    "wo": "dach",
+    "nur": {
+     "gegend": "alter_ortskern"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Département du Finistère · Les enclos paroissiaux",
+     "adresse": "https://www.finistere.fr/le-conseil-departemental/les-grands-plans/les-enclos-paroissiaux-au-patrimoine-mondial-de-lunesco/",
+     "gelesen": "2026-12-30",
+     "wort": "comme des coupoles",
+     "sagt": "Der Wettbewerb der Pfarreien brachte sowohl gotische Spitzen als auch Kuppeln am Glockenturm hervor.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Über den ummauerten Kirchhöfen wechseln spitze gotische Turmhelme mit Kuppeln."
+  },
+  {
+   "id": "fr-normandie-schwertlilien-t17",
+   "rang": 1,
+   "gebiet": {
+    "land": "FR",
+    "stufe": "region",
+    "name": "Normandie · Vieux-Port, Route des Chaumières",
+    "wikidata": "Q1073774",
+    "kreis": [
+     0.608,
+     49.425,
+     510
+    ]
+   },
+   "art": "land.pflanze",
+   "werte": [
+    {
+     "anteil": 1,
+     "form": "Schwertlilien auf dem Lehmfirst von Strohdächern"
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "einige",
+    "wo": "dach"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Parc naturel régional des Boucles de la Seine Normande · La Route des Chaumières",
+     "adresse": "https://www.pnr-seine-normande.com/wp-content/uploads/2022/12/Route_des_Chaumieres.pdf",
+     "gelesen": "2026-12-30",
+     "wort": "plantée d’iris",
+     "sagt": "Der First der Chaumière bekommt eine Lehmdecke mit Iris, deren Wurzelstöcke die Erde festhalten.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Auf dem Lehmfirst der dicken Strohdächer wächst eine schmale Reihe Schwertlilien."
+  },
+  {
+   "id": "fr-normandie-haeherschwanz-t17",
+   "rang": 2,
+   "gebiet": {
+    "land": "FR",
+    "stufe": "region",
+    "name": "Normandie · Vieux-Port, Route des Chaumières",
+    "wikidata": "Q1073774",
+    "kreis": [
+     0.608,
+     49.425,
+     510
+    ]
+   },
+   "art": "neu.krueppelwalm",
+   "werte": [
+    {
+     "anteil": 1,
+     "form": "vorspringender Krüppelwalm vor Außentreppe"
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "einige",
+    "wo": "dach"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Parc naturel régional des Boucles de la Seine Normande · La Route des Chaumières",
+     "adresse": "https://www.pnr-seine-normande.com/wp-content/uploads/2022/12/Route_des_Chaumieres.pdf",
+     "gelesen": "2026-12-30",
+     "wort": "demi-croupe débordante",
+     "sagt": "Die als Eichelhäherschwanz bezeichnete vorspringende Halbwalmfläche bietet der Außentreppe Schutz.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Ein kleiner vorgezogener Walm schirmt die Treppe außen am Giebel ab."
+  },
+  {
+   "id": "fr-normandie-steilreet-t17",
+   "rang": 3,
+   "gebiet": {
+    "land": "FR",
+    "stufe": "region",
+    "name": "Normandie · Vieux-Port, Route des Chaumières",
+    "wikidata": "Q1073774",
+    "kreis": [
+     0.608,
+     49.425,
+     510
+    ]
+   },
+   "art": "dach.stoff",
+   "werte": [
+    {
+     "anteil": 1,
+     "form": "Schilfdeckung mit 55 bis 60 Grad Neigung",
+     "stoff": "stroh"
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "viele",
+    "wo": "dach"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Parc naturel régional des Boucles de la Seine Normande · La Route des Chaumières",
+     "adresse": "https://www.pnr-seine-normande.com/wp-content/uploads/2022/12/Route_des_Chaumieres.pdf",
+     "gelesen": "2026-12-30",
+     "wort": "55 à 60°",
+     "sagt": "Für das Ablaufen des Wassers nennt der Park bei dieser Deckung 55 bis 60 Grad, für heutige Arbeiten vor Ort Schilf.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Die mächtigen Reetflächen fallen mit 55 bis 60 Grad zu den niedrigen Traufen ab."
+  },
+  {
+   "id": "fr-normandie-natursteinsockel-t17",
+   "rang": 4,
+   "gebiet": {
+    "land": "FR",
+    "stufe": "region",
+    "name": "Normandie · Vieux-Port, Route des Chaumières",
+    "wikidata": "Q1073774",
+    "kreis": [
+     0.608,
+     49.425,
+     510
+    ]
+   },
+   "art": "wand.stoff",
+   "werte": [
+    {
+     "anteil": 1,
+     "form": "Steinsockel unter sichtbarem Fachwerk, meist 0,30 bis 0,80 m hoch",
+     "stoff": "naturstein"
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "viele",
+    "wo": "wand"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Parc naturel régional des Boucles de la Seine Normande · La Route des Chaumières",
+     "adresse": "https://www.pnr-seine-normande.com/wp-content/uploads/2022/12/Route_des_Chaumieres.pdf",
+     "gelesen": "2026-12-30",
+     "wort": "muret de pierre locale",
+     "sagt": "Die Fachwerkwände ruhen auf einem lokalen Steinsockel, meist 0,30 bis 0,80 Meter hoch und teils von Gefach zu Gefach verschieden.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Unter dem Fachwerk springt die Oberkante des niedrigen Steinsockels bisweilen von Gefach zu Gefach."
+  },
+  {
+   "id": "fr-capcorse-genueserturm-t17",
+   "rang": 1,
+   "gebiet": {
+    "land": "FR",
+    "stufe": "region",
+    "name": "Korsika · Cap Corse, Küstensaum bei Macinaggio",
+    "wikidata": "Q858102",
+    "kreis": [
+     9.437,
+     42.986,
+     2550
+    ]
+   },
+   "art": "neu.kuestenwachturm",
+   "werte": [
+    {
+     "anteil": 1,
+     "form": "runder Küstenwachturm, 12–17 m hoch, 8–10 m Basisdurchmesser"
+    }
+   ],
+   "menge": {
+    "je": "km_ufer",
+    "klasse": "wenige",
+    "wo": "hang"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Agence du Tourisme de la Corse · Les tours génoises corses",
+     "adresse": "https://www.visit-corsica.com/fr/La-destination-Corse/Inspirations-corses/Inspirations-culturelles/Les-tours-genoises-corses-un-week-end-a-la-decouverte-du-patrimoine-defensif",
+     "gelesen": "2026-12-30",
+     "wort": "Souvent rondes, elles mesurent",
+     "sagt": "Die genuesischen Küstentürme sind überwiegend rund, am Fuß acht bis zehn Meter breit und zwölf bis siebzehn Meter hoch. Auf dem Dach liegt eine Wehrterrasse. Vereinzelt sind sie eckig oder beschädigt.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "An der Küste stehen gedrungene runde Wachtürme mit einer Wehrterrasse."
+  },
+  {
+   "id": "fr-capcorse-saeulenvilla-t17",
+   "rang": 2,
+   "gebiet": {
+    "land": "FR",
+    "stufe": "region",
+    "name": "Korsika · Cap Corse, Weiler bei Rogliano",
+    "wikidata": "Q858102",
+    "kreis": [
+     9.411,
+     42.961,
+     2600
+    ]
+   },
+   "art": "neu.palazzo",
+   "werte": [
+    {
+     "anteil": 1,
+     "form": "großes rechteckiges Landhaus mit Säulen und weiten Fensteröffnungen"
+    }
+   ],
+   "menge": {
+    "je": "km2",
+    "klasse": "wenige",
+    "wo": "hof"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Cap Corse Tourisme · Maisons d’Américains",
+     "adresse": "https://www.capcorse-tourisme.corsica/sejournez-dans-un-palazzu-di-lamericani-du-cap-corse-decouvrez-lhistoire-de-ces-maisons-damericains-et-nos-bonnes-adresses/",
+     "gelesen": "2026-12-30",
+     "wort": "demeures rectangulaires ornées de colonnes",
+     "sagt": "Für die großen Rückkehrervillen der Halbinsel beschreibt das Tourismusbüro rechteckige Grundrisse, Säulen und weite Öffnungen.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Zwischen den Weilern fallen die großen rechteckigen Rückkehrervillen mit Säulen und weiten Fenstern auf."
+  },
+  {
+   "id": "fr-capcorse-teghje-t17",
+   "rang": 3,
+   "gebiet": {
+    "land": "FR",
+    "stufe": "region",
+    "name": "Korsika · Cap Corse, Weiler bei Rogliano",
+    "wikidata": "Q858102",
+    "kreis": [
+     9.411,
+     42.961,
+     2600
+    ]
+   },
+   "art": "dach.form",
+   "werte": [
+    {
+     "anteil": 1,
+     "form": "walm",
+     "stoff": "stein"
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "wenige",
+    "wo": "dach"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Cap Corse Tourisme · Maisons d’Américains",
+     "adresse": "https://www.capcorse-tourisme.corsica/sejournez-dans-un-palazzu-di-lamericani-du-cap-corse-decouvrez-lhistoire-de-ces-maisons-damericains-et-nos-bonnes-adresses/",
+     "gelesen": "2026-12-30",
+     "wort": "toit en teghje à quatre pentes",
+     "sagt": "Die Dächer dieser Villen sind meist vierseitig geneigt und mit den örtlichen Teghje gedeckt.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Über den Säulenvillen neigen sich vier Dachflächen aus Steinplatten zueinander."
+  },
+  {
+   "id": "fr-capcorse-schieferweiler-t17",
+   "rang": 4,
+   "gebiet": {
+    "land": "FR",
+    "stufe": "region",
+    "name": "Korsika · Cap Corse, Weiler bei Rogliano",
+    "wikidata": "Q858102",
+    "kreis": [
+     9.411,
+     42.961,
+     2600
+    ]
+   },
+   "art": "wand.stoff",
+   "werte": [
+    {
+     "anteil": 1,
+     "form": "Schiefermauerwerk unter Schieferdeckung",
+     "stoff": "naturstein",
+     "farbe": "#777B7B",
+     "farbe_von": "geschaetzt"
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "viele",
+    "wo": "wand"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Cap Corse Tourisme · Villages du Cap",
+     "adresse": "https://www.capcorse-tourisme.corsica/explorer/le-cap-terre-de-culture/villages-du-cap/",
+     "gelesen": "2026-12-30",
+     "wort": "maisons de schiste gris",
+     "sagt": "Das Tourismusbüro beschreibt für die verstreuten Weiler graue Schieferhäuser mit Schieferdächern.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "In den verstreuten Weilern bestehen Häuserwände aus grauem Schiefer und auch die Dächer tragen Schiefer."
+  },
+  {
+   "id": "es-pueblosblancos-felsengasse-t17",
+   "rang": 1,
+   "gebiet": {
+    "land": "ES",
+    "stufe": "region",
+    "name": "Weiße Dörfer in Andalusien · Setenil, untere Felsengassen",
+    "wikidata": "Q918623",
+    "kreis": [
+     -5.179,
+     36.8625,
+     145
+    ]
+   },
+   "art": "neu.felsenhaus",
+   "werte": [
+    {
+     "anteil": 1,
+     "form": "Wohnfronten in und unter Felsüberhängen"
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "viele",
+    "wo": "wand",
+    "nur": {
+     "gegend": "alter_ortskern"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Turismo de la Provincia de Cádiz · Setenil de las Bodegas",
+     "adresse": "https://www.cadizturismo.com/es/municipios/setenil-de-las-bodegas",
+     "gelesen": "2026-12-30",
+     "wort": "bajo la roca",
+     "sagt": "In den beiden Gassen am Fels stehen Wohnhäuser sowohl im und unter dem Gestein als auch darüber.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "In der unteren Gasse sitzen Hausfronten direkt unter dem überhängenden Fels, weitere Häuser stehen obenauf."
+  },
+  {
+   "id": "es-pueblosblancos-kalkweiss-t17",
+   "rang": 2,
+   "gebiet": {
+    "land": "ES",
+    "stufe": "region",
+    "name": "Weiße Dörfer in Andalusien · Zahara de la Sierra, Hangkern",
+    "wikidata": "Q12743972",
+    "kreis": [
+     -5.391,
+     36.84,
+     245
+    ]
+   },
+   "art": "wand.farbe",
+   "werte": [
+    {
+     "anteil": 1,
+     "form": "breite Fassade mit unregelmäßiger Wandlinie, zweigeschossig",
+     "stoff": "putz",
+     "farbe": "#F8F5EC",
+     "farbe_von": "geschaetzt"
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "viele",
+    "wo": "wand",
+    "nur": {
+     "gegend": "alter_ortskern"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Turismo de Andalucía · White Villages Route in Cadiz",
+     "adresse": "https://en.andalucia.org/blog/post/white-villages-route-in-cadiz-7-places-not-to-be-missed-this-autumn/",
+     "gelesen": "2026-12-30",
+     "wort": "wide whitewashed facades",
+     "sagt": "Viele örtliche Häuser der Bergregion besitzen zwei Stockwerke und breite weiß getünchte Fassaden mit unregelmäßigen Wänden.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Breite weiße Hausfronten mit zwei Geschossen ziehen sich in unregelmäßiger Flucht den Hang hinauf."
+  },
+  {
+   "id": "es-pueblosblancos-satteldach-t17",
+   "rang": 3,
+   "gebiet": {
+    "land": "ES",
+    "stufe": "region",
+    "name": "Weiße Dörfer in Andalusien · Grazalema, Dorfkern",
+    "wikidata": "Q832949",
+    "kreis": [
+     -5.369,
+     36.759,
+     320
+    ]
+   },
+   "art": "dach.form",
+   "werte": [
+    {
+     "anteil": 1,
+     "form": "sattel"
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "viele",
+    "wo": "dach",
+    "nur": {
+     "gegend": "alter_ortskern"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Turismo de Andalucía · Grazalema",
+     "adresse": "https://www.andalucia.org/blog/post/grazalema-el-lugar-donde-mas-llueve-de-espana/",
+     "gelesen": "2026-12-30",
+     "wort": "tejados a dos aguas",
+     "sagt": "Die Beschreibung des Bergdorfs verbindet weiß gestrichene Wände, dicht gefügte Häuser und Satteldächer.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Über den dicht aneinandergefügten weißen Häusern liegen Satteldächer."
+  },
+  {
+   "id": "es-pueblosblancos-bluetenhang-t17",
+   "rang": 4,
+   "gebiet": {
+    "land": "ES",
+    "stufe": "region",
+    "name": "Weiße Dörfer in Andalusien · Zahara de la Sierra, Hangkern",
+    "wikidata": "Q12743972",
+    "kreis": [
+     -5.391,
+     36.84,
+     245
+    ]
+   },
+   "art": "balkon",
+   "werte": [
+    {
+     "anteil": 1,
+     "form": "Blumenbesatz am Hangbalkon"
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "einige",
+    "wo": "wand",
+    "nur": {
+     "gegend": "alter_ortskern"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Turismo de Andalucía · White Villages Route in Cadiz",
+     "adresse": "https://en.andalucia.org/blog/post/white-villages-route-in-cadiz-7-places-not-to-be-missed-this-autumn/",
+     "gelesen": "2026-12-30",
+     "wort": "balconies filled with flowers",
+     "sagt": "Blütenreiche Balkone begleiten die weiß getünchten Gassen am Berghang.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Vor den getünchten Häuserzeilen der steilen Gassen sitzen Balkone voller Blumen."
+  },
+  {
+   "id": "es-tramuntana-marges-t17",
+   "rang": 1,
+   "gebiet": {
+    "stufe": "region",
+    "land": "ES",
+    "name": "Serra de Tramuntana · Barranc de Biniaraix",
+    "wikidata": "Q379025",
+    "kreis": [
+     2.757,
+     39.759,
+     500
+    ]
+   },
+   "art": "land.terrasse",
+   "werte": [
+    {
+     "anteil": 1,
+     "form": "schmale Olivenstufen hinter rohen Steinmauern"
+    }
+   ],
+   "menge": {
+    "je": "km2",
+    "klasse": "viele",
+    "wo": "hang"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Consell de Mallorca · El camí des Barranc de Biniaraix",
+     "adresse": "https://caminsdepedra.conselldemallorca.es/-/el-cami-del-barranc-de-biniaraix",
+     "gelesen": "2026-12-30",
+     "sagt": "Die steilen Parzellen haben schmale Terrassen mit kaum zugerichteten Mauersteinen und vorwiegend Olivenbäumen.",
+     "wort": "marjades de poca amplària",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Schmale Oliventerrassen steigen in kleinen Stufen hinter grob gesetzten Mauern auf."
+  },
+  {
+   "id": "es-tramuntana-porxo-t17",
+   "rang": 2,
+   "gebiet": {
+    "stufe": "region",
+    "land": "ES",
+    "name": "Serra de Tramuntana · Barranc de Biniaraix",
+    "wikidata": "Q379025",
+    "kreis": [
+     2.757,
+     39.759,
+     500
+    ]
+   },
+   "art": "bau.speicher",
+   "werte": [
+    {
+     "anteil": 1,
+     "form": "Porxo mit gebogenen Hohlziegeln, meist 5–8 m lang und 4–5 m breit",
+     "stoff": "naturstein"
+    }
+   ],
+   "menge": {
+    "je": "km2",
+    "klasse": "einige",
+    "wo": "feldrand"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Universitat de les Illes Balears · Andrea Pomar, Patrimoni, turisme i tecnologia, Barranc de Biniaraix",
+     "adresse": "https://ibdigital.uib.es/greenstone/collect/memoriesUIB/index/assoc/Pomar_Ca.dir/Pomar_Capo_Andrea.pdf#page=63",
+     "gelesen": "2026-12-30",
+     "sagt": "Als Geräteschuppen und Unterstand dienen Porxos mit arabischen Dachziegeln, oft an eine Hangmauer oder einen Fels gelehnt.",
+     "wort": "pedra en sec i teula àrab",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "An den Stützmauern kauern kleine Trockensteinhütten mit Dächern aus gerundeten Ziegeln."
+  },
+  {
+   "id": "es-tramuntana-saumwege-t17",
+   "rang": 3,
+   "gebiet": {
+    "stufe": "region",
+    "land": "ES",
+    "name": "Serra de Tramuntana · Barranc de Biniaraix",
+    "wikidata": "Q379025",
+    "kreis": [
+     2.757,
+     39.759,
+     500
+    ]
+   },
+   "art": "strasse.belag",
+   "werte": [
+    {
+     "anteil": 1,
+     "form": "Netz steingepflasterter Feldwege"
+    }
+   ],
+   "menge": {
+    "je": "km_strasse",
+    "klasse": "viele",
+    "wo": "gehweg"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Consell de Mallorca · El camí des Barranc de Biniaraix",
+     "adresse": "https://caminsdepedra.conselldemallorca.es/-/el-cami-del-barranc-de-biniaraix",
+     "gelesen": "2026-12-30",
+     "sagt": "Die Wege zwischen den Terrassen sind weithin mit Steinen gepflastert.",
+     "wort": "xarxa extensa de camins empedrats",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Ein dichtes Netz gepflasterter Saumwege erschließt die schmalen Hangparzellen."
+  },
+  {
+   "id": "es-tramuntana-tritte-t17",
+   "rang": 4,
+   "gebiet": {
+    "stufe": "region",
+    "land": "ES",
+    "name": "Serra de Tramuntana · Barranc de Biniaraix",
+    "wikidata": "Q379025",
+    "kreis": [
+     2.757,
+     39.759,
+     500
+    ]
+   },
+   "art": "neu.trittsteine",
+   "werte": [
+    {
+     "anteil": 1,
+     "form": "große würfelförmige Trittblöcke",
+     "stoff": "stein"
+    }
+   ],
+   "menge": {
+    "je": "km_ufer",
+    "klasse": "wenige",
+    "wo": "gehweg"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Universitat de les Illes Balears · Andrea Pomar, Patrimoni, turisme i tecnologia, Barranc de Biniaraix",
+     "adresse": "https://ibdigital.uib.es/greenstone/collect/memoriesUIB/index/assoc/Pomar_Ca.dir/Pomar_Capo_Andrea.pdf#page=63",
+     "gelesen": "2026-12-30",
+     "sagt": "Wo Wasser den Weg kreuzt, liegen teils würfelförmige Trittsteine, andernorts stehen Brücken.",
+     "wort": "pedres passadores de grans dimensions",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "An einigen Bachquerungen dienen große Steinwürfel neben dem Weg als Tritte."
+  },
+  {
+   "id": "es-teneriffa-balkongitter-t17",
+   "rang": 1,
+   "gebiet": {
+    "stufe": "region",
+    "land": "ES",
+    "name": "Teneriffa · La Orotava, historische Bürgerhäuser",
+    "wikidata": "Q40846",
+    "kreis": [
+     -16.524,
+     28.3883,
+     285
+    ]
+   },
+   "art": "balkon",
+   "werte": [
+    {
+     "anteil": 1,
+     "form": "weit vorkragende Gittergalerie aus Holz",
+     "stoff": "holz"
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "einige",
+    "wo": "wand",
+    "nur": {
+     "gegend": "alter_ortskern"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Turismo de Tenerife · Arquitectura doméstica",
+     "adresse": "https://www.webtenerife.com/sobre-tenerife/arte-y-cultura/arquitectura/tradicional/arquitectura-tradicional/?Lang=es",
+     "gelesen": "2026-12-30",
+     "sagt": "An schlichten Fassaden der stattlichen Wohnhäuser konzentriert sich der Schmuck auf die hölzernen Balkongitter.",
+     "wort": "grandes balconadas de madera",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Über der Straße kragen weit ausladende Holzbalkone mit dichtem Gitterwerk vor."
+  },
+  {
+   "id": "es-teneriffa-dachstaffel-t17",
+   "rang": 2,
+   "gebiet": {
+    "stufe": "region",
+    "land": "ES",
+    "name": "Teneriffa · La Orotava, historische Bürgerhäuser",
+    "wikidata": "Q40846",
+    "kreis": [
+     -16.524,
+     28.3883,
+     285
+    ]
+   },
+   "art": "dach.stoff",
+   "werte": [
+    {
+     "anteil": 1,
+     "form": "hangabwärts gestaffelte Schrägdächer",
+     "stoff": "ziegel"
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "viele",
+    "wo": "dach",
+    "nur": {
+     "gegend": "alter_ortskern"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Turismo de Tenerife · Centro histórico de La Orotava",
+     "adresse": "https://www.webtenerife.com/que-visitar/lugares-historicos/centros-historicos/la-orotava/",
+     "gelesen": "2026-12-30",
+     "sagt": "Das gestufte Profil der schrägen Ziegeldächer prägt den historischen Ortskern.",
+     "wort": "cubiertas de teja inclinada",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Die geneigten Ziegeldächer der alten Häuser staffeln sich hangabwärts."
+  },
+  {
+   "id": "es-teneriffa-patiogalerie-t17",
+   "rang": 3,
+   "gebiet": {
+    "stufe": "region",
+    "land": "ES",
+    "name": "Teneriffa · La Orotava, historische Bürgerhäuser",
+    "wikidata": "Q40846",
+    "kreis": [
+     -16.524,
+     28.3883,
+     285
+    ]
+   },
+   "art": "neu.hofgalerie",
+   "werte": [
+    {
+     "anteil": 1,
+     "form": "offene Hofgalerie auf Säulen aus kanarischer Kiefer",
+     "stoff": "holz"
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "einige",
+    "wo": "hof",
+    "nur": {
+     "gegend": "alter_ortskern"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Turismo de Tenerife · Arquitectura doméstica",
+     "adresse": "https://www.webtenerife.com/sobre-tenerife/arte-y-cultura/arquitectura/tradicional/arquitectura-tradicional/?Lang=es",
+     "gelesen": "2026-12-30",
+     "sagt": "Die Gartenhöfe werden von Galerien auf Säulen aus dem Kernholz der Kiefer umgeben.",
+     "wort": "columnas de pino tea",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Eine Galerie auf Kiefernholzsäulen fasst den bepflanzten Innenhof ein."
+  },
+  {
+   "id": "es-teneriffa-schiebefenster-t17",
+   "rang": 4,
+   "gebiet": {
+    "stufe": "region",
+    "land": "ES",
+    "name": "Teneriffa · La Orotava, historische Bürgerhäuser",
+    "wikidata": "Q40846",
+    "kreis": [
+     -16.524,
+     28.3883,
+     285
+    ]
+   },
+   "art": "fenster.rahmen",
+   "werte": [
+    {
+     "anteil": 1,
+     "form": "senkrecht verschiebbare Fensterflügel"
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "einige",
+    "wo": "wand",
+    "nur": {
+     "gegend": "alter_ortskern"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Wonderful Tenerife · Arquitectura tradicional",
+     "adresse": "https://www.wonderfultenerife.com/es/article/show/174/arquitectura-tradicional",
+     "gelesen": "2026-12-30",
+     "sagt": "An der beschriebenen lokalen Wohnhausform sind vertikal bewegte Schiebefenster üblich.",
+     "wort": "ventanas cierran en guillotina",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "An den schlichten Häuserfronten mit Holzbalkonen lassen sich die Fenster senkrecht aufschieben."
+  },
+  {
+   "id": "es-lanzarote-trichter-t17",
+   "rang": 1,
+   "gebiet": {
+    "stufe": "region",
+    "land": "ES",
+    "name": "Lanzarote · La Geria",
+    "wikidata": "Q182432",
+    "kreis": [
+     -13.7149,
+     28.9694,
+     960
+    ]
+   },
+   "art": "neu.pflanzmulde",
+   "werte": [
+    {
+     "anteil": 1,
+     "form": "kegelige Einzelmulden in Reihen in einer mehrere Meter tiefen Schicht"
+    }
+   ],
+   "menge": {
+    "je": "km2",
+    "klasse": "viele",
+    "wo": "feld"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Turismo de Islas Canarias · The Protected Landscape of La Geria",
+     "adresse": "https://www.hellocanaryislands.com/nature-spaces/lanzarote/the-protected-landscape-of-la-geria/",
+     "gelesen": "2026-12-30",
+     "sagt": "In die mehrere Meter mächtige Schicht aus vulkanischem Kies werden kegelförmige Pflanzmulden gegraben.",
+     "wort": "cone-shaped hollow",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Dicht an dicht durchziehen Reihen einzeln ausgehobener Trichter die Anbauflächen."
+  },
+  {
+   "id": "es-lanzarote-windbogen-t17",
+   "rang": 2,
+   "gebiet": {
+    "stufe": "region",
+    "land": "ES",
+    "name": "Lanzarote · La Geria",
+    "wikidata": "Q182432",
+    "kreis": [
+     -13.7149,
+     28.9694,
+     960
+    ]
+   },
+   "art": "land.trockenmauer",
+   "werte": [
+    {
+     "anteil": 1,
+     "form": "halbmondförmiger Windschutz an Pflanzmulde"
+    }
+   ],
+   "menge": {
+    "je": "km2",
+    "klasse": "viele",
+    "wo": "feld"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Turismo de Islas Canarias · The Protected Landscape of La Geria",
+     "adresse": "https://www.hellocanaryislands.com/nature-spaces/lanzarote/the-protected-landscape-of-la-geria/",
+     "gelesen": "2026-12-30",
+     "sagt": "Die gebogene Mauer hält den Wind von der Rebe ab.",
+     "wort": "shape of a half moon",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "An den Pflanzmulden zieht sich jeweils eine halbmondförmige Windschutzmauer entlang."
+  },
+  {
+   "id": "es-lanzarote-mittelpunkt-t17",
+   "rang": 3,
+   "gebiet": {
+    "stufe": "region",
+    "land": "ES",
+    "name": "Lanzarote · La Geria",
+    "wikidata": "Q182432",
+    "kreis": [
+     -13.7149,
+     28.9694,
+     960
+    ]
+   },
+   "art": "land.pflanze",
+   "werte": [
+    {
+     "anteil": 1,
+     "form": "einzelner Rebstock im Mittelpunkt einer Trichtermulde"
+    }
+   ],
+   "menge": {
+    "je": "km2",
+    "klasse": "viele",
+    "wo": "feld"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Turismo de Islas Canarias · The Protected Landscape of La Geria",
+     "adresse": "https://www.hellocanaryislands.com/nature-spaces/lanzarote/the-protected-landscape-of-la-geria/",
+     "gelesen": "2026-12-30",
+     "sagt": "Die Rebe sitzt im Zentrum der Mulde, vereinzelt kommen dort stattdessen Obstbäume vor.",
+     "wort": "a vine is planted",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "In der Mitte der Trichter sitzt meist nur ein einziger Rebstock."
+  },
+  {
+   "id": "es-lanzarote-haustuer-t17",
+   "rang": 4,
+   "gebiet": {
+    "stufe": "region",
+    "land": "ES",
+    "name": "Lanzarote · La Geria",
+    "wikidata": "Q182432",
+    "kreis": [
+     -13.7149,
+     28.9694,
+     960
+    ]
+   },
+   "art": "tuer.farbe",
+   "werte": [
+    {
+     "anteil": 1,
+     "form": "traditionelle grüne Haustür an weißem Haus",
+     "farbe": "#477245",
+     "farbe_von": "geschaetzt"
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "einige",
+    "wo": "wand",
+    "nur": {
+     "gegend": "laendlich"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Lanzarote.com · Lanzarote’s architecture",
+     "adresse": "https://www.lanzarote.com/en/blog/lanzarote-architecture/?p=2220620",
+     "gelesen": "2026-12-30",
+     "sagt": "Bei den Türen und Fenstern der traditionell weißen Inselhäuser dominiert Grün.",
+     "wort": "predominant colour is green",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "An den weißen Landhäusern leuchten grüne Türen."
+  },
+  {
+   "id": "pt-algarve-mirante-t17",
+   "rang": 1,
+   "gebiet": {
+    "stufe": "region",
+    "land": "PT",
+    "name": "Algarve · Olhão, Bairro da Barreta",
+    "wikidata": "Q26831",
+    "kreis": [
+     -7.8431,
+     37.0243,
+     112
+    ]
+   },
+   "art": "dach.aufsatz",
+   "werte": [
+    {
+     "anteil": 1,
+     "form": "Eckzimmer mit zweiter Dachterrasse, teils dritte Ebene"
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "viele",
+    "wo": "dach",
+    "nur": {
+     "gegend": "alter_ortskern"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "APOS · Bairro da Barreta, Olhão, S. 1–2",
+     "adresse": "https://www.olhaocubista.pt/apos/actividades/Actividades2007/Barreta/APOS%20Barreta.pdf#page=1",
+     "gelesen": "2026-12-30",
+     "sagt": "Typisch ist der gestufte Aufbau mit Mirante und gelegentlich einem weiteren, kleineren Contramirante.",
+     "wort": "pirâmides que crescem em degraus",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Auf einer Ecke der Dachterrasse sitzt ein kleinerer Würfel mit eigener Terrasse, manchmal sogar ein dritter darüber."
+  },
+  {
+   "id": "pt-algarve-bruestung-t17",
+   "rang": 2,
+   "gebiet": {
+    "stufe": "region",
+    "land": "PT",
+    "name": "Algarve · Olhão, Bairro da Barreta",
+    "wikidata": "Q26831",
+    "kreis": [
+     -7.8431,
+     37.0243,
+     112
+    ]
+   },
+   "art": "neu.dachbruestung",
+   "werte": [
+    {
+     "anteil": 1,
+     "form": "hohe Einfassung der Açoteia"
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "viele",
+    "wo": "dach",
+    "nur": {
+     "gegend": "alter_ortskern"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "APOS · Bairro da Barreta, Olhão, S. 1–2",
+     "adresse": "https://www.olhaocubista.pt/apos/actividades/Actividades2007/Barreta/APOS%20Barreta.pdf#page=1",
+     "gelesen": "2026-12-30",
+     "sagt": "Die Dächer der kubischen Häuser haben rund um die Terrassen hohe Brüstungen.",
+     "wort": "um parapeito alto",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Hohe Brüstungen verbergen den Boden der nutzbaren Flachdächer."
+  },
+  {
+   "id": "pt-algarve-wuerfel-t17",
+   "rang": 3,
+   "gebiet": {
+    "stufe": "region",
+    "land": "PT",
+    "name": "Algarve · Olhão, Bairro da Barreta",
+    "wikidata": "Q26831",
+    "kreis": [
+     -7.8431,
+     37.0243,
+     112
+    ]
+   },
+   "art": "wand.farbe",
+   "werte": [
+    {
+     "anteil": 1,
+     "form": "dicht aneinandergebaute Häuserwürfel ungleicher Höhe",
+     "farbe": "#F5F3E8",
+     "farbe_von": "geschaetzt"
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "viele",
+    "wo": "wand",
+    "nur": {
+     "gegend": "alter_ortskern"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "APOS · Bairro da Barreta, Olhão, S. 1–2",
+     "adresse": "https://www.olhaocubista.pt/apos/actividades/Actividades2007/Barreta/APOS%20Barreta.pdf#page=1",
+     "gelesen": "2026-12-30",
+     "sagt": "Die Häuser dieses Viertels sind weiß gestrichen und bilden eine unregelmäßige Staffelung.",
+     "wort": "pintadas de branco",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Die dicht aneinandergedrängten weißen Hauswürfel sind unterschiedlich hoch."
+  },
+  {
+   "id": "pt-algarve-kaminkubus-t17",
+   "rang": 4,
+   "gebiet": {
+    "stufe": "region",
+    "land": "PT",
+    "name": "Algarve · Olhão, Bairro da Barreta",
+    "wikidata": "Q26831",
+    "kreis": [
+     -7.8431,
+     37.0243,
+     112
+    ]
+   },
+   "art": "dach.aufsatz",
+   "werte": [
+    {
+     "anteil": 1,
+     "form": "schlichter würfelförmiger Schornstein"
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "einige",
+    "wo": "dach",
+    "nur": {
+     "gegend": "alter_ortskern"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Olhão Lovers · O centro histórico de Olhão e as casas cubistas, nach APOS",
+     "adresse": "https://olhaolovers.com/guias/centro-historico-de-olhao-casas-cubistas",
+     "gelesen": "2026-12-30",
+     "sagt": "Der Ortsführer verweist für die kubischen Kamine ohne filigranes Dekor auf die Denkmalvereinigung APOS.",
+     "wort": "cúbicas e simples",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Die Schornsteine bilden schlichte Würfel ohne durchbrochene Ornamente."
+  },
+  {
+   "id": "pt-madeira-dreieck-t17",
+   "rang": 1,
+   "gebiet": {
+    "stufe": "region",
+    "land": "PT",
+    "name": "Madeira · Santana, Zone erhaltener Palheiros",
+    "wikidata": "Q26253",
+    "kreis": [
+     -16.88254,
+     32.80555,
+     202
+    ]
+   },
+   "art": "dach.form",
+   "werte": [
+    {
+     "anteil": 1,
+     "form": "steil"
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "wenige",
+    "wo": "dach"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Visit Madeira · Casas de Santana",
+     "adresse": "https://www.visitmadeira.com/en/where-to-go/madeira/north-coast/santana/casas-de-santana/",
+     "gelesen": "2026-12-30",
+     "sagt": "Die charakteristischen Holzhäuser haben eine dreieckige Front und stark geneigte Dachflächen.",
+     "wort": "triangular-shaped houses",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Die steilen Dachflächen kleiner Holzhäuser ergeben von vorn ein fast vollständiges Dreieck."
+  },
+  {
+   "id": "pt-madeira-stroh-t17",
+   "rang": 2,
+   "gebiet": {
+    "stufe": "region",
+    "land": "PT",
+    "name": "Madeira · Santana, Zone erhaltener Palheiros",
+    "wikidata": "Q26253",
+    "kreis": [
+     -16.88254,
+     32.80555,
+     202
+    ]
+   },
+   "art": "dach.stoff",
+   "werte": [
+    {
+     "anteil": 1,
+     "form": "Getreidestroh auf den steilen Dächern der Palheiros",
+     "stoff": "stroh"
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "wenige",
+    "wo": "dach"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Visit Madeira · Casas de Santana",
+     "adresse": "https://www.visitmadeira.com/en/where-to-go/madeira/north-coast/santana/casas-de-santana/",
+     "gelesen": "2026-12-30",
+     "sagt": "Zur Deckung der traditionellen Hütten dient Getreidestroh, etwa von Weizen oder Roggen.",
+     "wort": "famous thatched roof",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Die großen Dachflächen der dreieckigen Hütten tragen Stroh."
+  },
+  {
+   "id": "pt-madeira-scharlach-t17",
+   "rang": 3,
+   "gebiet": {
+    "stufe": "region",
+    "land": "PT",
+    "name": "Madeira · Santana, Zone erhaltener Palheiros",
+    "wikidata": "Q26253",
+    "kreis": [
+     -16.88254,
+     32.80555,
+     202
+    ]
+   },
+   "art": "tuer.farbe",
+   "werte": [
+    {
+     "anteil": 1,
+     "form": "Haustür im Dreiecksgiebel",
+     "farbe": "#DA2F27",
+     "farbe_von": "geschaetzt"
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "wenige",
+    "wo": "wand"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Portugal Visitor · Santana Guide Madeira",
+     "adresse": "https://www.portugalvisitor.com/portugal-city-guides/santana-madeira",
+     "gelesen": "2026-12-30",
+     "sagt": "Der Führer nennt für die erhaltenen A-Häuser häufig scharlachrote Türen.",
+     "wort": "scarlet doors",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "In den schmalen Dreiecksfronten sitzen scharlachrote Türen."
+  },
+  {
+   "id": "pt-madeira-blau-t17",
+   "rang": 4,
+   "gebiet": {
+    "stufe": "region",
+    "land": "PT",
+    "name": "Madeira · Santana, Zone erhaltener Palheiros",
+    "wikidata": "Q26253",
+    "kreis": [
+     -16.88254,
+     32.80555,
+     202
+    ]
+   },
+   "art": "fenster.rahmen",
+   "werte": [
+    {
+     "anteil": 1,
+     "form": "Rahmen der Giebelfenster",
+     "farbe": "#2964A4",
+     "farbe_von": "geschaetzt"
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "wenige",
+    "wo": "wand"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Portugal Visitor · Santana Guide Madeira",
+     "adresse": "https://www.portugalvisitor.com/portugal-city-guides/santana-madeira",
+     "gelesen": "2026-12-30",
+     "sagt": "Blaue Fensterrahmen gehören zur beschriebenen Farbfassung der traditionellen Hütten.",
+     "wort": "windows with blue frames",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Die Fenster der dreieckigen Hütten sind blau gerahmt."
+  },
+  {
+   "id": "gb-cornwall-maschinenhaus-t17",
+   "rang": 1,
+   "gebiet": {
+    "stufe": "region",
+    "land": "GB",
+    "name": "Cornwall · Bergbaurevier St Just",
+    "wikidata": "Q23148",
+    "kreis": [
+     -5.6753,
+     50.145,
+     1300
+    ]
+   },
+   "art": "neu.maschinenhaus",
+   "werte": [
+    {
+     "anteil": 1,
+     "form": "Förder- und Pumpenhäuser auf den Klippen"
+    }
+   ],
+   "menge": {
+    "je": "km2",
+    "klasse": "wenige",
+    "wo": "hang"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Cornish Mining World Heritage Site · A1 St Just Mining District",
+     "adresse": "https://www.cornishmining.org.uk/areas/st-just-mining-district",
+     "gelesen": "2026-12-30",
+     "sagt": "Das Küstenrevier wird von Maschinenhäusern an den Klippen geprägt.",
+     "wort": "clifftop engine houses",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Auf den Klippen stehen die Maschinenhäuser ehemaliger Erzgruben direkt über dem Atlantik."
+  },
+  {
+   "id": "gb-cornwall-schlot-t17",
+   "rang": 2,
+   "gebiet": {
+    "stufe": "region",
+    "land": "GB",
+    "name": "Cornwall · Bergbaurevier St Just",
+    "wikidata": "Q23148",
+    "kreis": [
+     -5.6753,
+     50.145,
+     1300
+    ]
+   },
+   "art": "neu.bergwerksschlot",
+   "werte": [
+    {
+     "anteil": 1,
+     "form": "Schlot mit Ziegelkopf an der hinteren Gebäudeecke oder abgesetzt"
+    }
+   ],
+   "menge": {
+    "je": "km2",
+    "klasse": "wenige",
+    "wo": "hang"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Cornish Mining World Heritage Site · Engine Houses",
+     "adresse": "https://www.cornishmining.org.uk/about/mining-in-cornwall-and-west-devon/infrastructure-to-support-mining/engine-houses",
+     "gelesen": "2026-12-30",
+     "sagt": "Schornsteine mit Ziegelabschluss waren in die hintere Hausecke eingebunden oder über einen Rauchkanal mit der Anlage verbunden.",
+     "wort": "chimney stacks",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "An einer hinteren Ecke des Maschinenhauses oder frei daneben ragt ein Schlot mit gemauerter Ziegelspitze auf."
+  },
+  {
+   "id": "gb-cornwall-granitzeile-t17",
+   "rang": 3,
+   "gebiet": {
+    "stufe": "region",
+    "land": "GB",
+    "name": "Cornwall · St Just, Siedlungskern",
+    "wikidata": "Q23148",
+    "kreis": [
+     -5.68,
+     50.1237,
+     340
+    ]
+   },
+   "art": "wand.stoff",
+   "werte": [
+    {
+     "anteil": 1,
+     "form": "Bergarbeiterhäuser in geschlossenen Reihen aus Granit",
+     "stoff": "naturstein"
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "einige",
+    "wo": "wand"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Cornish Mining World Heritage Site · A1 St Just Mining District",
+     "adresse": "https://www.cornishmining.org.uk/areas/st-just-mining-district",
+     "gelesen": "2026-12-30",
+     "sagt": "Für den Ortskern sind Reihen früherer Bergarbeiterhäuser aus Granit charakteristisch.",
+     "wort": "rows of granite",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Im nahen Bergbauort reihen sich kleine Granithäuser der Bergwerkssiedlung aneinander."
+  },
+  {
+   "id": "gb-cornwall-stirnwand-t17",
+   "rang": 4,
+   "gebiet": {
+    "stufe": "region",
+    "land": "GB",
+    "name": "Cornwall · Bergbaurevier St Just",
+    "wikidata": "Q23148",
+    "kreis": [
+     -5.6753,
+     50.145,
+     1300
+    ]
+   },
+   "art": "neu.maschinenhausfront",
+   "werte": [
+    {
+     "anteil": 1,
+     "form": "dicke Stirnmauer, etwa zwei Drittel der übrigen Wandhöhe, häufig Granit",
+     "stoff": "naturstein"
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "wenige",
+    "wo": "wand"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Cornish Mining World Heritage Site · Engine Houses",
+     "adresse": "https://www.cornishmining.org.uk/about/mining-in-cornwall-and-west-devon/infrastructure-to-support-mining/engine-houses",
+     "gelesen": "2026-12-30",
+     "sagt": "Die tragende Front aus großen, oft aus Granit gehauenen Blöcken erreicht bei erhaltenen Maschinenhäusern oft nur rund zwei Drittel der anderen Wandhöhen.",
+     "wort": "the bob wall",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "An den rechteckigen Maschinenhäusern ist die massive Stirnwand niedriger als die übrigen Mauern."
+  },
+  {
+   "id": "gb-cotswolds-kalkquader-t17",
+   "rang": 1,
+   "gebiet": {
+    "land": "GB",
+    "stufe": "region",
+    "name": "Cotswolds · Stanton, historischer Ortskern",
+    "wikidata": "Q635247",
+    "kreis": [
+     -1.902,
+     52.006,
+     230
+    ]
+   },
+   "art": "wand.stoff",
+   "werte": [
+    {
+     "form": "grob behauene Kalksteinquader in Lagen",
+     "stoff": "naturstein",
+     "farbe": "#D9B575",
+     "farbe_von": "geschaetzt",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "die_meisten",
+    "wo": "wand"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Tewkesbury Borough Council · Stanton Conservation Area Character Appraisal §5.3",
+     "adresse": "https://tewkesbury.gov.uk/wp-content/uploads/2022/Planning/Heritage/Conservation%20areas/Stanton%20-%20conservation%20area%20character%20appraisal.pdf",
+     "gelesen": "2026-12-30",
+     "sagt": "§5.3.3 nennt honigfarbenen Kalkstein in grob zugerichteten Steinlagen für den Großteil der Häuser.",
+     "lizenz": "Tatsache",
+     "wort": "honey coloured Cotswold limestone"
+    }
+   ],
+   "satz": "Honigfarbene Kalksteinquader ziehen sich in niedrigen Lagen über die Hauswände."
+  },
+  {
+   "id": "gb-cotswolds-steinplatten-t17",
+   "rang": 2,
+   "gebiet": {
+    "land": "GB",
+    "stufe": "region",
+    "name": "Cotswolds · Stanton, historischer Ortskern",
+    "wikidata": "Q635247",
+    "kreis": [
+     -1.902,
+     52.006,
+     230
+    ]
+   },
+   "art": "dach.stoff",
+   "werte": [
+    {
+     "stoff": "stein",
+     "form": "Kalkplatten auf steilem Dach, zum First hin in kleineren Reihen",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "viele",
+    "wo": "dach"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Tewkesbury Borough Council · Stanton Conservation Area Character Appraisal §5.3",
+     "adresse": "https://tewkesbury.gov.uk/wp-content/uploads/2022/Planning/Heritage/Conservation%20areas/Stanton%20-%20conservation%20area%20character%20appraisal.pdf",
+     "gelesen": "2026-12-30",
+     "sagt": "§5.3.4 beschreibt steile Kalksteindächer mit nach oben abnehmender Deckhöhe, teils ersetzten Betonsteine die Platten.",
+     "lizenz": "Tatsache",
+     "wort": "limestone slates laid in diminishing courses"
+    }
+   ],
+   "satz": "Auf den steilen Dächern werden die Reihen der Kalksteinplatten zum First hin schmaler."
+  },
+  {
+   "id": "gb-cotswolds-fenster-t17",
+   "rang": 3,
+   "gebiet": {
+    "land": "GB",
+    "stufe": "region",
+    "name": "Cotswolds · Stanton, historischer Ortskern",
+    "wikidata": "Q635247",
+    "kreis": [
+     -1.902,
+     52.006,
+     230
+    ]
+   },
+   "art": "fenster.rahmen",
+   "werte": [
+    {
+     "stoff": "naturstein",
+     "form": "Steinpfosten zwischen schmalen Feldern und vorspringendes Deckprofil",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "viele",
+    "wo": "wand"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Tewkesbury Borough Council · Stanton Conservation Area Character Appraisal §5.3",
+     "adresse": "https://tewkesbury.gov.uk/wp-content/uploads/2022/Planning/Heritage/Conservation%20areas/Stanton%20-%20conservation%20area%20character%20appraisal.pdf",
+     "gelesen": "2026-12-30",
+     "sagt": "Laut §5.3.2 teilen steinerne Pfosten die Fenster, an der Oberkante liegen profilierte Abdeckungen.",
+     "lizenz": "Tatsache",
+     "wort": "stone mullions and hoodmoulds"
+    }
+   ],
+   "satz": "Steinpfosten teilen die Fenster unter einer vorspringenden Steinleiste."
+  },
+  {
+   "id": "gb-cotswolds-kamin-t17",
+   "rang": 4,
+   "gebiet": {
+    "land": "GB",
+    "stufe": "region",
+    "name": "Cotswolds · Stanton, historischer Ortskern",
+    "wikidata": "Q635247",
+    "kreis": [
+     -1.902,
+     52.006,
+     230
+    ]
+   },
+   "art": "dach.aufsatz",
+   "werte": [
+    {
+     "form": "kamin, hoher Schaft aus Werkstein mit profiliertem Abschluss",
+     "stoff": "naturstein",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "viele",
+    "wo": "dach"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Tewkesbury Borough Council · Stanton Conservation Area Character Appraisal §5.3",
+     "adresse": "https://tewkesbury.gov.uk/wp-content/uploads/2022/Planning/Heritage/Conservation%20areas/Stanton%20-%20conservation%20area%20character%20appraisal.pdf",
+     "gelesen": "2026-12-30",
+     "sagt": "Die Übersicht in §5.3 nennt hohe Kamine aus Werkstein mit profilierten Abdeckungen.",
+     "lizenz": "Tatsache",
+     "wort": "Moulded caps to chimneys"
+    }
+   ],
+   "satz": "Hohe Quaderkamine mit profilierten Köpfen ragen aus den Steindächern."
+  },
+  {
+   "id": "gb-skye-croftzeile-t17",
+   "rang": 1,
+   "gebiet": {
+    "land": "GB",
+    "stufe": "region",
+    "name": "Highlands · Skye, Staffin und benachbarte Crofts",
+    "wikidata": "Q2195255",
+    "kreis": [
+     -6.2067,
+     57.62635,
+     1650
+    ]
+   },
+   "art": "neu.hofreihe",
+   "werte": [
+    {
+     "form": "lockere Croft-Reihe an der Küstenstraße mit Feldanschluss",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "km2",
+    "klasse": "viele",
+    "wo": "hof"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "NatureScot · Skye and Lochalsh, Landscape Evolution and Influences · Crofting and Agriculture, Settlement",
+     "adresse": "https://www.nature.scot/sites/default/files/2021-08/SNH%20LCA%20Review%20-%20SKYE%20AND%20LOCHALSH%20-%20Landscape%20Evolution%20and%20Influences%20-%20pdf%20-%20August%202021%20%28A3518618%29.pdf",
+     "gelesen": "2026-12-30",
+     "sagt": "Die Landschaftsstudie beschreibt die lockeren Haus- und Feldreihen am Straßenverlauf entlang der Küste und in Talzügen.",
+     "lizenz": "Tatsache",
+     "wort": "lines of fields and houses"
+    }
+   ],
+   "satz": "Kleine Croft-Häuser und ihre Felder ziehen sich in einer langen Reihe an der Küstenstraße entlang."
+  },
+  {
+   "id": "gb-skye-blackhouse-t17",
+   "rang": 2,
+   "gebiet": {
+    "land": "GB",
+    "stufe": "region",
+    "name": "Highlands · Skye, Crofts um Kilmuir",
+    "wikidata": "Q15238476",
+    "kreis": [
+     -6.385,
+     57.649,
+     2300
+    ]
+   },
+   "art": "dach.stoff",
+   "werte": [
+    {
+     "stoff": "stroh",
+     "form": "Strohdeckung nur auf erhaltenen Blackhouses mit Trockensteinwänden",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "wenige",
+    "wo": "dach"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "NatureScot · Skye and Lochalsh, Landscape Evolution and Influences · Crofting and Agriculture, Settlement",
+     "adresse": "https://www.nature.scot/sites/default/files/2021-08/SNH%20LCA%20Review%20-%20SKYE%20AND%20LOCHALSH%20-%20Landscape%20Evolution%20and%20Influences%20-%20pdf%20-%20August%202021%20%28A3518618%29.pdf",
+     "gelesen": "2026-12-30",
+     "sagt": "Von den alten strohgedeckten Häusern mit trocken gesetzten Steinmauern sind nur wenige erhalten.",
+     "lizenz": "Tatsache",
+     "wort": "drystone walls and thatched"
+    }
+   ],
+   "satz": "Zwischen jüngeren Häusern sitzen noch einzelne Strohdächer auf Trockensteinwänden."
+  },
+  {
+   "id": "gb-skye-weiss-t17",
+   "rang": 3,
+   "gebiet": {
+    "land": "GB",
+    "stufe": "region",
+    "name": "Highlands · Skye, Staffin und benachbarte Crofts",
+    "wikidata": "Q2195255",
+    "kreis": [
+     -6.2067,
+     57.62635,
+     1650
+    ]
+   },
+   "art": "wand.farbe",
+   "werte": [
+    {
+     "form": "ältere Croft-Häuser des Typs White House",
+     "farbe": "#EEEDE3",
+     "farbe_von": "geschaetzt",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "einige",
+    "wo": "wand"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "NatureScot · Skye and Lochalsh, Landscape Evolution and Influences · Crofting and Agriculture, Settlement",
+     "adresse": "https://www.nature.scot/sites/default/files/2021-08/SNH%20LCA%20Review%20-%20SKYE%20AND%20LOCHALSH%20-%20Landscape%20Evolution%20and%20Influences%20-%20pdf%20-%20August%202021%20%28A3518618%29.pdf",
+     "gelesen": "2026-12-30",
+     "sagt": "Der farbliche Kontrast der weißen Croft-Häuser macht die Siedlungsform sichtbar, neuere Fertigbauten schwächen den Effekt.",
+     "lizenz": "Tatsache",
+     "wort": "newer ‘white house’"
+    }
+   ],
+   "satz": "Die weißen Wände kleiner Hofhäuser heben die Abstände zwischen den Höfen hervor."
+  },
+  {
+   "id": "gb-skye-graeben-t17",
+   "rang": 4,
+   "gebiet": {
+    "land": "GB",
+    "stufe": "region",
+    "name": "Highlands · Skye, Staffin und benachbarte Crofts",
+    "wikidata": "Q2195255",
+    "kreis": [
+     -6.2067,
+     57.62635,
+     1650
+    ]
+   },
+   "art": "neu.grenzgraben",
+   "werte": [
+    {
+     "form": "geradlinige Entwässerungsgräben an älteren Croft-Grenzen",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "km2",
+    "klasse": "einige",
+    "wo": "feldrand"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "NatureScot · Skye and Lochalsh, Landscape Evolution and Influences · Crofting and Agriculture, Settlement",
+     "adresse": "https://www.nature.scot/sites/default/files/2021-08/SNH%20LCA%20Review%20-%20SKYE%20AND%20LOCHALSH%20-%20Landscape%20Evolution%20and%20Influences%20-%20pdf%20-%20August%202021%20%28A3518618%29.pdf",
+     "gelesen": "2026-12-30",
+     "sagt": "Ältere Mauern und Gräben markieren noch mancherorts die Croft-Grenzen, deren Muster inzwischen schwächer wird.",
+     "lizenz": "Tatsache",
+     "wort": "Dykes and ditches"
+    }
+   ],
+   "satz": "An den Parzellengrenzen der Höfe sind noch Entwässerungsgräben zu sehen."
+  },
+  {
+   "id": "gr-santorin-kuppel-t17",
+   "rang": 1,
+   "gebiet": {
+    "land": "GR",
+    "stufe": "region",
+    "name": "Santorin · Oia, Abhang zur Caldera",
+    "wikidata": "Q1655349",
+    "kreis": [
+     25.3755,
+     36.4608,
+     345
+    ]
+   },
+   "art": "dach.form",
+   "werte": [
+    {
+     "form": "kuppel",
+     "farbe": "#3058AD",
+     "farbe_von": "geschaetzt",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "wenige",
+    "wo": "dach",
+    "nur": {
+     "gegend": "alter_ortskern"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Santorini · offizielles Inselportal · Architecture & Art",
+     "adresse": "https://santorini.gr/architecture-art-culture/",
+     "gelesen": "2026-12-30",
+     "sagt": "Die Ortsbeschreibung nennt die blauen Kuppeln der Kirchen zwischen weiß gekalkten Wohnhäusern.",
+     "lizenz": "Tatsache",
+     "wort": "blue-domed churches"
+    }
+   ],
+   "satz": "Blaue Kirchenkuppeln ragen aus weiß gekalkten Häusergruppen."
+  },
+  {
+   "id": "gr-santorin-hoehlen-t17",
+   "rang": 2,
+   "gebiet": {
+    "land": "GR",
+    "stufe": "region",
+    "name": "Santorin · Oia, Abhang zur Caldera",
+    "wikidata": "Q1655349",
+    "kreis": [
+     25.3755,
+     36.4608,
+     345
+    ]
+   },
+   "art": "neu.hoehlenhaus",
+   "werte": [
+    {
+     "form": "gestaffelte Höhlenhäuser unterhalb des oberen Ortswegs",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "km2",
+    "klasse": "viele",
+    "wo": "hang"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Santorini · offizielles Inselportal · Santorini Cave Houses",
+     "adresse": "https://santorini.gr/santorini-cave-houses/",
+     "gelesen": "2026-12-30",
+     "sagt": "Unterhalb der Hauptstraße stehen restaurierte Höhlenwohnungen in Stufen am Steilhang.",
+     "lizenz": "Tatsache",
+     "wort": "façades stepping down the cliff"
+    }
+   ],
+   "satz": "Höhlenhäuser schieben sich am Steilhang in Stufen übereinander."
+  },
+  {
+   "id": "gr-santorin-kalk-t17",
+   "rang": 3,
+   "gebiet": {
+    "land": "GR",
+    "stufe": "region",
+    "name": "Santorin · Oia, Abhang zur Caldera",
+    "wikidata": "Q1655349",
+    "kreis": [
+     25.3755,
+     36.4608,
+     345
+    ]
+   },
+   "art": "wand.farbe",
+   "werte": [
+    {
+     "farbe": "#F7F6ED",
+     "form": "gerundete Kalkfront der Höhlenhäuser",
+     "farbe_von": "geschaetzt",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "viele",
+    "wo": "wand"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Santorini · offizielles Inselportal · Santorini Cave Houses",
+     "adresse": "https://santorini.gr/santorini-cave-houses/",
+     "gelesen": "2026-12-30",
+     "sagt": "Die Beschreibung nennt gerundete, weiß gekalkte Fronten vor den in den Hang gegrabenen Räumen.",
+     "lizenz": "Tatsache",
+     "wort": "curved, whitewashed façades"
+    }
+   ],
+   "satz": "Weiß gekalkte Fronten mit gerundeten Kanten schließen die Hangwohnungen ab."
+  },
+  {
+   "id": "gr-santorin-oberlicht-t17",
+   "rang": 4,
+   "gebiet": {
+    "land": "GR",
+    "stufe": "region",
+    "name": "Santorin · Oia, Abhang zur Caldera",
+    "wikidata": "Q1655349",
+    "kreis": [
+     25.3755,
+     36.4608,
+     345
+    ]
+   },
+   "art": "fenster.rahmen",
+   "werte": [
+    {
+     "form": "kleines Oberlicht über der Tür, ein oder zwei Fenster an der Stirnseite",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "einige",
+    "wo": "wand"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Santorini · offizielles Inselportal · Santorini Cave Houses",
+     "adresse": "https://santorini.gr/santorini-cave-houses/",
+     "gelesen": "2026-12-30",
+     "sagt": "An der einzigen Lichtseite eines Höhlenhauses liegen Tür und ein oder zwei Fenster, oft mit kleinem Oberlicht.",
+     "lizenz": "Tatsache",
+     "wort": "a small fanlight"
+    }
+   ],
+   "satz": "Neben der Tür der Hangwohnung sitzen nur ein oder zwei Fenster, oft mit einem kleinen Oberlicht über der Tür."
+  },
+  {
+   "id": "gr-kreta-windpumpe-t17",
+   "rang": 1,
+   "gebiet": {
+    "land": "GR",
+    "stufe": "region",
+    "name": "Kreta · Lasithi, Felder im Inneren der Hochebene",
+    "wikidata": "Q1806607",
+    "kreis": [
+     25.467,
+     35.183,
+     2200
+    ]
+   },
+   "art": "bau.windmuehle",
+   "werte": [
+    {
+     "form": "Windpumpe mit Segelrad auf Metallturm",
+     "stoff": "Metall",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "km2",
+    "klasse": "wenige",
+    "wo": "feld"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Gemeinde Oropedio Lasithiou · Windmills",
+     "adresse": "https://visitlasithi.gr/en/sanaforas/windmills/",
+     "gelesen": "2026-12-30",
+     "sagt": "Für die Windpumpen der Ebene beschreibt die Gemeinde Metalltürme anstelle der hölzernen Vorgänger und nur wenige erhaltene Anlagen in Betrieb.",
+     "lizenz": "Tatsache",
+     "wort": "with a metal one"
+    }
+   ],
+   "satz": "Zwischen den Feldern tragen einzelne Metalltürme die Segelräder der Windpumpen."
+  },
+  {
+   "id": "gr-kreta-mitato-t17",
+   "rang": 2,
+   "gebiet": {
+    "land": "GR",
+    "stufe": "region",
+    "name": "Kreta · Nida-Hochebene im Psiloritis",
+    "wikidata": "Q1987371",
+    "kreis": [
+     24.842,
+     35.205,
+     1500
+    ]
+   },
+   "art": "neu.hirtenhuette",
+   "werte": [
+    {
+     "form": "kreisrunde Mitata mit Kuppel aus trocken geschichteten Steinen",
+     "stoff": "naturstein",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "km2",
+    "klasse": "einige",
+    "wo": "hang"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Region Kreta · Incredible Crete · Traditionen, Mitata",
+     "adresse": "https://www.incrediblecrete.gr/wp-content/uploads/2020/06/05-PARADOSEIS-ENG_low_res.pdf",
+     "gelesen": "2026-12-30",
+     "sagt": "Der Reiseführer der Region nennt die runden Trockensteinhütten mit Kuppel besonders für diese Hochebene.",
+     "lizenz": "Tatsache",
+     "wort": "round domed buildings"
+    }
+   ],
+   "satz": "Auf der Hochweide stehen runde Hirtenhütten mit Kuppeln ganz aus Trockenstein."
+  },
+  {
+   "id": "gr-kreta-rauchloch-t17",
+   "rang": 3,
+   "gebiet": {
+    "land": "GR",
+    "stufe": "region",
+    "name": "Kreta · Nida-Hochebene im Psiloritis",
+    "wikidata": "Q1987371",
+    "kreis": [
+     24.842,
+     35.205,
+     1500
+    ]
+   },
+   "art": "dach.aufsatz",
+   "werte": [
+    {
+     "form": "runde Rauchöffnung im Scheitel der Hirtenhütten",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "einige",
+    "wo": "dach"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Crete Travel Guide · Mitato",
+     "adresse": "https://www.gomega.gr/en/destinations-203/mitato/",
+     "gelesen": "2026-12-30",
+     "sagt": "Bei den Hirtenhütten führt eine runde Öffnung im Scheitel den Rauch der Feuerstelle ab.",
+     "lizenz": "Tatsache",
+     "wort": "circular hole in the center"
+    }
+   ],
+   "satz": "Mitten in den steinernen Hüttendächern bleibt ein rundes Rauchloch frei."
+  },
+  {
+   "id": "gr-kreta-kalkplatten-t17",
+   "rang": 4,
+   "gebiet": {
+    "land": "GR",
+    "stufe": "region",
+    "name": "Kreta · Nida-Hochebene im Psiloritis",
+    "wikidata": "Q1987371",
+    "kreis": [
+     24.842,
+     35.205,
+     1500
+    ]
+   },
+   "art": "wand.stoff",
+   "werte": [
+    {
+     "stoff": "naturstein",
+     "form": "Mitato bis 3,5 m hoch, unten große Kalkplatten und oben zunehmend dünne Lagen",
+     "farbe": "#80867B",
+     "farbe_von": "geschaetzt",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "einige",
+    "wo": "wand"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Crete Travel Guide · Mitato",
+     "adresse": "https://www.gomega.gr/en/destinations-203/mitato/",
+     "gelesen": "2026-12-30",
+     "sagt": "Die höchstens 3,5 Meter hohen Hütten bestehen aus graugrünen Kalkplatten, die nach oben dünner werden.",
+     "lizenz": "Tatsache",
+     "wort": "grey-green limestone slates"
+    }
+   ],
+   "satz": "Die graugrünen Platten der Hütten liegen unten in schweren und oben in feineren Schichten."
+  },
+  {
+   "id": "hr-istrien-kazun-t17",
+   "rang": 1,
+   "gebiet": {
+    "land": "HR",
+    "stufe": "region",
+    "name": "Istrien · Feldflur nördlich von Vodnjan",
+    "wikidata": "Q396683",
+    "kreis": [
+     13.849,
+     44.979,
+     1300
+    ]
+   },
+   "art": "neu.feldhuette",
+   "werte": [
+    {
+     "form": "fast immer runde, freistehende oder in Lesesteinhaufen eingesetzte Feldhütte",
+     "stoff": "naturstein",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "km2",
+    "klasse": "einige",
+    "wo": "feld"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Tourismusverband Istrien · Kažun theme park, Umgebung von Vodnjan",
+     "adresse": "https://www.istra.hr/en/experience/culture/cultural-sights/2644",
+     "gelesen": "2026-12-30",
+     "sagt": "Die regionalen Feldhütten sind fast immer rund und stehen in Feldecken, im Feld oder auch in Lesesteinhaufen.",
+     "lizenz": "Tatsache",
+     "wort": "dry stone field hut"
+    }
+   ],
+   "satz": "Runde Feldhütten aus Trockenstein stehen in den Feldecken oder mitten im Feld."
+  },
+  {
+   "id": "hr-istrien-kragdach-t17",
+   "rang": 2,
+   "gebiet": {
+    "land": "HR",
+    "stufe": "region",
+    "name": "Istrien · Feldflur nördlich von Vodnjan",
+    "wikidata": "Q396683",
+    "kreis": [
+     13.849,
+     44.979,
+     1300
+    ]
+   },
+   "art": "dach.form",
+   "werte": [
+    {
+     "form": "kegel",
+     "stoff": "stein",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "einige",
+    "wo": "dach",
+    "nur": {
+     "gegend": "laendlich"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Tourismusverband Istrien · Three kažuns",
+     "adresse": "https://www.istra.hr/en/destinations/vodnjan/2651",
+     "gelesen": "2026-12-30",
+     "sagt": "Die Hütten tragen ein kegelförmiges Steindach aus nach innen vorkragenden Lagen.",
+     "lizenz": "Tatsache",
+     "wort": "corbelled conical stone dome"
+    }
+   ],
+   "satz": "Über den Hütten schließen sich vorkragende Steinlagen zu einem Kegeldach."
+  },
+  {
+   "id": "hr-istrien-masiere-t17",
+   "rang": 3,
+   "gebiet": {
+    "land": "HR",
+    "stufe": "region",
+    "name": "Istrien · Feldflur nördlich von Vodnjan",
+    "wikidata": "Q396683",
+    "kreis": [
+     13.849,
+     44.979,
+     1300
+    ]
+   },
+   "art": "land.trockenmauer",
+   "werte": [
+    {
+     "form": "Feldeinfassung aus an den Rändern aufgeschichteten Lesesteinen",
+     "stoff": "naturstein",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "km2",
+    "klasse": "viele",
+    "wo": "feldrand"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Tourismusverband Istrien · Kažun theme park, Umgebung von Vodnjan",
+     "adresse": "https://www.istra.hr/en/experience/culture/cultural-sights/2644",
+     "gelesen": "2026-12-30",
+     "sagt": "Aufgelesene Steine bilden Trockenmauern um die Felder und grenzen auch Wein- und Olivenparzellen ab.",
+     "lizenz": "Tatsache",
+     "wort": "fields surrounded by dry stone walls"
+    }
+   ],
+   "satz": "Trockenmauern aus aufgelesenen Steinen schließen die einzelnen Felder ein."
+  },
+  {
+   "id": "hr-istrien-groumasi-t17",
+   "rang": 4,
+   "gebiet": {
+    "land": "HR",
+    "stufe": "region",
+    "name": "Istrien · Feldflur nördlich von Vodnjan",
+    "wikidata": "Q396683",
+    "kreis": [
+     13.849,
+     44.979,
+     1300
+    ]
+   },
+   "art": "neu.lesesteinhaufen",
+   "werte": [
+    {
+     "form": "großer Lesesteinhaufen am Feldrand, getrennt von linearen Grenzmauern",
+     "stoff": "naturstein",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "km2",
+    "klasse": "einige",
+    "wo": "feldrand"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Tourismusverband Istrien · Kažun theme park, Umgebung von Vodnjan",
+     "adresse": "https://www.istra.hr/en/experience/culture/cultural-sights/2644",
+     "gelesen": "2026-12-30",
+     "sagt": "Die lokale Beschreibung unterscheidet große Steinhaufen von Feldmauern und Hütten.",
+     "lizenz": "Tatsache",
+     "wort": "huge piles of stone"
+    }
+   ],
+   "satz": "Neben den langen Mauern liegen große, kompakte Haufen aus Feldsteinen."
+  },
+  {
+   "id": "me-kotorbucht-ponta-t17",
+   "rang": 1,
+   "gebiet": {
+    "land": "ME",
+    "stufe": "region",
+    "name": "Bucht von Kotor · Dobrota, alter Uferstreifen",
+    "wikidata": "Q1008132",
+    "kreis": [
+     18.7662,
+     42.4539,
+     490
+    ]
+   },
+   "art": "wasser.steg",
+   "werte": [
+    {
+     "form": "Ponta, kleiner vorgelagerter Steinkai mit drei Wasserseiten",
+     "stoff": "naturstein",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "km_ufer",
+    "klasse": "einige",
+    "wo": "steg"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "EXPEDITIO · Palaces of Boka Kotorska, Montenegro · S. 14–16",
+     "adresse": "https://www.shop.expeditio.org/wp-content/uploads/2020/06/KNJIGA-PALATE-za-sajt.pdf",
+     "gelesen": "2026-12-30",
+     "sagt": "An der Seeseite stehen kleine Steinkais an drei Seiten im Wasser, eine spätere Straße trennt manche vom Haus.",
+     "lizenz": "Tatsache",
+     "wort": "small quay built of stone"
+    }
+   ],
+   "satz": "Kurze Steinkais ragen vor den Häusern der Bucht mit drei freien Seiten ins Wasser."
+  },
+  {
+   "id": "me-kotorbucht-mandrac-t17",
+   "rang": 2,
+   "gebiet": {
+    "land": "ME",
+    "stufe": "region",
+    "name": "Bucht von Kotor · Dobrota, alter Uferstreifen",
+    "wikidata": "Q1008132",
+    "kreis": [
+     18.7662,
+     42.4539,
+     490
+    ]
+   },
+   "art": "neu.bootsbecken",
+   "werte": [
+    {
+     "form": "kleines von Kaimauern umgriffenes Schutzbecken neben der Ponta",
+     "stoff": "naturstein",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "km_ufer",
+    "klasse": "einige",
+    "wo": "wasser"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "EXPEDITIO · Palaces of Boka Kotorska, Montenegro · S. 14–16",
+     "adresse": "https://www.shop.expeditio.org/wp-content/uploads/2020/06/KNJIGA-PALATE-za-sajt.pdf",
+     "gelesen": "2026-12-30",
+     "sagt": "Neben den Anlegern bilden steinerne Einfassungen kleine geschützte Bootsbecken.",
+     "lizenz": "Tatsache",
+     "wort": "sheltered enclosure for boats"
+    }
+   ],
+   "satz": "Neben den Steinkais umgreifen Mauern kleine Hafenbecken für die Boote."
+  },
+  {
+   "id": "me-kotorbucht-belvedere-t17",
+   "rang": 3,
+   "gebiet": {
+    "land": "ME",
+    "stufe": "region",
+    "name": "Bucht von Kotor · Dobrota, alter Uferstreifen",
+    "wikidata": "Q1008132",
+    "kreis": [
+     18.7662,
+     42.4539,
+     490
+    ]
+   },
+   "art": "balkon",
+   "werte": [
+    {
+     "form": "Barockpalast mit 3 oder 4 Geschossen, Balkon am schmalen mittigen Aufbau",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "wenige",
+    "wo": "wand"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "EXPEDITIO · Palaces of Boka Kotorska, Montenegro · S. 14–16",
+     "adresse": "https://www.shop.expeditio.org/wp-content/uploads/2020/06/KNJIGA-PALATE-za-sajt.pdf",
+     "gelesen": "2026-12-30",
+     "sagt": "Die symmetrischen Barockpaläste haben drei oder vier Geschosse und oft einen schmaleren oberen Baukörper mit Balkon.",
+     "lizenz": "Tatsache",
+     "wort": "narrow top floor"
+    }
+   ],
+   "satz": "Über symmetrischen Palastfronten verengt sich das oberste Geschoss zu einem Aussichtsbau mit Balkon."
+  },
+  {
+   "id": "me-kotorbucht-sitzbank-t17",
+   "rang": 4,
+   "gebiet": {
+    "land": "ME",
+    "stufe": "region",
+    "name": "Bucht von Kotor · Dobrota, alter Uferstreifen",
+    "wikidata": "Q1008132",
+    "kreis": [
+     18.7662,
+     42.4539,
+     490
+    ]
+   },
+   "art": "neu.steinbank",
+   "werte": [
+    {
+     "form": "meist ummauerte Steinbank auf kleiner Ponta",
+     "stoff": "naturstein",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "km_ufer",
+    "klasse": "einige",
+    "wo": "steg"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "EXPEDITIO · Palaces of Boka Kotorska, Montenegro · S. 14–16",
+     "adresse": "https://www.shop.expeditio.org/wp-content/uploads/2020/06/KNJIGA-PALATE-za-sajt.pdf",
+     "gelesen": "2026-12-30",
+     "sagt": "Die Beschreibung der Landestellen nennt steinerne Sitze, die meist von Mauern eingefasst sind.",
+     "lizenz": "Tatsache",
+     "wort": "stone seats"
+    }
+   ],
+   "satz": "Auf den kleinen Anlegestellen stehen von Mauern eingefasste Steinbänke."
+  },
+  {
+   "id": "tr-kappadokien-taubenschlag-t17",
+   "rang": 1,
+   "gebiet": {
+    "land": "TR",
+    "stufe": "region",
+    "name": "Kappadokien · Taubental unterhalb von Uçhisar",
+    "wikidata": "Q1575197",
+    "kreis": [
+     34.807,
+     38.628,
+     500
+    ]
+   },
+   "art": "neu.taubenschlag",
+   "werte": [
+    {
+     "form": "in Tuff gehauene Taubenschläge in den Talflanken",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "km2",
+    "klasse": "viele",
+    "wo": "hang"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Kapadokya Jeopark · Pigeon Valley",
+     "adresse": "https://kapadokyajeopark.com.tr/en/Geopark/guvercinlik-vadisi_46",
+     "gelesen": "2026-12-30",
+     "sagt": "Der Geopark beschreibt die in den Tuff des Tals geschlagenen Taubenhäuser, die trotz geringerer Nutzung erhalten sind.",
+     "lizenz": "Tatsache",
+     "wort": "man made dovecotes"
+    }
+   ],
+   "satz": "In den Tuffwänden des Tals öffnen sich zahlreiche künstlich ausgehauene Taubenhäuser."
+  },
+  {
+   "id": "tr-kappadokien-felsanbau-t17",
+   "rang": 2,
+   "gebiet": {
+    "land": "TR",
+    "stufe": "region",
+    "name": "Kappadokien · Ürgüp, historische Hangviertel",
+    "wikidata": "Q335010",
+    "kreis": [
+     34.9053,
+     38.6313,
+     480
+    ]
+   },
+   "art": "wand.stoff",
+   "werte": [
+    {
+     "form": "Vorderbau aus behauenem Stein vor einer Wohnhöhle",
+     "stoff": "naturstein",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "viele",
+    "wo": "wand",
+    "nur": {
+     "gegend": "alter_ortskern"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Stadt Ürgüp · Architecture in Urgup",
+     "adresse": "https://urgup.bel.tr/en/architecture-in-urgup",
+     "gelesen": "2026-12-30",
+     "sagt": "In den alten Vierteln steckt ein Teil des Hauses im Fels, ein behauener Steinanbau ragt hervor.",
+     "lizenz": "Tatsache",
+     "wort": "sections built with cut stones"
+    }
+   ],
+   "satz": "Vor den Wohnhöhlen ragen gemauerte Hausteinfronten aus dem Hang."
+  },
+  {
+   "id": "tr-kappadokien-flugloecher-t17",
+   "rang": 3,
+   "gebiet": {
+    "land": "TR",
+    "stufe": "region",
+    "name": "Kappadokien · Taubental unterhalb von Uçhisar",
+    "wikidata": "Q1575197",
+    "kreis": [
+     34.807,
+     38.628,
+     500
+    ]
+   },
+   "art": "neu.einflugloch",
+   "werte": [
+    {
+     "form": "ein bis drei Reihen annähernd quadratischer Taubenöffnungen oben an der Talseite",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "km2",
+    "klasse": "einige",
+    "wo": "hang"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Dijital Kapadokya · Kaya Oyma Güvercinlikler",
+     "adresse": "https://dijitalkapadokya.com/kultur_miraslarimiz/bizans-donemine-ait-kaya-oyma-guvercinlikler",
+     "gelesen": "2026-12-30",
+     "sagt": "An den talseitigen Fronten der Taubenhäuser sind oben ein bis drei Reihen annähernd quadratischer Öffnungen typisch.",
+     "lizenz": "Tatsache",
+     "wort": "kare şeklinde delikler"
+    }
+   ],
+   "satz": "Hoch an der Talseite der Taubenhäuser sitzen kleine quadratische Löcher in einer bis drei Reihen."
+  },
+  {
+   "id": "tr-kappadokien-fluglochdekor-t17",
+   "rang": 4,
+   "gebiet": {
+    "land": "TR",
+    "stufe": "region",
+    "name": "Kappadokien · Taubental unterhalb von Uçhisar",
+    "wikidata": "Q1575197",
+    "kreis": [
+     34.807,
+     38.628,
+     500
+    ]
+   },
+   "art": "strasse.wandbild",
+   "werte": [
+    {
+     "form": "geometrisches oder florales Dekor am Taubenhaus auf weißem Grund",
+     "farbe": "#9F4231",
+     "anteil": 0.25,
+     "farbe_von": "geschaetzt"
+    },
+    {
+     "form": "Ornament auf weißem Grund",
+     "farbe": "#302F2B",
+     "anteil": 0.25,
+     "farbe_von": "geschaetzt"
+    },
+    {
+     "form": "Ornament auf weißem Grund",
+     "farbe": "#3C6590",
+     "anteil": 0.25,
+     "farbe_von": "geschaetzt"
+    },
+    {
+     "form": "Ornament auf weißem Grund",
+     "farbe": "#567D56",
+     "anteil": 0.25,
+     "farbe_von": "geschaetzt"
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "einige",
+    "wo": "wand"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Akademik Hassasiyetler 6 (2019), S. 175–194 · Fassaden der Taubenhäuser",
+     "adresse": "https://dergipark.org.tr/tr/pub/akademik-hassasiyetler/article/616870",
+     "gelesen": "2026-12-30",
+     "sagt": "Die Facharbeit belegt an den Taubenhäusern geometrische und florale Ornamente in Rot, Schwarz, Blau oder Grün auf Weiß.",
+     "lizenz": "Tatsache",
+     "wort": "painted on a white surface"
+    }
+   ],
+   "satz": "An einigen Felsfronten rahmen farbige Muster auf weißem Grund die Einfluglöcher."
+  }
+ ]
+}
