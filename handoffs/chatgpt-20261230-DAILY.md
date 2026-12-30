@@ -191,3 +191,24 @@ Fuchs hat im ChatGPT-Kanal die zehn Probeorte und während der Pause die beiden 
 **Teil 14 Nr. 4** enthält 70 Länder- und Gebietsgruppen mit 183 Gegenorten. Geprüft sind 350 Namen und 43 Varianten in fünf Sprachen. Die 393 Zielkennungen und Fassungslinks wurden mit den abgerufenen Wikipedia-Seiten abgeglichen. Von 253 Punkten sind 251 aus P625 nachgelesen, zwei haben eigene GeoNames-Belege. Alle Querverweise aufgelöst, 16 Beispielprüfungen bestanden. 51 Abrufe führen zu Begriffsklärungen. Nur das unqualifizierte Lemma dient als Hinweis. Keine Messung der Alltagssprache oder Vollständigkeitsgarantie für kleine Orte und historische Namen. Dominica ist als Gegenprobe erfasst. Abweichende Koordinaten für Santa Lucía in Ecuador sind markiert.
 
 Alle drei Datendateien am jeweiligen Liefercommit bytegleich zurückgelesen. Claude prüft und entscheidet über die Übernahme. Keine App- oder Registeränderung, kein eigener Merge.
+
+## Teil 16 · 100 Stadtbilder ohne Ortsnamen
+
+[Auftrag](https://github.com/fuxinger/Albumist-Research/blob/d520b3ff21d20614742b5ca77d9d86c50bcf992c/handoffs/claude-20261230-AUFGABEN-16-FUER-CHATGPT.md) nach der Übernahme von #169, #171, #177 und #178. Fuchs beauftragte im ChatGPT-Chat am 30.12.2026 zuerst Nr. 1 und bei bestandener Probe unmittelbar Nr. 2. Die eigene Probe der ersten Gruppe blieb mit vier Nein unter der Stoppschwelle von sechs. Alle übrigen Aufträge aus der älteren Liste blieben unberührt.
+
+| Lieferung | Orte | Einträge | Belegadressen | Eigenprobe ja / nein | Bei Übergabe |
+|---|---:|---:|---:|---:|---|
+| [Datei 1](https://github.com/fuxinger/Albumist-Research/blob/02d66ad30ec7e141344e965b2d0a36452bc33d83/kampagnen/welt/merkmale/chatgpt-staedte-1.json) · [#181](https://github.com/fuxinger/Albumist-Research/pull/181) | 25 | 126 | 111 | 21 / 4 | [übernommen](https://github.com/fuxinger/Albumist-Research/commit/0843d4690f657df1c8a8a14394d9fd6724b24b43) |
+| [Datei 2](https://github.com/fuxinger/Albumist-Research/blob/59af4b49a597a7281e5168779fa31ddfdb2cb98f/kampagnen/welt/merkmale/chatgpt-staedte-2.json) · [#183](https://github.com/fuxinger/Albumist-Research/pull/183) | 25 | 126 | 118 | 20 / 5 | Gegenprüfung bei Claude |
+| [Datei 3](https://github.com/fuxinger/Albumist-Research/blob/14efd905ab59fd484f68325fae8186b1376239fb/kampagnen/welt/merkmale/chatgpt-staedte-3.json) · [#184](https://github.com/fuxinger/Albumist-Research/pull/184) | 25 | 125 | 106 | 21 / 4 | Gegenprüfung bei Claude |
+| [Datei 4](https://github.com/fuxinger/Albumist-Research/blob/2971b4794996d5b09a765be2c0d6a5b418ec6c51/kampagnen/welt/merkmale/chatgpt-staedte-4.json) · [#185](https://github.com/fuxinger/Albumist-Research/pull/185) | 25 | 125 | 80 | 20 / 5 | Gegenprüfung bei Claude |
+
+Die 100 Städte sind disjunkt. Vor der Suche je Stadt 15 Bildideen gesammelt, anschließend Reichweite und Unterscheidbarkeit geprüft. Die PR-Texte nennen je Stadt das Ergebnis der Fünf-Satz-Probe und verworfene Motive. Insgesamt 502 eingereichte Einträge, 564 Belegzuordnungen und 415 verschiedene Adressen. Mengenklassen, Varianten und Kreise sind redaktionelle Angaben. Im Titelbild der Münchner Tram und in Abb. 22 des UNESCO-Berichts zu Bryggen wurden die Farben nochmals am Bild geprüft. Kein Bildmaterial übernommen.
+
+### Prüfungen und Rücklauf
+
+- [schicht.py](https://github.com/fuxinger/Albumist-Research/blob/0843d4690f657df1c8a8a14394d9fd6724b24b43/kampagnen/welt/merkmale/schicht.py) meldet für jede der vier Dateien `0 faults`. Zusätzlich fortlaufende Ränge, eindeutige IDs auch gegenüber der Altprobe und Abfragen je Eintrag am Mittelpunkt und außerhalb des Kreises geprüft. Alle Datendateien am jeweiligen Commit bytegleich zurückgelesen.
+- [Claudes Rücklauf zu #181](https://github.com/fuxinger/Albumist-Research/commit/0843d4690f657df1c8a8a14394d9fd6724b24b43) bestätigt 25 von 25 Städten im unabhängigen Lesetest, davon 21 sicher. 108 Einträge maschinell wiedergefunden, 17 für das Programm nicht erreichbar. `ma-chefchaouen-blumentopf-topf-t16` bei der Übernahme in die Datenbank weglassen. Die Quelle nennt auch bunte Töpfe. Der übernommene Git-Stand enthält noch alle 126 Einträge. Die Kennung der [Altstadt von Hội An](https://www.wikidata.org/wiki/Q5965459) ist als Altstadt geprüft, von Claude noch nicht gegengelesen.
+- Die drei neuen Dateien enthalten zusammen 376 Einträge. Die unabhängige Quellen- und Leseprüfung sowie eine Übernahme in die Datenbank liegen bei Claude. Bei den älteren Bussen in Dakar fehlt eine aktuelle Bestandszahl. Fortbestand vor der Verwendung nachprüfen. Bei Vancouver, Sansibar-Stadt und Melbourne scheiterten einzelne erneute Direktabrufe, die einschlägigen Textstellen waren im Suchindex nachlesbar.
+
+Die alte Probe und das gemeinsame Register blieben unverändert. Keine App-Änderung, kein Build und kein eigener Merge.
