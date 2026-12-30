@@ -1,0 +1,433 @@
+{
+ "schema": "albumist-merkmale/1",
+ "stand": "2026-12-30",
+ "eintraege": [
+  {
+   "id": "ma-chefchaouen-altstadt-wand-blau",
+   "gebiet": {
+    "stufe": "viertel",
+    "land": "MA",
+    "name": "Chefchaouen, Altstadt",
+    "kreis": [
+     -5.262,
+     35.169,
+     420
+    ]
+   },
+   "art": "wand.farbe",
+   "werte": [
+    {
+     "farbe": "#8FA9D6",
+     "farbe_von": "gemessen",
+     "anteil": 0.35
+    },
+    {
+     "farbe": "#B9C7E0",
+     "farbe_von": "gemessen",
+     "anteil": 0.23
+    },
+    {
+     "farbe": "#E9E6DF",
+     "farbe_von": "gemessen",
+     "anteil": 0.27
+    },
+    {
+     "farbe": "#B8B4AC",
+     "farbe_von": "gemessen",
+     "anteil": 0.1
+    },
+    {
+     "farbe": "#C9A777",
+     "farbe_von": "gemessen",
+     "anteil": 0.05
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "zahl": 1.0,
+    "wo": "wand",
+    "karte": "blau_satellit"
+   },
+   "wann": null,
+   "sicher": 1,
+   "beleg": [
+    {
+     "quelle": "Sentinel-2 (where) and one free photo by Oleg Kosterin (which colours)",
+     "gelesen": "2026-12-30",
+     "sagt": "The seven bluest of 178 densely built spots of the region lie in this old town; 58 % of the walls in the photo are bluish, partly from sky light.",
+     "lizenz": "Copernicus, CC BY 4.0"
+    }
+   ],
+   "satz": "In der Altstadt sind die meisten Wände hellblau bis kräftig blau, dazwischen stehen weiße.",
+   "stand": "EXAMPLE of the form: hex values are placeholders until the palette is measured on several photos"
+  },
+  {
+   "id": "gr-kykladen-wand-weiss",
+   "gebiet": {
+    "stufe": "region",
+    "land": "GR",
+    "name": "Kykladen",
+    "wikidata": "Q173614",
+    "kreis": [
+     25.15,
+     37.05,
+     95000
+    ]
+   },
+   "art": "wand.farbe",
+   "werte": [
+    {
+     "farbe": "#F2F1EC",
+     "farbe_von": "geschaetzt",
+     "anteil": 0.9
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "fast_alle",
+    "wo": "wand"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Greek Reporter",
+     "adresse": "https://greekreporter.com/2026/05/09/why-greek-island-houses-blue-white/",
+     "gelesen": "2026-12-30",
+     "sagt": "White houses were ordered in 1938 and again by a law of 1974.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Fast alle Häuser sind weiß gekalkt."
+  },
+  {
+   "id": "gr-kykladen-laeden-blau",
+   "gebiet": {
+    "stufe": "region",
+    "land": "GR",
+    "name": "Kykladen",
+    "wikidata": "Q173614",
+    "kreis": [
+     25.15,
+     37.05,
+     95000
+    ]
+   },
+   "art": "fenster.laeden",
+   "werte": [
+    {
+     "farbe": "#2F6DB5",
+     "farbe_von": "geschaetzt",
+     "anteil": 0.6
+    },
+    {
+     "farbe": "#3F7A5A",
+     "farbe_von": "geschaetzt",
+     "anteil": 0.1
+    },
+    {
+     "farbe": "#8C3B32",
+     "farbe_von": "geschaetzt",
+     "anteil": 0.1
+    },
+    {
+     "farbe": "#7A5537",
+     "farbe_von": "geschaetzt",
+     "anteil": 0.2
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "die_meisten",
+    "wo": "wand"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Greek Reporter",
+     "adresse": "https://greekreporter.com/2026/05/09/why-greek-island-houses-blue-white/",
+     "gelesen": "2026-12-30",
+     "sagt": "Blue is the most common colour of doors and shutters; red, green and brown occur too.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Türen und Fensterläden sind meistens blau, manche grün, rot oder braun."
+  },
+  {
+   "id": "us-new-york-taxi-gelb",
+   "gebiet": {
+    "stufe": "ort",
+    "land": "US",
+    "name": "New York",
+    "wikidata": "Q60",
+    "kreis": [
+     -73.97,
+     40.75,
+     25000
+    ]
+   },
+   "art": "verkehr.taxi",
+   "werte": [
+    {
+     "form": "limousine",
+     "farbe": "#F0B323",
+     "farbe_von": "geschaetzt",
+     "anteil": 1.0
+    }
+   ],
+   "menge": {
+    "je": "gesamt",
+    "zahl": 13587,
+    "wo": "fahrbahn"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "NYC Taxi and Limousine Commission",
+     "adresse": "https://www.nyc.gov/site/tlc/businesses/yellow-cab.page",
+     "gelesen": "2026-12-30",
+     "sagt": "By law there are 13,587 of these taxis.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Überall fahren gelbe Taxis."
+  },
+  {
+   "id": "gb-telefonzelle-rot",
+   "gebiet": {
+    "stufe": "land",
+    "land": "GB"
+   },
+   "art": "strasse.telefonzelle",
+   "werte": [
+    {
+     "form": "K6, 2.51 m hoch",
+     "farbe": "#94272C",
+     "farbe_von": "norm",
+     "anteil": 1.0,
+     "norm": "BS 381C 539 Currant Red, hex approximate"
+    }
+   ],
+   "menge": {
+    "je": "gesamt",
+    "zahl": 8000,
+    "wo": "gehweg"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Wikipedia, K6 telephone box",
+     "adresse": "https://en.wikipedia.org/wiki/K6_telephone_box",
+     "gelesen": "2026-12-30",
+     "sagt": "About 8,000 were still in service in January 2020; the red is BS 381C 539; the K6 is 2.51 m tall.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Rote Telefonzellen stehen einzeln am Gehweg."
+  },
+  {
+   "id": "it-venedig-boot-gondel",
+   "gebiet": {
+    "stufe": "ort",
+    "land": "IT",
+    "name": "Venedig",
+    "wikidata": "Q641",
+    "kreis": [
+     12.335,
+     45.436,
+     2600
+    ]
+   },
+   "art": "wasser.boot",
+   "werte": [
+    {
+     "form": "gondel, 11 x 1.6 m",
+     "farbe": "#141416",
+     "farbe_von": "geschaetzt",
+     "anteil": 1.0
+    }
+   ],
+   "menge": {
+    "je": "gesamt",
+    "zahl": 400,
+    "wo": "wasser"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Wikipedia, Gondola",
+     "adresse": "https://en.wikipedia.org/wiki/Gondola",
+     "gelesen": "2026-12-30",
+     "sagt": "Around four hundred are in service; up to 11 m long, 1.6 m wide, black by custom since an old law.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Schwarze Gondeln liegen an den Kanälen."
+  },
+  {
+   "id": "it-val-d-orcia-zypressen",
+   "gebiet": {
+    "stufe": "region",
+    "land": "IT",
+    "name": "Val d'Orcia",
+    "wikidata": "Q671159",
+    "kreis": [
+     11.62,
+     43.06,
+     17000
+    ]
+   },
+   "art": "land.allee",
+   "werte": [
+    {
+     "form": "zypresse",
+     "anteil": 1.0
+    }
+   ],
+   "menge": {
+    "je": "km_strasse",
+    "klasse": "einige",
+    "wo": "feldrand"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "UNESCO World Heritage Centre",
+     "adresse": "https://whc.unesco.org/en/list/1026",
+     "gelesen": "2026-12-30",
+     "sagt": "Groups and avenues of cypresses mark settlements and routes.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Zypressen stehen in Reihen an Wegen und in Gruppen bei den Höfen."
+  },
+  {
+   "id": "nl-windmuehle",
+   "gebiet": {
+    "stufe": "land",
+    "land": "NL"
+   },
+   "art": "bau.windmuehle",
+   "werte": [
+    {
+     "form": "hollaenderwindmuehle",
+     "anteil": 1.0
+    }
+   ],
+   "menge": {
+    "je": "gesamt",
+    "zahl": 1200,
+    "wo": "feld"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "NOS, Verein De Hollandsche Molen",
+     "adresse": "https://nos.nl/l/2514967",
+     "gelesen": "2026-12-30",
+     "sagt": "There are still 1,200 historic mills in the country.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Alte Windmühlen stehen im flachen Land; ihre genauen Plätze kennt die Karte."
+  },
+  {
+   "id": "se-wand-falunrot",
+   "gebiet": {
+    "stufe": "land",
+    "land": "SE"
+   },
+   "art": "wand.farbe",
+   "werte": [
+    {
+     "farbe": "#801818",
+     "farbe_von": "norm",
+     "stoff": "holz",
+     "anteil": 0.5
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "viele",
+    "wo": "wand",
+    "nur": {
+     "gegend": "laendlich",
+     "stockwerke_bis": 2
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Wikipedia, Falun red",
+     "adresse": "https://en.wikipedia.org/wiki/Falun_red",
+     "gelesen": "2026-12-30",
+     "sagt": "Traditional paint for wooden walls, today mostly in the countryside; hex 801818.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Auf dem Land sind viele Holzhäuser dunkelrot gestrichen."
+  },
+  {
+   "id": "fr-elsass-wand-fachwerk",
+   "gebiet": {
+    "stufe": "region",
+    "land": "FR",
+    "name": "Elsass",
+    "wikidata": "Q1142",
+    "kreis": [
+     7.55,
+     48.32,
+     95000
+    ]
+   },
+   "art": "wand.stoff",
+   "werte": [
+    {
+     "stoff": "fachwerk",
+     "farbe": "#E6D6B8",
+     "farbe_von": "geschaetzt",
+     "anteil": 0.5
+    },
+    {
+     "stoff": "fachwerk",
+     "farbe": "#D9B98C",
+     "farbe_von": "geschaetzt",
+     "anteil": 0.3
+    },
+    {
+     "stoff": "fachwerk",
+     "farbe": "#DDB4A0",
+     "farbe_von": "geschaetzt",
+     "anteil": 0.2
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "viele",
+    "wo": "wand",
+    "nur": {
+     "gegend": "alter_ortskern"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Ministère de la Culture, UDAP Alsace",
+     "adresse": "https://www.culture.gouv.fr/de/mc/content/download/80686/file/fiche_patrimoine_UDAP_Alsace%20-%20La%20fa%C3%A7ade.pdf?version=2",
+     "gelesen": "2026-12-30",
+     "sagt": "Timber framing with lime plaster in light beige, ochre or pinkish tones, sandstone base, flat red tiles.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "In den alten Ortskernen stehen Fachwerkhäuser mit hellem, ockerfarbenem oder rosigem Putz."
+  }
+ ]
+}
