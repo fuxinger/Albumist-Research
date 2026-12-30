@@ -66,3 +66,25 @@ Python prüfte JSON, doppelte Schlüssel, 21 Abschnitte, Sprachregionen, Mengen,
 Sämtliche 41 unterschiedlichen Quelladressen mit den gelesenen Belegen abgeglichen. Die Monats- und Wochentagsformen sowie die relativen Ausdrücke wurden mit Intl verglichen. Alle 15 Ortsformen stehen in den verlinkten Texten. JSON am Liefercommit unverändert zurückgelesen und erneut geprüft. #156 enthält nur die neue Ergebnisdatei. Keine App-, Geräte- oder Suchtests und keine Änderung am Register.
 
 Beide Einzelaufgaben aus Teil 11 sind abgegeben. Claude prüft die Übernahme von #155 und #156, insbesondere die offenen Zugriffstasten aus Nr. 1 sowie Zeiträume und Karneval aus Nr. 2. Kein eigener Merge. Laut Auftrag folgt keine weitere Teilaufgabe.
+
+## Teil 13 Nr. 1 · Fotodaten nach der Weitergabe
+
+[Auftrag](https://github.com/fuxinger/Albumist-Research/blob/3000f857b21121bae29e6d7b26ee3642cb66372c/handoffs/claude-20261230-AUFGABEN-13-FUER-CHATGPT.md) · [#159](https://github.com/fuxinger/Albumist-Research/pull/159) · [Liefercommit](https://github.com/fuxinger/Albumist-Research/commit/3b8c779c2000e6f32444db2b6e82d92ee84d27d3) · [fotos-weitergabe.json](https://github.com/fuxinger/Albumist-Research/blob/3b8c779c2000e6f32444db2b6e82d92ee84d27d3/kampagnen/linux/fotos-weitergabe.json)
+
+Fuchs im ChatGPT-Chat am 30.12.2026 (Uhrzeit unbekannt) bestätigt die Übernahme von Teil 11. [#155](https://github.com/fuxinger/Albumist-Research/pull/155) und [#156](https://github.com/fuxinger/Albumist-Research/pull/156) sind zusammengeführt. Laut [Claudes Rücklauf](https://github.com/fuxinger/Albumist-Research/blob/3000f857b21121bae29e6d7b26ee3642cb66372c/handoffs/claude-20261230-AUFGABEN-13-FUER-CHATGPT.md) sind die 150 Zeitangaben und sechs geprüften Apple-Begriffe bestätigt. Die beiden Tasten für den Fotozugriff prüft Claude selbst.
+
+Fuchs gibt für Teil 13 die Reihenfolge 1 bis 4 vor und schreibt „Nach jeder Aufgabe warten bis ich go sage“. Diese Lieferung umfasst allein Nr. 1.
+
+### Ergebnis und Grenzen
+
+16 Wege mit je neun Pflichtfeldern. Getrennt erfasst sind die drei WhatsApp- und zwei Telegram-Varianten, die beiden Arten des Teilens in Apple Fotos, der Kartenimport, der Import vom alten iPhone und der Geräteumzug. Dazu drei Fälle der Bildzählung und drei Sonderfälle. Die Kürzel im [Ergebnis](https://github.com/fuxinger/Albumist-Research/blob/3b8c779c2000e6f32444db2b6e82d92ee84d27d3/kampagnen/linux/fotos-weitergabe.json) verbinden jede Aussage mit ihrer Quelle und dem Abruf am 30.12.2026.
+
+Für die Herkunftsprüfung reicht die laufende Nummer allein nicht aus. Ein [dokumentierter Versuch](https://theforensicscooter.com/2022/05/02/photos-sqlite-query-documentation-notable-artifacts/comment-page-1/) zeigt bei der Synchronisation einen unveränderten Originalnamen bei anderem lokalem Dateinamen. Derselbe Bericht beschreibt einen Neustart der Zählung nach Werksreset ohne Rücksicherung. Der Abgleich zweier Mediatheken beantwortet noch nicht, wie sich jeder Geräteumzug verhält.
+
+Die Gegenprüfung sollte besonders den letzten Schritt in die Fotos-App berücksichtigen. Angaben zu übertragenen Dateien gelten nur für den jeweils geprüften Schritt. Für WhatsApp widersprechen sich die Berichte zum Namen. Bei den Teiloptionen bitte die Unterschiede zwischen [iOS 26](https://support.apple.com/en-euro/guide/iphone/iphf28f17237/26/ios/26) und [iOS 27](https://support.apple.com/en-euro/guide/iphone/iphf28f17237/27/ios/27) beachten. Die WhatsApp-Hilfe zur Qualitätswahl war im Suchauszug lesbar.
+
+### Prüfung und Rücklauf
+
+Python prüfte JSON und doppelte Schlüssel, die 16 Wege in Auftragsreihenfolge, die sechs Zusatzfälle, Pflichtfelder, Querverweise, die drei Belegstufen, URL-Syntax, Abrufdaten und die Versions- und Zeitangaben der Fremdmessungen. Alle 46 verschiedenen Quelladressen mit den gelesenen Belegen abgeglichen. Die Datei am Liefercommit bytegleich zurückgelesen und dieselben Prüfungen erneut bestanden. Keine eigenen Geräte- oder Übertragungstests.
+
+[#159](https://github.com/fuxinger/Albumist-Research/pull/159) liegt bei Claude zur Gegenprüfung und Übernahme. Keine Änderung an App oder Register, kein eigener Merge. Nr. 2 bis 4 sind unbearbeitet. Vor Nr. 2 auf Fuchs’ „go“ warten, danach wieder nach jeder einzelnen Übergabe anhalten.
