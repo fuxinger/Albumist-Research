@@ -1,0 +1,24 @@
+{
+  "id": "K26",
+  "fall": "„Nein“, später eine echte Reise: Die Reise zählt, die losen Fotos davor nicht.",
+  "heimatland": "DE",
+  "ja": [],
+  "nein": ["PL"],
+  "fotos": [
+    {"id": "f01", "reise": "", "ort": "Kielce", "land": "PL", "zeit": "2021-07-03T11:34:09.287+02:00", "breite": 50.87, "laenge": 20.628, "px": [4032, 3024], "art": "bild", "herausgenommen": false},
+    {"id": "f02", "reise": "", "ort": "Kielce", "land": "PL", "zeit": "2021-07-03T17:55:42.560+02:00", "breite": 50.8718, "laenge": 20.6294, "px": [4032, 3024], "art": "bild", "herausgenommen": false},
+    {"id": "f03", "reise": "A", "ort": "Częstochowa", "land": "PL", "zeit": "2023-06-12T10:05:12.317+02:00", "breite": 50.8092, "laenge": 19.1186, "px": [4032, 3024], "art": "bild", "herausgenommen": false},
+    {"id": "f04", "reise": "A", "ort": "Częstochowa", "land": "PL", "zeit": "2023-06-12T12:41:55.082+02:00", "breite": 50.8101, "laenge": 19.1193, "px": [4032, 3024], "art": "bild", "herausgenommen": false},
+    {"id": "f05", "reise": "A", "ort": "Częstochowa", "land": "PL", "zeit": "2023-06-12T17:20:31.644+02:00", "breite": 50.811, "laenge": 19.12, "px": [4032, 3024], "art": "bild", "herausgenommen": false},
+    {"id": "f06", "reise": "A", "ort": "Częstochowa", "land": "PL", "zeit": "2023-06-13T09:48:07.901+02:00", "breite": 50.8119, "laenge": 19.1207, "px": [4032, 3024], "art": "bild", "herausgenommen": false},
+    {"id": "f07", "reise": "A", "ort": "Częstochowa", "land": "PL", "zeit": "2023-06-13T13:15:40.256+02:00", "breite": 50.8128, "laenge": 19.1214, "px": [4032, 3024], "art": "bild", "herausgenommen": false},
+    {"id": "f08", "reise": "A", "ort": "Częstochowa", "land": "PL", "zeit": "2023-06-13T18:02:23.518+02:00", "breite": 50.8137, "laenge": 19.1221, "px": [4032, 3024], "art": "bild", "herausgenommen": false}
+  ],
+  "soll": {
+    "laender": {
+      "PL": {"erster_tag": "2023-06-12", "fotos": 6, "reisen": ["A"]}
+    },
+    "staedte": {"A": {"Częstochowa": 6}},
+    "gefragt": {}
+  }
+}
