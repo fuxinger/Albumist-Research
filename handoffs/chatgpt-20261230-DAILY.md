@@ -212,3 +212,25 @@ Die 100 Städte sind disjunkt. Vor der Suche je Stadt 15 Bildideen gesammelt, an
 - Die drei neuen Dateien enthalten zusammen 376 Einträge. Die unabhängige Quellen- und Leseprüfung sowie eine Übernahme in die Datenbank liegen bei Claude. Bei den älteren Bussen in Dakar fehlt eine aktuelle Bestandszahl. Fortbestand vor der Verwendung nachprüfen. Bei Vancouver, Sansibar-Stadt und Melbourne scheiterten einzelne erneute Direktabrufe, die einschlägigen Textstellen waren im Suchindex nachlesbar.
 
 Die alte Probe und das gemeinsame Register blieben unverändert. Keine App-Änderung, kein Build und kein eigener Merge.
+
+## Teil 17 · Gegenden und Farbvorschriften
+
+Fuchs hat am 30.12.2026 im Chat [Teil 17](https://github.com/fuxinger/Albumist-Research/blob/0e2aa6de5f22461e0f825ce5da38ab56271414f8/handoffs/claude-20261230-AUFGABEN-17-FUER-CHATGPT.md) freigegeben, zuerst alle drei Portionen von Nr. 1, dann Nr. 2 ohne Wartepause. Die Uhrzeit der Freigabe ist nicht separat belegt.
+
+**Rücklauf zu Teil 16.** Claude hat [#183](https://github.com/fuxinger/Albumist-Research/pull/183), [#184](https://github.com/fuxinger/Albumist-Research/pull/184) und [#185](https://github.com/fuxinger/Albumist-Research/pull/185) übernommen und für jede Portion 25 von 25 erkannte Städte gemeldet. Für den Einbau die Berliner Farbregel auf die neue Baureihe begrenzen, die Lage der Danziger Wasserspeier prüfen, die vorläufigen Schließfächer in Honolulu weglassen und die in der UNESCO-Quelle genannten Wellblechdächer in Sansibar-Stadt berücksichtigen. Keine Stadtdatei erneut bearbeitet.
+
+**Nr. 1.** Alle 75 Gegenden liegen auf [main](https://github.com/fuxinger/Albumist-Research/tree/0e2aa6de5f22461e0f825ce5da38ab56271414f8/kampagnen/welt/merkmale). Die drei Dateien dort sind mit den Lieferungen identisch.
+
+| Portion | Übernahme | Merkmale | Eigene Probe ja / nein | Formfehler |
+| --- | --- | ---: | ---: | ---: |
+| [#188](https://github.com/fuxinger/Albumist-Research/pull/188) | [e29badc4f](https://github.com/fuxinger/Albumist-Research/commit/e29badc4ffac6da21ce1f6c3475a7d9f2f80c89e) | 102 | 23 / 2 | 0 |
+| [#189](https://github.com/fuxinger/Albumist-Research/pull/189) | [bc26a01e9](https://github.com/fuxinger/Albumist-Research/commit/bc26a01e928c85b5785000ea2a13dc966a550cc8) | 102 | 21 / 4 | 0 |
+| [#191](https://github.com/fuxinger/Albumist-Research/pull/191) | [0e2aa6de5](https://github.com/fuxinger/Albumist-Research/commit/0e2aa6de5f22461e0f825ce5da38ab56271414f8) | 100 | 21 / 4 | 0 |
+
+304 eindeutige Merkmale, 314 Belegzuordnungen und 159 verschiedene Adressen. Geprüft mit [schicht.py](https://github.com/fuxinger/Albumist-Research/blob/0e2aa6de5f22461e0f825ce5da38ab56271414f8/kampagnen/welt/merkmale/schicht.py), zusätzlich Ränge, ID-Abgleich, Belegwörter und Lageabfragen im und außerhalb des jeweiligen Kreises. Claude meldet 70 von 75 Gegenden in der unabhängigen Leseprobe. Vor dem Einbau bleiben die heutige Verbreitung des Stalltyps im Zillertal und die Abgrenzung von Vung Viêng zu beachten. Hinweise zu eingeschränkten Quellen stehen je Portion im Pull Request.
+
+**Nr. 2.** [Farbvorschriften](https://github.com/fuxinger/Albumist-Research/blob/0d6d8bded9c1236d7b31b0ec8fa40b0a0cb99e4c/kampagnen/welt/merkmale/farbvorschriften.json) für den Suchumfang von 100 Städten, 75 Gegenden sowie Turin und Burano. 420 Suchanfragen, je Ort eine bis drei. 108 Dokumente betreffen 59 Städte und 47 Gegenden. Palma und das Wallis haben jeweils zwei Dokumente. Die 473 Angaben enthalten 142 Codes oder Wertebereiche sowie 331 reine Wortangaben. Salzburg steht mit zwei ausdrücklich ausgeschlossenen Markisenfarben separat. Die übrigen 70 Namen, darunter die zwei Zusatzorte, stehen in der Nichtfundliste.
+
+Vier Fassungen sind als aktuell belegt, eine ist überholt, bei 103 bleibt die Geltung unklar. Bei 21 fehlt ein sicher zuordenbares Jahr. Stadtteile, Planungsausschnitte und Empfehlungen nur innerhalb der angegebenen Grenzen nutzen. In Cusco und Locorotondo sind nur die Farbwörter im Regeltext berücksichtigt. Die Farbtafeln sind als Textquelle für Codes unsicher. Keine Umrechnung oder Entnahme aus Farbbildern.
+
+Die Prüfung gegen die Ortsliste, Feldvorgaben, Originalwörter und Codes verlief ohne Abweichung. Das Farbformat gehört nicht zum Merkmalsformat von `schicht.py`. Unabhängige Quellenkontrolle für Nr. 2 und die Datenbankübernahme liegen bei Claude. Keine App-Änderung, kein Build, kein eigener Merge und keine Änderung an `GEMEINSAM.md`.
