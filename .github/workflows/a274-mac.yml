@@ -1,0 +1,141 @@
+name: A274 Mac
+
+# A274 (Fuchs 30.12.2026, E30-229): Apples Bildvergleich auf einem Mac über öffentlich verfügbare Bilder (dieselben wie A227), um zu messen, ob er
+# denselben Raum an einem anderen Tag wiedererkennt. Zuerst wartet ein kostenloser Linux-Rechner, bis die App keinen Mac braucht. Auftrag und Ergebnis
+# sind verschlüsselt, die Bilder lädt der Mac selbst und verschwindet mit ihnen. Im Log stehen nur Zahlen.
+on:
+  push:
+    branches: ['claude/project-thread-j6wop5']
+    paths: ['research/a274/auftrag.json']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: a274-mac
+  cancel-in-progress: false
+
+jobs:
+  auftrag:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      schloss: ${{ steps.lesen.outputs.schloss }}
+      ende: ${{ steps.lesen.outputs.ende }}
+      vorrang: ${{ steps.lesen.outputs.vorrang }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: lesen
+        run: |
+          python3 -c 'import json; a=json.load(open("research/a274/auftrag.json")); [print(k+"="+a[k]) for k in ("schloss","ende","vorrang")]' >> "$GITHUB_OUTPUT"
+  frei:
+    needs: auftrag
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    outputs:
+      frei: ${{ steps.warten.outputs.frei }}
+    steps:
+      - id: warten
+        name: Warten, bis die App keinen Mac braucht
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ENDE: ${{ needs.auftrag.outputs.ende }}
+          VORRANG: ${{ needs.auftrag.outputs.vorrang }}
+        run: |
+          # frei = zweimal hintereinander wartet kein Mac-Auftrag der App, laufen höchstens zwei von fünf Macs und lädt kein Build hoch. Fehler
+          # gelten als belegt. Ein wartender Kurzbeweis (mac-proof.yml) hält nicht auf, ein laufender zählt mit. Nach ENDE (UTC) kein Mac mehr.
+          # Mit VORRANG zählen nur ein voller Lauf eines Pull Requests auf „Ready“, der noch auf einen Mac wartet, und ein Build mit Mac.
+          app=repos/fuxinger/albumist-ios/actions/runs
+          zaehle() {
+            for s in queued in_progress; do
+              liste=$(gh api "$app?status=$s&per_page=50" -q '.workflow_runs[] | "\(.id) \(.path)"') || { echo fehler; continue; }
+              while read -r r pfad; do
+                [ -n "$r" ] || continue
+                offen=$(gh api "$app/$r/jobs?per_page=100" -q '.jobs[] | select(.status != "completed") | select(.labels | join(",") | test("xcode|macos")) | .status') || { echo fehler; continue; }
+                case "$pfad" in
+                  */mac-proof.yml*) offen=$(grep '^in_progress$' <<< "$offen" || true) ;;
+                  */testflight*.yml*) echo build ;;
+                esac
+                echo "$offen"
+              done <<< "$liste"
+            done
+          }
+          vorrang() {
+            for s in queued in_progress; do
+              liste=$(gh api "$app?status=$s&per_page=50" -q '.workflow_runs[] | "\(.id) \(.path) \(.pull_requests[0].number // 0)"') || { echo fehler; continue; }
+              while read -r r pfad pr; do
+                [ -n "$r" ] || continue
+                offen=$(gh api "$app/$r/jobs?per_page=100" -q '.jobs[] | select(.status != "completed") | select(.labels | join(",") | test("xcode|macos")) | .status') || { echo fehler; continue; }
+                [ -n "$offen" ] || continue
+                grep '^in_progress$' <<< "$offen" || true
+                case "$pfad" in
+                  */testflight*.yml*) echo build ;;
+                  */ui.yml*)
+                    grep -qv '^in_progress$' <<< "$offen" || continue   # hat seine Macs schon
+                    entwurf=$([ "$pr" = 0 ] && echo false || gh api "${app%/actions/runs}/pulls/$pr" -q .draft) || entwurf=fehler
+                    [ "$entwurf" = true ] || echo voll ;;
+                esac
+              done <<< "$liste"
+            done
+          }
+          ruhig=0
+          while true; do
+            if [[ "$(date -u +%FT%H:%M)" > "$ENDE" ]]; then echo "Zeit um"; echo "frei=nein" >> "$GITHUB_OUTPUT"; exit 0; fi
+            if [ "$VORRANG" = ja ]; then z=$(vorrang 2>&1); hoechstens=4; else z=$(zaehle 2>&1); hoechstens=2; fi
+            wartet=$(grep -cv '^in_progress$\|^$' <<< "$z" || true); laeuft=$(grep -c '^in_progress$' <<< "$z" || true)
+            if [ "$wartet" = 0 ] && [ "$laeuft" -le "$hoechstens" ]; then ruhig=$((ruhig + 1)); else ruhig=0; fi
+            echo "$(date -u +%T) wartet $wartet, läuft $laeuft, ruhig $ruhig"
+            [ "$ruhig" -lt 2 ] || break
+            if [ "$ruhig" = 1 ]; then sleep 90; else sleep 300; fi
+          done
+          echo "frei=ja" >> "$GITHUB_OUTPUT"
+  apple:
+    needs: [auftrag, frei]
+    if: ${{ needs.frei.outputs.frei == 'ja' }}
+    runs-on: xcode-27
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: a274-schloss
+          key: ${{ needs.auftrag.outputs.schloss }}
+          fail-on-cache-miss: true
+      - name: Werkzeug bauen
+        working-directory: research/a274
+        run: |
+          printf probe | openssl pkeyutl -encrypt -pubin -inkey schluessel-oeffentlich.txt -pkeyopt rsa_padding_mode:oaep -out /dev/null
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_27.*.app | sort -V | tail -1)"
+          sw_vers; sysctl -n machdep.cpu.brand_string hw.ncpu; xcrun swift --version 2>&1 | head -1
+          xcrun swiftc -O -parse-as-library -swift-version 6 -target arm64-apple-macosx26.0 mac_abdruck.swift -o "$RUNNER_TEMP/mac_abdruck"
+      - name: Auftrag öffnen und Bilder laden
+        working-directory: research/a274
+        run: |
+          openssl pkeyutl -decrypt -inkey ../../a274-schloss/geheim.pem -pkeyopt rsa_padding_mode:oaep -in auftrag.key.enc -out "$RUNNER_TEMP/k"
+          read -r K IV < "$RUNNER_TEMP/k" || [ -n "$IV" ]
+          openssl enc -d -aes-256-cbc -K "$K" -iv "$IV" -in auftrag.enc -out "$RUNNER_TEMP/auftrag.json"
+          rm -rf ../../a274-schloss "$RUNNER_TEMP/k"
+          export SSL_CERT_FILE=/etc/ssl/cert.pem
+          python3 auswahl_laden.py "$RUNNER_TEMP/auftrag.json" "$RUNNER_TEMP/bilder"
+      - name: Abdrücke
+        run: |
+          cd "$RUNNER_TEMP"; mkdir -p erg zu
+          ./mac_abdruck bilder erg/abdruck.bin 3
+      - name: Ergebnis verschlüsseln
+        run: |
+          K=$(openssl rand -hex 32); IV=$(openssl rand -hex 16)
+          tar -C "$RUNNER_TEMP/erg" -cf - . | openssl enc -aes-256-cbc -K "$K" -iv "$IV" -out "$RUNNER_TEMP/zu/antworten.enc"
+          printf '%s %s' "$K" "$IV" | openssl pkeyutl -encrypt -pubin -inkey research/a274/schluessel-oeffentlich.txt -pkeyopt rsa_padding_mode:oaep -out "$RUNNER_TEMP/zu/key.enc"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: a274-abdruck
+          path: ${{ runner.temp }}/zu
+          retention-days: 7
+          if-no-files-found: error
