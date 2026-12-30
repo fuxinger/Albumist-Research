@@ -1,0 +1,3478 @@
+{
+  "abruf": "2026-12-30",
+  "auftrag": "https://github.com/fuxinger/Albumist-Research/blob/53757c11598ea51104efab06982d59567288346d/handoffs/claude-20261230-AUFGABEN-14-FUER-CHATGPT.md",
+  "vorlage": "https://github.com/fuxinger/Albumist-Research/blob/53757c11598ea51104efab06982d59567288346d/kampagnen/film/wahrzeichen.json",
+  "methode": {
+    "auswahl": "Pro Halt ein redaktionelles Filmmotiv mit vollständiger Geometrie wie in Teil 13. Auftrag, Erkennbarkeit der Silhouette und dokumentierte Perspektive geben den Ausschlag. Die beiden Ranglisten bleiben separat. Die Auswahl ist kein Gesamturteil über die Bekanntheit.",
+    "vergleich": "vergleich und weitere_vergleiche ergänzen das Filmmotiv. Alle Kandidaten nehmen an beiden Zählungen teil. wikipedia und commons nennen jeweils sämtliche Ersten. uneins ist wahr, wenn sich die beiden Spitzenmengen nicht überschneiden. Ein geteilter erster Platz bleibt sichtbar. Ein Ortsbild, eine Bauform und ein Einzelbau können verschieden weit gefasst sein.",
+    "quellen": "Das Abrufdatum gilt für alle Links. quelle belegt Kennung, P625 und Sprachzahl im Abschnitt Wikipedia. commons_kategorie ist der direkte Zählbeleg. Bei Sylt führt der Wikidata-Link für List West zum laufenden Eintrag. H für die beiden unmittelbar abgelesenen Zähler, B für die Orts- und Fotodaten. Redaktionelle Namen und Auswahl, keine Fotos übernommen.",
+    "stufen": {
+      "H": "Herausgeber, Betreiber oder zuständige Stelle macht die Angabe zum eigenen Objekt.",
+      "G": "Veröffentlichte Messung mit Zeitpunkt. Die Messkampagne steht im Eintrag.",
+      "B": "Nur berichtet oder in einer Datenbank eingetragen. Keine hier nachgewiesene Primärmessung.",
+      "zuordnung": "Die Stufen der Höhen stehen bei den Motiven. Koordinaten und Bildrichtungen haben Stufe B. Die Winkel und Entfernungen sind eigene Rechnungen."
+    },
+    "hoehe": "Meter. Boden umfasst Fallhöhen und den Höhenunterschied ab dem Fuß eines Objekts, Meer meint die Höhenlage, Wasser den Abstand zur Wasseroberfläche. Bei Ensembles ist der konkret belegte Teil angegeben. Er kann vom P625-Punkt abweichen. Werte für den Kontext und Extremwerte sind keine Kamerahöhen. null bedeutet fehlender Beleg. Fußangaben mit 0,3048 umgerechnet.",
+    "standpunkt": "Camera location auf der verlinkten Commons-Dateiseite, aus Grad, Minuten und Sekunden in Dezimalgrad übertragen. Süd und West negativ. Die Lagebezeichnungen sind redaktionell. Ziel ist P625, auch bei ausgedehnten Gebieten. Kein Sichttest, keine Aussage über Zugang, Flughöhe oder Häufigkeit. Bei Rio steht der bisherige Nahpunkt in standpunkt und der zusätzliche Luftblick in standpunkt_2. Die Beschreibung der Luftaufnahme belegt das Motiv.",
+    "richtung": "richtung_grad ist der Anfangsazimut vom Standpunkt zum Ziel auf WGS84, im Uhrzeigersinn ab geografisch Nord in [0, 360). entfernung_m ist die geodätische Strecke. Berechnung mit PROJ geod_inverse, a = 6378137 m und 1/f = 298,257223563. Unabhängig mit dem inversen Verfahren nach Vincenty geprüft. Winkel auf 0,001° gerundet, Entfernungen auf 0,1 m. Die Stellen dienen der Nachrechnung.",
+    "abweichung": "bildrichtung_grad ist das veröffentlichte Heading der Aufnahme. abweichung_grad ist der Betrag des kürzesten Winkelabstands zur berechneten Richtung, min(|a − b|, 360° − |a − b|), vor dem Runden berechnet. Beide Felder sind null, wenn kein Wert belegt ist. Bildmitte, Aufnahmerichtung und Zielpunkt können auseinanderliegen. Magnetische Korrekturen sind nicht unterstellt.",
+    "gegenrechnung": "kugel_grad ist der Anfangskurs auf der Kugel mit denselben Koordinaten. abweichung_kugel_grad vergleicht ihn nach derselben Regel mit WGS84. Dieser Modellvergleich ist für alle Orte möglich und getrennt vom Fotovergleich ausgewiesen.",
+    "links": {
+      "wikidata": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+      "bildrichtung": "https://commons.wikimedia.org/wiki/Template:Location/attribute_documentation",
+      "wgs84": "https://proj.org/en/stable/geodesic.html",
+      "vincenty": "https://www.movable-type.co.uk/scripts/latlong-vincenty.html",
+      "kugel": "https://www.movable-type.co.uk/scripts/latlong.html"
+    },
+    "zaehlweise": "Sprachen laut Abschnitt Wikipedia des verlinkten Wikidata-Objekts, ohne Schwesterprojekte. commons_dateien zählt direkt zugeordnete Dateien laut Gesamtzahl der verlinkten Commons-Kategorie, einschließlich weiterer Seiten, ohne Unterkategorien. Eine leere direkte Kategorie kann viele Unterkategorien enthalten. Die Organisation der Kategorien beeinflusst das Ergebnis. Abruf ist kein einheitlicher historischer Stichtag der zugrunde liegenden Daten."
+  },
+  "zaehlung": {
+    "orte": 65,
+    "kandidaten": 139,
+    "standpunkte": 66,
+    "mit_bildrichtung": 33,
+    "ohne_gemeinsamen_ersten": 20,
+    "mit_geteiltem_ersten": 5,
+    "hoehe_offen": 1
+  },
+  "orte": [
+    {
+      "ort": "Bergen",
+      "wahrzeichen": [
+        {
+          "name": "Bryggen",
+          "wikidata": "Q153430",
+          "wikipedia_sprachen": 45,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q153430&oldid=2588762018",
+          "commons_dateien": 370,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Bryggen,_Bergen",
+          "lat": 60.3975,
+          "lon": 5.3233333,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q153430&oldid=2588762018",
+          "hoehe_m": null,
+          "bezug": null,
+          "hoehenpunkt": "Keine belastbare einheitliche Höhe für die Häuserfront gefunden",
+          "hoehe_stufe": null,
+          "hoehenquelle": null,
+          "geprueft_hoehe": "https://www.wikidata.org/w/index.php?title=Q153430&oldid=2588762018",
+          "standpunkt": {
+            "name": "Fotopunkt südwestlich des Ziels",
+            "lat": 60.3956917,
+            "lon": 5.3208306,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3APanorama_of_Bryggen%2C_Bergen.jpg",
+            "bildrichtung_grad": null,
+            "richtung_grad": 34.403,
+            "entfernung_m": 244.2,
+            "abweichung_grad": null,
+            "kugel_grad": 34.359,
+            "abweichung_kugel_grad": 0.044
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Fløyen",
+        "wikidata": "Q1420616",
+        "wikipedia_sprachen": 21,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q1420616&oldid=2454825282",
+        "commons_dateien": 88,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Fl%C3%B8yen,_Bergen"
+      },
+      "weitere_vergleiche": [
+        {
+          "name": "Ulriken",
+          "wikidata": "Q386192",
+          "wikipedia_sprachen": 15,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q386192&oldid=2553603899",
+          "commons_dateien": 100,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Ulriken"
+        },
+        {
+          "name": "Bergenhus Fortress",
+          "wikidata": "Q583428",
+          "wikipedia_sprachen": 13,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q583428&oldid=2549127740",
+          "commons_dateien": 86,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Bergenhus_festning"
+        }
+      ],
+      "bekanntheit": {
+        "wikipedia": [
+          "Bryggen"
+        ],
+        "commons": [
+          "Bryggen"
+        ],
+        "uneins": false
+      },
+      "motiv": "Häuserzeile am Hafen"
+    },
+    {
+      "ort": "Santorin",
+      "wahrzeichen": [
+        {
+          "name": "Oia – weiße Häuser am Calderarand",
+          "wikidata": "Q1655349",
+          "wikipedia_sprachen": 26,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q1655349&oldid=2575323949",
+          "commons_dateien": 421,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Oia,_Greece",
+          "lat": 36.46234,
+          "lon": 25.3756939,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q1655349&oldid=2575323949",
+          "hoehe_m": 100,
+          "bezug": "Meer",
+          "hoehenpunkt": "Oberes Ende der Siedlungsspanne von 70 bis 100 m am Calderarand",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.santorini-view.com/oia-caldera/",
+          "standpunkt": {
+            "name": "Fotopunkt südwestlich des Ziels",
+            "lat": 36.4599583,
+            "lon": 25.3712722,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3ASunset_in_Santorini%2C_Greece.jpg",
+            "bildrichtung_grad": 65.828629032258,
+            "richtung_grad": 56.302,
+            "entfernung_m": 476.4,
+            "abweichung_grad": 9.526,
+            "kugel_grad": 56.187,
+            "abweichung_kugel_grad": 0.115
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Nea Kameni",
+        "wikidata": "Q1547142",
+        "wikipedia_sprachen": 23,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q1547142&oldid=2469172115",
+        "commons_dateien": 171,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Nea_Kameni"
+      },
+      "weitere_vergleiche": [
+        {
+          "name": "Palea Kameni",
+          "wikidata": "Q1419053",
+          "wikipedia_sprachen": 16,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q1419053&oldid=2478956037",
+          "commons_dateien": 28,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Palea_Kameni"
+        },
+        {
+          "name": "Fira",
+          "wikidata": "Q617169",
+          "wikipedia_sprachen": 26,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q617169&oldid=2580183852",
+          "commons_dateien": 267,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Fira"
+        }
+      ],
+      "bekanntheit": {
+        "wikipedia": [
+          "Oia – weiße Häuser am Calderarand",
+          "Fira"
+        ],
+        "commons": [
+          "Oia – weiße Häuser am Calderarand"
+        ],
+        "uneins": false
+      },
+      "motiv": "Ortsbild über der Caldera"
+    },
+    {
+      "ort": "Göreme",
+      "wahrzeichen": [
+        {
+          "name": "Felskegel im Liebestal (Bağlıdere)",
+          "wikidata": "Q116055702",
+          "wikipedia_sprachen": 3,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q116055702&oldid=2410699344",
+          "commons_dateien": 223,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Love_Valley_(Cappadocia)",
+          "lat": 38.6606944,
+          "lon": 34.8196111,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q116055702&oldid=2410699344",
+          "hoehe_m": 50,
+          "bezug": "Boden",
+          "hoehenpunkt": "Felskegel des Tals, bis etwa 50 m",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.cappadocia-guide.com/love-valley",
+          "standpunkt": {
+            "name": "Fotopunkt südöstlich des Ziels",
+            "lat": 38.6579917,
+            "lon": 34.8220389,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3ABagildere_Love_Valley_Cappadocia_1520025_6_7_Compressor_HDR_lvl_Nevit.jpg",
+            "bildrichtung_grad": null,
+            "richtung_grad": 324.843,
+            "entfernung_m": 367.0,
+            "abweichung_grad": null,
+            "kugel_grad": 324.953,
+            "abweichung_kugel_grad": 0.111
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Uçhisar Castle",
+        "wikidata": "Q112865630",
+        "wikipedia_sprachen": 1,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q112865630&oldid=2579016617",
+        "commons_dateien": 119,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:U%C3%A7hisar_Castle"
+      },
+      "weitere_vergleiche": [
+        {
+          "name": "Zelve village",
+          "wikidata": "Q189263",
+          "wikipedia_sprachen": 9,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q189263&oldid=2589262611",
+          "commons_dateien": 89,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Zelve"
+        },
+        {
+          "name": "Göreme National Park",
+          "wikidata": "Q620593",
+          "wikipedia_sprachen": 37,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q620593&oldid=2589319423",
+          "commons_dateien": 945,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:G%C3%B6reme_National_Park"
+        }
+      ],
+      "bekanntheit": {
+        "wikipedia": [
+          "Göreme National Park"
+        ],
+        "commons": [
+          "Göreme National Park"
+        ],
+        "uneins": false
+      },
+      "motiv": "Felskegel als Einzelmotiv im größeren Parkgebiet",
+      "hinweis": "Die Felsen sind das gesuchte Detail. Der Nationalpark als Ganzes gewinnt bei beiden Zählungen."
+    },
+    {
+      "ort": "Las Vegas",
+      "wahrzeichen": [
+        {
+          "name": "Las Vegas Strip",
+          "wikidata": "Q745608",
+          "wikipedia_sprachen": 37,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q745608&oldid=2565263204",
+          "commons_dateien": 124,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Las_Vegas_Strip",
+          "lat": 36.12,
+          "lon": -115.1725,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q745608&oldid=2565263204",
+          "hoehe_m": 140.208,
+          "bezug": "Boden",
+          "hoehenpunkt": "Aussichtsplattform des Eiffelturm-Nachbaus am Strip, 460 ft, nicht die Straße selbst",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.visitlasvegas.com/experience/post/9-unforgettable-las-vegas-wedding-venues/",
+          "standpunkt": {
+            "name": "Fotopunkt südlich des Ziels",
+            "lat": 36.1104472,
+            "lon": -115.1726944,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3A2012.10.04.171317_Sign_Strip_Las_Vegas_Nevada.jpg",
+            "bildrichtung_grad": 1.39,
+            "richtung_grad": 0.946,
+            "entfernung_m": 1060.1,
+            "abweichung_grad": 0.444,
+            "kugel_grad": 0.942,
+            "abweichung_kugel_grad": 0.004
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "The STRAT Hotel, Casino & SkyPod",
+        "wikidata": "Q845846",
+        "wikipedia_sprachen": 31,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q845846&oldid=2541992755",
+        "commons_dateien": 10,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:The_Strat"
+      },
+      "weitere_vergleiche": [
+        {
+          "name": "High Roller",
+          "wikidata": "Q892103",
+          "wikipedia_sprachen": 18,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q892103&oldid=2513535170",
+          "commons_dateien": 64,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:High_Roller_(Ferris_wheel)"
+        },
+        {
+          "name": "Bellagio Hotel & Casino",
+          "wikidata": "Q25007",
+          "wikipedia_sprachen": 30,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q25007&oldid=2549980660",
+          "commons_dateien": 90,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Bellagio_Hotel_%26_Casino"
+        },
+        {
+          "name": "Sphere",
+          "wikidata": "Q60749353",
+          "wikipedia_sprachen": 30,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q60749353&oldid=2589664228",
+          "commons_dateien": 49,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Sphere_(venue)"
+        }
+      ],
+      "bekanntheit": {
+        "wikipedia": [
+          "Las Vegas Strip"
+        ],
+        "commons": [
+          "Las Vegas Strip"
+        ],
+        "uneins": false
+      },
+      "motiv": "Straßenachse mit Hotelkulisse",
+      "hinweis": "P625 vertritt den Strip. Die Plattform gehört zur Kulisse und liegt nicht am Zielpunkt."
+    },
+    {
+      "ort": "Rio de Janeiro",
+      "wahrzeichen": [
+        {
+          "name": "Cristo Redentor",
+          "wikidata": "Q79961",
+          "wikipedia_sprachen": 93,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q79961&oldid=2588736639",
+          "commons_dateien": 159,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Cristo_Redentor_(Rio_de_Janeiro)",
+          "lat": -22.9519156,
+          "lon": -43.2104641,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q79961&oldid=2588736639",
+          "hoehe_m": 38,
+          "bezug": "Boden",
+          "hoehenpunkt": "Statue mit Sockel",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://en.wikipedia.org/w/index.php?title=Christ_the_Redeemer_(statue)&oldid=1393809954",
+          "standpunkt": {
+            "name": "Aussichtsterrasse auf dem Corcovado",
+            "lat": -22.951927,
+            "lon": -43.210171,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3ACristo_Redentor_vista_de_frente.jpg",
+            "bildrichtung_grad": null,
+            "richtung_grad": 272.405,
+            "entfernung_m": 30.1,
+            "abweichung_grad": null,
+            "kugel_grad": 272.419,
+            "abweichung_kugel_grad": 0.014
+          },
+          "standpunkt_2": {
+            "name": "Hubschrauber nördlich des Corcovado",
+            "lat": -22.95,
+            "lon": -43.2102778,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3ARedentor024.jpg",
+            "bildrichtung_grad": 191.25,
+            "richtung_grad": 185.147,
+            "entfernung_m": 213.0,
+            "abweichung_grad": 6.103,
+            "kugel_grad": 185.117,
+            "abweichung_kugel_grad": 0.029
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Sugarloaf Mountain",
+        "wikidata": "Q210722",
+        "wikipedia_sprachen": 56,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q210722&oldid=2561031860",
+        "commons_dateien": 718,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Sugarloaf_Mountain"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Cristo Redentor"
+        ],
+        "commons": [
+          "Sugarloaf Mountain"
+        ],
+        "uneins": true
+      },
+      "motiv": "Statue vor der Stadt",
+      "hinweis": "Die Bildbeschreibung nennt Christus sowie Ipanema und Leblon hinter der Lagune. Luftaufnahme, genaue Flughöhe offen."
+    },
+    {
+      "ort": "Capri",
+      "wahrzeichen": [
+        {
+          "name": "Faraglioni di Capri",
+          "wikidata": "Q103901155",
+          "wikipedia_sprachen": 6,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q103901155&oldid=2575183580",
+          "commons_dateien": 166,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Faraglioni_(Capri)",
+          "lat": 40.5419444,
+          "lon": 14.2530556,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q103901155&oldid=2575183580",
+          "hoehe_m": 100,
+          "bezug": "Wasser",
+          "hoehenpunkt": "Mittlere Höhe der Felsgruppe laut Inselportal",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.capri.com/en/e/the-faraglioni-of-capri",
+          "standpunkt": {
+            "name": "Fotopunkt nordwestlich des Ziels",
+            "lat": 40.5469889,
+            "lon": 14.2436222,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3AFaraglioni.jpg",
+            "bildrichtung_grad": null,
+            "richtung_grad": 125.027,
+            "entfernung_m": 975.9,
+            "abweichung_grad": null,
+            "kugel_grad": 125.131,
+            "abweichung_kugel_grad": 0.105
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Blue Grotto",
+        "wikidata": "Q605185",
+        "wikipedia_sprachen": 36,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q605185&oldid=2549165624",
+        "commons_dateien": 77,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Blue_Grotto_(Capri)"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Blue Grotto"
+        ],
+        "commons": [
+          "Faraglioni di Capri"
+        ],
+        "uneins": true
+      },
+      "motiv": "Felsen vor der Küste"
+    },
+    {
+      "ort": "Positano",
+      "wahrzeichen": [
+        {
+          "name": "Positano",
+          "wikidata": "Q81345",
+          "wikipedia_sprachen": 64,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q81345&oldid=2588737885",
+          "commons_dateien": 192,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Positano",
+          "lat": 40.6277778,
+          "lon": 14.4819444,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q81345&oldid=2588737885",
+          "hoehe_m": 142.0,
+          "bezug": "Meer",
+          "hoehenpunkt": "Höhenlage laut P2044",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.wikidata.org/w/index.php?title=Q81345&oldid=2588737885",
+          "standpunkt": {
+            "name": "Fotopunkt östlich des Ziels",
+            "lat": 40.6293472,
+            "lon": 14.4869694,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3AView_of_Positano.jpg",
+            "bildrichtung_grad": 236.35205078125,
+            "richtung_grad": 247.712,
+            "entfernung_m": 459.5,
+            "abweichung_grad": 11.36,
+            "kugel_grad": 247.634,
+            "abweichung_kugel_grad": 0.078
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Santa Maria Assunta",
+        "wikidata": "Q112731257",
+        "wikipedia_sprachen": 2,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q112731257&oldid=2551017317",
+        "commons_dateien": 40,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Santa_Maria_Assunta_(Positano)"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Positano"
+        ],
+        "commons": [
+          "Positano"
+        ],
+        "uneins": false
+      }
+    },
+    {
+      "ort": "Cinque Terre (Manarola)",
+      "wahrzeichen": [
+        {
+          "name": "Manarola",
+          "wikidata": "Q917970",
+          "wikipedia_sprachen": 36,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q917970&oldid=2588992092",
+          "commons_dateien": 213,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Manarola",
+          "lat": 44.1063262,
+          "lon": 9.7274815,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q917970&oldid=2588992092",
+          "hoehe_m": 70.0,
+          "bezug": "Meer",
+          "hoehenpunkt": "Höhenlage laut P2044",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.wikidata.org/w/index.php?title=Q917970&oldid=2588992092",
+          "standpunkt": {
+            "name": "Fotopunkt nordwestlich des Ziels",
+            "lat": 44.1074778,
+            "lon": 9.7264639,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3APanorama_of_Manarola.jpg",
+            "bildrichtung_grad": null,
+            "richtung_grad": 147.515,
+            "entfernung_m": 151.7,
+            "abweichung_grad": null,
+            "kugel_grad": 147.605,
+            "abweichung_kugel_grad": 0.09
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Riomaggiore",
+        "wikidata": "Q270295",
+        "wikipedia_sprachen": 60,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q270295&oldid=2582087646",
+        "commons_dateien": 55,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Riomaggiore"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Riomaggiore"
+        ],
+        "commons": [
+          "Manarola"
+        ],
+        "uneins": true
+      },
+      "motiv": "Das angefragte Dorf am Hang"
+    },
+    {
+      "ort": "Tropea",
+      "wahrzeichen": [
+        {
+          "name": "Santa Maria dell’Isola",
+          "wikidata": "Q41354479",
+          "wikipedia_sprachen": 2,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q41354479&oldid=2351224543",
+          "commons_dateien": 85,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Santa_Maria_dell'Isola",
+          "lat": 38.6799778,
+          "lon": 15.8955417,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q41354479&oldid=2351224543",
+          "hoehe_m": 33,
+          "bezug": "Meer",
+          "hoehenpunkt": "Felsen des Heiligtums",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.tropea-tourism.com/il-santuario-di-santa-maria-dellisola/",
+          "standpunkt": {
+            "name": "Fotopunkt südlich des Ziels",
+            "lat": 38.6783417,
+            "lon": 15.8957694,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3ASanta_Maria_dell%E2%80%99Isola_by_night.jpg",
+            "bildrichtung_grad": 347,
+            "richtung_grad": 353.774,
+            "entfernung_m": 182.7,
+            "abweichung_grad": 6.774,
+            "kugel_grad": 353.799,
+            "abweichung_kugel_grad": 0.025
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Tropea",
+        "wikidata": "Q54747",
+        "wikipedia_sprachen": 61,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q54747&oldid=2586066120",
+        "commons_dateien": 118,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Tropea"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Tropea"
+        ],
+        "commons": [
+          "Tropea"
+        ],
+        "uneins": false
+      },
+      "motiv": "Heiligtum auf dem Küstenfelsen"
+    },
+    {
+      "ort": "Alberobello",
+      "wahrzeichen": [
+        {
+          "name": "Trulli von Alberobello",
+          "wikidata": "Q323069",
+          "wikipedia_sprachen": 36,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q323069&oldid=2510556267",
+          "commons_dateien": 41,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Trulli",
+          "lat": 40.7820694,
+          "lon": 17.2369472,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q323069&oldid=2510556267",
+          "hoehe_m": 2,
+          "bezug": "Boden",
+          "hoehenpunkt": "Nur Außenwand vor dem Kegeldach, oberes Ende der Spanne von 1,60 bis 2 m",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.alberobello.com/it/visitare-alberobello/trulli",
+          "standpunkt": {
+            "name": "Fotopunkt nordöstlich des Ziels",
+            "lat": 40.7830833,
+            "lon": 17.2397778,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3AAlberobello%2C_Italy_04.jpg",
+            "bildrichtung_grad": null,
+            "richtung_grad": 244.77,
+            "entfernung_m": 264.1,
+            "abweichung_grad": null,
+            "kugel_grad": 244.684,
+            "abweichung_kugel_grad": 0.085
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Alberobello",
+        "wikidata": "Q51812",
+        "wikipedia_sprachen": 75,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q51812&oldid=2588726432",
+        "commons_dateien": 215,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Alberobello"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Alberobello"
+        ],
+        "commons": [
+          "Alberobello"
+        ],
+        "uneins": false
+      },
+      "motiv": "Kegeldächer als örtliche Bauform",
+      "hinweis": "P625 steht für die Bauform in Alberobello. Einzelhaus der Aufnahme nicht zugeordnet."
+    },
+    {
+      "ort": "San Gimignano",
+      "wahrzeichen": [
+        {
+          "name": "Torre Grossa",
+          "wikidata": "Q3995190",
+          "wikipedia_sprachen": 8,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q3995190&oldid=2550649316",
+          "commons_dateien": 42,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Torre_Grossa",
+          "lat": 43.4676278,
+          "lon": 11.0429028,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q3995190&oldid=2550649316",
+          "hoehe_m": 54,
+          "bezug": "Boden",
+          "hoehenpunkt": "Ungefähre Gesamthöhe des Turms",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.moscardo.it/node/49",
+          "standpunkt": {
+            "name": "Fotopunkt westlich des Ziels",
+            "lat": 43.4681278,
+            "lon": 11.0411417,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3A3197SanGimignano.JPG",
+            "bildrichtung_grad": 112.5,
+            "richtung_grad": 111.296,
+            "entfernung_m": 153.0,
+            "abweichung_grad": 1.204,
+            "kugel_grad": 111.365,
+            "abweichung_kugel_grad": 0.069
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Collegiate Church of San Gimignano",
+        "wikidata": "Q1097330",
+        "wikipedia_sprachen": 12,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q1097330&oldid=2581601210",
+        "commons_dateien": 42,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Duomo_(San_Gimignano)"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Collegiate Church of San Gimignano"
+        ],
+        "commons": [
+          "Torre Grossa",
+          "Collegiate Church of San Gimignano"
+        ],
+        "uneins": false
+      },
+      "motiv": "Turm in der Stadtsilhouette"
+    },
+    {
+      "ort": "Bellagio",
+      "wahrzeichen": [
+        {
+          "name": "Villa Melzi d’Eril",
+          "wikidata": "Q650088",
+          "wikipedia_sprachen": 8,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q650088&oldid=2566786684",
+          "commons_dateien": 41,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Villa_Melzi_(main_building)",
+          "lat": 45.9790889,
+          "lon": 9.2531889,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q650088&oldid=2566786684",
+          "hoehe_m": 198,
+          "bezug": "Meer",
+          "hoehenpunkt": "Wasserstandsniveau des Comer Sees am Villenufer, nicht die Gebäudehöhe",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.sciencedirect.com/science/article/pii/S0031018207005172",
+          "standpunkt": {
+            "name": "Fotopunkt nördlich des Ziels",
+            "lat": 45.9811806,
+            "lon": 9.2544194,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3ABellagio_-_Villa_Melzi_%28Dante_e_Beatrice%29_02.jpg",
+            "bildrichtung_grad": null,
+            "richtung_grad": 202.3,
+            "entfernung_m": 251.3,
+            "abweichung_grad": null,
+            "kugel_grad": 202.235,
+            "abweichung_kugel_grad": 0.065
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Villa Serbelloni Rockefeller",
+        "wikidata": "Q15133942",
+        "wikipedia_sprachen": 5,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q15133942&oldid=2539211351",
+        "commons_dateien": 26,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Villa_Serbelloni_(Bellagio)"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Villa Melzi d’Eril"
+        ],
+        "commons": [
+          "Villa Melzi d’Eril"
+        ],
+        "uneins": false
+      },
+      "hinweis": "Fotopunkt im Garten. Die Rechnung führt zum Bezugspunkt der Villa."
+    },
+    {
+      "ort": "Riva del Garda",
+      "wahrzeichen": [
+        {
+          "name": "Torre Apponale",
+          "wikidata": "Q27994486",
+          "wikipedia_sprachen": 2,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q27994486&oldid=2464825869",
+          "commons_dateien": 60,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Torre_Apponale_(Riva_del_Garda)",
+          "lat": 45.8847539,
+          "lon": 10.8400831,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q27994486&oldid=2464825869",
+          "hoehe_m": 35.0,
+          "bezug": "Boden",
+          "hoehenpunkt": "Turmhöhe",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.wikidata.org/w/index.php?title=Q27994486&oldid=2464825869",
+          "standpunkt": {
+            "name": "Piazza am Torre Apponale",
+            "lat": 45.8846472,
+            "lon": 10.8396333,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3AThe_Apponale_Tower_-_Riva_del_Garda_-_from_Piazza_Tre_Novembre_%284882680737%29.jpg",
+            "bildrichtung_grad": null,
+            "richtung_grad": 71.239,
+            "entfernung_m": 36.9,
+            "abweichung_grad": null,
+            "kugel_grad": 71.182,
+            "abweichung_kugel_grad": 0.057
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Bastione",
+        "wikidata": "Q41795351",
+        "wikipedia_sprachen": 2,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q41795351&oldid=2164389205",
+        "commons_dateien": 17,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Bastione_(Riva_del_Garda)"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Torre Apponale",
+          "Bastione"
+        ],
+        "commons": [
+          "Torre Apponale"
+        ],
+        "uneins": false
+      }
+    },
+    {
+      "ort": "Cortina d'Ampezzo",
+      "wahrzeichen": [
+        {
+          "name": "Tofane",
+          "wikidata": "Q944214",
+          "wikipedia_sprachen": 20,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q944214&oldid=2564672792",
+          "commons_dateien": 63,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Tofane",
+          "lat": 46.5333333,
+          "lon": 12.05,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q944214&oldid=2564672792",
+          "hoehe_m": 3244.0,
+          "bezug": "Meer",
+          "hoehenpunkt": "Höhenlage laut P2044",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.wikidata.org/w/index.php?title=Q944214&oldid=2564672792",
+          "standpunkt": {
+            "name": "Fotopunkt östlich des Ziels",
+            "lat": 46.5278667,
+            "lon": 12.1815556,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3ATofane_banner.jpg",
+            "bildrichtung_grad": null,
+            "richtung_grad": 273.493,
+            "entfernung_m": 10111.2,
+            "abweichung_grad": null,
+            "kugel_grad": 273.504,
+            "abweichung_kugel_grad": 0.011
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Cristallo",
+        "wikidata": "Q625080",
+        "wikipedia_sprachen": 12,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q625080&oldid=2558090875",
+        "commons_dateien": 139,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Cristallo_(mountain_range)"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Tofane"
+        ],
+        "commons": [
+          "Cristallo"
+        ],
+        "uneins": true
+      }
+    },
+    {
+      "ort": "Drei Zinnen",
+      "wahrzeichen": [
+        {
+          "name": "Drei Zinnen",
+          "wikidata": "Q1257207",
+          "wikipedia_sprachen": 28,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q1257207&oldid=2575182591",
+          "commons_dateien": 358,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Tre_Cime_di_Lavaredo",
+          "lat": 46.6186111,
+          "lon": 12.3055611,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q1257207&oldid=2575182591",
+          "hoehe_m": 2999.0,
+          "bezug": "Meer",
+          "hoehenpunkt": "Höhenlage laut P2044",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.wikidata.org/w/index.php?title=Q1257207&oldid=2575182591",
+          "standpunkt": {
+            "name": "Fotopunkt nordöstlich des Ziels",
+            "lat": 46.6224861,
+            "lon": 12.3113722,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3ATre_cime_di_Lavaredo_a_luglio_2025.jpg",
+            "bildrichtung_grad": 248.23373373373,
+            "richtung_grad": 225.939,
+            "entfernung_m": 619.4,
+            "abweichung_grad": 22.294,
+            "kugel_grad": 225.849,
+            "abweichung_kugel_grad": 0.091
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Paternkofel",
+        "wikidata": "Q681749",
+        "wikipedia_sprachen": 12,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q681749&oldid=2567609514",
+        "commons_dateien": 60,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Paternkofel"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Drei Zinnen"
+        ],
+        "commons": [
+          "Drei Zinnen"
+        ],
+        "uneins": false
+      }
+    },
+    {
+      "ort": "Lauterbrunnen",
+      "wahrzeichen": [
+        {
+          "name": "Staubbachfall",
+          "wikidata": "Q686835",
+          "wikipedia_sprachen": 24,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q686835&oldid=2579406878",
+          "commons_dateien": 101,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Staubbachfall",
+          "lat": 46.58965,
+          "lon": 7.9055056,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q686835&oldid=2579406878",
+          "hoehe_m": 297.0,
+          "bezug": "Boden",
+          "hoehenpunkt": "Fallhöhe",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.wikidata.org/w/index.php?title=Q686835&oldid=2579406878",
+          "standpunkt": {
+            "name": "Fotopunkt östlich des Ziels",
+            "lat": 46.5871944,
+            "lon": 7.9144722,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3A4669_-_Lauterbrunnen_-_Staubbachf%C3%A4lle_viewed_from_Lischmaad.JPG",
+            "bildrichtung_grad": 292.5,
+            "richtung_grad": 291.668,
+            "entfernung_m": 739.4,
+            "abweichung_grad": 0.832,
+            "kugel_grad": 291.73,
+            "abweichung_kugel_grad": 0.063
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Trümmelbach Falls",
+        "wikidata": "Q38141",
+        "wikipedia_sprachen": 22,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q38141&oldid=2537346066",
+        "commons_dateien": 143,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Tr%C3%BCmmelbachf%C3%A4lle"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Staubbachfall"
+        ],
+        "commons": [
+          "Trümmelbach Falls"
+        ],
+        "uneins": true
+      }
+    },
+    {
+      "ort": "Grindelwald",
+      "wahrzeichen": [
+        {
+          "name": "Eiger",
+          "wikidata": "Q4425",
+          "wikipedia_sprachen": 56,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q4425&oldid=2588679447",
+          "commons_dateien": 227,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Eiger",
+          "lat": 46.5776075,
+          "lon": 8.0052868,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q4425&oldid=2588679447",
+          "hoehe_m": 3967.0,
+          "bezug": "Meer",
+          "hoehenpunkt": "Höhenlage laut P2044",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.wikidata.org/w/index.php?title=Q4425&oldid=2588679447",
+          "standpunkt": {
+            "name": "Fotopunkt westlich des Ziels",
+            "lat": 46.5788333,
+            "lon": 7.9663306,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3ALake_at_Eiger_North_Face.jpg",
+            "bildrichtung_grad": 76.547225891678,
+            "richtung_grad": 92.599,
+            "entfernung_m": 2989.2,
+            "abweichung_grad": 16.051,
+            "kugel_grad": 92.607,
+            "abweichung_kugel_grad": 0.008
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Wetterhorn",
+        "wikidata": "Q665089",
+        "wikipedia_sprachen": 22,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q665089&oldid=2558545181",
+        "commons_dateien": 230,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Wetterhorn"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Eiger"
+        ],
+        "commons": [
+          "Wetterhorn"
+        ],
+        "uneins": true
+      }
+    },
+    {
+      "ort": "Pilatus bei Luzern",
+      "wahrzeichen": [
+        {
+          "name": "Pilatus",
+          "wikidata": "Q15265",
+          "wikipedia_sprachen": 43,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q15265&oldid=2575219692",
+          "commons_dateien": 59,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Pilatus",
+          "lat": 46.9738889,
+          "lon": 8.2411111,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q15265&oldid=2575219692",
+          "hoehe_m": 2128.0,
+          "bezug": "Meer",
+          "hoehenpunkt": "Höhenlage laut P2044",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.wikidata.org/w/index.php?title=Q15265&oldid=2575219692",
+          "standpunkt": {
+            "name": "Fotopunkt nordöstlich des Ziels",
+            "lat": 47.072,
+            "lon": 8.365,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3APilatus-Adligenswil.jpg",
+            "bildrichtung_grad": 220,
+            "richtung_grad": 220.856,
+            "entfernung_m": 14410.9,
+            "abweichung_grad": 0.856,
+            "kugel_grad": 220.768,
+            "abweichung_kugel_grad": 0.089
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Widderfeld",
+        "wikidata": "Q7998512",
+        "wikipedia_sprachen": 7,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q7998512&oldid=2558572800",
+        "commons_dateien": 7,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Widderfeld_(Pilatus)"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Pilatus"
+        ],
+        "commons": [
+          "Pilatus"
+        ],
+        "uneins": false
+      }
+    },
+    {
+      "ort": "Garmisch-Partenkirchen",
+      "wahrzeichen": [
+        {
+          "name": "Zugspitze",
+          "wikidata": "Q3375",
+          "wikipedia_sprachen": 73,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q3375&oldid=2588677527",
+          "commons_dateien": 25,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Zugspitze",
+          "lat": 47.4210661,
+          "lon": 10.985365,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q3375&oldid=2588677527",
+          "hoehe_m": 2962.06,
+          "bezug": "Meer",
+          "hoehenpunkt": "Höhenlage laut P2044",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.wikidata.org/w/index.php?title=Q3375&oldid=2588677527",
+          "standpunkt": {
+            "name": "Fotopunkt nördlich des Ziels",
+            "lat": 47.4605861,
+            "lon": 10.9863861,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3AZugspitze_1.jpg",
+            "bildrichtung_grad": null,
+            "richtung_grad": 181.005,
+            "entfernung_m": 4394.5,
+            "abweichung_grad": null,
+            "kugel_grad": 181.002,
+            "abweichung_kugel_grad": 0.003
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Alpspitze",
+        "wikidata": "Q252743",
+        "wikipedia_sprachen": 15,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q252743&oldid=2564152438",
+        "commons_dateien": 121,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Alpspitze"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Zugspitze"
+        ],
+        "commons": [
+          "Alpspitze"
+        ],
+        "uneins": true
+      }
+    },
+    {
+      "ort": "Berchtesgaden (Königssee)",
+      "wahrzeichen": [
+        {
+          "name": "St. Bartholomä am Königssee",
+          "wikidata": "Q176502",
+          "wikipedia_sprachen": 14,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q176502&oldid=2544536144",
+          "commons_dateien": 105,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Wallfahrtskirche_St._Bartholom%C3%A4",
+          "lat": 47.5447222,
+          "lon": 12.9725,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q176502&oldid=2544536144",
+          "hoehe_m": 603.3,
+          "bezug": "Meer",
+          "hoehenpunkt": "Seespiegel am Kirchenufer, Turmhöhe offen",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://de.wikipedia.org/wiki/K%C3%B6nigssee",
+          "standpunkt": {
+            "name": "Fotopunkt südlich des Ziels",
+            "lat": 47.5427528,
+            "lon": 12.9725889,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3AK%C3%B6nigssee_St_Bartholom%C3%A4.jpg",
+            "bildrichtung_grad": null,
+            "richtung_grad": 358.249,
+            "entfernung_m": 219.1,
+            "abweichung_grad": null,
+            "kugel_grad": 358.255,
+            "abweichung_kugel_grad": 0.005
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Watzmann",
+        "wikidata": "Q163919",
+        "wikipedia_sprachen": 35,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q163919&oldid=2567122239",
+        "commons_dateien": 294,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Watzmann"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Watzmann"
+        ],
+        "commons": [
+          "Watzmann"
+        ],
+        "uneins": false
+      },
+      "motiv": "Kirche unmittelbar am See"
+    },
+    {
+      "ort": "Rothenburg ob der Tauber",
+      "wahrzeichen": [
+        {
+          "name": "Plönlein",
+          "wikidata": "Q60853296",
+          "wikipedia_sprachen": 1,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q60853296&oldid=2090005187",
+          "commons_dateien": 88,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Pl%C3%B6nlein_(Rothenburg_ob_der_Tauber)",
+          "lat": 49.3744444,
+          "lon": 10.18,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q60853296&oldid=2090005187",
+          "hoehe_m": 412,
+          "bezug": "Meer",
+          "hoehenpunkt": "Platzniveau laut kommunalem Tourismusportal",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://rothenburg-tourismus.venus.gmbh/detail/id%3D6a68a7f5b5666277e69b3fa3",
+          "standpunkt": {
+            "name": "Fotopunkt nördlich des Ziels",
+            "lat": 49.3749194,
+            "lon": 10.1799611,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3APl%C3%B6nlein_Massentourismus.jpg",
+            "bildrichtung_grad": null,
+            "richtung_grad": 176.939,
+            "entfernung_m": 52.9,
+            "abweichung_grad": null,
+            "kugel_grad": 176.948,
+            "abweichung_kugel_grad": 0.009
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Town Hall",
+        "wikidata": "Q41424928",
+        "wikipedia_sprachen": 4,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q41424928&oldid=2557750984",
+        "commons_dateien": 205,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Town_hall_of_Rothenburg_ob_der_Tauber"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Town Hall"
+        ],
+        "commons": [
+          "Town Hall"
+        ],
+        "uneins": false
+      },
+      "motiv": "Straßengabelung mit Fachwerkhaus"
+    },
+    {
+      "ort": "Sylt",
+      "wahrzeichen": [
+        {
+          "name": "Leuchtturm List West",
+          "wikidata": "Q58394976",
+          "wikipedia_sprachen": 2,
+          "quelle": "https://www.wikidata.org/wiki/Q58394976",
+          "commons_dateien": 13,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Leuchtturm_List_West",
+          "lat": 55.0528889,
+          "lon": 8.4015,
+          "koordinatenquelle": "https://www.wikidata.org/wiki/Q58394976",
+          "hoehe_m": 11.3,
+          "bezug": "Boden",
+          "hoehenpunkt": "Turmhöhe",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.wikidata.org/wiki/Q58394976",
+          "standpunkt": {
+            "name": "Fotopunkt südwestlich des Ziels",
+            "lat": 55.0528167,
+            "lon": 8.401425,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3ALeuchtturm_List_West_02.jpg",
+            "bildrichtung_grad": 22.5,
+            "richtung_grad": 30.81,
+            "entfernung_m": 9.4,
+            "abweichung_grad": 8.31,
+            "kugel_grad": 30.754,
+            "abweichung_kugel_grad": 0.056
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Uwe-Dün",
+        "wikidata": "Q2504148",
+        "wikipedia_sprachen": 3,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q2504148&oldid=2317290030",
+        "commons_dateien": 15,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Uwe-D%C3%BCne"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Uwe-Dün"
+        ],
+        "commons": [
+          "Uwe-Dün"
+        ],
+        "uneins": false
+      },
+      "motiv": "Freistehender Leuchtturm",
+      "hinweis": "Nur wenige Meter Abstand. GPS-Fehler können den Winkel stark verändern."
+    },
+    {
+      "ort": "Rügen (Königsstuhl)",
+      "wahrzeichen": [
+        {
+          "name": "Königsstuhl",
+          "wikidata": "Q315124",
+          "wikipedia_sprachen": 12,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q315124&oldid=2575230366",
+          "commons_dateien": 96,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:K%C3%B6nigsstuhl_(R%C3%BCgen)",
+          "lat": 54.5730556,
+          "lon": 13.6625,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q315124&oldid=2575230366",
+          "hoehe_m": 118.0,
+          "bezug": "Meer",
+          "hoehenpunkt": "Höhenlage laut P2044",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.wikidata.org/w/index.php?title=Q315124&oldid=2575230366",
+          "standpunkt": {
+            "name": "Victoria-Sicht",
+            "lat": 54.5709,
+            "lon": 13.6657,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3AVictoria-Sicht_1.jpg",
+            "bildrichtung_grad": 67.5,
+            "richtung_grad": 319.224,
+            "entfernung_m": 316.9,
+            "abweichung_grad": 108.276,
+            "kugel_grad": 319.288,
+            "abweichung_kugel_grad": 0.064
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Herthasee",
+        "wikidata": "Q1371976",
+        "wikipedia_sprachen": 3,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q1371976&oldid=2554128117",
+        "commons_dateien": 64,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Herthasee_(R%C3%BCgen)"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Königsstuhl"
+        ],
+        "commons": [
+          "Königsstuhl"
+        ],
+        "uneins": false
+      },
+      "hinweis": "Die Aufnahme blickt am Ziel vorbei. Nur Standort als Ausgangspunkt verwenden und die Richtung zum Königsstuhl neu setzen."
+    },
+    {
+      "ort": "Mont-Saint-Michel",
+      "wahrzeichen": [
+        {
+          "name": "Mont-Saint-Michel",
+          "wikidata": "Q20892",
+          "wikipedia_sprachen": 86,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q20892&oldid=2586568337",
+          "commons_dateien": 65,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Le_Mont-Saint-Michel",
+          "lat": 48.6358333,
+          "lon": -1.5102778,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q20892&oldid=2586568337",
+          "hoehe_m": 156,
+          "bezug": "Meer",
+          "hoehenpunkt": "Figur auf der Abteispitze, Angabe von France.fr",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.france.fr/en/article/6-mysteries-surrounding-mont-saint-michel/",
+          "standpunkt": {
+            "name": "Fotopunkt südlich des Ziels",
+            "lat": 48.6309583,
+            "lon": -1.5077444,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3ALe_Mont_Saint-Michel.jpg",
+            "bildrichtung_grad": 337.5,
+            "richtung_grad": 340.995,
+            "entfernung_m": 573.4,
+            "abweichung_grad": 3.495,
+            "kugel_grad": 341.047,
+            "abweichung_kugel_grad": 0.052
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Mont-Saint-Michel Abbey",
+        "wikidata": "Q651388",
+        "wikipedia_sprachen": 18,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q651388&oldid=2566663467",
+        "commons_dateien": 102,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Abbey_of_Mont_Saint-Michel"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Mont-Saint-Michel"
+        ],
+        "commons": [
+          "Mont-Saint-Michel Abbey"
+        ],
+        "uneins": true
+      }
+    },
+    {
+      "ort": "Étretat",
+      "wahrzeichen": [
+        {
+          "name": "Manneporte",
+          "wikidata": "Q22158623",
+          "wikipedia_sprachen": 1,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q22158623&oldid=2553052340",
+          "commons_dateien": 88,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Manneporte",
+          "lat": 49.7038889,
+          "lon": 0.1888889,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q22158623&oldid=2553052340",
+          "hoehe_m": 85,
+          "bezug": "Wasser",
+          "hoehenpunkt": "Oberer Wert des Kliffs im Zugang zur Manneporte, die lichte Bogenhöhe ist offen",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.lieux-insolites.fr/seinemar/etretat/etretat.htm",
+          "standpunkt": {
+            "name": "Fotopunkt südwestlich des Ziels",
+            "lat": 49.6991111,
+            "lon": 0.18325,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3ALa_Manneporte-Etretat-Normandie.jpg",
+            "bildrichtung_grad": null,
+            "richtung_grad": 37.431,
+            "entfernung_m": 669.2,
+            "abweichung_grad": null,
+            "kugel_grad": 37.354,
+            "abweichung_kugel_grad": 0.078
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Porte d'Amont",
+        "wikidata": "Q22158720",
+        "wikipedia_sprachen": 1,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q22158720&oldid=2553041867",
+        "commons_dateien": 58,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Porte_d'Amont"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Manneporte",
+          "Porte d'Amont"
+        ],
+        "commons": [
+          "Manneporte"
+        ],
+        "uneins": false
+      }
+    },
+    {
+      "ort": "Annecy",
+      "wahrzeichen": [
+        {
+          "name": "Palais de l'Isle",
+          "wikidata": "Q1406850",
+          "wikipedia_sprachen": 7,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q1406850&oldid=2531066343",
+          "commons_dateien": 270,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Palais_de_l'Isle_in_Annecy",
+          "lat": 45.8985806,
+          "lon": 6.1268306,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q1406850&oldid=2531066343",
+          "hoehe_m": 447,
+          "bezug": "Meer",
+          "hoehenpunkt": "Standorthöhe des Palais",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://hautesavoiemontblanc-tourisme.com/offres/palais-de-lile-annecy-fr-5887958/",
+          "standpunkt": {
+            "name": "Fotopunkt östlich des Ziels",
+            "lat": 45.8986111,
+            "lon": 6.1277778,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3APalais_de_l%27Isle_-_212.jpg",
+            "bildrichtung_grad": 267,
+            "richtung_grad": 267.36,
+            "entfernung_m": 73.6,
+            "abweichung_grad": 0.36,
+            "kugel_grad": 267.351,
+            "abweichung_kugel_grad": 0.009
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Château d'Annecy",
+        "wikidata": "Q2259452",
+        "wikipedia_sprachen": 11,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q2259452&oldid=2549529259",
+        "commons_dateien": 210,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Ch%C3%A2teau_d'Annecy"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Château d'Annecy"
+        ],
+        "commons": [
+          "Palais de l'Isle"
+        ],
+        "uneins": true
+      }
+    },
+    {
+      "ort": "Gorges du Verdon",
+      "wahrzeichen": [
+        {
+          "name": "Verdonschlucht",
+          "wikidata": "Q687057",
+          "wikipedia_sprachen": 25,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q687057&oldid=2550080467",
+          "commons_dateien": 824,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Gorges_du_Verdon",
+          "lat": 43.7377778,
+          "lon": 6.3638889,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q687057&oldid=2550080467",
+          "hoehe_m": 700,
+          "bezug": "Boden",
+          "hoehenpunkt": "Schluchtwände über dem Fluss, stellenweise mehr als 700 m, kein exakter Messpunkt",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://plan.verdontourisme.com/brochures/print/magazine-sources-d-envies.pdf#page=23",
+          "standpunkt": {
+            "name": "Fotopunkt nordwestlich des Ziels",
+            "lat": 43.7459111,
+            "lon": 6.3547722,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3A128F_Gorges_du_Verdon_%2815377076513%29.jpg",
+            "bildrichtung_grad": null,
+            "richtung_grad": 140.897,
+            "entfernung_m": 1164.4,
+            "abweichung_grad": null,
+            "kugel_grad": 140.996,
+            "abweichung_kugel_grad": 0.098
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Lake of Sainte-Croix",
+        "wikidata": "Q258818",
+        "wikipedia_sprachen": 12,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q258818&oldid=2551466594",
+        "commons_dateien": 199,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Lac_de_Sainte-Croix"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Verdonschlucht"
+        ],
+        "commons": [
+          "Verdonschlucht"
+        ],
+        "uneins": false
+      },
+      "hinweis": "Schluchtverlauf und Verdeckung vor Ort offen."
+    },
+    {
+      "ort": "Carcassonne",
+      "wahrzeichen": [
+        {
+          "name": "Cité de Carcassonne",
+          "wikidata": "Q389269",
+          "wikipedia_sprachen": 37,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q389269&oldid=2588875965",
+          "commons_dateien": 322,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Historic_fortified_city_of_Carcassonne",
+          "lat": 43.2064389,
+          "lon": 2.3637889,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q389269&oldid=2588875965",
+          "hoehe_m": 30,
+          "bezug": "Boden",
+          "hoehenpunkt": "Türme der Porte Narbonnaise",
+          "hoehe_stufe": "H",
+          "hoehenquelle": "https://www.forteresse-royale-carcassonne.fr/decouvrir/une-silhouette-iconique",
+          "standpunkt": {
+            "name": "Belvédère d’Auriac",
+            "lat": 43.1933944,
+            "lon": 2.3447222,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3ACarcassone-Vue_du_Belv%C3%A9d%C3%A8re_d%27Auriac-20120215.jpg",
+            "bildrichtung_grad": 45,
+            "richtung_grad": 46.912,
+            "entfernung_m": 2121.7,
+            "abweichung_grad": 1.912,
+            "kugel_grad": 46.81,
+            "abweichung_kugel_grad": 0.102
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Château comtal de Carcassonne",
+        "wikidata": "Q79501011",
+        "wikipedia_sprachen": 0,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q79501011&oldid=2537010978",
+        "commons_dateien": 47,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Ch%C3%A2teau_de_Carcassonne"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Cité de Carcassonne"
+        ],
+        "commons": [
+          "Cité de Carcassonne"
+        ],
+        "uneins": false
+      }
+    },
+    {
+      "ort": "Bonifacio",
+      "wahrzeichen": [
+        {
+          "name": "Bonifacio",
+          "wikidata": "Q204051",
+          "wikipedia_sprachen": 67,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q204051&oldid=2585569037",
+          "commons_dateien": 4,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Bonifacio_(Corse-du-Sud)",
+          "lat": 41.3880556,
+          "lon": 9.1605556,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q204051&oldid=2585569037",
+          "hoehe_m": 70.0,
+          "bezug": "Meer",
+          "hoehenpunkt": "Höhenlage laut P2044",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.wikidata.org/w/index.php?title=Q204051&oldid=2585569037",
+          "standpunkt": {
+            "name": "Fotopunkt westlich des Ziels",
+            "lat": 41.3850194,
+            "lon": 9.1501528,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3ABonifacio_falaises.jpg",
+            "bildrichtung_grad": 90,
+            "richtung_grad": 68.813,
+            "entfernung_m": 933.2,
+            "abweichung_grad": 21.187,
+            "kugel_grad": 68.74,
+            "abweichung_kugel_grad": 0.073
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "King of Aragon staircase",
+        "wikidata": "Q1162474",
+        "wikipedia_sprachen": 9,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q1162474&oldid=2555557636",
+        "commons_dateien": 38,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Escalier_du_roi_d'Aragon"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Bonifacio"
+        ],
+        "commons": [
+          "King of Aragon staircase"
+        ],
+        "uneins": true
+      }
+    },
+    {
+      "ort": "Ronda",
+      "wahrzeichen": [
+        {
+          "name": "Puente Nuevo",
+          "wikidata": "Q2004707",
+          "wikipedia_sprachen": 21,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q2004707&oldid=2513540295",
+          "commons_dateien": 226,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Puente_Nuevo,_Ronda",
+          "lat": 36.7406306,
+          "lon": -5.16585,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q2004707&oldid=2513540295",
+          "hoehe_m": 98,
+          "bezug": "Boden",
+          "hoehenpunkt": "Höhe über der Schlucht",
+          "hoehe_stufe": "H",
+          "hoehenquelle": "https://info.turismoderonda.es/wp-content/uploads/2024/10/Folleto-Desfiladero-ingles.pdf#page=1",
+          "standpunkt": {
+            "name": "Fotopunkt westlich des Ziels",
+            "lat": 36.7403972,
+            "lon": -5.1714694,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3APuente_Nuevo_de_Ronda.jpg",
+            "bildrichtung_grad": null,
+            "richtung_grad": 87.044,
+            "entfernung_m": 502.6,
+            "abweichung_grad": null,
+            "kugel_grad": 87.031,
+            "abweichung_kugel_grad": 0.013
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Puente Viejo",
+        "wikidata": "Q2002728",
+        "wikipedia_sprachen": 10,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q2002728&oldid=2465941747",
+        "commons_dateien": 25,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Puente_Viejo,_Ronda"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Puente Nuevo"
+        ],
+        "commons": [
+          "Puente Nuevo"
+        ],
+        "uneins": false
+      }
+    },
+    {
+      "ort": "Teide auf Teneriffa",
+      "wahrzeichen": [
+        {
+          "name": "Teide",
+          "wikidata": "Q38954",
+          "wikipedia_sprachen": 103,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q38954&oldid=2588709948",
+          "commons_dateien": 247,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Teide",
+          "lat": 28.2726389,
+          "lon": -16.6436111,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q38954&oldid=2588709948",
+          "hoehe_m": 3715.0,
+          "bezug": "Meer",
+          "hoehenpunkt": "Höhenlage laut P2044",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.wikidata.org/w/index.php?title=Q38954&oldid=2588709948",
+          "standpunkt": {
+            "name": "Fotopunkt südlich des Ziels",
+            "lat": 28.2029194,
+            "lon": -16.6302111,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3ATeide_Canadas.jpg",
+            "bildrichtung_grad": 0,
+            "richtung_grad": 350.343,
+            "entfernung_m": 7837.7,
+            "abweichung_grad": 9.657,
+            "kugel_grad": 350.393,
+            "abweichung_kugel_grad": 0.049
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Pico viejo",
+        "wikidata": "Q2092383",
+        "wikipedia_sprachen": 18,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q2092383&oldid=2574530157",
+        "commons_dateien": 73,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Pico_Viejo"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Teide"
+        ],
+        "commons": [
+          "Teide"
+        ],
+        "uneins": false
+      }
+    },
+    {
+      "ort": "Gran Canaria (Maspalomas)",
+      "wahrzeichen": [
+        {
+          "name": "Dünen von Maspalomas",
+          "wikidata": "Q8770950",
+          "wikipedia_sprachen": 14,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q8770950&oldid=2560611954",
+          "commons_dateien": 322,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Dunas_de_Maspalomas",
+          "lat": 27.7416944,
+          "lon": -15.5853056,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q8770950&oldid=2560611954",
+          "hoehe_m": 25,
+          "bezug": "Boden",
+          "hoehenpunkt": "Oberer Rand der angegebenen Spanne für ausgewachsene Dünen von 15 bis 25 m",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www3.gobiernodecanarias.org/medusa/ecoescuela/recursosdigitales/files/formidable/6/dunas-de-maspalomas.pdf#page=1",
+          "standpunkt": {
+            "name": "Fotopunkt östlich des Ziels",
+            "lat": 27.7421889,
+            "lon": -15.5796417,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3ADunas_de_Maspalomas_-_panoramio.jpg",
+            "bildrichtung_grad": null,
+            "richtung_grad": 264.397,
+            "entfernung_m": 561.1,
+            "abweichung_grad": null,
+            "kugel_grad": 264.368,
+            "abweichung_kugel_grad": 0.029
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Maspalomas Lighthouse",
+        "wikidata": "Q3739792",
+        "wikipedia_sprachen": 9,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q3739792&oldid=2564759784",
+        "commons_dateien": 108,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Faro_of_Maspalomas"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Dünen von Maspalomas"
+        ],
+        "commons": [
+          "Dünen von Maspalomas"
+        ],
+        "uneins": false
+      }
+    },
+    {
+      "ort": "Lanzarote (Timanfaya)",
+      "wahrzeichen": [
+        {
+          "name": "Nationalpark Timanfaya",
+          "wikidata": "Q1480521",
+          "wikipedia_sprachen": 33,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q1480521&oldid=2590842638",
+          "commons_dateien": 726,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Parque_Nacional_de_Timanfaya",
+          "lat": 29.0113889,
+          "lon": -13.7797222,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q1480521&oldid=2590842638",
+          "hoehe_m": 103.0,
+          "bezug": "Meer",
+          "hoehenpunkt": "Höhenlage laut P2044",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.wikidata.org/w/index.php?title=Q1480521&oldid=2590842638",
+          "standpunkt": {
+            "name": "Ruta de los Volcanes",
+            "lat": 29.0062833,
+            "lon": -13.7542389,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3ARuta_de_los_Volcanes_01.jpg",
+            "bildrichtung_grad": 270,
+            "richtung_grad": 282.846,
+            "entfernung_m": 2546.5,
+            "abweichung_grad": 12.846,
+            "kugel_grad": 282.909,
+            "abweichung_kugel_grad": 0.064
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Montañas del Fuego",
+        "wikidata": "Q100706043",
+        "wikipedia_sprachen": 2,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q100706043&oldid=1782877305",
+        "commons_dateien": 56,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Monta%C3%B1as_del_Fuego"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Nationalpark Timanfaya"
+        ],
+        "commons": [
+          "Nationalpark Timanfaya"
+        ],
+        "uneins": false
+      },
+      "hinweis": "Der Parkpunkt ist kein einzelner Krater."
+    },
+    {
+      "ort": "Fuerteventura (Cofete)",
+      "wahrzeichen": [
+        {
+          "name": "Cofete",
+          "wikidata": "Q545972",
+          "wikipedia_sprachen": 10,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q545972&oldid=2568900197",
+          "commons_dateien": 70,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Cofete",
+          "lat": 28.1021172,
+          "lon": -14.389183,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q545972&oldid=2568900197",
+          "hoehe_m": 100,
+          "bezug": "Meer",
+          "hoehenpunkt": "Oberes Ende der Ortslage von 50 bis 100 m, nicht Höhe des Strandes",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.cabildofuer.es/documentos/Patrimonio_cultural/jornadas_ftv_lzt/volumenes/07_jornadas_ftv_lzt_tomo2.pdf#page=229",
+          "standpunkt": {
+            "name": "Degollada de Cofete",
+            "lat": 28.0911361,
+            "lon": -14.3812667,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3AView_from_Degollada_de_Cofete.jpg",
+            "bildrichtung_grad": 0,
+            "richtung_grad": 327.412,
+            "entfernung_m": 1444.4,
+            "abweichung_grad": 32.588,
+            "kugel_grad": 327.548,
+            "abweichung_kugel_grad": 0.136
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Villa Winter",
+        "wikidata": "Q442089",
+        "wikipedia_sprachen": 5,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q442089&oldid=2180153138",
+        "commons_dateien": 80,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Casa_de_los_Winter"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Cofete"
+        ],
+        "commons": [
+          "Villa Winter"
+        ],
+        "uneins": true
+      }
+    },
+    {
+      "ort": "Ponta da Piedade",
+      "wahrzeichen": [
+        {
+          "name": "Ponta da Piedade",
+          "wikidata": "Q2103673",
+          "wikipedia_sprachen": 5,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q2103673&oldid=2231272795",
+          "commons_dateien": 434,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Ponta_da_Piedade",
+          "lat": 37.0794444,
+          "lon": -8.6680556,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q2103673&oldid=2231272795",
+          "hoehe_m": 20,
+          "bezug": "Wasser",
+          "hoehenpunkt": "Ungefähre Höhe der Steilküste",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://de.wikipedia.org/wiki/Ponta_da_Piedade",
+          "standpunkt": {
+            "name": "Fotopunkt nördlich des Ziels",
+            "lat": 37.08025,
+            "lon": -8.6681306,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3ASteilk%C3%BCste_Portugal_Lagos.jpg",
+            "bildrichtung_grad": null,
+            "richtung_grad": 175.734,
+            "entfernung_m": 89.7,
+            "abweichung_grad": null,
+            "kugel_grad": 175.752,
+            "abweichung_kugel_grad": 0.018
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Ponta da Piedade Lighthouse",
+        "wikidata": "Q10280124",
+        "wikipedia_sprachen": 4,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q10280124&oldid=1967620832",
+        "commons_dateien": 51,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Ponta_da_Piedade_Lighthouse"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Ponta da Piedade"
+        ],
+        "commons": [
+          "Ponta da Piedade"
+        ],
+        "uneins": false
+      }
+    },
+    {
+      "ort": "Sintra",
+      "wahrzeichen": [
+        {
+          "name": "Palácio da Pena",
+          "wikidata": "Q69513",
+          "wikipedia_sprachen": 40,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q69513&oldid=2575900715",
+          "commons_dateien": 77,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Pal%C3%A1cio_Nacional_da_Pena",
+          "lat": 38.7877778,
+          "lon": -9.3905556,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q69513&oldid=2575900715",
+          "hoehe_m": 500,
+          "bezug": "Meer",
+          "hoehenpunkt": "Ungefähre Lage des Palastes auf dem Höhenzug",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.acp.pt/viagens-e-lazer/estrada-fora/conhecer-portugal/lisboa-e-vale-do-tejo/entity/sintra",
+          "standpunkt": {
+            "name": "Fotopunkt nördlich des Ziels",
+            "lat": 38.7964389,
+            "lon": -9.39215,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3ASintra_-_Pal%C3%A1cio_da_Pena_%281260074995%29.jpg",
+            "bildrichtung_grad": null,
+            "richtung_grad": 171.801,
+            "entfernung_m": 971.4,
+            "abweichung_grad": null,
+            "kugel_grad": 171.834,
+            "abweichung_kugel_grad": 0.033
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Castle of the Moors",
+        "wikidata": "Q1049008",
+        "wikipedia_sprachen": 21,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q1049008&oldid=2581555869",
+        "commons_dateien": 106,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Castelo_dos_Mouros"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Palácio da Pena"
+        ],
+        "commons": [
+          "Castle of the Moors"
+        ],
+        "uneins": true
+      }
+    },
+    {
+      "ort": "Madeira (Pico do Arieiro)",
+      "wahrzeichen": [
+        {
+          "name": "Pico do Areeiro",
+          "wikidata": "Q1192102",
+          "wikipedia_sprachen": 21,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q1192102&oldid=2485975511",
+          "commons_dateien": 285,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Pico_do_Areeiro",
+          "lat": 32.7355556,
+          "lon": -16.9288889,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q1192102&oldid=2485975511",
+          "hoehe_m": 1818.0,
+          "bezug": "Meer",
+          "hoehenpunkt": "Höhenlage laut P2044",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.wikidata.org/w/index.php?title=Q1192102&oldid=2485975511",
+          "standpunkt": {
+            "name": "Fotopunkt südwestlich des Ziels",
+            "lat": 32.7352333,
+            "lon": -16.9295028,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3AMadeira_pico_de_Arieiro_%282026532160%29.jpg",
+            "bildrichtung_grad": null,
+            "richtung_grad": 58.153,
+            "entfernung_m": 67.7,
+            "abweichung_grad": null,
+            "kugel_grad": 58.03,
+            "abweichung_kugel_grad": 0.122
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Pico Ruivo",
+        "wikidata": "Q473169",
+        "wikipedia_sprachen": 29,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q473169&oldid=2583696744",
+        "commons_dateien": 163,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Pico_Ruivo"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Pico Ruivo"
+        ],
+        "commons": [
+          "Pico do Areeiro"
+        ],
+        "uneins": true
+      },
+      "motiv": "Der angefragte Gipfel"
+    },
+    {
+      "ort": "Azoren (Sete Cidades)",
+      "wahrzeichen": [
+        {
+          "name": "Lagoa das Sete Cidades",
+          "wikidata": "Q1526881",
+          "wikipedia_sprachen": 8,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q1526881&oldid=2491547611",
+          "commons_dateien": 510,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Lagoa_das_Sete_Cidades",
+          "lat": 37.8552778,
+          "lon": -25.7863889,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q1526881&oldid=2491547611",
+          "hoehe_m": 259.0,
+          "bezug": "Meer",
+          "hoehenpunkt": "Höhenlage laut P2044",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.wikidata.org/w/index.php?title=Q1526881&oldid=2491547611",
+          "standpunkt": {
+            "name": "Vista do Rei",
+            "lat": 37.8391639,
+            "lon": -25.7947722,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3AVista_do_Rei_Viewpoint_%2814846246874%29.jpg",
+            "bildrichtung_grad": null,
+            "richtung_grad": 22.416,
+            "entfernung_m": 1934.8,
+            "abweichung_grad": null,
+            "kugel_grad": 22.331,
+            "abweichung_kugel_grad": 0.085
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Sete Cidades Massif",
+        "wikidata": "Q1515751",
+        "wikipedia_sprachen": 11,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q1515751&oldid=2575219500",
+        "commons_dateien": 38,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Sete_Cidades_Massif"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Sete Cidades Massif"
+        ],
+        "commons": [
+          "Lagoa das Sete Cidades"
+        ],
+        "uneins": true
+      }
+    },
+    {
+      "ort": "Mykonos",
+      "wahrzeichen": [
+        {
+          "name": "Windmühlen von Mykonos",
+          "wikidata": "Q6947604",
+          "wikipedia_sprachen": 5,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q6947604&oldid=2537815613",
+          "commons_dateien": 54,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Windmills_in_Mykonos",
+          "lat": 37.4445,
+          "lon": 25.3256,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q6947604&oldid=2537815613",
+          "hoehe_m": 10,
+          "bezug": "Meer",
+          "hoehenpunkt": "Standort der Kato Mili, nicht die Mühlenhöhe",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://de.wikipedia.org/wiki/Mykonos",
+          "standpunkt": {
+            "name": "Fotopunkt südlich des Ziels",
+            "lat": 37.4438,
+            "lon": 25.3258028,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3AThe_windmills_in_Mykonos%2C_Greece_-_50661524068.jpg",
+            "bildrichtung_grad": null,
+            "richtung_grad": 346.993,
+            "entfernung_m": 79.7,
+            "abweichung_grad": null,
+            "kugel_grad": 347.046,
+            "abweichung_kugel_grad": 0.053
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Paraportiani",
+        "wikidata": "Q3669454",
+        "wikipedia_sprachen": 7,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q3669454&oldid=2570554702",
+        "commons_dateien": 118,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Church_of_Panagia_Paraportiani"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Paraportiani"
+        ],
+        "commons": [
+          "Paraportiani"
+        ],
+        "uneins": false
+      },
+      "motiv": "Mühlenreihe am Ortsrand"
+    },
+    {
+      "ort": "Zakynthos (Navagio)",
+      "wahrzeichen": [
+        {
+          "name": "Navagio",
+          "wikidata": "Q2460851",
+          "wikipedia_sprachen": 24,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q2460851&oldid=2575817279",
+          "commons_dateien": 114,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Navagio",
+          "lat": 37.8595982,
+          "lon": 20.6248729,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q2460851&oldid=2575817279",
+          "hoehe_m": 246,
+          "bezug": "Wasser",
+          "hoehenpunkt": "Oberer Schätzwert der umgebenden Klippen, 200 bis 246 m je nach Messort",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://navagio.org/facts/",
+          "standpunkt": {
+            "name": "Fotopunkt nördlich des Ziels",
+            "lat": 37.8643444,
+            "lon": 20.6251056,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3ANavagio_beach_Zakynthos.jpg",
+            "bildrichtung_grad": 199.35,
+            "richtung_grad": 182.226,
+            "entfernung_m": 527.2,
+            "abweichung_grad": 17.124,
+            "kugel_grad": 182.217,
+            "abweichung_kugel_grad": 0.009
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "MV Panagiotis",
+        "wikidata": "Q3841717",
+        "wikipedia_sprachen": 5,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q3841717&oldid=2570505574",
+        "commons_dateien": 0,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:IMO_5305546"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Navagio"
+        ],
+        "commons": [
+          "Navagio"
+        ],
+        "uneins": false
+      }
+    },
+    {
+      "ort": "Meteora",
+      "wahrzeichen": [
+        {
+          "name": "Kloster Agía Triáda",
+          "wikidata": "Q2179863",
+          "wikipedia_sprachen": 20,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q2179863&oldid=2552357279",
+          "commons_dateien": 79,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Moni_Agias_Triados_(Meteora)",
+          "lat": 39.7132939,
+          "lon": 21.6357711,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q2179863&oldid=2552357279",
+          "hoehe_m": 570,
+          "bezug": "Meer",
+          "hoehenpunkt": "Lage des Dreifaltigkeitsklosters",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://en.wikipedia.org/wiki/Monastery_of_the_Holy_Trinity%2C_Meteora",
+          "standpunkt": {
+            "name": "Fotopunkt nordöstlich des Ziels",
+            "lat": 39.7151528,
+            "lon": 21.6397417,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3AAgia_Triada.jpg",
+            "bildrichtung_grad": 210.98878478137,
+            "richtung_grad": 238.777,
+            "entfernung_m": 398.1,
+            "abweichung_grad": 27.789,
+            "kugel_grad": 238.676,
+            "abweichung_kugel_grad": 0.101
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Great Meteoron monastery",
+        "wikidata": "Q664858",
+        "wikipedia_sprachen": 18,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q664858&oldid=2585472806",
+        "commons_dateien": 8,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Moni_tis_Metamorphosis_tou_Sotiros_-_Megalo_Meteoro_(Meteora)"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Kloster Agía Triáda"
+        ],
+        "commons": [
+          "Kloster Agía Triáda"
+        ],
+        "uneins": false
+      }
+    },
+    {
+      "ort": "Kreta (Balos)",
+      "wahrzeichen": [
+        {
+          "name": "Lagune von Balos",
+          "wikidata": "Q805498",
+          "wikipedia_sprachen": 8,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q805498&oldid=2221388860",
+          "commons_dateien": 168,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Balos_Beach",
+          "lat": 35.5824039,
+          "lon": 23.58853,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q805498&oldid=2221388860",
+          "hoehe_m": 117,
+          "bezug": "Meer",
+          "hoehenpunkt": "Kap Tigani an der Lagune, nicht die Wasserfläche",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.mycreteguide.com/en/beaches-of-crete/west-crete-beaches/balos-lagoon-beach",
+          "standpunkt": {
+            "name": "Fotopunkt östlich des Ziels",
+            "lat": 35.5838139,
+            "lon": 23.595,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3APanoramic_view_of_Balos_Lagoon_on_Crete%2C_Greece.jpg",
+            "bildrichtung_grad": null,
+            "richtung_grad": 255.065,
+            "entfernung_m": 606.9,
+            "abweichung_grad": null,
+            "kugel_grad": 255.001,
+            "abweichung_kugel_grad": 0.064
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Gramvousa",
+        "wikidata": "Q1600173",
+        "wikipedia_sprachen": 16,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q1600173&oldid=2503005402",
+        "commons_dateien": 99,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Gramvousa"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Gramvousa"
+        ],
+        "commons": [
+          "Lagune von Balos"
+        ],
+        "uneins": true
+      }
+    },
+    {
+      "ort": "Plitvicer Seen",
+      "wahrzeichen": [
+        {
+          "name": "Nationalpark Plitvicer Seen",
+          "wikidata": "Q189849",
+          "wikipedia_sprachen": 60,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q189849&oldid=2588797705",
+          "commons_dateien": 473,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Plitvice_Lakes_National_Park",
+          "lat": 44.88045,
+          "lon": 15.6160306,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q189849&oldid=2588797705",
+          "hoehe_m": 78,
+          "bezug": "Boden",
+          "hoehenpunkt": "Fallhöhe des Veliki Slap als Bezug im Park, nicht der Parkmittelpunkt",
+          "hoehe_stufe": "H",
+          "hoehenquelle": "https://np-plitvicka-jezera.hr/wp-content/uploads/2023/04/Vodic-za-vodice.pdf#page=116",
+          "standpunkt": {
+            "name": "Fotopunkt südwestlich des Ziels",
+            "lat": 44.8761528,
+            "lon": 15.6089861,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3APlitvice_Lakes1.jpg",
+            "bildrichtung_grad": null,
+            "richtung_grad": 49.37,
+            "entfernung_m": 733.4,
+            "abweichung_grad": null,
+            "kugel_grad": 49.274,
+            "abweichung_kugel_grad": 0.096
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Kozjak",
+        "wikidata": "Q12634812",
+        "wikipedia_sprachen": 5,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q12634812&oldid=2575215291",
+        "commons_dateien": 206,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Kozjak_(Plitvice)"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Nationalpark Plitvicer Seen"
+        ],
+        "commons": [
+          "Nationalpark Plitvicer Seen"
+        ],
+        "uneins": false
+      },
+      "hinweis": "Der Parkpunkt liegt nicht zwingend am Wasserfall."
+    },
+    {
+      "ort": "Bled",
+      "wahrzeichen": [
+        {
+          "name": "Bleder See",
+          "wikidata": "Q648902",
+          "wikipedia_sprachen": 53,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q648902&oldid=2588928339",
+          "commons_dateien": 418,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Lake_Bled",
+          "lat": 46.3644444,
+          "lon": 14.0947222,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q648902&oldid=2588928339",
+          "hoehe_m": 475.0,
+          "bezug": "Meer",
+          "hoehenpunkt": "Höhenlage laut P2044",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.wikidata.org/w/index.php?title=Q648902&oldid=2588928339",
+          "standpunkt": {
+            "name": "Fotopunkt südwestlich des Ziels",
+            "lat": 46.3600528,
+            "lon": 14.0849083,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3ABled_Church_island.jpg",
+            "bildrichtung_grad": null,
+            "richtung_grad": 57.119,
+            "entfernung_m": 899.3,
+            "abweichung_grad": null,
+            "kugel_grad": 57.035,
+            "abweichung_kugel_grad": 0.084
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Bled Castle",
+        "wikidata": "Q2049047",
+        "wikipedia_sprachen": 26,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q2049047&oldid=2575783604",
+        "commons_dateien": 286,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Bled_Castle"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Bleder See"
+        ],
+        "commons": [
+          "Bleder See"
+        ],
+        "uneins": false
+      }
+    },
+    {
+      "ort": "Hvar",
+      "wahrzeichen": [
+        {
+          "name": "Hvar (Stadt)",
+          "wikidata": "Q6031",
+          "wikipedia_sprachen": 43,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q6031&oldid=2575386276",
+          "commons_dateien": 269,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Hvar",
+          "lat": 43.1713889,
+          "lon": 16.4419444,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q6031&oldid=2575386276",
+          "hoehe_m": 0.0,
+          "bezug": "Meer",
+          "hoehenpunkt": "Ortslage laut P2044, kein Wert für die Bebauung",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.wikidata.org/w/index.php?title=Q6031&oldid=2575386276",
+          "standpunkt": {
+            "name": "Fotopunkt südlich des Ziels",
+            "lat": 43.1654,
+            "lon": 16.4418,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3AHvar_panorama_south.jpg",
+            "bildrichtung_grad": 22.5,
+            "richtung_grad": 1.011,
+            "entfernung_m": 665.4,
+            "abweichung_grad": 21.489,
+            "kugel_grad": 1.007,
+            "abweichung_kugel_grad": 0.004
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Hvar Cathedral",
+        "wikidata": "Q2671064",
+        "wikipedia_sprachen": 14,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q2671064&oldid=2564006220",
+        "commons_dateien": 45,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:St._Stephen's_Cathedral,_Hvar"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Hvar (Stadt)"
+        ],
+        "commons": [
+          "Hvar (Stadt)"
+        ],
+        "uneins": false
+      }
+    },
+    {
+      "ort": "Pamukkale",
+      "wahrzeichen": [
+        {
+          "name": "Pamukkale",
+          "wikidata": "Q105893254",
+          "wikipedia_sprachen": 60,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q105893254&oldid=2589506834",
+          "commons_dateien": 453,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Pamukkale",
+          "lat": 37.9236111,
+          "lon": 29.1223056,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q105893254&oldid=2589506834",
+          "hoehe_m": 200,
+          "bezug": "Boden",
+          "hoehenpunkt": "Travertinhang über der Ebene, knapp 200 m",
+          "hoehe_stufe": "H",
+          "hoehenquelle": "https://whc.unesco.org/en/list/485/",
+          "standpunkt": {
+            "name": "Fotopunkt nordöstlich des Ziels",
+            "lat": 37.9243861,
+            "lon": 29.1231222,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3APAMUKKALE.jpg",
+            "bildrichtung_grad": 208.42512517069,
+            "richtung_grad": 219.85,
+            "entfernung_m": 112.0,
+            "abweichung_grad": 11.425,
+            "kugel_grad": 219.733,
+            "abweichung_kugel_grad": 0.118
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Hierapolis",
+        "wikidata": "Q7428276",
+        "wikipedia_sprachen": 54,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q7428276&oldid=2589261342",
+        "commons_dateien": 144,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Hierapolis"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Pamukkale"
+        ],
+        "commons": [
+          "Pamukkale"
+        ],
+        "uneins": false
+      }
+    },
+    {
+      "ort": "Petra",
+      "wahrzeichen": [
+        {
+          "name": "Al-Khazneh",
+          "wikidata": "Q1259626",
+          "wikipedia_sprachen": 29,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q1259626&oldid=2572189000",
+          "commons_dateien": 208,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Al_Khazneh",
+          "lat": 30.3220611,
+          "lon": 35.45145,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q1259626&oldid=2572189000",
+          "hoehe_m": 39.5,
+          "bezug": "Boden",
+          "hoehenpunkt": "Schatzhausfassade",
+          "hoehe_stufe": "H",
+          "hoehenquelle": "https://www.visitpetra.jo/en/Location/2",
+          "standpunkt": {
+            "name": "Fotopunkt nordöstlich des Ziels",
+            "lat": 30.3223583,
+            "lon": 35.45215,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3AAl_Khazneh_04.jpg",
+            "bildrichtung_grad": 270,
+            "richtung_grad": 243.923,
+            "entfernung_m": 75.0,
+            "abweichung_grad": 26.077,
+            "kugel_grad": 243.81,
+            "abweichung_kugel_grad": 0.113
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Ad Deir",
+        "wikidata": "Q345467",
+        "wikipedia_sprachen": 18,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q345467&oldid=2306709750",
+        "commons_dateien": 236,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:El_Deir"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Al-Khazneh"
+        ],
+        "commons": [
+          "Ad Deir"
+        ],
+        "uneins": true
+      }
+    },
+    {
+      "ort": "Wadi Rum",
+      "wahrzeichen": [
+        {
+          "name": "Wadi Rum",
+          "wikidata": "Q40729",
+          "wikipedia_sprachen": 54,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q40729&oldid=2589872825",
+          "commons_dateien": 617,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Wadi_Rum",
+          "lat": 29.5765,
+          "lon": 35.4199278,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q40729&oldid=2589872825",
+          "hoehe_m": 800.0,
+          "bezug": "Meer",
+          "hoehenpunkt": "Höhenlage laut P2044",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.wikidata.org/w/index.php?title=Q40729&oldid=2589872825",
+          "standpunkt": {
+            "name": "Fotopunkt südöstlich des Ziels",
+            "lat": 29.574075,
+            "lon": 35.4216167,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3ASiedlung_Wadi_Rum_-_1.jpg",
+            "bildrichtung_grad": null,
+            "richtung_grad": 328.667,
+            "entfernung_m": 314.7,
+            "abweichung_grad": null,
+            "kugel_grad": 328.797,
+            "abweichung_kugel_grad": 0.129
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Jabal Ram",
+        "wikidata": "Q541800",
+        "wikipedia_sprachen": 12,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q541800&oldid=2518354398",
+        "commons_dateien": 6,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Jabal_Ramm"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Wadi Rum"
+        ],
+        "commons": [
+          "Wadi Rum"
+        ],
+        "uneins": false
+      },
+      "hinweis": "Die Aufnahme zeigt die Siedlung im Tal."
+    },
+    {
+      "ort": "Lofoten (Reine)",
+      "wahrzeichen": [
+        {
+          "name": "Reine",
+          "wikidata": "Q593597",
+          "wikipedia_sprachen": 33,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q593597&oldid=2580250007",
+          "commons_dateien": 145,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Reine",
+          "lat": 67.9322222,
+          "lon": 13.0894444,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q593597&oldid=2580250007",
+          "hoehe_m": 11.0,
+          "bezug": "Meer",
+          "hoehenpunkt": "Ortslage, Unsicherheit ±1 m",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.wikidata.org/w/index.php?title=Q593597&oldid=2580250007",
+          "standpunkt": {
+            "name": "Fotopunkt südwestlich des Ziels",
+            "lat": 67.9303278,
+            "lon": 13.0812611,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3AReine%2C_Lofoten%2C_Norway_-_40639857333.jpg",
+            "bildrichtung_grad": 51.599998474121,
+            "richtung_grad": 58.382,
+            "entfernung_m": 403.1,
+            "abweichung_grad": 6.782,
+            "kugel_grad": 58.357,
+            "abweichung_kugel_grad": 0.024
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Reinebringen",
+        "wikidata": "Q31652043",
+        "wikipedia_sprachen": 3,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q31652043&oldid=2431861563",
+        "commons_dateien": 13,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Reinebringen"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Reine"
+        ],
+        "commons": [
+          "Reine"
+        ],
+        "uneins": false
+      }
+    },
+    {
+      "ort": "Geirangerfjord",
+      "wahrzeichen": [
+        {
+          "name": "Geirangerfjord",
+          "wikidata": "Q193989",
+          "wikipedia_sprachen": 55,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q193989&oldid=2588804614",
+          "commons_dateien": 318,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Geirangerfjorden",
+          "lat": 62.0944444,
+          "lon": 7.0805556,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q193989&oldid=2588804614",
+          "hoehe_m": 1700,
+          "bezug": "Meer",
+          "hoehenpunkt": "Flanken des Fjords bis etwa 1.600–1.700 m",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.fjordnorway.com/en/inspiration/experience-the-geirangerfjord",
+          "standpunkt": {
+            "name": "Ørnesvingen",
+            "lat": 62.1262639,
+            "lon": 7.1665611,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3APanoramic_view_of_Geirangerfjorden_from_%C3%98rnesvingen_20150604_1.jpg",
+            "bildrichtung_grad": null,
+            "richtung_grad": 231.738,
+            "entfernung_m": 5721.7,
+            "abweichung_grad": null,
+            "kugel_grad": 231.697,
+            "abweichung_kugel_grad": 0.041
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Seven Sisters Waterfall",
+        "wikidata": "Q38339",
+        "wikipedia_sprachen": 29,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q38339&oldid=2579419574",
+        "commons_dateien": 139,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:De_syv_s%C3%B8strene"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Geirangerfjord"
+        ],
+        "commons": [
+          "Geirangerfjord"
+        ],
+        "uneins": false
+      }
+    },
+    {
+      "ort": "Preikestolen",
+      "wahrzeichen": [
+        {
+          "name": "Preikestolen",
+          "wikidata": "Q746223",
+          "wikipedia_sprachen": 37,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q746223&oldid=2578542772",
+          "commons_dateien": 114,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Preikestolen",
+          "lat": 58.9866611,
+          "lon": 6.1874806,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q746223&oldid=2578542772",
+          "hoehe_m": 604,
+          "bezug": "Wasser",
+          "hoehenpunkt": "Plateau über dem Lysefjord",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.visitnorway.com/places-to-go/fjord-norway/ryfylke/the-lysefjord-area/hiking-to-preikestolen/",
+          "standpunkt": {
+            "name": "Fotopunkt südwestlich des Ziels",
+            "lat": 58.9851,
+            "lon": 6.1841,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3APreikestolen_-_Pulpit_Rock.jpg",
+            "bildrichtung_grad": null,
+            "richtung_grad": 48.182,
+            "entfernung_m": 260.8,
+            "abweichung_grad": null,
+            "kugel_grad": 48.131,
+            "abweichung_kugel_grad": 0.051
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Lysefjord",
+        "wikidata": "Q549376",
+        "wikipedia_sprachen": 25,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q549376&oldid=2525353252",
+        "commons_dateien": 196,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Lysefjorden"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Preikestolen"
+        ],
+        "commons": [
+          "Lysefjord"
+        ],
+        "uneins": true
+      }
+    },
+    {
+      "ort": "Gullfoss",
+      "wahrzeichen": [
+        {
+          "name": "Gullfoss",
+          "wikidata": "Q38519",
+          "wikipedia_sprachen": 46,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q38519&oldid=2584836436",
+          "commons_dateien": 102,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Gullfoss",
+          "lat": 64.3261111,
+          "lon": -20.1211111,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q38519&oldid=2584836436",
+          "hoehe_m": 32.0,
+          "bezug": "Boden",
+          "hoehenpunkt": "Gesamte Fallhöhe",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.wikidata.org/w/index.php?title=Q38519&oldid=2584836436",
+          "standpunkt": {
+            "name": "Fotopunkt südwestlich des Ziels",
+            "lat": 64.32515,
+            "lon": -20.1245778,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3AGullfoss%2C_Iceland%2C_20230501_0954_3818.jpg",
+            "bildrichtung_grad": null,
+            "richtung_grad": 57.416,
+            "entfernung_m": 199.0,
+            "abweichung_grad": null,
+            "kugel_grad": 57.384,
+            "abweichung_kugel_grad": 0.033
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Hvítá",
+        "wikidata": "Q410410",
+        "wikipedia_sprachen": 29,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q410410&oldid=2579407467",
+        "commons_dateien": 65,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Hv%C3%ADt%C3%A1_(%C3%81rness%C3%BDsla)"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Gullfoss"
+        ],
+        "commons": [
+          "Gullfoss"
+        ],
+        "uneins": false
+      }
+    },
+    {
+      "ort": "Isle of Skye (Old Man of Storr)",
+      "wahrzeichen": [
+        {
+          "name": "Old Man of Storr",
+          "wikidata": "Q104578769",
+          "wikipedia_sprachen": 3,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q104578769&oldid=2470592745",
+          "commons_dateien": 142,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Old_Man_of_Storr",
+          "lat": 57.5068319,
+          "lon": -6.17467,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q104578769&oldid=2470592745",
+          "hoehe_m": 55.0,
+          "bezug": "Boden",
+          "hoehenpunkt": "Höhe der Felsnadel",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.wikidata.org/w/index.php?title=Q104578769&oldid=2470592745",
+          "standpunkt": {
+            "name": "Fotopunkt nördlich des Ziels",
+            "lat": 57.5080556,
+            "lon": -6.1741667,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3AStorr_Pinnacles%2C_Skye_-_geograph.org.uk_-_1595889.jpg",
+            "bildrichtung_grad": 180,
+            "richtung_grad": 192.483,
+            "entfernung_m": 139.6,
+            "abweichung_grad": 12.483,
+            "kugel_grad": 192.459,
+            "abweichung_kugel_grad": 0.023
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "The Storr",
+        "wikidata": "Q2130456",
+        "wikipedia_sprachen": 18,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q2130456&oldid=2545515206",
+        "commons_dateien": 152,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:The_Storr"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "The Storr"
+        ],
+        "commons": [
+          "The Storr"
+        ],
+        "uneins": false
+      },
+      "motiv": "Einzelne Felsnadel vor dem Massiv"
+    },
+    {
+      "ort": "Cliffs of Moher",
+      "wahrzeichen": [
+        {
+          "name": "Cliffs of Moher",
+          "wikidata": "Q239477",
+          "wikipedia_sprachen": 44,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q239477&oldid=2589943957",
+          "commons_dateien": 961,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Cliffs_of_Moher",
+          "lat": 52.9361111,
+          "lon": -9.4708333,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q239477&oldid=2589943957",
+          "hoehe_m": 214,
+          "bezug": "Wasser",
+          "hoehenpunkt": "Höchster Punkt des Kliffzugs",
+          "hoehe_stufe": "H",
+          "hoehenquelle": "https://www.cliffsofmoher.ie/about-the-cliffs-of-moher/",
+          "standpunkt": {
+            "name": "Fotopunkt nordöstlich des Ziels",
+            "lat": 52.9730944,
+            "lon": -9.4312611,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3ACliffs_of_Moher_by_the_window.jpg",
+            "bildrichtung_grad": 213.72419724771,
+            "richtung_grad": 212.886,
+            "entfernung_m": 4900.2,
+            "abweichung_grad": 0.838,
+            "kugel_grad": 212.822,
+            "abweichung_kugel_grad": 0.064
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "O'Brien's Tower",
+        "wikidata": "Q7071662",
+        "wikipedia_sprachen": 7,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q7071662&oldid=2476133138",
+        "commons_dateien": 98,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:O'Brien's_Tower"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Cliffs of Moher"
+        ],
+        "commons": [
+          "Cliffs of Moher"
+        ],
+        "uneins": false
+      }
+    },
+    {
+      "ort": "Yosemite",
+      "wahrzeichen": [
+        {
+          "name": "Half Dome",
+          "wikidata": "Q925252",
+          "wikipedia_sprachen": 35,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q925252&oldid=2589907940",
+          "commons_dateien": 236,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Half_Dome",
+          "lat": 37.746,
+          "lon": -119.5331667,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q925252&oldid=2589907940",
+          "hoehe_m": 2693.0,
+          "bezug": "Meer",
+          "hoehenpunkt": "Höhenlage laut P2044",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.wikidata.org/w/index.php?title=Q925252&oldid=2589907940",
+          "standpunkt": {
+            "name": "Glacier Point",
+            "lat": 37.7284139,
+            "lon": -119.5730889,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3AHalf_Dome_seen_from_Glacier_Point%2C_Yosemite_National_Park.jpg",
+            "bildrichtung_grad": 52.371978777756,
+            "richtung_grad": 60.971,
+            "entfernung_m": 4024.0,
+            "abweichung_grad": 8.599,
+            "kugel_grad": 60.869,
+            "abweichung_kugel_grad": 0.102
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "El Capitan",
+        "wikidata": "Q1124852",
+        "wikipedia_sprachen": 42,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q1124852&oldid=2589915349",
+        "commons_dateien": 83,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:El_Capitan"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "El Capitan"
+        ],
+        "commons": [
+          "Half Dome"
+        ],
+        "uneins": true
+      }
+    },
+    {
+      "ort": "Monument Valley",
+      "wahrzeichen": [
+        {
+          "name": "West und East Mitten Butte",
+          "wikidata": "Q7987055",
+          "wikipedia_sprachen": 5,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q7987055&oldid=2192873186",
+          "commons_dateien": 47,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:West_and_East_Mitten_Buttes",
+          "lat": 36.99,
+          "lon": -110.08,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q7987055&oldid=2192873186",
+          "hoehe_m": 1882.4448,
+          "bezug": "Meer",
+          "hoehenpunkt": "Höhenangabe für die Gruppe, 6.176 ft",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.wikidata.org/w/index.php?title=Q7987055&oldid=2192873186",
+          "standpunkt": {
+            "name": "Fotopunkt westlich des Ziels",
+            "lat": 36.9824444,
+            "lon": -110.1115194,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3AWest_Mitten_Butte%2C_East_Mitten_Butte%2C_and_Merrick_Butte.jpg",
+            "bildrichtung_grad": 71.852356020942,
+            "richtung_grad": 73.354,
+            "entfernung_m": 2928.7,
+            "abweichung_grad": 1.501,
+            "kugel_grad": 73.286,
+            "abweichung_kugel_grad": 0.068
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Merrick's Butte",
+        "wikidata": "Q6820071",
+        "wikipedia_sprachen": 5,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q6820071&oldid=2485970098",
+        "commons_dateien": 110,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Merrick_Butte"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "West und East Mitten Butte",
+          "Merrick's Butte"
+        ],
+        "commons": [
+          "Merrick's Butte"
+        ],
+        "uneins": false
+      }
+    },
+    {
+      "ort": "Horseshoe Bend",
+      "wahrzeichen": [
+        {
+          "name": "Horseshoe Bend",
+          "wikidata": "Q1064449",
+          "wikipedia_sprachen": 25,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q1064449&oldid=2540059052",
+          "commons_dateien": 184,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Horseshoe_Bend_(Arizona)",
+          "lat": 36.8794444,
+          "lon": -111.5138889,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q1064449&oldid=2540059052",
+          "hoehe_m": 305,
+          "bezug": "Wasser",
+          "hoehenpunkt": "Höhenunterschied zwischen Rand und Fluss, rund 1.000 ft",
+          "hoehe_stufe": "H",
+          "hoehenquelle": "https://www.nps.gov/glca/planyourvisit/horseshoe-bend.htm",
+          "standpunkt": {
+            "name": "Fotopunkt östlich des Ziels",
+            "lat": 36.8790278,
+            "lon": -111.51075,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3AHorseshoe_Bend_1_md.jpg",
+            "bildrichtung_grad": 281.25,
+            "richtung_grad": 279.382,
+            "entfernung_m": 283.6,
+            "abweichung_grad": 1.868,
+            "kugel_grad": 279.422,
+            "abweichung_kugel_grad": 0.04
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Glen Canyon Dam",
+        "wikidata": "Q1530724",
+        "wikipedia_sprachen": 22,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q1530724&oldid=2561056120",
+        "commons_dateien": 171,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Glen_Canyon_Dam"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Horseshoe Bend"
+        ],
+        "commons": [
+          "Horseshoe Bend"
+        ],
+        "uneins": false
+      }
+    },
+    {
+      "ort": "Antelope Canyon",
+      "wahrzeichen": [
+        {
+          "name": "Antelope Canyon",
+          "wikidata": "Q308926",
+          "wikipedia_sprachen": 41,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q308926&oldid=2513534757",
+          "commons_dateien": 700,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Antelope_Canyon",
+          "lat": 36.8577806,
+          "lon": -111.3722194,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q308926&oldid=2513534757",
+          "hoehe_m": 36.576,
+          "bezug": "Boden",
+          "hoehenpunkt": "Wände im Upper Antelope Canyon bis etwa 120 ft über dem Bachbett",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.mygrandcanyonpark.com/things-to-do/guided-tours/antelope-canyon-tours/?scope=anon",
+          "standpunkt": {
+            "name": "Fotopunkt nordwestlich des Ziels",
+            "lat": 36.8616861,
+            "lon": -111.374275,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3AAntelope_Canyon_2022.jpg",
+            "bildrichtung_grad": null,
+            "richtung_grad": 157.074,
+            "entfernung_m": 470.6,
+            "abweichung_grad": null,
+            "kugel_grad": 157.162,
+            "abweichung_kugel_grad": 0.088
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Lower Antelope Canyon",
+        "wikidata": "Q56222543",
+        "wikipedia_sprachen": 1,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q56222543&oldid=2302603572",
+        "commons_dateien": 334,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Lower_Antelope_Canyon"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Antelope Canyon"
+        ],
+        "commons": [
+          "Antelope Canyon"
+        ],
+        "uneins": false
+      },
+      "hinweis": "Enge Schlucht. Der Kurs zum Gebietspunkt belegt keine freie Sicht im Canyon."
+    },
+    {
+      "ort": "Banff (Lake Louise)",
+      "wahrzeichen": [
+        {
+          "name": "Lake Louise",
+          "wikidata": "Q1367398",
+          "wikipedia_sprachen": 30,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q1367398&oldid=2575191784",
+          "commons_dateien": 91,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Lake_Louise_(Alberta)",
+          "lat": 51.4116694,
+          "lon": -116.2280611,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q1367398&oldid=2575191784",
+          "hoehe_m": 1731.0,
+          "bezug": "Meer",
+          "hoehenpunkt": "Höhenlage laut P2044",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.wikidata.org/w/index.php?title=Q1367398&oldid=2575191784",
+          "standpunkt": {
+            "name": "Fotopunkt nordöstlich des Ziels",
+            "lat": 51.4166333,
+            "lon": -116.2177667,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3ALake_Louise%2C_Canada%2C_Banff.jpg",
+            "bildrichtung_grad": 227.29356405586,
+            "richtung_grad": 232.368,
+            "entfernung_m": 904.4,
+            "abweichung_grad": 5.074,
+            "kugel_grad": 232.295,
+            "abweichung_kugel_grad": 0.073
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Mount Victoria",
+        "wikidata": "Q6924433",
+        "wikipedia_sprachen": 7,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q6924433&oldid=2575244978",
+        "commons_dateien": 65,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Mount_Victoria_(Bow_Range)"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Lake Louise"
+        ],
+        "commons": [
+          "Lake Louise"
+        ],
+        "uneins": false
+      }
+    },
+    {
+      "ort": "Niagarafälle",
+      "wahrzeichen": [
+        {
+          "name": "Horseshoe Falls",
+          "wikidata": "Q1373778",
+          "wikipedia_sprachen": 17,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q1373778&oldid=2575171827",
+          "commons_dateien": 930,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Horseshoe_Falls",
+          "lat": 43.0772222,
+          "lon": -79.0755556,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q1373778&oldid=2575171827",
+          "hoehe_m": 57,
+          "bezug": "Boden",
+          "hoehenpunkt": "Fallhöhe nach Niagara Parks, abweichend von P2048 mit 167 ft",
+          "hoehe_stufe": "H",
+          "hoehenquelle": "https://www.niagaraparks.com/wp-content/uploads/2026/11/2026-27_NP_Study-Guide_EN_Digital.pdf#page=5",
+          "standpunkt": {
+            "name": "Queen Victoria Park",
+            "lat": 43.087,
+            "lon": -79.073,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3AHorseshoe_Falls_from_Queen_Victoria_Park%2C_Niagara_Falls%2C_Ontario.jpg",
+            "bildrichtung_grad": 181,
+            "richtung_grad": 190.846,
+            "entfernung_m": 1106.0,
+            "abweichung_grad": 9.846,
+            "kugel_grad": 190.808,
+            "abweichung_kugel_grad": 0.038
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "American Falls",
+        "wikidata": "Q1320475",
+        "wikipedia_sprachen": 15,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q1320475&oldid=2537400283",
+        "commons_dateien": 589,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:American_Falls"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Horseshoe Falls"
+        ],
+        "commons": [
+          "Horseshoe Falls"
+        ],
+        "uneins": false
+      }
+    },
+    {
+      "ort": "Machu Picchu",
+      "wahrzeichen": [
+        {
+          "name": "Machu Picchu",
+          "wikidata": "Q676203",
+          "wikipedia_sprachen": 133,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q676203&oldid=2588386211",
+          "commons_dateien": 293,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Machu_Picchu",
+          "lat": -13.1633333,
+          "lon": -72.5455556,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q676203&oldid=2588386211",
+          "hoehe_m": 2430.0,
+          "bezug": "Meer",
+          "hoehenpunkt": "Höhenlage laut P2044",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.wikidata.org/w/index.php?title=Q676203&oldid=2588386211",
+          "standpunkt": {
+            "name": "Fotopunkt südöstlich des Ziels",
+            "lat": -13.1649694,
+            "lon": -72.5447306,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3A1_pano_machu_picchu_morning_mist_2014.jpg",
+            "bildrichtung_grad": null,
+            "richtung_grad": 333.704,
+            "entfernung_m": 201.9,
+            "abweichung_grad": null,
+            "kugel_grad": 333.849,
+            "abweichung_kugel_grad": 0.145
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Huayna Picchu",
+        "wikidata": "Q845427",
+        "wikipedia_sprachen": 30,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q845427&oldid=2524985425",
+        "commons_dateien": 150,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Huayna_Picchu"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Machu Picchu"
+        ],
+        "commons": [
+          "Machu Picchu"
+        ],
+        "uneins": false
+      }
+    },
+    {
+      "ort": "Bora Bora",
+      "wahrzeichen": [
+        {
+          "name": "Otemanu",
+          "wikidata": "Q1945409",
+          "wikipedia_sprachen": 11,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q1945409&oldid=2491084120",
+          "commons_dateien": 27,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Mount_Otemanu",
+          "lat": -16.5,
+          "lon": -151.7333306,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q1945409&oldid=2491084120",
+          "hoehe_m": 727.0,
+          "bezug": "Meer",
+          "hoehenpunkt": "Höhenlage laut P2044",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://www.wikidata.org/w/index.php?title=Q1945409&oldid=2491084120",
+          "standpunkt": {
+            "name": "Fotopunkt südlich des Ziels",
+            "lat": -16.5390278,
+            "lon": -151.7282111,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3AMount_Otemanu_Bora_Bora.jpg",
+            "bildrichtung_grad": 347.60833333333,
+            "richtung_grad": 352.787,
+            "entfernung_m": 4353.4,
+            "abweichung_grad": 5.179,
+            "kugel_grad": 352.831,
+            "abweichung_kugel_grad": 0.044
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Mount Pahia",
+        "wikidata": "Q31745463",
+        "wikipedia_sprachen": 3,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q31745463&oldid=2491168734",
+        "commons_dateien": 8,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Mount_Pahia"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Otemanu"
+        ],
+        "commons": [
+          "Otemanu"
+        ],
+        "uneins": false
+      }
+    },
+    {
+      "ort": "Phi Phi",
+      "wahrzeichen": [
+        {
+          "name": "Maya Bay",
+          "wikidata": "Q13024284",
+          "wikipedia_sprachen": 3,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q13024284&oldid=2477359564",
+          "commons_dateien": 166,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Maya_Bay",
+          "lat": 7.67688,
+          "lon": 98.76617,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q13024284&oldid=2477359564",
+          "hoehe_m": 100,
+          "bezug": "Wasser",
+          "hoehenpunkt": "Die Bucht umgebende Steilwände, ungefähr",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://sg.hotels.com/go/thailand/maya-bay",
+          "standpunkt": {
+            "name": "Fotopunkt nordwestlich des Ziels",
+            "lat": 7.6782056,
+            "lon": 98.7649583,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3AMaya_Bay_Thailand.jpg",
+            "bildrichtung_grad": null,
+            "richtung_grad": 137.639,
+            "entfernung_m": 198.4,
+            "abweichung_grad": null,
+            "kugel_grad": 137.827,
+            "abweichung_kugel_grad": 0.188
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Ko Phi Phi Le",
+        "wikidata": "Q612821",
+        "wikipedia_sprachen": 19,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q612821&oldid=2555315939",
+        "commons_dateien": 77,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Ko_Phi_Phi_Le"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Ko Phi Phi Le"
+        ],
+        "commons": [
+          "Maya Bay"
+        ],
+        "uneins": true
+      }
+    },
+    {
+      "ort": "Halong-Bucht",
+      "wahrzeichen": [
+        {
+          "name": "Hạ Long Bay",
+          "wikidata": "Q190128",
+          "wikipedia_sprachen": 75,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q190128&oldid=2588798134",
+          "commons_dateien": 951,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Ha_Long_Bay",
+          "lat": 20.9,
+          "lon": 107.2,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q190128&oldid=2588798134",
+          "hoehe_m": 100,
+          "bezug": "Wasser",
+          "hoehenpunkt": "Oberer Wert der üblichen Karstturmhöhen von 50 bis 100 m",
+          "hoehe_stufe": "B",
+          "hoehenquelle": "https://whc.unesco.org/uploads/nominations/672bis.pdf#page=138",
+          "standpunkt": {
+            "name": "Aussicht auf der Insel Ti Tốp",
+            "lat": 20.8594111,
+            "lon": 107.0804361,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3AHa_Long_Bay_from_Titov_Island.jpg",
+            "bildrichtung_grad": null,
+            "richtung_grad": 70.119,
+            "entfernung_m": 13227.8,
+            "abweichung_grad": null,
+            "kugel_grad": 70.011,
+            "abweichung_kugel_grad": 0.108
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Titov Island",
+        "wikidata": "Q16481033",
+        "wikipedia_sprachen": 3,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q16481033&oldid=2469336920",
+        "commons_dateien": 48,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Titov_Island"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Hạ Long Bay"
+        ],
+        "commons": [
+          "Hạ Long Bay"
+        ],
+        "uneins": false
+      },
+      "hinweis": "Der Buchtpunkt ist kein einzelner Karstturm. Große Entfernung von der Insel."
+    },
+    {
+      "ort": "Milford Sound",
+      "wahrzeichen": [
+        {
+          "name": "Mitre Peak",
+          "wikidata": "Q1049584",
+          "wikipedia_sprachen": 16,
+          "quelle": "https://www.wikidata.org/w/index.php?title=Q1049584&oldid=2575215562",
+          "commons_dateien": 49,
+          "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Mitre_Peak_(New_Zealand)",
+          "lat": -44.6330556,
+          "lon": 167.8561111,
+          "koordinatenquelle": "https://www.wikidata.org/w/index.php?title=Q1049584&oldid=2575215562",
+          "hoehe_m": 1692,
+          "bezug": "Meer",
+          "hoehenpunkt": "Gipfel nach DOC, abweichend von P2044 mit 1.693 m",
+          "hoehe_stufe": "H",
+          "hoehenquelle": "https://www.doc.govt.nz/globalassets/documents/our-work/milford-opportunities-project/stage-2/mop-land-analysis-report-2021.pdf#page=43",
+          "standpunkt": {
+            "name": "Fotopunkt südöstlich des Ziels",
+            "lat": -44.654,
+            "lon": 167.9040528,
+            "quelle": "https://commons.wikimedia.org/wiki/File%3AMilford_Sound._Mitre_Peak_%288171039299%29.jpg",
+            "bildrichtung_grad": null,
+            "richtung_grad": 301.447,
+            "entfernung_m": 4459.0,
+            "abweichung_grad": null,
+            "kugel_grad": 301.534,
+            "abweichung_kugel_grad": 0.087
+          }
+        }
+      ],
+      "vergleich": {
+        "name": "Stirling Falls",
+        "wikidata": "Q16507472",
+        "wikipedia_sprachen": 4,
+        "quelle": "https://www.wikidata.org/w/index.php?title=Q16507472&oldid=2427614853",
+        "commons_dateien": 59,
+        "commons_kategorie": "https://commons.wikimedia.org/wiki/Category:Stirling_Falls"
+      },
+      "weitere_vergleiche": [],
+      "bekanntheit": {
+        "wikipedia": [
+          "Mitre Peak"
+        ],
+        "commons": [
+          "Stirling Falls"
+        ],
+        "uneins": true
+      }
+    }
+  ]
+}
