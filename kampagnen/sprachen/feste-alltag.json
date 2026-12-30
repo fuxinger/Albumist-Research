@@ -1,0 +1,274 @@
+{
+  "abruf": "2026-12-30",
+  "zweck": "Ergänzung der Fotosuche für Frankreich, Spanien und Italien. Lokale Wörter und Datumsregeln, keine Messung privater Suchanfragen oder ihrer Häufigkeit.",
+  "lesehilfe": {
+    "datum": "Jährlich vor Ort im Format MM-TT. Bei nacht beginnt der Anlass am Abend des ersten Datums und reicht in den Folgetag. Über den Jahreswechsel ist das zweite Datum im neuen Jahr.",
+    "regel": "Bei ostern_tage sind beide Grenzen relativ zum gregorianischen Ostersonntag angegeben, jeweils einschließlich. Gleiche Grenzen bezeichnen einen einzelnen Tag.",
+    "mehrdeutig": "Bei mehreren möglichen Terminen alle passenden Einträge berücksichtigen. Ein genauerer Suchbegriff wie réveillon de Noël wählt nur den zugehörigen Termin. Die Datumsangaben legen keine Uhrzeiten fest.",
+    "belege": "Das Abrufdatum gilt für alle Links. Jede Sprachgruppe hat die Stufe H für die Wort- und Kalenderbelege der herausgebenden Stellen. H = Hersteller sagt es selbst. M = jemand hat es gemessen und B = nur behauptet kommen hier nicht vor. Die Zuordnung zur Fotosuche ist ein redaktioneller Vorschlag."
+  },
+  "ostern": {
+    "kalender": "gregorianisch, westlich",
+    "quelle": "https://github.com/unicode-org/icu/blob/release-78.1/icu4j/main/core/src/main/java/com/ibm/icu/util/EasterHoliday.java#L232"
+  },
+  "fr": {
+    "locale": "fr-FR",
+    "stufe": "H",
+    "eintraege": [
+      {
+        "wort": "Chandeleur",
+        "varianten": [
+          "fête des crêpes"
+        ],
+        "datum": "02-02",
+        "quelle": [
+          "https://www.france.fr/fr/article/5-minutes-pour-tout-savoir-sur-les-crepes-bretonnes/"
+        ]
+      },
+      {
+        "wort": "1er mai",
+        "varianten": [
+          "fête du Travail"
+        ],
+        "datum": "05-01",
+        "quelle": [
+          "https://www.paris.fr/pages/1er-mai-et-muguet-ce-qu-il-faut-savoir-19246"
+        ]
+      },
+      {
+        "wort": "Fête de la musique",
+        "datum": "06-21",
+        "quelle": [
+          "https://mairie10.paris.fr/pages/fete-de-la-musique-2026-le-10e-en-rythme-35612"
+        ]
+      },
+      {
+        "wort": "14 juillet",
+        "varianten": [
+          "fête nationale"
+        ],
+        "datum": "07-14",
+        "quelle": [
+          "https://www.elysee.fr/la-presidence/les-symboles-de-la-republique-francaise-expliques-pour-les-enfants"
+        ]
+      },
+      {
+        "wort": "réveillon",
+        "termine": [
+          {
+            "wort": "réveillon du Nouvel An",
+            "varianten": [
+              "réveillon de la Saint-Sylvestre"
+            ],
+            "nacht": [
+              "12-31",
+              "01-01"
+            ]
+          },
+          {
+            "wort": "réveillon de Noël",
+            "nacht": [
+              "12-24",
+              "12-25"
+            ]
+          }
+        ],
+        "hinweis": "Ohne Zusatz sind beide Abende möglich. Die Académie hebt den Jahreswechsel hervor.",
+        "quelle": [
+          "https://www.dictionnaire-academie.fr/article/A9R2362",
+          "https://www.onisr.securite-routiere.gouv.fr/etudes-recherches/environnement-et-infrastructures/saisonnalite/accidentalite-de-noel-et-du-nouvel"
+        ]
+      }
+    ]
+  },
+  "es": {
+    "locale": "es-ES",
+    "stufe": "H",
+    "eintraege": [
+      {
+        "wort": "Año Nuevo",
+        "datum": "01-01",
+        "quelle": [
+          "https://www.rtve.es/play/noticias/20251223/vive-navidad-mas-entranable-con-capitulos-mas-navidenos-rtve-cuentame/16871312.shtml"
+        ]
+      },
+      {
+        "wort": "cabalgata de Reyes",
+        "datum": "01-05",
+        "hinweis": "Umzug am Vorabend des Dreikönigstags. Örtliche Termine können abweichen.",
+        "quelle": [
+          "https://www.spain.info/es/top/tradiciones-navidad-espana/"
+        ]
+      },
+      {
+        "wort": "Reyes",
+        "varianten": [
+          "Día de Reyes",
+          "Reyes Magos"
+        ],
+        "datum": "01-06",
+        "quelle": [
+          "https://www.spain.info/es/top/tradiciones-navidad-espana/",
+          "https://www.rtve.es/play/noticias/20251223/vive-navidad-mas-entranable-con-capitulos-mas-navidenos-rtve-cuentame/16871312.shtml"
+        ]
+      },
+      {
+        "wort": "Semana Santa",
+        "regel": "Domingo de Ramos bis Domingo de Resurrección",
+        "ostern_tage": [
+          -7,
+          0
+        ],
+        "hinweis": "Suchzeitraum von Palmsonntag bis einschließlich Ostersonntag. Einzelne Prozessionen haben eigene Termine.",
+        "quelle": [
+          "https://oracionyliturgia.archimadrid.org/2021/03/22/domingo-de-ramos-comienza-la-semana-santa-28-03-2021/",
+          "https://www.spain.info/es/agenda/semana-santa-jerez-caballeros/"
+        ]
+      },
+      {
+        "wort": "noche de San Juan",
+        "varianten": [
+          "hogueras de San Juan"
+        ],
+        "nacht": [
+          "06-23",
+          "06-24"
+        ],
+        "quelle": [
+          "https://www.rtve.es/play/noticias/20230623/hoguera-san-juan-historia-tradicion-fuego-sol-leyendas/2450321.shtml"
+        ]
+      },
+      {
+        "wort": "Nochebuena",
+        "datum": "12-24",
+        "quelle": [
+          "https://www.spain.info/es/top/tradiciones-navidad-espana/",
+          "https://www.rtve.es/play/noticias/20251223/vive-navidad-mas-entranable-con-capitulos-mas-navidenos-rtve-cuentame/16871312.shtml"
+        ]
+      },
+      {
+        "wort": "Navidad",
+        "datum": "12-25",
+        "hinweis": "Hier der einzelne Weihnachtstag. Las Navidades kann einen längeren Zeitraum bis Reyes meinen.",
+        "quelle": [
+          "https://www.rtve.es/play/noticias/20251223/vive-navidad-mas-entranable-con-capitulos-mas-navidenos-rtve-cuentame/16871312.shtml",
+          "https://www.spain.info/es/top/tradiciones-navidad-espana/"
+        ]
+      },
+      {
+        "wort": "Nochevieja",
+        "datum": "12-31",
+        "quelle": [
+          "https://www.rtve.es/play/noticias/20251223/vive-navidad-mas-entranable-con-capitulos-mas-navidenos-rtve-cuentame/16871312.shtml",
+          "https://www.spain.info/es/top/tradiciones-navidad-espana/"
+        ]
+      }
+    ]
+  },
+  "it": {
+    "locale": "it-IT",
+    "stufe": "H",
+    "eintraege": [
+      {
+        "wort": "Capodanno",
+        "datum": "01-01",
+        "hinweis": "Für den Vorabend gibt es einen eigenen Eintrag zur notte di Capodanno.",
+        "quelle": [
+          "https://www.italia.it/it/italia/informazioni/orari-e-festivita-in-italia",
+          "https://www.italia.it/it/italia/cosa-fare/tradizioni-del-capodanno-in-italia"
+        ]
+      },
+      {
+        "wort": "Befana",
+        "varianten": [
+          "Epifania"
+        ],
+        "datum": "01-06",
+        "quelle": [
+          "https://www.italia.it/it/italia/informazioni/orari-e-festivita-in-italia",
+          "https://www.treccani.it/enciclopedia/befana_(Enciclopedia-Italiana)/",
+          "https://www.italia.it/it/marche/pesaro-urbino/cosa-fare/evento-festa-befana-urbania"
+        ]
+      },
+      {
+        "wort": "Pasqua",
+        "regel": "Ostersonntag",
+        "ostern_tage": [
+          0,
+          0
+        ],
+        "quelle": [
+          "https://www.italia.it/it/italia/informazioni/orari-e-festivita-in-italia",
+          "https://www.italia.it/it/italia/cosa-fare/pic-nic-di-pasquetta-idee-dove-andare"
+        ]
+      },
+      {
+        "wort": "Pasquetta",
+        "varianten": [
+          "Lunedì dell’Angelo",
+          "lunedì di Pasquetta"
+        ],
+        "regel": "Montag nach Ostersonntag",
+        "ostern_tage": [
+          1,
+          1
+        ],
+        "quelle": [
+          "https://www.italia.it/it/italia/cosa-fare/pic-nic-di-pasquetta-idee-dove-andare",
+          "https://www.italia.it/it/italia/informazioni/orari-e-festivita-in-italia"
+        ]
+      },
+      {
+        "wort": "25 aprile",
+        "varianten": [
+          "Festa della Liberazione"
+        ],
+        "datum": "04-25",
+        "quelle": [
+          "https://www.italia.it/it/italia/cosa-fare/ponti-e-festivita-in-italia",
+          "https://www.italia.it/it/italia/informazioni/orari-e-festivita-in-italia"
+        ]
+      },
+      {
+        "wort": "Primo Maggio",
+        "varianten": [
+          "1° maggio",
+          "Festa dei Lavoratori"
+        ],
+        "datum": "05-01",
+        "quelle": [
+          "https://www.rainews.it/tgr/lazio/articoli/2023/04/tutto-pronto-per-il-concertone-del-primo-maggio-sul-palco-torna-ligabue-34f98f21-9c67-403b-87c3-04e21ccdc904.html",
+          "https://www.italia.it/it/italia/informazioni/orari-e-festivita-in-italia"
+        ]
+      },
+      {
+        "wort": "Festa della Repubblica",
+        "datum": "06-02",
+        "quelle": [
+          "https://www.italia.it/it/italia/informazioni/orari-e-festivita-in-italia"
+        ]
+      },
+      {
+        "wort": "Ferragosto",
+        "varianten": [
+          "Assunzione di Maria Vergine"
+        ],
+        "datum": "08-15",
+        "quelle": [
+          "https://www.italia.it/it/italia/informazioni/orari-e-festivita-in-italia"
+        ]
+      },
+      {
+        "wort": "notte di Capodanno",
+        "nacht": [
+          "12-31",
+          "01-01"
+        ],
+        "quelle": [
+          "https://www.italia.it/it/italia/cosa-fare/tradizioni-del-capodanno-in-italia",
+          "https://www.italia.it/it/italia/informazioni/orari-e-festivita-in-italia"
+        ]
+      }
+    ]
+  }
+}
