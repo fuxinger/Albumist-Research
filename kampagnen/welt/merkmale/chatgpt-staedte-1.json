@@ -1,0 +1,5356 @@
+{
+  "schema": "albumist-merkmale/1",
+  "stand": "2026-12-30",
+  "eintraege": [
+    {
+      "id": "us-new-york-aufsatz-tank-t16",
+      "rang": 1,
+      "gebiet": {
+        "land": "US",
+        "stufe": "ort",
+        "name": "New York",
+        "wikidata": "Q60",
+        "kreis": [
+          -73.985,
+          40.753,
+          6300
+        ]
+      },
+      "art": "dach.aufsatz",
+      "werte": [
+        {
+          "form": "Wassertank aus Holz, Zylinder 10–12 Fuß hoch mit Kegeldach",
+          "anteil": 1,
+          "stoff": "holz"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "dach"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Vital City · Architekturgeschichte der Dachwassertanks",
+          "adresse": "https://www.vitalcitynyc.org/nyc-wooden-water-tanks-architecture-history/",
+          "gelesen": "2026-12-30",
+          "sagt": "Die hölzernen Dachbehälter sind im Mittel zehn bis zwölf Fuß hoch und tragen eine kegelige Haube.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Auf hohen Häusern stehen zylindrische Holztanks mit kleinen Kegeldächern."
+    },
+    {
+      "id": "us-new-york-feuertreppe-treppe-t16",
+      "rang": 2,
+      "gebiet": {
+        "land": "US",
+        "stufe": "ort",
+        "name": "New York",
+        "wikidata": "Q60",
+        "kreis": [
+          -73.985,
+          40.753,
+          6300
+        ]
+      },
+      "art": "neu.feuertreppe",
+      "werte": [
+        {
+          "form": "Außentreppe aus Metall mit Podesten und Leitern",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "NYC Landmarks Preservation Commission · Permit Guidebook, Kapitel 13",
+          "adresse": "https://home4.nyc.gov/assets/lpc/downloads/pdf/LPCPermitGuidebook_Chapter13_FireEscapes.pdf#page=1",
+          "gelesen": "2026-12-30",
+          "sagt": "Der städtische Leitfaden zeigt mehrgeschossige Fronten mit diagonalen Metalltreppen zwischen schmalen Podesten.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Metallene Fluchttreppen laufen im Zickzack über mehrere Fensterreihen der Straßenfassade."
+    },
+    {
+      "id": "us-new-york-taxi-taxi-t16",
+      "rang": 3,
+      "gebiet": {
+        "land": "US",
+        "stufe": "ort",
+        "name": "New York",
+        "wikidata": "Q60",
+        "kreis": [
+          -73.985,
+          40.753,
+          6300
+        ]
+      },
+      "art": "verkehr.taxi",
+      "werte": [
+        {
+          "form": "Straßentaxi",
+          "anteil": 1,
+          "farbe": "#F6C523",
+          "farbe_von": "geschaetzt"
+        }
+      ],
+      "menge": {
+        "je": "verkehr",
+        "klasse": "einige",
+        "wo": "fahrbahn"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "NYC Taxi & Limousine Commission",
+          "adresse": "https://www.nyc.gov/site/tlc/passengers/your-ride.page",
+          "gelesen": "2026-12-30",
+          "sagt": "Gelbe Taxis dürfen im ganzen Stadtgebiet auf der Straße halten, um Fahrgäste aufzunehmen.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Zwischen den Häuserreihen fallen gelbe Straßentaxis auf."
+    },
+    {
+      "id": "us-new-york-dampfrohr-dampf-t16",
+      "rang": 4,
+      "gebiet": {
+        "land": "US",
+        "stufe": "viertel",
+        "name": "New York, Manhattan",
+        "wikidata": "Q11299",
+        "kreis": [
+          -73.983,
+          40.753,
+          3700
+        ]
+      },
+      "art": "neu.dampfrohr",
+      "werte": [
+        {
+          "form": "Vorübergehend aufgestelltes Rohr mit orange-weißen Streifen",
+          "anteil": 1,
+          "farbe": "#E97727",
+          "farbe_von": "geschaetzt"
+        }
+      ],
+      "menge": {
+        "je": "km_strasse",
+        "klasse": "wenige",
+        "wo": "fahrbahn"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "amNewYork · Steam stacks in Manhattan",
+          "adresse": "https://www.amny.com/news/steam-stacks-on-manhattan-streets/",
+          "gelesen": "2026-12-30",
+          "sagt": "Die örtlich eingesetzten Dampfabzüge im Straßenraum sind orange und weiß.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Aus hohen orange-weißen Rohren mitten auf der Fahrbahn steigt stellenweise Dampf."
+    },
+    {
+      "id": "us-new-york-haustreppe-stoop-t16",
+      "rang": 5,
+      "gebiet": {
+        "land": "US",
+        "stufe": "ort",
+        "name": "New York",
+        "wikidata": "Q60",
+        "kreis": [
+          -73.985,
+          40.753,
+          6300
+        ]
+      },
+      "art": "neu.haustreppe",
+      "werte": [
+        {
+          "form": "Erhöhter Hauseingang mit Treppenlauf und Eisengeländern",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "NYC Landmarks Preservation Commission · Rowhouse Manual",
+          "adresse": "https://www.nyc.gov/assets/lpc/downloads/pdf/lp_rhmanual.pdf#page=5",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Denkmalpflege zeigt die Außentreppen der Reihenhäuser mit verschiedenen eisernen Handläufen.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "An schmalen Reihenhäusern führen hohe Freitreppen mit Eisengeländern zum Eingang hinauf."
+    },
+    {
+      "id": "it-venedig-boot-gondel-t16",
+      "rang": 1,
+      "gebiet": {
+        "land": "IT",
+        "stufe": "ort",
+        "name": "Venedig",
+        "wikidata": "Q641",
+        "kreis": [
+          12.335,
+          45.436,
+          1800
+        ]
+      },
+      "art": "wasser.boot",
+      "werte": [
+        {
+          "form": "Asymmetrischer flacher Rumpf, 11 m lang, links 24 cm breiter, Bugbeschlag mit sechs Zähnen",
+          "anteil": 1,
+          "farbe": "#232327",
+          "farbe_von": "geschaetzt",
+          "stoff": "holz"
+        }
+      ],
+      "menge": {
+        "je": "km_ufer",
+        "klasse": "einige",
+        "wo": "wasser"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Venezia Gondola · Bau der Gondel",
+          "adresse": "https://www.veneziagondola.com/la-storia-della-gondola/",
+          "gelesen": "2026-12-30",
+          "sagt": "Die hölzerne Gondel ist elf Meter lang, links breiter als rechts und vorn mit einem sechszinkigen Eisen beschlagen.",
+          "lizenz": "Tatsache"
+        },
+        {
+          "quelle": "Venezia.net · Stadtführer, The Gondola",
+          "adresse": "https://www.venezia.net/venice-guide/download/guide/ITA/Guida-e-CopertinaEN04-2019.pdf#page=85",
+          "gelesen": "2026-12-30",
+          "sagt": "Der Reiseführer beschreibt den schwarzen Rumpf der Gondeln.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Schmale schwarze Gondeln tragen am Bug ein S-förmiges Eisen mit sechs Zacken."
+    },
+    {
+      "id": "it-venedig-aufsatz-altana-t16",
+      "rang": 2,
+      "gebiet": {
+        "land": "IT",
+        "stufe": "ort",
+        "name": "Venedig",
+        "wikidata": "Q641",
+        "kreis": [
+          12.335,
+          45.436,
+          1800
+        ]
+      },
+      "art": "dach.aufsatz",
+      "werte": [
+        {
+          "form": "Altana mit Holzdielen auf Pfeilern aus Ziegel oder Stein",
+          "anteil": 1,
+          "stoff": "holz"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "dach"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Visit Venezia · Kamine und Altane",
+          "adresse": "https://www.visitvenezia.eu/en/venetianity/discover-venice/on-the-roofs-of-venice-chimneys-altane-and-liago",
+          "gelesen": "2026-12-30",
+          "sagt": "Über der Dachfläche tragen kurze Stützen eine Plattform aus Holz.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Kleine Holzterrassen auf gemauerten Stützen ragen über die geneigten Dächer hinaus."
+    },
+    {
+      "id": "it-venedig-aufsatz-kamin-t16",
+      "rang": 3,
+      "gebiet": {
+        "land": "IT",
+        "stufe": "ort",
+        "name": "Venedig",
+        "wikidata": "Q641",
+        "kreis": [
+          12.335,
+          45.436,
+          1800
+        ]
+      },
+      "art": "dach.aufsatz",
+      "werte": [
+        {
+          "form": "Kamin mit nach oben ausladendem Kegelkopf",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "dach"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Visit Venezia · Kamine und Altane",
+          "adresse": "https://www.visitvenezia.eu/en/venetianity/discover-venice/on-the-roofs-of-venice-chimneys-altane-and-liago",
+          "gelesen": "2026-12-30",
+          "sagt": "Neben würfelförmigen Abschlüssen sind umgekehrte Kegel besonders verbreitet.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Auf den Dächern sitzen Kamine, die sich nach oben wie umgedrehte Kegel weiten."
+    },
+    {
+      "id": "it-venedig-anlegepfahl-pfahl-t16",
+      "rang": 4,
+      "gebiet": {
+        "land": "IT",
+        "stufe": "ort",
+        "name": "Venedig",
+        "wikidata": "Q641",
+        "kreis": [
+          12.335,
+          45.436,
+          1800
+        ]
+      },
+      "art": "neu.anlegepfahl",
+      "werte": [
+        {
+          "form": "Farbige Streifen auf hölzernen Festmachern",
+          "anteil": 1,
+          "stoff": "holz"
+        }
+      ],
+      "menge": {
+        "je": "km_ufer",
+        "klasse": "einige",
+        "wo": "wasser"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Venice City Tours · Pfähle in der Lagune",
+          "adresse": "https://www.venicecitytours.it/en/island-of-venice/the-venetian-lagoon-and-its-wooden-poles-and-mooring-points/",
+          "gelesen": "2026-12-30",
+          "sagt": "Der Lagunenführer unterscheidet farbig gestreifte Pfosten von den Pfahlbündeln der Fahrwege.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Vor den Häusern stehen einzelne bunt gestreifte Anlegepfähle im Wasser."
+    },
+    {
+      "id": "it-venedig-rahmen-kiel-t16",
+      "rang": 5,
+      "gebiet": {
+        "land": "IT",
+        "stufe": "ort",
+        "name": "Venedig",
+        "wikidata": "Q641",
+        "kreis": [
+          12.335,
+          45.436,
+          1800
+        ]
+      },
+      "art": "fenster.rahmen",
+      "werte": [
+        {
+          "form": "Geschweifter Kielbogen am Fenster",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Venice and its Lagoons · Gothic Style",
+          "adresse": "https://www.venicethefuture.com/schede/uk/180-aliusid%3D180.htm",
+          "gelesen": "2026-12-30",
+          "sagt": "Die gotischen Fenster haben häufig den Umriss eines auf den Kopf gestellten Kiels.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "An alten Palastfronten enden die Fensterbögen in Spitzen wie umgedrehte Schiffskiele."
+    },
+    {
+      "id": "gb-london-bus-bus-t16",
+      "rang": 1,
+      "gebiet": {
+        "land": "GB",
+        "stufe": "ort",
+        "name": "London",
+        "wikidata": "Q84",
+        "kreis": [
+          -0.123,
+          51.507,
+          7200
+        ]
+      },
+      "art": "verkehr.bus",
+      "werte": [
+        {
+          "form": "Linienbus mit zwei Decks",
+          "anteil": 1,
+          "farbe": "#D4272C",
+          "farbe_von": "geschaetzt"
+        }
+      ],
+      "menge": {
+        "je": "verkehr",
+        "klasse": "einige",
+        "wo": "fahrbahn"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Visit London",
+          "adresse": "https://www.visitlondon.com/de/reiseinformationen/transport/londoner-busse",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Stadtinformation beschreibt die roten doppelstöckigen Busse als charakteristisch.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Rote Doppeldecker prägen den Linienverkehr."
+    },
+    {
+      "id": "gb-london-taxi-taxi-t16",
+      "rang": 2,
+      "gebiet": {
+        "land": "GB",
+        "stufe": "ort",
+        "name": "London",
+        "wikidata": "Q84",
+        "kreis": [
+          -0.123,
+          51.507,
+          7200
+        ]
+      },
+      "art": "verkehr.taxi",
+      "werte": [
+        {
+          "form": "Schwarzer Wagen mit gelbem Licht vorn",
+          "anteil": 1,
+          "farbe": "#222327",
+          "farbe_von": "geschaetzt"
+        }
+      ],
+      "menge": {
+        "je": "verkehr",
+        "klasse": "einige",
+        "wo": "fahrbahn"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Visit London",
+          "adresse": "https://www.visitlondon.com/traveller-information/getting-around-london/london-taxis",
+          "gelesen": "2026-12-30",
+          "sagt": "Bei den schwarzen Taxis zeigt gelbes Licht an der Vorderseite die Verfügbarkeit an.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Schwarze Taxis tragen vorn eine gelbe Leuchte, die bei freien Wagen aufleuchtet."
+    },
+    {
+      "id": "gb-london-telefonzelle-zelle-t16",
+      "rang": 3,
+      "gebiet": {
+        "land": "GB",
+        "stufe": "ort",
+        "name": "London",
+        "wikidata": "Q84",
+        "kreis": [
+          -0.123,
+          51.507,
+          7200
+        ]
+      },
+      "art": "strasse.telefonzelle",
+      "werte": [
+        {
+          "form": "K6 mit gewölbtem Dach und Türsprossen, ohne Beschriftung",
+          "anteil": 1,
+          "farbe": "#BF282D",
+          "farbe_von": "geschaetzt"
+        }
+      ],
+      "menge": {
+        "je": "km_strasse",
+        "klasse": "wenige",
+        "wo": "gehweg"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Historic England · Street Spotter’s Guide",
+          "adresse": "https://historicengland.org.uk/content/docs/education/explorer/street-spotters-guide-a4-colour-pdf/#page=5",
+          "gelesen": "2026-12-30",
+          "sagt": "Der Denkmalleitfaden zeigt den roten Typ K6 mit kleinteiliger Verglasung und gewölbtem Abschluss.",
+          "lizenz": "Tatsache"
+        },
+        {
+          "quelle": "Visit London",
+          "adresse": "https://www.visitlondon.com/blog/facts-about-london",
+          "gelesen": "2026-12-30",
+          "sagt": "Visit London nennt die noch erhaltenen roten Telefonhäuschen als Merkmal der Stadt.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Einzelne rote Telefonzellen haben ein gewölbtes Dach und kleinteilig verglaste Türen."
+    },
+    {
+      "id": "gb-london-kiosk-huette-t16",
+      "rang": 4,
+      "gebiet": {
+        "land": "GB",
+        "stufe": "ort",
+        "name": "London",
+        "wikidata": "Q84",
+        "kreis": [
+          -0.123,
+          51.507,
+          7200
+        ]
+      },
+      "art": "strasse.kiosk",
+      "werte": [
+        {
+          "form": "Kleine Holzhütte mit durchbrochener Zierleiste, Farbton Dulux Buckingham Paradise 1 Green",
+          "anteil": 1,
+          "farbe": "#22583F",
+          "farbe_von": "norm"
+        }
+      ],
+      "menge": {
+        "je": "km_strasse",
+        "klasse": "wenige",
+        "wo": "gehweg"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Historic England · Cabmen’s Shelters",
+          "adresse": "https://historicengland.org.uk/whats-new/news/13th-cabmens-shelter-in-london-listed",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Denkmalbehörde zählt 13 erhaltene Holzhütten und nennt den vorgeschriebenen grünen Farbton.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Am Straßenrand stehen vereinzelt dunkelgrüne Holzhütten mit ausgesägten Zierleisten für den Taxidienst."
+    },
+    {
+      "id": "gb-london-kutschentor-mews-t16",
+      "rang": 5,
+      "gebiet": {
+        "land": "GB",
+        "stufe": "viertel",
+        "name": "London, Knightsbridge",
+        "wikidata": "Q26328",
+        "kreis": [
+          -0.167,
+          51.499,
+          850
+        ]
+      },
+      "art": "neu.kutschentor",
+      "werte": [
+        {
+          "form": "Zweigeschossiges Backsteinhaus, breites hölzernes Tor mit kleinen Schiebefenstern darüber",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand",
+        "nur": {
+          "gegend": "Mews"
+        }
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Westminster City Council · Conservation Area Audit, 4.40–4.44",
+          "adresse": "https://www.westminster.gov.uk/sites/default/files/media/documents/Knightsbridge%2C%20Knightsbridge%20Green%20and%20Albert%20Gate%20Conservation%20Area%20audit.pdf#page=34",
+          "gelesen": "2026-12-30",
+          "sagt": "Für die Mews im Schutzgebiet beschreibt die Stadt große Holztore und darüber kleinere Fensteröffnungen.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "An den kleinen Backsteinhäusern der früheren Stallgassen sitzen breite hölzerne Kutschentore unter schmalen Schiebefenstern."
+    },
+    {
+      "id": "pt-lissabon-strassenbahn-tram-t16",
+      "rang": 1,
+      "gebiet": {
+        "land": "PT",
+        "stufe": "ort",
+        "name": "Lissabon",
+        "wikidata": "Q597",
+        "kreis": [
+          -9.141,
+          38.72,
+          3300
+        ]
+      },
+      "art": "verkehr.strassenbahn",
+      "werte": [
+        {
+          "form": "Kleiner gelber Triebwagen",
+          "anteil": 1,
+          "farbe": "#E7B626",
+          "farbe_von": "geschaetzt"
+        }
+      ],
+      "menge": {
+        "je": "km_strasse",
+        "klasse": "einige",
+        "wo": "fahrbahn"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Turismo de Lisboa",
+          "adresse": "https://www.visitlisboa.com/en/places/no-28-tram",
+          "gelesen": "2026-12-30",
+          "sagt": "Der städtische Reiseführer hebt die kompakten gelben Straßenbahnen der Altstadt hervor.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Kleine gelbe Straßenbahnwagen fahren durch die alten Viertel."
+    },
+    {
+      "id": "pt-lissabon-belag-wellen-t16",
+      "rang": 2,
+      "gebiet": {
+        "land": "PT",
+        "stufe": "ort",
+        "name": "Lissabon",
+        "wikidata": "Q597",
+        "kreis": [
+          -9.141,
+          38.72,
+          3300
+        ]
+      },
+      "art": "strasse.belag",
+      "werte": [
+        {
+          "form": "Wellenmosaik aus hellem Kalkstein und dunklem Basalt oder Kalkstein",
+          "anteil": 1,
+          "farbe": "#F0E7D1",
+          "farbe_von": "geschaetzt",
+          "stoff": "kopfstein"
+        }
+      ],
+      "menge": {
+        "je": "km_strasse",
+        "klasse": "viele",
+        "wo": "gehweg"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Turismo de Lisboa · Portuguese Paving Route",
+          "adresse": "https://www.visitlisboa.com/en/lisbon-stories/14-route-du-pavage-portugais",
+          "gelesen": "2026-12-30",
+          "sagt": "Weißer Kalkstein und schwarzer Basalt oder Kalkstein bilden kontrastreiche Muster auf den Bürgersteigen.",
+          "lizenz": "Tatsache"
+        },
+        {
+          "quelle": "Turismo de Lisboa · Calçada Portuguesa",
+          "adresse": "https://www.visitlisboa.com/en/places/calcada-portuguesa",
+          "gelesen": "2026-12-30",
+          "sagt": "Im örtlichen Beispiel werden die Würfel wellenförmig angeordnet.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Schwarze und weiße Steinwürfel zeichnen breite Wellen über die Gehwege."
+    },
+    {
+      "id": "pt-lissabon-stoff-azulejo-t16",
+      "rang": 3,
+      "gebiet": {
+        "land": "PT",
+        "stufe": "ort",
+        "name": "Lissabon",
+        "wikidata": "Q597",
+        "kreis": [
+          -9.141,
+          38.72,
+          3300
+        ]
+      },
+      "art": "wand.stoff",
+      "werte": [
+        {
+          "form": "Azulejos als Fassadenhaut",
+          "anteil": 1,
+          "stoff": "fliesen"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "viele",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Turismo de Lisboa",
+          "adresse": "https://www.visitlisboa.com/en/places/lisbon-s-azulejos",
+          "gelesen": "2026-12-30",
+          "sagt": "Die örtliche Tourismusstelle beschreibt zahlreiche vollständig geflieste Straßenfronten.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Ganze Straßenfassaden sind mit einem Teppich aus glasierten Keramikfliesen überzogen."
+    },
+    {
+      "id": "pt-lissabon-faehre-faehre-t16",
+      "rang": 4,
+      "gebiet": {
+        "land": "PT",
+        "stufe": "ort",
+        "name": "Lissabon",
+        "wikidata": "Q597",
+        "kreis": [
+          -9.141,
+          38.72,
+          3300
+        ]
+      },
+      "art": "wasser.faehre",
+      "werte": [
+        {
+          "form": "Cacilheiro mit orangefarbenem Anstrich",
+          "anteil": 1,
+          "farbe": "#EB7527",
+          "farbe_von": "geschaetzt"
+        }
+      ],
+      "menge": {
+        "je": "km_ufer",
+        "klasse": "wenige",
+        "wo": "wasser"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Turismo de Lisboa",
+          "adresse": "https://www.visitlisboa.com/en/places/cais-do-sodre-cacilhas-by-cacilheiro",
+          "gelesen": "2026-12-30",
+          "sagt": "Der Cacilheiro nach Cacilhas wird als leuchtend orangefarbene Fähre beschrieben.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Auf der kurzen Flussquerung fallen die traditionellen Fähren durch ihr kräftiges Orange auf."
+    },
+    {
+      "id": "pt-lissabon-fassadenraster-baixa-t16",
+      "rang": 5,
+      "gebiet": {
+        "land": "PT",
+        "stufe": "ort",
+        "name": "Lissabon",
+        "wikidata": "Q597",
+        "kreis": [
+          -9.141,
+          38.72,
+          3300
+        ]
+      },
+      "art": "neu.fassadenraster",
+      "werte": [
+        {
+          "form": "Nüchterne, einheitliche Pombaliner Fassadenfolge",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand",
+        "nur": {
+          "gegend": "Baixa"
+        }
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Turismo de Portugal · Discovering Lisbon",
+          "adresse": "https://www.visitportugal.com/en/destinos/lisboa/73775",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Beschreibung der Baixa hebt die schlichte und weitgehend einheitliche Fassadengestaltung der Wiederaufbauzeit hervor.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Die Häuserfronten der wiederaufgebauten Unterstadt bilden auffallend gleichförmige, schmuckarme Reihen."
+    },
+    {
+      "id": "nl-amsterdam-aufsatz-haken-t16",
+      "rang": 1,
+      "gebiet": {
+        "land": "NL",
+        "stufe": "ort",
+        "name": "Amsterdam",
+        "wikidata": "Q727",
+        "kreis": [
+          4.898,
+          52.372,
+          1300
+        ]
+      },
+      "art": "dach.aufsatz",
+      "werte": [
+        {
+          "form": "Hervorstehender Hebebalken mit Seilrolle",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "dach"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Buffalo Architecture and History · Gables",
+          "adresse": "https://www.buffaloah.com/a/virtual/hol/amster/amstergables/index.html",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Giebelbalken ermöglichen es, Lasten durch die Fenster nach oben zu ziehen.",
+          "lizenz": "Tatsache"
+        },
+        {
+          "quelle": "ICOMOS · Bewertung des Grachtengürtels",
+          "adresse": "https://www.amsterdamsebinnenstad.nl/nieuws/icomos-advies.pdf#page=2",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Denkmalbewertung erklärt den Warenaufzug durch die Öffnung im Giebel der schmalen Handelshäuser.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Aus den hohen Giebeln ragen Lastbalken mit Rollen über die schmalen Hausfronten hinaus."
+    },
+    {
+      "id": "nl-amsterdam-fassadenneigung-neigung-t16",
+      "rang": 2,
+      "gebiet": {
+        "land": "NL",
+        "stufe": "ort",
+        "name": "Amsterdam",
+        "wikidata": "Q727",
+        "kreis": [
+          4.898,
+          52.372,
+          1300
+        ]
+      },
+      "art": "neu.fassadenneigung",
+      "werte": [
+        {
+          "form": "Nach vorne geneigte Giebelwand",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "WAUG · Neigung der Grachtenhäuser",
+          "adresse": "https://www.waug.com/en/magazines/3599",
+          "gelesen": "2026-12-30",
+          "sagt": "Die als op vlucht bekannte leichte Vorneigung ist bei einem Teil der Häuser beabsichtigt.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Manche der schmalen Häuser neigen ihre ganze Front leicht nach vorn zum Wasser."
+    },
+    {
+      "id": "nl-amsterdam-form-giebel-t16",
+      "rang": 3,
+      "gebiet": {
+        "land": "NL",
+        "stufe": "ort",
+        "name": "Amsterdam",
+        "wikidata": "Q727",
+        "kreis": [
+          4.898,
+          52.372,
+          1300
+        ]
+      },
+      "art": "dach.form",
+      "werte": [
+        {
+          "form": "treppengiebel",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "dach"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "ICOMOS · Bewertung des Grachtengürtels",
+          "adresse": "https://www.amsterdamsebinnenstad.nl/nieuws/icomos-advies.pdf#page=2",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Denkmalbewertung nennt gestufte, glockenförmige und am Hals verengte Giebel als Varianten der Grachtenhäuser.",
+          "lizenz": "Tatsache"
+        },
+        {
+          "quelle": "Amsterdam Oude Stad · Grachtenfassaden",
+          "adresse": "https://www.amsterdamoudestad.nl/en/places-of-interest/house-on-the-three-canals",
+          "gelesen": "2026-12-30",
+          "sagt": "Der Altstadtführer unterscheidet Treppen-, Hals- und Glockengiebel.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Bei manchen schmalen Backsteinhäusern steigt der Giebel zu beiden Seiten in hohen Stufen an."
+    },
+    {
+      "id": "nl-amsterdam-ziergiebel-ziergiebel-t16",
+      "rang": 4,
+      "gebiet": {
+        "land": "NL",
+        "stufe": "ort",
+        "name": "Amsterdam",
+        "wikidata": "Q727",
+        "kreis": [
+          4.898,
+          52.372,
+          1300
+        ]
+      },
+      "art": "neu.ziergiebel",
+      "werte": [
+        {
+          "form": "Glockengiebel",
+          "anteil": 0.5
+        },
+        {
+          "form": "Halsgiebel",
+          "anteil": 0.5
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Amsterdam Oude Stad · Grachtenfassaden",
+          "adresse": "https://www.amsterdamoudestad.nl/en/places-of-interest/house-on-the-three-canals",
+          "gelesen": "2026-12-30",
+          "sagt": "Die örtliche Architekturübersicht nennt sowohl Hals- als auch Glockengiebel an den alten Hausfronten.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Neben den Stufengiebeln enden die hohen Häuser in geschwungenen Glocken oder schmal eingeschnürten Halsgiebeln."
+    },
+    {
+      "id": "nl-amsterdam-speicher-speicher-t16",
+      "rang": 5,
+      "gebiet": {
+        "land": "NL",
+        "stufe": "ort",
+        "name": "Amsterdam",
+        "wikidata": "Q727",
+        "kreis": [
+          4.898,
+          52.372,
+          1300
+        ]
+      },
+      "art": "bau.speicher",
+      "werte": [
+        {
+          "form": "Speicher mit Tüllengiebel",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "km2",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Amsterdam Oude Stad · Grachtenfassaden",
+          "adresse": "https://www.amsterdamoudestad.nl/en/places-of-interest/house-on-the-three-canals",
+          "gelesen": "2026-12-30",
+          "sagt": "Der Altstadtführer ordnet die schmal zulaufenden Tüllengiebel vor allem den Lagerhäusern zu.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "An alten Speichern endet das Dach vorn in einem schmalen Tüllengiebel."
+    },
+    {
+      "id": "nl-amsterdam-giebelstein-stein-t16",
+      "rang": 6,
+      "gebiet": {
+        "land": "NL",
+        "stufe": "ort",
+        "name": "Amsterdam",
+        "wikidata": "Q727",
+        "kreis": [
+          4.898,
+          52.372,
+          1300
+        ]
+      },
+      "art": "neu.giebelstein",
+      "werte": [
+        {
+          "form": "Eingelassener bildlicher Giebelstein ohne Schrift",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "I amsterdam",
+          "adresse": "https://www.iamsterdam.com/en/explore/neighbourhoods/centrum/things-to-do",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Tourismusstelle weist auf die in den Hausfronten erhaltenen Giebelsteine hin.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Zwischen den Fenstern der Grachtenhäuser sitzen kleine Schmucksteine als eigene Bildfelder in der Fassade."
+    },
+    {
+      "id": "ma-chefchaouen-farbe-wand-t16",
+      "rang": 1,
+      "gebiet": {
+        "land": "MA",
+        "stufe": "viertel",
+        "name": "Chefchaouen, Medina",
+        "wikidata": "Q676778",
+        "kreis": [
+          -5.262,
+          35.169,
+          410
+        ]
+      },
+      "art": "wand.farbe",
+      "werte": [
+        {
+          "form": "Indigoblaue Tünche",
+          "anteil": 0.5,
+          "farbe": "#344F98",
+          "farbe_von": "geschaetzt"
+        },
+        {
+          "form": "Leuchtendes Blau mit weißen Partien",
+          "anteil": 0.5,
+          "farbe": "#488FDA",
+          "farbe_von": "geschaetzt"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "viele",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "AFAR · Architektur der blauen Medina",
+          "adresse": "https://www.afar.com/magazine/why-is-chefchaouen-blue",
+          "gelesen": "2026-12-30",
+          "sagt": "Neben indigoblauen Wänden gibt es eine ganze Folge unterschiedlicher Blautöne.",
+          "lizenz": "Tatsache"
+        },
+        {
+          "quelle": "Office National Marocain du Tourisme · Chefchaouen",
+          "adresse": "https://www.visitmorocco.com/sites/default/files/atoms/files/Brochure%20Maroc%20G%C2%82n%C2%82ral%20FR%20WEB.pdf#page=8",
+          "gelesen": "2026-12-30",
+          "sagt": "Der marokkanische Reiseführer nennt Weiß und leuchtendes Blau als Farben der Medina.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "In der Bergmedina wechseln indigoblaue Hauswände mit weiß und leuchtend blau getünchten Fronten."
+    },
+    {
+      "id": "ma-chefchaouen-belag-stufen-t16",
+      "rang": 2,
+      "gebiet": {
+        "land": "MA",
+        "stufe": "viertel",
+        "name": "Chefchaouen, Medina",
+        "wikidata": "Q676778",
+        "kreis": [
+          -5.262,
+          35.169,
+          410
+        ]
+      },
+      "art": "strasse.belag",
+      "werte": [
+        {
+          "form": "Azurblau gestrichene Treppenstufen",
+          "anteil": 1,
+          "farbe": "#449FDA",
+          "farbe_von": "geschaetzt"
+        }
+      ],
+      "menge": {
+        "je": "km_strasse",
+        "klasse": "einige",
+        "wo": "gehweg"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "AFAR · Architektur der blauen Medina",
+          "adresse": "https://www.afar.com/magazine/why-is-chefchaouen-blue",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Treppen sind azurblau gestrichen.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Auf den Treppengassen zieht sich das Azurblau bis über die Stufen."
+    },
+    {
+      "id": "ma-chefchaouen-farbe-tuer-t16",
+      "rang": 3,
+      "gebiet": {
+        "land": "MA",
+        "stufe": "viertel",
+        "name": "Chefchaouen, Medina",
+        "wikidata": "Q676778",
+        "kreis": [
+          -5.262,
+          35.169,
+          410
+        ]
+      },
+      "art": "tuer.farbe",
+      "werte": [
+        {
+          "form": "Massives himmelblaues Türblatt im kobaltblauen Bogen",
+          "anteil": 1,
+          "farbe": "#388DC6",
+          "farbe_von": "geschaetzt"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "AFAR · Architektur der blauen Medina",
+          "adresse": "https://www.afar.com/magazine/why-is-chefchaouen-blue",
+          "gelesen": "2026-12-30",
+          "sagt": "Das Porträt beschreibt himmelblaue Türen mit einem Rahmen aus kräftigem Kobaltblau.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Schwere himmelblaue Türen sitzen tief in kobaltblauen Bögen."
+    },
+    {
+      "id": "ma-chefchaouen-stoff-dach-t16",
+      "rang": 4,
+      "gebiet": {
+        "land": "MA",
+        "stufe": "viertel",
+        "name": "Chefchaouen, Medina",
+        "wikidata": "Q676778",
+        "kreis": [
+          -5.262,
+          35.169,
+          410
+        ]
+      },
+      "art": "dach.stoff",
+      "werte": [
+        {
+          "form": "Terrakottaziegel über blauer Tünche",
+          "anteil": 1,
+          "stoff": "ziegel"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "dach"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Condé Nast Traveler · Chefchaouen",
+          "adresse": "https://www.cntraveler.com/galleries/2015-08-21/moroccos-best-kept-secret-is-this-all-blue-village",
+          "gelesen": "2026-12-30",
+          "sagt": "Das Stadtporträt nennt die Terrakottadeckung der regelmäßig neu gestrichenen Häuser.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Über den blau getünchten Häusern liegen Dächer aus Terrakottaziegeln."
+    },
+    {
+      "id": "ma-chefchaouen-blumentopf-topf-t16",
+      "rang": 5,
+      "gebiet": {
+        "land": "MA",
+        "stufe": "viertel",
+        "name": "Chefchaouen, Medina",
+        "wikidata": "Q676778",
+        "kreis": [
+          -5.262,
+          35.169,
+          410
+        ]
+      },
+      "art": "neu.blumentopf",
+      "werte": [
+        {
+          "form": "Blaue Pflanzgefäße vor blauem Putz",
+          "anteil": 1,
+          "farbe": "#4275C6",
+          "farbe_von": "geschaetzt"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Condé Nast Traveler · Chefchaouen",
+          "adresse": "https://www.cntraveler.com/galleries/2015-08-21/moroccos-best-kept-secret-is-this-all-blue-village",
+          "gelesen": "2026-12-30",
+          "sagt": "Zu den blauen Flächen der Altstadt zählen auch die Blumentöpfe.",
+          "lizenz": "Tatsache"
+        },
+        {
+          "quelle": "Chefchaouen.it · Treppengassen",
+          "adresse": "https://chefchaouen.it/en/best-photo-spots-chefchaouen",
+          "gelesen": "2026-12-30",
+          "sagt": "Der Ortsführer vermerkt an den Wänden aufgehängte Blumentöpfe.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Auch die Blumentöpfe vor den blauen Wänden sind blau gestrichen."
+    },
+    {
+      "id": "in-jaipur-farbe-rosa-t16",
+      "rang": 1,
+      "gebiet": {
+        "land": "IN",
+        "stufe": "viertel",
+        "name": "Jaipur, ummauerte Altstadt",
+        "wikidata": "Q66485",
+        "kreis": [
+          75.824,
+          26.922,
+          1100
+        ]
+      },
+      "art": "wand.farbe",
+      "werte": [
+        {
+          "form": "Fassadenanstrich nach historischem Farbmuster Jaipur Pink",
+          "anteil": 1,
+          "farbe": "#CF866B",
+          "farbe_von": "geschaetzt"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "viele",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Government of Rajasthan · Jaipur Heritage Conservation and Protection Regulations",
+          "adresse": "https://environment.rajasthan.gov.in/content/dam/raj/udh/lsgs/lsg-jaipur/Order/order2019/oct/JHCPR2020.pdf#page=41",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Satzung bindet das örtliche Rosa an eine historische Farbvorlage.",
+          "lizenz": "Tatsache"
+        },
+        {
+          "quelle": "The Times of India · Farbvorgaben der Altstadtsatzung",
+          "adresse": "https://timesofindia.indiatimes.com/city/jaipur/inconsistent-shades-of-pink-jaipurs-heritage-buildings-fail-to-follow-color-guidelines/amp_articleshow/116060051.cms",
+          "gelesen": "2026-12-30",
+          "sagt": "Der Bericht nennt einen ziegelnahen Rosaton an Pfeilern, Brüstungen und oberen Fassadenflächen.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "An den Basarstraßen ziehen sich ganze Häuserzeilen in ziegelnahem Rosa entlang."
+    },
+    {
+      "id": "in-jaipur-balkon-erker-t16",
+      "rang": 2,
+      "gebiet": {
+        "land": "IN",
+        "stufe": "viertel",
+        "name": "Jaipur, ummauerte Altstadt",
+        "wikidata": "Q66485",
+        "kreis": [
+          75.824,
+          26.922,
+          1100
+        ]
+      },
+      "art": "balkon",
+      "werte": [
+        {
+          "form": "Vorkragender Jharokha mit geschwungener Haube",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Government of Rajasthan · Jaipur Heritage Conservation and Protection Regulations",
+          "adresse": "https://environment.rajasthan.gov.in/content/dam/raj/udh/lsgs/lsg-jaipur/Order/order2019/oct/JHCPR2020.pdf#page=41",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Gestaltungsregeln zeigen die vorspringenden, überdachten Jharokha-Erker als erhaltenswertes Bauteil.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Vor den rosa Fronten springen kleine überdachte Fenstererker auf Konsolen vor."
+    },
+    {
+      "id": "in-jaipur-rahmen-rand-t16",
+      "rang": 3,
+      "gebiet": {
+        "land": "IN",
+        "stufe": "viertel",
+        "name": "Jaipur, ummauerte Altstadt",
+        "wikidata": "Q66485",
+        "kreis": [
+          75.824,
+          26.922,
+          1100
+        ]
+      },
+      "art": "fenster.rahmen",
+      "werte": [
+        {
+          "form": "Weiß gemalte Umrahmung auf rosa Grund",
+          "anteil": 1,
+          "farbe": "#F7EEDA",
+          "farbe_von": "geschaetzt"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "The Times of India · Farbvorgaben der Altstadtsatzung",
+          "adresse": "https://timesofindia.indiatimes.com/city/jaipur/inconsistent-shades-of-pink-jaipurs-heritage-buildings-fail-to-follow-color-guidelines/amp_articleshow/116060051.cms",
+          "gelesen": "2026-12-30",
+          "sagt": "Für Tür- und Fensterränder sowie ornamentale Details ist Weiß vorgesehen. Die Ausführung weicht teilweise ab.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Weiße Zierlinien fassen die Fenster und Türen in den rosa Wänden ein."
+    },
+    {
+      "id": "in-jaipur-arkade-arkade-t16",
+      "rang": 4,
+      "gebiet": {
+        "land": "IN",
+        "stufe": "viertel",
+        "name": "Jaipur, ummauerte Altstadt",
+        "wikidata": "Q66485",
+        "kreis": [
+          75.824,
+          26.922,
+          1100
+        ]
+      },
+      "art": "neu.arkade",
+      "werte": [
+        {
+          "form": "Lange überdachte Ladenfront mit rosa Stützen",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "ICOMOS · Jaipur, UNESCO-Welterbezentrum",
+          "adresse": "https://whc.unesco.org/document/176193#page=2",
+          "gelesen": "2026-12-30",
+          "sagt": "Der Denkmalbericht beschreibt zusammenhängende Veranden vor den Geschäften.",
+          "lizenz": "Tatsache"
+        },
+        {
+          "quelle": "The Times of India · Farbvorgaben der Altstadtsatzung",
+          "adresse": "https://timesofindia.indiatimes.com/city/jaipur/inconsistent-shades-of-pink-jaipurs-heritage-buildings-fail-to-follow-color-guidelines/amp_articleshow/116060051.cms",
+          "gelesen": "2026-12-30",
+          "sagt": "Der Bericht nennt einen ziegelnahen Rosaton an Pfeilern, Brüstungen und oberen Fassadenflächen.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Durchgehende Veranden mit rosa Pfeilern säumen die Ladenreihen der Basare."
+    },
+    {
+      "id": "in-jaipur-steingitter-gitter-t16",
+      "rang": 5,
+      "gebiet": {
+        "land": "IN",
+        "stufe": "viertel",
+        "name": "Jaipur, ummauerte Altstadt",
+        "wikidata": "Q66485",
+        "kreis": [
+          75.824,
+          26.922,
+          1100
+        ]
+      },
+      "art": "neu.steingitter",
+      "werte": [
+        {
+          "form": "Weißes Jali-Gitter in der Fassadenöffnung",
+          "anteil": 1,
+          "farbe": "#F7EEDA",
+          "farbe_von": "geschaetzt"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "viele",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "The Times of India · Farbvorgaben der Altstadtsatzung",
+          "adresse": "https://timesofindia.indiatimes.com/city/jaipur/inconsistent-shades-of-pink-jaipurs-heritage-buildings-fail-to-follow-color-guidelines/amp_articleshow/116060051.cms",
+          "gelesen": "2026-12-30",
+          "sagt": "Der Gestaltungscode verlangt weiße Jalis vor dem rosa Grund.",
+          "lizenz": "Tatsache"
+        },
+        {
+          "quelle": "Government of Rajasthan · Jaipur Heritage Conservation and Protection Regulations",
+          "adresse": "https://environment.rajasthan.gov.in/content/dam/raj/udh/lsgs/lsg-jaipur/Order/order2019/oct/JHCPR2020.pdf#page=41",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Erhaltungsregeln zeigen die durchbrochenen Fensterfelder an den rosa Fassaden.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Weiß gefasste durchbrochene Gitter überziehen einzelne Fenster wie ein feines Netz."
+    },
+    {
+      "id": "th-bangkok-boot-langboot-t16",
+      "rang": 1,
+      "gebiet": {
+        "land": "TH",
+        "stufe": "ort",
+        "name": "Bangkok",
+        "wikidata": "Q1861",
+        "kreis": [
+          100.518,
+          13.745,
+          7400
+        ]
+      },
+      "art": "wasser.boot",
+      "werte": [
+        {
+          "form": "Langes Holzboot mit außenliegender langer Antriebswelle",
+          "anteil": 1,
+          "stoff": "holz"
+        }
+      ],
+      "menge": {
+        "je": "km_ufer",
+        "klasse": "einige",
+        "wo": "wasser"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Co van Kessel · Longtail Boat",
+          "adresse": "https://www.covankessel.com/highlights/longtail-boat",
+          "gelesen": "2026-12-30",
+          "sagt": "Der örtliche Bootsführer beschreibt schmale Langheckboote aus Holz mit langem Propellerantrieb.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Schmale Holzboote schieben sich mit einer weit nach hinten ragenden Propellerwelle durch die Kanäle."
+    },
+    {
+      "id": "th-bangkok-taxi-taxi-t16",
+      "rang": 2,
+      "gebiet": {
+        "land": "TH",
+        "stufe": "ort",
+        "name": "Bangkok",
+        "wikidata": "Q1861",
+        "kreis": [
+          100.518,
+          13.745,
+          7400
+        ]
+      },
+      "art": "verkehr.taxi",
+      "werte": [
+        {
+          "form": "Einfarbig pinker Wagen",
+          "anteil": 0.25,
+          "farbe": "#EC388C",
+          "farbe_von": "geschaetzt"
+        },
+        {
+          "form": "Grün-gelber Wagen",
+          "anteil": 0.25,
+          "farbe": "#25835A",
+          "farbe_von": "geschaetzt"
+        },
+        {
+          "form": "Tiefblauer Wagen",
+          "anteil": 0.25,
+          "farbe": "#264EA3",
+          "farbe_von": "geschaetzt"
+        },
+        {
+          "form": "Kräftig orangefarbener Wagen",
+          "anteil": 0.25,
+          "farbe": "#E87826",
+          "farbe_von": "geschaetzt"
+        }
+      ],
+      "menge": {
+        "je": "verkehr",
+        "klasse": "einige",
+        "wo": "fahrbahn"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "The Nation Thailand · Taxifarben",
+          "adresse": "https://www.nationthailand.com/life/travel/40050103",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Zeitung nennt leuchtendes Pink, tiefes Blau und kräftiges Orange sowie die grün-gelben Taxis.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Knallpinke und tiefblaue Taxis wechseln sich mit zweifarbig grün-gelben Wagen ab."
+    },
+    {
+      "id": "th-bangkok-aufsatz-first-t16",
+      "rang": 3,
+      "gebiet": {
+        "land": "TH",
+        "stufe": "ort",
+        "name": "Bangkok",
+        "wikidata": "Q1861",
+        "kreis": [
+          100.518,
+          13.745,
+          7400
+        ]
+      },
+      "art": "dach.aufsatz",
+      "werte": [
+        {
+          "form": "Aufwärtsgebogene Chofa-Spitze am Ende des Dachfirsts",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "dach",
+        "nur": {
+          "gegend": "Tempelanlagen"
+        }
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Insight Guides · Thai architecture",
+          "adresse": "https://www.insightguides.com/inspire-me/blog/in-depth-thailand-architecture",
+          "gelesen": "2026-12-30",
+          "sagt": "Der Architekturführer beschreibt die geschwungenen Firstspitzen mehrstufiger thailändischer Tempeldächer.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "An den Enden der gestaffelten Tempeldächer ragen geschwungene Spitzen steil nach oben."
+    },
+    {
+      "id": "th-bangkok-dreirad-dreirad-t16",
+      "rang": 4,
+      "gebiet": {
+        "land": "TH",
+        "stufe": "ort",
+        "name": "Bangkok",
+        "wikidata": "Q1861",
+        "kreis": [
+          100.518,
+          13.745,
+          7400
+        ]
+      },
+      "art": "verkehr.dreirad",
+      "werte": [
+        {
+          "form": "Dreirädriges Tuk-Tuk",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "verkehr",
+        "klasse": "einige",
+        "wo": "fahrbahn"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Tourism Authority of Thailand",
+          "adresse": "https://www.tourismthailand.org/Articles/plan-your-trip-around-thailand",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Tourismusbehörde nennt die dreirädrigen Motorradtaxis als örtliche Verkehrsform.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Zwischen den Autos fahren kleine motorisierte Dreiradtaxis."
+    },
+    {
+      "id": "th-bangkok-faehre-flagge-t16",
+      "rang": 5,
+      "gebiet": {
+        "land": "TH",
+        "stufe": "ort",
+        "name": "Bangkok",
+        "wikidata": "Q1861",
+        "kreis": [
+          100.518,
+          13.745,
+          7400
+        ]
+      },
+      "art": "wasser.faehre",
+      "werte": [
+        {
+          "form": "Heckflagge in Orange",
+          "anteil": 0.33333,
+          "farbe": "#F17822",
+          "farbe_von": "geschaetzt"
+        },
+        {
+          "form": "Heckflagge in Gelb",
+          "anteil": 0.33333,
+          "farbe": "#EFC532",
+          "farbe_von": "geschaetzt"
+        },
+        {
+          "form": "Heckflagge in Grün",
+          "anteil": 0.33333,
+          "farbe": "#238857",
+          "farbe_von": "geschaetzt"
+        }
+      ],
+      "menge": {
+        "je": "km_ufer",
+        "klasse": "einige",
+        "wo": "wasser"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Bangkok River · Expressboote",
+          "adresse": "https://www.riverinbangkok.com/things-to-do/chao-phraya-express-boats/",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Linien sind unter anderem an orangefarbenen, gelben und grünen Flaggen am Heck zu unterscheiden.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Am Heck der Flusslinienboote wehen kleine orange, gelbe oder grüne Flaggen."
+    },
+    {
+      "id": "fr-paris-stoff-zink-t16",
+      "rang": 1,
+      "gebiet": {
+        "land": "FR",
+        "stufe": "ort",
+        "name": "Paris",
+        "wikidata": "Q90",
+        "kreis": [
+          2.344,
+          48.861,
+          4500
+        ]
+      },
+      "art": "dach.stoff",
+      "werte": [
+        {
+          "form": "Zinkblech in Bahnen auf gebrochenen Dachflächen",
+          "anteil": 1,
+          "stoff": "blech"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "viele",
+        "wo": "dach"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Patrimoine culturel immatériel en France · Zinkdächer",
+          "adresse": "https://france-patrimoine-immateriel.fr/les-elements-pci/les-savoir-faire-des-couvreurs-zingueurs-parisiens-et-des-ornemanistes",
+          "gelesen": "2026-12-30",
+          "sagt": "Das französische Kulturerbeverzeichnis beschreibt die Verarbeitung der Zinkbleche auf den Dächern der großen Wohnblöcke.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Die oberen Dachflächen sind in Bahnen aus Zinkblech gegliedert."
+    },
+    {
+      "id": "fr-paris-balkon-balkon-t16",
+      "rang": 2,
+      "gebiet": {
+        "land": "FR",
+        "stufe": "ort",
+        "name": "Paris",
+        "wikidata": "Q90",
+        "kreis": [
+          2.344,
+          48.861,
+          4500
+        ]
+      },
+      "art": "balkon",
+      "werte": [
+        {
+          "form": "Schmiedeeisen im zweiten, durchlaufendes Band im fünften Obergeschoss",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "viele",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Galeries Lafayette Haussmann · Aufbau der Boulevardhäuser",
+          "adresse": "https://haussmann.galerieslafayette.com/en/haussmannian-architecture/",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Fassadenordnung unterscheidet den aufwendigen Balkon der Beletage vom durchgängigen oberen Balkon.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Auf Höhe des zweiten Stocks sitzen reich verzierte Eisenbalkone, im fünften läuft ein schlichter Balkon durch."
+    },
+    {
+      "id": "fr-paris-form-mansarde-t16",
+      "rang": 3,
+      "gebiet": {
+        "land": "FR",
+        "stufe": "ort",
+        "name": "Paris",
+        "wikidata": "Q90",
+        "kreis": [
+          2.344,
+          48.861,
+          4500
+        ]
+      },
+      "art": "dach.form",
+      "werte": [
+        {
+          "form": "mansarde",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "viele",
+        "wo": "dach"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Galeries Lafayette Haussmann · Aufbau der Boulevardhäuser",
+          "adresse": "https://haussmann.galerieslafayette.com/en/haussmannian-architecture/",
+          "gelesen": "2026-12-30",
+          "sagt": "Das oberste Wohngeschoss der Boulevardhäuser liegt hinter Dachgauben.",
+          "lizenz": "Tatsache"
+        },
+        {
+          "quelle": "Patrimoine culturel immatériel en France · Zinkdächer",
+          "adresse": "https://france-patrimoine-immateriel.fr/les-elements-pci/les-savoir-faire-des-couvreurs-zingueurs-parisiens-et-des-ornemanistes",
+          "gelesen": "2026-12-30",
+          "sagt": "Das gebrochene Dach hat auf jeder Seite zwei unterschiedlich geneigte Flächen.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Aus der steilen unteren Hälfte der Mansarddächer ragen kleine Gauben hervor."
+    },
+    {
+      "id": "fr-paris-buecherkasten-buch-t16",
+      "rang": 4,
+      "gebiet": {
+        "land": "FR",
+        "stufe": "ort",
+        "name": "Paris",
+        "wikidata": "Q90",
+        "kreis": [
+          2.344,
+          48.861,
+          4500
+        ]
+      },
+      "art": "neu.buecherkasten",
+      "werte": [
+        {
+          "form": "Bücherkasten RAL 6005, maximal 2 m lang, 0,75 m tief, flussseitig 0,60 m und kaiseitig 0,35 m hoch",
+          "anteil": 1,
+          "farbe": "#0F4336",
+          "farbe_von": "norm"
+        }
+      ],
+      "menge": {
+        "je": "km_ufer",
+        "klasse": "wenige",
+        "wo": "gehweg"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Ville de Paris · Cahier de recommandations pour les boîtes des bouquinistes",
+          "adresse": "https://cdn.paris.fr/paris/2020/02/07/232f6e745785a60747c2eed26325db10.pdf#page=5",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Stadt schreibt den Farbton vert wagon nach RAL 6005 sowie die Höchstmaße der Kästen vor.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Auf den Uferbrüstungen stehen lange Reihen dunkelgrüner Bücherkästen mit schrägen Klappdeckeln."
+    },
+    {
+      "id": "fr-paris-brunnen-brunnen-t16",
+      "rang": 5,
+      "gebiet": {
+        "land": "FR",
+        "stufe": "ort",
+        "name": "Paris",
+        "wikidata": "Q90",
+        "kreis": [
+          2.344,
+          48.861,
+          4500
+        ]
+      },
+      "art": "strasse.brunnen",
+      "werte": [
+        {
+          "form": "Großer grüner Brunnen mit vier tragenden Zierfiguren",
+          "anteil": 1,
+          "farbe": "#20563F",
+          "farbe_von": "geschaetzt"
+        }
+      ],
+      "menge": {
+        "je": "km_strasse",
+        "klasse": "wenige",
+        "wo": "gehweg"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Ville de Paris · Fontaines Wallace",
+          "adresse": "https://www.paris.fr/pages/le-saviez-vous-les-fontaines-wallace-sont-une-des-richesses-patrimoniales-de-paris-6560",
+          "gelesen": "2026-12-30",
+          "sagt": "Beim verbreiteten großen Modell verzeichnet die Stadt vier Karyatiden und eine grüne Fassung.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "An grünen Trinkbrunnen tragen vier Karyatiden ein gemeinsames Dach."
+    },
+    {
+      "id": "it-rom-brunnen-nase-t16",
+      "rang": 1,
+      "gebiet": {
+        "land": "IT",
+        "stufe": "ort",
+        "name": "Rom",
+        "wikidata": "Q220",
+        "kreis": [
+          12.48,
+          41.895,
+          2300
+        ]
+      },
+      "art": "strasse.brunnen",
+      "werte": [
+        {
+          "form": "Nasone mit einem gebogenen Auslauf",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "km_strasse",
+        "klasse": "einige",
+        "wo": "gehweg"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Turismo Roma · Nasoni",
+          "adresse": "https://www.turismoroma.it/en/page/nasoni-fountains-rome",
+          "gelesen": "2026-12-30",
+          "sagt": "Den heute verbreiteten Zylinder erkennt man am einzelnen nasenartigen Wasserauslauf.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Kleine zylindrische Trinkbrunnen strecken ein einzelnes glattes Rohr wie eine lange Nase vor."
+    },
+    {
+      "id": "it-rom-belag-basalt-t16",
+      "rang": 2,
+      "gebiet": {
+        "land": "IT",
+        "stufe": "ort",
+        "name": "Rom",
+        "wikidata": "Q220",
+        "kreis": [
+          12.48,
+          41.895,
+          2300
+        ]
+      },
+      "art": "strasse.belag",
+      "werte": [
+        {
+          "form": "Quadratischer Sampietrino, häufig 12 × 12 × 6 cm, im Bogen verlegt",
+          "anteil": 1,
+          "farbe": "#393B40",
+          "farbe_von": "geschaetzt",
+          "stoff": "kopfstein"
+        }
+      ],
+      "menge": {
+        "je": "km_strasse",
+        "klasse": "einige",
+        "wo": "fahrbahn"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Engineering Rome · The Sampietrini Roads of Rome",
+          "adresse": "https://engineeringrome.org/present-day-roads-of-rome-the-sampietrini/",
+          "gelesen": "2026-12-30",
+          "sagt": "Der häufige Zuschnitt der quadratischen Pflastersteine misst zwölf mal zwölf mal sechs Zentimeter.",
+          "lizenz": "Tatsache"
+        },
+        {
+          "quelle": "Applied Sciences · Sampietrini Stone Pavements",
+          "adresse": "https://www.mdpi.com/2076-3417/7/7/669",
+          "gelesen": "2026-12-30",
+          "sagt": "Der Fachartikel nennt schwarzen Basalt mit abgeschrägten Kanten und zeigt auch die Verlegung im Bogen.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Schwarze Basaltklötze mit abgeschrägten Kanten bilden enge Pflasterbögen."
+    },
+    {
+      "id": "it-rom-farbe-ocker-t16",
+      "rang": 3,
+      "gebiet": {
+        "land": "IT",
+        "stufe": "ort",
+        "name": "Rom",
+        "wikidata": "Q220",
+        "kreis": [
+          12.48,
+          41.895,
+          2300
+        ]
+      },
+      "art": "wand.farbe",
+      "werte": [
+        {
+          "form": "Hellgelbe Fassade",
+          "anteil": 0.33333,
+          "farbe": "#EDD099",
+          "farbe_von": "geschaetzt"
+        },
+        {
+          "form": "Orangefarbene Fassade",
+          "anteil": 0.33333,
+          "farbe": "#D4874E",
+          "farbe_von": "geschaetzt"
+        },
+        {
+          "form": "Braune Fassade",
+          "anteil": 0.33333,
+          "farbe": "#996747",
+          "farbe_von": "geschaetzt"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Arkitektforeningen · Bente Lange, The Colours of Rome",
+          "adresse": "https://shop.arkitektforeningen.dk/en/home/3375-roms-farver-9788799265435.html",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Architekturforschung nennt als heutige Farbassoziation eine Ockerpalette von Hellgelb über Orange bis Braun.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Die alten Straßenfronten wechseln zwischen hellem Gelb, warmem Orange und braunem Ocker."
+    },
+    {
+      "id": "it-rom-wandnische-nische-t16",
+      "rang": 4,
+      "gebiet": {
+        "land": "IT",
+        "stufe": "ort",
+        "name": "Rom",
+        "wikidata": "Q220",
+        "kreis": [
+          12.48,
+          41.895,
+          2300
+        ]
+      },
+      "art": "neu.wandnische",
+      "werte": [
+        {
+          "form": "Kleine Eckädikula als Mosaik oder Terrakottarelief, ohne Figurenzeichnung",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "wenige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Turismo Roma · Madonnelle",
+          "adresse": "https://www.turismoroma.it/it/pagina/le-madonnelle-di-roma",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Stadt zählt etwa 500 erhaltene Wandheiligtümer und nennt unter anderem Mosaik und Terrakotta.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "An zahlreichen Hausecken sitzen kleine Andachtsbilder in eigenen Wandrahmen."
+    },
+    {
+      "id": "it-rom-brunnen-viertel-t16",
+      "rang": 5,
+      "gebiet": {
+        "land": "IT",
+        "stufe": "ort",
+        "name": "Rom",
+        "wikidata": "Q220",
+        "kreis": [
+          12.48,
+          41.895,
+          2300
+        ]
+      },
+      "art": "strasse.brunnen",
+      "werte": [
+        {
+          "form": "Reliefbrunnen mit wechselnden Sinnbildern der Stadtviertel",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "km_strasse",
+        "klasse": "wenige",
+        "wo": "platz"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Turismo Roma · Brunnen der Rioni",
+          "adresse": "https://www.turismoroma.it/en/page/seven-most-curious-fountains-rome",
+          "gelesen": "2026-12-30",
+          "sagt": "Für mehrere Stadtviertel entstand eine Reihe von Brunnen mit Motiven aus deren Geschichte.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "An kleinen Viertelbrunnen fließt das Wasser aus steinernen Sinnbildern alter Handwerke."
+    },
+    {
+      "id": "it-florenz-weinfenster-fenster-t16",
+      "rang": 1,
+      "gebiet": {
+        "land": "IT",
+        "stufe": "ort",
+        "name": "Florenz",
+        "wikidata": "Q2044",
+        "kreis": [
+          11.255,
+          43.771,
+          1100
+        ]
+      },
+      "art": "neu.weinfenster",
+      "werte": [
+        {
+          "form": "Kleine Weinöffnung mit Holzklappe in Pietra Serena",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "wenige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Regione Toscana · Weinfenster",
+          "adresse": "https://www.visittuscany.com/en/ideas/wine-shops-old-and-new-in-florence/",
+          "gelesen": "2026-12-30",
+          "sagt": "Die regionale Tourismusstelle beschreibt kleine Weinverkaufsöffnungen in grauem Sandstein mit Holztürchen.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Neben Palastportalen sitzen winzige steingerahmte Weinfenster mit hölzernen Klappen."
+    },
+    {
+      "id": "it-florenz-stoff-quader-t16",
+      "rang": 2,
+      "gebiet": {
+        "land": "IT",
+        "stufe": "ort",
+        "name": "Florenz",
+        "wikidata": "Q2044",
+        "kreis": [
+          11.255,
+          43.771,
+          1100
+        ]
+      },
+      "art": "wand.stoff",
+      "werte": [
+        {
+          "form": "Nach oben feiner werdende Rustika aus Pietraforte",
+          "anteil": 1,
+          "farbe": "#B49468",
+          "farbe_von": "geschaetzt",
+          "stoff": "naturstein"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "viele",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "SGIRA · 15th-Century Florentine Palaces",
+          "adresse": "https://www.sgira.org/palaces1.htm",
+          "gelesen": "2026-12-30",
+          "sagt": "Bei Palastfassaden nimmt die Rauheit der Steine zu den oberen Geschossen hin ab.",
+          "lizenz": "Tatsache"
+        },
+        {
+          "quelle": "Florence RockinArt · Materials",
+          "adresse": "https://www.florence-rockinart.it/en/materials/",
+          "gelesen": "2026-12-30",
+          "sagt": "Der örtliche Gesteinsführer nennt den warmen Ockerton der Pietraforte.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Die ockerfarbenen Quader der Stadtpaläste sind unten grob behauen und werden von Stockwerk zu Stockwerk glatter."
+    },
+    {
+      "id": "it-florenz-rahmen-bogen-t16",
+      "rang": 3,
+      "gebiet": {
+        "land": "IT",
+        "stufe": "ort",
+        "name": "Florenz",
+        "wikidata": "Q2044",
+        "kreis": [
+          11.255,
+          43.771,
+          1100
+        ]
+      },
+      "art": "fenster.rahmen",
+      "werte": [
+        {
+          "form": "Gekuppeltes Rundbogenfenster der Palastobergeschosse",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "SGIRA · 15th-Century Florentine Palaces",
+          "adresse": "https://www.sgira.org/palaces1.htm",
+          "gelesen": "2026-12-30",
+          "sagt": "Das Fachlexikon beschreibt die oberen Fenster der Paläste meist als zweigeteilt.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Unter einem großen Rundbogen stehen jeweils zwei schmale Fensteröffnungen nebeneinander."
+    },
+    {
+      "id": "it-florenz-palasthof-hof-t16",
+      "rang": 4,
+      "gebiet": {
+        "land": "IT",
+        "stufe": "ort",
+        "name": "Florenz",
+        "wikidata": "Q2044",
+        "kreis": [
+          11.255,
+          43.771,
+          1100
+        ]
+      },
+      "art": "neu.palasthof",
+      "werte": [
+        {
+          "form": "Rechteckiger Palastblock mit Hofloggia",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "hof"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "SGIRA · 15th-Century Florentine Palaces",
+          "adresse": "https://www.sgira.org/palaces1.htm",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Palastflügel umschließen im Grundriss einen Hof, zu dem sich offene Gänge orientieren.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Hinter den blockhaften Palastfronten öffnen sich rechteckige Höfe mit nach innen gerichteten Loggien."
+    },
+    {
+      "id": "it-florenz-farbe-stein-t16",
+      "rang": 5,
+      "gebiet": {
+        "land": "IT",
+        "stufe": "ort",
+        "name": "Florenz",
+        "wikidata": "Q2044",
+        "kreis": [
+          11.255,
+          43.771,
+          1100
+        ]
+      },
+      "art": "wand.farbe",
+      "werte": [
+        {
+          "form": "Blaugraue Pietra Serena",
+          "anteil": 0.5,
+          "farbe": "#858F98",
+          "farbe_von": "geschaetzt"
+        },
+        {
+          "form": "Warm ockerfarbene Pietraforte",
+          "anteil": 0.5,
+          "farbe": "#B49468",
+          "farbe_von": "geschaetzt"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Florence RockinArt · Materials",
+          "adresse": "https://www.florence-rockinart.it/en/materials/",
+          "gelesen": "2026-12-30",
+          "sagt": "Der geologische Stadtführer unterscheidet warmen Ocker bei Pietraforte und ein Blaugrau bei Pietra Serena.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Neben warmem ockerfarbenem Sandstein fällt das kühle Blaugrau der Renaissancebauten auf."
+    },
+    {
+      "id": "es-barcelona-blockecke-ecke-t16",
+      "rang": 1,
+      "gebiet": {
+        "land": "ES",
+        "stufe": "viertel",
+        "name": "Barcelona, Eixample",
+        "wikidata": "Q64124",
+        "kreis": [
+          2.166,
+          41.392,
+          1600
+        ]
+      },
+      "art": "neu.blockecke",
+      "werte": [
+        {
+          "form": "Beidseitig abgeschrägte Blockecken im orthogonalen Raster",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "viele",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Ajuntament de Barcelona · Eixample",
+          "adresse": "https://www.barcelona.cat/capitalmundialarquitectura/en/presentation/10-months-10-districts-10-headquarters/eixample",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Stadt beschreibt das regelmäßige Blockraster mit konsequent abgefasten Ecken.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Die Ecken der rechtwinkligen Häuserblöcke sind schräg abgeschnitten, sodass sich die Kreuzungen zu Achtecken weiten."
+    },
+    {
+      "id": "es-barcelona-belag-blume-t16",
+      "rang": 2,
+      "gebiet": {
+        "land": "ES",
+        "stufe": "ort",
+        "name": "Barcelona",
+        "wikidata": "Q1492",
+        "kreis": [
+          2.167,
+          41.392,
+          2100
+        ]
+      },
+      "art": "strasse.belag",
+      "werte": [
+        {
+          "form": "Blumenpanot, 20 × 20 cm, 4 cm stark",
+          "anteil": 1,
+          "stoff": "platten"
+        }
+      ],
+      "menge": {
+        "je": "km_strasse",
+        "klasse": "viele",
+        "wo": "gehweg"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Ajuntament de Barcelona · Els panots de la ciutat",
+          "adresse": "https://ajuntament.barcelona.cat/paisatgeurba/sites/default/files/editat_impu_petits_pasiatges.pdf#page=29",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Blume gehört zu den städtischen Plattenmotiven mit einheitlichem Format von zwanzig Zentimetern Kantenlänge.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Auf quadratischen Gehwegplatten wiederholt sich eine große stilisierte Blüte."
+    },
+    {
+      "id": "es-barcelona-taxi-taxi-t16",
+      "rang": 3,
+      "gebiet": {
+        "land": "ES",
+        "stufe": "ort",
+        "name": "Barcelona",
+        "wikidata": "Q1492",
+        "kreis": [
+          2.167,
+          41.392,
+          2100
+        ]
+      },
+      "art": "verkehr.taxi",
+      "werte": [
+        {
+          "form": "Schwarz-gelber Taxiwagen",
+          "anteil": 1,
+          "farbe": "#E9B819",
+          "farbe_von": "geschaetzt"
+        }
+      ],
+      "menge": {
+        "je": "verkehr",
+        "klasse": "einige",
+        "wo": "fahrbahn"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Ajuntament de Barcelona · Taxi",
+          "adresse": "https://www.barcelona.cat/mobilitat/en/means-of-transport/taxi",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Stadt nennt die Kombination von Gelb und Schwarz als Erkennungszeichen ihrer Taxis.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Die Taxis tragen eine auffällige schwarz-gelbe Zweifarblackierung."
+    },
+    {
+      "id": "es-barcelona-balkon-balkon-t16",
+      "rang": 4,
+      "gebiet": {
+        "land": "ES",
+        "stufe": "viertel",
+        "name": "Barcelona, Eixample",
+        "wikidata": "Q64124",
+        "kreis": [
+          2.166,
+          41.392,
+          1600
+        ]
+      },
+      "art": "balkon",
+      "werte": [
+        {
+          "form": "Durchgehendes Geländer im Hauptgeschoss und nach oben weniger Ausladung",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "viele",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Museu d’Història de Barcelona · Teresa Macià, The façades of the Eixample",
+          "adresse": "https://www.barcelona.cat/museuhistoria/sites/default/files/cerda_eng.pdf#page=94",
+          "gelesen": "2026-12-30",
+          "sagt": "Die baugeschichtliche Untersuchung zeigt eine Variante mit Gusseisen vor der Beletage und abnehmenden Balkontiefen.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "An älteren Häusern läuft ein gusseisernes Geländer vor dem Hauptgeschoss durch, weiter oben werden die Balkone flacher."
+    },
+    {
+      "id": "es-barcelona-aufsatz-abschluss-t16",
+      "rang": 5,
+      "gebiet": {
+        "land": "ES",
+        "stufe": "viertel",
+        "name": "Barcelona, Eixample",
+        "wikidata": "Q64124",
+        "kreis": [
+          2.166,
+          41.392,
+          1600
+        ]
+      },
+      "art": "dach.aufsatz",
+      "werte": [
+        {
+          "form": "Filigranes Dachgeländer über geradem Gesims",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "dach"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Museu d’Història de Barcelona · Teresa Macià, The façades of the Eixample",
+          "adresse": "https://www.barcelona.cat/museuhistoria/sites/default/files/cerda_eng.pdf#page=94",
+          "gelesen": "2026-12-30",
+          "sagt": "Der historische Fassadentyp trägt über dem Gesims ein zugelassenes offenes Eisengeländer.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Über dem geraden Abschlussgesims zeichnet sich eine durchbrochene schmiedeeiserne Dachbrüstung ab."
+    },
+    {
+      "id": "cz-prag-kirchturm-spitze-t16",
+      "rang": 1,
+      "gebiet": {
+        "land": "CZ",
+        "stufe": "ort",
+        "name": "Prag",
+        "wikidata": "Q1085",
+        "kreis": [
+          14.416,
+          50.087,
+          1450
+        ]
+      },
+      "art": "bau.kirchturm",
+      "werte": [
+        {
+          "form": "Schlanke gotische Turmspitze über roten Dächern",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "km2",
+        "klasse": "wenige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "WAUG · Stadtbild und rote Dächer",
+          "adresse": "https://www.waug.com/en/magazines/3606",
+          "gelesen": "2026-12-30",
+          "sagt": "Der Stadtführer stellt die gotischen Spitzen dem roten Dachfeld der Altstadt gegenüber.",
+          "lizenz": "Tatsache"
+        },
+        {
+          "quelle": "CzechTourism · Prague, City of a Hundred Spires",
+          "adresse": "https://www.visitczechia.com/en-us/campaigns/traditions-2023/gems-of-czech-architecture/prague-city-of-hundred-spires",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Tourismuszentrale beschreibt das rote Ziegeldachfeld aus der Vogelperspektive.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Zwischen den roten Ziegeldächern stehen dicht gestaffelte gotische Turmspitzen."
+    },
+    {
+      "id": "cz-prag-fassadenrelief-kubus-t16",
+      "rang": 2,
+      "gebiet": {
+        "land": "CZ",
+        "stufe": "ort",
+        "name": "Prag",
+        "wikidata": "Q1085",
+        "kreis": [
+          14.416,
+          50.087,
+          1450
+        ]
+      },
+      "art": "neu.fassadenrelief",
+      "werte": [
+        {
+          "form": "Kubistische Fassadenfaltung mit pyramidenförmigen Vorsprüngen",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "wenige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "CzechTourism · Kubismus und Rondokubismus",
+          "adresse": "https://www.visitczechia.com/en-us/things-to-do/places/landmarks/urban-architecture/a-cubism-rondocubism",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Tourismuszentrale beschreibt scharfkantige geometrische Formen des örtlichen Kubismus.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Einzelne Häuser haben kantig gefaltete Fronten aus scheinbar vorspringenden Pyramiden und Würfeln."
+    },
+    {
+      "id": "cz-prag-hauszeichen-zeichen-t16",
+      "rang": 3,
+      "gebiet": {
+        "land": "CZ",
+        "stufe": "ort",
+        "name": "Prag",
+        "wikidata": "Q1085",
+        "kreis": [
+          14.416,
+          50.087,
+          1450
+        ]
+      },
+      "art": "neu.hauszeichen",
+      "werte": [
+        {
+          "form": "Bildzeichen mit Tier-, Pflanzen- oder Himmelsmotiv ohne Text",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "wenige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Prague City Tourism · Hauszeichen",
+          "adresse": "https://prague.eu/en/home/discover/prague-phenomenon/prague-stories/the-secrets-of-pragues-house-signs/",
+          "gelesen": "2026-12-30",
+          "sagt": "Mehr als 260 historische Hauszeichen sind erhalten, darunter gemalte Motive und Reliefs.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Über alten Eingängen ersetzen farbige Tier- oder Pflanzenbilder und Steinreliefs die früher fehlenden Hausnummern."
+    },
+    {
+      "id": "cz-prag-belag-mosaik-t16",
+      "rang": 4,
+      "gebiet": {
+        "land": "CZ",
+        "stufe": "ort",
+        "name": "Prag",
+        "wikidata": "Q1085",
+        "kreis": [
+          14.416,
+          50.087,
+          1450
+        ]
+      },
+      "art": "strasse.belag",
+      "werte": [
+        {
+          "form": "Mosaik aus etwa 6 cm großen Würfeln",
+          "anteil": 1,
+          "farbe": "#E1DBCC",
+          "farbe_von": "geschaetzt",
+          "stoff": "kopfstein"
+        }
+      ],
+      "menge": {
+        "je": "km_strasse",
+        "klasse": "einige",
+        "wo": "gehweg"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Living Prague · Pflastermuster",
+          "adresse": "https://livingprague.com/prague-safety/prague-cobble-stones/",
+          "gelesen": "2026-12-30",
+          "sagt": "Die schwarz-weißen Gehwegsteine sind etwa sechs Zentimeter groß und ergeben geometrische Muster.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Kleine schwarze und weiße Pflasterwürfel bilden auf Gehwegen Rauten, Kreuze und gerahmte Quadrate."
+    },
+    {
+      "id": "cz-prag-stoff-ziegel-t16",
+      "rang": 5,
+      "gebiet": {
+        "land": "CZ",
+        "stufe": "ort",
+        "name": "Prag",
+        "wikidata": "Q1085",
+        "kreis": [
+          14.416,
+          50.087,
+          1450
+        ]
+      },
+      "art": "dach.stoff",
+      "werte": [
+        {
+          "form": "Eng gestaffelte rote Ziegeldeckung",
+          "anteil": 1,
+          "farbe": "#B95238",
+          "farbe_von": "geschaetzt",
+          "stoff": "ziegel"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "viele",
+        "wo": "dach"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "CzechTourism · Prague, City of a Hundred Spires",
+          "adresse": "https://www.visitczechia.com/en-us/campaigns/traditions-2023/gems-of-czech-architecture/prague-city-of-hundred-spires",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Tourismuszentrale nennt die roten Ziegeldächer als prägend für den Blick von oben.",
+          "lizenz": "Tatsache"
+        },
+        {
+          "quelle": "WAUG · Stadtbild und rote Dächer",
+          "adresse": "https://www.waug.com/en/magazines/3606",
+          "gelesen": "2026-12-30",
+          "sagt": "Das Stadtporträt hebt die zusammenhängende rote Dachlandschaft hervor.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Über den Altstadtblöcken schließen sich rote Ziegeldächer zu einem fast durchgehenden Dachfeld zusammen."
+    },
+    {
+      "id": "at-wien-kutsche-fiaker-t16",
+      "rang": 1,
+      "gebiet": {
+        "land": "AT",
+        "stufe": "ort",
+        "name": "Wien",
+        "wikidata": "Q1741",
+        "kreis": [
+          16.371,
+          48.208,
+          3000
+        ]
+      },
+      "art": "verkehr.kutsche",
+      "werte": [
+        {
+          "form": "Zweispännige Kutsche für touristische Fahrten",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "verkehr",
+        "klasse": "wenige",
+        "wo": "fahrbahn"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "WienTourismus · Fiaker",
+          "adresse": "https://www.wien.info/en/see-do/discover-vienna/tours-guides/fiaker-horse-drawn-carriage-345894",
+          "gelesen": "2026-12-30",
+          "sagt": "Die örtliche Tourismusstelle beschreibt Fiaker als Kutschen mit zwei Pferden.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "In der Innenstadt warten zweispännige Fiaker auf Rundfahrten."
+    },
+    {
+      "id": "at-wien-stoff-jugend-t16",
+      "rang": 2,
+      "gebiet": {
+        "land": "AT",
+        "stufe": "ort",
+        "name": "Wien",
+        "wikidata": "Q1741",
+        "kreis": [
+          16.371,
+          48.208,
+          3000
+        ]
+      },
+      "art": "wand.stoff",
+      "werte": [
+        {
+          "form": "Fassadenschmuck mit farbigen Fliesen und vergoldeten Metallteilen",
+          "anteil": 1,
+          "stoff": "fliesen"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "WienTourismus · Jugendstil",
+          "adresse": "https://www.wien.info/en/art-culture/architecture/art-nouveau-339616",
+          "gelesen": "2026-12-30",
+          "sagt": "Fliesen, Metallapplikationen und Vergoldung gehören zur Außenornamentik des örtlichen Jugendstils.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Bunte Fliesen, Metall und vergoldete Ornamente überziehen einzelne Jugendstilfassaden."
+    },
+    {
+      "id": "at-wien-hoftrakt-hof-t16",
+      "rang": 3,
+      "gebiet": {
+        "land": "AT",
+        "stufe": "ort",
+        "name": "Wien",
+        "wikidata": "Q1741",
+        "kreis": [
+          16.371,
+          48.208,
+          3000
+        ]
+      },
+      "art": "neu.hoftrakt",
+      "werte": [
+        {
+          "form": "H-Trakter mit mittigem Treppenhaus",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "hof"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "TU Wien · Wiener Gründerzeit",
+          "adresse": "https://repositum.tuwien.at/bitstream/20.500.12708/2639/2/Weber%20Barbara%20-%202014%20-%20Open%20up%20-%20ein%20Dachgeschossausbau%20eines%20Wiener...pdf#page=25",
+          "gelesen": "2026-12-30",
+          "sagt": "Die baugeschichtliche Untersuchung beschreibt die beiden Hofhälften dieses gründerzeitlichen Grundrisses.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Ein mittiges Stiegenhaus verbindet Vorder- und Hinterhaus zu einem H und teilt den Hof in zwei schmale Hälften."
+    },
+    {
+      "id": "at-wien-fassadenrelief-stuck-t16",
+      "rang": 4,
+      "gebiet": {
+        "land": "AT",
+        "stufe": "ort",
+        "name": "Wien",
+        "wikidata": "Q1741",
+        "kreis": [
+          16.371,
+          48.208,
+          3000
+        ]
+      },
+      "art": "neu.fassadenrelief",
+      "werte": [
+        {
+          "form": "Plastische Straßenfront mit Lisenen und Stuck gegenüber schlichter Hoffassade",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "viele",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "TU Wien · Wiener Gründerzeit",
+          "adresse": "https://repositum.tuwien.at/bitstream/20.500.12708/2639/2/Weber%20Barbara%20-%202014%20-%20Open%20up%20-%20ein%20Dachgeschossausbau%20eines%20Wiener...pdf#page=25",
+          "gelesen": "2026-12-30",
+          "sagt": "Der gründerzeitliche Baubestand zeigt einen ausgeprägten Gegensatz zwischen Schmuckfront und Hofseite.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Zur Straße hin tragen die Mietshäuser stark vorspringende Gesimse, Putzstreifen und Stuck, zum Hof hin sind sie glatt."
+    },
+    {
+      "id": "at-wien-kiosk-stand-t16",
+      "rang": 5,
+      "gebiet": {
+        "land": "AT",
+        "stufe": "ort",
+        "name": "Wien",
+        "wikidata": "Q1741",
+        "kreis": [
+          16.371,
+          48.208,
+          3000
+        ]
+      },
+      "art": "strasse.kiosk",
+      "werte": [
+        {
+          "form": "Kompakter Imbisskiosk auf dem Gehsteig, ohne Aufschrift",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "km_strasse",
+        "klasse": "wenige",
+        "wo": "gehweg"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "WienTourismus · Würstelstände",
+          "adresse": "https://www.wien.info/de/essen-trinken/wiener-kueche/wuerstelstand-366402",
+          "gelesen": "2026-12-30",
+          "sagt": "Die städtische Tourismusstelle beschreibt die charakteristischen Würstelstände als kleine Kioske am Gehsteig.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Kleine freistehende Würstelstände sitzen direkt auf dem Gehsteig."
+    },
+    {
+      "id": "dk-kopenhagen-farbe-kai-t16",
+      "rang": 1,
+      "gebiet": {
+        "land": "DK",
+        "stufe": "viertel",
+        "name": "Kopenhagen, Nyhavn",
+        "wikidata": "Q943946",
+        "kreis": [
+          12.5915,
+          55.6797,
+          210
+        ]
+      },
+      "art": "wand.farbe",
+      "werte": [
+        {
+          "form": "Reihe pastellfarbener Hafenhäuser aus dem 17. Jahrhundert",
+          "anteil": 0.33333,
+          "farbe": "#E2B380",
+          "farbe_von": "geschaetzt"
+        },
+        {
+          "form": "Reihe pastellfarbener Hafenhäuser aus dem 17. Jahrhundert",
+          "anteil": 0.33333,
+          "farbe": "#AAC6CB",
+          "farbe_von": "geschaetzt"
+        },
+        {
+          "form": "Reihe pastellfarbener Hafenhäuser aus dem 17. Jahrhundert",
+          "anteil": 0.33333,
+          "farbe": "#D9927A",
+          "farbe_von": "geschaetzt"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "viele",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Wonderful Copenhagen · Nyhavn",
+          "adresse": "https://www.visitcopenhagen.com/copenhagen/planning/nyhavn-gdk474735",
+          "gelesen": "2026-12-30",
+          "sagt": "Der Hafenführer beschreibt die Häuserreihe am Kai als pastellfarben.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Direkt am Hafenkanal steht eine eng geschlossene Reihe pastellbunter Häuser."
+    },
+    {
+      "id": "dk-kopenhagen-boot-schiff-t16",
+      "rang": 2,
+      "gebiet": {
+        "land": "DK",
+        "stufe": "viertel",
+        "name": "Kopenhagen, Nyhavn",
+        "wikidata": "Q943946",
+        "kreis": [
+          12.5915,
+          55.6797,
+          210
+        ]
+      },
+      "art": "wasser.boot",
+      "werte": [
+        {
+          "form": "Festliegendes historisches Holzschiff im Museumshafen",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "km_ufer",
+        "klasse": "wenige",
+        "wo": "wasser"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Wonderful Copenhagen · Nyhavn Harbour",
+          "adresse": "https://www.visitcopenhagen.com/copenhagen/planning/nyhavn-harbour-gdk426287",
+          "gelesen": "2026-12-30",
+          "sagt": "Im inneren Teil liegen Traditionsschiffe des Holzschiffvereins und historische Gastboote.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Vor den bunten Häusern liegen historische Holzschiffe im inneren Hafenbecken."
+    },
+    {
+      "id": "dk-kopenhagen-faehre-bus-t16",
+      "rang": 3,
+      "gebiet": {
+        "land": "DK",
+        "stufe": "ort",
+        "name": "Kopenhagen",
+        "wikidata": "Q1748",
+        "kreis": [
+          12.582,
+          55.682,
+          1900
+        ]
+      },
+      "art": "wasser.faehre",
+      "werte": [
+        {
+          "form": "Gelber elektrischer Hafenbus",
+          "anteil": 1,
+          "farbe": "#F2BE20",
+          "farbe_von": "geschaetzt"
+        }
+      ],
+      "menge": {
+        "je": "km_ufer",
+        "klasse": "einige",
+        "wo": "wasser"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Wonderful Copenhagen · Harbour buses",
+          "adresse": "https://www.visitcopenhagen.com/copenhagen/planning/harbour-buses-gdk447302",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Hafenbusse sind gelb lackiert und fahren elektrisch.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Leuchtend gelbe Hafenbusse verbinden die Ufer auf dem Wasser."
+    },
+    {
+      "id": "dk-kopenhagen-kirchturm-turm-t16",
+      "rang": 4,
+      "gebiet": {
+        "land": "DK",
+        "stufe": "ort",
+        "name": "Kopenhagen",
+        "wikidata": "Q1748",
+        "kreis": [
+          12.582,
+          55.682,
+          1900
+        ]
+      },
+      "art": "bau.kirchturm",
+      "werte": [
+        {
+          "form": "Kupferner Turmhelm mit grüner Patina",
+          "anteil": 1,
+          "farbe": "#60998C",
+          "farbe_von": "geschaetzt"
+        }
+      ],
+      "menge": {
+        "je": "km2",
+        "klasse": "wenige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "ExploreNord · Rundgang durch Indre By",
+          "adresse": "https://explorenord.com/tour-copenhagen.html",
+          "gelesen": "2026-12-30",
+          "sagt": "Der Architekturrundgang weist auf die grünlichen Kupfertürme und Kirchturmspitzen hin.",
+          "lizenz": "Tatsache"
+        },
+        {
+          "quelle": "Danish Architecture Center · Copenhagen from Above",
+          "adresse": "https://dac.dk/en/magazine/copenhagen-from-above-7-unforgettable-views-of-the-capital",
+          "gelesen": "2026-12-30",
+          "sagt": "Das Architekturzentrum zählt die historischen Turmspitzen zum charakteristischen Stadtprofil.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Über den Dächern der Altstadt ragen grün angelaufene kupferne Turmspitzen empor."
+    },
+    {
+      "id": "dk-kopenhagen-farbe-reihe-t16",
+      "rang": 5,
+      "gebiet": {
+        "land": "DK",
+        "stufe": "viertel",
+        "name": "Kopenhagen, Nyboder",
+        "wikidata": "Q4572827",
+        "kreis": [
+          12.5886,
+          55.689,
+          340
+        ]
+      },
+      "art": "wand.farbe",
+      "werte": [
+        {
+          "form": "Serien von gelben Marinehäusern",
+          "anteil": 1,
+          "farbe": "#D79839",
+          "farbe_von": "geschaetzt"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "viele",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Wonderful Copenhagen · Nyboder",
+          "adresse": "https://www.visitcopenhagen.com/copenhagen/planning/nyboder-gdk410757",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Tourismusstelle hebt die gelbe Farbe und die lange Wiederholung der früheren Marinewohnungen hervor.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Im alten Marineviertel wiederholen sich gelbe Reihenhäuser fast ohne Unterbrechung."
+    },
+    {
+      "id": "pt-porto-farbe-ufer-t16",
+      "rang": 1,
+      "gebiet": {
+        "land": "PT",
+        "stufe": "ort",
+        "name": "Porto",
+        "wikidata": "Q36433",
+        "kreis": [
+          -8.613,
+          41.143,
+          950
+        ]
+      },
+      "art": "wand.farbe",
+      "werte": [
+        {
+          "form": "Schmales mehrgeschossiges Uferhaus mit farbiger Front",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "viele",
+        "wo": "wand",
+        "nur": {
+          "gegend": "Ribeira"
+        }
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Cidade Turismo · Ribeira",
+          "adresse": "https://cidadeturismo.com/portugal/en/porto/porto/attraction/ribeira",
+          "gelesen": "2026-12-30",
+          "sagt": "Der Reiseführer beschreibt das Uferquartier als Reihe hoher, schmaler und bunter Fassaden.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Am steilen Flussufer stehen hohe, auffallend schmale Häuser mit verschiedenfarbigen Fronten dicht nebeneinander."
+    },
+    {
+      "id": "pt-porto-boot-kahn-t16",
+      "rang": 2,
+      "gebiet": {
+        "land": "PT",
+        "stufe": "ort",
+        "name": "Porto",
+        "wikidata": "Q36433",
+        "kreis": [
+          -8.613,
+          41.143,
+          950
+        ]
+      },
+      "art": "wasser.boot",
+      "werte": [
+        {
+          "form": "Traditioneller Rabelo als Ausflugsboot",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "km_ufer",
+        "klasse": "einige",
+        "wo": "wasser"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Visit Porto · Six Bridges Cruise",
+          "adresse": "https://backoffice.visitporto.travel/en-GB/cruzeiro-das-6-pontes-tomaz-do-douro",
+          "gelesen": "2026-12-30",
+          "sagt": "Die früheren Fassboote wurden für touristische Fahrten umgebaut.",
+          "lizenz": "Tatsache"
+        },
+        {
+          "quelle": "Visit Porto · Weinkultur",
+          "adresse": "https://visitporto.travel/storage/01J6CV8YKXTJY0CMDH3X18KMW1.pdf#page=1",
+          "gelesen": "2026-12-30",
+          "sagt": "Die städtische Weinbroschüre zeigt traditionelle Holzboote mit Fässern.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Auf dem Fluss liegen hölzerne Rabelo-Boote, die früher Weinfässer trugen und heute Rundfahrten anbieten."
+    },
+    {
+      "id": "pt-porto-aufsatz-kuppel-t16",
+      "rang": 3,
+      "gebiet": {
+        "land": "PT",
+        "stufe": "ort",
+        "name": "Porto",
+        "wikidata": "Q36433",
+        "kreis": [
+          -8.613,
+          41.143,
+          950
+        ]
+      },
+      "art": "dach.aufsatz",
+      "werte": [
+        {
+          "form": "Kreisrunde Claraboia über der zentralen Treppe",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "wenige",
+        "wo": "dach"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Universidade do Porto · Claraboias",
+          "adresse": "https://repositorio-aberto.up.pt/server/api/core/bitstreams/f79a0c90-05f9-404c-9e24-0333983c8896/content#page=41",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Bauuntersuchung beschreibt die runde Glashaube auf einem konischen Unterbau als typisches Dachdetail.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Kleine runde Glaskuppeln auf kegelförmigen Sockeln belichten die Treppenhäuser unter den Dächern."
+    },
+    {
+      "id": "pt-porto-stoff-bild-t16",
+      "rang": 4,
+      "gebiet": {
+        "land": "PT",
+        "stufe": "ort",
+        "name": "Porto",
+        "wikidata": "Q36433",
+        "kreis": [
+          -8.613,
+          41.143,
+          950
+        ]
+      },
+      "art": "wand.stoff",
+      "werte": [
+        {
+          "form": "Großes blau-weißes Fliesenbild",
+          "anteil": 1,
+          "farbe": "#356FAD",
+          "farbe_von": "geschaetzt",
+          "stoff": "fliesen"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand",
+        "nur": {
+          "gegend": "Kirchen"
+        }
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "EnVols · Azulejos",
+          "adresse": "https://www.en-vols.com/en/getaways/porto-azulejos-portugal/",
+          "gelesen": "2026-12-30",
+          "sagt": "Der Architekturbericht beschreibt die blauen und weißen Azulejos an Kirchenfassaden.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Blau-weiße Kachelbilder bedecken ganze Außenwände von Kirchen."
+    },
+    {
+      "id": "pt-porto-stoff-granit-t16",
+      "rang": 5,
+      "gebiet": {
+        "land": "PT",
+        "stufe": "ort",
+        "name": "Porto",
+        "wikidata": "Q36433",
+        "kreis": [
+          -8.613,
+          41.143,
+          950
+        ]
+      },
+      "art": "wand.stoff",
+      "werte": [
+        {
+          "form": "Sichtgranit an schmaler und tiefer Altstadtparzelle",
+          "anteil": 1,
+          "stoff": "naturstein"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Porto.travel · Bürgerhäuser",
+          "adresse": "https://porto.travel/porto-architecture-narrow-houses/",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Hausbeschreibung nennt neben gefliesten Fassaden auch freiliegenden Granit.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Zwischen bunt gekachelten schmalen Häusern stehen Fronten aus sichtbar belassenem Granit."
+    },
+    {
+      "id": "gr-athen-aufsatz-solar-t16",
+      "rang": 1,
+      "gebiet": {
+        "land": "GR",
+        "stufe": "ort",
+        "name": "Athen",
+        "wikidata": "Q1524",
+        "kreis": [
+          23.731,
+          37.983,
+          3800
+        ]
+      },
+      "art": "dach.aufsatz",
+      "werte": [
+        {
+          "form": "Sonnenkessel inmitten von Dachtechnik",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "dach"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Kathimerini · Dachlandschaft",
+          "adresse": "https://www.ekathimerini.com/multimedia/images/1294692/citys-canopy-of-clutter-defies-green-ambitions/",
+          "gelesen": "2026-12-30",
+          "sagt": "Der Architekturbericht hebt das Nebeneinander von Sonnenkollektoren, Fernsehantennen und Satellitentechnik hervor.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Auf den Dächern drängen sich Solarwarmwasseranlagen zwischen Antennen und Satellitenschüsseln."
+    },
+    {
+      "id": "gr-athen-balkon-balkon-t16",
+      "rang": 2,
+      "gebiet": {
+        "land": "GR",
+        "stufe": "ort",
+        "name": "Athen",
+        "wikidata": "Q1524",
+        "kreis": [
+          23.731,
+          37.983,
+          3800
+        ]
+      },
+      "art": "balkon",
+      "werte": [
+        {
+          "form": "Durchlaufendes schmales Balkonband",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "viele",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Greece Is · The Balconies of Athens",
+          "adresse": "https://www.greece-is.com/balconies-athens-outdoor-living-urban-identity/",
+          "gelesen": "2026-12-30",
+          "sagt": "Der Architekturprofessor beschreibt die schmalen, gleichmäßig durchlaufenden Balkone der Nachkriegszeit.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Schmale Balkonbänder laufen gleichmäßig über die ganze Breite der Nachkriegswohnblöcke."
+    },
+    {
+      "id": "gr-athen-stoff-beton-t16",
+      "rang": 3,
+      "gebiet": {
+        "land": "GR",
+        "stufe": "ort",
+        "name": "Athen",
+        "wikidata": "Q1524",
+        "kreis": [
+          23.731,
+          37.983,
+          3800
+        ]
+      },
+      "art": "wand.stoff",
+      "werte": [
+        {
+          "form": "Polykatoikia mit Geschäftszone am Fuß der Betonfront",
+          "anteil": 1,
+          "stoff": "beton"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "viele",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Architizer · Polykatoikia",
+          "adresse": "https://architizer.com/blog/inspiration/stories/polykatoikia-athens-famous-postwar-apartment-blocks/",
+          "gelesen": "2026-12-30",
+          "sagt": "Der Architekturbericht beschreibt die Reihung von Betonhäusern mit Läden oder Gastronomie im Erdgeschoss.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Gleichartige Betonwohnblöcke bilden einen dichten Teppich mit Ladenfronten im Erdgeschoss."
+    },
+    {
+      "id": "gr-athen-pflanze-garten-t16",
+      "rang": 4,
+      "gebiet": {
+        "land": "GR",
+        "stufe": "ort",
+        "name": "Athen",
+        "wikidata": "Q1524",
+        "kreis": [
+          23.731,
+          37.983,
+          3800
+        ]
+      },
+      "art": "land.pflanze",
+      "werte": [
+        {
+          "form": "Topfpflanzung auf dem Wohnbalkon",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Greece Is · The Balconies of Athens",
+          "adresse": "https://www.greece-is.com/balconies-athens-outdoor-living-urban-identity/",
+          "gelesen": "2026-12-30",
+          "sagt": "Basilikum, Nelken und Jasmin nennt das Magazin als typische Beispiele für die bepflanzten Balkone.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Unter weit ausgefahrenen Markisen stehen auf den Balkonen Töpfe mit Basilikum, Nelken oder Jasmin."
+    },
+    {
+      "id": "gr-athen-kiosk-kiosk-t16",
+      "rang": 5,
+      "gebiet": {
+        "land": "GR",
+        "stufe": "ort",
+        "name": "Athen",
+        "wikidata": "Q1524",
+        "kreis": [
+          23.731,
+          37.983,
+          3800
+        ]
+      },
+      "art": "strasse.kiosk",
+      "werte": [
+        {
+          "form": "Gelber hölzerner Periptero mit Auslagen, stark rückläufig",
+          "anteil": 1,
+          "farbe": "#D9AE41",
+          "farbe_von": "geschaetzt"
+        }
+      ],
+      "menge": {
+        "je": "km_strasse",
+        "klasse": "wenige",
+        "wo": "gehweg"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "This is Athens · Periptera",
+          "adresse": "https://www.thisisathens.org/shopping/kiosks-athens",
+          "gelesen": "2026-12-30",
+          "sagt": "Laut Stadtführer verschwinden die traditionellen kleinen gelben Holzkioske zunehmend.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "An Straßenecken stehen noch einzelne der kleinen gelben Holzkioske mit dicht bestückten Auslagen."
+    },
+    {
+      "id": "tr-istanbul-form-kuppel-t16",
+      "rang": 1,
+      "gebiet": {
+        "land": "TR",
+        "stufe": "ort",
+        "name": "Istanbul",
+        "wikidata": "Q406",
+        "kreis": [
+          28.976,
+          41.024,
+          3800
+        ]
+      },
+      "art": "dach.form",
+      "werte": [
+        {
+          "form": "kuppel",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "wenige",
+        "wo": "dach",
+        "nur": {
+          "gegend": "Moscheen"
+        }
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Museum With No Frontiers · Osmanische Architektur",
+          "adresse": "https://islamicart.museumwnf.org/gai/ISL/page.php?theme=10",
+          "gelesen": "2026-12-30",
+          "sagt": "Die osmanische Moscheenarchitektur verbindet eine große Mittelkuppel mit kaskadenartig angeordneten Halb- und Nebenkuppeln.",
+          "lizenz": "Tatsache"
+        },
+        {
+          "quelle": "Aptullah Kuran · Single-Domed Mosques of the Architect Sinan",
+          "adresse": "https://makale.isam.org.tr/server/api/core/bitstreams/38f865d3-f6e8-497f-b2eb-378a11dc186c/content#page=3",
+          "gelesen": "2026-12-30",
+          "sagt": "Die architekturhistorische Studie hebt die Wirkung der Kuppeln und Minarette auf die Stadtsilhouette hervor.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Um mächtige Hauptkuppeln fallen Stufen aus Halbkuppeln und kleineren Kuppeln ab."
+    },
+    {
+      "id": "tr-istanbul-minarett-spitze-t16",
+      "rang": 2,
+      "gebiet": {
+        "land": "TR",
+        "stufe": "ort",
+        "name": "Istanbul",
+        "wikidata": "Q406",
+        "kreis": [
+          28.976,
+          41.024,
+          3800
+        ]
+      },
+      "art": "bau.minarett",
+      "werte": [
+        {
+          "form": "Schlanker Schaft mit ein bis drei Umgängen und bleigedeckter Kegelspitze",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "km2",
+        "klasse": "wenige",
+        "wo": "wand",
+        "nur": {
+          "gegend": "Moscheen"
+        }
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Museum With No Frontiers · Osmanische Architektur",
+          "adresse": "https://islamicart.museumwnf.org/gai/ISL/page.php?theme=10",
+          "gelesen": "2026-12-30",
+          "sagt": "Das Museum beschreibt bleistiftförmige Minarette mit langem, bleiverkleidetem Kegelabschluss.",
+          "lizenz": "Tatsache"
+        },
+        {
+          "quelle": "Aptullah Kuran · Single-Domed Mosques of the Architect Sinan",
+          "adresse": "https://makale.isam.org.tr/server/api/core/bitstreams/38f865d3-f6e8-497f-b2eb-378a11dc186c/content#page=3",
+          "gelesen": "2026-12-30",
+          "sagt": "Die architekturhistorische Studie hebt die Wirkung der Kuppeln und Minarette auf die Stadtsilhouette hervor.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Neben den gestaffelten Kuppeln ragen bleistiftdünne Minarette mit langen Kegelspitzen auf."
+    },
+    {
+      "id": "tr-istanbul-stoff-yali-t16",
+      "rang": 3,
+      "gebiet": {
+        "land": "TR",
+        "stufe": "viertel",
+        "name": "Istanbul, Bosporus",
+        "wikidata": "Q35958",
+        "kreis": [
+          29.06,
+          41.083,
+          4900
+        ]
+      },
+      "art": "wand.stoff",
+      "werte": [
+        {
+          "form": "Uferhaus aus Holz, zwei bis drei Geschosse, große Fenster",
+          "anteil": 1,
+          "stoff": "holz"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand",
+        "nur": {
+          "gegend": "Ufer"
+        }
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Visit Istanbul · Yalı",
+          "adresse": "https://visit.istanbul/architecture",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Uferresidenzen sind häufig aus Holz und haben zwei oder drei Geschosse sowie breite Fensteröffnungen.",
+          "lizenz": "Tatsache"
+        },
+        {
+          "quelle": "GoTürkiye · Lokale Baustile",
+          "adresse": "https://goturkiye.com/architecture/local-architectural-styles",
+          "gelesen": "2026-12-30",
+          "sagt": "Der Führer beschreibt die Lage direkt am Wasser mit Anlegeplätzen für die Boote.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Zwei- und dreigeschossige Holzvillen mit großen Fenstern stehen mit eigenen Anlegestellen unmittelbar am Wasser."
+    },
+    {
+      "id": "tr-istanbul-farbe-hang-t16",
+      "rang": 4,
+      "gebiet": {
+        "land": "TR",
+        "stufe": "viertel",
+        "name": "Istanbul, Balat",
+        "wikidata": "Q48796",
+        "kreis": [
+          28.947,
+          41.031,
+          460
+        ]
+      },
+      "art": "wand.farbe",
+      "werte": [
+        {
+          "form": "Farbige historische Holzhäuser am Hang",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "GoTürkiye · Balat",
+          "adresse": "https://goturkiye.com/blog/hidden-istanbul-a-day-in-balat",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Tourismusstelle beschreibt die farbenfrohen Holzfronten in Balat an steilen Pflasterstraßen.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Bunt gestrichene Holzhäuser staffeln sich an steil ansteigenden gepflasterten Straßen."
+    },
+    {
+      "id": "tr-istanbul-balkon-vorsprung-t16",
+      "rang": 5,
+      "gebiet": {
+        "land": "TR",
+        "stufe": "viertel",
+        "name": "Istanbul, Balat",
+        "wikidata": "Q48796",
+        "kreis": [
+          28.947,
+          41.031,
+          460
+        ]
+      },
+      "art": "balkon",
+      "werte": [
+        {
+          "form": "Balkonvorsprünge an den Obergeschossen der Reihenhäuser",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "GoTürkiye · Lokale Baustile",
+          "adresse": "https://goturkiye.com/architecture/local-architectural-styles",
+          "gelesen": "2026-12-30",
+          "sagt": "An den langen schmalen Passagen im Viertel stehen Reihenhäuser mit vorspringenden Obergeschossen.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "An den gereihten Häusern des Hangviertels ragen die oberen Balkone über schmale Durchgänge."
+    },
+    {
+      "id": "ma-marrakesch-farbe-erde-t16",
+      "rang": 1,
+      "gebiet": {
+        "land": "MA",
+        "stufe": "viertel",
+        "name": "Marrakesch, Medina",
+        "wikidata": "Q101625",
+        "kreis": [
+          -7.985,
+          31.628,
+          1500
+        ]
+      },
+      "art": "wand.farbe",
+      "werte": [
+        {
+          "form": "Weitgehend geschlossene, erdrote Straßenwand",
+          "anteil": 1,
+          "farbe": "#BB674E",
+          "farbe_von": "geschaetzt"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "viele",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "WAUG · Riads der Medina",
+          "adresse": "https://www.waug.com/en/magazines/3598",
+          "gelesen": "2026-12-30",
+          "sagt": "Der Medinaführer hebt die roten Erdwände mit wenigen kleinen Öffnungen hervor.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "In den Gassen ziehen sich rötliche Erdwände mit wenigen Fenstern und kleinen Türen hin."
+    },
+    {
+      "id": "ma-marrakesch-stadtmauer-mauer-t16",
+      "rang": 2,
+      "gebiet": {
+        "land": "MA",
+        "stufe": "viertel",
+        "name": "Marrakesch, Medina",
+        "wikidata": "Q101625",
+        "kreis": [
+          -7.985,
+          31.628,
+          1500
+        ]
+      },
+      "art": "bau.stadtmauer",
+      "werte": [
+        {
+          "form": "Lehm und Kalk, 8–10 m hoch, mehr als 10 km lang, 202 quadratische Türme",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "gesamt",
+        "zahl": 1
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Conseil Régional du Tourisme de Marrakech · Stadtmauer",
+          "adresse": "https://www.visitmarrakech.com/en/places/the-ramparts-of-marrakech",
+          "gelesen": "2026-12-30",
+          "sagt": "Das Tourismusamt nennt eine Mauer aus Lehm und Kalk mit 202 quadratischen Türmen und acht bis zehn Metern Höhe.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Eine lange Stampflehmmauer mit dicht aufeinanderfolgenden quadratischen Türmen umschließt die Altstadt."
+    },
+    {
+      "id": "ma-marrakesch-riadhof-hof-t16",
+      "rang": 3,
+      "gebiet": {
+        "land": "MA",
+        "stufe": "viertel",
+        "name": "Marrakesch, Medina",
+        "wikidata": "Q101625",
+        "kreis": [
+          -7.985,
+          31.628,
+          1500
+        ]
+      },
+      "art": "neu.riadhof",
+      "werte": [
+        {
+          "form": "Offener Gartenhof mit Brunnen und Bäumen in der Hausmitte",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "hof"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "WAUG · Riads der Medina",
+          "adresse": "https://www.waug.com/en/magazines/3598",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Zimmer der traditionellen Gartenhäuser sind um einen offenen, häufig bepflanzten Brunnenhof gruppiert.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Von oben öffnen sich zwischen den geschlossenen Außenwänden grüne Innenhöfe mit Brunnen."
+    },
+    {
+      "id": "ma-marrakesch-balkon-galerie-t16",
+      "rang": 4,
+      "gebiet": {
+        "land": "MA",
+        "stufe": "viertel",
+        "name": "Marrakesch, Medina",
+        "wikidata": "Q101625",
+        "kreis": [
+          -7.985,
+          31.628,
+          1500
+        ]
+      },
+      "art": "balkon",
+      "werte": [
+        {
+          "form": "Zum bepflanzten Innenhof gerichtete Obergeschossgalerie",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "hof"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "WAUG · Riads der Medina",
+          "adresse": "https://www.waug.com/en/magazines/3598",
+          "gelesen": "2026-12-30",
+          "sagt": "Die oberen Galerien der Gartenhäuser öffnen sich zum Hof hin.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Über den gekachelten Gartenhöfen laufen offene Galerien an den oberen Wohngeschossen entlang."
+    },
+    {
+      "id": "ma-marrakesch-kutsche-kutsche-t16",
+      "rang": 5,
+      "gebiet": {
+        "land": "MA",
+        "stufe": "viertel",
+        "name": "Marrakesch, Medina",
+        "wikidata": "Q101625",
+        "kreis": [
+          -7.985,
+          31.628,
+          1500
+        ]
+      },
+      "art": "verkehr.kutsche",
+      "werte": [
+        {
+          "form": "Touristische zweispännige Calèche mit Klappverdeck",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "verkehr",
+        "klasse": "wenige",
+        "wo": "fahrbahn"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Marrakech Riad · Calèches",
+          "adresse": "https://www.marrakech-riad.co.uk/2018/03/the-caleches-of-marrakech-horse-drawn-cart-tours/",
+          "gelesen": "2026-12-30",
+          "sagt": "Der lokale Führer beschreibt den zurückklappbaren Aufbau und das übliche Zweiergespann der Rundfahrtkutschen.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Pferdekutschen mit zurückklappbarem Verdeck fahren mit zwei Pferden auf Stadtrundfahrt."
+    },
+    {
+      "id": "cu-havanna-taxi-oldtimer-t16",
+      "rang": 1,
+      "gebiet": {
+        "land": "CU",
+        "stufe": "ort",
+        "name": "Havanna",
+        "wikidata": "Q1563",
+        "kreis": [
+          -82.355,
+          23.138,
+          1650
+        ]
+      },
+      "art": "verkehr.taxi",
+      "werte": [
+        {
+          "form": "Große zweifarbig lackierte US-Limousine der 1950er Jahre",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "verkehr",
+        "klasse": "einige",
+        "wo": "fahrbahn"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "American Museum of Natural History · Cuban Avenue",
+          "adresse": "https://www.amnh.org/exhibitions/cuba/cuban-avenue",
+          "gelesen": "2026-12-30",
+          "sagt": "Das Museum beschreibt alte, teils zweifarbig lackierte US-Wagen, die auch für bezahlte Fahrten eingesetzt werden.",
+          "lizenz": "Tatsache"
+        },
+        {
+          "quelle": "Curbside Classic · Straßenfahrzeuge auf Kuba",
+          "adresse": "https://www.curbsideclassic.com/blog/travelogue/cc-travel-cuba-american-classics/",
+          "gelesen": "2026-12-30",
+          "sagt": "Der Fahrzeugbericht dokumentiert amerikanische Limousinen der fünfziger Jahre im örtlichen Straßenbild und den Taxieinsatz alter Wagen.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Zweifarbig lackierte amerikanische Limousinen der fünfziger Jahre verkehren noch als Taxis."
+    },
+    {
+      "id": "cu-havanna-dreirad-kugel-t16",
+      "rang": 2,
+      "gebiet": {
+        "land": "CU",
+        "stufe": "ort",
+        "name": "Havanna",
+        "wikidata": "Q1563",
+        "kreis": [
+          -82.355,
+          23.138,
+          1650
+        ]
+      },
+      "art": "verkehr.dreirad",
+      "werte": [
+        {
+          "form": "Offene gelbe Kugelschale auf einem motorisierten Dreirad für Ausflugsfahrten",
+          "anteil": 1,
+          "farbe": "#F5C82C",
+          "farbe_von": "geschaetzt"
+        }
+      ],
+      "menge": {
+        "je": "verkehr",
+        "klasse": "einige",
+        "wo": "fahrbahn"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Rough Guides · Verkehr in Kuba",
+          "adresse": "https://www.roughguides.com/cuba/getting-around/",
+          "gelesen": "2026-12-30",
+          "sagt": "Der Reiseführer beschreibt die gelben, teilweise offenen Kugelkabinen der Cocotaxis.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Kleine Rollertaxis ziehen eine leuchtend gelbe, fast kugelförmige Fahrgastkabine hinter sich her."
+    },
+    {
+      "id": "cu-havanna-arkade-saeule-t16",
+      "rang": 3,
+      "gebiet": {
+        "land": "CU",
+        "stufe": "ort",
+        "name": "Havanna",
+        "wikidata": "Q1563",
+        "kreis": [
+          -82.355,
+          23.138,
+          1650
+        ]
+      },
+      "art": "neu.arkade",
+      "werte": [
+        {
+          "form": "Durchgehender Portales-Säulengang vor Wohnhäusern",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "BBC Travel · Cuba’s eclectic architecture, gelesen bei Yoopya",
+          "adresse": "https://www.yoopya.com/news/cubas-eclectic-architecture",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Häuser sind zur Straße hin häufig durch tiefe Säulenvorbauten verschattet.",
+          "lizenz": "Tatsache"
+        },
+        {
+          "quelle": "American Museum of Natural History · Cuban Avenue",
+          "adresse": "https://www.amnh.org/exhibitions/cuba/cuban-avenue",
+          "gelesen": "2026-12-30",
+          "sagt": "Das Museum beschreibt die farbigen Säulengänge als überdeckte Gehwege.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Vor den Stadthäusern laufen lange farbige Säulengänge über die Gehwege hinweg."
+    },
+    {
+      "id": "cu-havanna-rahmen-glas-t16",
+      "rang": 4,
+      "gebiet": {
+        "land": "CU",
+        "stufe": "ort",
+        "name": "Havanna",
+        "wikidata": "Q1563",
+        "kreis": [
+          -82.355,
+          23.138,
+          1650
+        ]
+      },
+      "art": "fenster.rahmen",
+      "werte": [
+        {
+          "form": "Mehrfarbiges verglastes Oberlicht",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "BBC Travel · Cuba’s eclectic architecture, gelesen bei Yoopya",
+          "adresse": "https://www.yoopya.com/news/cubas-eclectic-architecture",
+          "gelesen": "2026-12-30",
+          "sagt": "Das Architekturporträt nennt die vielfarbigen Glasfelder der kolonialen Stadthäuser.",
+          "lizenz": "Tatsache"
+        },
+        {
+          "quelle": "Havana Times · Farbglasfenster",
+          "adresse": "https://havanatimes.org/features/the-anguish-of-light-havanas-stained-glass-windows/",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Zeitung beschreibt Buntglasfenster in den alten Wohnhäusern.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Über den Öffnungen der alten Häuser leuchten vielfarbige Glasfelder."
+    },
+    {
+      "id": "cu-havanna-fenstergitter-gitter-t16",
+      "rang": 5,
+      "gebiet": {
+        "land": "CU",
+        "stufe": "ort",
+        "name": "Havanna",
+        "wikidata": "Q1563",
+        "kreis": [
+          -82.355,
+          23.138,
+          1650
+        ]
+      },
+      "art": "neu.fenstergitter",
+      "werte": [
+        {
+          "form": "Reja vor offenem Fenster im Säulenhaus",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "viele",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "BBC Travel · Cuba’s eclectic architecture, gelesen bei Yoopya",
+          "adresse": "https://www.yoopya.com/news/cubas-eclectic-architecture",
+          "gelesen": "2026-12-30",
+          "sagt": "Die typischen Stadthäuser tragen Metallstäbe vor den offenen Fenstern.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Metallgitter schließen die großen, zur Luftzirkulation offenen Fenster der Säulenhäuser ab."
+    },
+    {
+      "id": "us-san-francisco-seilbahn-wagen-t16",
+      "rang": 1,
+      "gebiet": {
+        "land": "US",
+        "stufe": "ort",
+        "name": "San Francisco",
+        "wikidata": "Q62",
+        "kreis": [
+          -122.431,
+          37.774,
+          3900
+        ]
+      },
+      "art": "verkehr.seilbahn",
+      "werte": [
+        {
+          "form": "Straßengebundener Kabelwagen mit äußeren Haltestangen",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "km_strasse",
+        "klasse": "einige",
+        "wo": "fahrbahn"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "SFMTA · Cable Cars",
+          "adresse": "https://www.sfmta.com/getting-around/muni/cable-cars",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Verkehrsbetriebe beschreiben die steilen Strecken und die außen angebrachten Stangen für stehende Fahrgäste.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Auf steilen Straßen fahren Kabelwagen mit außenliegenden Haltestangen und offenen Stehplätzen."
+    },
+    {
+      "id": "us-san-francisco-farbe-farbe-t16",
+      "rang": 2,
+      "gebiet": {
+        "land": "US",
+        "stufe": "ort",
+        "name": "San Francisco",
+        "wikidata": "Q62",
+        "kreis": [
+          -122.431,
+          37.774,
+          3900
+        ]
+      },
+      "art": "wand.farbe",
+      "werte": [
+        {
+          "form": "Mehrfarbig abgesetzte viktorianische Hausfront",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "San Francisco Heritage · Rainbow Victorians",
+          "adresse": "https://www.sfheritage.org/news/colorfully-painted-victorians/",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Denkmalorganisation dokumentiert nebeneinander erhaltene bunte und neu dunkel gestrichene viktorianische Häuser.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Farbenfroh gestrichene viktorianische Holzhäuser stehen neben inzwischen wieder dunkler gefassten Fassaden."
+    },
+    {
+      "id": "us-san-francisco-erker-erker-t16",
+      "rang": 3,
+      "gebiet": {
+        "land": "US",
+        "stufe": "ort",
+        "name": "San Francisco",
+        "wikidata": "Q62",
+        "kreis": [
+          -122.431,
+          37.774,
+          3900
+        ]
+      },
+      "art": "neu.erker",
+      "werte": [
+        {
+          "form": "Mehrgeschossiger Erker mit achteckigem Grundriss",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "San Francisco Travel · Baustile",
+          "adresse": "https://www.sftravel.com/article/your-guide-to-san-francisco-architecture",
+          "gelesen": "2026-12-30",
+          "sagt": "Die örtliche Architekturübersicht nennt mehrgeschossige achteckige Erker als Merkmal des späteren Italianate-Stils.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "An schmalen Wohnhäusern springen mehreckige Fenstererker über mehrere Stockwerke hervor."
+    },
+    {
+      "id": "us-san-francisco-fassadenrelief-leisten-t16",
+      "rang": 4,
+      "gebiet": {
+        "land": "US",
+        "stufe": "ort",
+        "name": "San Francisco",
+        "wikidata": "Q62",
+        "kreis": [
+          -122.431,
+          37.774,
+          3900
+        ]
+      },
+      "art": "neu.fassadenrelief",
+      "werte": [
+        {
+          "form": "Geometrische Holzleisten im Stick-Stil",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "San Francisco Travel · Baustile",
+          "adresse": "https://www.sftravel.com/article/your-guide-to-san-francisco-architecture",
+          "gelesen": "2026-12-30",
+          "sagt": "Maschinell geschnittene Leisten gliedern im Stick-Stil die komplizierten hölzernen Fronten.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Auf Holzfassaden bilden aufgesetzte Profilleisten geometrische Muster bis hinauf zum Dach."
+    },
+    {
+      "id": "us-san-francisco-drehscheibe-drehscheibe-t16",
+      "rang": 5,
+      "gebiet": {
+        "land": "US",
+        "stufe": "ort",
+        "name": "San Francisco",
+        "wikidata": "Q62",
+        "kreis": [
+          -122.431,
+          37.774,
+          3900
+        ]
+      },
+      "art": "neu.drehscheibe",
+      "werte": [
+        {
+          "form": "Drehteller zum Wenden eines Kabelwagens",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "km_strasse",
+        "klasse": "wenige",
+        "wo": "fahrbahn"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "SFMTA · Cable Cars",
+          "adresse": "https://www.sfmta.com/getting-around/muni/cable-cars",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Verkehrsbetriebe nennen die Drehscheiben als Einstiegsorte an Streckenenden.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Am Ende der Kabelstrecken liegen runde Drehscheiben mitten im Straßenraum."
+    },
+    {
+      "id": "us-new-orleans-balkon-eisen-t16",
+      "rang": 1,
+      "gebiet": {
+        "land": "US",
+        "stufe": "viertel",
+        "name": "New Orleans, French Quarter",
+        "wikidata": "Q602939",
+        "kreis": [
+          -90.065,
+          29.958,
+          630
+        ]
+      },
+      "art": "balkon",
+      "werte": [
+        {
+          "form": "Weit vorkragende gusseiserne Galerie auf schlanken Rohrstützen",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "National Park Service · Vieux Carré Historic District",
+          "adresse": "https://npgallery.nps.gov/pdfhost/docs/NRHP/Text/66000377.pdf#page=4",
+          "gelesen": "2026-12-30",
+          "sagt": "Das Denkmalinventar beschreibt tiefe Galerien mit feinem Gusseisendekor über dem Bürgersteig.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Tiefe Galerien aus gemustertem Gusseisen überspannen auf dünnen Säulen den Gehweg."
+    },
+    {
+      "id": "us-new-orleans-holzhaus-schrot-t16",
+      "rang": 2,
+      "gebiet": {
+        "land": "US",
+        "stufe": "ort",
+        "name": "New Orleans",
+        "wikidata": "Q34404",
+        "kreis": [
+          -90.067,
+          29.958,
+          3200
+        ]
+      },
+      "art": "neu.holzhaus",
+      "werte": [
+        {
+          "form": "Eingeschossiges Shotgun-Haus, teils zweites Geschoss nur am rückwärtigen Ende",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "New Orleans & Company · Architektur",
+          "adresse": "https://www.neworleans.com/things-to-do/architecture/architectural-styles/",
+          "gelesen": "2026-12-30",
+          "sagt": "Die langen Holzhäuser haben meist ein Geschoss und gelegentlich hinten einen erhöhten zweiten Teil.",
+          "lizenz": "Tatsache"
+        },
+        {
+          "quelle": "New Orleans & Company · Bywater und Marigny",
+          "adresse": "https://www.neworleans.com/plan/neighborhoods/marigny-bywater/architecture/",
+          "gelesen": "2026-12-30",
+          "sagt": "Der Viertelführer bestätigt die farbigen schmalen Shotgun-Häuser und kreolischen Cottages.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Sehr schmale, tief in die Grundstücke reichende Holzhäuser tragen Zierleisten unter einem großen vorderen Dachüberstand."
+    },
+    {
+      "id": "us-new-orleans-strassenbahn-tram-t16",
+      "rang": 3,
+      "gebiet": {
+        "land": "US",
+        "stufe": "ort",
+        "name": "New Orleans",
+        "wikidata": "Q34404",
+        "kreis": [
+          -90.067,
+          29.958,
+          3200
+        ]
+      },
+      "art": "verkehr.strassenbahn",
+      "werte": [
+        {
+          "form": "Historischer grüner Straßenbahnwagen",
+          "anteil": 0.5,
+          "farbe": "#315844",
+          "farbe_von": "geschaetzt"
+        },
+        {
+          "form": "Neuerer roter Straßenbahnwagen",
+          "anteil": 0.5,
+          "farbe": "#B83430",
+          "farbe_von": "geschaetzt"
+        }
+      ],
+      "menge": {
+        "je": "km_strasse",
+        "klasse": "einige",
+        "wo": "fahrbahn"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Regional Transit Authority · Historische und moderne Straßenbahnen",
+          "adresse": "https://norta.com/help-and-contacts/business-information/film-and-music",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Verkehrsbetriebe unterscheiden grüne historische Wagen und rote Wagen auf anderen Strecken.",
+          "lizenz": "Tatsache"
+        },
+        {
+          "quelle": "New Orleans & Company · Streetcar Guide",
+          "adresse": "https://www.neworleans.com/plan/transportation/streetcars/",
+          "gelesen": "2026-12-30",
+          "sagt": "Die örtliche Streckenübersicht nennt grüne Wagen auf der St.-Charles-Linie.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Grüne historische Straßenbahnwagen teilen sich das Netz mit neueren roten Wagen."
+    },
+    {
+      "id": "us-new-orleans-balkon-doppel-t16",
+      "rang": 4,
+      "gebiet": {
+        "land": "US",
+        "stufe": "ort",
+        "name": "New Orleans",
+        "wikidata": "Q34404",
+        "kreis": [
+          -90.067,
+          29.958,
+          3200
+        ]
+      },
+      "art": "balkon",
+      "werte": [
+        {
+          "form": "Doppelgalerie über zwei Geschosse mit Kastenstützen und seitlicher Tür",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "New Orleans & Company · Architektur",
+          "adresse": "https://www.neworleans.com/things-to-do/architecture/architectural-styles/",
+          "gelesen": "2026-12-30",
+          "sagt": "Beim Doppelgaleriehaus stehen zwei Veranden übereinander, die Haustür sitzt seitlich.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Vor zweigeschossigen Wohnhäusern liegen zwei überdachte Veranden auf kantigen Pfeilern genau übereinander."
+    },
+    {
+      "id": "us-new-orleans-kreolenhaus-kreol-t16",
+      "rang": 5,
+      "gebiet": {
+        "land": "US",
+        "stufe": "viertel",
+        "name": "New Orleans, French Quarter",
+        "wikidata": "Q602939",
+        "kreis": [
+          -90.065,
+          29.958,
+          630
+        ]
+      },
+      "art": "neu.kreolenhaus",
+      "werte": [
+        {
+          "form": "Creole Cottage, eingeschossig, steiles Dach, straßennahe Veranda",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "New Orleans & Company · Architektur",
+          "adresse": "https://www.neworleans.com/things-to-do/architecture/architectural-styles/",
+          "gelesen": "2026-12-30",
+          "sagt": "Die kreolischen Cottages haben ein steiles Dach und eine sehr nahe an die Straße reichende Vorveranda.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Kleine eingeschossige Häuser mit steilem Dach rücken mit ihrer Vorveranda fast an den Fahrweg heran."
+    },
+    {
+      "id": "jp-kyoto-rahmen-gitter-t16",
+      "rang": 1,
+      "gebiet": {
+        "land": "JP",
+        "stufe": "ort",
+        "name": "Kyoto",
+        "wikidata": "Q34600",
+        "kreis": [
+          135.764,
+          35.005,
+          2800
+        ]
+      },
+      "art": "fenster.rahmen",
+      "werte": [
+        {
+          "form": "Itoya-Holzgitter mit oberem Lichteinlass",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "viele",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Nippon.com · Machiya, Holzgitter und Klapptische",
+          "adresse": "https://www.nippon.com/en/articles/-/16823?page=2",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Lattengitter früherer Textilhäuser lassen im oberen Bereich Licht einfallen.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Die Holzfronten der alten Handelshäuser tragen eng gereihte Gitterstäbe, die oben Lichtstreifen frei lassen."
+    },
+    {
+      "id": "jp-kyoto-bambusschutz-bambus-t16",
+      "rang": 2,
+      "gebiet": {
+        "land": "JP",
+        "stufe": "ort",
+        "name": "Kyoto",
+        "wikidata": "Q34600",
+        "kreis": [
+          135.764,
+          35.005,
+          2800
+        ]
+      },
+      "art": "neu.bambusschutz",
+      "werte": [
+        {
+          "form": "Bogenförmiger Inuyarai aus Bambusstreifen am Wandsockel",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Nippon.com · Machiya, Holzgitter und Klapptische",
+          "adresse": "https://www.nippon.com/en/articles/-/16823?page=2",
+          "gelesen": "2026-12-30",
+          "sagt": "Gewölbte Bambusstreifen schützen die unteren Wände und Holzgitter vor Spritzwasser und Schmutz.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Gebogene Bambusstreifen wölben sich vor dem Fuß der Hauswände wie kleine Schutzschirme."
+    },
+    {
+      "id": "jp-kyoto-stoff-ziegel-t16",
+      "rang": 3,
+      "gebiet": {
+        "land": "JP",
+        "stufe": "ort",
+        "name": "Kyoto",
+        "wikidata": "Q34600",
+        "kreis": [
+          135.764,
+          35.005,
+          2800
+        ]
+      },
+      "art": "dach.stoff",
+      "werte": [
+        {
+          "form": "Kawara-Deckung mit gerader Ichimonji-Traufe",
+          "anteil": 1,
+          "farbe": "#505359",
+          "farbe_von": "geschaetzt",
+          "stoff": "ziegel"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "viele",
+        "wo": "dach"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Nippon.com · Machiya, Dach und Obergeschoss",
+          "adresse": "https://www.nippon.com/en/articles/-/16823?pnum=2",
+          "gelesen": "2026-12-30",
+          "sagt": "Die dunkelgrauen Dachziegel sind entlang der einfachen geraden Dachkante wellenförmig gereiht.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Dunkelgraue Ziegel bilden feine Wellen über einer schnurgeraden schmucklosen Traufkante."
+    },
+    {
+      "id": "jp-kyoto-rahmen-speicher-t16",
+      "rang": 4,
+      "gebiet": {
+        "land": "JP",
+        "stufe": "ort",
+        "name": "Kyoto",
+        "wikidata": "Q34600",
+        "kreis": [
+          135.764,
+          35.005,
+          2800
+        ]
+      },
+      "art": "fenster.rahmen",
+      "werte": [
+        {
+          "form": "Mushiko-mado im niedrigen zweiten Geschoss",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Nippon.com · Machiya, Dach und Obergeschoss",
+          "adresse": "https://www.nippon.com/en/articles/-/16823?pnum=2",
+          "gelesen": "2026-12-30",
+          "sagt": "Kleine Gitterfenster liegen dicht unter dem Dach in der verputzten Lehmwand.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Direkt unter der Traufe sitzen kleine vergitterte Fenster in der verputzten Lehmwand des niedrigen Obergeschosses."
+    },
+    {
+      "id": "jp-kyoto-klapptisch-tisch-t16",
+      "rang": 5,
+      "gebiet": {
+        "land": "JP",
+        "stufe": "ort",
+        "name": "Kyoto",
+        "wikidata": "Q34600",
+        "kreis": [
+          135.764,
+          35.005,
+          2800
+        ]
+      },
+      "art": "neu.klapptisch",
+      "werte": [
+        {
+          "form": "Battari-Shōgi, gegen die Gitterfront klappbare Tischplatte",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Nippon.com · Machiya, Holzgitter und Klapptische",
+          "adresse": "https://www.nippon.com/en/articles/-/16823?page=2",
+          "gelesen": "2026-12-30",
+          "sagt": "Einige erhaltene Stadthäuser besitzen noch einen an das Gitter klappbaren Tisch.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Vor manchen Holzgittern sind schmale Verkaufstische hochgeklappt."
+    },
+    {
+      "id": "hk-hongkong-strassenbahn-tram-t16",
+      "rang": 1,
+      "gebiet": {
+        "land": "HK",
+        "stufe": "viertel",
+        "name": "Hongkong, Hong Kong Island",
+        "wikidata": "Q19483",
+        "kreis": [
+          114.188,
+          22.283,
+          4300
+        ]
+      },
+      "art": "verkehr.strassenbahn",
+      "werte": [
+        {
+          "form": "Zweistöckiger Straßenbahnwagen",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "km_strasse",
+        "klasse": "einige",
+        "wo": "fahrbahn"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Hong Kong Tourism Board · Stadtverkehr",
+          "adresse": "https://www.discoverhongkong.com/eng/plan/traveller-info/getting-around.html",
+          "gelesen": "2026-12-30",
+          "sagt": "Der Tourismusverband beschreibt den Betrieb der doppelstöckigen Straßenbahnen entlang der Nordseite der Insel.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Doppelstöckige Straßenbahnwagen fahren am Nordufer der Insel entlang."
+    },
+    {
+      "id": "hk-hongkong-faehre-boot-t16",
+      "rang": 2,
+      "gebiet": {
+        "land": "HK",
+        "stufe": "ort",
+        "name": "Hongkong",
+        "wikidata": "Q8646",
+        "kreis": [
+          114.17,
+          22.303,
+          4400
+        ]
+      },
+      "art": "wasser.faehre",
+      "werte": [
+        {
+          "form": "Grün-weiße Hafenfähre",
+          "anteil": 1,
+          "farbe": "#23684F",
+          "farbe_von": "geschaetzt"
+        }
+      ],
+      "menge": {
+        "je": "km_ufer",
+        "klasse": "einige",
+        "wo": "wasser"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Hong Kong Tourism Board · Hafenfähren",
+          "adresse": "https://www.discoverhongkong.com/eng/place-to-go/travel.guide-star-ferry-pier.html",
+          "gelesen": "2026-12-30",
+          "sagt": "Der Tourismusverband nennt die grün-weiße Lackierung der Fähren auf der Hafenquerung.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Grün-weiße Fähren queren das Hafenbecken zwischen den dicht bebauten Ufern."
+    },
+    {
+      "id": "hk-hongkong-minibus-bus-t16",
+      "rang": 3,
+      "gebiet": {
+        "land": "HK",
+        "stufe": "ort",
+        "name": "Hongkong",
+        "wikidata": "Q8646",
+        "kreis": [
+          114.17,
+          22.303,
+          4400
+        ]
+      },
+      "art": "verkehr.minibus",
+      "werte": [
+        {
+          "form": "Gelber Kleinbus mit grünem Dach",
+          "anteil": 0.5,
+          "farbe": "#218452",
+          "farbe_von": "geschaetzt"
+        },
+        {
+          "form": "Gelber Kleinbus mit rotem Dach",
+          "anteil": 0.5,
+          "farbe": "#C43136",
+          "farbe_von": "geschaetzt"
+        }
+      ],
+      "menge": {
+        "je": "verkehr",
+        "klasse": "einige",
+        "wo": "fahrbahn"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Transport Department Hong Kong · Public Light Buses",
+          "adresse": "https://www.td.gov.hk/en/road_safety/road_users_code/index/chapter_3_for_passengers/public_transport/index.html",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Verkehrsbehörde unterscheidet gelbe Kleinbusse mit grünem beziehungsweise rotem Dach.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Gelbe Kleinbusse tragen je nach Betriebsart ein grünes oder ein rotes Dach."
+    },
+    {
+      "id": "hk-hongkong-taxi-taxi-t16",
+      "rang": 4,
+      "gebiet": {
+        "land": "HK",
+        "stufe": "ort",
+        "name": "Hongkong",
+        "wikidata": "Q8646",
+        "kreis": [
+          114.17,
+          22.303,
+          4400
+        ]
+      },
+      "art": "verkehr.taxi",
+      "werte": [
+        {
+          "form": "Rotes Stadttaxi im inneren Stadtgebiet",
+          "anteil": 1,
+          "farbe": "#CB2934",
+          "farbe_von": "geschaetzt"
+        }
+      ],
+      "menge": {
+        "je": "verkehr",
+        "klasse": "einige",
+        "wo": "fahrbahn"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Hong Kong Tourism Board · Stadtverkehr",
+          "adresse": "https://www.discoverhongkong.com/eng/plan/traveller-info/getting-around.html",
+          "gelesen": "2026-12-30",
+          "sagt": "Für die Insel und Kowloon nennt die Tourismusstelle rote Taxis.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "In den zentralen Stadtteilen fährt eine auffällig einheitliche Flotte roter Taxis."
+    },
+    {
+      "id": "hk-hongkong-balkon-ecke-t16",
+      "rang": 5,
+      "gebiet": {
+        "land": "HK",
+        "stufe": "ort",
+        "name": "Hongkong",
+        "wikidata": "Q8646",
+        "kreis": [
+          114.17,
+          22.303,
+          4400
+        ]
+      },
+      "art": "balkon",
+      "werte": [
+        {
+          "form": "Gerundete Eckbrüstung eines Tong Lau",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "viele",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Hong Kong Institute of Surveyors · Shophouses",
+          "adresse": "https://www.hkis.org.hk/archive/materials/category/Short-Guide_Maintaining-Your-Historic-Buildings_EN.pdf#page=34",
+          "gelesen": "2026-12-30",
+          "sagt": "Der Gebäudeführer nennt eine Gruppe von 28 Eckbauten mit geschwungenen Eckbrüstungen.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "An älteren Eckhäusern mit Läden ziehen sich geschwungene Balkonbrüstungen um die Straßenecke."
+    },
+    {
+      "id": "vn-hoi-an-farbe-front-t16",
+      "rang": 1,
+      "gebiet": {
+        "land": "VN",
+        "stufe": "viertel",
+        "name": "Hội An, Altstadt",
+        "wikidata": "Q2686089",
+        "kreis": [
+          108.328,
+          15.878,
+          580
+        ]
+      },
+      "art": "wand.farbe",
+      "werte": [
+        {
+          "form": "Gelbe Ladenfront mit dunklem Holz",
+          "anteil": 1,
+          "farbe": "#E2B04A",
+          "farbe_von": "geschaetzt"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "viele",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Vietnam Tourism · Historische Ladenhäuser",
+          "adresse": "https://vietnam.travel/things-to-do/the-best-ways-to-explore-the-ancient-town-of-hoi-an/",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Tourismusstelle beschreibt die gelben Ladenfronten mit ihren bunten Laternen.",
+          "lizenz": "Tatsache"
+        },
+        {
+          "quelle": "Heritage Vietnam Airlines · Farben der Altstadt",
+          "adresse": "https://heritagevietnamairlines.com/en/the-colors-of-hoi-an/",
+          "gelesen": "2026-12-30",
+          "sagt": "Das Stadtporträt beschreibt gelbe Wände und tiefbraunes gealtertes Holz.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Ein fast durchgehendes Band gelber Ladenfronten wird von dunkelbraunem Holz unterbrochen."
+    },
+    {
+      "id": "vn-hoi-an-laterne-licht-t16",
+      "rang": 2,
+      "gebiet": {
+        "land": "VN",
+        "stufe": "viertel",
+        "name": "Hội An, Altstadt",
+        "wikidata": "Q2686089",
+        "kreis": [
+          108.328,
+          15.878,
+          580
+        ]
+      },
+      "art": "licht.laterne",
+      "werte": [
+        {
+          "form": "Einfarbige Hängelaterne in einer Reihe unter der Traufe",
+          "anteil": 0.2,
+          "farbe": "#C92E32",
+          "farbe_von": "geschaetzt"
+        },
+        {
+          "form": "Einfarbige Hängelaterne in einer Reihe unter der Traufe",
+          "anteil": 0.2,
+          "farbe": "#F0BF31",
+          "farbe_von": "geschaetzt"
+        },
+        {
+          "form": "Einfarbige Hängelaterne in einer Reihe unter der Traufe",
+          "anteil": 0.2,
+          "farbe": "#509559",
+          "farbe_von": "geschaetzt"
+        },
+        {
+          "form": "Einfarbige Hängelaterne in einer Reihe unter der Traufe",
+          "anteil": 0.2,
+          "farbe": "#407AC7",
+          "farbe_von": "geschaetzt"
+        },
+        {
+          "form": "Einfarbige Hängelaterne in einer Reihe unter der Traufe",
+          "anteil": 0.2,
+          "farbe": "#984E9A",
+          "farbe_von": "geschaetzt"
+        }
+      ],
+      "menge": {
+        "je": "km_strasse",
+        "klasse": "viele",
+        "wo": "wand"
+      },
+      "wann": {
+        "tageszeit": "nacht"
+      },
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Heritage Vietnam Airlines · Farben der Altstadt",
+          "adresse": "https://heritagevietnamairlines.com/en/the-colors-of-hoi-an/",
+          "gelesen": "2026-12-30",
+          "sagt": "Der örtliche Bericht nennt am Abend rote, gelbe, grüne, blaue und violette Laternenreihen.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Unter den Traufen hängen abends Reihen roter, gelber, grüner, blauer und violetter Laternen."
+    },
+    {
+      "id": "vn-hoi-an-tuerauge-auge-t16",
+      "rang": 3,
+      "gebiet": {
+        "land": "VN",
+        "stufe": "viertel",
+        "name": "Hội An, Altstadt",
+        "wikidata": "Q2686089",
+        "kreis": [
+          108.328,
+          15.878,
+          580
+        ]
+      },
+      "art": "neu.tuerauge",
+      "werte": [
+        {
+          "form": "Paar symmetrischer Türaugen, rund oder vieleckig",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Vietnam Pictorial · Door Eyes",
+          "adresse": "https://vietnam.vnanet.vn/english/english/long-form/the-mysteries-of-hoi-ans-door-eyes-387495.html",
+          "gelesen": "2026-12-30",
+          "sagt": "Über dem Haupteingang sitzen die beiden Schmuckstücke symmetrisch, oft als runde oder vieleckige Formen.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Über der Eingangstür sitzt links und rechts je ein rundes oder vieleckiges Schmuckauge."
+    },
+    {
+      "id": "vn-hoi-an-stoff-moos-t16",
+      "rang": 4,
+      "gebiet": {
+        "land": "VN",
+        "stufe": "viertel",
+        "name": "Hội An, Altstadt",
+        "wikidata": "Q2686089",
+        "kreis": [
+          108.328,
+          15.878,
+          580
+        ]
+      },
+      "art": "dach.stoff",
+      "werte": [
+        {
+          "form": "Moos auf der gewellten Yin-Yang-Deckung",
+          "anteil": 1,
+          "farbe": "#637448",
+          "farbe_von": "geschaetzt",
+          "stoff": "ziegel"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "viele",
+        "wo": "dach"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Heritage Vietnam Airlines · Farben der Altstadt",
+          "adresse": "https://heritagevietnamairlines.com/en/the-colors-of-hoi-an/",
+          "gelesen": "2026-12-30",
+          "sagt": "Der Bericht nennt grünes Moos auf den Yin-Yang-Dachziegeln der Altstadt.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Grüne Moospolster bedecken die alten, abwechselnd hohl und gewölbt verlegten Ziegel."
+    },
+    {
+      "id": "vn-hoi-an-pflanze-ranke-t16",
+      "rang": 5,
+      "gebiet": {
+        "land": "VN",
+        "stufe": "viertel",
+        "name": "Hội An, Altstadt",
+        "wikidata": "Q2686089",
+        "kreis": [
+          108.328,
+          15.878,
+          580
+        ]
+      },
+      "art": "land.pflanze",
+      "werte": [
+        {
+          "form": "Blühende Bougainvillea über der Traufe",
+          "anteil": 0.33333,
+          "farbe": "#F4F2E6",
+          "farbe_von": "geschaetzt"
+        },
+        {
+          "form": "Blühende Bougainvillea über der Traufe",
+          "anteil": 0.33333,
+          "farbe": "#E8398C",
+          "farbe_von": "geschaetzt"
+        },
+        {
+          "form": "Blühende Bougainvillea über der Traufe",
+          "anteil": 0.33333,
+          "farbe": "#71398F",
+          "farbe_von": "geschaetzt"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Heritage Vietnam Airlines · Farben der Altstadt",
+          "adresse": "https://heritagevietnamairlines.com/en/the-colors-of-hoi-an/",
+          "gelesen": "2026-12-30",
+          "sagt": "Das Porträt beschreibt Bougainvilleen in Reinweiß, kräftigem Pink und tiefem Violett über den alten Hausfronten.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Über gelbe Wände und dunkle Holzfenster fallen weiße, pinke und tiefviolette Bougainvilleen."
+    }
+  ]
+}
