@@ -1,0 +1,784 @@
+{
+  "titel": "Welche Fotodaten erreichen die iPhone-Mediathek?",
+  "stand": "2026-12-30",
+  "auftrag": "https://github.com/fuxinger/Albumist-Research/blob/3000f857b21121bae29e6d7b26ee3642cb66372c/handoffs/claude-20261230-AUFGABEN-13-FUER-CHATGPT.md",
+  "lesehilfe": {
+    "ziel": "Maßgeblich ist das Bild nach dem Sichern in Apple Fotos auf dem Empfänger-iPhone. Bei der geteilten Mediathek zählt die Ansicht des Teilnehmers. Beim Umzug zählt die neue Mediathek.",
+    "felder": "name = Dateiname in Fotos, zeit = Aufnahmezeit, ort = Aufnahmeort, kamera = Kameramodell. Ein bloßes Aufnahmedatum belegt weder die genaue Uhrzeit noch die Zeitzone.",
+    "belege": "Kürzel in eckigen Klammern verweisen jeweils auf quellen, stufe und ios im selben Eintrag. abruf ist der Lesetag. datum nennt den Testzeitraum in der Genauigkeit der Quelle oder ein ausdrücklich bezeichnetes Berichtsdatum. Wo bei ios kein Eintrag steht, fehlt eine eindeutige Versionszuordnung.",
+    "grenzen": "Die Stufe gilt nur für die konkret beschriebene Beobachtung. Angaben zu Versand, Datei, Anhang oder Synchronisation sind getrennt ausgewiesen. „nicht belegt“ bedeutet, dass die hier verlinkten Quellen weder Erhalt noch Verlust für diesen Schritt klären.",
+    "methode": "Auswertung öffentlich zugänglicher Unterlagen. Keine eigenen Übertragungen oder Gerätetests. Ohne iOS-Version und Testzeitraum zählen externe Versuche hier als „nur behauptet“. Die WhatsApp-Hilfe zur Qualitätswahl war im Suchauszug lesbar."
+  },
+  "messpunkt": {
+    "anzeige": "Auf dem iPhone in Fotos das Bild öffnen und nach oben streichen oder die Info-Taste wählen. Apple zeigt unter anderem Dateiname, Zeitpunkt, Aufnahmegerät und gegebenenfalls Ort. Datum, Zeit und Ort sind änderbar. [Info]",
+    "ressource": "PHAssetResource.originalFilename bezeichnet den Namen einer Ressource bei ihrer Erstellung oder ihrem Import. Die importierende App kann diesen Namen vorgeben. Bei der Anlage aus einer Datei kann er aus deren URL stammen. [Ressource] [Importname]",
+    "konsequenz": "Für Albumist den Namen in Fotos, den Ressourcennamen und den lokalen Speicherdateinamen getrennt betrachten. Selbst identische Bilddaten belegen keinen identischen Namen. Beim iCloud-Abgleich wurde ein abweichender lokaler Name beobachtet. [Sync]",
+    "stufe": {
+      "Info": "Hersteller sagt es selbst",
+      "Ressource": "Hersteller sagt es selbst",
+      "Importname": "Hersteller sagt es selbst",
+      "Sync": "jemand hat es gemessen"
+    },
+    "ios": {
+      "Sync": "15.6 → 15.1"
+    },
+    "quellen": {
+      "Info": {
+        "url": "https://support.apple.com/en-euro/guide/iphone/iph0edb9c18f/ios",
+        "abruf": "2026-12-30"
+      },
+      "Ressource": {
+        "url": "https://developer.apple.com/documentation/photos/phassetresource/originalfilename?changes=_1",
+        "abruf": "2026-12-30"
+      },
+      "Importname": {
+        "url": "https://developer.apple.com/documentation/photos/phassetresourcecreationoptions/originalfilename?changes=_5",
+        "abruf": "2026-12-30"
+      },
+      "Sync": {
+        "url": "https://theforensicscooter.com/2022/05/02/photos-sqlite-query-documentation-notable-artifacts/comment-page-1/",
+        "abruf": "2026-12-30",
+        "datum": "2022-09-24"
+      }
+    }
+  },
+  "wege": [
+    {
+      "weg": "AirDrop",
+      "name": "Originalname laut iDownloadBlog [Namen]. Abgleich mit dem Namen auf dem Sender-iPhone nicht belegt.",
+      "zeit": "Aufnahmedatum in den Empfangsdateien erhalten [Air]. Exakte Uhrzeit in Fotos nicht belegt.",
+      "ort": "Nicht belegt. Die vier Originale hatten keine Ortsdaten [Air].",
+      "kamera": "Modell in allen vier Empfangsdateien erhalten [Air]. Anzeige in Fotos nicht separat geprüft.",
+      "schalter": "Unter Teilen → Optionen lässt sich der Standort auslassen [Ort]. „Alle Fotodaten“ sendet Original, Bearbeitungsverlauf und Metadaten. „Aktuell“ verhindert eine Formatkonvertierung [Teilen26] [Teilen27].",
+      "befund": "PIT verglich vier HEIC-Fotos zwischen zwei iPhones. Alle vier kamen bytegleich an. Die Schalter wurden nicht variiert [Air].",
+      "stufe": {
+        "Namen": "nur behauptet",
+        "Air": "jemand hat es gemessen",
+        "Ort": "Hersteller sagt es selbst",
+        "Teilen26": "Hersteller sagt es selbst",
+        "Teilen27": "Hersteller sagt es selbst"
+      },
+      "ios": {
+        "Air": "26 (Aufnahmegerät, Zielversion offen)",
+        "Teilen26": "26",
+        "Teilen27": "27"
+      },
+      "quellen": {
+        "Namen": {
+          "url": "https://www.idownloadblog.com/2025/06/13/how-to-see-filename-in-ios-photos-app/",
+          "abruf": "2026-12-30",
+          "datum": "Artikel aktualisiert 2026-12-17"
+        },
+        "Air": {
+          "url": "https://pitverify.com/learn/does-airdrop-keep-photo-metadata",
+          "abruf": "2026-12-30",
+          "datum": "2026-10"
+        },
+        "Ort": {
+          "url": "https://support.apple.com/en-euro/guide/personal-safety/ips0d7a5df82/web",
+          "abruf": "2026-12-30"
+        },
+        "Teilen26": {
+          "url": "https://support.apple.com/en-euro/guide/iphone/iphf28f17237/26/ios/26",
+          "abruf": "2026-12-30"
+        },
+        "Teilen27": {
+          "url": "https://support.apple.com/en-euro/guide/iphone/iphf28f17237/27/ios/27",
+          "abruf": "2026-12-30"
+        }
+      },
+      "offen": "Name und Fotos-Info mit vorhandenem GPS, bearbeitetem Bild sowie ein- und ausgeschalteten Optionen vergleichen."
+    },
+    {
+      "weg": "iMessage",
+      "name": "Originalname laut iDownloadBlog [Namen]. Abgleich mit dem Namen auf dem Sender-iPhone nicht belegt.",
+      "zeit": "Aufnahmedatum in vier aus dem Chat gesicherten Bildern erhalten [Nachricht]. Exakte Uhrzeit in Fotos nicht belegt.",
+      "ort": "Das empfangene Bild enthielt den vor dem Versand geänderten Ort [GPS]. Manuelles Sichern in Fotos nicht gesondert nachgewiesen.",
+      "kamera": "Modell in den vier gesicherten Bildern erhalten [Nachricht].",
+      "schalter": "Beim Teilen aus Fotos den Standort abwählen [Ort]. „Alle Fotodaten“ ist für direkte Nachrichtenanhänge nicht aufgeführt [Teilen26] [Teilen27].",
+      "befund": "PIT fand vier neu gespeicherte HEIC-Dateien mit Kameradaten [Nachricht]. In einem gesonderten iMessage-Versuch konnte die GPS-Zeit den Zeitpunkt der Ortsänderung wiedergeben [GPS].",
+      "stufe": {
+        "Namen": "nur behauptet",
+        "Nachricht": "jemand hat es gemessen",
+        "GPS": "jemand hat es gemessen",
+        "Ort": "Hersteller sagt es selbst",
+        "Teilen26": "Hersteller sagt es selbst",
+        "Teilen27": "Hersteller sagt es selbst"
+      },
+      "ios": {
+        "Nachricht": "26 (Aufnahmegerät, Zielversion offen)",
+        "GPS": "17.6.1 → 17.0",
+        "Teilen26": "26",
+        "Teilen27": "27"
+      },
+      "quellen": {
+        "Namen": {
+          "url": "https://www.idownloadblog.com/2025/06/13/how-to-see-filename-in-ios-photos-app/",
+          "abruf": "2026-12-30",
+          "datum": "Artikel aktualisiert 2026-12-17"
+        },
+        "Nachricht": {
+          "url": "https://pitverify.com/learn/does-imessage-keep-photo-metadata",
+          "abruf": "2026-12-30",
+          "datum": "2026-10"
+        },
+        "GPS": {
+          "url": "https://www.thepackdbyte.org/circle-of-confusion-where-was-that-picture/",
+          "abruf": "2026-12-30",
+          "datum": "2025-07-29 und 2025-07-30 (Ortszeit)"
+        },
+        "Ort": {
+          "url": "https://support.apple.com/en-euro/guide/personal-safety/ips0d7a5df82/web",
+          "abruf": "2026-12-30"
+        },
+        "Teilen26": {
+          "url": "https://support.apple.com/en-euro/guide/iphone/iphf28f17237/26/ios/26",
+          "abruf": "2026-12-30"
+        },
+        "Teilen27": {
+          "url": "https://support.apple.com/en-euro/guide/iphone/iphf28f17237/27/ios/27",
+          "abruf": "2026-12-30"
+        }
+      },
+      "offen": "Automatische Anzeige, manuelles Sichern und das Öffnen eines Links getrennt betrachten. Vergleich des Sendernamens und der Aufnahmezeit fehlt."
+    },
+    {
+      "weg": "Geteiltes Album (Apple)",
+      "name": "nicht belegt",
+      "zeit": "nicht belegt",
+      "ort": "nicht belegt",
+      "kamera": "nicht belegt",
+      "schalter": "Kein verlässlicher Schalter für die vier Felder in den Anleitungen zum Sichern belegt [Album] [Kopie].",
+      "befund": "Über „Bild sichern“ gelangt ein Foto in die eigene Mediathek [Album]. Bis iOS 26 warnt Apple vor möglichen Informationsverlusten und nennt 2048 Pixel an der langen Seite für normale Fotos. Ab iOS 27 speichert iCloud die Bilder im ursprünglichen Format mit voller Auflösung [Album] [Kopie].",
+      "stufe": {
+        "Album": "Hersteller sagt es selbst",
+        "Kopie": "Hersteller sagt es selbst"
+      },
+      "ios": {
+        "Album": "bis 26 und ab 27",
+        "Kopie": "bis 26 (Hinweis zur Kopie)"
+      },
+      "quellen": {
+        "Album": {
+          "url": "https://support.apple.com/en-lb/148570",
+          "abruf": "2026-12-30"
+        },
+        "Kopie": {
+          "url": "https://support.apple.com/en-am/108314",
+          "abruf": "2026-12-30"
+        }
+      },
+      "offen": "Keine Einzelzusage zu Name, Zeit, GPS oder Modell. Das tatsächliche Ergebnis bei gemischten Systemversionen bleibt offen."
+    },
+    {
+      "weg": "Geteilte iCloud-Fotomediathek",
+      "name": "nicht belegt",
+      "zeit": "Teilnehmer sehen Änderungen an Datum und Uhrzeit [Aenderung]. Gleichheit mit der ursprünglichen Aufnahmezeit nicht belegt.",
+      "ort": "nicht belegt",
+      "kamera": "nicht belegt",
+      "schalter": "Die Kamerataste für die geteilte Mediathek bestimmt das Ziel der Aufnahme [Mediathek]. Ein Feldfilter ist nicht belegt.",
+      "befund": "Beim Beitragen wechselt das Bild aus der persönlichen in die gemeinsame Mediathek [Mediathek]. Bei gleichzeitiger Anzeige beider Mediatheken gibt es ein Kennzeichen für geteilte Inhalte [Aenderung].",
+      "stufe": {
+        "Aenderung": "Hersteller sagt es selbst",
+        "Mediathek": "Hersteller sagt es selbst"
+      },
+      "ios": {
+        "Aenderung": "27",
+        "Mediathek": "ab 16.1"
+      },
+      "quellen": {
+        "Aenderung": {
+          "url": "https://support.apple.com/en-lamr/guide/iphone/iph1a6c849ab/27/ios/27",
+          "abruf": "2026-12-30"
+        },
+        "Mediathek": {
+          "url": "https://support.apple.com/en-us/118229",
+          "abruf": "2026-12-30"
+        }
+      },
+      "offen": "Beim zweiten Teilnehmer Dateiname, GPS und Kameramodell vergleichen. Eine spätere Übernahme in die persönliche Mediathek wäre ein eigener Vorgang."
+    },
+    {
+      "weg": "iCloud-Link",
+      "name": "nicht belegt",
+      "zeit": "nicht belegt",
+      "ort": "nicht belegt",
+      "kamera": "nicht belegt",
+      "schalter": "iOS 26 führt beim Teilen die Standortoption, „iCloud-Link“ und „Alle Fotodaten“ für Links auf [Teilen26]. In der iOS-27-Anleitung ist „Alle Fotodaten“ nur für AirDrop beschrieben [Teilen27].",
+      "befund": "Für iOS 26 dokumentiert Apple einen Link zum Ansehen oder Laden. Mit allen Fotodaten wird das Original samt Bearbeitungen und Metadaten geteilt [Teilen26].",
+      "stufe": {
+        "Teilen26": "Hersteller sagt es selbst",
+        "Teilen27": "Hersteller sagt es selbst"
+      },
+      "ios": {
+        "Teilen26": "26",
+        "Teilen27": "27"
+      },
+      "quellen": {
+        "Teilen26": {
+          "url": "https://support.apple.com/en-euro/guide/iphone/iphf28f17237/26/ios/26",
+          "abruf": "2026-12-30"
+        },
+        "Teilen27": {
+          "url": "https://support.apple.com/en-euro/guide/iphone/iphf28f17237/27/ios/27",
+          "abruf": "2026-12-30"
+        }
+      },
+      "offen": "Keine Feldprüfung nach dem Laden in Fotos. Aus der geänderten Anleitung lässt sich das Verhalten jedes iOS-27-Empfängers nicht ableiten."
+    },
+    {
+      "weg": "WhatsApp – Standard",
+      "name": "Widersprüchlich. Photo Investigator nennt beim Sichern einen zufälligen Namen im UUID-Format mit .jpg [FotoCheck]. iDownloadBlog spricht allgemein vom Originalnamen [Namen].",
+      "zeit": "Aufnahmedatum in den Testkopien entfernt [WA]. Welche Zeit Fotos anzeigt, ist nicht belegt.",
+      "ort": "GPS in den Testkopien entfernt [WA] [Testreihe]. In Fotos nicht separat geprüft.",
+      "kamera": "Kameramodell in den Testkopien entfernt [WA]. In Fotos nicht separat geprüft.",
+      "schalter": "WhatsApp bietet Standard oder HD als Bildqualität an [Qualitaet]. Ein eigener Metadatenschalter ist nicht belegt.",
+      "befund": "Bei Standard verringerte sich die Bildgröße im Versuch [WA] [Testreihe]. PIT weist das Empfangssystem nicht je Bild aus. Photo Investigator berichtet das gleiche Ergebnis für die Metadaten auf dem iPhone [FotoCheck].",
+      "stufe": {
+        "FotoCheck": "nur behauptet",
+        "Namen": "nur behauptet",
+        "WA": "jemand hat es gemessen",
+        "Testreihe": "jemand hat es gemessen",
+        "Qualitaet": "Hersteller sagt es selbst"
+      },
+      "ios": {
+        "WA": "26 laut Testübersicht, Empfängersystem nicht ausgewiesen",
+        "Testreihe": "26 im Testfeld, daneben Android"
+      },
+      "quellen": {
+        "FotoCheck": {
+          "url": "https://photoinvestigator.co/blog/whatsapp-how-to-send-photos-with-metadata/",
+          "abruf": "2026-12-30"
+        },
+        "Namen": {
+          "url": "https://www.idownloadblog.com/2025/06/13/how-to-see-filename-in-ios-photos-app/",
+          "abruf": "2026-12-30",
+          "datum": "Artikel aktualisiert 2026-12-17"
+        },
+        "WA": {
+          "url": "https://pitverify.com/learn/does-whatsapp-remove-photo-metadata",
+          "abruf": "2026-12-30",
+          "datum": "2026-10"
+        },
+        "Testreihe": {
+          "url": "https://pitverify.com/learn/what-sending-a-photo-erases",
+          "abruf": "2026-12-30",
+          "datum": "2026-10"
+        },
+        "Qualitaet": {
+          "url": "https://faq.whatsapp.com/453914586839706/?cms_platform=iphone&locale=en_US",
+          "abruf": "2026-12-30"
+        }
+      },
+      "offen": "Dateinamen auf beiden iPhones und angezeigte Aufnahmezeit nach manuellem und automatischem Sichern vergleichen."
+    },
+    {
+      "weg": "WhatsApp – HD",
+      "name": "Nicht belegt. iDownloadBlog unterscheidet beim Dateinamen keine Qualitätsstufen [Namen].",
+      "zeit": "Aufnahmedatum in der HD-Testkopie entfernt [WA]. Welche Zeit Fotos anzeigt, ist nicht belegt.",
+      "ort": "GPS in der HD-Testkopie entfernt [WA] [Testreihe]. In Fotos nicht separat geprüft.",
+      "kamera": "Kameramodell in der HD-Testkopie entfernt [WA]. In Fotos nicht separat geprüft.",
+      "schalter": "WhatsApp bietet Standard oder HD als Bildqualität an [Qualitaet]. Ein eigener Metadatenschalter ist nicht belegt.",
+      "befund": "Im HD-Versuch blieb die Pixelzahl des einzelnen Testbildes erhalten. Die Datei wurde neu kodiert [WA] [Testreihe]. PIT weist das Empfangssystem nicht je Bild aus. Photo Investigator berichtet das gleiche Ergebnis für die Metadaten auf dem iPhone [FotoCheck].",
+      "stufe": {
+        "Namen": "nur behauptet",
+        "WA": "jemand hat es gemessen",
+        "Testreihe": "jemand hat es gemessen",
+        "Qualitaet": "Hersteller sagt es selbst",
+        "FotoCheck": "nur behauptet"
+      },
+      "ios": {
+        "WA": "26 laut Testübersicht, Empfängersystem nicht ausgewiesen",
+        "Testreihe": "26 im Testfeld, daneben Android"
+      },
+      "quellen": {
+        "Namen": {
+          "url": "https://www.idownloadblog.com/2025/06/13/how-to-see-filename-in-ios-photos-app/",
+          "abruf": "2026-12-30",
+          "datum": "Artikel aktualisiert 2026-12-17"
+        },
+        "WA": {
+          "url": "https://pitverify.com/learn/does-whatsapp-remove-photo-metadata",
+          "abruf": "2026-12-30",
+          "datum": "2026-10"
+        },
+        "Testreihe": {
+          "url": "https://pitverify.com/learn/what-sending-a-photo-erases",
+          "abruf": "2026-12-30",
+          "datum": "2026-10"
+        },
+        "Qualitaet": {
+          "url": "https://faq.whatsapp.com/453914586839706/?cms_platform=iphone&locale=en_US",
+          "abruf": "2026-12-30"
+        },
+        "FotoCheck": {
+          "url": "https://photoinvestigator.co/blog/whatsapp-how-to-send-photos-with-metadata/",
+          "abruf": "2026-12-30"
+        }
+      },
+      "offen": "Dateinamen auf beiden iPhones und angezeigte Aufnahmezeit nach manuellem und automatischem Sichern vergleichen."
+    },
+    {
+      "weg": "WhatsApp – Dokument",
+      "name": "nicht belegt",
+      "zeit": "Aufnahmedatum im empfangenen Dokument laut [FotoCheck] vorhanden. Genaue Uhrzeit in Fotos nicht belegt.",
+      "ort": "GPS laut [FotoCheck] im Dokument vorhanden, sofern mit aufgenommen. Erhalt in Fotos nicht belegt.",
+      "kamera": "Kameradaten laut [FotoCheck] im Dokument vorhanden. Konkretes Modell in Fotos nicht belegt.",
+      "schalter": "Über + → Dokument ein Foto oder eine Datei wählen [FotoCheck]. Ein gesonderter Filter ist nicht belegt.",
+      "befund": "Photo Investigator untersuchte beide Auswahlwege am iPhone, ohne iOS-Version und Testdatum zu nennen [FotoCheck]. PIT schließt Dokumente ausdrücklich aus seinem WhatsApp-Versuch aus [WA].",
+      "stufe": {
+        "FotoCheck": "nur behauptet",
+        "WA": "jemand hat es gemessen"
+      },
+      "ios": {
+        "WA": "26 laut Testübersicht, Empfängersystem nicht ausgewiesen"
+      },
+      "quellen": {
+        "FotoCheck": {
+          "url": "https://photoinvestigator.co/blog/whatsapp-how-to-send-photos-with-metadata/",
+          "abruf": "2026-12-30"
+        },
+        "WA": {
+          "url": "https://pitverify.com/learn/does-whatsapp-remove-photo-metadata",
+          "abruf": "2026-12-30",
+          "datum": "2026-10"
+        }
+      },
+      "offen": "Der Übergang vom Dokument zur in Fotos gesicherten Kopie bleibt für alle vier Felder offen."
+    },
+    {
+      "weg": "Telegram – Foto",
+      "name": "nicht belegt",
+      "zeit": "Aufnahmezeit in Fotos nicht belegt. Der Fotokopie fehlen laut Drittbericht die EXIF-Daten [EXIF].",
+      "ort": "GPS laut [EXIF] aus der Fotokopie entfernt. In Fotos nicht belegt.",
+      "kamera": "Kameramodell in Fotos nicht belegt. Laut [EXIF] fehlen die eingebetteten Kameradaten.",
+      "schalter": "Telegram bietet beim Bildversand auch HD an [Telegram]. Ein gezielter Metadatenfilter ist nicht belegt.",
+      "befund": "Telegram beschreibt die Optimierung regulärer Fotos [Telegram]. Die Aussage zum EXIF-Verlust stammt aus einem Drittbericht ohne dokumentierten Vergleich in iPhone-Fotos [EXIF].",
+      "stufe": {
+        "EXIF": "nur behauptet",
+        "Telegram": "Hersteller sagt es selbst"
+      },
+      "ios": null,
+      "quellen": {
+        "EXIF": {
+          "url": "https://www.fast.io/resources/whatsapp-telegram-signal-photo-metadata-preservation/",
+          "abruf": "2026-12-30"
+        },
+        "Telegram": {
+          "url": "https://telegram.org/blog/direct-to-channel-trim-voice-and-more/tr?setln=en",
+          "abruf": "2026-12-30"
+        }
+      },
+      "offen": "Insbesondere den Namen nach dem Sichern und die in Fotos gesetzte Zeit prüfen. HD nicht mit Dateiversand gleichsetzen."
+    },
+    {
+      "weg": "Telegram – Datei",
+      "name": "nicht belegt",
+      "zeit": "Zeitstempel laut [EXIF] in der Datei erhalten. Aufnahmezeit in Fotos nicht belegt.",
+      "ort": "GPS laut [EXIF] in der Datei erhalten. Übernahme in Fotos nicht belegt.",
+      "kamera": "Modell laut [EXIF] in der Datei erhalten. Übernahme in Fotos nicht belegt.",
+      "schalter": "„Als Datei senden“ übermittelt laut Telegram das unveränderte Ausgangsmedium. In Telegram vorgenommene Bearbeitungen können dadurch entfallen [Datei].",
+      "befund": "Die Antwort des Telegram-Teams betrifft die gesendete Datei [Datei]. Der Drittbericht beschreibt darin erhaltene EXIF-Felder [EXIF].",
+      "stufe": {
+        "EXIF": "nur behauptet",
+        "Datei": "Hersteller sagt es selbst"
+      },
+      "ios": {
+        "Datei": "27.0 (Fehlermeldung zu Telegram 12.9.2)"
+      },
+      "quellen": {
+        "EXIF": {
+          "url": "https://www.fast.io/resources/whatsapp-telegram-signal-photo-metadata-preservation/",
+          "abruf": "2026-12-30"
+        },
+        "Datei": {
+          "url": "https://bugs.telegram.org/c/63997/12",
+          "abruf": "2026-12-30"
+        }
+      },
+      "offen": "Ursprungsname, Dateiname im Chat und Name nach dem Sichern getrennt vergleichen. Kein belegter Endvergleich."
+    },
+    {
+      "weg": "Signal – Foto",
+      "name": "nicht belegt",
+      "zeit": "Ein Nutzer sah nach dem Sichern in Fotos die Downloadzeit anstelle der Aufnahmezeit [SignalNutzer]. Allgemeine Regel nicht belegt.",
+      "ort": "Ein Signal-Mitwirkender nennt Standortdaten als Grund für das Entfernen von Bildmetadaten [SignalTeam]. GPS-Verlust in Fotos nicht einzeln belegt.",
+      "kamera": "Der Verlust des Modells wird für den Fotoversand berichtet [EXIF]. In Fotos nicht einzeln belegt.",
+      "schalter": "Über Teilen → Bild sichern in Fotos übernehmen [Signal]. Ein Nutzer berichtet auch bei hoher Qualität von EXIF-Verlust [SignalHD]. Kein Schalter zur Beibehaltung belegt.",
+      "befund": "Ein Signal-Mitwirkender bestätigt im iOS-Projekt die beabsichtigte Entfernung von Bildmetadaten [SignalTeam]. Die Beobachtung zur angezeigten Zeit stammt vom Fragesteller [SignalNutzer].",
+      "stufe": {
+        "SignalNutzer": "nur behauptet",
+        "SignalTeam": "Hersteller sagt es selbst",
+        "EXIF": "nur behauptet",
+        "Signal": "Hersteller sagt es selbst",
+        "SignalHD": "nur behauptet"
+      },
+      "ios": {
+        "SignalHD": "18.1.1 mit Signal 7.39"
+      },
+      "quellen": {
+        "SignalNutzer": {
+          "url": "https://github.com/signalapp/Signal-iOS/issues/5464",
+          "abruf": "2026-12-30",
+          "datum": "Bericht 2022-10-24"
+        },
+        "SignalTeam": {
+          "url": "https://github.com/signalapp/Signal-iOS/issues/5464",
+          "abruf": "2026-12-30",
+          "datum": "Antwort im Projekt 2022-11-30"
+        },
+        "EXIF": {
+          "url": "https://www.fast.io/resources/whatsapp-telegram-signal-photo-metadata-preservation/",
+          "abruf": "2026-12-30"
+        },
+        "Signal": {
+          "url": "https://support.signal.org/hc/en-us/articles/360007317471-View-and-save-media-or-files",
+          "abruf": "2026-12-30"
+        },
+        "SignalHD": {
+          "url": "https://github.com/signalapp/Signal-iOS/issues/5919",
+          "abruf": "2026-12-30",
+          "datum": "Bericht 2024-12-07"
+        }
+      },
+      "offen": "Dateiname sowie Aufnahme- und Speicherzeit nach dem Sichern mit aktueller App-Version offen."
+    },
+    {
+      "weg": "Mail – Bildanhang",
+      "name": "Originalname laut [Namen]. Ob der Absendername bereits beim Anhängen wechselt, ist nicht belegt.",
+      "zeit": "Aufnahmedatum in beiden Anhängen vorhanden [Anhang]. Genaue Uhrzeit nach dem Sichern nicht belegt.",
+      "ort": "GPS in beiden Anhängen vorhanden [Anhang]. In Fotos nicht separat geprüft.",
+      "kamera": "Modell in beiden Anhängen vorhanden [Anhang]. In Fotos nicht separat geprüft.",
+      "schalter": "Beim Teilen aus Fotos den Ort abwählen [Ort]. In Mail ist die Größenwahl kein verlässlicher GPS-Filter [Anhang].",
+      "befund": "PIT untersuchte ein Bild in Originalgröße und in der Stufe „Klein“. Beide JPEG-Anhänge enthielten GPS. Die Ausgangsdatei lag zum Vergleich nicht vor [Anhang]. Apple beschreibt „Bild sichern“ für empfangene Anhänge [Mail].",
+      "stufe": {
+        "Namen": "nur behauptet",
+        "Anhang": "jemand hat es gemessen",
+        "Ort": "Hersteller sagt es selbst",
+        "Mail": "Hersteller sagt es selbst"
+      },
+      "ios": {
+        "Anhang": "26 (Versandgerät, Zielversion offen)"
+      },
+      "quellen": {
+        "Namen": {
+          "url": "https://www.idownloadblog.com/2025/06/13/how-to-see-filename-in-ios-photos-app/",
+          "abruf": "2026-12-30",
+          "datum": "Artikel aktualisiert 2026-12-17"
+        },
+        "Anhang": {
+          "url": "https://pitverify.com/learn/does-email-remove-photo-metadata",
+          "abruf": "2026-12-30",
+          "datum": "2026-10"
+        },
+        "Ort": {
+          "url": "https://support.apple.com/en-euro/guide/personal-safety/ips0d7a5df82/web",
+          "abruf": "2026-12-30"
+        },
+        "Mail": {
+          "url": "https://support.apple.com/en-euro/guide/iphone/iph7fe7a50a7/ios",
+          "abruf": "2026-12-30"
+        }
+      },
+      "offen": "Feldvergleich nach „Bild sichern“ fehlt. Keine Übertragung auf andere Mail-Apps oder externe Downloadlinks."
+    },
+    {
+      "weg": "Google Fotos – Download aus geteiltem Album",
+      "name": "nicht belegt",
+      "zeit": "Die Datei kann beim Laden einen neuen Zeitstempel bekommen [Download]. Welche Aufnahmezeit Apple Fotos übernimmt, ist nicht belegt.",
+      "ort": "Google unterscheidet den geteilten Ort und den in der Datei gespeicherten Kameraort [Fotoorte]. Was beim Empfänger in Fotos erscheint, ist nicht belegt.",
+      "kamera": "nicht belegt",
+      "schalter": "Im geteilten Album unter Optionen die Freigabe der Fotostandorte ein- oder ausschalten [Fotoorte].",
+      "befund": "„Speichern“ legt eine Kopie in Google Fotos an. Für die Galerie des Geräts ist ein Download erforderlich [Speichern] [Download]. Google warnt, dass beim externen Weitergeben nach einem Download der ursprüngliche Kameraort sichtbar sein kann [Fotoorte].",
+      "stufe": {
+        "Download": "Hersteller sagt es selbst",
+        "Fotoorte": "Hersteller sagt es selbst",
+        "Speichern": "Hersteller sagt es selbst"
+      },
+      "ios": null,
+      "quellen": {
+        "Download": {
+          "url": "https://support.google.com/photos/answer/7652919/download-photos-or-videos-to-your-device-iphone-amp-ipad?co=GENIE.Platform%3DiOS",
+          "abruf": "2026-12-30"
+        },
+        "Fotoorte": {
+          "url": "https://support.google.com/photos/answer/6153599?co=GENIE.Platform%3DiOS&hl=en",
+          "abruf": "2026-12-30"
+        },
+        "Speichern": {
+          "url": "https://support.google.com/photos/answer/6131416?co=GENIE.Platform%3DiOS",
+          "abruf": "2026-12-30"
+        }
+      },
+      "offen": "Keine Einzelgarantie für den Download eines fremden Albumfotos. Ein geschätzter Ort in Google Fotos ist kein Nachweis für GPS in der Datei [Fotoorte]."
+    },
+    {
+      "weg": "Import von Speicherkarte",
+      "name": "nicht belegt",
+      "zeit": "nicht belegt",
+      "ort": "nicht belegt",
+      "kamera": "nicht belegt",
+      "schalter": "Kein Metadatenfilter beim Import in der Apple-Anleitung belegt [Import].",
+      "befund": "Apple beschreibt den direkten Import von einer SD-Karte in Fotos [Import]. Umbenannte, bearbeitete oder auf die Karte kopierte Dateien lassen sich mit dem Adapter unter Umständen nicht importieren [Adapter].",
+      "stufe": {
+        "Import": "Hersteller sagt es selbst",
+        "Adapter": "Hersteller sagt es selbst"
+      },
+      "ios": {
+        "Import": "27"
+      },
+      "quellen": {
+        "Import": {
+          "url": "https://support.apple.com/en-lamr/guide/iphone/iph480caa1f3/27/ios/27",
+          "abruf": "2026-12-30"
+        },
+        "Adapter": {
+          "url": "https://support.apple.com/en-gb/118280",
+          "abruf": "2026-12-30"
+        }
+      },
+      "offen": "Vergleich mit unveränderten Kameraaufnahmen fehlt. Auch der Namensfall bei bereits vorhandener gleichnamiger Aufnahme ist offen."
+    },
+    {
+      "weg": "Import vom alten iPhone per Kabel",
+      "name": "nicht belegt",
+      "zeit": "nicht belegt",
+      "ort": "nicht belegt",
+      "kamera": "nicht belegt",
+      "schalter": "Beim direkten Import ist in der Anleitung kein Schalter für Name, Zeit, Ort oder Modell belegt [Import].",
+      "befund": "Apple beschreibt das angeschlossene iPhone als Quelle für den Import einzelner Aufnahmen in Fotos. Die Anweisung zum Export unveränderter Originale betrifft die umgekehrte Richtung [Import].",
+      "stufe": {
+        "Import": "Hersteller sagt es selbst"
+      },
+      "ios": {
+        "Import": "27"
+      },
+      "quellen": {
+        "Import": {
+          "url": "https://support.apple.com/en-lamr/guide/iphone/iph480caa1f3/27/ios/27",
+          "abruf": "2026-12-30"
+        }
+      },
+      "offen": "Die Daten des neuen Mediathekseintrags sind nicht einzeln dokumentiert. Keine Aussage über die nächste Nummer der eigenen Kamera."
+    },
+    {
+      "weg": "Umzug auf ein neues iPhone",
+      "name": "Für den kompletten Umzug nicht belegt. Bei separater iCloud-Fotos-Synchronisation war der Originalname auf beiden Geräten IMG_0104.JPG. Als lokalen Dateinamen verwendete das Zielgerät eine UUID mit .JPG [Sync].",
+      "zeit": "nicht belegt",
+      "ort": "nicht belegt",
+      "kamera": "nicht belegt",
+      "schalter": "Schnellstart bietet direkte Übertragung oder Laden aus iCloud [Start]. „Speicher optimieren“ betrifft die lokale Kopie [Cloud]. Ein Filter für einzelne Felder ist nicht belegt.",
+      "befund": "Bei aktivierten iCloud-Fotos liegen die Originale in iCloud und sind nicht nochmals im iCloud-Backup enthalten [Cloud]. Der Namensvergleich stammt aus der Synchronisation zweier Geräte mit demselben Konto [Sync].",
+      "stufe": {
+        "Sync": "jemand hat es gemessen",
+        "Start": "Hersteller sagt es selbst",
+        "Cloud": "Hersteller sagt es selbst"
+      },
+      "ios": {
+        "Sync": "15.6 → 15.1"
+      },
+      "quellen": {
+        "Sync": {
+          "url": "https://theforensicscooter.com/2022/05/02/photos-sqlite-query-documentation-notable-artifacts/comment-page-1/",
+          "abruf": "2026-12-30",
+          "datum": "2022-09-24"
+        },
+        "Start": {
+          "url": "https://support.apple.com/en-euro/102659",
+          "abruf": "2026-12-30"
+        },
+        "Cloud": {
+          "url": "https://support.apple.com/en-gb/108782",
+          "abruf": "2026-12-30"
+        }
+      },
+      "offen": "Direktübertragung, Backup ohne iCloud-Fotos und erneuten Fotoabgleich getrennt prüfen. Die erste neue Aufnahme ist ein eigener Testfall."
+    }
+  ],
+  "zaehlung": [
+    {
+      "fall": "Nach IMG_9999",
+      "name": "Rücksprung auf IMG_0001 in einem neuen Ordner laut CameraPixels [Umlauf]. Ein Nextcloud-Nutzer schildert ebenfalls IMG_0001 nach IMG_9999 [Nextcloud].",
+      "stufe": {
+        "Umlauf": "nur behauptet",
+        "Nextcloud": "nur behauptet"
+      },
+      "ios": null,
+      "quellen": {
+        "Umlauf": {
+          "url": "https://camerapixels.app/2020/05/23/image-filenames-on-windows/",
+          "abruf": "2026-12-30",
+          "datum": "Artikel 2020-05-23"
+        },
+        "Nextcloud": {
+          "url": "https://help.nextcloud.com/t/ios-missing-photo-uploads-after-img-9999/192314",
+          "abruf": "2026-12-30",
+          "datum": "Beitrag 2024-05-13"
+        }
+      },
+      "offen": "Keine verbindliche Regel für alle iOS-Versionen oder den Umgang mit gleichnamigen Bildern in Fotos belegt."
+    },
+    {
+      "fall": "Nach Gerätewechsel",
+      "name": "Ein Nutzer beschreibt IMG_0001.JPG am neuen Gerät und später die Fortsetzung der alten Folge nach Einspielen eines Backups [Wechsel].",
+      "stufe": {
+        "Wechsel": "nur behauptet",
+        "Start": "Hersteller sagt es selbst"
+      },
+      "ios": null,
+      "quellen": {
+        "Wechsel": {
+          "url": "https://forums.macrumors.com/threads/changing-iphone-image-file-names-starting-number.2016962/",
+          "abruf": "2026-12-30",
+          "datum": "Beiträge 2016-11-22 und 2016-11-23"
+        },
+        "Start": {
+          "url": "https://support.apple.com/en-euro/102659",
+          "abruf": "2026-12-30"
+        }
+      },
+      "offen": "Einzelbericht. Welche Nummer nach einem heutigen Schnellstart per Direktübertragung oder iCloud folgt, ist nicht belegt [Start]."
+    },
+    {
+      "fall": "Nach Zurücksetzen",
+      "name": "Im dokumentierten Versuch mit einem iPhone X war die erste Aufnahme nach Werksreset und Einrichtung als neues Gerät IMG_0001.HEIC. Kein Backup eingespielt, iCloud-Fotos aus [Reset].",
+      "stufe": {
+        "Reset": "jemand hat es gemessen",
+        "Einstellungen": "Hersteller sagt es selbst"
+      },
+      "ios": {
+        "Reset": "14.7"
+      },
+      "quellen": {
+        "Reset": {
+          "url": "https://theforensicscooter.com/2022/05/02/photos-sqlite-query-documentation-notable-artifacts/comment-page-1/",
+          "abruf": "2026-12-30",
+          "datum": "2022-02-26 (Beginn des Zurücksetzens in UTC)"
+        },
+        "Einstellungen": {
+          "url": "https://support.apple.com/en-ie/126643",
+          "abruf": "2026-12-30"
+        }
+      },
+      "offen": "Andere Versionen und Rücksicherung offen. „Alle Einstellungen zurücksetzen“ belässt die Fotos auf dem Gerät [Einstellungen]. Ein Neustart des Zählers dabei ist nicht belegt."
+    }
+  ],
+  "sonderfaelle": [
+    {
+      "fall": "Bildschirmfoto",
+      "name": "Als Beispiel nennt Gadget Hacks IMG_1234.PNG in Fotos. Laut Artikel kann das Umbenennen beim Teilen nur die ausgegebene Datei betreffen [PNG].",
+      "hinweis": "Für die Erkennung den PhotoKit-Untertyp photoScreenshot berücksichtigen [Bildschirm].",
+      "stufe": {
+        "PNG": "nur behauptet",
+        "Bildschirm": "Hersteller sagt es selbst"
+      },
+      "ios": {
+        "PNG": "16 im Artikel"
+      },
+      "quellen": {
+        "PNG": {
+          "url": "https://ios.gadgethacks.com/how-to/hack-lets-you-use-custom-names-for-newly-captured-screenshots-your-iphone-0385358/",
+          "abruf": "2026-12-30",
+          "datum": "Artikel 2023-04-15"
+        },
+        "Bildschirm": {
+          "url": "https://developer.apple.com/documentation/photos/phassetmediasubtype/photoscreenshot",
+          "abruf": "2026-12-30"
+        }
+      },
+      "offen": "Keine über alle Formate und Versionen feste Endung oder zwingende Nummernfolge belegt."
+    },
+    {
+      "fall": "Bearbeitetes Foto",
+      "name": "Im Windows-Explorer wurden Paare wie IMG_0023.HEIC und IMG_E0023.HEIC beschrieben [Beispiel]. Bei einem Seitenverhältnis von 16:9 unter iOS 16.4 berichtet ein Nutzer von IMG_ und IMG_E bei nur einem sichtbaren Foto [Variante].",
+      "hinweis": "PhotoKit unterscheidet eine bearbeitete Ressource über fullSizePhoto [Bearbeitung]. Eine E-Variante nicht als separate Aufnahme zählen.",
+      "stufe": {
+        "Beispiel": "nur behauptet",
+        "Variante": "nur behauptet",
+        "Bearbeitung": "Hersteller sagt es selbst"
+      },
+      "ios": {
+        "Variante": "16.4"
+      },
+      "quellen": {
+        "Beispiel": {
+          "url": "https://ifone.de/t/workaround-automatismus-fuer-loeschen-der-originale-bei-edited-img_e-dateien-von-iphone-fotos-im-windows-explorer.86316/",
+          "abruf": "2026-12-30",
+          "datum": "Bericht 2024-10-18"
+        },
+        "Variante": {
+          "url": "https://apple.stackexchange.com/questions/457908/duplicate-photos-on-ios-when-changing-aspect-ratio",
+          "abruf": "2026-12-30",
+          "datum": "Bericht 2023-03-31"
+        },
+        "Bearbeitung": {
+          "url": "https://developer.apple.com/documentation/photos/phassetresourcetype/fullsizephoto",
+          "abruf": "2026-12-30"
+        }
+      },
+      "offen": "IMG_E ist kein belegtes Pflichtmuster für jede Bearbeitung oder für den angezeigten Namen in Fotos."
+    },
+    {
+      "fall": "Serienbilder",
+      "name": "Ein ExifTool-Beispiel zeigt IMG_0076.JPG bis IMG_0086.JPG mit gemeinsamer BurstUUID [Folge]. Eine andere Quelle nennt IMG_1234_BURST001 als möglichen Namen [Suffix].",
+      "hinweis": "Für die Gruppierung burstIdentifier verwenden. Apple beschreibt eine gemeinsame Kennung der Bilder derselben Serie [Serie].",
+      "stufe": {
+        "Folge": "nur behauptet",
+        "Suffix": "nur behauptet",
+        "Serie": "Hersteller sagt es selbst"
+      },
+      "ios": null,
+      "quellen": {
+        "Folge": {
+          "url": "https://apple.stackexchange.com/questions/222047/how-does-ios-photos-app-know-to-group-burst-photos",
+          "abruf": "2026-12-30",
+          "datum": "Beitrag 2016-01-04"
+        },
+        "Suffix": {
+          "url": "https://techetips.com/how-is-iphone-dcim-folder-organized/",
+          "abruf": "2026-12-30"
+        },
+        "Serie": {
+          "url": "https://developer.apple.com/documentation/photos/phasset/burstidentifier?language=objc",
+          "abruf": "2026-12-30"
+        }
+      },
+      "offen": "Kein allgemeines Suffix und keine lückenlose Nummernreihe in der Mediathek belegt."
+    }
+  ],
+  "empfehlung": {
+    "regel": "Für Albumist einen Nummernsprung höchstens als Hinweis werten. Die Zählung kann erneut beginnen [Reset] und ein übernommenes Bild kann den ursprünglichen Namen tragen [Sync]. Weder ein abweichender noch ein passender Name beweist, wer das Bild aufgenommen hat.",
+    "vergleich": "Zuerst Bildschirmfotos und Serien anhand der PhotoKit-Merkmale erkennen [Bildschirm] [Serie]. Für die verbleibenden Bilder Name, Aufnahmezeit und Modell getrennt auswerten. Fehlende Werte als unbekannt behandeln.",
+    "pruefvorschlag": "Falls später ein Gerätetest beauftragt wird, dasselbe unpersönliche Testmotiv mit bekanntem Namen, Aufnahmezeit, GPS und Modell verwenden. Vor Versand, direkt nach Empfang und nach dem Sichern in Fotos ablesen. Beide iOS-Versionen, App-Version, Schalter und Namenskollisionen protokollieren.",
+    "stufe": {
+      "Reset": "jemand hat es gemessen",
+      "Sync": "jemand hat es gemessen",
+      "Bildschirm": "Hersteller sagt es selbst",
+      "Serie": "Hersteller sagt es selbst"
+    },
+    "ios": {
+      "Reset": "14.7",
+      "Sync": "15.6 → 15.1"
+    },
+    "quellen": {
+      "Reset": {
+        "url": "https://theforensicscooter.com/2022/05/02/photos-sqlite-query-documentation-notable-artifacts/comment-page-1/",
+        "abruf": "2026-12-30",
+        "datum": "2022-02-26 (Beginn des Zurücksetzens in UTC)"
+      },
+      "Sync": {
+        "url": "https://theforensicscooter.com/2022/05/02/photos-sqlite-query-documentation-notable-artifacts/comment-page-1/",
+        "abruf": "2026-12-30",
+        "datum": "2022-09-24"
+      },
+      "Bildschirm": {
+        "url": "https://developer.apple.com/documentation/photos/phassetmediasubtype/photoscreenshot",
+        "abruf": "2026-12-30"
+      },
+      "Serie": {
+        "url": "https://developer.apple.com/documentation/photos/phasset/burstidentifier?language=objc",
+        "abruf": "2026-12-30"
+      }
+    }
+  }
+}
