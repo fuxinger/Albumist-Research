@@ -1,0 +1,933 @@
+{
+ "stand": "2026-12-30",
+ "zweck": "Liste für Teil 14 Nr. 1: Quellen der eigenen Landschaft im Reisefilm, so wie sie heute in unserem Programm stehen.",
+ "quellen": [
+  {
+   "id": "sentinel2",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "Copernicus Sentinel-2 L2A (Cloud-Optimized GeoTIFFs auf AWS, Sammlung sentinel-cogs)",
+   "version": "Aufnahmen 2022 bis 2026, je Paket einzeln genannt",
+   "lizenz": "Copernicus Sentinel Data: freie, vollstaendige und offene Nutzung, auch kommerziell",
+   "lizenz_url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+   "nennung": "Contains modified Copernicus Sentinel data 2022 to 2026"
+  },
+  {
+   "id": "mapterhorn",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "Mapterhorn Terrain (Mosaik amtlicher Gelaendemodelle und Copernicus GLO-30)",
+   "version": "Stand der Quellenliste 2026-05-18, Kacheln 2026",
+   "lizenz": "je Teilquelle, siehe teilquellen",
+   "lizenz_url": "https://mapterhorn.com/attribution",
+   "nennung": "© Mapterhorn, https://mapterhorn.com/attribution; dazu die Teilquellen des Pakets"
+  },
+  {
+   "id": "worldcover",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "ESA WorldCover 10 m 2021 v200",
+   "version": "v200",
+   "lizenz": "CC BY 4.0",
+   "lizenz_url": "https://creativecommons.org/licenses/by/4.0/",
+   "nennung": "© ESA WorldCover project / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium"
+  },
+  {
+   "id": "baumhoehe",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "High Resolution Canopy Height Maps v1 (Meta und World Resources Institute)",
+   "version": "v1, alsgedi_global_v6_float, 2024",
+   "lizenz": "CC BY 4.0",
+   "lizenz_url": "https://creativecommons.org/licenses/by/4.0/",
+   "nennung": "Meta and World Resources Institute (WRI) - 2024. High Resolution Canopy Height Maps (CHM). Source imagery for CHM © 2016 Maxar. CC BY 4.0, veraendert (verkleinert)"
+  },
+  {
+   "id": "baumhoehe2",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "High Resolution Canopy Height Maps v2, CHMv2 (Meta und World Resources Institute)",
+   "version": "v2, dinov3_global_chm_v2_ml3, 2026",
+   "lizenz": "CC BY 4.0",
+   "lizenz_url": "https://creativecommons.org/licenses/by/4.0/",
+   "nennung": "Meta & World Resources Institute (WRI), 2026. Version 2 High Resolution Canopy Height Maps (CHMv2). Source imagery for CHM © 2016 Vantor. https://registry.opendata.aws/dataforgood-fb-forestsv2/ - CC BY 4.0 - abgerufen im Dezember 2026, veraendert (verkleinert)"
+  },
+  {
+   "id": "overture",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "Overture Maps (Gebaeude, Verkehr, Grundlagen)",
+   "version": "2026-12-16.0",
+   "lizenz": "ODbL 1.0",
+   "lizenz_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "nennung": "© OpenStreetMap contributors, Overture Maps Foundation, Microsoft. Available under the Open Database License (openstreetmap.org/copyright)"
+  },
+  {
+   "id": "eubucco",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "EUBUCCO, European building stock characteristics (amtliche Haushoehen)",
+   "version": "v0.1, 2022 (Kopie auf source.coop, ohne Abruzzen und Prag)",
+   "lizenz": "ODbL 1.0",
+   "lizenz_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "nennung": "Building heights: EUBUCCO v0.1 (Milojevic-Dupont, Wagner et al. 2023, doi.org/10.1038/s41597-023-02040-2), ODbL 1.0, based on data of the national and regional mapping agencies listed at eubucco.com"
+  },
+  {
+   "id": "eubucco2",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "EUBUCCO v0.2 (Haushoehen Europas, amtlich gemessen oder von einem Modell geschaetzt)",
+   "version": "v0.2, abgerufen im Dezember 2026 von s3.eubucco.com (ohne Abruzzen und Prag)",
+   "lizenz": "ODbL 1.0",
+   "lizenz_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "nennung": "Building heights: EUBUCCO v0.2 (eubucco.com), ODbL 1.0, based on data of national and regional mapping agencies, OpenStreetMap and Microsoft"
+  },
+  {
+   "id": "bev",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "BEV, Digitales Landschaftsmodell Bauwerke (Haushoehen Oesterreich)",
+   "version": "Stichtag 12.09.2023",
+   "lizenz": "CC BY 4.0",
+   "lizenz_url": "https://creativecommons.org/licenses/by/4.0/",
+   "nennung": "Datenquelle: Bundesamt für Eich- und Vermessungswesen (BEV), data.bev.gv.at, CC BY 4.0, verändert"
+  },
+  {
+   "id": "lod2by",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "LoD2 Bayern in der Fassung von ETHOS.BUILDA (Zenodo 11845992)",
+   "version": "2024, Stand der Quelle 2022",
+   "lizenz": "ODbL 1.0; Quelle CC BY 4.0",
+   "lizenz_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "nennung": "Datenquelle: Bayerische Vermessungsverwaltung – www.geodaten.bayern.de, CC BY 4.0, verändert; ETHOS.BUILDA (doi.org/10.5281/zenodo.11845992), ODbL 1.0"
+  },
+  {
+   "id": "google25d",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "Google Open Buildings 2.5D Temporal (Haushoehen aus Sentinel-2)",
+   "version": "v1, Stand 2023-06-30",
+   "lizenz": "ODbL 1.0",
+   "lizenz_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "nennung": "Building heights: Google Research, Open Buildings 2.5D Temporal Dataset, sites.research.google/open-buildings (CC BY 4.0 or ODbL 1.0, here ODbL)"
+  },
+  {
+   "id": "plateau",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "Project PLATEAU (amtliche Haushoehen Japans), Fassung Flateau von Pacific Spatial Solutions",
+   "version": "2020 bis 2023, Kopie Mai 2024 auf source.coop",
+   "lizenz": "CC BY 4.0",
+   "lizenz_url": "https://creativecommons.org/licenses/by/4.0/",
+   "nennung": "Building heights: 3D City Model (Project PLATEAU), Ministry of Land, Infrastructure, Transport and Tourism, Japan, mlit.go.jp/plateau, CC BY 4.0, modified; Flateau by Pacific Spatial Solutions"
+  },
+  {
+   "id": "schottland",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "Scottish Public Sector LiDAR (Gelaende und Oberflaeche, AWS srsp-open-data)",
+   "version": "Flug 2011 bis 2026, Kachellisten vom 28.12.2026",
+   "lizenz": "Open Government Licence v3.0, auch kommerziell; ohne die Punktwolken der Phase 2 und die Fluege von HES",
+   "lizenz_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "nennung": "Contains public sector information licensed under the Open Government Licence v3.0. Crown copyright Scottish Government, SEPA and Fugro (2020). Crown copyright Scottish Government and Fugro (2020). © SEPA (2019). Crown copyright Orkney Islands Council © Crown copyright and database right (2023). Crown copyright Scottish Government © Crown copyright and database right (2026)"
+  },
+  {
+   "id": "lod2-bayern",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "3D-Gebaeudemodelle LoD2 (Bayerische Vermessungsverwaltung)",
+   "version": "Kacheln vom Dezember 2026",
+   "lizenz": "CC BY 4.0",
+   "lizenz_url": "https://creativecommons.org/licenses/by/4.0/",
+   "nennung": "Datenquelle: Bayerische Vermessungsverwaltung – www.geodaten.bayern.de"
+  },
+  {
+   "id": "lod2-berlin",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "3D-Gebaeudemodelle LoD2 (Geoportal Berlin)",
+   "version": "2026-06",
+   "lizenz": "Datenlizenz Deutschland Zero 2.0",
+   "lizenz_url": "https://www.govdata.de/dl-de/zero-2-0",
+   "nennung": "Geoportal Berlin, 3D-Gebäudemodelle LoD2 (Nennung freiwillig)"
+  },
+  {
+   "id": "lod2-nrw",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "3D-Gebaeudemodell LoD2 (Geobasis NRW)",
+   "version": "2026-12-18",
+   "lizenz": "Datenlizenz Deutschland Zero 2.0",
+   "lizenz_url": "https://www.govdata.de/dl-de/zero-2-0",
+   "nennung": "Geobasis NRW (Nennung freiwillig)"
+  },
+  {
+   "id": "lod2-baden-wuerttemberg",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "3D-Gebaeudemodelle LoD2 (LGL Baden-Wuerttemberg)",
+   "version": "laufend, Abruf Dezember 2026",
+   "lizenz": "Datenlizenz Deutschland Namensnennung 2.0",
+   "lizenz_url": "https://www.govdata.de/dl-de/by-2-0",
+   "nennung": "Datengrundlage: LGL, www.lgl-bw.de, dl-de/by-2-0, verändert"
+  },
+  {
+   "id": "lod2-brandenburg",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "3D-Gebaeudemodelle LoD2 (LGB Brandenburg)",
+   "version": "laufend, Abruf Dezember 2026",
+   "lizenz": "Datenlizenz Deutschland Namensnennung 2.0",
+   "lizenz_url": "https://www.govdata.de/dl-de/by-2-0",
+   "nennung": "© GeoBasis-DE/LGB, dl-de/by-2-0, verändert"
+  },
+  {
+   "id": "lod2-mecklenburg-vorpommern",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "3D-Gebaeudemodelle LoD2 (LAiV Mecklenburg-Vorpommern)",
+   "version": "laufend, Abruf Dezember 2026",
+   "lizenz": "CC BY 4.0",
+   "lizenz_url": "https://creativecommons.org/licenses/by/4.0/",
+   "nennung": "© GeoBasis-DE/M-V 2026, CC BY 4.0, verändert"
+  },
+  {
+   "id": "lod2-rheinland-pfalz",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "3D-Gebaeudemodelle LoD2 (LVermGeo Rheinland-Pfalz)",
+   "version": "laufend, Abruf Dezember 2026",
+   "lizenz": "Datenlizenz Deutschland Namensnennung 2.0",
+   "lizenz_url": "https://www.govdata.de/dl-de/by-2-0",
+   "nennung": "©GeoBasis-DE / LVermGeoRP 2026, dl-de/by-2-0, verändert"
+  },
+  {
+   "id": "lod2-schweiz",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "swissBUILDINGS3D 3.0 Beta (swisstopo)",
+   "version": "3.0 Beta, Abruf Dezember 2026",
+   "lizenz": "OGD swisstopo: freie Nutzung, auch kommerziell, Quelle Pflicht",
+   "lizenz_url": "https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices",
+   "nennung": "Bundesamt für Landestopografie swisstopo; modified"
+  },
+  {
+   "id": "lod2-sachsen",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "3D-Stadtmodell LoD2 (Landesamt fuer Geobasisinformation Sachsen)",
+   "version": "laufend, Abruf Dezember 2026",
+   "lizenz": "Datenlizenz Deutschland Namensnennung 2.0",
+   "lizenz_url": "https://www.govdata.de/dl-de/by-2-0",
+   "nennung": "GeoSN, dl-de/by-2-0, verändert"
+  },
+  {
+   "id": "lod2-niedersachsen",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "3D-Gebaeudemodell LoD2 (LGLN Niedersachsen)",
+   "version": "laufend, Verzeichnis vom 29.12.2026",
+   "lizenz": "CC BY 4.0",
+   "lizenz_url": "https://creativecommons.org/licenses/by/4.0/",
+   "nennung": "Auszug aus den Geodaten des Landesamtes für Geoinformation und Landesvermessung Niedersachsen, ©2026 (www.lgln.de), CC BY 4.0, verändert"
+  },
+  {
+   "id": "lod2-hessen",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "3D-Gebaeudemodell LoD2 (HVBG Hessen)",
+   "version": "Dateien vom 29.06.2026",
+   "lizenz": "„ohne Einschränkung oder Bedingung erlaubt“ (HVBG, Open Data)",
+   "lizenz_url": "https://hvbg.hessen.de/open-data",
+   "nennung": "Hessische Verwaltung für Bodenmanagement und Geoinformation, verändert"
+  },
+  {
+   "id": "lod2-polen",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "Modele 3D budynkow LoD2 (GUGiK, Polen, Projekt CAPAP)",
+   "version": "2018, eine Datei je Kreis, 10 von 16 Woiwodschaften",
+   "lizenz": "„available free of charge and free to use“ (GUGiK, Geoportal, gelesen 29.12.2026)",
+   "lizenz_url": "https://www.geoportal.gov.pl/en/data/other-data/3d-models-of-building",
+   "nennung": "Główny Urząd Geodezji i Kartografii (GUGiK), geoportal.gov.pl, modified"
+  },
+  {
+   "id": "lod2-luxemburg",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "Base de donnees nationale des batiments 3D 2023 (ACT, Luxemburg)",
+   "version": "ACT2023 v2, Ausgabe vom 25.03.2026",
+   "lizenz": "CC0 1.0",
+   "lizenz_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "nennung": "Administration du cadastre et de la topographie, Luxembourg"
+  },
+  {
+   "id": "lod2-estland",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "Gebaeude LoD2 aus Laser (Maa- ja Ruumiamet, Estland)",
+   "version": "je Gemeinde, Stand 14.11.2026",
+   "lizenz": "Open data licence des Maa- ja Ruumiamet: auch kommerziell, Nennung Pflicht",
+   "lizenz_url": "https://geoportaal.maaruum.ee/opendata-licence",
+   "nennung": "LOD2 buildings: Estonian Land and Spatial Development Board (Maa- ja Ruumiamet) 2026, geoportaal.maaruum.ee/opendata-licence, modified"
+  },
+  {
+   "id": "lod2-hamburg",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "3D-Gebaeudemodell LoD2-DE Hamburg (Landesbetrieb Geoinformation und Vermessung)",
+   "version": "2026-04-28",
+   "lizenz": "Datenlizenz Deutschland Namensnennung 2.0",
+   "lizenz_url": "https://www.govdata.de/dl-de/by-2-0",
+   "nennung": "Freie und Hansestadt Hamburg, Landesbetrieb Geoinformation und Vermessung, dl-de/by-2-0, verändert"
+  },
+  {
+   "id": "lod2-niederlande",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "3DBAG, LoD2.2 (TU Delft und 3DGI)",
+   "version": "neueste Fassung beim Abruf",
+   "lizenz": "CC BY 4.0",
+   "lizenz_url": "https://creativecommons.org/licenses/by/4.0/",
+   "nennung": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0, verändert"
+  },
+  {
+   "id": "lod2-japan",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "3D City Model (Project PLATEAU), Gebaeude LoD2",
+   "version": "je Stadt die neueste Fassung",
+   "lizenz": "Public Data License 1.0, wahlweise CC BY 4.0",
+   "lizenz_url": "https://creativecommons.org/licenses/by/4.0/",
+   "nennung": "Building models: 3D City Model (Project PLATEAU), Ministry of Land, Infrastructure, Transport and Tourism, Japan, mlit.go.jp/plateau, CC BY 4.0, modified"
+  },
+  {
+   "id": "lod2-new-york",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "NYC 3-D Building Model (NYC Office of Technology and Innovation), 2014",
+   "version": "DA_WISE_GML.zip, Stand 2. Maerz 2023",
+   "lizenz": "NYC Open Data: „There are no restrictions on the use of Open Data.“",
+   "lizenz_url": "https://www.nyc.gov/opendata/get-started/FAQs",
+   "nennung": "NYC Open Data, Office of Technology and Innovation: 3-D Building Model, modified"
+  },
+  {
+   "id": "dach-schottland",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "Dachformen, selbst gebaut aus Hausumrissen (Overture Maps) und Hoehen (Scottish Remote Sensing Portal)",
+   "version": "Overture 2026-12-16.0, Laser siehe Eintrag des Landes",
+   "lizenz": "ODbL 1.0 (Umrisse), Open Government Licence v3.0 (Hoehen)",
+   "lizenz_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "nennung": "© OpenStreetMap contributors, Overture Maps Foundation, Microsoft. Available under the Open Database License (openstreetmap.org/copyright). Roof heights: Contains public sector information licensed under the Open Government Licence v3.0, Scottish Government and others; modified"
+  },
+  {
+   "id": "dach-england",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "Dachformen, selbst gebaut aus Hausumrissen (Overture Maps) und Hoehen (Environment Agency)",
+   "version": "Overture 2026-12-16.0, Laser siehe Eintrag des Landes",
+   "lizenz": "ODbL 1.0 (Umrisse), Open Government Licence v3.0 (Hoehen)",
+   "lizenz_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "nennung": "© OpenStreetMap contributors, Overture Maps Foundation, Microsoft. Available under the Open Database License (openstreetmap.org/copyright). Roof heights: © Environment Agency copyright and/or database right 2022; modified"
+  },
+  {
+   "id": "dach-norwegen",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "Dachformen, selbst gebaut aus Hausumrissen (Overture Maps) und Hoehen (Kartverket)",
+   "version": "Overture 2026-12-16.0, Laser siehe Eintrag des Landes",
+   "lizenz": "ODbL 1.0 (Umrisse), CC BY 4.0 (Hoehen)",
+   "lizenz_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "nennung": "© OpenStreetMap contributors, Overture Maps Foundation, Microsoft. Available under the Open Database License (openstreetmap.org/copyright). Roof heights: ©Kartverket, CC BY 4.0, modified"
+  },
+  {
+   "id": "dach-kanada",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "Dachformen, selbst gebaut aus Hausumrissen (Overture Maps) und Hoehen (Natural Resources Canada)",
+   "version": "Overture 2026-12-16.0, Laser siehe Eintrag des Landes",
+   "lizenz": "ODbL 1.0 (Umrisse), Open Government Licence – Canada (Hoehen)",
+   "lizenz_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "nennung": "© OpenStreetMap contributors, Overture Maps Foundation, Microsoft. Available under the Open Database License (openstreetmap.org/copyright). Roof heights: Contains information licensed under the Open Government Licence – Canada; modified"
+  },
+  {
+   "id": "dach-neuseeland",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "Dachformen, selbst gebaut aus Hausumrissen (Overture Maps) und Hoehen (LINZ)",
+   "version": "Overture 2026-12-16.0, Laser siehe Eintrag des Landes",
+   "lizenz": "ODbL 1.0 (Umrisse), CC BY 4.0 (Hoehen)",
+   "lizenz_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "nennung": "© OpenStreetMap contributors, Overture Maps Foundation, Microsoft. Available under the Open Database License (openstreetmap.org/copyright). Roof heights: Sourced from the LINZ Data Service and licensed for reuse under CC BY 4.0; modified"
+  },
+  {
+   "id": "dach-tschechien",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "Dachformen, selbst gebaut aus Hausumrissen (Overture Maps) und Hoehen (ČÚZK, DMP OK aus Luftbildern)",
+   "version": "Overture 2026-12-16.0, DMP OK je Kachel neueste Fassung, Stand 16.12.2026",
+   "lizenz": "ODbL 1.0 (Umrisse), CC BY 4.0 (Hoehen)",
+   "lizenz_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "nennung": "© OpenStreetMap contributors, Overture Maps Foundation, Microsoft. Available under the Open Database License (openstreetmap.org/copyright). Roof heights: © ČÚZK, www.cuzk.cz, CC BY 4.0, modified"
+  },
+  {
+   "id": "dach-oesterreich",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "Dachformen, selbst gebaut aus Hausumrissen (Overture Maps) und Hoehen (BEV, ALS DSM 1 m)",
+   "version": "Overture 2026-12-16.0, ALS DSM, Stichtag 15.09.2025, sonst die naechstaeltere Ausgabe",
+   "lizenz": "ODbL 1.0 (Umrisse), CC BY 4.0 (Hoehen)",
+   "lizenz_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "nennung": "© OpenStreetMap contributors, Overture Maps Foundation, Microsoft. Available under the Open Database License (openstreetmap.org/copyright). Roof heights: © BEV – Bundesamt für Eich- und Vermessungswesen, data.bev.gv.at, CC BY 4.0, modified"
+  },
+  {
+   "id": "dach-frankreich",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "Dachformen, selbst gebaut aus Hausumrissen (Overture Maps) und Hoehen (IGN, MNS LiDAR HD 0,5 m)",
+   "version": "Overture 2026-12-16.0, LiDAR HD, Abruf aus dem Kartendienst data.geopf.fr, Bestand 29.12.2026",
+   "lizenz": "ODbL 1.0 (Umrisse), Licence Ouverte / Open Licence 2.0 (Etalab) (Hoehen)",
+   "lizenz_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "nennung": "© OpenStreetMap contributors, Overture Maps Foundation, Microsoft. Available under the Open Database License (openstreetmap.org/copyright). Roof heights: IGN, MNS LiDAR HD, Licence Ouverte 2.0, modified"
+  },
+  {
+   "id": "dach-flandern",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "Dachformen, selbst gebaut aus Hausumrissen (Overture Maps) und Hoehen (Digitaal Vlaanderen, DHMV II, DSM 1 m)",
+   "version": "Overture 2026-12-16.0, Laserfluege 2013 bis 2015",
+   "lizenz": "ODbL 1.0 (Umrisse), Modellicentie Gratis Hergebruik v1.0 (Hoehen)",
+   "lizenz_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "nennung": "© OpenStreetMap contributors, Overture Maps Foundation, Microsoft. Available under the Open Database License (openstreetmap.org/copyright). Roof heights: Bron: Digitaal Vlaanderen, Digitaal Hoogtemodel Vlaanderen II, modified"
+  },
+  {
+   "id": "dach-suedtirol",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "Dachformen, selbst gebaut aus Hausumrissen (Overture Maps) und Hoehen (Provinz Bozen, Oberflaechenmodell 0,5 m)",
+   "version": "Overture 2026-12-16.0, Bestand 29.12.2026",
+   "lizenz": "ODbL 1.0 (Umrisse), CC0 (Hoehen)",
+   "lizenz_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "nennung": "© OpenStreetMap contributors, Overture Maps Foundation, Microsoft. Available under the Open Database License (openstreetmap.org/copyright). Roof heights: Autonome Provinz Bozen – Südtirol, digitales Oberflächenmodell, CC0, modified"
+  },
+  {
+   "id": "dach-trentino",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "Dachformen, selbst gebaut aus Hausumrissen (Overture Maps) und Hoehen (Provincia autonoma di Trento, LiDAR 2014, letztes Echo)",
+   "version": "Overture 2026-12-16.0, Laserflug 2014",
+   "lizenz": "ODbL 1.0 (Umrisse), frei ohne Bedingung („noConditionsApply“ im Eintrag der Provinz) (Hoehen)",
+   "lizenz_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "nennung": "© OpenStreetMap contributors, Overture Maps Foundation, Microsoft. Available under the Open Database License (openstreetmap.org/copyright). Roof heights: Provincia autonoma di Trento, LiDAR 2014, modified"
+  },
+  {
+   "id": "dach-barcelona",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "Dachformen, selbst gebaut aus Hausumrissen (Overture Maps) und Hoehen (ICGC, model de superfícies LiDAR AMB 25 cm)",
+   "version": "Overture 2026-12-16.0, Laserflug 2022, Raster 0,25 m, gelesen mit 0,5 m",
+   "lizenz": "ODbL 1.0 (Umrisse), CC BY 4.0 (Hoehen)",
+   "lizenz_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "nennung": "© OpenStreetMap contributors, Overture Maps Foundation, Microsoft. Available under the Open Database License (openstreetmap.org/copyright). Roof heights: Institut Cartogràfic i Geològic de Catalunya (ICGC), CC BY 4.0, modified"
+  },
+  {
+   "id": "dach-katalonien",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "Dachformen, selbst gebaut aus Hausumrissen (Overture Maps) und Hoehen (ICGC, model de superfícies LiDAR Catalunya 1 m)",
+   "version": "Overture 2026-12-16.0, dritte Laserdeckung 2021 bis 2023, Raster 1 m",
+   "lizenz": "ODbL 1.0 (Umrisse), CC BY 4.0 (Hoehen)",
+   "lizenz_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "nennung": "© OpenStreetMap contributors, Overture Maps Foundation, Microsoft. Available under the Open Database License (openstreetmap.org/copyright). Roof heights: Institut Cartogràfic i Geològic de Catalunya (ICGC), CC BY 4.0, modified"
+  },
+  {
+   "id": "dach-polen",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "Dachformen, selbst gebaut aus Hausumrissen (Overture Maps) und Hoehen (GUGiK, NMPT)",
+   "version": "Overture 2026-12-16.0, je Blatt die neueste Fassung (2010 bis 2026), Verzeichnis vom 29.12.2026",
+   "lizenz": "ODbL 1.0 (Umrisse), frei ohne Einschraenkung („Brak ograniczeń“ im Blattverzeichnis des Amts) (Hoehen)",
+   "lizenz_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "nennung": "© OpenStreetMap contributors, Overture Maps Foundation, Microsoft. Available under the Open Database License (openstreetmap.org/copyright). Roof heights: Główny Urząd Geodezji i Kartografii (GUGiK), geoportal.gov.pl, NMPT, modified"
+  },
+  {
+   "id": "dach-baskenland",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "Dachformen, selbst gebaut aus Hausumrissen (Overture Maps) und Hoehen (Gobierno Vasco, MDS LiDAR 2012 und 2008)",
+   "version": "Overture 2026-12-16.0, Laserfluege 2012 und 2008, Raster 1 m",
+   "lizenz": "ODbL 1.0 (Umrisse), CC BY 3.0 (Hoehen)",
+   "lizenz_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "nennung": "© OpenStreetMap contributors, Overture Maps Foundation, Microsoft. Available under the Open Database License (openstreetmap.org/copyright). Roof heights: Eusko Jaurlaritza / Gobierno Vasco, geoEuskadi, MDS LiDAR 2012, 2008, CC BY 3.0, modified"
+  },
+  {
+   "id": "dach-lettland",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "Dachformen, selbst gebaut aus Hausumrissen (Overture Maps) und Hoehen (LGIA, Laserpunkte des ganzen Landes)",
+   "version": "Overture 2026-12-16.0, Bestand 29.12.2026",
+   "lizenz": "ODbL 1.0 (Umrisse), CC0 1.0 (Hoehen)",
+   "lizenz_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "nennung": "© OpenStreetMap contributors, Overture Maps Foundation, Microsoft. Available under the Open Database License (openstreetmap.org/copyright). Roof heights: Latvian Geospatial Information Agency (LGIA), LiDAR, CC0, modified"
+  },
+  {
+   "id": "dach-sardinien",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "Dachformen, selbst gebaut aus Hausumrissen (Overture Maps) und Hoehen (Regione Sardegna, DSM buildings 1 m, 2013 und 2008)",
+   "version": "Overture 2026-12-16.0, Laserfluege 2013 (innere Orte) und 2008 (Kueste), Raster 1 m, Boden und Haeuser",
+   "lizenz": "ODbL 1.0 (Umrisse), CC BY 4.0 (Hoehen)",
+   "lizenz_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "nennung": "© OpenStreetMap contributors, Overture Maps Foundation, Microsoft. Available under the Open Database License (openstreetmap.org/copyright). Roof heights: Regione Autonoma della Sardegna, DSM 1 m 2008 e 2013, CC BY 4.0, modified"
+  },
+  {
+   "id": "dach-rioja",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "Dachformen, selbst gebaut aus Hausumrissen (Overture Maps) und Hoehen (Gobierno de La Rioja, LiDAR PNOA 2016)",
+   "version": "Overture 2026-12-16.0, Laserflug PNOA 2016, Punkte, Raster 1 m",
+   "lizenz": "ODbL 1.0 (Umrisse), CC BY 4.0 (Hoehen)",
+   "lizenz_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "nennung": "© OpenStreetMap contributors, Overture Maps Foundation, Microsoft. Available under the Open Database License (openstreetmap.org/copyright). Roof heights: LiDAR PNOA 2016, CC BY 4.0 Gobierno de La Rioja (IDErioja) – SCNE, modified"
+  },
+  {
+   "id": "dach-slowakei",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "Dachformen, selbst gebaut aus Hausumrissen (Overture Maps) und Hoehen (ÚGKK SR, DMP 1.0)",
+   "version": "Overture 2026-12-16.0, DMP 1.0, Laserfluege 2017 bis 2023, Raster 1 m",
+   "lizenz": "ODbL 1.0 (Umrisse), CC BY 4.0 (Hoehen)",
+   "lizenz_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "nennung": "© OpenStreetMap contributors, Overture Maps Foundation, Microsoft. Available under the Open Database License (openstreetmap.org/copyright). Roof heights: Zdroj produktov LLS: ÚGKK SR, CC BY 4.0, modified"
+  },
+  {
+   "id": "dach-wallonie",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "Dachformen, selbst gebaut aus Hausumrissen (Overture Maps) und Hoehen (Service public de Wallonie, MNS 2021-2022, 0,5 m)",
+   "version": "Overture 2026-12-16.0, MNS 2021-2022, Raster 0,5 m",
+   "lizenz": "ODbL 1.0 (Umrisse), CC BY 4.0 (Hoehen)",
+   "lizenz_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "nennung": "© OpenStreetMap contributors, Overture Maps Foundation, Microsoft. Available under the Open Database License (openstreetmap.org/copyright). Roof heights: Service public de Wallonie (SPW), Relief de la Wallonie – MNS 2021-2022, CC BY 4.0, modified"
+  },
+  {
+   "id": "dach-florenz",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "Dachformen, selbst gebaut aus Hausumrissen (Overture Maps) und Hoehen (Comune di Firenze, LiDAR 2023)",
+   "version": "Overture 2026-12-16.0, Laserflug 27.06.2023",
+   "lizenz": "ODbL 1.0 (Umrisse), CC BY 4.0 (Hoehen)",
+   "lizenz_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "nennung": "© OpenStreetMap contributors, Overture Maps Foundation, Microsoft. Available under the Open Database License (openstreetmap.org/copyright). Roof heights: Comune di Firenze, MDS LiDAR 2023, CC BY 4.0, modified"
+  },
+  {
+   "id": "dach-usa",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "Dachformen, selbst gebaut aus Hausumrissen (Overture Maps) und Hoehen (USGS 3DEP und NOAA Coastal Lidar, Punktwolken)",
+   "version": "Overture 2026-12-16.0, je Ort der neueste Flug, Bestand 29.12.2026",
+   "lizenz": "ODbL 1.0 (Umrisse), gemeinfrei (US Government Public Domain); NOAA: „open to the public and can be used as desired“ (Hoehen)",
+   "lizenz_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "nennung": "© OpenStreetMap contributors, Overture Maps Foundation, Microsoft. Available under the Open Database License (openstreetmap.org/copyright). Roof heights: U.S. Geological Survey, 3D Elevation Program (3DEP) lidar; NOAA Office for Coastal Management, Coastal Lidar; modified"
+  },
+  {
+   "id": "dach-toskana",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "Dachformen, selbst gebaut aus Hausumrissen (Overture Maps) und Hoehen (Regione Toscana, DSM autocorrelazione 2021 aus Luftbildern)",
+   "version": "Overture 2026-12-16.0, Ausgabe 2021",
+   "lizenz": "ODbL 1.0 (Umrisse), CC BY 4.0 (Hoehen)",
+   "lizenz_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "nennung": "© OpenStreetMap contributors, Overture Maps Foundation, Microsoft. Available under the Open Database License (openstreetmap.org/copyright). Roof heights: Fonte dei dati: “DSM autocorrelazione 2021” – Regione Toscana, CC BY 4.0, modified"
+  },
+  {
+   "id": "polynesien",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "Lidar Polynesie francaise 2015 (Shom): Bora Bora, Moorea, Tahiti Nordwest, Taharuu",
+   "version": "V. 20160630, Moorea V. 20171015",
+   "lizenz": "Licence Ouverte / Open Licence 2.0 (Etalab), auch kommerziell; nicht fuer die Seefahrt",
+   "lizenz_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+   "nennung": "Shom-SAU, 2015. http://dx.doi.org/10.17183/LIDAR_POLYNESIE_BOR_V20160630; Shom-SAU-NSF, 2015. http://dx.doi.org/10.17183/LIDAR_POLYNESIE_MOO_V20171015; Shom-DEQ, 2015. http://dx.doi.org/10.17183/LIDAR_POLYNESIE_TAHITI_V20160630 und http://dx.doi.org/10.17183/LIDAR_POLYNESIE_TAHARUU_V20160630"
+  },
+  {
+   "id": "rio",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "Rio de Janeiro: Modelo Digital de Terreno, 5 m, aus dem Laserflug 2019 (Instituto Pereira Passos)",
+   "version": "LiDAR 2019, geholt 29.12.2026",
+   "lizenz": "CC BY 4.0",
+   "lizenz_url": "https://creativecommons.org/licenses/by/4.0/",
+   "nennung": "Instituto Pereira Passos, PCRJ, CC BY 4.0, modified"
+  },
+  {
+   "id": "hongkong",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "Hongkong: 5-m-Gelaendemodell und Hausumrisse mit Dachhoehe (Lands Department)",
+   "version": "Gelaende geholt 28.12.2026; Building, Stand 21.12.2026",
+   "lizenz": "DATA.GOV.HK und CSDI Terms of Use: kostenlos laden, vervielfaeltigen und weitergeben, auch kommerziell; Rohdaten nicht weiterverkaufen",
+   "lizenz_url": "https://data.gov.hk/en/terms-and-conditions",
+   "nennung": "Contains data provided by the Lands Department, The Government of the Hong Kong Special Administrative Region, from DATA.GOV.HK and the CSDI Portal; the Government owns the intellectual property rights in the data; modified"
+  },
+  {
+   "id": "mexiko",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "INEGI, Modelos Digitales de Elevacion: Terreno 5 m und 1,5 m, Superficie 1,5 m (Laser und Stereobilder)",
+   "version": "je Blatt 1:10.000 die beste Ausgabe von 2010 bis 2026, Verzeichnis vom 28.12.2026",
+   "lizenz": "Terminos de Libre Uso de la Informacion del INEGI: kopieren, veraendern, auch kommerziell nutzen; Quelle nennen, Aenderungen nennen",
+   "lizenz_url": "https://www.inegi.org.mx/inegi/terminos.html",
+   "nennung": "Fuente: INEGI, Modelos Digitales de Elevación de Alta Resolución, 2010-2026. Transformado por terceros; no es un producto oficial del INEGI"
+  },
+  {
+   "id": "england",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "LIDAR Composite Last Return DSM 2022, 2 m (Environment Agency)",
+   "version": "2022, geholt je Kasten beim Rechnen",
+   "lizenz": "Open Government Licence v3.0",
+   "lizenz_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "nennung": "© Environment Agency copyright and/or database right 2022. All rights reserved. Contains public sector information licensed under the Open Government Licence v3.0; modified"
+  },
+  {
+   "id": "norwegen",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "Hoydedata, Nasjonal hoydemodell, Digital overflatemodell (NHM DOM), 1 m (Kartverket)",
+   "version": "laufend, Verzeichnis vom 17.11.2026",
+   "lizenz": "CC BY 4.0",
+   "lizenz_url": "https://creativecommons.org/licenses/by/4.0/",
+   "nennung": "©Kartverket, CC BY 4.0, modified"
+  },
+  {
+   "id": "spanien",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "Modelo Digital de Superficies normalizado, clase edificacion (MDSnE2,5), PNOA-LiDAR 1. Abdeckung (IGN)",
+   "version": "Fluege 2008 bis 2015, geholt je Kasten beim Rechnen",
+   "lizenz": "CC BY 4.0",
+   "lizenz_url": "https://creativecommons.org/licenses/by/4.0/",
+   "nennung": "MDSnE2,5 2008-2015 CC BY 4.0 scne.es, modified"
+  },
+  {
+   "id": "kanada",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "High Resolution Digital Elevation Model Mosaic (HRDEM Mosaic), DSM 1 m, CanElevation Series (Natural Resources Canada)",
+   "version": "Verzeichnis vom 12.11.2026",
+   "lizenz": "Open Government Licence – Canada",
+   "lizenz_url": "https://open.canada.ca/en/open-government-licence-canada",
+   "nennung": "Contains information licensed under the Open Government Licence – Canada; modified"
+  },
+  {
+   "id": "neuseeland",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "New Zealand LiDAR 1m DSM (Toitu Te Whenua Land Information New Zealand)",
+   "version": "landesweites Mosaik, Stand 17.09.2026",
+   "lizenz": "CC BY 4.0",
+   "lizenz_url": "https://creativecommons.org/licenses/by/4.0/",
+   "nennung": "Sourced from the LINZ Data Service and licensed for reuse under CC BY 4.0; modified"
+  },
+  {
+   "id": "gem15",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "GEM-15, Global Elevation Model 15 m: Boden und Haushoehen aus Stereobildern von Satelliten (Google Research)",
+   "version": "v1.1.0, 2.12.2026",
+   "lizenz": "CC BY 4.0",
+   "lizenz_url": "https://developers.google.com/earth-engine/datasets/catalog/projects_climate-and-sustainability_assets_gem-15_v1_1",
+   "nennung": "This dataset is produced by Google (GEM-15 v1.1.0), CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, modified"
+  },
+  {
+   "id": "hrdtm5",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "HR-DTM-5m, 5m Resolution Digital Terrain Model for Italy (meist Laser)",
+   "version": "v1.3, 30.10.2026",
+   "lizenz": "CC BY 4.0",
+   "lizenz_url": "https://creativecommons.org/licenses/by/4.0/",
+   "nennung": "Panza, Muto, Rossi, Alvioli, Iovine, Marchesini (2026), HR-DTM-5m v1.3, doi.org/10.5281/zenodo.24009736, CC BY 4.0, veraendert"
+  },
+  {
+   "id": "lod2",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "Amtliche Gebaeudemodelle mit Dachformen (LoD2)",
+   "version": "je Teilquelle",
+   "lizenz": "je Teilquelle, siehe dach_teilquellen",
+   "lizenz_url": "https://creativecommons.org/licenses/by/4.0/",
+   "nennung": "Building models: see dach_teilquellen; modified (selection, coordinates)"
+  },
+  {
+   "id": "luftbild",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "Amtliche Luftbilder, an die Farbe von Sentinel-2 angeglichen",
+   "version": "je Teilquelle",
+   "lizenz": "je Teilquelle, siehe luft_teilquellen",
+   "lizenz_url": "https://versatiles.org/sources/",
+   "nennung": "Aerial imagery: see luft_teilquellen; modified (colour, shadows, vehicles)"
+  },
+  {
+   "id": "landmarks",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "landmarks (fertige Modelle beruehmter Bauwerke, Alex Wohlbruck und Mitwirkende)",
+   "version": "landmarks-9e89e7663ab61131b992, geholt 2026-12-28",
+   "lizenz": "CC0 1.0",
+   "lizenz_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "nennung": "keiner (CC0); freiwillig: Modelle aus „landmarks“ von Alex Wohlbruck und Mitwirkenden, landmarks.barrelman.dev"
+  },
+  {
+   "id": "openlandmarks",
+   "gruppe": "Karte, Höhen, Häuser, Pflanzen",
+   "name": "Open Landmarks (fertige Modelle beruehmter Bauwerke, vor allem Paris)",
+   "version": "preview-7bd48fe030ad21eb2280, geholt 2026-12-28",
+   "lizenz": "CC BY 4.0",
+   "lizenz_url": "https://creativecommons.org/licenses/by/4.0/",
+   "nennung": "Open Landmarks (open-landmarks.benmaps.fr), CC BY 4.0"
+  },
+  {
+   "id": "spaceeye",
+   "gruppe": "Luftbilder",
+   "name": "SpaceEye-T VVHR EO Open Data (Satrec Initiative)",
+   "version": "Aufnahmen 2025 und 2026, 0,25 m",
+   "lizenz": "CC BY 4.0",
+   "lizenz_url": "https://creativecommons.org/licenses/by/4.0/",
+   "nennung": "SpaceEye-T-derived data © 2025–2026 Satrec Initiative (Originally licensed under CC BY 4.0); modified"
+  },
+  {
+   "id": "raumstation",
+   "gruppe": "Luftbilder",
+   "name": "Fotos der Raumstation ISS (NASA)",
+   "version": "2001 bis 2026, 1,6 bis 5 m",
+   "lizenz": "gemeinfrei (US-Regierung, NASA)",
+   "lizenz_url": "https://eol.jsc.nasa.gov/",
+   "nennung": "Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center, https://eol.jsc.nasa.gov; modified"
+  },
+  {
+   "id": "linz",
+   "gruppe": "Luftbilder",
+   "name": "New Zealand Aerial Imagery (LINZ und Regionen)",
+   "version": "Befliegungen 2010 bis 2026, 0,05 bis 0,75 m",
+   "lizenz": "CC BY 4.0",
+   "lizenz_url": "https://creativecommons.org/licenses/by/4.0/",
+   "nennung": "Sourced from the LINZ Data Service and licensed by Toitū Te Whenua Land Information New Zealand and regional councils for re-use under the Creative Commons Attribution 4.0 International licence; modified"
+  },
+  {
+   "id": "swisstopo",
+   "gruppe": "Luftbilder",
+   "name": "SWISSIMAGE (swisstopo, Schweiz und Liechtenstein)",
+   "version": "0,1 m, laufend",
+   "lizenz": "Open Government Data, frei auch kommerziell",
+   "lizenz_url": "https://www.swisstopo.admin.ch/de/nutzungsbedingungen-kostenlose-geodaten-und-geodienste",
+   "nennung": "© swisstopo"
+  },
+  {
+   "id": "ign_fr",
+   "gruppe": "Luftbilder",
+   "name": "BD ORTHO (IGN, Frankreich)",
+   "version": "0,2 m, laufend",
+   "lizenz": "Licence Ouverte 2.0",
+   "lizenz_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+   "nennung": "IGN-F, BD ORTHO"
+  },
+  {
+   "id": "bev",
+   "gruppe": "Luftbilder",
+   "name": "Digitales Orthophoto (BEV, Oesterreich)",
+   "version": "0,2 m, Stichtag 27.06.2023",
+   "lizenz": "CC BY 4.0",
+   "lizenz_url": "https://creativecommons.org/licenses/by/4.0/",
+   "nennung": "Datenquelle: Bundesamt für Eich- und Vermessungswesen (BEV), CC BY 4.0, verändert"
+  },
+  {
+   "id": "cuzk",
+   "gruppe": "Luftbilder",
+   "name": "Ortofoto České republiky (ČÚZK)",
+   "version": "0,125 bis 0,2 m, laufend",
+   "lizenz": "CC BY 4.0",
+   "lizenz_url": "https://creativecommons.org/licenses/by/4.0/",
+   "nennung": "© ČÚZK, www.cuzk.cz, CC BY 4.0, modified"
+  },
+  {
+   "id": "maaruum",
+   "gruppe": "Luftbilder",
+   "name": "Ortofoto (Maa- ja Ruumiamet, Estland)",
+   "version": "laufend",
+   "lizenz": "Avaandmete litsents, frei auch kommerziell mit Quellenangabe",
+   "lizenz_url": "https://geoportaal.maaruum.ee/avaandmete-litsents",
+   "nennung": "Ortofoto, Maa- ja Ruumiamet (Republic of Estonia Land and Spatial Development Board)"
+  },
+  {
+   "id": "act_lu",
+   "gruppe": "Luftbilder",
+   "name": "Orthophotos officielles (ACT, Luxemburg)",
+   "version": "2025, 0,1 m",
+   "lizenz": "CC0 1.0",
+   "lizenz_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "nennung": "Administration du cadastre et de la topographie, Luxembourg"
+  },
+  {
+   "id": "gku_sk",
+   "gruppe": "Luftbilder",
+   "name": "Ortofotomozaika SR (GKÚ, NLC, Slowakei)",
+   "version": "2023 bis 2025, 0,15 m",
+   "lizenz": "CC BY 4.0",
+   "lizenz_url": "https://creativecommons.org/licenses/by/4.0/",
+   "nennung": "© GKÚ Bratislava, NLC, CC BY 4.0, modified"
+  },
+  {
+   "id": "lgia_lv",
+   "gruppe": "Luftbilder",
+   "name": "Ortofotokartes (LGIA, Lettland)",
+   "version": "Zyklus 6 und spaeter, 0,25 m",
+   "lizenz": "CC BY 4.0",
+   "lizenz_url": "https://creativecommons.org/licenses/by/4.0/",
+   "nennung": "Latvijas Ģeotelpiskās informācijas aģentūra (LGIA), CC BY 4.0, modified"
+  },
+  {
+   "id": "nls_fi",
+   "gruppe": "Luftbilder",
+   "name": "Ortokuvat (Maanmittauslaitos, Finnland)",
+   "version": "0,5 m, laufend",
+   "lizenz": "CC BY 4.0",
+   "lizenz_url": "https://creativecommons.org/licenses/by/4.0/",
+   "nennung": "Contains data from the National Land Survey of Finland, Orthophotos, 2026"
+  },
+  {
+   "id": "beeldmateriaal",
+   "gruppe": "Luftbilder",
+   "name": "Luchtfoto (Beeldmateriaal Nederland)",
+   "version": "0,08 bis 0,25 m, laufend",
+   "lizenz": "CC BY 4.0",
+   "lizenz_url": "https://creativecommons.org/licenses/by/4.0/",
+   "nennung": "opendata.beeldmateriaal.nl, CC BY 4.0, modified"
+  },
+  {
+   "id": "csdi_hk",
+   "gruppe": "Luftbilder",
+   "name": "Orthophoto (Lands Department, Hongkong)",
+   "version": "laufend",
+   "lizenz": "CSDI Portal Terms of Use, frei auch kommerziell",
+   "lizenz_url": "https://portal.csdi.gov.hk/csdi-webpage/doc/TNC",
+   "nennung": "The Government of the Hong Kong Special Administrative Region, Common Spatial Data Infrastructure (CSDI) Portal, https://portal.csdi.gov.hk"
+  },
+  {
+   "id": "lgb_bb",
+   "gruppe": "Luftbilder",
+   "name": "Digitale Orthophotos Brandenburg (LGB)",
+   "version": "0,2 m, laufend",
+   "lizenz": "dl-de/by-2-0",
+   "lizenz_url": "https://www.govdata.de/dl-de/by-2-0",
+   "nennung": "© GeoBasis-DE/LGB, dl-de/by-2-0, Daten geändert"
+  },
+  {
+   "id": "berlin",
+   "gruppe": "Luftbilder",
+   "name": "Digitale farbige TrueOrthophotos (Geoportal Berlin)",
+   "version": "0,2 m, laufend",
+   "lizenz": "dl-de/zero-2-0",
+   "lizenz_url": "https://www.govdata.de/dl-de/zero-2-0",
+   "nennung": "Geoportal Berlin"
+  },
+  {
+   "id": "laiv_mv",
+   "gruppe": "Luftbilder",
+   "name": "Digitale Orthophotos Mecklenburg-Vorpommern (LAiV)",
+   "version": "0,2 m, laufend",
+   "lizenz": "CC BY 4.0",
+   "lizenz_url": "https://creativecommons.org/licenses/by/4.0/",
+   "nennung": "© GeoBasis-DE/M-V 2026, CC BY 4.0, verändert"
+  },
+  {
+   "id": "hvbg_he",
+   "gruppe": "Luftbilder",
+   "name": "ATKIS DOP 20 (HVBG, Hessen)",
+   "version": "0,2 m, laufend",
+   "lizenz": "dl-de/zero-2-0",
+   "lizenz_url": "https://www.govdata.de/dl-de/zero-2-0",
+   "nennung": "Hessische Verwaltung für Bodenmanagement und Geoinformation"
+  },
+  {
+   "id": "geosn_sn",
+   "gruppe": "Luftbilder",
+   "name": "Digitale Orthophotos Sachsen (GeoSN)",
+   "version": "0,2 m, laufend",
+   "lizenz": "dl-de/by-2-0",
+   "lizenz_url": "https://www.govdata.de/dl-de/by-2-0",
+   "nennung": "Geodaten Sachsen (GeoSN), dl-de/by-2-0, Daten geändert"
+  },
+  {
+   "id": "geobasis_nw",
+   "gruppe": "Luftbilder",
+   "name": "Digitale Orthophotos Nordrhein-Westfalen (Geobasis NRW)",
+   "version": "0,1 m, laufend",
+   "lizenz": "dl-de/zero-2-0",
+   "lizenz_url": "https://www.govdata.de/dl-de/zero-2-0",
+   "nennung": "Geobasis NRW"
+  },
+  {
+   "id": "lvermgeo_rp",
+   "gruppe": "Luftbilder",
+   "name": "Digitale Orthophotos Rheinland-Pfalz (LVermGeoRP)",
+   "version": "0,2 m, laufend",
+   "lizenz": "dl-de/by-2-0",
+   "lizenz_url": "https://www.govdata.de/dl-de/by-2-0",
+   "nennung": "©GeoBasis-DE / LVermGeoRP 2026, dl-de/by-2-0, www.lvermgeo.rlp.de [Daten bearbeitet]"
+  },
+  {
+   "id": "lvermgeo_st",
+   "gruppe": "Luftbilder",
+   "name": "Digitale Orthophotos Sachsen-Anhalt (LVermGeo LSA)",
+   "version": "0,2 m, laufend",
+   "lizenz": "dl-de/by-2-0",
+   "lizenz_url": "https://www.govdata.de/dl-de/by-2-0",
+   "nennung": "© GeoBasis-DE / LVermGeo LSA, dl-de/by-2-0, Daten geändert"
+  },
+  {
+   "id": "lgl_bw",
+   "gruppe": "Luftbilder",
+   "name": "Digitale Orthophotos Baden-Württemberg (LGL)",
+   "version": "0,2 m, laufend",
+   "lizenz": "dl-de/by-2-0",
+   "lizenz_url": "https://www.govdata.de/dl-de/by-2-0",
+   "nennung": "Datengrundlage: LGL, www.lgl-bw.de, dl-de/by-2-0, Daten geändert"
+  },
+  {
+   "id": "lgi_hb",
+   "gruppe": "Luftbilder",
+   "name": "Digitale Orthophotos Bremen (Landesamt GeoInformation Bremen)",
+   "version": "laufend",
+   "lizenz": "CC BY 4.0",
+   "lizenz_url": "https://creativecommons.org/licenses/by/4.0/",
+   "nennung": "Landesamt GeoInformation Bremen, CC BY 4.0, verändert"
+  },
+  {
+   "id": "bvv_by",
+   "gruppe": "Luftbilder",
+   "name": "Digitales Orthophoto (Bayerische Vermessungsverwaltung)",
+   "version": "0,2 und 0,4 m, laufend",
+   "lizenz": "CC BY 4.0",
+   "lizenz_url": "https://creativecommons.org/licenses/by/4.0/",
+   "nennung": "Datenquelle: Bayerische Vermessungsverwaltung – www.geodaten.bayern.de, CC BY 4.0, verändert"
+  },
+  {
+   "id": "lgln_ni",
+   "gruppe": "Luftbilder",
+   "name": "Digitale Orthophotos Niedersachsen (LGLN)",
+   "version": "0,2 m, laufend",
+   "lizenz": "CC BY 4.0",
+   "lizenz_url": "https://creativecommons.org/licenses/by/4.0/",
+   "nennung": "© GeoBasis-DE/LGLN 2026, Daten geändert, CC BY 4.0"
+  },
+  {
+   "id": "tlbg_th",
+   "gruppe": "Luftbilder",
+   "name": "Digitale Orthophotos Thüringen (TLBG)",
+   "version": "0,2 m, alle zwei Jahre",
+   "lizenz": "CC BY 4.0",
+   "lizenz_url": "https://creativecommons.org/licenses/by/4.0/",
+   "nennung": "© GDI-Th, CC BY 4.0, verändert"
+  },
+  {
+   "id": "agea_it",
+   "gruppe": "Luftbilder",
+   "name": "Ortofoto AgEA (Italien, Mosaik von MindEarth)",
+   "version": "Fluege 2022 bis 2024, 0,2 m",
+   "lizenz": "CC BY 4.0",
+   "lizenz_url": "https://creativecommons.org/licenses/by/4.0/",
+   "nennung": "© AGEA, Agenzia per le Erogazioni in Agricoltura, CC BY 4.0, modificato"
+  },
+  {
+   "id": "ngi_be",
+   "gruppe": "Luftbilder",
+   "name": "Orthophoto (NGI/IGN, Belgien)",
+   "version": "jaehrlich",
+   "lizenz": "CC BY 4.0",
+   "lizenz_url": "https://creativecommons.org/licenses/by/4.0/",
+   "nennung": "© National Geographic Institute (NGI/IGN) Belgium, CC BY 4.0, modified"
+  },
+  {
+   "id": "geodanmark",
+   "gruppe": "Luftbilder",
+   "name": "Forårsbilleder Ortofoto (GeoDanmark, Klimadatastyrelsen)",
+   "version": "jaehrlich im Fruehjahr",
+   "lizenz": "CC BY 4.0",
+   "lizenz_url": "https://creativecommons.org/licenses/by/4.0/",
+   "nennung": "GeoDanmark og Klimadatastyrelsen, Forårsbilleder Ortofoto, Dataforsyningen.dk, CC BY 4.0, modified"
+  },
+  {
+   "id": "dgt_pt",
+   "gruppe": "Luftbilder",
+   "name": "Ortofotos 25 cm (DGT, Portugal)",
+   "version": "2025, 0,25 m",
+   "lizenz": "CC BY 4.0",
+   "lizenz_url": "https://creativecommons.org/licenses/by/4.0/",
+   "nennung": "Fonte: Direção-Geral do Território (DGT), CC BY 4.0, modificado"
+  },
+  {
+   "id": "pnoa",
+   "gruppe": "Luftbilder",
+   "name": "PNOA maxima actualidad (IGN, Spanien)",
+   "version": "0,15 bis 0,25 m, laufend",
+   "lizenz": "CC BY 4.0",
+   "lizenz_url": "https://creativecommons.org/licenses/by/4.0/",
+   "nennung": "Obra derivada de PNOA CC-BY 4.0 scne.es"
+  },
+  {
+   "id": "gugik",
+   "gruppe": "Luftbilder",
+   "name": "Ortofotomapa (GUGiK, Polen)",
+   "version": "0,05 bis 0,25 m, laufend",
+   "lizenz": "frei fuer jeden Zweck (Prawo geodezyjne i kartograficzne)",
+   "lizenz_url": "https://www.geoportal.gov.pl/",
+   "nennung": "Główny Urząd Geodezji i Kartografii (GUGiK), www.geoportal.gov.pl"
+  },
+  {
+   "id": "naip",
+   "gruppe": "Luftbilder",
+   "name": "NAIP Orthoimagery (USDA, USGS The National Map)",
+   "version": "0,3 bis 1 m, alle zwei bis drei Jahre",
+   "lizenz": "gemeinfrei (public domain)",
+   "lizenz_url": "https://www.usgs.gov/faqs/are-there-any-costs-or-restrictions-usage-data-downloaded-national-map",
+   "nennung": "Data available from U.S. Geological Survey, National Geospatial Program. USDA, USGS, The National Map: Orthoimagery"
+  }
+ ]
+}
