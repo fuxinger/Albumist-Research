@@ -1,0 +1,1976 @@
+{
+ "schema": "albumist-merkmale/1",
+ "stand": "2026-12-30",
+ "eintraege": [
+  {
+   "id": "us-new-york-taxi-taxi",
+   "gebiet": {
+    "stufe": "ort",
+    "land": "US",
+    "name": "New York",
+    "wikidata": "Q60",
+    "kreis": [
+     -73.97,
+     40.75,
+     10500
+    ]
+   },
+   "art": "verkehr.taxi",
+   "werte": [
+    {
+     "form": "Straßentaxi",
+     "farbe": "#F6C523",
+     "farbe_von": "geschaetzt",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "verkehr",
+    "klasse": "einige",
+    "wo": "fahrbahn"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "NYC Taxi & Limousine Commission",
+     "adresse": "https://www.nyc.gov/site/tlc/passengers/your-ride.page",
+     "gelesen": "2026-12-30",
+     "sagt": "Straßenfahrten mit den gelben Wagen sind stadtweit vorgesehen.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Gelbe Taxis nehmen im gesamten Stadtgebiet Fahrgäste am Straßenrand auf."
+  },
+  {
+   "id": "us-new-york-kiosk-zeitung",
+   "gebiet": {
+    "stufe": "ort",
+    "land": "US",
+    "name": "New York",
+    "wikidata": "Q60",
+    "kreis": [
+     -73.97,
+     40.75,
+     10500
+    ]
+   },
+   "art": "strasse.kiosk",
+   "werte": [
+    {
+     "form": "Zeitungskiosk",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "km_strasse",
+    "klasse": "wenige",
+    "wo": "gehweg"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "NYC Department of Transportation",
+     "adresse": "https://www.nyc.gov/html/dot/html/infrastructure/streetfurniture.shtml",
+     "gelesen": "2026-12-30",
+     "sagt": "Das Verkehrsamt beschreibt Verkaufsstände für kleine Waren auf dem Bürgersteig.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Auf den Gehwegen stehen Kioske für Zeitungen und kleine Waren."
+  },
+  {
+   "id": "us-new-york-wartehalle-bus",
+   "gebiet": {
+    "stufe": "ort",
+    "land": "US",
+    "name": "New York",
+    "wikidata": "Q60",
+    "kreis": [
+     -73.97,
+     40.75,
+     10500
+    ]
+   },
+   "art": "neu.wartehalle",
+   "werte": [
+    {
+     "form": "überdachter Unterstand mit Bank",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "km_strasse",
+    "klasse": "einige",
+    "wo": "gehweg"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "NYC Department of Transportation",
+     "adresse": "https://www.nyc.gov/html/dot/html/infrastructure/streetfurniture.shtml",
+     "gelesen": "2026-12-30",
+     "sagt": "Unterstände an Bushaltestellen verbinden Sitzplätze mit Schutz vor dem Wetter.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "An Bushaltestellen stehen Wartehäuschen mit Sitzbank und Wetterschutz."
+  },
+  {
+   "id": "us-new-york-freitreppe-stoop",
+   "gebiet": {
+    "stufe": "ort",
+    "land": "US",
+    "name": "New York",
+    "wikidata": "Q60",
+    "kreis": [
+     -73.97,
+     40.75,
+     10500
+    ]
+   },
+   "art": "neu.freitreppe",
+   "werte": [
+    {
+     "form": "Außentreppe mit Eisengeländer",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "einige",
+    "wo": "gehweg"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "NYC Landmarks Preservation Commission · Rowhouse Manual",
+     "adresse": "https://www.nyc.gov/assets/lpc/downloads/pdf/lp_rhmanual.pdf#page=5",
+     "gelesen": "2026-12-30",
+     "sagt": "Der Leitfaden zeigt mehrere Varianten erhöhter Eingänge mit eisernen Handläufen.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Bei alten Reihenhäusern führt eine Treppe mit eisernem Geländer zur Haustür hinauf."
+  },
+  {
+   "id": "us-new-york-reihenhaus-schmal",
+   "gebiet": {
+    "stufe": "ort",
+    "land": "US",
+    "name": "New York",
+    "wikidata": "Q60",
+    "kreis": [
+     -73.97,
+     40.75,
+     10500
+    ]
+   },
+   "art": "neu.reihenhaus",
+   "werte": [
+    {
+     "form": "schmale Reihenhausfront mit drei bis fünf Geschossen",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "einige",
+    "wo": "wand"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "NYC Landmarks Preservation Commission · Rowhouse Manual",
+     "adresse": "https://www.nyc.gov/assets/lpc/downloads/pdf/lp_rhmanual.pdf#page=5",
+     "gelesen": "2026-12-30",
+     "sagt": "Das Denkmalamt beschreibt die für New York charakteristischen schmalen, drei- bis fünfgeschossigen Wohnhäuser.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Schmale Reihenhäuser mit drei bis fünf Geschossen bilden zusammenhängende Häuserzeilen."
+  },
+  {
+   "id": "it-venedig-gracht-kanaele",
+   "gebiet": {
+    "stufe": "ort",
+    "land": "IT",
+    "name": "Venedig",
+    "wikidata": "Q641",
+    "kreis": [
+     12.335,
+     45.436,
+     2100
+    ]
+   },
+   "art": "wasser.gracht",
+   "werte": [
+    {
+     "form": "verzweigter Stadtkanal",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "km2",
+    "klasse": "viele",
+    "wo": "wasser"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Comune di Venezia · Struttura territoriale",
+     "adresse": "https://www.comune.venezia.it/sites/default/files/flex/files/9/3/9/D.a9c951212cadf722c78e/PCE_Parte_Prima_Analisi_generale.pdf#page=82",
+     "gelesen": "2026-12-30",
+     "sagt": "Das Stadtprofil nennt die durch Kanäle gegliederte Inselgruppe im Zentrum.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Ein enges Netz von Kanälen teilt den historischen Stadtkern in kleine Inseln."
+  },
+  {
+   "id": "it-venedig-kanalbruecke-bruecken",
+   "gebiet": {
+    "stufe": "ort",
+    "land": "IT",
+    "name": "Venedig",
+    "wikidata": "Q641",
+    "kreis": [
+     12.335,
+     45.436,
+     2100
+    ]
+   },
+   "art": "neu.kanalbruecke",
+   "werte": [
+    {
+     "form": "kurzer Übergang über einen Kanal",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "km_ufer",
+    "klasse": "viele",
+    "wo": "wasser"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Comune di Venezia · Struttura territoriale",
+     "adresse": "https://www.comune.venezia.it/sites/default/files/flex/files/9/3/9/D.a9c951212cadf722c78e/PCE_Parte_Prima_Analisi_generale.pdf#page=82",
+     "gelesen": "2026-12-30",
+     "sagt": "Die Stadt beschreibt Brücken als Verbindungen zwischen den Inseln.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Zahlreiche kurze Brücken verbinden die Inseln der Altstadt."
+  },
+  {
+   "id": "it-venedig-boot-fahrgastgondel",
+   "gebiet": {
+    "stufe": "ort",
+    "land": "IT",
+    "name": "Venedig",
+    "wikidata": "Q641",
+    "kreis": [
+     12.335,
+     45.436,
+     2100
+    ]
+   },
+   "art": "wasser.boot",
+   "werte": [
+    {
+     "form": "Gondel",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "km_ufer",
+    "klasse": "einige",
+    "wo": "wasser"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Comune di Venezia · Struttura territoriale",
+     "adresse": "https://www.comune.venezia.it/sites/default/files/flex/files/9/3/9/D.a9c951212cadf722c78e/PCE_Parte_Prima_Analisi_generale.pdf#page=82",
+     "gelesen": "2026-12-30",
+     "sagt": "Die Gondel gehört zu den Fahrzeugen des Personenverkehrs auf dem Wasser.",
+     "lizenz": "Tatsache"
+    },
+    {
+     "quelle": "Comune di Venezia · Servizio Gondola",
+     "adresse": "https://www.comune.venezia.it/it/content/servizio-gondola",
+     "gelesen": "2026-12-30",
+     "sagt": "Die Stadt veröffentlicht die Anleger und Tarife für Gondelfahrten.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Gondeln liegen für Rundfahrten an festen Anlegern bereit."
+  },
+  {
+   "id": "it-venedig-faehre-vaporetto",
+   "gebiet": {
+    "stufe": "ort",
+    "land": "IT",
+    "name": "Venedig",
+    "wikidata": "Q641",
+    "kreis": [
+     12.335,
+     45.436,
+     2100
+    ]
+   },
+   "art": "wasser.faehre",
+   "werte": [
+    {
+     "form": "Wasserbus",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "km_ufer",
+    "klasse": "einige",
+    "wo": "wasser"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Comune di Venezia · Struttura territoriale",
+     "adresse": "https://www.comune.venezia.it/sites/default/files/flex/files/9/3/9/D.a9c951212cadf722c78e/PCE_Parte_Prima_Analisi_generale.pdf#page=82",
+     "gelesen": "2026-12-30",
+     "sagt": "Vaporetti dienen in der historischen Stadt dem Personentransport.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Vaporetti bringen Fahrgäste auf dem Wasser durch die Stadt."
+  },
+  {
+   "id": "it-venedig-lastkahn-fracht",
+   "gebiet": {
+    "stufe": "ort",
+    "land": "IT",
+    "name": "Venedig",
+    "wikidata": "Q641",
+    "kreis": [
+     12.335,
+     45.436,
+     2100
+    ]
+   },
+   "art": "neu.lastkahn",
+   "werte": [
+    {
+     "form": "Frachtkahn",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "km_ufer",
+    "klasse": "wenige",
+    "wo": "wasser"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Comune di Venezia · Struttura territoriale",
+     "adresse": "https://www.comune.venezia.it/sites/default/files/flex/files/9/3/9/D.a9c951212cadf722c78e/PCE_Parte_Prima_Analisi_generale.pdf#page=82",
+     "gelesen": "2026-12-30",
+     "sagt": "Für den Warentransport nennt die Stadt Boote und größere Kähne.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Auch Lastkähne transportieren Güter durch die Stadt."
+  },
+  {
+   "id": "gb-london-bus-doppeldecker",
+   "gebiet": {
+    "stufe": "ort",
+    "land": "GB",
+    "name": "London",
+    "wikidata": "Q84",
+    "kreis": [
+     -0.123,
+     51.507,
+     7800
+    ]
+   },
+   "art": "verkehr.bus",
+   "werte": [
+    {
+     "form": "Doppeldecker",
+     "farbe": "#D4272C",
+     "farbe_von": "geschaetzt",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "verkehr",
+    "klasse": "wenige",
+    "wo": "fahrbahn"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Visit London",
+     "adresse": "https://www.visitlondon.com/de/reiseinformationen/transport/londoner-busse",
+     "gelesen": "2026-12-30",
+     "sagt": "Die Tourismusstelle beschreibt den roten Bus und den Doppeldecker als Londoner Erkennungsmerkmale.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Auf Londons Straßen fahren rote Linienbusse mit zwei Decks."
+  },
+  {
+   "id": "gb-london-taxi-cab",
+   "gebiet": {
+    "stufe": "ort",
+    "land": "GB",
+    "name": "London",
+    "wikidata": "Q84",
+    "kreis": [
+     -0.123,
+     51.507,
+     7800
+    ]
+   },
+   "art": "verkehr.taxi",
+   "werte": [
+    {
+     "form": "Black Cab",
+     "farbe": "#242426",
+     "farbe_von": "geschaetzt",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "verkehr",
+    "klasse": "einige",
+    "wo": "fahrbahn"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Visit London",
+     "adresse": "https://www.visitlondon.com/traveller-information/getting-around-london/london-taxis",
+     "gelesen": "2026-12-30",
+     "sagt": "Das gelbe Licht zeigt an, dass ein schwarzes Taxi frei ist.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Schwarze Taxis tragen bei Verfügbarkeit ein gelb leuchtendes Dachzeichen."
+  },
+  {
+   "id": "gb-london-telefonzelle-zelle",
+   "gebiet": {
+    "stufe": "ort",
+    "land": "GB",
+    "name": "London",
+    "wikidata": "Q84",
+    "kreis": [
+     -0.123,
+     51.507,
+     7800
+    ]
+   },
+   "art": "strasse.telefonzelle",
+   "werte": [
+    {
+     "form": "historische Telefonzelle",
+     "farbe": "#BF282D",
+     "farbe_von": "geschaetzt",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "km_strasse",
+    "klasse": "wenige",
+    "wo": "gehweg"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Visit London",
+     "adresse": "https://www.visitlondon.com/blog/facts-about-london",
+     "gelesen": "2026-12-30",
+     "sagt": "Die auffällige rote Lackierung kennzeichnet Londons historische Telefonhäuschen.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Einzelne leuchtend rote Telefonzellen sind im Straßenbild erhalten."
+  },
+  {
+   "id": "gb-london-faehre-themse",
+   "gebiet": {
+    "stufe": "ort",
+    "land": "GB",
+    "name": "London",
+    "wikidata": "Q84",
+    "kreis": [
+     -0.123,
+     51.507,
+     7800
+    ]
+   },
+   "art": "wasser.faehre",
+   "werte": [
+    {
+     "form": "Flussbus auf der Themse",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "km_ufer",
+    "klasse": "wenige",
+    "wo": "wasser"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Transport for London",
+     "adresse": "https://tfl.gov.uk/help-with-travel/ways-to-travel/about-river-bus?intcmp=1516",
+     "gelesen": "2026-12-30",
+     "sagt": "Die Flusslinien verbinden Anleger zwischen Putney und Barking Riverside.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Auf der Themse verkehren Linienboote zwischen den Anlegestellen."
+  },
+  {
+   "id": "gb-london-fahrrad-mietrad",
+   "gebiet": {
+    "stufe": "ort",
+    "land": "GB",
+    "name": "London",
+    "wikidata": "Q84",
+    "kreis": [
+     -0.123,
+     51.507,
+     7800
+    ]
+   },
+   "art": "verkehr.fahrrad",
+   "werte": [
+    {
+     "form": "Leihfahrräder an Dockingstation",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "km_strasse",
+    "klasse": "einige",
+    "wo": "gehweg"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Transport for London",
+     "adresse": "https://visitorshop.tfl.gov.uk/pages/getting-around-london",
+     "gelesen": "2026-12-30",
+     "sagt": "Der Verkehrsbetrieb zeigt die Flotte an festen Ausleihstationen.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "An den Mietstationen stehen Fahrräder in Reihen nebeneinander."
+  },
+  {
+   "id": "pt-lissabon-strassenbahn-eletrico",
+   "gebiet": {
+    "stufe": "ort",
+    "land": "PT",
+    "name": "Lissabon",
+    "wikidata": "Q597",
+    "kreis": [
+     -9.141,
+     38.72,
+     3500
+    ]
+   },
+   "art": "verkehr.strassenbahn",
+   "werte": [
+    {
+     "form": "kleiner Straßenbahnwagen",
+     "farbe": "#E7B626",
+     "farbe_von": "geschaetzt",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "km_strasse",
+    "klasse": "wenige",
+    "wo": "fahrbahn"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Turismo de Lisboa",
+     "adresse": "https://www.visitlisboa.com/en/places/no-28-tram",
+     "gelesen": "2026-12-30",
+     "sagt": "Die Tourismusstelle beschreibt kleine gelbe Wagen auf den Straßen durch die historischen Viertel.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Kleine gelbe Straßenbahnen fahren auf Gleisen durch die alten Viertel."
+  },
+  {
+   "id": "pt-lissabon-belag-calcada",
+   "gebiet": {
+    "stufe": "ort",
+    "land": "PT",
+    "name": "Lissabon",
+    "wikidata": "Q597",
+    "kreis": [
+     -9.141,
+     38.72,
+     3500
+    ]
+   },
+   "art": "strasse.belag",
+   "werte": [
+    {
+     "form": "Kalksteinwürfel in geschwungenen Mustern",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "km_strasse",
+    "klasse": "viele",
+    "wo": "gehweg"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Turismo de Lisboa",
+     "adresse": "https://www.visitlisboa.com/en/places/calcada-portuguesa",
+     "gelesen": "2026-12-30",
+     "sagt": "Man setzt würfelförmigen Kalkstein zu Ornamenten, etwa zu Wellenmustern.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Handgesetzte Kalksteinwürfel bilden auf Gehwegen geometrische Muster und Wellen."
+  },
+  {
+   "id": "pt-lissabon-stoff-azulejo",
+   "gebiet": {
+    "stufe": "ort",
+    "land": "PT",
+    "name": "Lissabon",
+    "wikidata": "Q597",
+    "kreis": [
+     -9.141,
+     38.72,
+     3500
+    ]
+   },
+   "art": "wand.stoff",
+   "werte": [
+    {
+     "stoff": "fliesen",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "einige",
+    "wo": "wand"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Turismo de Lisboa",
+     "adresse": "https://www.visitlisboa.com/en/places/lisbon-s-azulejos",
+     "gelesen": "2026-12-30",
+     "sagt": "Der Stadtrundgang verweist auf zahlreiche von der Straße sichtbare Fliesenfassaden.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "An vielen Straßen sind Hausfronten mit Keramikfliesen verkleidet."
+  },
+  {
+   "id": "pt-lissabon-alfama-pflanze-blumenkasten",
+   "gebiet": {
+    "stufe": "viertel",
+    "land": "PT",
+    "name": "Alfama (Lissabon)",
+    "wikidata": "Q985517",
+    "kreis": [
+     -9.1296,
+     38.7117,
+     350
+    ]
+   },
+   "art": "land.pflanze",
+   "werte": [
+    {
+     "form": "Blumenkasten über der Gasse",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "einige",
+    "wo": "wand",
+    "nur": {
+     "gegend": "alter_ortskern"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Turismo de Lisboa",
+     "adresse": "https://www.visitlisboa.com/en/places/alfama",
+     "gelesen": "2026-12-30",
+     "sagt": "Der Rundgang durch Alfama beschreibt Blumenkästen über dem Straßenraum.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Über den engen Gassen der Alfama hängen bepflanzte Kästen."
+  },
+  {
+   "id": "pt-lissabon-faehre-tejo",
+   "gebiet": {
+    "stufe": "ort",
+    "land": "PT",
+    "name": "Lissabon",
+    "wikidata": "Q597",
+    "kreis": [
+     -9.141,
+     38.72,
+     3500
+    ]
+   },
+   "art": "wasser.faehre",
+   "werte": [
+    {
+     "form": "traditioneller Cacilheiro",
+     "farbe": "#EB7527",
+     "farbe_von": "geschaetzt",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "km_ufer",
+    "klasse": "wenige",
+    "wo": "wasser"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Turismo de Lisboa",
+     "adresse": "https://www.visitlisboa.com/en/places/cais-do-sodre-cacilhas-by-cacilheiro",
+     "gelesen": "2026-12-30",
+     "sagt": "Die Tourismusstelle nennt das kräftige Orange der Cacilheiros auf der Fahrt nach Cacilhas.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Auf der Verbindung über den Tejo nach Cacilhas fällt die orange Lackierung der traditionellen Fähren auf."
+  },
+  {
+   "id": "nl-amsterdam-ziergiebel-giebel",
+   "gebiet": {
+    "stufe": "ort",
+    "land": "NL",
+    "name": "Amsterdam",
+    "wikidata": "Q727",
+    "kreis": [
+     4.892,
+     52.369,
+     1550
+    ]
+   },
+   "art": "neu.ziergiebel",
+   "werte": [
+    {
+     "form": "verzierter Giebel zur Gracht",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "viele",
+    "wo": "wand"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "I amsterdam",
+     "adresse": "https://www.iamsterdam.com/en/see-and-do/attractions-and-sights/amsterdams-architectural-style",
+     "gelesen": "2026-12-30",
+     "sagt": "Der historische Grachtengürtel ist für aufwendig geschmückte Giebelfronten bekannt.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Die Häuser am Grachtengürtel zeigen der Wasserseite reich verzierte Giebel."
+  },
+  {
+   "id": "nl-amsterdam-giebelstein-stein",
+   "gebiet": {
+    "stufe": "ort",
+    "land": "NL",
+    "name": "Amsterdam",
+    "wikidata": "Q727",
+    "kreis": [
+     4.892,
+     52.369,
+     1550
+    ]
+   },
+   "art": "neu.giebelstein",
+   "werte": [
+    {
+     "form": "eingelassener Fassadenstein",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "einige",
+    "wo": "wand"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "I amsterdam",
+     "adresse": "https://www.iamsterdam.com/en/explore/neighbourhoods/centrum/things-to-do",
+     "gelesen": "2026-12-30",
+     "sagt": "Zum Fassadenschmuck der Grachtenhäuser gehören Giebelsteine.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "In den Fassaden einzelner Grachtenhäuser sind Schmucksteine eingelassen."
+  },
+  {
+   "id": "nl-amsterdam-fahrrad-radweg",
+   "gebiet": {
+    "stufe": "ort",
+    "land": "NL",
+    "name": "Amsterdam",
+    "wikidata": "Q727",
+    "kreis": [
+     4.892,
+     52.369,
+     1550
+    ]
+   },
+   "art": "verkehr.fahrrad",
+   "werte": [
+    {
+     "form": "Fahrrad auf Radweg",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "km_strasse",
+    "klasse": "viele",
+    "wo": "fahrbahn"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "I amsterdam",
+     "adresse": "https://www.iamsterdam.com/en/travel-stay/getting-around/cycling-in-amsterdam",
+     "gelesen": "2026-12-30",
+     "sagt": "Amsterdam hat ein dichtes Netz von Wegen für den Radverkehr.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Radwege durchziehen die Stadt und führen Fahrräder entlang der Straßen."
+  },
+  {
+   "id": "nl-amsterdam-gracht-grachten",
+   "gebiet": {
+    "stufe": "ort",
+    "land": "NL",
+    "name": "Amsterdam",
+    "wikidata": "Q727",
+    "kreis": [
+     4.892,
+     52.369,
+     1550
+    ]
+   },
+   "art": "wasser.gracht",
+   "werte": [
+    {
+     "form": "vernetzter Kanal",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "km2",
+    "klasse": "viele",
+    "wo": "wasser"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "I amsterdam",
+     "adresse": "https://www.iamsterdam.com/en/see-and-do/attractions-and-sights/bridges-of-amsterdam",
+     "gelesen": "2026-12-30",
+     "sagt": "Die Stadtbeschreibung hebt die vielen sich kreuzenden Kanäle hervor.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Die Grachten durchziehen das Zentrum als miteinander verbundenes Netz."
+  },
+  {
+   "id": "nl-amsterdam-faehre-ij",
+   "gebiet": {
+    "stufe": "ort",
+    "land": "NL",
+    "name": "Amsterdam",
+    "wikidata": "Q727",
+    "kreis": [
+     4.905,
+     52.384,
+     1100
+    ]
+   },
+   "art": "wasser.faehre",
+   "werte": [
+    {
+     "form": "blau-weiße Personenfähre",
+     "farbe": "#427FAC",
+     "farbe_von": "geschaetzt",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "km_ufer",
+    "klasse": "einige",
+    "wo": "wasser"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "I amsterdam",
+     "adresse": "https://www.iamsterdam.com/en/travel-stay/getting-around/ferry",
+     "gelesen": "2026-12-30",
+     "sagt": "Die Fähren hinter dem Hauptbahnhof sind durch ihre blau-weiße Lackierung erkennbar.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Blau-weiße Fähren queren das IJ nördlich des Hauptbahnhofs."
+  },
+  {
+   "id": "ma-chefchaouen-medina-farbe-indigo",
+   "gebiet": {
+    "stufe": "viertel",
+    "land": "MA",
+    "name": "Chefchaouen, Altstadt",
+    "wikidata": "Q676778",
+    "kreis": [
+     -5.262,
+     35.169,
+     420
+    ]
+   },
+   "art": "wand.farbe",
+   "werte": [
+    {
+     "form": "blau getünchte Fassade",
+     "farbe": "#7DA8D7",
+     "farbe_von": "geschaetzt",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "viele",
+    "wo": "wand",
+    "nur": {
+     "gegend": "alter_ortskern"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Office National Marocain du Tourisme",
+     "adresse": "https://www.visitmorocco.com/en/travel/chefchaouen",
+     "gelesen": "2026-12-30",
+     "sagt": "Die Tourismusstelle nennt den blauen Anstrich der Häuser als besonderes Merkmal.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "In der Medina prägen blau getünchte Häuser das Straßenbild."
+  },
+  {
+   "id": "ma-chefchaouen-medina-belag-kiesel",
+   "gebiet": {
+    "stufe": "viertel",
+    "land": "MA",
+    "name": "Chefchaouen, Altstadt",
+    "wikidata": "Q676778",
+    "kreis": [
+     -5.262,
+     35.169,
+     420
+    ]
+   },
+   "art": "strasse.belag",
+   "werte": [
+    {
+     "form": "Kieselpflaster",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "km_strasse",
+    "klasse": "viele",
+    "wo": "gehweg",
+    "nur": {
+     "gegend": "alter_ortskern"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Office National Marocain du Tourisme",
+     "adresse": "https://www.visitmorocco.com/sites/default/files/atoms/files/Brochure%20Maroc%20G%C2%82n%C2%82ral%20GER%20WEB.pdf#page=8",
+     "gelesen": "2026-12-30",
+     "sagt": "Die Stadtbeschreibung nennt Kiesel als Belag der Altstadtwege.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Kieselsteine pflastern gewundene Gassen am Hang."
+  },
+  {
+   "id": "ma-chefchaouen-medina-pflanze-obstbaum",
+   "gebiet": {
+    "stufe": "viertel",
+    "land": "MA",
+    "name": "Chefchaouen, Altstadt",
+    "wikidata": "Q676778",
+    "kreis": [
+     -5.262,
+     35.169,
+     420
+    ]
+   },
+   "art": "land.pflanze",
+   "werte": [
+    {
+     "form": "Obstbaum im Innenhof",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "einige",
+    "wo": "hof",
+    "nur": {
+     "gegend": "alter_ortskern"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Office National Marocain du Tourisme",
+     "adresse": "https://www.visitmorocco.com/sites/default/files/atoms/files/Brochure%20Maroc%20G%C2%82n%C2%82ral%20GER%20WEB.pdf#page=8",
+     "gelesen": "2026-12-30",
+     "sagt": "Die Broschüre beschreibt Obstbäume in andalusisch geprägten Höfen.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "In schattigen Innenhöfen stehen Obstbäume."
+  },
+  {
+   "id": "ma-chefchaouen-medina-ladenfront-laden",
+   "gebiet": {
+    "stufe": "viertel",
+    "land": "MA",
+    "name": "Chefchaouen, Altstadt",
+    "wikidata": "Q676778",
+    "kreis": [
+     -5.262,
+     35.169,
+     420
+    ]
+   },
+   "art": "neu.ladenfront",
+   "werte": [
+    {
+     "form": "kleine farbige Ladenfront",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "km_strasse",
+    "klasse": "einige",
+    "wo": "wand",
+    "nur": {
+     "gegend": "alter_ortskern"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Office National Marocain du Tourisme",
+     "adresse": "https://www.visitmorocco.com/sites/default/files/atoms/files/Brochure%20Maroc%20G%C2%82n%C2%82ral%20GER%20WEB.pdf#page=8",
+     "gelesen": "2026-12-30",
+     "sagt": "Die Händlerzeilen der Medina bestehen aus kleinen, farbigen Geschäften.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Kleine bunte Geschäfte säumen die Gassen der Altstadt."
+  },
+  {
+   "id": "ma-chefchaouen-medina-hanggasse-gasse",
+   "gebiet": {
+    "stufe": "viertel",
+    "land": "MA",
+    "name": "Chefchaouen, Altstadt",
+    "wikidata": "Q676778",
+    "kreis": [
+     -5.262,
+     35.169,
+     420
+    ]
+   },
+   "art": "neu.hanggasse",
+   "werte": [
+    {
+     "form": "gewundene enge Gasse am Hang",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "km2",
+    "klasse": "viele",
+    "wo": "gehweg",
+    "nur": {
+     "gegend": "alter_ortskern"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Office National Marocain du Tourisme",
+     "adresse": "https://www.visitmorocco.com/en/travel/chefchaouen/medina",
+     "gelesen": "2026-12-30",
+     "sagt": "Die Medina wird als Geflecht gekrümmter, schmaler Straßen in Hanglage beschrieben.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Schmale Gassen folgen in engen Bögen dem Berghang."
+  },
+  {
+   "id": "in-jaipur-farbe-rosa",
+   "gebiet": {
+    "stufe": "viertel",
+    "land": "IN",
+    "name": "Jaipur, ummauerte Altstadt",
+    "wikidata": "Q66485",
+    "kreis": [
+     75.824,
+     26.922,
+     1100
+    ]
+   },
+   "art": "wand.farbe",
+   "werte": [
+    {
+     "form": "rosa Anstrich an den Marktstraßen",
+     "farbe": "#CF866B",
+     "farbe_von": "geschaetzt",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "viele",
+    "wo": "wand",
+    "nur": {
+     "gegend": "alter_ortskern"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "ICOMOS · Jaipur, UNESCO-Welterbezentrum",
+     "adresse": "https://whc.unesco.org/document/176193#page=2",
+     "gelesen": "2026-12-30",
+     "sagt": "Der Bericht bestätigt erhaltene rosa Fronten speziell an Marktstraßen.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "An den Marktstraßen stehen lange Reihen rosafarbener Fassaden."
+  },
+  {
+   "id": "in-jaipur-markt-basar",
+   "gebiet": {
+    "stufe": "viertel",
+    "land": "IN",
+    "name": "Jaipur, ummauerte Altstadt",
+    "wikidata": "Q66485",
+    "kreis": [
+     75.824,
+     26.922,
+     1100
+    ]
+   },
+   "art": "strasse.markt",
+   "werte": [
+    {
+     "form": "durchgehende Basarzeile",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "km_strasse",
+    "klasse": "einige",
+    "wo": "gehweg",
+    "nur": {
+     "gegend": "alter_ortskern"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "UNESCO · Jaipur City",
+     "adresse": "https://whc.unesco.org/en/list/1605",
+     "gelesen": "2026-12-30",
+     "sagt": "Die Hauptstraßen bündeln Marktstände und Läden in einheitlichen Fassadenreihen.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Läden schließen sich an den Hauptstraßen zu langen Marktzeilen zusammen."
+  },
+  {
+   "id": "in-jaipur-saeulengang-kolonnade",
+   "gebiet": {
+    "stufe": "viertel",
+    "land": "IN",
+    "name": "Jaipur, ummauerte Altstadt",
+    "wikidata": "Q66485",
+    "kreis": [
+     75.824,
+     26.922,
+     1100
+    ]
+   },
+   "art": "neu.saeulengang",
+   "werte": [
+    {
+     "form": "Säulengang vor Geschäften",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "km_strasse",
+    "klasse": "einige",
+    "wo": "gehweg",
+    "nur": {
+     "gegend": "alter_ortskern"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "ICOMOS · Jaipur, UNESCO-Welterbezentrum",
+     "adresse": "https://whc.unesco.org/document/176193#page=2",
+     "gelesen": "2026-12-30",
+     "sagt": "Wo sich Hauptstraßen kreuzen, weiten sie sich zu Plätzen, den Chaupars.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Vor den Läden verlaufen durchgehende Säulengänge."
+  },
+  {
+   "id": "in-jaipur-kreuzungsplatz-chaupar",
+   "gebiet": {
+    "stufe": "viertel",
+    "land": "IN",
+    "name": "Jaipur, ummauerte Altstadt",
+    "wikidata": "Q66485",
+    "kreis": [
+     75.824,
+     26.922,
+     1100
+    ]
+   },
+   "art": "neu.kreuzungsplatz",
+   "werte": [
+    {
+     "form": "weiter Platz am Straßenkreuz",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "km2",
+    "klasse": "wenige",
+    "wo": "platz",
+    "nur": {
+     "gegend": "alter_ortskern"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "UNESCO · Jaipur City",
+     "adresse": "https://whc.unesco.org/en/list/1605",
+     "gelesen": "2026-12-30",
+     "sagt": "Die Treffen der Hauptachsen bilden besondere Plätze, die Chaupars.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "An zentralen Straßenkreuzungen öffnen sich große Plätze."
+  },
+  {
+   "id": "in-jaipur-stadtmauer-reste",
+   "gebiet": {
+    "stufe": "viertel",
+    "land": "IN",
+    "name": "Jaipur, ummauerte Altstadt",
+    "wikidata": "Q66485",
+    "kreis": [
+     75.824,
+     26.922,
+     1100
+    ]
+   },
+   "art": "bau.stadtmauer",
+   "werte": [
+    {
+     "form": "erhaltene Mauerabschnitte",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "km2",
+    "klasse": "wenige",
+    "wo": "platz",
+    "nur": {
+     "gegend": "alter_ortskern"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "ICOMOS · Jaipur, UNESCO-Welterbezentrum",
+     "adresse": "https://whc.unesco.org/document/176193#page=2",
+     "gelesen": "2026-12-30",
+     "sagt": "Nur Teile der historischen Umfassung sind heute erhalten.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Von der früheren Stadtmauer stehen nur noch einzelne Abschnitte."
+  },
+  {
+   "id": "th-bangkok-dreirad-tuktuk",
+   "gebiet": {
+    "stufe": "ort",
+    "land": "TH",
+    "name": "Bangkok",
+    "wikidata": "Q1861",
+    "kreis": [
+     100.518,
+     13.745,
+     7800
+    ]
+   },
+   "art": "verkehr.dreirad",
+   "werte": [
+    {
+     "form": "motorisiertes Dreirad",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "verkehr",
+    "klasse": "einige",
+    "wo": "fahrbahn"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Tourism Authority of Thailand",
+     "adresse": "https://www.tourismthailand.org/Articles/plan-your-trip-around-thailand",
+     "gelesen": "2026-12-30",
+     "sagt": "Die Tourismusbehörde nennt Bangkok als typischen Einsatzort der motorisierten Dreiräder.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Zwischen den Autos fahren motorisierte Dreiräder als Tuk-Tuks."
+  },
+  {
+   "id": "th-bangkok-motorradtaxi-mototaxi",
+   "gebiet": {
+    "stufe": "ort",
+    "land": "TH",
+    "name": "Bangkok",
+    "wikidata": "Q1861",
+    "kreis": [
+     100.518,
+     13.745,
+     7800
+    ]
+   },
+   "art": "neu.motorradtaxi",
+   "werte": [
+    {
+     "form": "Motorradtaxi an Kreuzungen",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "km_strasse",
+    "klasse": "einige",
+    "wo": "fahrbahn"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Tourism Authority of Thailand",
+     "adresse": "https://www.tourismthailand.org/Articles/plan-your-trip-around-thailand",
+     "gelesen": "2026-12-30",
+     "sagt": "Die Haltepunkte der Motorradtaxis liegen an Straßenkreuzungen und kleinen Seitenstraßen.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Motorradtaxis warten an Kreuzungen und an den Eingängen kleiner Gassen."
+  },
+  {
+   "id": "th-bangkok-boot-express",
+   "gebiet": {
+    "stufe": "ort",
+    "land": "TH",
+    "name": "Bangkok",
+    "wikidata": "Q1861",
+    "kreis": [
+     100.518,
+     13.745,
+     7800
+    ]
+   },
+   "art": "wasser.boot",
+   "werte": [
+    {
+     "form": "Expressboot auf dem Chao Phraya",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "km_ufer",
+    "klasse": "einige",
+    "wo": "wasser"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Bangkok Metropolitan Administration · Invest Bangkok",
+     "adresse": "https://invest.bangkok.go.th/transportation/",
+     "gelesen": "2026-12-30",
+     "sagt": "Der städtische Verkehrsüberblick nennt Expressboote auf dem Chao Phraya.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Auf dem Chao Phraya fahren Expressboote im Linienverkehr."
+  },
+  {
+   "id": "th-bangkok-faehre-kanal",
+   "gebiet": {
+    "stufe": "ort",
+    "land": "TH",
+    "name": "Bangkok",
+    "wikidata": "Q1861",
+    "kreis": [
+     100.518,
+     13.745,
+     7800
+    ]
+   },
+   "art": "wasser.faehre",
+   "werte": [
+    {
+     "form": "Kanalfähre",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "km_ufer",
+    "klasse": "einige",
+    "wo": "wasser"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Bangkok Metropolitan Administration · Invest Bangkok",
+     "adresse": "https://invest.bangkok.go.th/transportation/",
+     "gelesen": "2026-12-30",
+     "sagt": "Die Stadt nennt neben den Flussbooten einen Fährverkehr auf den Kanälen.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Fährboote befahren auch die Kanäle der Stadt."
+  },
+  {
+   "id": "th-bangkok-hochbahn-hochbahn",
+   "gebiet": {
+    "stufe": "ort",
+    "land": "TH",
+    "name": "Bangkok",
+    "wikidata": "Q1861",
+    "kreis": [
+     100.518,
+     13.745,
+     7800
+    ]
+   },
+   "art": "neu.hochbahn",
+   "werte": [
+    {
+     "form": "Zug auf Hochbahntrasse",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "km2",
+    "klasse": "wenige",
+    "wo": "fahrbahn"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Bangkok Metropolitan Administration · Invest Bangkok",
+     "adresse": "https://invest.bangkok.go.th/transportation/",
+     "gelesen": "2026-12-30",
+     "sagt": "Das Bahnnetz umfasst eine Hochbahn und eine U-Bahn.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Auf erhöhten Bahntrassen fahren Züge durch Bangkok."
+  },
+  {
+   "id": "gr-kythnos-trockenmauer-mauer",
+   "gebiet": {
+    "stufe": "region",
+    "land": "GR",
+    "name": "Kythnos",
+    "wikidata": "Q739779",
+    "kreis": [
+     24.424,
+     37.4,
+     7200
+    ]
+   },
+   "art": "land.trockenmauer",
+   "werte": [
+    {
+     "form": "lange Trockenmauer",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "km2",
+    "klasse": "viele",
+    "wo": "hang"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Visit Greece",
+     "adresse": "https://www.visitgreece.gr/en/mainland/Kykladen/Kythnos",
+     "gelesen": "2026-12-30",
+     "sagt": "Die Tourismusstelle beschreibt lange Trockenmauern auf den kargen Hügeln.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Über die Hügel von Kythnos ziehen sich lange Trockenmauern."
+  },
+  {
+   "id": "gr-kythnos-kapelle-kapelle",
+   "gebiet": {
+    "stufe": "region",
+    "land": "GR",
+    "name": "Kythnos",
+    "wikidata": "Q739779",
+    "kreis": [
+     24.424,
+     37.4,
+     7200
+    ]
+   },
+   "art": "bau.kapelle",
+   "werte": [
+    {
+     "form": "kleine Kapelle",
+     "farbe": "#F3F1E9",
+     "farbe_von": "geschaetzt",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "km2",
+    "klasse": "einige",
+    "wo": "hang"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Visit Greece",
+     "adresse": "https://www.visitgreece.gr/en/mainland/Kykladen/Kythnos",
+     "gelesen": "2026-12-30",
+     "sagt": "Über die Insel verteilen sich zahlreiche kleine weiße Kapellen.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Auf den Hängen von Kythnos stehen verstreut weiße Kapellen."
+  },
+  {
+   "id": "gr-kythnos-farbe-kalk",
+   "gebiet": {
+    "stufe": "region",
+    "land": "GR",
+    "name": "Kythnos",
+    "wikidata": "Q739779",
+    "kreis": [
+     24.424,
+     37.4,
+     7200
+    ]
+   },
+   "art": "wand.farbe",
+   "werte": [
+    {
+     "form": "Kalkanstrich",
+     "farbe": "#F5F3ED",
+     "farbe_von": "geschaetzt",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "viele",
+    "wo": "wand"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Visit Greece",
+     "adresse": "https://www.visitgreece.gr/en/mainland/Kykladen/Kythnos",
+     "gelesen": "2026-12-30",
+     "sagt": "Der weiße Kalkanstrich gehört zum Bild der Dörfer.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "In den Dörfern auf Kythnos stehen weiß gekalkte Häuser."
+  },
+  {
+   "id": "gr-kythnos-windmuehle-muehle",
+   "gebiet": {
+    "stufe": "region",
+    "land": "GR",
+    "name": "Kythnos",
+    "wikidata": "Q739779",
+    "kreis": [
+     24.424,
+     37.4,
+     7200
+    ]
+   },
+   "art": "bau.windmuehle",
+   "werte": [
+    {
+     "form": "Dorfwindmühle",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "km2",
+    "klasse": "wenige",
+    "wo": "hang"
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Visit Greece",
+     "adresse": "https://www.visitgreece.gr/en/mainland/Kykladen/Kythnos",
+     "gelesen": "2026-12-30",
+     "sagt": "Die Tourismusstelle nennt Windmühlen als Teil des Dorfbilds.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Bei den Dörfern auf Kythnos finden sich einzelne Windmühlen."
+  },
+  {
+   "id": "gr-folegandros-pflanze-bougainvillea",
+   "gebiet": {
+    "stufe": "ort",
+    "land": "GR",
+    "name": "Folegandros, Chora",
+    "wikidata": "Q213902",
+    "kreis": [
+     24.921,
+     36.628,
+     450
+    ]
+   },
+   "art": "land.pflanze",
+   "werte": [
+    {
+     "form": "Bougainvillea vor weißen Wänden",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "einige",
+    "wo": "hof",
+    "nur": {
+     "gegend": "alter_ortskern"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Visit Greece",
+     "adresse": "https://www.visitgreece.gr/en/mainland/Cicladi/folegandros",
+     "gelesen": "2026-12-30",
+     "sagt": "Die Höfe des Hauptorts sind für blühende Bougainvilleen zwischen weißen Häusern bekannt.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "In den Höfen von Chora auf Folegandros wächst Bougainvillea vor weißen Hauswänden."
+  },
+  {
+   "id": "se-land-farbe-falun",
+   "gebiet": {
+    "stufe": "land",
+    "land": "SE"
+   },
+   "art": "wand.farbe",
+   "werte": [
+    {
+     "form": "Falunrot",
+     "farbe": "#963C32",
+     "farbe_von": "geschaetzt",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "viele",
+    "wo": "wand",
+    "nur": {
+     "gegend": "laendlich"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Visit Sweden",
+     "adresse": "https://visitsweden.com/about-sweden/swedish-red-houses/?what_to_do=4188",
+     "gelesen": "2026-12-30",
+     "sagt": "Die Landeswerbung beschreibt rote Hütten in der ländlichen Umgebung von Seen, Wäldern und Wiesen.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "An Seen, Wiesen und Waldrändern stehen dunkelrot gestrichene Holzhäuser."
+  },
+  {
+   "id": "se-land-zierleiste-leisten",
+   "gebiet": {
+    "stufe": "land",
+    "land": "SE"
+   },
+   "art": "neu.zierleiste",
+   "werte": [
+    {
+     "form": "weiße Zierleisten an roten Hütten",
+     "farbe": "#F2F1E7",
+     "farbe_von": "geschaetzt",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "viele",
+    "wo": "wand",
+    "nur": {
+     "gegend": "laendlich"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "Visit Sweden",
+     "adresse": "https://visitsweden.com/about-sweden/swedish-red-houses/?what_to_do=4188",
+     "gelesen": "2026-12-30",
+     "sagt": "Am roten Anstrich der Hütten heben sich helle weiße Abschlussleisten ab.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Weiße Leisten heben sich an den roten Holzhütten vom Anstrich ab."
+  },
+  {
+   "id": "se-haelsingland-stoff-bretter",
+   "gebiet": {
+    "stufe": "region",
+    "land": "SE",
+    "name": "Hälsingland",
+    "wikidata": "Q206564",
+    "kreis": [
+     16.58,
+     61.7,
+     46000
+    ]
+   },
+   "art": "wand.stoff",
+   "werte": [
+    {
+     "stoff": "holz",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "einige",
+    "wo": "wand",
+    "nur": {
+     "gegend": "laendlich"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "ICOMOS · Hälsingland, UNESCO-Welterbezentrum",
+     "adresse": "https://whc.unesco.org/document/152257#page=2",
+     "gelesen": "2026-12-30",
+     "sagt": "Das Gutachten beschreibt ältere Holzwände mit senkrecht gesetzter Bretterverkleidung.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "An älteren Bauernhäusern sind die Holzwände oft mit senkrechten Brettern verkleidet."
+  },
+  {
+   "id": "se-haelsingland-stoff-wohnhaus",
+   "gebiet": {
+    "stufe": "region",
+    "land": "SE",
+    "name": "Hälsingland",
+    "wikidata": "Q206564",
+    "kreis": [
+     16.58,
+     61.7,
+     46000
+    ]
+   },
+   "art": "dach.stoff",
+   "werte": [
+    {
+     "stoff": "ziegel",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "einige",
+    "wo": "dach",
+    "nur": {
+     "gegend": "laendlich"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "ICOMOS · Hälsingland, UNESCO-Welterbezentrum",
+     "adresse": "https://whc.unesco.org/document/152257#page=2",
+     "gelesen": "2026-12-30",
+     "sagt": "Bei den Wohngebäuden historischer Bauernhöfe wurden Ziegel als Dachdeckung üblich.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Auf den Wohnhäusern alter Hofanlagen liegen Dachziegel."
+  },
+  {
+   "id": "se-haelsingland-tuerschmuck-schnitzerei",
+   "gebiet": {
+    "stufe": "region",
+    "land": "SE",
+    "name": "Hälsingland",
+    "wikidata": "Q206564",
+    "kreis": [
+     16.58,
+     61.7,
+     46000
+    ]
+   },
+   "art": "neu.tuerschmuck",
+   "werte": [
+    {
+     "form": "geschnitzte Einfassung",
+     "anteil": 1
+    }
+   ],
+   "menge": {
+    "je": "haeuser",
+    "klasse": "einige",
+    "wo": "wand",
+    "nur": {
+     "gegend": "laendlich"
+    }
+   },
+   "wann": null,
+   "sicher": 3,
+   "beleg": [
+    {
+     "quelle": "ICOMOS · Hälsingland, UNESCO-Welterbezentrum",
+     "adresse": "https://whc.unesco.org/document/152257#page=2",
+     "gelesen": "2026-12-30",
+     "sagt": "Die regionalen Bauernhäuser tragen häufig Schnitzereien am Eingang oder am Vorbau.",
+     "lizenz": "Tatsache"
+    }
+   ],
+   "satz": "Am Eingang älterer Bauernhäuser sitzen geschnitzte Verzierungen um die Tür oder den Vorbau."
+  }
+ ]
+}
