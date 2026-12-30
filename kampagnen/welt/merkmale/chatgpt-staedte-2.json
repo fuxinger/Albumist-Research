@@ -1,0 +1,5373 @@
+{
+  "schema": "albumist-merkmale/1",
+  "stand": "2026-12-30",
+  "eintraege": [
+    {
+      "id": "fr-nizza-neu-stuhl-meerblick-t16",
+      "rang": 1,
+      "gebiet": {
+        "name": "Nizza, Promenade des Anglais",
+        "land": "FR",
+        "stufe": "viertel",
+        "wikidata": "Q1849491",
+        "kreis": [
+          7.26,
+          43.693,
+          1100
+        ]
+      },
+      "art": "neu.stuhl",
+      "werte": [
+        {
+          "form": "am Boden befestigte Sitzreihe zum Meer",
+          "anteil": 1,
+          "farbe": "#2267B2",
+          "farbe_von": "geschaetzt"
+        }
+      ],
+      "menge": {
+        "je": "km_ufer",
+        "klasse": "einige",
+        "wo": "gehweg"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "lemonde.fr · A Nice, l'icône bleu azur de la promenade des Anglais",
+          "adresse": "https://www.lemonde.fr/series-d-ete/article/2026/08/12/a-nice-l-icone-bleu-azur-de-la-promenade-des-anglais_6745062_3451060.html",
+          "gelesen": "2026-12-30",
+          "sagt": "An der Promenade sind die blauen Stühle in Reihen zum Meer hin festgeschraubt.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "An der Uferpromenade stehen blaue Einzelstühle in Reih und Glied zum Meer."
+    },
+    {
+      "id": "fr-nizza-wand-farbe-ocker-t16",
+      "rang": 2,
+      "gebiet": {
+        "name": "Nizza, Vieux-Nice",
+        "land": "FR",
+        "stufe": "viertel",
+        "wikidata": "Q3558059",
+        "kreis": [
+          7.276,
+          43.697,
+          470
+        ]
+      },
+      "art": "wand.farbe",
+      "werte": [
+        {
+          "form": "Altstadtputz",
+          "anteil": 0.3333333333333333,
+          "farbe": "#B95139",
+          "farbe_von": "geschaetzt",
+          "stoff": "putz"
+        },
+        {
+          "form": "Altstadtputz",
+          "anteil": 0.3333333333333333,
+          "farbe": "#E7AD54",
+          "farbe_von": "geschaetzt",
+          "stoff": "putz"
+        },
+        {
+          "form": "Altstadtputz",
+          "anteil": 0.3333333333333333,
+          "farbe": "#D99587",
+          "farbe_von": "geschaetzt",
+          "stoff": "putz"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "viele",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "persee.fr · Le patrimoine coloré : couleurs, traces & pigments dans l'architecture des Alpes-Maritimes",
+          "adresse": "https://www.persee.fr/doc/mar_0758-4431_1998_num_26_1_1655?pageId=T1_46",
+          "gelesen": "2026-12-30",
+          "sagt": "Für die Altstadt beschreibt die Studie antikrote, ockergelbe und rosafarbene Anstriche.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "An den verputzten Altstadthäusern wechseln Antikrot, gelber Ocker und Rosa."
+    },
+    {
+      "id": "fr-nizza-fenster-laeden-ausstellklappe-t16",
+      "rang": 3,
+      "gebiet": {
+        "name": "Nizza",
+        "land": "FR",
+        "stufe": "ort",
+        "wikidata": "Q33959",
+        "kreis": [
+          7.276,
+          43.697,
+          1800
+        ]
+      },
+      "art": "fenster.laeden",
+      "werte": [
+        {
+          "form": "Fensterladen mit Ausstellklappe",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "leblogduvieuxnice.nicematin.com · Quel est le secret de la clim’ naturelle dans le Vieux Nice? – Le Blog du Vieux Nice",
+          "adresse": "https://leblogduvieuxnice.nicematin.com/2019/06/27/un-clim-naturelle-grace-a-larchitecture-astucieuse/",
+          "gelesen": "2026-12-30",
+          "sagt": "Eine Klappe im Fensterladen hält Sonnenstrahlen ab und lässt Luft durch.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Aus geschlossenen Fensterläden stehen kleine Klappen schräg hervor."
+    },
+    {
+      "id": "fr-nizza-strasse-wandbild-scheinrelief-t16",
+      "rang": 4,
+      "gebiet": {
+        "name": "Nizza",
+        "land": "FR",
+        "stufe": "ort",
+        "wikidata": "Q33959",
+        "kreis": [
+          7.276,
+          43.697,
+          1800
+        ]
+      },
+      "art": "strasse.wandbild",
+      "werte": [
+        {
+          "form": "gemalte barocke Fensterrahmung",
+          "anteil": 0.5,
+          "farbe": "#F5EFD7",
+          "farbe_von": "geschaetzt"
+        },
+        {
+          "form": "gemalte barocke Fensterrahmung",
+          "anteil": 0.5,
+          "farbe": "#CC984D",
+          "farbe_von": "geschaetzt"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "nicecotedazur.org · 03. Un foisonnement de styles, une richesse de décors et d’ornements à travers la ville",
+          "adresse": "https://www.nicecotedazur.org/wp-content/uploads/2021/07/avap/AVAP%20NICE_RAPPORT%20DE%20PRESENTATION.pdf",
+          "gelesen": "2026-12-30",
+          "sagt": "An Landhäusern erscheinen weiße oder ockerfarbene Fensterrahmungen als gemaltes Relief neben grünen Läden.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Weiße und ockerfarbene Scheinreliefs umgeben grüne Fensterläden."
+    },
+    {
+      "id": "fr-nizza-neu-pergola-bucht-t16",
+      "rang": 5,
+      "gebiet": {
+        "name": "Nizza, Promenade des Anglais",
+        "land": "FR",
+        "stufe": "viertel",
+        "wikidata": "Q1849491",
+        "kreis": [
+          7.258,
+          43.692,
+          1150
+        ]
+      },
+      "art": "neu.pergola",
+      "werte": [
+        {
+          "form": "Pergola an der geschwungenen Seepromenade",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "km_ufer",
+        "klasse": "einige",
+        "wo": "gehweg"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "patrimoinemondial.nice.fr · 4. La Promenade des Anglais, vitrine de l’âge d’or de la « Capitale d’hiver »",
+          "adresse": "https://patrimoinemondial.nice.fr/uploads/Brochure_Exposition_Nice-invention-tourisme.pdf",
+          "gelesen": "2026-12-30",
+          "sagt": "Der Denkmalführer nennt Pergolen und Kandelaber entlang der gebogenen Uferfront.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Zwischen hohen Kandelabern folgen Pergolen dem Bogen der Bucht."
+    },
+    {
+      "id": "fr-lyon-fenster-rahmen-weberfenster-t16",
+      "rang": 1,
+      "gebiet": {
+        "name": "Lyon, Croix-Rousse",
+        "land": "FR",
+        "stufe": "viertel",
+        "wikidata": "Q8656",
+        "kreis": [
+          4.834,
+          45.776,
+          680
+        ]
+      },
+      "art": "fenster.rahmen",
+      "werte": [
+        {
+          "form": "hohe Fensterreihen an Werkstätten mit über 4 m Raumhöhe",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "viele",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "static.lyon.fr · Rapport de présentation et PADD – LYON 4ème",
+          "adresse": "https://static.lyon.fr/vdl/contenu/arrondissements/4ardt/RAPPORT%20DE%20PRESENTATION.pdf",
+          "gelesen": "2026-12-30",
+          "sagt": "Östlich auf dem Plateau stehen Weberhäuser mit gleichmäßig gereihten hohen Fenstern.",
+          "lizenz": "Tatsache"
+        },
+        {
+          "quelle": "mairie4.lyon.fr · Présentation du 4e arrondissement | Lyon Mairie du 4",
+          "adresse": "https://mairie4.lyon.fr/decouvrir-le-4e/infos-sur-votre-arrondissement/presentation-du-4e-arrondissement",
+          "gelesen": "2026-12-30",
+          "sagt": "Die ehemaligen Seidenwerkstätten haben schlichte Fronten und über vier Meter hohe Räume.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Am oberen Rand des Hügels reihen sich auffällig hohe Werkstattfenster in schlichten Fassaden."
+    },
+    {
+      "id": "fr-lyon-neu-durchgang-passage-t16",
+      "rang": 2,
+      "gebiet": {
+        "name": "Lyon, Vieux Lyon",
+        "land": "FR",
+        "stufe": "viertel",
+        "wikidata": "Q8399",
+        "kreis": [
+          4.827,
+          45.763,
+          580
+        ]
+      },
+      "art": "neu.durchgang",
+      "werte": [
+        {
+          "form": "Hofpassage zwischen Straßen",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "hof"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "events.lyon-france.com · Lyon historique - Office du tourisme de Lyon",
+          "adresse": "https://events.lyon-france.com/destination-lyon/les-atouts-de-lyon/lyon-historique",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Traboules führen durch Hausflure und Innenhöfe von Straße zu Straße.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Über mehrere Hauseingänge und Innenhöfe hinweg führen schmale Passagen von Straße zu Straße."
+    },
+    {
+      "id": "fr-lyon-balkon-hofgalerie-t16",
+      "rang": 3,
+      "gebiet": {
+        "name": "Lyon, Vieux Lyon",
+        "land": "FR",
+        "stufe": "viertel",
+        "wikidata": "Q8399",
+        "kreis": [
+          4.827,
+          45.763,
+          580
+        ]
+      },
+      "art": "balkon",
+      "werte": [
+        {
+          "form": "hofseitige Galerie nach italienischem Vorbild",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "hof"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "visiterlyon.com · Que faire et voir dans le Vieux Lyon ? - Office du tourisme de Lyon",
+          "adresse": "https://www.visiterlyon.com/decouvrir/sites-et-monuments/renaissance/le-quartier-du-vieux-lyon",
+          "gelesen": "2026-12-30",
+          "sagt": "Zum Bild der Renaissancehöfe gehören Galerien italienischer Art.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Offene Galerien säumen die Innenhöfe der Renaissancehäuser."
+    },
+    {
+      "id": "fr-lyon-neu-treppenturm-wendel-t16",
+      "rang": 4,
+      "gebiet": {
+        "name": "Lyon, Vieux Lyon",
+        "land": "FR",
+        "stufe": "viertel",
+        "wikidata": "Q8399",
+        "kreis": [
+          4.827,
+          45.763,
+          580
+        ]
+      },
+      "art": "neu.treppenturm",
+      "werte": [
+        {
+          "form": "Wendeltreppe am Hof",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "hof"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "events.lyon-france.com · Lyon historique - Office du tourisme de Lyon",
+          "adresse": "https://events.lyon-france.com/destination-lyon/les-atouts-de-lyon/lyon-historique",
+          "gelesen": "2026-12-30",
+          "sagt": "Entlang der Passagen finden sich Wendeltreppen.",
+          "lizenz": "Tatsache"
+        },
+        {
+          "quelle": "visiterlyon.com · Que faire et voir dans le Vieux Lyon ? - Office du tourisme de Lyon",
+          "adresse": "https://www.visiterlyon.com/decouvrir/sites-et-monuments/renaissance/le-quartier-du-vieux-lyon",
+          "gelesen": "2026-12-30",
+          "sagt": "Im Altstadtviertel stehen Treppentürme an den Höfen.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "In den Höfen winden sich Treppen in eigenen Türmen nach oben."
+    },
+    {
+      "id": "fr-lyon-strasse-wandbild-giebel-t16",
+      "rang": 5,
+      "gebiet": {
+        "name": "Lyon",
+        "land": "FR",
+        "stufe": "ort",
+        "wikidata": "Q456",
+        "kreis": [
+          4.87,
+          45.736,
+          550
+        ]
+      },
+      "art": "strasse.wandbild",
+      "werte": [
+        {
+          "form": "bemalte Giebelwand, teils über 200 m²",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "lyon.fr · Les murs peints, un incontournable du paysage lyonnais | Ville de Lyon",
+          "adresse": "https://www.lyon.fr/sortir-et-decouvrir/decouvrir-lyon-et-son-patrimoine/les-murs-peints-un-incontournable-du-paysage",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Stadt zählt mehr als 190 Wandbilder, darunter 25 Giebelbilder von jeweils über 200 Quadratmetern in einer Wohnsiedlung.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Auf den Giebelwänden einer Wohnsiedlung reiht sich ein großflächiges Bild ans nächste."
+    },
+    {
+      "id": "fr-strassburg-dach-aufsatz-trockenspeicher-t16",
+      "rang": 1,
+      "gebiet": {
+        "name": "Straßburg, Petite France",
+        "land": "FR",
+        "stufe": "viertel",
+        "wikidata": "Q965606",
+        "kreis": [
+          7.741,
+          48.581,
+          280
+        ]
+      },
+      "art": "dach.aufsatz",
+      "werte": [
+        {
+          "form": "offener Trockenspeicher im Steildach",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "dach"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "visitstrasbourg.fr · La Petite France - Strasbourg",
+          "adresse": "https://www.visitstrasbourg.fr/a-voir-a-faire-strasbourg/culture/sites-a-visiter/sites-et-monuments-historiques/f223007616_la-petite-france-strasbourg/",
+          "gelesen": "2026-12-30",
+          "sagt": "Die schrägen Dächer der Gerberhäuser sind zu den früheren Trockenspeichern hin offen.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Über den Fachwerkhäusern am Wasser öffnen sich die steilen Dächer zu luftigen Trockenspeichern."
+    },
+    {
+      "id": "fr-strassburg-wand-stoff-andreaskreuz-t16",
+      "rang": 2,
+      "gebiet": {
+        "name": "Straßburg, Petite France",
+        "land": "FR",
+        "stufe": "viertel",
+        "wikidata": "Q965606",
+        "kreis": [
+          7.741,
+          48.581,
+          310
+        ]
+      },
+      "art": "wand.stoff",
+      "werte": [
+        {
+          "form": "gekreuztes Fachwerk mit Geschossüberstand",
+          "anteil": 1,
+          "stoff": "fachwerk"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "viele",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "visitstrasbourg.fr · La Petite France - Strasbourg",
+          "adresse": "https://www.visitstrasbourg.fr/a-voir-a-faire-strasbourg/culture/sites-a-visiter/sites-et-monuments-historiques/f223007616_la-petite-france-strasbourg/",
+          "gelesen": "2026-12-30",
+          "sagt": "Im Gerberviertel stehen Fachwerkhäuser aus dem 16. und 17. Jahrhundert.",
+          "lizenz": "Tatsache"
+        },
+        {
+          "quelle": "Le 5e Lieu · Les façades de Strasbourg",
+          "adresse": "https://5elieu.strasbourg.eu/app/uploads/2025/12/Focus-Fac%CC%A7ade-WEB.pdf",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Stadt erläutert Andreaskreuze im Balkenwerk und vorkragende Obergeschosse.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Gekreuzte Balken zeichnen sich an den vorspringenden Fachwerkgeschossen ab."
+    },
+    {
+      "id": "fr-strassburg-dach-aufsatz-gauben-t16",
+      "rang": 3,
+      "gebiet": {
+        "name": "Straßburg",
+        "land": "FR",
+        "stufe": "ort",
+        "wikidata": "Q6602",
+        "kreis": [
+          7.744,
+          48.582,
+          1200
+        ]
+      },
+      "art": "dach.aufsatz",
+      "werte": [
+        {
+          "form": "nach oben kleiner werdende Dachgauben",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "dach"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "strasbourg.eu · Règlement du PSMV",
+          "adresse": "https://www.strasbourg.eu/documents/976405/1582964/0/43cce235-e8d0-bb21-af25-effe1b95e101",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Gestaltungsvorschrift verlangt für übereinanderliegende Gauben nach oben abnehmende Größen.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Die Gauben werden mit jeder Reihe zum First hin kleiner."
+    },
+    {
+      "id": "fr-strassburg-balkon-erker-t16",
+      "rang": 4,
+      "gebiet": {
+        "name": "Straßburg",
+        "land": "FR",
+        "stufe": "ort",
+        "wikidata": "Q6602",
+        "kreis": [
+          7.744,
+          48.582,
+          1200
+        ]
+      },
+      "art": "balkon",
+      "werte": [
+        {
+          "form": "geschlossener Erker über rechteckigem oder trapezförmigem Grundriss",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Le 5e Lieu · Les façades de Strasbourg",
+          "adresse": "https://5elieu.strasbourg.eu/app/uploads/2025/12/Focus-Fac%CC%A7ade-WEB.pdf",
+          "gelesen": "2026-12-30",
+          "sagt": "In den Backsteinbauten der Renaissance treten rechteckige und trapezförmige geschlossene Erker auf.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Aus verputzten Backsteinfassaden ragen kantige und abgeschrägte Erker."
+    },
+    {
+      "id": "fr-strassburg-dach-stoff-biberschwanz-t16",
+      "rang": 5,
+      "gebiet": {
+        "name": "Straßburg",
+        "land": "FR",
+        "stufe": "ort",
+        "wikidata": "Q6602",
+        "kreis": [
+          7.744,
+          48.582,
+          1200
+        ]
+      },
+      "art": "dach.stoff",
+      "werte": [
+        {
+          "form": "flacher Biberschwanz",
+          "anteil": 1,
+          "farbe": "#BE5835",
+          "farbe_von": "geschaetzt",
+          "stoff": "ziegel"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "dach"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "strasbourg.eu · Règlement du PSMV",
+          "adresse": "https://www.strasbourg.eu/documents/976405/1582964/0/43cce235-e8d0-bb21-af25-effe1b95e101",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Altstadtsatzung sieht traditionelle Flachziegel vor.",
+          "lizenz": "Tatsache"
+        },
+        {
+          "quelle": "ecomusee.alsace · Écomusée d’Alsace",
+          "adresse": "https://www.ecomusee.alsace/wp-content/uploads/2021/10/hs-n13-tuiles-et-toits.pdf",
+          "gelesen": "2026-12-30",
+          "sagt": "Das Freilichtmuseum beschreibt den elsässischen Biberschwanz als rotorange.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Auf den Dächern liegen flache rotorange Ziegel mit gerundeten Enden."
+    },
+    {
+      "id": "fr-bordeaux-wand-farbe-echoppe-t16",
+      "rang": 1,
+      "gebiet": {
+        "name": "Bordeaux",
+        "land": "FR",
+        "stufe": "ort",
+        "wikidata": "Q1479",
+        "kreis": [
+          -0.573,
+          44.842,
+          2100
+        ]
+      },
+      "art": "wand.farbe",
+      "werte": [
+        {
+          "form": "eingeschossige Échoppe aus hellem Stein",
+          "anteil": 1,
+          "farbe": "#E9D8B6",
+          "farbe_von": "geschaetzt",
+          "stoff": "naturstein"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "viele",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "bordeaux-tourisme.com · L’harmonie d’une destination aux 1000 visages",
+          "adresse": "https://www.bordeaux-tourisme.com/sites/bordeaux_tourisme/files/inline-files/Bordeaux_dossier%20de%20presse%202025.pdf",
+          "gelesen": "2026-12-30",
+          "sagt": "Die typischen eingeschossigen Échoppes zeigen die örtliche pierre blonde.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Lange Zeilen einstöckiger Häuser leuchten in einem hellen Blondton."
+    },
+    {
+      "id": "fr-bordeaux-neu-schlussstein-maske-t16",
+      "rang": 2,
+      "gebiet": {
+        "name": "Bordeaux",
+        "land": "FR",
+        "stufe": "ort",
+        "wikidata": "Q1479",
+        "kreis": [
+          -0.573,
+          44.842,
+          2100
+        ]
+      },
+      "art": "neu.schlussstein",
+      "werte": [
+        {
+          "form": "Maske am Scheitel des Bogens",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "promenadesabordeaux.com · Les mascarons - Promenades à Bordeaux",
+          "adresse": "https://www.promenadesabordeaux.com/balades-auditives/les-mascarons/",
+          "gelesen": "2026-12-30",
+          "sagt": "In der Stadt gibt es über dreitausend Masken als Fassadenschmuck.",
+          "lizenz": "Tatsache"
+        },
+        {
+          "quelle": "observatoire33.fr · Gambetta : place à l'ambition - Atelier de journalisme, Université du temps libre- Bordeaux-",
+          "adresse": "https://www.observatoire33.fr/une-s%C3%A9lection-d-articles-rang%C3%A9s-th%C3%A8me/la-nature-en-ville/gambetta-place-%C3%A0-l-ambition/",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Arkaden an der Place Gambetta tragen Masken an den Schlusssteinen.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "An den Scheiteln steinerner Arkaden sitzen plastische Masken."
+    },
+    {
+      "id": "fr-bordeaux-neu-hausfront-seitentuer-t16",
+      "rang": 3,
+      "gebiet": {
+        "name": "Bordeaux",
+        "land": "FR",
+        "stufe": "ort",
+        "wikidata": "Q1479",
+        "kreis": [
+          -0.573,
+          44.842,
+          2100
+        ]
+      },
+      "art": "neu.hausfront",
+      "werte": [
+        {
+          "form": "einfache Échoppe mit 5–7 m breiter Front und seitlicher Tür",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "musee-aquitaine-bordeaux.fr · L’échoppe, star bordelaise | Musée d'Aquitaine",
+          "adresse": "https://www.musee-aquitaine-bordeaux.fr/visiter/visiter-la-ville/les-coups-de-coeur-du-patrimoine-bordelais/lechoppe-star-bordelaise",
+          "gelesen": "2026-12-30",
+          "sagt": "Die schlichte Form hat eine fünf bis sieben Meter breite Front und die Tür am Rand.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "An den nur fünf bis sieben Meter breiten Steinhäusern sitzt die Tür ganz außen."
+    },
+    {
+      "id": "fr-bordeaux-dach-stoff-hohlziegel-t16",
+      "rang": 4,
+      "gebiet": {
+        "name": "Bordeaux",
+        "land": "FR",
+        "stufe": "ort",
+        "wikidata": "Q1479",
+        "kreis": [
+          -0.573,
+          44.842,
+          2100
+        ]
+      },
+      "art": "dach.stoff",
+      "werte": [
+        {
+          "form": "asymmetrische Deckung mit Hohlziegeln",
+          "anteil": 1,
+          "stoff": "ziegel"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "dach"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "identificationpatrimoine.bordeaux-metropole.fr · Echoppes bordelaises | Lieux d’intérêt patrimoniaux",
+          "adresse": "https://identificationpatrimoine.bordeaux-metropole.fr/lieux/echoppes-bordelaises",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Dächer der Échoppes tragen Hohlziegel und sind teils asymmetrisch.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Auf manchen niedrigen Häusern fällt das Hohlziegeldach zu beiden Seiten ungleich weit ab."
+    },
+    {
+      "id": "fr-bordeaux-balkon-trompe-t16",
+      "rang": 5,
+      "gebiet": {
+        "name": "Bordeaux",
+        "land": "FR",
+        "stufe": "ort",
+        "wikidata": "Q1479",
+        "kreis": [
+          -0.571,
+          44.854,
+          530
+        ]
+      },
+      "art": "balkon",
+      "werte": [
+        {
+          "form": "Eisenbalkon auf Trompe",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "bordeaux-tourisme.com · Parcours du Vin dans la Ville à Bordeaux : carte et itinéraire",
+          "adresse": "https://www.bordeaux-tourisme.com/parcours/vin-dans-la-ville.html",
+          "gelesen": "2026-12-30",
+          "sagt": "Im Viertel der Weinhändler nennt der Rundgang Balkone auf Trompen mit ortstypischen Schmiedearbeiten.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Unter schmiedeeisernen Balkonen springen kleine Gewölbe aus der Steinwand vor."
+    },
+    {
+      "id": "gb-edinburgh-neu-hausfront-talhang-t16",
+      "rang": 1,
+      "gebiet": {
+        "name": "Edinburgh, Old Town",
+        "land": "GB",
+        "stufe": "viertel",
+        "wikidata": "Q591133",
+        "kreis": [
+          -3.189,
+          55.95,
+          660
+        ]
+      },
+      "art": "neu.hausfront",
+      "werte": [
+        {
+          "form": "am Straßenrand 4–5, auf der Talseite teils 8–10 Geschosse",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "viele",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "City of Edinburgh Council · Old Town Conservation Area Character Appraisal",
+          "adresse": "https://www.edinburgh.gov.uk/downloads/file/23393/old-town-conservation-area-character-appraisal",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Stadt nennt meist vier oder fünf Geschosse an der Straße und acht bis zehn bei den höheren Bauten zum Tal.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Auf dem Altstadtrücken stehen die Häuser vier bis fünf Geschosse hoch, zum Tal hin ragen manche acht bis zehn Geschosse auf."
+    },
+    {
+      "id": "gb-edinburgh-dach-aufsatz-tonrohre-t16",
+      "rang": 2,
+      "gebiet": {
+        "name": "Edinburgh, Old Town",
+        "land": "GB",
+        "stufe": "viertel",
+        "wikidata": "Q591133",
+        "kreis": [
+          -3.189,
+          55.95,
+          660
+        ]
+      },
+      "art": "dach.aufsatz",
+      "werte": [
+        {
+          "form": "Steinkamin mit einzelnen Tonaufsätzen",
+          "anteil": 1,
+          "stoff": "stein"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "viele",
+        "wo": "dach"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "City of Edinburgh Council · Old Town Conservation Area Character Appraisal",
+          "adresse": "https://www.edinburgh.gov.uk/downloads/file/23393/old-town-conservation-area-character-appraisal",
+          "gelesen": "2026-12-30",
+          "sagt": "Die steinernen Schornsteine tragen für jeden Zug einen eigenen Steinzeugaufsatz.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Lange Reihen einzelner Tonrohre krönen breite Steinschornsteine."
+    },
+    {
+      "id": "gb-edinburgh-dach-stoff-schiefergauben-t16",
+      "rang": 3,
+      "gebiet": {
+        "name": "Edinburgh, Old Town",
+        "land": "GB",
+        "stufe": "viertel",
+        "wikidata": "Q591133",
+        "kreis": [
+          -3.189,
+          55.95,
+          660
+        ]
+      },
+      "art": "dach.stoff",
+      "werte": [
+        {
+          "form": "versetzte Steildächer mit schmalen Gauben und Treppengiebeln",
+          "anteil": 1,
+          "farbe": "#454952",
+          "farbe_von": "geschaetzt",
+          "stoff": "schiefer"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "viele",
+        "wo": "dach"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "City of Edinburgh Council · Old Town Conservation Area Character Appraisal",
+          "adresse": "https://www.edinburgh.gov.uk/downloads/file/23393/old-town-conservation-area-character-appraisal",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Beschreibung nennt dunkelgrauen schottischen Schiefer auf geneigten Dächern sowie schmale Gauben und gestufte Giebel.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Zwischen Treppengiebeln steigen dunkelgraue Schieferdächer mit schmalen Gauben stufenweise an."
+    },
+    {
+      "id": "gb-edinburgh-neu-eckturm-kegel-t16",
+      "rang": 4,
+      "gebiet": {
+        "name": "Edinburgh, Old Town",
+        "land": "GB",
+        "stufe": "viertel",
+        "wikidata": "Q591133",
+        "kreis": [
+          -3.189,
+          55.95,
+          660
+        ]
+      },
+      "art": "neu.eckturm",
+      "werte": [
+        {
+          "form": "halbrunder Eckturm mit Kegel- oder Kuppeldach",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "City of Edinburgh Council · Old Town Conservation Area Character Appraisal",
+          "adresse": "https://www.edinburgh.gov.uk/downloads/file/23393/old-town-conservation-area-character-appraisal",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Altstadtfronten tragen halbrunde Ecktürmchen mit Kuppeln und Kegeldächern.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Auf den halbrunden Ecktürmchen sitzen kleine Kegel und Kuppeln."
+    },
+    {
+      "id": "gb-edinburgh-verkehr-bus-weinrot-t16",
+      "rang": 5,
+      "gebiet": {
+        "name": "Edinburgh",
+        "land": "GB",
+        "stufe": "ort",
+        "wikidata": "Q23436",
+        "kreis": [
+          -3.192,
+          55.952,
+          2200
+        ]
+      },
+      "art": "verkehr.bus",
+      "werte": [
+        {
+          "form": "zweifarbiger Doppeldecker · Weinrot",
+          "anteil": 0.5,
+          "farbe": "#761F37",
+          "farbe_von": "geschaetzt"
+        },
+        {
+          "form": "zweifarbiger Doppeldecker · Weiß",
+          "anteil": 0.5,
+          "farbe": "#F6F4EA",
+          "farbe_von": "geschaetzt"
+        }
+      ],
+      "menge": {
+        "je": "verkehr",
+        "klasse": "einige",
+        "wo": "fahrbahn"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "lothianbuses.com · First of Lothian’s fully electric double deck buses hit the road - Lothian Buses",
+          "adresse": "https://www.lothianbuses.com/news/2024/09/first-of-lothians-fully-electric-double-deck-buses-hit-the-road/",
+          "gelesen": "2026-12-30",
+          "sagt": "Der örtliche Betrieb stellt elektrische Doppeldecker in seinen Farben Weinrot und Weiß vor.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Weinrote Doppeldecker mit weißen Flächen fahren durch die Straßen."
+    },
+    {
+      "id": "gb-bath-neu-hauszeile-halbmond-t16",
+      "rang": 1,
+      "gebiet": {
+        "name": "Bath",
+        "land": "GB",
+        "stufe": "ort",
+        "wikidata": "Q22889",
+        "kreis": [
+          -2.36,
+          51.384,
+          1600
+        ]
+      },
+      "art": "neu.hauszeile",
+      "werte": [
+        {
+          "form": "geschwungene Bebauung längs der Höhenlinien",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "City of Bath World Heritage Site · Management Plan 2016–2022",
+          "adresse": "https://whc.unesco.org/document/194989",
+          "gelesen": "2026-12-30",
+          "sagt": "Der Welterbeplan beschreibt geschwungene Häuserzeilen entlang der Höhenlinien.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Lange halbmondförmige Häuserzeilen schmiegen sich an die Hänge."
+    },
+    {
+      "id": "gb-bath-wand-farbe-honigstein-t16",
+      "rang": 2,
+      "gebiet": {
+        "name": "Bath",
+        "land": "GB",
+        "stufe": "ort",
+        "wikidata": "Q22889",
+        "kreis": [
+          -2.36,
+          51.384,
+          1600
+        ]
+      },
+      "art": "wand.farbe",
+      "werte": [
+        {
+          "form": "dreigeschossige Reihenhäuser mit Keller und Dachgeschoss",
+          "anteil": 1,
+          "farbe": "#E2C694",
+          "farbe_von": "geschaetzt",
+          "stoff": "naturstein"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "viele",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Bath Preservation Trust · Warmer Bath, terraced townhouses",
+          "adresse": "https://www.bath-preservation-trust.org.uk/wp-content/uploads/2022/04/Warmer-Bath.pdf",
+          "gelesen": "2026-12-30",
+          "sagt": "Die georgianischen Stadthäuser haben meist drei Stockwerke über dem Keller, ein Dachgeschoss und honigfarbene Quader zur Straße.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Honigfarbene Quader ziehen sich über die dreigeschossigen Straßenfronten."
+    },
+    {
+      "id": "gb-bath-dach-form-doppelmansarde-t16",
+      "rang": 3,
+      "gebiet": {
+        "name": "Bath",
+        "land": "GB",
+        "stufe": "ort",
+        "wikidata": "Q22889",
+        "kreis": [
+          -2.36,
+          51.384,
+          1600
+        ]
+      },
+      "art": "dach.form",
+      "werte": [
+        {
+          "form": "mansarde",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "dach"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Bath Preservation Trust · Warmer Bath, terraced townhouses",
+          "adresse": "https://www.bath-preservation-trust.org.uk/wp-content/uploads/2022/04/Warmer-Bath.pdf",
+          "gelesen": "2026-12-30",
+          "sagt": "Hinter der Brüstung sitzt gewöhnlich ein doppeltes Mansarddach mit mittiger Kehle.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Hinter den geraden Dachbrüstungen bilden zwei Mansarddächer im Querschnitt ein M."
+    },
+    {
+      "id": "gb-bath-wand-stoff-bruchstein-t16",
+      "rang": 4,
+      "gebiet": {
+        "name": "Bath",
+        "land": "GB",
+        "stufe": "ort",
+        "wikidata": "Q22889",
+        "kreis": [
+          -2.36,
+          51.384,
+          1600
+        ]
+      },
+      "art": "wand.stoff",
+      "werte": [
+        {
+          "form": "rückwärtiges Bruchsteinmauerwerk",
+          "anteil": 1,
+          "stoff": "naturstein"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "hof"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Bath Preservation Trust · Warmer Bath, terraced townhouses",
+          "adresse": "https://www.bath-preservation-trust.org.uk/wp-content/uploads/2022/04/Warmer-Bath.pdf",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Rückwände der georgianischen Reihenhäuser bestehen aus Bruchstein, teils unter Putz.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Hinter den glatten Quaderfronten zeigen die Hofseiten grobes Bruchsteinmauerwerk."
+    },
+    {
+      "id": "gb-bath-neu-kellergraben-stege-t16",
+      "rang": 5,
+      "gebiet": {
+        "name": "Bath",
+        "land": "GB",
+        "stufe": "ort",
+        "wikidata": "Q22889",
+        "kreis": [
+          -2.36,
+          51.384,
+          1600
+        ]
+      },
+      "art": "neu.kellergraben",
+      "werte": [
+        {
+          "form": "überbrückter Lichtgraben vor der Haustür",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "gehweg"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Bath Preservation Trust · Warmer Bath, terraced townhouses",
+          "adresse": "https://www.bath-preservation-trust.org.uk/wp-content/uploads/2022/04/Warmer-Bath.pdf",
+          "gelesen": "2026-12-30",
+          "sagt": "Die auf Kellerniveau abgesenkte Fläche trennt das Haus von der Straße und wird zum Eingang überbrückt.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Kurze Stege führen über tiefe Kellergräben zu den Haustüren."
+    },
+    {
+      "id": "ie-dublin-tuer-farbe-bunt-t16",
+      "rang": 1,
+      "gebiet": {
+        "name": "Dublin",
+        "land": "IE",
+        "stufe": "ort",
+        "wikidata": "Q1761",
+        "kreis": [
+          -6.252,
+          53.339,
+          740
+        ]
+      },
+      "art": "tuer.farbe",
+      "werte": [
+        {
+          "form": "georgianische Haustür mit Messingbeschlag",
+          "anteil": 0.3333333333333333,
+          "farbe": "#ECC639",
+          "farbe_von": "geschaetzt"
+        },
+        {
+          "form": "georgianische Haustür mit Messingbeschlag",
+          "anteil": 0.3333333333333333,
+          "farbe": "#EC879A",
+          "farbe_von": "geschaetzt"
+        },
+        {
+          "form": "georgianische Haustür mit Messingbeschlag",
+          "anteil": 0.3333333333333333,
+          "farbe": "#2CABB4",
+          "farbe_von": "geschaetzt"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "viele",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "visitdublin.com · Dublin’s 10 Most Instagrammed Landmarks",
+          "adresse": "https://www.visitdublin.com//guides/dublin-city-landmarks",
+          "gelesen": "2026-12-30",
+          "sagt": "Das Stadtportal hebt leuchtende Türfarben und glänzendes Messing hervor.",
+          "lizenz": "Tatsache"
+        },
+        {
+          "quelle": "knightfrank.ie · Colour Evolution: Dublin Georgian Doors",
+          "adresse": "https://www.knightfrank.ie/news-blog/colour-evolution-dublin-georgian-doors",
+          "gelesen": "2026-12-30",
+          "sagt": "Unter den wieder beliebten Türanstrichen nennt der Beitrag Gelb, Rosa und Türkis.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "An den Reihenhäusern glänzt Messing auf Türen in Gelb, Rosa und Türkis."
+    },
+    {
+      "id": "ie-dublin-fenster-rahmen-faecherlicht-t16",
+      "rang": 2,
+      "gebiet": {
+        "name": "Dublin",
+        "land": "IE",
+        "stufe": "ort",
+        "wikidata": "Q1761",
+        "kreis": [
+          -6.252,
+          53.339,
+          740
+        ]
+      },
+      "art": "fenster.rahmen",
+      "werte": [
+        {
+          "form": "halbkreisförmiges Türlicht mit feinem Maßwerk",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "visitdublin.com · Dublin’s 10 Most Instagrammed Landmarks",
+          "adresse": "https://www.visitdublin.com//guides/dublin-city-landmarks",
+          "gelesen": "2026-12-30",
+          "sagt": "Das Stadtportal beschreibt halbkreisförmige Oberlichter über den Türen.",
+          "lizenz": "Tatsache"
+        },
+        {
+          "quelle": "askaboutireland.ie · Architectural Style",
+          "adresse": "https://www.askaboutireland.ie/reading-room/history-heritage/architecture/georgian-dublin/architectural-style/",
+          "gelesen": "2026-12-30",
+          "sagt": "Das Architekturportal hebt deren feine Unterteilung hervor.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Über den bunten Türen spannen sich Halbkreise aus Glas und feinem Maßwerk."
+    },
+    {
+      "id": "ie-dublin-wand-stoff-backstein-t16",
+      "rang": 3,
+      "gebiet": {
+        "name": "Dublin",
+        "land": "IE",
+        "stufe": "ort",
+        "wikidata": "Q1761",
+        "kreis": [
+          -6.269,
+          53.352,
+          210
+        ]
+      },
+      "art": "wand.stoff",
+      "werte": [
+        {
+          "form": "3–4 Geschosse über Keller, 3–5 Fensterachsen",
+          "anteil": 1,
+          "farbe": "#A55141",
+          "farbe_von": "geschaetzt",
+          "stoff": "backstein"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "viele",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Dublin City Council · Henrietta Street Conservation Plan",
+          "adresse": "https://www.dublincity.ie/sites/default/files/2026-09/henrietta-street-conservation-plan.pdf",
+          "gelesen": "2026-12-30",
+          "sagt": "In der Henrietta Street überwiegen schlichte rote Backsteinhäuser mit drei bis vier Geschossen über dem Keller und drei bis fünf Achsen.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Drei bis fünf Fensterachsen gliedern die schlichten roten Ziegelfronten."
+    },
+    {
+      "id": "ie-dublin-neu-portal-portlandstein-t16",
+      "rang": 4,
+      "gebiet": {
+        "name": "Dublin",
+        "land": "IE",
+        "stufe": "ort",
+        "wikidata": "Q1761",
+        "kreis": [
+          -6.269,
+          53.352,
+          210
+        ]
+      },
+      "art": "neu.portal",
+      "werte": [
+        {
+          "form": "Werksteinrahmung aus Portlandstein",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Dublin City Council · Henrietta Street Conservation Plan",
+          "adresse": "https://www.dublincity.ie/sites/default/files/2026-09/henrietta-street-conservation-plan.pdf",
+          "gelesen": "2026-12-30",
+          "sagt": "An den Hauseingängen der Henrietta Street sind aufwendige ursprüngliche Türrahmungen aus Portlandstein erhalten.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Aufwendig behauene Steinportale sitzen in sonst fast schmucklosen Backsteinwänden."
+    },
+    {
+      "id": "ie-dublin-strasse-belag-granit-t16",
+      "rang": 5,
+      "gebiet": {
+        "name": "Dublin",
+        "land": "IE",
+        "stufe": "ort",
+        "wikidata": "Q1761",
+        "kreis": [
+          -6.258,
+          53.344,
+          2300
+        ]
+      },
+      "art": "strasse.belag",
+      "werte": [
+        {
+          "form": "Granitpflaster an Steinsockeln mit Eisengeländern",
+          "anteil": 1,
+          "stoff": "naturstein"
+        }
+      ],
+      "menge": {
+        "je": "km_strasse",
+        "klasse": "einige",
+        "wo": "gehweg"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "askaboutireland.ie · Architectural Style",
+          "adresse": "https://www.askaboutireland.ie/reading-room/history-heritage/architecture/georgian-dublin/architectural-style/",
+          "gelesen": "2026-12-30",
+          "sagt": "Das Architekturportal beschreibt das Zusammenspiel aus Granitpflaster, steinernen Sockeln und geschmiedeten Geländern.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Granitpflaster stößt an steinerne Sockel mit feinen Eisengittern."
+    },
+    {
+      "id": "be-bruegge-dach-form-treppengiebel-t16",
+      "rang": 1,
+      "gebiet": {
+        "name": "Brügge",
+        "land": "BE",
+        "stufe": "ort",
+        "wikidata": "Q12994",
+        "kreis": [
+          3.225,
+          51.209,
+          1300
+        ]
+      },
+      "art": "dach.form",
+      "werte": [
+        {
+          "form": "treppengiebel",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "viele",
+        "wo": "dach"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Stad Brugge · Management Plan Summary, Architectural Diversity",
+          "adresse": "https://www.brugge.be/sites/default/files/2024-03/ManagementPlanSummaryEN.pdf",
+          "gelesen": "2026-12-30",
+          "sagt": "Der städtische Führer nennt die klassischen Treppen- und Schnabelgiebel der Stadt.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Treppengiebel wechseln mit Giebeln, die oben in einem kurzen geraden Stück enden."
+    },
+    {
+      "id": "be-bruegge-fenster-rahmen-masswerk-t16",
+      "rang": 2,
+      "gebiet": {
+        "name": "Brügge",
+        "land": "BE",
+        "stufe": "ort",
+        "wikidata": "Q12994",
+        "kreis": [
+          3.225,
+          51.209,
+          1300
+        ]
+      },
+      "art": "fenster.rahmen",
+      "werte": [
+        {
+          "form": "fassadenhohe Bogennische mit Backsteinmaßwerk",
+          "anteil": 1,
+          "stoff": "backstein"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "inventaris.onroerenderfgoed.be · Brugge - middeleeuwse stadsuitbreiding zuid | Inventaris Onroerend Erfgoed",
+          "adresse": "https://inventaris.onroerenderfgoed.be/themas/14697",
+          "gelesen": "2026-12-30",
+          "sagt": "Das Denkmalinventar nennt profilierte, geschosshohe Fensterachsen verbindende Nischen mit Maßwerk aus Backstein.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Große gemauerte Bögen fassen übereinanderstehende Fenster bis in den Giebel zusammen."
+    },
+    {
+      "id": "be-bruegge-wand-farbe-kalkweiss-t16",
+      "rang": 3,
+      "gebiet": {
+        "name": "Brügge",
+        "land": "BE",
+        "stufe": "ort",
+        "wikidata": "Q12994",
+        "kreis": [
+          3.225,
+          51.209,
+          1300
+        ]
+      },
+      "art": "wand.farbe",
+      "werte": [
+        {
+          "form": "weiß gekalkte Stiftungshäuser",
+          "anteil": 1,
+          "farbe": "#F6F4EA",
+          "farbe_von": "geschaetzt"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "hof"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "visitbruges.be · Almshouses in Bruges | Visit Bruges",
+          "adresse": "https://www.visitbruges.be/en/things-to-do/godshuizen-almshouses",
+          "gelesen": "2026-12-30",
+          "sagt": "Das Stadtportal nennt über vierzig erhaltene Wohnhöfe und beschreibt ihre geweißten Häuser um versteckte Gärten.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Hinter den Straßenfronten liegen kleine Gärten zwischen weiß gekalkten Häuschen."
+    },
+    {
+      "id": "be-bruegge-bau-kapelle-stiftung-t16",
+      "rang": 4,
+      "gebiet": {
+        "name": "Brügge",
+        "land": "BE",
+        "stufe": "ort",
+        "wikidata": "Q12994",
+        "kreis": [
+          3.225,
+          51.209,
+          1300
+        ]
+      },
+      "art": "bau.kapelle",
+      "werte": [
+        {
+          "form": "Kapelle im Stiftungshof",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "hof"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "press.visitbruges.be · Godshuizen | Visit Bruges Press",
+          "adresse": "https://press.visitbruges.be/nl/brugge-beleven/verhaallijnen/bijzondere-buurten/godshuizen",
+          "gelesen": "2026-12-30",
+          "sagt": "Zu den historischen Stiftungshöfen gehören kleine Gärten, weiße Häuser und Kapellen.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Zwischen den niedrigen weißen Häusern der Wohnhöfe stehen kleine Kapellen."
+    },
+    {
+      "id": "be-bruegge-land-tier-schwaene-t16",
+      "rang": 5,
+      "gebiet": {
+        "name": "Brügge",
+        "land": "BE",
+        "stufe": "ort",
+        "wikidata": "Q12994",
+        "kreis": [
+          3.225,
+          51.202,
+          180
+        ]
+      },
+      "art": "land.tier",
+      "werte": [
+        {
+          "form": "Schwäne am Haltepunkt der Ausflugskutschen",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "km_ufer",
+        "klasse": "einige",
+        "wo": "wasser"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "visitbruges.be · Wijngaardplein | Visit Bruges",
+          "adresse": "https://www.visitbruges.be/en/things-to-do/culture-and-heritage/wijngaardplein",
+          "gelesen": "2026-12-30",
+          "sagt": "Die einzige Futterstelle der Stadt konzentriert viele Schwäne direkt an der Pause der Rundfahrtkutschen.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Viele Schwäne sammeln sich am Wasser vor dem Halteplatz der Ausflugskutschen."
+    },
+    {
+      "id": "be-bruessel-strasse-wandbild-comic-t16",
+      "rang": 1,
+      "gebiet": {
+        "name": "Brüssel",
+        "land": "BE",
+        "stufe": "ort",
+        "wikidata": "Q239",
+        "kreis": [
+          4.352,
+          50.846,
+          3000
+        ]
+      },
+      "art": "strasse.wandbild",
+      "werte": [
+        {
+          "form": "Comicbild an Hauswand",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "visit.brussels · Brussels, the comic strip capital | Visit Brussels",
+          "adresse": "https://www.visit.brussels/en/visitors/what-to-do/brussels-the-comic-strip-capital",
+          "gelesen": "2026-12-30",
+          "sagt": "Das Stadtportal dokumentiert über die Straßen verteilte Wandbilder im Comicstil.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Bunte Comics bedecken ganze Hauswände."
+    },
+    {
+      "id": "be-bruessel-neu-sgraffito-pflanzen-t16",
+      "rang": 2,
+      "gebiet": {
+        "name": "Brüssel",
+        "land": "BE",
+        "stufe": "ort",
+        "wikidata": "Q239",
+        "kreis": [
+          4.359,
+          50.83,
+          1550
+        ]
+      },
+      "art": "neu.sgraffito",
+      "werte": [
+        {
+          "form": "gekratzter Fassadenputz mit Pflanzenmotiven",
+          "anteil": 1,
+          "stoff": "putz"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "isgbrussels.be · THE YEAR OF ART NOUVEAU IN BRUSSELS | INTERNATIONAL STUDY GROUP",
+          "adresse": "https://isgbrussels.be/event/year-art-nouveau-brussels",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Architekturbeschreibung nennt Sgraffiti als verbreiteten Fassadenschmuck.",
+          "lizenz": "Tatsache"
+        },
+        {
+          "quelle": "admirable-artnouveau.brussels · Two houses by architect Blerot | Admirable Art Nouveau",
+          "adresse": "https://admirable-artnouveau.brussels/en/en-facades/two-houses-by-architect-blerot/",
+          "gelesen": "2026-12-30",
+          "sagt": "An zwei benachbarten Häusern sind Pflanzenmotive in Sgraffitofeldern dokumentiert.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Blätter und Stängel ziehen sich durch geritzte Putzfelder."
+    },
+    {
+      "id": "be-bruessel-balkon-gusseisen-t16",
+      "rang": 3,
+      "gebiet": {
+        "name": "Brüssel",
+        "land": "BE",
+        "stufe": "ort",
+        "wikidata": "Q239",
+        "kreis": [
+          4.359,
+          50.83,
+          1550
+        ]
+      },
+      "art": "balkon",
+      "werte": [
+        {
+          "form": "kleiner Jugendstilbalkon mit Gusseisengeländer",
+          "anteil": 1,
+          "stoff": "eisen"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "wenige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "isgbrussels.be · THE YEAR OF ART NOUVEAU IN BRUSSELS | INTERNATIONAL STUDY GROUP",
+          "adresse": "https://isgbrussels.be/event/year-art-nouveau-brussels",
+          "gelesen": "2026-12-30",
+          "sagt": "Kennzeichen dieser Jugendstilhäuser sind kleine Balkone mit kunstvollen Gusseisengittern.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Vor den Jugendstilfassaden sitzen kleine Balkone mit aufwendig durchbrochenen Eisengeländern."
+    },
+    {
+      "id": "be-bruessel-fenster-rahmen-saeulchen-t16",
+      "rang": 4,
+      "gebiet": {
+        "name": "Brüssel",
+        "land": "BE",
+        "stufe": "ort",
+        "wikidata": "Q239",
+        "kreis": [
+          4.359,
+          50.83,
+          1550
+        ]
+      },
+      "art": "fenster.rahmen",
+      "werte": [
+        {
+          "form": "große Öffnung mit schlanken Gusseisensäulen",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "wenige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "classesdupatrimoine.brussels · Le sgraffite dans le bâti bruxellois",
+          "adresse": "https://www.classesdupatrimoine.brussels/wp-content/uploads/2026/04/FR-Guide-visuel-sgraffites.pdf",
+          "gelesen": "2026-12-30",
+          "sagt": "Der Denkmalführer erläutert, wie schmale Gusseisensäulen breitere Fensteröffnungen ermöglichen und schmücken.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Schlanke gusseiserne Säulchen unterteilen breite Fensteröffnungen."
+    },
+    {
+      "id": "be-bruessel-dach-aufsatz-glasdecke-t16",
+      "rang": 5,
+      "gebiet": {
+        "name": "Brüssel",
+        "land": "BE",
+        "stufe": "ort",
+        "wikidata": "Q239",
+        "kreis": [
+          4.359,
+          50.83,
+          1550
+        ]
+      },
+      "art": "dach.aufsatz",
+      "werte": [
+        {
+          "form": "Glasdecke über Treppenhaus",
+          "anteil": 1,
+          "stoff": "glas"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "wenige",
+        "wo": "dach"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "isgbrussels.be · THE YEAR OF ART NOUVEAU IN BRUSSELS | INTERNATIONAL STUDY GROUP",
+          "adresse": "https://isgbrussels.be/event/year-art-nouveau-brussels",
+          "gelesen": "2026-12-30",
+          "sagt": "Für die Jugendstilhäuser beschreibt der Beitrag Glasdecken oberhalb der Treppen.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Mitten in den Reihenhäusern fällt Licht durch Glasdächer in die Treppenhäuser."
+    },
+    {
+      "id": "de-berlin-neu-stadtbahn-rotgelb-t16",
+      "rang": 1,
+      "gebiet": {
+        "name": "Berlin",
+        "land": "DE",
+        "stufe": "ort",
+        "wikidata": "Q64",
+        "kreis": [
+          13.405,
+          52.52,
+          7000
+        ]
+      },
+      "art": "neu.stadtbahn",
+      "werte": [
+        {
+          "form": "Nahverkehrszug mit schwarzer Tür · Rubinrot unterhalb der Fenster",
+          "anteil": 0.3333333333333333,
+          "farbe": "#9B2327",
+          "farbe_von": "geschaetzt"
+        },
+        {
+          "form": "Nahverkehrszug mit schwarzer Tür · Senfgelb darüber",
+          "anteil": 0.3333333333333333,
+          "farbe": "#D6A632",
+          "farbe_von": "geschaetzt"
+        },
+        {
+          "form": "Nahverkehrszug mit schwarzer Tür · Schwarze Türen",
+          "anteil": 0.3333333333333333,
+          "farbe": "#202326",
+          "farbe_von": "geschaetzt"
+        }
+      ],
+      "menge": {
+        "je": "verkehr",
+        "klasse": "einige",
+        "wo": "fahrbahn"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "sbahn.berlin · Neue S-Bahnzüge für Berlin | S-Bahn Berlin GmbH",
+          "adresse": "https://sbahn.berlin/das-unternehmen/fahrzeugpark/die-neue-s-bahn/",
+          "gelesen": "2026-12-30",
+          "sagt": "Der Betreiber beschreibt Rubinrot unter den Fenstern, Senfgelb darüber und schwarze Türen an der neuen Baureihe.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Die Stadtbahn trägt Rubinrot unter den Fenstern, Senfgelb darüber und Schwarz an den Türen."
+    },
+    {
+      "id": "de-berlin-neu-hofkette-blockrand-t16",
+      "rang": 2,
+      "gebiet": {
+        "name": "Berlin",
+        "land": "DE",
+        "stufe": "ort",
+        "wikidata": "Q64",
+        "kreis": [
+          13.405,
+          52.52,
+          7000
+        ]
+      },
+      "art": "neu.hofkette",
+      "werte": [
+        {
+          "form": "5–6 Geschosse um aufeinanderfolgende Höfe",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "hof"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "berlin.de · Stadtstruktur / Stadtstruktur - Flächentypen differenziert 2020 - Berlin.de",
+          "adresse": "https://www.berlin.de/umweltatlas/nutzung/stadtstruktur/2020/kartenbeschreibung/",
+          "gelesen": "2026-12-30",
+          "sagt": "Der Umweltatlas zeigt fünf- bis sechsgeschossige Blöcke mit mehreren nur durch Durchfahrten verbundenen Höfen.",
+          "lizenz": "Tatsache"
+        },
+        {
+          "quelle": "dhm.de · LeMO Zeitstrahl - Kaiserreich - Alltagsleben - Mietskaserne",
+          "adresse": "https://www.dhm.de/lemo/kapitel/kaiserreich/alltagsleben/mietskaserne",
+          "gelesen": "2026-12-30",
+          "sagt": "Das Museum nennt Vorderhaus, Seitenflügel und Hinterhaus als Grundform.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Fünf bis sechs Geschosse hohe Seitenflügel und Querbauten schließen mehrere hintereinanderliegende Höfe ein."
+    },
+    {
+      "id": "de-berlin-verkehr-bus-gelb-t16",
+      "rang": 3,
+      "gebiet": {
+        "name": "Berlin",
+        "land": "DE",
+        "stufe": "ort",
+        "wikidata": "Q64",
+        "kreis": [
+          13.405,
+          52.52,
+          7000
+        ]
+      },
+      "art": "verkehr.bus",
+      "werte": [
+        {
+          "form": "Doppeldecker",
+          "anteil": 1,
+          "farbe": "#F5C400",
+          "farbe_von": "geschaetzt"
+        }
+      ],
+      "menge": {
+        "je": "verkehr",
+        "klasse": "einige",
+        "wo": "fahrbahn"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "tagesspiegel.de · Die letzten Dieselfahrzeuge der BVG: Neue Doppeldeckerbusse rollen durch Berlin",
+          "adresse": "https://www.tagesspiegel.de/berlin/neue-doppeldeckerbusse-rollen-durch-berlin-4775146.html",
+          "gelesen": "2026-12-30",
+          "sagt": "Der Bericht über die erste Serienfahrt beschreibt die großen gelben Doppeldecker.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Leuchtend gelbe Doppeldecker fahren durch die Blockviertel."
+    },
+    {
+      "id": "de-berlin-strasse-belag-mosaik-t16",
+      "rang": 4,
+      "gebiet": {
+        "name": "Berlin",
+        "land": "DE",
+        "stufe": "ort",
+        "wikidata": "Q64",
+        "kreis": [
+          13.405,
+          52.52,
+          7000
+        ]
+      },
+      "art": "strasse.belag",
+      "werte": [
+        {
+          "form": "Granitplatten meist 1 m breit, beidseitig Mosaikpflaster",
+          "anteil": 1,
+          "stoff": "platten"
+        }
+      ],
+      "menge": {
+        "je": "km_strasse",
+        "klasse": "einige",
+        "wo": "gehweg"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "berliner-mieterverein.de · Berliner Gehwegpflaster",
+          "adresse": "https://www.berliner-mieterverein.de/magazin/online/mm0513/berliner-gehwegpflaster-buergersteige-und-pflasterung-051322.htm",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Gehbahn aus meist einen Meter breiten Granitplatten flankieren zwei Mosaikstreifen.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Auf den Gehwegen laufen breite Granitplatten zwischen zwei Bändern aus winzigen Pflastersteinen."
+    },
+    {
+      "id": "de-berlin-strasse-brunnen-schwengelpumpe-t16",
+      "rang": 5,
+      "gebiet": {
+        "name": "Berlin",
+        "land": "DE",
+        "stufe": "ort",
+        "wikidata": "Q64",
+        "kreis": [
+          13.405,
+          52.52,
+          7000
+        ]
+      },
+      "art": "strasse.brunnen",
+      "werte": [
+        {
+          "form": "gusseiserne Straßenpumpe mit Schwengel",
+          "anteil": 1,
+          "stoff": "eisen"
+        }
+      ],
+      "menge": {
+        "je": "km_strasse",
+        "klasse": "einige",
+        "wo": "gehweg"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "berlin.de · Newsletter des Landesdenkmalamtes Berlin - Mai 2020 - Berlin.de",
+          "adresse": "https://www.berlin.de/landesdenkmalamt/aktivitaeten/newsletter/newsletter.931314.php",
+          "gelesen": "2026-12-30",
+          "sagt": "Das Landesdenkmalamt beschreibt gusseiserne Schwengelpumpen als noch häufige Straßenbrunnen.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Am Gehweg stehen gusseiserne Brunnen mit langem Pumpenschwengel."
+    },
+    {
+      "id": "de-hamburg-bau-speicher-rot-t16",
+      "rang": 1,
+      "gebiet": {
+        "name": "Hamburg, Speicherstadt",
+        "land": "DE",
+        "stufe": "viertel",
+        "wikidata": "Q661881",
+        "kreis": [
+          9.994,
+          53.544,
+          610
+        ]
+      },
+      "art": "bau.speicher",
+      "werte": [
+        {
+          "form": "langgestreckte Speicher zwischen Straße und Fleet",
+          "anteil": 1,
+          "farbe": "#A64332",
+          "farbe_von": "geschaetzt",
+          "stoff": "backstein"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "viele",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "hamburg.de · Fakten über die Speicherstadt und das Kontorhausviertel",
+          "adresse": "https://www.hamburg.de/resource/blob/106176/1586be653232a038684be8646884702d/unesco-faktenblatt-data.pdf",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Stadt beschreibt langgestreckte neugotische Speicher aus rotem Backstein mit Zugängen zu Land und Wasser.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Lange rote Ziegelspeicher haben Eingänge zur Straße und Ladeluken zum Wasser."
+    },
+    {
+      "id": "de-hamburg-dach-aufsatz-kupfergiebel-t16",
+      "rang": 2,
+      "gebiet": {
+        "name": "Hamburg, Speicherstadt",
+        "land": "DE",
+        "stufe": "viertel",
+        "wikidata": "Q661881",
+        "kreis": [
+          9.994,
+          53.544,
+          610
+        ]
+      },
+      "art": "dach.aufsatz",
+      "werte": [
+        {
+          "form": "Lastenausleger unter Kupfergiebel",
+          "anteil": 1,
+          "stoff": "kupfer"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "dach"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "artsandculture.google.com · Architektur in der Speicherstadt Hamburg — Google Arts & Culture",
+          "adresse": "https://artsandculture.google.com/story/architektur-in-der-speicherstadt-hamburg-speicherstadt-digital/fgVh1ThnWLq9KQ?hl=de",
+          "gelesen": "2026-12-30",
+          "sagt": "An den Speichern sind die oxidierten Kupfergiebel und die noch vorhandenen Lastenkräne beschrieben.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Aus den kupferverkleideten Giebeln ragen Lastenausleger über das Wasser."
+    },
+    {
+      "id": "de-hamburg-neu-ladeluke-zwerchgiebel-t16",
+      "rang": 3,
+      "gebiet": {
+        "name": "Hamburg, Speicherstadt",
+        "land": "DE",
+        "stufe": "viertel",
+        "wikidata": "Q661881",
+        "kreis": [
+          9.994,
+          53.544,
+          610
+        ]
+      },
+      "art": "neu.ladeluke",
+      "werte": [
+        {
+          "form": "senkrechte Lukenachse unter dem Zwerchhaus",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "hamburg.de · Fakten über die Speicherstadt und das Kontorhausviertel",
+          "adresse": "https://www.hamburg.de/resource/blob/106176/1586be653232a038684be8646884702d/unesco-faktenblatt-data.pdf",
+          "gelesen": "2026-12-30",
+          "sagt": "Lukenachsen, Zwerchhäuser und Windenausleger gliedern die Speicherfassaden.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Ladeluken stehen Stockwerk für Stockwerk in einer Linie unter den Zwerchgiebeln."
+    },
+    {
+      "id": "de-hamburg-neu-treppenturm-fluchtweg-t16",
+      "rang": 4,
+      "gebiet": {
+        "name": "Hamburg, Speicherstadt",
+        "land": "DE",
+        "stufe": "viertel",
+        "wikidata": "Q661881",
+        "kreis": [
+          10.001,
+          53.545,
+          290
+        ]
+      },
+      "art": "neu.treppenturm",
+      "werte": [
+        {
+          "form": "wasserseitiger Fluchtturm",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "hamburg.de · Fakten über die Speicherstadt und das Kontorhausviertel",
+          "adresse": "https://www.hamburg.de/resource/blob/106176/1586be653232a038684be8646884702d/unesco-faktenblatt-data.pdf",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Speicher im dritten Bauabschnitt haben auf der Fleetseite zusätzliche Treppentürme für den Fluchtweg.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Auf der Wasserseite treten schmale Treppentürme vor die Speicherwände."
+    },
+    {
+      "id": "de-hamburg-dach-form-staffel-t16",
+      "rang": 5,
+      "gebiet": {
+        "name": "Hamburg, Kontorhausviertel",
+        "land": "DE",
+        "stufe": "viertel",
+        "wikidata": "Q1783238",
+        "kreis": [
+          10.001,
+          53.548,
+          330
+        ]
+      },
+      "art": "dach.form",
+      "werte": [
+        {
+          "form": "flach",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "viele",
+        "wo": "dach"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "hamburg.de · 4. Der architektonische Charakter des Kontorhausviertels im Vergleich zum Cityhof",
+          "adresse": "https://www.hamburg.de/resource/blob/105072/109e382137562f99c38fcbf062ded5f9/d-denkmalschutz-publikationen-hia-cityhof-data.pdf",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Kontorhäuser sind überwiegend flach gedeckt und besitzen zurückspringende obere Geschosse.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Auf den großen Büroblöcken weichen die oberen Stockwerke stufenweise bis zum Flachdach zurück."
+    },
+    {
+      "id": "de-hamburg-wand-stoff-kontorhaus-t16",
+      "rang": 6,
+      "gebiet": {
+        "name": "Hamburg, Kontorhausviertel",
+        "land": "DE",
+        "stufe": "viertel",
+        "wikidata": "Q1783238",
+        "kreis": [
+          10.001,
+          53.548,
+          330
+        ]
+      },
+      "art": "wand.stoff",
+      "werte": [
+        {
+          "form": "Büroblock mit Sprossenfenstern",
+          "anteil": 0.5,
+          "farbe": "#9C4537",
+          "farbe_von": "geschaetzt",
+          "stoff": "backstein"
+        },
+        {
+          "form": "Büroblock mit Sprossenfenstern",
+          "anteil": 0.5,
+          "farbe": "#694338",
+          "farbe_von": "geschaetzt",
+          "stoff": "backstein"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "viele",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "hamburg.de · 4. Der architektonische Charakter des Kontorhausviertels im Vergleich zum Cityhof",
+          "adresse": "https://www.hamburg.de/resource/blob/105072/109e382137562f99c38fcbf062ded5f9/d-denkmalschutz-publikationen-hia-cityhof-data.pdf",
+          "gelesen": "2026-12-30",
+          "sagt": "Der Bericht nennt rote und braune Klinker sowie Sprossenfenster an den Kontorhäusern.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Eng gereihte Sprossenfenster gliedern rote und braune Klinkerblöcke."
+    },
+    {
+      "id": "de-muenchen-land-pflanze-kiesgarten-t16",
+      "rang": 1,
+      "gebiet": {
+        "name": "München",
+        "land": "DE",
+        "stufe": "ort",
+        "wikidata": "Q1726",
+        "kreis": [
+          11.55,
+          48.137,
+          6400
+        ]
+      },
+      "art": "land.pflanze",
+      "werte": [
+        {
+          "form": "Kastanien über Biergartenkies",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "km2",
+        "klasse": "wenige",
+        "wo": "hof"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "muenchen.travel · Münchner Bierkultur | einfach München",
+          "adresse": "https://www.muenchen.travel/artikel/essen-trinken/bierkultur-muenchen",
+          "gelesen": "2026-12-30",
+          "sagt": "Das Stadtportal erklärt die Kastanien und die Kiesschicht über den Bierkellern.",
+          "lizenz": "Tatsache"
+        },
+        {
+          "quelle": "waldheim.de · Traditioneller Biergarten in München – Gemütlichkeit im Waldheim",
+          "adresse": "https://www.waldheim.de/biergarten",
+          "gelesen": "2026-12-30",
+          "sagt": "Ein heutiger Münchner Biergarten beschreibt seine Sitzplätze unter alten Kastanien.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Dichte Kastanienkronen beschatten die Kiesflächen großer Biergärten."
+    },
+    {
+      "id": "de-muenchen-neu-maibaum-weissblau-t16",
+      "rang": 2,
+      "gebiet": {
+        "name": "München",
+        "land": "DE",
+        "stufe": "ort",
+        "wikidata": "Q1726",
+        "kreis": [
+          11.577,
+          48.137,
+          11400
+        ]
+      },
+      "art": "neu.maibaum",
+      "werte": [
+        {
+          "form": "Maibaum mit Kranz und Zunftzeichen · Weiß",
+          "anteil": 0.5,
+          "farbe": "#F5F5EE",
+          "farbe_von": "geschaetzt"
+        },
+        {
+          "form": "Maibaum mit Kranz und Zunftzeichen · Blau",
+          "anteil": 0.5,
+          "farbe": "#3878B0",
+          "farbe_von": "geschaetzt"
+        }
+      ],
+      "menge": {
+        "je": "km2",
+        "klasse": "wenige",
+        "wo": "platz"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "maibaum-muenchen.de · Maibäume in Münchner Stadtteilen: Vereine und Termine",
+          "adresse": "https://maibaum-muenchen.de/maibaum-stadtteile",
+          "gelesen": "2026-12-30",
+          "sagt": "Die örtlichen Vereine zeigen weißblaue Maibäume mit Kranz und Zunftzeichen unter anderem in Riem und Untergiesing.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Über den Plätzen einzelner Viertel ragen weißblaue Maibäume mit Kränzen und Zunftzeichen auf."
+    },
+    {
+      "id": "de-muenchen-wand-stoff-rillenputz-t16",
+      "rang": 3,
+      "gebiet": {
+        "name": "München, Schwabing",
+        "land": "DE",
+        "stufe": "viertel",
+        "wikidata": "Q252119",
+        "kreis": [
+          11.586,
+          48.163,
+          1000
+        ]
+      },
+      "art": "wand.stoff",
+      "werte": [
+        {
+          "form": "viergeschossiges Jugendstilhaus mit ausgebautem Dachgeschoss",
+          "anteil": 1,
+          "stoff": "putz"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "munich.travel · Art Nouveau in Munich | simply Munich",
+          "adresse": "https://www.munich.travel/en/topics/urban-districts/art-nouveau",
+          "gelesen": "2026-12-30",
+          "sagt": "Der Architekturspaziergang beschreibt bei den meist viergeschossigen Mietshäusern des Architekten den Wechsel von Rillenputz und glatten Pilastern.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Auf viergeschossigen Jugendstilhäusern wechseln gerillte Putzflächen mit glatten Wandpfeilern."
+    },
+    {
+      "id": "de-muenchen-verkehr-strassenbahn-blauweiss-t16",
+      "rang": 4,
+      "gebiet": {
+        "name": "München",
+        "land": "DE",
+        "stufe": "ort",
+        "wikidata": "Q1726",
+        "kreis": [
+          11.576,
+          48.137,
+          3600
+        ]
+      },
+      "art": "verkehr.strassenbahn",
+      "werte": [
+        {
+          "form": "Tram mit dunkler Front und hellen Seiten · Hellblau",
+          "anteil": 0.3333333333333333,
+          "farbe": "#60A8D1",
+          "farbe_von": "geschaetzt"
+        },
+        {
+          "form": "Tram mit dunkler Front und hellen Seiten · Weiße Seitenflächen",
+          "anteil": 0.3333333333333333,
+          "farbe": "#F3F3F0",
+          "farbe_von": "geschaetzt"
+        },
+        {
+          "form": "Tram mit dunkler Front und hellen Seiten · Dunkelgraue Front",
+          "anteil": 0.3333333333333333,
+          "farbe": "#494B4E",
+          "farbe_von": "geschaetzt"
+        }
+      ],
+      "menge": {
+        "je": "verkehr",
+        "klasse": "einige",
+        "wo": "fahrbahn"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Münchner Verkehrsgesellschaft · Tram-Westtangente, Fahrzeugabbildung",
+          "adresse": "https://www.mvg.de/dam/jcr%3A6e5f5ae6-05f9-4a17-ac37-33093dddc1fb/TWT_Pr-sentation_allgemein--1-.pdf",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Verkehrsgesellschaft zeigt die moderne Tram in Hellblau mit weißen Seitenflächen und dunkelgrauer Front.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Hellblau und Weiß ziehen sich hinter der dunkelgrauen Stirn der Straßenbahn entlang."
+    },
+    {
+      "id": "de-muenchen-wand-farbe-ziegel-t16",
+      "rang": 5,
+      "gebiet": {
+        "name": "München",
+        "land": "DE",
+        "stufe": "ort",
+        "wikidata": "Q1726",
+        "kreis": [
+          11.576,
+          48.137,
+          3600
+        ]
+      },
+      "art": "wand.farbe",
+      "werte": [
+        {
+          "form": "rote Ziegelfassade",
+          "anteil": 1,
+          "farbe": "#A44C38",
+          "farbe_von": "geschaetzt",
+          "stoff": "backstein"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "munich.travel · Brick Architecture in Munich | simply Munich",
+          "adresse": "https://www.munich.travel/en/topics/urban-districts/brick-architecture",
+          "gelesen": "2026-12-30",
+          "sagt": "Das Städteportal hebt die in alten und neuen Bauten wiederkehrenden rötlichen Ziegelfassaden hervor.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Zwischen den Putzbauten fallen alte wie neue Häuser mit rötlichem Sichtziegel auf."
+    },
+    {
+      "id": "de-nuernberg-balkon-choerlein-t16",
+      "rang": 1,
+      "gebiet": {
+        "name": "Nürnberg",
+        "land": "DE",
+        "stufe": "ort",
+        "wikidata": "Q2090",
+        "kreis": [
+          11.077,
+          49.456,
+          530
+        ]
+      },
+      "art": "balkon",
+      "werte": [
+        {
+          "form": "verzierter Erker auf auskragender Konsole",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "nuernberg.museum · Chörlein | Einzelthema | virtuelles Museum Nürnberger Kunst",
+          "adresse": "https://www.nuernberg.museum/topic/show/5-choerlein",
+          "gelesen": "2026-12-30",
+          "sagt": "Das lokale Museumslexikon verortet Chörlein auf der Fassadenfläche statt an den Gebäudeecken.",
+          "lizenz": "Tatsache"
+        },
+        {
+          "quelle": "tourismus.nuernberg.de · Christina Summerer - Design Hotel Vosteen - Tourismus Nürnberg",
+          "adresse": "https://tourismus.nuernberg.de/buchen/deine-gastgeber/christina-summerer-design-hotel-vosteen/",
+          "gelesen": "2026-12-30",
+          "sagt": "Der Stadtrundgang beschreibt die verzierten Erker der nördlichen Altstadt.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Kleine verzierte Erker hängen auf Konsolen mitten an der Hauswand."
+    },
+    {
+      "id": "de-nuernberg-bau-stadtmauer-tortuerme-t16",
+      "rang": 2,
+      "gebiet": {
+        "name": "Nürnberg",
+        "land": "DE",
+        "stufe": "ort",
+        "wikidata": "Q2090",
+        "kreis": [
+          11.077,
+          49.454,
+          1100
+        ]
+      },
+      "art": "bau.stadtmauer",
+      "werte": [
+        {
+          "form": "vier runde Tortürme, etwa 40 m hoch und über 18 m Durchmesser",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "gesamt",
+        "wo": "wand",
+        "zahl": 4
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "nuernberg.de · Nürnberg Heute Ausgabe 113 - Kaiserburg und Stadtmauer",
+          "adresse": "https://www.nuernberg.de/imperia/md/stadtportal/dokumente/nh113_burg.pdf",
+          "gelesen": "2026-12-30",
+          "sagt": "Die vier runden Tortürme sind rund vierzig Meter hoch und messen im Durchmesser mehr als achtzehn Meter.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Vier auffallend dicke Rundtürme markieren Tore im Mauerring."
+    },
+    {
+      "id": "de-nuernberg-dach-aufsatz-aufzug-t16",
+      "rang": 3,
+      "gebiet": {
+        "name": "Nürnberg",
+        "land": "DE",
+        "stufe": "ort",
+        "wikidata": "Q2090",
+        "kreis": [
+          11.074,
+          49.456,
+          370
+        ]
+      },
+      "art": "dach.aufsatz",
+      "werte": [
+        {
+          "form": "Aufzugserker mit Fachwerkkreuzen",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "dach"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "altstadtfreunde-nuernberg.de · Weißgerbergasse 8",
+          "adresse": "https://www.altstadtfreunde-nuernberg.de/fileadmin/media/images/angebote/altstadtbericht/pdfs/altstadtbericht_33_web_100dpimittel.pdf",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Altstadtfreunde führen mehrere Aufzugserker in der Weißgerbergasse auf.",
+          "lizenz": "Tatsache"
+        },
+        {
+          "quelle": "altstadtfreunde-nuernberg.de · Obere Krämersgasse 16",
+          "adresse": "https://www.altstadtfreunde-nuernberg.de/de/projekte/alle-projekte/haeuser/obere-kraemersgasse-16.html",
+          "gelesen": "2026-12-30",
+          "sagt": "Ein Aufzugserker mit zwei Andreaskreuzen ist als örtliche Tradition beschrieben.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Aus den Dächern der Handwerkerhäuser ragen kleine Lastenerker mit gekreuzten Balken."
+    },
+    {
+      "id": "de-nuernberg-wand-stoff-handwerker-t16",
+      "rang": 4,
+      "gebiet": {
+        "name": "Nürnberg",
+        "land": "DE",
+        "stufe": "ort",
+        "wikidata": "Q2090",
+        "kreis": [
+          11.073,
+          49.456,
+          175
+        ]
+      },
+      "art": "wand.stoff",
+      "werte": [
+        {
+          "form": "Reihe historischer Handwerkerhäuser",
+          "anteil": 1,
+          "stoff": "fachwerk"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "viele",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "tourismus.nuernberg.de · Weißgerbergasse",
+          "adresse": "https://tourismus.nuernberg.de/sehen/sehenswuerdigkeiten/location/weissgerbergasse/",
+          "gelesen": "2026-12-30",
+          "sagt": "Mehr als zwanzig historische Handwerkerhäuser blieben in der Gasse erhalten, überwiegend in Fachwerk.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Dicht an dicht stehen die alten Fachwerkhäuser der Handwerker."
+    },
+    {
+      "id": "de-nuernberg-bau-stadtmauer-turmfolge-t16",
+      "rang": 5,
+      "gebiet": {
+        "name": "Nürnberg",
+        "land": "DE",
+        "stufe": "ort",
+        "wikidata": "Q2090",
+        "kreis": [
+          11.077,
+          49.454,
+          1100
+        ]
+      },
+      "art": "bau.stadtmauer",
+      "werte": [
+        {
+          "form": "3,8 km Mauerrest mit 74 Türmen in städtischem Besitz",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "nuernberg.de · Nürnberg Heute Ausgabe 113 - Kaiserburg und Stadtmauer",
+          "adresse": "https://www.nuernberg.de/imperia/md/stadtportal/dokumente/nh113_burg.pdf",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Stadt beziffert den erhaltenen Mauerzug auf 3,8 Kilometer und hat 74 Mauertürme in ihrem Bestand.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Auch zwischen den großen Toren steht an der fast vier Kilometer langen Mauer Turm neben Turm."
+    },
+    {
+      "id": "at-salzburg-dach-form-grabendach-t16",
+      "rang": 1,
+      "gebiet": {
+        "name": "Salzburg, Altstadt",
+        "land": "AT",
+        "stufe": "viertel",
+        "wikidata": "Q1621046",
+        "kreis": [
+          13.043,
+          47.8,
+          380
+        ]
+      },
+      "art": "dach.form",
+      "werte": [
+        {
+          "form": "sattel",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "viele",
+        "wo": "dach"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "salzburg-altstadt.at · Kennen Sie die Getreidegasse? | Salzburg Altstadt-Blog",
+          "adresse": "https://salzburg-altstadt.at/de/magazin/getreidegasse",
+          "gelesen": "2026-12-30",
+          "sagt": "Hinter den Scheinfassaden liegen niedrige Sattel- und Grabendächer quer zur Straßenachse.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Hinter ebenen Häuserfronten verlaufen niedrige Dachfirste und tiefe Rinnen quer zur Straße."
+    },
+    {
+      "id": "at-salzburg-neu-ausleger-zunftzeichen-t16",
+      "rang": 2,
+      "gebiet": {
+        "name": "Salzburg, Altstadt",
+        "land": "AT",
+        "stufe": "viertel",
+        "wikidata": "Q1621046",
+        "kreis": [
+          13.043,
+          47.8,
+          300
+        ]
+      },
+      "art": "neu.ausleger",
+      "werte": [
+        {
+          "form": "zierliches Zunftzeichen hoch über der Gasse",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "salzburg.info · Getreidegasse : Plätze & Straßen in Salzburg : salzburg.info",
+          "adresse": "https://www.salzburg.info/de/sehenswertes/top10/getreidegasse",
+          "gelesen": "2026-12-30",
+          "sagt": "Der Stadtführer hebt die filigranen hoch an den Fassaden sitzenden Zunftzeichen hervor.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Zierliche Zunftzeichen ragen hoch über die Gasse."
+    },
+    {
+      "id": "at-salzburg-neu-durchgang-arkaden-t16",
+      "rang": 3,
+      "gebiet": {
+        "name": "Salzburg, Altstadt",
+        "land": "AT",
+        "stufe": "viertel",
+        "wikidata": "Q1621046",
+        "kreis": [
+          13.043,
+          47.8,
+          340
+        ]
+      },
+      "art": "neu.durchgang",
+      "werte": [
+        {
+          "form": "Durchhaus mit Arkadenhof und Blumenschmuck",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "hof"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "salzburg.info · Getreidegasse : Plätze & Straßen in Salzburg : salzburg.info",
+          "adresse": "https://www.salzburg.info/de/sehenswertes/top10/getreidegasse",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Durchhäuser besitzen teils Arkaden.",
+          "lizenz": "Tatsache"
+        },
+        {
+          "quelle": "Salzburg Tourismus · Stadtforscher, Kinder unterwegs in Salzburg",
+          "adresse": "https://www.salzburg.info/PDF/01_Salzburg/Familie/Stadtforscher-Kinder-unterwegs-in-Salzburg_de.pdf",
+          "gelesen": "2026-12-30",
+          "sagt": "Das Stadtportal beschreibt blumengeschmückte Höfe und Passagen zwischen den Gassen.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Unter den Häusern führen Passagen durch blumengeschmückte Arkadenhöfe."
+    },
+    {
+      "id": "at-salzburg-fenster-rahmen-staffel-t16",
+      "rang": 4,
+      "gebiet": {
+        "name": "Salzburg, Altstadt",
+        "land": "AT",
+        "stufe": "viertel",
+        "wikidata": "Q1621046",
+        "kreis": [
+          13.043,
+          47.8,
+          320
+        ]
+      },
+      "art": "fenster.rahmen",
+      "werte": [
+        {
+          "form": "ab dem ersten Obergeschoss abnehmende Fenstergröße",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "salzburg.info · Getreidegasse : Plätze & Straßen in Salzburg : salzburg.info",
+          "adresse": "https://www.salzburg.info/de/sehenswertes/top10/getreidegasse",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Fenster der Häuser werden vom ersten Obergeschoss an kleiner.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Über den großen Eingangsportalen werden die Fenster von Geschoss zu Geschoss kleiner."
+    },
+    {
+      "id": "at-salzburg-bau-kirchturm-kuppeln-t16",
+      "rang": 5,
+      "gebiet": {
+        "name": "Salzburg, Altstadt",
+        "land": "AT",
+        "stufe": "viertel",
+        "wikidata": "Q1621046",
+        "kreis": [
+          13.045,
+          47.798,
+          620
+        ]
+      },
+      "art": "bau.kirchturm",
+      "werte": [
+        {
+          "form": "Ensemble aus Kuppeln und spitzen Kirchtürmen",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "dach"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "salzburg.info · Getreidegasse Salzburg : salzburg.info : salzburg.info",
+          "adresse": "https://www.salzburg.info/de/reiseinfos/salzburg-a-z/getreidegasse_az_6208",
+          "gelesen": "2026-12-30",
+          "sagt": "Zum Panorama der Barockstadt zählt das Stadtportal zahlreiche Turmspitzen und Kuppeln.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Zwischen den niedrigen Dächern der Altstadt drängen sich Kirchenkuppeln und spitze Türme."
+    },
+    {
+      "id": "at-innsbruck-wand-farbe-pastell-t16",
+      "rang": 1,
+      "gebiet": {
+        "name": "Innsbruck",
+        "land": "AT",
+        "stufe": "ort",
+        "wikidata": "Q1735",
+        "kreis": [
+          11.389,
+          47.2695,
+          210
+        ]
+      },
+      "art": "wand.farbe",
+      "werte": [
+        {
+          "form": "zusammenhängende Uferzeile",
+          "anteil": 0.2,
+          "farbe": "#E5A89E",
+          "farbe_von": "geschaetzt"
+        },
+        {
+          "form": "zusammenhängende Uferzeile",
+          "anteil": 0.2,
+          "farbe": "#D9A14A",
+          "farbe_von": "geschaetzt"
+        },
+        {
+          "form": "zusammenhängende Uferzeile",
+          "anteil": 0.2,
+          "farbe": "#AAD1BB",
+          "farbe_von": "geschaetzt"
+        },
+        {
+          "form": "zusammenhängende Uferzeile",
+          "anteil": 0.2,
+          "farbe": "#F1DFB8",
+          "farbe_von": "geschaetzt"
+        },
+        {
+          "form": "zusammenhängende Uferzeile",
+          "anteil": 0.2,
+          "farbe": "#B7D1E6",
+          "farbe_von": "geschaetzt"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "viele",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "photoaustria.co · Die bunten Häuser am Inn in Mariahilf, Innsbruck — Foto-Spot",
+          "adresse": "https://photoaustria.co/de/spots/innsbruck/the-coloured-houses-on-the-inn-at-mariahilf",
+          "gelesen": "2026-12-30",
+          "sagt": "Der Fotoführer nennt Rosa, Ocker, Mint, Creme und Blassblau in der Uferzeile.",
+          "lizenz": "Tatsache"
+        },
+        {
+          "quelle": "innsbruck.info · Innsbruck im Fokus - die schönsten Fotopoints - #myinnsbruck",
+          "adresse": "https://www.innsbruck.info/blog/de/menschen-geschichten/innsbruck-im-fokus-die-schonsten-fotopoints/",
+          "gelesen": "2026-12-30",
+          "sagt": "Das Stadtportal beschreibt die bunte Häuserzeile am Fluss vor der Bergkette.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Vor der steilen Bergwand zieht sich am Fluss ein Band aus Rosa, Ocker, Mint, Creme und Blassblau entlang."
+    },
+    {
+      "id": "at-innsbruck-balkon-ufer-t16",
+      "rang": 2,
+      "gebiet": {
+        "name": "Innsbruck",
+        "land": "AT",
+        "stufe": "ort",
+        "wikidata": "Q1735",
+        "kreis": [
+          11.389,
+          47.2695,
+          210
+        ]
+      },
+      "art": "balkon",
+      "werte": [
+        {
+          "form": "vorspringender Erker an der Uferzeile",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "innsbruck.info · Mariahilf: Vom neuen Leben in alten Mauern - #myinnsbruck",
+          "adresse": "https://www.innsbruck.info/blog/de/kunst-kultur/mariahilf-vom-neuen-leben-in-alten-mauern/",
+          "gelesen": "2026-12-30",
+          "sagt": "Der Stadtbeitrag nennt die Erker als typisch für die Häuser in Mariahilf.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Erker treten aus den dicht gereihten bunten Uferhäusern hervor."
+    },
+    {
+      "id": "at-innsbruck-neu-portal-brekzie-t16",
+      "rang": 3,
+      "gebiet": {
+        "name": "Innsbruck",
+        "land": "AT",
+        "stufe": "ort",
+        "wikidata": "Q1735",
+        "kreis": [
+          11.393,
+          47.268,
+          330
+        ]
+      },
+      "art": "neu.portal",
+      "werte": [
+        {
+          "form": "Torbogen aus gesprenkelter Brekzie",
+          "anteil": 1,
+          "stoff": "naturstein"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "innsbruck.info · Triumphpforte – Region Innsbruck",
+          "adresse": "https://www.innsbruck.info/sehenswuerdigkeiten/i/triumphpforte.html",
+          "gelesen": "2026-12-30",
+          "sagt": "Viele Altstadttorbögen bestehen aus dem gepunkteten Gestein vom nahen Hang.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Viele Torbögen der Altstadthäuser bestehen aus auffällig gesprenkeltem Stein."
+    },
+    {
+      "id": "at-innsbruck-neu-laube-ladengang-t16",
+      "rang": 4,
+      "gebiet": {
+        "name": "Innsbruck",
+        "land": "AT",
+        "stufe": "ort",
+        "wikidata": "Q1735",
+        "kreis": [
+          11.393,
+          47.268,
+          320
+        ]
+      },
+      "art": "neu.laube",
+      "werte": [
+        {
+          "form": "Ladengang unter erkerbesetzten Häusern",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "gehweg"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "innsbruck.info · Altstadt Innsbruck – Region Innsbruck",
+          "adresse": "https://www.innsbruck.info/sehenswuerdigkeiten/i/altstadt-innsbruck.html",
+          "gelesen": "2026-12-30",
+          "sagt": "Das Stadtportal beschreibt die Verbindung aus historischen Erkern, verzierten Fassaden und Ladengeschäften in Laubengängen.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Unter den verzierten Erkerfronten laufen überdeckte Ladengänge die Straße entlang."
+    },
+    {
+      "id": "at-innsbruck-neu-hausfront-ziegel-t16",
+      "rang": 5,
+      "gebiet": {
+        "name": "Innsbruck",
+        "land": "AT",
+        "stufe": "ort",
+        "wikidata": "Q1735",
+        "kreis": [
+          11.389,
+          47.2695,
+          210
+        ]
+      },
+      "art": "neu.hausfront",
+      "werte": [
+        {
+          "form": "schmale hohe Flussfassade aus Ziegel und Stein",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "photoaustria.co · The coloured houses on the Inn at Mariahilf, Innsbruck",
+          "adresse": "https://photoaustria.co/spots/innsbruck/the-coloured-houses-on-the-inn-at-mariahilf",
+          "gelesen": "2026-12-30",
+          "sagt": "Der Fotoführer beschreibt hohe schmale Fronten am Fluss.",
+          "lizenz": "Tatsache"
+        },
+        {
+          "quelle": "innsbruck.info · Mariahilf: Vom neuen Leben in alten Mauern - #myinnsbruck",
+          "adresse": "https://www.innsbruck.info/blog/de/kunst-kultur/mariahilf-vom-neuen-leben-in-alten-mauern/",
+          "gelesen": "2026-12-30",
+          "sagt": "Die heutige Zeile besteht nach dem Wiederaufbau aus Ziegeln und Stein.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Die hohen schmalen Fronten der Uferzeile aus Ziegel und Stein schließen direkt aneinander an."
+    },
+    {
+      "id": "ch-zuerich-wasser-boot-glasdach-t16",
+      "rang": 1,
+      "gebiet": {
+        "name": "Zürich",
+        "land": "CH",
+        "stufe": "ort",
+        "wikidata": "Q72",
+        "kreis": [
+          8.542,
+          47.373,
+          730
+        ]
+      },
+      "art": "wasser.boot",
+      "werte": [
+        {
+          "form": "flaches Fahrgastboot mit verglastem Dach",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "gesamt",
+        "wo": "wasser",
+        "zahl": 3
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "zuerich.com · Limmatboote | Sightseeing in Zürich",
+          "adresse": "https://www.zuerich.com/de/besuchen/sehenswuerdigkeiten/limmatboote",
+          "gelesen": "2026-12-30",
+          "sagt": "Das Stadtportal beschreibt die durchgehend freie Sicht durch die Dachverglasung.",
+          "lizenz": "Tatsache"
+        },
+        {
+          "quelle": "ausflugsziele.ch · Flussrundfahrt Zürich im Limmatboot | Ausflugsziele.ch ®",
+          "adresse": "https://www.ausflugsziele.ch/ausflug-2/limmatschiff-durch-zuerich/",
+          "gelesen": "2026-12-30",
+          "sagt": "Auf den drei elektrischen Flussbooten liegen die Sitze knapp über dem Wasser.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Drei flache Flussboote mit Glasdächern haben Sitzplätze dicht über dem Wasserspiegel."
+    },
+    {
+      "id": "ch-zuerich-neu-kastenbad-holz-t16",
+      "rang": 2,
+      "gebiet": {
+        "name": "Zürich",
+        "land": "CH",
+        "stufe": "ort",
+        "wikidata": "Q72",
+        "kreis": [
+          8.544,
+          47.366,
+          890
+        ]
+      },
+      "art": "neu.kastenbad",
+      "werte": [
+        {
+          "form": "geschlossene Badeanstalt am Ufer, teils Holz",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "km_ufer",
+        "klasse": "einige",
+        "wo": "wasser"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "zuerich.com · Freibäder in Zürich | Sommer in Zürich",
+          "adresse": "https://www.zuerich.com/de/informieren-planen/jahreszeiten-und-klima/zuerich-im-sommer/freibaeder-in-zuerich",
+          "gelesen": "2026-12-30",
+          "sagt": "Der Stadtführer stellt mehrere historische Kastenbäder vor.",
+          "lizenz": "Tatsache"
+        },
+        {
+          "quelle": "zuerich.com · Männerbad Schanzengraben | Erholung in Zürich",
+          "adresse": "https://www.zuerich.com/de/besuchen/sport/maennerbad-schanzengraben",
+          "gelesen": "2026-12-30",
+          "sagt": "Das Bad im Wehrgraben hat eine kastenförmige Holzkonstruktion.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "An Fluss und See schließen kastenförmige Badehäuser kleine Wasserflächen ein."
+    },
+    {
+      "id": "ch-zuerich-balkon-versetzt-t16",
+      "rang": 3,
+      "gebiet": {
+        "name": "Zürich, Altstadt",
+        "land": "CH",
+        "stufe": "viertel",
+        "wikidata": "Q445559",
+        "kreis": [
+          8.5393,
+          47.372,
+          155
+        ]
+      },
+      "art": "balkon",
+      "werte": [
+        {
+          "form": "seitlich gegen die Haustür versetzter Erker",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "viele",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "zuerich.com · Augustinergasse | zuerich.com",
+          "adresse": "https://www.zuerich.com/en/visit/attractions/augustinergasse",
+          "gelesen": "2026-12-30",
+          "sagt": "In der Augustinergasse sind die bunt bemalten Erker zum Hauseingang seitlich versetzt.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Bunt bemalte Erker sitzen jeweils knapp neben der Achse der Haustür."
+    },
+    {
+      "id": "ch-zuerich-verkehr-strassenbahn-blauweiss-t16",
+      "rang": 4,
+      "gebiet": {
+        "name": "Zürich",
+        "land": "CH",
+        "stufe": "ort",
+        "wikidata": "Q72",
+        "kreis": [
+          8.542,
+          47.372,
+          2000
+        ]
+      },
+      "art": "verkehr.strassenbahn",
+      "werte": [
+        {
+          "form": "zweifarbiger Tramwagen · Blau",
+          "anteil": 0.5,
+          "farbe": "#2464AB",
+          "farbe_von": "geschaetzt"
+        },
+        {
+          "form": "zweifarbiger Tramwagen · Weiß",
+          "anteil": 0.5,
+          "farbe": "#F7F8F6",
+          "farbe_von": "geschaetzt"
+        }
+      ],
+      "menge": {
+        "je": "verkehr",
+        "klasse": "einige",
+        "wo": "fahrbahn"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Verkehrsbetriebe Zürich · Tramtaufe, Referat zu den Stadtfarben",
+          "adresse": "https://www.stadt-zuerich.ch/content/dam/vbz/de/die-vbz/medien/medienmitteilungen/2013/tramtaufe-ZHdK-Tram_Referat_vbz.pdf",
+          "gelesen": "2026-12-30",
+          "sagt": "Der Verkehrsbetrieb nennt das blauweiße Tram ein Erkennungszeichen der Stadt.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Blaue und weiße Flächen wechseln auf den Wagen der Straßenbahn."
+    },
+    {
+      "id": "ch-zuerich-strasse-brunnen-quellwasser-t16",
+      "rang": 5,
+      "gebiet": {
+        "name": "Zürich",
+        "land": "CH",
+        "stufe": "ort",
+        "wikidata": "Q72",
+        "kreis": [
+          8.542,
+          47.372,
+          2000
+        ]
+      },
+      "art": "strasse.brunnen",
+      "werte": [
+        {
+          "form": "Trinkbrunnen unterschiedlicher Größe, teils spätmittelalterlich",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "km2",
+        "klasse": "viele",
+        "wo": "platz"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "zuerich.com · Brunnenstadt Zürich | Sightseeing in Zürich",
+          "adresse": "https://www.zuerich.com/de/sightseeing-aktivitaeten/sehenswuerdigkeiten/brunnenstadt-zuerich",
+          "gelesen": "2026-12-30",
+          "sagt": "Das Stadtportal nennt über 1200 kleine und große Brunnen im gesamten Stadtgebiet.",
+          "lizenz": "Tatsache"
+        },
+        {
+          "quelle": "stadt-zuerich.ch · Brunnen und Quellen in Zürich",
+          "adresse": "https://www.stadt-zuerich.ch/content/dam/web/de/umwelt-energie/wasser/dokumente/brunnenguides/brunnen-und-quellen-in-zuerich.pdf",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Wasserwerke beschreiben erhaltene Altstadtbrunnen aus dem 15. Jahrhundert.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "In kurzen Abständen folgen kleine Trinkbrunnen und große historische Brunnenbecken aufeinander."
+    },
+    {
+      "id": "ch-luzern-neu-giebelbild-dreieck-t16",
+      "rang": 1,
+      "gebiet": {
+        "name": "Luzern",
+        "land": "CH",
+        "stufe": "ort",
+        "wikidata": "Q4191",
+        "kreis": [
+          8.305,
+          47.051,
+          430
+        ]
+      },
+      "art": "neu.giebelbild",
+      "werte": [
+        {
+          "form": "Dreiecktafeln unter den Dächern hölzerner Brücken",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "km_ufer",
+        "klasse": "einige",
+        "wo": "steg"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "kapellbruecke.com · Holzbrücken Luzern: eine Übersicht | Luzerner Holzbrücken",
+          "adresse": "https://www.kapellbruecke.com/einleitung-holzbruecken-luzern/",
+          "gelesen": "2026-12-30",
+          "sagt": "Die erhaltenen überdachten Holzbrücken besitzen eigene Bildfolgen mit dreieckigen Tafeln.",
+          "lizenz": "Tatsache"
+        },
+        {
+          "quelle": "kapellbruecke.com · Kapellbrücke, Spreuerbrücke und Hofbrücke | Luzerner Holzbrücken",
+          "adresse": "https://www.kapellbruecke.com/",
+          "gelesen": "2026-12-30",
+          "sagt": "Das Portal erläutert die Pflege der Bilder in den Giebeln und den Verlust der dritten Brücke.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Unter den Dächern der Holzbrücken hängen bemalte Dreiecktafeln quer über dem Weg."
+    },
+    {
+      "id": "ch-luzern-strasse-wandbild-fresken-t16",
+      "rang": 2,
+      "gebiet": {
+        "name": "Luzern",
+        "land": "CH",
+        "stufe": "ort",
+        "wikidata": "Q4191",
+        "kreis": [
+          8.306,
+          47.053,
+          380
+        ]
+      },
+      "art": "strasse.wandbild",
+      "werte": [
+        {
+          "form": "Fresken auf Altstadthäusern an Plätzen",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "lichtfestivalluzern.ch · WHAT MAKES LUCERNE SPECIAL",
+          "adresse": "https://lichtfestivalluzern.ch/wp-content/uploads/2024/03/Lilu25_Call-For-Projects_EN.pdf",
+          "gelesen": "2026-12-30",
+          "sagt": "Der Altstadtführer beschreibt Plätze mit freskengeschmückten historischen Häusern.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Um die kleinen Altstadtplätze stehen Häuser mit großflächigen Fassadenmalereien."
+    },
+    {
+      "id": "ch-luzern-bau-stadtmauer-neun-tuerme-t16",
+      "rang": 3,
+      "gebiet": {
+        "name": "Luzern",
+        "land": "CH",
+        "stufe": "ort",
+        "wikidata": "Q4191",
+        "kreis": [
+          8.304,
+          47.055,
+          515
+        ]
+      },
+      "art": "bau.stadtmauer",
+      "werte": [
+        {
+          "form": "800 m lange Mauer mit neun Türmen",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "luzern.com · Museggmauer und ihre neun Türme | Sehenswürdigkeiten",
+          "adresse": "https://www.luzern.com/de/stadt/sehenswuerdigkeiten/top-sehenswuerdigkeiten/museggmauer/All",
+          "gelesen": "2026-12-30",
+          "sagt": "Der Stadtführer nennt neun Türme an der rund achthundert Meter langen Mauer auf dem Sandsteinrücken.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Eine Mauer mit neun Türmen steigt auf einem Felsrücken über der Altstadt an."
+    },
+    {
+      "id": "ch-luzern-wasser-boot-raddampfer-t16",
+      "rang": 4,
+      "gebiet": {
+        "name": "Luzern",
+        "land": "CH",
+        "stufe": "ort",
+        "wikidata": "Q4191",
+        "kreis": [
+          8.319,
+          47.052,
+          940
+        ]
+      },
+      "art": "wasser.boot",
+      "werte": [
+        {
+          "form": "historischer Raddampfer",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "gesamt",
+        "wo": "wasser",
+        "zahl": 5
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "lakelucerne.ch · Lake Lucerne Fleet | Steamboats & Motor Vessels | Overview",
+          "adresse": "https://www.lakelucerne.ch/en/information/our-fleet/",
+          "gelesen": "2026-12-30",
+          "sagt": "Zum Schiffsbestand auf dem See gehören fünf historische Raddampfer.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Auf dem See vor der Stadt verkehren noch fünf historische Raddampfer."
+    },
+    {
+      "id": "ch-luzern-strasse-brunnen-figur-t16",
+      "rang": 5,
+      "gebiet": {
+        "name": "Luzern",
+        "land": "CH",
+        "stufe": "ort",
+        "wikidata": "Q4191",
+        "kreis": [
+          8.306,
+          47.053,
+          440
+        ]
+      },
+      "art": "strasse.brunnen",
+      "werte": [
+        {
+          "form": "Figur auf zentraler Säule im Trog",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "km2",
+        "klasse": "einige",
+        "wo": "platz"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "stadtluzern.ch · 4.2.1 Bestandteile und Lebensdauer von Brunnenanlagen",
+          "adresse": "https://www.stadtluzern.ch/_docn/2231765/Unterhalts-_und_Erneuerungsstrategie_oeffentliche_Brunnen._Kreditrahmen_2017-2021.pdf",
+          "gelesen": "2026-12-30",
+          "sagt": "Die städtische Dokumentation zeigt Brunnen mit einem zentralen Stock, der eine Figur trägt, und nennt Wappenschmuck.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Aus der Mitte steinerner Brunnentröge ragen Säulen mit Figuren und Wappenschmuck."
+    },
+    {
+      "id": "hu-budapest-dach-farbe-keramik-t16",
+      "rang": 1,
+      "gebiet": {
+        "name": "Budapest",
+        "land": "HU",
+        "stufe": "ort",
+        "wikidata": "Q1781",
+        "kreis": [
+          19.05,
+          47.5,
+          3500
+        ]
+      },
+      "art": "dach.farbe",
+      "werte": [
+        {
+          "form": "gemustertes Keramikdach · Gelb mit Grün",
+          "anteil": 0.25,
+          "farbe": "#EDC334",
+          "farbe_von": "geschaetzt",
+          "stoff": "ziegel"
+        },
+        {
+          "form": "gemustertes Keramikdach · Grün mit Gelb",
+          "anteil": 0.25,
+          "farbe": "#448355",
+          "farbe_von": "geschaetzt",
+          "stoff": "ziegel"
+        },
+        {
+          "form": "gemustertes Keramikdach · Tiefblau mit hellem Türkis",
+          "anteil": 0.25,
+          "farbe": "#244489",
+          "farbe_von": "geschaetzt",
+          "stoff": "ziegel"
+        },
+        {
+          "form": "gemustertes Keramikdach · Helles Türkis mit Tiefblau",
+          "anteil": 0.25,
+          "farbe": "#80D2CF",
+          "farbe_von": "geschaetzt",
+          "stoff": "ziegel"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "wenige",
+        "wo": "dach"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "welovebudapest.com · The man who gave Budapest colour: Ödön Lechner - English - We love Budapest",
+          "adresse": "https://welovebudapest.com/en/article/2021/01/07/the-man-who-gave-budapest-colour-odon-lechner",
+          "gelesen": "2026-12-30",
+          "sagt": "Auf mehreren Jugendstilbauten wechseln Gelb und Grün oder Tiefblau und helles Türkis auf den Dächern.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Einzelne Keramikdächer zeigen Muster in Gelb und Grün oder in Tiefblau und hellem Türkis."
+    },
+    {
+      "id": "hu-budapest-balkon-hofgang-t16",
+      "rang": 2,
+      "gebiet": {
+        "name": "Budapest",
+        "land": "HU",
+        "stufe": "ort",
+        "wikidata": "Q1781",
+        "kreis": [
+          19.065,
+          47.501,
+          1560
+        ]
+      },
+      "art": "balkon",
+      "werte": [
+        {
+          "form": "hofseitiger Erschließungsgang",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "hof"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "welovebudapest.com · Pictures of Budapest – pretty courtyards and photogenic corridors",
+          "adresse": "https://welovebudapest.com/en/article/2022/04/05/sights-culture-pictures-of-budapest-pretty-courtyards-and-photogenic-corridors/",
+          "gelesen": "2026-12-30",
+          "sagt": "Hinter großen Toren liegen Wohnhöfe mit Gängen zwischen Wohnungen und gemeinsamen Treppen.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Hinter mächtigen Haustoren führen offene Gänge im Hof von Tür zu Tür bis zum Treppenhaus."
+    },
+    {
+      "id": "hu-budapest-wand-stoff-ranken-t16",
+      "rang": 3,
+      "gebiet": {
+        "name": "Budapest",
+        "land": "HU",
+        "stufe": "ort",
+        "wikidata": "Q1781",
+        "kreis": [
+          19.05,
+          47.5,
+          3500
+        ]
+      },
+      "art": "wand.stoff",
+      "werte": [
+        {
+          "form": "Jugendstilkeramik als Blätter und Blüten",
+          "anteil": 1,
+          "stoff": "fliesen"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "welovebudapest.com · The man who gave Budapest colour: Ödön Lechner - English - We love Budapest",
+          "adresse": "https://welovebudapest.com/en/article/2021/01/07/the-man-who-gave-budapest-colour-odon-lechner",
+          "gelesen": "2026-12-30",
+          "sagt": "Der Architekturbeitrag nennt Blüten, Blätter und Ranken aus dekorativen Fliesen.",
+          "lizenz": "Tatsache"
+        },
+        {
+          "quelle": "meer.com · 7 hidden Art Nouveau buildings in Budapest worth discovering | Meer",
+          "adresse": "https://www.meer.com/en/115001-7-hidden-art-nouveau-buildings-in-budapest-worth-discovering",
+          "gelesen": "2026-12-30",
+          "sagt": "Der Rundgang weist Keramikschmuck an mehreren Wohnhäusern nach.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Keramische Blätter und Blüten ranken sich über Jugendstilfassaden."
+    },
+    {
+      "id": "hu-budapest-neu-hofkneipe-flohmarkt-t16",
+      "rang": 4,
+      "gebiet": {
+        "name": "Budapest",
+        "land": "HU",
+        "stufe": "ort",
+        "wikidata": "Q1781",
+        "kreis": [
+          19.063,
+          47.499,
+          530
+        ]
+      },
+      "art": "neu.hofkneipe",
+      "werte": [
+        {
+          "form": "Freilufthof mit zusammengewürfelten Möbeln",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "hof"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "ricksteves.com · Budapest's Ruin Pubs by Rick Steves",
+          "adresse": "https://www.ricksteves.com/watch-read-listen/read/articles/budapest-life-among-the-ruins?extras=true",
+          "gelesen": "2026-12-30",
+          "sagt": "Der Reiseführer beschreibt Ruinenkneipen mit offenen Höfen, Flohmarktmöbeln und ungleichen Stühlen.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "In offenen Kneipenhöfen stehen bunte, zusammengewürfelte Wohnzimmermöbel."
+    },
+    {
+      "id": "hu-budapest-verkehr-strassenbahn-gelb-t16",
+      "rang": 5,
+      "gebiet": {
+        "name": "Budapest",
+        "land": "HU",
+        "stufe": "ort",
+        "wikidata": "Q1781",
+        "kreis": [
+          19.05,
+          47.5,
+          3500
+        ]
+      },
+      "art": "verkehr.strassenbahn",
+      "werte": [
+        {
+          "form": "gelbe Tram im Kontrast zu himmelblauen Bussen",
+          "anteil": 1,
+          "farbe": "#F2C527",
+          "farbe_von": "geschaetzt"
+        }
+      ],
+      "menge": {
+        "je": "verkehr",
+        "klasse": "einige",
+        "wo": "fahrbahn"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "bkk.hu · Corporate design and signage",
+          "adresse": "https://bkk.hu/en/corporate-design-and-signage/",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Verkehrszentrale nennt gelbe Straßenbahnen zusammen mit himmelblauen Bussen als Teil des Stadtbilds.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Zwischen himmelblauen Bussen fallen die gelben Straßenbahnen auf."
+    },
+    {
+      "id": "pl-krakau-strasse-markt-brotringe-t16",
+      "rang": 1,
+      "gebiet": {
+        "name": "Krakau, Altstadt",
+        "land": "PL",
+        "stufe": "viertel",
+        "wikidata": "Q652634",
+        "kreis": [
+          19.937,
+          50.061,
+          350
+        ]
+      },
+      "art": "strasse.markt",
+      "werte": [
+        {
+          "form": "Verkaufsstand mit geflochtenen Brotringen",
+          "anteil": 1,
+          "farbe": "#30619A",
+          "farbe_von": "geschaetzt"
+        }
+      ],
+      "menge": {
+        "je": "km2",
+        "klasse": "einige",
+        "wo": "platz"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Stadt Krakau · Obwarzanek, the round symbol of Krakow",
+          "adresse": "https://culinary.krakow.pl/getPdf?dok_id=224845",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Stadt beschreibt die typischen blauen Stände für geflochtenes Ringgebäck rund um den Hauptmarkt.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "An blauen Ständen rund um den Markt stapeln sich große geflochtene Brotringe."
+    },
+    {
+      "id": "pl-krakau-neu-hauszeichen-tierrelief-t16",
+      "rang": 2,
+      "gebiet": {
+        "name": "Krakau, Altstadt",
+        "land": "PL",
+        "stufe": "viertel",
+        "wikidata": "Q652634",
+        "kreis": [
+          19.939,
+          50.06,
+          480
+        ]
+      },
+      "art": "neu.hauszeichen",
+      "werte": [
+        {
+          "form": "Tierrelief am Portal",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "repozytorium.biblos.pk.edu.pl · Wiadomości Konserwatorskie nr 65",
+          "adresse": "https://repozytorium.biblos.pk.edu.pl/redo/resources/44321/file/resourceFiles/WiadomosciKonserwatorskie_nr65-2021.pdf",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Architekturstudie nennt erhaltene Hauszeichen in Tierform über Altstadteingängen, etwa Echse, Elefant und Pfau.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Über steinernen Hauseingängen sitzen kleine Tierreliefs wie Echsen, Elefanten oder Pfauen."
+    },
+    {
+      "id": "pl-krakau-balkon-loggia-t16",
+      "rang": 3,
+      "gebiet": {
+        "name": "Krakau, Altstadt",
+        "land": "PL",
+        "stufe": "viertel",
+        "wikidata": "Q652634",
+        "kreis": [
+          19.938,
+          50.0556,
+          195
+        ]
+      },
+      "art": "balkon",
+      "werte": [
+        {
+          "form": "Renaissanceloggien und Arkaden",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "hof"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "visitmalopolska.pl · Kanonicza Street, Kraków - Obiekt - VisitMalopolska",
+          "adresse": "https://visitmalopolska.pl/en_GB/obiekt/-/poi/ulica-kanonicza",
+          "gelesen": "2026-12-30",
+          "sagt": "Der regionale Führer beschreibt Renaissanceverzierungen, Arkaden und Loggien in den Höfen der Domherrengasse.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "In den Höfen öffnen sich verzierte Renaissance-Loggien und Arkaden."
+    },
+    {
+      "id": "pl-krakau-neu-portal-stein-t16",
+      "rang": 4,
+      "gebiet": {
+        "name": "Krakau, Altstadt",
+        "land": "PL",
+        "stufe": "viertel",
+        "wikidata": "Q652634",
+        "kreis": [
+          19.938,
+          50.06,
+          580
+        ]
+      },
+      "art": "neu.portal",
+      "werte": [
+        {
+          "form": "Steinportal mit abgefasten Kanten, spitz- oder rundbogig",
+          "anteil": 1,
+          "stoff": "naturstein"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "repozytorium.biblos.pk.edu.pl · House façades in a traditional city – on the example of Krakow Town Houses",
+          "adresse": "https://repozytorium.biblos.pk.edu.pl/redo/resources/25613/file/suwFiles/MakowskaB_HouseFacades.pdf",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Hochschule unterscheidet erhaltene spitz- und rundbogige Steinportale mit kräftig abgefasten Kanten.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Breit abgeschrägte Steinkanten säumen spitzbogige und halbrunde Hauseingänge."
+    },
+    {
+      "id": "pl-krakau-verkehr-kutsche-markt-t16",
+      "rang": 5,
+      "gebiet": {
+        "name": "Krakau, Altstadt",
+        "land": "PL",
+        "stufe": "viertel",
+        "wikidata": "Q652634",
+        "kreis": [
+          19.937,
+          50.061,
+          165
+        ]
+      },
+      "art": "verkehr.kutsche",
+      "werte": [
+        {
+          "form": "Gruppe von höchstens 13 wartenden Pferdekutschen für Rundfahrten",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "gesamt",
+        "klasse": "einige",
+        "wo": "platz"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "bip.krakow.pl · Dorożki na Rynku Głównym- Biuletyn Informacji Publicznej Miasta Krakowa - BIP MK",
+          "adresse": "https://bip.krakow.pl/?dok_id=28806",
+          "gelesen": "2026-12-30",
+          "sagt": "Am Hauptmarkt dürfen bis zu dreizehn Droschken gleichzeitig stehen.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Am großen Marktplatz warten Pferdekutschen in Gruppen auf Rundfahrten."
+    },
+    {
+      "id": "pl-danzig-neu-beischlag-terrasse-t16",
+      "rang": 1,
+      "gebiet": {
+        "name": "Danzig, Rechtstadt",
+        "land": "PL",
+        "stufe": "viertel",
+        "wikidata": "Q608585",
+        "kreis": [
+          18.656,
+          54.35,
+          230
+        ]
+      },
+      "art": "neu.beischlag",
+      "werte": [
+        {
+          "form": "erhöhte steinerne Vorstufe mit verziertem Geländer",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "gehweg"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "inyourpocket.com · Ul. Mariacka | Gdańsk Travel Guide",
+          "adresse": "https://www.inyourpocket.com/poland/gdansk/venues/ul-mariacka",
+          "gelesen": "2026-12-30",
+          "sagt": "Der Straßenführer beschreibt aufwendige Geländer, erhöhte Zugänge und Steinterrassen vor den Reihenhäusern.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Vor den Haustüren liegen kleine steinerne Terrassen mit verzierten Geländern."
+    },
+    {
+      "id": "pl-danzig-neu-wasserspeier-fabelwesen-t16",
+      "rang": 2,
+      "gebiet": {
+        "name": "Danzig, Rechtstadt",
+        "land": "PL",
+        "stufe": "viertel",
+        "wikidata": "Q608585",
+        "kreis": [
+          18.656,
+          54.35,
+          215
+        ]
+      },
+      "art": "neu.wasserspeier",
+      "werte": [
+        {
+          "form": "Rinnenauslauf als Kopf eines Fabelwesens",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Pomorska Regionalna Organizacja Turystyczna · Ulica Mariacka",
+          "adresse": "https://www.prot.gda.pl/wp-content/uploads/2025/10/przewodnik-_a5-pl-_250717-_prev.pdf",
+          "gelesen": "2026-12-30",
+          "sagt": "Der regionale Führer nennt die fantasievollen Tierköpfe an den Rinnenenden der Frauengasse.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Über den erhöhten Hauseingängen enden Regenrinnen in den Köpfen von Fabelwesen."
+    },
+    {
+      "id": "pl-danzig-neu-hausfront-giebel-t16",
+      "rang": 3,
+      "gebiet": {
+        "name": "Danzig, Rechtstadt",
+        "land": "PL",
+        "stufe": "viertel",
+        "wikidata": "Q608585",
+        "kreis": [
+          18.652,
+          54.349,
+          480
+        ]
+      },
+      "art": "neu.hausfront",
+      "werte": [
+        {
+          "form": "schmale Giebelfront mit 2–3 Fensterachsen",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "viele",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "gdansk.travel · Reprezentacyjna ulica Długa w Gdańsku",
+          "adresse": "https://gdansk.travel/atrakcja/reprezentacyjna-ulica-dluga-w-gdansku-375",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Bürgerhäuser haben nur die Breite von zwei oder drei Fenstern und meist dreieckige Giebel.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Über nur zwei oder drei Fenstern pro Geschoss steigen hohe Dreiecksgiebel auf."
+    },
+    {
+      "id": "pl-danzig-fenster-rahmen-sprossen-t16",
+      "rang": 4,
+      "gebiet": {
+        "name": "Danzig, Rechtstadt",
+        "land": "PL",
+        "stufe": "viertel",
+        "wikidata": "Q608585",
+        "kreis": [
+          18.652,
+          54.349,
+          480
+        ]
+      },
+      "art": "fenster.rahmen",
+      "werte": [
+        {
+          "form": "hohes Fenster mit kleinteiliger Gliederung",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "gdansk.travel · Reprezentacyjna ulica Długa w Gdańsku",
+          "adresse": "https://gdansk.travel/atrakcja/reprezentacyjna-ulica-dluga-w-gdansku-375",
+          "gelesen": "2026-12-30",
+          "sagt": "Zum Straßenbild gehören hohe, fein unterteilte Fenster der schmalen Bürgerhäuser.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Feine Sprossen teilen die hohen Fenster der schmalen Giebelhäuser in kleine Scheiben."
+    },
+    {
+      "id": "pl-danzig-neu-fassadendekor-keramik-t16",
+      "rang": 5,
+      "gebiet": {
+        "name": "Danzig, Rechtstadt",
+        "land": "PL",
+        "stufe": "viertel",
+        "wikidata": "Q608585",
+        "kreis": [
+          18.652,
+          54.349,
+          480
+        ]
+      },
+      "art": "neu.fassadendekor",
+      "werte": [
+        {
+          "form": "bemalte Giebelhäuser mit Keramik und Skulpturen",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "gdansk.travel · Reprezentacyjna ulica Długa w Gdańsku",
+          "adresse": "https://gdansk.travel/atrakcja/reprezentacyjna-ulica-dluga-w-gdansku-375",
+          "gelesen": "2026-12-30",
+          "sagt": "Der Führer beschreibt mehr als achtzig bunte Fassaden mit plastischem, keramischem oder gemaltem Schmuck entlang der Hauptachse.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Farbige Malereien wechseln auf den Giebelfassaden mit Keramik und plastischem Schmuck."
+    },
+    {
+      "id": "se-stockholm-wand-farbe-senfgelb-t16",
+      "rang": 1,
+      "gebiet": {
+        "name": "Stockholm, Gamla stan",
+        "land": "SE",
+        "stufe": "viertel",
+        "wikidata": "Q579854",
+        "kreis": [
+          18.071,
+          59.325,
+          590
+        ]
+      },
+      "art": "wand.farbe",
+      "werte": [
+        {
+          "form": "Altstadtfassade in verblasstem Senfgelb",
+          "anteil": 0.5,
+          "farbe": "#D6A64F",
+          "farbe_von": "geschaetzt"
+        },
+        {
+          "form": "Altstadtfassade in Rostrot",
+          "anteil": 0.5,
+          "farbe": "#AE5740",
+          "farbe_von": "geschaetzt"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "viele",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "visitsweden.com · Stockholm Old Town, Gamla stan | Visit Sweden",
+          "adresse": "https://visitsweden.com/where-to-go/middle-sweden/stockholm/stockholm-old-town/",
+          "gelesen": "2026-12-30",
+          "sagt": "Schwedens Reiseportal beschreibt verblichenes Senfgelb und Rostrot an den Bürgerhäusern der Altstadt.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Die Häuser der Altstadt leuchten in verblasstem Senfgelb und Rostrot."
+    },
+    {
+      "id": "se-stockholm-neu-maueranker-eisen-t16",
+      "rang": 2,
+      "gebiet": {
+        "name": "Stockholm, Gamla stan",
+        "land": "SE",
+        "stufe": "viertel",
+        "wikidata": "Q579854",
+        "kreis": [
+          18.071,
+          59.325,
+          590
+        ]
+      },
+      "art": "neu.maueranker",
+      "werte": [
+        {
+          "form": "sichtbares dekoratives Ankerende",
+          "anteil": 1,
+          "stoff": "eisen"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "stockholmskallan.stockholm.se · Ankarslut - Stockholmskällan",
+          "adresse": "https://stockholmskallan.stockholm.se/post/31000",
+          "gelesen": "2026-12-30",
+          "sagt": "Das Mittelaltermuseum erläutert die vielfältig geformten sichtbaren Eisenanker in der Altstadt.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Reihen von unterschiedlich geschwungenen Eisenankern zeichnen sich auf den farbigen Wänden ab."
+    },
+    {
+      "id": "se-stockholm-wand-stoff-holzhang-t16",
+      "rang": 3,
+      "gebiet": {
+        "name": "Stockholm, Södermalm",
+        "land": "SE",
+        "stufe": "viertel",
+        "wikidata": "Q740149",
+        "kreis": [
+          18.084,
+          59.315,
+          560
+        ]
+      },
+      "art": "wand.stoff",
+      "werte": [
+        {
+          "form": "kleine Holzhäuser mit Gärten am Hang",
+          "anteil": 1,
+          "farbe": "#AD4134",
+          "farbe_von": "geschaetzt",
+          "stoff": "holz"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "city-guide-stockholm.com · Södermalm - Guide de Stockholm",
+          "adresse": "https://www.city-guide-stockholm.com/en/tourism/discover-stockholm/neighborhood-by-neighborhood/sodermalm.html",
+          "gelesen": "2026-12-30",
+          "sagt": "Der Stadtführer beschreibt kleine rote Holzhäuser mit abfallenden Gärten im Süden.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Auf den Hängen südlich der Altstadt stehen kleine rote Holzhäuser mit abschüssigen Gärten."
+    },
+    {
+      "id": "se-stockholm-neu-portal-loewen-t16",
+      "rang": 4,
+      "gebiet": {
+        "name": "Stockholm, Gamla stan",
+        "land": "SE",
+        "stufe": "viertel",
+        "wikidata": "Q579854",
+        "kreis": [
+          18.071,
+          59.325,
+          510
+        ]
+      },
+      "art": "neu.portal",
+      "werte": [
+        {
+          "form": "Löwen und Fruchtgehänge an Steinportalen",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "stockholmskallan.stockholm.se · Portalerna i Gamla Stan / Rikard Larsson - Stockholmskällan",
+          "adresse": "https://stockholmskallan.stockholm.se/post/28670",
+          "gelesen": "2026-12-30",
+          "sagt": "Die städtische Geschichtsplattform nennt Wächterlöwen und Fruchtbündel unter den Motiven der Altstadtportale.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Löwen und schwere Fruchtgehänge rahmen die Türen der Altstadthäuser."
+    },
+    {
+      "id": "se-stockholm-neu-hauszeile-ostkai-t16",
+      "rang": 5,
+      "gebiet": {
+        "name": "Stockholm, Gamla stan",
+        "land": "SE",
+        "stufe": "viertel",
+        "wikidata": "Q579854",
+        "kreis": [
+          18.075,
+          59.323,
+          360
+        ]
+      },
+      "art": "neu.hauszeile",
+      "werte": [
+        {
+          "form": "geschlossene Uferfront von Handelsbauten des 17. Jahrhunderts",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Stockholms stadsmuseum · Gamla stan",
+          "adresse": "https://sklivedata.blob.core.windows.net/contentfiles/SSM/Texter/Text_0001/SSM_DOK_000037.pdf",
+          "gelesen": "2026-12-30",
+          "sagt": "Das Stadtmuseum beschreibt eine Reihe repräsentativer Häuser des 17. Jahrhunderts am östlichen Kai.",
+          "lizenz": "Tatsache"
+        },
+        {
+          "quelle": "visitsweden.com · Stockholm Old Town, Gamla stan | Visit Sweden",
+          "adresse": "https://visitsweden.com/where-to-go/middle-sweden/stockholm/stockholm-old-town/",
+          "gelesen": "2026-12-30",
+          "sagt": "Das nationale Portal ordnet diese Uferhäuser den Kaufleuten zu.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Am Ostkai bilden große Kaufmannshäuser eine geschlossene Schauseite zum Wasser."
+    },
+    {
+      "id": "no-bergen-bau-speicher-hafengiebel-t16",
+      "rang": 1,
+      "gebiet": {
+        "name": "Bergen, Bryggen",
+        "land": "NO",
+        "stufe": "viertel",
+        "wikidata": "Q153430",
+        "kreis": [
+          5.324,
+          60.398,
+          255
+        ]
+      },
+      "art": "bau.speicher",
+      "werte": [
+        {
+          "form": "zwei- bis dreigeschossige Speicherzeile mit Spitzgiebeln zum Hafen",
+          "anteil": 0.2,
+          "farbe": "#A34234",
+          "farbe_von": "geschaetzt",
+          "stoff": "holz"
+        },
+        {
+          "form": "zwei- bis dreigeschossige Speicherzeile mit Spitzgiebeln zum Hafen",
+          "anteil": 0.2,
+          "farbe": "#C4873B",
+          "farbe_von": "geschaetzt",
+          "stoff": "holz"
+        },
+        {
+          "form": "zwei- bis dreigeschossige Speicherzeile mit Spitzgiebeln zum Hafen",
+          "anteil": 0.2,
+          "farbe": "#E8BD58",
+          "farbe_von": "geschaetzt",
+          "stoff": "holz"
+        },
+        {
+          "form": "zwei- bis dreigeschossige Speicherzeile mit Spitzgiebeln zum Hafen",
+          "anteil": 0.2,
+          "farbe": "#F2EEE1",
+          "farbe_von": "geschaetzt",
+          "stoff": "holz"
+        },
+        {
+          "form": "zwei- bis dreigeschossige Speicherzeile mit Spitzgiebeln zum Hafen",
+          "anteil": 0.2,
+          "farbe": "#754736",
+          "farbe_von": "geschaetzt",
+          "stoff": "holz"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "viele",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "whc.unesco.org · Bryggen - UNESCO World Heritage Centre",
+          "adresse": "https://whc.unesco.org/en/list/59/",
+          "gelesen": "2026-12-30",
+          "sagt": "Das Welterbedossier beschreibt zwei- bis dreigeschossige Holzbauten mit der Giebelseite zum Hafen.",
+          "lizenz": "Tatsache"
+        },
+        {
+          "quelle": "whc.unesco.org · World Heritage City Dialogues",
+          "adresse": "https://whc.unesco.org/document/198540",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Dossieraufnahme zeigt die Uferfront in Rot, Ocker, Gelb, Weiß und Braun.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Am Hafen stehen die Spitzgiebel zwei- bis dreigeschossiger Holzspeicher in Rot, Ocker, Gelb, Weiß und Braun nebeneinander."
+    },
+    {
+      "id": "no-bergen-dach-aufsatz-winde-t16",
+      "rang": 2,
+      "gebiet": {
+        "name": "Bergen, Bryggen",
+        "land": "NO",
+        "stufe": "viertel",
+        "wikidata": "Q153430",
+        "kreis": [
+          5.324,
+          60.398,
+          255
+        ]
+      },
+      "art": "dach.aufsatz",
+      "werte": [
+        {
+          "form": "kleine Gaube mit Windenrad",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "die_meisten",
+        "wo": "dach"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "stiftelsenbryggen.no · Byggemåte – Stiftelsen Bryggen",
+          "adresse": "https://stiftelsenbryggen.no/verdensarven-bryggen/byggemate/",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Stiftung beschreibt auf den meisten Gebäuden kleine Dachaufbauten mit Rädern der früheren Lastenaufzüge.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Kleine Gauben mit Windenrädern sitzen über den Speicherzeilen."
+    },
+    {
+      "id": "no-bergen-balkon-galerie-t16",
+      "rang": 3,
+      "gebiet": {
+        "name": "Bergen, Bryggen",
+        "land": "NO",
+        "stufe": "viertel",
+        "wikidata": "Q153430",
+        "kreis": [
+          5.324,
+          60.398,
+          255
+        ]
+      },
+      "art": "balkon",
+      "werte": [
+        {
+          "form": "offener Holzgang auf Stützen und Balken",
+          "anteil": 1,
+          "stoff": "holz"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "hof"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "stiftelsenbryggen.no · Byggemåte – Stiftelsen Bryggen",
+          "adresse": "https://stiftelsenbryggen.no/verdensarven-bryggen/byggemate/",
+          "gelesen": "2026-12-30",
+          "sagt": "Die offenen Laubengänge entlang der Hofpassagen ruhen auf hölzernen Stützen und Trägern.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "An den engen Hofdurchgängen ziehen sich offene Holzgalerien auf Pfosten entlang."
+    },
+    {
+      "id": "no-bergen-strasse-belag-holzweg-t16",
+      "rang": 4,
+      "gebiet": {
+        "name": "Bergen, Bryggen",
+        "land": "NO",
+        "stufe": "viertel",
+        "wikidata": "Q153430",
+        "kreis": [
+          5.324,
+          60.398,
+          255
+        ]
+      },
+      "art": "strasse.belag",
+      "werte": [
+        {
+          "form": "schmale Holzpassage zwischen Lagerzeilen",
+          "anteil": 1,
+          "stoff": "holz"
+        }
+      ],
+      "menge": {
+        "je": "km_strasse",
+        "klasse": "einige",
+        "wo": "gehweg"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "whc.unesco.org · Bryggen - UNESCO World Heritage Centre",
+          "adresse": "https://whc.unesco.org/en/list/59/",
+          "gelesen": "2026-12-30",
+          "sagt": "Die langen Gebäudereihen sind durch schmale hölzerne Passagen voneinander getrennt.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Zwischen den Giebelhäusern führen schmale Holzwege tief in die Häuserblöcke."
+    },
+    {
+      "id": "no-bergen-bau-speicher-feuerschutz-t16",
+      "rang": 5,
+      "gebiet": {
+        "name": "Bergen, Bryggen",
+        "land": "NO",
+        "stufe": "viertel",
+        "wikidata": "Q153430",
+        "kreis": [
+          5.324,
+          60.398,
+          255
+        ]
+      },
+      "art": "bau.speicher",
+      "werte": [
+        {
+          "form": "rückwärtiger Feuerspeicher mit Metalltür",
+          "anteil": 1,
+          "stoff": "naturstein"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "hof"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "stiftelsenbryggen.no · Byggemåte – Stiftelsen Bryggen",
+          "adresse": "https://stiftelsenbryggen.no/verdensarven-bryggen/byggemate/",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Stiftung beschreibt dicke Wände und Metalltüren an den hinteren Lagerräumen.",
+          "lizenz": "Tatsache"
+        },
+        {
+          "quelle": "whc.unesco.org · Bryggen - UNESCO World Heritage Centre",
+          "adresse": "https://whc.unesco.org/en/list/59/",
+          "gelesen": "2026-12-30",
+          "sagt": "Der Welterbeeintrag nennt kleine feuerfeste Steinlager am rückwärtigen Ende der Hofzeilen.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Hinter den langen Holzreihen stehen kleine dickwandige Steinspeicher mit Metalltüren."
+    },
+    {
+      "id": "fi-helsinki-neu-eckturm-jugendstil-t16",
+      "rang": 1,
+      "gebiet": {
+        "name": "Helsinki, Katajanokka",
+        "land": "FI",
+        "stufe": "viertel",
+        "wikidata": "Q976443",
+        "kreis": [
+          24.964,
+          60.167,
+          640
+        ]
+      },
+      "art": "neu.eckturm",
+      "werte": [
+        {
+          "form": "gerundete Jugendstiltürme an asymmetrischen Fronten",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "finland.fi · Admiring art nouveau: Helsinki’s architectural eye candy - thisisFINLAND",
+          "adresse": "https://finland.fi/life-society/admiring-art-nouveau-helsinkis-architectural-eye-candy/",
+          "gelesen": "2026-12-30",
+          "sagt": "Das Länderportal beschreibt runde Türme und asymmetrische Fassaden als Merkmale des örtlichen Jugendstils.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Runde Türme wachsen aus asymmetrischen Jugendstilfronten heraus."
+    },
+    {
+      "id": "fi-helsinki-neu-tierplastik-baeren-t16",
+      "rang": 2,
+      "gebiet": {
+        "name": "Helsinki",
+        "land": "FI",
+        "stufe": "ort",
+        "wikidata": "Q1757",
+        "kreis": [
+          24.941,
+          60.169,
+          2800
+        ]
+      },
+      "art": "neu.tierplastik",
+      "werte": [
+        {
+          "form": "Bärenfiguren als Gebäudeschmuck",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "finland.fi · Heads up for Helsinki’s urban overstory: Lions and gargoyles and bears, oh my! - thisisFINLA",
+          "adresse": "https://finland.fi/life-society/heads-up-for-helsinkis-urban-overstory-lions-and-gargoyles-and-bears-oh-my/",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Bildreportage dokumentiert Bärenskulpturen über einer Straßenkreuzung und Bären an einem weiteren Hauseingang.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Bärenfiguren sitzen an Hauseingängen und hoch über Straßenecken."
+    },
+    {
+      "id": "fi-helsinki-wand-stoff-granit-t16",
+      "rang": 3,
+      "gebiet": {
+        "name": "Helsinki",
+        "land": "FI",
+        "stufe": "ort",
+        "wikidata": "Q1757",
+        "kreis": [
+          24.941,
+          60.169,
+          2800
+        ]
+      },
+      "art": "wand.stoff",
+      "werte": [
+        {
+          "form": "Granit in Sockelzonen der Jugendstilhäuser",
+          "anteil": 1,
+          "stoff": "naturstein"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "finland.fi · Eye-catching Helsinki architecture: Exploring more Finnish art nouveau marvels - thisisFINLA",
+          "adresse": "https://finland.fi/arts-culture/eye-catching-helsinki-architecture-exploring-more-finnish-art-nouveau-marvels/",
+          "gelesen": "2026-12-30",
+          "sagt": "Der Architekturbeitrag zeigt mehrere Häuser auf Granitbasen, teils unter ockergelbem Putz.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "An Jugendstilhäusern tritt unter dem Putz ein kräftiger Granitsockel hervor."
+    },
+    {
+      "id": "fi-helsinki-verkehr-strassenbahn-gruengelb-t16",
+      "rang": 4,
+      "gebiet": {
+        "name": "Helsinki",
+        "land": "FI",
+        "stufe": "ort",
+        "wikidata": "Q1757",
+        "kreis": [
+          24.941,
+          60.169,
+          2800
+        ]
+      },
+      "art": "verkehr.strassenbahn",
+      "werte": [
+        {
+          "form": "zweifarbiger Tramwagen · Grün",
+          "anteil": 0.5,
+          "farbe": "#287253",
+          "farbe_von": "geschaetzt"
+        },
+        {
+          "form": "zweifarbiger Tramwagen · Gelb",
+          "anteil": 0.5,
+          "farbe": "#E2B940",
+          "farbe_von": "geschaetzt"
+        }
+      ],
+      "menge": {
+        "je": "verkehr",
+        "klasse": "einige",
+        "wo": "fahrbahn"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "finland.fi · Trams carry the future in Helsinki and elsewhere in Finland - thisisFINLAND",
+          "adresse": "https://finland.fi/life-society/trams-carry-the-future-in-helsinki-and-elsewhere-in-finland/",
+          "gelesen": "2026-12-30",
+          "sagt": "Das Länderportal beschreibt die grüngelben Straßenbahnen als prägend für die Innenstadt.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Durch die Innenstadt fahren grüngelbe Straßenbahnen."
+    },
+    {
+      "id": "fi-helsinki-strasse-markt-orange-t16",
+      "rang": 5,
+      "gebiet": {
+        "name": "Helsinki, Hakaniemi",
+        "land": "FI",
+        "stufe": "viertel",
+        "wikidata": "Q1569858",
+        "kreis": [
+          24.953,
+          60.179,
+          180
+        ]
+      },
+      "art": "strasse.markt",
+      "werte": [
+        {
+          "form": "Marktzelt",
+          "anteil": 1,
+          "farbe": "#ED7726",
+          "farbe_von": "geschaetzt"
+        }
+      ],
+      "menge": {
+        "je": "km2",
+        "klasse": "einige",
+        "wo": "platz"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "myhelsinki.fi · Kallio guide: the authentic side of Helsinki",
+          "adresse": "https://www.myhelsinki.fi/visit/neighbourhoods/kallio-guide/",
+          "gelesen": "2026-12-30",
+          "sagt": "Das Stadtportal nennt die orangefarbenen Zelte auf dem Markt in Hakaniemi.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Leuchtend orangefarbene Zelte prägen den Markt."
+    },
+    {
+      "id": "ee-tallinn-bau-stadtmauer-kegeldach-t16",
+      "rang": 1,
+      "gebiet": {
+        "name": "Tallinn, Altstadt",
+        "land": "EE",
+        "stufe": "viertel",
+        "wikidata": "Q726803",
+        "kreis": [
+          24.741,
+          59.441,
+          390
+        ]
+      },
+      "art": "bau.stadtmauer",
+      "werte": [
+        {
+          "form": "Rundtürme mit kegelförmigen Ziegeldächern",
+          "anteil": 1,
+          "farbe": "#B94C33",
+          "farbe_von": "geschaetzt"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "whc.unesco.org · The Historic Centre (Old Town) of Tallinn",
+          "adresse": "https://whc.unesco.org/uploads/nominations/822bis.pdf",
+          "gelesen": "2026-12-30",
+          "sagt": "Das Welterbedossier nennt die enge Folge rot gedeckter Mauertürme im Nordwesten.",
+          "lizenz": "Tatsache"
+        },
+        {
+          "quelle": "Estonian Institute · Estonian Heritage, medieval townscape",
+          "adresse": "https://estinst.ee/wp-content/uploads/2017/02/474_Estonian-heritage_e-book.pdf",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Publikation des estnischen Instituts zeigt runde Wehrtürme mit rotorangenen Kegeldächern.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "An der Stadtmauer stehen runde Steintürme mit rotorangenen Kegeldächern dicht hintereinander."
+    },
+    {
+      "id": "ee-tallinn-neu-hausfront-kaufmann-t16",
+      "rang": 2,
+      "gebiet": {
+        "name": "Tallinn, Altstadt",
+        "land": "EE",
+        "stufe": "viertel",
+        "wikidata": "Q726803",
+        "kreis": [
+          24.746,
+          59.439,
+          580
+        ]
+      },
+      "art": "neu.hausfront",
+      "werte": [
+        {
+          "form": "hoher Kaufmannsgiebel mit Hofgang",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "whc.unesco.org · The Historic Centre (Old Town) of Tallinn",
+          "adresse": "https://whc.unesco.org/uploads/nominations/822bis.pdf",
+          "gelesen": "2026-12-30",
+          "sagt": "Das Welterbedossier hebt hohe Kaufmannsgiebel und Durchgänge in schattige Höfe hervor.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Unter hohen Kaufmannsgiebeln führen schmale Durchgänge in schattige Höfe."
+    },
+    {
+      "id": "ee-tallinn-dach-aufsatz-hebebalken-t16",
+      "rang": 3,
+      "gebiet": {
+        "name": "Tallinn, Altstadt",
+        "land": "EE",
+        "stufe": "viertel",
+        "wikidata": "Q726803",
+        "kreis": [
+          24.746,
+          59.439,
+          580
+        ]
+      },
+      "art": "dach.aufsatz",
+      "werte": [
+        {
+          "form": "hölzerner Hebebalken oberhalb der Speicherluke",
+          "anteil": 1,
+          "stoff": "holz"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "dach"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "forgottengalicia.com · Forgotten Galicia - Merchants' Hoisting Beams in Tallinn",
+          "adresse": "https://forgottengalicia.com/merchants-hoisting-beams-tallinn/",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Fotoübersicht dokumentiert erhaltene hölzerne Lastbalken über den Lageröffnungen der Kaufmannshäuser.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Über den hoch gelegenen Ladeluken ragen kurze hölzerne Lastbalken vor."
+    },
+    {
+      "id": "ee-tallinn-wand-stoff-treppenhaus-t16",
+      "rang": 4,
+      "gebiet": {
+        "name": "Tallinn, Kalamaja",
+        "land": "EE",
+        "stufe": "viertel",
+        "wikidata": "Q337759",
+        "kreis": [
+          24.737,
+          59.449,
+          690
+        ]
+      },
+      "art": "wand.stoff",
+      "werte": [
+        {
+          "form": "symmetrisches Wohnhaus mit hohem Sockel, 2 Vollgeschossen und Dachgeschoss",
+          "anteil": 1,
+          "stoff": "holz"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "eestiarhitektuur.ee · Tallinna Maja — Eesti Arhitektuurikeskus",
+          "adresse": "https://eestiarhitektuur.ee/projekt/1930s-tenement-houses-on-salme-and-kalevi-streets/",
+          "gelesen": "2026-12-30",
+          "sagt": "Der örtliche Architekturführer beschreibt die zwei Vollgeschosse über hohem Sockel zu beiden Seiten eines steinernen Treppenhauses.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Zwischen zwei symmetrischen Holzfronten mit je zwei Vollgeschossen steht ein steinernes Treppenhaus."
+    },
+    {
+      "id": "ee-tallinn-dach-stoff-ziegeldach-t16",
+      "rang": 5,
+      "gebiet": {
+        "name": "Tallinn, Altstadt",
+        "land": "EE",
+        "stufe": "viertel",
+        "wikidata": "Q726803",
+        "kreis": [
+          24.746,
+          59.44,
+          320
+        ]
+      },
+      "art": "dach.stoff",
+      "werte": [
+        {
+          "form": "Steiles Kaufmannsdach",
+          "stoff": "ziegel",
+          "anteil": 0.5,
+          "farbe": "#BB5639",
+          "farbe_von": "geschaetzt"
+        },
+        {
+          "form": "Steiles Kaufmannsdach",
+          "stoff": "blech",
+          "anteil": 0.5,
+          "farbe": "#888B8D",
+          "farbe_von": "geschaetzt"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "dach"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Estonian Institute · Estonian Heritage, medieval merchant houses",
+          "adresse": "https://estinst.ee/wp-content/uploads/2017/02/474_Estonian-heritage_e-book.pdf",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Abbildung der Kaufmannszeile zeigt steile Dächer mit roten Tonziegeln neben grauen Metalldächern.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Rote Tonziegel und graues Blech wechseln auf den steilen Dächern der Kaufmannszeile."
+    },
+    {
+      "id": "lv-riga-neu-fassadenplastik-sphinxe-t16",
+      "rang": 1,
+      "gebiet": {
+        "name": "Riga",
+        "land": "LV",
+        "stufe": "ort",
+        "wikidata": "Q1773",
+        "kreis": [
+          24.109,
+          56.959,
+          355
+        ]
+      },
+      "art": "neu.fassadenplastik",
+      "werte": [
+        {
+          "form": "plastische Masken, Sphinxe und Tierfiguren",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Riga Jugendstilzentrum · Dekorative Fassaden der Alberta iela",
+          "adresse": "https://jugendstils.riga.lv/eng/actual/657/",
+          "gelesen": "2026-12-30",
+          "sagt": "Das Jugendstilzentrum beschreibt Masken, Löwen, Sphinxe und Schlangen an einer Gruppe von fünf Wohnhäusern.",
+          "lizenz": "Tatsache"
+        },
+        {
+          "quelle": "liveriga.com · Art Nouveau | LiveRiga",
+          "adresse": "https://www.liveriga.com/en/visit/what-to-see/top-sights/art-nouveau",
+          "gelesen": "2026-12-30",
+          "sagt": "Das Stadtportal bestätigt die dichte Folge von Fassaden mit plastischen Gesichtern im Viertel.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Über den Fenstern und zwischen den Geschossen drängen sich Masken, Löwen und Sphinxe."
+    },
+    {
+      "id": "lv-riga-balkon-vertikalerker-t16",
+      "rang": 2,
+      "gebiet": {
+        "name": "Riga",
+        "land": "LV",
+        "stufe": "ort",
+        "wikidata": "Q1773",
+        "kreis": [
+          24.119,
+          56.958,
+          1240
+        ]
+      },
+      "art": "balkon",
+      "werte": [
+        {
+          "form": "mehrgeschossiger Vertikalerker mit Reliefs",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Riga Jugendstilzentrum · Architecture, Perpendicular Art Nouveau",
+          "adresse": "https://jugendstils.riga.lv/eng/JugendstilsRiga/Architecture/",
+          "gelesen": "2026-12-30",
+          "sagt": "Das Museum erläutert übereinander angeordnete Erker, senkrechte Profile und Reliefs in den Brüstungsfeldern.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Mehrere Geschosse hohe Erker und schmale senkrechte Profile gliedern die Jugendstilfassaden."
+    },
+    {
+      "id": "lv-riga-fenster-rahmen-verjuengung-t16",
+      "rang": 3,
+      "gebiet": {
+        "name": "Riga",
+        "land": "LV",
+        "stufe": "ort",
+        "wikidata": "Q1773",
+        "kreis": [
+          24.119,
+          56.958,
+          1240
+        ]
+      },
+      "art": "fenster.rahmen",
+      "werte": [
+        {
+          "form": "nach oben verengte Öffnung unter steilem Dach",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "Riga Jugendstilzentrum · Architecture, National Romanticism",
+          "adresse": "https://jugendstils.riga.lv/eng/JugendstilsRiga/Architecture/",
+          "gelesen": "2026-12-30",
+          "sagt": "Für die nationalromantische Richtung nennt das Museum steile Dächer, nach oben schmalere Fensteröffnungen und sparsame Volksornamente.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Unter steilen Dächern werden die Fensteröffnungen zum oberen Rand hin schmaler."
+    },
+    {
+      "id": "lv-riga-strasse-markt-luftschiff-t16",
+      "rang": 4,
+      "gebiet": {
+        "name": "Riga",
+        "land": "LV",
+        "stufe": "ort",
+        "wikidata": "Q1773",
+        "kreis": [
+          24.115,
+          56.943,
+          360
+        ]
+      },
+      "art": "strasse.markt",
+      "werte": [
+        {
+          "form": "Markthalle unter gewölbtem Hangardach",
+          "anteil": 1
+        }
+      ],
+      "menge": {
+        "je": "gesamt",
+        "wo": "platz",
+        "zahl": 5
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "liveriga.com · Riga Central Market | LiveRiga",
+          "adresse": "https://www.liveriga.com/en/1597-riga-central-market/",
+          "gelesen": "2026-12-30",
+          "sagt": "Das städtische Portal nennt fünf Marktpavillons aus früheren Luftschiffhallen.",
+          "lizenz": "Tatsache"
+        },
+        {
+          "quelle": "LiveRiga · Sights 2026, Central Market",
+          "adresse": "https://www.liveriga.com/userfiles/files/Informativie%20materiali/Sights_ENG_2026.pdf",
+          "gelesen": "2026-12-30",
+          "sagt": "Die Stadtansicht zeigt die langgezogenen gewölbten Dächer der Hallen.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "Fünf gewaltige Markthallen mit gewölbten Dächern erinnern an Luftschiffhangars."
+    },
+    {
+      "id": "lv-riga-wand-stoff-holz-t16",
+      "rang": 5,
+      "gebiet": {
+        "name": "Riga, Āgenskalns",
+        "land": "LV",
+        "stufe": "viertel",
+        "wikidata": "Q2632576",
+        "kreis": [
+          24.072,
+          56.944,
+          660
+        ]
+      },
+      "art": "wand.stoff",
+      "werte": [
+        {
+          "form": "städtisches Holzhausensemble",
+          "anteil": 1,
+          "stoff": "holz"
+        }
+      ],
+      "menge": {
+        "je": "haeuser",
+        "klasse": "einige",
+        "wo": "wand"
+      },
+      "wann": null,
+      "sicher": 3,
+      "beleg": [
+        {
+          "quelle": "liveriga.com · Is Riga Worth Visiting? | LiveRiga",
+          "adresse": "https://www.liveriga.com/en/visit/about-riga/why-visit-riga",
+          "gelesen": "2026-12-30",
+          "sagt": "Das Stadtportal beschreibt die Häufung hölzerner Wohnbauten im westlichen Stadtteil und besonders im Kalnciema-Viertel.",
+          "lizenz": "Tatsache"
+        }
+      ],
+      "satz": "In den westlichen Vierteln stehen ganze Gruppen alter Holzhäuser entlang der Straßen."
+    }
+  ]
+}
