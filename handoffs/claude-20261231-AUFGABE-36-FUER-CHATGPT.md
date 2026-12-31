@@ -2,7 +2,7 @@
 
 Fuchs, 31.12., 19:44 deutscher Zeit, im Claude-Kanal: „Soll er nochmal nach Verbesserungen im rechenprogram suchen? Anscheinend sind da ja noch einige Fehler“. Grundlage ist E30-105. Nichts hier ist eine Freigabe, Fuchs' Wort im ChatGPT-Chat zählt.
 
-**Auftrag in einem Satz:** Finde die Ursache von fünf Fehlern, die heute Abend an drei bekannten Orten zu sehen waren, prüfe den Code, der seit deiner Prüfung von heute früh neu ist, und ergänze zwei Dinge, die Fuchs vermisst: Pools und weniger parkende Autos in kleinen Orten. Zu jedem bestätigten Fund gehört eine Korrektur als Patch mit einem Test, der vorher rot und nachher grün ist.
+**Auftrag in einem Satz:** Finde die Ursache von vier Fehlern, die heute Abend an drei bekannten Orten zu sehen waren, prüfe den Code, der seit deiner Prüfung von heute früh neu ist, und ergänze zwei Dinge, die Fuchs vermisst: Pools und weniger parkende Autos in kleinen Orten. Zu jedem bestätigten Fund gehört eine Korrektur als Patch mit einem Test, der vorher rot und nachher grün ist.
 
 Voraussetzung: `zeichenprogramm36.zip` hängt in diesem Chat. Die Zip von heute früh ist überholt, bitte nicht mehr benutzen. Fehlt der Anhang, schreib Fuchs einen Satz und fang nicht an.
 
@@ -20,12 +20,12 @@ Die Eingaben je Ort: `building_roh.parquet` (Häuser, wie sie hereinkommen), `bu
 
 Ein vorhandener Test läuft im Ordner `a231r/programm/regeln` mit `python test_dachfarbe.py` (die anderen ebenso, kein pytest). Gebraucht werden numpy, opencv-python-headless, scipy, shapely und pyarrow. Was darüber hinaus fehlt, überspring und nenn es im Bericht.
 
-## Teil A: fünf sichtbare Fehler, Ursache und Korrektur
+## Teil A: vier sichtbare Fehler, Ursache und Korrektur
 
-1. **Kloster Ettal, die Kuppel trägt rote Ziegel.** In echt ist sie mit graugrünem Kupfer gedeckt. Im Protokoll steht `Kloester und Rundkirchen {'kloster': 1, 'kuppel': 0, …}`. Warum erkennt das Programm den großen runden Bau nicht als Kuppel, und warum hilft auch das Luftbild nicht?
+1. **Kloster Ettal, rote Kuppel: schon behoben,** bitte weglassen. Die Korrektur kam nach dem Stand in deiner Zip, ebenso eine für Bruchstücke von 3D-Kacheln in der Klosterwand (`stadt3d.weichen`).
 2. **Ettal, die meisten Dächer behalten eine geratene Farbe.** `Dachfarbe aus dem Luftbild 244 Haeuser` von mehreren Tausend, obwohl das Luftbild da ist. In München sind es 17.920. Ist das richtig so (Luftbild nur im Ortskern, Dächer zu klein), oder verliert das Programm unterwegs Häuser?
 3. **Neuschwanstein, Schlossdach und Hof fast weiß.** In echt liegt dort dunkler Schiefer. Der Farbfaktor im Protokoll ist nur 0,94 / 1,01 / 1,09 (`Farbton der Modelle vom Amt`).
-4. **Der Pöllatfall und sein Bach.** Der Wasserfall ist ein flacher weißer Streifen, rund 6 m breit, mit einer großen weißen Scheibe unten; im Foto ist es ein dünner, unterbrochener Faden (`wasserfall-links-unser-rechts-foto.jpg`). Der Bach endet unterhalb des Schlosses in einer hellen Wiese, im Foto läuft ein Bett aus Kies durch die ganze Schlucht.
+4. **Der Pöllatfall und sein Bach.** Der Wasserfall ist ein flacher weißer Streifen, rund 6 m breit, mit einer großen weißen Scheibe unten; im Foto ist es ein dünner, unterbrochener Faden (`wasserfall-links-unser-rechts-foto.jpg`). Der Bach endet unterhalb des Schlosses in einer hellen Wiese, im Foto läuft ein Bett aus Kies durch die ganze Schlucht. Vermutung aus dem Zeichenstrang, bitte prüfen: Ein Bach, der in der Karte nur als Linie steht, wird nirgends gezeichnet, weder Wasser noch Kies; die Linien dienen nur als Feldgrenze und Pflanzabstand (`regeln.py`, Feldkarte und Abstandskarten). Das träfe viele Bergorte. Idee: Bett aus hellem Kies mit schmalem Wasser, Breite aus der Länge der Zuflüsse oberhalb, eingetragen in die Feldkarte wie der Wasserfall.
 5. **München, ein Dach südlich des Rathauses in grellem Türkis,** ähnlich an der Nordseite der Residenz. Kupfer ist im Foto viel blasser.
 
 Die Ursache steht erst fest, wenn du sie mit den mitgelieferten Eingaben nachgerechnet hast. Bis dahin heißt es „Vermutung“. Nenn zu jedem Fehler, an welchen anderen Reisezielen derselbe Grund zuschlägt, denn die Korrektur soll überall gelten und keine Ausnahme für diesen einen Ort sein.
