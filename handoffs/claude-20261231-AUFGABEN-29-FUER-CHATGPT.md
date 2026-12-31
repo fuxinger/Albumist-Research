@@ -15,6 +15,11 @@ Voraussetzung: `zeichenprogramm.zip` hängt in diesem Chat, und alle drei Berich
 - Nichts darf langsamer als vorher werden, ohne dass du es misst und dazuschreibst.
 - Der Farblook des Films (Kurve und Sättigung am Ende der Kette) bleibt unberührt, den hat Fuchs gewählt.
 
+## Schon behoben, bitte weglassen (Nachtrag 31.12., 08:02)
+
+- `chatgpt-ZEICHENCODE-2.md` Nr. 2, 3 und 6 (Moscheen, Minarett, Hofmoschee): Dafür gibt es seit heute einen eigenen Teil im Zeichenprogramm mit Formen je Land. Er steht noch nicht in deiner Zip.
+- Steile Felsen und Klippen: Daran arbeitet gerade der Zeichenstrang. Ändere nichts an `gelaende.py` und an den Regeln für Klippen und Fels; hast du dort einen Fund, beschreib ihn nur im Bericht.
+
 ## Drei Pakete, ohne Pause hintereinander
 
 1. Alles, was an fast jedem Ort oder an vielen Küsten und Städten zu sehen ist.
