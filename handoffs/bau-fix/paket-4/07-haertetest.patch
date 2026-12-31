@@ -1,0 +1,99 @@
+diff --git a/.github/scripts/tests/test_ui_tests.py b/.github/scripts/tests/test_ui_tests.py
+index 5b96016..f103791 100644
+--- a/.github/scripts/tests/test_ui_tests.py
++++ b/.github/scripts/tests/test_ui_tests.py
+@@ -875,6 +875,50 @@ class SelectionTests(unittest.TestCase):
+         self.assertEqual(self.run_with_passes([TESTMANAGERD_CRASH, FLOW_ASSERTION])[:2], (1, False))
+         self.assertEqual(self.run_with_passes([TESTMANAGERD_CRASH, "** TEST SUCCEEDED **\n" + PASSED_ONE])[:2], (0, False))
+ 
++    def stress_step(self, elapsed, photos=10000, minutes=15):
++        import subprocess
++        import test_workflows as workflows
++        text = workflows.read(os.path.join(workflows.ROOT, ".github", "workflows", "ui-stress.yml"))
++        step = next(run for name, _, run in workflows.job_steps(text, "stress") if name == "Stress run")
++        # Exercise the actual limit, invocation and verdict without starting the background processes.
++        limit = step[step.index("limit=$(("):step.index("\n( sleep")]
++        check = step[step.index("WATCHDOG=$!") + len("WATCHDOG=$!"):step.index('kill "$WATCHDOG"')]
++        script = """
++started=1000
++LOG=first.log
++date() { echo "$end"; }
++python3() { echo "$@" > arguments; echo "UI_RESULT stress pass"; }
++""" + limit + "\n" + check + '\ncat arguments\nexit "$status"\n'
++        with tempfile.TemporaryDirectory() as folder:
++            with open(os.path.join(folder, "first.log"), "w", encoding="utf-8") as log:
++                log.write("Test Case '-[AlbumistUITests.DeviceConditionUITests test12_StressManyPhotosICloudOnlyOffline]' passed (1689 s).\n")
++            return subprocess.run(["bash", "-c", script], cwd=folder, capture_output=True, text=True,
++                                  env=dict(os.environ, STRESS_PHOTOS=str(photos), STRESS_MINUTES=str(minutes), end=str(1000 + elapsed)))
++
++    def test_stress_deadline_reaches_the_retry(self):
++        step = self.stress_step(47 * 60)
++        self.assertEqual(step.returncode, 0, step.stderr)
++        match = re.search(r"--deadline (\d+)", step.stdout)
++        deadline = int(match[1]) if match else 0
++        crash = TESTMANAGERD_CRASH.replace("AlbumistFlowUITests test6_AnalysisKeepsGoingThroughBackgroundAndTabs",
++                                          "DeviceConditionUITests test12_StressManyPhotosICloudOnlyOffline")
++        calls = []
++        with mock.patch.object(time, "time", return_value=1000 + 47 * 60):
++            code, _, log = self.run_with_passes([crash, "** TEST SUCCEEDED **\n" + PASSED_ONE], deadline=deadline, calls=calls)
++        self.assertEqual(code, ui_tests.NO_TEST_EXIT, log)
++        self.assertIn("retry skipped", log)
++        self.assertEqual(len(calls), 1)
++        self.assertEqual(deadline, 1000 + 48 * 60)
++
++    def test_a_late_stress_pass_cannot_turn_green(self):
++        import ui_evidence
++        for photos, minutes, limit in ((10000, 15, 48), (50000, 45, 130), (60000, 45, 130)):
++            with self.subTest(photos=photos):
++                self.assertEqual(self.stress_step(limit * 60 - 1, photos, minutes).returncode, 0)
++                late = self.stress_step(limit * 60, photos, minutes)
++                self.assertEqual(late.returncode, 1, late.stdout)
++                self.assertTrue(ui_evidence.red_in_log(late.stdout, "stress"))
++
+     def test_a_pass_past_the_deadline_is_stopped_and_red(self):
+         import subprocess
+         import time
+diff --git a/.github/workflows/ui-stress.yml b/.github/workflows/ui-stress.yml
+index f8788cd..2783f5c 100644
+--- a/.github/workflows/ui-stress.yml
++++ b/.github/workflows/ui-stress.yml
+@@ -270,11 +270,20 @@ jobs:
+             limit=130
+           fi
+           echo "STRESS_LIMIT $limit min"
+-          ( sleep $(( limit * 60 )); echo "::error::Stress run stopped after $limit minutes"; pkill -INT -f "xcodebuild test-without-building" ) &
++          # A reset can outlive the watchdog signal. The retry and the final verdict need the same cutoff.
++          deadline=$(( started + limit * 60 ))
++          ( sleep $(( deadline - $(date +%s) ))
++            echo "::error::Stress run stopped after $limit minutes"
++            pkill -INT -f "xcodebuild test-without-building" ) &
+           WATCHDOG=$!
+-          python3 .github/scripts/ui_tests.py run --udid "$UDID" --name stress --xctestrun "$XCTESTRUN" \
++          python3 .github/scripts/ui_tests.py run --udid "$UDID" --name stress --xctestrun "$XCTESTRUN" --deadline "$deadline" \
+             --only DeviceConditionUITests/test12_StressManyPhotosICloudOnlyOffline | grep -av "PREVIEW_JPEG"
+           status=${PIPESTATUS[0]}
++          if [ "$status" -eq 0 ] && ! [ "$(date +%s)" -lt "$deadline" ]; then
++            echo "::error title=Stress pass::No passing result before the deadline of $limit minutes"
++            echo "UI_RESULT stress fail"
++            status=1
++          fi
+           # ui_tests.py counts a skipped test as done; a pass needs test12 to have passed (in the
+           # first run or in its repeat after a simulator failure, build/stress-retry-log.txt).
+           PASSED="Test Case '-[AlbumistUITests.DeviceConditionUITests test12_StressManyPhotosICloudOnlyOffline]' passed"
+diff --git a/docs/TESTFLIGHT.md b/docs/TESTFLIGHT.md
+index a7f2175..e3bceee 100644
+--- a/docs/TESTFLIGHT.md
++++ b/docs/TESTFLIGHT.md
+@@ -196,8 +196,10 @@ Actions > **TestFlight feedback** > Run workflow.
+   Toren, der kleine Durchgang mit 10.000 Fotos und 15 Minuten Messung (rund 45 Minuten); auch vor
+   dem täglichen Build mit kleinem Tor, denn er lädt auch hoch. Er
+   läuft im TestFlight-Lauf neben CI (A166, 22.12.2026; vorher erst danach) und muss grün sein, sonst wird nicht hochgeladen;
+-  grün heißt, test12 ist durchgelaufen (ein übersprungener test12 zählt als Fehler). Von Hand:
+-  Actions > **UI stress** > Run workflow, Vorgaben unverändert lassen (oder `gh workflow run
++  grün heißt, test12 ist rechtzeitig durchgelaufen (ein übersprungener test12 zählt als Fehler).
++  Für Test, Simulator-Neustart und den erlaubten zweiten Versuch gilt zusammen dieselbe Frist ab Testbeginn
++  (48 Minuten bei 10.000 Fotos und 15 Messminuten, höchstens 130 Minuten). Ein später Erfolg zählt als Fehler.
++  Für einen Handstart unter Actions > **UI stress** > Run workflow die Vorgaben unverändert lassen (oder `gh workflow run
+   ui-stress.yml --ref <Zweig>`). Der volle Durchgang mit 50.000 Fotos läuft nur wöchentlich nachts
+   (Sonntag 00:40 UTC, erst wenn der Workflow in `main` ist; in einer eigenen Gruppe, die
+   Mac-Warteschlange ersetzt ihn nie) und vor dem Start im App Store. Der letzte volle Durchgang,

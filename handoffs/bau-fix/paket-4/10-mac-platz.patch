@@ -1,0 +1,101 @@
+diff --git a/.github/scripts/requeue_no_runner.py b/.github/scripts/requeue_no_runner.py
+index be2088f..987b8d7 100644
+--- a/.github/scripts/requeue_no_runner.py
++++ b/.github/scripts/requeue_no_runner.py
+@@ -104,6 +104,8 @@ import linux_gate  # noqa: E402
+ import speed  # noqa: E402
+ import ui_evidence  # noqa: E402
+ import mac_keep  # noqa: E402
++import mac_places  # noqa: E402
++import mac_queue  # noqa: E402
+ import ui_replace  # noqa: E402
+ import upload_mac  # noqa: E402
+ 
+@@ -408,6 +410,26 @@ def decide(run_id: int, attempt: int, call=ui_evidence.api, repository: str = ""
+             return no("this run uploaded the build (A209)")
+         lost = (TESTFLIGHT_TAG,)
+         begin = next(job["id"] for job in jobs if job.get("name") == TESTFLIGHT_TAG)
++    elif run["path"] == f".github/workflows/{mac_places.PROOF}":
++        # A failed-jobs restart skips a green place check. Starting there runs all its dependents, so never replay a completed proof.
++        places = [job for job in jobs if (job.get("name") or "").startswith(mac_places.PLACES)]
++        failed = red(jobs)
++        macs = [job for job in failed if mac_queue.is_mac(job)]
++        if any(not job.get("labels") for job in failed):
++            return no("unknown runner type for a lost proof job")
++        if places and (macs or any(job in failed for job in places)):
++            if len(places) != 1 or not any(label.startswith("ubuntu-") for label in places[0].get("labels") or []):
++                return no("no unique Linux place check")
++            place_id = places[0].get("id")
++            if type(place_id) is not int or place_id <= 0 or places[0].get("conclusion") in ("skipped", "neutral"):
++                return no("unclear place check")
++            if any(job not in places and job not in macs and job.get("conclusion") != "skipped" for job in jobs) or len(macs) > 1:
++                return no("a restart at Mac place could repeat another job")
++            begin = place_id
++        elif macs:
++            # Proofs from before A211 have no wait job. Only their lost jobs may run, and only if there is room now.
++            if why := mac_places.before(call, run_id) or mac_places.taken(call, need=len(macs), me=run_id):
++                return no(why)
+     elif set(lost) <= set(upload_mac.JOBS):
+         begin = next((job["id"] for job in jobs if job.get("name") == TESTFLIGHT_UI_GATE and job.get("conclusion") == "success"), None)
+     # A186: a run that keeps its Macs asks for two, and one is enough (mac_keep.py). A green verdict: nothing is missing.
+diff --git a/.github/scripts/tests/test_requeue_no_runner.py b/.github/scripts/tests/test_requeue_no_runner.py
+index bcbce0c..2cd6224 100644
+--- a/.github/scripts/tests/test_requeue_no_runner.py
++++ b/.github/scripts/tests/test_requeue_no_runner.py
+@@ -99,6 +99,9 @@ class Api:
+         # The checks of its commit (since 29.12.2026, not in the fixtures): none is red.
+         self.checks = f"commits/{self.run['head_sha']}/check-runs"
+         self.answers.setdefault(self.checks, {"total_count": 0, "check_runs": []})
++        if name == PROOF:
++            # This run predates the Linux wait job. Model free places unless the test supplies a queue.
++            self.answers["actions/runs"] = {"total_count": 0, "workflow_runs": []}
+         self.as_read = as_read
+         self.calls = []
+ 
+@@ -1020,6 +1023,33 @@ class MacProofTests(unittest.TestCase):
+ 
+     JOBS = ("Mac proof (one test class)",)
+ 
++    def test_a_lost_mac_starts_at_the_place_check(self):
++        api = Api(PROOF)
++        name = job_field(read(".github/workflows/mac-proof.yml"), "places", "name")
++        place = {"id": 41, "name": name, "status": "completed", "conclusion": "success", "labels": ["ubuntu-24.04"]}
++        jobs = api.answers["actions/runs/51125411496/attempts/4/jobs"]
++        jobs["jobs"].append(place)
++        jobs["total_count"] += 1
++        self.assertEqual(MainTests.main(self, api)[3], ["actions/jobs/41/rerun"])
++        # Restarting at the common predecessor would run every successful sibling again.
++        sibling = api.job("Mac proof (UI machinery)")
++        sibling.update(conclusion="success", labels=["xcode-27"])
++        self.assertEqual(MainTests.main(self, api)[3], [])
++        sibling.update(conclusion="skipped")
++        del place["id"]
++        self.assertEqual(MainTests.main(self, api)[3], [])
++
++    def test_a_proof_without_a_place_job_yields_to_waiting_pr_macs(self):
++        api = Api(PROOF)
++        pr = dict(api.run, id=1, path=".github/workflows/ui.yml", event="pull_request", status="in_progress", conclusion=None)
++        api.answers["actions/runs"] = {"total_count": 1, "workflow_runs": [pr]}
++        jobs = [{"name": f"UI Mac {n}", "status": "queued", "labels": ["xcode-27"]} for n in (1, 2)]
++        api.answers["actions/runs/1/jobs"] = {"total_count": 2, "jobs": jobs}
++        self.assertEqual(MainTests.main(self, api)[3], [])
++        self.assertIn("UI Mac 1 waits for a Mac", decide(api).reason)
++        jobs[0]["status"] = "in_progress"
++        self.assertEqual(MainTests.main(self, api)[3], ["actions/runs/51125411496/rerun-failed-jobs"])
++
+     def test_the_real_proof_without_a_mac_is_restarted(self):
+         # 22.12.2026: four attempts in a row without a Mac, each restarted by hand.
+         api = Api(PROOF)
+diff --git a/docs/TESTFLIGHT.md b/docs/TESTFLIGHT.md
+index a0f7de5..a66c8e0 100644
+--- a/docs/TESTFLIGHT.md
++++ b/docs/TESTFLIGHT.md
+@@ -1259,6 +1259,8 @@ Läufen, die warten können: in 62 Fällen war ein kurzer Mac-Lauf unter den fü
+   höchstens fünf unterwegs, wartende mitgezählt. Für das Hochladen eines laufenden Builds bleibt ein Platz frei.
+ - **Kurze Mac-Läufe** (`mac-proof.yml`): Der Linux-Job „Mac place“ wartet davor, der Reihe nach, der ältere zuerst. Nach höchstens drei Stunden geht es
+   ohne Platz weiter, mit Warnung. Er wird nie rot. Niemand muss mehr von Hand auf einen Build achten.
++  Bekommt die Probe keinen Mac, beginnt ihr erlaubter Ersatz wieder bei „Mac place“. Würde das einen weiteren bestandenen
++  Job wiederholen, bleibt der Ersatz aus. Bei alten Proben ohne diesen Vorgänger prüft der Wächter den Platz vor der Anfrage selbst.
+ - **Nachtläufe** (`conductor.py`, `Slot.macs`): `CONDUCTOR_HOLD … (A211)`, bis die Macs des Laufs in die fünf passen, spätestens 30 Minuten vor dem Ende
+   seines Fensters startet er trotzdem. Wartet danach ein Build oder ein Pull Request drei Minuten auf einen Mac, weicht er wie bisher (E30-22, E30-121).
+ - **Noch nicht dabei:** die weiteren Anfragen der vollen Läufe (`ui.yml`; jede Änderung dort startet alle UI-Gruppen neu) und Modelltests aus

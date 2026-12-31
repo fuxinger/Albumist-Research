@@ -1,0 +1,128 @@
+diff --git a/.github/scripts/conductor.py b/.github/scripts/conductor.py
+index d6e815c..23ba423 100644
+--- a/.github/scripts/conductor.py
++++ b/.github/scripts/conductor.py
+@@ -725,18 +725,19 @@ def run_clock(since: dt.datetime | None, clock=None, sleep=time.sleep, start=dis
+         if soon:
+             wake = min(wake, now + dt.timedelta(minutes=RETRY_MINUTES))
+         while clock() < wake:
+-            sleep(min(1800.0, max(1.0, (wake - clock()).total_seconds())))
++            if sleep(min(1800.0, max(1.0, (wake - clock()).total_seconds()))) is True:
++                break  # A restart during the rest may already have taken a Mac.
+ 
+ 
+ def rest_and_look(look, nap=None, clock=time.monotonic):
+     """The clock's sleep: `look`, then at most RETRY_MINUTES of rest less what the look took (run_clock sleeps on until its
+     next slot). With less than LOOK_NEEDS seconds to the next slot nothing is looked at: a look and one very slow answer
+     fit into them (LOOK_NEEDS)."""
+-    def rest(seconds: float) -> None:
++    def rest(seconds: float) -> bool:
+         begun = clock()
+-        if seconds >= LOOK_NEEDS:
+-            look()
++        recheck = seconds >= LOOK_NEEDS and look() is True
+         (nap or time.sleep)(max(0.0, min(seconds, RETRY_MINUTES * 60) - (clock() - begun)))
++        return recheck
+     return rest
+ 
+ 
+diff --git a/.github/scripts/requeue_no_runner.py b/.github/scripts/requeue_no_runner.py
+index b5f59aa..be2088f 100644
+--- a/.github/scripts/requeue_no_runner.py
++++ b/.github/scripts/requeue_no_runner.py
+@@ -511,11 +511,12 @@ def main(env=os.environ, call=ui_evidence.api, send=post) -> int:
+     return status
+ 
+ 
+-def sweep(seen: dict, call=ui_evidence.api, restart=main, now=None, clock=time.monotonic, env=os.environ) -> None:
++def sweep(seen: dict, call=ui_evidence.api, restart=main, now=None, clock=time.monotonic, env=os.environ) -> bool:
+     """One look for failed runs that a workflow started (ui-requeue.yml never sees them; the module's text): each attempt
+     goes to main() once a clock's run (`seen`: attempt -> tries), one without an answer at most SWEEP_TRIES times. Never
+-    raises, and asks nothing more after SWEEP_SECONDS: the clock that calls it starts the night runs."""
++    raises, and asks nothing more after SWEEP_SECONDS. True if the clock should check for a possible restart."""
+     begun, now = clock(), now or dt.datetime.now(dt.timezone.utc)
++    recheck = False
+ 
+     def in_time(path, **params):
+         if clock() - begun > SWEEP_SECONDS:
+@@ -531,13 +532,15 @@ def sweep(seen: dict, call=ui_evidence.api, restart=main, now=None, clock=time.m
+                     (run.get("updated_at") or "") < fresh or seen.get(attempt, 0) >= SWEEP_TRIES:
+                 continue
+             if clock() - begun > SWEEP_SECONDS:
+-                return
++                break
+             seen[attempt] = seen.get(attempt, 0) + 1
++            recheck = True  # Even a lost response may mean a new Mac request.
+             if restart(dict(env, RUN_ID=str(attempt[0]), RUN_ATTEMPT=str(attempt[1])), in_time) == 0:
+                 seen[attempt] = SWEEP_TRIES
+     except Exception as error:  # noqa: BLE001 - the clock goes on, the next look tries again
+         print(f"::warning title=Jobs without a Mac::the runs a workflow started could not be read "
+               f"({type(error).__name__}: {error})", flush=True)
++    return recheck
+ 
+ 
+ if __name__ == "__main__":
+diff --git a/.github/scripts/tests/test_conductor.py b/.github/scripts/tests/test_conductor.py
+index 57819fa..a792594 100644
+--- a/.github/scripts/tests/test_conductor.py
++++ b/.github/scripts/tests/test_conductor.py
+@@ -441,6 +441,45 @@ class JobsWithoutAMacTests(unittest.TestCase):
+         gaps = [(b - a).total_seconds() for a, b in zip(looks, looks[1:])]
+         self.assertLessEqual(max(gaps), 420)
+ 
++    def test_a_night_restarted_during_a_long_rest_gives_way(self):
++        import test_requeue_no_runner as guard
++
++        for lost_reply in (False, True):
++            with self.subTest(lost_reply=lost_reply):
++                clock = FakeClock("2026-12-22T03:30:00Z")
++                api = guard.Api(guard.NIGHT)
++                run = dict(api.run, actor={"login": conductor.BOT})
++                api.answers["actions/runs"] = {"total_count": 1, "workflow_runs": [run]}
++                runs = ClockTests.night_done("2026-12-22", but=("daily-build.yml", "kennzahl.yml"))
++                runs["ui.yml"] = [run]
++                github = NightGitHub(clock, runs, length=105)
++                seen, sent, checks = {}, [], []
++
++                def send(path):
++                    sent.append(path)
++                    run.update(run_attempt=2, status="in_progress", conclusion=None)
++                    api.answers["actions/runs"] = {"total_count": 0, "workflow_runs": []}
++                    if lost_reply:
++                        raise conductor.ui_evidence.ApiError("lost reply")
++
++                def look():
++                    return conductor.requeue_no_runner.sweep(seen, call=api, now=clock.now, env={"GITHUB_REPOSITORY": guard.REPO},
++                                                             restart=lambda env, get: conductor.requeue_no_runner.main(env, get, send))
++
++                def waiting(now):
++                    checks.append(now)
++                    return (200, "a pull request") if now < t("2026-12-22T03:40:00Z") else (-1, "")
++
++                rest = conductor.rest_and_look(look, nap=clock.sleep, clock=lambda: clock.now.timestamp())
++                with mock.patch.object(conductor, "say"), mock.patch("builtins.print"):
++                    _, problems = conductor.run_clock(t("2026-12-22T03:29:00Z"), clock=clock, sleep=rest, start=github.start,
++                                                      reader=github.reader, waiting=waiting, cancel=lambda r: conductor.cancel_run(r, github.get),
++                                                      judge=lambda r: (False, "no result"), flights=no_testflight, still=main_moved)
++                self.assertEqual(sent, ["actions/runs/50956806863/rerun-failed-jobs"])
++                self.assertEqual(checks[:1], [t("2026-12-22T03:35:00Z")])
++                self.assertEqual(github.posted, [50956806863])
++                self.assertEqual(problems, 0)
++
+     def test_the_clock_uses_it_and_may_read_what_it_needs(self):
+         rows, calls = [], []
+         with mock.patch.object(conductor, "run_clock", lambda since, sleep: (sleep(300), (since, 0))[1]), \
+diff --git a/docs/TESTFLIGHT.md b/docs/TESTFLIGHT.md
+index e3bceee..2265028 100644
+--- a/docs/TESTFLIGHT.md
++++ b/docs/TESTFLIGHT.md
+@@ -1062,7 +1062,8 @@ der Datei auf dem Standardzweig; auf einem Zweig oder in einem Pull Request tut
+   Stunden, deren Versuch höchstens 60 Minuten her ist, jeder Versuch einmal, nach genau denselben Regeln. Der Blick
+   hält keinen Nachtlauf auf (nach einer Minute fragt er nichts mehr, und unter viereinhalb Minuten vor einem Termin
+   entfällt er; antwortet GitHub so langsam wie gerade noch erlaubt, sind es höchstens 45 Sekunden) und macht den Taktgeber
+-  nie rot.
++  nie rot. Hat der Wächter einen Neustart geprüft, sieht der Taktgeber nach der Fünf-Minuten-Pause wieder nach
++  eigenen Nachtläufen und den wartenden Macs. Das gilt auch bei verlorener Antwort auf einen Neustart.
+ - **TestFlight-Tor nur wegen Jobs ohne Mac rot (Z77, 2.12.2026):** Das Tor zählt beim Neustart nur dann als „urteilt
+   nur“, wenn jeder seiner Fehler nur nennt, was die Jobs ohne Mac ohne Ergebnis ließen (`check_gate`). Ist es aus einem
+   anderen Grund rot (ein älteres Rot einer Gruppe, ein Eintrag in `ui-report-only.json` oder `hang-gate.json` vor einem Build für Tester),

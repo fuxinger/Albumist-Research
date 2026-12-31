@@ -1,0 +1,71 @@
+diff --git a/.github/scripts/conductor.py b/.github/scripts/conductor.py
+index 004069b..d6e815c 100644
+--- a/.github/scripts/conductor.py
++++ b/.github/scripts/conductor.py
+@@ -579,7 +579,10 @@ def run_clock(since: dt.datetime | None, clock=None, sleep=time.sleep, start=dis
+     started, judged, told, problems = set(), set(), set(), 0  # told: done and hold lines once a hop (looks are frequent)
+     quiet: dict = {}  # E30-121: slots left out because main did not change, and why
+     yielded = set()  # E30-22: runs this hop cancelled (a cancel takes a while; never sent twice)
+-    first, cancels_since = warn_only, iso(since)  # E30-31 (1): cancelled runs judged by this hop
++    # A future hand-over is the planned end in conductor.yml. Its predecessor may have died before judging a cancel.
++    # Recheck from that hop's start without moving the cutoff for blind starts.
++    first = warn_only
++    cancels_since = iso(since if since <= begun else min(begun, since - dt.timedelta(minutes=HOP_MINUTES)))
+     say(f"CONDUCTOR_START started={iso(begun)} since={iso(since)} until={iso(end)}")
+     while True:
+         now = clock()
+@@ -696,7 +699,9 @@ def run_clock(since: dt.datetime | None, clock=None, sleep=time.sleep, start=dis
+                         say(f"::warning::CONDUCTOR_YIELD_FAILED {workflow_of(newest)} run {newest['id']}: {error}")
+                     break
+             for run in mine:
+-                if run.get("conclusion") != "cancelled" or run["id"] in judged or (run.get("updated_at") or "") <= cancels_since:
++                if run.get("conclusion") != "cancelled" or run["id"] in judged:
++                    continue
++                if run["id"] not in yielded and (run.get("updated_at") or "") <= cancels_since:
+                     continue
+                 judged.add(run["id"])
+                 problems += night_after_cancel(run, now, judge, first and (run.get("updated_at") or "") < iso(begun))
+diff --git a/.github/scripts/tests/test_conductor.py b/.github/scripts/tests/test_conductor.py
+index 2ba4e20..57819fa 100644
+--- a/.github/scripts/tests/test_conductor.py
++++ b/.github/scripts/tests/test_conductor.py
+@@ -783,6 +783,26 @@ class YieldTests(unittest.TestCase):
+         self.assertEqual("\n".join(said).count("::error::CONDUCTOR_NIGHT_RED ui.yml run 1001"), 1)
+         self.assertEqual(len([w for w, _, _ in github.started if w == "ui.yml"]), 2)  # not done: it starts again
+ 
++    def test_an_early_takeover_keeps_the_cancelled_nights_red(self):
++        # The previous clock asked for its successor at 00:00 with its planned end, then died early.
++        def judge(run):
++            return self.judge(run["id"], NIGHT["jobs"]["46792965880"], {143161634032: fixture_log("143161634032")})
++
++        def waiting(now, github):
++            return "a pull request" if t("2026-12-02T02:40:00Z") <= now < t("2026-12-02T03:00:00Z") else ""
++
++        for start, cancelled in (("02:05", 1001), ("02:55", 46792965880)):
++            with self.subTest(start=start):
++                runs = ClockTests.night_done("2026-12-02", but=("ui.yml",))
++                if start == "02:55":
++                    runs["ui.yml"] = [next(r for r in NIGHT["night_runs"] if r["id"] == cancelled)]
++                problems, github, said, judged = night_hop(f"2026-12-02T{start}:00Z", "2026-12-02T04:50:00Z", waiting,
++                                                           judge=judge, runs=runs)
++                self.assertEqual(github.runs["ui.yml"][-1]["conclusion"], "success")
++                self.assertEqual(problems, 1)
++                self.assertEqual(judged, [cancelled])
++                self.assertEqual("\n".join(said).count(f"::error::CONDUCTOR_NIGHT_RED ui.yml run {cancelled}"), 1)
++
+     def test_no_endless_cancel_and_restart(self):
+         runs = ClockTests.night_done("2026-12-03", but=("ui.yml", "daily-build.yml"))
+ 
+diff --git a/docs/TESTFLIGHT.md b/docs/TESTFLIGHT.md
+index bc2c852..54f7e9f 100644
+--- a/docs/TESTFLIGHT.md
++++ b/docs/TESTFLIGHT.md
+@@ -1431,6 +1431,8 @@ spät, jeden Tag. Damit belegen die Nachtläufe tagsüber Macs neben den Läufen
+   (`workflow_dispatch` mit dem Token des Laufs, wie `daily-build.yml` TestFlight startet) und übergibt nach höchstens 290
+   Minuten an seinen nächsten Lauf (Eingabe `since`: bis wann er geprüft hat); um diesen bittet er schon zu Beginn, damit
+   ein Lauf, der unterwegs stirbt, trotzdem einen Nachfolger hat. Immer nur ein Lauf (Gruppe `conductor`).
++  Liegt `since` bei der Übernahme noch in der Zukunft, ist es das geplante Ende. Der Nachfolger prüft dann Abbrüche
++  ab Beginn des vorigen Laufs und in jedem Fall die selbst angeforderten Abbrüche. Das ändert keine Startentscheidung.
+   Die Termine (UTC, wie die alten cron-Zeilen; `conductor.py` `TIMETABLE`):
+ 
+   | Zeit (UTC) | Ablauf | Eingaben | Fenster |
