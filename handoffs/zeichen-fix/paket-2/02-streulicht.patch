@@ -1,0 +1,78 @@
+diff --git a/a231r/programm/regeln/regeln.py b/a231r/programm/regeln/regeln.py
+index 7541636..7c7b51a 100644
+--- a/a231r/programm/regeln/regeln.py
++++ b/a231r/programm/regeln/regeln.py
+@@ -177,2 +177,4 @@ class Ort:
+         o = f[y > np.percentile(y, 88)]
++        if not len(o):
++            return False
+         c = np.median(o, 0)
+@@ -2344,2 +2346,3 @@ def licht(W, o, s, m, lampen=None):
+         o.weisse_haeuser                                                                 # misst nebenbei die Helligkeit des Orts
++    if t > 0 and 'ort_hell' in o.notiz:
+         b = np.float32(o.notiz['ort_hell']) * (sonne * (.7 * max(math.sin(e), 0) + .25 * math.cos(e)) + himmel)
+diff --git a/a231r/programm/regeln/test_streulicht.py b/a231r/programm/regeln/test_streulicht.py
+new file mode 100644
+index 0000000..6ef8974
+--- /dev/null
++++ b/a231r/programm/regeln/test_streulicht.py
+@@ -0,0 +1,59 @@
++from pathlib import Path
++import ast
++import numpy as np
++from types import SimpleNamespace as NS
++
++
++def lade(datei, *namen, **umgebung):
++    """Echte Funktionen laden, ohne beim Import den Zeichner oder einen Auftrag zu starten."""
++    pfad = Path(__file__).parent / datei
++    baum = ast.parse(pfad.read_text(encoding="utf-8"))
++    teile = [k for k in ast.walk(baum) if isinstance(k, (ast.FunctionDef, ast.ClassDef)) and k.name in namen]
++    assert sorted(k.name for k in teile) == sorted(namen)
++    raum = dict(np=np, **umgebung)
++    exec(compile(ast.Module(teile, type_ignores=[]), str(pfad), "exec"), raum)
++    return NS(**raum)
++
++import math
++from functools import cached_property
++
++def leer(*args):
++    pass
++
++
++mod = lade("regeln.py", "licht", "ss", "weisse_haeuser", "hell", cached_property=cached_property,
++           math=math, BLAU=0., WOLKENHELL=np.ones(3), GELB=np.asarray([.2126, .7152, .0722]),
++           wolkenluecke=leer, daemmerluft=leer, wandschein=leer, _luftweg=leer, streulicht=lambda el: 1.)
++
++
++class Ort:
++    weisse_haeuser = mod.weisse_haeuser
++    rund = rund_nah = lambda self, feld, r: feld
++
++
++def licht(dichte, gleich=False):
++    ort = Ort()
++    ort.haeuserdichte = np.full((80, 80), dichte)
++    ort.k25, ort.notiz, ort.klima = 60, {}, {"zone": "steppe"}
++    ort.f25 = np.full((80, 80, 3), .16)
++    if not gleich:
++        ort.f25[:6] = .45
++    welt = NS(w=NS(er=.2, eg=.3, eb=.4), sh=np.tile([1., 0, 0, 0, 0, 0, 0, 0, 0], 3),
++              sonnenfarbe=np.ones(3), sonne_setzen=leer)
++    try:
++        mod.licht(welt, ort, dict(az=0, el=30), {}, dict(lampen=0, fenster=0, tag=1))
++    except KeyError as fehler:
++        return "KeyError " + str(fehler)
++    return tuple(round(float(c), 4) for c in (welt.w.er, welt.w.eg, welt.w.eb))
++
++
++def test_lockere_haeuser():
++    ergebnis = licht(.16)
++    print("Hausdichte 0.16", ergebnis)
++    assert ergebnis == licht(.12) == (.2, .3, .4)
++    assert licht(.32) != ergebnis
++    assert licht(.32, True) == ergebnis
++
++
++if __name__ == "__main__":
++    test_lockere_haeuser()

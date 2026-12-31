@@ -1,0 +1,103 @@
+diff --git a/a231r/programm/reise/ganzer_film.py b/a231r/programm/reise/ganzer_film.py
+index aad578a..9a52117 100644
+--- a/a231r/programm/reise/ganzer_film.py
++++ b/a231r/programm/reise/ganzer_film.py
+@@ -204,7 +204,18 @@ class Film:
+         D, W1, W2 = s.D, H / s.w1, H / s.w2
+         return dict(ort=([D / 'wahl.json'], [W1 / 'motiv.json', W1 / 'angaben.json']), hoehen=([W1 / 'motiv.json'], [D / 'hoehen5.npz', D / 'vorlage.json']), blick=([D / 'hoehen5.npz', D / 'wahl.json'], [D / 'blicke.json']), weg=([D / 'hoehen5.npz', D / 'blicke.json'], [D / 'weg.json']),
+-                    kamera=([D / 'weg.json'], [D / 'film-roh.json', D / 'film-roh.npz']), tempo=([D / 'film-roh.json'], [D / 'film.json', D / 'film.npz']), sonne=([D / 'film.json'], [D / 'sonne.json']),
++                    kamera=([D / 'weg.json'], [D / 'film-roh.json', D / 'film-roh.npz']), tempo=([D / 'film-roh.json', D / 'film-roh.npz'], [D / 'film.json', D / 'film.npz']), sonne=([D / 'film.json'], [D / 'sonne.json']),
+                     welt=([D / 'film.json'], [W2 / 'motiv.json', W2 / 'angaben.json']), schnitte=([D / 'film.json', D / 'sonne.json', W2 / 'motiv.json'], [D / 'schnitte.json', D / 'faden.json']),
+-                    probe=([D / 'schnitte.json'], [D / 'probe' / 'bogen.jpg']), bilder=([D / 'schnitte.json'], [D / 'bilder.fertig']), seite=([D / 'bilder.fertig'], [D / 'seite' / 'liste.json']), dateien=([D / 'seite' / 'liste.json'], [D / 'dateien' / f'{s.k}-reise-klein.mp4']))
++                    probe=([D / 'schnitte.json'], [D / 'probe' / 'bogen.jpg', D / 'probe' / 'landungen.json']), bilder=([D / 'schnitte.json'], [D / 'bilder.fertig']), seite=([D / 'bilder.fertig'], [D / 'seite' / 'liste.json']), dateien=([D / 'seite' / 'liste.json'], [D / 'dateien' / f'{s.k}-reise-klein.mp4']))
++
++    def positiv(s, test, dateien):
++        # Die beiden Pruefer teilen eine Datei. Deren Datum allein gehoert
++        # immer nur zum letzten Lauf, daher je Schritt einen eigenen Beleg.
++        try:
++            befund = lies(s.D / 'pruefung.json')[test]
++        except (OSError, ValueError, KeyError, TypeError):
++            return None
++        if not isinstance(befund, dict) or befund.get('maengel') != []:
++            return None
++        return json.dumps([[p.stat().st_mtime_ns, p.stat().st_size] for p in dateien])
+ 
+     def alles(s, bis=None, neu=None):
+@@ -213,4 +224,8 @@ class Film:
+             ein, aus = M[n]
+             da = all(p.exists() for p in aus) and min(p.stat().st_mtime for p in aus) >= max(p.stat().st_mtime for p in ein)
++            test = {'tempo': 'bahn', 'probe': 'probe'}.get(n)
++            if test:
++                beleg = s.D / (test + '.gruen')
++                da = da and beleg.is_file() and beleg.read_text() == s.positiv(test, ein + aus)
+             if da and n != neu:
+                 print(f'{n}: liegt schon da', flush=True)
+@@ -219,4 +234,6 @@ class Film:
+                 t = time.time()
+                 print(f'{n} …', flush=True)
++                if test:
++                    beleg.unlink(missing_ok=True)
+                 getattr(s, n)()
+                 if n == 'bilder':
+@@ -225,4 +242,9 @@ class Film:
+                 if fehlt:
+                     raise SystemExit(f'ANGEHALTEN: {n} hat {fehlt} nicht geschrieben')
++                if test:
++                    stand = s.positiv(test, ein + aus)
++                    if stand is None:
++                        raise SystemExit(f'ANGEHALTEN: {test} ohne positive Pruefung')
++                    beleg.write_text(stand)
+                 s.zeiten[n] = round(time.time() - t)
+                 print(f'{n}: {s.zeiten[n]} s', flush=True)
+diff --git a/a231r/programm/reise/test_neustart.py b/a231r/programm/reise/test_neustart.py
+new file mode 100644
+index 0000000..87be11b
+--- /dev/null
++++ b/a231r/programm/reise/test_neustart.py
+@@ -0,0 +1,46 @@
++"""Ein abgelehnter Schritt muss bei jedem Neustart erneut geprueft werden."""
++import contextlib
++import io
++from pathlib import Path
++from tempfile import TemporaryDirectory
++from types import SimpleNamespace
++from unittest.mock import patch
++
++import ganzer_film as film
++
++
++def test_neustart():
++    for schritt, test in [('tempo', 'bahn'), ('probe', 'probe')]:
++        with TemporaryDirectory() as d, patch.object(film, 'SCHRITTE', [schritt]):
++            D = Path(d)
++            for name in ['wahl.json', 'film-roh.json', 'film-roh.npz', 'schnitte.json']:
++                (D / name).write_text('[]')
++            (D / 'probe').mkdir()
++            f = film.Film(D, 'Test')
++            def lauf(*args, **kw):
++                if str(args[2]).endswith('pruefe_film.py'):
++                    film.schreib(D / 'pruefung.json', {test: dict(werte=[], maengel=['rot'] if rot else [])})
++                    return SimpleNamespace(returncode=int(rot), stdout='MANGEL' if rot else 'alles gut')
++                for ziel in f.karte()[schritt][1]:
++                    ziel.touch()
++                (D / 'probe/landungen.json').write_text('[]')
++                return SimpleNamespace(returncode=0, stdout='ok')
++            f.lauf = lauf
++            ergebnis = []
++            for rot, neu in [(True, None), (True, None), (False, None), (False, None),
++                             (True, schritt), (True, None)]:
++                with contextlib.redirect_stdout(io.StringIO()) as out:
++                    try:
++                        f.alles(neu=neu)
++                    except SystemExit:
++                        ergebnis.append('rot')
++                    else:
++                        ergebnis.append('alt' if 'liegt schon da' in out.getvalue() else 'gut')
++            print(schritt, *ergebnis)
++            if schritt == 'tempo':
++                tempo = ergebnis
++    assert tempo == ergebnis == ['rot', 'rot', 'gut', 'alt', 'rot', 'rot']
++
++
++if __name__ == '__main__':
++    test_neustart()

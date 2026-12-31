@@ -1,0 +1,86 @@
+diff --git a/a231r/programm/reise/pruefe_film.py b/a231r/programm/reise/pruefe_film.py
+index 2830c4c..f807a4a 100644
+--- a/a231r/programm/reise/pruefe_film.py
++++ b/a231r/programm/reise/pruefe_film.py
+@@ -55,5 +55,25 @@ def bahn(D):
+     o, W = json.loads((D / 'vorlage.json').read_text())['ort'], {w['datei']: w for w in json.loads((D / 'wahl.json').read_text())}
+     takt, F, P, S, letzt = f['takt'], z['F'], z['P'], [], -1.
+-    weg = np.concatenate([lokal(o, *np.array(w).T) for w in f['wege']])
++    wege = [lokal(o, *np.array(w).T) for w in f['wege']]
++    weg = np.concatenate(wege)
++    spitzen = np.asarray(f.get('spitzen', []), float)
++    if f['fotos']:
++        if not spitzen.size or spitzen.size != len(spitzen) * 2 * len(wege):
++            return [], ['Spitzen fehlen oder passen nicht zu den Wegen']
++        spitzen = spitzen.reshape(len(spitzen), -1)
++
++    def spitze(t):
++        # Wie Faden.stand vor der Federbewegung. Der Anteil bezieht sich
++        # auf die Nummer des Wegpunkts, nicht auf die Laenge der Strecke.
++        x = min(max((t - f['ab']) * takt, 0), len(spitzen) - 1.0001)
++        k = int(x)
++        w = spitzen[k] + (spitzen[min(k + 1, len(spitzen) - 1)] - spitzen[k]) * (x - k)
++        j = next((j for j in reversed(range(len(wege))) if w[2*j] > 0), None)
++        if j is None or not w[2*j + 1] > .003:  # Sichtgrenze aus Faden.malen
++            return None
++        p = wege[j]
++        u = min(1., w[2*j]) * (len(p) - 1)
++        return p[int(u)] + (p[math.ceil(u)] - p[int(u)]) * (u % 1)
++
+     s = np.r_[0, np.cumsum(np.hypot(*np.diff(weg, axis=0).T))]
+     aus = []
+@@ -67,4 +87,12 @@ def bahn(D):
+         wo = float(s[np.flatnonzero((nah < nah.min() + 15) & (s > letzt - 1))[0]]) if ((nah < nah.min() + 15) & (s > letzt - 1)).any() else -1.
+         S.append(dict(foto=q['datei'], sekunde=round(a[0], 1), faden_fehlt_m=round(ab), drehung=round(dreh), weg_m=round(wo)))
++        kopf = spitze(a[0])
++        if kopf is None:
++            aus.append(f"{q['datei']}: beim Oeffnen fehlt die Fadenspitze")
++        else:
++            d = float(np.linalg.norm(kopf - platz))
++            S[-1]['spitze_fehlt_m'] = round(d)
++            if d > DA:
++                aus.append(f"{q['datei']}: beim Oeffnen ist die Spitze noch {d:.0f} m entfernt")
+         if ab > DA:
+             aus.append(f"{q['datei']} geht bei {a[0]:.0f} s auf, der Faden ist noch {ab:.0f} m entfernt")
+diff --git a/a231r/programm/reise/test_fadenspitze.py b/a231r/programm/reise/test_fadenspitze.py
+new file mode 100644
+index 0000000..f35d634
+--- /dev/null
++++ b/a231r/programm/reise/test_fadenspitze.py
+@@ -0,0 +1,36 @@
++"""Die geplante Position reicht nicht, wenn der Zeichner keine Spitze erhaelt."""
++import json
++import runpy
++import sys
++from pathlib import Path
++from tempfile import TemporaryDirectory
++from types import SimpleNamespace
++from unittest.mock import patch
++
++import numpy as np
++
++
++def test_fadenspitze():
++    def lokal(o, la, lo):
++        return np.stack((lo, la), -1)  # Testkoordinaten schon in Metern
++    with patch.dict(sys.modules, film_regel=SimpleNamespace(lokal=lokal)):
++        bahn = runpy.run_path(str(Path(__file__).with_name('pruefe_film.py')))['bahn']
++    with TemporaryDirectory() as d:
++        D = Path(d)
++        np.savez(D / 'film.npz', F=np.zeros((151, 6)), P=np.zeros((151, 3)))
++        (D / 'vorlage.json').write_text('{"ort": {}}')
++        (D / 'wahl.json').write_text('[{"datei":"a","breite":0,"laenge":0}]')
++        f = dict(fotos=[dict(datei='a', zeiten=[1, 2, 3, 4], art=2)], ab=0, takt=30,
++                 wege=[[[0, -1000], [0, -100]], [[0, -100], [0, -10], [0, 0]]])
++        fehler = []
++        # Keine Spitze, unsichtbar, nur der erste Weg, 90 m daneben, dann 10 m und 0 m.
++        for paar in ([0, 0, 0, 0], [1, 1, 1, 0], [1, 1, 0, 0], [1, 1, 1/18, 1],
++                     [1, 1, .5, 1], [1, 1, 1, 1]):
++            (D / 'film.json').write_text(json.dumps(dict(f, spitzen=[paar] * 151)))
++            fehler.append(len(bahn(D)[1]))
++        print(fehler)
++        assert fehler == [1, 1, 1, 1, 0, 0]
++
++
++if __name__ == '__main__':
++    test_fadenspitze()

@@ -1,0 +1,120 @@
+diff --git a/a231r/programm/regeln/blickkarte.py b/a231r/programm/regeln/blickkarte.py
+index 2e5cf89..5fc3cf1 100644
+--- a/a231r/programm/regeln/blickkarte.py
++++ b/a231r/programm/regeln/blickkarte.py
+@@ -422,4 +422,30 @@ class Blickkarte:
+         s = np.linspace(0, 1, schritte)
+         w = (.82 * s * s * (3 - 2 * s) + .18 * s)[:, None]
++        # Der Zeitverlauf aendert das Tempo, der Ort bleibt auf der Strecke.
++        # Zwischen zwei Rastergrenzen ist das Dach konstant und die Hoehe linear.
++        profile = {}
++
++        def profil(p):
++            schritte = [[0., 1.]]
++            for q in self.L:
++                for a, b, ursprung in zip(p[:2], p1[:2], (q['x0'], q['y1'])):
++                    if b == a:
++                        continue
++                    g = q['g']
++                    lo = math.floor((min(a, b) - ursprung) / g) + 1
++                    hi = math.ceil((max(a, b) - ursprung) / g)
++                    schritte.append((ursprung + np.arange(lo, hi) * g - a) / (b - a))
++            u = np.unique(np.clip(np.concatenate(schritte), 0., 1.))
++            # Auch genau getroffene Ecken und die beiden Endpunkte abfragen.
++            v = np.r_[u, .5 * (u[1:] + u[:-1])]
++            xy = p[:2] + v[:, None] * (p1[:2] - p[:2])
++            dach = self.boden(xy[:, 0], xy[:, 1], 'oben')
++            return u, dach[:len(u)], dach[len(u):]
++
++        def fehlt_luft(p, profil):
++            u, ecken, innen = profil
++            z = p[2] + u * (p1[2] - p[2])
++            return max((ecken - z).max(), (innen - np.minimum(z[1:], z[:-1])).max())
++
+         beste = None
+         for hf in (.0, .35, .7, 1.):
+@@ -433,11 +459,13 @@ class Blickkarte:
+                         continue
+                     z0 = np.array([z1[0], z1[1], mz + (z1[2] - mz) * df])                # so bleibt das Motiv auf seiner Hoehe im Bild
+-                    P = p0 + (p1 - p0) * w
+-                    fehlt = float((self.boden(P[:, 0], P[:, 1], 'oben') + 18. - P[:, 2]).max())
++                    if (df, da) not in profile:
++                        profile[df, da] = profil(p0)
++                    weg = profile[df, da]
++                    fehlt = float(fehlt_luft(p0, weg)) + 18.
+                     if fehlt > 0:
+                         p0[2] += 1.6 * fehlt
+-                        P = p0 + (p1 - p0) * w
+-                        if (self.boden(P[:, 0], P[:, 1], 'oben') + 15. > P[:, 2]).any():
++                        if fehlt_luft(p0, weg) + 15. > 0:
+                             continue
++                    P = p0 + (p1 - p0) * w
+                     R = [r[0] for r in self.noten(P, z0 + (z1 - z0) * w, b['br'])]
+                     n = np.array([r['note'] for r in R])
+diff --git a/a231r/programm/regeln/test_dachabstand.py b/a231r/programm/regeln/test_dachabstand.py
+new file mode 100644
+index 0000000..ee6d1dc
+--- /dev/null
++++ b/a231r/programm/regeln/test_dachabstand.py
+@@ -0,0 +1,61 @@
++from pathlib import Path
++import ast
++import numpy as np
++from types import SimpleNamespace as NS
++
++
++def lade(datei, *namen, **umgebung):
++    """Echte Funktionen laden, ohne beim Import den Zeichner oder einen Auftrag zu starten."""
++    pfad = Path(__file__).parent / datei
++    baum = ast.parse(pfad.read_text(encoding="utf-8"))
++    teile = [k for k in ast.walk(baum) if isinstance(k, (ast.FunctionDef, ast.ClassDef)) and k.name in namen]
++    assert sorted(k.name for k in teile) == sorted(namen)
++    raum = dict(np=np, **umgebung)
++    exec(compile(ast.Module(teile, type_ignores=[]), str(pfad), "exec"), raum)
++    return NS(**raum)
++
++import math
++from types import MethodType
++
++code = lade("blickkarte.py", "fahrt", "kamera", "boden", "stufe", "hol", "wert", math=math)
++ziel = np.array([0., 1000., 30.])
++blick = dict(von=ziel, nach=np.zeros(3), br=1.3, sonne=0, az=0., D=1000.)
++
++
++def welt(haeuser):
++    oben = np.zeros((640, 640), np.float32)
++    if haeuser:
++        for d in (800, 1030, 1350):
++            for winkel in (-25, -6.25, 6.25, 25):
++                a = math.radians(winkel)
++                x, y = (ziel[:2] + d * np.array([math.sin(a), math.cos(a)])) / 2
++                j, i = int((x + 1600) / 5), int((1600 - y) / 5)
++                for u in range(i - 2, i + 3):
++                    for v in range(j - 2, j + 3):
++                        if math.hypot(v * 5 - 1597.5 - x, 1597.5 - u * 5 - y) <= 7.5:
++                            oben[u, v] = 50.
++    k = NS(stand=[(0, 30)], sonnen_setzen=lambda *_: None, fuss=0., spitze=0.,
++           motiv=dict(x=0., y=0.), L=[dict(g=5., x0=-1600., y1=1600., n=640, oben=oben)],
++           noten=lambda P, Z, br: [[dict(note=4., masse=dict(sicht=1., naechstes=120.))] for p in P])
++    for name in ("boden", "stufe", "hol", "wert"):
++        setattr(k, name, MethodType(getattr(code, name), k))
++    return k
++
++
++def test_dachabstand():
++    for haeuser in (False, True):
++        k = welt(haeuser)
++        f = code.fahrt(k, blick)
++        if f is None:
++            assert haeuser
++            print("Kein freier Weg")
++            continue
++        cam = code.kamera(f)
++        p = np.array([cam(t / 30.)[0] for t in range(211)])
++        luft = p[:, 2] - k.boden(p[:, 0], p[:, 1], "oben")
++        print("Bild 105", round(float(luft[105]), 2), "m")
++        assert luft.min() >= 15.
++
++
++if __name__ == "__main__":
++    test_dachabstand()

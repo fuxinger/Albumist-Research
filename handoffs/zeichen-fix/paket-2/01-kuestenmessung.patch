@@ -1,0 +1,94 @@
+diff --git a/a231r/programm/regeln/pruefung.py b/a231r/programm/regeln/pruefung.py
+index 2ddda02..b0cbae1 100644
+--- a/a231r/programm/regeln/pruefung.py
++++ b/a231r/programm/regeln/pruefung.py
+@@ -25,4 +25,8 @@ class Bericht:
+     def dazu(self, name, wert, grenze, satz, bild=None):
+         """wert ueber grenze = rot; `bild()` zeichnet nur dann."""
++        if wert is None:
++            self.werte[name] = dict(wert=None, grenze=grenze, rot=True, satz=satz + " (ungeprueft)")
++            self.rot.append(name)
++            return
+         rot = not (np.isfinite(wert) and wert <= grenze)
+         self.werte[name] = dict(wert=round(float(wert), 4), grenze=grenze, rot=rot, satz=satz)
+@@ -165,18 +169,20 @@ def kueste(W, o):
+     """Im Streifen 20 bis 80 m beiderseits des Ufers: Anteil der Punkte, die der Satellit anders sieht als unsere Karte (Wasserzahl aus Gruen und Infrarot) [Q: McFeeters 1996]."""
+     F, K = o.feld('farbe0', mmap_mode='r'), o.k10
+-    if F.shape[0] < 4:
+-        return 0., []
+     c = slice(regeln.N // 4, regeln.N * 3 // 4)                                                                # 20 km um die Mitte des 10-m-Rings
++    w = (K[c, c] == 80).astype(np.uint8)
++    if w.mean() < .003 or w.all():
++        return 0., []
++    if F.shape[0] < 4:
++        return None, []
+     gr, ir = F[1, c, c].astype(np.float32), F[3, c, c].astype(np.float32)
+     ok = (gr > 0) & (ir > 0)
++    if not ok.any():
++        return None, []
+     zahl = (gr - ir) / np.maximum(gr + ir, 1)
+-    w = (K[c, c] == 80).astype(np.uint8)
+-    if w.mean() < .003:
+-        return 0., []
+     ab, zu = (cv2.distanceTransform(m, cv2.DIST_L2, 5) * 10. for m in (w, 1 - w))
+     innen, aussen = (ab > 20) & (ab < 80) & ok, (zu > 20) & (zu < 80) & ok
+     n = int(innen.sum() + aussen.sum())
+     if n < 500:
+-        return 0., []
++        return None, []
+     f = (innen & (zahl < -.12)) | (aussen & (zahl > .22))
+     j, i = np.nonzero(f)
+diff --git a/a231r/programm/regeln/test_kuestenmessung.py b/a231r/programm/regeln/test_kuestenmessung.py
+new file mode 100644
+index 0000000..1e856ee
+--- /dev/null
++++ b/a231r/programm/regeln/test_kuestenmessung.py
+@@ -0,0 +1,48 @@
++from pathlib import Path
++import ast
++import numpy as np
++from types import SimpleNamespace as NS
++
++
++def lade(datei, *namen, **umgebung):
++    """Echte Funktionen laden, ohne beim Import den Zeichner oder einen Auftrag zu starten."""
++    pfad = Path(__file__).parent / datei
++    baum = ast.parse(pfad.read_text(encoding="utf-8"))
++    teile = [k for k in ast.walk(baum) if isinstance(k, (ast.FunctionDef, ast.ClassDef)) and k.name in namen]
++    assert sorted(k.name for k in teile) == sorted(namen)
++    raum = dict(np=np, **umgebung)
++    exec(compile(ast.Module(teile, type_ignores=[]), str(pfad), "exec"), raum)
++    return NS(**raum)
++
++from scipy.ndimage import distance_transform_edt
++import json
++
++# Am geraden Ufer sind die Abstaende exakt ganzzahlig.
++cv = NS(DIST_L2=2, distanceTransform=lambda m, *args: distance_transform_edt(m))
++reg = lade("pruefung.py", "Bericht", "kueste", regeln=NS(N=256), cv2=cv)
++
++
++def pruefe(ir, wasser=True):
++    k = np.full((256, 256), 60)
++    if wasser:
++        k[:, :128] = 80
++    f = np.full((3 if ir is None else 4, 256, 256), 1000)
++    if ir is not None:
++        f[3] = np.where(k == 80, *ir)
++    o = NS(k10=k, feld=lambda *a, **kw: f, g=dict(cx=0, nx=0, cy=0, ny=0))
++    wert, _ = reg.kueste(None, o)
++    r = reg.Bericht(None)
++    r.dazu("kueste", wert, .12, "Ufer")
++    json.dumps(r.werte, allow_nan=False)
++    return r.werte["kueste"]["wert"], bool(r.rot)
++
++
++def test_keine_messung():
++    werte = [pruefe(ir) for ir in ((0, 0), None, (2000, 500), (500, 2000))]
++    print("Nullband, RGB, vertauscht, richtig", werte)
++    assert werte == [(None, True), (None, True), (1., True), (0., False)]
++    assert pruefe((0, 0), False) == (0., False)
++
++
++if __name__ == "__main__":
++    test_keine_messung()

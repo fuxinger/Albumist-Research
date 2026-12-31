@@ -1,0 +1,65 @@
+diff --git a/a231r/programm/reise/tempo.py b/a231r/programm/reise/tempo.py
+index 36c9e30..7c2261a 100644
+--- a/a231r/programm/reise/tempo.py
++++ b/a231r/programm/reise/tempo.py
+@@ -24,5 +24,7 @@ def tempo(kamera, dauer, boden, schritt=.25, dt=1 / 30):
+     """kamera(t) -> 16 Zahlen (Ort, rechts, hoch, vorn, Brennweite in Bildbreiten). Rueckgabe je Zeile: Zeit, unten Mitte, unten 95 %, Bildmitte Mitte, Grad je s, m je s, Hoehe ueber Grund."""
+     G = [np.meshgrid(np.linspace(-.44, .44, 9), np.linspace(a, b, 6) * HB) for a, b in ((-.46, -.18), (-.12, .10))]
+-    A, aus = np.geomspace(15, 12000, 260), []
++    # Bis zur ersten Fernprobe auch im Nahbereich suchen. Ein Meter entspricht
++    # der kleinsten Projektionstiefe unten und liegt unter der Rasterweite (5 m).
++    A, aus = np.r_[np.arange(1., 15.), np.geomspace(15, 12000, 260)], []
+     for t in np.arange(0, dauer - dt, schritt):
+         K, L = (np.asarray(kamera(float(v)), float) for v in (t, t + dt))
+@@ -36,5 +38,19 @@ def tempo(kamera, dauer, boden, schritt=.25, dt=1 / 30):
+             u = P[..., 2] < boden(P[..., 0], P[..., 1])
+             ok = u.any(1)
+-            Q = P[np.arange(len(d)), u.argmax(1)][ok]
++            i = u.argmax(1)[ok]
++            Q = P[ok, i]
++            nah = A[i] <= 15.
++            if nah.any():
++                # Bis auf weniger als 1 cm eingrenzen (1 m / 128).
++                r = d[ok][nah]
++                rechts = A[i[nah]]
++                links = rechts - 1.
++                for _ in range(7):
++                    m = .5 * (links + rechts)
++                    p = K[:3] + r * m[:, None]
++                    innen = p[:, 2] < boden(p[:, 0], p[:, 1])
++                    rechts = np.where(innen, m, rechts)
++                    links = np.where(innen, links, m)
++                Q[nah] = K[:3] + r * (.5 * (links + rechts))[:, None]
+             v = Q - L[:3]
+             t_ = np.maximum(v @ L[9:12], 1.)
+diff --git a/a231r/programm/reise/test_nahes_tempo.py b/a231r/programm/reise/test_nahes_tempo.py
+new file mode 100644
+index 0000000..48f68a1
+--- /dev/null
++++ b/a231r/programm/reise/test_nahes_tempo.py
+@@ -0,0 +1,25 @@
++from pathlib import Path
++import sys
++import numpy as np
++
++sys.path.insert(0, str(Path(__file__).resolve().parent))
++import tempo
++
++
++def messe(v=6., z=3.5):
++    def kamera(t):
++        return tempo.kamera_K.aus_winkeln([v * t, 0., z], 0., 0., 0., 1.)
++    return tempo.tempo(kamera, 2.1, lambda x, y: np.full_like(x, .5))[:, 1]
++
++
++def test_nahes_tempo():
++    t = messe()
++    soll = 100. * 6. * np.median(np.linspace(.18, .46, 6)) * tempo.HB / 3.
++    print("Maximum und Mittel", round(float(t.max()), 2), round(float(t.mean()), 2))
++    assert np.allclose(t, soll, rtol=.005)
++    assert np.max(messe(0.)) < 1.e-6
++    assert 0. < np.max(messe(z=300.5)) < 2.
++
++
++if __name__ == "__main__":
++    test_nahes_tempo()

@@ -1,0 +1,71 @@
+diff --git a/a231r/programm/reise/test_hoehenspanne.py b/a231r/programm/reise/test_hoehenspanne.py
+new file mode 100644
+index 0000000..5c037d1
+--- /dev/null
++++ b/a231r/programm/reise/test_hoehenspanne.py
+@@ -0,0 +1,43 @@
++from pathlib import Path
++import ast
++import numpy as np
++from types import SimpleNamespace as NS
++
++
++def lade(datei, *namen, **umgebung):
++    """Echte Funktionen laden, ohne beim Import den Zeichner oder einen Auftrag zu starten."""
++    pfad = Path(__file__).parent / datei
++    baum = ast.parse(pfad.read_text(encoding="utf-8"))
++    teile = [k for k in ast.walk(baum) if isinstance(k, (ast.FunctionDef, ast.ClassDef)) and k.name in namen]
++    assert sorted(k.name for k in teile) == sorted(namen)
++    raum = dict(np=np, **umgebung)
++    exec(compile(ast.Module(teile, type_ignores=[]), str(pfad), "exec"), raum)
++    return NS(**raum)
++
++import tempfile
++
++
++def test_hoehenspanne():
++    lesen = lade("tempo.py", "lade").lade
++    pfad = Path(__file__).with_name("vorbereiten.py")
++    teile = [k for k in ast.parse(pfad.read_text()).body
++             if (isinstance(k, ast.FunctionDef) and k.name == "packe_hoehe")
++             or (isinstance(k, ast.Expr) and isinstance(k.value, ast.Call)
++                 and ast.unparse(k.value.func) == "np.savez")]
++    schreiben = compile(ast.Module(teile, type_ignores=[]), str(pfad), "exec")
++    with tempfile.TemporaryDirectory() as d:
++        datei = Path(d) / "hoehen5.npz"
++        for grund, dach in [(-30., -30.), (.5, 65.125), (4150., 4150.), (4095.875, 4110.)]:
++            feld = np.full((5, 5), grund, np.float32)
++            exec(schreiben, dict(np=np, h=feld, oben=np.full_like(feld, dach), aus=Path(d)))
++            with np.load(datei) as z:
++                hoehe = float(lesen(datei)(np.array([0]), np.array([0]))[0])
++                print(grund, dach, "Luft", 4060. - hoehe, z["b"].dtype, z["h"].dtype)
++                assert hoehe == max(dach, 0.) and z["b"][2, 2] / z["k"] == grund
++                assert z["h"][2, 2] / z["k"] == dach and z["k"] == 8
++                if dach * 8 <= 32767:
++                    assert z["h"].dtype == np.int16
++
++
++if __name__ == "__main__":
++    test_hoehenspanne()
+diff --git a/a231r/programm/reise/vorbereiten.py b/a231r/programm/reise/vorbereiten.py
+index 7c30f6b..1615e37 100644
+--- a/a231r/programm/reise/vorbereiten.py
++++ b/a231r/programm/reise/vorbereiten.py
+@@ -34,5 +34,16 @@ from stadthoehen import auflegen
+ oben, haus = auflegen(h, 5., name, H, g['T'], g['nx'], g['ny'])                           # Haeuser sind Hindernisse: Kamera und Faden fliegen darueber
+ print('Haeuser: Anteil', round(float((haus > 0).mean()), 3), 'hoechstes', round(float(haus.max())), 'ueber 60 m', int((haus > 60).sum() * 25), 'qm', flush=True)
+-np.savez(aus / 'hoehen5.npz', h=np.clip(np.round(oben * 8), -32000, 32000).astype(np.int16), b=np.clip(np.round(h * 8), -32000, 32000).astype(np.int16), k=8, m=5., mitte=(0., 0.))
++
++
++def packe_hoehe(a):
++    # Achtel Meter wie in karte.py. Nur hohe Karten brauchen ein breiteres Feld.
++    q = np.rint(a * 8.)
++    lo, hi = float(q.min()), float(q.max())
++    if not -(2**31) <= lo <= hi < 2**31:
++        raise ValueError('Ungueltige Hoehe in der Flugkarte')
++    return q.astype(np.int16 if -(2**15) <= lo <= hi < 2**15 else np.int32)
++
++
++np.savez(aus / 'hoehen5.npz', h=packe_hoehe(oben), b=packe_hoehe(h), k=8, m=5., mitte=(0., 0.))
+ grund = float(np.percentile(h[N // 2 - 1000:N // 2 + 1000, N // 2 - 1000:N // 2 + 1000], 50))
+ json.dump(dict(titel=titel, ort=ort, sonne=float(np.radians(az)), decke=1500., wolken=[1500, 2300], baum=12., karten=None), open(aus / 'vorlage.json', 'w'), indent=1)

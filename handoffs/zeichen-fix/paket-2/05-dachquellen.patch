@@ -1,0 +1,229 @@
+diff --git a/a231r/programm/regeln/amtlich.py b/a231r/programm/regeln/amtlich.py
+index 9d0b8cc..f24c1cd 100644
+--- a/a231r/programm/regeln/amtlich.py
++++ b/a231r/programm/regeln/amtlich.py
+@@ -123,4 +123,6 @@ def _hoch(g):
+ def wandzeilen(p, i, m):
+     """Mitte und Breite jeder senkrechten Wand laengs ihrer Richtung, gezaehlt wie im Rechner (fassade.isph: Richtung mit x + 0,5345 y > 0), dazu die waagerechte Normale."""
++    if not m:
++        return np.empty((0, 2)), np.empty((0, 2))
+     los = np.searchsorted(i, np.arange(m))
+     d = p - p[los][i]
+diff --git a/a231r/programm/regeln/dachwerk.py b/a231r/programm/regeln/dachwerk.py
+index 3b9ea86..524754c 100644
+--- a/a231r/programm/regeln/dachwerk.py
++++ b/a231r/programm/regeln/dachwerk.py
+@@ -393,4 +393,6 @@ def von_oben(W, G, c, d, rot, fest, r=300):
+ def gemessene_daecher(W, G, c, h, d, fern, E):
+     """Dachfarbe je Haus: aus dem Luftbild, wo eins da ist; das Uebrige so hell und so rot, wie der Satellit die Stadt sieht. Nennt die Karte eine Farbe, bleibt sie."""
++    if not len(G):
++        return d
+     pfad, vom_bild = Path(bauplan.HIER) / '..' / W.name, np.zeros(len(G), bool)
+     karte = np.array([bool(x and x.get('roof_color')) for x in E])
+@@ -478,4 +480,6 @@ def fassaden(E, G, A, h, h0, u, R, rg, messung):
+     """Wandfarbe und Hausart je Haus. Gilt fuer Haeuser aus den Karten und fuer amtliche gleich: Vorher kannten amtliche Haeuser weder Glas noch Holz noch Backstein, in New York waeren alle Hochhaeuser verputzt gewesen."""
+     n = len(E)
++    if not n:
++        return np.empty((0, 3)), np.empty(0, int)
+     wf = np.array(R['wand'], float)
+     w = wf[rg.integers(0, len(wf), n)] * (.88 + .26 * rg.uniform(0, 1, (n, 1)))
+@@ -601,4 +605,6 @@ def bauen(W, bodenfn, regel=None, saat=4, umkreis=5200., wahr=None):
+         G, E = G[k], [x for x, y in zip(E, k) if y]
+     AM = amtlich.lesen(Path(bauplan.HIER) / '..' / W.name / 'lod2.parquet', W, umkreis) if R.get('amtlich', True) else None
++    if AM is not None and not len(AM['um']):
++        AM = None
+     if AM is not None and MO is not None and MO.L:
+         AM = modelle.ohne(AM, MO.verdraengt(AM['um']))
+@@ -637,4 +643,6 @@ def bauen(W, bodenfn, regel=None, saat=4, umkreis=5200., wahr=None):
+             AM = modelle.ohne(AM, weg_)
+             print('Turmspitzen aus der Karte statt des amtlichen Kastens:', int(weg_.sum()), flush=True)
++    if AM is not None and not len(AM['um']):                                             # auch Modelle oder Turmspitzen koennen die letzte Zeile ersetzen
++        AM = None
+     if AM is not None:                                                                   # amtliche Dachflaechen gehen vor; die Karten geben nur noch Farbe und Nutzung dazu
+         a, b = shapely.STRtree(AM['um']).query(G, predicate='intersects')
+@@ -702,9 +710,11 @@ def bauen(W, bodenfn, regel=None, saat=4, umkreis=5200., wahr=None):
+     h = np.where(echt & (h0 > 0) & (h > h0) & (h < h0 + 1.5), np.maximum(h, h0 + .3), np.maximum(h, h0 + 1.5))      # ein Gesims von 20 cm bleibt ein Gesims; als Platte von 1,5 m sah der Turm wie ein Regal aus [M: Toulouse]
+     messung, zahl_ = ortsbild.gemessen(E), 0
+-    if R.get('ortsbild', True):                                                          # Haeuser ohne Angabe sehen aus wie ihre beschrifteten Nachbarn aehnlicher Hoehe
++    if n and R.get('ortsbild', True):                                                    # Haeuser ohne Angabe sehen aus wie ihre beschrifteten Nachbarn aehnlicher Hoehe
+         E, zahl_ = ortsbild.nachbarn(E, c, h, wurf.Wurf(c[:, 0], c[:, 1], saat + 77))
+         print('Wand nach Nachbarn', zahl_, 'von', n, 'Haeusern; Farben abgelesen' if messung else 'Haeusern', flush=True)
+     # Farben zuerst: Ein grosses graues Dach ist flach, ein rotes hat Ziegel und also eine Neigung
+-    if 'ziegelanteil' in R:
++    if not n:                                                                            # alle Kartenhaeuser ersetzt, kein Platzhalter im Bild
++        d = np.empty((0, 3))
++    elif 'ziegelanteil' in R:
+         d, dflach = dachstoffe(W, G, c, A, R, rg)
+         gegeben_ = np.array([FORM.get(x.get('roof_shape'), -1) for x in E])
+@@ -769,8 +779,8 @@ def bauen(W, bodenfn, regel=None, saat=4, umkreis=5200., wahr=None):
+         anteil[:, j] = np.bincount(I[k], (L * wand)[k], n) / np.maximum(ls, .1)
+     # Dachform
+-    gegeben = np.array([FORM.get(x.get('roof_shape'), -1) for x in E])
++    gegeben = np.array([FORM.get(x.get('roof_shape'), -1) for x in E], int)
+     # Grund: Ausserhalb Europas tragen Haeuser ab vier Geschossen und geschlossene Haeuserbloecke Flachdaecher; ein Ziegeldach auf einem Block in Manhattan gibt es nicht [M: New York, 28.12.2026]
+     # Wo der Satellit das Viertel rot sieht, liegen Ziegel oder rostiges Blech auf schraegen Daechern (Altstaedte in Lateinamerika und Asien)
+-    block = (R['dach'] == 'mix') & (gegeben < 0) & ((h > 11.) | dicht & (A > 60)) & (rotes_viertel(W, c) < rg.uniform(.05, .95, n) if R['dach'] == 'mix' else True)
++    block = (R['dach'] == 'mix') & (gegeben < 0) & ((h > 11.) | dicht & (A > 60)) & (rotes_viertel(W, c) < rg.uniform(.05, .95, n) if n and R['dach'] == 'mix' else True)
+     if R.get('flach_ab'):                                                                # Japan: Hoehe und Groesse entscheiden, nicht die Dichte
+         block = (gegeben < 0) & ((h > R['flach_ab'][0]) | (A > R['flach_ab'][1]) | (u[:, 2] > .93))
+@@ -826,5 +836,5 @@ def bauen(W, bodenfn, regel=None, saat=4, umkreis=5200., wahr=None):
+         zb = np.where(np.isfinite(auf), auf, zb)
+     if laden_:                                                                           # die Bogengaenge zaehlen ihre Hoehe vom Ufer, nicht vom Grund des Kanals
+-        kl_ = np.array([bool(x.get('klettert')) for x in E])[I]
++        kl_ = np.array([bool(x.get('klettert')) for x in E], bool)[I]
+         for g in laden_:
+             q = kl_ & shapely.intersects_xy(g.buffer(1.), P[:, 0], P[:, 1])
+@@ -844,5 +854,5 @@ def bauen(W, bodenfn, regel=None, saat=4, umkreis=5200., wahr=None):
+     oben = np.where(anteil[:, 0] != anteil[:, 1], anteil[:, 1] > anteil[:, 0], u[:, 4] < .5)
+     an[p_, 0], an[p_, 1] = oben[p_], ~oben[p_]
+-    for i in np.flatnonzero(p_ & np.array([bool(x.get('pult')) for x in E])):            # wohin das Pultdach ansteigt, ist bekannt
++    for i in np.flatnonzero(p_ & np.array([bool(x.get('pult')) for x in E], bool)):            # wohin das Pultdach ansteigt, ist bekannt
+         j = int(np.argmax(N_[i] @ np.array(E[i]['pult'])))
+         an[i] = False
+@@ -875,5 +885,5 @@ def bauen(W, bodenfn, regel=None, saat=4, umkreis=5200., wahr=None):
+         N.dazu(*[np.c_[t[:, e], z[:, e]] for e in range(3)], i, 1)
+     P0_, WF = P, None                                                                    # die Gauben zaehlen nach den ungeteilten Waenden
+-    if any(q[9] for q in R.get('merkmale') or ()):                                       # lange Haeuserzeilen in Hausbreiten geteilt, jede mit eigener Farbe
++    if n and any(q[9] for q in R.get('merkmale') or ()):                                       # lange Haeuserzeilen in Hausbreiten geteilt, jede mit eigener Farbe
+         wer_ = np.full(n, -1)
+         wandgegend(R, G, E, h, A, np.zeros((n, 3)), np.zeros(n), wer_)
+@@ -984,5 +994,5 @@ def bauen(W, bodenfn, regel=None, saat=4, umkreis=5200., wahr=None):
+             N.dazu(pt(a, ze[i] + za * steig[i]), pt(b2, ze[i] + zb_ * steig[i]), pt(b, ze[i] + zb_ * steig[i]), i, 5)
+     # Gauben: ausgebaute Steildaecher in der Naehe, je Traufseite in einer Reihe
+-    if R.get('gauben') or R.get('kamine'):
++    if n and (R.get('gauben') or R.get('kamine')):
+         for j in (0, 1):
+             k = np.flatnonzero(an[:, j] & (tn > .62) & (steig > 3.4) & (kante[:, j] >= 0) & (fern < R['gauben']) & (h > 9) & (u[:, 6] < .82) & ~np.array([x.get('subtype') == 'religious' for x in E]))
+@@ -1048,5 +1058,5 @@ def bauen(W, bodenfn, regel=None, saat=4, umkreis=5200., wahr=None):
+         wn = wn[ra.integers(0, len(wn), len(aa))] * (.88 + .24 * ra.uniform(0, 1, (len(aa), 1)))
+         wn[~offen_] = wa[~offen_]
+-        baum_, gefaerbt = shapely.STRtree(AG), np.array([bool(x.get('roof_color') or x.get('roof_material') in ('copper', 'slate', 'roof_tiles')) for x in AT_])
++        baum_, gefaerbt = shapely.STRtree(AG), np.array([bool(x.get('roof_color') or x.get('roof_material') in ('copper', 'slate', 'roof_tiles')) for x in AT_], bool)
+ 
+         def farbe_aus_karte(g, h, name, schraeg):
+@@ -1083,10 +1093,10 @@ def bauen(W, bodenfn, regel=None, saat=4, umkreis=5200., wahr=None):
+     HA[:, 0], HA[:, 1] = np.where(h0 > 0, z0, zm), h - h0 - steig
+     HA[:, 2:5], HA[:, 5:8], HA[:, 8], HA[:, 9], HA[:, 10] = w, d, rg.uniform(0, 1, n), merkmal.typ_mit_laeden(R, c, typ, A), -1.
+-    if 'wandneu' in R:
++    if n and 'wandneu' in R:
+         k = ((art == FLACH) | (h > 28)) & (typ == 0) & ~alt & ~np.array([bool(x.get('facade_color') or x.get('facade_material')) for x in E])
+         wn = np.array(R['wandneu'], float)
+         rk = rg.nur(k)
+         HA[k, 2:5] = wn[rk.integers(0, len(wn))] * (.88 + .24 * rk.uniform(0, 1, (k.sum(), 1)))
+-    HA[:, 10] = np.where((typ == 15) | (typ == 5) & np.array([x.get('class') in ('defensive', 'watchtower') for x in E]), -3., np.where(((art == FLACH) | (h > 28)) & ~alt, -2., -1.))  # -3: Mauerwerk
++    HA[:, 10] = np.where((typ == 15) | (typ == 5) & np.array([x.get('class') in ('defensive', 'watchtower') for x in E], bool), -3., np.where(((art == FLACH) | (h > 28)) & ~alt, -2., -1.))  # -3: Mauerwerk
+     #                             # Flachdach oder Hochhaus: Nachkriegsbau ohne Stuck
+     q, _ = amtlich.wandzeilen(np.stack([P, Q], 1).reshape(-1, 2), np.repeat(np.arange(len(P)), 2), len(P))
+@@ -1139,5 +1149,5 @@ def bauen(W, bodenfn, regel=None, saat=4, umkreis=5200., wahr=None):
+           'Dreiecke', len(T_), round(time.time() - t0, 1), 's', flush=True)
+     # Kuppeln, Tuerme und Daecher mit genannter Farbe liegen im Luftbild schief oder unter dem Nachbardach: Sie behalten ihren Ton (feinbild.echte_daecher)
+-    fest_ = (art == KUPPEL) | np.array([bool(x.get('dachton') or x.get('roof_color') or x.get('class') == 'bell_tower') for x in E])
++    fest_ = (art == KUPPEL) | np.array([bool(x.get('dachton') or x.get('roof_color') or x.get('class') == 'bell_tower') for x in E], bool)
+     return dict(kn=np.ascontiguousarray(K), tri=T_, tatt=AT, haus=HA, mitten=c[:, :2], dachfest=fest_, **(ST.fotos(len(T_), idx) if ST is not None and ST.L else {}), stadt3d=ST)
+ 
+diff --git a/a231r/programm/regeln/test_dachquellen.py b/a231r/programm/regeln/test_dachquellen.py
+new file mode 100644
+index 0000000..2131be1
+--- /dev/null
++++ b/a231r/programm/regeln/test_dachquellen.py
+@@ -0,0 +1,75 @@
++"""Kleine Probe der echten Dachgeometrie ohne Ortsdateien oder Renderer."""
++import ast
++import math
++import re
++import sys
++import time
++from pathlib import Path
++from types import SimpleNamespace as NS
++from unittest.mock import patch
++
++import numpy as np
++import shapely
++import ortsbild
++import traufe
++import wurf
++
++
++def quelle(datei, namen=None, **werte):
++    p = Path(__file__).parent / datei
++    baum = ast.parse(p.read_text())
++    baum.body = [x for x in baum.body if not isinstance(x, (ast.Import, ast.ImportFrom))
++                 and (namen is None or getattr(x, 'name', '') in namen)]
++    ns = dict(np=np, shapely=shapely, math=math, re=re, time=time, Path=Path, wurf=wurf, **werte)
++    exec(compile(baum, str(p), 'exec'), ns)
++    return ns
++
++
++def zeichner(haeuser, amt):
++    # Die echte Funktion bauen mit vorgegebenen Eingabedaten und ohne Dateizugriffe.
++    welt = quelle('../welt/haeuser.py', {'Netz', 'pt', 'ringe'})
++    geo = {k: welt[k] for k in ('Netz', 'pt', 'ringe')}
++    w = NS(name='probe', g={}, nx=0., ny=0.)
++    d = quelle('dachwerk.py', **geo, ortsbild=ortsbild, traufe=traufe,
++               wahrzeichen=NS(**quelle('wahrzeichen.py')), amtlich=amt,
++               bauplan=NS(HIER='.'), luft=NS(gibt_es=lambda p: False),
++               merkmal=NS(kalkdach=lambda r, c, w, d, f: d, typ_mit_laeden=lambda r, c, t, a: t))
++    d.update(laden=lambda w: haeuser, glaubhaft=lambda x: x, im_wald=lambda w, x, r: x,
++             auf_dem_wasser=lambda w, x: x, bvh=lambda t: ([], np.arange(len(t))),
++             satellit=lambda w: (np.ones((4, 4, 3)), -20, 20),
++             von_oben=lambda w, g, c, d, rot, fest: (d, {}))
++    r = dict(stadt3d=False, modelle=False, kloster=False, tempel=False, hausstoff=False,
++             kaimauern=False, gleise=False, bruecken=False, h=(4., 8.), dach='flach', typ=(0,),
++             wand=[(.4, .4, .4)], wandneu=[(.4, .4, .4)], ziegelanteil=0., ziegelmenge=[1.],
++             ziegel=[(.3, .1, .1)], sonst=[(.2, .2, .2)], flachstoff=[(.2, .2, .2)], gauben=100.)
++    return d['bauen'], w, r
++
++
++def test_quellen():
++    haus = shapely.box(-4, -4, 4, 4)
++    fehler = []
++    for zahl in (0, 1):
++        # Amtsdaten nach der Umkreiswahl. Nur den amtlichen Netzbau ersetzen.
++        am = dict(um=np.array([haus] * zahl, object), angaben=dict(hoehe_m=np.full(zahl, 8.)))
++
++        def amtsnetz(a, n, nr, *rest):
++            assert len(a['um']) == 1 and nr == 0
++            n.dazu(*[np.array([[x, y, 8.]]) for x, y in ((-4, -4), (4, -4), (4, 4))], nr, 2)
++            return np.zeros((1, 12)), [], {}
++
++        amt = NS(lesen=lambda *args: am, bauen=amtsnetz, flachdach=lambda a: np.ones(zahl, bool),
++                 wandzeilen=quelle('amtlich.py', {'wandzeilen'})['wandzeilen'])
++        bauen, w, r = zeichner([(haus, dict(height=6., roof_shape='flat'))], amt)
++        try:
++            with patch.dict(sys.modules, haeuser=NS(REGEL={w.name: r})):
++                netz = bauen(w, lambda x, y: np.zeros_like(x))
++            wer = len(netz['mitten']), len(netz['tri'])
++            print('Amt', zahl, 'Kartenhäuser / Dreiecke', wer)
++            assert wer == ((0, 1) if zahl else (1, 10))
++        except TypeError as exc:
++            fehler.append((zahl, str(exc)))
++    assert not fehler, fehler
++
++
++if __name__ == '__main__':
++    test_quellen()
+diff --git a/a231r/programm/regeln/wahrzeichen.py b/a231r/programm/regeln/wahrzeichen.py
+index 848bfe4..fdf996c 100644
+--- a/a231r/programm/regeln/wahrzeichen.py
++++ b/a231r/programm/regeln/wahrzeichen.py
+@@ -70,5 +70,5 @@ def stapel(G, E, A, h):
+     from scipy.spatial import cKDTree
+     unten = np.full(len(E), np.nan)
+-    k = np.flatnonzero([bool(x.get('teil')) for x in E] & (A > 12) & (A < 420) & np.isfinite(h) & (h > 8))
++    k = np.flatnonzero(np.array([bool(x.get('teil')) for x in E], bool) & (A > 12) & (A < 420) & np.isfinite(h) & (h > 8))
+     if len(k) < 3:
+         return unten
+@@ -199,5 +199,5 @@ def ueberbaut(G, E, A, h, h0):
+     import shapely
+     ja = np.zeros(len(E), bool)
+-    k = np.flatnonzero(np.array([bool(x.get('teil')) for x in E]) & np.isfinite(h) & (A > 3))
++    k = np.flatnonzero(np.array([bool(x.get('teil')) for x in E], bool) & np.isfinite(h) & (A > 3))
+     if len(k) < 2:
+         return ja
+@@ -219,4 +219,6 @@ def anwenden(G, E, A, h, h0, alt, R, typ, w):
+     c = shapely.centroid(G)
+     zahl = dict(turmgeschosse=0, palaeste=0, tuerme=0)
++    if not n:
++        return typ, w, zahl
+     kl, un = np.array([x.get('class') or '' for x in E], object), np.array([x.get('subtype') or '' for x in E], object)
+     pr, wehr, uhr = np.zeros(n, bool), np.zeros(n, bool), np.zeros(n, bool)
