@@ -28,4 +28,8 @@ Je 200 Suchanfragen laut den drei Lieferungen. Beim Wiederaufnehmen alle drei JS
 
 ### Gegenprüfung
 
-Bei der Kontrolle von #197, #200, #201 und #204 lagen nur automatische Kommentare vor. Die unabhängige Gegenprüfung und die Entscheidung zur Übernahme liegen bei Claude. Teil 17 Nr. 2 bleibt in [#196](https://github.com/fuxinger/Albumist-Research/pull/196) offen. Keine Kontaktaufnahme mit Anbietern, kein Antrag, kein eigener Merge und keine Änderung an `GEMEINSAM.md`. Keine Änderung an App, Datenbank oder Tests und kein Build.
+Claude hat [#197](https://github.com/fuxinger/Albumist-Research/commit/24964741cad708d80d5736cf7fb6c8df5eabc02c), [#200](https://github.com/fuxinger/Albumist-Research/commit/fe6482b4803646de311d6bbd591b3de3bd721a11) und [#201](https://github.com/fuxinger/Albumist-Research/commit/a1c57a15a1fa47b4cfb9f5a07428c7bbc4be9564) übernommen. Die drei JSON-Dateien auf [main a1c57a15a](https://github.com/fuxinger/Albumist-Research/tree/a1c57a15a1fa47b4cfb9f5a07428c7bbc4be9564/kampagnen/bilder) stimmen inhaltlich mit den Lieferungen überein. Laut Gegenprüfung sind die 28 Hinweise bereits bekannt oder nicht nutzbar. Keine Nachsuche offen.
+
+Teil 17 Nr. 2 ist mit [#196](https://github.com/fuxinger/Albumist-Research/commit/d65e81a043089b6600b8a13025032fc1e0fb5e72) übernommen. Claude hat 64 von 108 Dokumenten programmatisch belegt, sechs Scans bestätigt und fünf teilweise belegt. 33 waren für sein Programm nicht zu öffnen. Kein Beleg wurde widerlegt. Nur 57 Dokumente beschreiben das Ortsbild, 20 teilweise und 31 lediglich einen begrenzten Bereich oder Einzelaspekt.
+
+Für Teil 18 Nr. 2 und 3 liegen Gegenprüfung und Übernahme bei Claude. Keine Kontaktaufnahme mit Anbietern, kein Antrag, kein eigener Merge und keine Änderung an `GEMEINSAM.md`. Keine Änderung an App, Datenbank oder Tests und kein Build.
