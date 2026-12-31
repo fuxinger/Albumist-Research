@@ -1,0 +1,253 @@
+diff --git a/.github/long-notes.json b/.github/long-notes.json
+index 20ff102..d6b4d40 100644
+--- a/.github/long-notes.json
++++ b/.github/long-notes.json
+@@ -77,11 +77,6 @@
+       "starts": "Du kannst die App dabei offen lassen. Bricht",
+       "reason": "Bestand vor der Regel (2.12.2026); kürzen: eine oder zwei Zeilen, der Rest hinter „Mehr erfahren“ (Befund Z50)"
+     },
+-    {
+-      "file": "App/Albumist/Views/RootView.swift",
+-      "starts": "Albumist beginnt dann neu und holt deine",
+-      "reason": "Bestand vor der Regel (2.12.2026); kürzen: eine oder zwei Zeilen, der Rest hinter „Mehr erfahren“ (Befund Z50)"
+-    },
+     {
+       "file": "App/Albumist/Views/SettingsView.swift",
+       "starts": "# Vorschläge hast du mit „Nicht jetzt“",
+diff --git a/App/Albumist/Model/AppModel.swift b/App/Albumist/Model/AppModel.swift
+index 0cb91bf..0996cd0 100644
+--- a/App/Albumist/Model/AppModel.swift
++++ b/App/Albumist/Model/AppModel.swift
+@@ -797,6 +797,7 @@ final class AppModel {
+         static let decisions = StartValues.key(.decisions)
+         static let titles = StartValues.key(.titles)
+         static let onboardingDone = "onboarding.done"
++        static let copyNeedsUpdate = "safetyBackup.needsUpdate"
+         /// Plans that started and whose results are not stored yet (finished at the next launch).
+         static let pendingFinalization = AlbumistStore.pendingFinalizationKey
+     }
+@@ -1072,6 +1073,20 @@ final class AppModel {
+ 
+     /// When the decisions were last copied for the device backup (shown under Verlauf).
+     private(set) var lastSafetyBackup: Date?
++    @ObservationIgnored private var copyAttempt = 0
++    private var copyStatus = SafetyBackupWriter.CopyStatus(needsUpdate: UserDefaults.standard.bool(forKey: Key.copyNeedsUpdate)) {
++        didSet {
++            if oldValue.needsUpdate != copyStatus.needsUpdate {
++                UserDefaults.standard.set(copyStatus.needsUpdate, forKey: Key.copyNeedsUpdate)
++            }
++        }
++    }
++
++    var copyWarning: String? {
++        guard copyStatus.needsUpdate else { return nil }
++        return String(localized: "Die Kopie auf dem iPhone ist nicht aktuell. Neue Änderungen können fehlen.")
++    }
++
+     /// Set when this start restored the decisions from the copy; the overview says so once.
+     var restoredFromBackup: BackupRestore?
+     /// Suggestions an update of the matching rules set back to open (re-check 16.11.): their
+@@ -1181,8 +1196,13 @@ final class AppModel {
+         // mark (`AlbumistStore.OpenRestore`) holds the copy as well, also while album records of the
+         // copy wait for photo access and in a later start: the snapshot is refused then.
+         guard let store, UITestSupport.allowsSafetyBackup,
+-              SafetyBackupWriter.mayWrite(startChecked: restoreChecked, startFailed: startFailed, restoreFailed: restoreFailed != nil),
+-              let snapshot = try? await store.safetyBackupSnapshot(), let url = try? Self.safetyBackupURL() else { return }
++              SafetyBackupWriter.mayWrite(startChecked: restoreChecked, startFailed: startFailed, restoreFailed: restoreFailed != nil) else { return }
++        copyAttempt += 1
++        let attempt = copyAttempt
++        guard let snapshot = try? await store.safetyBackupSnapshot(), let url = try? Self.safetyBackupURL() else {
++            copyStatus.record(attempt: attempt, written: false)
++            return
++        }
+         // Nothing decided yet and no earlier copy: nothing to keep.
+         if snapshot.backup.isEmpty && !FileManager.default.fileExists(atPath: url.path) { return }
+         if safetyBackupWriter == nil {
+@@ -1193,6 +1213,7 @@ final class AppModel {
+         }
+         // One write at a time, and an older snapshot never replaces a newer one (audit 2, 3.2).
+         let written = (try? await safetyBackupWriter?.write(snapshot.backup, sequence: snapshot.sequence)) ?? false
++        guard copyStatus.record(attempt: attempt, written: written) else { return }
+         if written { lastSafetyBackup = snapshot.backup.createdAt }
+     }
+     @ObservationIgnored private var safetyBackupWriter: SafetyBackupWriter?
+diff --git a/App/Albumist/Resources/Localizable.xcstrings b/App/Albumist/Resources/Localizable.xcstrings
+index 6d5b8b4..4684cce 100644
+--- a/App/Albumist/Resources/Localizable.xcstrings
++++ b/App/Albumist/Resources/Localizable.xcstrings
+@@ -1,6 +1,16 @@
+ {
+   "sourceLanguage" : "de",
+   "strings" : {
++    "Die Kopie auf dem iPhone ist nicht aktuell. Neue Änderungen können fehlen." : {
++      "localizations" : {
++        "en" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "The copy on this iPhone is out of date. Recent changes may be missing."
++          }
++        }
++      }
++    },
+     "„%@“ ist jetzt ein häufiger Ort" : {
+       "localizations" : {
+         "en" : {
+@@ -5098,12 +5108,12 @@
+         }
+       }
+     },
+-    "Albumist beginnt dann neu und holt deine Entscheidungen aus der Sicherung zurück. Deine Fotos, Alben und dein Kauf bleiben, wie sie sind." : {
++    "Albumist prüft die Kopie. Neuere Änderungen können fehlen. Fotos, Alben und Kauf bleiben." : {
+       "localizations" : {
+         "en" : {
+           "stringUnit" : {
+             "state" : "translated",
+-            "value" : "Albumist then starts fresh and restores your decisions from the backup. Your photos, albums, and purchase stay as they are."
++            "value" : "Albumist checks the copy. Recent changes may be missing. Your photos, albums and purchase stay as they are."
+           }
+         }
+       }
+diff --git a/App/Albumist/Views/OverviewView.swift b/App/Albumist/Views/OverviewView.swift
+index fef74e6..37b1c36 100644
+--- a/App/Albumist/Views/OverviewView.swift
++++ b/App/Albumist/Views/OverviewView.swift
+@@ -130,6 +130,9 @@ struct StartTopCards: View {
+             if let restore = model.restoredFromBackup {
+                 RestoredFromBackupCard(restore: restore)
+             }
++            if let warning = model.copyWarning {
++                Label(warning, systemImage: "exclamationmark.triangle")
++            }
+             // After the first analysis: "Dein Zuhause?", then the places the user keeps coming back
+             // to (A154). Its own view: it reads the facts to name the home.
+             HomeQuestionSlot()
+@@ -164,7 +167,7 @@ struct StartTopCards: View {
+     /// One of the cards above stands there.
+     private var needsTheUser: Bool {
+         model.interruptedPlan != nil || model.restoredFromBackup != nil || model.homeQuestionStep != nil || model.recheckedSuggestions > 0
+-            || model.homeChangeNotice != nil || model.access == .limited || empty != nil || place == .startTop || firstFinishAgain
++            || model.copyWarning != nil || model.homeChangeNotice != nil || model.access == .limited || empty != nil || place == .startTop || firstFinishAgain
+     }
+ 
+     /// The first 100 % was cut short by a run that replaced "Analyse fertig", and that run is over: it plays once more
+diff --git a/App/Albumist/Views/RootView.swift b/App/Albumist/Views/RootView.swift
+index 36d4bd9..9009989 100644
+--- a/App/Albumist/Views/RootView.swift
++++ b/App/Albumist/Views/RootView.swift
+@@ -300,7 +300,7 @@ private struct StartFailedView: View {
+             // from the library. Photos, albums and the purchase are not affected.
+             Group {
+                 if AppModel.safetyBackupDate() != nil {
+-                    Text("Albumist beginnt dann neu und holt deine Entscheidungen aus der Sicherung zurück. Deine Fotos, Alben und dein Kauf bleiben, wie sie sind.")
++                    Text("Albumist prüft die Kopie. Neuere Änderungen können fehlen. Fotos, Alben und Kauf bleiben.")
+                 } else {
+                     Text("Albumist beginnt dann neu. Deine Fotos, Alben und dein Kauf bleiben, wie sie sind.")
+                 }
+diff --git a/App/Albumist/Views/SettingsView.swift b/App/Albumist/Views/SettingsView.swift
+index c2cb60a..ccd787d 100644
+--- a/App/Albumist/Views/SettingsView.swift
++++ b/App/Albumist/Views/SettingsView.swift
+@@ -492,6 +492,9 @@ struct HistoryView: View {
+                 ForEach(model.history) { plan in
+                     HistoryRow(plan: plan, cover: covers[plan.id], rowUndo: $rowUndo)
+                 }
++                if let warning = model.copyWarning {
++                    Label(warning, systemImage: "exclamationmark.triangle")
++                }
+                 if model.historyHasMore {
+                     Button("Ältere anzeigen") { Task { await model.loadMoreHistory() } }
+                 }
+diff --git a/Sources/AlbumistStore/SafetyBackup.swift b/Sources/AlbumistStore/SafetyBackup.swift
+index 583611f..38eae19 100644
+--- a/Sources/AlbumistStore/SafetyBackup.swift
++++ b/Sources/AlbumistStore/SafetyBackup.swift
+@@ -160,6 +160,22 @@ public struct SafetyBackup: Codable, Sendable, Equatable {
+ /// saves close together may finish in either order, the file keeps the later state of the
+ /// database (audit 2, 3.2).
+ public actor SafetyBackupWriter {
++    /// Results can reach the main actor out of order. An older success must not hide a later failure.
++    public struct CopyStatus: Sendable {
++        private var latest = 0
++        public private(set) var needsUpdate: Bool
++
++        public init(needsUpdate: Bool) { self.needsUpdate = needsUpdate }
++
++        @discardableResult
++        public mutating func record(attempt: Int, written: Bool) -> Bool {
++            guard attempt > latest else { return false }
++            latest = attempt
++            needsUpdate = !written
++            return true
++        }
++    }
++
+     private let url: URL
+     private let protect: @Sendable (URL) -> Void
+     private var newestWritten: Int?
+diff --git a/Tests/AlbumistCoreTests/RestoreCardWordsTests.swift b/Tests/AlbumistCoreTests/RestoreCardWordsTests.swift
+index 9277108..5a32701 100644
+--- a/Tests/AlbumistCoreTests/RestoreCardWordsTests.swift
++++ b/Tests/AlbumistCoreTests/RestoreCardWordsTests.swift
+@@ -53,6 +53,19 @@ struct RestoreCardWordsTests {
+         #expect(english["value"] as? String == "Your decisions, albums and history. Last saved on this iPhone: %@. Your next backup may include them.")
+     }
+ 
++    @Test func failureReachesHistoryAndOverviewWithoutAnEarlierCopy() throws {
++        let source = AppSource.code(try AppSource.read(Self.model), keepStrings: true)
++        let write = try #require(AppSource.body(of: "private func writeSafetyBackup()", in: source))
++        #expect(write.contains("copyStatus.record(attempt: attempt, written: written)"))
++        #expect(source.contains("UserDefaults.standard.set(copyStatus.needsUpdate, forKey: Key.copyNeedsUpdate)"))
++        for path in [Self.settings, Self.overview] {
++            let code = AppSource.code(try AppSource.read(path))
++            #expect(code.contains("if let warning = model.copyWarning {"))
++        }
++        let root = AppSource.code(try AppSource.read("App/Albumist/Views/RootView.swift"), keepStrings: true)
++        #expect(root.contains("Neuere Änderungen können fehlen."))
++    }
++
+     /// "Zuletzt gesichert" under the history, from the copy's date: read at launch after the
+     /// restore, and set after each write of the copy.
+     @Test func zuletztGesichertComesFromTheCopy() throws {
+diff --git a/Tests/AlbumistStoreTests/SafetyBackupRestoreFailureTests.swift b/Tests/AlbumistStoreTests/SafetyBackupRestoreFailureTests.swift
+index 472f421..37fdb5e 100644
+--- a/Tests/AlbumistStoreTests/SafetyBackupRestoreFailureTests.swift
++++ b/Tests/AlbumistStoreTests/SafetyBackupRestoreFailureTests.swift
+@@ -157,6 +157,38 @@ struct SafetyBackupRestoreFailureTests {
+         try await expectEverythingBack(in: next, from: full)
+     }
+ 
++    @Test func aFailedWriteWarnsUntilANewerCopySucceeds() async throws {
++        let f = try files()
++        defer { try? FileManager.default.removeItem(at: f.dir) }
++        let store = try AlbumistStore(url: f.database)
++        try await store.setValue(["folder": "Reisen"], forKey: "user.settings")
++        let writer = SafetyBackupWriter(url: f.copy)
++        let old = try await store.safetyBackupSnapshot()
++        #expect(try await writer.write(old.backup, sequence: old.sequence))
++        let before = try f.copyBytes()
++
++        try await store.setValue(["folder": "Ausflüge"], forKey: "user.settings")
++        let current = try await store.safetyBackupSnapshot()
++        // A regular file as the parent directory fails even when the tests run as root.
++        let blocked = SafetyBackupWriter(url: f.copy.appendingPathComponent("blocked"))
++        let written = try? await blocked.write(current.backup, sequence: current.sequence)
++        #expect(written == nil)
++        #expect(try f.copyBytes() == before)
++        #expect(try await store.value([String: String].self, forKey: "user.settings")?["folder"] == "Ausflüge")
++
++        var status = SafetyBackupWriter.CopyStatus(needsUpdate: false)
++        let failed = status.record(attempt: 2, written: written == true)
++        #expect(failed && status.needsUpdate)
++        let late = status.record(attempt: 1, written: true)
++        #expect(!late && status.needsUpdate)
++        var next = SafetyBackupWriter.CopyStatus(needsUpdate: status.needsUpdate)
++        #expect(next.needsUpdate)
++        let saved = try await writer.write(current.backup, sequence: current.sequence)
++        let accepted = next.record(attempt: 1, written: saved)
++        #expect(saved && accepted && !next.needsUpdate)
++        #expect(try f.copyBytes() != before)
++    }
++
+     /// N-04: the album records wait for photo access (none at the first start). The app ends; in
+     /// the next process the database is open before its start checks the copy, and the app goes to
+     /// the background at once: the snapshot is refused, the copy keeps the album records. That

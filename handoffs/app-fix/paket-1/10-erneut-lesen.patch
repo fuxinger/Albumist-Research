@@ -1,0 +1,93 @@
+diff --git a/App/Albumist/Model/AppModel.swift b/App/Albumist/Model/AppModel.swift
+index f71262d..3527908 100644
+--- a/App/Albumist/Model/AppModel.swift
++++ b/App/Albumist/Model/AppModel.swift
+@@ -1296,7 +1296,7 @@ final class AppModel {
+         guard let store, !restoreRetrying else { return }
+         restoreRetrying = true
+-        defer { restoreRetrying = false }
+         let outcome = await restoreFromBackupIfNeeded(store)
+-        if outcome.restored { await reloadRestoredState(store) }
++        if outcome.requiresSettingsReload { await reloadRestoredState(store, outcome: outcome) }
++        restoreRetrying = false
+         startAnalysisAfterRestore()
+     }
+@@ -1322,5 +1322,5 @@ final class AppModel {
+     /// What a try brought back, read as a start reads it: the user's values (unreadable ones set
+     /// aside first), the plans of the copy that ran but were not finished then, the overview.
+-    private func reloadRestoredState(_ store: AlbumistStore) async {
++    private func reloadRestoredState(_ store: AlbumistStore, outcome: SafetyBackupRestore) async {
+         do {
+             try await setAsideUnreadableValues(store)
+@@ -1329,5 +1329,6 @@ final class AppModel {
+         }
+         let chosen = settings
+-        settings = (try? await store.value(OrganizationSettings.self, forKey: Key.settings, defaults: OrganizationSettings())) ?? settings
++        let read = try? await store.value(OrganizationSettings.self, forKey: Key.settings, defaults: OrganizationSettings())
++        settings = outcome.retrySettings(read, current: settings)
+         // A more private choice the app holds and the database does not (storing it failed meanwhile)
+         // stays, before any run reads the settings, and is stored anew (second review of PRIV-14, N3).
+@@ -1676,5 +1677,5 @@ final class AppModel {
+         // would make suggestions without the user's decisions, or without Albumist's own albums.
+         // The run waits; one the user asks for tries the restore again (`holdUntilRestored`).
+-        if restoreFailed != nil {
++        if restoreFailed != nil || restoreRetrying {
+             holdUntilRestored(scope: scope, mode: mode, cause: cause)
+             return
+diff --git a/Sources/AlbumistStore/SafetyBackupLaunch.swift b/Sources/AlbumistStore/SafetyBackupLaunch.swift
+index 581f04c..87c4dbc 100644
+--- a/Sources/AlbumistStore/SafetyBackupLaunch.swift
++++ b/Sources/AlbumistStore/SafetyBackupLaunch.swift
+@@ -46,4 +46,10 @@ public struct SafetyBackupRestore: Sendable, Equatable {
+     public var copyDate: Date?
+ 
++    public var requiresSettingsReload: Bool { restored || setAside != nil }
++
++    public func retrySettings(_ read: OrganizationSettings?, current: OrganizationSettings) -> OrganizationSettings {
++        read ?? (setAside == nil ? current : .afterUnreadable(nil))
++    }
++
+     public init(restored: Bool = false, albums: Albums? = nil, failed: Failure? = nil, setAside: URL? = nil, copyDate: Date? = nil) {
+         self.restored = restored
+diff --git a/Tests/AlbumistStoreTests/SafetyBackupCopyRulesTests.swift b/Tests/AlbumistStoreTests/SafetyBackupCopyRulesTests.swift
+index ce4f97d..e684971 100644
+--- a/Tests/AlbumistStoreTests/SafetyBackupCopyRulesTests.swift
++++ b/Tests/AlbumistStoreTests/SafetyBackupCopyRulesTests.swift
+@@ -10,4 +10,14 @@ import AlbumistTestSupport
+ @Suite("The copy file and the order of copies")
+ struct SafetyBackupCopyRulesTests {
++    @Test func aRetryThatMovesAnUnreadableCopyReloadsTheChoicesBeforeAnalysis() {
++        let moved = SafetyBackupRestore(setAside: URL(fileURLWithPath: "/aside"))
++        #expect(moved.requiresSettingsReload)
++        #expect(SafetyBackupRestore(restored: true).requiresSettingsReload)
++        #expect(!SafetyBackupRestore(failed: .decisions).requiresSettingsReload)
++        #expect(!SafetyBackupRestore().requiresSettingsReload)
++        let choices = moved.retrySettings(nil, current: OrganizationSettings())
++        #expect(choices.privacy == .mostPrivate)
++    }
++
+     let base = SafetyBackupRestoreFailureTests()
+ 
+diff --git a/Tests/AlbumistCoreTests/SafetyBackupWiringTests.swift b/Tests/AlbumistCoreTests/SafetyBackupWiringTests.swift
+index 650982d..533257a 100644
+--- a/Tests/AlbumistCoreTests/SafetyBackupWiringTests.swift
++++ b/Tests/AlbumistCoreTests/SafetyBackupWiringTests.swift
+@@ -60,6 +60,7 @@ struct SafetyBackupWiringTests {
+         let code = try Self.modelCode()
+         let start = try #require(AppSource.body(of: "private func startAnalysisNow(", in: code))
+-        #expect(Self.order(start, "if restoreFailed != nil {\n            holdUntilRestored(scope: scope, mode: mode, cause: cause)\n            return",
+-                           "analysis.isRunning = true"))
++        let holdDuringRead = "if restoreFailed != nil || restoreRetrying {\n            "
++            + "holdUntilRestored(scope: scope, mode: mode, cause: cause)\n            return"
++        #expect(Self.order(start, holdDuringRead, "analysis.isRunning = true"))
+         let hold = try #require(AppSource.body(of: "private func holdUntilRestored(", in: code))
+         #expect(hold.contains("cause: cause.joined(with: queued?.cause)"), "a request held before is lost")
+@@ -75,5 +76,7 @@ struct SafetyBackupWiringTests {
+         #expect(Self.order(retry, "await restoreAgain()", "switch restoreFailed {"))
+         let again = try #require(AppSource.body(of: "private func restoreAgain()", in: code))
+-        #expect(Self.order(again, "if outcome.restored { await reloadRestoredState(store) }", "startAnalysisAfterRestore()"))
++        let reloadChoices = "if outcome.requiresSettingsReload { await reloadRestoredState(store, outcome: outcome) }"
++        #expect(Self.order(again, reloadChoices, "restoreRetrying = false"))
++        #expect(Self.order(again, "restoreRetrying = false", "startAnalysisAfterRestore()"))
+         let load = try #require(AppSource.body(of: "private func load()", in: code))
+         #expect(Self.order(load, "guard phase == .loading else { return }", "analysisAfterRestore = nil"), "a run held before a rebuild starts later")

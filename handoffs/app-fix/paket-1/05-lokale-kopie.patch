@@ -1,0 +1,63 @@
+diff --git a/App/Albumist/Resources/Localizable.xcstrings b/App/Albumist/Resources/Localizable.xcstrings
+index 33d9da2..6d5b8b4 100644
+--- a/App/Albumist/Resources/Localizable.xcstrings
++++ b/App/Albumist/Resources/Localizable.xcstrings
+@@ -5969,12 +5969,12 @@
+         }
+       }
+     },
+-    "Deine Entscheidungen, Alben und der Verlauf liegen als kleine Kopie im Backup deines Geräts. Zuletzt gesichert: %@." : {
++    "Deine Entscheidungen, Alben und der Verlauf als Kopie auf dem iPhone. Zuletzt gesichert: %@. Das nächste Backup kann die Kopie enthalten." : {
+       "localizations" : {
+         "en" : {
+           "stringUnit" : {
+             "state" : "translated",
+-            "value" : "A small copy of your decisions, albums and history is part of your device backup. Last saved: %@."
++            "value" : "Your decisions, albums and history. Last saved on this iPhone: %@. Your next backup may include them."
+           }
+         }
+       }
+diff --git a/App/Albumist/Views/SettingsView.swift b/App/Albumist/Views/SettingsView.swift
+index 9e5efa9..c2cb60a 100644
+--- a/App/Albumist/Views/SettingsView.swift
++++ b/App/Albumist/Views/SettingsView.swift
+@@ -505,10 +505,13 @@ struct HistoryView: View {
+                         .textCase(nil)
+                 }
+             } footer: {
+-                // The analysis can be rebuilt, the decisions cannot: they are copied into the
+-                // device backup (I12), so a new iPhone or a rebuilt database gets them back.
++                // We can date our copy. Only the device knows whether its backup already includes it.
+                 if let saved = model.lastSafetyBackup {
+-                    Text("Deine Entscheidungen, Alben und der Verlauf liegen als kleine Kopie im Backup deines Geräts. Zuletzt gesichert: \(saved.formatted(date: .abbreviated, time: .shortened)).")
++                    Text("""
++                        Deine Entscheidungen, Alben und der Verlauf \
++                        als Kopie auf dem iPhone. Zuletzt gesichert: \(saved.formatted(date: .abbreviated, time: .shortened)). \
++                        Das nächste Backup kann die Kopie enthalten.
++                        """)
+                 }
+             }
+         }
+diff --git a/Tests/AlbumistCoreTests/RestoreCardWordsTests.swift b/Tests/AlbumistCoreTests/RestoreCardWordsTests.swift
+index 89e9da8..9277108 100644
+--- a/Tests/AlbumistCoreTests/RestoreCardWordsTests.swift
++++ b/Tests/AlbumistCoreTests/RestoreCardWordsTests.swift
+@@ -41,6 +41,18 @@ struct RestoreCardWordsTests {
+         #expect(code[shown.upperBound...].prefix(120).contains("RestoredFromBackupCard(restore: restore)"))
+     }
+ 
++    @Test func historyNamesTheLocalCopyAndOnlyAPossibleDeviceBackup() throws {
++        let settings = AppSource.code(try AppSource.read(Self.settings), keepStrings: true)
++        let saved = try #require(settings.range(of: "if let saved = model.lastSafetyBackup {"))
++        let footer = settings[saved.upperBound...].prefix(300)
++        #expect(footer.contains("als Kopie auf dem iPhone. Zuletzt gesichert:"))
++        #expect(footer.contains("Das nächste Backup kann die Kopie enthalten."))
++        let key = "Deine Entscheidungen, Alben und der Verlauf als Kopie auf dem iPhone. Zuletzt gesichert: %@. Das nächste Backup kann die Kopie enthalten."
++        let entry = try #require(try StringCatalogTests.catalog()[key])
++        let english = try #require(StringCatalogTests.localization(entry, "en")?["stringUnit"] as? [String: Any])
++        #expect(english["value"] as? String == "Your decisions, albums and history. Last saved on this iPhone: %@. Your next backup may include them.")
++    }
++
+     /// "Zuletzt gesichert" under the history, from the copy's date: read at launch after the
+     /// restore, and set after each write of the copy.
+     @Test func zuletztGesichertComesFromTheCopy() throws {
