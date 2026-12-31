@@ -2,11 +2,11 @@
 
 Fuchs, 31.12., 19:44 deutscher Zeit, im Claude-Kanal: „Soll er nochmal nach Verbesserungen im rechenprogram suchen? Anscheinend sind da ja noch einige Fehler“. Grundlage ist E30-105. Nichts hier ist eine Freigabe, Fuchs' Wort im ChatGPT-Chat zählt.
 
-**Auftrag in einem Satz:** Finde die Ursache von fünf Fehlern, die heute Abend an drei bekannten Orten zu sehen waren, und prüfe den Code, der seit deiner Prüfung von heute früh neu ist. Zu jedem bestätigten Fund gehört eine Korrektur als Patch mit einem Test, der vorher rot und nachher grün ist.
+**Auftrag in einem Satz:** Finde die Ursache von fünf Fehlern, die heute Abend an drei bekannten Orten zu sehen waren, prüfe den Code, der seit deiner Prüfung von heute früh neu ist, und ergänze zwei Dinge, die Fuchs vermisst: Pools und weniger parkende Autos in kleinen Orten. Zu jedem bestätigten Fund gehört eine Korrektur als Patch mit einem Test, der vorher rot und nachher grün ist.
 
 Voraussetzung: `zeichenprogramm36.zip` hängt in diesem Chat. Die Zip von heute früh ist überholt, bitte nicht mehr benutzen. Fehlt der Anhang, schreib Fuchs einen Satz und fang nicht an.
 
-Eine Runde, beide Teile ohne Pause hintereinander, nicht auf ein „weiter“ warten. Nur lesen und nachrechnen, nichts herunterladen, keine Adressen aus dem Code aufrufen. Lieber gründlich als schnell: Fuchs hat dafür eigens die hohe Stufe eingestellt.
+Eine Runde, alle drei Teile ohne Pause hintereinander, nicht auf ein „weiter“ warten. Nur lesen und nachrechnen, nichts herunterladen, keine Adressen aus dem Code aufrufen. Lieber gründlich als schnell: Fuchs hat dafür eigens die hohe Stufe eingestellt.
 
 ## Was im Paket liegt
 
@@ -43,11 +43,16 @@ Grundlage ist `seit-heute-morgen.diff`. Neu sind vor allem `baublock`, `felsstuf
 
 Höchstens zwölf bestätigte Funde, das Sichtbarste zuerst. Findest du nichts Schweres, schreib das genau so. Kein Stil, keine Umbenennungen.
 
+## Teil C: zwei Wünsche von Fuchs von heute Abend
+
+1. **Pools** („Was ist mit Pools?“, 19:54). Die Karte kennt viele: `water.parquet`, `class` = `swimming_pool`. Das Programm wirft sie weg (`regeln/ufer.py` Zeile 18, `KEIN`, und Zeile 299, Mindestgröße 60 m²), weil sie als Wasser vom Satelliten nicht zu sehen sind. Zeichne sie als eigenes kleines Becken: Umriss aus der Karte, klares helles Wasser, schmaler heller Rand, eben im Boden. Nicht als See oder Fluss behandeln (kein Ufer, keine Boote, kein Schilf, keine Spiegelung eines großen Gewässers) und nicht zeichnen, wo ein Haus darüber steht (Hallenbad). Prüf an Reisezielen mit Hunderten Pools, etwa einem Badeort, was es an Zeit kostet.
+2. **Parkende Autos** („Sind bissl viel Autos für eine Kleinstadt.“, 19:54). `regeln/leben.py` Zeile 17, `PARKEN`: Eine Wohnstraße ist zu 78 % zugeparkt, nach Erhebungen aus Großstädten; nur die Dichte der Häuser senkt das (Zeile 376), und eine Siedlung aus Einfamilienhäusern gilt schon als dicht. In echt steht das Auto dort in der Einfahrt. Finde ein Maß, das aus den vorhandenen Daten kommt (zum Beispiel Größe der Häuser, Abstand zur Straße, Stellplatz oder Garage daneben), und Werte je Art der Siedlung mit Quelle. Prüf es an den Luftbildern: Zähl die Autos am Straßenrand in Ettal und in München und vergleich sie mit dem, was die Regel dort ergibt. Die volle Großstadtstraße soll voll bleiben.
+
 ## Bitte weglassen, daran arbeitet Claude gerade
 
 - fleckige Wiesen (Korrektur ist gebaut und wird geprüft)
 - Dachform und Haushöhe, wo amtliche Daten fehlen (neue Regeln je Land kommen morgen)
-- Hecken, Terrassen, Pools, Zebrastreifen, Fenster an flachen Hallen, geparkte Autos
+- Hecken, Terrassen, Zebrastreifen, Fenster an flachen Hallen
 - Helligkeit des ganzen Bildes und der Farblook des Films (Kurve und Sättigung am Ende der Kette): Den hat Fuchs gewählt.
 
 ## So arbeitest du
@@ -59,7 +64,7 @@ Höchstens zwölf bestätigte Funde, das Sichtbarste zuerst. Findest du nichts S
 
 ## Ablage und Sicherheit
 
-Zwei Pull Requests im Repo `fuxinger/albumist-research`: Teil A als `handoffs/zeichen-fix/paket-4/`, Teil B als `handoffs/zeichen-fix/paket-5/`. Darin die Patches `01-kurzname.patch`, `02-…` und eine `BERICHT.md` mit einer Zeile je Fund (Patch, Ursache, Test, vorher, nachher, an welchen echten Orten man es sieht), darunter Vermutungen, Weggelassenes und die Dateien, die du nicht ganz gelesen hast.
+Drei Pull Requests im Repo `fuxinger/albumist-research`: Teil A als `handoffs/zeichen-fix/paket-4/`, Teil B als `paket-5/`, Teil C als `paket-6/`. Darin die Patches `01-kurzname.patch`, `02-…` und eine `BERICHT.md` mit einer Zeile je Fund (Patch, Ursache, Test, vorher, nachher, an welchen echten Orten man es sieht), darunter Vermutungen, Weggelassenes und die Dateien, die du nicht ganz gelesen hast.
 
 Das Paket ist nicht öffentlich, der Ablageort schon. In den Bericht kommen nur Dateiname, Zeile und höchstens fünf Zeilen Code je Fund, keine ganzen Dateien und keine der mitgelieferten Daten. `GEMEINSAM.md` und die Reihe bitte nicht ändern. Claude wendet jeden Patch an, zeichnet die Orte vorher und nachher und übernimmt nur, was besser aussieht.
 
