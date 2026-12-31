@@ -1,0 +1,41 @@
+diff --git a/a231r/programm/regeln/test_wasserfall_fuss.py b/a231r/programm/regeln/test_wasserfall_fuss.py
+new file mode 100644
+index 0000000..93e3101
+--- /dev/null
++++ b/a231r/programm/regeln/test_wasserfall_fuss.py
+@@ -0,0 +1,20 @@
++"""Die Geometrie legt fest, wo Fall und Gischt auf der Feldkarte anfangen."""
++import numpy as np
++from wasserfall import _flaeche
++
++
++def probe():
++    # Alle Linienpunkte liegen in der Mitte von Rasterzellen. Der Fuss ist
++    # geknickt und der letzte Abschnitt kuerzer als das nominelle 2-m-Raster.
++    punkte = [[-11.25, 1.25], [-6.25, 1.25], [-1.25, 1.25],
++              [1.25, 1.25], [1.25, 3.75], [3.75, 3.75]]
++    f = dict(linie=punkte, breite=3.5, fall=47.85, kante=1, fuss=3, auslauf=4.)
++    (i0, _, j0, _), _, s, _ = _flaeche(f, 32)
++    werte = np.array([s[int(16 - y / 2.5) - i0, int(16 + x / 2.5) - j0]
++                      for x, y in (punkte[1], punkte[3], punkte[-1])])
++    print("Bandkoordinate an Kante, Fuss, Ende:", np.round(werte, 3))
++    np.testing.assert_allclose(werte, [0., 1., 2.])
++
++
++if __name__ == '__main__':
++    probe()
+diff --git a/a231r/programm/regeln/wasserfall.py b/a231r/programm/regeln/wasserfall.py
+index 079dcc9..bcaf89f 100644
+--- a/a231r/programm/regeln/wasserfall.py
++++ b/a231r/programm/regeln/wasserfall.py
+@@ -167,6 +167,8 @@ def _flaeche(f, n, H=None):
+         z = cv2.remap(Z, u[:, None] - j0, v[:, None] - i0, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)[:, 0]
+         q = q + .5 * np.maximum(Z - np.interp(l, weg, z) - 2. - .03 * f['fall'], 0.)
+-    fuss = max(weg[-1] - f.get('auslauf', 0.), 1.)
+-    s = np.where(l < fuss, l / fuss, 1 + (l - fuss) / max(weg[-1] - fuss, .1))
++    kante, fuss = weg[f['kante']], weg[f['fuss']]
++    # Die Stichprobenabstaende koennen sich durch Kurven und Begradigung aendern.
++    fallweg = np.clip((l - kante) / max(fuss - kante, .1), 0., 1.)
++    s = np.where(l < fuss, fallweg, 1 + (l - fuss) / max(weg[-1] - fuss, .1))
+     return (i0, i1, j0, j1), w / 2 * (1. + .10 * np.minimum(s, 1.) + .35 * np.clip((s - .95) / .45, 0, 1)) - q, s, np.mod(np.arctan2(d_[k, 1], d_[k, 0]), np.pi)      # erst hinter dem Fuss faechert es auf, sonst laeuft es an der Seitenwand hinauf
+ 

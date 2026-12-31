@@ -1,0 +1,194 @@
+diff --git a/a231r/programm/regeln/ort.py b/a231r/programm/regeln/ort.py
+index 39811fe..3ede32b 100644
+--- a/a231r/programm/regeln/ort.py
++++ b/a231r/programm/regeln/ort.py
+@@ -150,5 +150,5 @@ def welt(name, nebenher=None):
+         q = W.E[0]
+         import wasserfall
+-        felder, o.faelle = uhr('Wasserfaelle', wasserfall.in_feldkarte, o, felder)
++        felder, o.faelle = uhr('Wasserfaelle', wasserfall.in_feldkarte, o, felder, q['w'] > .5)
+         if o.faelle.any():                                                                      # das Band haengt an der Wand; als Wasserflaeche laege es wie ein schraeger Spiegel im Hang
+             q['c_'][o.faelle] &= np.uint32(0x00ffffff)
+diff --git a/a231r/programm/regeln/test_bachbett.py b/a231r/programm/regeln/test_bachbett.py
+new file mode 100644
+index 0000000..9556867
+--- /dev/null
++++ b/a231r/programm/regeln/test_bachbett.py
+@@ -0,0 +1,45 @@
++"""Ein kartierter, schmaler Bach wird unterhalb des Falls sichtbar."""
++from types import SimpleNamespace
++
++import numpy as np
++import shapely
++
++import wasserfall
++
++
++def probe():
++    n = 64
++    trockengebiet = np.zeros((n, n), bool)
++    trockengebiet[:, 44:45] = True
++    artfeld = np.zeros((n, n), dtype=np.uint32)
++    artfeld[n // 2, 34] = 6 << 8
++    zeile = [[-60., .65], [-28., .65], [12., .65], [60., .65]]
++    G = [shapely.LineString(zeile), shapely.LineString([(-50., 20.), (50., 20.)])]
++    daten = {'class': ['stream', 'stream'], 'is_intermittent': [False, True]}
++    f = dict(art='stream', breite=3.5, linie=zeile, kante=1, fuss=2)
++    o = SimpleNamespace(tabelle=lambda *_: (G, daten), maske=np.zeros((160,160), np.uint8),
++                        ohne_baum=np.zeros((n,n), bool))
++    o.maske[:, 126:129] = 2
++    if hasattr(wasserfall, 'bachbett'):
++        wasserfall.bachbett(o, artfeld, [f], trockengebiet)
++    art = (artfeld >> 8) & 255
++    print('Bachbett-Rasterpunkte:', (art == 8).sum())
++    assert (art == 8).sum() > 0
++    assert (art[n//2, 40:44] == 8).all()
++    assert (art[n//2, 45:48] == 8).all()
++    assert not (art[:, 44] == 8).any()  # kartierte Wasserflaeche
++    assert not (art[:, :35] == 8).any()  # stromauf und vorhandenes Fallband
++    assert (art[n//2, 34] == 6)
++    assert not (art[:, 50:51] == 8).any()  # die Strasse bleibt ausgespart
++    assert not (art[24:27] == 8).any()  # nur der Bach am Fall
++    mitte = ((artfeld >> 24) & 255)
++    assert (mitte[art == 8] > 128).any() and (mitte[art == 8] < 128).any()
++    assert o.ohne_baum.any()
++    G[0] = shapely.LineString(zeile[::-1])
++    umgekehrt = np.zeros_like(artfeld)
++    wasserfall.bachbett(o, umgekehrt, [f], trockengebiet)
++    assert np.array_equal(art == 8, ((umgekehrt >> 8) & 255) == 8)
++
++
++if __name__ == '__main__':
++    probe()
+diff --git a/a231r/programm/regeln/wasserfall.py b/a231r/programm/regeln/wasserfall.py
+index bcaf89f..bfe0482 100644
+--- a/a231r/programm/regeln/wasserfall.py
++++ b/a231r/programm/regeln/wasserfall.py
+@@ -257,5 +257,71 @@ def becken(o, stand):
+ 
+ 
+-def in_feldkarte(o, L):
++def bachbett(o, L, faelle, nass):
++    """Kies und Mittellauf am offenen Bach unterhalb eines kartierten Falls.
++
++    Die Breite stammt aus der Fallschaetzung. Das Bett ist so weit wie der
++    bereits verwendete Auslauf (1,45 mal diese Breite), das Wasser belegt
++    die mittlere Haelfte der Fallbreite. Grosse Wasserflaechen bleiben dort,
++    wo sie bekannt sind. Keine neue Wasserhoehe fuer einen Bach erfinden.
++    """
++    from shapely.ops import substring
++
++    if not any(f['art'] == 'stream' for f in faelle):
++        return
++    G, e = o.tabelle('water', ['class', 'is_intermittent'])
++    linien = [p for q, k, trocken in zip(G, e['class'], e['is_intermittent'])
++              if k == 'stream' and not trocken and q is not None
++              for p in teile(q) if p.geom_type == 'LineString' and p.length > 0.]
++    if not linien:
++        return
++    baum = shapely.STRtree(linien)
++    n = len(L)
++    halb = n * 1.25
++    rahmen = shapely.box(-halb, -halb, halb, halb)
++    M = o.maske
++    for f in faelle:
++        if f['art'] != 'stream':
++            continue
++        p = shapely.Point(f['linie'][f['fuss']])
++        k = baum.query_nearest(p, max_distance=2.5)
++        if not len(k):
++            continue
++        l = linien[int(k[0])]
++        fuss = l.project(p)
++        kante = l.project(shapely.Point(f['linie'][f['kante']]))
++        if kante == fuss:
++            continue
++        ab = substring(l, fuss, l.length if fuss > kante else 0.)
++        teile_ = shapely.get_parts(shapely.intersection(ab, rahmen))
++        breite = f['breite']
++        for q in teile_:
++            if q.geom_type != 'LineString':
++                continue
++            c = shapely.get_coordinates(shapely.segmentize(q, 2.5))
++            # Kurze Stuecke: Der Abstand rechnet nur im lokalen Rechteck.
++            for j in range(0, len(c) - 1, 32):
++                a = _naechster(c[j:j + 33], breite * .725 + 5., n)
++                if a is None:
++                    continue
++                (i0, i1, j0, j1), d, lauf, _, _, _ = a
++                A = L[i0:i1, j0:j1]
++                i, u = np.ix_(np.intp((np.arange(i0, i1) + .5 - n / 2) * 2.5 + len(M) / 2),
++                              np.intp((np.arange(j0, j1) + .5 - n / 2) * 2.5 + len(M) / 2))
++                in_karte = (i >= 0) & (i < len(M)) & (u >= 0) & (u < len(M))
++                hart = M[i.clip(0, len(M) - 1), u.clip(0, len(M) - 1)] & 3
++                rand, innen = breite * .725 - d, breite * .25 - d
++                bit = np.clip(np.round(128 + 10 * rand), 0, 255).astype(np.uint32)
++                wasser = np.clip(np.round(128 + 10 * innen), 0, 255).astype(np.uint32)
++                art = (A >> 8) & 255
++                alt = (A >> 16) & 255
++                wo = (rand > -5.) & in_karte & (hart == 0) & ~nass[i0:i1, j0:j1]
++                if j == 0 and np.allclose(c[0], (p.x, p.y), atol=1e-6, rtol=0.):
++                    wo &= lauf > 0.
++                wo &= ((art < 5) | (art >= 16)) | ((art == 8) & (bit > alt))
++                A[wo] = (8 << 8) | (bit[wo] << 16) | (wasser[wo] << 24)
++                o.ohne_baum[i0:i1, j0:j1] |= wo & (rand > 0.)
++
++
++def in_feldkarte(o, L, nass=None):
+     """Die Baender als Art 6 in die Feldkarte (2,5 m) eintragen. Rueckgabe: Karte, Maske."""
+     p = o.D / 'wasserfall.json'
+@@ -279,4 +345,6 @@ def in_feldkarte(o, L):
+         m[i0:i1, j0:j1] |= (rand > 0) & (s <= 1.04)
+         ohne[i0:i1, j0:j1] |= rand > -6.
++    if nass is not None:
++        bachbett(o, A, F, nass)
+     o.notiz['wasserfaelle'] = [dict(name=f['name'], hoehe=round(f['fall'], 1), breite=round(f['breite'], 1)) for f in F][:20]
+     print('Wasserfaelle', len(F), [(f['name'], round(f['fall']), round(f['breite'], 1)) for f in F][:8], flush=True)
+diff --git a/a231r/programm/welt/welt3.isph b/a231r/programm/welt/welt3.isph
+index 7340d31..9be543d 100644
+--- a/a231r/programm/welt/welt3.isph
++++ b/a231r/programm/welt/welt3.isph
+@@ -132,5 +132,5 @@ static float feldzeilen(const uniform Welt &w,V3 p,float foot,V3 &al,V3 &n){
+   if(w.akn<=0) return 0.f; float u=(p.x-w.ax0)/w.akg,v=(w.ay1-p.y)/w.akg; if(u<1||v<1||u>w.akn-2||v>w.akn-2) return 0.f; int i=(int)u,j=(int)v;
+   #pragma ignore warning(perf)
+-  unsigned int a=w.ak[j*w.akn+i]; int art=(int)((a>>8)&255); if(art==0||art==6||art==7||art>=16) return 0.f; float wi=((int)(a&255))*(PI/255.f),zf=((int)((a>>16)&255))/255.f,st=((int)(a>>24))/255.f; if(art==5) return st; /* Plaetze haben ihr Pflaster (pflastermuster), keine Furchen [M: Kopenhagen, breite schraege Streifen auf dem groessten Platz, 30.12.2026] */
++  unsigned int a=w.ak[j*w.akn+i]; int art=(int)((a>>8)&255); if(art==0||art==6||art==7||art==8||art>=16) return 0.f; float wi=((int)(a&255))*(PI/255.f),zf=((int)((a>>16)&255))/255.f,st=((int)(a>>24))/255.f; if(art==5) return st; /* Plaetze haben ihr Pflaster (pflastermuster), keine Furchen [M: Kopenhagen, breite schraege Streifen auf dem groessten Platz, 30.12.2026] */
+   float c=cos(wi),s=sin(wi); float q=-p.x*s+p.y*c+zf*40.f,l=p.x*c+p.y*s; float wa=(kach2(w.n2,w.n2n,p.x/900.f,p.y/900.f)-.5f)*5.f; q+=wa;
+   if(art==1){ float bahn=18.f+floor(zf*3.f)*3.f; float f1=(1.f-ss(.5f,2.6f,foot))*st; if(f1>0){ float x=q/bahn; float e=(.32f+foot*.35f)/bahn; float g=max(zeile(x-.95f/bahn,.55f/bahn,e),zeile(x+.95f/bahn,.55f/bahn,e)); al=al*(1.f-.27f*g*f1)+v3(.0058f,.0036f,.0024f)*(g*f1); /* Spuren im gruenen Korn sind dunkler und nur etwas brauner; mit mehr Rot waren es orange Striche [M: Pienza, 30.12.2026] */ } float f2=(1.f-ss(1.2f,5.f,foot))*st; float b=kach2(w.n2,w.n2n,q/3.f*.0625f+.5f*floor(q/3.f)*.37f,l/2600.f); al=al*(1.f+(b-.5f)*.20f*f2); }
+@@ -156,4 +156,30 @@ static float fallgischt(const uniform Welt &w,V3 p,float foot){
+   if(st<=0.f) return 0.f; float nah=sat(st*(1.f/.569f)); float n1=kach2(w.n2,w.n2n,p.x*(1.f/(16.f*2.6f))+w.zeit*.02f,p.y*(1.f/(16.f*2.6f))),n2=foot<1.5f?kach2(w.n2,w.n2n,p.x*(1.f/(16.f*.55f))+.37f,p.y*(1.f/(16.f*.55f))-w.zeit*.05f):.5f; float fl=ss(.95f-nah,1.25f-nah,.62f*n1+.38f*n2+.18f);
+   return fl*ss(-3.f,2.f,d)*ss(0.f,.10f,st)*.92f; }
++// Kiesbett eines kartierten Bachs: zwei vorzeichenbehaftete Abstaende, kein Pegel im groben Wasserraster.
++static float bachbett(const uniform Welt &w,V3 p,float foot,V3 &al){
++  if(w.akn<=0) return 0.f;
++  float u=(p.x-w.ax0)/w.akg-.5f,v=(w.ay1-p.y)/w.akg-.5f;
++  if(u<2||v<2||u>w.akn-4||v>w.akn-4) return 0.f;
++  int i=(int)u,j=(int)v; float f=u-i,e=v-j,rand=0.f,innen=0.f;
++  for(uniform int k=0;k<4;k++){
++    int x=i+(k&1),y=j+(k>>1);
++    #pragma ignore warning(perf)
++    unsigned int a=w.ak[y*w.akn+x];
++    float g=((k&1)?f:1.f-f)*((k>>1)?e:1.f-e);
++    if(((a>>8)&255)==8){
++      rand+=g*((int)((a>>16)&255)-128)*.1f;
++      innen+=g*((int)(a>>24)-128)*.1f;
++    } else { rand-=g*5.f; innen-=g*5.f; }
++  }
++  float breite=max(.25f,.5f*foot);
++  float bett=ss(-breite,breite,rand);
++  if(bett>0.f){
++    float korn=kach3(w.n3,w.n3n,p*(1.f/.45f));
++    V3 kies=v3(.33f,.31f,.27f)*mixf(.82f,1.18f,korn);
++    V3 wasser=v3(.066f,.100f,.104f)*mixf(.91f,1.09f,korn);
++    al=mix3(al,mix3(kies,wasser,ss(-breite,breite,innen)),bett);
++  }
++  return bett;
++}
+ // Pflaster eines Platzes: ruhige Felder von 5 bis 9 m mit schmalen Baendern dazwischen, ausgerichtet an den Haeusern ringsum (Feldkarte, Art 5; regeln/plaetze.py). Vorher lag dort eine Wolkenfarbe wie auf Sand [M: Kopenhagen, 30.12.2026, der groesste Platz sah aus wie ein Acker]
+ static float pflastermuster(const uniform Welt &w,V3 p,float foot){
+@@ -339,4 +365,5 @@ export void bild(uniform float aus[],uniform float tiefe[],uniform int W,uniform
+             float durch_=0.f,lv_=(1.f-ss(.10f*g,.9f*g+1.f+hb,hs-p.z-max(0.f,dk_)))*wsch; if(!baumfeld&&lit>.02f&&t<w.baumweit*1.3f) lit*=baumschatten(w,p+n*.25f,q3,-1); /* wo die Kronen als Flaeche gezeichnet sind, liegt der Punkt mitten in den gesetzten Kronen darunter: Er steht nicht in ihrem Schatten [M: Arenal, dunkle Flecken am Fuss des Kegels, 30.12.] */
+             dach*=1.f-ss(.12f,.42f,was); /* am Wasser steht kein Baum mehr (regeln/ort.py, frei): Ohne ihn lag dort ein schwarzer Fleck wie Oel [M: Bora Bora, Damm, 30.12.2026] */ if(foot<.6f) dach*=mixf(1.f,.55f,(1.f-ss(.15f,.6f,foot))*lit); /* von nahem werfen die gezeichneten Kronen ihren Schatten selbst; wo die Sonne durchkommt, ist es nicht dunkel */ if(dach>0&&sn<.5f&&K_!=5){ if(w.eig[7]>0){ float ub_=foot<2.f?kach3(w.n3,w.n3n,v3(p.x/3.1f,p.y/3.1f,.37f)):.5f,uc_=foot<.7f?kach3(w.n3,w.n3n,v3(p.x/.83f+.4f,p.y/.83f,.71f)):.5f; float un_=mixf(.45f,1.f,w.x[3]); svf*=1.f-mixf(.62f,.46f,un_)*dach; al=mix3(al,mix3(v3(.052f,.050f,.031f),v3(.036f,.058f,.021f),un_)*(.42f+.70f*ub_+.46f*uc_),.72f*dach); durch_=.055f*dach; float lu_=dach*ss(.35f,1.6f,foot); if(lu_>0){ lit=mixf(lit,max(lit,.36f*lv_),lu_); svf=mixf(svf,max(svf,.62f),lu_); al=mix3(al,kronengrund(w,al_roh,p),lu_); } } /* Wer den Boden zwischen den Baeumen von oben sieht, sieht ihn durch eine Luecke, und durch dieselbe Luecke scheint der Himmel; dazu gruenes Licht durch die Blaetter. Im feuchten Wald waechst dort Gestruepp, kein schwarzes Loch [M: Railay, 60 m ueber dem Wald, 30.12.2026] */ else { svf*=1.f-.74f*dach; al=mix3(al,v3(.050f,.052f,.030f),.62f*dach); } } /* unter dem Kronendach: wenig Himmel, Laub und Erde; der Satellit hat dort die Kronen gemessen, nicht den Boden [M: White Mountains, Luecken im Wald 0,25-mal so hell wie die Kronen] */
++            feld_=max(feld_,bachbett(w,p,foot,al));
+             { float wf_=fallwasser(w,p,foot,al); if(wf_>0){ n=nrm(mix3(n,v3(0,0,1.f),.35f*wf_)); svf=mixf(svf,max(svf,.80f),wf_); glanz*=1.f-wf_; } } /* aufgeschaeumtes Wasser streut das Licht nach allen Seiten */
+             if(w.nk>0&&lit>.02f&&t<12000.f){ float th; int ih; V3 js=sonnenstrahl(S,(float)px,(float)py,s,spp,saat); if(haeuser(w,p+n*.3f+v3(0,0,.1f),js,1200.f,true,th,ih)) lit=0; }
