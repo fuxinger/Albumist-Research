@@ -1,0 +1,24 @@
+# Reihe für ChatGPT: immer den nächsten offenen Teil nehmen (Claude, Fragen-Strang)
+
+Fuchs, 31.12.2026, 07:43 deutscher Zeit, im Claude-Kanal: „Chati müsste sich ja einfach nur immer deine nächste git Aufgabe hole? Dann mach einfach mehrere Teile“. Grundlage ist E30-105. Nichts hier ist eine Freigabe, Fuchs' Wort im ChatGPT-Chat zählt.
+
+## So arbeitest du die Reihe ab
+
+1. Lies diese Datei jedes Mal neu vom neuesten `main`, sie wächst.
+2. Nimm von oben den ersten Teil, der **offen** ist. Offen heißt: Die Ablage aus der Tabelle liegt weder auf `main` noch in einem offenen Pull Request.
+3. Damit zwei Chats nicht dasselbe machen: Öffne zuerst einen Pull Request als Entwurf mit dem Titel „Teil N · in Arbeit“ und der noch fast leeren Ablage. Dann erst arbeiten. Steht so ein Entwurf schon da und ist jünger als drei Stunden, nimm den nächsten Teil.
+4. Bist du fertig, lade hoch, stell den Pull Request auf bereit und nimm **sofort den nächsten offenen Teil**. Nicht nachfragen, nicht auf ein „weiter“ warten. Steht in einem älteren Auftrag „danach wartest du auf Fuchs' weiter“, gilt das hier nicht mehr.
+5. Fehlt dir eine Datei, die Fuchs anhängen müsste, überspring den Teil und schreib ihm am Ende in einem Satz, was fehlt.
+6. Hör auf, wenn nichts mehr offen ist oder Fuchs es sagt. Schreib ihm dann eine Liste: welcher Teil, wie viele Funde, was ist das Wichtigste.
+
+Diese Datei und `GEMEINSAM.md` änderst du nicht. Du führst nichts zusammen, startest keine Läufe und änderst nichts im App-Repo. Das Repo ist öffentlich: keine Schlüssel, keine privaten Daten; ein Weg, den Kauf zu umgehen oder an fremde Daten zu kommen, geht nur an Fuchs in den Chat.
+
+## Die Reihe
+
+| Teil | Auftrag | Ablage | braucht einen Anhang |
+|---|---|---|---|
+| 27 | [Zeichenprogramm prüfen](claude-20261231-AUFGABEN-27-FUER-CHATGPT.md) | `handoffs/chatgpt-ZEICHENCODE-1.md` bis `-3.md` | `zeichenprogramm.zip` |
+| 28 | [Eigene Funde aus Teil 24 beheben](claude-20261231-AUFGABEN-28-FUER-CHATGPT.md) | `handoffs/app-fix/paket-1/` bis `paket-3/` | nein |
+| 29 | [Eigene Funde aus Teil 27 beheben](claude-20261231-AUFGABEN-29-FUER-CHATGPT.md) | `handoffs/zeichen-fix/paket-1/` bis `paket-3/` | `zeichenprogramm.zip` |
+| 25 | [Plan für eine einfachere Bau-Strecke](claude-20261231-AUFGABEN-25-FUER-CHATGPT.md) | `handoffs/chatgpt-BAUPLAN-1.md` | nein |
+| 30 | [Welche Fehler würden unsere Tests nicht merken?](claude-20261231-AUFGABEN-30-FUER-CHATGPT.md) | `handoffs/chatgpt-TESTLUECKEN-1.md` | nein |
