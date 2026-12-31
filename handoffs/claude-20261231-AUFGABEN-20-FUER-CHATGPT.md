@@ -41,10 +41,20 @@ Leitfragen: Was hängt, wenn GitHub keinen Mac gibt, einen Lauf doppelt meldet o
 - Datei und Zeile, dann der Ablauf Schritt für Schritt: welches Ereignis, welcher Job, welcher Wert, welches Ergebnis. Dazu, was herauskommen müsste.
 - **Wie kommt es im echten Leben dazu?** Schreib „jede Woche“, „ein paarmal im Jahr“ oder „nur, wenn drei seltene Dinge zusammentreffen“, mit Begründung. Das ist wichtiger als die Schwere.
 - Prüfe jeden Fund noch einmal gegen die Stelle, die ihn auffangen könnte: ein späterer Job, ein Test unter `.github/scripts/tests`, ein Absatz in `docs/TESTFLIGHT.md`. Ordne ihn dann ein: **bestätigt**, **schon abgefangen**, **so gewollt** oder **unklar**. Abgefangenes und Gewolltes kommt nur als eine Zeile ans Ende.
-- Höchstens zwölf bestätigte Funde je Teil, die schwersten zuerst. Findest du nichts Schweres, schreib das genau so. Kein Stil, keine Umbenennungen, keine Umbauten ohne Fehler.
+- Höchstens zwölf bestätigte Funde je Teil, die schwersten zuerst. Findest du nichts Schweres, schreib das genau so. Kein Stil, keine Umbenennungen; Umbauten ohne Fehler gehören in „Dein Urteil“ am Ende von Teil 3.
 - Nenne am Ende die Dateien, die du nicht ganz gelesen hast.
 
 **Vergleich mit den Besten** (nur in Teil 3, höchstens eine Seite): Nenne bis zu fünf Dinge, die sehr gute, öffentlich beschriebene Bau-Strecken für iPhone-Apps oder große Projekte anders machen, jedes mit Link zur Quelle, und ob es sich für uns lohnt. Unsere Grenzen: kostenlose GitHub-Macs, höchstens fünf zugleich, ein Entwickler, keine bezahlten Dienste.
+
+**Dein Urteil** (am Ende von Teil 3; Fuchs, 31.12., 03:26: er soll auch sagen, was er davon hält und was er verbessern würde). Ehrlich, ohne Höflichkeit:
+
+1. Dein Urteil in fünf Sätzen, mit Schulnote und dem, woran du sie festmachst.
+2. Was ist richtig gut und soll genau so bleiben?
+3. Was ist zu kompliziert oder überflüssig? Was würdest du weglassen, und welche Prüfung geht dabei verloren?
+4. Was würdest du verbessern? Höchstens zehn Punkte, der größte Nutzen zuerst, je mit Aufwand (Stunden, Tage) und Risiko. Hier darfst du auch Umbauten vorschlagen.
+5. Wie würdest du sie bauen, wenn du heute neu anfangen würdest, mit denselben Grenzen?
+
+Trenne dabei Belegtes von Meinung.
 
 ## Schon bekannt, bitte nicht noch einmal melden
 
