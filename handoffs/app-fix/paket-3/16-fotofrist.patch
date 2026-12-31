@@ -1,0 +1,74 @@
+diff --git a/App/Albumist/Platform/VisionAnalyzer.swift b/App/Albumist/Platform/VisionAnalyzer.swift
+index 45ca6f8..8fdf3cd 100644
+--- a/App/Albumist/Platform/VisionAnalyzer.swift
++++ b/App/Albumist/Platform/VisionAnalyzer.swift
+@@ -171,5 +171,5 @@ enum ImageLoader {
+         // preview of a photo Photos has not made thumbnails for yet (every photo the simulator's demo library had just created).
+         return try await load(asset, manager: PHImageManager.default(), target: PreviewCache.size,
+-                              options: fromOriginal(allowNetwork: false), waitsForFinal: true, stat: "local original")
++                              options: fromOriginal(allowNetwork: false), waitsForFinal: true, stat: "local original", localFallback: true)
+     }
+ 
+@@ -187,5 +187,5 @@ enum ImageLoader {
+     /// download, is cancelled with it instead of running on).
+     private static func load(_ asset: PHAsset, manager: PHImageManager, target: CGSize, options: PHImageRequestOptions,
+-                             waitsForFinal: Bool, stat: String) async throws -> LoadedImage? {
++                             waitsForFinal: Bool, stat: String, localFallback: Bool = false) async throws -> LoadedImage? {
+         let request = ImageRequest(manager: manager)
+         return try await withTaskCancellationHandler {
+@@ -218,5 +218,5 @@ enum ImageLoader {
+                 let limit: Double = options.isNetworkAccessAllowed ? 180 : 30
+                 DispatchQueue.global(qos: .utility).asyncAfter(deadline: .now() + limit) {
+-                    if request.timeOut() { ImageLoadStats.note("\(stat) timed out") }
++                    if request.timeOut(localFallback: localFallback) { ImageLoadStats.note("\(stat) timed out") }
+                 }
+             }
+@@ -288,7 +288,7 @@ private final class ImageRequest: @unchecked Sendable {
+     }
+ 
+-    /// Gives up on a request PhotoKit never answered: resumes with no image and cancels it in
++    /// Gives up on a request PhotoKit never answered: resumes the caller and cancels it in
+     /// PhotoKit. True if the request was still waiting.
+-    func timeOut() -> Bool {
++    func timeOut(localFallback: Bool) -> Bool {
+         lock.lock()
+         let pending = continuation
+@@ -298,5 +298,9 @@ private final class ImageRequest: @unchecked Sendable {
+         guard let pending else { return false }
+         if let id { manager.cancelImageRequest(id) }
+-        pending.resume(returning: nil)
++        if let error = PhotosNotResponding.forImageTimeout(localFallback: localFallback) {
++            pending.resume(throwing: error)
++        } else {
++            pending.resume(returning: nil)
++        }
+         return true
+     }
+diff --git a/Sources/AlbumistCore/Analysis/PhotosDeadline.swift b/Sources/AlbumistCore/Analysis/PhotosDeadline.swift
+index 8e3f206..d8a9dd7 100644
+--- a/Sources/AlbumistCore/Analysis/PhotosDeadline.swift
++++ b/Sources/AlbumistCore/Analysis/PhotosDeadline.swift
+@@ -10,4 +10,8 @@ import Foundation
+ ///   an interrupted plan settle it from what the library shows later.
+ public struct PhotosNotResponding: Error, Sendable, Equatable {
++    public static func forImageTimeout(localFallback: Bool) -> Self? {
++        localFallback ? Self(lane: .image, what: "local original", notSent: false) : nil
++    }
++
+     public var lane: PhotosDeadline.Lane
+     /// The call, for the diagnostic report ("createAlbum", "fetchAssets").
+diff --git a/Tests/AlbumistCoreTests/PhotosDeadlineTests.swift b/Tests/AlbumistCoreTests/PhotosDeadlineTests.swift
+index 5f49b52..d0392f8 100644
+--- a/Tests/AlbumistCoreTests/PhotosDeadlineTests.swift
++++ b/Tests/AlbumistCoreTests/PhotosDeadlineTests.swift
+@@ -8,4 +8,10 @@ import AlbumistTestSupport
+ @Suite("Bounded waits for Photos", .timeLimit(.minutes(15)))
+ struct PhotosDeadlineTests {
++    @Test func aSilentLocalFallbackIsNotAFileFailure() {
++        let error = PhotosNotResponding.forImageTimeout(localFallback: true)
++        #expect(error == PhotosNotResponding(lane: .image, what: "local original", notSent: false))
++        #expect(PhotosNotResponding.forImageTimeout(localFallback: false) == nil)
++    }
++
+     /// How long a call may wait for a thread before it counts as not answering. The app gives
+     /// 60 s (`PhotosDeadline.notBegunGrace`); in the full parallel test run Swift's shared pool

@@ -1,0 +1,53 @@
+diff --git a/Sources/AlbumistEngine/AnalysisPipeline.swift b/Sources/AlbumistEngine/AnalysisPipeline.swift
+index 03ad69f..bb7ac7d 100644
+--- a/Sources/AlbumistEngine/AnalysisPipeline.swift
++++ b/Sources/AlbumistEngine/AnalysisPipeline.swift
+@@ -2493,7 +2493,11 @@ public actor AnalysisPipeline {
+         let candidates = due.filter { done[$0.id]?.comesLast != true } + due.filter { done[$0.id]?.comesLast == true }
+             .sorted { (done[$0.id]?.lastAttempt ?? .distantPast) < (done[$1.id]?.lastAttempt ?? .distantPast) }
+-        // They are read later, as the sheet "Analyse" says in every run and not only in the first one, while originals may be loaded (Z800).
++        // Missing originals stay visible between runs even without permission to download them.
+         let mayLoad = settings.privacy.allowNetworkForAnalysis
+-        var late = mayLoad ? Set(needing.lazy.map(\.id).filter { done[$0]?.isReadLater == true }) : []
++        func waiting(_ item: TextResult) -> Bool { mayLoad ? item.isReadLater : item.waitingForOriginal }
++        var late = Set(needing.lazy.map(\.id).filter { id in
++            guard let item = done[id] else { return false }
++            return waiting(item)
++        })
+         // Of those last ones, how many in a row brought no text today either; and how long this run waited in a row for originals that did
+         // not come. Then what needs its original waits for the next run, and what is new is read from its preview (Z800: in a Wi-Fi that
+@@ -2630,6 +2634,4 @@ public actor AnalysisPipeline {
+                     } else {
+                         result.waitingForOriginal = true
+-                        // Said once where originals may not be loaded; the others are counted below.
+-                        if !mayLoad { outcome.waiting += 1 }
+                     }
+                 case .failure(let error):
+@@ -2680,5 +2682,5 @@ public actor AnalysisPipeline {
+                 if previous?.comesLast == true { lateMisses = result.comesLast ? lateMisses + 1 : 0 }
+                 if allowNetwork { waitedInVain = result.readsOriginal ? 0 : waitedInVain + now().timeIntervalSince(askedAt) }
+-                if !result.isReadLater { late.remove(asset.id) } else if mayLoad { late.insert(asset.id) }
++                if !waiting(result) { late.remove(asset.id) } else { late.insert(asset.id) }
+                 try await store.saveResult(result, kind: "text", asset: asset.id, version: Self.textVersion)
+                 counted()
+diff --git a/Tests/AlbumistEngineTests/PipelineTests.swift b/Tests/AlbumistEngineTests/PipelineTests.swift
+index 2a26c45..8e90757 100644
+--- a/Tests/AlbumistEngineTests/PipelineTests.swift
++++ b/Tests/AlbumistEngineTests/PipelineTests.swift
+@@ -10,4 +10,16 @@ import AlbumistTestSupport
+ @Suite("Analysis pipeline")
+ struct PipelineTests {
++    @Test func aSecondPassWithoutPermissionKeepsTheMissingOriginalVisible() async throws {
++        let s = try setup()
++        #expect(try await s.pipeline.run().textWaitingForOriginal == 1)
++        let before = s.analyzer.counts.withLock { $0.text }
++        #expect(try await s.pipeline.run().textWaitingForOriginal == 1)
++        #expect(s.analyzer.counts.withLock { $0.text } == before)
++        var settings = await s.pipeline.settings
++        settings.privacy.allowNetworkForAnalysis = true
++        await s.pipeline.update(settings: settings)
++        #expect(try await s.pipeline.run(mode: .refinement).textWaitingForOriginal == 0)
++    }
++
+     static let map: OfflineWorldMap = try! WorldMapResource.load()
+ 

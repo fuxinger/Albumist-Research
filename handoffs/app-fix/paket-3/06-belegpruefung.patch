@@ -1,0 +1,122 @@
+diff --git a/App/Albumist/Platform/Purchases.swift b/App/Albumist/Platform/Purchases.swift
+index ef0aa6a..7f509cc 100644
+--- a/App/Albumist/Platform/Purchases.swift
++++ b/App/Albumist/Platform/Purchases.swift
+@@ -636,13 +636,24 @@ final class Purchases {
+     /// The list is read first: a paying user is unlocked without waiting for the latest transaction.
+     func refreshEntitlements(mayLock: Bool = true) async {
+         guard !staysAwayFromStoreKit else { return }
+-        guard mayLock else { return await mergeList(mayLock: false) }
+-        await mergeList(mayLock: false)
+-        known.saw(latest: await latestEntitlement(), unlockProductID: productID)
+-        await mergeList(mayLock: true)
++        if mayLock {
++            _ = await checkEntitlements()
++        } else {
++            await mergeList(mayLock: false)
++        }
++    }
++
++    /// Keep the reason local to this read, even when a foreground check runs alongside it.
++    private func checkEntitlements() async -> Bool {
++        let first = await mergeList(mayLock: false)
++        let latest = await latestEntitlement()
++        known.saw(latest: latest, unlockProductID: productID)
++        let second = await mergeList(mayLock: true)
++        return PurchaseRules.verificationFailed(in: first + second + [latest].compactMap { $0 }, productID: productID)
+     }
+ 
+-    private func mergeList(mayLock: Bool) async {
++    @discardableResult
++    private func mergeList(mayLock: Bool) async -> [PurchaseRules.Entitlement] {
+         let listed = await listedEntitlements()
+         // From now on a locked purchase is known as locked (`purchaseState`, KAUF-02): the gates may show the sheet.
+         hasReadEntitlements = true
+@@ -652,6 +663,7 @@ final class Purchases {
+         } else if merged {
+             isUnlocked = true
+         }
++        return listed
+     }
+ 
+     private func listedEntitlements() async -> [PurchaseRules.Entitlement] {
+@@ -722,7 +734,7 @@ final class Purchases {
+                 // Never unlock on an unverified receipt, but close the transaction so
+                 // it does not come back on every launch.
+                 Self.finishLater(transaction)
+-                lastError = String(localized: "Der Kauf konnte nicht bestätigt werden. Tippe auf „Kauf wiederherstellen“ oder versuche es später noch einmal.")
++                lastError = Self.verificationMessage
+             }
+         case .pending:
+             lastError = String(localized: "Der Kauf muss noch bestätigt werden, zum Beispiel über eine Kaufanfrage in der Familienfreigabe. Danach schaltet sich Albumist von selbst frei.")
+@@ -766,6 +778,10 @@ final class Purchases {
+         lastError = error.localizedDescription
+     }
+ 
++    private static var verificationMessage: String {
++        String(localized: "Der Kauf konnte nicht bestätigt werden. Tippe auf „Kauf wiederherstellen“ oder versuche es später noch einmal.")
++    }
++
+     private static var offlineMessage: String {
+         String(localized: "Keine Verbindung zum App Store. Bitte prüfe deine Internetverbindung und versuche es noch einmal.")
+     }
+@@ -773,7 +789,7 @@ final class Purchases {
+     /// "Kauf wiederherstellen": also on a second device or after a new install. StoreKit
+     /// usually knows the purchase without it; the sync asks the App Store when it does not.
+     func restore() async {
+-        guard !isPurchasing else { return }
++        guard !isPurchasing, !staysAwayFromStoreKit else { return }
+         let mine = beginAttempt(restoring: true)
+         defer { endAttempt(mine) }
+         // Asks afresh (KAUF-01): a refund Apple took back unlocks now, one still in force is StoreKit's latest
+@@ -781,11 +797,13 @@ final class Purchases {
+         known.forgetRevoked()
+         var syncError: (any Error)?
+         do { try await AppStore.sync() } catch { syncError = error }
+-        await refreshEntitlements()
++        let needsVerification = await checkEntitlements()
+         if isUnlocked {
+             lastError = nil
+         } else if let syncError {
+             handle(syncError)
++        } else if needsVerification {
++            lastError = Self.verificationMessage
+         } else {
+             // Without a word the button would seem to do nothing.
+             lastError = String(localized: "Kein Kauf gefunden. Wenn du die Vollversion mit einem anderen Apple Account gekauft hast, melde dich damit im App Store an.")
+diff --git a/Sources/AlbumistCore/Planning/PurchaseRules.swift b/Sources/AlbumistCore/Planning/PurchaseRules.swift
+index b652817..3cb2ddb 100644
+--- a/Sources/AlbumistCore/Planning/PurchaseRules.swift
++++ b/Sources/AlbumistCore/Planning/PurchaseRules.swift
+@@ -136,6 +136,11 @@ public enum PurchaseRules {
+         hasRead && albumsReady && filmsReady
+     }
+ 
++    /// Only for a restore that did not unlock. A receipt we could not check is different from no receipt.
++    public static func verificationFailed(in results: [Entitlement], productID: String) -> Bool {
++        results.contains { $0.productID == productID && !$0.isVerified }
++    }
++
+     /// What the unlock button shows (plugin review W7). Without a price from the App Store the
+     /// button cannot buy anything: it says "Preis wird geladen …" and cannot be tapped, instead
+     /// of "Freischalten" followed by "Der Kauf ist gerade nicht verfügbar" (App Review 2.1).
+diff --git a/Tests/AlbumistCoreTests/PurchaseRulesTests.swift b/Tests/AlbumistCoreTests/PurchaseRulesTests.swift
+index 051d174..e8fda2d 100644
+--- a/Tests/AlbumistCoreTests/PurchaseRulesTests.swift
++++ b/Tests/AlbumistCoreTests/PurchaseRulesTests.swift
+@@ -83,6 +83,15 @@ struct PurchaseRulesTests {
+         #expect(!PurchaseRules.canShowCounts(hasRead: false, albumsReady: true, filmsReady: true))
+     }
+ 
++    @Test func aReceiptThatCannotBeCheckedDoesNotMeanNoPurchase() {
++        let unverified = PurchaseRules.Entitlement(productID: unlock, isVerified: false)
++        let other = PurchaseRules.Entitlement(productID: "other", isVerified: false)
++        #expect(!PurchaseRules.isUnlocked(by: [unverified], productID: unlock))
++        #expect(PurchaseRules.verificationFailed(in: [unverified], productID: unlock))
++        #expect(!PurchaseRules.verificationFailed(in: [other], productID: unlock))
++        #expect(!PurchaseRules.verificationFailed(in: [], productID: unlock))
++    }
++
+     // MARK: Limit
+ 
+     @Test func exactlyAtTheLimitIsAllowedOneMoreIsNot() {

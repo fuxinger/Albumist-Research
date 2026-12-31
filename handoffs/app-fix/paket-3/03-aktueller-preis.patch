@@ -1,0 +1,123 @@
+diff --git a/App/Albumist/Platform/Purchases.swift b/App/Albumist/Platform/Purchases.swift
+index 9cef3cc..2d39fdb 100644
+--- a/App/Albumist/Platform/Purchases.swift
++++ b/App/Albumist/Platform/Purchases.swift
+@@ -70,7 +70,8 @@ final class Purchases {
+     /// Whether StoreKit's list of entitlements was read once since launch (`PurchaseState`, KAUF-02): before that
+     /// every buyer looks locked.
+     private(set) var hasReadEntitlements = false
+-    private(set) var product: Product?
++    private var offer = PurchaseRules.Offer<Product>()
++    var product: Product? { offer.value }
+     /// The price the purchase button shows, from StoreKit (`product.displayPrice`); in a UI run
+     /// with `-AlbumistUITestPrice` that price instead (`UITestSupport.price`, U-06).
+     var displayPrice: String? { UITestSupport.price ?? product?.displayPrice }
+@@ -568,8 +569,11 @@ final class Purchases {
+     /// a start without network does not leave the button without a price for good.
+     func loadProduct() async {
+         guard !staysAwayFromStoreKit else { return }
++        let request = offer.beginLoad()
+         do {
+-            if let loaded = try await Product.products(for: [productID]).first { product = loaded }
++            if let loaded = try await Product.products(for: [productID]).first {
++                offer.receive(loaded, for: request)
++            }
+         } catch {
+             // Offline or App Store not reachable: tried again when the unlock is shown.
+         }
+@@ -583,6 +587,7 @@ final class Purchases {
+     /// offline when a price button appears, it says the price once the App Store answers. For the
+     /// views that show it in a `.task` (the purchase button, the unlock card of a plan).
+     func loadPriceUntilShown() async {
++        if product != nil { await loadProduct() }
+         var attempt = 0
+         while displayPrice == nil, !Task.isCancelled {
+             await loadProductIfNeeded()
+diff --git a/App/Albumist/Views/UnlockButton.swift b/App/Albumist/Views/UnlockButton.swift
+index 8697fe1..92904ae 100644
+--- a/App/Albumist/Views/UnlockButton.swift
++++ b/App/Albumist/Views/UnlockButton.swift
+@@ -26,6 +26,7 @@ struct UnlockButton: View {
+ 
+     @ViewBuilder
+     private var button: some View {
++        let shownPrice = purchases.displayPrice
+         let state = PurchaseRules.unlockButton(hasPrice: purchases.displayPrice != nil, isPurchasing: purchases.isPurchasing,
+                                                waitedForPrice: waitedForPrice ? Double(PurchaseRules.priceWaitLimit) : 0)
+         Button {
+@@ -34,7 +35,10 @@ struct UnlockButton: View {
+                 waitedForPrice = false
+                 Task { await purchases.loadProduct() }
+             } else {
+-                Task { await purchases.purchase() }
++                Task {
++                    guard let shownPrice, purchases.displayPrice == shownPrice else { return }
++                    await purchases.purchase()
++                }
+             }
+         } label: {
+             switch state {
+diff --git a/Sources/AlbumistCore/Planning/PurchaseRules.swift b/Sources/AlbumistCore/Planning/PurchaseRules.swift
+index b592ff0..ca30011 100644
+--- a/Sources/AlbumistCore/Planning/PurchaseRules.swift
++++ b/Sources/AlbumistCore/Planning/PurchaseRules.swift
+@@ -114,6 +114,24 @@ public enum PurchaseRules {
+         event == pending
+     }
+ 
++    /// A price is valid only for the latest request. Never sell the old offer while loading a new one.
++    public struct Offer<Value: Sendable>: Sendable {
++        public private(set) var value: Value?
++        private var request = 0
++
++        public init() {}
++
++        public mutating func beginLoad() -> Int {
++            request &+= 1
++            value = nil
++            return request
++        }
++
++        public mutating func receive(_ value: Value, for number: Int) {
++            if number == request { self.value = value }
++        }
++    }
++
+     /// What the unlock button shows (plugin review W7). Without a price from the App Store the
+     /// button cannot buy anything: it says "Preis wird geladen …" and cannot be tapped, instead
+     /// of "Freischalten" followed by "Der Kauf ist gerade nicht verfügbar" (App Review 2.1).
+diff --git a/Tests/AlbumistCoreTests/PurchasePriceSourceTests.swift b/Tests/AlbumistCoreTests/PurchasePriceSourceTests.swift
+index 6c9b5b4..ca6483b 100644
+--- a/Tests/AlbumistCoreTests/PurchasePriceSourceTests.swift
++++ b/Tests/AlbumistCoreTests/PurchasePriceSourceTests.swift
+@@ -52,6 +52,7 @@ struct PurchasePriceSourceTests {
+         #expect(try Self.code("App/Albumist/Views/UnlockButton.swift").contains(".task { await purchases.loadPriceUntilShown() }"))
+         let purchases = AppSource.code(try AppSource.read("App/Albumist/Platform/Purchases.swift"))
+         let loop = try #require(AppSource.body(of: "func loadPriceUntilShown() async", in: purchases))
++        #expect(loop.contains("if product != nil { await loadProduct() }"), "Reopen with a cached product must refresh the price")
+         #expect(loop.contains("PurchaseRules.priceRetryDelay(attempt: attempt)"), "\(loop)")
+         let tests = try Self.code("App/AlbumistUITests/AlbumistLockedUITests.swift")
+         #expect(tests.contains("let says = \"Freischalten · \\(Self.price)\""))
+diff --git a/Tests/AlbumistCoreTests/PurchaseRulesTests.swift b/Tests/AlbumistCoreTests/PurchaseRulesTests.swift
+index 64dca3a..0aacf72 100644
+--- a/Tests/AlbumistCoreTests/PurchaseRulesTests.swift
++++ b/Tests/AlbumistCoreTests/PurchaseRulesTests.swift
+@@ -52,6 +52,18 @@ struct PurchaseRulesTests {
+         #expect(!PurchaseRules.expirePendingNotice(event: later, pending: nil))
+     }
+ 
++    @Test func reopeningAStoreOfferReplacesTheLaunchPrice() {
++        var offer = PurchaseRules.Offer<String>()
++        let launch = offer.beginLoad()
++        offer.receive("6,99 €", for: launch)
++        #expect(offer.value == "6,99 €")
++        let sheet = offer.beginLoad()
++        #expect(offer.value == nil)
++        offer.receive("9,99 €", for: sheet)
++        offer.receive("6,99 €", for: launch)
++        #expect(offer.value == "9,99 €")
++    }
++
+     // MARK: Limit
+ 
+     @Test func exactlyAtTheLimitIsAllowedOneMoreIsNot() {

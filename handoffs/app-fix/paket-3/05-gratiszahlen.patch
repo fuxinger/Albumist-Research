@@ -1,0 +1,167 @@
+diff --git a/App/Albumist/Platform/Purchases.swift b/App/Albumist/Platform/Purchases.swift
+index 2c8932d..ef0aa6a 100644
+--- a/App/Albumist/Platform/Purchases.swift
++++ b/App/Albumist/Platform/Purchases.swift
+@@ -61,7 +61,7 @@ final class Purchases {
+     /// (unit tests pass a stand-in).
+     private let keychain: LedgerKeychain.Copy?
+     /// Reads the keychain copy and merges it in; `keychainRead()` waits for it.
+-    @ObservationIgnored private var keychainMerge: Task<Void, Never>?
++    private var keychainMerge: Task<Void, Never>?
+     /// False when the stored album count could not be read (damaged, or written by a later version): it is never
+     /// written over (Fable B10, KAUF-04), the keychain copy keeps counting.
+     @ObservationIgnored private var ledgerDefaultsWritable = true
+@@ -108,7 +108,7 @@ final class Purchases {
+     /// This iPhone's mark (`DeviceMark`): nil until it is read, or when it cannot be read (then every slot counts).
+     private(set) var device: String?
+     /// Reads this iPhone's mark and the films' keychain copy and merges it in; `ready()` waits for it.
+-    @ObservationIgnored private var filmsMerge: Task<Void, Never>?
++    private var filmsMerge: Task<Void, Never>?
+     /// The longest `ready()` waits for StoreKit's first answer.
+     @ObservationIgnored var readyTimeLimit: Duration = .seconds(5)
+     /// How each copy of the two counts looked when it was read (BEFUNDE Z210, Z212), for the diagnosis report only: no
+@@ -144,6 +144,7 @@ final class Purchases {
+             keychainMerge = Task { [weak self] in
+                 let saved = await answer()
+                 self?.merge(keychainCopy: saved)
++                self?.keychainMerge = nil
+             }
+         }
+         // The films' copy and this iPhone's mark, the same way: off the main thread, the read queued before any write.
+@@ -153,6 +154,7 @@ final class Purchases {
+                 let mark = await Task.detached(priority: .userInitiated) { deviceMark?() }.value
+                 let saved = await filmAnswer?()
+                 self?.merge(filmsCopy: saved, device: mark)
++                self?.filmsMerge = nil
+             }
+         }
+     }
+@@ -203,6 +205,10 @@ final class Purchases {
+         if ledger != before || saved.value != ledger { saveLedger() }
+     }
+ 
++    var canShowCounts: Bool {
++        PurchaseRules.canShowCounts(hasRead: hasReadEntitlements, albumsReady: keychainMerge == nil, filmsReady: filmsMerge == nil)
++    }
++
+     /// Albums created or extended so far. A completed undo gives its albums back.
+     var albumsUsed: Int { ledger.used }
+ 
+diff --git a/App/Albumist/Resources/Localizable.xcstrings b/App/Albumist/Resources/Localizable.xcstrings
+index 62cb047..1117cba 100644
+--- a/App/Albumist/Resources/Localizable.xcstrings
++++ b/App/Albumist/Resources/Localizable.xcstrings
+@@ -15686,6 +15686,16 @@
+         }
+       }
+     },
++    "Wird geprüft …" : {
++      "localizations" : {
++        "en" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Checking …"
++          }
++        }
++      }
++    },
+     "Kauf läuft" : {
+       "localizations" : {
+         "en" : {
+diff --git a/App/Albumist/Views/SettingsView.swift b/App/Albumist/Views/SettingsView.swift
+index cd11b76..54f4006 100644
+--- a/App/Albumist/Views/SettingsView.swift
++++ b/App/Albumist/Views/SettingsView.swift
+@@ -327,18 +327,22 @@ extension SettingsView {
+                     .disabled(purchases.isPurchasing)
+             } else {
+                 // What is still free without the purchase (E30-21): the films on this iPhone, and the albums.
+-                LabeledContent {
+-                    Text("noch \(purchases.remainingFreeFilms) von \(FreeFilmLedger.limit) kostenlos")
+-                } label: {
+-                    Text("Reisen als Film")
+-                }
+-                .accessibilityIdentifier("settings.freeFilms")
+-                LabeledContent {
+-                    Text("noch \(purchases.remainingFreeAlbums) von \(Purchases.freeAlbumLimit) kostenlos")
+-                } label: {
+-                    Text("Alben")
++                if purchases.canShowCounts {
++                    LabeledContent {
++                        Text("noch \(purchases.remainingFreeFilms) von \(FreeFilmLedger.limit) kostenlos")
++                    } label: {
++                        Text("Reisen als Film")
++                    }
++                    .accessibilityIdentifier("settings.freeFilms")
++                    LabeledContent {
++                        Text("noch \(purchases.remainingFreeAlbums) von \(Purchases.freeAlbumLimit) kostenlos")
++                    } label: {
++                        Text("Alben")
++                    }
++                    .accessibilityIdentifier("settings.freeAlbums")
++                } else {
++                    Text("Wird geprüft …").foregroundStyle(.noteText)
+                 }
+-                .accessibilityIdentifier("settings.freeAlbums")
+                 UnlockButton() // without a price: "Preis wird geladen …", not tappable (W7)
+                     // The line under it began at the words beside the spinner and stayed there once the price had come (A229).
+                     .alignmentGuide(.listRowSeparatorLeading) { $0[.leading] }
+diff --git a/App/AlbumistTests/PurchasesKeychainTests.swift b/App/AlbumistTests/PurchasesKeychainTests.swift
+index 7aafd31..1e9a4f7 100644
+--- a/App/AlbumistTests/PurchasesKeychainTests.swift
++++ b/App/AlbumistTests/PurchasesKeychainTests.swift
+@@ -60,6 +60,18 @@ struct PurchasesKeychainTests {
+         return defaults
+     }
+ 
++    @Test func anEmptyReinstallHasNoFiguresWhileTheSavedCountIsOnItsWay() async {
++        let keychain = Keychain(holding: FreeAlbumLedger(startingWithUsed: 10), slow: true)
++        let purchases = Purchases(defaults: freshDefaults(), keychain: keychain.copy)
++        purchases.assumeEntitlementsRead()
++        #expect(!purchases.canShowCounts)
++        keychain.answer.signal()
++        await purchases.keychainRead()
++        #expect(purchases.canShowCounts)
++        #expect(purchases.remainingFreeAlbums == 0)
++        await keychain.drained()
++    }
++
+     @Test func theKeychainIsReadOffTheMainThread() async {
+         let keychain = Keychain(holding: nil)
+         let purchases = Purchases(defaults: freshDefaults(), keychain: keychain.copy)
+diff --git a/Sources/AlbumistCore/Planning/PurchaseRules.swift b/Sources/AlbumistCore/Planning/PurchaseRules.swift
+index e3f536f..b652817 100644
+--- a/Sources/AlbumistCore/Planning/PurchaseRules.swift
++++ b/Sources/AlbumistCore/Planning/PurchaseRules.swift
+@@ -132,6 +132,10 @@ public enum PurchaseRules {
+         }
+     }
+ 
++    public static func canShowCounts(hasRead: Bool, albumsReady: Bool, filmsReady: Bool) -> Bool {
++        hasRead && albumsReady && filmsReady
++    }
++
+     /// What the unlock button shows (plugin review W7). Without a price from the App Store the
+     /// button cannot buy anything: it says "Preis wird geladen …" and cannot be tapped, instead
+     /// of "Freischalten" followed by "Der Kauf ist gerade nicht verfügbar" (App Review 2.1).
+diff --git a/Tests/AlbumistCoreTests/PurchaseRulesTests.swift b/Tests/AlbumistCoreTests/PurchaseRulesTests.swift
+index ae14ed2..051d174 100644
+--- a/Tests/AlbumistCoreTests/PurchaseRulesTests.swift
++++ b/Tests/AlbumistCoreTests/PurchaseRulesTests.swift
+@@ -73,6 +73,16 @@ struct PurchaseRulesTests {
+         }
+     }
+ 
++    @Test func settingsWaitForBothCountsEvenAfterTheStoreAnswered() {
++        for albums in [false, true] {
++            for films in [false, true] {
++                let ready = PurchaseRules.canShowCounts(hasRead: true, albumsReady: albums, filmsReady: films)
++                #expect(ready == (albums && films))
++            }
++        }
++        #expect(!PurchaseRules.canShowCounts(hasRead: false, albumsReady: true, filmsReady: true))
++    }
++
+     // MARK: Limit
+ 
+     @Test func exactlyAtTheLimitIsAllowedOneMoreIsNot() {

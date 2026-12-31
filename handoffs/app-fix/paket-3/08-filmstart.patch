@@ -1,0 +1,104 @@
+diff --git a/App/Albumist/Map/World/Film/FilmStart.swift b/App/Albumist/Map/World/Film/FilmStart.swift
+index 1b8bf30..c263689 100644
+--- a/App/Albumist/Map/World/Film/FilmStart.swift
++++ b/App/Albumist/Map/World/Film/FilmStart.swift
+@@ -234,7 +234,7 @@ enum FilmStart {
+     @MainActor
+     static func decide(_ request: FilmRequest, purchases: Purchases) async -> Outcome {
+         guard let free = request.free else { return .play(request) }
+-        await purchases.ready()
++        await purchases.ready(forFilm: true)
+         switch purchases.filmDecision(free.trip, in: free.trips) {
+         case .play: return .play(request)
+         case .unlock: return .unlock(request)
+diff --git a/App/Albumist/Platform/Purchases.swift b/App/Albumist/Platform/Purchases.swift
+index 71bbcf4..db03127 100644
+--- a/App/Albumist/Platform/Purchases.swift
++++ b/App/Albumist/Platform/Purchases.swift
+@@ -166,12 +166,10 @@ final class Purchases {
+         await keychainMerge?.value
+     }
+ 
+-    /// Waits until everything a gate needs is known (KAUF-02, N-01, B11): both counts merged with their keychain copies,
+-    /// this iPhone's mark, and StoreKit's list read once, the list at most `readyTimeLimit`. After that a purchase still
+-    /// not read stays `.unknown`, and the gates never show the purchase sheet for it.
+-    func ready() async {
+-        await keychainRead()
+-        await filmsMerge?.value
++    /// Read only the counts the gate needs. The StoreKit time limit stays the same.
++    func ready(forFilm: Bool = false) async {
++        if PurchaseRules.requiredCounts(forFilm: forFilm, purchase: purchaseState).albums { await keychainRead() }
++        if PurchaseRules.requiredCounts(forFilm: forFilm, purchase: purchaseState).films { await filmsMerge?.value }
+         let deadline = ContinuousClock.now.advanced(by: readyTimeLimit)
+         while purchaseState == .unknown, ContinuousClock.now < deadline, !Task.isCancelled {
+             try? await Task.sleep(for: .milliseconds(100))
+diff --git a/App/AlbumistTests/PurchasesFilmsTests.swift b/App/AlbumistTests/PurchasesFilmsTests.swift
+index 6925183..c228353 100644
+--- a/App/AlbumistTests/PurchasesFilmsTests.swift
++++ b/App/AlbumistTests/PurchasesFilmsTests.swift
+@@ -59,6 +59,27 @@ struct PurchasesFilmsTests {
+         return purchases
+     }
+ 
++    @Test func aPaidFilmDoesNotWaitForAnUnrelatedAlbumRead() async {
++        let albums = PurchasesKeychainTests.Keychain(holding: nil, slow: true)
++        let purchases = Purchases(defaults: freshDefaults(), keychain: albums.copy)
++        purchases.entitlementsReader = { [PurchaseRules.Entitlement(productID: Purchases.unlockProductID, transactionID: 8)] }
++        await purchases.refreshEntitlements()
++        let trip = Self.trip("rom")
++        let play = Task {
++            await purchases.ready(forFilm: true)
++            return purchases.filmDecision(trip, in: FilmTrips([trip]))
++        }
++        let check = Task {
++            let decision = await play.value
++            return decision == .play(claims: false) && !purchases.canShowCounts
++        }
++        await purchases.copiesRead(within: .milliseconds(200))
++        albums.answer.signal()
++        #expect(await check.value)
++        await purchases.keychainRead()
++        await albums.drained()
++    }
++
+     @Test func aFilmIsTakenOnlyWhenItCountsAndThenSavedInBothCopies() async {
+         let defaults = freshDefaults()
+         let keychain = FilmKeychainStandIn(holding: .none)
+diff --git a/Sources/AlbumistCore/Planning/PurchaseRules.swift b/Sources/AlbumistCore/Planning/PurchaseRules.swift
+index bfb478f..bc8ea12 100644
+--- a/Sources/AlbumistCore/Planning/PurchaseRules.swift
++++ b/Sources/AlbumistCore/Planning/PurchaseRules.swift
+@@ -149,6 +149,11 @@ public enum PurchaseRules {
+         }
+     }
+ 
++    /// Playback never spends an album. A paid film spends no film slot either.
++    public static func requiredCounts(forFilm: Bool, purchase: PurchaseState) -> (albums: Bool, films: Bool) {
++        (!forFilm, purchase != .unlocked)
++    }
++
+     /// What the unlock button shows (plugin review W7). Without a price from the App Store the
+     /// button cannot buy anything: it says "Preis wird geladen …" and cannot be tapped, instead
+     /// of "Freischalten" followed by "Der Kauf ist gerade nicht verfügbar" (App Review 2.1).
+diff --git a/Tests/AlbumistCoreTests/PurchaseRulesTests.swift b/Tests/AlbumistCoreTests/PurchaseRulesTests.swift
+index 8fdc598..d8f6a3b 100644
+--- a/Tests/AlbumistCoreTests/PurchaseRulesTests.swift
++++ b/Tests/AlbumistCoreTests/PurchaseRulesTests.swift
+@@ -106,6 +106,17 @@ struct PurchaseRulesTests {
+         #expect(!retry(other, []))
+     }
+ 
++    @Test func aPaidFilmNeedsNeitherFreeCount() {
++        let paid = PurchaseRules.requiredCounts(forFilm: true, purchase: .unlocked)
++        #expect(!paid.albums && !paid.films)
++        for state in [PurchaseState.locked, .unknown] {
++            let film = PurchaseRules.requiredCounts(forFilm: true, purchase: state)
++            #expect(!film.albums && film.films)
++        }
++        let paidPlan = PurchaseRules.requiredCounts(forFilm: false, purchase: .unlocked)
++        #expect(paidPlan.albums && !paidPlan.films)
++    }
++
+     // MARK: Limit
+ 
+     @Test func exactlyAtTheLimitIsAllowedOneMoreIsNot() {

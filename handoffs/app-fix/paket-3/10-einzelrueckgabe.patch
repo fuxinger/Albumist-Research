@@ -1,0 +1,107 @@
+diff --git a/App/Albumist/Platform/Purchases.swift b/App/Albumist/Platform/Purchases.swift
+index e91316e..9cdcfb1 100644
+--- a/App/Albumist/Platform/Purchases.swift
++++ b/App/Albumist/Platform/Purchases.swift
+@@ -62,6 +62,7 @@ final class Purchases {
+     private let keychain: LedgerKeychain.Copy?
+     /// Reads the keychain copy and merges it in; `keychainRead()` waits for it.
+     private var keychainMerge: Task<Void, Never>?
++    @ObservationIgnored private var pendingReleases: [AlbumistID: Set<CollectionID>] = [:]
+     /// False when the stored album count could not be read (damaged, or written by a later version): it is never
+     /// written over (Fable B10, KAUF-04), the keychain copy keeps counting.
+     @ObservationIgnored private var ledgerDefaultsWritable = true
+@@ -199,7 +200,8 @@ final class Purchases {
+     private func merge(keychainCopy saved: StoredCopy<FreeAlbumLedger>) {
+         albumCopies.keychain = saved.state { $0.looksDamaged }
+         let before = ledger
+-        ledger = before.merged(with: saved.value ?? FreeAlbumLedger())
++        ledger = before.merged(with: saved.value ?? FreeAlbumLedger(), pendingReleases: pendingReleases)
++        pendingReleases.removeAll()
+         if ledger != before || saved.value != ledger { saveLedger() }
+     }
+ 
+@@ -254,6 +256,7 @@ final class Purchases {
+ 
+     /// The finished `plan` let go of these albums: they give their places back (`FreeAlbumLedger.letGo(of:by:)`).
+     func letGo(of albums: Set<CollectionID>, by plan: AlbumistID) {
++        if keychainMerge != nil, !albums.isEmpty { pendingReleases[plan, default: []].formUnion(albums) }
+         if ledger.letGo(of: albums, by: plan) { saveLedger() }
+     }
+ 
+diff --git a/App/AlbumistTests/PurchasesKeychainTests.swift b/App/AlbumistTests/PurchasesKeychainTests.swift
+index 1e9a4f7..fc174d0 100644
+--- a/App/AlbumistTests/PurchasesKeychainTests.swift
++++ b/App/AlbumistTests/PurchasesKeychainTests.swift
+@@ -72,6 +72,25 @@ struct PurchasesKeychainTests {
+         await keychain.drained()
+     }
+ 
++    @Test func aReplayedSingleReturnSurvivesTheDelayedKeychainAndAnotherLaunch() async {
++        let saved = FreeAlbumLedger(legacyUsed: 9, albums: ["rom": ["make"]])
++        let keychain = Keychain(holding: saved, slow: true)
++        let defaults = freshDefaults()
++        let damaged = Data("invalid".utf8)
++        defaults.set(damaged, forKey: "purchases.ledger")
++        let purchases = Purchases(defaults: defaults, keychain: keychain.copy)
++        for _ in 0..<2 { purchases.letGo(of: ["rom"], by: AlbumistID("remove")) }
++        keychain.answer.signal()
++        await purchases.keychainRead()
++        await keychain.drained()
++        #expect(purchases.albumsUsed == 9)
++        #expect(defaults.data(forKey: "purchases.ledger") == damaged)
++        let relaunched = Purchases(defaults: defaults, keychain: keychain.copy)
++        await relaunched.keychainRead()
++        #expect(relaunched.albumsUsed == 9)
++        await keychain.drained()
++    }
++
+     @Test func theKeychainIsReadOffTheMainThread() async {
+         let keychain = Keychain(holding: nil)
+         let purchases = Purchases(defaults: freshDefaults(), keychain: keychain.copy)
+diff --git a/Sources/AlbumistCore/Planning/FreeAlbumLedger.swift b/Sources/AlbumistCore/Planning/FreeAlbumLedger.swift
+index 80a860b..fb44588 100644
+--- a/Sources/AlbumistCore/Planning/FreeAlbumLedger.swift
++++ b/Sources/AlbumistCore/Planning/FreeAlbumLedger.swift
+@@ -232,6 +232,13 @@ public struct FreeAlbumLedger: Hashable, Sendable, Codable {
+         return true
+     }
+ 
++    /// Replayed removals also apply to the late copy. Never remove a newer holding from the live count.
++    public func merged(with other: FreeAlbumLedger, pendingReleases: [AlbumistID: Set<CollectionID>]) -> FreeAlbumLedger {
++        var older = other
++        for (plan, gone) in pendingReleases { older.letGo(of: gone, by: plan) }
++        return merged(with: older)
++    }
++
+     /// The two copies of the count put together (plugin review N4: the count lived only in the
+     /// user defaults, so deleting and installing Albumist again handed out new free albums;
+     /// the app now keeps a second copy in the keychain, which survives that). Nothing used is
+diff --git a/Tests/AlbumistCoreTests/FreeAlbumSingleUndoTests.swift b/Tests/AlbumistCoreTests/FreeAlbumSingleUndoTests.swift
+index 6a38275..c019884 100644
+--- a/Tests/AlbumistCoreTests/FreeAlbumSingleUndoTests.swift
++++ b/Tests/AlbumistCoreTests/FreeAlbumSingleUndoTests.swift
+@@ -49,6 +49,24 @@ struct FreeAlbumSingleUndoTests {
+ 
+     let base = Base()
+ 
++    @Test func replayedRemovalAppliesToTheLateCopyAndSurvivesRelaunch() throws {
++        let saved = FreeAlbumLedger(legacyUsed: 8, albums: ["rom": ["make"], "wien": ["make"]])
++        var local = FreeAlbumLedger()
++        let plan = AlbumistID("remove")
++        let gone: Set<CollectionID> = ["rom"]
++        #expect(saved.used == 10)
++        let changed = local.letGo(of: gone, by: plan)
++        #expect(!changed)
++        let merged = local.merged(with: saved, pendingReleases: [plan: gone])
++        #expect(merged.used == 9)
++        #expect(merged.albums["wien"] == ["make"])
++        let reread = try JSONDecoder().decode(FreeAlbumLedger.self, from: JSONEncoder().encode(merged))
++        #expect(reread.merged(with: saved).used == 9)
++        local.record(plan: AlbumistID("again"), use: FreeAlbumUse(albums: ["rom"]))
++        let renewed = local.merged(with: saved, pendingReleases: [plan: gone])
++        #expect(renewed.albums["rom"] == ["again"])
++    }
++
+     @Test func theAlbumGivesItsPlaceBack() async throws {
+         let app = App(InMemoryPhotoLibrary(assets: base.allAssets))
+         let made = try await app.make([base.newAlbum("r", "Rom", ids("a", 0..<10)), base.newAlbum("w", "Wien", ids("a", 10..<20))])
