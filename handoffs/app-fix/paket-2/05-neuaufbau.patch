@@ -1,0 +1,126 @@
+diff --git a/Sources/AlbumistStore/DatabaseFile.swift b/Sources/AlbumistStore/DatabaseFile.swift
+index 593903d..5ff593e 100644
+--- a/Sources/AlbumistStore/DatabaseFile.swift
++++ b/Sources/AlbumistStore/DatabaseFile.swift
+@@ -10,6 +10,8 @@ public enum DatabaseFile {
+     public static let name = "albumist.sqlite"
+     /// The name older builds wrote. Never renamed.
+     public static let legacyName = "sortly.sqlite"
++    /// An explicit rebuild with an older database beside the current one must not restart migration.
++    static let rebuildMarker = ".albumist-rebuild"
+     /// The files of one database: the write-ahead log and shared memory first, the database file
+     /// last (a move cut off half way leaves the database where it was, so the next start retries).
+     static let suffixes = ["-wal", "-shm", ""]
+@@ -109,10 +111,8 @@ public enum DatabaseFile {
+         return Set(candidates.filter { FileManager.default.fileExists(atPath: folder.appendingPathComponent($0).path) })
+     }
+ 
+-    /// Moves an earlier database in `folder` to the current name when the plan says so and
+-    /// returns the file to open: the current name, or the earlier one (with its log next to it)
+-    /// when the move failed and everything went back. Never a new, empty database next to the
+-    /// user's data. Call before the database opens.
++    /// Prepares the path before opening SQLite. A failed migration returns the original path
++    /// after rollback. An explicit rebuild starts fresh.
+     ///
+     /// `move` is the file move (tests hand in one that fails).
+     /// - Throws: `RollbackFailed` when a failed move cannot be undone completely.
+@@ -120,7 +120,15 @@ public enum DatabaseFile {
+                                move: (URL, URL) throws -> Void = { try FileManager.default.moveItem(at: $0, to: $1) })
+         throws -> (url: URL, outcome: Outcome) {
+         let url = { (file: String) in folder.appendingPathComponent(file) }
+-        switch plan(existing: existing(in: folder, legacy: legacy, current: current), legacy: legacy, current: current) {
++        let files = existing(in: folder, legacy: legacy, current: current)
++        var directory: ObjCBool = false
++        if legacy == legacyName, current == name,
++           FileManager.default.fileExists(atPath: url(rebuildMarker).path, isDirectory: &directory), !directory.boolValue {
++            // Keep the marker across a crash between choosing the path and opening the new file.
++            guard files.contains(current) else { return (url(current), .unchanged) }
++            try? FileManager.default.removeItem(at: url(rebuildMarker))
++        }
++        switch plan(existing: files, legacy: legacy, current: current) {
+         case .openCurrent:
+             return (url(current), .unchanged)
+         case .setAsideStrayLog:
+diff --git a/Sources/AlbumistStore/Quarantine.swift b/Sources/AlbumistStore/Quarantine.swift
+index d6509dd..8ea6bf1 100644
+--- a/Sources/AlbumistStore/Quarantine.swift
++++ b/Sources/AlbumistStore/Quarantine.swift
+@@ -68,6 +68,13 @@ extension AlbumistStore {
+         var moved: [(from: String, to: String)] = []
+         do {
+             try fm.createDirectory(at: target, withIntermediateDirectories: true)
++            // Mark this before moving anything. A second database belongs to an earlier build,
++            // not to the restore, and stays in place together with its own log.
++            let base = url.deletingLastPathComponent()
++            if url.lastPathComponent == DatabaseFile.name, DatabaseFile.name != DatabaseFile.legacyName,
++               files.contains(url.path), fm.fileExists(atPath: base.appendingPathComponent(DatabaseFile.legacyName).path) {
++                try Data().write(to: base.appendingPathComponent(DatabaseFile.rebuildMarker), options: .atomic)
++            }
+             // The database file last: if the log cannot be moved, the database stays usable
+             // together with its log.
+             for path in files.reversed() {
+diff --git a/Tests/AlbumistStoreTests/RebuildRestoreTests.swift b/Tests/AlbumistStoreTests/RebuildRestoreTests.swift
+index 95055a0..1b62619 100644
+--- a/Tests/AlbumistStoreTests/RebuildRestoreTests.swift
++++ b/Tests/AlbumistStoreTests/RebuildRestoreTests.swift
+@@ -133,3 +133,60 @@ struct RebuildRestoreTests {
+         #expect(asked.withLock { $0 } == 0)
+     }
+ }
++
++extension RebuildRestoreTests {
++    private func rebuildWithEarlierFile(_ f: Files) async throws -> (AlbumistStore, SafetyBackup) {
++        let earlier = f.dir.appendingPathComponent(DatabaseFile.legacyName)
++        do {
++            let old = try AlbumistStore(url: earlier)
++            try await old.setValue("Reisen", forKey: "user.folder")
++            let stale = ManagedAlbumState(albumID: "foreign", sourceID: AlbumistID("earlier"), lastKnownTitle: "Rom im Mai",
++                                          lastKnownParentID: nil, lastKnownMembers: ["1"], addedByAlbumist: ["1"], createdByAlbumist: true)
++            try await old.saveManagedAlbums([stale])
++        }
++        do {
++            let current = try AlbumistStore(url: f.database)
++            _ = try await decide(in: current)
++            try await current.setValue("Ausflüge", forKey: "user.folder")
++            let copy = try await current.safetyBackupSnapshot()
++            #expect(try await SafetyBackupWriter(url: f.copy).write(copy.backup, sequence: copy.sequence))
++        }
++        let selected = try DatabaseFile.prepare(in: f.dir)
++        #expect(selected.url == f.database)
++        #expect(AlbumistStore.quarantineDatabase(at: selected.url) != nil)
++        // The app may end after choosing the file and before opening SQLite.
++        #expect(try DatabaseFile.prepare(in: f.dir).outcome == .unchanged)
++        let next = try DatabaseFile.prepare(in: f.dir)
++        #expect(FileManager.default.fileExists(atPath: earlier.path))
++        let rebuilt = try AlbumistStore(url: next.url)
++        return (rebuilt, try #require(try SafetyBackup.read(from: f.copy)))
++    }
++
++    @Test func rebuildRestoresCurrentCopyWithEarlierDatabaseBesideIt() async throws {
++        let f = try files()
++        defer { try? FileManager.default.removeItem(at: f.dir) }
++        let (store, copy) = try await rebuildWithEarlierFile(f)
++        #expect(try await !store.hasSafetyData())
++        let restored = await copy.restoreAtLaunch(into: store) { copy.belongsToLibrary(access: .full, visibleAlbums: ["album-rom"]) }
++        #expect(restored == SafetyBackupRestore(restored: true, albums: .included))
++        #expect(try await store.value(String.self, forKey: "user.folder") == "Ausflüge")
++        #expect(try await store.managedAlbums().map(\.albumID) == ["album-rom"])
++        let old = try AlbumistStore(url: f.dir.appendingPathComponent(DatabaseFile.legacyName))
++        #expect(try await old.value(String.self, forKey: "user.folder") == "Reisen")
++    }
++
++    @Test func rebuildDoesNotAdoptAnotherRomeFromEarlierDatabase() async throws {
++        let f = try files()
++        defer { try? FileManager.default.removeItem(at: f.dir) }
++        let (store, copy) = try await rebuildWithEarlierFile(f)
++        let other = CollectionSnapshot(id: "foreign", title: "Rom im Mai", assetIDs: ["1"])
++        let library = InMemoryPhotoLibrary(assets: ["1"], collections: [other])
++        let inventory = try await library.currentInventory()
++        let visible = Set(inventory.albums.map(\.id))
++        let result = await copy.restoreAtLaunch(into: store) { copy.belongsToLibrary(access: .full, visibleAlbums: visible) }
++        #expect(result == SafetyBackupRestore(restored: true, albums: .otherLibrary))
++        #expect(try await store.managedAlbums().isEmpty)
++        #expect(try await store.planHistory().isEmpty)
++        #expect(try await library.currentInventory()[other.id] == other)
++    }
++}

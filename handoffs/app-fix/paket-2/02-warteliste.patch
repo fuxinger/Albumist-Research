@@ -1,0 +1,129 @@
+diff --git a/App/Albumist/Model/AppModel.swift b/App/Albumist/Model/AppModel.swift
+index 0cb91bf..22dbd91 100644
+--- a/App/Albumist/Model/AppModel.swift
++++ b/App/Albumist/Model/AppModel.swift
+@@ -3943,14 +3943,10 @@ final class AppModel {
+         guard let store, let pending = try? await store.value([AlbumistID].self, forKey: Key.pendingFinalization), !pending.isEmpty else { return }
+         var drop = Set<AlbumistID>()
+         for id in pending {
+-            guard let plan = try? await store.plan(id) else { drop.insert(id); continue }
+-            switch plan.status {
+-            case .completed, .completedWithErrors:
+-                if plan.finalizedAt == nil { await finalize(plan) } else { drop.insert(id) }
+-            case .running, .confirmed:
+-                continue
+-            case .draft, .cancelled:
+-                drop.insert(id)
++            switch await store.finalizationAction(id) {
++            case .finish(let plan): await finalize(plan)
++            case .keep: continue
++            case .drop: drop.insert(id)
+             }
+         }
+         if !drop.isEmpty { try? await setPendingFinalization(removing: drop) }
+diff --git a/Sources/AlbumistStore/AlbumistStore.swift b/Sources/AlbumistStore/AlbumistStore.swift
+index 4db3730..d93d9cb 100644
+--- a/Sources/AlbumistStore/AlbumistStore.swift
++++ b/Sources/AlbumistStore/AlbumistStore.swift
+@@ -1113,6 +1113,29 @@ public actor AlbumistStore: PlanJournal {
+         try unfinishedPlans().last
+     }
+ 
++    public enum FinalizationAction: Sendable {
++        case keep
++        case drop
++        case finish(ChangePlan)
++    }
++
++    /// Only a successful read can prove there is nothing left to finalize.
++    public func finalizationAction(_ id: AlbumistID) -> FinalizationAction {
++        do {
++            guard let plan = try plan(id) else { return .drop }
++            switch plan.status {
++            case .completed, .completedWithErrors:
++                return plan.finalizedAt == nil ? .finish(plan) : .drop
++            case .running, .confirmed:
++                return .keep
++            case .draft, .cancelled:
++                return .drop
++            }
++        } catch {
++            return .keep
++        }
++    }
++
+     /// Plans that finished but whose results are not stored yet (on the app's list of plans to
+     /// finalize). They are finalized at the next launch, and before an undo of them is planned.
+     public func plansAwaitingFinalization() throws -> [ChangePlan] {
+diff --git a/Tests/AlbumistStoreTests/InFlightAlbumsTests.swift b/Tests/AlbumistStoreTests/InFlightAlbumsTests.swift
+index 4c2ad65..6ff3d9a 100644
+--- a/Tests/AlbumistStoreTests/InFlightAlbumsTests.swift
++++ b/Tests/AlbumistStoreTests/InFlightAlbumsTests.swift
+@@ -95,3 +95,67 @@ struct InFlightAlbumsTests {
+         #expect(try await store.collectionsInFlight() == ["sommer"])
+     }
+ }
++
++private extension AlbumistStore {
++    func pendingWithOneUnreadableHeader(_ id: AlbumistID) throws -> FinalizationAction {
++        let key = SQLValue.text(id.rawValue)
++        let row = try db.query("SELECT payload FROM plans WHERE id = ?", [key]).first
++        let header = try #require(row?["payload"])
++        try db.execute("UPDATE plans SET payload = ? WHERE id = ?", [.blob(Data([0xff])), key])
++        let action = finalizationAction(id)
++        try db.execute("UPDATE plans SET payload = ? WHERE id = ?", [header, key])
++        return action
++    }
++}
++
++extension InFlightAlbumsTests {
++    private func pendingUndo(in store: AlbumistStore, library: InMemoryPhotoLibrary) async throws -> ChangePlan {
++        let (made, _) = try await romeStored(in: store, library: library)
++        let undo = confirmed(UndoPlanner().undoPlan(for: made, current: try await library.currentInventory()))
++        try await store.setValue([undo.id], forKey: AlbumistStore.pendingFinalizationKey)
++        let result = try await ChangeExecutor(library: library, store: store).execute(undo)
++        #expect(result.status == .completed)
++        return result
++    }
++
++    @Test func unreadableUndoIsKeptUntilItCanBeRead() async throws {
++        let store = try AlbumistStore(url: nil)
++        let library = InMemoryPhotoLibrary(assets: photos(0..<50))
++        let undo = try await pendingUndo(in: store, library: library)
++        guard case .keep = try await store.pendingWithOneUnreadableHeader(undo.id) else {
++            Issue.record("An unreadable change must stay on the list")
++            return
++        }
++        guard case .finish(let retry) = await store.finalizationAction(undo.id) else {
++            Issue.record("The next read should recover the undo")
++            return
++        }
++        #expect(retry.id == undo.id)
++        guard case .drop = await store.finalizationAction(AlbumistID("never-started")) else {
++            Issue.record("A missing plan can leave the list")
++            return
++        }
++    }
++
++    @Test func unreadableUndoDoesNotClaimAnotherRome() async throws {
++        let store = try AlbumistStore(url: nil)
++        let other = CollectionSnapshot(id: "other", title: "Rom", assetIDs: photos(20..<25))
++        let library = InMemoryPhotoLibrary(assets: photos(0..<50))
++        let undo = try await pendingUndo(in: store, library: library)
++        await library.userEdit { $0.upsert(other) }
++        guard case .keep = try await store.pendingWithOneUnreadableHeader(undo.id) else {
++            Issue.record("A failed read must keep the original album protected")
++            return
++        }
++        let tracker = ManagedAlbumTracker()
++        let changing = try await store.collectionsInFlight()
++        let stored = try await store.managedAlbums()
++        let now = try await library.currentInventory()
++        #expect(!changing.contains(other.id))
++        let rome = try #require(stored.first?.albumID)
++        #expect(changing.contains(rome))
++        #expect(tracker.reconcile(stored, with: now, changing: changing).newOverrides.isEmpty)
++        #expect(tracker.record(undo, into: stored, inventory: now).isEmpty)
++        #expect(now[other.id] == other)
++    }
++}
