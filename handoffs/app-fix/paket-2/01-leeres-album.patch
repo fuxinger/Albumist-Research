@@ -1,0 +1,74 @@
+diff --git a/Sources/AlbumistCore/Planning/AlbumMemory.swift b/Sources/AlbumistCore/Planning/AlbumMemory.swift
+index 8c18f5f..79f1497 100644
+--- a/Sources/AlbumistCore/Planning/AlbumMemory.swift
++++ b/Sources/AlbumistCore/Planning/AlbumMemory.swift
+@@ -62,6 +62,10 @@ public struct AlbumMemory: Sendable {
+         return byID
+     }
+ 
++    private func hasStoredResults(_ plan: ChangePlan) -> Bool {
++        (plan.status == .completed || plan.status == .completedWithErrors) && !awaiting.contains(plan.id)
++    }
++
+     /// The entries of one change, and the accounts whose stored entry is to stay as it is: an album without a record, unless
+     /// Albumist itself let go of it ("Album entfernen" where the user's photos are in, too). The album check drops the record
+     /// of an album Photos does not show; it may only be missing for a while (iCloud, W3), so the memory never forgets it for that.
+@@ -75,7 +79,7 @@ public struct AlbumMemory: Sendable {
+     public func part(of plan: ChangePlan, only: Set<CollectionID>? = nil) -> Part {
+         guard plan.reverts == nil, plan.status != .draft else { return Part() }
+         let isClosed = plan.status == .cancelled || undone.contains(plan.id)
+-        let isStored = (plan.status == .completed || plan.status == .completedWithErrors) && !awaiting.contains(plan.id)
++        let isStored = hasStoredResults(plan)
+         var part = Part()
+         let wishes = isClosed ? [:] : plan.wantedMembers(in: only)
+         if isClosed { part.entries = late(of: plan) }
+@@ -131,6 +135,9 @@ public struct AlbumMemory: Sendable {
+         for plan in plans where plan.reverts == nil && plan.status != .draft && plan.status != .cancelled && !undone.contains(plan.id) {
+             let wishes = plan.wantedMembers(in: only)
+             for touched in Touched.all(of: plan, only: only) where !touched.isFolder {
++                // Once stored, an extension with no remaining photos has no entry in part(of:).
++                // It cannot stand for an empty album whose original creation was taken back.
++                if touched.origin == .extended, hasStoredResults(plan), records[touched.id]?.addedByAlbumist.isEmpty == true { continue }
+                 named[touched.id, default: []].formUnion(removals.still(touched.added.union(wishes[touched.id] ?? []), of: plan, in: touched.id))
+             }
+         }
+diff --git a/Tests/AlbumistEngineTests/AlbumMemoryGapTests.swift b/Tests/AlbumistEngineTests/AlbumMemoryGapTests.swift
+index db8844d..2a696b4 100644
+--- a/Tests/AlbumistEngineTests/AlbumMemoryGapTests.swift
++++ b/Tests/AlbumistEngineTests/AlbumMemoryGapTests.swift
+@@ -310,3 +310,35 @@ extension AlbumMemoryGapTests {
+         #expect(try await world.folders() == ["Privat"])
+     }
+ }
++
++extension AlbumMemoryGapTests {
++    private func emptiedRome() async throws -> ReinstallWorld {
++        let world = try await ReinstallWorld()
++        let created = try await world.make([Album("Rom", Array(0..<10))])
++        _ = try await world.add(Array(10..<16), to: "Rom")
++        try await world.undo(created)
++        #expect(try await world.albums() == ["Rom": Set(10..<16)])
++        try await world.userTakesOut(Array(10..<16), of: "Rom")
++        try await world.open()
++        #expect(try await world.ownAlbums() == ["Rom"])
++        return world
++    }
++
++    @Test func emptyExtensionKeepsTheOriginalAlbum() async throws {
++        let world = try await emptiedRome()
++        try await reinstall(world)
++        #expect(try await world.ownAlbums() == ["Rom"])
++        #expect(try await world.history().isEmpty)
++        #expect(try await world.remove("Rom") != nil)
++        #expect(try await world.albums().isEmpty)
++    }
++
++    @Test func emptyExtensionLeavesAnotherRomeAlone() async throws {
++        let world = try await emptiedRome()
++        try await world.userMakes("Rom", in: ["Privat"], [10, 11])
++        try await reinstall(world)
++        #expect(try await world.remove("Privat/Rom") == nil)
++        #expect(try await world.remove("Rom") != nil)
++        #expect(try await world.albums() == ["Privat/Rom": [10, 11]])
++    }
++}

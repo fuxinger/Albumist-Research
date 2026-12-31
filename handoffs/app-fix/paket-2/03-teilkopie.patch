@@ -1,0 +1,145 @@
+diff --git a/Sources/AlbumistCore/Planning/AlbumMemory.swift b/Sources/AlbumistCore/Planning/AlbumMemory.swift
+index 79f1497..89f963c 100644
+--- a/Sources/AlbumistCore/Planning/AlbumMemory.swift
++++ b/Sources/AlbumistCore/Planning/AlbumMemory.swift
+@@ -44,6 +44,35 @@ public struct AlbumMemory: Sendable {
+         self.letGo = letGo
+     }
+ 
++    /// One backup may contain only part of a change. Check the album as well as the change,
++    /// including an album that came back after its change was taken back.
++    public struct Coverage: Sendable {
++        private var albums: [AlbumistID: Set<CollectionID>] = [:]
++        private let undone: Set<AlbumistID>
++
++        public init(plans: [ChangePlan], undone: Set<AlbumistID>) {
++            self.undone = undone
++            for plan in plans {
++                var ids = plan.touchedCollections
++                for wish in plan.wanted ?? [] {
++                    if case .existing(let id) = wish.album { ids.insert(id) }
++                }
++                ids.formUnion(plan.record?.mayStillLand(resolved: plan.resolvedKeys) ?? [])
++                albums[plan.id, default: []].formUnion(ids)
++                if undone.contains(plan.id) { continue }
++                for (id, changes) in plan.letGo ?? [:] {
++                    for change in changes { albums[change, default: []].insert(id) }
++                }
++            }
++        }
++
++        public func contains(_ change: AlbumistID, collection: CollectionID) -> Bool {
++            if albums[change]?.contains(collection) == true { return true }
++            let open = AlbumMemoryRecall.openChange(change, undone: undone)
++            return albums[open]?.contains(collection) == true
++        }
++    }
++
+     /// The records as they will be once `plans`, whose results are not stored yet, are: the albums such a change deleted are gone, and
+     /// the photos it took out are nobody's at once. The app may end here and be deleted, and a photo the user then puts back by hand
+     /// must never count as Albumist's.
+diff --git a/Sources/AlbumistEngine/AlbumMemoryKeeper.swift b/Sources/AlbumistEngine/AlbumMemoryKeeper.swift
+index d36a631..b8088c7 100644
+--- a/Sources/AlbumistEngine/AlbumMemoryKeeper.swift
++++ b/Sources/AlbumistEngine/AlbumMemoryKeeper.swift
+@@ -195,10 +195,12 @@ public actor AlbumMemoryKeeper {
+         let undone = try await store.undoneTargets()
+         let changes = Set(accounts.values.compactMap(\.change))
+         let known = try await store.plans(changes.union(changes.map { AlbumMemoryRecall.openChange($0, undone: undone) }))
+-        let knownIDs = Set(known.map(\.id))
+-        // A change the database holds is up to date there (its safety copy came back): only what was missing then is new.
++        let coverage = AlbumMemory.Coverage(plans: known, undone: undone)
+         let wanted = accounts.filter { account, parts in
+-            state.waiting.contains(account) || !state.isSettled && parts.change.map { !knownIDs.contains($0) } ?? true
++            if state.waiting.contains(account) { return true }
++            guard !state.isSettled else { return false }
++            guard let change = parts.change else { return true }
++            return !coverage.contains(change, collection: parts.collection)
+         }
+         guard !wanted.isEmpty else {
+             state.isSettled = true
+diff --git a/Sources/AlbumistStore/AlbumistStore+Memory.swift b/Sources/AlbumistStore/AlbumistStore+Memory.swift
+index 2f97c06..0f46fef 100644
+--- a/Sources/AlbumistStore/AlbumistStore+Memory.swift
++++ b/Sources/AlbumistStore/AlbumistStore+Memory.swift
+@@ -26,7 +26,7 @@ extension AlbumistStore {
+         /// Entries that stay as they are (`AlbumMemory.Part.untouched`).
+         public var untouched: Set<String> = []
+         /// The changes this database holds, and the albums it speaks for without one (`AlbumMemory.spokenFor`).
+-        var changes: Set<AlbumistID> = []
++        var coverage = AlbumMemory.Coverage(plans: [], undone: [])
+         var albums: Set<CollectionID> = []
+         /// Albums Photos does not show (`MissingAlbum`): also the entry of a change that was taken back meanwhile is still needed for one.
+         public var missing: Set<CollectionID> = []
+@@ -35,7 +35,8 @@ extension AlbumistStore {
+         /// Whether this database knows better than the entry stored at `account`: only then is it its to remove.
+         public func answers(for account: String) -> Bool {
+             guard let parts = AlbumMemoryEntry.parts(of: account) else { return false }
+-            return parts.change.map(changes.contains) ?? albums.contains(parts.collection)
++            guard let change = parts.change else { return albums.contains(parts.collection) }
++            return coverage.contains(change, collection: parts.collection)
+         }
+     }
+ 
+@@ -59,7 +60,8 @@ extension AlbumistStore {
+                 awaiting.insert(running.id)
+             }
+             let memory = AlbumMemory(plans: plans, records: records, undone: undone, awaiting: awaiting)
+-            var content = MemoryContent(changes: Set(plans.map(\.id)), albums: memory.spokenFor, missing: missing, state: state)
++            let coverage = AlbumMemory.Coverage(plans: plans, undone: undone)
++            var content = MemoryContent(coverage: coverage, albums: memory.spokenFor, missing: missing, state: state)
+             for plan in plans {
+                 let part = memory.part(of: plan, only: only)
+                 content.entries += part.entries
+diff --git a/Tests/AlbumistEngineTests/AlbumMemoryGapTests.swift b/Tests/AlbumistEngineTests/AlbumMemoryGapTests.swift
+index 2a696b4..be9e5ee 100644
+--- a/Tests/AlbumistEngineTests/AlbumMemoryGapTests.swift
++++ b/Tests/AlbumistEngineTests/AlbumMemoryGapTests.swift
+@@ -342,3 +342,47 @@ extension AlbumMemoryGapTests {
+         #expect(try await world.albums() == ["Privat/Rom": [10, 11]])
+     }
+ }
++
++extension AlbumMemoryGapTests {
++    private func restorePartialCopy(_ world: ReinstallWorld) async throws -> AlbumistID {
++        let change = try await world.make([Album("Rom", [1, 2]), Album("Paris", [3, 4])])
++        let paris = try await world.find("Paris")
++        let account = AlbumMemoryEntry.account(change, paris)
++        try await world.photosHides("Paris", true)
++        try await reinstall(world)
++        #expect(try await world.store.memoryState().waiting == [account])
++        let copy = try await world.store.safetyBackup()
++        try await world.deleteApp()
++        let store = await world.store
++        #expect(try await store.restore(copy, includingLibraryState: true))
++        #expect(try await store.memoryState().waiting.isEmpty)
++        #expect(try await store.plan(change) != nil)
++        #expect(try await !store.memoryContent().answers(for: account))
++        return change
++    }
++
++    @Test func partialCopyAcceptsMissingAlbumOfKnownChange() async throws {
++        let world = try await ReinstallWorld()
++        let change = try await restorePartialCopy(world)
++        try await world.photosHides("Paris", false)
++        try await world.open()
++        #expect(try await world.history().map(\.albums) == [["Paris", "Rom"]])
++        #expect(try await world.ownAlbums() == ["Paris", "Rom"])
++        try await world.undo(change)
++        #expect(try await world.albums().isEmpty)
++        #expect(await world.memory.items.isEmpty)
++    }
++
++    @Test func partialCopyIgnoresAnotherParisWhileOriginalIsMissing() async throws {
++        let world = try await ReinstallWorld()
++        let change = try await restorePartialCopy(world)
++        try await world.userMakes("Paris", in: ["Privat"], [3, 4])
++        try await world.open()
++        #expect(try await world.ownAlbums() == ["Rom"])
++        #expect(try await world.store.memoryState().waiting.count == 1)
++        try await world.photosHides("Paris", false)
++        try await world.open()
++        try await world.undo(change)
++        #expect(try await world.albums() == ["Privat/Paris": [3, 4]])
++    }
++}
