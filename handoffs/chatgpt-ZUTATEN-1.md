@@ -4,6 +4,8 @@
 2. **Den hellen Ring am Meer unterbrechen.** Palau mit einer Tiefenkachel prüfen. Schon bei 2,5 m Uferabstand macht die bisherige Rampe aus 20 m Tiefe rechnerisch 6,40 m. Schaum und Sand getrennt behandeln.
 3. **Die Terrassen im Atlas sichtbar machen.** Den gemessenen Höhenunterschied über die gezeichneten Mauern verteilen. Bei fünf Stufen über 7,50 m Fall müssen nach der Änderung oben und unten dieselben Höhen herauskommen.
 
+**17 neue Dateifunde** stehen in der [maschinenlesbaren Liste](../kampagnen/welt/zutaten/chatgpt-zutaten.json). Zwei liefern Tiefen, einer vermessene Trockenmauern, 14 sind Modelle. Alle Rechenregeln, Ortsbeispiele und verworfenen Kandidaten bleiben außerhalb der Zählung.
+
 Grundlage sind [der Vergleich mit 14 Bildern](chatgpt-LUECKEN-1.md), [der aktuelle Auftrag](claude-20261231-AUFGABEN-31-FUER-CHATGPT.md) und die Rechenwege der bereitgestellten ZIP unter `a231r/programm/`. Die neueren Wände in Railay sind laut Nachtrag vorhanden. Die ZIP belegt den damaligen Stand. Alle Rechnungen hier sind prüfbare Beispiele. Es wurde kein neuer Film gezeichnet. Stand 31.12.2026.
 
 ## 1 · Steile Flanken ohne kartierte Klippe
@@ -83,7 +85,7 @@ Gegenprobe bei identischer Neigung von 60° mit erfundenen Werten für Rot und N
 
 **Nicht geprüft.** Kein Zugriff auf den [2-m-Kartendienst Kapstadt](https://cityimg.capetown.gov.za/erdas-iws/esri/GeoSpatial%20Datasets/rest/services/Elevation_DTM_2m/MapServer), den [zweiten Eintrag zu St. Theodore](https://zenodo.org/records/17099510), [den einzelnen Scan von Sigiriya](https://sketchfab.com/3d-models/lions-rock-sigiriya-sri-lanka-3d-scan-7fe544d327924d5f97bbdaec2416b10a) und [2cofly Palau](https://www.2cofly.com/projects/archaeological-lidar-survey-in-palau). Keine Nutzdaten geladen. Die [103 vorhandenen Einträge](../kampagnen/welt/quellen-geprueft.json), die sieben gefundenen Dateien unter [Bilder](../kampagnen/bilder/) und die Ausnahmen im Auftrag wurden für die Suche nach neuen Quellen ausgefiltert. Bereits verfügbare Karten und Satellitenbilder fließen nur als Eingaben in die Regeln ein.
 
-## 2. Der türkise Rand um die Inseln
+## 2 · Der türkise Rand um die Inseln
 
 **Als Erstes die künstliche Aufhellung an Steilwänden abschalten, wo ein heller Grund unbelegt ist.** Der vorhandene Satellitenton bleibt. Regionale Tiefen unter 100 m gibt es ohne Konto. Weltweit trennt kein einzelner Farbwert flaches von tiefem Wasser verlässlich.
 
@@ -99,6 +101,12 @@ In der ZIP ruft `welt/bauen.py:309` die Funktion nur mit `geo`, `meersaum` und v
 - **Malediven, 5 m.** [Magoodhoo und Dharanboodhoo, Universität Milano-Bicocca](https://zenodo.org/records/15113509), eigene Messung per Fächerecholot 2019, veröffentlicht 2025. „Creative Commons Attribution 4.0 International“. Der Eintrag kennzeichnet Daten und Dateien als öffentlich. [ASCII-Raster, 44,3 MB](https://zenodo.org/records/15113509/files/Magoodhoo_SeaBat_DTM_5m.asc?download=1) und [Projektion, 128 Byte](https://zenodo.org/records/15113509/files/Magoodhoo_SeaBat_DTM_5m.prj?download=1). Gute unabhängige Gegenprobe für die Farbregel innerhalb des vermessenen Lagunenteils.
 
 Die Meterangaben in der JSON bezeichnen den Rasterabstand. Keine garantierte Genauigkeit der Tiefe. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) erlaubt kommerzielle Bearbeitung mit Quellen- und Lizenzangabe sowie Angabe der Änderungen. Nennungsvorschläge stehen in der JSON. Den tatsächlichen Abruf und die vorgenommenen Bearbeitungen erst bei der Übernahme ergänzen.
+
+### Gegenprobe am Eingang des Zeichners
+
+Wenn nur die gültigen Werte dieser Palau-Kachel ankommen, ist die tiefste Stelle nach dem Vorzeichenwechsel 18,845 m. In `regeln/meerestiefe.py:147–156` braucht `grund` mindestens 200 gültige Punkte mit **mehr als 30 m** Tiefe. Diese Kachel allein liefert dafür genau null. Die Funktion nimmt deshalb den Ersatz aus der Hangneigung. Auch die Auswahl über 35 m in `meer:119–126` bleibt leer. Die Kachel eignet sich als positiver Hinweis auf vorhandenes Flachwasser. Für die tiefe Referenz eine zweite, unabhängig bekannte Fläche wählen. Niemals einen Fehlwert als tiefen Ozean einsetzen.
+
+Zweite Kontrolle der obigen Grünrechnung mit dunklem Bodenfaktor 0,25. Dann sind `0,118 × 0,25 = 0,0295` bereits kleiner als 0,030. Der in Zeile 658 auf positive Beiträge begrenzte Zusatz ist bei beiden Tiefen **null**. Daher bei einem sichtbaren Ring zuerst `grund_`, Wassertiefe und die verwendete Maske am selben Punkt ausgeben. Die Rampe ist nur dann der sichtbare Verursacher, wenn der Zusatz tatsächlich positiv ist.
 
 ### Regel für vorhandene Sentinel-2-Aufnahmen
 
@@ -167,3 +175,74 @@ Die Meterangaben in der JSON bezeichnen den Rasterabstand. Keine garantierte Gen
 4. **Glocken.** [building:part=bell_tower](https://wiki.openstreetmap.org/wiki/Tag:tower:type=bell_tower) bezeichnet den angebauten Turm. [bell_tower=bell_gable](https://wiki.openstreetmap.org/wiki/Key:bell_tower) ergibt eine schmale Giebelwand mit Öffnungen, `bell_tower=campanile` einen freistehenden Turm. [tower:type=minaret](https://wiki.openstreetmap.org/wiki/Tag:tower:type=minaret) unbedingt vor der Umdeutung durch `kloster.py:111–113` schützen. Aus einem Punkt ohne Grundriss ergeben sich keine belegten Wandmaße.
 
 **Suchgrenzen.** In den Angeboten von Stadt Köln, Open.NRW und bei der Suche nach offenen DB-Gleisdaten habe ich für das Kölner Vorfeld keine zusätzliche frei belegte Datei mit Weichengeometrien gefunden. Auch für die einzelnen Stufen in Imlil ergab die Suche bei WOCAT und IRD keine verwendbare Einzelvermessung. OSM dient als vorhandener Kartenbestand. Fachtexte liefern Maße, keine übernommenen Bilder oder Zeichnungen. Nicht geprüft sind Dateiübertragung, Inhalt des 7z-Archivs, Dreieckszahl, metrische Genauigkeit und die Darstellung im neuen Film.
+
+## 4 · Freie Modelle zum Aufstellen
+
+**14 Modelle für 14 Formen.** Für Marokko würde ich zuerst die Dattelpalme an einer Oase in Kameranähe ausprobieren.
+Die Krone hat einen anderen Umriss als die Kokospalme. Das runde Minarett unten scheidet für die Koutoubia aus.
+Für Railay ist das Boot mit langer Motorwelle die deutlichste Ergänzung.
+
+**Herkunft für jede Zeile.** Die verlinkten Einzelblätter nennen Mint als Ersteller. Mint hat die Modelle mit KI erzeugt.
+Laut der jeweiligen Antwort zur kommerziellen Nutzung hat Mint selbst die Geometrie und alle drei Texturen unter
+[CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/) gestellt.
+Der gelesene Wortlaut auf jedem Blatt ist „Free under CC0 1.0“ und „no account, no attribution, commercial use allowed“.
+Eine Namensnennung ist laut Anbieter freiwillig. Die Angaben betreffen das fertige Modell. Eine neue Generierung kostet Geld.
+Die Ausgangsprompts und mögliche Referenzbilder veröffentlicht Mint auf diesen Blättern nicht. Die Herkunftsaussage bleibt eine Herstellerangabe.
+
+Alle sind **statische GLB-Dateien** (binäres glTF 2.0 mit eingebetteten Texturen). Die Größen und Dreieckszahlen stammen aus den jeweiligen Dateiangaben.
+Die Links „GLB“ führen zu den von Mint genannten Dateiadressen. Bei Windmühle, Leuchtturm und Kokospalme führt der Link zur GLB-Quelle aus dem veröffentlichten Einbettungscode.
+Die Adresse der Gondel habe ich an der Schaltfläche abgelesen. Ich habe keinen Download ausgelöst.
+
+| Typ | Einzelblatt von Mint | Datei | Byte | Dreiecke | Einsatz und Grenze |
+|---|---|---|---:|---:|---|
+| Dattelpalme | [Date Palm Tree](https://mint.gg/free-3d-models/date-palm-tree) | [GLB](https://mint.gg/free-3d-models/download/date-palm-tree.glb) | 3.662.212 | 19.602 | Gerader Stamm, bogige Wedel und Fruchtstände. Erste Wahl für einzelne nahe Oasenpalmen. |
+| Minarett | [Stone Minaret Tower](https://mint.gg/free-3d-models/stone-minaret-tower) | [GLB](https://mint.gg/free-3d-models/download/stone-minaret-tower.glb) | 2.972.776 | 19.946 | Runder Turm mit Kegelhaube. Für eckige Türme wie die Koutoubia sperren. |
+| Segler mit Mast | [Small Sailing Dinghy](https://mint.gg/free-3d-models/small-sailing-dinghy) | [GLB](https://mint.gg/free-3d-models/download/small-sailing-dinghy.glb) | 1.572.044 | 18.942 | Ein Mast, ein Dreieckssegel, offenes Cockpit. Schwert und Ruder beim Einsetzen ins Wasser beachten. |
+| Fischerboot | [Fishing Boat](https://mint.gg/free-3d-models/small-fishing-boat) | [GLB](https://mint.gg/free-3d-models/download/small-fishing-boat.glb) | 2.975.268 | 19.878 | Netzwinde, Mast und Steuerhaus machen das Arbeitsboot auch aus der Ferne erkennbar. |
+| Longtail-Boot | [Asian Longtail Boat](https://mint.gg/free-3d-models/asian-longtail-boat) | [GLB](https://mint.gg/free-3d-models/download/asian-longtail-boat.glb) | 2.998.152 | 19.418 | Geschwungener Bug, außenliegender Motor und lange Welle. Am Heck Platz bis zur Schraube lassen. |
+| Ausflugsschiff auf Flüssen | [Sightseeing Tour Boat](https://mint.gg/free-3d-models/sightseeing-tour-boat) | [GLB](https://mint.gg/free-3d-models/download/sightseeing-tour-boat.glb) | 2.355.264 | 19.708 | Flacher Rumpf, Sitzreihen und Bogenverdeck passen zu einer kurzen Rundfahrt. |
+| Gondel | [Venetian Gondola](https://mint.gg/free-3d-models/venetian-gondola) | [GLB](https://mint.gg/free-3d-models/download/venetian-gondola.glb) | 1.805.636 | 19.746 | Schwarzer Rumpf und metallener Bugkamm. Die seitliche Ausladung des Ruders bei der Platzierung berücksichtigen. |
+| Windmühle | [Low Poly Windmill](https://mint.gg/free-3d-models/low-poly-windmill) | [GLB](https://cdn.mint.gg/owned-artifacts/5f2a6896187c3a25cc8fca52dee3f1776e60865c7a2310e7706b7e3fb3cb2b17) | 1.727.148 | 19.418 | Vier Gitterflügel am konischen Turm. Nur einsetzen, wenn ein statisches Modell genügt. |
+| Leuchtturm | [Low Poly Lighthouse](https://mint.gg/free-3d-models/low-poly-lighthouse) | [GLB](https://cdn.mint.gg/owned-artifacts/352defaa89d2aff5bcdee0f7aacd93729e718f4a000576237b541c895d3cd367) | 1.418.092 | 19.104 | Rot-weißer Turm mit Galerie. Der Felsfuß gehört zum Modell und muss ins Gelände eintauchen. |
+| Pagode | [Nepali Pagoda Temple](https://mint.gg/free-3d-models/nepali-pagoda-temple) | [GLB](https://mint.gg/free-3d-models/download/nepali-pagoda-temple.glb) | 3.028.512 | 18.804 | Drei gestaffelte Ziegeldächer und ein Sockel mit Treppe ergeben die charakteristische Dachlinie. |
+| Stupa | [Shwedagon Pagoda](https://mint.gg/free-3d-models/shwedagon-pagoda) | [GLB](https://mint.gg/free-3d-models/download/shwedagon-pagoda.glb) | 3.514.800 | 19.140 | Goldene Glockenform mit Spitze und Kranz kleiner Pavillons. Annäherung an diese Anlage. |
+| Kokospalme | [Coconut Palm Tree](https://mint.gg/free-3d-models/coconut-palm-tree) | [GLB](https://cdn.mint.gg/owned-artifacts/8e3682817ae6257ad8068014018cf68763474c16a1012e605f82f0763c232825) | 3.628.664 | 19.584 | Schlanker Stamm und herabhängende Wedel unterscheiden die Krone von der Dattelpalme. |
+| Zypresse | [Italian Cypress Tree](https://mint.gg/free-3d-models/italian-cypress-tree) | [GLB](https://mint.gg/free-3d-models/download/italian-cypress-tree.glb) | 2.785.448 | 18.498 | Schmale, spitze Krone für Baumreihen und Gärten. |
+| Schirmkiefer | [Italian Stone Pine Tree](https://mint.gg/free-3d-models/italian-stone-pine-tree) | [GLB](https://mint.gg/free-3d-models/download/italian-stone-pine-tree.glb) | 3.115.672 | 19.282 | Breite, abgeflachte Krone über gebogenem Stamm für die Silhouette von Pinien. |
+
+### Was auf dem iPhone zählt
+
+Die 14 Dateien ergeben zusammen **37.559.688 Byte** und je einmal aufgestellt **271.070 Dreiecke**.
+100 Dattelpalmen in voller Auflösung ergäben allein 1.960.200 Dreiecke pro Bild vor Verdeckung.
+Die Geometrie deshalb nur für die nächsten Exemplare verwenden und die vereinfachten Pflanzen in der Ferne beibehalten.
+Auch „Low Poly“ im Namen ist hier keine Zusage für ein kleines Netz.
+
+Bei den gelieferten Abmessungen zeigt Y nach oben. Die Dattelpalme ist in der Datei 1,88 m hoch, das Ausflugsschiff 1,91 m lang.
+So groß ist das Modell direkt nach dem Import. Für die Szene den Maßstab aus der tatsächlichen Höhe oder Länge am Ort berechnen.
+Bei einer angenommenen Zielhöhe von 10 m für eine einzelne Palme ergibt sich der Faktor 10 / 1,88 ≈ 5,32.
+Es gibt keine vermessene Ortsgenauigkeit. Beim Einsetzen der Boote die Wasserlinie in der Seitenansicht kontrollieren.
+
+### Ausgeschlossen und nicht geprüft
+
+- **Eckiges Minarett für Marrakesch** – nichts gefunden, das die Bedingungen erfüllt. Gesucht bei Mint und per Websuche nach Koutoubia, Hassan II und „square minaret“.
+  [MiniWorld3D bei Polyzon](https://polyzon.org/en/model/cults3d/c3d-koutoubia-minaret-marrakech-morocco) nennt STL, CC BY-NC-ND und „Non-commercial use only“.
+- [Low Poly Sailboat](https://mint.gg/free-3d-models/low-poly-sailboat) bringt eine kreisrunde türkise Wasserplatte mit. Deshalb die Jolle mit einzelnem Mast.
+  [River Cruise Ship](https://mint.gg/free-3d-models/river-cruise-ship) ist ein mehrstöckiges Kreuzfahrtschiff. Für die Tagesfahrt passt das kleinere Boot mit Sitzreihen.
+- [Innerscene, Gondola](https://www.innerscene.com/tools/library/3d-parts/gondola-generic-40d4275b) ist mit 172 KB interessant.
+  Die Seite nennt „Original Innerscene model, released CC0“. Die direkte Dateiadresse und Kontofreiheit blieben offen. In der Zählung fehlt sie daher.
+- **Nicht geprüft** sind OpenGameArt (kein Seitenzugriff), der Eintrag bei 3DGo, die Modellübertragung einschließlich einer möglichen nachgeschalteten Abfrage,
+  die tatsächlichen Meshes, die maßstäbliche Übereinstimmung mit einzelnen Bauwerken und Laufzeit oder Speicherverbrauch auf dem iPhone.
+  Vor dem Einbau außerdem bei den Palmen die Lücken zwischen den Wedeln und bei der Windmühle die statische Stellung der Flügel ansehen.
+
+## Gegenprobe vor der Übernahme
+
+Gleicher Kamerapfad, Bildausschnitt, Sonnenstand, Zufall und Farbkurve. Pro Vergleich genau eine Regel ändern. Vor diesem Vergleich auch die am Ort bereits aktive Regel feststellen. Ein Bild der alten ZIP allein ist keine Gegenprobe für den heutigen Stand.
+
+| Paar | Was im Bild und in den Zahlen zu prüfen ist | Wann verwerfen |
+|---|---|---|
+| Huayna Picchu und eine schon bearbeitete Wand von Railay | Im Seitenblick die Breite am Fuß und den höchsten Punkt an denselben Bildkoordinaten vergleichen. In der Ferne die Umrisslinie auf der Hin- und Rückfahrt prüfen. | Die Zitadelle hebt sich mit, Wald verschwindet, eine zweite Wand erscheint oder der Gipfel springt beim Abstandwechsel. |
+| Palau und Molokini | Einen belegten hellen Grund, eine dunkle Wand und einen Punkt ohne Tiefenwert verfolgen. Vor und nach der Tiefenrampe dieselbe Stelle auslesen. | Ein Riff wird dunkel, die Brandung verschwindet oder eine Datenlücke erzeugt eine helle Kontur. |
+| Atlas und Köln | Die Summe aller Höhenstufen gegen das Gelände halten. Die beiden inneren Schienenkanten messen. Auf der Fahrt zählen, ob sich die sichtbaren Stränge nur an den Weichen ändern. | Der Hang wächst, der untere Weg verschwindet oder eine zweite Spur entsteht ohne Kartenbeleg. |
+| Nahe Dattelpalme und Boot | Einmal nah und einmal aus regulärer Filmhöhe bei identischer Kamera. Auf Maßstab, durchsichtige Krone, Wasserlinie und Schatten achten. | Der Aufwand steigt ohne erkennbaren Unterschied, der Rumpf schwebt oder eine ortsfremde Silhouette fällt auf. |
+
+**Prüfstand.** Lokale Rechenproben und Gegenlesen der Kataloge sind abgeschlossen. Weder Modell- noch Geländedateien wurden geladen. Es gibt keine Messung des Films auf dem iPhone. Ohne echte Bildpaare bleibt die sichtbare Verbesserung eine Vorhersage.
