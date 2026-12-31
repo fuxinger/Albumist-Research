@@ -1,3 +1,22 @@
 # Teil 36 A · Sichtbare Fehler
 
-In Arbeit.
+Geprüfter Eingang: Programmstand 31.12.2026, 19:59 Uhr. Ortsprotokolle und Vergleichsbilder zeigen den früheren Stand. Lokale Proben mit Ausschnitten ersetzen keinen vollständigen Vorher-nachher-Film.
+
+| Patch | Ursache und Test | Vorher | Nachher | Orte |
+| --- | --- | --- | --- | --- |
+| `01-dachfarben-kleine-daecher.patch` | `ortsbild.py`, Dachmessung. Die alte Flächenschwelle 55 m² verwarf Dächer, bei denen die vorhandene Mischung ab 45 m² einen Beitrag erlaubt und genügend Innenpixel vorliegen. `test_dachfarbe_kleine_daecher.py` prüft 64 Dächer à 49 m² und die Rückfallfarbe bei fehlenden Innenpixeln. | Rot, 0 Messungen. | Grün, 64 Messungen im künstlichen Raster. Mindestzahl, Laubfilter und Turmausschluss gelten weiter. | Im mitgelieferten Ausschnitt Ettal 87 → 92, München 1.345 → 1.359, Neuschwanstein 58 → 63 angenommene Farbmessungen. |
+| `02-wasserfall-kante-und-fuss.patch` | `wasserfall.py`, Feldkarte. Der Beginn des Falls war der Anfang der Stützlinie. Der Fuß wurde aus der nominellen Schrittweite zurückgerechnet. `test_wasserfall_fuss.py` misst die Feldkoordinate an Kante, Fuß und Auslauf einer geknickten Linie. | Rot, 0,370 / 0,926 / 2,000. | Grün, 0 / 1 / 2. Die Schaumkoordinate beginnt am tatsächlichen Fuß der Stützlinie. | Pöllatfall, Fallhöhe 47,85 m und berechnete Breite 3,5 m. Der Fuß liegt 26,41 m entlang der Linie, die bisherige Näherung bei 26,36 m. Die Regel betrifft auch andere Wasserfälle mit geknickter Linie. Yellowstone und Kyoto wurden dafür nicht neu gezeichnet. |
+
+## Ortsproben und offen gebliebene Fragen
+
+- **Ettal.** Alle 232 geprüften Gebäudeumrisse liegen innerhalb der Farbkarte, 86 davon haben höchstens 55 m². Die Messprobe läuft mit einer einheitlichen Vorgabefarbe und Wegabstand null. Sie erklärt fünf zusätzlich angenommene Messungen in diesem Ausschnitt. Die Zahl 244 aus dem Vollprotokoll lässt sich damit nicht auf alle Gebäude aufschlüsseln. Der Patch behält den Schutz vor versetzten Dächern hoher Gebäude sowie den Rückfall auf die vorhandene Farbe bei wenigen Innenpixeln und Laub.
+- **Neuschwanstein, Schiefer und Hof.** `modelle.py`, `farbton_vom_amt`, schließt Dachmaterialien absichtlich von der Wandkorrektur aus. Der berichtete Farbfaktor ist daher kein Nachweis für die Dachfarbe. Das tatsächlich gerenderte Material des Schlossmodells lässt sich anhand der gelieferten Ortsdaten nicht nachweisen. Keine ortsspezifische Färbung eingebaut.
+- **Pöllatbach und Gischt.** 17 kartierte Bäche im Ausschnitt sind Linien. Von den ersten 200 m des Linienverlaufs ab dem Fallfuß schneiden nur 11,71 m eine für `ufer.karte` zulässige Wasserfläche. `ufer.flusshoehe` verwendet Linien zur Wasserhöhe auf schon vorhandener Abdeckung. Der gemessene Abstand zwischen altem und tatsächlichem Fallfuß erklärt die große weiße Scheibe allein nicht. Offen sind Kiesbett und schmaler Wasserverlauf für reine Linien sowie eine Sichtprobe der Gischt. Eine belastbare Bachbreite lässt sich aus den zugeschnittenen Zuflüssen nicht ableiten.
+- **München, Türkis.** Die Farbspreizung in `ortsbild.farbiger` und die Materialwahl für Kupfer sind mögliche Stationen. Eine Überlagerung von Kartenumrissen, Vergleichsfoto und Sichtbild hat das gemeinte Dach südlich des Rathauses oder an der Residenz nicht eindeutig dem auffälligen Material zugeordnet. Deshalb keine pauschale Entsättigung.
+- **Ausgelassen.** Rote Kuppel und Klosterwand in Ettal gemäß Auftrag. Die Meldung `stufe_im_meer` bei 559,7 m wurde nicht geändert. Die Prüfung kontrolliert auch echte Sprünge von Binnengewässern. Ein pauschaler Höhenfilter würde sie übergehen.
+
+## Prüfung und Lesestand
+
+`git apply --check` vom ausgepackten Programmordner und die beiden neuen Einzelproben. Die vorhandenen Einzeltests wurden lokal aufgerufen. Acht Programme oder Teilproben scheiterten an fehlenden Zusatzmodulen (`mapbox_earcut`, `numba` oder `requests`). Die Dachfarbenprobe prüfte den ersten Teil erfolgreich. Die bestehende Straßenlückenprobe meldete zusätzlich `fest` im isolierten Testausschnitt. Eine neue Renderprobe war ohne ISPC und vollständige Renderer-Eingaben nicht möglich.
+
+Im Detail gelesen wurden die Dachfarbmessung in `ortsbild.py`, die Fall- und Feldkartenlogik in `wasserfall.py` und die einschlägigen Abschnitte in `papiere/`. `ufer.py`, `modelle.py`, `pruefung.py` und `welt3.isph` wurden nur an den betreffenden Stellen gelesen. Die übrigen Programmdateien sowie nicht benötigte Schrägbilder wurden für diesen Teil nicht vollständig gelesen.
