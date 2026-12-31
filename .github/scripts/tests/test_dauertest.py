@@ -61,6 +61,32 @@ class Bestellen(unittest.TestCase):
         self.assertTrue(e["bestellen"])
         self.assertEqual(e["lauf_nr"], 5)
 
+    def test_am_tag_haben_die_macs_vorfahrt(self):
+        fenster = json.loads((REPO / "kampagnen/linux/dauertest.json").read_text(encoding="utf-8"))["bestellen_utc"]
+        for stunde in range(24):
+            with self.subTest(stunde=stunde):
+                e = d.entscheiden([], STAND, "2026-12-31", stunde, fenster)
+                self.assertEqual(e["bestellen"], stunde >= 19 or stunde < 2, e["grund"])
+                self.assertTrue(d.entscheiden([], STAND, "2026-12-31", stunde, None)["bestellen"])
+        self.assertTrue(d.im_fenster(9, [8, 10]))
+        self.assertFalse(d.im_fenster(10, [8, 10]))
+        # Ein schon gerechneter Stand bleibt es auch nachts.
+        self.assertFalse(d.entscheiden([eigener()], STAND, "2026-12-31", 22, fenster)["bestellen"])
+
+    def test_der_befehl_liest_uhr_und_fenster(self):
+        gesehen = []
+        with tempfile.TemporaryDirectory() as o:
+            werte = {"laeufe": [], "wurzel": Stand.WURZEL, "quellen": Stand.QUELLEN, "umfang": {"name": "voll", "bestellen_utc": [19, 2]}}
+            args = ["bestellen"]
+            for name, wert in werte.items():
+                (Path(o) / name).write_text(json.dumps(wert), encoding="utf-8")
+                args += [f"--{name}", str(Path(o) / name)]
+            with mock.patch.dict(os.environ, {"GITHUB_OUTPUT": str(Path(o) / "aus")}), mock.patch.object(
+                    d, "entscheiden", side_effect=lambda *a: gesehen.append(a) or {"bestellen": False, "grund": "Test"}):
+                d.main(args)
+        self.assertIn(gesehen[0][3], range(24))
+        self.assertEqual(gesehen[0][4], [19, 2])
+
     def test_nie_zweimal_derselbe_stand(self):
         for ende in ("success", "failure"):
             with self.subTest(ende=ende):

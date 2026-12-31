@@ -63,7 +63,15 @@ def fingerabdruck(wurzel: dict, quellen: dict) -> str:
     return hashlib.sha256(json.dumps(teile, sort_keys=True).encode()).hexdigest()[:12]
 
 
-def entscheiden(laeufe: list[dict], stand: str, heute: str) -> dict:
+def im_fenster(stunde: int, fenster: list[int] | None) -> bool:
+    """`fenster` [von, bis) in Stunden UTC, auch über Mitternacht; ohne Fenster immer."""
+    if not fenster:
+        return True
+    von, bis = fenster
+    return von <= stunde < bis if von < bis else stunde >= von or stunde < bis
+
+
+def entscheiden(laeufe: list[dict], stand: str, heute: str, stunde: int = 0, fenster: list[int] | None = None) -> dict:
     """Ob für diesen Stand bestellt wird. `laeufe`: die Läufe von `kampagne-linux.yml`, neueste zuerst."""
     def nein(grund: str) -> dict:
         return {"bestellen": False, "grund": grund}
@@ -80,6 +88,8 @@ def entscheiden(laeufe: list[dict], stand: str, heute: str) -> dict:
         return nein(f"Stand {stand} wurde schon {len(gleich)}-mal ohne Ergebnis bestellt")
     if len(laeufe) >= 2 and all(kaputt(lauf) for lauf in laeufe[:2]):
         return nein("die letzten zwei Läufe endeten nach unter 20 Minuten ohne Erfolg (kaputter Stand?)")
+    if not im_fenster(stunde, fenster):
+        return nein(f"Stand {stand} ist neu, wartet aber bis {fenster[0]} Uhr UTC: Am Tag haben die Macs der Bau-Strecke Vorfahrt (E30-242)")
     return {"bestellen": True, "grund": f"Stand {stand} ist neu", "lauf_nr": 1 + max((int(m["nr"]) for m, _ in eigene), default=0)}
 
 
@@ -348,7 +358,8 @@ def main(argv=None) -> int:
     if args.befehl == "bestellen":
         lies = {k: json.loads(Path(getattr(args, k)).read_text(encoding="utf-8")) for k in ("laeufe", "wurzel", "quellen", "umfang")}
         stand = f"{fingerabdruck(lies['wurzel'], lies['quellen'])}/{lies['umfang']['name']}"
-        e = entscheiden(lies["laeufe"], stand, dt.datetime.now(dt.timezone.utc).date().isoformat())
+        jetzt = dt.datetime.now(dt.timezone.utc)
+        e = entscheiden(lies["laeufe"], stand, jetzt.date().isoformat(), jetzt.hour, lies["umfang"].get("bestellen_utc"))
         print(e["grund"])
         werte = {"bestellen": "ja" if e["bestellen"] else "nein", "stand": stand, "lauf_nr": e.get("lauf_nr", 0)}
         if e["bestellen"]:
