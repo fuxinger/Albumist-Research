@@ -1,0 +1,101 @@
+diff --git a/.github/scripts/tests/test_ui_evidence.py b/.github/scripts/tests/test_ui_evidence.py
+index f3f7fc2..27cb092 100644
+--- a/.github/scripts/tests/test_ui_evidence.py
++++ b/.github/scripts/tests/test_ui_evidence.py
+@@ -1150,6 +1150,29 @@ class CommandTests(unittest.TestCase):
+                                     quick=quick, now=NOW)
+         return code, log.getvalue()
+ 
++    def test_a_failed_download_cannot_hide_a_mac_failure(self):
++        mac = {"id": 700, "name": "UI Mac 1", "status": "completed", "conclusion": "success", "steps": [
++            {"name": "Run UI tests (1)", "status": "completed", "conclusion": "success"},
++            {"name": "Upload results (1)", "status": "completed", "conclusion": "success"}]}
++        lost = dict(job("full", "failure", "skipped", job_id=701, tests=TEST_ONLY_FPS["full"]), status="completed")
++        lost["steps"][1] = {"name": "Download the Mac's result", "status": "completed", "conclusion": "failure"}
++        other = dict(job("small", tests=TEST_ONLY_FPS["small"]), status="completed")
++        green = run(9, "b" * 40, [job(g, tests=TEST_ONLY_FPS[g]) for g in NAMES])
++        history = [run(8, "b" * 40, [mac, other, lost]), green]
++        for current in (9, 8):
++            with self.subTest(current=current):
++                code, log = self.gate(history, run_id=current)
++                self.assertEqual(code, 1)
++                self.assertIn("UI red not settled", log)
++        # A replay of this very group in the same run settles the transfer. Now its own red blocks.
++        replay = dict(job("full", "failure", "failure", job_id=702, tests=TEST_ONLY_FPS["full"],
++                          end="2026-11-19T13:00:00Z"), status="completed", run_attempt=2)
++        history[0][1].append(replay)
++        code, log = self.gate(history)
++        self.assertEqual(code, 1)
++        self.assertNotIn("UI red not settled", log)
++        self.assertIn("UI full::red for this app", log)
++
+     def test_a_red_on_a_mac_that_still_tests_holds_the_gate(self):
+         # A186, second check M1: another run of this content; its Mac ended a group red and tests the next one. The red shows
+         # under the group's name only at that run's end, and a green verdict in between would not know it.
+diff --git a/.github/scripts/ui_evidence.py b/.github/scripts/ui_evidence.py
+index 08182f9..b0c5587 100644
+--- a/.github/scripts/ui_evidence.py
++++ b/.github/scripts/ui_evidence.py
+@@ -1188,20 +1188,27 @@ class Verifier:
+ 
+ 
+ def unsettled(history: list[tuple[dict, list[dict]]], run_id: int | None, wanted: set[str], verifier) -> list[str]:
+-    """The other runs of this app in which a Mac that goes on testing (A186, jobs "UI Mac n") has ended a group's tests not
+-    green, while the group's own job, which says which group and which test code (kept), has not ended yet: that red may be
+-    this content's. It shows on the Mac's job alone: its step "Upload results (n)" runs only then. `wanted`: the keys of now;
+-    a run whose commit has none of them does not count."""
++    """Runs with a possible Mac failure not yet accounted for by the group's own job."""
+     found = []
+     for run, jobs in history:
+-        if run["id"] == run_id or not any(
++        if not any(
+                 UI_MAC.search(job.get("name", "")) and any(
+                     MAC_NOT_GREEN.match(s.get("name", "")) and s.get("status") in ("in_progress", "completed") and s.get("conclusion") != "skipped"
+                     or MAC_TESTS.match(s.get("name", "")) and s.get("conclusion") in ("failure", "cancelled", "timed_out")
+                     for s in job.get("steps") or []) for job in jobs):
+             continue
+-        groups = [job for job in jobs if (m := JOB_NAME.search(job.get("name", ""))) and m.group(1) != ui_groups.CORE_GROUP]
+-        if groups and all(job.get("status") == "completed" for job in groups):
++        groups = [(job, m.groups()) for job in jobs if (m := JOB_NAME.search(job.get("name", ""))) and m.group(1) != ui_groups.CORE_GROUP]
++        # A failed download ends the job without ever replaying the Mac's result. Only a later replay of that same
++        # group in this run can settle it, even for this run's own verdict.
++        played, missing = {}, {}
++        for job, key in groups:
++            if key[2] not in wanted or job.get("status") != "completed":
++                continue
++            steps = {s.get("name"): s.get("conclusion") for s in job.get("steps") or []}
++            attempts = played if steps.get(TEST_STEP) in ("success", "failure") else missing
++            attempts[key] = max(attempts.get(key, 0), job.get("run_attempt") or 1)
++        unplayed = any(played.get(key, 0) <= attempt for key, attempt in missing.items())
++        if not unplayed and (run["id"] == run_id or groups and all(job.get("status") == "completed" for job, _ in groups)):
+             continue
+         sha = tested_sha(run)
+         own = verifier.test_keys(sha) if sha else set()
+@@ -1765,10 +1772,9 @@ def gate(run_id: int | None, call=None, verifier=None, tree=None, quick: bool =
+     hangs = hang_gate_notes() if testers else []
+     parts, blocked = [], bool(unreleased) or bool(hangs) or bool(flow_reds) or bool(waiting)
+     for url in waiting:
+-        parts.append("another run of this app has a red group whose result is not there yet")
+-        print(earlier_attempts.command("error", "UI red not settled", f"{url} tests this app too, and a group ended red or without a "
+-                                       "result on its Mac; which one shows when that run has ended. Then \"Re-run failed jobs\" here "
+-                                       "(its Macs or \"UI results of the Macs\" failed: there first)."))
++        parts.append("a Mac result for this app is still unresolved")
++        print(earlier_attempts.command("error", "UI red not settled", f"{url} has a Mac result still to check. "
++                                       "Check the group jobs and the download of the Mac's result first."))
+     for note in flow_reds:
+         parts.append(note)
+         print(earlier_attempts.command("error", "UI flow red", note + ". With a red UI flow only a red that "
+diff --git a/docs/TESTFLIGHT.md b/docs/TESTFLIGHT.md
+index cc96860..e882418 100644
+--- a/docs/TESTFLIGHT.md
++++ b/docs/TESTFLIGHT.md
+@@ -2383,7 +2383,8 @@ am ersten echten Lauf.
+   `mac-results` selbst auf die Ergebnisse der Gruppen (`mac_keep.py settled`, alle 30 Sekunden) und nicht auf das Ende der Macs. Fehlt am Ende ein
+   Ergebnis, ist er rot, und „Re-run failed jobs“ holt nur diese Gruppe nach.
+ - **Zwei Läufe mit demselben Stand zugleich**: Der Job einer Gruppe erscheint erst, wenn jede Gruppe seines Laufs ein Ergebnis hat. Hat dort ein Mac
+-  eine Gruppe nicht grün beendet, ist das Urteil eines anderen Laufs so lange rot („UI red not settled“); danach dort „Re-run failed jobs“.
++  eine Gruppe nicht grün beendet, bleibt das Urteil offen und die Freigabe gesperrt („UI red not settled“). Scheitert der Download des
++  Ergebnisses, gilt das auch im eigenen Lauf. Erst wenn der Gruppenjob desselben Laufs das Ergebnis auswertet, entscheidet der Befund.
+ - **Der überzählige Mac hält nichts auf**: Seine Anfragen enden nach höchstens 22 Minuten, früher ist ein Lauf ohnehin nicht fertig. Findet er
+   nichts mehr zu tun, endet er sofort. Ein grünes Urteil startet nichts neu (`requeue_no_runner.py`), und der nächste volle Lauf wartet nur auf den
+   ersten Mac (`mac_queue.py`).

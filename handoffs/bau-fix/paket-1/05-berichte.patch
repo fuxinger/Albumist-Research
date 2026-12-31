@@ -1,0 +1,185 @@
+diff --git a/.github/scripts/tests/test_hang_gate.py b/.github/scripts/tests/test_hang_gate.py
+index da6c66a..87d3853 100644
+--- a/.github/scripts/tests/test_hang_gate.py
++++ b/.github/scripts/tests/test_hang_gate.py
+@@ -16,6 +16,7 @@ import subprocess
+ import sys
+ import tempfile
+ import unittest
++from unittest import mock
+ 
+ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+ import ui_evidence  # noqa: E402
+@@ -451,7 +452,7 @@ class RunGroupTests(unittest.TestCase):
+         """The real lines of the red Mac proof 48641979696: 12,111 ms in MainThreadStallProbe and three shorter."""
+         return [PREFIX + "UI_FACT main thread checker active"] + real_groups("red-gate-proof-48641979696.txt")["proof"]
+ 
+-    def run_group(self, logs, system_log, no_hang_watch=False, ended=None):
++    def run_group(self, logs, system_log, no_hang_watch=False, ended=None, summary=None):
+         """(exit code, whether the 'no test result' marker was written, log). `ended`: {pass label: exit status} of
+         passes whose log stream ended by itself."""
+         folder = tempfile.TemporaryDirectory()
+@@ -480,6 +481,8 @@ class RunGroupTests(unittest.TestCase):
+         saved = {k: getattr(ui_tests, k) for k in fakes}
+         env = dict(os.environ)
+         os.environ.pop("GITHUB_STEP_SUMMARY", None)
++        if summary:
++            os.environ["GITHUB_STEP_SUMMARY"] = summary
+         for k, v in fakes.items():
+             setattr(ui_tests, k, v)
+         try:
+@@ -506,6 +509,28 @@ class RunGroupTests(unittest.TestCase):
+                       "or longer than accepted there (longest 12111 ms in [unmarked]: libRPAC.dylib interposed_dispatch_semaphore_wait | "
+                       "Albumist.debug.dylib static Albumist.MainThreadStallProbe.(stall in", log)
+ 
++    def test_a_summary_write_error_cannot_erase_a_measured_hang(self):
++        with tempfile.TemporaryDirectory() as folder:
++            summary = os.path.join(folder, "summary.md")
++
++            def write(path, *args, **kwargs):
++                nonlocal calls
++                if path == summary:
++                    calls += 1
++                    if calls == fail_at:
++                        raise OSError(28, "No space left on device")
++                return open(path, *args, **kwargs)
++
++            for fail_at in (2, 1):
++                calls = 0
++                with self.subTest(fail_at=fail_at), mock.patch.object(ui_tests, "open", write, create=True):
++                    code, marker, log = self.run_group([self.GREEN], self.stalled(), summary=summary)
++                    self.assertEqual((code, marker), (1, False), log)
++                    self.assertEqual(calls, 3)  # hangs, checker and the final pass table
++                    self.assertIn("No space left on device", log)
++                    self.assertIn("UI_QUALITY_GATE device red (hangs 1, Main Thread Checker 0)", log)
++                    self.assertIn("UI_RESULT device fail", log)
++
+     def test_shorter_hangs_leave_the_group_green(self):
+         code, marker, log = self.run_group([self.GREEN], self.CALM)
+         self.assertEqual((code, marker), (0, False), log)
+diff --git a/.github/scripts/tests/test_quality_gates.py b/.github/scripts/tests/test_quality_gates.py
+index e85730a..bae8648 100644
+--- a/.github/scripts/tests/test_quality_gates.py
++++ b/.github/scripts/tests/test_quality_gates.py
+@@ -10,6 +10,7 @@ import os
+ import sys
+ import tempfile
+ import unittest
++from unittest import mock
+ 
+ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+ import ui_tests  # noqa: E402
+@@ -210,6 +211,18 @@ class GateTests(unittest.TestCase):
+             self.assertFalse(ui_tests.quality_gates("g", "/nonexistent", CONSOLE, {"hangs": {}}))
+         self.assertIn("report failed", out.getvalue())
+ 
++    def test_each_gate_keeps_its_red_when_the_other_report_breaks(self):
++        with tempfile.TemporaryDirectory() as folder, mock.patch.dict(os.environ, GITHUB_STEP_SUMMARY=""):
++            path = os.path.join(folder, "g-swiftui.txt")
++            with open(path, "w", encoding="utf-8") as f:
++                f.write(SYSTEM_LOG)
++            for report in ("hang_report", "main_thread_checker_report"):
++                with self.subTest(report=report), mock.patch.object(ui_tests, report, side_effect=ValueError("broken")):
++                    with contextlib.redirect_stdout(io.StringIO()) as out:
++                        self.assertTrue(ui_tests.quality_gates("g", path, CONSOLE, gate("fail", "fail")))
++                    self.assertIn("report failed", out.getvalue())
++                    self.assertIn("UI_QUALITY_GATE g red", out.getvalue())
++
+     def test_the_system_log_does_not_list_our_lines_as_runtime_warnings(self):
+         with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as f:
+             f.write(SYSTEM_LOG)
+diff --git a/.github/scripts/ui_tests.py b/.github/scripts/ui_tests.py
+index f19f1d2..bd829d4 100644
+--- a/.github/scripts/ui_tests.py
++++ b/.github/scripts/ui_tests.py
+@@ -111,6 +111,7 @@ pass are printed from its log.
+ from __future__ import annotations
+ 
+ import argparse
++import contextlib
+ import glob
+ import json
+ import os
+@@ -2682,6 +2683,15 @@ def gate_fail_ms(settings: dict) -> int:
+     return max(value, limit)
+ 
+ 
++@contextlib.contextmanager
++def quality_report(name: str, part: str):
++    """Keep the other gate's findings and the count already measured before a summary write."""
++    try:
++        yield
++    except Exception as error:  # noqa: BLE001 - a broken report must not hide the test result
++        print(f"::warning title=UI {name}::{part} report failed: {error!r}", flush=True)
++
++
+ def hang_report(name: str, log_path: str, gate: dict, summary: str | None = None, watch: bool = True,
+                 ended: list[str] | tuple = (), output: str = "") -> tuple[int, int]:
+     """The group's hangs of 250 ms or more (UI_MAIN_HANG lines of the app, from the system log of
+@@ -2822,7 +2832,7 @@ def hang_report(name: str, log_path: str, gate: dict, summary: str | None = None
+     path = summary if summary is not None else os.environ.get("GITHUB_STEP_SUMMARY")
+     if path:
+         counts = ", ".join(f"{k} {len(kinds.get(k, []))}" for k in HANG_KINDS)
+-        with open(path, "a", encoding="utf-8") as out:
++        with quality_report(name, "hang summary"), open(path, "a", encoding="utf-8") as out:
+             out.write(f"\n**Hangs ≥ {limit} ms ({name}, mode {settings['mode']}, app hangs count from {fail} ms; "
+                       f"measured up to {MAIN_HANG_SLACK_MS} ms short, so counted from {limit - MAIN_HANG_SLACK_MS} ms):** "
+                       f"{counts}{shader}\n")
+@@ -2899,7 +2909,7 @@ def main_thread_checker_report(name: str, console_text: str, system_log: str, ga
+               flush=True)
+     path = summary if summary is not None else os.environ.get("GITHUB_STEP_SUMMARY")
+     if path:
+-        with open(path, "a", encoding="utf-8") as out:
++        with quality_report(name, "Main Thread Checker summary"), open(path, "a", encoding="utf-8") as out:
+             out.write(f"\n**Main Thread Checker ({name}, mode {settings['mode']}):** {len(real)} report(s), "
+                       f"{states.count('active')} launch(es) watched, probe {'seen' if probes else 'not seen'}"
+                       + (f"; {'; '.join(warnings)}" if warnings else "") + "\n")
+@@ -3078,27 +3088,26 @@ def quality_gates(name: str, system_log_path: str, console: str, gate: dict, wat
+     """Hang watch and Main Thread Checker for the group; True when a gate in mode 'fail' found
+     something new. Never raises: a report that cannot be made is a warning, not a red run.
+     `watch`, `ended` and `output`: hang_report."""
+-    try:
++    new_hangs = new_mtc = 0
++    with quality_report(name, "hang"):
+         new_hangs, _ = hang_report(name, system_log_path, gate, watch=watch, ended=ended, output=output)
++    with quality_report(name, "Main Thread Checker"):
+         try:
+             with open(system_log_path, encoding="utf-8", errors="replace") as f:
+                 system_log = f.read()
+         except OSError:
+             system_log = ""
+         new_mtc = main_thread_checker_report(name, console, system_log, gate)
+-    except Exception as error:  # noqa: BLE001 - a broken report must not hide the test result
+-        print(f"::warning title=UI {name}::hang and Main Thread Checker report failed: {error!r}", flush=True)
+-        return False
+-    checker = gate["main_thread_checker"]
++    checker = gate.get("main_thread_checker", {})
+     # A group that ran without the checker (its library not found, or the preflight launch failed
+     # twice on a settling simulator) has no verdict on it. Loud, but not red: making it red let a
+     # simulator hiccup block a TestFlight upload through release-smoke and stress, which run the
+     # same groups code (second review 21.11.). UI_MTC_UNCHECKED counts such groups.
+-    if checker["mode"] == "fail" and checker.get("inject", True) and not MTC_DYLIB:
++    if checker.get("mode") == "fail" and checker.get("inject", True) and not MTC_DYLIB:
+         print(f"UI_MTC_UNCHECKED {name}", flush=True)
+         print(f"::warning title=UI {name} Main Thread Checker::the group ran WITHOUT the checker (UI_MTC_DYLIB): "
+               "its launches were not checked", flush=True)
+-    red = (gate["hangs"]["mode"] == "fail" and new_hangs > 0) or (checker["mode"] == "fail" and new_mtc > 0)
++    red = (new_hangs > 0 and gate["hangs"]["mode"] == "fail") or (new_mtc > 0 and checker["mode"] == "fail")
+     if red:
+         print(f"UI_QUALITY_GATE {name} red (hangs {new_hangs}, Main Thread Checker {new_mtc})", flush=True)
+     return red
+diff --git a/docs/TESTFLIGHT.md b/docs/TESTFLIGHT.md
+index 60ed4ca..9135ef8 100644
+--- a/docs/TESTFLIGHT.md
++++ b/docs/TESTFLIGHT.md
+@@ -1802,7 +1802,9 @@ wird“). Anlass war Z158: Der Hauptfaden stand am 9.12. 53 Minuten still, und t
+   counts from 10000 ms: <neu> new, <bekannt> known (longest app hang … ms)`. Rot heißt: `::error` „hang(s) of 10000 ms or
+   more“ mit der längsten zählenden Stelle (Dauer, Abschnitt, Stapel; so steht sie auch im Kurzbefund) und
+   `UI_QUALITY_GATE <Gruppe> red`; das Urteil zählt die Gruppe rot, „nur melden“ deckt das nie (Abschnitt „Nur melden,
+-  gezählt“). Ein fehlerhafter Wert von `fail_ms` zählt ab 250 ms (mit Warnung), nie milder.
++  gezählt“). Scheitert ein Bericht oder das Schreiben der Zusammenfassung, warnt der Lauf. Jeder bereits gezählte
++  Befund bleibt erhalten, die andere Prüfung läuft unabhängig weiter. Ein fehlerhafter Wert von `fail_ms` zählt
++  ab 250 ms (mit Warnung), nie milder.
+ - **Grundlinie:** kein App-Stillstand ab 10 s in den vollen Läufen 48468407347 (#114, höchstens 3,5 s) und 48497961201
+   (#115, je Gruppe höchstens 1,7 bis 3,1 s), in der Nacht 48473046176 (large-library, 5,8 s) und in den Härtetests
+   vom 4. bis 9.12. (10.000 und 50.000 Fotos, höchstens 4,8 s); der längste davor 8,1 s (flow-full in 48337978925 auf
