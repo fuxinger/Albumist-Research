@@ -1,1 +1,34 @@
-[]
+[
+  {
+    "thema": "Meerestiefe · geschätztes Flachwasser",
+    "ort": "Palau, Ausschnitt der Rock Islands im Pazifik, Kachel 013_049",
+    "name": "Digital Earth Pacific Satellite-Derived Bathymetry (Sentinel-2, 10 m), dep_s2_sdb_013_049_2024-07/2024-12, Band depth",
+    "herausgeber": "Pacific Community (SPC), Digital Earth Pacific",
+    "eintrag": "https://registry.opendata.aws/dep-satellite-derived-bathymetry/",
+    "datei": "https://dep-public-data.s3.us-west-2.amazonaws.com/dep_s2_sdb/0-0-1/013/049/2024-07/2024-12/dep_s2_sdb_013_049_2024-07/2024-12_depth.tif",
+    "format": "Cloud-Optimized GeoTIFF, Float32, EPSG:3832",
+    "groesse": "9600 × 9600 Pixel. Ein unkomprimiertes Band hat 368640000 Byte. Dateigröße im Katalog nicht angegeben.",
+    "genauigkeit_m": 10,
+    "dreiecke": null,
+    "lizenz": "CC BY 4.0",
+    "lizenz_wort": "Creative Commons Attribution 4.0 International license",
+    "nennung": "Pacific Community (SPC), Digital Earth Pacific Satellite-Derived Bathymetry (Sentinel-2, 10 m), https://registry.opendata.aws/dep-satellite-derived-bathymetry/ (Katalog geprüft 31.12.2026), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/. Bei Verwendung Abrufdatum und Bearbeitung ergänzen.",
+    "warum_hilft_es": "Stützt helle Flächen auf Riff und Lagune. Für fehlende Werte keine Tiefe annehmen. 10 m bezeichnet das Raster, keine garantierte Tiefengenauigkeit."
+  },
+  {
+    "thema": "Meerestiefe · Vermessung",
+    "ort": "Malediven, Lagune vor Magoodhoo und Dharanboodhoo",
+    "name": "Teledyne Reson SeaBat MBES DTM of Magoodhoo lagoon (Maldives) - 2019",
+    "herausgeber": "Universität Milano-Bicocca, Savini und Fallati, BridgET, Zenodo",
+    "eintrag": "https://zenodo.org/records/15113509",
+    "datei": "https://zenodo.org/records/15113509/files/Magoodhoo_SeaBat_DTM_5m.asc?download=1",
+    "format": "ASCII-Raster mit Projektionsdatei https://zenodo.org/records/15113509/files/Magoodhoo_SeaBat_DTM_5m.prj?download=1",
+    "groesse": "44,3 MB (ASC) und 128 Byte (PRJ)",
+    "genauigkeit_m": 5,
+    "dreiecke": null,
+    "lizenz": "CC BY 4.0",
+    "lizenz_wort": "Creative Commons Attribution 4.0 International",
+    "nennung": "Savini, A., & Luca, F. (2025). Teledyne Reson SeaBat MBES DTM of Magoodhoo lagoon (Maldives) - 2019. Zenodo, https://doi.org/10.5281/zenodo.15113509, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/. Bei Verwendung Bearbeitung ergänzen.",
+    "warum_hilft_es": "Mit dem Fächerecholot aufgenommene Lagune zum Gegenprüfen der aus Farben geschätzten Flächen. 5 m ist der Punktabstand, die Tiefengenauigkeit ist nicht angegeben."
+  }
+]
