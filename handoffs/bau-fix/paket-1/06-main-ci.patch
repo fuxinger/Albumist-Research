@@ -1,0 +1,88 @@
+diff --git a/.github/scripts/owner_gate.py b/.github/scripts/owner_gate.py
+index 3b32368..84ae85b 100644
+--- a/.github/scripts/owner_gate.py
++++ b/.github/scripts/owner_gate.py
+@@ -296,8 +296,8 @@ def linux_core_state(history: list[tuple[dict, list[dict]]], app: str, tests: st
+ def load_green(elsewhere: list[tuple], same) -> dict | None:
+     """The newest run of `elsewhere` (core_elsewhere) that passed "Core tests (Linux)" with the hard time limits and the load
+     test on exactly this code. `same`: whether a commit has the same files as this one, all of them."""
+-    return newest(run for run, jobs, name in elsewhere if same(ui_evidence.tested_sha(run) or "")
+-                  and any(j.get("name") == name and j.get("conclusion") == "success" for j in jobs))
++    return newest(run for run, jobs, name in elsewhere if (name != LINUX_JOB or run.get("event") == "push")
++                  and same(ui_evidence.tested_sha(run) or "") and any(j.get("name") == name and j.get("conclusion") == "success" for j in jobs))
+ 
+ 
+ def load_in_pull_request(call, history: list[tuple[dict, list[dict]]], linux: dict, same, now: datetime) -> dict | None:
+@@ -366,8 +366,8 @@ def limits_held(logs: list[str]) -> int:
+ 
+ def load_coming(run: dict, jobs: list[dict], same) -> bool:
+     """Whether this run of CI on main still tests exactly this code: its core tests have not ended."""
+-    return ((run.get("path") or "").endswith("/" + CI) and run.get("status") != "completed" and same(run.get("head_sha") or "")
+-            and not any(j.get("name") == LINUX_JOB and j.get("status") == "completed" for j in jobs))
++    return ((run.get("path") or "").endswith("/" + CI) and run.get("event") == "push" and run.get("status") != "completed"
++            and same(run.get("head_sha") or "") and not any(j.get("name") == LINUX_JOB and j.get("status") == "completed" for j in jobs))
+ 
+ 
+ def core_before(history: list[tuple[dict, list[dict]]], linux: dict, elsewhere: list[tuple], same) -> dict | None:
+@@ -401,11 +401,11 @@ def hard_run(jobs: list[dict]) -> bool:
+ 
+ 
+ def main_ci(call, now: datetime, days: int = ui_evidence.HISTORY_DAYS) -> list[dict]:
+-    """The runs of CI for a push to main of this repository; never a pull request's, whose time limits only report and whose
+-    branch in a fork may be called main too."""
++    """CI on main of this repository. A manual run also enforces hard limits, so its reds count. Only pushes may
++    supply the green or stand for a load test still running (load_green, load_coming)."""
+     start = max(now - timedelta(days=days), ui_evidence.FINGERPRINTS_SINCE)
+-    listed = ui_evidence.list_runs(call, CI, start, now + timedelta(hours=1), branch="main", event="push")
+-    return [run for run in listed if run.get("event") == "push" and run.get("head_branch") == "main"
++    listed = ui_evidence.list_runs(call, CI, start, now + timedelta(hours=1), branch="main")
++    return [run for run in listed if run.get("event") in ("push", "workflow_dispatch") and run.get("head_branch") == "main"
+             and (run.get("head_repository") or {}).get("full_name") == os.environ["GITHUB_REPOSITORY"]]
+ 
+ 
+diff --git a/.github/scripts/tests/test_small_gate.py b/.github/scripts/tests/test_small_gate.py
+index 4abc99d..c1ab06f 100644
+--- a/.github/scripts/tests/test_small_gate.py
++++ b/.github/scripts/tests/test_small_gate.py
+@@ -876,6 +876,26 @@ class OwnerGateTests(tog.FilesTestCase):
+         with mock.patch.object(tog, "VERIFIER", older):
+             self.assertEqual(self.before([self.main_ci(), self.main_ci(88, "failure", sha="d" * 40)])[1], "core_green=8\n")
+ 
++    def test_a_manual_ci_red_on_main_blocks_reuse_and_upload(self):
++        push = self.main_ci(10)
++        run, _ = self.main_ci(11, "failure", event="workflow_dispatch", created_at="2026-11-19T10:30:00Z")
++        part = dict(tog.linux_job("failure", job_id=1101), name="Core tests, engine (Linux)")
++        total = dict(tog.linux_job("failure", job_id=1102), steps=[{"name": earlier_attempts.CORE_LINUX_SUM, "conclusion": "failure"}])
++        runs = [push, (run, [part, total])]
++        setup, last = self.before(runs), self.before(runs, last=True)
++        owner = self.gate([self.full_run(), tog.tf_run(changed=self.LEFT_OUT), *runs])
++        self.assertEqual((setup[:2], last[0], owner[0]), ((0, ""), 1, 1))
++        for log in (setup[2], last[2], owner[1]):
++            self.assertIn("Core tests, engine (Linux): failure in Build and test (run 11,", log)
++
++    def test_a_manual_ci_run_is_no_new_source_of_green(self):
++        manual = self.main_ci(11, event="workflow_dispatch")
++        waiting = self.main_ci(11, linux=None, event="workflow_dispatch")
++        for runs in ([manual], [self.full_run(), waiting]):
++            self.assertEqual(self.before(runs)[:2], (0, ""))
++            self.assertEqual(self.before(runs, last=True)[0], 1)
++        self.assertEqual(self.gate([self.full_run(), tog.tf_run(changed=self.LEFT_OUT), manual])[0], 1)
++
+     def test_the_last_look_before_the_upload(self):
+         # M3 and R1: the green with the load test must be there, else nothing is uploaded.
+         code, handed, log = self.before([self.full_run(), self.main_ci()], last=True)
+diff --git a/docs/TESTFLIGHT.md b/docs/TESTFLIGHT.md
+index 9135ef8..d9023cb 100644
+--- a/docs/TESTFLIGHT.md
++++ b/docs/TESTFLIGHT.md
+@@ -2334,7 +2334,9 @@ genaue Wort `"small"` stellt das kleine Tor; fehlt die Zeile, steht dort etwas a
+     Minuten nichts anderes nach `main` bringen: Ein neuer Push bricht CI ab, und der Build muss neu starten.
+   - Läufe aus einem Fork und reine Doku-Läufe zählen nicht. War für diese App und diese Kerntests irgendein UI-Lauf, TestFlight-Lauf oder
+     CI auf `main` rot (auch ein Commit, den git nicht lesen kann; so weit zurück, wie GitHub Läufe behält), oder gibt es kein solches Grün,
+-    laufen sie wie vorher im Build selbst.
++    laufen sie wie vorher im Build selbst. Auch bei einem CI-Handstart auf `main` sperrt ein roter Kerntest die Übernahme und nach einer
++    Übernahme das Hochladen. Beim kleinen Tor sperrt er auch den Sofort-Build, außer Fuchs nimmt ihn als `core-linux` ausdrücklich an.
++    Das Grün eines solchen Handstarts wird nicht übernommen.
+   - App-Regeln (rund 1,5 Minuten) laufen weiter in jedem Build.
+   Für Tester und den App Store (`big`) und für das schnelle Tor ändert sich nichts.
+ 

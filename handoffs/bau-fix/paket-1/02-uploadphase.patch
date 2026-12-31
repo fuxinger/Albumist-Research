@@ -1,0 +1,215 @@
+diff --git a/.github/scripts/tests/test_ui_evidence.py b/.github/scripts/tests/test_ui_evidence.py
+index 27cb092..7bea1f0 100644
+--- a/.github/scripts/tests/test_ui_evidence.py
++++ b/.github/scripts/tests/test_ui_evidence.py
+@@ -190,6 +190,20 @@ class ClassifyTests(unittest.TestCase):
+         lost["steps"].append({"name": "No test result (simulator or XCTest failed in every pass)", "conclusion": "failure"})
+         self.assertEqual(ui_evidence.classify(lost), "none")
+ 
++    def test_no_mac_is_no_result(self):
++        from test_ui_replace import LOST_74, PR74, Z28, job_by_id, load
++        lost = job_by_id(load(Z28, PR74), next(iter(LOST_74.values())))
++        self.assertEqual(ui_evidence.results([run(7, "a" * 40, [lost])], logs=lambda _: self.fail("no Mac"))[0]["result"], "none")
++
++    def test_a_simulator_that_never_booted_is_no_result(self):
++        runs = [run(7, "a" * 40, [job("device", "boot")])]
++        self.assertEqual(ui_evidence.results(runs, logs=lambda _: self.fail("no tests"))[0]["result"], "none")
++
++    def test_cancel_before_the_first_test_is_no_result(self):
++        runs = [run(7, "a" * 40, [job("device", "cancelled", "cancelled")])]
++        log = "UI_PASS device first: -only-testing:AlbumistUITests/DeviceUITests\n##[error]The operation was canceled.\n"
++        self.assertEqual(ui_evidence.results(runs, logs=lambda _: log)[0]["result"], "none")
++
+     def test_job_names_from_ui_yml_are_found(self):
+         with open(os.path.join(ui_groups.ROOT, ".github", "workflows", "ui.yml"), encoding="utf-8") as f:
+             workflow = f.read()
+@@ -1150,6 +1164,70 @@ class CommandTests(unittest.TestCase):
+                                     quick=quick, now=NOW)
+         return code, log.getvalue()
+ 
++    def test_a_failed_test_blocks_during_the_upload(self):
++        with open(os.path.join(Build53Tests.FIXTURES, "testflight-46803029597.json"), encoding="utf-8") as f:
++            steps = next(j["steps"] for j in json.load(f)["jobs"] if j["id"] == Build53Tests.FLOW_FULL_JOB)
++        at = next(i for i, step in enumerate(steps) if step["name"] == "Upload results")
++        active = dict(job("full", tests=TEST_ONLY_FPS["full"], job_id=700), status="in_progress", conclusion=None,
++                      completed_at=None, steps=steps[:at] + [dict(steps[at], status="in_progress", conclusion=None)])
++        green = run(9, "b" * 40, [job(g, tests=TEST_ONLY_FPS[g]) for g in NAMES])
++        with mock.patch.object(ui_evidence, "late_log", side_effect=AssertionError("no log until the job ends")):
++            code, log = self.gate([run(8, "b" * 40, [active]), green])
++        self.assertEqual(code, 1)
++        self.assertIn("UI full::", log)
++        active["name"] = name("full", tests=FPS["full"])
++        self.assertEqual(self.gate([run(8, "a" * 40, [active]), green])[0], 0)
++
++    def test_a_kept_mac_cannot_clear_the_gate_during_either_upload(self):
++        green = run(9, "b" * 40, [job(g, tests=TEST_ONLY_FPS[g]) for g in NAMES])
++        for n in (1, 2):
++            for upload in ("Upload the result", "Upload video of the sorting show"):
++                with self.subTest(n=n, upload=upload):
++                    steps = [{"name": f"Run UI tests ({n})", "status": "completed", "conclusion": "success"},
++                             {"name": f"{upload} ({n})", "status": "in_progress", "conclusion": None},
++                             {"name": f"Upload results ({n})", "status": "queued", "conclusion": None}]
++                    mac = {"id": 700, "name": "UI Mac 2", "status": "in_progress", "steps": steps}
++                    runs = [run(8, "b" * 40, [mac]), green]
++                    self.assertEqual(self.gate(runs)[0], 1)
++                    steps[-1].update(status="completed", conclusion="skipped")
++                    self.assertEqual(self.gate(runs)[0], 0)
++
++    def test_a_mac_lost_after_the_test_still_needs_its_result(self):
++        mac = {"id": 700, "name": "UI Mac 2", "status": "completed", "conclusion": "cancelled", "steps": [
++            {"name": "Run UI tests (1)", "status": "completed", "conclusion": "success"},
++            {"name": "Upload the result (1)", "status": "completed", "conclusion": "cancelled"}]}
++        green = run(9, "b" * 40, [job(g, tests=TEST_ONLY_FPS[g]) for g in NAMES])
++        history = [run(8, "b" * 40, [mac]), green]
++        self.assertEqual(self.gate(history)[0], 1)
++        mac["steps"].clear()
++        self.assertEqual(self.gate(history)[0], 0)
++
++    def test_an_old_group_cannot_settle_a_new_mac_upload(self):
++        old = dict(job("small", tests=TEST_ONLY_FPS["small"]), status="completed", run_attempt=1)
++        mac = {"id": 700, "name": "UI Mac 2", "status": "in_progress", "run_attempt": 2, "steps": [
++            {"name": "Run UI tests (1)", "status": "completed", "conclusion": "success"},
++            {"name": "Upload the result (1)", "status": "in_progress", "conclusion": None}]}
++        green = run(9, "b" * 40, [job(g, tests=TEST_ONLY_FPS[g]) for g in NAMES])
++        history = [run(8, "b" * 40, [old, mac]), green]
++        self.assertEqual(self.gate(history)[0], 1)
++        mac["steps"].append({"name": "Upload results (1)", "status": "completed", "conclusion": "success"})
++        self.assertEqual(self.gate(history)[0], 1)
++
++        history[0][1].append(dict(old, id=703, run_attempt=2))
++        self.assertEqual(self.gate(history)[0], 1)
++        mac["steps"][-1]["conclusion"] = "skipped"
++        self.assertEqual(self.gate(history)[0], 0)
++
++    def test_a_failed_collection_cannot_hide_a_mac_failure_from_its_own_run(self):
++        mac = {"id": 700, "name": "UI Mac 2", "status": "completed", "steps": [
++            {"name": "Upload results (1)", "status": "completed", "conclusion": "success"}]}
++        collect = {"id": 701, "name": "UI results of the Macs", "status": "completed", "conclusion": "failure",
++                   "steps": [{"name": "Download the results", "status": "completed", "conclusion": "failure"}]}
++        green = run(8, "b" * 40, [job(g, tests=TEST_ONLY_FPS[g]) for g in NAMES])
++        for status in ("completed", "in_progress"):
++            with self.subTest(status=status):
++                self.assertEqual(self.gate([green, run(9, "b" * 40, [dict(mac, status=status), collect])])[0], 1)
++
+     def test_a_failed_download_cannot_hide_a_mac_failure(self):
+         mac = {"id": 700, "name": "UI Mac 1", "status": "completed", "conclusion": "success", "steps": [
+             {"name": "Run UI tests (1)", "status": "completed", "conclusion": "success"},
+diff --git a/.github/scripts/ui_evidence.py b/.github/scripts/ui_evidence.py
+index b0c5587..879d81d 100644
+--- a/.github/scripts/ui_evidence.py
++++ b/.github/scripts/ui_evidence.py
+@@ -70,7 +70,7 @@ GitHub's run list would need a token that can write from the test runs; not done
+     list: `plan` runs every group and `gate` fails with "re-run this job", never a red that no
+     test showed (review P5-08 d).
+   - no result: the step never started (a simulator that did not boot, a download, the
+-    toolchain, a run cancelled before it); a job still running; a cancel or a lost runner while
++    toolchain, a run cancelled before it); a test step still running; a cancel or a lost runner while
+     the tests ran with nothing failed in the log (ui-supersede.yml cancels the waiting or
+     running UI runs of a pull request's older commits when a newer push comes; such a run leaves
+     no evidence, and a test that had already failed in it stays red); every pass failed on the simulator or XCTest alone (ui_tests.py exits 75, "UI_RESULT
+@@ -285,10 +285,10 @@ def stress_keys(groups) -> dict[str, str]:
+ def classify(job: dict, step: str = TEST_STEP) -> str:
+     """green, red or none (see the top of this file); "red" here is confirmed from the log by
+     results(). `step`: the test step (the stress pass's is STRESS_STEP)."""
+-    if job.get("status") not in (None, "completed"):
+-        return "none"  # still running
+     steps = {s.get("name"): s for s in job.get("steps") or []}
+     test = steps.get(step)
++    if job.get("status") not in (None, "completed"):
++        return "red" if test and test.get("conclusion") in ("failure", "timed_out") else "none"
+     if job.get("conclusion") == "success":
+         return "green" if test and test.get("conclusion") == "success" else "none"
+     if test and step in earlier_attempts.failed_steps(job):
+@@ -834,7 +834,10 @@ def results(runs_and_jobs, logs=None, now: datetime | None = None) -> list[dict]
+             stress, core = is_stress(match.group(1)), match.group(1) == ui_groups.CORE_GROUP
+             result, log_state = classify_core(job) if core else classify(job, STRESS_STEP if stress else TEST_STEP), ""
+             limit = STRESS_TIMEOUT_MINUTES if stress else GROUP_TIMEOUT_MINUTES
+-            if result == "red" and logs is not None and not core and not ran_out_of_time(job, limit):
++            # A failed step already blocks. GitHub serves its log only when the job ends, including uploads.
++            if result == "red" and job.get("status") not in (None, "completed"):
++                log_state = "test step failed, job still running"
++            elif result == "red" and logs is not None and not core and not ran_out_of_time(job, limit):
+                 text = late_log(logs, job)
+                 if text is None:
+                     text = kept_log(job, match.group(1))
+@@ -1187,17 +1190,48 @@ class Verifier:
+             return None
+ 
+ 
++def mac_pending(job: dict) -> bool:
++    """The Mac step exits successfully even on a failed test. Until its failure-only upload is skipped,
++    the result or video upload can still be hiding a failure."""
++    steps = {step.get("name") or "": step for step in job.get("steps") or []}
++    for name, step in steps.items():
++        result = step.get("conclusion")
++        if MAC_NOT_GREEN.match(name) and step.get("status") in ("in_progress", "completed") and result != "skipped":
++            return True
++        if MAC_TESTS.match(name):
++            if result in ("failure", "cancelled", "timed_out"):
++                return True
++            upload = steps.get(name.replace("Run UI tests", "Upload results"), {})
++            if result == "success" and upload.get("conclusion") != "skipped":
++                return True
++    return False
++
++
++def original_jobs(jobs: list[dict]):
++    """A completed job copied into a later attempt still belongs to the first one (as in results)."""
++    seen = set()
++    for job in sorted(jobs, key=lambda j: j.get("run_attempt") or 1):
++        if job.get("completed_at"):
++            key = (job.get("name"), job.get("started_at"), job["completed_at"])
++            if key in seen:
++                continue
++            seen.add(key)
++        yield job
++
++
+ def unsettled(history: list[tuple[dict, list[dict]]], run_id: int | None, wanted: set[str], verifier) -> list[str]:
+     """Runs with a possible Mac failure not yet accounted for by the group's own job."""
+     found = []
+     for run, jobs in history:
+-        if not any(
+-                UI_MAC.search(job.get("name", "")) and any(
+-                    MAC_NOT_GREEN.match(s.get("name", "")) and s.get("status") in ("in_progress", "completed") and s.get("conclusion") != "skipped"
+-                    or MAC_TESTS.match(s.get("name", "")) and s.get("conclusion") in ("failure", "cancelled", "timed_out")
+-                    for s in job.get("steps") or []) for job in jobs):
++        jobs = list(original_jobs(jobs))
++        macs = [j for j in jobs if UI_MAC.search(j.get("name", "")) and mac_pending(j)]
++        if not macs:
+             continue
+-        groups = [(job, m.groups()) for job in jobs if (m := JOB_NAME.search(job.get("name", ""))) and m.group(1) != ui_groups.CORE_GROUP]
++        groups = [(j, m.groups()) for j in jobs if (m := JOB_NAME.search(j.get("name", ""))) and m.group(1) != ui_groups.CORE_GROUP]
++        if (run["id"] == run_id and not groups and all(j.get("status") == "in_progress" for j in macs)
++                and not any(j.get("name", "").endswith("UI results of the Macs") for j in jobs)):
++            continue  # This run still waits for its own jobs.
++        latest = max(j.get("run_attempt") or 1 for j in macs)
+         # A failed download ends the job without ever replaying the Mac's result. Only a later replay of that same
+         # group in this run can settle it, even for this run's own verdict.
+         played, missing = {}, {}
+@@ -1208,7 +1242,8 @@ def unsettled(history: list[tuple[dict, list[dict]]], run_id: int | None, wanted
+             attempts = played if steps.get(TEST_STEP) in ("success", "failure") else missing
+             attempts[key] = max(attempts.get(key, 0), job.get("run_attempt") or 1)
+         unplayed = any(played.get(key, 0) <= attempt for key, attempt in missing.items())
+-        if not unplayed and (run["id"] == run_id or groups and all(job.get("status") == "completed" for job, _ in groups)):
++        recent = any((j.get("run_attempt") or 1) >= latest for j, _ in groups)
++        if not unplayed and recent and all(job.get("status") == "completed" for job, _ in groups):
+             continue
+         sha = tested_sha(run)
+         own = verifier.test_keys(sha) if sha else set()
+diff --git a/docs/TESTFLIGHT.md b/docs/TESTFLIGHT.md
+index e882418..c528fdb 100644
+--- a/docs/TESTFLIGHT.md
++++ b/docs/TESTFLIGHT.md
+@@ -358,7 +358,10 @@ Testcode gibt.
+   jede Gruppe, woher ihr Grün kommt oder warum sie läuft.
+ - **Rot bleibt rot** (wie bei „Re-run failed jobs“): Ist eine Gruppe für dieselbe App und
+   denselben Testcode irgendwann rot gewesen, zählt kein späteres Grün dieser Kombination, egal
+-  aus welchem Lauf und in welchem Modus (schnell oder voll). Rot heißt: „Run UI tests“ hatte
++  aus welchem Lauf und in welchem Modus (schnell oder voll). Ein fehlgeschlagener Testschritt sperrt schon während des Hochladens.
++  Erst wenn der Job beendet ist, lässt sich sein Log prüfen. Bei „UI Mac n“ ist der Schritt selbst auch bei einem Testfehler grün.
++  Solange offen ist, ob der Mac die Fehlerdateien hochlädt, wartet die Freigabe auf die Klärung.
++  Die fertigen Gruppen eines früheren Versuchs reichen dafür nicht. Rot heißt: „Run UI tests“ hatte
+   begonnen, ist nicht grün geworden, und das Log zeigt ein Testergebnis, nämlich die Zeile
+   `UI_RESULT <Gruppe> fail` von `ui_tests.py` (ältere Logs: ein gescheiterter Testfall) oder
+   das Zeitlimit des Jobs. Damit ein Hänger nicht als „kein Ergebnis“ endet, stoppt

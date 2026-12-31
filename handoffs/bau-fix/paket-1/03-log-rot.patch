@@ -1,0 +1,105 @@
+diff --git a/.github/scripts/tests/test_ui_evidence.py b/.github/scripts/tests/test_ui_evidence.py
+index 7bea1f0..5202538 100644
+--- a/.github/scripts/tests/test_ui_evidence.py
++++ b/.github/scripts/tests/test_ui_evidence.py
+@@ -683,6 +683,24 @@ class RedFromTheLogTests(unittest.TestCase):
+         runs = [run(1, "a" * 40, [dict(job("device", "cancelled", "cancelled", job_id=11), **changes)])]
+         return ui_evidence.results(runs, logs=ui_evidence.log_reader(fake_api(runs, logs=logs)))[0]["result"]
+ 
++    def test_quality_error_before_cancel_blocks_a_later_green(self):
++        with open(os.path.join(FIXTURES, "hang_gate", "red-gate-proof-48641979696.txt"), encoding="utf-8") as f:
++            proof = f.read().split("UI_RESULT proof fail")[0].replace(" proof ", " device ")
++        runs = [run(1, "a" * 40, [job("device", "cancelled", "cancelled", job_id=11)]),
++                run(9, "a" * 40, [job("device", end="2026-11-19T13:00:00Z")])]
++        stamp = "2026-11-19T11:58:10.0000000Z "
++        for error in (proof.split("UI_MTC_STATE")[0], stamp + proof.splitlines()[-1],
++                      stamp + "##[error]SwiftUI navigation warning in the UI run (a link leads nowhere)",
++                      "::error::SwiftUI navigation warning in the UI run (a link leads nowhere)",
++                      stamp + "##[error]1 report(s) of UI work off the main thread (UI_MTC lines)"):
++            with self.subTest(error=error[-80:]):
++                entries = ui_evidence.results(runs, logs=lambda _: error + "\n##[error]The operation was canceled.\n")
++                self.assertEqual(ui_evidence.decide("device", APP, FPS["device"], entries, VERIFIER)["state"], "red")
++        for line in ("echo UI_QUALITY_GATE device red", "UI_QUALITY_GATE contrast red",
++                     "UI_HANG_GATE device mode report, counts from 10000 ms: 1 new, 0 known",
++                     "##[error]The first pass did not end before the job's deadline; no test was running, stopped."):
++            self.assertEqual(self.entries({11: stamp + line}), "none", line)
++
+     def test_the_last_result_line_of_this_group_decides(self):
+         stamp = "2026-11-19T02:01:06.8217400Z "
+         self.assertEqual(self.entries({11: stamp + "UI_RESULT device fail\n"}), "red")
+diff --git a/.github/scripts/ui_evidence.py b/.github/scripts/ui_evidence.py
+index 879d81d..0d9c21d 100644
+--- a/.github/scripts/ui_evidence.py
++++ b/.github/scripts/ui_evidence.py
+@@ -204,6 +204,12 @@ RESULT_LINE = re.compile(r"^(?:\ufeff)?(?:\d{4}-\d\d-\d\dT[\d:.]+Z )?UI_RESULT (
+ RED_IN_LOG = re.compile(r"Test Case '-\[[^\]]+\]' failed|UI_LIVE .*: error: -\[|UI_VERDICT \S+ (?:first|retry|contrast|contrast-retry): fail|the failed pass stays red"
+                         r"|has exceeded the maximum execution time")
+ FAILED_PASS = re.compile(r"UI_VERDICT \S+ (?:first|retry|contrast|contrast-retry): fail|the failed pass stays red")
++# These app findings are final even if the Mac disappears before UI_RESULT. GitHub removes the title of an ::error::.
++QUALITY_ERROR = re.compile(
++    r"^\ufeff?(?:\d{4}-\d\d-\d\dT[\d:.]+Z )?(?:UI_QUALITY_GATE (\S+) red\b"
++    r"|UI_HANG_GATE (\S+) mode fail, counts from \d+ ms: [1-9]\d* new\b"
++    r"|(?:::error title=UI (\S+) Main Thread Checker::|##\[error\])[1-9]\d* report\(s\) of UI work off the main thread \(UI_MTC lines\)"
++    r"|(?:::error::|##\[error\])SwiftUI navigation warning)", re.M)
+ 
+ 
+ class ApiError(Exception):
+@@ -324,13 +330,15 @@ def classify_core(job: dict) -> str:
+ def red_in_log(log: str | None, group: str) -> bool:
+     """Whether a job log shows a test result that is red. The last UI_RESULT line of ui_tests.py
+     for this group decides when there is one (so a testmanagerd crash in every pass is no result,
+-    though a test case "failed" in it); otherwise the markers of RED_IN_LOG (a failure echoed
++    though a test case "failed" in it); otherwise QUALITY_ERROR or RED_IN_LOG (a failure echoed
+     while the pass ran, UI_LIVE, then a cancel; older logs). A log that is gone (None) is red."""
+     if log is None:
+         return True
+     verdicts = [v for g, v in RESULT_LINE.findall(log) if g == group]
+     if verdicts:
+         return verdicts[-1] == "fail"
++    if any(not group or mark.lastindex is None or group in mark.groups() for mark in QUALITY_ERROR.finditer(log)):
++        return True
+     # A pass ui_tests.py judged machinery ("UI_VERDICT <group> <pass>: retry") runs once more; the
+     # failures it echoed are no result. Only its fail verdicts count before the last such line
+     # (job 142475965033: cancelled in the repeat after a late launch, "no test found a problem").
+@@ -436,7 +444,7 @@ def approved_unreadable(path: str = UNREADABLE_FILE) -> set[int]:
+ #     no XCTest restart and no hang.
+ # Every failed test needs at least one listed error line, and no test may start and never end.
+ # A red that no failed test shows stays red too (A103, reviewer A, Ü1, 2.12.2026: a new finding of the Main Thread
+-# Checker beside a listed failure counted as reported): a line of ui_tests.py that marks one (REPORT_ONLY_RED_MARK:
++# Checker beside a listed failure counted as reported): a line of ui_tests.py that marks one (QUALITY_ERROR or REPORT_ONLY_RED_MARK:
+ # a red quality gate, a cut report, a SwiftUI navigation error, a pass stopped at the job's deadline), and the verdict
+ # line of any pass but a green one or a "retry" that its allowed repeat replaced (REPEAT_OF) whose reasons are not all
+ # explained (verdict_explained): only the reasons of the lines checked one by one (REPORT_ONLY_REASONS) and the result
+@@ -467,7 +475,7 @@ REPORT_ONLY_ALWAYS_RED = re.compile(r"\bUI_CRASH_REPORT\b|Restarting after|\bUI_
+ # At the start of a line of ui_tests.py (GitHub's job log shows its "::error ...::" as "##[error]", without the title;
+ # a workflow's script, which the job log also shows, never starts a line with these). The deadline line (run_pass)
+ # marks a pass stopped before all its tests ran (second review of Ü1, M1).
+-REPORT_ONLY_RED_MARK = re.compile(r"^(?:UI_QUALITY_GATE \S+ red\b|UI_REPORT_CUT\b|(?:::error::|##\[error\])SwiftUI navigation warning"
++REPORT_ONLY_RED_MARK = re.compile(r"^(?:UI_REPORT_CUT\b"
+                                   r"|(?:::error title=UI [^:]*::|##\[error\])The \S+ pass did not end before the job's deadline)")
+ # "UI_VERDICT <group> <pass>: <verdict> (<reasons>)" (ui_tests.py run_phase, contrast_phase), the reasons joined by
+ # "; ". A line that starts so (VERDICT_START) but does not end its reasons on the same line (a message over several
+@@ -674,7 +682,7 @@ def reported_only(log: str, entries: list[dict]) -> list[dict]:
+         live = line.startswith("UI_LIVE ")
+         if live:
+             line = line[len("UI_LIVE "):].strip()
+-        if REPORT_ONLY_ALWAYS_RED.search(line) or REPORT_ONLY_RED_MARK.match(line):
++        if REPORT_ONLY_ALWAYS_RED.search(line) or QUALITY_ERROR.match(line) or REPORT_ONLY_RED_MARK.match(line):
+             return []
+         if start := VERDICT_START.match(line):
+             verdict = VERDICT_LINE.match(line)
+diff --git a/docs/TESTFLIGHT.md b/docs/TESTFLIGHT.md
+index c528fdb..79c619d 100644
+--- a/docs/TESTFLIGHT.md
++++ b/docs/TESTFLIGHT.md
+@@ -842,7 +842,9 @@ testmanagerd abstürzte), bleibt es ebenfalls rot, auch wenn die Wiederholung nu
+ sie nur der Anfang des gelisteten Texts sein, es entscheidet die ganze Zeile aus dem Bericht des Durchgangs. Ein Job
+ ohne Zeile `UI_RESULT` seiner Gruppe (abgebrochen, Runner verloren, `ui_tests.py` gestoppt) gibt nach gelisteten
+ Fehlern kein Ergebnis statt „gemeldet“, denn die Tests danach liefen nie; ohne Eintrag bleibt er rot wie bisher
+-(Zweitprüfung von Ü1, Runde 1: S1, M1–M4, K2). Seit der Entscheidung vom 1.12.2026 (E30-15,
++(Zweitprüfung von Ü1, Runde 1: S1, M1–M4, K2). Schon vor `UI_RESULT` bleibt ein SwiftUI-Navigationsfehler oder ein
++rotes Qualitätstor bei Abbruch rot. Dafür reicht schon der gezählte neue Hänger im Modus `fail` oder die Fehlermeldung
++des Main-Thread-Prüfers, auch ohne die gemeinsame Zeile `UI_QUALITY_GATE`. Seit der Entscheidung vom 1.12.2026 (E30-15,
+ Punkt 13; `ui_evidence.py`, `report_only_split`, `report_only_notes`):
+ 
+ - **Höchstens 7 Tage.** `since` beginnt mit dem Datum des Eintrags (JJJJ-MM-TT). Der Eintrag gilt 7 Kalendertage, sein

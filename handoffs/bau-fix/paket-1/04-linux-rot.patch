@@ -1,0 +1,125 @@
+diff --git a/.github/scripts/earlier_attempts.py b/.github/scripts/earlier_attempts.py
+index d95def3..a6e116d 100644
+--- a/.github/scripts/earlier_attempts.py
++++ b/.github/scripts/earlier_attempts.py
+@@ -150,13 +150,14 @@ def only_sum(job: dict) -> bool:
+ 
+ def red_steps(job: dict) -> list[str]:
+     """The steps outside the machinery that make a job a red of its commit, for a reader of other runs: every one it did
+-    not pass; of a cancelled job only a failed one. A newer push cancels the runs of older commits, and the step it stops
++    not pass; of a running or cancelled job only a failed one. A newer push cancels the runs of older commits, and the step it stops
+     ends "cancelled" (48 of the last 500 "Core tests (Linux)", 22.12.2026, not one of them red); a step at its own time
+     limit and one the job's limit stopped end "failure" (ui_evidence.classify_core), so a hang stays red."""
+     if job.get("conclusion") in ("failure", "timed_out"):
+         steps = failed_steps(job)
+-    elif job.get("conclusion") == "cancelled":
+-        steps = [s.get("name", "?") for s in job.get("steps") or [] if s.get("conclusion") == "failure"]
++    elif job.get("conclusion") in (None, "cancelled"):
++        # A failed test counts during cleanup. A step that is simply still running or was stopped by a new push does not.
++        steps = [s.get("name", "?") for s in job.get("steps") or [] if s.get("conclusion") in ("failure", "timed_out")]
+     else:
+         return []
+     return [step for step in steps if not is_machinery(step)]
+diff --git a/.github/scripts/linux_gate.py b/.github/scripts/linux_gate.py
+index d8b23dd..b2875e0 100644
+--- a/.github/scripts/linux_gate.py
++++ b/.github/scripts/linux_gate.py
+@@ -35,8 +35,8 @@ Usage: linux_gate.py --sha <head sha> [--wait seconds] [--core-only]
+ all of them are green, a red test stands in a part.
+ `--core-only`: only "Core tests (Linux)" (a full run by hand, whose verdict carries the merge gate's name).
+ `--other-runs` (step of the verdict, second review of A176): "Core tests (Linux)" in every attempt of every other run of
+-ui.yml and of every run of ci.yml on this commit, as far as they have ended; red outside the machinery (earlier_attempts.red_steps) in one of them ends 1, and so does an API that
+-does not answer: this one is a gate, it fails closed.
++ui.yml and of every run of ci.yml on this commit. A failed step outside the machinery (earlier_attempts.red_steps) blocks
++even while the job uploads its log. An API that does not answer blocks too: this gate fails closed.
+ Environment: GH_TOKEN, GITHUB_REPOSITORY, GITHUB_API_URL (as ui_evidence.py).
+ """
+ import argparse
+@@ -157,7 +157,7 @@ def other_runs(sha, run_id, call=ui_evidence.api):
+     if not red:
+         return 0, [f"OTHER_RUNS {len(others)} other run(s) of {sha[:7]}: no red {CORE}"]
+     return 1, [earlier_attempts.command("error", f"{CORE} red on this commit",
+-                                        f"run {run['id']}, attempt {job.get('run_attempt')}: {job['conclusion']} in {', '.join(steps)} "
++                                        f"run {run['id']}, attempt {job.get('run_attempt')}: {job.get('conclusion') or 'failure'} in {', '.join(steps)} "
+                                         f"({job.get('html_url')}). A red test is never run again to green, in no other run either: "
+                                         "fix it in a new commit") for run, job, steps in red.values()]
+ 
+diff --git a/.github/scripts/owner_gate.py b/.github/scripts/owner_gate.py
+index d9d0b40..3b32368 100644
+--- a/.github/scripts/owner_gate.py
++++ b/.github/scripts/owner_gate.py
+@@ -520,7 +520,7 @@ def same_files(sha: str) -> bool:
+ def red_text(red: dict) -> str:
+     job = red["job"]
+     doubt = "" if red["known"] else ", commit not readable here (may be this app)"
+-    return (f"{job.get('name')}: {job.get('conclusion')} in {', '.join(red['steps'])} "
++    return (f"{job.get('name')}: {job.get('conclusion') or 'failure'} in {', '.join(red['steps'])} "
+             f"(run {red['run'].get('id')}, {(ui_evidence.tested_sha(red['run']) or '?')[:7]}{doubt}; {job.get('html_url', '')})")
+ 
+ 
+diff --git a/.github/scripts/tests/test_linux_gate.py b/.github/scripts/tests/test_linux_gate.py
+index 8c2b077..90bd074 100644
+--- a/.github/scripts/tests/test_linux_gate.py
++++ b/.github/scripts/tests/test_linux_gate.py
+@@ -230,6 +230,26 @@ class OtherRunsTests(unittest.TestCase):
+             with self.subTest(what=what):
+                 self.assertEqual(self.look({}, ci={2: jobs})[0], 0)
+ 
++    def test_red_load_step_blocks_while_the_log_is_uploading(self):
++        # A real failed step, now in CI's load part. The verdict reads the job before the upload ends.
++        with open(os.path.join(FIXTURES, "..", "kurzbefund", "jobs-48251522500.json"), encoding="utf-8") as f:
++            core = next(j for j in json.load(f)["jobs"] if j["name"] == linux_gate.CORE)
++        steps = core["steps"][:7]
++        upload = {"name": "Upload the log for the job core-linux", "status": "in_progress", "conclusion": None}
++        part = dict(core, id=7, name="Core tests, load (Linux)", status="in_progress", conclusion=None, steps=[*steps, upload])
++        status, text = self.look({}, ci={2: [part]})
++        self.assertEqual(status, 1)
++        self.assertIn("failure in Build and test", text)
++        upload.update(status="completed", conclusion="cancelled")
++        self.assertEqual(self.look({}, ci={2: [dict(part, status="completed", conclusion="cancelled")]})[0], 1)
++
++    def test_open_or_skipped_load_step_is_no_failure(self):
++        for result in (None, "skipped"):
++            part = self.job(None, [("Download the compile cache", "failure"), ("Build and test", result)], name="Core tests, load (Linux)")
++            part["steps"][-1].update(status="in_progress" if result is None else "completed", started_at=part["started_at"])
++            with self.subTest(result=result):
++                self.assertEqual(self.look({}, ci={2: [dict(part, status="in_progress")]})[0], 0)
++
+     def test_what_is_no_red_test_does_not_block(self):
+         for what, jobs in {"green": [self.job("success")], "no job": [], "still going": [dict(self.job(None), status="in_progress")],
+                            "apt": [self.job("failure", [("Time limits reported", "failure")])],
+diff --git a/.github/scripts/tests/test_small_gate.py b/.github/scripts/tests/test_small_gate.py
+index 39175bb..4abc99d 100644
+--- a/.github/scripts/tests/test_small_gate.py
++++ b/.github/scripts/tests/test_small_gate.py
+@@ -893,6 +893,14 @@ class OwnerGateTests(tog.FilesTestCase):
+         self.assertEqual(code, 1)
+         self.assertIn("::error title=Core tests::earlier results not readable", log)
+ 
++    def test_the_last_look_reports_a_red_part_during_upload(self):
++        run, _ = self.main_ci(9, linux=None)
++        part = dict(tog.linux_job("failure", job_id=900), name="Core tests, load (Linux)", status="in_progress", conclusion=None, completed_at=None)
++        part["steps"].append({"name": "Upload the log for the job core-linux", "status": "in_progress", "conclusion": None})
++        code, _, log = self.before([self.main_ci(), (run, [part])], last=True)
++        self.assertEqual(code, 1, log)
++        self.assertIn("Core tests, load (Linux): failure in Build and test", log)
++
+     def test_the_last_look_waits_for_ci_on_main(self):
+         for after, how, expected in ((3, "success", 0), (1, "failure", 1), (2, "cancelled", 1), (99, "success", 1)):
+             with self.subTest(after=after, how=how):
+diff --git a/docs/TESTFLIGHT.md b/docs/TESTFLIGHT.md
+index 79c619d..60ed4ca 100644
+--- a/docs/TESTFLIGHT.md
++++ b/docs/TESTFLIGHT.md
+@@ -613,8 +613,9 @@ weist ihn über die Fingerabdrücke nach, statt ihn zu wiederholen.
+   zugleich, in `ci.yml` und in `ui.yml`, seit dem 26.12. in 261 von 261 Teilen, und die 20 Linux-Plätze des Kontos waren die Warteschlange. Der
+   UI-Lauf eines Entwurfs ist kein Tor, und CI prüft jeden seiner Commits mit denselben Tests und denselben nur gemeldeten Zeitgrenzen. Der volle
+   Lauf nach „Ready“, jeder Lauf von Hand und jeder Push auf einen bereiten Pull Request rechnen sie weiter selbst, mit harten Grenzen. Ein Rot des
+-  Entwurfs bleibt eines: Das Urteil des vollen Laufs liest darum auch die Läufe von CI an diesem Commit, in jedem Versuch, soweit sie fertig sind. Im UI-Lauf eines Entwurfs heißt kein Job mehr „Core tests (Linux)“, denn einen ausgelassenen Job dieses Namens
+-  zählte GitHub als bestanden.
++  Entwurfs bleibt eines. Das Urteil liest jeden Versuch der UI- und CI-Läufe an diesem Commit. Ein fehlgeschlagener Kerntest zählt ab dem
++  roten Schritt, auch während der Job noch das Log hochlädt oder danach abgebrochen wird. Ein laufender Test allein ist kein Rot.
++  Im UI-Lauf eines Entwurfs heißt kein Job mehr „Core tests (Linux)“, denn einen ausgelassenen Job dieses Namens zählte GitHub als bestanden.
+ - **Die Kerntests laufen in Teilen nebeneinander** (Z413, Z509, 23.12.2026): Bis dahin baute und prüfte ein einziger Rechner alles; das
+   dauerte 17 bis 30 Minuten, und auf einem langsamen Rechner stoppte die Wache Tests, die alle noch liefen (Lauf 51433037777). Jetzt sind
+   es vier Jobs „Core tests, <Teil> (Linux)“ und in CI ein fünfter für den Lasttest (`core_parts.py`, Tabelle `PARTS`), je mit 20 Minuten

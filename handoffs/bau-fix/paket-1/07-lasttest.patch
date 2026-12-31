@@ -1,0 +1,75 @@
+diff --git a/.github/scripts/core_parts.py b/.github/scripts/core_parts.py
+index f52e0ea..76e83c5 100644
+--- a/.github/scripts/core_parts.py
++++ b/.github/scripts/core_parts.py
+@@ -30,6 +30,8 @@ LIBRARIES = ("ForwardedCasesTests", "LibraryKindTests", "LibraryPropertyTests",
+ ENGINE = "AlbumistEngineTests"
+ OF_LIBRARIES = rf"^{ENGINE}\.({'|'.join(LIBRARIES)})/"
+ LOAD_TESTS = "LoadTests"
++# .serialized orders tests within a suite. Journal load and Load test must not measure each other.
++LOAD_OPTIONS = ("--no-parallel", "--filter", LOAD_TESTS)
+ 
+ # At most eight tests at once. Without it all 1,309 tests of the engine begin together: each waits minutes for a thread while its
+ # time limit runs, so whichever has one is red on a slow machine without a fault of the app (BEFUNDE Z663, Z697, Z698, Z700). With
+@@ -45,8 +47,7 @@ PARTS = {
+     "map": (("AlbumistMapTests", AT_ONCE),),
+     "core": (("AlbumistCoreTests", AT_ONCE), ("AlbumistStoreTests", AT_ONCE), ("AlbumistDemoPlanTests", AT_ONCE),
+              ("AlbumistUITestLogicTests", AT_ONCE), ("AlbumistOwnerCheckTests", AT_ONCE), ("AlbumistOwnWorldTests", AT_ONCE)),
+-    "load": ((ENGINE, ("--filter", LOAD_TESTS)), ("AlbumistMapTests", ("--filter", LOAD_TESTS)),
+-             ("AlbumistOwnerCheckTests", ("--filter", LOAD_TESTS))),
++    "load": ((ENGINE, LOAD_OPTIONS), ("AlbumistMapTests", LOAD_OPTIONS), ("AlbumistOwnerCheckTests", LOAD_OPTIONS)),
+ }
+ LOAD = "load"  # ci.yml only
+ REST_SECONDS = 30  # for the rest of the output once a program has ended
+diff --git a/.github/scripts/tests/test_core_parts.py b/.github/scripts/tests/test_core_parts.py
+index 51daa16..b75dc6b 100644
+--- a/.github/scripts/tests/test_core_parts.py
++++ b/.github/scripts/tests/test_core_parts.py
+@@ -84,6 +84,18 @@ class PartsTests(unittest.TestCase):
+                     with_load.add(target)
+         self.assertEqual({program for program, _ in core_parts.PARTS[core_parts.LOAD]}, with_load)
+ 
++    def test_load_commands_disable_parallel_testing(self):
++        commands = []
++        with contextlib.redirect_stdout(io.StringIO()):
++            status = core_parts.test("load", lambda command, env: (commands.append(command), (0, 1))[1])
++        self.assertEqual(status, 0)
++        self.assertTrue(commands)
++        self.assertEqual(len(commands), len(core_parts.PARTS["load"]))
++        for command in commands:
++            with self.subTest(program=command[command.index("--test-product") + 1]):
++                self.assertIn("--no-parallel", command)
++                self.assertEqual(command[command.index("--filter") + 1], "LoadTests")
++
+     def test_eight_tests_at_once_and_the_load_test_alone(self):
+         # Z700: with all 1,309 at once a test's time limit ran while it waited for a thread.
+         width = ("--parallel", "--experimental-maximum-parallelization-width", "8")
+diff --git a/.github/scripts/tests/test_timing_report.py b/.github/scripts/tests/test_timing_report.py
+index 25f2541..50b2548 100644
+--- a/.github/scripts/tests/test_timing_report.py
++++ b/.github/scripts/tests/test_timing_report.py
+@@ -85,7 +85,7 @@ class TimingReportTests(unittest.TestCase):
+         runs = core_parts.PARTS["load"]
+         self.assertEqual(sorted(product for product, _ in runs), ["AlbumistEngineTests", "AlbumistMapTests", "AlbumistOwnerCheckTests"])
+         for product, arguments in runs:
+-            self.assertEqual(arguments, ("--filter", "LoadTests"), product)
++            self.assertEqual(arguments, ("--no-parallel", "--filter", "LoadTests"), product)
+         switched = []
+         with redirect_stdout(io.StringIO()):
+             core_parts.test("load", run=lambda command, env: (switched.append(env.get("ALBUMIST_LOAD_TEST")), (0, 9))[1])
+diff --git a/docs/TESTFLIGHT.md b/docs/TESTFLIGHT.md
+index d9023cb..bdb45d2 100644
+--- a/docs/TESTFLIGHT.md
++++ b/docs/TESTFLIGHT.md
+@@ -673,8 +673,9 @@ weist ihn über die Fingerabdrücke nach, statt ihn zu wiederholen.
+   begannen alle 1.309 Tests der Analyse auf einmal. Jeder wartete minutenlang auf einen Thread, während seine Zeitgrenze schon lief; auf
+   einem langsamen Rechner wurde so jedes Mal ein anderer rot, ohne Fehler der App (fünf Jobs am 28.12.: Läufe 52203680179, 52207857782,
+   52207857810, 52217306355, 52230748720). Mit acht beginnt die Grenze eines Tests erst, wenn er an der Reihe ist; die gemeldete Dauer
+-  zählt das Warten weiter mit. Der Lasttest läuft wie bisher allein. **Der Thread Sanitizer bleibt ohne Grenze**: Er sucht Zugriffe zur
+-  selben Zeit, dort ist das Gedränge gewollt.
++  zählt das Warten weiter mit. CI und Nachtlauf setzen bei den Lasttests ausdrücklich `--no-parallel`. So laufen auch
++  „Journal load“ und „Load test“ im selben Testprogramm nacheinander.
++  **Der Thread Sanitizer bleibt ohne Grenze**: Er sucht Zugriffe zur selben Zeit, dort ist das Gedränge gewollt.
+ - **Rote Kerntests auf dem Mac halten die App-Tests nicht auf** (Z505): In CI und TestFlight liefen sie nach einem Rot oder einem Stopp der
+   Kerntests bisher gar nicht (Lauf 51405948142). Der Job bleibt rot, sagt aber jetzt beides.
+ - **Zweiter App-Bau und Lasttest**: Der zweite App-Bau des Mac-Jobs ist nur der Release-Bau (unten, Z185).
