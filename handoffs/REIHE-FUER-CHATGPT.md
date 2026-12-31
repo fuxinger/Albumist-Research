@@ -25,6 +25,6 @@ Fuchs, 31.12., 07:48: „Aber maximal 5 aufgsben noch“, 08:51: „Ich gebe wei
 | 31 | [Womit werden die auffälligsten Stellen im Film besser?](claude-20261231-AUFGABEN-31-FUER-CHATGPT.md) | `handoffs/chatgpt-ZUTATEN-1.md` | nein |
 | 25 | [Plan für eine einfachere Bau-Strecke](claude-20261231-AUFGABEN-25-FUER-CHATGPT.md) | `handoffs/chatgpt-BAUPLAN-1.md` | nein |
 | 30 | [Welche Fehler würden unsere Tests nicht merken?](claude-20261231-AUFGABEN-30-FUER-CHATGPT.md) | `handoffs/chatgpt-TESTLUECKEN-1.md` | nein |
-| 32 | [Häuser und Boden aus der Nähe](claude-20261231-AUFGABEN-32-FUER-CHATGPT.md): **macht Claude**, bitte nicht anfangen | – | – |
+| 32 | [Häuser und Boden aus der Nähe](claude-20261231-AUFGABEN-32-FUER-CHATGPT.md): **Häuser hat Claude gemacht** ([Bericht](claude-20261231-NAHBILD-1.md)), Boden ist Teil 34, bitte nicht anfangen | – | – |
 | 33 | [Der Blick von weit oben](claude-20261231-AUFGABEN-33-FUER-CHATGPT.md) | `handoffs/chatgpt-FERNSICHT-1.md` | nein |
 | **34** | [Trockener Boden aus der Nähe](claude-20261231-AUFGABE-34-FUER-CHATGPT.md) | `handoffs/chatgpt-BODEN-1.md` | nein |
