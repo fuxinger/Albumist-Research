@@ -1,0 +1,43 @@
+diff --git a/a231r/programm/regeln/anleger.py b/a231r/programm/regeln/anleger.py
+index 8f0b5dd..be999aa 100644
+--- a/a231r/programm/regeln/anleger.py
++++ b/a231r/programm/regeln/anleger.py
+@@ -73,5 +73,5 @@ def hausdecks(o, U, decks, bebaut):
+     Nur groessere Haeuser im Ort; Huetten auf Stelzen in der Lagune bleiben frei."""
+     try:
+-        G = np.array([q for q in o.tabelle('gebaeude')[0] if q is not None and not q.is_empty], object)
++        G = np.array([q for q in o.tabelle('building')[0] if q is not None and not q.is_empty], object)
+     except (FileNotFoundError, KeyError):
+         return []
+diff --git a/a231r/programm/regeln/test_hausdeck.py b/a231r/programm/regeln/test_hausdeck.py
+new file mode 100644
+index 0000000..17c1018
+--- /dev/null
++++ b/a231r/programm/regeln/test_hausdeck.py
+@@ -0,0 +1,26 @@
++"""Lokale Ebenennamen wie in zutaten.TABELLEN. Kein Ort auf Platte nötig."""
++import ast
++from pathlib import Path
++from types import SimpleNamespace
++import numpy as np
++import shapely
++
++
++def test_hausdeck():
++    p = Path(__file__).with_name('anleger.py')
++    fn = next(x for x in ast.parse(p.read_text()).body if getattr(x, 'name', '') == 'hausdecks')
++    ns = dict(shapely=shapely, np=np, zutaten=SimpleNamespace(N=4096))
++    exec(compile(ast.Module([fn], []), str(p), 'exec'), ns)
++    wasser = shapely.box(-100, -100, 100, 100)
++    haus = shapely.box(-10, -15, 10, 15)
++    huette = shapely.box(25, 25, 35, 35)
++    ort = SimpleNamespace(tabelle=lambda n: ([haus, huette] if n == 'building' else [], {}))
++    decks = ns['hausdecks'](ort, wasser, [], lambda x, y: .8)
++    print('Decks', len(decks), 'm²', sum(d.area for d in decks))
++    assert len(decks) == 1 and decks[0].area == 999
++    assert not ns['hausdecks'](ort, wasser, decks, lambda x, y: .8)
++    assert not ns['hausdecks'](ort, wasser, [], lambda x, y: .2)
++
++
++if __name__ == '__main__':
++    test_hausdeck()

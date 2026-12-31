@@ -1,0 +1,58 @@
+diff --git a/a231r/programm/regeln/regeln.py b/a231r/programm/regeln/regeln.py
+index 9f70f2d..8c9217a 100644
+--- a/a231r/programm/regeln/regeln.py
++++ b/a231r/programm/regeln/regeln.py
+@@ -700,9 +700,13 @@ def punkte_auf(linien, schritt=10.):
+         v = np.diff(l, axis=0)
+         d = np.hypot(*v.T)
+-        for a, u, s in zip(l[:-1], v, d):
+-            if s > .5:
+-                k = np.arange(schritt / 2, s, schritt)
+-                P.append(a + u / s * k[:, None])
+-                T.append(np.repeat((u / s)[None], len(k), 0))
++        # Erst am Beginn der nächsten Reihe den halben Abstand neu ansetzen.
++        b = np.r_[0., np.cumsum(d, dtype=float)]
++        k = np.arange(schritt / 2, b[-1], schritt)
++        k = k[k < b[-1]]
++        i = np.searchsorted(b, k, side='right') - 1  # überspringt Nullstücke
++        if len(i):
++            t = v[i] / d[i, None]
++            P.append(np.asarray(l)[i] + t * (k - b[i])[:, None])
++            T.append(t)
+     return (np.concatenate(P), np.concatenate(T)) if P else (np.zeros((0, 2)), np.zeros((0, 2)))
+ 
+diff --git a/a231r/programm/regeln/test_baumreihe.py b/a231r/programm/regeln/test_baumreihe.py
+new file mode 100644
+index 0000000..376c1c5
+--- /dev/null
++++ b/a231r/programm/regeln/test_baumreihe.py
+@@ -0,0 +1,29 @@
++"""Stützpunkte ändern weder die Zahl noch die Richtung der Bäume."""
++import ast
++from pathlib import Path
++from timeit import timeit
++
++import numpy as np
++
++
++def test_baumreihe():
++    src = ast.parse(Path(__file__).with_name('regeln.py').read_text())
++    fn = next(n for n in src.body if getattr(n, 'name', '') == 'punkte_auf')
++    env = {'np': np}
++    exec(compile(ast.Module([fn], []), 'regeln.py', 'exec'), env)
++    punkte = env['punkte_auf']
++    l = np.column_stack((np.arange(0., 91., 3.), np.zeros(31)))
++    p, t = punkte([l], 9.)
++    a, b = punkte([l[::30]], 9.)
++    print(f'{len(p)} statt {len(a)} Bäume, {timeit(lambda: punkte([l], 9.), number=500)*2000:.1f} µs')
++    np.testing.assert_allclose(p, a)
++    np.testing.assert_allclose(t, b)
++    # Knick, doppelte Stützpunkte und Beginn einer zweiten Reihe
++    k = np.array([[0., 0.], [6., 0.], [6., 0.], [6., 9.]])
++    p, t = punkte([k, k[:2]], 9.)
++    np.testing.assert_allclose(p, [[4.5, 0.], [6., 7.5], [4.5, 0.]])
++    np.testing.assert_allclose(t, [[1., 0.], [0., 1.], [1., 0.]])
++
++
++if __name__ == '__main__':
++    test_baumreihe()
