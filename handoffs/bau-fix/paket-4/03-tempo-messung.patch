@@ -1,0 +1,136 @@
+diff --git a/.github/scripts/speed.py b/.github/scripts/speed.py
+index 2ccb440..569e5d4 100644
+--- a/.github/scripts/speed.py
++++ b/.github/scripts/speed.py
+@@ -47,6 +47,7 @@ COUNT_FROM = 0  # only nights after this run count; a new level that somebody ha
+ LIMITS = {"launch": 2.0, "analysis": 1.6}  # what PerformanceUITests prints -> its factor
+ VALUE = re.compile(r"(?:^|\s)UI_PERF (\w+) (\d+(?:\.\d+)?) s\s*$", re.M)
+ ON = re.compile(r"(?:^|\s)SPEED_ON (.+?)\s*$", re.M)
++MEASURED = re.compile(r"(?:^|\s)SPEED_JOB (\d+)\s*$", re.M)
+ 
+ 
+ def machine(path: str = TOOLCHAIN) -> str:
+@@ -92,13 +93,33 @@ def judged(now: dict, nights: list[dict]) -> tuple[list[dict], list[str]]:
+ 
+ def history(call, run_id: int, branch: str) -> tuple[dict, list[dict]]:
+     """of_log of run `run_id` and of the nights before it on `branch` whose own verdict was green, the newest first."""
++    read = ui_evidence.log_reader(call)
++
+     def of_run(run: dict, past: bool = True) -> dict:
+         listed = ui_evidence.job_list(call, run)
+-        if past and not any(j.get("name") == JUDGE and j.get("conclusion") == "success" for j in listed):
+-            return {}
++        jobs = [j for j in listed if j.get("name") == JOB]
++        attempt = lambda j: j.get("run_attempt", 1)  # noqa: E731
++        if past:
++            green = [j for j in listed if j.get("name") == JUDGE and j.get("conclusion") == "success"]
++            if not green:
++                return {}
++            verdict = max(green, key=attempt)
++            # A verdict cannot have seen a later measurement. A rerun of just the verdict can see an earlier one.
++            jobs = [j for j in jobs if attempt(j) <= attempt(verdict)]
++            if len(jobs) > 1:
++                ids = MEASURED.findall(read(verdict["id"]) or "")
++                jobs = [j for j in jobs if ids == [str(j["id"])]]
++                if not jobs:
++                    raise ui_evidence.ApiError(f"run {run['id']}: unclear measurement for verdict {verdict['id']}")
++        elif jobs:
++            latest = max(map(attempt, jobs))
++            jobs = [j for j in jobs if attempt(j) == latest]
++            if len(jobs) != 1:
++                raise ui_evidence.ApiError(f"run {run['id']}: unclear speed job in attempt {latest}")
++            print(f"SPEED_JOB {jobs[0]['id']}")
+         # A red speed job counts with the values it has: a slow UI test beside them may have failed.
+-        jobs = [j for j in listed if j.get("name") == JOB and j.get("conclusion") in ("success", "failure")]
+-        return of_log(ui_evidence.log_reader(call)(max(jobs, key=lambda j: j["id"])["id"]) if jobs else None)
++        return of_log(read(jobs[0]["id"]) if jobs and jobs[0].get("conclusion") in ("success", "failure") else None)
++
+     now = of_run({"id": run_id}, past=False)
+     # More runs than nights are needed: the red ones between them do not count.
+     answer = call(f"actions/workflows/{WORKFLOW}/runs", branch=branch, status="completed", per_page=50)
+@@ -110,7 +131,11 @@ def history(call, run_id: int, branch: str) -> tuple[dict, list[dict]]:
+ 
+ 
+ def judge(run_id: int, branch: str, call=ui_evidence.api) -> int:
+-    now, nights = history(ui_evidence.counted(call), run_id, branch)
++    try:
++        now, nights = history(ui_evidence.counted(call), run_id, branch)
++    except ui_evidence.ApiError as error:
++        print(earlier_attempts.command("error", "Speed of the app", f"incomplete comparison: {error}"))
++        return 1
+     rows, errors = judged(now, nights)
+     seconds = lambda value: "-" if value is None else f"{value:.1f} s"  # noqa: E731
+     table = [f"### Speed against its own average ({now['on'] or 'unknown'}; a simulator, for trends between nights)", "",
+diff --git a/.github/scripts/tests/test_speed.py b/.github/scripts/tests/test_speed.py
+index 59b32e8..5f92fc2 100644
+--- a/.github/scripts/tests/test_speed.py
++++ b/.github/scripts/tests/test_speed.py
+@@ -80,9 +80,10 @@ class SpeedTests(unittest.TestCase):
+         """The jobs of a night: the speed job and the one that judged it."""
+         return [{"id": number, "name": speed.JOB, "conclusion": conclusion}, {"id": number + 1000, "name": speed.JUDGE, "conclusion": verdict}]
+ 
+-    def judge(self, logs, jobs=None, branch="main"):
++    def judge(self, logs, jobs=None, branch="main", extra_logs=None):
+         """`logs`: {run id: log of its speed job}; run 100 is this one."""
+         self.asked = []
++        job_logs = {**logs, **(extra_logs or {})}
+ 
+         def call(path, **params):
+             self.asked.append((path, params))
+@@ -92,9 +93,9 @@ class SpeedTests(unittest.TestCase):
+             if path.endswith("/jobs"):
+                 listed = (jobs or {}).get(number, self.jobs(number))
+                 return {"total_count": len(listed), "jobs": listed}
+-            if logs[number] is None:
++            if job_logs[number] is None:
+                 raise ui_evidence.LogGone("404")
+-            return logs[number]
++            return job_logs[number]
+         with mock.patch.dict(os.environ, {"GITHUB_STEP_SUMMARY": os.devnull}), contextlib.redirect_stdout(io.StringIO()) as out:
+             status = speed.judge(100, branch, call=call)
+         return status, out.getvalue()
+@@ -123,6 +124,31 @@ class SpeedTests(unittest.TestCase):
+         self.assertEqual(self.judge({**logs, 100: log(analysis=None)})[0], 1)
+         self.assertEqual(self.judge({**logs, 100: None})[0], 1)
+ 
++    def test_green_does_not_cover_a_later_red_measurement(self):
++        logs = {i: log(150 if i < 95 else 200) for i in range(91, 99)}
++        logs.update({99: log(150), 100: log(300)})
++        first = [dict(j, run_attempt=1) for j in self.jobs(99, conclusion="failure")]
++        second = [dict(j, run_attempt=2) for j in self.jobs(199, verdict="failure")]
++        status, text = self.judge(logs, jobs={99: first + second}, extra_logs={199: log(400)})
++        self.assertEqual(status, 1, text)
++        self.assertIn("| analysis | 300.0 s | 150.0 s | 9 | 1.6 times | TOO SLOW |", text)
++        self.assertNotIn("actions/jobs/199/logs", [path for path, _ in self.asked])
++
++    def test_the_verdict_identifies_its_measurement(self):
++        logs = {i: log(150) for i in range(93, 101)}
++        first = [dict(j, run_attempt=1) for j in self.jobs(99, verdict="failure")]
++        second = [dict(j, run_attempt=2) for j in self.jobs(199, verdict="failure")]
++        again = dict(second[1], id=1299, run_attempt=3, conclusion="success")
++        # The third attempt only repeated the verdict. It must name the job it actually read.
++        for marker, expected in (("SPEED_JOB 199", 0), ("SPEED_JOB 999", 1), ("", 1)):
++            with self.subTest(marker=marker):
++                status, text = self.judge(logs, jobs={99: first + second + [again]},
++                                          extra_logs={199: log(150), 1299: "2026-12-23T01:20:00Z " + marker})
++                self.assertEqual(status, expected, text)
++                self.assertIn("SPEED_JOB 100", text)
++                if not status:
++                    self.assertIn("| 7 | 1.6 times | within its limit |", text)
++
+     def test_a_slowdown_stays_red_until_somebody_accepts_it(self):
+         # Second check of package 4 (22.12.2026, M3): with the red nights in the average, twice the time was green from the
+         # eighth night on.
+diff --git a/docs/TESTFLIGHT.md b/docs/TESTFLIGHT.md
+index 54f7e9f..4914900 100644
+--- a/docs/TESTFLIGHT.md
++++ b/docs/TESTFLIGHT.md
+@@ -1401,6 +1401,8 @@ average“ (`speed.py`):
+   der 14 davor. Das zeigt einen Trend im Simulator, nie das Tempo eines iPhones. Zum Median zählen nur Nächte, deren Tempo-Urteil grün
+   war: Mit den roten wäre doppelt so langsam nach sieben Nächten das Übliche und von selbst grün. Ist ein langsamerer Wert gewollt, kommt
+   die Nummer des letzten roten Laufs mit dem Grund in `speed.COUNT_FROM`; dann melden sieben Nächte nur und bilden den neuen Mittelwert.
++  Ein grünes Urteil gilt nie für einen späteren Messversuch. Es nennt den gelesenen Messjob als `SPEED_JOB`.
++  Kommen mehrere Messjobs infrage und fehlt die eindeutige Zuordnung, scheitert der Vergleich.
+ - **Langsame Bedienungstests**: „100 Prozent nur einmal“ (Show test1, 7,7 Minuten: zwei gebremste volle Analysen) und das Halten der
+   Versionszeile (Show test5, 1 Minute). Beide verließen den vollen Lauf erst, als eingebaute Fehler zeigten, dass Linux dieselben fängt
+   (`docs/TEST_PLAN.md`, „A176“).

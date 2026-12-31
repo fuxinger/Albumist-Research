@@ -1,0 +1,70 @@
+diff --git a/.github/scripts/tests/test_speed.py b/.github/scripts/tests/test_speed.py
+index 7a9e990..f2602b1 100644
+--- a/.github/scripts/tests/test_speed.py
++++ b/.github/scripts/tests/test_speed.py
+@@ -267,6 +267,28 @@ class SpeedWiringTests(unittest.TestCase):
+                 context = dict(tw.dispatch_context("refs/heads/main"), inputs={"only_core": only_core}, steps={"corebuild": {"outcome": "success"}})
+                 self.assertEqual(bool(tw.gh_expr(rule, context)), not (app and only_core), f"{name}, only_core {only_core}: {rule}")
+ 
++    def test_only_core_needs_no_simulator(self):
++        steps = {name: (rule, run) for name, rule, run in tw.job_steps(self.nightly, "macos")}
++        mac = tw.job_blocks(self.nightly)["macos"]
++        pick = mac.split("- name: Select pinned Xcode\n", 1)[1].split("\n      - ", 1)[0]
++        app = re.search(r"TEST_APP: \$\{\{ (.*?) \}\}", pick)
++        stress = next(name for name in steps if name.startswith("Stress test with "))
++        for inputs in ({"only_core": True}, {"only_core": False}, {}):
++            with self.subTest(inputs=inputs):
++                context = dict(tw.dispatch_context("refs/heads/main"), inputs=inputs, steps={"corebuild": {"outcome": "success"}})
++                wants_app = not inputs.get("only_core")
++                rule, command = steps["Select pinned Xcode"]
++                self.assertFalse(rule)
++                flag = "--runtime" if app and tw.gh_expr(app[1], context) else ""
++                actual = command.replace("${TEST_APP:+--runtime}", flag).split()
++                self.assertEqual(actual, ["python3", ".github/scripts/toolchain.py", "xcode"] + (["--runtime"] if wants_app else []))
++                for name in ("Install XcodeGen", "Generate Xcode project", "Pick simulator"):
++                    rule = steps[name][0]
++                    self.assertEqual(not rule or bool(tw.gh_expr(rule[3:-2], context)), wants_app, name)
++                self.assertEqual(steps["Build the core and its tests"], ("", "swift build --build-tests"))
++                for name in ("Core tests", stress, "Load tests"):
++                    self.assertTrue(tw.gh_expr(steps[name][0][3:-2].replace("cancelled()", "false"), context), name)
++
+     def test_every_limited_value_is_printed_by_a_test(self):
+         printed = set(re.findall(r'print\("UI_PERF (\w+) \\\(String\(format: "%\.1f", seconds\)\) s"\)', self.swift))
+         self.assertEqual(printed, set(speed.LIMITS))
+diff --git a/.github/workflows/nightly.yml b/.github/workflows/nightly.yml
+index 88eb0c9..7acd13b 100644
+--- a/.github/workflows/nightly.yml
++++ b/.github/workflows/nightly.yml
+@@ -140,13 +140,19 @@ jobs:
+           # The tested code never sees a token in .git/config.
+           persist-credentials: false
+       - name: Select pinned Xcode
+-        run: python3 .github/scripts/toolchain.py xcode --runtime
++        # A failed simulator download must not block a macOS-only core build.
++        env:
++          TEST_APP: ${{ !inputs.only_core && 'true' || '' }}
++        run: python3 .github/scripts/toolchain.py xcode ${TEST_APP:+--runtime}
+       - name: Install XcodeGen
++        if: ${{ !inputs.only_core }}
+         # The pinned version (.github/toolchain.json), checked against its sha256.
+         run: python3 .github/scripts/toolchain.py xcodegen
+       - name: Generate Xcode project
++        if: ${{ !inputs.only_core }}
+         run: cd App && xcodegen generate
+       - name: Pick simulator
++        if: ${{ !inputs.only_core }}
+         id: sim
+         run: |
+           UDID=$(xcrun simctl list devices available -j | python3 .github/scripts/pick_simulator.py --role default)
+diff --git a/docs/TESTFLIGHT.md b/docs/TESTFLIGHT.md
+index 2126185..98476a9 100644
+--- a/docs/TESTFLIGHT.md
++++ b/docs/TESTFLIGHT.md
+@@ -1421,6 +1421,7 @@ average“ (`speed.py`):
+ - Auf einem Zweig: `gh workflow run nightly.yml --ref <Zweig> -f only_speed=true` (ein Mac).
+ - **Nur die Kerntests auf einem Mac** (Z589, 25.12.2026): `-f only_core=true` baut den Kern mit seinen Tests und lässt Kern-, Stress- und
+   Lasttests laufen, ohne die App. Gedacht für Zweige, die etwas ändern, das nur auf Apples Systemen anders baut (`Locked`, `#if os(macOS)`).
++  Dieser Kernlauf prüft das festgelegte Xcode und braucht weder die iOS-Laufzeit noch XcodeGen, das App-Projekt oder einen Simulator.
+ - **Acht Kerntests auf einmal** (Z589, 25.12.2026): Ohne Grenze beginnen alle 1.278 Tests der Analyse zugleich. Eine Analyse von 104 Fotos
+   dauerte so auf dem Mac 350 s, mit acht Tests auf einmal 9 s. Der Nachtlauf auf dem Mac setzt darum
+   `SWT_EXPERIMENTAL_MAXIMUM_PARALLELIZATION_WIDTH=8`. Schneller fertig ist er damit nicht: rund 23 Minuten für alle Kerntests.

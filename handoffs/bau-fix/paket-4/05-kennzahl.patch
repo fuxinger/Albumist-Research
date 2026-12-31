@@ -1,0 +1,116 @@
+diff --git a/.github/scripts/flaky_history.py b/.github/scripts/flaky_history.py
+index bdb706f..e785366 100644
+--- a/.github/scripts/flaky_history.py
++++ b/.github/scripts/flaky_history.py
+@@ -179,17 +179,30 @@ def records_of(blob: bytes) -> list[dict]:
+ def listing(api: Api, path: str, key: str, capped: list[str], label: str, **params) -> list[dict]:
+     """Every item of a paged list, at most api.max_pages pages of 100; a cut list is noted in
+     `capped` ("<label>: N of M <key> listed")."""
+-    items, total = [], None
++    items, total, shifted = [], None, False
+     for page in range(1, api.max_pages + 1):
+         api.in_time()
+         answer = api.get(path, per_page=100, page=page, **params)
+         found = answer.get(key, [])
+         items += found
+-        total = answer.get("total_count", total)
++        count = answer.get("total_count", total)
++        shifted |= total is not None and count != total
++        total = count
+         if len(found) < 100 or (total is not None and len(items) >= total):
+-            return items
+-    if total is None or len(items) < total:
++            shifted |= total is not None and len(items) != total
++            break
++    else:
+         capped.append(f"{label}: {len(items)} of {total if total is not None else 'more'} {key.replace('workflow_', '')} listed")
++    if key == "workflow_runs":
++        # A new run can push the previous page's last row onto this one. Read its jobs once, including all attempts.
++        runs = {}
++        for run in items:
++            old = runs.get(run["id"])
++            if old is None or (run.get("run_attempt") or 1) >= (old.get("run_attempt") or 1):
++                runs[run["id"]] = run
++        if shifted or len(runs) != len(items):
++            capped.append(f"{label}: inconsistent pages, {len(runs)} unique runs in {len(items)} rows, total {total}")
++        return list(runs.values())
+     return items
+ 
+ 
+diff --git a/.github/scripts/kennzahl.py b/.github/scripts/kennzahl.py
+index 2abc7e4..e2510ad 100644
+--- a/.github/scripts/kennzahl.py
++++ b/.github/scripts/kennzahl.py
+@@ -331,6 +331,9 @@ def collect(api, now: datetime.datetime, days: int, report_only_path: str) -> di
+     report["capped"] = "; ".join(capped)
+     report["calls"] = api.count
+     report["limits"] = limits(report["full_runs"], report["reds"])
++    if capped:
++        for limit in report["limits"]:
++            limit["possibly"] = True
+     return report
+ 
+ 
+@@ -433,6 +436,8 @@ def log_lines(report: dict) -> list[str]:
+               for e in report["report_only"]]
+     if report["stopped"]:
+         lines.append(f"KENNZAHL_STOPPED {report['stopped']}")
++    if report["capped"]:
++        lines.append(f"KENNZAHL_INCOMPLETE {report['capped']}")
+     median = f"{statistics.median(times):.0f}" if times else "-"
+     entries = len(report["report_only"])
+     # As notices on the job (check-run annotations), escaped as the runner reads them ('%', ',' and ':' in a title).
+diff --git a/.github/scripts/tests/test_kennzahl.py b/.github/scripts/tests/test_kennzahl.py
+index e1e1829..dec8aed 100644
+--- a/.github/scripts/tests/test_kennzahl.py
++++ b/.github/scripts/tests/test_kennzahl.py
+@@ -266,6 +266,35 @@ class LimitTests(unittest.TestCase):
+         self.assertFalse(kennzahl.limits([self.run_row(95.0, mac=0)], self.reds(1, 0, 0))[0]["over"])
+         self.assertEqual(kennzahl.limits([], self.reds(0, 0, 0))[0]["text"], "no full run in the window")
+ 
++    def test_a_repeated_green_run_cannot_hide_the_warning(self):
++        answers = copy.deepcopy(REAL["answers"])
++        template = next(r for r in answers[UI_RUNS]["workflow_runs"] if r["conclusion"] == "success")
++        for key in answers:
++            if "/runs?" in key and "created=" in key:
++                answers[key] = {"total_count": 0, "workflow_runs": []}
++        runs = []
++        for i in range(1, 110):
++            result = "failure" if i <= 11 else "success"
++            runs.append(dict(template, id=i, run_attempt=1, status="completed", conclusion=result))
++            job = dict(id=i, name="UI Mac 1", run_attempt=1, runner_id=0, steps=[], status="completed", conclusion=result)
++            answers[f"actions/runs/{i}/jobs?per_page=100&page=1&filter=all"] = {"total_count": 1, "jobs": [job]}
++        # A new run at the front moves row 100 to the next page too.
++        answers[UI_RUNS] = {"total_count": 109, "workflow_runs": runs[:100]}
++        second = UI_RUNS.replace("page=1&", "page=2&")
++        answers[second] = {"total_count": 110, "workflow_runs": runs[99:]}
++        report, github = read(answers)
++        self.assertEqual(kennzahl.mark(report["limits"][1]), "OVER")
++        self.assertEqual((report["reds"]["unreal_at_least"], report["reds"]["finished"]), (11, 109))
++        self.assertEqual(sum(key.startswith("actions/runs/100/jobs?") for _, key in github.asked), 1)
++        self.assertIn("ui.yml", report["capped"])
++        self.assertEqual(kennzahl.mark(report["limits"][0]), "to judge")
++        self.assertIn("KENNZAHL_INCOMPLETE", "\n".join(kennzahl.log_lines(report)))
++        self.assertTrue(any("::warning title=Kennzahl over its limit" in line for line in kennzahl.log_lines(report)))
++        answers[second] = {"total_count": 109, "workflow_runs": runs[100:]}
++        clean, _ = read(answers)
++        self.assertEqual(clean["reds"], report["reds"])
++        self.assertEqual(clean["capped"], "")
++
+     def test_one_in_ten_is_allowed_two_are_over(self):
+         self.assertEqual(kennzahl.mark(kennzahl.limits([], self.reds(10, 1, 0))[1]), "ok")
+         self.assertEqual(kennzahl.mark(kennzahl.limits([], self.reds(10, 2, 0))[1]), "OVER")
+diff --git a/docs/TESTFLIGHT.md b/docs/TESTFLIGHT.md
+index 20987d7..7dcb44e 100644
+--- a/docs/TESTFLIGHT.md
++++ b/docs/TESTFLIGHT.md
+@@ -1920,6 +1920,9 @@ Was ein Strang jeden Morgen und jeden Donnerstag Abruf für Abruf zusammensuchte
+   Sicher unecht sind „kein Ergebnis“ und Maschinerie; Test rot, nur Urteil (etwa die Sperre nach einem Rot derselben App)
+   und abgebrochen muss jemand einordnen. Darum steht der Anteil als „mindestens“ und „höchstens“: über der Grenze
+   („OVER“, Fuchs erfährt es sofort) nur, wenn schon „mindestens“ darüber liegt, sonst „to judge“.
++  Steht ein Lauf auf zwei Seiten, liest die Kennzahl seine Jobs einmal und zählt jeden Versuch einmal.
++  Bei widersprüchlichen oder abgeschnittenen Listen steht `KENNZAHL_INCOMPLETE` im Log. Ein „OVER“ bleibt bestehen,
++  die übrigen Grenzen stehen dann auf „to judge“.
+ - **Dann:** je voller Lauf die Zeit bis zum Urteil, bis zum ersten Mac, das Warten in der Mac-Reihe (Zeile
+   `MAC_QUEUE go after … min` des Plan-Jobs), der längste Mac-Job, die Mac-Minuten und der Versuch (Median, p75 und
+   längster wie die Kennzahl seit A100); ein Urteil ohne Mac (Doku-PR) zählt nur mit. Die roten Versuche mit ihren roten

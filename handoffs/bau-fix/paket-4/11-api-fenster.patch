@@ -1,0 +1,119 @@
+diff --git a/.github/scripts/mac_queue.py b/.github/scripts/mac_queue.py
+index 90058b4..a8ce4af 100644
+--- a/.github/scripts/mac_queue.py
++++ b/.github/scripts/mac_queue.py
+@@ -134,28 +134,33 @@ class TooLong(Exception):
+ 
+ class Api:
+     """Counted GET calls to the REST API of the repository. `get(path, query)` gives (answer,
+-    calls left in the hour or None); one try each, an error goes to the caller."""
++    calls left or None, optional reset time in epoch seconds). One try each, an error goes to the caller."""
+ 
+     def __init__(self, get, max_calls=MAX_CALLS, reserve=RESERVE, too_long=lambda: False):
+         self.get, self.max_calls, self.reserve, self.too_long = get, max_calls, reserve, too_long
+-        self.calls, self.left = 0, None
++        self.calls, self.left, self.reset = 0, None, None
+ 
+     def __call__(self, path, **query):
+         if self.calls >= self.max_calls:
+             raise Budget(f"{self.calls} calls, the most for one run")
+         if self.left is not None and self.left < self.reserve:
+-            raise Budget(f"{self.left} calls of the hour left, kept for the plans and verdicts of other runs")
++            if self.reset is None or time.time() < self.reset:
++                raise Budget(f"{self.left} calls of the hour left, kept for the plans and verdicts of other runs")
++            # One fresh reading at the window boundary. No new allowance if that reading fails or lacks the counter.
++            self.reset = None
+         if self.too_long():
+             raise TooLong()
+         self.calls += 1
+-        answer, left = self.get(path, query)
++        requested = time.time()
++        answer, left, *window = self.get(path, query)
+         if left is not None:
+             self.left = left
++            self.reset = window[0] if window and window[0] and window[0] > requested else None
+         return answer
+ 
+ 
+ def http_get(path, query):
+-    """One GET of the REST API (the token of the job): (answer, calls left in the hour)."""
++    """One GET of the REST API (the token of the job): (answer, calls left, reset time)."""
+     api = os.environ.get("GITHUB_API_URL", "https://api.github.com")
+     url = f"{api}/repos/{os.environ['GITHUB_REPOSITORY']}/{path}"
+     if query:
+@@ -165,7 +170,8 @@ def http_get(path, query):
+         "Authorization": f"Bearer {os.environ['GH_TOKEN']}"})
+     with urllib.request.urlopen(request, timeout=READ_TIMEOUT) as response:
+         left = response.headers.get("X-RateLimit-Remaining")
+-        return json.load(response), int(left) if left and left.isdigit() else None
++        reset = response.headers.get("X-RateLimit-Reset")
++        return json.load(response), int(left) if left and left.isdigit() else None, int(reset) if reset and reset.isdigit() else None
+ 
+ 
+ def parse_time(text):
+diff --git a/.github/scripts/tests/test_mac_places.py b/.github/scripts/tests/test_mac_places.py
+index 39464eb..4b3e8a8 100644
+--- a/.github/scripts/tests/test_mac_places.py
++++ b/.github/scripts/tests/test_mac_places.py
+@@ -4,6 +4,7 @@ import io
+ import os
+ import sys
+ import unittest
++from unittest import mock
+ 
+ import yaml
+ 
+@@ -97,6 +98,40 @@ class TakenTests(unittest.TestCase):
+ 
+ 
+ class WaitTests(unittest.TestCase):
++    def test_a_low_reserve_expires_at_github_reset(self):
++        for reset, minutes in (("1001", 0), ("1120", 2), ("1240", 4), (None, 180), ("?", 180)):
++            with self.subTest(reset=reset):
++                now, calls = [1000], []
++
++                def answer(request, timeout):
++                    response = io.BytesIO(b'{"workflow_runs":[]}')
++                    response.headers = {"X-RateLimit-Remaining": "499" if not calls else "999", "X-RateLimit-Reset": reset}
++                    calls.append(now[0])
++                    if reset == "1001":
++                        now[0] = 1001  # The window changed in flight.
++                    return response
++
++                def sleep(seconds):
++                    now[0] += seconds
++
++                reader = mac_places.reader(1200)
++                with mock.patch.dict(os.environ, GITHUB_REPOSITORY="example/app", GH_TOKEN="unused"), \
++                        mock.patch.object(mac_queue.urllib.request, "urlopen", answer), mock.patch.object(mac_queue.time, "time", lambda: now[0]), \
++                        contextlib.redirect_stdout(io.StringIO()):
++                    went = mac_places.wait(reader, 9, sleep=sleep, clock=lambda: now[0])
++                    if minutes == 180:
++                        self.assertTrue(went.startswith("time limit after 180 min"), went)
++                        self.assertEqual(calls, [1000])
++                        continue
++                    self.assertEqual(went, f"a place is free after {minutes} min")
++                    expected = [1000] + [int(reset)] * (4 if minutes else 3)
++                    self.assertEqual(calls, expected)
++                    self.assertEqual(reader.calls, len(expected))
++                    reader.calls = 1200
++                    with self.assertRaises(mac_queue.Budget):
++                        reader("actions/runs")
++                    self.assertEqual(calls, expected)
++
+     def wait(self, *githubs, me=9, limit=mac_places.LIMIT):
+         """`githubs`: the answer of each look; the last one stays."""
+         left, slept, now = list(githubs), [], [0.0]
+diff --git a/docs/TESTFLIGHT.md b/docs/TESTFLIGHT.md
+index a66c8e0..2126185 100644
+--- a/docs/TESTFLIGHT.md
++++ b/docs/TESTFLIGHT.md
+@@ -1261,6 +1261,8 @@ Läufen, die warten können: in 62 Fällen war ein kurzer Mac-Lauf unter den fü
+   ohne Platz weiter, mit Warnung. Er wird nie rot. Niemand muss mehr von Hand auf einen Build achten.
+   Bekommt die Probe keinen Mac, beginnt ihr erlaubter Ersatz wieder bei „Mac place“. Würde das einen weiteren bestandenen
+   Job wiederholen, bleibt der Ersatz aus. Bei alten Proben ohne diesen Vorgänger prüft der Wächter den Platz vor der Anfrage selbst.
++  Sind weniger als 500 API-Aufrufe übrig, fragt die Platzprüfung frühestens ab dem von GitHub gemeldeten
++  Rücksetzzeitpunkt erneut ab. Die Grenze von 1.200 Aufrufen für den ganzen Wartejob bleibt bestehen.
+ - **Nachtläufe** (`conductor.py`, `Slot.macs`): `CONDUCTOR_HOLD … (A211)`, bis die Macs des Laufs in die fünf passen, spätestens 30 Minuten vor dem Ende
+   seines Fensters startet er trotzdem. Wartet danach ein Build oder ein Pull Request drei Minuten auf einen Mac, weicht er wie bisher (E30-22, E30-121).
+ - **Noch nicht dabei:** die weiteren Anfragen der vollen Läufe (`ui.yml`; jede Änderung dort startet alle UI-Gruppen neu) und Modelltests aus

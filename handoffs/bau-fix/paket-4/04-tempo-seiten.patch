@@ -1,0 +1,117 @@
+diff --git a/.github/scripts/speed.py b/.github/scripts/speed.py
+index 569e5d4..355bc72 100644
+--- a/.github/scripts/speed.py
++++ b/.github/scripts/speed.py
+@@ -121,13 +121,28 @@ def history(call, run_id: int, branch: str) -> tuple[dict, list[dict]]:
+         return of_log(read(jobs[0]["id"]) if jobs and jobs[0].get("conclusion") in ("success", "failure") else None)
+ 
+     now = of_run({"id": run_id}, past=False)
+-    # More runs than nights are needed: the red ones between them do not count.
+-    answer = call(f"actions/workflows/{WORKFLOW}/runs", branch=branch, status="completed", per_page=50)
+-    nights = []
+-    for run in sorted(answer["workflow_runs"], key=lambda r: r["id"], reverse=True):
+-        if COUNT_FROM < run["id"] != run_id and len(nights) < NIGHTS and len(found := of_run(run)) > 1:
+-            nights.append(found)
+-    return now, nights
++    # Red nights and other machines may fill whole pages without contributing a single value.
++    nights, seen, total, page = [], set(), None, 1
++    while True:
++        answer = call(f"actions/workflows/{WORKFLOW}/runs", branch=branch, status="completed", per_page=50, page=page)
++        count = ui_evidence.listed_count(answer, WORKFLOW)
++        batch = answer.get("workflow_runs", [])
++        ids = {run["id"] for run in batch}
++        if (total is not None and count != total or len(ids) != len(batch) or ids & seen
++                or len(seen) + len(ids) > count or not ids and len(seen) < count):
++            raise ui_evidence.ApiError(f"{WORKFLOW}: missing or inconsistent history on page {page}")
++        total = count
++        seen.update(ids)
++        for run in sorted(batch, key=lambda r: r["id"], reverse=True):
++            if COUNT_FROM < run["id"] < run_id:
++                found = of_run(run)
++                if found.get("on") == now["on"] and len(found) > 1:
++                    nights.append(found)
++                    if all(sum(name in n for n in nights) >= NIGHTS for name in LIMITS):
++                        return now, nights
++        if len(seen) == total or min(ids) <= COUNT_FROM:
++            return now, nights
++        page += 1
+ 
+ 
+ def judge(run_id: int, branch: str, call=ui_evidence.api) -> int:
+diff --git a/.github/scripts/tests/test_speed.py b/.github/scripts/tests/test_speed.py
+index 5f92fc2..7a9e990 100644
+--- a/.github/scripts/tests/test_speed.py
++++ b/.github/scripts/tests/test_speed.py
+@@ -80,7 +80,7 @@ class SpeedTests(unittest.TestCase):
+         """The jobs of a night: the speed job and the one that judged it."""
+         return [{"id": number, "name": speed.JOB, "conclusion": conclusion}, {"id": number + 1000, "name": speed.JUDGE, "conclusion": verdict}]
+ 
+-    def judge(self, logs, jobs=None, branch="main", extra_logs=None):
++    def judge(self, logs, jobs=None, branch="main", extra_logs=None, page_two=None):
+         """`logs`: {run id: log of its speed job}; run 100 is this one."""
+         self.asked = []
+         job_logs = {**logs, **(extra_logs or {})}
+@@ -88,7 +88,11 @@ class SpeedTests(unittest.TestCase):
+         def call(path, **params):
+             self.asked.append((path, params))
+             if path == "actions/workflows/nightly.yml/runs":
+-                return {"total_count": len(logs), "workflow_runs": [{"id": i} for i in sorted(logs)]}
++                ids = sorted(logs.keys() - {100}, reverse=True)
++                page, size = params.get("page", 1), params["per_page"]
++                if page == 2 and page_two is not None:
++                    return page_two
++                return {"total_count": len(ids), "workflow_runs": [{"id": i} for i in ids[(page - 1) * size:page * size]]}
+             number = int(re.search(r"/(?:runs|jobs)/(\d+)/", path).group(1))
+             if path.endswith("/jobs"):
+                 listed = (jobs or {}).get(number, self.jobs(number))
+@@ -170,6 +174,37 @@ class SpeedTests(unittest.TestCase):
+             self.assertEqual(night_of(99, 500.0), 1)
+         self.assertEqual(speed.COUNT_FROM, 0)
+ 
++    def test_the_seventh_green_night_on_page_two_still_counts(self):
++        logs = {i: log(150 if i <= 7 else 300) for i in range(1, 52)}
++        jobs = {i: self.jobs(i, verdict="failure") for i in range(8, 52)}
++        for reds in (43, 44):
++            with self.subTest(reds=reds):
++                past = {i: text for i, text in logs.items() if i <= 7 + reds}
++                status, text = self.judge({**past, 100: log(300)}, jobs)
++                self.assertEqual(status, 1, text)
++                self.assertIn("| analysis | 300.0 s | 150.0 s | 7 | 1.6 times | TOO SLOW |", text)
++                pages = [p.get("page", 1) for path, p in self.asked if path.endswith("nightly.yml/runs")]
++                self.assertEqual(pages, [1] if reds == 43 else [1, 2])
++
++    def test_incomplete_pages_never_start_a_new_average(self):
++        logs = {i: log() for i in range(1, 52)}
++        jobs = {i: self.jobs(i, verdict="failure") for i in range(8, 52)}
++        for count, page in ((51, []), (51, [{"id": 2}]), (52, [{"id": 1}])):
++            with self.subTest(count=count, page=page):
++                status, text = self.judge({**logs, 100: log(150)}, jobs, page_two={"total_count": count, "workflow_runs": page})
++                self.assertEqual(status, 1, text)
++                self.assertIn("incomplete comparison", text)
++        with mock.patch.object(ui_evidence, "MAX_CALLS", 59):
++            status, text = self.judge({**logs, 100: log(150)}, jobs)
++            self.assertEqual(status, 1, text)
++            self.assertIn("more than 59 API calls needed", text)
++
++    def test_only_matching_machines_fill_the_history(self):
++        logs = {i: log(on=ON if i <= 7 else "older Xcode") for i in range(1, 22)}
++        status, text = self.judge({**logs, 100: log(300)})
++        self.assertEqual(status, 1, text)
++        self.assertIn("| analysis | 300.0 s | 150.0 s | 7 | 1.6 times | TOO SLOW |", text)
++
+     def test_the_machine_is_the_pinned_one(self):
+         with open(os.path.join(ROOT, ".github", "toolchain.json"), encoding="utf-8") as f:
+             pins = json.load(f)
+diff --git a/docs/TESTFLIGHT.md b/docs/TESTFLIGHT.md
+index 4914900..20987d7 100644
+--- a/docs/TESTFLIGHT.md
++++ b/docs/TESTFLIGHT.md
+@@ -1403,6 +1403,8 @@ average“ (`speed.py`):
+   die Nummer des letzten roten Laufs mit dem Grund in `speed.COUNT_FROM`; dann melden sieben Nächte nur und bilden den neuen Mittelwert.
+   Ein grünes Urteil gilt nie für einen späteren Messversuch. Es nennt den gelesenen Messjob als `SPEED_JOB`.
+   Kommen mehrere Messjobs infrage und fehlt die eindeutige Zuordnung, scheitert der Vergleich.
++  Das Skript blättert bis zu 14 passenden Werten je Messgröße oder bis zum Ende der Vergleichszeit zurück.
++  Widersprüchliche Seiten oder ein erschöpftes Abrufbudget machen die Prüfung rot.
+ - **Langsame Bedienungstests**: „100 Prozent nur einmal“ (Show test1, 7,7 Minuten: zwei gebremste volle Analysen) und das Halten der
+   Versionszeile (Show test5, 1 Minute). Beide verließen den vollen Lauf erst, als eingebaute Fehler zeigten, dass Linux dieselben fängt
+   (`docs/TEST_PLAN.md`, „A176“).

@@ -1,0 +1,90 @@
+diff --git a/.github/scripts/conductor.py b/.github/scripts/conductor.py
+index 23ba423..f1148d0 100644
+--- a/.github/scripts/conductor.py
++++ b/.github/scripts/conductor.py
+@@ -429,10 +429,17 @@ def mac_jobs(run: dict, get=None) -> list[dict]:
+             if mac_queue.is_mac(job) and job.get("status") != "completed"]
+ 
+ 
++class CancelNotSent(ApiError):
++    """Only a failed read makes it certain that the cancel was never sent."""
++
++
+ def cancel_run(run: dict, get=None) -> bool:
+     """E30-22: cancels one of this clock's own running night runs, read again just before; anything else stays."""
+     get = get or api
+-    fresh = get(f"actions/runs/{int(run['id'])}")
++    try:
++        fresh = get(f"actions/runs/{int(run['id'])}")
++    except ApiError as error:
++        raise CancelNotSent(str(error)) from error
+     if not own(fresh) or fresh.get("status") == "completed":
+         return False
+     get(f"actions/runs/{int(run['id'])}/cancel", method="POST")
+@@ -695,7 +702,9 @@ def run_clock(since: dt.datetime | None, clock=None, sleep=time.sleep, start=dis
+                     try:
+                         if cancel(newest):
+                             say(f"::warning::CONDUCTOR_YIELD {workflow_of(newest)} run {newest['id']} cancelled: {pr}")
+-                    except ApiError as error:  # the run goes on; its result counts as always
++                    except ApiError as error:
++                        if isinstance(error, CancelNotSent):
++                            yielded.remove(newest["id"])
+                         say(f"::warning::CONDUCTOR_YIELD_FAILED {workflow_of(newest)} run {newest['id']}: {error}")
+                     break
+             for run in mine:
+diff --git a/.github/scripts/tests/test_conductor.py b/.github/scripts/tests/test_conductor.py
+index a792594..91d400c 100644
+--- a/.github/scripts/tests/test_conductor.py
++++ b/.github/scripts/tests/test_conductor.py
+@@ -773,6 +773,36 @@ class YieldTests(unittest.TestCase):
+         self.assertIn(("daily-build.yml", "2026-12-03T03:30:00Z"), [(w, when) for w, when, _ in github.started])
+         self.assertEqual(problems, 0)
+ 
++    def test_a_failed_read_before_a_cancel_does_not_count_as_a_request(self):
++        for failed in ("GET", "POST"):
++            with self.subTest(failed=failed):
++                clock = FakeClock("2026-12-03T02:05:00Z")
++                github = NightGitHub(clock, ClockTests.night_done("2026-12-03", but=("ui.yml",)))
++                calls, said = [], []
++
++                def get(path, method="GET", **params):
++                    calls.append((method, clock.now.minute))
++                    if method == failed and clock.now.minute == 20:
++                        raise conductor.ApiError(f"{method} {path}: HTTP Error 502")
++                    return github.get(path, method)
++
++                def reader(after):
++                    if failed == "POST" and clock.now >= t("2026-12-03T02:30:00Z"):
++                        github.runs["ui.yml"][0].update(status="completed", conclusion="cancelled", updated_at="2026-12-03T02:30:00Z")
++                    return github.reader(after)
++
++                def waiting(now):
++                    return (200, "a pull request") if 20 <= now.minute < 40 else (-1, "")
++
++                with mock.patch.object(conductor, "say", said.append):
++                    _, problems = conductor.run_clock(t("2026-12-03T02:04:00Z"), clock=clock, sleep=clock.sleep, start=github.start,
++                                                      reader=reader, hop_minutes=45, waiting=waiting, cancel=lambda r: conductor.cancel_run(r, get),
++                                                      judge=lambda r: (False, "no result"), flights=no_testflight, still=main_moved)
++                self.assertEqual(calls, [("GET", 20), ("GET", 25), ("POST", 25)] if failed == "GET" else [("GET", 20), ("POST", 20)])
++                self.assertEqual("\n".join(said).count("CONDUCTOR_YIELD_FAILED"), 1)
++                self.assertEqual("\n".join(said).count("CONDUCTOR_NO_RESULT ui.yml run 1001"), 1)
++                self.assertEqual(problems, 0)
++
+     def test_a_slow_cancel_is_looked_at_again_soon(self):
+         runs = ClockTests.night_done("2026-12-03", but=("ui.yml", "daily-build.yml"))
+ 
+diff --git a/docs/TESTFLIGHT.md b/docs/TESTFLIGHT.md
+index 2265028..a0f7de5 100644
+--- a/docs/TESTFLIGHT.md
++++ b/docs/TESTFLIGHT.md
+@@ -1470,7 +1470,9 @@ spät, jeden Tag. Damit belegen die Nachtläufe tagsüber Macs neben den Läufen
+   der Taktgeber keinen Nachtlauf (`CONDUCTOR_HOLD`); wartet er 180 s (geschätzt, nicht gemessen), bricht der Taktgeber
+   seinen eigenen neuesten Nachtlauf ab (`CONDUCTOR_YIELD`, einen je Durchgang). Abbrechen darf er nur einen Lauf, den er
+   selbst gestartet hat (`workflow_dispatch` von `github-actions[bot]` auf `main` eines Nacht-Workflows, vor dem Abbruch
+-  neu gelesen): nie einen fremden Lauf, nie einen Lauf von Hand, nie den Tagesbuild oder TestFlight. Ein abgebrochener
++  neu gelesen). Nie einen fremden Lauf, nie einen Lauf von Hand, nie den Tagesbuild oder TestFlight.
++  Scheitert schon das Nachlesen, prüft er den Nachtlauf beim nächsten Blick wieder. Bleibt die Antwort auf den
++  Abbruch selbst aus, sendet derselbe Taktgeber-Job die Anforderung kein zweites Mal. Ein abgebrochener
+   Nachtlauf gilt nicht als erledigt: Er startet in einer Lücke seines Fensters neu, höchstens zweimal; sonst wird der
+   Taktgeber rot (`CONDUCTOR_MISSED`, oder `CONDUCTOR_YIELDED`, wenn erst nach dem Fensterende abgebrochen wurde). Ein
+   abgebrochener Tagesbuild bleibt wie bisher erledigt; ein abgebrochener Nachtlauf von Thread Sanitizer dagegen

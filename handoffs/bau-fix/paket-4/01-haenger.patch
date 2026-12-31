@@ -1,0 +1,142 @@
+diff --git a/.github/scripts/tests/test_hang_late.py b/.github/scripts/tests/test_hang_late.py
+index 2769ed8..9fd0c06 100644
+--- a/.github/scripts/tests/test_hang_late.py
++++ b/.github/scripts/tests/test_hang_late.py
+@@ -90,6 +90,23 @@ class LateHangTests(unittest.TestCase):
+         self.assertRegex(text, r"(?m)^UI_HANG_APP g 1x longest 15030 ms .*: Foundation Foundation\.Date\.formatted.* \| Albumist\.debug\.dylib "
+                                r"static AlbumistMap\.TripTime\.")
+ 
++    def test_rounding_the_stall_start_cannot_hide_our_stack(self):
++        for start, printed in ((DATES_START, "13:18:47.9"), ("23:59:59.9", "00:00:00.0"), ("13:18:60.0", "13:19:00.0")):
++            with self.subTest(start=start):
++                output = DATES.replace(DATES_START, start).replace("main stall 15.0 s from " + start, "main stall 15.0 s from " + printed)
++                new, text = self.report([hang(longest(DATES))], output)
++                self.assertEqual(new, 1)
++                self.assertIn(f"our code was read 2.0, 5.0, 10.0 s into the stall from {start} UTC", text)
++
++    def test_one_stall_cannot_excuse_another_of_the_same_length(self):
++        first = only_ios(START_UP)
++        for start in ("04:23:54.2", "04:23:54.3"):
++            with self.subTest(start=start):
++                other = without(COMPILER, "main stack after 15.0").replace("main stall 18.5 s from 04:23:54.2", "main stall 11.6 s from " + start)
++                new, text = self.report([hang(11618), hang(11620)], first + "\n" + other)
++                self.assertGreaterEqual(new, 1)
++                self.assertIn("the main thread itself computed (cpu 75.8 %)", text)
++
+     def test_the_waits_of_the_simulator_stay_green_and_are_said_loudly(self):
+         for output, ms, seen in ((KEYBOARD, 13625, "2.0 s UIKitCore -[UIKeyboardTaskQueue _lockWhenReadyForMainThread]; 5.0 s "),
+                                  (COMPILER, 18458, "2.0 s Metal's shader compiler; 5.0 s Metal's shader compiler; "),
+diff --git a/.github/scripts/tests/test_hang_shader.py b/.github/scripts/tests/test_hang_shader.py
+index 51c2af7..660d279 100644
+--- a/.github/scripts/tests/test_hang_shader.py
++++ b/.github/scripts/tests/test_hang_shader.py
+@@ -84,6 +84,18 @@ class ShaderCompilerTests(unittest.TestCase):
+                       "hang 1144 ms)", text)
+         self.assertIn("starved 0, system 1, unknown 0, 1 in Metal's shader compiler\n", self.summary)
+ 
++    def test_only_unique_rounded_starts_can_prove_a_shader_wait(self):
++        def shifted(text, start):
++            return text.replace("main stall 18.2 s from " + START, "main stall 18.2 s from " + start)
++
++        later = "15:12:37.6"
++        other = f"\nUI_FACT main stack after 2.0 s of the stall from 15:12:37.7 UTC: {OWN_STACK}"
++        self.assertEqual(self.real(shifted(REAL, later) + other)[0], 1)
++        self.assertEqual(self.real(shifted(REAL, later) + f"\nUI_FACT main stall 7.0 s from {START} UTC")[0], 1)
++        self.assertEqual(self.real(shifted(REAL, "15:12:37.7"))[0], 1)
++        self.assertEqual(self.real(shifted(without(REAL, f"main stack after 5.0 {WAITS}"), later))[0], 1)
++        self.assertEqual(self.real(shifted(REAL, later))[0], 0)
++
+     def test_without_the_readings_it_is_red_as_in_the_run(self):
+         for output in ("", without(REAL, "UI_FACT main stack"), without(REAL, "UI_FACT main stall")):
+             new, text = self.real(output)
+diff --git a/.github/scripts/ui_tests.py b/.github/scripts/ui_tests.py
+index f19f1d2..bebaf7b 100644
+--- a/.github/scripts/ui_tests.py
++++ b/.github/scripts/ui_tests.py
+@@ -2463,6 +2463,39 @@ class StallReadings:
+                     self.thread_count[reading] = max(int(match[4]), self.thread_count.get(reading, 0))
+             elif reading and (match := READING_THREAD.search(line)):
+                 self.keep(self.threads.setdefault(reading, {}), int(match[2]), line)
++        self.ambiguous = self.match_starts()
++
++    def match_starts(self) -> set[str]:
++        """The stacks use the original clock, the duration line uses end minus whole milliseconds.
++        A rounding boundary can separate them by one tenth. Never share a reading between stalls."""
++        day = 864000
++        by_time = {}
++        for start in self.stacks.keys() | self.thread_count.keys():
++            if (tick := self.tenth(start)) is not None:
++                by_time.setdefault(tick % day, []).append(start)
++        candidates, used = {}, {}
++        for start in self.lengths:
++            if (tick := self.tenth(start)) is None:
++                continue
++            matches = [name for delta in (-1, 0, 1) for name in by_time.get((tick + delta) % day, [])]
++            if matches:
++                candidates[start] = matches
++                for name in matches:
++                    used[name] = used.get(name, 0) + 1
++        ambiguous = set()
++        for start, matches in candidates.items():
++            if len(matches) != 1 or used[matches[0]] != 1:
++                ambiguous.add(start)
++            elif start != matches[0]:
++                self.lengths[matches[0]] = self.lengths.pop(start)
++        return ambiguous
++
++    @staticmethod
++    def tenth(start: str) -> int | None:
++        # Swift rounds the seconds field on its own, so 59.99 can print as 60.0.
++        if m := re.fullmatch(r"([01]\d|2[0-3]):([0-5]\d):([0-5]\d\.\d|60\.0)", start):
++            return int(m[1]) * 36000 + int(m[2]) * 600 + int(m[3].replace(".", ""))
++        return None
+ 
+     @staticmethod
+     def keep(seen: dict, key, text: str) -> None:
+@@ -2471,6 +2504,8 @@ class StallReadings:
+ 
+     def in_the_compiler(self, start: str) -> str:
+         """What proves that the stall from `start` was a wait for Metal's shader compiler; empty when nothing does."""
++        if start in self.ambiguous:
++            return ""
+         length, seen, threads = self.lengths[start], self.stacks.get(start, {}), self.threads.get(start, {})
+         due = 1 + int(max(length - READING_LATE, 0) // 5)
+         times = [0.0, *sorted(seen), length]
+@@ -2635,15 +2670,18 @@ def late_hangs(hangs: list[dict], output: str, settings: dict, fail: int, slack:
+         stacks = [(start, after, stack) for start in starts for after, stack in sorted(readings.stacks.get(start, {}).items())]
+         places = [(place, start, after) for start, after, stack in stacks
+                   if (kind != "test" or is_whole(stack)) and (place := place_of_ours(stack))]
+-        computed = [(start, match[1]) for start in starts for line in readings.threads.get(start, {}).values()
++        # A compiler or XCTest reading explains only its own stall, never another of the same length.
++        elsewhere = {start for start, after, stack in stacks if after <= THREADS_READ_BY
++                     and (in_shader_compiler(stack) or any(map(is_test_frame, stack.split(" | "))))}
++        computed = [(start, match[1]) for start in starts if start not in elsewhere for line in readings.threads.get(start, {}).values()
+                     if (match := MAIN_THREAD.search(line)) and float(match[1]) >= COMPUTES_FROM]
+-        elsewhere = any(in_shader_compiler(stack) or any(map(is_test_frame, stack.split(" | ")))
+-                        for _, after, stack in stacks if after <= THREADS_READ_BY)
+         if kind in KINDS_OF_ONE_READING and places:
+             place, start, _ = places[0]
+             when = ", ".join(f"{after:.1f}" for _, other, after in places if other == start)
+             ours[index] = (place, f"our code was read {when} s into the stall from {start} UTC")
+-        elif kind in IOS_ALONE and computed and not elsewhere:
++        elif kind in KINDS_OF_ONE_READING and readings.ambiguous.intersection(starts):
++            ours[index] = (hang["stack"], "ambiguous start times for the later readings")
++        elif kind in IOS_ALONE and computed:
+             start, cpu = computed[0]
+             ours[index] = (hang["stack"], f"the main thread itself computed (cpu {cpu} %) at the reading of every thread of the stall from {start} UTC")
+         elif kind in IOS_ALONE and hang["ms"] > most:
+diff --git a/docs/TESTFLIGHT.md b/docs/TESTFLIGHT.md
+index cc96860..bc2c852 100644
+--- a/docs/TESTFLIGHT.md
++++ b/docs/TESTFLIGHT.md
+@@ -1769,6 +1769,10 @@ wird“). Anlass war Z158: Der Hauptfaden stand am 9.12. 53 Minuten still, und t
+   - er ist `system` oder `unknown` und länger als `system_up_to_ms` (30 s in `.github/hang-gate.json`; der längste harmlose war 18,5 s),
+     worauf auch immer er wartete. Ohne ganze Zahl dort zählt jeder ab `fail_ms`.
+ 
++  Die App misst den Beginn, der UI-Test rechnet ihn aus Ende und Dauer zurück. Weichen die gerundeten Uhrzeiten um
++  höchstens eine Zehntelsekunde ab, ordnet das Skript die Lesungen nur bei eindeutiger Zuordnung in beide Richtungen zu.
++  Mehrdeutige Lesungen entlasten keinen Hänger und belegen keine Wartezeit auf Metal. Eine Lesung in Metal oder
++  XCTest erklärt nur die Rechenzeit dieses Hängers, nie die eines anderen von gleicher Dauer.
+   Die Lesungen gehören zum Hänger über seine Dauer (`UI_FACT main stall`); fehlt diese Zeile, über die letzte Lesung (höchstens 6 s vor
+   dem Ende). Ein Stillstand ab `fail_ms`, den nur die Datei der App kennt, weil seine Zeile im System-Log verloren ging (Z107: 1 von 26
+   Starts), wird als `unknown` mitgeprüft. Scheitert die Prüfung selbst, zählt jeder davon. Nie still: `UI_HANG_LATE` nennt den Beweis und
