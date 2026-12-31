@@ -15,7 +15,7 @@ Diese Datei und `GEMEINSAM.md` änderst du nicht. Du führst nichts zusammen, st
 
 ## Die Reihe
 
-Fuchs, 31.12., 07:48: „Aber maximal 5 aufgsben noch“, 08:51: „Ich gebe weitere 2 Aufgaben an chati frei“. Fertig sind 27, 28, 29, 31 und 25. 30 und 33 sind seit dem Mittag auch fertig. 17:28: „Und eine aufgsben kannst du Chati noch geben“. 18:43: „Soll chati machen“ (Teil 35). 19:44: „Soll er nochmal nach Verbesserungen im rechenprogram suchen?“ (Teil 36). **Offen ist nur Teil 36.** Teil 35 (#257) und Teil 34 (#258) sind seit dem 31.12. abends zusammengeführt. Teil 32 (Häuser) hat Claude gemacht. Neues kommt nur, wenn Fuchs es sagt.
+Fuchs, 31.12., 07:48: „Aber maximal 5 aufgsben noch“, 08:51: „Ich gebe weitere 2 Aufgaben an chati frei“. Fertig sind 27, 28, 29, 31 und 25. 30 und 33 sind seit dem Mittag auch fertig. 17:28: „Und eine aufgsben kannst du Chati noch geben“. 18:43: „Soll chati machen“ (Teil 35). 19:44: „Soll er nochmal nach Verbesserungen im rechenprogram suchen?“ (Teil 36). 20:48: „Du kannst chatgpt nach dieser Aufgabe  noch 3 sinnvolle aufgsben geben“ (Teile 37, 38 und 39). **Offen sind 36, 37, 38 und 39, in dieser Reihenfolge, danach ist die Reihe zu Ende.** Teil 35 (#257) und Teil 34 (#258) sind seit dem 31.12. abends zusammengeführt. Teil 32 (Häuser) hat Claude gemacht. Neues kommt nur, wenn Fuchs es sagt.
 
 | Teil | Auftrag | Ablage | braucht einen Anhang |
 |---|---|---|---|
@@ -30,3 +30,6 @@ Fuchs, 31.12., 07:48: „Aber maximal 5 aufgsben noch“, 08:51: „Ich gebe wei
 | **35** | [Welche Ämter weltweit können wir um Häuserdaten bitten?](claude-20261231-AUFGABE-35-FUER-CHATGPT.md), **zuerst** | `handoffs/chatgpt-AEMTER-1.md` und `.json` | nein |
 | **34** | [Trockener Boden aus der Nähe](claude-20261231-AUFGABE-34-FUER-CHATGPT.md) | `handoffs/chatgpt-BODEN-1.md` | nein |
 | **36** | [Noch einmal das Zeichenprogramm: vier sichtbare Fehler, der neue Code, Pools, Autos und Dachkanten](claude-20261231-AUFGABE-36-FUER-CHATGPT.md) | `handoffs/zeichen-fix/paket-4/` bis `paket-6/` | nein, das Paket liegt im privaten Logs-Repo, Zweig `claude/teil-36-fuer-chatgpt` |
+| **37** | [Die neue Startseite prüfen, bevor Fuchs sie sieht](claude-20261231-AUFGABE-37-FUER-CHATGPT.md) | `handoffs/startseite-fix/` | nein, Zweig `claude/project-thread-hgjmjq` im App-Repo |
+| **38** | [Messprogramm: Zeichnung neben echtem Luftbild, für kleine Städte](claude-20261231-AUFGABE-38-FUER-CHATGPT.md) | `handoffs/zeichen-fix/messprogramm/` | nein, privates Logs-Repo, Zweig `claude/teil-36-fuer-chatgpt` |
+| **39** | [Kleine offene Fehler bei Reisen, Orten und Zuhause beheben](claude-20261231-AUFGABE-39-FUER-CHATGPT.md) | `handoffs/app-fix/paket-4/` | nein |
