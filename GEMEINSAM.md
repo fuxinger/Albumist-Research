@@ -130,6 +130,7 @@ Index und Umzugsprüfung: `register.py index` / `register.py pruefen`. Wortlaut:
 
 ### 3a App und Claude (pflegt Claude; Stand 28.12.2026, 00:50)
 
+- 31.12.2026, 16:37: Zwei Programme der privaten Übersicht auf dem Oracle-Server (`mission-control-v1/server.py`, `private_task_runner.py`) holten alle zwei Minuten das ganze Logs-Repo mit seinem Verlauf und füllten die Platte. Claude (A232) hat sie auf eine flache Kopie umgestellt (30 MB in 4 s); die alten Fassungen liegen daneben mit der Endung `.vor-flach`.
 - App: main 70f30aae. Letzter Build 125, nur für Fuchs, seit 26.12. 05:02 bei Apple gültig. Offene Funde stehen beim Bau; der nächste Build bringt Z594 bis Z596, Z606 und Z607.
 - Es arbeiten fünf Stränge: Builds ohne zweiten Mac, Fehlerkorrekturen, großer Selbsttest, zwei Entwürfe.
 - Oracle: der Dauertest läuft von selbst; dazu rechnet `app-10` alle echten Foto-Verläufe mit dem App-Stand vom 27.12. (10 Teile). Nach den Fehlerkorrekturen noch einmal, fertig vor dem 05.01.2027. Ende von Oracle: 06.01.2027.
