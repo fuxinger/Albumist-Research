@@ -1,0 +1,169 @@
+diff --git a/a231r/programm/regeln/leben.py b/a231r/programm/regeln/leben.py
+index 7300652..0424536 100644
+--- a/a231r/programm/regeln/leben.py
++++ b/a231r/programm/regeln/leben.py
+@@ -701,5 +701,8 @@ def plan(o, maske, mitte=(0., 0.)):
+     if tonnen:
+         o.ergaenzt.add('Wassertonnen auf Daechern')
+-    return dict(autos=A, boote=B, striche=S, gelb=gelb, mitte=mitte, tonnen=tonnen, dinge=D, lack=getattr(o, 'lack', LACK))
++    import schwimmbecken
++    becken = schwimmbecken.plan(o, mitte, NAH)
++    o.notiz['leben']['becken'] = len(becken)
++    return dict(autos=A, boote=B, striche=S, gelb=gelb, mitte=mitte, tonnen=tonnen, dinge=D, becken=becken, lack=getattr(o, 'lack', LACK))
+ 
+ 
+@@ -753,4 +756,11 @@ def dazu(N, ab, plan, bodenfn, nass=None):
+                 nr = np.stack([lack[A[k, 6].astype(int)], np.full(len(k), glas), np.full(len(k), reifen)], 1)
+                 rein(setzen(T, A[k, :2], ((v + h) / 2)[k] + .03, A[k, 2], A[k, 3:6], nick[k]), nr[:, M].ravel())
++    if plan.get('becken'):
++        import schwimmbecken
++        roh = getattr(bodenfn, 'boden', bodenfn)
++        T, M = schwimmbecken.netz(plan['becken'], roh)
++        if len(T):
++            material = np.array([stoff(schwimmbecken.WASSER, .14), stoff(schwimmbecken.RAND)])
++            rein(T, material[M])
+     if len(B):
+         marke[0] = .2
+diff --git a/a231r/programm/regeln/schwimmbecken.py b/a231r/programm/regeln/schwimmbecken.py
+new file mode 100644
+index 0000000..50ea6c1
+--- /dev/null
++++ b/a231r/programm/regeln/schwimmbecken.py
+@@ -0,0 +1,70 @@
++"""Kartierte Becken als eigenes Netz, getrennt von der Gewaesserkarte."""
++
++import numpy as np
++import shapely
++
++# Der vorhandene glatte Platzbelag als heller Beckenrand. Wasserfarbe ist
++# eine ergaenzte Materialfarbe, keine Messung der Wassertiefe oder Reflexion.
++RAND, WASSER = (.52, .52, .50), (.10, .31, .41)
++
++
++def plan(o, mitte, weite):
++    """Polygone offener Becken im Nahbereich des Motivs oder der Fahrt."""
++    from leben import weite as motivabstand
++
++    G, e = o.tabelle('water', ['class'])
++    becken = np.array([p for g, k in zip(G, e['class']) if k == 'swimming_pool' and g is not None
++                       for p in shapely.get_parts(shapely.make_valid(g))
++                       if p.geom_type == 'Polygon' and not p.is_empty], dtype=object)
++    if not len(becken):
++        return []
++    mitte_ = shapely.get_coordinates(shapely.point_on_surface(becken))
++    gut = motivabstand(mitte_, mitte) <= weite
++    if getattr(o, 'fotostellen', None):
++        gut &= o.ohne_foto(mitte_)
++    becken = becken[gut]
++    if not len(becken):
++        return []
++    haeuser = o.tabelle('building')[0]
++    if not len(haeuser):  # Ohne Gebaeudekarte ist ein Hallenbad nicht sicher erkennbar.
++        return []
++    decke = shapely.STRtree([g for g in (*haeuser, *o.tabelle('part')[0])
++                             if g is not None and not g.is_empty])
++    i, _ = decke.query(becken, predicate='intersects')
++    frei = np.ones(len(becken), dtype=bool)
++    frei[i] = False
++    return list(becken[frei])
++
++
++def _dreiecke(g):
++    g = shapely.orient_polygons(shapely.constrained_delaunay_triangles(g))
++    return shapely.get_coordinates(g).reshape(-1, 4, 2)[:, :3]
++
++
++def netz(becken, boden):
++    """Dreiecke und Stoffnummern. Jeder Wasserspiegel liegt in einer Ebene."""
++    T, M = [], []
++    for q in becken:
++        radius = shapely.maximum_inscribed_circle(q).length
++        # Der Rand braucht ein Zehntel des verfuegbaren Radius, hoechstens
++        # einen halben Punkt der 1-m-Maske. Sein Umriss bleibt in der Karte.
++        rand = min(radius / 10., .5)
++        innen = q.buffer(-rand, join_style='mitre')
++        if innen.is_empty:
++            continue
++        wasser, kante = _dreiecke(innen), _dreiecke(q.difference(innen))
++        if not len(wasser) or not len(kante):
++            continue
++        p = np.concatenate((wasser, kante)).reshape(-1, 2)
++        probe = np.concatenate((p, wasser.mean(1), kante.mean(1)))
++        z = np.asarray(boden(probe[:, 0], probe[:, 1]))
++        if not np.isfinite(z).all() or np.ptp(z) > rand:
++            continue  # Keine schwebende Platte auf einer zu steilen Boeschung.
++        # Derselbe Abstand zur Bodenflaeche wie bei gezeichneten Fahrbahnstrichen.
++        oben = z.max() + .05
++        for xy, hoehe, material in ((wasser, oben, 0), (kante, oben + .05, 1)):
++            T.append(np.concatenate((xy, np.full((*xy.shape[:2], 1), hoehe)), axis=2))
++            M.append(np.full(len(xy), material, dtype=np.intp))
++    if not T:
++        return np.empty((0, 3, 3), np.float32), np.empty(0, np.intp)
++    return np.concatenate(T).astype(np.float32), np.concatenate(M)
+diff --git a/a231r/programm/regeln/test_schwimmbecken.py b/a231r/programm/regeln/test_schwimmbecken.py
+new file mode 100644
+index 0000000..11bec5c
+--- /dev/null
++++ b/a231r/programm/regeln/test_schwimmbecken.py
+@@ -0,0 +1,61 @@
++"""Kleine offene Becken als Netz mit zwei Stoffen zeichnen."""
++from time import perf_counter
++from types import SimpleNamespace
++from unittest.mock import patch
++
++import numpy as np
++import shapely
++
++import leben
++
++
++class Netz:
++    def __init__(self):
++        self.stoesse = []
++
++    def dazu(self, a, b, c, stoff, typ):
++        self.stoesse.append((np.stack((a, b, c), 1), stoff, typ))
++
++
++def leeres_leben(becken):
++    return dict(becken=becken, autos=[], boote=[], striche=[], mitte=(0., 0.))
++
++
++def probe():
++    becken = shapely.box(-3., -2., 3., 2.)
++    n = Netz()
++    with patch.dict('sys.modules', dinge=SimpleNamespace()):
++        leben.dazu(n, 5, leeres_leben([becken]), lambda x, y: np.zeros_like(x))
++    print('Netzgruppen fuer offenes Becken:', len(n.stoesse))
++    assert n.stoesse
++    t, material, typ = n.stoesse[0]
++    assert typ == 9
++    stoffe = np.unique(material)
++    assert len(stoffe) == 2 and np.isfinite(t).all()
++    assert len(np.unique(t[material == stoffe[0], :, 2])) == 1
++    assert np.prod(np.ptp(t.reshape(-1, 3)[:, :2], axis=0)) == becken.area
++
++    import schwimmbecken
++    anderes = shapely.box(8., -3., 12., 3.)
++    see = shapely.box(22., 3., 36., 12.)
++    abdeckung = shapely.box(9., -2., 11., 2.)
++    tabellen = dict(water=([becken, anderes, see], {'class': ['swimming_pool', 'swimming_pool', 'lake']}),
++                    building=([abdeckung], {}), part=([], {}))
++    o = SimpleNamespace(tabelle=lambda art, *args: tabellen[art], fotostellen=[])
++    auswahl = schwimmbecken.plan(o, (0., 0.), leben.NAH)
++    assert len(auswahl) == 1 and auswahl[0].equals(becken)
++
++    testort = [shapely.box(x, y, x + 7, y + 4)
++               for x in range(0, 300, 15) for y in range(0, 300, 15)]
++    tabellen['water'] = (testort, {'class': ['swimming_pool'] * len(testort)})
++    tabellen['building'] = ([shapely.box(-20, -20, -5, -5)], {})
++    start = perf_counter()
++    auswahl = schwimmbecken.plan(o, (0., 0.), leben.NAH)
++    t, m = schwimmbecken.netz(auswahl, lambda x, y: np.zeros_like(x))
++    print(f'{len(auswahl)} synthetische Becken: {len(t)} Dreiecke, {1000*(perf_counter()-start):.1f} ms')
++    assert len(auswahl) == 400
++    assert len(t) == len(m)
++
++
++if __name__ == '__main__':
++    probe()

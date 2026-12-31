@@ -1,0 +1,258 @@
+diff --git a/a231r/programm/regeln/amtlich.py b/a231r/programm/regeln/amtlich.py
+index 87eddac..1b70ad8 100644
+--- a/a231r/programm/regeln/amtlich.py
++++ b/a231r/programm/regeln/amtlich.py
+@@ -163,9 +163,56 @@ def kanten(g, nn):
+ 
+ 
++def dachsims(N, gd, hd, dh, nn, schraeg, um, n0, R, weitere):
++    """Ueberstand an freien Kanten einer amtlichen geneigten Dachflaeche."""
++    import dachsims as sims
++
++    c, f = shapely.get_coordinates(gd, include_z=True, return_index=True)
++    k = np.flatnonzero(f[:-1] == f[1:])
++    a, b, f = c[k], c[k + 1], f[k]
++    v = b - a
++    l = np.hypot(*v[:, :2].T)
++    steil = np.hypot(*nn[:, :2].T) / np.maximum(np.abs(nn[:, 2]), 1e-3)
++    k = schraeg[f] & (l > 1.5) & (steil[f] < 3.)
++    a, b, f, v, l = (x[k] for x in (a, b, f, v, l))
++    h = hd[f]
++    quer = np.c_[v[:, 1], -v[:, 0]] / l[:, None]
++    m = (a[:, :2] + b[:, :2]) / 2
++    # Maximal dieselbe Weite wie am einfachen Kartenhaus dieser Gegend.
++    breit = np.minimum(R.get('ueber', .38), .12 * np.sqrt(shapely.area(um[h])))
++    rand = shapely.boundary(um[h])
++    abstand = shapely.distance(shapely.points(m), rand)
++    plus = shapely.covers(um[h], shapely.points(m + quer * (breit / 2)[:, None]))
++    minus = shapely.covers(um[h], shapely.points(m - quer * (breit / 2)[:, None]))
++    # Ein First liegt innerhalb seines Umrisses. Ein nach aussen gerichteter
++    # Schritt muss die Hauskante dagegen schon auf halber Breite verlassen.
++    k = (plus != minus) & (abstand < breit / 2)
++    a, b, f, h, m, quer, breit, plus = (x[k] for x in (a, b, f, h, m, quer, breit, plus))
++    if not len(a):
++        return
++    quer *= np.where(plus, -1., 1.)[:, None]
++    vorhandener = shapely.distance(shapely.points(m), shapely.boundary(um[h]))
++    vorhanden = ~shapely.covers(um[h], shapely.points(m))
++    xy = quer * (breit - np.where(vorhanden, vorhandener, -vorhandener))[:, None]
++    dz = -(nn[f, :2] * xy).sum(1) / nn[f, 2]
++    raus = np.c_[xy, dz]
++    schale = shapely.polygons(np.stack((a[:, :2], b[:, :2], b[:, :2] + xy, a[:, :2] + xy), axis=1))
++    k = sims.frei(um[h], schale, h, np.concatenate((um, np.asarray(weitere, dtype=object))))
++    dachplan = shapely.force_2d(gd)
++    i, j = shapely.STRtree(dachplan).query(schale, predicate='intersects')
++    fremd = h[i] != hd[j]
++    i, j = i[fremd], j[fremd]
++    treffer = shapely.intersection(schale[i], dachplan[j])
++    k[i[shapely.area(treffer) > 0.]] = False
++    a, b, f, raus = (x[k] for x in (a, b, f, raus))
++    a, b = a + dh[f], b + dh[f]
++    if len(a):
++        sims.band(N, a, b, b + raus, a + raus, n0 + f)
++
++
+ KIRCHE = ('3040', '3041', '3042', '3043', '3045', '3046')                                # Gebaeude fuer Gottesdienst [Q: AdV, Objektartenkatalog ALKIS, Gebaeudefunktion]
+ STEIN = {'3012': (.33, .285, .22), '3038': (.33, .285, .22), '3015': (.44, .39, .30), '3031': (.52, .44, .30), '3032': (.50, .43, .31), '3034': (.50, .43, .31)}   # Rathaus und Burg: grauer Naturstein; Gericht, Schloss, Theater, Museum: heller Sandstein oder Ocker
+ 
+ 
+-def bauen(AM, N, n0, W, bodenfn, E, wandfarbe, dachfarbe, flachfarbe, R, rg, je_flaeche=None, wandneu=None, typ=None):
++def bauen(AM, N, n0, W, bodenfn, E, wandfarbe, dachfarbe, flachfarbe, R, rg, je_flaeche=None, wandneu=None, typ=None, weitere=()):
+     """Haengt die amtlichen Haeuser an das Netz N an. n0: erste freie Hausnummer; E: Angaben je Haus aus den Karten (dict oder None); Farben je Haus. Rueckgabe: Zeilen der Haustabelle."""
+     um, a, g, dach, haus = AM['um'], AM['angaben'], AM['g'], AM['dach'], AM['haus']
+@@ -272,11 +319,5 @@ def bauen(AM, N, n0, W, bodenfn, E, wandfarbe, dachfarbe, flachfarbe, R, rg, je_
+     a_ = a_ + dh[fk]
+     ze, zf = zl + dz[hd], zh + dz[hd]
+-    k = np.flatnonzero(unten & schraeg[fk] & (l_ > 1.5) & (tn[fk] < 3.))
+-    b_ = a_[k] + np.c_[v[k], np.zeros(len(k))] * l_[k, None]
+-    weit = .38
+-    raus = np.c_[-auf[fk[k]] * weit, -np.minimum(tn[fk[k]], 1.6) * weit]
+-    dl = n0 + fk[k]                                                                      # die Zeilen der Dachflaechen stehen zuerst
+-    N.dazu(a_[k], b_, b_ + raus, dl, 1)
+-    N.dazu(a_[k], b_ + raus, a_[k] + raus, dl, 1)
++    dachsims(N, gd, hd, dh, nn, schraeg, um, n0, R, weitere)
+     kasten = []
+     if R.get('gauben') or R.get('kamine'):
+diff --git a/a231r/programm/regeln/dachsims.py b/a231r/programm/regeln/dachsims.py
+new file mode 100644
+index 0000000..d3ed203
+--- /dev/null
++++ b/a231r/programm/regeln/dachsims.py
+@@ -0,0 +1,40 @@
++"""Geschlossene Dachraender an Traufe und Ortgang."""
++
++import numpy as np
++import shapely
++
++DICKE = .12  # Eine Handbreit bis zwei nach Aufgabenmass; gezeichnete 12 cm.
++
++
++def frei(umriss, dach, haus, nachbarn):
++    """Kein neuer Dachstreifen in einem fremden Grundriss."""
++    rand = shapely.difference(dach, umriss)
++    i, j = shapely.STRtree(nachbarn).query(rand, predicate='intersects')
++    fremd = j != haus[i]
++    i, j = i[fremd], j[fremd]
++    treffer = shapely.intersection(rand[i], np.asarray(nachbarn, dtype=object)[j])
++    frei = np.ones(len(dach), bool)
++    frei[i[shapely.length(treffer) > 0.]] = False  # Eine Beruehrung nur an der Ecke ist keine Brandwand.
++    return frei
++
++
++def wand(N, a, b, haus):
++    """Sichtbare senkrechte Stirnseite zwischen Dach und Untersicht."""
++    d = np.array([0., 0., DICKE])
++    N.dazu(a, b, b - d, haus, 1)
++    N.dazu(a, b - d, a - d, haus, 1)
++
++
++def band(N, a, b, c, d, haus):
++    """Ober- und Unterseite eines waagrecht auskragenden Dachstreifens."""
++    links = np.cross(b - a, c - a)[:, 2] > 0
++    a, b = np.where(links[:, None], a, b), np.where(links[:, None], b, a)
++    c, d = np.where(links[:, None], c, d), np.where(links[:, None], d, c)
++    dick = np.array([0., 0., DICKE])
++    N.dazu(a, b, c, haus, 1)
++    N.dazu(a, c, d, haus, 1)
++    N.dazu(c - dick, b - dick, a - dick, haus, 1)
++    N.dazu(d - dick, c - dick, a - dick, haus, 1)
++    wand(N, d, c, haus)
++    wand(N, a, d, haus)
++    wand(N, c, b, haus)
+diff --git a/a231r/programm/regeln/dachwerk.py b/a231r/programm/regeln/dachwerk.py
+index 0258f08..7fca4f4 100644
+--- a/a231r/programm/regeln/dachwerk.py
++++ b/a231r/programm/regeln/dachwerk.py
+@@ -1093,5 +1093,18 @@ def bauen(W, bodenfn, regel=None, saat=4, umkreis=5200., wahr=None):
+         a = np.where(an[i], np.stack([d_(i, j, x) for j in range(4)], -1), 1e9).min(-1)
+         return np.where(einfach[i], np.clip(a, 0, None) * tn[i], 0.)
+-    gv = np.where(ue > .05, shapely.buffer(G, ue, join_style='mitre', mitre_limit=2.), G)
++    import dachsims
++    gv = G.copy()
++    hat_sims = einfach & (ue > .05)
++    modelle_am_rand = [m['umriss'] for m in MO.L] if MO is not None else []
++    amtliche_am_rand = (np.concatenate((AM['um'], shapely.force_2d(AM['g'][AM['dach']])))
++                        if AM is not None else [])
++    if hat_sims.any():
++        i_ = np.flatnonzero(hat_sims)
++        nachbarn = np.concatenate((G, np.asarray(amtliche_am_rand, dtype=object),
++                                   np.asarray(modelle_am_rand, dtype=object)))
++        vor = shapely.buffer(G[i_], ue[i_], join_style='mitre', mitre_limit=2.)
++        frei = dachsims.frei(G[i_], vor, i_, nachbarn)
++        gv[i_[frei]] = vor[frei]
++        hat_sims[i_[~frei]] = False
+     for j in range(4):
+         k = np.flatnonzero(an[:, j])
+@@ -1109,4 +1122,22 @@ def bauen(W, bodenfn, regel=None, saat=4, umkreis=5200., wahr=None):
+         z = np.stack([ze[i] + tn[i] * d_(i, j, t[:, e]) for e in range(3)], 1)
+         N.dazu(*[np.c_[t[:, e], z[:, e]] for e in range(3)], i, 1)
++        m = hat_sims[k]
++        ku = k[m]
++        if len(ku):
++            rand = shapely.difference(q[m], G[ku])
++            unten, u = dreiecke(rand, ku)
++            if len(u):
++                N.dazu(*[np.c_[unten[:, e], ze[u] + tn[u] * d_(u, j, unten[:, e]) - dachsims.DICKE]
++                         for e in (2, 1, 0)], u, 1)
++            linien, i_ = shapely.get_parts(shapely.intersection(shapely.boundary(gv[ku]), q[m]), return_index=True)
++            teil = shapely.get_type_id(linien) == shapely.GeometryType.LINESTRING
++            p_, idx = shapely.get_coordinates(linien[teil], return_index=True)
++            haus = ku[i_[teil][idx]]
++            seg = np.flatnonzero(idx[:-1] == idx[1:])
++            if len(seg):
++                i_ = haus[seg]
++                a, b = p_[seg], p_[seg + 1]
++                dachsims.wand(N, pt(a, ze[i_] + tn[i_] * d_(i_, j, a)),
++                              pt(b, ze[i_] + tn[i_] * d_(i_, j, b)), i_)
+     P0_, WF = P, None                                                                    # die Gauben zaehlen nach den ungeteilten Waenden
+     if n and any(q[9] for q in R.get('merkmale') or ()):                                       # lange Haeuserzeilen in Hausbreiten geteilt, jede mit eigener Farbe
+@@ -1296,5 +1327,7 @@ def bauen(W, bodenfn, regel=None, saat=4, umkreis=5200., wahr=None):
+                 aus[f_] = dachfarbe_karte(AT_[t_], None, AG[t_].area)
+             return aus
+-        HB, kb, notiz = amtlich.bauen(AM, N, n + len(P), W, bodenfn, AE, wa, da, fa, R, ra, farbe_aus_karte, wn, merkmal.typ_mit_laeden(R, ca, ty, aa))
++        weitere = [*G, *modelle_am_rand]
++        HB, kb, notiz = amtlich.bauen(AM, N, n + len(P), W, bodenfn, AE, wa, da, fa, R, ra, farbe_aus_karte,
++                                     wn, merkmal.typ_mit_laeden(R, ca, ty, aa), weitere=weitere)
+         kasten += kb
+         print('Amtliche Dachflaechen', notiz, flush=True)
+diff --git a/a231r/programm/regeln/test_dachsims.py b/a231r/programm/regeln/test_dachsims.py
+new file mode 100644
+index 0000000..21b8a68
+--- /dev/null
++++ b/a231r/programm/regeln/test_dachsims.py
+@@ -0,0 +1,60 @@
++"""Steildach mit freiem Ortgang, Traufe und angebautem Nachbarn."""
++import numpy as np
++import shapely
++
++import amtlich
++
++
++class Netz:
++    def __init__(self):
++        self.flaechen = []
++
++    def dazu(self, a, b, c, material, typ):
++        if len(a):
++            self.flaechen.append(np.stack((a, b, c), 1))
++
++
++def dach():
++    return shapely.Polygon([(0., 0., 7.), (8., 0., 7.), (8., 3., 9.), (0., 3., 9.)])
++
++
++def probe():
++    haus = shapely.box(0., 0., 8., 6.)
++    nachbar = shapely.box(8., 0., 12., 6.)
++    N = Netz()
++    if hasattr(amtlich, 'dachsims'):
++        amtlich.dachsims(N, np.array([dach()], object), np.array([0]), np.zeros((1, 3)),
++                         np.array([[-0., -2., 3.]]) / np.sqrt(13),
++                         np.array([True]), np.array([haus, nachbar], object), 10,
++                         {'ueber': .4}, ())
++    print('Kantennetz-Gruppen:', len(N.flaechen))
++    assert N.flaechen
++    t = np.concatenate(N.flaechen)
++    assert np.isclose(t[..., 0].min(), -.4)
++    assert np.isclose(t[..., 0].max(), 8.)
++    assert np.isclose(t[..., 1].min(), -.4)
++    assert np.isclose(t[..., 1].max(), 3.)
++    assert np.isclose(t[..., 2].min(), 7 - .4 * 2/3 - .12)
++    flach = t[np.ptp(t[..., 1], axis=1) < 1e-8]
++    assert len(flach) and (np.ptp(flach[..., 2], axis=1) > 0).all()
++
++    # Das Nachbardach ragt ueber seinen vom Sims entfernten Umriss hinaus.
++    hoch = shapely.Polygon([(-1., 0., 12.), (-.2, 0., 12.),
++                            (-.2, 3., 12.), (-1., 3., 12.)])
++    weiter = shapely.box(-2., 0., -.6, 6.)
++    N = Netz()
++    amtlich.dachsims(N, np.array([dach(), hoch], object), np.array([0, 1]), np.zeros((2, 3)),
++                     np.array([[0., -2., 3.], [0., 0., 1.]]) / np.sqrt(13),
++                     np.array([True, False]), np.array([haus, weiter], object), 10,
++                     {'ueber': .4}, ())
++    assert np.concatenate(N.flaechen)[..., 0].min() == 0.
++
++    import dachsims
++    G = np.array([haus, nachbar], object)
++    vorlaeufig = np.array([haus.buffer(.4, join_style='mitre'), nachbar], object)
++    frei = dachsims.frei(G, vorlaeufig, np.arange(len(G)), G)
++    assert frei.tolist() == [False, True]
++
++
++if __name__ == '__main__':
++    probe()
+diff --git a/a231r/programm/regeln/test_dachquellen.py b/a231r/programm/regeln/test_dachquellen.py
+index b94b0a5..f6c3f73 100644
+--- a/a231r/programm/regeln/test_dachquellen.py
++++ b/a231r/programm/regeln/test_dachquellen.py
+@@ -51,7 +51,8 @@ def test_quellen():
+     for zahl in (0, 1):
+         # Amtsdaten nach der Umkreiswahl. Nur den amtlichen Netzbau ersetzen.
+-        am = dict(um=np.array([haus] * zahl, object), angaben=dict(hoehe_m=np.full(zahl, 8.)))
++        am = dict(um=np.array([haus] * zahl, object), angaben=dict(hoehe_m=np.full(zahl, 8.)),
++                  g=np.array([haus] * zahl, object), dach=np.ones(zahl, bool))
+ 
+-        def amtsnetz(a, n, nr, *rest):
++        def amtsnetz(a, n, nr, *rest, weitere=()):
+             assert len(a['um']) == 1 and nr == 0
+             n.dazu(*[np.array([[x, y, 8.]]) for x, y in ((-4, -4), (4, -4), (4, 4))], nr, 2)
