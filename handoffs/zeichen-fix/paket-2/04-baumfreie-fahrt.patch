@@ -1,0 +1,61 @@
+diff --git a/a231r/programm/regeln/reisefilm.py b/a231r/programm/regeln/reisefilm.py
+index 46a83ac..3a935e0 100644
+--- a/a231r/programm/regeln/reisefilm.py
++++ b/a231r/programm/regeln/reisefilm.py
+@@ -104,8 +104,10 @@ def _kahl(W, P, r):
+     from scipy.spatial import cKDTree
+     b = _baeume(W)
+-    if b is None:
++    if b is None or not len(P):
+         return 0
+     a, e = P[:, :2].min(0) - r - 6, P[:, :2].max(0) + r + 6
+     k = np.nonzero((b[:, 0] > a[0]) & (b[:, 1] > a[1]) & (b[:, 0] < e[0]) & (b[:, 1] < e[1]) & (b[:, 2] > -800))[0]
++    if not len(k):
++        return 0
+     d, i = cKDTree(P[:, :2]).query(b[k, :2], k=min(6, len(P)), distance_upper_bound=r + 8.)
+     d, i = d.reshape(len(k), -1), i.reshape(len(k), -1)
+diff --git a/a231r/programm/regeln/test_baumfreie_fahrt.py b/a231r/programm/regeln/test_baumfreie_fahrt.py
+new file mode 100644
+index 0000000..3043b11
+--- /dev/null
++++ b/a231r/programm/regeln/test_baumfreie_fahrt.py
+@@ -0,0 +1,39 @@
++from pathlib import Path
++import ast
++import numpy as np
++from types import SimpleNamespace as NS
++
++
++def lade(datei, *namen, **umgebung):
++    """Echte Funktionen laden, ohne beim Import den Zeichner oder einen Auftrag zu starten."""
++    pfad = Path(__file__).parent / datei
++    baum = ast.parse(pfad.read_text(encoding="utf-8"))
++    teile = [k for k in ast.walk(baum) if isinstance(k, (ast.FunctionDef, ast.ClassDef)) and k.name in namen]
++    assert sorted(k.name for k in teile) == sorted(namen)
++    raum = dict(np=np, **umgebung)
++    exec(compile(ast.Module(teile, type_ignores=[]), str(pfad), "exec"), raum)
++    return NS(**raum)
++
++film = lade("reisefilm.py", "frei_machen", "_baeume", "_kegel", "_kahl")
++
++
++def probiere(x, n=36):
++    f = NS(D=dict(fotos=[{"art": 0}]), F=np.zeros((n, 16)))
++    baeume = np.zeros((len(x), 8))
++    baeume[:, 0], baeume[:, 3:5] = x, (2., 6.)
++    try:
++        return film.frei_machen(NS(halt=[dict(baum=baeume)]), f)
++    except ValueError:
++        return "ValueError"
++
++
++def test_baumfreie_fahrt():
++    werte = [probiere(x) for x in ([], [500.], [0., 500.])]
++    print("leer, fern, gemischt", werte)
++    assert werte == [0, 0, 1]
++    assert probiere([0.], 0) == 0
++    assert probiere([0.], 1) == 1
++
++
++if __name__ == "__main__":
++    test_baumfreie_fahrt()

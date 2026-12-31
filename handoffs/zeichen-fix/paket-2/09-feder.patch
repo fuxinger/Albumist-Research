@@ -1,0 +1,67 @@
+diff --git a/a231r/programm/regeln/reisefaden.py b/a231r/programm/regeln/reisefaden.py
+index c3f61a9..93bc8c5 100644
+--- a/a231r/programm/regeln/reisefaden.py
++++ b/a231r/programm/regeln/reisefaden.py
+@@ -596,5 +596,5 @@ class Faden:
+                 _band(B, D, A, Q, R, br, P[:, 4], art, G, K, s.sonne, s.licht, float(deck), t, pt)
+         if erst:
+-            s._feder(B, D, K, t, E, pt, *erst)
++            s._feder(B, D, K, t, E, pt, vorn, *erst)
+ 
+     def _stellen(s, q, a, b, sch, K, E):
+@@ -610,8 +610,7 @@ class Faden:
+         return F
+ 
+-    def _feder(s, B, D, K, t, E, pt, q, O, kopf, deck):
++    def _feder(s, B, D, K, t, E, pt, nr, q, O, kopf, deck):
+         P, st, gr, hell, art = [], [], [], [], []
+         x, a, b, c = np.zeros(4), np.zeros(3), np.zeros(3), np.zeros(3)
+-        nr = s.teile.index(q) if q in s.teile[:1] else next(j for j, p in enumerate(s.teile) if p is q)
+ 
+         def ort(f):
+diff --git a/a231r/programm/regeln/test_feder.py b/a231r/programm/regeln/test_feder.py
+new file mode 100644
+index 0000000..b5ad255
+--- /dev/null
++++ b/a231r/programm/regeln/test_feder.py
+@@ -0,0 +1,40 @@
++"""Die Feder muss auch auf dem zweiten Weg zeichnen."""
++import runpy
++import sys
++from pathlib import Path
++from tempfile import TemporaryDirectory
++from types import SimpleNamespace
++from unittest.mock import patch
++
++import numpy as np
++import kamera_K
++
++
++def test_feder():
++    eben = SimpleNamespace(remap=lambda h, u, v, *a, **k: np.zeros_like(u),
++                           INTER_LINEAR=1, BORDER_REPLICATE=1)
++    jit = SimpleNamespace(njit=lambda **kw: lambda fn: fn)
++    with patch.dict(sys.modules, cv2=eben, numba=jit, nahweich=SimpleNamespace()):
++        Faden = runpy.run_path(str(Path(__file__).with_name('reisefaden.py')))['Faden']
++    with TemporaryDirectory() as d:
++        h = Path(d) / 'hoehen.npz'
++        np.savez(h, m=5, h=np.zeros((4, 4)), k=1, mitte=[0, 0])
++        ort = dict(lon0=0., x=500000., y=0.)
++        D = dict(wege=[[[0, 0], [0, .009]], [[0, .009], [0, .018]]],
++                 wege_z=[[1, 1], [1, 1]], ab=0, takt=30, halte=[],
++                 spitzen=[[1., 1., .46, 1.]] * 151)
++        f = Faden(SimpleNamespace(D=D), ort, h, [45, 45])
++        K = kamera_K.aus_winkeln([1460., -100., 1.], 0., 0., 0., 100.)
++        B = np.zeros((64, 64, 3))
++        j = f.stand(2.)[1]
++        try:
++            f.malen(B, np.zeros((16, 16)), K, 2., 100., 1.)
++        except ValueError as fehler:
++            print('Weg', j, type(fehler).__name__, str(fehler))
++            raise AssertionError('Feder abgebrochen') from fehler
++        print('Weg', j, 'gezeichnet', bool(B.any()))
++        assert j == 1 and B.any()
++
++
++if __name__ == '__main__':
++    test_feder()

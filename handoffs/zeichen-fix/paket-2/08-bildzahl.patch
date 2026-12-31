@@ -1,0 +1,48 @@
+diff --git a/a231r/programm/regeln/reisefaden.py b/a231r/programm/regeln/reisefaden.py
+index f9d0321..c3f61a9 100644
+--- a/a231r/programm/regeln/reisefaden.py
++++ b/a231r/programm/regeln/reisefaden.py
+@@ -893,5 +893,7 @@ def eins(a):
+ def alles(arg, ordner, ziel, fps=30, von=0, bis=None, crf=16, arbeiter=3, halten=0., mehr=()):
+     """Alle Bilder zusammensetzen und als Film schreiben. halten: Sekunden, die das letzte Bild steht."""
+-    n = max((int(p.stem) for p in Path(ordner).glob('[0-9][0-9][0-9][0-9].jpg')), default=-1) + 1      # nicht zaehlen: solange noch gezeichnet wird, fehlen mittendrin welche
++    # Wie filmen.film: mindestens vier Ziffern. Noch unvollstaendige Folgen nicht zaehlen.
++    namen = (p.stem for p in Path(ordner).glob('*.jpg'))
++    n = max((int(i) for i in namen if i.isascii() and i.isdecimal() and f'{int(i):04d}' == i), default=-1) + 1
+     bis = n if bis is None else min(bis, n)
+     b, h = arg['breite'], arg['hoehe']
+diff --git a/a231r/programm/regeln/test_bildzahl.py b/a231r/programm/regeln/test_bildzahl.py
+new file mode 100644
+index 0000000..63b1553
+--- /dev/null
++++ b/a231r/programm/regeln/test_bildzahl.py
+@@ -0,0 +1,29 @@
++"""Auch im letzten Abschnitt gilt das Format :04d von filmen.film."""
++import ast
++from contextlib import nullcontext
++from pathlib import Path
++from tempfile import TemporaryDirectory
++from types import SimpleNamespace
++from unittest.mock import Mock
++
++
++def test_bildzahl():
++    quelle = Path(__file__).with_name('reisefaden.py')
++    modul = ast.parse(quelle.read_text())
++    modul.body = [f for f in modul.body if isinstance(f, ast.FunctionDef) and f.name == 'alles']
++    ff = Mock()
++    ff.wait.return_value = 0
++    pool = SimpleNamespace(map=lambda fn, args, **kw: [Mock() for arg in args])
++    ns = dict(Path=Path, subprocess=SimpleNamespace(Popen=lambda *a, **k: ff, PIPE=None),
++              ProcessPoolExecutor=lambda *a, **k: nullcontext(pool), eins=None, _start=None)
++    exec(compile(modul, str(quelle), 'exec'), ns)
++    with TemporaryDirectory() as d:
++        for i in ('9998', '9999', '10000', '10001', '10002alt', '010003', 'bogen'):
++            (Path(d) / (i + '.jpg')).touch()
++        n = [ns['alles'](dict(breite=2, hoehe=2), d, 'film', von=9998, bis=b) for b in (10002, None)]
++        print(n, ff.stdin.write.call_count)
++        assert n == [4, 4] and ff.stdin.write.call_count == 8
++
++
++if __name__ == '__main__':
++    test_bildzahl()

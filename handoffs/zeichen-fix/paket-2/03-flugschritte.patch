@@ -1,0 +1,86 @@
+diff --git a/a231r/programm/regeln/pruefung.py b/a231r/programm/regeln/pruefung.py
+index b0cbae1..23edbde 100644
+--- a/a231r/programm/regeln/pruefung.py
++++ b/a231r/programm/regeln/pruefung.py
+@@ -355,5 +355,5 @@ def alles(W, o, motiv, S, B, flug, aus, luecke=None):
+     if flug:
+         r.dazu('flug_nah', float(flug['zu_nah']), 0., 'Schritte des Flugs zu nah an Boden, Haus oder Baum')
+-        r.dazu('flug_verdeckt', float(flug['verdeckt']), 6., 'Schritte des Flugs mit verdecktem Motiv')
++        r.dazu('flug_verdeckt', flug.get('verdeckt_schritte'), 6., 'Schritte des Flugs mit verdecktem Motiv')
+     e = dict(gruen=not r.rot, rot=r.rot, werte=r.werte)
+     (aus / 'pruefung.json').write_text(json.dumps(e, ensure_ascii=False, indent=1))
+diff --git a/a231r/programm/regeln/regeln.py b/a231r/programm/regeln/regeln.py
+index 7c7b51a..13aec8a 100644
+--- a/a231r/programm/regeln/regeln.py
++++ b/a231r/programm/regeln/regeln.py
+@@ -2512,6 +2512,10 @@ def flugpruefung(W, S, F, dauer=10., schritte=100):
+             tw = cv2.dilate(np.where(t2 > 0, t2, 1e9).astype(np.float32), np.ones((3, 3), np.uint8))
+             verdeckt += (tw[j[q], i[q]] > d[q] * .95 - 15).mean() < .4
++        else:
++            # Ohne sechs Punkte im Bild ist das Motiv nicht hinreichend sichtbar.
++            verdeckt += 1
+     e = np.array(eng)
+-    return dict(kleinster_abstand_m=round(float(e[:, 0].min())), zu_nah=float((e[:, 0] < np.maximum(40, .04 * e[:, 1])).mean()), verdeckt=verdeckt / len(e))
++    return dict(kleinster_abstand_m=round(float(e[:, 0].min())), zu_nah=float((e[:, 0] < np.maximum(40, .04 * e[:, 1])).mean()), verdeckt=float(verdeckt / len(e)),
++                verdeckt_schritte=int(verdeckt))
+ 
+ 
+diff --git a/a231r/programm/regeln/test_flugschritte.py b/a231r/programm/regeln/test_flugschritte.py
+new file mode 100644
+index 0000000..b926a97
+--- /dev/null
++++ b/a231r/programm/regeln/test_flugschritte.py
+@@ -0,0 +1,53 @@
++from pathlib import Path
++import ast
++import numpy as np
++from types import SimpleNamespace as NS
++
++
++def lade(datei, *namen, **umgebung):
++    """Echte Funktionen laden, ohne beim Import den Zeichner oder einen Auftrag zu starten."""
++    pfad = Path(__file__).parent / datei
++    baum = ast.parse(pfad.read_text(encoding="utf-8"))
++    teile = [k for k in ast.walk(baum) if isinstance(k, (ast.FunctionDef, ast.ClassDef)) and k.name in namen]
++    assert sorted(k.name for k in teile) == sorted(namen)
++    raum = dict(np=np, **umgebung)
++    exec(compile(ast.Module(teile, type_ignores=[]), str(pfad), "exec"), raum)
++    return NS(**raum)
++
++import math
++import sys
++from unittest.mock import patch
++
++r = lade("regeln.py", "flugpruefung", math=math, cv2=NS(dilate=lambda a, k: a))
++flug = lade("../welt/flug.py", "kamera", "kurve", math=math)
++wahl = lade("blickwahl.py", "auf_bild", W0=40, H0=86)
++sicht = lade("../welt/rendern.py", "blick", math=math)
++pr = lade("pruefung.py", "Bericht", "alles")
++
++
++def messen(n, ausserhalb=False):
++    # Nur die Tiefenbilder sind kuenstlich. Projektion, Zeitfilter und Zuordnung stammen aus dem Programm.
++    def bild(welt, k, w, h, *args):
++        return None, np.full((h, w), 500. if w == 48 or next(tiefen) else 2000.)
++    tiefen = iter([True] * n + [False] * 100)
++    s = NS(m={"punkte": np.c_[np.full(60, 2000. if ausserhalb else 0.), np.zeros((60, 2))]})
++    f = [(t, math.log(1000.), 16.5, 0., 0., 0., 0., 1.3, 0.) for t in (0., 10.)]
++    sicht.rechne = bild
++    with patch.dict(sys.modules, blickwahl=wahl, flug=flug, rendern=sicht):
++        wert = r.flugpruefung(None, s, f, schritte=60)
++    # Der echte Aufruf in alles, isoliert von den anderen Ortspruefungen.
++    baum = ast.parse(Path(__file__).with_name("pruefung.py").read_text(encoding="utf-8"))
++    zweig, = [k for k in ast.walk(baum) if isinstance(k, ast.If) and ast.unparse(k.test) == "flug"]
++    b = pr.Bericht(None)
++    exec(compile(ast.Module([zweig], type_ignores=[]), "flug", "exec"), dict(flug=wert, r=b))
++    return b.werte["flug_verdeckt"]["wert"], bool(b.rot), round(float(wert["verdeckt"]), 3)
++
++
++def test_verdeckung():
++    w = [messen(n) for n in (6, 7, 60)] + [messen(0, True)]
++    print("6, 7, 60, ausser Bild", w)
++    assert w == [(6, False, .1), (7, True, .117), (60, True, 1.), (60, True, 1.)]
++
++
++if __name__ == "__main__":
++    test_verdeckung()
