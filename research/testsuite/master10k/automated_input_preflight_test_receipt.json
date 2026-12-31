@@ -1,0 +1,42 @@
+{
+  "schema": "albumist-automated-input-preflight-controls-v1",
+  "tested_commit": "c6d1ef60ec9d97046bd6c04ae4bd277f1475dc75",
+  "exact_source_blobs": {
+    "automated_media_evidence.py": "73135e714af78414fb96d0febda15d8871faec7d",
+    "automated_input_preflight.py": "73ef3a5e4421235cbd41f7b0434171ddbd2c679e",
+    "test_automated_input_preflight.py": "bd87b803f25dbeee1cc60aa16fdd6a7ad9c63439",
+    "input_gate.py": "158ea7348f5e728fdd4ee2c4bebe91b7edf34c81",
+    "test_automated_input_cli.py": "6287644b613fbe3af28d54e5aa107b2a2c29bbc8",
+    "frozen_media_reader.py": "307261a27fa0a3cc70c0c028c1b68099ccb0b2c7",
+    "sample_plan.py": "b4d639058938fc8cbb47ec78a6c0972599859b97",
+    "input_gate_controls.py": "c06cbf166bb103d02fdec3315dcc32466be20153"
+  },
+  "python": "3.13.5",
+  "tests": [
+    {
+      "command": "python -m unittest -q test_automated_input_preflight test_automated_input_cli.Cli",
+      "passed": 18,
+      "failures": 0,
+      "errors": 0,
+      "elapsed_seconds": 10.426
+    },
+    {
+      "command": "python input_gate_controls.py",
+      "passed": 20,
+      "failures": 0
+    },
+    {
+      "command": "delete hashlib.file_digest in process; run Controls.test_zip",
+      "passed": 1,
+      "failures": 0,
+      "elapsed_seconds": 0.035
+    }
+  ],
+  "passed_checks": 39,
+  "scope": "Generated fixtures and local CLI only. Missing helper simulated, not actual Oracle Python execution. Automated route checks evidence structure, trusted contract, actual media bytes, and full single-frame image decoding, rejects holdout rows before media reader creation. Whole selected archive hash may cover bytes of other members; no holdout member decoded by new route. Video/PDF/multiframe unsupported. Real producer authenticity, actual corpus qualification, cross-corpus near-duplicate completeness, full sample plan and model launch remain unresolved.",
+  "manual_media_review": false,
+  "integrated_into_branch_input_cli": true,
+  "integrated_into_main": false,
+  "model_tests_authorized": false,
+  "scientific_admission": false
+}
