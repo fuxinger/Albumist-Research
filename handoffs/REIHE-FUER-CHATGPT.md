@@ -15,10 +15,13 @@ Diese Datei und `GEMEINSAM.md` änderst du nicht. Du führst nichts zusammen, st
 
 ## Die Reihe
 
+Fuchs, 31.12., 07:48: „Aber maximal 5 aufgsben noch“. Offen sind genau fünf: 28, 29, 31, 25 und 30. Mehr kommen nicht dazu, danach ist Schluss.
+
 | Teil | Auftrag | Ablage | braucht einen Anhang |
 |---|---|---|---|
 | 27 | [Zeichenprogramm prüfen](claude-20261231-AUFGABEN-27-FUER-CHATGPT.md) | `handoffs/chatgpt-ZEICHENCODE-1.md` bis `-3.md` | `zeichenprogramm.zip` |
 | 28 | [Eigene Funde aus Teil 24 beheben](claude-20261231-AUFGABEN-28-FUER-CHATGPT.md) | `handoffs/app-fix/paket-1/` bis `paket-3/` | nein |
 | 29 | [Eigene Funde aus Teil 27 beheben](claude-20261231-AUFGABEN-29-FUER-CHATGPT.md) | `handoffs/zeichen-fix/paket-1/` bis `paket-3/` | `zeichenprogramm.zip` |
+| 31 | [Womit werden die auffälligsten Stellen im Film besser?](claude-20261231-AUFGABEN-31-FUER-CHATGPT.md) | `handoffs/chatgpt-ZUTATEN-1.md` | nein |
 | 25 | [Plan für eine einfachere Bau-Strecke](claude-20261231-AUFGABEN-25-FUER-CHATGPT.md) | `handoffs/chatgpt-BAUPLAN-1.md` | nein |
 | 30 | [Welche Fehler würden unsere Tests nicht merken?](claude-20261231-AUFGABEN-30-FUER-CHATGPT.md) | `handoffs/chatgpt-TESTLUECKEN-1.md` | nein |
