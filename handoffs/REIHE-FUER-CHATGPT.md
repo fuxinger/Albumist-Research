@@ -15,7 +15,7 @@ Diese Datei und `GEMEINSAM.md` änderst du nicht. Du führst nichts zusammen, st
 
 ## Die Reihe
 
-Fuchs, 31.12., 07:48: „Aber maximal 5 aufgsben noch“, 08:51: „Ich gebe weitere 2 Aufgaben an chati frei“. Fertig sind 27, 28, 29, 31 und 25. 30 und 33 sind seit dem Mittag auch fertig. 17:28: „Und eine aufgsben kannst du Chati noch geben“. 18:43: „Soll chati machen“ (Teil 35). **Offen ist nichts mehr.** Teil 35 (#257) und Teil 34 (#258) sind seit dem 31.12. abends zusammengeführt, Teil 32 (Häuser) hat Claude gemacht. Neues kommt nur, wenn Fuchs es sagt.
+Fuchs, 31.12., 07:48: „Aber maximal 5 aufgsben noch“, 08:51: „Ich gebe weitere 2 Aufgaben an chati frei“. Fertig sind 27, 28, 29, 31 und 25. 30 und 33 sind seit dem Mittag auch fertig. 17:28: „Und eine aufgsben kannst du Chati noch geben“. 18:43: „Soll chati machen“ (Teil 35). 19:44: „Soll er nochmal nach Verbesserungen im rechenprogram suchen?“ (Teil 36). **Offen ist nur Teil 36.** Teil 35 (#257) und Teil 34 (#258) sind seit dem 31.12. abends zusammengeführt. Teil 32 (Häuser) hat Claude gemacht. Neues kommt nur, wenn Fuchs es sagt.
 
 | Teil | Auftrag | Ablage | braucht einen Anhang |
 |---|---|---|---|
@@ -29,3 +29,4 @@ Fuchs, 31.12., 07:48: „Aber maximal 5 aufgsben noch“, 08:51: „Ich gebe wei
 | 33 | [Der Blick von weit oben](claude-20261231-AUFGABEN-33-FUER-CHATGPT.md) | `handoffs/chatgpt-FERNSICHT-1.md` | nein |
 | **35** | [Welche Ämter weltweit können wir um Häuserdaten bitten?](claude-20261231-AUFGABE-35-FUER-CHATGPT.md), **zuerst** | `handoffs/chatgpt-AEMTER-1.md` und `.json` | nein |
 | **34** | [Trockener Boden aus der Nähe](claude-20261231-AUFGABE-34-FUER-CHATGPT.md) | `handoffs/chatgpt-BODEN-1.md` | nein |
+| **36** | [Noch einmal das Zeichenprogramm: fünf sichtbare Fehler und der neue Code](claude-20261231-AUFGABE-36-FUER-CHATGPT.md) | `handoffs/zeichen-fix/paket-4/` und `paket-5/` | `zeichenprogramm36.zip` |
