@@ -1,0 +1,80 @@
+diff --git a/a231r/programm/regeln/ort.py b/a231r/programm/regeln/ort.py
+index ef36f17..39811fe 100644
+--- a/a231r/programm/regeln/ort.py
++++ b/a231r/programm/regeln/ort.py
+@@ -466,5 +466,6 @@ def main():
+     if bericht.get('ungeprueft'):
+         print('Ungeprueft, weil nicht messbar:', *[f"{k}: {bericht['werte'][k]['satz']}" for k in bericht['ungeprueft']], flush=True)
+-    print('GRUEN' if bericht['gruen'] else 'ROT', bericht['rot'], f'{time.time() - t0:.0f} s ->', aus, flush=True)
++    status = 'ROT' if bericht['rot'] else 'UNGEPRUEFT' if bericht.get('ungeprueft') else 'GRUEN'
++    print(status, bericht['rot'], f'{time.time() - t0:.0f} s ->', aus, flush=True)
+ 
+ 
+diff --git a/a231r/programm/regeln/pruefung.py b/a231r/programm/regeln/pruefung.py
+index 4ebb0f7..b277850 100644
+--- a/a231r/programm/regeln/pruefung.py
++++ b/a231r/programm/regeln/pruefung.py
+@@ -358,5 +358,5 @@ def alles(W, o, motiv, S, B, flug, aus, luecke=None):
+         r.dazu('flug_nah', float(flug['zu_nah']), 0., 'Schritte des Flugs zu nah an Boden, Haus oder Baum')
+         r.dazu('flug_verdeckt', flug.get('verdeckt_schritte'), 6., 'Schritte des Flugs mit verdecktem Motiv')
+-    e = dict(gruen=not r.rot, rot=r.rot, ungeprueft=r.offen, werte=r.werte)
++    e = dict(gruen=not (r.rot or r.offen), rot=r.rot, ungeprueft=r.offen, werte=r.werte)
+     (aus / 'pruefung.json').write_text(json.dumps(e, ensure_ascii=False, indent=1))
+     return e
+diff --git a/a231r/programm/regeln/test_pruefstatus.py b/a231r/programm/regeln/test_pruefstatus.py
+new file mode 100644
+index 0000000..144e8e2
+--- /dev/null
++++ b/a231r/programm/regeln/test_pruefstatus.py
+@@ -0,0 +1,39 @@
++"""Die echte Zusammenfassung unterscheidet offene und gruene Pruefungen."""
++import json
++from pathlib import Path
++from tempfile import TemporaryDirectory
++from types import SimpleNamespace
++from unittest.mock import patch
++
++import numpy as np
++
++from test_kuestenmessung import lade
++
++
++def probe():
++    def messen(*args):
++        return 0., []
++
++    W = SimpleNamespace(op={})
++    S = SimpleNamespace(br=None)
++    bild = dict(bild=np.full((2, 2, 3), 107., dtype=np.float32), masse={'sicht': 1.})
++    fake_winter = SimpleNamespace(kahl=lambda _: ([0.], [0.]))
++    with TemporaryDirectory() as d, patch.dict('sys.modules', winter=fake_winter):
++        pfad = Path(d)
++        o = SimpleNamespace(D=pfad, lat=0., lon=0., klima={'hoehe': 0.})
++        for kueste, soll in ((0., 'GRUEN'), (None, 'UNGEPRUEFT'), (1., 'ROT')):
++            p = lade('pruefung.py', 'Bericht', 'alles', json=json,
++                     gegend_fehlt=lambda *_: 0., loecher=messen, stufen=lambda *_: (0., [], 0),
++                     haeuser_im_wasser=messen, baeume_falsch=messen, kueste=lambda *_: (kueste, []),
++                     uferblau=messen, stufe_im_meer=messen, wald_seltsam=lambda _: (0., 0.),
++                     neue_quellen=lambda _: 0., bilder=lambda *_: {'nah': bild, 'mittel': bild},
++                     leere_flaechen=messen, karte=lambda *_: None, cv2=None)
++            e = p.alles(W, o, None, S, None, None, pfad)
++            ist = 'ROT' if e['rot'] else 'GRUEN' if e['gruen'] else 'UNGEPRUEFT'
++            print('Kuestenmessung', kueste, '->', ist)
++            assert ist == soll
++            assert json.loads((pfad / 'pruefung.json').read_text()) == e
++
++
++if __name__ == '__main__':
++    probe()
+diff --git a/a231r/programm/zufall/abliefern.py b/a231r/programm/zufall/abliefern.py
+index b002471..4e25e0d 100644
+--- a/a231r/programm/zufall/abliefern.py
++++ b/a231r/programm/zufall/abliefern.py
+@@ -13,5 +13,6 @@ mb = (A / 'nahflug.mp4').stat().st_size / 1e6
+ print('Film', p, round(mb, 1), 'MB', 'GROSS' if mb >= 30 else 'gut')
+ pr = json.loads((A / 'pruefung.json').read_text())
+-print('Selbstpruefung', 'gruen' if pr['gruen'] else 'ROT ' + str(pr['rot']))
++status = 'ROT ' + str(pr['rot']) if pr['rot'] else 'UNGEPRUEFT' if pr.get('ungeprueft') else 'gruen'
++print('Selbstpruefung', status)
+ b = [cv2.imread(str(A / f'{k}.jpg')) for k in ('nah', 'mittel', 'hoch', 'gegenlicht', 'seite') if (A / f'{k}.jpg').exists()]
+ h = min(x.shape[0] for x in b)

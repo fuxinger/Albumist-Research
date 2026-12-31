@@ -1,0 +1,91 @@
+diff --git a/a231r/programm/regeln/test_winter_aufnahmetag.py b/a231r/programm/regeln/test_winter_aufnahmetag.py
+new file mode 100644
+index 0000000..ce44ae7
+--- /dev/null
++++ b/a231r/programm/regeln/test_winter_aufnahmetag.py
+@@ -0,0 +1,53 @@
++"""Vergleiche Reisetag und Aufnahmetag auf beiden Halbkugeln."""
++import datetime as dt
++from pathlib import Path
++from types import SimpleNamespace
++from unittest.mock import patch
++
++import numpy as np
++
++import bergschatten
++import winter
++
++
++class Wetter:
++    def __init__(self, halbkugel):
++        nord = [-4, -3, 0, 5, 9, 14, 17, 15, 11, 6, 1, -2]
++        self.monate = np.roll(nord, 0 if halbkugel > 0 else 6)
++
++    def temperatur(self, hoehen):
++        from klima import JE_METER
++        return self.monate - JE_METER * np.asarray(hoehen)[..., None]
++
++    def schneegrenze(self, tag):
++        return 800 + 100 * self.monate[tag.month - 1]
++
++
++def probe():
++    warm, kalt = [], []
++    for lat, wintermonat in ((52., 1), (-46., 7)):
++        wetter = Wetter(lat)
++        o = SimpleNamespace(aufnahme=dt.datetime(2025, wintermonat, 15),
++                            wetter=wetter, lat=lat, klima={'zone': 'gemaessigt'})
++        with patch.object(bergschatten, 'TAG', dt.date(2026, wintermonat + 1, 15)):
++            warm.append((float(winter.frostgras(o)[1].max()), float(winter.kahl(o)[1].max())))
++            assert winter.schneegrenze(o) is None
++        o.aufnahme = dt.datetime(2025, 7 if lat > 0 else 1, 15)
++        with patch.object(bergschatten, 'TAG', dt.date(2026, wintermonat, 15)):
++            kalt.append((float(winter.frostgras(o)[1].max()), float(winter.kahl(o)[1].max())))
++            assert winter.schneegrenze(o) is not None
++    print('Frostgras und kahle Baeume:', warm, kalt)
++    assert warm == [(0., 0.), (0., 0.)]
++    assert kalt == [(1., 1.), (1., 1.)]
++    o.aufnahme = None
++    with patch.object(bergschatten, 'TAG', dt.date(2026, 7, 15)):
++        assert not winter.frostgras(o)[1].any()
++        assert not winter.kahl(o)[1].any()
++        assert winter.schneegrenze(o) is None
++
++
++if __name__ == '__main__':
++    # Nur die Speicherorte ersetzen. Die Monatsinterpolation bleibt echt.
++    pfade = SimpleNamespace(HEIM=Path('.'), GEO=Path('.'))
++    with patch.dict('sys.modules', zutaten=pfade):
++        probe()
+diff --git a/a231r/programm/regeln/winter.py b/a231r/programm/regeln/winter.py
+index f5ec8c6..2dc12e5 100644
+--- a/a231r/programm/regeln/winter.py
++++ b/a231r/programm/regeln/winter.py
+@@ -22,6 +22,10 @@ def _tag(o):
+     """Reisetag, wenn er bekannt ist, sonst None."""
+     import bergschatten, datetime as dt
++    aufnahme = getattr(o, 'aufnahme', None)
++    if aufnahme is None or not getattr(o, 'wetter', None):
++        return None
+     t = bergschatten.reisetag(o)
+-    return None if t is None or not getattr(o, 'wetter', None) or t == (o.aufnahme.date() if isinstance(o.aufnahme, dt.datetime) else o.aufnahme) else t
++    datum = aufnahme.date() if isinstance(aufnahme, dt.datetime) else aufnahme
++    return None if t == datum else t
+ 
+ 
+@@ -50,5 +54,6 @@ def frostgras(o):
+     w = monat(o, t, HOEHEN)
+     lang = ss(4.5, 5.3, kaltzeit(o, HOEHEN))
+-    return HOEHEN, np.maximum(1 - ss(-.5, 3., w), lang * (1 - ss(4., 7., w)))
++    kaelter = w < monat(o, o.aufnahme, HOEHEN)
++    return HOEHEN, np.where(kaelter, np.maximum(1 - ss(-.5, 3., w), lang * (1 - ss(4., 7., w))), 0.)
+ 
+ 
+@@ -62,5 +67,6 @@ def kahl(o):
+     w = monat(o, t, HOEHEN)
+     frueh = 2. * ss(4.5, 5.3, kaltzeit(o, HOEHEN))                   # Birke und Laerche im Norden und am Berg treiben zwei Grad frueher aus als die Buche im Tiefland [Q: Lofoten, Birken gruen Anfang Juni]
+-    return HOEHEN, (1 - ss(7., 10., w + frueh)) if n < 172 else ss(312., 326., n) * (1 - ss(9., 12., w))
++    anteil = (1 - ss(7., 10., w + frueh)) if n < 172 else ss(312., 326., n) * (1 - ss(9., 12., w))
++    return HOEHEN, np.where(w < monat(o, o.aufnahme, HOEHEN), anteil, 0.)
+ 
+ 
