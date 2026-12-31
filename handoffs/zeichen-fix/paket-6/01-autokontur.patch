@@ -1,0 +1,73 @@
+diff --git a/a231r/programm/regeln/leben.py b/a231r/programm/regeln/leben.py
+index ae74fcf..7300652 100644
+--- a/a231r/programm/regeln/leben.py
++++ b/a231r/programm/regeln/leben.py
+@@ -81,10 +81,31 @@ def auto(fein=True):
+     for i in range(1, len(P)):
+         j = (i + 1) % len(P)
++        if fein:
++            # Die Haube ist quer gewoelbt. Die Stichhoehe ist halb so
++            # gross wie der vorhandene Anstieg in Laengsrichtung.
++            x = np.array([P[i][0], P[j][0]])
++            w = ((.97 - .92) / 2) * ss(.95, 1.25, x) * (1 - ss(1.25, 2.16, x))
++            if w.any():
++                q, r = [(x_, 0., P[k][1] + w_) for x_, w_, k in zip(x, w, (i, j))]
++                K.flaeche([R[i], q, r, R[j]], 0)
++                K.flaeche([q, L[i], L[j], r], 0)
++                continue
+         K.flaeche([R[i], L[i], L[j], R[j]], 0)
+     u = [(-1.78, -.80, .97), (.95, -.80, .95), (.95, .80, .95), (-1.78, .80, .97)]
+     o = [(-1.28, -.61, 1.44), (.12, -.61, 1.46), (.12, .61, 1.46), (-1.28, .61, 1.44)]
++    if fein:
++        # Schmale Uebergangsflaechen statt scharfer Fensterecken.
++        # Ein Chaikin-Schritt behaelt die mittlere Haelfte jeder Kante.
++        def rund(P):
++            P = np.asarray(P)
++            vor = .75 * P + .25 * np.roll(P, 1, axis=0)
++            nach = .75 * P + .25 * np.roll(P, -1, axis=0)
++            return np.stack((vor, nach), axis=1).reshape(-1, 3)
++
++        u, o = rund(u), rund(o)
+     K.huelle(u, o, 1, 0)
+     if fein:
+-        w = np.arange(8) * np.pi / 4 + np.pi / 8
++        # Halber Winkelabstand zur alten Reifenform bei gleichem Radius.
++        w = np.arange(16) * np.pi / 8 + np.pi / 16
+         for x in (-1.32, 1.34):
+             for s in (-1, 1):
+diff --git a/a231r/programm/regeln/test_autokontur.py b/a231r/programm/regeln/test_autokontur.py
+new file mode 100644
+index 0000000..5fc93ad
+--- /dev/null
++++ b/a231r/programm/regeln/test_autokontur.py
+@@ -0,0 +1,30 @@
++"""Nur das nahe Auto bekommt staerker unterteilte Rundungen."""
++from hashlib import sha256
++from statistics import median
++from timeit import repeat
++
++import numpy as np
++
++from leben import auto
++
++FAR = '9250477635dbd136f1dce0b114abe9d68b00281bb98b0c6017f00b20e99e6987'
++
++
++def probe():
++    T, M = auto()
++    F, FM = auto(False)
++    nr = np.bincount(M, minlength=3)
++    dach = np.unique(T[T[..., 2] >= 1.4], axis=0)
++    haube = T[(T[..., 0] == np.float32(1.25)) & (T[..., 2] >= .92)]
++    print('Dreiecke nah/fern:', len(T), len(F), 'Stoffe nah:', nr.tolist())
++    print('Zeit je Nahmodell (Median aus fuenf Laeufen, ms):',
++          round(median(repeat(auto, number=200, repeat=5)) * 5, 3))
++    assert np.unique(dach[:, :2], axis=0).shape[0] > 4
++    assert (haube[:, 1] == 0).any()
++    assert nr[2] == 4 * (16 - 2)
++    assert (np.linalg.norm(np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]), axis=1) > 0).all()
++    assert sha256(F.astype('<f4').tobytes() + FM.astype('<i4').tobytes()).hexdigest() == FAR
++
++
++if __name__ == '__main__':
++    probe()
