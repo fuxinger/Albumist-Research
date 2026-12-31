@@ -1,0 +1,35 @@
+# Sieben Lizenzfragen für den Reisefilm
+
+Stand 31.12.2026 · Darf das Bild bearbeitet und in einer verkauften App weitergegeben werden? Der Zugang zum Dienst ist eine eigene Frage. Bei CC BY 4.0 sind Urheber, Quelle, Lizenzlink, Änderungen und vorhandene Rechtehinweise mitzuführen. Keine zusätzlichen Beschränkungen für das lizenzierte Material.
+
+### 1. Albanien · ASIG · Ja für die beiden RGB-Serien
+
+[Ortofoto 2015](https://geoportal.asig.gov.al/sq/sherbimet) umfasst 20 cm landesweit (2015–17) und 8 cm für 59 Städte. Den [Flugauftrag, V.3](https://www.mercell.com/lv-lv/iepirkums/47029441/digital-aerial-photography-for-republic-of-albania-territory-production-of-oriented-aerial-images-lidar-data-dtm-orthophoto-and-training-iepirkums.aspx) erhielten Aerosistemi und Hansa Luftbild Sensorik und Photogrammetrie. Beide Serien stehen im [gemeinsamen WMTS-Datensatz](https://geoportal.asig.gov.al/geonetwork/srv/alb/catalog.search?auto=true#/metadata/4aa2f756-0bec-4a25-a1a8-662bda31ff4f). Die [Portalbedingungen, einziger Absatz](https://geoportal.asig.gov.al/sq/info/kusht) sagen „Të dhënat licencohen sipas Creative Commons Attribution 4.0 International (CC BY 4.0).“ [Share und Adapt](https://creativecommons.org/licenses/by/4.0/) erlauben „for any purpose, even commercially“. [Beschluss 336/2025](https://asig.gov.al/wp-content/uploads/2025/06/vendim-2025-06-19-336.pdf), Anlage I Nr. 3, bepreist Grundkarten, Anlage II Nr. 12 „Ortofoto droni“. Auch die [Tarifliste, Position 12](https://asig.gov.al/wp-content/uploads/2026/01/KODET_e_produkteve_te_sherbimeve_ASIG.pdf) betrifft Drohnen. Keiner dieser Posten nennt die beiden Flugzeugserien.
+
+### 2. Thailand · GISTDA 2 m · Unklar
+
+Der [Abstract](https://opendata.gistda.or.th/th/dataset/2-gistda) nennt Ziyaun-3 (Schreibweise dort), Gaofen-1, SPOT-6 und Thaichote. Das Quellenfeld แหล่งที่มา nennt nur THEOS-2 und Thaichote. Unter สัญญาอนุญาตให้ใช้ข้อมูล steht am Mosaik und am [Kacheldienst](https://opendata.gistda.or.th/th/dataset/2-gistda/resource/c9e80417-3f98-4df1-a95e-5d47defe0dc1) lediglich „Open Data Common“. Konkrete Lizenz und Weitergaberechte an den einzelnen Satellitenbildern fehlen. Der Dienst verlangt zudem einen API-Schlüssel.
+
+### 3. Stockholm · 8 cm · Unklar für offene Jahrgänge
+
+Swescan flog im Mai 2024. [Spezifikation S. 3, Upphovsrätt und 2.2](https://dataportalen.stockholm.se/dataportalen/Data/Stadsbyggnadskontoret/Allm%C3%A4n_produktspecifikation_Ortofoto.pdf#page=3) nennt das Stadtplanungsamt als Rechteinhaber. [Ortofoton, Beställning och kostnad](https://kartor.stockholm/kartor-geodata/) trennt die zwei jüngsten Kaufjahrgänge von „Äldre ortofoton finns som öppna geodata i geodataportalen.“ Die [Stadt, Absatz 2](https://start.stockholm/om-stockholms-stad/utredningar-statistik-och-fakta/oppna-data/) erlaubt allgemein Wiederverwendung und Teilen. Für die konkrete Ausgabe fehlt die kommerzielle Freigabe. Für Kaufdaten gilt [S. 3, Användning och upphovsrätt, letzter Punkt](https://kartor.stockholm/siteassets/kartor-och-lantmateri/blanketter-och-andra-dokument/bestallningsblankett-geodata-och-kartor.pdf#page=3) „Köpt karta och geodata får ej överlåtas utan stadsbyggnadskontorets skriftliga godkännande.“
+
+### 4. Südafrika · NGI 25 cm · Nein ohne vorherige Erlaubnis
+
+[NGI](https://ngi.dlrrd.gov.za/index.php/what-we-do/aerial-photography-and-imagery/35-colour-digital-aerial-imagery-at-0-5m-gsd-2008-2016-and-0-25m-gsd-2017-current) erstellt entzerrte Farbbilder aus Befliegungen. Für Ermelo erhielt [Geospace International, Zuschlag S. 1](https://www.nda.gov.za/images/tenders/awarded-bids/awarded-bids2023-24/awarded-bid-ssc-wc-11-2023-2024-dalrrd-ermelo.pdf#page=1) den Auftrag. [Copyright, Sätze 1–2](https://ngi.dlrrd.gov.za/index.php/what-we-do/maps-and-geospatial-information/38-maps-and-charts-digital-raster-or-printed) erfasst alle NGI-Produkte als staatlich geschützt. Das Kopierverbot gilt „by any means, including digital, without prior permission“. Kostenfreier Bezug hebt es nicht auf.
+
+### 5. Litauen · Ja für offene Flugbildblätter, Zugang beschränkt
+
+Die litauische Landbehörde NŽT nennt für [ORT10LT](https://data.gov.lt/datasets/2564/?resource_version=1276) und [ORT5LT](https://data.gov.lt/datasets/2565/?resource_version=1179) CCD-Befliegungen, sich selbst als Erstellerin und im Feld Licencija „Creative Commons Attribution 4.0“. Der Flugdienstleister ist nicht genannt. Die [NŽT, Absatz vor der Liste](https://nzt.lrv.lt/lt/atviri-duomenys/) erlaubt „kurti išvestinius produktus, nepaisant naudojimo tikslų pobūdžio“. [D1-395, Nr. 20–22](https://atviri-teises-aktai.lt/ta/2024-20142/) und [Art. 8 Abs. 1–3](https://atviri-teises-aktai.lt/ta/1001010ISTAIII-1524/str/8/) verlangen auch Bezugsdatum, Datensatz, ©, vollen Amtsnamen, Jahr und Logo. Bei Platzmangel gilt die Kurzform ohne Logo. Keine direkte Produktwerbung.
+
+„Dėl serviso naudojimo kitose informacinėse sistemose kreipkitės“ im [Feld Comments](https://www.geoportal.lt/mapproxy/nzt_ort10lt_recent_public/MapServer) betrifft die Einbindung des Dienstes. [NŽT, 2.12.2026, Abs. 4–6 und Download](https://nzt.lrv.lt/lt/naujienos/kaip-gauti-valstybinius-erdvinius-duomenis-ir-kodel-ne-visi-zemelapiai-yra-laisvai-prieinami-wjpi/) verlangt ein Konto zum Herunterladen und beschränkt Satellitenblätter auf staatliche Stellen. Für ORT5LT bittet die Einleitung um Kontakt mit der NŽT. Damit fehlt ein antrags- und kontofreier Bezug.
+
+### 6. Singapur · OneMap · Unklar für das Luftbild
+
+Die Singapore Land Authority nennt in der [Kartenauswahl](https://www.onemap.gov.sg/docs/maps/index.html) keinen Luftbildstil. Der Bildurheber bleibt offen. Die [Open Data Licence](https://www.onemap.gov.sg/legal/opendatalicence.html) erlaubt „whether commercially or non-commercially“ (What you can do, Absatz 1) nur für zugeordnete Datensätze (Definitions). Limitations nimmt ungedeckte Fremdrechte aus. Die [Nutzungsbedingungen](https://www.onemap.gov.sg/legal/termsofuse.html) §§ 1, 3 und 6 erlauben die Nutzung widerruflich, beschränken Einbau und Verteilung und verlangen bei Vertragsende die Löschung.
+
+### 7. Costa Rica · SNIT 2014–2017 · Nein
+
+Das [Mosaik 1:5.000, S. 11](https://www.snitcr.go.cr/pdfs/tutoriales_presentaciones/ACCESO%20A%20LA%20INFORMACION%20DEL%20SNIT.pdf#page=11) stammt aus Flügen für das Registro Nacional. Laut [Vergabe 2013LN-000002-00100, Ítem 1](https://www.imprentanacional.go.cr/pub/2013/07/12/COMP_12_07_2013.html) erhielt das Consorcio Aerodiva-Stereocarto Aufnahme und Produktion. [Condiciones generales de uso, Absatz 1, Sätze 2–3](https://www.snitcr.go.cr/snit_condiciones) erlauben Firmen den Zugriff. Für den kommerziellen Einsatz „de la información geográfica directa o derivada“ gilt „no está autorizado bajo ninguna condición“. Quellenangabe allein genügt nicht.
+
+*Lesestand* · Die Verbote bei NGI und SNIT waren im indexierten Originaltext lesbar. Der Live-Abruf dieser beiden Seiten gelang nicht. Die litauischen Vorschriften sind über eine Textwiedergabe verlinkt ([amtliche Änderung D1-172](https://www.e-tar.lt/portal/lt/legalAct/92507406b70d11f1baf5938282b7b257)). Niemand angeschrieben, nichts beantragt.
