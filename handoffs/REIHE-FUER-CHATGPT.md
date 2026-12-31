@@ -29,4 +29,4 @@ Fuchs, 31.12., 07:48: „Aber maximal 5 aufgsben noch“, 08:51: „Ich gebe wei
 | 33 | [Der Blick von weit oben](claude-20261231-AUFGABEN-33-FUER-CHATGPT.md) | `handoffs/chatgpt-FERNSICHT-1.md` | nein |
 | **35** | [Welche Ämter weltweit können wir um Häuserdaten bitten?](claude-20261231-AUFGABE-35-FUER-CHATGPT.md), **zuerst** | `handoffs/chatgpt-AEMTER-1.md` und `.json` | nein |
 | **34** | [Trockener Boden aus der Nähe](claude-20261231-AUFGABE-34-FUER-CHATGPT.md) | `handoffs/chatgpt-BODEN-1.md` | nein |
-| **36** | [Noch einmal das Zeichenprogramm: fünf sichtbare Fehler und der neue Code](claude-20261231-AUFGABE-36-FUER-CHATGPT.md) | `handoffs/zeichen-fix/paket-4/` und `paket-5/` | `zeichenprogramm36.zip` |
+| **36** | [Noch einmal das Zeichenprogramm: fünf sichtbare Fehler, der neue Code, Pools und Autos](claude-20261231-AUFGABE-36-FUER-CHATGPT.md) | `handoffs/zeichen-fix/paket-4/` bis `paket-6/` | `zeichenprogramm36.zip` |
