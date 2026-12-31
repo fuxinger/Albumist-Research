@@ -1,23 +1,51 @@
 diff --git a/a231r/programm/welt/bauen.py b/a231r/programm/welt/bauen.py
-index 02a6c1a..72cf8a9 100644
+index 02a6c1a..0430e18 100644
 --- a/a231r/programm/welt/bauen.py
 +++ b/a231r/programm/welt/bauen.py
-@@ -273,6 +273,6 @@ def ruhend(n,op):
+@@ -273,6 +273,10 @@ def ruhend(n,op):
              gy,gx=np.gradient(h,gl); hang=np.sqrt(gx*gx+gy*gy); nord=gy/(hang+1e-3)*np.clip(hang,0,1); z=h+260*rausch(N,64,31+l)*.35+240*(-nord); sf=np.maximum(sf,np.clip((z-op['schnee'])/op.get('schneeband',350.)+.0,0,1)); sf*=1-w
          ko=korallen(F_,wasser) if op.get('koralle') and l==0 else None
 -        if op.get('riffbrandung',op.get('brandung')): sf=np.where(wasser,brandung(F_,wasser,gl),0*sf)
 -        if op.get('kueste') is not None: import brandung as br_; sf=np.where(wasser,np.maximum(sf if op.get('riffbrandung',1) else 0*sf,br_.feld(op['kueste'],wasser&(h<=2.5),gl,g['cx'],g['cy'],K[l]==50)),0*sf) # nach Art der Kueste (regeln/brandung.py)
-+        if op.get('riffbrandung',op.get('brandung')): sf=np.where(wasser,brandung(F_,wasser,gl),sf)
-+        if op.get('kueste') is not None: import brandung as br_; sf=np.where(wasser,np.maximum(sf if op.get('riffbrandung',1) else 0*sf,br_.feld(op['kueste'],wasser&(h<=2.5),gl,g['cx'],g['cy'],K[l]==50)),sf) # nach Art der Kueste (regeln/brandung.py)
++        # Erst nach der genauen Uferkorrektur packen: Schnee positiv, Schaum negativ.
++        if op.get('riffbrandung',op.get('brandung')): sf=np.where(wasser,-brandung(F_,wasser,gl),sf)
++        if op.get('kueste') is not None:
++            import brandung as br_
++            schaum=br_.feld(op['kueste'],wasser&(h<=2.5),gl,g['cx'],g['cy'],K[l]==50)
++            sf=np.where(wasser,np.minimum(sf,-schaum) if op.get('riffbrandung',1) else -schaum,sf)
          return dict(ko=ko,gr=gr_,h=h.astype(np.float32),rgb=rgb,w=w,s=sf,K=K[l],g=gl,x0=g['cx']-N/2*gl,y1=g['cy']+N/2*gl)
      def stoffe(e,l):
+@@ -289,4 +293,7 @@ def ruhend(n,op):
+         if e.get('sand') is not None: mat[e['sand']]=4
+         if geo: import regeln; still=regeln.stilles_wasser(e['w']>.5,e['g']).astype(np.uint8); still=(cv2.dilate(still,np.ones((5,5),np.uint8)) if l==0 else still)>0; mat[still]=np.where(e['w'][still]>.5,8,8+16*mat[still]) # Teich, Graben, Hafenbecken: kleine Wellen, kein Saum; das Land daneben merkt sich seinen Stoff in den oberen vier Bit
++        if op.get('brandung'):
++            # packen schneidet negative Werte ab, auch wenn Wasser zu Land wurde oder umgekehrt.
++            np.negative(e['s'],out=e['s'],where=e['w']>=.5)
+         e['c_']=packen(*(np.sqrt(np.clip(e['rgb'][...,c],0,1)) for c in range(3)),e['w']); e['m_']=packen(e['o']/1.25,mat/255.,e['s'],e['ko'] if e.get('ko') is not None else np.zeros((1,1)))
+         for k in ('rgb','w','s','o','ko','sand','gr'): e.pop(k,None) # steckt gepackt in c_ und m_; genau so kommt es spaeter aus dem Merkordner
+@@ -294,5 +301,7 @@ def ruhend(n,op):
+     ex=cf.ThreadPoolExecutor(faeden(3,2.0)); ringe=[ex.submit(ring,0),ex.submit(fern,1),ex.submit(fern,2)]; E=[ringe[0].result()] # der Nahbereich braucht nur den 10-m-Ring, die weiten Ringe rechnen solange weiter
+     # 2,5 m um den Nahpunkt
+-    nx,ny=g['nx'],g['ny']; h=spline4(E[0]['h'],1,nx,ny,g); w=np.clip(hoch2(E[0]['w'],1,2.5,nx,ny,g),0,1); w=cv2.GaussianBlur(w,(0,0),1.6); w=np.clip((w-.5)*3.2+.5,0,1); sf=np.clip(hoch2(E[0]['s'],1,2.5,nx,ny,g),0,1)
++    nx,ny=g['nx'],g['ny']; h=spline4(E[0]['h'],1,nx,ny,g); w=np.clip(hoch2(E[0]['w'],1,2.5,nx,ny,g),0,1); w=cv2.GaussianBlur(w,(0,0),1.6); w=np.clip((w-.5)*3.2+.5,0,1)
++    # Linear kann beim Vergroessern von Schaum neben leerem Land kein positiver Schnee entstehen.
++    sf=hoch2(E[0]['s'],1,2.5,nx,ny,g,inter=cv2.INTER_LINEAR) if op.get('brandung') else np.clip(hoch2(E[0]['s'],1,2.5,nx,ny,g),0,1)
+     q=np.sqrt(np.clip(E[0]['rgb'],0,1)); fein=np.stack([hoch2(q[...,c],1,2.5,nx,ny,g) for c in range(3)],-1); u=np.clip(fein,0,1).astype(np.float32)
+     for _ in range(3): u=cv2.bilateralFilter(u,9,.05,4)
+@@ -313,5 +322,5 @@ def ruhend(n,op):
+         r1_=np.stack([hoch2(E[0]['rgb'][...,c],1,2.5,nx,ny,g) for c in range(3)],-1); fein=(fein*np.exp(np.log(np.clip((q_(r1_)+2e-3)/(q_(fein.astype(np.float32))+2e-3),.5,2.))*r_)).astype(np.float32); del r1_
+     if geo and op.get('kueste') is not None: # am Nahpunkt auf 2,5 m gerechnet: Am Fels bricht die Welle auf 8 bis 15 m, im 10-m-Raster blieben davon nur einzelne weisse Flecken [M: Etretat, 30.12.2026]
+-        import brandung as br_; na_=w>.5; f_=br_.feld(op['kueste'],na_&(h<=2.5),2.5,nx,ny,K_n==50); sf=np.where(na_,np.maximum(sf,f_) if op.get('riffbrandung',1) else f_,sf).astype(np.float32)
++        import brandung as br_; na_=w>.5; f_=br_.feld(op['kueste'],na_&(h<=2.5),2.5,nx,ny,K_n==50); sf=np.where(na_,np.minimum(sf,-f_) if op.get('riffbrandung',1) else -f_,sf).astype(np.float32)
+     sand_=None
+     if geo: import strand,pathlib; fein,sand_=strand.malen(pathlib.Path(HIER+f'/../{n}'),w,fein,lambda c:farbton(c,op)) # Straende der Karte in Sandfarbe (regeln/strand.py)
 diff --git a/a231r/programm/welt/test_schnee_brandung.py b/a231r/programm/welt/test_schnee_brandung.py
 new file mode 100644
-index 0000000..c833755
+index 0000000..fcbf692
 --- /dev/null
 +++ b/a231r/programm/welt/test_schnee_brandung.py
-@@ -0,0 +1,54 @@
-+"""Teste die Kanalwahl im Ring und den skalaren Ausschnitt im Zeichner."""
+@@ -0,0 +1,72 @@
++"""Echter Ring, Kanaltransfer über eine verschobene Küste und skalarer Zeichner."""
 +import ast
 +from pathlib import Path
 +import subprocess
@@ -32,53 +60,76 @@ index 0000000..c833755
 +def test_schnee_brandung():
 +    hier = Path(__file__).parent
 +    src = ast.parse((hier / 'bauen.py').read_text())
-+    ring = next(n for n in ast.walk(src) if isinstance(n, ast.FunctionDef) and n.name == 'ring')
-+    st = [n for n in ring.body if isinstance(n, ast.If)
-+          and ast.unparse(n.test).startswith(("op.get('riffbrandung'", "op.get('kueste'"))]
-+    assert len(st) == 2
-+    code = compile(ast.Module(st, []), 'bauen.py', 'exec')
++    def fn(name):
++        return next(n for n in ast.walk(src) if isinstance(n, ast.FunctionDef) and n.name == name)
++    def code(st):
++        assert st
++        return compile(ast.Module(st, []), 'bauen.py', 'exec')
++
++    ring = code([n for n in fn('ring').body if isinstance(n, ast.If)
++                 and ast.unparse(n.test).startswith(("op.get('riffbrandung'", "op.get('kueste'"))])
++    nah = code([n for n in fn('ruhend').body if
++                (isinstance(n, ast.Assign) and ast.unparse(n).startswith('sf = ') and "E[0]['s']" in ast.unparse(n))
++                or (isinstance(n, ast.If) and "op.get('kueste')" in ast.unparse(n.test))])
++    stoffe = fn('stoffe').body
++    ab = next(i for i, n in enumerate(stoffe) if ast.unparse(n).startswith("if e.get('sand')"))
++    pack = code([fn('packen')] + stoffe[ab:-1])
 +    h = np.zeros((32, 32), np.float32)
 +    wasser = h.astype(bool)
 +    wasser[:, 16:] = True
++    w = wasser.astype(np.float32)
++    w[:, 16] = 0.  # Land im genauen Umriss, im Ring noch Wasser
++    w[:, 1] = 1.   # umgekehrt
 +    env = dict(np=np, wasser=wasser, K=[h], h=h, gl=10, l=0, g=dict(cx=0, cy=0),
-+               F_=None, brandung=lambda *args: .4)
-+    def ringwert():
-+        env['sf'] = np.full_like(h, .9)
-+        exec(code, env)
-+        return env['sf'][0, [0, -1]]
++               F_=None, brandung=lambda *args: h + .4, w=w, nx=0, ny=0, K_n=h, mat=h,
++               hoch2=lambda a, *args, **kw: a.copy(), cv2=SimpleNamespace(INTER_LINEAR=1))
 +
-+    with patch.dict('sys.modules', brandung=SimpleNamespace(feld=lambda *args: .7)):
++    def probe():
++        env.update(sf=h + .9, geo=True)
++        exec(ring, env)
++        env['E'] = [dict(s=env['sf'])]
++        exec(nah, env)
++        env.update(geo=False, e=dict(w=w, s=env['sf'], o=h, rgb=np.repeat(h[..., None], 3, 2)))
++        exec(pack, env)
++        return ((env['e']['m_'][0, [0, -1, 16, 1]] >> 16) & 255) / 255
++
++    with patch.dict('sys.modules', brandung=SimpleNamespace(feld=lambda *args: h + .7)):
 +        env['op'] = dict(kueste=True, brandung=2, riffbrandung=0)
-+        a = ringwert()
-+        dauer = timeit(ringwert, number=500) * 2000
++        a = probe()
++        dauer = np.median([timeit(probe, number=500) for _ in range(7)]) * 2000
 +        env['op'] = dict(brandung=1)
-+        b = ringwert()
-+    print(f'Küste {a}, Riff {b}, {dauer:.1f} µs')
++        b = probe()
++    print(f'Küste {a.round(2)}, Riff {b.round(2)}, {dauer:.1f} µs')
 +    # Dieser Abschnitt ist auch gültiges C++. Ohne die übrige ISPC-Szene testen.
 +    st = (hier / 'welt3.isph').read_text().split('bool istwasser=was>.5f&&!baumfeld;')[1].split('float wsch=')[0]
 +    with TemporaryDirectory() as tmp:
 +        exe = Path(tmp) / 'probe'
-+        src = ('struct { float x[6] = {0,0,0,0,0,2}; } w;\n'
-+               'bool ok(float was, bool istwasser) { float sn=.9f; ' + st +
-+               'return istwasser ? (bra==.9f && sn==0) : (bra==0 && sn==.9f); }\n'
-+               'int main(){return !(ok(0,false)&&ok(1,true));}')
++        src = ('#include <algorithm>\nusing std::max;\nstruct {float x[6] = {0,0,0,0,0,2};} w;\n'
++               'bool ok(float was, bool istwasser, float sn, float soll) { ' + st +
++               'return istwasser ? (bra==soll && sn==0) : (bra==0 && sn==soll); }\n'
++               'int main(){return !(ok(0,false,.9f,.9f)&&ok(1,true,.7f,.7f)&&ok(.2f,false,.3f,0));}')
 +        subprocess.run(['c++', '-std=c++11', '-x', 'c++', '-', '-o', exe], input=src, text=True, check=True)
 +        rc = subprocess.run([exe]).returncode
 +        print('Zeichner-Teiltest', rc)
-+    np.testing.assert_allclose([a, b], [[.9, .7], [.9, .4]])
++    np.testing.assert_allclose([a, b], [[.9, .7, 0, .7], [.9, .4, 0, 0]], atol=.5 / 255)
 +    assert rc == 0
 +
 +
 +if __name__ == '__main__':
 +    test_schnee_brandung()
 diff --git a/a231r/programm/welt/welt3.isph b/a231r/programm/welt/welt3.isph
-index ffa6006..727d4a0 100644
+index ffa6006..667ba3e 100644
 --- a/a231r/programm/welt/welt3.isph
 +++ b/a231r/programm/welt/welt3.isph
-@@ -207,5 +207,5 @@ export void bild(uniform float aus[],uniform float tiefe[],uniform int W,uniform
+@@ -207,5 +207,10 @@ export void bild(uniform float aus[],uniform float tiefe[],uniform int W,uniform
            al=v3(cc.x*cc.x,cc.y*cc.y,cc.z*cc.z); svf=mm.x*1.25f; kl=kl_; /* Name der Klasse nie mischen: zwischen Acker (6) und Wiese (0) laege sonst ein Strich Fels (2) */ sn=mm.z; mm_w=mm.w; was=cc.w; if(art==1) n=nrm(v3(-hx/(1.6f*g),hy/(1.6f*g),1.f)); } }
          if(art==1){
 -          bool istwasser=was>.5f&&!baumfeld; float bra=0; if(w.x[5]>0){ if(istwasser) bra=sn; sn=0; } float wsch=wolkenschatten(w,p+v3((q1-.5f)*190.f,(q2-.5f)*190.f,0.f)); float lit=(1.f-ss(.10f*g,.9f*g+1.f,hs-p.z))*wsch;
-+          bool istwasser=was>.5f&&!baumfeld; float bra=0; if(w.x[5]>0&&was>.5f){ if(istwasser) bra=sn; sn=0; } float wsch=wolkenschatten(w,p+v3((q1-.5f)*190.f,(q2-.5f)*190.f,0.f)); float lit=(1.f-ss(.10f*g,.9f*g+1.f,hs-p.z))*wsch;
++          bool istwasser=was>.5f&&!baumfeld; float bra=0;
++          if(w.x[5]>0){
++            if(was>.5f){ if(istwasser) bra=sn; sn=0; }
++            else sn=max(0.f,sn-was*(255.f/128.f)); /* Jeder Schaumwert (bis 255) hat Wasser >= 128. Den maximal beigemischten Schaum vom Schnee abziehen. */
++          }
++          float wsch=wolkenschatten(w,p+v3((q1-.5f)*190.f,(q2-.5f)*190.f,0.f)); float lit=(1.f-ss(.10f*g,.9f*g+1.f,hs-p.z))*wsch;
            if(istwasser){ if(t<w.baumweit) lit*=.35f+.65f*baumschatten(w,p+v3(0,0,.2f),q3,-1); /* im klaren Wasser streut Licht von der Seite in den Schatten */ if(w.nk>0&&lit>.02f&&t<9000.f){ float th; int ih; if(haeuser(w,p+v3(0,0,.3f),S,900.f,true,th,ih)) lit=0; } if(w.koralle>0&&mm_w>.02f){ float hau=kach2(w.n2,w.n2n,p.x/1500.f+.13f,p.y/1500.f); float cd=clamp(mm_w*(.25f+1.5f*ss(.30f,.72f,hau))*(1.f-.35f*w.wild)+ss(.35f,.7f,mm_w)*.25f,0.f,.95f); float fe=1.f-ss(1.6f,5.5f,foot); float tkl=ss(.05f,.24f,al.y); float k1=kach3(w.w3,w.w3n,v3((p.x*.8f+p.y*.6f)/58.f,(p.y*.8f-p.x*.6f)/58.f,.37f)),k2=kach3(w.w3,w.w3n,v3((p.x*.94f-p.y*.34f)/39.f,(p.y*.94f+p.x*.34f)/39.f,.71f)); float kf=foot<4.f?kach2(w.n2,w.n2n,(p.x*.6f-p.y*.8f)/71.f,(p.x*.8f+p.y*.6f)/71.f):.5f; static const uniform float QU[18]={0.874f,0.798f,0.766f,0.738f,0.714f,0.690f,0.668f,0.646f,0.621f,0.596f,0.568f,0.535f,0.496f,0.457f,0.413f,0.349f,0.106f,0.f}; float qx=cd*16.f; int qi=(int)qx; 
                #pragma ignore warning(perf)
