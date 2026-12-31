@@ -32,6 +32,16 @@ PORTS = "https://www.iqcruising.com/"
 SKI = "https://presse.tirol.at/app/uploads/2025/09/Bergwinter-Tirol-in-Zahlen-2025.pdf"
 NC = "https://www.visitscotland.com/planning/travel-in-scotland/driving-road-trips/north-coast-500"
 DE = "https://news.booking.com/de/wo-es-deutsche-reisende-in-diesem-sommer-hinzieht--bookingcom-enthuellt-die-top-reiseziele-fuer-die-warme-jahreszeit/"
+# Jahreswerte der jeweiligen Häfen. Kein Rückschluss auf Landgänge.
+CRUISE = {
+    "BSNAS": (6070532, "Nassau Cruise Port",
+              "https://nassaucruiseport.com/port/statistics"),
+    "AGSJO": (806841, "Antigua Cruise Port",
+              "https://antiguacruiseport.com/port/statistics | https://antiguacruiseport.com/port/"),
+    "SXPHI": (1597940, "Port St. Maarten, vorläufig",
+              "https://www.sxm-talks.com/local-news/port-st-maarten-strong-in-2025-marks-"
+              "biggest-cruise-passenger-total-since-2019-the-peoples-tribune/ | https://portstmaarten.com/"),
+}
 CONTROL = {"Lima": "PELIM", "Bogotá": "COBOG", "Recife": "BRREC",
            "Salvador da Bahia": "BRSSA", "Johannesburg": "ZAJNB"}
 # Gleiche Parkziele nur einmal, NPS-Punkt mit Zählung hat Vorrang.
@@ -259,7 +269,13 @@ def targets(directory):
     for kind, selection, choices in groups:
         for code in choices.split():
             r, link = codes[code]
-            yield r["Name"], code[:2], kind, *unpoint(r), "", "", "", f"{link} ({code}) | {selection}"
+            refs = f"{link} ({code}) | {selection}"
+            value, unit, year = "", "", ""
+            if code in CRUISE:
+                value, port, proof = CRUISE[code]
+                unit, year = f"Kreuzfahrtpassagiere ({port})", 2025
+                refs += " | " + proof
+            yield r["Name"], code[:2], kind, *unpoint(r), value, unit, year, refs
 
     parks, url = source("atlas.csv", directory)
     seen = set()
@@ -284,6 +300,7 @@ def targets(directory):
         refs = f"{url} (id_number {key})" + (" | " + link if link else "")
         yield (name, area, "UNESCO " + r.findtext("category"), float(r.findtext("latitude")),
                float(r.findtext("longitude")), value, unit, year, refs)
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

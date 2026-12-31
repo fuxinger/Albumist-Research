@@ -2,7 +2,7 @@
 
 **559 von 1.759 geprüften Zielpunkten liegen außerhalb der 4.688 gelisteten Kacheln. Dafür fehlen 536 verschiedene Kacheln.** Alle fünf Kontrollfälle stimmen. Laut Auftrag zählt die Liste auch bestellte Gegenden. Eine gelistete Kachel sagt daher noch nichts über das fertige Bild.
 
-**Zuerst würde ich Railay mit unveränderter Kamera prüfen.** Die Buchten sind erkennbar, die vorgelagerten Felsen liegen fast flach. Dasselbe Problem mit der Geländeform sehe ich in fünf weiteren Bildern. Bei den fehlenden Kacheln würde ich mit **Lima (146/273)** beginnen. Stadtpunkt und UNESCO-Altstadt liegen zusammen. Ein vorab festgelegter Flug über die Altstadt könnte zeigen, ob sie auch ohne Ortsnamen erkennbar ist. Keine Bestellung oder Freigabe.
+**Zuerst würde ich Railay mit unveränderter Kamera prüfen.** Die Buchten sind erkennbar, die vorgelagerten Felsen liegen fast flach. Dasselbe Problem mit der Geländeform sehe ich in fünf weiteren Bildern. Unter den fehlenden Kacheln würde ich mit **Lima (146/273)** beginnen. Stadtpunkt und UNESCO-Altstadt liegen zusammen. Ein vorab festgelegter Flug über die Altstadt könnte zeigen, ob sie auch ohne Ortsnamen erkennbar ist. Keine Bestellung oder Freigabe.
 
 Stand 31.12.2026 · [Auftrag](claude-20261231-AUFGABEN-26-FUER-CHATGPT.md) · [Eingabe mit festem Stand](https://github.com/fuxinger/Albumist-Research/blob/c53205766e5c0b9872fdbe6ebe49b08cf69d4c51/kampagnen/welt/deckung/gegenden.csv) · [Rechnung](../kampagnen/welt/deckung/pruefe.py) · [Fehlliste samt Einzelbelegen](../kampagnen/welt/deckung/chatgpt-fehlende-ziele.csv)
 
@@ -20,7 +20,9 @@ Beide Koordinatenquellen führen unabhängig zur selben Kachelnummer je Stadt. K
 
 **Vergleich innerhalb derselben Statistik.** Unter [Euromonitors 100 Stadtzielen](https://www.travelgumbo.com/wp-content/uploads/2019/12/wpTop100Cities19.pdf) fehlen Riad, Johannesburg, Dammam, Hurghada und Lima, in dieser Reihenfolge nach internationalen Ankünften 2018. Die Spalte 2019 ist eine Schätzung auf Basis eines Teiljahrs. Dammam liegt nur 0,234 km nördlich der gedeckten Nachbarkachel 327/217. Dort zuerst die Kamerafahrt prüfen.
 
-**Weitere Schwerpunkte.** Unter 20 Kreuzfahrthäfen fehlen acht, darunter Nassau, Kralendijk, Willemstad und Roatán. Für Longmen, Taishan, Jiuzhaigou und Wutai sind jeweils mehr als sieben Millionen Besuche bzw. Bergzugänge 2025 belegt. Bei 23 fehlenden Kacheln teilen sich jeweils zwei Ziele den Platz, etwa Riad und At-Turaif. Besucherzahlen dafür nie addieren.
+**Weitere Schwerpunkte.** Für Longmen, Taishan, Jiuzhaigou und Wutai sind jeweils mehr als sieben Millionen Besuche bzw. Bergzugänge 2025 belegt. Bei 23 fehlenden Kacheln teilen sich jeweils zwei Ziele den Platz, etwa Riad und At-Turaif. Besucherzahlen dafür nie addieren.
+
+**Acht der 20 Hafenorte fehlen.** Für drei davon konnte ich die Passagierzahlen 2025 einem Hafen zuordnen. Das sind [Nassau](https://nassaucruiseport.com/port/statistics) mit 6.070.532, [Philipsburg](https://www.sxm-talks.com/local-news/port-st-maarten-strong-in-2025-marks-biggest-cruise-passenger-total-since-2019-the-peoples-tribune/) mit vorläufig 1.597.940 und [St. John’s](https://antiguacruiseport.com/port/statistics) mit 806.841. Wie viele an Land gingen, bleibt offen. Kralendijk, Willemstad, George Town auf Grand Cayman, Roatán und Castries bleiben ohne Zahl. Ich habe keine Inselwerte oder saisonalen Summen auf einen einzelnen Hafen und ein Kalenderjahr übertragen.
 
 | Stichprobe und Auswahlquelle | geprüft | fehlen | davon mit Zahl |
 |---|---:|---:|---:|
@@ -28,12 +30,12 @@ Beide Koordinatenquellen führen unabhängig zur selben Kachelnummer je Stadt. K
 | [NPS über Park Atlas](https://github.com/kirkwood-justin/park-atlas-data/tree/4ca52971c10b10c3ff86cf1beedaeb07384bc675), Einheiten und Wege | 437 | 87 | 77 |
 | Euromonitor, je ein Wikidata-Punkt | 100 | 5 | 5 |
 | Drei weitere Kontrollstädte und zwei [Pilgerorte](https://jliflc.com/wp-content/uploads/2018/09/170-DAY-PAC-Information-Document-Design-online-fin.pdf#page=17) | 5 | 3 | 2 |
-| [UN/LOCODE](https://github.com/datasets/un-locode/tree/25493ac333095d030669ba0c215592f668ad7b47), Auswahl unten | 32 | 8 | 0 |
-| **Summe** | **1.759** | **559** | **99** |
+| [UN/LOCODE](https://github.com/datasets/un-locode/tree/25493ac333095d030669ba0c215592f668ad7b47), Auswahl unten | 32 | 8 | 3 |
+| **Summe** | **1.759** | **559** | **102** |
 
 - Ortsauswahl der letzten Zeile nach [20 Hafenorten](https://www.iqcruising.com/), [sieben Sommerzielen aus deutschen Unterkunftssuchen](https://news.booking.com/de/wo-es-deutsche-reisende-in-diesem-sommer-hinzieht--bookingcom-enthuellt-die-top-reiseziele-fuer-die-warme-jahreszeit/), [drei Tiroler Skiorten](https://presse.tirol.at/app/uploads/2025/09/Bergwinter-Tirol-in-Zahlen-2025.pdf) und [zwei Stationen der North Coast 500](https://www.visitscotland.com/planning/travel-in-scotland/driving-road-trips/north-coast-500). Dazu kommen u. a. Penang Island, der Appalachian Trail und die Jakobswege. Jeweils nur der Listenpunkt. Die Stichprobe gewichtet Welterbe und USA stark.
 - 1.199 UNESCO-Zeilen abzüglich eines Eintrags ohne Punkt (Westfront) und 13 Überschneidungen mit NPS. Dafür gilt der NPS-Punkt. Stadt und historischer Bezirk bleiben eigene Ziele. Alle 1.759 Namen und Koordinatenpaare sind jeweils verschieden. Gebietscodes wie in den Quelldaten, bei Serien auch mehrere. Dezimalstellen dienen der Umrechnung.
-- **Rang** sortiert nach belegtem Jahreswert absteigend. 92 Werte für 2025, fünf für 2018, je einer für 2024 und 2023. Danach 460 alphabetisch ohne Rang und Zahl. Inlands- und Auslandstouristen zusammen, internationale Ankünfte und Parkbesuche messen Verschiedenes. Diese Sortierung ist eine Suchhilfe. Das Publikum des Films lässt sich daraus nicht ableiten.
+- **Rang** sortiert nach belegtem Jahreswert absteigend. 95 Werte für 2025, fünf für 2018, je einer für 2024 und 2023. Danach 457 alphabetisch ohne Rang und Zahl. Inlands- und Auslandstouristen zusammen, internationale Ankünfte, Kreuzfahrtpassagiere und Parkbesuche messen Verschiedenes. Diese Sortierung ist eine Suchhilfe. Das Publikum des Films lässt sich daraus nicht ableiten.
 - Bogotá beruht auf einer [Erhebung](https://observatorio.idt.gov.co/sites/default/files/2026-05/Investigacion%20viajeros%20en%20bogot%C3%A1%202025_08.05.2026.pdf#page=9), Salvador auf einer [gerundeten Schätzung, Abschnitt 3](https://pt.scribd.com/document/1074313348/Anuario-OBS-Turismo-2026-02). Für Recife steht dieselbe Zahl einmal bei der [Stadt](https://embarquenordeste.com.br/destinos/bahia/salvador-e-a-capital-do-nordeste-que-mais-recebe-turistas-internacionais-veja-a-lista/) und einmal bei [Pernambuco](https://conexao085.com.br/ceara-e-destaque-no-nordeste-e-fica-em-2a-posicao-no-ranking-de-turistas-estrangeiros-em-2025/). Deshalb bleibt das Feld leer.
 - Die fünf chinesischen Werte sind aus Zehntausendern umgerechnet. Petra und Fort Jesus sind vorläufig. Serengeti, Kilimandscharo und Gunung Mulu addieren die getrennt ausgewiesenen in- und ausländischen Besuche derselben Jahrestabelle. Die CSV nennt je Zeile die Datenkopie mit ID oder Zeile und gegebenenfalls den gesonderten Zahlenbeleg.
 
@@ -43,7 +45,7 @@ Im Ordner der Eingabe mit Python ab 3.9 ausführen. `python3 pruefe.py --alle /t
 
 Die Formel aus dem Auftrag entscheidet über die eigene Kachel. Für die Nachbarn gilt der kürzeste Abstand zum jeweiligen Kachelrechteck auf einer Kugel mit [Radius 6.371 km](https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html). Ecken zählen nur bei weniger als 5 km bis zur Ecke. Ein Nachbartreffer ersetzt die Zielkachel nie.
 
-491 Randfälle ergaben 563 einzelne Nachbarprüfungen. Von 179 fehlenden Randzielen haben 30 wenigstens einen gedeckten Nachbarn. Alle Eingabemittelpunkte zurückgerechnet, zweite Projektionsformel mit Logarithmus gegengeprüft, Eckfälle und Datumsgrenze separat getestet. Zwei lokale Rechnungen mit den gelesenen Dateien lieferten dieselbe CSV.
+491 Randfälle ergaben 563 einzelne Nachbarprüfungen. Von 179 fehlenden Randzielen haben 30 wenigstens einen gedeckten Nachbarn. Beim Huangshan fehlen 424/210, 423/210 und 423/211. Nur 424/211 ist gelistet, vom Zielpunkt gerade 0,023 km entfernt. Das ist der rechnerische Abstand des Listenpunkts. Für eine Kamerafahrt im Gebirge genügt er als Entscheidungsgrundlage nicht. Alle Eingabemittelpunkte zurückgerechnet, zweite Projektionsformel mit Logarithmus gegengeprüft, Eckfälle und Datumsgrenze separat getestet. Zwei lokale Rechnungen mit den gelesenen Dateien lieferten dieselbe CSV.
 
 Die verwendeten [UN-Ortsdaten](https://github.com/datasets/un-locode/blob/25493ac333095d030669ba0c215592f668ad7b47/ATTRIBUTION.txt) stammen von UNECE. Die Nutzungsbedingungen sind im Spiegel als unklar vermerkt. Hier dienen sie dem Abgleich. Eine Freigabe zur Übernahme der Daten in die App ist daraus nicht abzuleiten.
 
