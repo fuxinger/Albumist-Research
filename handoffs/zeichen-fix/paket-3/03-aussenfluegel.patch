@@ -1,0 +1,80 @@
+diff --git a/a231r/programm/regeln/dachwerk.py b/a231r/programm/regeln/dachwerk.py
+index 524754c..f22b305 100644
+--- a/a231r/programm/regeln/dachwerk.py
++++ b/a231r/programm/regeln/dachwerk.py
+@@ -637,5 +637,5 @@ def bauen(W, bodenfn, regel=None, saat=4, umkreis=5200., wahr=None):
+         if AM is not None:
+             AM = modelle.ohne(AM, ST.anteil(AM['um']) > .5)
+-        print('Fertige 3D-Stadt: Kacheln', len(ST.L), 'Dreiecke', ST.dreiecke, 'statt', vorher_ - len(G), 'eigenen Haeusern; gehoben um', round(ST.hebung, 2), 'm', flush=True)
++        print('Fertige 3D-Stadt: Kacheln', len(ST.L), 'Dreiecke', ST.dreiecke, 'eigene Umrisse vor und nach dem Schnitt', vorher_, len(G), 'gehoben um', round(ST.hebung, 2), 'm', flush=True)
+     if AM is not None:
+         weg_ = turm_aus_karte(G, E, AM['um'], np.asarray(AM['angaben']['hoehe_m'], float))
+diff --git a/a231r/programm/regeln/stadt3d.py b/a231r/programm/regeln/stadt3d.py
+index a3d9d26..5c23d26 100644
+--- a/a231r/programm/regeln/stadt3d.py
++++ b/a231r/programm/regeln/stadt3d.py
+@@ -479,10 +479,24 @@ class Stadt:
+         G = G.copy()
+         rand = np.flatnonzero((fl > .02) & (fl < .98))
++        k = fl < .98
++        mehr, daten = [], []
+         for i in rand:
+             r = shapely.make_valid(shapely.difference(G[i], self.umriss))
+-            t = [p for p in shapely.get_parts(r) if p.geom_type == 'Polygon']
+-            G[i] = max(t, key=lambda p: p.area) if t else shapely.Polygon()
+-        k = (fl < .98) & ((fl <= .02) | (shapely.area(G) > 12.))
+-        return G[k], [x for x, y in zip(E, k) if y]
++            t = [p for p in shapely.get_parts(r) if p.geom_type == 'Polygon' and p.area > 12.]
++            if not t:
++                k[i] = False
++                continue
++            # Das groesste Stueck bleibt am alten Platz. Aussenringe wie vor dem Schnitt gegen den Uhrzeigersinn.
++            t.sort(key=lambda p: p.area, reverse=True)
++            G[i] = shapely.orient_polygons(t[0])
++            for teil in t[1:]:
++                mehr.append(shapely.orient_polygons(teil))
++                daten.append(dict(E[i]))                                                 # spaetere Fassadenregeln aendern einzelne Zeilen
++        G, E = G[k], [x for x, y in zip(E, k) if y]
++        if mehr:
++            G = np.concatenate([G, np.asarray(mehr, object)])
++            E.extend(daten)
++        return G, E
++
+ 
+     def angleichen(self, H, mitten, weit=450.):
+diff --git a/a231r/programm/regeln/test_aussenfluegel.py b/a231r/programm/regeln/test_aussenfluegel.py
+new file mode 100644
+index 0000000..8050ae3
+--- /dev/null
++++ b/a231r/programm/regeln/test_aussenfluegel.py
+@@ -0,0 +1,30 @@
++"""Am 3D-Rand erhalten alle brauchbaren Außenstücke die Daten des Hauses."""
++from pathlib import Path
++import sys
++from unittest.mock import patch
++import numpy as np
++import shapely
++
++
++def test_aussenfluegel():
++    p = Path(__file__).with_name('stadt3d.py')
++    ns = {}
++    with patch.dict(sys.modules, cv2=object()):  # Keine Bilder im Test
++        exec(compile(p.read_text(), str(p), 'exec'), ns)
++    stadt = object.__new__(ns['Stadt'])
++    stadt.umriss = shapely.box(0, 0, 50, 10)
++    haus = shapely.Polygon([(0, 0), (50, 0), (50, 30), (40, 30), (40, 10),
++                            (15, 10), (15, 30), (0, 30)])
++    aussen = shapely.box(60, 0, 61, 8)
++    splitter = shapely.box(0, 0, 6, 12)  # genau 12 m² Rest
++    g, e = stadt.haeuser(np.array([haus, aussen, splitter, stadt.umriss], object),
++                         [dict(height=9.), dict(height=3.), dict(height=5.), dict(height=2.)])
++    paare = sorted((q.area, x['height']) for q, x in zip(g, e))
++    print('Fläche und Höhe', paare)
++    assert paare == [(8., 3.), (200., 9.), (300., 9.)]
++    assert len({id(x) for x in e}) == len(g) == len(e)
++    assert all(q.intersection(stadt.umriss).area == 0 for q in g)
++
++
++if __name__ == '__main__':
++    test_aussenfluegel()

@@ -1,0 +1,170 @@
+diff --git a/a231r/programm/regeln/test_relief.py b/a231r/programm/regeln/test_relief.py
+new file mode 100644
+index 0000000..3470264
+--- /dev/null
++++ b/a231r/programm/regeln/test_relief.py
+@@ -0,0 +1,82 @@
++from pathlib import Path
++import ast
++import numpy as np
++from types import SimpleNamespace as NS
++
++
++def lade(datei, *namen, **umgebung):
++    """Echte Funktionen laden, ohne beim Import den Zeichner oder einen Auftrag zu starten."""
++    pfad = Path(__file__).parent / datei
++    baum = ast.parse(pfad.read_text(encoding="utf-8"))
++    teile = [k for k in ast.walk(baum) if isinstance(k, (ast.FunctionDef, ast.ClassDef)) and k.name in namen]
++    assert sorted(k.name for k in teile) == sorted(namen)
++    raum = dict(np=np, **umgebung)
++    exec(compile(ast.Module(teile, type_ignores=[]), str(pfad), "exec"), raum)
++    return NS(**raum)
++
++import tempfile
++import time
++try:
++    import cv2
++except ImportError:
++    from scipy import ndimage
++
++    def resize(a, size, **kw):
++        if size is None:
++            return a.reshape(20, 8, 20, 8, *a.shape[2:]).mean((1, 3))
++        return ndimage.zoom(a, (8, 8) + (1,) * (a.ndim - 2), order=3)
++
++    def labels(mask, *a, **kw):
++        d, i = ndimage.distance_transform_edt(mask, return_indices=True)
++        return d, np.ravel_multi_index(i, mask.shape)
++
++    cv2 = NS(resize=resize, INTER_AREA=1, INTER_CUBIC=2, DIST_L2=2, DIST_LABEL_PIXEL=1,
++             distanceTransform=lambda a, *args: ndimage.distance_transform_edt(a),
++             distanceTransformWithLabels=labels,
++             GaussianBlur=lambda a, _, s: ndimage.gaussian_filter(a, (s, s) + (0,) * (a.ndim - 2)))
++
++
++def probe(fehlt=0):
++    n = 160
++    i, j = np.indices((n, n))
++    abstand = np.maximum(abs(i - 80), abs(j - 80))
++    h = np.maximum(1000., 1200. - 5. * abstand).astype(np.float32)
++    f = np.full((n, n, 3), .25, np.float32)
++    k = np.full_like(h, 6.)
++    g = dict(T=None, nx=0, ny=0, cx=0, cy=0)
++    if fehlt is not None:
++        f[40:120, 40:120, fehlt] = np.nan
++
++    def quelle(*args):
++        return np.full_like(h, 1000.), np.full_like(f, .25), np.full(h.shape, 30, np.uint8)
++
++    with tempfile.TemporaryDirectory() as d:
++        ort = Path(d)
++        optional = ["farbluecke"] if "def farbluecke(" in Path(__file__).with_name("zutaten.py").read_text() else []
++        code = lade("zutaten.py", *optional, "ergaenzen", "ring", "nahbereich", "zuziehen",
++                    D=ort, L=None, g=g, N=n, RINGE=[10.], KLASSE=10 * np.arange(12), cv2=cv2,
++                    os=NS(environ={"OHNE_FEINRELIEF": "1"}), time=time, t0=time.time(),
++                    lage=lambda *a: None, legen=lambda _, art, *a, **kw: (h if art == "hoehe" else f).copy(),
++                    ringe=[NS(result=lambda: ((h.copy(), f.copy(), k.copy()), .25))],
++                    sag=lambda *a: None, kein_wasser_am_hang=lambda h, k, gl: k,
++                    aus_der_ferne=quelle, ferne=NS(ZU_BLOCK=np.arange(256) // 10, weltkarte=quelle))
++        code.nahbereich()
++        code.ring(0)
++        H, F, K = code.ergaenzen(g, 10., h, f, k)
++        nh = np.load(ort / "hoehe_nah.npy")
++        rh = np.load(ort / "hoehe0.npy")
++        farbe = np.load(ort / "farbe_nah.npy")
++        return ([round(float(a[80, 80])) for a in (nh, rh, H)] + [int(K[80, 80])],
++                all(np.array_equal(a, h) for a in (nh, rh, H)) and np.isfinite(F).all()
++                and farbe[80, 80].min() > 0 and np.array_equal(K, k))
++
++
++def test_relief():
++    for kanal in (0, 1, 2, None):
++        werte, ok = probe(kanal)
++        print("Nah, Ring, Ferne, Klasse", werte)
++        assert ok and werte == [1200, 1200, 1200, 6]
++
++
++if __name__ == "__main__":
++    test_relief()
+diff --git a/a231r/programm/regeln/zutaten.py b/a231r/programm/regeln/zutaten.py
+index f9798e6..96ad3c2 100644
+--- a/a231r/programm/regeln/zutaten.py
++++ b/a231r/programm/regeln/zutaten.py
+@@ -394,7 +394,12 @@ def alle_da(L, g, gl):
+ 
+ 
++def farbluecke(f):
++    return ~(np.isfinite(f[..., 0]) & np.isfinite(f[..., 1]) & np.isfinite(f[..., 2]))
++
++
+ def ergaenzen(g, gl, h, f, k, vorab=None):
+     """Wo kein Block liegt: Hoehe, Farbe, Klasse aus der Ferne (ferne.py), zuletzt aus der Weltkarte. Die Farbe wird an die der Bloecke angeglichen, damit keine Kante bleibt. `vorab`: schon laufende Abfrage."""
+-    leer = ~np.isfinite(h) | ~np.isfinite(f[..., 0]) | ~np.isfinite(k)
++    lh, lf, lk = ~np.isfinite(h), farbluecke(f), ~np.isfinite(k)
++    leer = lh | lf | lk
+     if leer.mean() < .002:
+         return h, f, k
+@@ -408,8 +413,16 @@ def ergaenzen(g, gl, h, f, k, vorab=None):
+         i = np.flatnonzero(beide)[::max(1, int(beide.sum() // 200000))]
+         F = F * np.clip(np.median(f.reshape(-1, 3)[i] / np.maximum(F.reshape(-1, 3)[i], .005), 0), .6, 1.6).astype(np.float32)
+-    w = np.clip(cv2.distanceTransform((~leer).astype(np.uint8), cv2.DIST_L2, 5) / 24., 0, 1).astype(np.float32)      # weicher Uebergang ueber 24 Punkte
+-    h = np.where(leer, H, np.nan_to_num(h) * w + np.nan_to_num(H) * (1 - w))
+-    f = np.where(leer[..., None], F, np.nan_to_num(f) * w[..., None] + np.nan_to_num(F) * (1 - w[..., None]))
+-    k = np.where(leer, ferne.ZU_BLOCK[K], np.nan_to_num(k))
++    def gewicht(maske):
++        return np.clip(cv2.distanceTransform((~maske).astype(np.uint8), cv2.DIST_L2, 5) / 24., 0, 1).astype(np.float32)
++
++    if lh.any():
++        w = gewicht(lh)
++        h = np.where(lh, H, np.nan_to_num(h) * w + np.nan_to_num(H) * (1 - w))
++    if lf.any():
++        if not np.array_equal(lh, lf):
++            w = gewicht(lf)
++        f = np.where(lf[..., None], F, np.nan_to_num(f) * w[..., None] + np.nan_to_num(F) * (1 - w[..., None]))
++    if lk.any():
++        k = np.where(lk, ferne.ZU_BLOCK[K], k)
+     return h.astype(np.float32), f.astype(np.float32), k.astype(np.float32)
+ 
+@@ -490,14 +503,15 @@ def holen(name, lat, lon, L=None, neu=False):
+     def ring(l):
+         gl, ((h, f, k), anteil) = RINGE[l], ringe[l].result()
+-        leer = ~np.isfinite(h) | ~np.isfinite(f[..., 0]) | ~np.isfinite(k)
+-        nichts = ~leer & (f.max(-1) <= 0) & (k != 8) & (h > .5)                          # Land ohne Farbe gilt dem Zeichner als Schnee: fuellen
+-        h, f = zuziehen(h, leer), zuziehen(f, leer | nichts)
+-        k = KLASSE[np.where(leer, 3, np.nan_to_num(k)).astype(np.uint8)]
+-        if leer.any() and not leer.all():                                                # ohne Karte gilt, was am Rand der Luecke liegt: Meer bleibt Meer
+-            _, z = cv2.distanceTransformWithLabels(leer.astype(np.uint8), cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL)
++        lh, lf, lk = ~np.isfinite(h), farbluecke(f), ~np.isfinite(k)
++        leer = lh | lf | lk
++        nichts = ~lf & (f.max(-1) <= 0) & (k != 8) & (h > .5)                          # Land ohne Farbe gilt dem Zeichner als Schnee: fuellen
++        h, f = zuziehen(h, lh), zuziehen(f, lf | nichts)
++        k = KLASSE[np.where(lk, 3, np.nan_to_num(k)).astype(np.uint8)]
++        if lk.any() and not lk.all():                                                # ohne Karte gilt, was am Rand der Luecke liegt: Meer bleibt Meer
++            _, z = cv2.distanceTransformWithLabels(lk.astype(np.uint8), cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL)
+             nr = np.zeros(int(z.max()) + 1, bool)
+-            nr[z[~leer]] = k[~leer] == 80
+-            nass = leer & nr[z]
+-            k[nass], h[nass] = 80, 0.
++            nr[z[~lk]] = k[~lk] == 80
++            k[lk & nr[z]] = 80
++        h[lh & (k == 80)] = 0.
+         k = kein_wasser_am_hang(h, k, gl)
+         np.save(D / f'hoehe{l}.npy', h.astype(np.float32))
+@@ -511,6 +525,6 @@ def holen(name, lat, lon, L=None, neu=False):
+         wo = lage(g['T'], g['nx'], g['ny'], 2.5, N, 13)
+         h, f = (legen(L, art, g, g['nx'], g['ny'], 2.5, wo=wo) for art in ('hoehe', 'farbe'))
+-        leer = ~np.isfinite(h) | ~np.isfinite(f[..., 0])
+-        h = zuziehen(h, leer)
++        lh, lf = ~np.isfinite(h), farbluecke(f)
++        h = zuziehen(h, lh)
+         if not os.environ.get('OHNE_FEINRELIEF'):
+             try:
+@@ -520,6 +534,6 @@ def holen(name, lat, lon, L=None, neu=False):
+                 sag('Feines Relief fehlt', type(e).__name__, e)
+         np.save(D / 'hoehe_nah.npy', h)
+-        np.save(D / 'farbe_nah.npy', (np.clip(zuziehen(f, leer), 0, 6.5) * 10000).astype(np.uint16))
+-        return round(float(leer.mean()), 4)
++        np.save(D / 'farbe_nah.npy', (np.clip(zuziehen(f, lf), 0, 6.5) * 10000).astype(np.uint16))
++        return round(float((lh | lf).mean()), 4)
+ 
+     def baeume():

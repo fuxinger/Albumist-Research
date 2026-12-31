@@ -1,0 +1,72 @@
+diff --git a/a231r/programm/regeln/test_flussarm.py b/a231r/programm/regeln/test_flussarm.py
+new file mode 100644
+index 0000000..80fd19d
+--- /dev/null
++++ b/a231r/programm/regeln/test_flussarm.py
+@@ -0,0 +1,39 @@
++"""Flussarm mit und ohne eigene Mittellinie in der Nachbarsuche von karte."""
++import ast
++from pathlib import Path
++from timeit import timeit
++
++import numpy as np
++
++
++def test_flussarm():
++    src = ast.parse(Path(__file__).with_name('ufer.py').read_text())
++    fn = next(n for n in src.body if getattr(n, 'name', '') == 'karte')
++    block = next(n for n in fn.body if isinstance(n, ast.If) and ast.unparse(n.test) == 'F.any()')
++    regel = next(n for n in block.body if isinstance(n, ast.If) and ast.unparse(n.test) == 'len(S)')
++    code = compile(ast.Module([regel], []), 'ufer.py', 'exec')
++    nass = np.zeros((96, 96), bool)
++    nass[-21:, 0] = True
++    arm = np.s_[-21:, 30:35]
++    nass[arm] = True
++    y, x = np.nonzero(nass)
++    s = np.array([[5., j, 1020., 20.] for j in range(5, 206, 20)])
++    stand = np.zeros_like(nass, dtype=float)
++    env = dict(np=np, F=nass, neu=nass.copy(), x0=0., y1=960., xx=x, yy=y,
++               stand=stand, soll=stand + 1000., S=s)
++    exec(code, env)
++    dauer = timeit(lambda: exec(code, env), number=100) * 10000
++    print(f'Fremdpegel {np.count_nonzero(stand[arm] == 1020)}/105, {dauer:.1f} µs')
++    assert (stand[arm] == 1000.).all() and (stand[-21:, 0] == 1020.).all()
++    # Eine weiter entfernte, eigene Linie zählt auch bei acht näheren fremden Punkten.
++    env['neu'][-91:, 30] = True
++    env['S'] = np.vstack((s, [305., 905., 1002., 5.]))
++    exec(code, env)
++    assert (stand[arm] == 1002.).all()
++    env['S'] = s[:0]
++    exec(code, env)
++    assert (stand[nass] == 1000.).all()
++
++
++if __name__ == '__main__':
++    test_flussarm()
+diff --git a/a231r/programm/regeln/ufer.py b/a231r/programm/regeln/ufer.py
+index 95e76ed..878cfe5 100644
+--- a/a231r/programm/regeln/ufer.py
++++ b/a231r/programm/regeln/ufer.py
+@@ -369,10 +369,20 @@ def karte(o):
+         yy, xx = np.nonzero(F)
+         if len(S):
++            from scipy.ndimage import label
+             from scipy.spatial import cKDTree
+-            d, q = cKDTree(S[:, :2]).query(np.c_[x0 + (xx + .5) * 10, y1 - (yy + .5) * 10], k=min(8, len(S)))
++            # Eine dritte Suchkoordinate trennt verbundene Wasserflächen um
++            # mindestens die Reichweite. Innerhalb derselben bleibt d unverändert.
++            weit = 1500.
++            gebiet, _ = label(neu, np.ones((3, 3), bool))
++            sy = np.floor((y1 - S[:, 1]) / 10).astype(int)
++            sx = np.floor((S[:, 0] - x0) / 10).astype(int)
++            baum = cKDTree(np.c_[S[:, :2], weit * gebiet[sy, sx]])
++            d, q = baum.query(np.c_[x0 + (xx + .5) * 10, y1 - (yy + .5) * 10, weit * gebiet[yy, xx]], k=min(8, len(S)))
++            del gebiet, baum
+             d, q = d.reshape(len(xx), -1), q.reshape(len(xx), -1)
++            d[d >= weit] = np.inf
+             b = np.argmin(d / S[q, 3], 1)                                                # an einer Muendung zaehlt der breite Fluss
+             r = np.arange(len(xx))
+-            stand[F] = np.where(d[r, b] < 1500, S[q[r, b], 2], soll[F])
++            stand[F] = np.where(d[r, b] < weit, S[q[r, b], 2], soll[F])
+         else:
+             stand[F] = soll[F]

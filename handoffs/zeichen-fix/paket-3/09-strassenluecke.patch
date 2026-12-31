@@ -1,0 +1,61 @@
+diff --git a/a231r/programm/regeln/feinbild.py b/a231r/programm/regeln/feinbild.py
+index 01d75ef..6db362c 100644
+--- a/a231r/programm/regeln/feinbild.py
++++ b/a231r/programm/regeln/feinbild.py
+@@ -384,5 +384,10 @@ def echter_boden(W, o, bild, da, x0, y1, kontrast=1.4, hell=.74):
+     i, j, k = int(n / 2 - y1) + 12, int(n / 2 + x0) + 12, int(N * G) - 24
+     m = W.maske.copy()
+-    m[max(i, 0):max(i + k, 0), max(j, 0):max(j + k, 0)] &= ~np.uint8(2 | 4 | 8 | 32)
++    # Wie in her(), hier umgekehrt: Mitte jeder 1-m-Zelle ins Foto zurückrechnen.
++    ii, jj = np.arange(max(i, 0), min(i + k, n)), np.arange(max(j, 0), min(j + k, n))
++    bildpunkte = np.ix_(((ii + .5 - n / 2 + y1) / G).astype(np.intp),
++                        ((jj + .5 - n / 2 - x0) / G).astype(np.intp))
++    teil = m[max(i, 0):max(i + k, 0), max(j, 0):max(j + k, 0)]
++    np.bitwise_and(teil, ~np.uint8(2 | 4 | 8 | 32), out=teil, where=(da[bildpunkte] > 0) & ~nass[bildpunkte])
+     import rendern
+     alt, W.maske = W.maske, m
+diff --git a/a231r/programm/regeln/test_strassenluecke.py b/a231r/programm/regeln/test_strassenluecke.py
+new file mode 100644
+index 0000000..347f2cc
+--- /dev/null
++++ b/a231r/programm/regeln/test_strassenluecke.py
+@@ -0,0 +1,39 @@
++"""Prüfe die Maske genau beim Packen der Straßen, auch bei angeschnittenem Bild."""
++import ast
++from pathlib import Path
++from timeit import timeit
++from types import SimpleNamespace
++from unittest.mock import patch
++
++import numpy as np
++
++
++def test_strassenluecke():
++    src = ast.parse(Path(__file__).with_name('feinbild.py').read_text())
++    fn = next(n for n in src.body if getattr(n, 'name', '') == 'echter_boden')
++    start = next(i for i, n in enumerate(fn.body) if ast.unparse(n) == 'n = W.maske.shape[0]')
++    code = compile(ast.Module(fn.body[start:], []), 'feinbild.py', 'exec')
++    n, N, G = 128, 200, .4
++    W = SimpleNamespace(maske=np.full((n, n), 255, np.uint8))
++    da = np.zeros((N, N), np.uint8)
++    da[:, :120] = 1
++    nass = np.zeros_like(da, dtype=bool)
++    nass[95:105, 95:105] = True
++    env = dict(W=W, da=da, nass=nass, np=np, N=N, G=G, x0=-40., y1=40.)
++
++    def erfassen(w):
++        w.gepackt = w.maske
++    with patch.dict('sys.modules', rendern=SimpleNamespace(setze_strassen=erfassen)):
++        dauer = timeit(lambda: exec(code, env), number=500) * 2000
++        m = W.gepackt
++        print(f'Weg in Lücke {np.count_nonzero(m[64, 74:89] & 2)}/15, {dauer:.1f} µs')
++        assert (m[64, 74:89] == 255).all()
++        assert m[64, 50] == 209 and m[64, 64] == 255 and m[64, 25] == 255
++        assert (W.maske == 255).all()
++        env.update(x0=-92.25, y1=92.25)
++        exec(code, env)
++        assert W.gepackt[0, 0] == 209 and W.gepackt[0, 20] == 255
++
++
++if __name__ == '__main__':
++    test_strassenluecke()

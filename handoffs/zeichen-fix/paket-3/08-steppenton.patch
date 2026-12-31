@@ -1,0 +1,65 @@
+diff --git a/a231r/programm/regeln/feinbild.py b/a231r/programm/regeln/feinbild.py
+index 9e6bbdb..01d75ef 100644
+--- a/a231r/programm/regeln/feinbild.py
++++ b/a231r/programm/regeln/feinbild.py
+@@ -266,5 +266,5 @@ def setzen(W, o, motiv):
+ STOFF = np.float32([(.96, 1., 1.05), (.63, 1., .37), (.83, 1., .45)])
+ STOFF = STOFF / (STOFF @ np.float32([.3, .5, .2]))[:, None]
+-GRUEN = ('kalt', 'nadelwald', 'gemaessigt', 'steppe')
++GRUEN = ('kalt', 'nadelwald', 'gemaessigt')
+ 
+ 
+@@ -363,5 +363,6 @@ def echter_boden(W, o, bild, da, x0, y1, kontrast=1.4, hell=.74):
+     b = mittel * (hb / mittel) ** (kontrast - (kontrast - 1.) * gras) * (b / hb)
+     b *= luft.ruhige_wiese(b @ H, gras[..., 0], 1. / G)[..., None]
+-    if o.klima['zone'] in GRUEN:                                                         # Was waechst und was Stein ist, sagt der Farbton des Fotos; jeder Stoff bekommt seinen natuerlichen Ton, die Helligkeit bleibt die des Fotos
++    # 'steppe' fasst auch heisse Gebiete zusammen. Nur bei belegtem kaltem Trockenklima umfaerben.
++    if o.klima['zone'] in GRUEN or (o.klima['zone'] == 'steppe' and o.klima.get('koeppen') in ('BSk', 'BWk')):
+         F = cv2.GaussianBlur(boden, (0, 0), 1.2)
+         gr, bg = F[..., 1] / np.maximum(F[..., 0], 1e-4), F[..., 2] / np.maximum(F[..., 1], 1e-4)
+diff --git a/a231r/programm/regeln/test_steppenton.py b/a231r/programm/regeln/test_steppenton.py
+new file mode 100644
+index 0000000..1e063c2
+--- /dev/null
++++ b/a231r/programm/regeln/test_steppenton.py
+@@ -0,0 +1,40 @@
++"""Teste den Stoffton am Eingang der echten Bodenregel."""
++import ast
++from pathlib import Path
++from timeit import timeit
++from types import SimpleNamespace
++
++import numpy as np
++
++
++def test_steppenton():
++    def quelle(name):
++        return ast.parse(Path(__file__).with_name(name).read_text()).body
++    src = quelle('feinbild.py')
++    fn = next(n for n in src if getattr(n, 'name', '') == 'echter_boden')
++    st = [n for n in src if isinstance(n, ast.Assign) and ast.unparse(n.targets[0]) in ('GRUEN', 'STOFF')]
++    st.append(next(n for n in fn.body if isinstance(n, ast.Assign) and ast.unparse(n.targets[0]) == 'H'))
++    ifs = next(n for n in fn.body if isinstance(n, ast.If) and 'GRUEN' in ast.unparse(n.test))
++    ss = next(n for n in quelle('regeln.py') if getattr(n, 'name', '') == 'ss')
++    # Ein konstantes Bild bleibt beim Weichzeichnen unverändert.
++    env = dict(np=np, cv2=SimpleNamespace(GaussianBlur=lambda x, *args: x))
++    exec(compile(ast.Module(st + [ss], []), 'feinbild.py', 'exec'), env)
++    env.update(regeln=SimpleNamespace(ss=env['ss']), loch=np.zeros((1, 1)))
++    code = compile(ast.Module([ifs], []), 'feinbild.py', 'exec')
++
++    def ton(klima):
++        env.update(o=SimpleNamespace(klima=klima, notiz={}), b=np.float32([[[.24, .12, .06]]]))
++        env['boden'] = env['b']
++        exec(code, env)
++        r, g, _ = env['b'][0, 0]
++        return r / g
++    heiss = dict(zone='steppe', koeppen='BSh')
++    kalt = dict(zone='steppe', koeppen='BSk')
++    print(f"Rot/Grün BSh {ton(heiss):.3f}, BSk {ton(kalt):.3f}, {timeit(lambda: ton(heiss), number=500)*2000:.1f} µs")
++    assert ton(heiss) == 2.
++    assert ton(kalt) == ton(dict(zone='gemaessigt')) < 1.
++    assert ton(dict(zone='steppe')) == 2.
++
++
++if __name__ == '__main__':
++    test_steppenton()

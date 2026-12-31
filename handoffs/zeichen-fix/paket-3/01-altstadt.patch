@@ -1,0 +1,92 @@
+diff --git a/a231r/programm/regeln/ruinen.py b/a231r/programm/regeln/ruinen.py
+index 763cce9..20fdb72 100644
+--- a/a231r/programm/regeln/ruinen.py
++++ b/a231r/programm/regeln/ruinen.py
+@@ -21,5 +21,5 @@ DICKE = .8
+ 
+ 
+-def in_der_festung(o, G, e, p):
++def in_der_festung(o, G, e, p, altstadt=None):
+     """Ein Haus dicht an einer Stadtmauer, zu dem kein Fahrweg und keine Gasse fuehrt und von dem die Karte nichts weiss (keine Art, kein Dach, kein Name), ist ein Rest der Festung: Mauern ohne Dach. Die Haeuser der Altstadt liegen
+     an Gassen, die Kapelle hat einen Namen; beide behalten ihr Dach."""
+@@ -35,5 +35,8 @@ def in_der_festung(o, G, e, p):
+         c = shapely.get_coordinates(p)
+         i = np.flatnonzero(m)
+-        m[i[cKDTree(c).query_ball_point(c[i], 50., return_length=True) > 12]] = False
++        dicht = i[cKDTree(c).query_ball_point(c[i], 50., return_length=True) > 12]
++        m[dicht] = False
++        if altstadt is not None:
++            altstadt[dicht] = True
+     S, f = o.tabelle('segment', ['class'])
+     weg = shapely.STRtree([q for q, c in zip(S, f['class']) if c in FAHR])
+@@ -54,5 +57,6 @@ def finden(o):
+     leer = np.array([not (c or s or r or f) and regeln.unbekannt(q) for c, s, r, f, q in zip(e['class'], e['subtype'], e['roof_shape'], e['num_floors'], e['quelle'])]) & (fl < 420)
+     p = shapely.centroid(G)
+-    burg = in_der_festung(o, G, e, p)
++    altstadt = np.zeros(n, bool)
++    burg = in_der_festung(o, G, e, p, altstadt)
+     zahl['in der Festung'] = int(burg.sum())
+     sicher |= burg
+@@ -65,4 +69,5 @@ def finden(o):
+     rund = alle.query_ball_point(X, 250., return_length=True)
+     kand = leer & (viel >= 25) & (viel >= .8 * rund)
++    kand[altstadt] = False                                                               # Dicht an der Stadtmauer gilt der Schutz auch hier. Markierte Ruinen bleiben in sicher.
+     zahl['ohne Angaben, dicht'] = int(kand.sum())
+     if not kand.any():
+diff --git a/a231r/programm/regeln/test_altstadt.py b/a231r/programm/regeln/test_altstadt.py
+new file mode 100644
+index 0000000..b8c286a
+--- /dev/null
++++ b/a231r/programm/regeln/test_altstadt.py
+@@ -0,0 +1,51 @@
++"""Die Schutzregel an der Stadtmauer muss auch für die zweite Suche gelten."""
++import ast
++from pathlib import Path
++import sys
++from types import SimpleNamespace as NS
++from unittest.mock import patch
++import numpy as np
++import shapely
++from scipy.ndimage import maximum_filter
++
++
++def test_altstadt():
++    p = Path(__file__).with_name('regeln.py')
++    funktionen = [x for x in ast.parse(p.read_text()).body if getattr(x, 'name', '') in ('unbekannt', 'hell')
++                   or isinstance(x, ast.Assign) and ast.unparse(x.targets[0]).startswith(('GESCHAETZT', '(GELB,'))]
++    ns = dict(np=np)
++    exec(compile(ast.Module(funktionen, []), str(p), 'exec'), ns)
++    p = p.with_name('ruinen.py')
++    feld = np.zeros((80, 80), int)
++    G = [shapely.box(x - 3, y - 3, x + 3, y + 3) for y in range(0, 40, 8) for x in range(0, 40, 8)]
++    def linie(x):
++        return shapely.LineString([(x, -10), (x, 50)])
++    def tabelle(n, spalten):
++        if n == 'building':
++            e = {s: [None] * 25 for s in spalten}
++            e.update(quelle=[5] * 25, ruine=[markiert] + [False] * 24)
++            return G, e
++        if n == 'segment':
++            return [linie(-1)], {'class': ['footway']}
++        return [linie(i) for i in range(-5, 8)], {'class': [wand] + ['wall'] * 12}
++
++    ort = NS(tabelle=tabelle, f25=np.full((80, 80, 3), [.18, .16, .13]), k25=feld)
++    def rechteck(m, ringe, wert):
++        (x, y), (a, b) = ringe[0].min(0), ringe[0].max(0)
++        m[y:b+1, x:a+1] = wert
++    cv = NS(fillPoly=rechteck, dilate=lambda m, k: maximum_filter(m, size=k.shape))
++    with patch.dict(sys.modules, cv2=cv, regeln=NS(**ns), bauplan=NS(teile=lambda q: [q])):
++        modul = {}
++        exec(compile(p.read_text(), str(p), 'exec'), modul)
++        zahlen = []
++        for wand, markiert in [('city_wall', False), ('city_wall', True), ('wall', False)]:
++            m, _ = modul['finden'](ort)
++            zahlen.append(int(m.sum()))
++            if markiert:
++                assert m[0]
++    print('Ruinen an Stadtmauer, mit Markierung, ohne Stadtmauer', zahlen)
++    assert zahlen == [0, 1, 25]
++
++
++if __name__ == '__main__':
++    test_altstadt()

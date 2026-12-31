@@ -1,0 +1,84 @@
+diff --git a/a231r/programm/regeln/test_trockenbett.py b/a231r/programm/regeln/test_trockenbett.py
+new file mode 100644
+index 0000000..afce6e9
+--- /dev/null
++++ b/a231r/programm/regeln/test_trockenbett.py
+@@ -0,0 +1,54 @@
++"""Entscheidung ab dem Umrissraster, einschließlich eines unauflösbaren Bachs."""
++import ast
++from pathlib import Path
++from tempfile import TemporaryDirectory
++from timeit import timeit
++
++import numpy as np
++
++
++def rechtecke(links, unten, rechts, oben):
++    try:
++        import shapely
++    except ImportError:
++        # Für achsenparallele Rechtecke entspricht Enthaltensein vier Vergleichen.
++        class Rechtecke:
++            box = staticmethod(lambda *a: np.column_stack(a))
++
++            @staticmethod
++            def covers(a, b):
++                return (a[:, :2] <= b[:, :2]).all(1) & (a[:, 2:] >= b[:, 2:]).all(1)
++        shapely = Rechtecke
++    return shapely, shapely.box(links, unten, rechts, oben)
++
++
++def test_trockenbett():
++    src = ast.parse(Path(__file__).with_name('ufer.py').read_text())
++    fn = next(n for n in src.body if getattr(n, 'name', '') == 'karte')
++    a = next(i for i, n in enumerate(fn.body) if ast.unparse(n).startswith('innen = '))
++    b = next(i for i, n in enumerate(fn.body) if ast.unparse(n).startswith('if not gut.any()'))
++    code = compile(ast.Module(fn.body[a:b], []), 'ufer.py', 'exec')
++    n = 96
++    L = np.zeros((n, n), np.int32)
++    links = np.arange(2, 32, 5)
++    breite = np.array([2, 3, 2, 2, 2, 1])
++    for q, (j, w) in enumerate(zip(links, breite)):
++        L[8:88, j:j+w] = q + 1
++    sx, G = rechtecke(links*10, np.full(6, 80), (links+breite)*10 - [0,0,0,0,0,4], np.full(6, 880))
++    k10 = np.full_like(L, 60)
++    k10[L == 4] = 80
++    rgb = np.full((3, n, n), 2000, np.int16)
++    rgb[:, L == 3] = 600
++    rgb[:, L == 5] = 0
++    with TemporaryDirectory() as tmp:
++        np.save(Path(tmp) / 'farbe0.npy', rgb)
++        env = dict(np=np, D=Path(tmp), L=L, k10=k10, sat=k10 == 80, G=G, n=n, i0=0, j0=0,
++                   x0=0., y1=960., k=range(6), e=dict(subtype=['river']*6), shapely=sx)
++        dauer = timeit(lambda: exec(code, env), number=100) * 10000
++        print(f"Nass {env['gut'].astype(int)}, {dauer:.1f} µs")
++        # hell 20 m und 30 m, dunkel, Wasserklasse, Bild fehlt, nur 6 m breit
++        assert env['gut'].tolist() == [False, False, True, True, True, True]
++
++
++if __name__ == '__main__':
++    test_trockenbett()
+diff --git a/a231r/programm/regeln/ufer.py b/a231r/programm/regeln/ufer.py
+index 45ad2b3..95e76ed 100644
+--- a/a231r/programm/regeln/ufer.py
++++ b/a231r/programm/regeln/ufer.py
+@@ -280,4 +280,19 @@ def karte(o):
+     fluss = np.isin(np.array([e['subtype'][q] for q in k], object), ('river', 'canal', 'stream'))
+     gut = (zahl < 6) | (treffer > .35 * zahl) | (fluss & (treffer2 > .5 * zahl))
++    # Ohne Innenpunkte kann ein schmales Bett trotzdem ganze 10-m-Zellen enthalten.
++    # Nur durchgehend heller, kahler Boden mit mindestens sechs vollen Zellen
++    # widerlegt die Karte. Wasser, dunkle Punkte und Farblücken schützen den Bach.
++    schmal = fluss & (zahl < 6)
++    if schmal.any():
++        iy, ix = np.nonzero(np.r_[False, schmal][L])
++        id_ = L[iy, ix] - 1
++        kies = (k10[iy, ix] == 60) & ~dunkel[iy, ix] & (fb[:, iy, ix] > 0).all(0)
++        schmal[id_[~kies]] = False
++        ok = schmal[id_]
++        if ok.any():
++            q = id_[ok]
++            links, oben = x0 + ix[ok] * 10, y1 - iy[ok] * 10
++            voll = shapely.covers(G[q], shapely.box(links, oben - 10, links + 10, oben))
++            gut[np.bincount(q[voll], minlength=len(G)) >= 6] = False
+     if not gut.any():
+         (D / 'ufer_nah.npz').unlink(missing_ok=True)
