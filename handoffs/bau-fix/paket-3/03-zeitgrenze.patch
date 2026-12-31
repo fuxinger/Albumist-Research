@@ -1,0 +1,80 @@
+diff --git a/.github/scripts/tests/test_time_limit_rule.py b/.github/scripts/tests/test_time_limit_rule.py
+index f40aaa4..ff78dae 100644
+--- a/.github/scripts/tests/test_time_limit_rule.py
++++ b/.github/scripts/tests/test_time_limit_rule.py
+@@ -91,6 +91,11 @@ class LoosenedTests(unittest.TestCase):
+         self.assertEqual(found(diff(flow, ["    timeout-minutes: 60  # the archive"], ["    timeout-minutes: 85  # archive and upload"])),
+                          [("ui.yml", 3600, 5100)])
+ 
++    def test_a_new_timeout_cannot_steal_a_match_from_a_longer_one(self):
++        old = ["    timeout-minutes: 5"]
++        new = ["    timeout-minutes: 1  # only this new step checks the generated files", "    timeout-minutes: 10"]
++        self.assertEqual(found(diff(".github/workflows/ci.yml", old, new)), [("ci.yml", 300, 600)])
++
+     def test_only_tests_and_workflows(self):
+         self.assertEqual(found(diff("Sources/AlbumistCore/A.swift", ["wait(timeout: 5)"], ["wait(timeout: 50)"])), [])
+         self.assertEqual(found(diff("App/Albumist/A.swift", ["wait(timeout: 5)"], ["wait(timeout: 50)"])), [])
+@@ -167,6 +172,20 @@ class CheckTests(unittest.TestCase):
+         self.assertIn("::error file=App/AlbumistUITests/FlowUITests.swift,line=2,title=Time limit loosened without an entry::5 s -> 20 s", out)
+         self.assertIn("TIME_LIMIT_ENTRIES 0", out)
+ 
++    def test_a_workflow_comment_cannot_hide_a_longer_limit(self):
++        path = ".github/workflows/ci.yml"
++        before = "jobs:\n  lint:\n    name: App rules and strings\n    runs-on: ubuntu-24.04\n    timeout-minutes: 5\n"
++        self.write(path, before)
++        base = self.commit()
++        self.write(path, before.replace("minutes: 5", "minutes: 10  # include the growing number of CI script tests"))
++        self.commit()
++        code, out = self.check(base)
++        self.assertEqual(code, 1, out)
++        self.assertIn("TIME_LIMIT loosened .github/workflows/ci.yml:5 300 s -> 600 s (NO ENTRY)", out)
++        self.write(rule.ENTRY_FILE, "| 🔜 | Zeitgrenze gelockert: ci.yml, 5 -> 10 min |\n")
++        self.commit()
++        self.assertEqual(self.check(base)[0], 0)
++
+     def test_a_longer_wait_with_an_entry_is_green_and_counted(self):
+         self.write("App/AlbumistUITests/FlowUITests.swift", "func test1() {\n    XCTAssertTrue(note.waitForExistence(timeout: 20))\n}\n")
+         self.commit()
+diff --git a/.github/scripts/time_limit_rule.py b/.github/scripts/time_limit_rule.py
+index 1462804..580c054 100644
+--- a/.github/scripts/time_limit_rule.py
++++ b/.github/scripts/time_limit_rule.py
+@@ -121,6 +121,7 @@ def loosened(diff: str) -> list[dict]:
+         new = [(i, text, limits(text, patterns)) for i, text in enumerate(added)]
+         new = [(i, t, s) for i, t, s in new if s]
+         free = list(range(len(old)))
++        matched, deferred = [], []
+         for i, text, spots in new:
+             if not free:
+                 break
+@@ -131,8 +132,14 @@ def loosened(diff: str) -> list[dict]:
+                 ratio = lambda k: difflib.SequenceMatcher(None, masked(old[k][0], old[k][1]), masked(text, spots)).ratio()  # noqa: E731
+                 k = max(free, key=ratio)
+                 if ratio(k) < 0.6:
++                    if patterns is WORKFLOW_LIMITS:
++                        deferred.append((i, text, spots))
+                     continue
+             free.remove(k)
++            matched.append((k, (i, text, spots)))
++        # Every workflow limit is a timeout-minutes line. Compare the rest despite changed comments, after keeping the closer matches.
++        matched.extend(zip(free, deferred))
++        for k, (i, text, spots) in matched:
+             before = [s for _, _, s in old[k][1]]
+             after = [s for _, _, s in spots]
+             pairs = zip(before, after) if len(before) == len(after) else [(max(before), max(after))]
+diff --git a/docs/TESTFLIGHT.md b/docs/TESTFLIGHT.md
+index 46b4d8d..23629ad 100644
+--- a/docs/TESTFLIGHT.md
++++ b/docs/TESTFLIGHT.md
+@@ -420,8 +420,9 @@ Testcode gibt.
+   Messung (Lauf, Sekunden), der alte Wert und was die Grenze wieder enger macht. Sie steht als
+   offener Punkt (🔜), bis die Ursache behoben ist. CI prüft das im Job „App rules and strings“
+   (`.github/scripts/time_limit_rule.py`, Schritt „Time limits only loosened with an entry“) und
+-  zählt die Einträge (`TIME_LIMIT_ENTRIES`, davon offen). Eine neue oder kürzere Grenze braucht
+-  nichts. Nicht gesehen werden eine ganz gelöschte Grenze und eine aus Variablen berechnete.
++  zählt die Einträge (`TIME_LIMIT_ENTRIES`, davon offen). Auch mit einem neuen oder geänderten Kommentar
++  hinter `timeout-minutes` braucht eine Erhöhung den Eintrag. Neue oder kürzere Grenzen brauchen keinen.
++  Nicht gesehen werden eine ganz gelöschte Grenze und eine aus Variablen berechnete.
+ - **TestFlight**: der Lauf ruft die UI-Tests mit „auto“ auf (kleines Tor: nur `flow-full` und
+   `contrast`, Abschnitt „Zwei Tore“). Vor dem Hochladen prüft der Job
+   **UI gate** auf Linux, dass jede Gruppe des Tors für genau diese App und ihren Testcode grün

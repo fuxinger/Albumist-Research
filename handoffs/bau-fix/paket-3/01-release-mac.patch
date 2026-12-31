@@ -1,0 +1,157 @@
+diff --git a/.github/scripts/ci_gate.py b/.github/scripts/ci_gate.py
+index 00c9b5b..d72b4e1 100644
+--- a/.github/scripts/ci_gate.py
++++ b/.github/scripts/ci_gate.py
+@@ -6,6 +6,7 @@ Used before a release tag (release.yml, without waiting). Green means:
+      same commit. When it was skipped everywhere (only documentation changed since the last
+      tested commit, or the merged pull request's full UI run had passed exactly this content,
+      A75), the gate is not green: start CI by hand on the commit.
++     Only a push or a manual CI run proves this commit. A pull request tests its merge, even though GitHub lists its head.
+      No CI run of this commit may have been red or re-run ("Re-run failed jobs" or a new run
+      on the same commit never turns a red green; Fable P5-01).
+   2. The newest UI flow run (ui.yml) for exactly this commit succeeded too, and no UI flow run
+@@ -102,10 +103,6 @@ def runs(workflow):
+     return [run for run in found if run.get("head_sha") == SHA]
+ 
+ 
+-def newest_run(workflow):
+-    return max(runs(workflow), key=lambda r: r["run_number"], default=None)
+-
+-
+ def describe(run):
+     return f"{run['name']} #{run['run_number']} ({run['event']}, {run['html_url']})"
+ 
+@@ -125,25 +122,23 @@ def spoiled(found):
+ 
+ def check():
+     """(done, ok, reason) for the current state of the runs."""
+-    ci = newest_run(CI)
+-    if ci is None:
++    ci_runs = sorted(runs(CI), key=lambda r: -r["run_number"])
++    if not ci_runs:
+         return False, False, f"{NO_CI} for {SHA[:7]} yet"
+-    if ci["status"] != "completed":
+-        return False, False, f"waiting for {describe(ci)}"
+-    if ci["conclusion"] != "success":
+-        return True, False, f"{describe(ci)} ended with '{ci['conclusion']}'"
+-    # A red is fixed in a new commit, never re-run to green (the owner's rule; Fable P5-01): no CI
+-    # run of this commit may have been red or re-run ("Re-run failed jobs" turns a red run green
+-    # in a later attempt, a new run on the same commit would skip the iOS job that run passed).
+-    # A run cancelled by a newer push is not red.
+-    bad = spoiled(runs(CI))
++    # PR failures and re-runs still block. Their greens belong to the merge and cannot stand for the head.
++    bad = spoiled(ci_runs)
+     if bad:
+         return True, False, bad
+-    # The iOS job must have passed in this run, or in an earlier run of the same commit (then
+-    # this run skipped it because that exact code was tested already).
++    direct = [r for r in ci_runs if r.get("event") in ("push", "workflow_dispatch")]
++    # Keep the veto of the newest run and require the latest direct run itself to have passed.
++    for ci in (ci_runs[0], *direct[:1]):
++        if ci["status"] != "completed":
++            return False, False, f"waiting for {describe(ci)}"
++        if ci["conclusion"] != "success":
++            return True, False, f"{describe(ci)} ended with '{ci['conclusion']}'"
+     ios, state = False, []
+-    for run in sorted(runs(CI), key=lambda r: -r["run_number"]):
+-        if run["status"] != "completed":
++    for run in direct:
++        if run["status"] != "completed" or run["conclusion"] != "success":
+             continue
+         jobs = [j for j in api(f"actions/runs/{run['id']}/jobs", per_page=100).get("jobs", [])
+                 if j["name"].startswith(CI_JOB)]
+@@ -179,10 +174,10 @@ def check():
+             return True, False, (f"CI passed, but {describe(ui)} has no green '{UI_VERDICT}' job "
+                                  f"({', '.join(str(j.get('conclusion')) for j in verdict) or 'none'}); start 'UI flow' "
+                                  "by hand on this commit")
+-        return True, True, f"{describe(ci)} and {describe(ui)} ({UI_VERDICT}) passed"
++        return True, True, f"{describe(direct[0])} and {describe(ui)} ({UI_VERDICT}) passed"
+     # Not green, ever: main() waits NO_RUN_MINUTES for one to appear, then gives up.
+     only_quick = f", only {quick} run(s) that never count (quick, smoke, nightly or pull request runs)" if quick else ""
+-    return False, False, f"{NO_UI} in full mode for {SHA[:7]} yet ({describe(ci)} passed{only_quick})"
++    return False, False, f"{NO_UI} in full mode for {SHA[:7]} yet ({describe(direct[0])} passed{only_quick})"
+ 
+ 
+ def missing_run(kind):
+diff --git a/.github/scripts/tests/test_ci_gate.py b/.github/scripts/tests/test_ci_gate.py
+index 190409e..9d23558 100644
+--- a/.github/scripts/tests/test_ci_gate.py
++++ b/.github/scripts/tests/test_ci_gate.py
+@@ -3,6 +3,7 @@
+ Run: python3 -m unittest discover -s .github/scripts/tests -v
+ """
+ import io
++import json
+ import os
+ import sys
+ import tempfile
+@@ -126,6 +127,55 @@ class FullGateTests(unittest.TestCase):
+             raise AssertionError(path)
+         return api
+ 
++    def test_a_green_pull_request_mac_is_not_proof_for_the_head_commit(self):
++        # The PR lists the head SHA but CI tests the merge. The push of the head skipped the Mac.
++        folder = os.path.join(os.path.dirname(__file__), "fixtures", "a100-queue")
++        with open(os.path.join(folder, "evening-runs.json"), encoding="utf-8") as f:
++            pr = next(r for r in json.load(f)["workflow_runs"] if r["id"] == 46724728117)
++        with open(os.path.join(folder, "evening-jobs.json"), encoding="utf-8") as f:
++            jobs = json.load(f)[str(pr["id"])]
++        self.assertEqual((pr["event"], pr["conclusion"]), ("pull_request", "success"))
++        self.assertTrue(any(j["name"] == ci_gate.CI_JOB and j["conclusion"] == "success" for j in jobs))
++        pr.update(run_number=11, html_url="https://example/11")
++        base = self.fake(ui=("completed", "success"))
++        push = dict(self.run_("ci", "completed", "success"), head_sha=pr["head_sha"])
++        mac = {"name": ci_gate.CI_JOB, "conclusion": "skipped"}
++
++        def api(path, **params):
++            if path == "actions/workflows/ci.yml/runs":
++                return {"total_count": 2, "workflow_runs": [push, pr]}
++            if path == f"actions/runs/{pr['id']}/jobs":
++                return {"total_count": len(jobs), "jobs": jobs}
++            if path == "actions/runs/7/jobs":
++                return {"total_count": 1, "jobs": [mac]}
++            return base(path, **params)
++
++        with unittest.mock.patch.object(ci_gate, "SHA", pr["head_sha"]), unittest.mock.patch.dict(os.environ, SHA=pr["head_sha"]):
++            ci_gate.api = api
++            self.assertEqual(ci_gate.check()[:2], (True, False))
++            push["event"] = "workflow_dispatch"
++            mac["conclusion"] = "success"
++            self.assertEqual(ci_gate.check()[:2], (True, True))
++            pr["conclusion"] = "failure"
++            self.assertEqual(ci_gate.check()[:2], (True, False))
++            pr.update(conclusion="success", run_attempt=2)
++            self.assertEqual(ci_gate.check()[:2], (True, False))
++
++    def test_a_newer_green_merge_cannot_replace_the_latest_direct_ci_result(self):
++        base = self.fake(ui=("completed", "success"))
++        merge = dict(self.run_("ci", "completed", "success", 15), id=15, event="pull_request")
++        cancelled = dict(self.run_("ci", "completed", "cancelled", 14), id=14)
++
++        def api(path, **params):
++            if path == "actions/workflows/ci.yml/runs":
++                return {"total_count": 3, "workflow_runs": [merge, cancelled, self.run_("ci", "completed", "success")]}
++            if path in ("actions/runs/15/jobs", "actions/runs/14/jobs"):
++                return {"total_count": 1, "jobs": [{"name": ci_gate.CI_JOB, "conclusion": "skipped"}]}
++            return base(path, **params)
++
++        ci_gate.api = api
++        self.assertEqual(ci_gate.check()[:2], (True, False))
++
+     def test_a_quick_ui_run_never_counts(self):
+         ci_gate.api = self.fake(ui=("completed", "success"), verdict=("quick", "success"))
+         done, ok, reason = ci_gate.check()
+diff --git a/docs/TESTFLIGHT.md b/docs/TESTFLIGHT.md
+index cc96860..4a665e0 100644
+--- a/docs/TESTFLIGHT.md
++++ b/docs/TESTFLIGHT.md
+@@ -1356,7 +1356,8 @@ den UI-Gruppen seit 18.11.: Was für genau diesen Inhalt grün ist und nirgends
+   (`test_changes.py`). Dafür liest der Job jede Testdatei. Sein Checkout hat keine Dateiinhalte, darum holt er sie zuerst
+   zusammen (`GitTree.prefetch`; Befund Z548, 24.12.2026: einzeln geholt brauchte er 130 bis 315 statt 15 Sekunden).
+   **Grenzen:** Ein Release-Tag (`release.yml`, `ci_gate.py`, bisher nie benutzt) verlangt den Mac-Job auf genau dem
+-  Commit: dann CI von Hand auf ihm starten.
++  Commit. Dafür zählt nur die CI eines Pushs oder Handstarts. Ein Pull Request prüft den Test-Merge, obwohl GitHub den
++  Kopf-Commit nennt. Sein Rot oder eine Wiederholung sperrt weiterhin. Fehlt der Nachweis, CI von Hand auf dem Commit starten.
+   **Was dabei wegfällt** (Zweitprüfung 1.12.2026, an den echten Läufen nachgerechnet): Weil 6 der 12 Merges oben
+   `ci.yml` änderten, entfallen in der Messzeit nur 6 Läufe, rund 168 statt 352 Mac-Minuten (etwa 40 am Tag; mehr, sobald
+   sich `ci.yml` seltener ändert); von 23 CI-Läufen auf `main` seit 27.11. 9 statt 15. Der einzige rote Mac-Job auf

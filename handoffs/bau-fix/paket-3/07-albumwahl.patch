@@ -1,0 +1,44 @@
+diff --git a/.github/scripts/fast_gate.py b/.github/scripts/fast_gate.py
+index 56c918c..fa11f3f 100644
+--- a/.github/scripts/fast_gate.py
++++ b/.github/scripts/fast_gate.py
+@@ -55,6 +55,8 @@ DENIED = (
+     "App/Albumist/Views/PlanReceiptView.swift",
+     "App/Albumist/Views/OverviewView.swift",
+     "App/Albumist/Views/DeleteQuestionNote.swift",
++    "App/Albumist/Views/AlbumsView.swift",
++    "App/Albumist/Views/Albums/AlbumTiles.swift",
+     "App/Albumist/Views/ManagedAlbumsView.swift",
+     "App/Albumist/Views/TripWorkshopView.swift",
+     "App/Albumist/Views/SettingsView.swift",
+diff --git a/.github/scripts/tests/test_fast_gate.py b/.github/scripts/tests/test_fast_gate.py
+index 5515570..2799486 100644
+--- a/.github/scripts/tests/test_fast_gate.py
++++ b/.github/scripts/tests/test_fast_gate.py
+@@ -112,6 +112,14 @@ class CheckTests(unittest.TestCase):
+         self.assertIn("`Sources/AlbumistStore/Migrations.swift`", summary)
+         self.assertNotIn("Views/A.swift`", summary)
+ 
++    def test_undo_selection_blocks_fast(self):
++        for view in ("AlbumsView.swift", "Albums/AlbumTiles.swift", "ManagedAlbumsView.swift"):
++            path = "App/Albumist/Views/" + view
++            with self.subTest(path=path):
++                code, _, summary = self.check(["build-137"], [path])
++                self.assertEqual(code, 1)
++                self.assertIn(f"`{path}`", summary)
++
+     def test_no_earlier_build_refuses(self):
+         self.assertEqual(self.check([], ["docs/x.md"])[0], 1)
+ 
+diff --git a/docs/TESTFLIGHT.md b/docs/TESTFLIGHT.md
+index cb43d1a..d11ab4c 100644
+--- a/docs/TESTFLIGHT.md
++++ b/docs/TESTFLIGHT.md
+@@ -2422,6 +2422,7 @@ TestFlight > Run workflow auf `main`, **gate** `fast`.
+   oder Reisen ändern oder nach dem Löschen fragen (`UnlockButton`, `PlanReviewView`,
+   `PlanReceiptView`, `OverviewView`, `DeleteQuestionNote`, `ManagedAlbumsView`,
+   `TripWorkshopView`, `SettingsView`), und die Texte der Zugriffsfragen (`InfoPlist.xcstrings`).
++  Auch `AlbumsView` und `Albums/AlbumTiles` sind gesperrt, weil sie das Album für „Rückgängig“ auswählen.
+ - **Schalter auf Fuchs' Wort** (Fuchs 2.12.2026, 19:03: „Bau sofort einen Schalter ein“; E30-35 (3), E30-36): Stehen
+   Fuchs' eigene Worte in der Eingabe **owner_word** (eine Zeile, mindestens 20 Zeichen ohne Leerzeichen, mit einem Datum
+   wie 2.12. oder 2.12.2026; geprüft im Schritt „The owner's words checked“, `owner_gate.py words`), wendet „Upload
