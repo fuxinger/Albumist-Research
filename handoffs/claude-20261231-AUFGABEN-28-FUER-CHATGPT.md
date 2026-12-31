@@ -8,7 +8,7 @@ Teil 1 und 2 sind angesehen: 20 von 23 Funden stimmen sicher. Nr. 9, 10 und 11 a
 
 ## So arbeitest du
 
-- Grundlage ist der neueste Stand von `main` in `fuxinger/albumist-ios`. Nenne den Commit am Anfang und bleib je Paket auf ihm. Im App-Repo änderst du nichts, öffnest dort nichts und startest keinen Lauf. Lies zuerst dessen `CLAUDE.md` und `docs/CODEMAP.md`.
+- Grundlage ist der Kopf von PR 329 in `fuxinger/albumist-ios` (Commit `bfcb97e2`, die Alltags-Fehler sind dort schon behoben), er kommt heute in den Hauptstand. Ist er schon zusammengeführt, nimm den neuesten Stand von `main`. Nenne den Commit am Anfang und bleib je Paket auf ihm. Im App-Repo änderst du nichts, öffnest dort nichts und startest keinen Lauf. Lies zuerst dessen `CLAUDE.md` und `docs/CODEMAP.md`.
 - Ist ein Fund auf diesem Stand schon behoben, schreib nur eine Zeile dazu. Teil 24.1 Nr. 12 ist in Arbeit, den lässt du weg.
 - Je Fund ein Patch, erzeugt mit `git diff`, anwendbar mit `git apply` vom Hauptordner aus, in der Reihenfolge der Nummern aufeinander.
 - **Erst der Test, dann die Korrektur.** Der Test steht dort, wo er auf Linux läuft (`Tests/AlbumistCoreTests`, `Tests/AlbumistStoreTests`, `Tests/AlbumistEngineTests`), möglichst in einer vorhandenen Datei, und nutzt die echten Funktionen. Steckt die Entscheidung im App-Teil (`App/`), zieh sie als kleine Funktion nach `Sources/` und teste sie dort.

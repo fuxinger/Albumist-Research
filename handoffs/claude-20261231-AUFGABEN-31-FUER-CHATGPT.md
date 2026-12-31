@@ -8,6 +8,8 @@ Was bis Samstagabend, 2. Januar, da ist, kann noch in den Film. Darum lieber dre
 
 ## 1. Steile Felsen (das Wichtigste)
 
+**Nachtrag 08:02:** Die 14 Bilder sind einen Tag alt. Wo die Karte eine Klippe einträgt, stehen inzwischen senkrechte Wände, zum Beispiel in Railay. **Offen ist der Steilhang ohne eingetragene Klippe**, zum Beispiel am Machu Picchu. Leg das Gewicht bei b) darauf.
+
 In sechs von 14 Bildern werden Felstürme und Wände zu runden, grünen Hügeln: Railay, Palau, Machu Picchu, Uluru, Olchon, Arenal. Unser Boden kommt dort aus einem Höhenmodell mit rund 15 bis 30 Metern je Punkt; eine Wand von 100 Metern liegt darin auf drei bis sechs Punkten.
 
 a) **Daten:** Gibt es für die folgenden Orte freie Höhen feiner als 10 Meter oder ein freies vermessenes 3D-Modell? Railay und Ko Phi Phi, Halong-Bucht, El Nido, Rock Islands (Palau), Machu Picchu, Uluru und Kata Tjuta, Guilin mit Yangshuo, Zhangjiajie, Huangshan, Meteora, Sigiriya, Zuckerhut mit Corcovado (Rio), Tafelberg (Kapstadt), Milford Sound, Piton-Berge (St. Lucia), Tsingy (Madagaskar), Wadi Rum, Petra, Kappadokien.
