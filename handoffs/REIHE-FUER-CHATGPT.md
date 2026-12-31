@@ -15,7 +15,7 @@ Diese Datei und `GEMEINSAM.md` änderst du nicht. Du führst nichts zusammen, st
 
 ## Die Reihe
 
-Fuchs, 31.12., 07:48: „Aber maximal 5 aufgsben noch“, 08:51: „Ich gebe weitere 2 Aufgaben an chati frei“. Fertig sind 27, 28, 29, 31 und 25. 30 und 33 sind seit dem Mittag auch fertig. 17:28: „Und eine aufgsben kannst du Chati noch geben“. **Offen ist genau einer: Teil 34.** Teil 32 macht Claude selbst, dafür brauchst du die Zip nicht mehr. Danach ist Schluss.
+Fuchs, 31.12., 07:48: „Aber maximal 5 aufgsben noch“, 08:51: „Ich gebe weitere 2 Aufgaben an chati frei“. Fertig sind 27, 28, 29, 31 und 25. 30 und 33 sind seit dem Mittag auch fertig. 17:28: „Und eine aufgsben kannst du Chati noch geben“. 18:43: „Soll chati machen“ (Teil 35). **Offen sind zwei: zuerst Teil 35, dann Teil 34.** Teil 32 macht Claude selbst, dafür brauchst du die Zip nicht mehr. Danach ist Schluss.
 
 | Teil | Auftrag | Ablage | braucht einen Anhang |
 |---|---|---|---|
@@ -27,4 +27,5 @@ Fuchs, 31.12., 07:48: „Aber maximal 5 aufgsben noch“, 08:51: „Ich gebe wei
 | 30 | [Welche Fehler würden unsere Tests nicht merken?](claude-20261231-AUFGABEN-30-FUER-CHATGPT.md) | `handoffs/chatgpt-TESTLUECKEN-1.md` | nein |
 | 32 | [Häuser und Boden aus der Nähe](claude-20261231-AUFGABEN-32-FUER-CHATGPT.md): **Häuser hat Claude gemacht** ([Bericht](claude-20261231-NAHBILD-1.md)), Boden ist Teil 34, bitte nicht anfangen | – | – |
 | 33 | [Der Blick von weit oben](claude-20261231-AUFGABEN-33-FUER-CHATGPT.md) | `handoffs/chatgpt-FERNSICHT-1.md` | nein |
+| **35** | [Welche Ämter weltweit können wir um Häuserdaten bitten?](claude-20261231-AUFGABE-35-FUER-CHATGPT.md), **zuerst** | `handoffs/chatgpt-AEMTER-1.md` und `.json` | nein |
 | **34** | [Trockener Boden aus der Nähe](claude-20261231-AUFGABE-34-FUER-CHATGPT.md) | `handoffs/chatgpt-BODEN-1.md` | nein |
