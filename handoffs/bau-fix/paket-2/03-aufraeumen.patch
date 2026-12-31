@@ -1,0 +1,171 @@
+diff --git a/.github/scripts/earlier_attempts.py b/.github/scripts/earlier_attempts.py
+index d95def3..03c1391 100644
+--- a/.github/scripts/earlier_attempts.py
++++ b/.github/scripts/earlier_attempts.py
+@@ -188,7 +188,8 @@ def valid_answer(answer, attempt: int, run_id: int | None = None) -> str:
+ 
+ def earlier_failures(attempts: list[tuple[int, dict]]) -> list[dict]:
+     """One entry per job name that did not pass in an earlier attempt, in order of appearance:
+-    {"job", "attempts", "results", "steps", "machinery"}. Copies that a re-run carried over
++    {"job", "attempts", "results", "steps", "machinery"}, also "uploaded" after a failed cleanup
++    of a successful upload. Copies that a re-run carried over
+     (same name, start and end) are counted once, in the attempt that ran them."""
+     seen = set()
+     rows: dict[str, dict] = {}
+@@ -205,6 +206,10 @@ def earlier_failures(attempts: list[tuple[int, dict]]) -> list[dict]:
+                                                          "results": [], "steps": [], "machinery": True})
+             row["attempts"].append(attempt)
+             row["results"].append(job["conclusion"])
++            if "Remove keys" in steps:
++                import upload_mac
++                if upload_mac.uploaded([job]):
++                    row["uploaded"] = True
+             row["steps"] += [s for s in steps if s not in row["steps"]]
+             # No step that did not pass: the job ended outside its steps (no runner, or lost between two).
+             row["machinery"] = row["machinery"] and all(is_machinery(s) for s in steps)
+@@ -228,23 +233,34 @@ def report(rows: list[dict], attempt: int) -> tuple[list[str], str, bool]:
+     for r in rows:
+         what = f"{r['job']}: {'/'.join(r['results'])}" + (f" in {', '.join(r['steps'])}" if r["steps"] else " (no failed step)")
+         when = ", ".join(map(str, r["attempts"]))
+-        if r["machinery"]:
++        if r.get("uploaded"):
++            blocked = True
++            lines.append(command("error", f"Cleanup in attempt {when}", f"{what}. Already uploaded. Do not send this build again."))
++        elif r["machinery"]:
+             lines.append(command("warning", f"Re-run after attempt {when}", f"{what}; machinery, a re-run is allowed"))
+         else:
+             blocked = True
+             lines.append(command("error", f"Red in attempt {when}", f"{what}. A red test is never re-run to green: "
+                                  "fix it and start a new run."))
++
++    def counts_as(row):
++        if row.get("uploaded"):
++            return "already uploaded"
++        return "machinery: re-run allowed" if row["machinery"] else "not machinery: fix it and start a new run"
++
+     cell = lambda text: text.replace("|", "\\|")  # noqa: E731
+     md = [f"### Attempt {attempt} of this run: the earlier attempts", ""]
+     if rows:
+         md += ["| Job | Attempt | Result | Failed steps | Counts as |", "|---|---|---|---|---|"]
+         md += [f"| {cell(r['job'])} | {', '.join(map(str, r['attempts']))} | {'/'.join(r['results'])} | "
+                f"{cell(', '.join(r['steps']) or 'none')} | "
+-               f"{'machinery: re-run allowed' if r['machinery'] else 'not machinery: fix it and start a new run'} |"
++               f"{counts_as(r)} |"
+                for r in rows]
+     else:
+         md.append(f"No job failed in attempts 1 to {attempt - 1}.")
+-    if blocked:
++    if any(r.get("uploaded") for r in rows):
++        md += ["", "**Already uploaded**. Cleanup failed. Check the tag and Apple's answer. Do not send this build again."]
++    elif blocked:
+         md += ["", "**Not uploaded**: an earlier attempt failed outside the machinery (a test, a rule, a build "
+                    "or the archive). A red test is never re-run to green: fix it and start a new run."]
+     return lines, "\n".join(md) + "\n", blocked
+diff --git a/.github/scripts/tests/test_upload_mac.py b/.github/scripts/tests/test_upload_mac.py
+index 0595e3e..3fc7ee7 100644
+--- a/.github/scripts/tests/test_upload_mac.py
++++ b/.github/scripts/tests/test_upload_mac.py
+@@ -284,11 +284,31 @@ class LinuxWayTests(unittest.TestCase):
+         self.assertEqual((result, outputs["attempt"], outputs["mac"], outputs["archive_run"]), ("success", "2", "", "7"))
+         self.assertEqual(ran, ["actions/checkout", "Not uploaded by this run yet", "earlier", "secrets", "source", "download", "unpack", "tool",
+                                "keys", "sign", "Core tests of this app again right before the upload", "UI gate again right before the upload",
+-                               "send", "upload", "Remove keys"])
++                               "send", "upload", "cleanup"])
+         self.assertEqual(self.run_after(result, outputs), ["apple", "tag"])
+         # A build that is not light has its core tests in this run: they are not asked for again, as on the Mac.
+         self.assertNotIn("Core tests of this app again right before the upload", self.play(light=False)[1])
+ 
++    def test_a_failed_cleanup_keeps_the_upload_but_stays_red(self):
++        result, ran, outputs = self.play(red=("Remove keys",))
++        self.assertEqual((result, outputs["attempt"], outputs["mac"], ran.count("send")), ("failure", "2", "", 1))
++        self.assertEqual(self.run_after(result, outputs), ["apple", "tag"])
++        self.assertEqual(self.run_after(result, dict(outputs, cleanup="success")), [])
++        for step in ("earlier", "UI gate again right before the upload", "send", "upload"):
++            with self.subTest(step=step):
++                result, _, outputs = self.play(red=(step, "Remove keys"))
++                self.assertEqual((result, outputs["attempt"], self.run_after(result, outputs)), ("failure", "", []))
++
++    def test_earlier_attempts_keep_the_upload_and_block_after_failed_cleanup(self):
++        job = {"name": upload_mac.LINUX, "conclusion": "failure", "steps": [
++            {"name": upload_mac.UPLOAD_STEP, "conclusion": "success"}, {"name": "Remove keys", "conclusion": "failure"}]}
++        rows = earlier_attempts.earlier_failures([(1, {"jobs": [job]})])
++        lines, summary, blocked = earlier_attempts.report(rows, 2)
++        self.assertTrue(blocked)
++        self.assertIn("Remove keys", lines[0])
++        self.assertNotIn("**Not uploaded**", summary)
++        self.assertIn("**Already uploaded**", summary)
++
+     def test_a_mac_takes_over(self):
+         """No archive, no secret, anything broken before the upload, or Apple refused it before the last step."""
+         for case in ({"found": "false"}, {"found": ""}, {"secrets": False}, {"sends": "mac=true"}, *({"red": (step,)} for step in self.HANDS_OVER)):
+@@ -305,7 +325,7 @@ class LinuxWayTests(unittest.TestCase):
+             with self.subTest(case):
+                 result, ran, outputs = self.play(**{**case, "red": (*case.get("red", ()), "mac")})
+                 self.assertEqual((result, outputs["attempt"], outputs["mac"]), ("failure", "", ""))
+-                self.assertEqual((ran[-1], self.run_after(result, outputs)), ("Remove keys", []))
++                self.assertEqual((ran[-1], self.run_after(result, outputs)), ("cleanup", []))
+         self.assertTrue(earlier_attempts.is_machinery("Upload handed to a Mac"))
+         step = dict(self.steps())["Upload handed to a Mac"]
+         for kind, code in (("app-extension", 1), ("bundle.unit-test", 0)):
+@@ -333,7 +353,7 @@ class LinuxWayTests(unittest.TestCase):
+                 result, ran, outputs = self.play(red=(step,))
+                 self.assertEqual((result, outputs["attempt"], outputs["mac"]), ("failure", "", ""))
+                 self.assertNotIn("upload", ran)
+-                self.assertEqual(ran[-1], "Remove keys")
++                self.assertEqual(ran[-1], "cleanup")
+                 self.assertEqual(self.run_after(result, outputs), [])
+         self.assertEqual(self.run_after("cancelled", {"attempt": "", "mac": ""}), [])
+         # The step after the upload has no question in it that could go wrong once the build is at Apple.
+diff --git a/.github/workflows/testflight.yml b/.github/workflows/testflight.yml
+index 86faddb..6289e99 100644
+--- a/.github/workflows/testflight.yml
++++ b/.github/workflows/testflight.yml
+@@ -890,6 +890,8 @@ jobs:
+       # As in the job release: set only by the job that uploaded.
+       attempt: ${{ steps.upload.outcome == 'success' && github.run_attempt || '' }}
+       earlier: ${{ steps.earlier.outputs.text }}
++      # A cleanup error stays red. The successful upload still needs its tag and Apple's verdict.
++      cleanup: ${{ steps.cleanup.outcome }}
+       archive_run: ${{ steps.source.outputs.run }}
+       mac: ${{ steps.mac.outputs.mac }}
+     # Every step that may hand over to the Mac has continue-on-error, and the next one asks for its success. The steps without it stop
+@@ -1078,6 +1080,7 @@ jobs:
+           echo "::warning title=Upload from Linux::not this time (${failed:-no archive or no secret, see above}): a Mac builds and uploads this build"
+           echo "mac=true" >> "$GITHUB_OUTPUT"
+       - name: Remove keys
++        id: cleanup
+         if: always()
+         run: rm -rf "$RUNNER_TEMP/keys" "$RUNNER_TEMP/tree" "$RUNNER_TEMP/Albumist.ipa"
+ 
+@@ -1468,7 +1471,8 @@ jobs:
+     name: Apple's answer to the build
+     needs: [check, ui-gate, release-linux, release, release-again]
+     if: >-
+-      ${{ !cancelled() && ((needs.release-linux.result == 'success' && needs.release-linux.outputs.attempt != '')
++      ${{ !cancelled() && ((needs.release-linux.outputs.attempt != '' && (needs.release-linux.result == 'success'
++      || (needs.release-linux.result == 'failure' && needs.release-linux.outputs.cleanup == 'failure')))
+       || (needs.release.result == 'success' && needs.release.outputs.attempt != '')
+       || (needs.release-again.result == 'success' && needs.release-again.outputs.attempt != '')) }}
+     environment: testflight-upload
+@@ -1536,7 +1540,8 @@ jobs:
+     # cancelled after the upload. A209: green and with its attempt is the Mac that uploaded; the other one had nothing to do
+     # (green without an attempt), never came (cancelled) or was not asked for (skipped).
+     if: >-
+-      ${{ always() && ((needs.release-linux.result == 'success' && needs.release-linux.outputs.attempt != '')
++      ${{ always() && ((needs.release-linux.outputs.attempt != '' && (needs.release-linux.result == 'success'
++      || (needs.release-linux.result == 'failure' && needs.release-linux.outputs.cleanup == 'failure')))
+       || (needs.release.result == 'success' && needs.release.outputs.attempt != '')
+       || (needs.release-again.result == 'success' && needs.release-again.outputs.attempt != '')) }}
+     runs-on: ubuntu-24.04
+diff --git a/docs/TESTFLIGHT.md b/docs/TESTFLIGHT.md
+index df35334..433eaa9 100644
+--- a/docs/TESTFLIGHT.md
++++ b/docs/TESTFLIGHT.md
+@@ -2061,6 +2061,7 @@ bis zum Hochladen dauerte das in der Mitte 108 Minuten, gerechnet sind es jetzt
+ | Ausgang von `release-linux` | Was folgt |
+ |---|---|
+ | hochgeladen | Markierung und Apples Antwort; kein Mac wird angefragt |
++| Hochladen bestätigt, danach scheitert „Remove keys“ | Der Job bleibt rot. Markierung und Apples Antwort folgen trotzdem. Kein zweiter Versand. |
+ | kein Archiv, ein Geheimnis fehlt, etwas geht vor dem Hochladen schief, oder Apple nimmt die Datei nicht an und hat sicher nichts davon | grün mit gelber Warnung, ein Mac baut und lädt hoch wie bisher (`release`, `release-more`, `release-again`) |
+ | ein Tor ist rot, der Build sendet seinen Bericht und die App hat nicht genau einen internen Tester (E30-162; dann die Gruppen in App Store Connect ändern und „Re-run failed jobs“), Apple hat den Build abgelehnt, oder es ist offen, ob Apple ihn hat | rot, kein Upload, auch nicht über den Mac: Dieselbe Nummer geht nie zweimal hoch |
+ 

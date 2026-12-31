@@ -1,0 +1,153 @@
+diff --git a/.github/scripts/mac_keep.py b/.github/scripts/mac_keep.py
+index 960e7a3..b595448 100644
+--- a/.github/scripts/mac_keep.py
++++ b/.github/scripts/mac_keep.py
+@@ -166,10 +166,25 @@ def ask(what: str, names: set[str]) -> dict:
+     return {"go": "true", "group": left[0]["group"], "entry": json.dumps(left[0], separators=(",", ":"))}
+ 
+ 
++def took_archive(job: dict) -> bool:
++    return any(step.get("name") == TAKES_ARCHIVE and step.get("conclusion") == "success" for step in job.get("steps") or [])
++
++
++def can_resume_archive(jobs: list[dict]) -> bool:
++    """Only the last active Mac can inherit a marker. Its previous owner must have ended, even across attempts."""
++    macs = [j for j in jobs if base(j) in MACS.values()]
++    active = [j for j in macs if j.get("status") not in ("completed", "queued", "waiting")]
++    if len(active) != 1 or base(active[0]) != MACS[os.environ["GITHUB_JOB"]]:
++        return False
++    if active[0].get("status") != "in_progress" or active[0].get("run_attempt") != attempt():
++        return False
++    return any(j.get("status") == "completed" and took_archive(j) for j in macs)
++
++
+ def archive(names: set[str], jobs, there) -> dict:
+     """The outputs of `archive`: whether this Mac builds the app's archive now. Not while a group is open, when one has ended
+     without a result (the run is restarted: nothing may hold it), when another Mac of this run has the archive, or when there is one
+-    of this app already. `jobs`: the jobs of this attempt; `there`: whether an artifact of that name is kept (archive_source.py)."""
++    of this app already. `jobs`: all attempts of this run; `there`: whether an artifact of that name is kept (archive_source.py)."""
+     import archive_source  # it reads this module
+ 
+     key = archive_source.key()
+@@ -180,10 +195,14 @@ def archive(names: set[str], jobs, there) -> dict:
+         why = "a group is still open"
+     elif missing and not any(j.get("status") == "in_progress" for j in others):
+         why = f"no result of {' '.join(missing)}"
+-    elif names & {archive_source.BEGUN + key, archive_source.ARCHIVE + key}:
++    elif archive_source.ARCHIVE + key in names:
++        why = "another Mac of this run has it"
++    elif archive_source.BEGUN + key in names and (missing or not can_resume_archive(jobs())):
+         why = "another Mac of this run has it"
+     elif there(archive_source.ARCHIVE + key):
+         why = "there is one of this app"
++    elif archive_source.BEGUN + key in names:
++        return {"go": "true", "key": key, "commit": commit, "resume": "true"}
+     else:
+         return {"go": "true", "key": key, "commit": commit}
+     print(f"MAC_KEEP no archive here: {why}", flush=True)
+@@ -198,8 +217,7 @@ def left_a_result(names: set[str], group: str) -> bool:
+ 
+ def still_tests(job: dict) -> bool:
+     """Whether a Mac, or the job that asks for one, can still bring a result: not once it has begun with the archive, its last work."""
+-    return job.get("status") != "completed" and not any(
+-        step.get("name") == TAKES_ARCHIVE and step.get("conclusion") == "success" for step in job.get("steps") or [])
++    return job.get("status") != "completed" and not took_archive(job)
+ 
+ 
+ def settled(read_names, read_jobs, sleep=time.sleep, clock=time.monotonic) -> str:
+@@ -514,7 +532,7 @@ def main(argv: list[str] | None = None) -> int:
+     if args.command == "archive":
+         import archive_source  # it reads this module
+ 
+-        output(**archive(again(artifacts), lambda: again(wait_build.attempt_jobs),
++        output(**archive(again(artifacts), lambda: ui_evidence.job_list(ui_evidence.api, {"id": os.environ["GITHUB_RUN_ID"]}),
+                          lambda name: archive_source.kept(name, lambda path: again(lambda: read(path)))))
+         return 0
+     if args.command == "settled":
+diff --git a/.github/scripts/tests/test_mac_keep.py b/.github/scripts/tests/test_mac_keep.py
+index f451efc..1764b14 100644
+--- a/.github/scripts/tests/test_mac_keep.py
++++ b/.github/scripts/tests/test_mac_keep.py
+@@ -549,6 +549,24 @@ class ArchiveTests(Case):
+         self.assertFalse(self.asked({"ui-result-full-attempt-1", "ui-take-small-attempt-1"}))
+         self.assertIn("no result of small", self.said)
+ 
++    def test_the_last_mac_can_take_over_an_abandoned_archive(self):
++        names = self.DONE | {"archive-begun-" + self.APP}
++        owner = {"name": "UI Mac 2", "run_attempt": 1, "status": "completed", "steps": [
++            {"name": "Take the archive", "conclusion": "success"}, {"name": "Upload the archive", "conclusion": "failure"}]}
++        for number in (1, 2):
++            me = {"name": "UI Mac 1", "run_attempt": number, "status": "in_progress"}
++            with self.subTest(attempt=number), mock.patch.dict(os.environ, GITHUB_RUN_ATTEMPT=str(number)), \
++                    mock.patch("archive_source.key", return_value=self.APP), mock.patch("subprocess.run", return_value=mock.Mock(stdout="c" * 40)):
++                def ask(*jobs, kept=False):
++                    return self.quiet(mac_keep.archive, names, lambda: list(jobs), lambda _: kept)[0]
++
++                self.assertEqual(ask(owner, me), {"go": "true", "key": self.APP, "commit": "c" * 40, "resume": "true"})
++                self.assertEqual(ask(owner, me, kept=True), {"go": "false"})
++                self.assertEqual(ask(dict(owner, status="in_progress"), me), {"go": "false"})
++                self.assertEqual(ask(owner, me, dict(me, name="UI Mac 1 (asked for once more)")), {"go": "false"})
++                self.assertEqual(ask(me), {"go": "false"})
++                self.assertEqual(ask(owner), {"go": "false"})
++
+     def test_one_archive_of_an_app_is_enough(self):
+         for name in ("archive-begun-", "unsigned-app-"):
+             self.assertFalse(self.asked(self.DONE | {name + self.APP}))
+@@ -931,6 +949,16 @@ class WorkflowTests(unittest.TestCase):
+             ctx["github"]["event"]["pull_request"]["head"] = {"repo": {"fork": fork}}
+             self.assertEqual(tw.gh_expr(expr, dict(ctx, steps={"plan": {"outputs": {"keep": "true"}}})), keep)
+ 
++    def test_an_abandoned_archive_reuses_the_existing_start_marker(self):
++        steps = self.steps["mac-1"]
++        for go, resume, taken, upload, build in (("true", "true", "skipped", False, True), ("true", "", "success", True, True),
++                                                ("true", "", "failure", True, False), ("false", "", "skipped", False, False)):
++            ctx = {"steps": {"ask_archive": {"outcome": "success", "outputs": {"go": go, "resume": resume}},
++                             "take_archive": {"outcome": taken}}}
++            for step, expected in (("Take the archive", upload), ("XcodeGen for the archive", build)):
++                expr = steps[step]["if"].replace("${{", "").replace("}}", "").strip()
++                self.assertEqual(tw.gh_expr(expr, ctx), expected, (go, resume, taken, step))
++
+     def test_the_token_is_there_only_where_github_is_asked(self):
+         self.assertNotIn("GH_TOKEN", self.jobs["mac-1"]["env"])
+         asks = {name for name, step in self.steps["mac-1"].items() if "GH_TOKEN" in step.get("env", {})}
+diff --git a/.github/workflows/ui.yml b/.github/workflows/ui.yml
+index bd4f1b0..23eed5e 100644
+--- a/.github/workflows/ui.yml
++++ b/.github/workflows/ui.yml
+@@ -1762,10 +1762,9 @@ jobs:
+           GH_TOKEN: ${{ github.token }}
+         run: python3 .github/scripts/mac_keep.py archive
+       - name: Take the archive
+-        # Tells the other Mac, and a build that starts meanwhile and then waits for it (archive_source.py). With the name taken
+-        # already the other Mac has it.
++        # An abandoned marker still tells TestFlight to wait. Never delete or upload it a second time.
+         id: take_archive
+-        if: ${{ steps.ask_archive.outputs.go == 'true' }}
++        if: ${{ steps.ask_archive.outputs.go == 'true' && steps.ask_archive.outputs.resume != 'true' }}
+         continue-on-error: true
+         timeout-minutes: 5
+         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+@@ -1777,7 +1776,9 @@ jobs:
+       - name: XcodeGen for the archive
+         # The Mac that made the UI build has it.
+         id: xcodegen_archive
+-        if: ${{ steps.take_archive.outcome == 'success' }}
++        if: >-
++          ${{ steps.take_archive.outcome == 'success' || (steps.ask_archive.outcome == 'success'
++          && steps.ask_archive.outputs.go == 'true' && steps.ask_archive.outputs.resume == 'true') }}
+         continue-on-error: true
+         timeout-minutes: 10
+         run: command -v xcodegen || python3 .github/scripts/toolchain.py xcodegen
+diff --git a/docs/TESTFLIGHT.md b/docs/TESTFLIGHT.md
+index d7802da..3f9fec2 100644
+--- a/docs/TESTFLIGHT.md
++++ b/docs/TESTFLIGHT.md
+@@ -2047,6 +2047,8 @@ bis zum Hochladen dauerte das in der Mitte 108 Minuten, gerechnet sind es jetzt
+    Mac-Weg). Es liegt 7 Tage als Artefakt `unsigned-app-<Fingerabdruck der App>-<Bau-Skripte>` bereit. Das Urteil wartet nicht darauf, und ein Fehler dabei färbt
+    nichts rot. Gibt es für diese App schon eins, baut niemand ein zweites. Scheitert `xcrun symbols` oder fehlt eine nicht leere
+    `.symbols`-Datei, gibt der Mac kein Archiv weiter. So bleibt der Neubau möglich. Der Vergleich mit Apples letztem Build gilt weiterhin.
++   Hat der erste Mac die Startmarke hinterlassen und ist sein Job ohne Archiv zu Ende, darf der letzte aktive Mac
++   desselben Laufs nach allen Gruppenergebnissen übernehmen. Er verwendet die vorhandene Startmarke weiter.
+ 2. **Suchen** (`testflight.yml`, Job `release-linux`; `archive_source.py`): Es zählt nur ein Archiv mit genau dem Fingerabdruck der App in `main`, für den
+    das UI-Tor eben grüne Gruppen verlangt hat, aus einem Lauf von `ui.yml` für einen Pull Request dieses Repositorys, und nur, wenn Git bestätigt, dass
+    der getestete Commit genau diese App enthält und sein Archiv mit denselben Bau-Skripten entstand wie in `main` (`RECIPE`). Baut ein Mac es noch,

@@ -1,0 +1,199 @@
+diff --git a/.github/scripts/linux_upload.py b/.github/scripts/linux_upload.py
+index 122218f..a03aa5b 100644
+--- a/.github/scripts/linux_upload.py
++++ b/.github/scripts/linux_upload.py
+@@ -8,7 +8,8 @@ testflight.yml, jobs release-linux and apple, for the builds only the owner gets
+                              the Info.plist, profile in, signed with rcodesign, read again by ios_signature.py, compared with
+                              what Apple read in the newest build it accepted
+   send IPA                   to App Store Connect. sent=true once Apple says that it has the file; mac=true when Apple certainly has
+-                             nothing of it, so that the Mac way may build; red when that is not known, or when Apple refused it
++                             nothing of it, so that the Mac way may build; red when that is not known, or when Apple refused it.
++                             recovered=true when an earlier attempt already sent it
+   arrived                    waits until Apple has taken the upload of this number, from Linux or from Xcode; red with Apple's
+                              reasons when it refused it (Build 123, 25.12.2026: a green upload job, and no build, Z579)
+   accepted                   waits until the build is VALID; with --internal it must be for internal testers only. Warns when
+@@ -1048,7 +1049,7 @@ def send(ipa: str, number: str) -> None:
+     at_apple = [version for version, state, _ in listed if state in AT_APPLE] + [b["version"] for b in builds(app)]
+     if number in at_apple:
+         summary(f"::warning title=Upload from Linux::Apple has build {number} from an earlier attempt of this run: not sent again")
+-        give(sent="true")
++        give(recovered="true", sent="true")
+         return
+     if newer := [version for version in at_apple if WHOLE.fullmatch(version) and int(version) > int(number)]:
+         raise There(f"Apple has build {newer[0]} already, a newer one: nothing was sent")
+diff --git a/.github/scripts/tests/test_linux_upload.py b/.github/scripts/tests/test_linux_upload.py
+index 005d9d6..1d43706 100644
+--- a/.github/scripts/tests/test_linux_upload.py
++++ b/.github/scripts/tests/test_linux_upload.py
+@@ -1155,9 +1155,10 @@ class BuildTests(AppleCase):
+ 
+     def test_a_number_apple_has_already_is_never_sent(self):
+         """The number is this run's own. What Apple has of it came from an earlier attempt: tagged and asked after, never sent again."""
++        found = "recovered=true\nsent=true\n"
+         for uploads, builds, code, said in (
+-                ([("121", "PROCESSING")], [], 0, "sent=true\n"), ([("121", "COMPLETE")], [], 0, "sent=true\n"), ([], ["121"], 0, "sent=true\n"),
+-                ([("121", "FAILED"), ("121", "COMPLETE")], [], 0, "sent=true\n"),
++                ([("121", "PROCESSING")], [], 0, found), ([("121", "COMPLETE")], [], 0, found), ([], ["121"], 0, found),
++                ([("121", "FAILED"), ("121", "COMPLETE")], [], 0, found),
+                 # Red, not handed over: a Mac would send the same app with the same number.
+                 ([("121", "FAILED")], [], 1, ""), ([("121", "FAILED"), ("121", "AWAITING_UPLOAD")], [], 1, ""),
+                 ([("122", "PROCESSING")], [], 1, ""), ([], ["122"], 1, "")):
+@@ -1172,6 +1173,19 @@ class BuildTests(AppleCase):
+         self.apple.builds = [self.apple.build("120.1"), self.apple.build("120")]
+         self.assertEqual(self.send()[:2], (0, "sent=true\n"))
+ 
++    def test_after_a_lost_answer_send_marks_the_earlier_upload(self):
++        self.apple.states = [{"state": "AWAITING_UPLOAD"}]
++        with mock.patch.object(linux, "deliver", wraps=linux.deliver) as deliver:
++            code, wrote, log = self.send("141")
++            self.assertEqual((code, wrote), (1, ""))
++            self.assertIn("no final answer from Apple", log)
++            self.apple.calls.clear()
++            self.apple.uploads = [("141", "COMPLETE")]
++            self.apple.builds.insert(0, self.apple.build("141"))
++            code, wrote, log = self.send("141")
++            self.assertEqual((code, self.writes(), deliver.call_count), (0, [], 1), log)
++            self.assertEqual(wrote, "recovered=true\nsent=true\n")
++
+     def test_an_upload_an_earlier_attempt_left_open(self):
+         """Attempt 1 got no answer to its last step. Attempt 2 takes that upload away first, else it is red: nobody may guess."""
+         self.apple.uploads, self.apple.states = [("121", "AWAITING_UPLOAD")], [{"state": "PROCESSING"}]
+diff --git a/.github/scripts/tests/test_upload_mac.py b/.github/scripts/tests/test_upload_mac.py
+index 3fc7ee7..a7989ba 100644
+--- a/.github/scripts/tests/test_upload_mac.py
++++ b/.github/scripts/tests/test_upload_mac.py
+@@ -206,7 +206,7 @@ class LinuxWayTests(unittest.TestCase):
+         """The job's steps as GitHub runs them: (result, steps that ran, outputs). `red`: ids or names of steps that fail."""
+         steps, ran, failed, outputs = {}, [], False, {}
+         given = {"secrets": {"there": str(secrets).lower()}, "source": {"found": found, "run": "7", "name": "n", "commit": "c"} if found else {},
+-                 "send": dict([sends.split("=")]) if sends else {}, "mac": {"mac": "true"}}
++                 "send": dict(line.split("=", 1) for line in (sends or "").splitlines()), "mac": {"mac": "true"}}
+         context = {"steps": steps, "github": {"run_attempt": "2"},
+                    "needs": {"check": {"outputs": {"light": "true" if light else "", "core_green": core}}}}
+         for name, step in self.steps():
+@@ -309,6 +309,37 @@ class LinuxWayTests(unittest.TestCase):
+         self.assertNotIn("**Not uploaded**", summary)
+         self.assertIn("**Already uploaded**", summary)
+ 
++    def test_the_tag_and_summary_distinguish_a_recovered_upload(self):
++        upload = dict(self.steps())[upload_mac.UPLOAD_STEP]
++        tag = JOBS["tag"]["steps"][0]
++        stub = 'gh() { case "$*" in *git/ref/tags/*) return 1 ;; *) echo "gh $*" ;; esac; }\n'
++        for recovered in (True, False):
++            with self.subTest(recovered=recovered), tempfile.TemporaryDirectory() as folder:
++                sends = ("recovered=true\n" if recovered else "") + "sent=true"
++                result, _, outputs = self.play(sends=sends)
++                self.assertEqual(self.run_after(result, outputs), ["apple", "tag"])
++                context = {"steps": {"source": {"outputs": {"run": "7"}},
++                                     "send": {"outputs": dict(line.split("=") for line in sends.splitlines())}},
++                           "needs": {"release-linux": {"outputs": outputs}}}
++                for step in (upload, tag):
++                    with self.subTest(step=step["name"]):
++                        path = os.path.join(folder, step["name"])
++                        env = {"PATH": os.environ["PATH"], "GITHUB_RUN_NUMBER": "141", "GITHUB_RUN_ID": "10", "GITHUB_SHA": "a" * 40,
++                               "GITHUB_RUN_ATTEMPT": "3" if step == tag else "2", "GITHUB_STEP_SUMMARY": path, "GATE": "small", "TAG": "build-141"}
++                        for key, value in step["env"].items():
++                            if key in ("ATTEMPT", "ARCHIVE_RUN", "RECOVERED"):
++                                env[key] = gh_expr(value[4:-3], context) or ""
++                        subprocess.run(["bash", "-eo", "pipefail", "-c", stub + step["run"]], env=env, check=True, capture_output=True)
++                        message = read(path)
++                        if recovered:
++                            self.assertIn("sent earlier, confirmed in attempt 2", message)
++                            self.assertNotIn("archive of", message)
++                            self.assertNotIn("uploaded on Linux", message)
++                            self.assertNotIn("uploaded from Linux", message)
++                        else:
++                            self.assertIn("archive of", message)
++                            self.assertNotIn("sent earlier", message)
++
+     def test_a_mac_takes_over(self):
+         """No archive, no secret, anything broken before the upload, or Apple refused it before the last step."""
+         for case in ({"found": "false"}, {"found": ""}, {"secrets": False}, {"sends": "mac=true"}, *({"red": (step,)} for step in self.HANDS_OVER)):
+@@ -365,10 +396,11 @@ class LinuxWayTests(unittest.TestCase):
+         """send() ends green only after it has written sent=true or mac=true: read from its own lines."""
+         with open(os.path.join(ROOT, ".github", "scripts", "linux_upload.py"), encoding="utf-8") as f:
+             send = f.read().split("def send(", 1)[1].split("\ndef ", 1)[0]
+-        self.assertEqual(re.findall(r"give\((\w+)=\"true\"\)", send), ["sent", "mac", "sent"])
++        recovered = 'give(recovered="true", sent="true")'
++        self.assertEqual(re.findall(r"give\(.*?\)", send), [recovered, 'give(mac="true")', 'give(sent="true")'])
+         self.assertEqual(send.count("return\n"), 2)
+-        for way in ("sent", "mac"):
+-            self.assertRegex(send, r'give\(%s="true"\)\n        return\n' % way)
++        for word in (recovered, 'give(mac="true")'):
++            self.assertIn(word + "\n        return\n", send)
+ 
+     def test_which_steps_may_fail_and_how_the_keys_are_held(self):
+         steps = self.steps()
+diff --git a/.github/workflows/testflight.yml b/.github/workflows/testflight.yml
+index 6289e99..a930e21 100644
+--- a/.github/workflows/testflight.yml
++++ b/.github/workflows/testflight.yml
+@@ -887,12 +887,13 @@ jobs:
+       actions: read
+       checks: read
+     outputs:
+-      # As in the job release: set only by the job that uploaded.
++      # On recovery this is the attempt that confirmed receipt. Its archive was never sent.
+       attempt: ${{ steps.upload.outcome == 'success' && github.run_attempt || '' }}
+       earlier: ${{ steps.earlier.outputs.text }}
+       # A cleanup error stays red. The successful upload still needs its tag and Apple's verdict.
+       cleanup: ${{ steps.cleanup.outcome }}
+-      archive_run: ${{ steps.source.outputs.run }}
++      recovered: ${{ steps.send.outputs.recovered }}
++      archive_run: ${{ steps.send.outputs.recovered != 'true' && steps.source.outputs.run || '' }}
+       mac: ${{ steps.mac.outputs.mac }}
+     # Every step that may hand over to the Mac has continue-on-error, and the next one asks for its success. The steps without it stop
+     # the build. The names "Upload ..." and "Download ...": machinery for earlier_attempts.py, no test.
+@@ -1064,9 +1065,15 @@ jobs:
+         if: ${{ steps.send.outputs.sent == 'true' }}
+         env:
+           ARCHIVE_RUN: ${{ steps.source.outputs.run }}
++          RECOVERED: ${{ steps.send.outputs.recovered }}
+         run: |
+-          echo "TESTFLIGHT_BUILD $GITHUB_RUN_NUMBER uploaded from Linux (archive of run $ARCHIVE_RUN); Apple's answer: the job after this one."
+-          echo "### TestFlight build $GITHUB_RUN_NUMBER uploaded (${GITHUB_SHA:0:7}), from Linux, archive of run $ARCHIVE_RUN" >> "$GITHUB_STEP_SUMMARY"
++          if [ "$RECOVERED" = true ]; then
++            source="sent earlier, confirmed in attempt $GITHUB_RUN_ATTEMPT"
++          else
++            source="uploaded from Linux (archive of run $ARCHIVE_RUN)"
++          fi
++          echo "TESTFLIGHT_BUILD $GITHUB_RUN_NUMBER $source; Apple's answer: the job after this one."
++          echo "### TestFlight build $GITHUB_RUN_NUMBER $source (${GITHUB_SHA:0:7})" >> "$GITHUB_STEP_SUMMARY"
+       - name: Upload handed to a Mac
+         # Only when no step above was red: every gate holds, and Apple has nothing of this build. An app with an extension goes up from
+         # Linux only (E30-181): then it ends here, red and with the cause above, instead of a Mac that builds it and refuses it.
+@@ -1553,8 +1560,8 @@ jobs:
+         env:
+           GH_TOKEN: ${{ github.token }}
+           TAG: build-${{ github.run_number }}
+-          # The attempt whose upload job uploaded (a re-run of this job alone keeps it) and,
+-          # from attempt 2 on, what failed before it (earlier_attempts.py).
++          # A re-run of the tag keeps the attempt that uploaded or confirmed receipt, and what failed before it.
++          RECOVERED: ${{ needs.release-linux.outputs.recovered }}
+           ATTEMPT: ${{ needs.release-linux.outputs.attempt || needs.release.outputs.attempt || needs.release-again.outputs.attempt }}
+           EARLIER: ${{ needs.release-linux.outputs.earlier || needs.release.outputs.earlier || needs.release-again.outputs.earlier }}
+           # The run whose Mac built the archive that Linux signed; empty when the upload's own Mac built it.
+@@ -1568,7 +1575,9 @@ jobs:
+           OWNER_WORD: ${{ needs.check.outputs.owner_word }}
+           ACCEPTED: ${{ needs.ui-gate.outputs.accepted }}
+         run: |
+-          about="TestFlight build $GITHUB_RUN_NUMBER of $GITHUB_SHA (run $GITHUB_RUN_ID, attempt ${ATTEMPT:-$GITHUB_RUN_ATTEMPT}${ARCHIVE_RUN:+; signed and uploaded on Linux, archive of UI run $ARCHIVE_RUN}${EARLIER:+; $EARLIER}${UI_GATE:+; $UI_GATE})"
++          source="attempt ${ATTEMPT:-$GITHUB_RUN_ATTEMPT}${ARCHIVE_RUN:+; signed and uploaded on Linux, archive of UI run $ARCHIVE_RUN}"
++          if [ "$RECOVERED" = true ]; then source="sent earlier, confirmed in attempt $ATTEMPT"; fi
++          about="TestFlight build $GITHUB_RUN_NUMBER of $GITHUB_SHA (run $GITHUB_RUN_ID, $source${EARLIER:+; $EARLIER}${UI_GATE:+; $UI_GATE})"
+           if [ "$GATE" = small ]; then
+             message="$about: small gate (daily build for the owner, not for testers): CI, the UI groups of the small gate and the stress pass green"
+             if [ "$LIGHT" = true ]; then
+diff --git a/docs/TESTFLIGHT.md b/docs/TESTFLIGHT.md
+index 433eaa9..f74ab58 100644
+--- a/docs/TESTFLIGHT.md
++++ b/docs/TESTFLIGHT.md
+@@ -2085,6 +2085,8 @@ bis zum Hochladen dauerte das in der Mitte 108 Minuten, gerechnet sind es jetzt
+   Hintergrund“, unten).
+ - **Nach einem offenen Ausgang** ist „Re-run failed jobs“ erlaubt: `send` fragt Apple zuerst nach der eigenen Nummer. Ist der Build da, geht nichts
+   noch einmal hinaus, und Markierung und Apples Antwort folgen; ein liegen gebliebener Upload wird erst entfernt; klappt das nicht sicher, bleibt es rot.
++  Finden wir die Nummer schon bei Apple, nennen Tag und Zusammenfassung den Versuch, der den Eingang bestätigt hat.
++  Wann genau der Versand war und welches Archiv er benutzt hat, bleibt dann offen. Apples Entscheidung über den Build folgt gesondert.
+   Ein Mac lädt in so einem Lauf nichts hoch (`upload_mac.py mine`). Hat Apple den Build abgelehnt, hilft nur ein neuer Lauf mit behobener Ursache.
+ - **Pull Requests aus fremden Konten, Doku-PRs und Dependabot:** Sie gehen im vollen Lauf den alten Weg oder brauchen keinen Mac, also entsteht kein Archiv;
+   ein Build danach geht über den Mac.

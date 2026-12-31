@@ -1,0 +1,558 @@
+diff --git a/.github/scripts/mac_keep.py b/.github/scripts/mac_keep.py
+index b595448..8ef7deb 100644
+--- a/.github/scripts/mac_keep.py
++++ b/.github/scripts/mac_keep.py
+@@ -9,8 +9,8 @@ mac-2, one when a single group runs), and each does whatever is still to do: who
+ group after the other. One Mac is enough for everything. As long as a Mac is missing it is asked for again, between
+ GitHub's looks for the older requests (ROUNDS, `more`; A248, attempt 1 only); after that ui-requeue.yml restarts the run, as every other.
+ 
+-Never the same work twice: a Mac takes a piece of work by uploading the artifact ui-take-<work>-attempt-<n>. GitHub keeps an
+-artifact's name once per run and refuses the second upload, so exactly one Mac has it, also when both ask in the same second.
++Only mac-results on Linux assigns work, once per attempt. It names the builder, then the owner of each group when a helper
++has come or the build is there. ui-take records the assignment for lost Macs. Its name is not a lock.
+ 
+ The result of a group is a job of its own as before, with its fingerprints in the name (ui.yml, job kept, on Linux): its step
+ "Run UI tests" prints what the Mac's tests printed and ends as they ended (`replay`), so ui_evidence.py reads a green, a red
+@@ -32,6 +32,7 @@ is red when one is missing, so that "Re-run failed jobs" and ui-requeue.yml star
+   mac_keep.py products           on the Mac: waits for the build of the other Mac
+   mac_keep.py sim [--early]      on the Mac: a fresh simulator for the group in $ENTRY; --early only starts it
+   mac_keep.py archive            on the Mac, at its end: outputs go (whether it builds the archive), app and commit
++  mac_keep.py assign build|groups  on Linux: names the owners in one artifact per phase and attempt
+   mac_keep.py settled            on Linux: waits until the groups have left their results
+   mac_keep.py results DIR        on Linux: outputs matrix and count, the plan's entries whose tests ran; red when a group of the
+                                  plan has no finished result
+@@ -156,14 +157,65 @@ def open_groups(names: set[str], number: int) -> list[dict]:
+                    and f"{TAKE}{e['group']}-attempt-{number}" not in names), key=lambda e: -float(e.get("budget_min") or 0))
+ 
+ 
++def prefix(phase: str) -> str:
++    return f"ui-grant-{attempt()}-{phase}-"
++
++
++def grant(phase: str, names: set[str], jobs: list[dict], builder: str = "") -> str | None:
++    """One writer on Linux. Fix the slots in plan order, even when some results are there already."""
++    active = {base(j) for j in jobs if j.get("status") == "in_progress" and j.get("run_attempt") == attempt()
++              and any(s.get("name") == "What is still to do" and (s.get("status") == "in_progress" or s.get("conclusion") == "success")
++                      for s in j.get("steps") or [])}
++    ready = [key for key, name in MACS.items() if name in active]
++    if not ready:
++        return None
++    if phase == "build":
++        return prefix(phase) + ready[0]
++    helper = next((job for job in ready if job != builder), None)
++    if builder not in MACS or (not helper and PRODUCTS not in names):
++        return None
++    available = [helper or builder, builder if builder in ready else helper]
++    owners = []
++    left = open_groups(names, attempt())
++    for entry in open_groups(set(), attempt()):
++        owners.append(available.pop(0) if entry in left else "none")
++    return prefix(phase) + "_".join(owners)
++
++
++def owners_of(phase: str, names: set[str]) -> list[str]:
++    head = prefix(phase)
++    orders = [n[len(head):].split("_") for n in names if n.startswith(head)]
++    count = 1 if phase == "build" else len(entries())
++    if len(orders) != 1 or len(orders[0]) != count or any(owner not in MACS and owner != "none" for owner in orders[0]):
++        return []
++    return orders[0]
++
++
+ def ask(what: str, names: set[str]) -> dict:
+-    """The outputs of `ask`: whether there is work to take, and which."""
++    """One current assignment is necessary. A changing view of open groups must never shift a Mac to another slot."""
++    build = what == "build"
++    owners = owners_of("build" if build else "groups", names)
++    me = os.environ["GITHUB_JOB"]
+     left = open_groups(names, attempt())
+-    if not left:
++    if not left or me not in MACS:
++        return {"go": "false"}
++    if build:
++        mine = owners == [me] and not names & {PRODUCTS, f"{TAKE}build-attempt-{attempt()}"}
++        return {"go": "true" if mine else "false"}
++    plan = open_groups(set(), attempt())
++    mine = [entry for entry, owner in zip(plan, owners) if owner == me]
++    if len(mine) < int(what) or (entry := mine[int(what) - 1]) not in left:
+         return {"go": "false"}
+-    if what == "build":  # the products of an earlier attempt are this commit's: one run, one commit
+-        return {"go": "false" if names & {PRODUCTS, f"{TAKE}build-attempt-{attempt()}"} else "true"}
+-    return {"go": "true", "group": left[0]["group"], "entry": json.dumps(left[0], separators=(",", ":"))}
++    return {"go": "true", "group": entry["group"], "entry": json.dumps(entry, separators=(",", ":"))}
++
++
++def assigned(what: str, read_names) -> dict:
++    """Use only the existing read budget of ask. No Mac may elect itself if Linux has not answered."""
++    phase = "build" if what == "build" else "groups"
++    names = read_names()
++    if open_groups(names, attempt()) and not owners_of(phase, names):
++        raise TimeoutError(f"no unique assignment from Linux for {prefix(phase)}")
++    return ask(what, names)
+ 
+ 
+ def took_archive(job: dict) -> bool:
+@@ -181,6 +233,16 @@ def can_resume_archive(jobs: list[dict]) -> bool:
+     return any(j.get("status") == "completed" and took_archive(j) for j in macs)
+ 
+ 
++def owns_archive(names: set[str], jobs) -> bool:
++    """The shorter group's Mac builds first. Only after it has ended can its partner take over."""
++    owners = [job for job in owners_of("groups", names) if job != "none"]
++    me = os.environ["GITHUB_JOB"]
++    if me not in owners:
++        return False
++    return me == owners[-1] or any(base(j) == MACS[owners[-1]] and j.get("run_attempt") == attempt()
++                                   and j.get("status") == "completed" for j in jobs())
++
++
+ def archive(names: set[str], jobs, there) -> dict:
+     """The outputs of `archive`: whether this Mac builds the app's archive now. Not while a group is open, when one has ended
+     without a result (the run is restarted: nothing may hold it), when another Mac of this run has the archive, or when there is one
+@@ -199,6 +261,8 @@ def archive(names: set[str], jobs, there) -> dict:
+         why = "another Mac of this run has it"
+     elif archive_source.BEGUN + key in names and (missing or not can_resume_archive(jobs())):
+         why = "another Mac of this run has it"
++    elif archive_source.BEGUN + key not in names and not owns_archive(names, jobs):
++        why = "the group plan did not assign this Mac the archive"
+     elif there(archive_source.ARCHIVE + key):
+         why = "there is one of this app"
+     elif archive_source.BEGUN + key in names:
+@@ -220,10 +284,10 @@ def still_tests(job: dict) -> bool:
+     return job.get("status") != "completed" and not took_archive(job)
+ 
+ 
+-def settled(read_names, read_jobs, sleep=time.sleep, clock=time.monotonic) -> str:
++def settled(read_names, read_jobs, sleep=time.sleep, clock=time.monotonic, phase="", builder="", since=None) -> str:
+     """Waits until every group of the plan has left its result, or no Mac of this attempt can bring one any more; returns why it
+     went. An answer that does not come is asked for again: only the limit ends that wait."""
+-    start, idle, looks = clock(), None, 0
++    start, idle, looks = clock() if since is None else since, None, 0
+     while True:
+         waited = clock() - start
+         try:
+@@ -231,8 +295,10 @@ def settled(read_names, read_jobs, sleep=time.sleep, clock=time.monotonic) -> st
+             waits = [e["group"] for e in entries() if not left_a_result(names, e["group"])]
+             if not waits:
+                 return f"every group has left its result after {waited / 60:.0f} min"
+-            if idle is not None or looks % SETTLED_JOBS_EVERY == 0:
++            if phase or idle is not None or looks % SETTLED_JOBS_EVERY == 0:
+                 listed = [j for j in read_jobs() if base(j) in (*MACS.values(), *(name for _, name in ROUNDS.values()))]
++                if phase and (order := grant(phase, names, listed, builder)):
++                    return order
+                 if not listed or any(map(still_tests, listed)):
+                     idle = None
+                 elif idle is None:
+@@ -244,7 +310,7 @@ def settled(read_names, read_jobs, sleep=time.sleep, clock=time.monotonic) -> st
+             print(f"MAC_KEEP unreadable ({error})", flush=True)
+         if waited >= SETTLED_LIMIT:
+             return f"time limit after {waited / 60:.0f} min"
+-        sleep(SETTLED_POLL)
++        sleep(min(SETTLED_POLL, max(0, SETTLED_LIMIT - (clock() - start))))
+ 
+ 
+ def missing_results(folder: str) -> list[str]:
+@@ -504,6 +570,7 @@ def main(argv: list[str] | None = None) -> int:
+     sub.add_parser("products")
+     sub.add_parser("sim").add_argument("--early", action="store_true")
+     sub.add_parser("archive")
++    sub.add_parser("assign").add_argument("phase", choices=["build", "groups"])
+     sub.add_parser("settled")
+     sub.add_parser("results").add_argument("folder")
+     r = sub.add_parser("replay")
+@@ -511,7 +578,7 @@ def main(argv: list[str] | None = None) -> int:
+     r.add_argument("--artifact", required=True)
+     args = parser.parse_args(argv)
+     if args.command == "ask":
+-        out = ask(args.what, again(artifacts))
++        out = again(lambda: assigned(args.what, artifacts))
+         with open("take.txt", "w", encoding="utf-8") as f:  # who has it, for `results`
+             f.write(f"{os.environ['GITHUB_JOB']} {args.what}\n")
+         output(**out)
+@@ -535,8 +602,19 @@ def main(argv: list[str] | None = None) -> int:
+         output(**archive(again(artifacts), lambda: ui_evidence.job_list(ui_evidence.api, {"id": os.environ["GITHUB_RUN_ID"]}),
+                          lambda name: archive_source.kept(name, lambda path: again(lambda: read(path)))))
+         return 0
+-    if args.command == "settled":
+-        print(f"MAC_KEEP {settled(artifacts, wait_build.attempt_jobs)}")
++    if args.command in ("assign", "settled"):
++        # The two assignments and the results share the original deadline on this Linux runner.
++        since = float(os.environ.get("WAIT_SINCE") or time.monotonic())
++        phase = getattr(args, "phase", "")
++        builder = os.environ.get("BUILD_GRANT", "").removeprefix(prefix("build"))
++        answer = settled(artifacts, wait_build.attempt_jobs, phase=phase, builder=builder, since=since)
++        print(f"MAC_KEEP {answer}")
++        if phase:
++            order = answer if answer.startswith(prefix(phase)) else ""
++            if order:
++                with open("assignment.txt", "w", encoding="utf-8") as f:
++                    f.write(order + "\n")
++            output(since=since, grant=order)
+         return 0
+     if args.command == "results":
+         found = results(args.folder, lambda number: again(lambda: jobs_of(number)), ui_evidence.log_reader(ui_evidence.api))
+diff --git a/.github/scripts/tests/test_mac_keep.py b/.github/scripts/tests/test_mac_keep.py
+index 1764b14..c6bcf42 100644
+--- a/.github/scripts/tests/test_mac_keep.py
++++ b/.github/scripts/tests/test_mac_keep.py
+@@ -74,23 +74,39 @@ class Case(unittest.TestCase):
+ # Who does what
+ 
+ 
++def asking(job, status="in_progress", number=1):
++    return {"name": mac_keep.MACS[job], "status": status, "run_attempt": number,
++            "steps": [{"name": "What is still to do", "status": "in_progress", "conclusion": None}]}
++
++
+ class Run:
+     """A run's artifacts, and Macs that go through the steps of mac-1 (ui.yml): `Mac.steps` yields before every step, so a
+     test can let them come and go in any order."""
+ 
+     def __init__(self, attempt=1, names=()):
+         self.names, self.attempt, self.done = set(names), attempt, []
++        self.ready, self.grants = [], {}
+ 
+     def take(self, work):
+         name = f"{mac_keep.TAKE}{work}-attempt-{self.attempt}"
+         if name in self.names:
+-            return False  # GitHub: "an artifact with this name already exists on the workflow run"
++            raise AssertionError(f"duplicate assignment: {name}")
+         self.names.add(name)
+         return True
+ 
+     def ask(self, job, what):
+         os.environ.update(GITHUB_JOB=job, GITHUB_RUN_ATTEMPT=str(self.attempt))  # setUp puts them back
+-        return mac_keep.ask(what, set(self.names))
++        if job not in self.ready:
++            self.ready.append(job)
++        if what != "build" and "groups" not in self.grants:
++            jobs = [asking(j, number=self.attempt) for j in self.ready]
++            # A lone Mac asks for groups only after its build is ready.
++            names = self.names | ({mac_keep.PRODUCTS} if len(jobs) == 1 else set())
++            order = mac_keep.grant("groups", names, jobs, self.ready[0])
++            if order:
++                self.grants["groups"] = order
++        self.grants["build"] = f"ui-grant-{self.attempt}-build-{self.ready[0]}"
++        return mac_keep.ask(what, self.names | set(self.grants.values()))
+ 
+     def mac(self, job, fails=()):
+         """The steps of one Mac; `fails`: work whose tests give no result there."""
+@@ -123,6 +139,90 @@ class AskTests(Case):
+     def work(self, run):
+         return sorted(work for _, work in run.done)
+ 
++    def test_two_successful_takes_cannot_start_the_same_work(self):
++        # Both Macs saw the same empty list. Even a service accepting both takes must never see two candidates.
++        for first, second in (("mac-2", "mac-1"), ("mac-1-again", "mac-2-fourth")):
++            with self.subTest(first=first):
++                grants = {f"ui-grant-1-build-{first}", f"ui-grant-1-groups-{second}_{first}"}
++                answers = []
++                for job in (first, second):
++                    with mock.patch.dict(os.environ, GITHUB_JOB=job):
++                        one = mac_keep.ask("1", grants)
++                        answers.append((mac_keep.ask("build", grants)["go"], one.get("group"), mac_keep.ask("2", grants)["go"]))
++                self.assertEqual(answers, [("true", "small", "false"), ("false", "full", "false")])
++
++    def test_only_the_current_unique_grant_authorizes_work(self):
++        for what, kind in (("build", "build"), ("1", "groups")):
++            for names in (set(), {f"ui-grant-2-{kind}-mac-1"}, {f"ui-grant-1-{kind}-mac-2"},
++                          {f"ui-grant-1-{kind}-mac-1", f"ui-grant-1-{kind}-mac-2"},
++                          {f"ui-grant-1-{kind}-mac-1", f"ui-grant-1-{kind}-nobody"}):
++                with self.subTest(what=what, names=names):
++                    self.assertEqual(mac_keep.ask(what, names), {"go": "false"})
++
++    def test_linux_hands_a_late_helper_the_long_group_and_never_renews_a_grant(self):
++        first, late = asking("mac-2"), asking("mac-1-third")
++        jobs = [asking("mac-1", "queued"), first, dict(late, run_attempt=2)]
++        products = {mac_keep.PRODUCTS}
++        self.assertEqual(mac_keep.grant("build", set(), jobs), "ui-grant-1-build-mac-2")
++        self.assertIsNone(mac_keep.grant("groups", set(), jobs, "mac-2"))
++        self.assertEqual(mac_keep.grant("groups", products, jobs, "mac-2"), "ui-grant-1-groups-mac-2_mac-2")
++        self.assertEqual(mac_keep.grant("groups", set(), jobs + [late], "mac-2"), "ui-grant-1-groups-mac-1-third_mac-2")
++        prior = {"ui-result-full-attempt-1", mac_keep.PRODUCTS}
++        self.assertEqual(mac_keep.grant("groups", prior, jobs, "mac-2"), "ui-grant-1-groups-none_mac-2")
++        self.assertEqual(mac_keep.ask("1", {"ui-grant-1-groups-mac-1_mac-1"})["group"], "full")
++        self.assertEqual(mac_keep.ask("2", {"ui-grant-1-groups-mac-1_mac-1"})["group"], "small")
++
++    def test_a_missing_decision_stops_the_mac_and_the_budget_is_shared(self):
++        now = [0]
++
++        def sleep(seconds):
++            now[0] += seconds
++
++        with self.assertRaises(TimeoutError):
++            self.quiet(mac_keep.again, lambda: mac_keep.assigned("build", set), sleep=sleep)
++        self.assertEqual(now[0], 60)  # The same five reads, 15 seconds apart, as before.
++
++        def read():
++            return [asking("mac-1")] if now[0] >= 180 else []
++        self.assertEqual(mac_keep.settled(set, read, sleep, lambda: now[0], phase="build", since=0), "ui-grant-1-build-mac-1")
++        self.assertIn("time limit", mac_keep.settled(set, read, sleep, lambda: now[0], phase="groups", builder="mac-1", since=0))
++        self.assertEqual(now[0], mac_keep.SETTLED_LIMIT)
++
++    def test_linux_uses_the_mac_that_reached_the_build_step_first(self):
++        # Run 52896811600: the jobs began together, but Mac 2 asked 92 seconds before Mac 1.
++        setup = dict(asking("mac-1"), steps=[{"name": "What is still to do", "status": "pending", "conclusion": None}])
++        ready = asking("mac-2")
++        self.assertEqual(mac_keep.grant("build", set(), [setup, ready]), "ui-grant-1-build-mac-2")
++        self.assertIsNone(mac_keep.grant("groups", set(), [setup, ready], "mac-2"))
++        self.assertIsNone(mac_keep.grant("build", set(), [setup]))
++
++    def test_the_published_decision_is_read_by_both_macs(self):
++        names = set()
++        jobs = [asking("mac-2")]
++
++        def run(*command):
++            with open("out", "w", encoding="utf-8"):
++                pass
++            self.assertEqual(self.quiet(mac_keep.main, list(command))[0], 0)
++            with open("out", encoding="utf-8") as f:
++                return dict(line.rstrip("\n").split("=", 1) for line in f)
++
++        with mock.patch.object(mac_keep, "artifacts", lambda: names), mock.patch.object(mac_keep.wait_build, "attempt_jobs", lambda: jobs):
++            decision = run("assign", "build")
++            names.add(decision["grant"])
++            jobs.append(asking("mac-1"))
++            with mock.patch.dict(os.environ, WAIT_SINCE=decision["since"], BUILD_GRANT=decision["grant"]):
++                groups = run("assign", "groups")
++            self.assertEqual(groups["since"], decision["since"])
++            with open("assignment.txt", encoding="utf-8") as f:
++                self.assertEqual(f.read().strip(), groups["grant"])
++            names.add(groups["grant"])
++            for job, build, group in (("mac-1", "false", "full"), ("mac-2", "true", "small")):
++                with mock.patch.dict(os.environ, GITHUB_JOB=job):
++                    self.assertEqual(run("ask", "build")["go"], build)
++                    self.assertEqual(run("ask", "1")["group"], group)
++                    self.assertEqual(run("ask", "2")["go"], "false")
++
+     def test_one_mac_does_everything(self):
+         for job in mac_keep.MACS:
+             run = Run()
+@@ -192,7 +292,7 @@ class AskTests(Case):
+         self.assertTrue(mac_keep.finished({"ui-result-full-attempt-12"}, "full"))
+ 
+     def test_the_command_writes_who_asks_and_what_there_is(self):
+-        with mock.patch.object(mac_keep, "artifacts", lambda: set()):
++        with mock.patch.object(mac_keep, "artifacts", lambda: {"ui-grant-1-groups-mac-1_mac-1"}):
+             self.assertEqual(self.quiet(mac_keep.main, ["ask", "1"])[0], 0)
+         with open("take.txt", encoding="utf-8") as f:
+             self.assertEqual(f.read(), "mac-1 1\n")
+@@ -525,6 +625,8 @@ class ArchiveTests(Case):
+     DONE = {"ui-result-full-attempt-1", "ui-result-small-attempt-1"}
+ 
+     def asked(self, names, other="completed", kept=(), job="mac-1"):
++        if not any(n.startswith("ui-grant-") for n in names):
++            names = names | {f"ui-grant-{mac_keep.attempt()}-groups-{job}_{job}"}
+         jobs = [{"name": "UI Mac 1", "status": "in_progress" if job == "mac-1" else other},
+                 {"name": "UI Mac 2", "status": other if job == "mac-1" else "in_progress"}, {"name": "UI plan", "status": "in_progress"}]
+         with mock.patch.dict(os.environ, {"GITHUB_JOB": job}), mock.patch("archive_source.key", lambda: self.APP), \
+@@ -567,6 +669,12 @@ class ArchiveTests(Case):
+                 self.assertEqual(ask(me), {"go": "false"})
+                 self.assertEqual(ask(owner), {"go": "false"})
+ 
++    def test_the_group_plan_also_picks_a_single_archive_builder(self):
++        names = self.DONE | {"ui-grant-1-groups-mac-2_mac-1"}
++        self.assertTrue(self.asked(names, other="in_progress"))
++        self.assertFalse(self.asked(names, other="in_progress", job="mac-2"))
++        self.assertFalse(self.asked(names, job="mac-1-third"))
++
+     def test_one_archive_of_an_app_is_enough(self):
+         for name in ("archive-begun-", "unsigned-app-"):
+             self.assertFalse(self.asked(self.DONE | {name + self.APP}))
+@@ -581,7 +689,8 @@ class ArchiveTests(Case):
+     def test_the_command_asks_github_for_an_archive_that_is_kept(self):
+         """Without an answer this step is red and nothing is built (continue-on-error in ui.yml)."""
+         seen = []
+-        with mock.patch.object(mac_keep, "artifacts", lambda: self.DONE), mock.patch.object(mac_keep, "jobs_of", lambda n: []), \
++        names = self.DONE | {"ui-grant-1-groups-mac-1_mac-1"}
++        with mock.patch.object(mac_keep, "artifacts", lambda: names), mock.patch.object(mac_keep, "jobs_of", lambda n: []), \
+                 mock.patch("archive_source.key", lambda: self.APP), mock.patch("archive_source.kept", lambda name, get: seen.append(name) or []), \
+                 mock.patch("subprocess.run", lambda *a, **k: mock.Mock(stdout="c" * 40 + "\n")):
+             self.assertEqual(self.quiet(mac_keep.main, ["archive"])[0], 0)
+@@ -922,7 +1031,8 @@ class WorkflowTests(unittest.TestCase):
+         # It asks for no Mac: one that builds the archive after its tests would hold the verdict. It waits by itself (settled).
+         self.assertEqual(self.jobs["mac-results"]["needs"], ["plan"])
+         names = list(self.steps["mac-results"])
+-        self.assertEqual(names[1:], ["Results of every group there", "Download the results", "Which groups have one"])
++        self.assertEqual(names[1:], ["Assign the build", "Publish the build assignment", "Assign the groups", "Publish the groups assignment",
++                                     "Results of every group there", "Download the results", "Which groups have one"])
+         self.assertGreater(self.jobs["mac-results"]["timeout-minutes"], mac_keep.SETTLED_LIMIT / 60 + 10)
+         self.assertGreaterEqual(mac_keep.SETTLED_LIMIT / 60, self.jobs["mac-1"]["timeout-minutes"])
+         self.assertIn(mac_keep.TAKES_ARCHIVE, self.steps["mac-1"])
+@@ -959,6 +1069,27 @@ class WorkflowTests(unittest.TestCase):
+                 expr = steps[step]["if"].replace("${{", "").replace("}}", "").strip()
+                 self.assertEqual(tw.gh_expr(expr, ctx), expected, (go, resume, taken, step))
+ 
++    def test_assignment_errors_cannot_skip_earlier_results(self):
++        steps = self.steps["mac-results"]
++        self.assertEqual(steps["Results of every group there"].get("if"), "${{ always() && steps.assign_build.outputs.since != '' }}")
++        self.assertEqual(steps["Download the results"].get("if"), "always()")
++        self.assertEqual(steps["Which groups have one"]["if"], "${{ always() && steps.download.outcome == 'success' }}")
++        self.assertEqual(steps["Download the results"]["id"], "download")
++        for kind in ("build", "groups"):
++            self.assertNotIn("continue-on-error", steps[f"Publish the {kind} assignment"])
++
++    def test_only_linux_assigns_the_build_and_groups(self):
++        for kind in ("build", "groups"):
++            grant = f"Assign the {kind}"
++            publish = f"Publish the {kind} assignment"
++            writers = [job for job, steps in self.steps.items() if grant in steps or publish in steps]
++            self.assertEqual(writers, ["mac-results"])
++            steps = self.steps["mac-results"]
++            self.assertIn("mac_keep.py assign " + kind, steps[grant]["run"])
++            self.assertEqual(steps[publish]["uses"], self.steps["mac-1"]["Take the build"]["uses"])
++            self.assertNotIn("overwrite", steps[publish]["with"])
++            self.assertEqual(steps[publish]["with"]["name"], "${{ steps.assign_" + kind + ".outputs.grant }}")
++
+     def test_the_token_is_there_only_where_github_is_asked(self):
+         self.assertNotIn("GH_TOKEN", self.jobs["mac-1"]["env"])
+         asks = {name for name, step in self.steps["mac-1"].items() if "GH_TOKEN" in step.get("env", {})}
+@@ -1032,7 +1163,7 @@ class WorkflowTests(unittest.TestCase):
+         self.assertEqual(self.steps["ui"]["Built tests present"]["run"], here["Built tests present"]["run"])
+ 
+     def test_nobody_takes_the_same_twice(self):
+-        # GitHub refuses the second artifact of a name only without overwrite; the Mac then goes on (continue-on-error).
++        # Keep the first evidence even if the service receives two uploads.
+         for name, work in (("Take the build", "build"), ("Take the first group", "${{ steps.ask_1.outputs.group }}"),
+                            ("Take the second group", "${{ steps.ask_2.outputs.group }}")):
+             step = self.steps["mac-1"][name]
+diff --git a/.github/workflows/ui.yml b/.github/workflows/ui.yml
+index 23eed5e..7d4532c 100644
+--- a/.github/workflows/ui.yml
++++ b/.github/workflows/ui.yml
+@@ -1439,7 +1439,7 @@ jobs:
+         run: python3 .github/scripts/mac_keep.py ask 1
+       - name: Take the first group
+         id: take_1
+-        # GitHub keeps an artifact's name once per run: the second Mac that wants the same group is refused here.
++        # Linux assigned this group. Keep the taker for log recovery if the Mac disappears.
+         if: ${{ steps.ask_1.outputs.go == 'true' }}
+         continue-on-error: true
+         timeout-minutes: 5
+@@ -1601,7 +1601,7 @@ jobs:
+         run: python3 .github/scripts/mac_keep.py ask 2
+       - name: Take the second group
+         id: take_2
+-        # GitHub keeps an artifact's name once per run: the second Mac that wants the same group is refused here.
++        # Linux assigned this group. Keep the taker for log recovery if the Mac disappears.
+         if: ${{ steps.ask_2.outputs.go == 'true' }}
+         continue-on-error: true
+         timeout-minutes: 5
+@@ -1968,18 +1968,55 @@ jobs:
+         with:
+           sparse-checkout: .github
+           persist-credentials: false
++      - name: Assign the build
++        id: assign_build
++        env:
++          GH_TOKEN: ${{ github.token }}
++          PLAN_MATRIX: ${{ needs.plan.outputs.matrix }}
++        run: python3 .github/scripts/mac_keep.py assign build
++      - name: Publish the build assignment
++        if: ${{ steps.assign_build.outputs.grant != '' }}
++        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
++        with:
++          name: ${{ steps.assign_build.outputs.grant }}
++          path: assignment.txt
++          if-no-files-found: error
++          retention-days: 1
++      - name: Assign the groups
++        id: assign_groups
++        if: ${{ steps.assign_build.outputs.grant != '' }}
++        env:
++          GH_TOKEN: ${{ github.token }}
++          PLAN_MATRIX: ${{ needs.plan.outputs.matrix }}
++          WAIT_SINCE: ${{ steps.assign_build.outputs.since }}
++          BUILD_GRANT: ${{ steps.assign_build.outputs.grant }}
++        run: python3 .github/scripts/mac_keep.py assign groups
++      - name: Publish the groups assignment
++        if: ${{ steps.assign_groups.outputs.grant != '' }}
++        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
++        with:
++          name: ${{ steps.assign_groups.outputs.grant }}
++          path: assignment.txt
++          if-no-files-found: error
++          retention-days: 1
+       - name: Results of every group there
++        # A failed assignment must not hide red results already there. Keep the same deadline.
++        if: ${{ always() && steps.assign_build.outputs.since != '' }}
+         env:
++          WAIT_SINCE: ${{ steps.assign_build.outputs.since }}
+           GH_TOKEN: ${{ github.token }}
+           PLAN_MATRIX: ${{ needs.plan.outputs.matrix }}
+         run: python3 .github/scripts/mac_keep.py settled
+       - name: Download the results
++        id: download
++        if: always()
+         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+         with:
+           pattern: ui-{take,result,noresult,stopped}-*
+           path: left
+       - name: Which groups have one
+         id: results
++        if: ${{ always() && steps.download.outcome == 'success' }}
+         env:
+           GH_TOKEN: ${{ github.token }}
+           PLAN_MATRIX: ${{ needs.plan.outputs.matrix }}
+diff --git a/docs/TESTFLIGHT.md b/docs/TESTFLIGHT.md
+index 1ee097f..fa1d31b 100644
+--- a/docs/TESTFLIGHT.md
++++ b/docs/TESTFLIGHT.md
+@@ -1232,7 +1232,8 @@ alle 2,5 statt alle 5 Minuten nach; gerechnet mit 19 % je Blick sind das nach 15
+   Versuch zuerst begonnen hat (`upload_mac.py mine`, aus GitHubs Liste der Jobs; in derselben Sekunde die erste Anfrage). Gefragt wird vor dem Archiv und noch
+   einmal danach, vor den letzten Toren und dem Schlüssel. Der andere endet nach Sekunden, grün. Ohne Antwort von GitHub ist der Schritt rot, nie wird auf Verdacht hochgeladen.
+ - Ein rotes Archiv holt der andere Mac nicht nach, und hat ein Mac dieses Laufs schon hochgeladen (in irgendeinem Versuch), hält der Schritt auf.
+-- Ein Artefaktname taugt als Sperre nicht: GitHub nimmt denselben Namen in einem Lauf zweimal an (Nachweis 24.12.2026, gefunden in der Zweitprüfung).
++- Die Probe vom 24.12.2026 meldete denselben Artefaktnamen zweimal in einem Lauf. Die gespeicherten Jobdaten
++  belegen nicht, dass beide Schreibzugriffe gleichzeitig im selben Versuch gelangen. Die Zuteilung braucht diese Annahme nicht.
+ - Die Versions-Markierung folgt dem Mac, der hochgeladen hat (`tag`).
+ - Lädt keiner der beiden hoch, obwohl alle Tore grün sind und nichts anderes rot ist, wird der Job „Upload missing“ (`uploaded`) rot. Ohne ihn
+   sähe so ein Lauf grün aus. Dann den Job „UI gate“ neu starten.
+@@ -2042,8 +2043,8 @@ bis zum Hochladen dauerte das in der Mitte 108 Minuten, gerechnet sind es jetzt
+ 
+ **Wie**:
+ 
+-1. **Archiv** (`ui.yml`, letzte Schritte von `mac-1` und `mac-2`; `mac_keep.py archive`): Der Mac, der im vollen Lauf eines Pull Requests nichts mehr zu
+-   testen hat, baut aus einer frischen Arbeitskopie das Archiv, ohne Signatur und ohne Team (`unsigned_archive.py build`, dieselben Schalter wie der
++1. **Archiv** (`ui.yml`, letzte Schritte von `mac-1` und `mac-2`, `mac_keep.py archive`). Der im Gruppenplan bestimmte Mac baut
++   nach seinen Tests das Archiv aus einer frischen Arbeitskopie, ohne Signatur und Team (`unsigned_archive.py build`, dieselben Schalter wie der
+    Mac-Weg). Es liegt 7 Tage als Artefakt `unsigned-app-<Fingerabdruck der App>-<Bau-Skripte>` bereit. Das Urteil wartet nicht darauf, und ein Fehler dabei färbt
+    nichts rot. Gibt es für diese App schon eins, baut niemand ein zweites. Scheitert `xcrun symbols` oder fehlt eine nicht leere
+    `.symbols`-Datei, gibt der Mac kein Archiv weiter. So bleibt der Neubau möglich. Der Vergleich mit Apples letztem Build gilt weiterhin.
+@@ -2343,9 +2344,11 @@ genaue Wort `"small"` stellt das kleine Tor; fehlt die Zeile, steht dort etwas a
+ 1.12.2026, `sortly-review/bau-strecke/mac-warten-2026-12-23.md`). Bisher fragte jeder Teil einzeln an. In Lauf 51229408459 bekam der
+ UI-Build seinen Mac erst im dritten Versuch, gab ihn nach vier Minuten zurück, und beide Gruppen warteten danach 25 Minuten.
+ 
+-**Wie**: Ein Pull Request mit dem kleinen Tor fragt zwei Macs gleichzeitig an (`mac-1`, `mac-2`; bei nur einer Gruppe einen). Beide tun
+-dasselbe: Sie nehmen sich, was noch offen ist, das Längste zuerst. Wer zuerst kommt, baut. Kommt der andere währenddessen, nimmt er sich die
+-längere Gruppe und startet schon seinen Simulator; wer gebaut hat, nimmt danach, was übrig ist. Kommt nur einer, macht er alles nacheinander.
++**Wie**: Ein Pull Request mit dem kleinen Tor fragt zwei Macs gleichzeitig an (`mac-1` und `mac-2`, bei nur einer Gruppe einen).
++Der Linux-Job `mac-results` vergibt den Bau an einen Mac, der mit der Einrichtung fertig ist. Sind bei der Abfrage mehrere bereit,
++entscheidet ihre feste Reihenfolge in `MACS`. Ist vor Abschluss des Baus ein zweiter bereit, bekommt er die längere Gruppe und
++kann seinen Simulator schon starten. Ist bei der Zuteilung nur einer bereit, bekommt er beide Gruppen nacheinander.
++Wer später kommt, übernimmt keine schon vergebene Gruppe.
+ Solange ein Mac fehlt, wird er nach 2,5, 10,5 und 13 Minuten nachgefragt (nächster Absatz, nur in Versuch 1); danach gilt der Neustart des
+ ganzen Laufs wie bisher.
+ 
+@@ -2378,15 +2381,18 @@ am ersten echten Lauf.
+ | übrige Tage, vorher | 28 min | 34 min | 64 min | 3,1 |
+ | übrige Tage, jetzt | 28 min | 34 min | 44 min | 2,1 |
+ 
+-- **Nie zwei gleiche Teile zugleich**: Ein Mac nimmt sich eine Arbeit, indem er das Artefakt `ui-take-<Arbeit>-attempt-<n>` hochlädt. Jeden
+-  Namen gibt es je Lauf nur einmal, GitHub lehnt den zweiten ab (`mac_keep.py ask`).
++- **Ein Auftrag je Arbeit**: Nur `mac-results` veröffentlicht pro Versuch zuerst den Bauauftrag und dann den Gruppenplan
++  (`ui-grant-<Versuch>-build-…` und `ui-grant-<Versuch>-groups-…`). Beide gehören in die bestehenden 345 Minuten.
++  Ohne eindeutige Zuteilung im bisherigen Lesebudget startet der Mac die Arbeit nicht. Ein bereits fertiges Ergebnis bleibt gültig.
++  `ui-take-…` hält fest, wessen Log bei einem Ausfall zählt. Die Sperre hängt nicht davon ab, ob GitHub gleiche Namen ablehnt.
+ - **Je Gruppe ein eigenes Ergebnis mit ihrem Fingerabdruck**: der Job `kept` auf Linux unter dem gewohnten Namen „UI <Titel> [<Gruppe> app …
+   tests …]“. Sein Schritt „Run UI tests“ druckt die Ausgabe des Macs und endet wie die Tests dort; `ui_evidence.py` liest ihn wie jede Gruppe.
+ - **Ein Rot bleibt rot**: Eine Gruppe mit fertigem Ergebnis testet in diesem Lauf niemand noch einmal. Von mehreren zählt das rote, auch ein
+   abgebrochenes, in dem schon ein Test gescheitert war; jeder Mac legt seines unter eigenem Namen ab (`…-attempt-<n>-by-<job>`). Ging der Mac
+   mitten im Test verloren, zählt, was in seinem Log steht; fehlt es, rot, bis Fuchs die Nummer des Mac-Jobs in
+   `.github/ui-evidence-unreadable.json` freigibt (A51). Ohne Ergebnis gibt es keinen Job, und das Urteil ist rot („missing“).
+-- **Danach das Archiv** (A221 c): Wer nichts mehr zu testen hat, baut das Archiv für den Build („Ein Mac reicht“). Darum wartet der Job
++- **Danach das Archiv** (A221 c): Der Mac der kürzeren Gruppe oder der einzige eingeteilte Mac hat Vorrang.
++  Erst nach Ende seines Jobs kann der andere das fehlende Archiv übernehmen („Ein Mac reicht“). Darum wartet der Job
+   `mac-results` selbst auf die Ergebnisse der Gruppen (`mac_keep.py settled`, alle 30 Sekunden) und nicht auf das Ende der Macs. Fehlt am Ende ein
+   Ergebnis, ist er rot, und „Re-run failed jobs“ holt nur diese Gruppe nach.
+ - **Zwei Läufe mit demselben Stand zugleich**: Der Job einer Gruppe erscheint erst, wenn jede Gruppe seines Laufs ein Ergebnis hat. Hat dort ein Mac

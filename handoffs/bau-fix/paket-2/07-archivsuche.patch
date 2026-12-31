@@ -1,0 +1,110 @@
+diff --git a/.github/scripts/archive_early.py b/.github/scripts/archive_early.py
+index 181f648..585874b 100644
+--- a/.github/scripts/archive_early.py
++++ b/.github/scripts/archive_early.py
+@@ -40,15 +40,6 @@ class TooLong(BaseException):
+     """LIMIT is over. No Exception: whoever repeats a failed question (mac_keep.again) must not catch it."""
+ 
+ 
+-def being_built(key: str, get) -> str | None:
+-    """The run whose Mac has begun with this archive and has not ended. However long ago: until the upload there is an hour left."""
+-    for artifact in archive_source.kept(archive_source.BEGUN + key, get):
+-        run = artifact["workflow_run"]["id"]
+-        if get(f"actions/runs/{run}").get("status") != "completed":
+-            return str(run)
+-    return None
+-
+-
+ def built(key: str, get, commits, repository: str) -> tuple[dict | None, bool]:
+     """(the archive with this key, whether git could not read the commit of one that has its name)."""
+     unread = []
+@@ -74,7 +65,7 @@ def why_not(project: str, linux: bool, wanted, get, commits, repository: str, sl
+         return f"{only}, but this run is to take the Mac way (its input way, or the variable LINUX_UPLOAD)."
+     key = wanted()
+     for left in reversed(range(ASKED)):
+-        busy = being_built(key, get)  # first, as in archive_source.find: an archive that arrives between the two questions is seen
++        busy = archive_source.under_way(key, get)  # first, as in archive_source.find: an archive that arrives between the two questions is seen
+         found, unread = built(key, get, commits(), repository)
+         if found or busy:
+             print(f"ARCHIVE_EARLY key {key}: " + (f"run {found['run']} built it" if found else f"a Mac of run {busy} builds it now"))
+diff --git a/.github/scripts/archive_source.py b/.github/scripts/archive_source.py
+index 3e8d445..ac77174 100644
+--- a/.github/scripts/archive_source.py
++++ b/.github/scripts/archive_source.py
+@@ -85,26 +85,27 @@ def archive(wanted: str, get, commits, repository: str) -> dict | None:
+     return None
+ 
+ 
+-def under_way(wanted: str, get, now: dt.datetime) -> str | None:
+-    """The run whose Mac builds this archive now: it said so less than WAIT_MINUTES ago and has not ended."""
++def under_way(wanted: str, get) -> str | None:
++    """The run whose Mac has begun this archive and has not ended. Setup and upload have their own time limits."""
+     for artifact in kept(BEGUN + wanted, get):
+-        age = (now - dt.datetime.fromisoformat(artifact["created_at"].replace("Z", "+00:00"))).total_seconds() / 60
+         run = artifact["workflow_run"]["id"]
+-        if age < WAIT_MINUTES and get(f"actions/runs/{run}").get("status") != "completed":
++        if get(f"actions/runs/{run}").get("status") != "completed":
+             return str(run)
+     return None
+ 
+ 
+ def find(wanted: str, get, commits, repository: str, sleep=time.sleep, now=lambda: dt.datetime.now(dt.timezone.utc)) -> dict:
+-    """The outputs of `find`. Asked again only while a Mac builds the archive, so it ends WAIT_MINUTES after that Mac began."""
++    """The wait belongs to this search. A Mac may already have worked for a while, or another may take over."""
++    deadline = now() + dt.timedelta(minutes=WAIT_MINUTES)
+     while True:
+-        busy = under_way(wanted, get, now())  # first: an archive that arrives between the two questions is seen
++        busy = now() < deadline and under_way(wanted, get)  # first: an archive arriving between the two questions is seen
+         found = archive(wanted, get, commits, repository)
+-        if found or not busy:
++        left = (deadline - now()).total_seconds()
++        if found or not busy or left <= 0:
+             print(f"ARCHIVE_SOURCE key {wanted}: " + (f"run {found['run']} built it" if found else "no Mac has built it"), flush=True)
+             return found or {"found": "false"}
+         print(f"ARCHIVE_SOURCE key {wanted}: a Mac of run {busy} builds it now", flush=True)
+-        sleep(POLL)
++        sleep(min(POLL, left))
+ 
+ 
+ def main() -> int:
+diff --git a/.github/scripts/tests/test_archive_source.py b/.github/scripts/tests/test_archive_source.py
+index f4ec9ae..e17bbc2 100644
+--- a/.github/scripts/tests/test_archive_source.py
++++ b/.github/scripts/tests/test_archive_source.py
+@@ -123,10 +123,21 @@ class WaitTests(Case):
+         self.assertEqual(self.find()["found"], "true")
+         self.assertEqual(self.slept, 8 * 60)
+ 
++    def test_the_search_has_its_own_budget_after_a_late_start(self):
++        # The Mac began 24 min before this job. Setup, archive and upload end in minute 31, seven minutes from now.
++        self.artifacts = [artifact("archive-begun-" + APP, minutes=24), artifact("unsigned-app-" + APP, minutes=-7)]
++        self.assertEqual((self.find()["found"], self.slept), ("true", 7 * 60))
++
++    def test_a_second_start_does_not_renew_the_search_budget(self):
++        self.runs[8] = ui_run(id=8, status="in_progress", conclusion=None)
++        self.artifacts = [artifact("archive-begun-" + APP, minutes=0), artifact("archive-begun-" + APP, run=8, minutes=-27),
++                          artifact("unsigned-app-" + APP, run=8, minutes=-31)]
++        self.assertEqual((self.find()["found"], self.slept), ("false", 30 * 60))
++
+     def test_one_that_never_brings_it_is_left_behind(self):
+         self.artifacts = [artifact("archive-begun-" + APP, minutes=4)]
+         self.assertEqual(self.find(), {"found": "false"})
+-        self.assertEqual(self.slept, (source.WAIT_MINUTES - 4) * 60)
++        self.assertEqual(self.slept, source.WAIT_MINUTES * 60)
+         # The workflow gives this step a little more than that, else it would end without an answer (test_upload_mac.py).
+         self.assertLessEqual(self.slept / 60, source.WAIT_MINUTES)
+ 
+diff --git a/docs/TESTFLIGHT.md b/docs/TESTFLIGHT.md
+index 3f9fec2..1ee097f 100644
+--- a/docs/TESTFLIGHT.md
++++ b/docs/TESTFLIGHT.md
+@@ -2052,7 +2052,8 @@ bis zum Hochladen dauerte das in der Mitte 108 Minuten, gerechnet sind es jetzt
+ 2. **Suchen** (`testflight.yml`, Job `release-linux`; `archive_source.py`): Es zählt nur ein Archiv mit genau dem Fingerabdruck der App in `main`, für den
+    das UI-Tor eben grüne Gruppen verlangt hat, aus einem Lauf von `ui.yml` für einen Pull Request dieses Repositorys, und nur, wenn Git bestätigt, dass
+    der getestete Commit genau diese App enthält und sein Archiv mit denselben Bau-Skripten entstand wie in `main` (`RECIPE`). Baut ein Mac es noch,
+-   wartet der Job höchstens 30 Minuten.
++   wartet der Job ab Beginn der Suche höchstens 30 Minuten. Die bisherige Bauzeit zählt dabei nicht mit.
++   Auch wenn ein zweiter Mac übernimmt, beginnt die Wartezeit nicht von vorn.
+ 3. **Signieren und hochladen** (`linux_upload.py sign`, `send`): Nummer des Laufs, Commit von `main` und „nur für interne Tester“ kommen hinein, dann
+    unsere Signatur, ein eigener Leser prüft sie nach und vergleicht mit dem letzten Build, den Apple angenommen hat. Direkt vor dem Hochladen laufen
+    dieselben zwei Tore noch einmal wie auf dem Mac.
