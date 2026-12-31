@@ -1,0 +1,46 @@
+diff --git a/Sources/AlbumistEngine/AnalysisDisplay.swift b/Sources/AlbumistEngine/AnalysisDisplay.swift
+index d1fde1c..f18384b 100644
+--- a/Sources/AlbumistEngine/AnalysisDisplay.swift
++++ b/Sources/AlbumistEngine/AnalysisDisplay.swift
+@@ -1078,12 +1078,12 @@ public enum AnalysisCardState: Sendable, Equatable {
+             }
+             // Before the quick check too: a check that waits for Photos says so.
+             if i.photosNotResponding { return .waiting(.photos, shown) }
+-            if i.isQuickCheck { return .quickCheck(showsPause: i.runningFor >= pauseShownAfter) }
+             switch i.waiting {
+             case .thermal?: return .waiting(.cooling, shown)
+             case .batteryLow?: return .waiting(.charging, shown)
+             default: break
+             }
++            if i.isQuickCheck { return .quickCheck(showsPause: i.runningFor >= pauseShownAfter) }
+             return .running(shown, slower: i.slower, appleWait: i.appleWait, catchingUp: i.catchingUpTo)
+         }
+         if i.pausedByUser { return .paused(i.pausedAt) }
+diff --git a/Tests/AlbumistEngineTests/AnalysisDisplayTests.swift b/Tests/AlbumistEngineTests/AnalysisDisplayTests.swift
+index 9a16f3c..4b82803 100644
+--- a/Tests/AlbumistEngineTests/AnalysisDisplayTests.swift
++++ b/Tests/AlbumistEngineTests/AnalysisDisplayTests.swift
+@@ -936,6 +936,23 @@ struct AnalysisDisplayTests {
+         #expect(!AnalysisCardState.Position(step: .trips, completed: 1, total: 1).hasCount)
+     }
+ 
++    @Test func quickCheckNamesTheWaitBeforeAndAfterFiveSeconds() {
++        let start = AnalysisCardState.Position(step: .library, completed: 0, total: 0)
++        var input = AnalysisCardState.Inputs()
++        input.isRunning = true
++        input.isQuickCheck = true
++        input.position = start
++        for seconds in [2, 6] {
++            input.runningFor = .seconds(seconds)
++            input.waiting = .batteryLow
++            #expect(AnalysisCardState.resolve(input) == .waiting(.charging, start))
++            input.waiting = .thermal
++            #expect(AnalysisCardState.resolve(input) == .waiting(.cooling, start))
++            input.waiting = nil
++            #expect(AnalysisCardState.resolve(input) == .quickCheck(showsPause: seconds >= 5))
++        }
++    }
++
+     @Test func quickCheckShowsPauseAfterFiveSeconds() {
+         #expect(Self.running { $0.isQuickCheck = true; $0.runningFor = .seconds(2) } == .quickCheck(showsPause: false))
+         #expect(Self.running { $0.isQuickCheck = true; $0.runningFor = .seconds(5) } == .quickCheck(showsPause: true))

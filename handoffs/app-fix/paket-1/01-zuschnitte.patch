@@ -1,0 +1,163 @@
+diff --git a/App/Albumist/Resources/Localizable.xcstrings b/App/Albumist/Resources/Localizable.xcstrings
+index 16e1137..d06543e 100644
+--- a/App/Albumist/Resources/Localizable.xcstrings
++++ b/App/Albumist/Resources/Localizable.xcstrings
+@@ -11125,7 +11125,7 @@
+         }
+       }
+     },
+-    "Beim Prüfen %lld %@ neue Fotos analysiert." : {
++    "Beim Prüfen %lld %@ Fotos analysiert." : {
+       "localizations" : {
+         "en" : {
+           "stringUnit" : {
+@@ -11141,13 +11141,13 @@
+                   "one" : {
+                     "stringUnit" : {
+                       "state" : "translated",
+-                      "value" : "Analyzed %2$@ new photo in this check."
++                      "value" : "Analyzed %2$@ photo in this check."
+                     }
+                   },
+                   "other" : {
+                     "stringUnit" : {
+                       "state" : "translated",
+-                      "value" : "Analyzed %2$@ new photos in this check."
++                      "value" : "Analyzed %2$@ photos in this check."
+                     }
+                   }
+                 }
+@@ -11169,13 +11169,13 @@
+                   "one" : {
+                     "stringUnit" : {
+                       "state" : "translated",
+-                      "value" : "Beim Prüfen %2$@ neues Foto analysiert."
++                      "value" : "Beim Prüfen %2$@ Foto analysiert."
+                     }
+                   },
+                   "other" : {
+                     "stringUnit" : {
+                       "state" : "translated",
+-                      "value" : "Beim Prüfen %2$@ neue Fotos analysiert."
++                      "value" : "Beim Prüfen %2$@ Fotos analysiert."
+                     }
+                   }
+                 }
+@@ -11185,7 +11185,7 @@
+         }
+       }
+     },
+-    "Beim Prüfen %lld %@ neue Fotos analysiert und %lld %@ weitere für die neuen Bereiche angesehen." : {
++    "Beim Prüfen %lld %@ Fotos analysiert und %lld %@ weitere für die neuen Bereiche angesehen." : {
+       "localizations" : {
+         "de" : {
+           "stringUnit" : {
+@@ -11201,13 +11201,13 @@
+                   "one" : {
+                     "stringUnit" : {
+                       "state" : "translated",
+-                      "value" : "%2$@ neues Foto"
++                      "value" : "%2$@ Foto"
+                     }
+                   },
+                   "other" : {
+                     "stringUnit" : {
+                       "state" : "translated",
+-                      "value" : "%2$@ neue Fotos"
++                      "value" : "%2$@ Fotos"
+                     }
+                   }
+                 }
+@@ -11249,13 +11249,13 @@
+                   "one" : {
+                     "stringUnit" : {
+                       "state" : "translated",
+-                      "value" : "%2$@ new photo"
++                      "value" : "%2$@ photo"
+                     }
+                   },
+                   "other" : {
+                     "stringUnit" : {
+                       "state" : "translated",
+-                      "value" : "%2$@ new photos"
++                      "value" : "%2$@ photos"
+                     }
+                   }
+                 }
+diff --git a/App/Albumist/Views/AnalysisSummarySheet.swift b/App/Albumist/Views/AnalysisSummarySheet.swift
+index 56f92ac..f2b0e4e 100644
+--- a/App/Albumist/Views/AnalysisSummarySheet.swift
++++ b/App/Albumist/Views/AnalysisSummarySheet.swift
+@@ -79,11 +79,11 @@ struct AnalysisSummarySheet: View {
+             Group {
+                 if report.newPhotosAnalyzed > 0 && report.labelsAdded > 0 {
+                     Text("""
+-                        Beim Prüfen \(report.newPhotosAnalyzed) \(report.newPhotosAnalyzed.formatted()) neue Fotos analysiert \
++                        Beim Prüfen \(report.newPhotosAnalyzed) \(report.newPhotosAnalyzed.formatted()) Fotos analysiert \
+                         und \(report.labelsAdded) \(report.labelsAdded.formatted()) weitere für die neuen Bereiche angesehen.
+                         """)
+                 } else if report.newPhotosAnalyzed > 0 {
+-                    Text("Beim Prüfen \(report.newPhotosAnalyzed) \(report.newPhotosAnalyzed.formatted()) neue Fotos analysiert.")
++                    Text("Beim Prüfen \(report.newPhotosAnalyzed) \(report.newPhotosAnalyzed.formatted()) Fotos analysiert.")
+                 } else if report.labelsAdded > 0 {
+                     Text("Beim Prüfen \(report.labelsAdded) \(report.labelsAdded.formatted()) Fotos für die neuen Bereiche angesehen.")
+                 } else if report.newOrChanged == 0 && report.removed == 0 {
+diff --git a/Sources/AlbumistEngine/AnalysisPipeline.swift b/Sources/AlbumistEngine/AnalysisPipeline.swift
+index 03466e2..e365640 100644
+--- a/Sources/AlbumistEngine/AnalysisPipeline.swift
++++ b/Sources/AlbumistEngine/AnalysisPipeline.swift
+@@ -266,11 +266,8 @@ public actor AnalysisPipeline {
+         /// labels, or one more full look for a photo given up before (it has nothing to add the
+         /// labels to). Either way no new photo (second review of the labels fix, nit).
+         public var labelsAdded = 0
+-        /// Of `contentAnalyzed`: the photos looked at in full, without those that only got
+-        /// their labels ("Themen" or "Dokumente" turned on later). The overview calls only these
+-        /// new photos (review of the labels fix, M2: "Beim Prüfen 5.683 neue Fotos analysiert"
+-        /// after "Themen" was turned on, with no new photo at all), and without photos given up
+-        /// as unreadable and read again a week later (`givenUpReadAgain`, second review of P1-08).
++        /// Full analyses include edits to known photos. The check names what it analyzed
++        /// without claiming the photos are new. Label updates and weekly retries stay separate.
+         public var newPhotosAnalyzed: Int { max(0, contentAnalyzed - labelsAdded - givenUpReadAgain) }
+         /// Of `contentAnalyzed`: photos given up as unreadable that were read in their weekly
+         /// further try (`reopenGivenUpPhotos`), not counted in `labelsAdded`.
+diff --git a/Tests/AlbumistCoreTests/StringCatalogTests.swift b/Tests/AlbumistCoreTests/StringCatalogTests.swift
+index 9d79145..b824d31 100644
+--- a/Tests/AlbumistCoreTests/StringCatalogTests.swift
++++ b/Tests/AlbumistCoreTests/StringCatalogTests.swift
+@@ -71,7 +71,8 @@ struct StringCatalogTests {
+         "%lld %@ Fotos sind teilweise sortiert: Sie liegen schon in einem passenden Album, aber noch nicht in allen.",
+         // A check that gave photos analysed before their labels ("Themen" or "Dokumente" on).
+         "Beim Prüfen %lld %@ Fotos für die neuen Bereiche angesehen.",
+-        "Beim Prüfen %lld %@ neue Fotos analysiert und %lld %@ weitere für die neuen Bereiche angesehen.",
++        "Beim Prüfen %lld %@ Fotos analysiert.",
++        "Beim Prüfen %lld %@ Fotos analysiert und %lld %@ weitere für die neuen Bereiche angesehen.",
+         "Für die neuen Bereiche fehlen noch %lld %@ Fotos.",
+     ]
+ 
+diff --git a/Tests/AlbumistEngineTests/ChangedPhotosOnlyTests.swift b/Tests/AlbumistEngineTests/ChangedPhotosOnlyTests.swift
+index 7adac49..9ad5195 100644
+--- a/Tests/AlbumistEngineTests/ChangedPhotosOnlyTests.swift
++++ b/Tests/AlbumistEngineTests/ChangedPhotosOnlyTests.swift
+@@ -217,6 +217,22 @@ struct ChangedPhotosOnlyTests {
+         #expect(work.changed.albumWalks == 1)
+     }
+ 
++    @Test func editsDoNotPromiseNewPhotos() async throws {
++        let w = try Self.world()
++        _ = try await Self.run(w)
++        var assets = await w.reader.assets
++        for index in assets.indices.prefix(2) {
++            assets[index].modificationDate = Fixture.date("2026-06-30 08:00")
++        }
++        await w.reader.set(assets: assets)
++        let (report, _) = try await Self.run(w)
++        #expect(report.newOrChanged == 2 && report.newPhotosAnalyzed == 2)
++        let sheet = AppSource.code(try AppSource.read("App/Albumist/Views/AnalysisSummarySheet.swift"), keepStrings: true)
++        let count = #"\(report.newPhotosAnalyzed.formatted()) Fotos analysiert"#
++        #expect(sheet.components(separatedBy: count).count == 3)
++        #expect(!sheet.contains("neue Fotos analysiert"))
++    }
++
+     @Test func editedLocationAndDateGiveTheSameResult() async throws {
+         let home = Self.library().home
+         let work = try await Self.expectSameAsWholeRead { reader, _ in

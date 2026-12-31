@@ -1,0 +1,198 @@
+diff --git a/App/Albumist/DesignSystem/Presentation.swift b/App/Albumist/DesignSystem/Presentation.swift
+index 18b9406..7c4e4e2 100644
+--- a/App/Albumist/DesignSystem/Presentation.swift
++++ b/App/Albumist/DesignSystem/Presentation.swift
+@@ -220,7 +220,7 @@ extension AnalysisStep {
+         case .trips: String(localized: "Reisen werden erkannt")
+         case .places: String(localized: "Orte werden bestimmt")
+         case .content: String(localized: "Bildinhalte werden erkannt")
+-        case .text: String(localized: "Text auf Screenshots wird gelesen")
++        case .text: String(localized: "Text auf Bildern wird gelesen")
+         case .proposals: String(localized: "Vorschläge werden erstellt")
+         }
+     }
+@@ -232,7 +232,7 @@ extension AnalysisStep {
+         case .trips: "Reisen erkennen"
+         case .places: "Orte bestimmen"
+         case .content: "Bildinhalte erkennen"
+-        case .text: "Text auf Screenshots lesen"
++        case .text: "Text auf Bildern lesen"
+         case .proposals: "Vorschläge erstellen"
+         }
+     }
+@@ -256,7 +256,7 @@ enum AnalysisText {
+         switch unit {
+         case .photos: String(localized: "von \(total) \(total.formatted()) Fotos")
+         case .places: String(localized: "von \(total) \(total.formatted()) Orten")
+-        case .screenshots: String(localized: "von \(total) \(total.formatted()) Screenshots")
++        case .images: String(localized: "von \(total) \(total.formatted()) Bildern")
+         case .none: ""
+         }
+     }
+diff --git a/App/Albumist/Resources/Localizable.xcstrings b/App/Albumist/Resources/Localizable.xcstrings
+index d06543e..267ca29 100644
+--- a/App/Albumist/Resources/Localizable.xcstrings
++++ b/App/Albumist/Resources/Localizable.xcstrings
+@@ -8080,12 +8080,12 @@
+         }
+       }
+     },
+-    "Text auf Screenshots wird gelesen" : {
++    "Text auf Bildern wird gelesen" : {
+       "localizations" : {
+         "en" : {
+           "stringUnit" : {
+             "state" : "translated",
+-            "value" : "Reading text in screenshots"
++            "value" : "Reading text in images"
+           }
+         }
+       }
+@@ -14905,12 +14905,12 @@
+         }
+       }
+     },
+-    "Text auf Screenshots lesen" : {
++    "Text auf Bildern lesen" : {
+       "localizations" : {
+         "en" : {
+           "stringUnit" : {
+             "state" : "translated",
+-            "value" : "Read text in screenshots"
++            "value" : "Read text in images"
+           }
+         }
+       }
+@@ -15115,15 +15115,15 @@
+         }
+       }
+     },
+-    "von %lld %@ Screenshots" : {
++    "von %lld %@ Bildern" : {
+       "localizations" : {
+         "de" : {
+           "stringUnit" : {
+             "state" : "translated",
+-            "value" : "%#@screenshots@"
++            "value" : "%#@images@"
+           },
+           "substitutions" : {
+-            "screenshots" : {
++            "images" : {
+               "argNum" : 1,
+               "formatSpecifier" : "lld",
+               "variations" : {
+@@ -15131,13 +15131,13 @@
+                   "one" : {
+                     "stringUnit" : {
+                       "state" : "translated",
+-                      "value" : "von %2$@ Screenshot"
++                      "value" : "von %2$@ Bild"
+                     }
+                   },
+                   "other" : {
+                     "stringUnit" : {
+                       "state" : "translated",
+-                      "value" : "von %2$@ Screenshots"
++                      "value" : "von %2$@ Bildern"
+                     }
+                   }
+                 }
+@@ -15148,10 +15148,10 @@
+         "en" : {
+           "stringUnit" : {
+             "state" : "translated",
+-            "value" : "%#@screenshots@"
++            "value" : "%#@images@"
+           },
+           "substitutions" : {
+-            "screenshots" : {
++            "images" : {
+               "argNum" : 1,
+               "formatSpecifier" : "lld",
+               "variations" : {
+@@ -15159,13 +15159,13 @@
+                   "one" : {
+                     "stringUnit" : {
+                       "state" : "translated",
+-                      "value" : "of %2$@ screenshot"
++                      "value" : "of %2$@ image"
+                     }
+                   },
+                   "other" : {
+                     "stringUnit" : {
+                       "state" : "translated",
+-                      "value" : "of %2$@ screenshots"
++                      "value" : "of %2$@ images"
+                     }
+                   }
+                 }
+diff --git a/App/AlbumistTests/AlbumistAppTests.swift b/App/AlbumistTests/AlbumistAppTests.swift
+index 4b425fe..7d1f14e 100644
+--- a/App/AlbumistTests/AlbumistAppTests.swift
++++ b/App/AlbumistTests/AlbumistAppTests.swift
+@@ -484,7 +484,7 @@ struct AnalysisTextTests {
+     @Test func unitsFollowTheStepWithSingular() {
+         #expect(AnalysisText.ofTotal(1, .photos) == String(localized: "von \(1) \(1.formatted()) Fotos"))
+         #expect(AnalysisText.ofTotal(1_600, .places) == String(localized: "von \(1_600) \(1_600.formatted()) Orten"))
+-        #expect(AnalysisText.ofTotal(1_040, .screenshots) == String(localized: "von \(1_040) \(1_040.formatted()) Screenshots"))
++        #expect(AnalysisText.ofTotal(1_040, .images) == String(localized: "von \(1_040) \(1_040.formatted()) Bildern"))
+         #expect(AnalysisText.ofTotal(1, .photos) != AnalysisText.ofTotal(2, .photos).replacingOccurrences(of: "2", with: "1"))
+     }
+ 
+diff --git a/Sources/AlbumistEngine/AnalysisDisplay.swift b/Sources/AlbumistEngine/AnalysisDisplay.swift
+index b7badb3..d1fde1c 100644
+--- a/Sources/AlbumistEngine/AnalysisDisplay.swift
++++ b/Sources/AlbumistEngine/AnalysisDisplay.swift
+@@ -32,13 +32,13 @@ public enum AnalysisStep: Int, CaseIterable, Sendable, Codable, Comparable {
+     public static func < (a: Self, b: Self) -> Bool { a.rawValue < b.rawValue }
+ 
+     /// What the step counts.
+-    public enum Unit: Sendable { case photos, places, screenshots, none }
++    public enum Unit: Sendable { case photos, places, images, none }
+ 
+     public var unit: Unit {
+         switch self {
+         case .library, .trips, .content: .photos
+         case .places: .places
+-        case .text: .screenshots
++        case .text: .images
+         case .proposals: .none
+         }
+     }
+diff --git a/Tests/AlbumistCoreTests/StringCatalogTests.swift b/Tests/AlbumistCoreTests/StringCatalogTests.swift
+index b824d31..66b0ae3 100644
+--- a/Tests/AlbumistCoreTests/StringCatalogTests.swift
++++ b/Tests/AlbumistCoreTests/StringCatalogTests.swift
+@@ -47,6 +47,7 @@ struct StringCatalogTests {
+     /// Counts that can be 1 and were singled out by the design review.
+     static let countStrings = [
+         "%lld %@ Fotos und Videos",
++        "von %lld %@ Bildern",
+         "Erledigt: %lld von %lld Schritten",
+         "Unterbrochen: %lld von %lld Schritten erledigt",
+         "%lld von %lld Schritten",
+diff --git a/Tests/AlbumistEngineTests/PaperCoverTests.swift b/Tests/AlbumistEngineTests/PaperCoverTests.swift
+index aed0aa0..a93b504 100644
+--- a/Tests/AlbumistEngineTests/PaperCoverTests.swift
++++ b/Tests/AlbumistEngineTests/PaperCoverTests.swift
+@@ -185,6 +185,19 @@ struct PaperCoverTests {
+ 
+     // MARK: What stays
+ 
++    @Test(arguments: [0, 10])
++    func textCountsImagesIncludingThreeReceipts(_ screenshots: Int) {
++        let images = (0..<(screenshots + 3)).filter { index in
++            let screen = index < screenshots
++            let image = AssetSnapshot(id: AssetID("image-\(index)"), subtypes: screen ? .screenshot : [])
++            let content = ContentAnalysis(labels: screen ? [] : [LabelScore("receipt", 0.12)])
++            return content.needsTextRecognition(for: image)
++        }
++        let position = AnalysisCardState.Position(step: .text, completed: 1, total: images.count)
++        #expect(position.total == screenshots + 3 && position.hasCount)
++        #expect(position.step.unit == .images)
++    }
++
+     /// But for a trace of a paper (Z785): one photo of the reference has one, `passport` 0.1.
+     @Test("Whether a text is read still hangs on what it hung on before")
+     func theTextStepReadsTheSame() throws {
