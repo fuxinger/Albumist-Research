@@ -1,0 +1,70 @@
+diff --git a/a231r/programm/regeln/regeln.py b/a231r/programm/regeln/regeln.py
+index 7541636..9f70f2d 100644
+--- a/a231r/programm/regeln/regeln.py
++++ b/a231r/programm/regeln/regeln.py
+@@ -87,4 +87,14 @@ class Ort:
+         return a[max(i - r, 0):i + r, max(j - r, 0):j + r]
+ 
++    def rund_nah(self, a, r):
++        """Wie rund, aber im 2,5-m-Feld mit Ursprung im Nahpunkt."""
++        p = self.D / 'motiv.json'
++        m = json.loads(p.read_text()) if p.exists() else {}
++        v = m.get('ort', m)
++        i = round(a.shape[0] / 2 - v.get('y', 0.) / 2.5)
++        j = round(a.shape[1] / 2 + v.get('x', 0.) / 2.5)
++        b = a[max(i - r, 0):max(i + r, 0), max(j - r, 0):max(j + r, 0)]
++        return b if b.size else np.zeros((1, 1), dtype=a.dtype)
++
+     def feld(self, n, **k):
+         return np.load(self.D / f'{n}.npy', **k)
+@@ -2340,5 +2350,5 @@ def licht(W, o, s, m, lampen=None):
+     # Grund: In der Stadt werfen Putz, Pflaster und Ziegel das Licht in die Schatten, nicht Wiese; Hauswaende fangen auch die tiefe Sonne [M: Helligkeit des Orts im Satellitenbild]
+     d = o.haeuserdichte
+-    t = float(ss(.12, .28, o.rund(d, 120).mean()))
++    t = float(ss(.12, .28, o.rund_nah(d, 120).mean()))
+     if t > 0:
+         o.weisse_haeuser                                                                 # misst nebenbei die Helligkeit des Orts
+diff --git a/a231r/programm/regeln/test_lichtort.py b/a231r/programm/regeln/test_lichtort.py
+new file mode 100644
+index 0000000..9cf4231
+--- /dev/null
++++ b/a231r/programm/regeln/test_lichtort.py
+@@ -0,0 +1,38 @@
++"""Die Hausdichte liegt im 2,5-m-Feld. Kein Ortsbau oder fremde Module nötig."""
++import ast
++from functools import cached_property
++import json
++from pathlib import Path
++from tempfile import TemporaryDirectory
++from timeit import timeit
++
++import numpy as np
++
++
++def test_lichtort():
++    src = ast.parse(Path(__file__).with_name('regeln.py').read_text())
++    ort = next(n for n in src.body if isinstance(n, ast.ClassDef) and n.name == 'Ort')
++    ort.body = [n for n in ort.body if getattr(n, 'name', '') in ('platz', 'rund', 'rund_nah')]
++    ss = next(n for n in src.body if getattr(n, 'name', '') == 'ss')
++    regel = next(n for n in ast.walk(src) if isinstance(n, ast.Assign)
++                 and ast.unparse(n).startswith('t = float(ss(0.12, 0.28, o.rund'))
++    n = 768
++    env = dict(globals(), N=n)
++    exec(compile(ast.Module([ort, ss], []), 'regeln.py', 'exec'), env)
++    code = compile(ast.Expression(regel.value), 'regeln.py', 'eval')
++    d = np.full((n, n), .02, np.float32)
++    with TemporaryDirectory() as tmp:
++        o = object.__new__(env['Ort'])
++        o.D, o.g = Path(tmp), dict(nx=0, ny=0, cx=2800, cy=0)
++        env.update(o=o, d=d)
++        d[264:504, 264:504] = .30
++        t = eval(code, env)
++        print(f'Gewicht {t:.2f}, {timeit(lambda: eval(code, env), number=500)*2000:.1f} µs')
++        assert t == 1
++        # Der Ort kann auch im Nahfeld versetzt liegen.
++        (o.D / 'motiv.json').write_text('{"ort":{"x":600,"y":600}}')
++        assert eval(code, env) == 0
++
++
++if __name__ == '__main__':
++    test_lichtort()

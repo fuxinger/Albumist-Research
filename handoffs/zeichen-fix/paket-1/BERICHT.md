@@ -1,3 +1,34 @@
-# Teil 29 · in Arbeit
+# Teil 29 · Paket 1 · Küsten, Städte und Fotolandung
 
-Entwurf für die laufende Prüfung.
+Sechs Korrekturen. Der größte Unterschied an der Kamera ist messbar. Die Probe auf eine verdeckte Landung sah an einer Wand nur 24 % nahe Punkte. Mit der Linse des Films sieht sie 100 %.
+
+Grundlage ist der entpackte Ordner `zeichenprogramm/` mit `a231r/` und `a232/`. Beide Anhänge haben denselben SHA-256-Wert `035a581ef861ea084620a72d6860e1db86ede3f69ddbff79d5547c44474e2986`. Die Patches aus diesem Ordner in aufsteigender Nummernfolge mit `git apply` anwenden. Testpfade gelten ab `a231r/programm/`. Die Tests lassen sich einzeln mit Python starten. Die Ortsnamen bezeichnen die vorgeschlagenen Sichtproben. Alle Zahlen stammen aus kleinen künstlichen Eingaben, keine der Stellen wurde neu gerendert.
+
+| Patch | Fund | Test | Vorher · rot | Nachher · grün | Ort und sichtbare Folge |
+|---|---|---|---|---|---|
+| [01-lichtort.patch](01-lichtort.patch) | 27.1 Nr. 2 | `regeln/test_lichtort.py` | Gewicht 0.00, 23.5 µs, AssertionError | Gewicht 1.00, 23.3 µs, grün | Marrakesch vor dem Atlas. Die Aufhellung der Gassen richtet sich nach der Bebauung am Nahpunkt. |
+| [02-baumreihe.patch](02-baumreihe.patch) | 27.1 Nr. 4 | `regeln/test_baumreihe.py` | 0 statt 10 Bäume, 127.4 µs, AssertionError | 10 statt 10 Bäume, 13.8 µs, grün | Zagora. Die Dattelpalmen bleiben auch bei eng gesetzten Kartenpunkten stehen. |
+| [03-schnee-brandung.patch](03-schnee-brandung.patch) | 27.1 Nr. 5 | `welt/test_schnee_brandung.py` | Küste [0. 0.7], Riff [0. 0.4], 8.2 µs, Zeichner-Teiltest 1, AssertionError | Küste [0.9 0.7], Riff [0.9 0.4], 10.4 µs, Zeichner-Teiltest 0, grün | Lofoten. Im Gebirge bleibt Schnee sichtbar, am Wasser weiter die Brandung. |
+| [04-hausdeck.patch](04-hausdeck.patch) | 27.2 Nr. 1 | `regeln/test_hausdeck.py` | `Decks 0 m² 0`, AssertionError | `Decks 1 m² 999.0` | New York, Südspitze Manhattans. Ein großes Hafenhaus bekommt sein Deck. |
+| [05-abdeckung.patch](05-abdeckung.patch) | 27.3 Nr. 1 | `reise/test_abdeckung.py` | `weiter weiter weiter weiter weiter weiter` (West/Ost/nah, Welt 4.920/4.921/15.000 m) | `Stopp Stopp weiter weiter Stopp Stopp` | Tanger–Tarifa. Die unversorgte Strecke wird vor dem Zeichnen abgewiesen. |
+| [06-landelinse.patch](06-landelinse.patch) | 27.3 Nr. 2 | `reise/test_landeprobe.py` | `[[1.3, 0.0], [1.3, 0.0]] nah: [0.24, 0.24]` | `[[85.8, 0.199], [85.8, 0.304]] nah: [1.0, 1.0]` | Kotor. Eine verdeckte Fotolandung überschreitet die bestehende Grenze 0,50. |
+
+## Regeln, Messzeiten und Grenzen
+
+- **01** · `stadtregeln.md` Nr. 28 verlangt Licht aus der Stadt. Im verkleinerten 768er Feld versetzen 2.800 m die Mitte um 280 Punkte im 10-m-Ring. Die 240 × 240 Zellen des Dichtefensters gehören ins 2,5-m-Feld. Mit dem Nahursprung misst es 0,30 statt 0,02. Der Test prüft auch einen um 600 m je Achse verschobenen Ort. Ohne jeden Überlapp bleibt das Gewicht null. Gemessen wurde die echte Gewichtung mit leerem Motivordner.
+- **02** · `regeln-aus-den-zehn-orten.md` Z. 130 und 176 behandeln echte Reihen und den Ausschluss von Wänden. Beide Vorgaben bleiben bestehen. Die 90 m zählen über 30 Abschnitte hinweg. Der erste Baum steht bei 4,5 m, der letzte bei 85,5 m. Ein Knick, doppelte Punkte und eine zweite Reihe sind mitgeprüft. Auch die übrigen Aufrufer von `punkte_auf` ändern ihre Verteilung an Knicken. Die Zeit gilt für die fein geteilte Linie.
+- **03** · `handeinstellungen.md` Z. 23 und `regeln-aus-den-zehn-orten.md` Z. 15, 178, 186–187. Der Schnee bleibt auf Land im gemeinsamen Kanal. Der Zeichner liest nur über Wasser Schaum. Bei 32 × 32 Zellen testen wir beide echten Zweige im Ring mit vorgegebenen Brandungswerten und den skalaren Originalabschnitt aus `welt3.isph` mit `c++ -std=c++11`. Die Zeit für den Küstenzweig stieg in dieser Kurzprobe um 2,2 µs. Keine ISPC- oder Bildzeit gemessen. Am Übergang von Meer zu Schnee kann die bilineare Abtastung im geteilten Kanal beide Werte mischen. Die Uferkante beim Zeichnen gezielt ansehen.
+
+Alle drei Werte sind Mittel aus je 500 Wiederholungen des kleinen Rechenkerns ohne Laden der Quellen. Die Tests lesen die genannten Originalfunktionen bzw. Anweisungen per Python-Syntaxbaum. Die Ortsnamen sind Prüfziele.
+
+**1 · Anleger.** Laut `stadtregeln.md` Nr. 24 und `handeinstellungen.md` Zeile 56 bleiben Decks, Kaimauern und große Piers getrennt. Nur den lokalen Tabellennamen auf `building` korrigiert, wie in `zutaten.TABELLEN`. 20 × 30 m voll im Wasser ergeben mit 3,5 m Rand 27 × 37 = 999 m², die Hütte mit 100 m², das bereits belegte Deck und der dünn bebaute Ort erzeugen keinen weiteren Steg. Der vorherige Leerpfad kostet 0,62 µs, die echte Abfrage im kleinen Speicherbeispiel 81,8 µs je Aufruf (Median 7 × 80, ohne Parquet-Lesen). Am echten Ort kommt das Lesen und Umrechnen der ganzen Gebäudetabelle hinzu. Die Kosten einer Großstadt sind offen.
+
+- 05 folgt „regeln-aus-den-zehn-orten.md“ Z. 276 und dem bereits vorgesehenen Rand von 200 m in `reiseort.py`. Der Stadttest verlangt einen vollständigen 400-m-Ausschnitt je Seite und verwendet im Test 256 × 256 Zellen zu 80 m. Die eigentliche Höhenkarte misst 4.096 × 5 m je Seite laut `vorbereiten.py`. Die zweite Prüfung vergleicht auch die tatsächliche Verschiebung. Der Test endet kurz vor dem Weltaufbau. Kein Kartenwechsel, kein automatisches Teilen. Ein alter Bestand mit bereits übersprungenem Weltaufbau muss einmal neu geprüft werden.
+- 06 folgt „regeln-aus-den-zehn-orten.md“ Z. 275 und „regeln-aus-geminis-urteil.md“ Z. 8. Das Foto wird aus 2 m Höhe gegen eine 10 m entfernte Wand geprüft. Die echte Kamerafahrt, Linsenumrechnung und der echte Prüfblock laufen mit einem analytischen Tiefenbild anstelle des nativen Zeichners. 66 × 1,3 ergibt 85,8 Bildpunkte Brennweite.
+- Median je Test einschließlich kleiner Testdateien, 11 Wiederholungen nach zwei Vorläufen auf derselben Maschine. 05 brauchte 8,672 → 7,219 ms, 06 brauchte 7,881 → 8,418 ms. Die Zahlen enthalten den Testaufbau und erlauben keine Aussage zur Dauer des Gesamtfilms.
+
+## Kontrolle an der ZIP
+
+Alle sechs Tests separat vor dem jeweiligen Patch eingespielt und mit derselben Eingabe nach dem Anwenden wieder gestartet. Alle sechs wechselten von rot auf grün. Die Dateien bestehen auch die Syntaxprüfung. Bei 04 kam die lokale GEOS-Bibliothek über einen kleinen Testadapter zum Einsatz. Im Zeichenprogramm verwendet die Testdatei das reguläre Shapely. Die beiden Methoden ersetzen keine Sichtung der gezeichneten Hafenfläche.
+
+05 verhindert die falsche Darstellung und meldet das Ende des verfügbaren Gebiets. Die automatische Aufteilung in mehrere Landschaften fehlt. Das ist die größte verbleibende Einschränkung dieses Pakets. 27.1 Nr. 3 bleibt beim Fels-Team. Die nicht ausführbaren Sonderfälle und die Selbstprüfungen stehen in Paket 2, die übrigen Ortsfälle in Paket 3. Kurve und Sättigung am Ende der Farbkette bleiben erhalten.

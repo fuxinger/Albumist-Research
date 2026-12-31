@@ -1,0 +1,101 @@
+diff --git a/a231r/programm/reise/ganzer_film.py b/a231r/programm/reise/ganzer_film.py
+index 7c7ee6c..aad578a 100644
+--- a/a231r/programm/reise/ganzer_film.py
++++ b/a231r/programm/reise/ganzer_film.py
+@@ -88,6 +88,9 @@ class Film:
+         for w in s.wahl:
+             x, y = lokal(o, np.array([w['breite']]), np.array([w['laenge']]))[0]
+-            i, j = int(n / 2 - y / m), int(n / 2 + x / m)
+-            a.append(float(haus[max(0, i - r):i + r, max(0, j - r):j + r].mean()))
++            zeile, spalte = n / 2 - y / m, n / 2 + x / m
++            if not (r <= zeile <= n - r and r <= spalte <= haus.shape[1] - r):
++                raise SystemExit('ANGEHALTEN: 400-m-Umfeld eines Fotos ausserhalb der Hoehenkarte. Reise in Etappen teilen.')
++            i, j = int(zeile), int(spalte)
++            a.append(float(haus[i - r:i + r, j - r:j + r].mean()))
+         return np.mean(np.array(a) >= .08) >= .5, [round(v, 2) for v in a]
+ 
+diff --git a/a231r/programm/reise/reiseort.py b/a231r/programm/reise/reiseort.py
+index 9280499..c8eeb97 100644
+--- a/a231r/programm/reise/reiseort.py
++++ b/a231r/programm/reise/reiseort.py
+@@ -37,5 +37,10 @@ def main():
+     alt, film, neu = sys.argv[1:4]
+     m, h = mitte(film); print('Mitte der Reise', m.round(), 'halbe Weite', h.round(), 'Rand', (zutaten.bauen.NAH - h).round(), flush=True)
+-    if (h > zutaten.bauen.NAH - 200).any(): print('ACHTUNG: Die Reise ist groesser als die feinen Karten', flush=True)
++    # Die Fahrt braucht den bisherigen 200-m-Rand. Die Hoehenkarte bleibt am alten Ort (vorbereiten.py).
++    grenze = zutaten.bauen.NAH - 200
++    if not (h <= grenze).all():
++        raise SystemExit('ANGEHALTEN: Die Reise ist groesser als die feinen Karten. Reise in Etappen teilen.')
++    if not (np.abs(m) + h < 4096 * 5 / 2).all():
++        raise SystemExit('ANGEHALTEN: Die Fahrt verlaesst die Hoehenkarte. Reise in Etappen teilen.')
+     g = regeln.Ort(alt).g; lon, lat = g['T'].transform(g['nx'] + m[0], g['ny'] + m[1], direction='INVERSE')
+     q = json.loads((HEIM / alt / 'motiv.json').read_text()); L = zutaten.Vorrat()
+@@ -43,4 +48,6 @@ def main():
+     n = regeln.Ort(neu).g; dx, dy = g['nx'] - n['nx'], g['ny'] - n['ny']
+     assert g['T'].target_crs == n['T'].target_crs if hasattr(g['T'], 'target_crs') else True
++    if not (np.abs(m + [dx, dy]) + h <= grenze).all():
++        raise SystemExit('ANGEHALTEN: Die verschobene Fahrt passt nicht in die feinen Karten. Reise in Etappen teilen.')
+     for a in [q, *q.get('weitere', [])]:
+         a['x'], a['y'] = round(a['x'] + dx, 1), round(a['y'] + dy, 1)
+diff --git a/a231r/programm/reise/test_abdeckung.py b/a231r/programm/reise/test_abdeckung.py
+new file mode 100644
+index 0000000..edb60ee
+--- /dev/null
++++ b/a231r/programm/reise/test_abdeckung.py
+@@ -0,0 +1,56 @@
++"""Nur die Lage der Testpunkte ist erfunden, kein Weltaufbau und keine Ferndaten."""
++import json
++import os
++import sys
++import tempfile
++from pathlib import Path
++from types import SimpleNamespace
++from unittest.mock import patch
++
++import numpy as np
++
++
++def test_abdeckung():
++    with tempfile.TemporaryDirectory() as d, patch.dict(os.environ, WELT_HEIM=d), patch.object(sys, 'path', sys.path.copy()):
++        root = Path(d)
++        (root / 'wahl.json').write_text('[]')
++        (root / 'vorlage.json').write_text('{"ort": {}}')
++        feld = np.zeros((256, 256), dtype=np.int16)
++        np.savez(root / 'hoehen5.npz', h=feld, b=feld, k=8, m=80.)
++        ersatz = dict(ort=SimpleNamespace(HEIM=root, uhr=None), regeln=SimpleNamespace(), film_regel=SimpleNamespace(
++            lokal=lambda ort, lat, lon: np.stack([lon, lat], 1)), zutaten=SimpleNamespace(bauen=SimpleNamespace(NAH=5120.)))
++        with patch.dict(sys.modules, ersatz):
++            import ganzer_film
++            import reiseort
++            film = ganzer_film.Film(d, 'Probe')
++            def stadt(x):
++                film.wahl = [dict(breite=0., laenge=x)]
++                try:
++                    film.stadt()
++                    return 'weiter'
++                except SystemExit as exc:
++                    assert 'Hoehen' in str(exc)
++                    return 'Stopp'
++            def welt(x):
++                p = np.array([[-x, 0., 0.], [x, 0., 0.]])
++                np.savez(root / 'film.npz', P=p, F=p+[0., 0., 100.])
++                filmdatei = root / 'film.json'
++                filmdatei.write_text(json.dumps(dict(fotos=[dict(p=row.tolist()) for row in p])))
++                def erreicht(_):
++                    raise StopIteration
++                ersatz['regeln'].Ort = erreicht
++                with patch.object(sys, 'argv', ['reiseort', 'alt', str(filmdatei), 'neu']):
++                    try:
++                        reiseort.main()
++                    except StopIteration:
++                        return 'weiter'
++                    except SystemExit as exc:
++                        assert 'feinen Karten' in str(exc)
++                        return 'Stopp'
++            werte = [stadt(-15000), stadt(15000), stadt(2500), welt(4920), welt(4921), welt(15000)]
++            print('Stadt W/O/nah, Welt 4920/4921/15000:', *werte)
++            assert werte == ['Stopp', 'Stopp', 'weiter', 'weiter', 'Stopp', 'Stopp']
++
++
++if __name__ == '__main__':
++    test_abdeckung()
