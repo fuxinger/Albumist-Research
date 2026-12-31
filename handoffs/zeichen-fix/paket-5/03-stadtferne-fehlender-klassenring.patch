@@ -1,0 +1,93 @@
+diff --git a/a231r/programm/regeln/stadtferne.py b/a231r/programm/regeln/stadtferne.py
+index a78f602..a0eebb1 100644
+--- a/a231r/programm/regeln/stadtferne.py
++++ b/a231r/programm/regeln/stadtferne.py
+@@ -31,7 +31,12 @@ def ort_im_ring(W, e):
+ def klassen(W, l):
+     """Landklassen eines Rings. Grund: Aus dem Merkordner kommen nur die zwei feinen Ringe mit Klassen zurueck; der zweite Lauf am selben Ort brach darum ab [M: Tokio, 31.12.2026]."""
+-    if 'K' not in W.E[l]:
+-        W.E[l]['K'] = np.load(zutaten.HEIM / W.name / f'klasse{l - 1}.npy')
+-    return W.E[l]['K']
++    k = W.E[l].get('K')
++    if k is None:
++        try:
++            k = np.load(zutaten.HEIM / W.name / f'klasse{l - 1}.npy')
++        except FileNotFoundError:
++            return None
++        W.E[l]['K'] = k
++    return k
+ 
+ 
+@@ -82,6 +87,12 @@ def anwenden(W, az=0., ton=None, blick=None):
+     W.ferne_alt = {}
+     e = W.E[1]
+-    ort = (klassen(W, 1) == 50).astype(np.float32)
+-    innen, aussen = messen(W, cv2.blur(ort, (2 * int(KANTE / 2 / e['g']) + 1,) * 2), az, blick) if ton is None else ([ton] * 3, [[1., 1., 1.]] * 3)
++    if ton is None:
++        klasse = klassen(W, 1)
++        if klasse is None:
++            return None
++        ort = (klasse == 50).astype(np.float32)
++        innen, aussen = messen(W, cv2.blur(ort, (2 * int(KANTE / 2 / e['g']) + 1,) * 2), az, blick)
++    else:
++        innen, aussen = [ton] * 3, [[1., 1., 1.]] * 3
+     if len(innen) < 3 or len(aussen) < 3:
+         return None
+@@ -89,8 +100,11 @@ def anwenden(W, az=0., ton=None, blick=None):
+     m = np.asarray(W.haeuser_['mitten'], float)[:, :2]
+     for l, e in enumerate(W.E[1:], 1):
++        klasse = klassen(W, l)
++        if klasse is None:
++            continue
+         n, g = e['c_'].shape[0], float(e['g'])
+         X, Y = ort_im_ring(W, e)
+         r = np.hypot(X[None], Y[:, None]).astype(np.float32)
+-        k = (klassen(W, l) == 50) & (r > 4300.)                                                 # davor stehen die Haeuser einzeln; ein Parkplatz dazwischen bleibt ein Parkplatz
++        k = (klasse == 50) & (r > 4300.)                                                 # davor stehen die Haeuser einzeln; ein Parkplatz dazwischen bleibt ein Parkplatz
+         if not k.any():
+             continue
+diff --git a/a231r/programm/regeln/test_stadtferne_fehlende_klassen.py b/a231r/programm/regeln/test_stadtferne_fehlende_klassen.py
+new file mode 100644
+index 0000000..538be6a
+--- /dev/null
++++ b/a231r/programm/regeln/test_stadtferne_fehlende_klassen.py
+@@ -0,0 +1,39 @@
++"""Ein fehlender Ring soll die Ferne nur dort unveraendert lassen."""
++from pathlib import Path
++from tempfile import TemporaryDirectory
++from types import SimpleNamespace
++from unittest.mock import patch
++
++import numpy as np
++
++
++def probe(stadtferne, pfade):
++    n = 128
++    c = np.full((n, n), 0x7f111111, dtype=np.uint32)
++    e = dict(x0=-6400., y1=6400., g=100.)
++    nah = dict(e, c_=c.copy(), K=np.full((n, n), 50, dtype=np.uint8))
++    luecke = dict(e, c_=c.copy())
++    fern = dict(e, c_=c.copy())
++    W = SimpleNamespace(nx=0., ny=0., name='test', E=[{}, nah, luecke, fern],
++                        haeuser_={'mitten': np.empty((0, 2))})
++    with TemporaryDirectory() as d:
++        pfade.HEIM = Path(d)
++        ort = pfade.HEIM / W.name
++        ort.mkdir()
++        np.save(ort / 'klasse2.npy', nah['K'])
++        assert stadtferne.anwenden(W, ton=[1.6] * 3)
++        assert np.array_equal(luecke['c_'], c)
++        assert (fern['c_'] != c).any()
++        assert (fern['c_'] >> 24 == c >> 24).all()
++
++        del nah['K']
++        assert stadtferne.anwenden(W) is None
++        assert np.array_equal(fern['c_'], c)
++    print('Fehlender Klassenring ausgelassen, vorhandener Ring eingefaerbt.')
++
++
++if __name__ == '__main__':
++    pfade = SimpleNamespace()
++    with patch.dict('sys.modules', rendern=SimpleNamespace(), zutaten=pfade):
++        import stadtferne
++        probe(stadtferne, pfade)

@@ -1,3 +1,20 @@
-# Teil 36 B
+# Teil 36 B · Neuer Code und Rückschritte
 
-In Arbeit.
+| Patch | Ursache und Test | Vorher | Nachher | Relevante Orte |
+| --- | --- | --- | --- | --- |
+| `01-winter-aufnahmetag.patch` | `winter.py`. Grasfarbe und Laubfall berücksichtigten nur den Reisetag. `test_winter_aufnahmetag.py` vergleicht zwei Modellklimate auf beiden Halbkugeln mit der echten Monatsinterpolation und prüft auch einen fehlenden Aufnahmetag. | Rot, beide Wintereffekte bei wärmerer Reise jeweils 1. | Grün, bei wärmerer Reise jeweils 0, bei kälterer jeweils 1. Die Schneegrenze benutzt weiterhin ihre eigene Vergleichsregel. | Relevant etwa für die Lofoten oder die neuseeländischen Alpen, wenn die Aufnahme kälter war als die Reise. Diese Ziele wurden dafür nicht neu gerendert. |
+| `02-strassenluecke-festboden-test.patch` | `test_strassenluecke.py`. Der bestehende Test für Teil 29 lud den später erweiterten Ausschnitt aus `feinbild.py` ohne dessen Eingabe `fest`. | Rot, `NameError: fest`. | Grün, 15/15 Straßenpunkten in der Fotolücke bleiben erhalten. Zusätzlich wird die Variante mit Festboden geprüft. Der Produktionscode bleibt bei diesem Patch unverändert. | Relevant für alle Orte mit lückenhaftem Luftbild und Straßenmaske. |
+| `03-stadtferne-fehlender-klassenring.patch` | `stadtferne.py`. Beim zweiten Lauf lädt die Fernstadtregel fehlende Klassen vom Datenträger nach. Fehlt dort eine Datei, bricht auch die Verarbeitung vorhandener Ringe ab. `test_stadtferne_fehlende_klassen.py` verwendet ein echtes NPY-Raster, einen fehlenden Ring und einen vorhandenen Farbton. | Rot, `FileNotFoundError: klasse1.npy`. | Grün, eingetragen wird nur im vorhandenen Ring. Fehlen die Klassen zur Neuberechnung des Farbtons, bleiben die ursprünglichen Farben. | Der Cachepfad wurde für Tokio eingeführt und wird ortsunabhängig genutzt. |
+| `04-offene-pruefung-nicht-gruen.patch` | `pruefung.py`, Ausgabe in `ort.py` und `abliefern.py`. Die Küstenprobe kann mangels Infrarot offen bleiben. Der Gesamtstatus prüfte nur auf rote Befunde. `test_pruefstatus.py` ruft die echte Berichtsfunktion mit Messwerten, einer offenen Messung und einem roten Fall auf. | Rot im Test, offene Küste ergibt `GRUEN`. | Grün im Test, die Fälle ergeben `GRUEN`, `UNGEPRUEFT`, `ROT`. Offene Messung verursacht weiterhin keinen Abbruch. | Küstenorte mit RGB-Aufnahme ohne brauchbares Infrarot. Keine neue Einstufung für einen konkreten Ort vorgenommen. |
+
+## Stichprobe im neuen Code
+
+- Die Aufrufe für Inselkirchen erfordern Griechenland und einen weiß gekalkten Ort. Eine unabhängige Inselprüfung ist im Aufruf nicht erkennbar. Ohne ein konkretes passendes Festlandbeispiel bleibt ein Übergriff eine Vermutung.
+- Der Lavafilter benutzt ein Vulkanmerkmal oder nahe junge Vulkanite und bewertet zusätzlich Steilheit und Vegetation. Die Einordnung von gewöhnlichem Fels wurde ohne die vollständige Gesteinskarte nicht ortsweise nachgemessen.
+- Sichtgeprüft wurden Eingang und Länderwahl der Moschee, die Kandidatenauswahl der Baublockteilung, die Ausweichhöhen in Winter und Fernstadt sowie die Regeln für gekachelt nachgeladene Oberflächen. Für seltene Mischfälle der Moschee und der Einzelhaus-/3D-Kachel-Priorität liegt keine neue Renderprobe vor.
+
+## Teil 29 und Prüfumfang
+
+Alle 31 abgelegten Patches aus PR #244, #245 und #246 einschließlich des ersetzten Schaum-Patches aus #248 gegen die ZIP geprüft. 17 lassen sich rückwärts vollständig anwenden. Bei den übrigen verändern spätere Arbeiten den Kontext, die Tests oder einzelne Produktionszeilen. Die Straßenlückenprobe und der Gesamtstatus bei fehlender Küstenmessung sind zwei nachgewiesene Abweichungen. Die Überprüfung des Schaum-Patches ohne ISPC bleibt eine Quellprüfung. Unterschiede in Berichtspolitik und Ablauf, etwa bei der Filmoption für unbeaufsichtigte Läufe, wurden nicht pauschal rückgängig gemacht.
+
+`git apply --check` vom ausgepackten Programmordner und lokale rote und grüne Proben je Patch. Vollständig gelesen wurden `winter.py`, `stadtferne.py`, `inselkirche.py`, `baublock.py` und `lavawand.py` sowie die jeweils geänderten Testabschnitte. `moschee.py`, `felsstufen.py`, `freistand.py`, `laden.py`, `wandbusch.py`, `pruefung.py`, `feinbild.py`, `ort.py` und `abliefern.py` wurden abschnittsweise gelesen. Die übrigen Dateien der 144-Dateien-Differenz wurden nicht vollständig gelesen. Für fehlende Zusatzmodule und nicht ausführbare Renderer-Prüfungen gilt der Testumfang aus Paket 4.

@@ -1,0 +1,26 @@
+diff --git a/a231r/programm/regeln/test_strassenluecke.py b/a231r/programm/regeln/test_strassenluecke.py
+index 347f2cc..6635e0b 100644
+--- a/a231r/programm/regeln/test_strassenluecke.py
++++ b/a231r/programm/regeln/test_strassenluecke.py
+@@ -20,5 +20,5 @@ def test_strassenluecke():
+     nass = np.zeros_like(da, dtype=bool)
+     nass[95:105, 95:105] = True
+-    env = dict(W=W, da=da, nass=nass, np=np, N=N, G=G, x0=-40., y1=40.)
++    env = dict(W=W, da=da, nass=nass, fest=None, np=np, N=N, G=G, x0=-40., y1=40.)
+ 
+     def erfassen(w):
+@@ -35,4 +35,14 @@ def test_strassenluecke():
+         assert W.gepackt[0, 0] == 209 and W.gepackt[0, 20] == 255
+ 
++        # Mit Festboden bleibt die Fahrbahn gesetzt. Ein Hof wird nur
++        # innerhalb gueltiger Bildpunkte hinzugefuegt, nicht im Wasser.
++        W.maske[64, 50] = 0
++        W.fahrbahn = np.zeros_like(W.maske)
++        fest = np.ones_like(da, dtype=np.float32)
++        env.update(x0=-40., y1=40., fest=(None, fest))
++        exec(code, env)
++        assert W.gepackt[64, 50] == 2 and W.gepackt[64, 64] == 255
++        assert W.maske[64, 50] == 0 and not W.fahrbahn.any()
++
+ 
+ if __name__ == '__main__':
