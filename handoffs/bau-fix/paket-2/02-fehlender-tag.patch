@@ -1,0 +1,293 @@
+diff --git a/.github/scripts/daily_build.py b/.github/scripts/daily_build.py
+index 3a4c067..64b2364 100644
+--- a/.github/scripts/daily_build.py
++++ b/.github/scripts/daily_build.py
+@@ -21,6 +21,8 @@ reaches TestFlight without a click. For daily-build.yml: Linux, no secret.
+            owner build (gate owner: uploaded on the owner's word, no new test in its run); then
+            the answer says so, and whether the small gate runs once for that app is the owner's
+            decision (second review of 2.12.2026, M2).
++           A missing tag is not proof: a previous upload of this app or an upload whose result is unknown holds the
++           order too. This includes owner runs, even though they never count as a test.
+         4. No TestFlight run of exactly this commit, or of an earlier commit with the same app
+            from which only documentation changed (*.md, docs/; as changes.py), got past its
+            first job ("Upload setup", before 19.11. "Upload approval"), whatever its result: a red
+@@ -47,11 +49,13 @@ import os
+ import re
+ import subprocess
+ import sys
++from functools import cache
+ 
+ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+ import ui_evidence  # noqa: E402
+ import ui_groups  # noqa: E402
+ import upload_approval  # noqa: E402
++import upload_mac  # noqa: E402
+ 
+ WORKFLOW = "testflight.yml"
+ # The event of build-after-merge.yml (test_workflows.py compares the two): somebody waits for that build.
+@@ -107,19 +111,40 @@ def docs_only_since(sha: str, head: str, cwd: str = ui_groups.ROOT) -> bool:
+ 
+ 
+ def runs_of(call) -> list[dict]:
+-    """The newest 100 runs of testflight.yml (newest first); a TestFlight run takes hours, so they
+-    reach back weeks."""
+-    return call(f"actions/workflows/{WORKFLOW}/runs", per_page=100).get("workflow_runs", [])
++    """All retained runs, newest first: the missing tag may belong to a run on a later page."""
++    path = f"actions/workflows/{WORKFLOW}/runs"
++    answer = call(path, per_page=100, page=1)
++    total = ui_evidence.listed_count(answer, WORKFLOW)
++    found = {r["id"]: r for r in answer.get("workflow_runs", [])}
++    page = 1
++    while len(found) < total and answer.get("workflow_runs"):
++        page += 1
++        answer = call(path, per_page=100, page=page)
++        found.update({r["id"]: r for r in answer.get("workflow_runs", [])})
++    return ui_evidence.complete(found, total, WORKFLOW)
+ 
+ 
+ def got_past_the_check(call, run: dict) -> bool:
+     """Whether a run's first job ("Upload setup", earlier "Upload approval") passed, so that the
+     run went on to test."""
+-    jobs = call(f"actions/runs/{run['id']}/jobs", filter="all", per_page=100).get("jobs", [])
++    jobs = call(f"actions/runs/{run['id']}/jobs", filter="all", per_page=100, page=1).get("jobs", [])
+     return any(j.get("name") in CHECK_JOBS and j.get("conclusion") == "success" for j in jobs)
+ 
+ 
+-def already_uploaded(app: str, tags: dict[str, str], app_of, owner_built: frozenset[str]) -> str:
++def upload_unclear(job: dict) -> bool:
++    """A lost reply can hide a completed upload. A Linux handover says Apple had nothing at that point."""
++    name = job.get("name")
++    if name not in (*upload_mac.JOBS, upload_mac.LINUX):
++        return False
++    if not job.get("steps"):
++        return job.get("conclusion") != "skipped" and job.get("runner_id") != 0
++    if name == upload_mac.LINUX:
++        return upload_mac.unclear([[job]]) or any(step.get("name") == upload_mac.SENDS and step.get("started_at") and not step.get("conclusion")
++                                                  for step in job["steps"])
++    return any(step.get("name") == upload_mac.UPLOAD_STEP and step.get("conclusion") != "skipped" for step in job["steps"])
++
++
++def already_uploaded(app: str, tags: dict[str, str], app_of, owner_built: frozenset[str], runs: list[dict], jobs_of) -> str:
+     """A reason not to order this app, both before dispatch and after waiting behind other builds."""
+     for tag, sha in sorted(tags.items(), key=lambda t: -int(TAG.match(t[0]).group(1))):
+         fingerprint = app_of(sha)
+@@ -130,14 +155,24 @@ def already_uploaded(app: str, tags: dict[str, str], app_of, owner_built: frozen
+                      f"small gate runs once for this app is the owner's decision (start TestFlight by hand with the "
+                      f"gate small)" if tag in owner_built else "")
+             return f"this app is in TestFlight already: {tag} ({sha[:7]}) has the same app fingerprint{owner}"
++    for run in runs:
++        sha = run.get("head_sha") or ""
++        if app_of(sha) not in (app, None):
++            continue
++        jobs = jobs_of(run)
++        tag = f"build-{run['run_number']}"
++        if upload_mac.uploaded(jobs) or any(j.get("name") == upload_mac.APPLE and j.get("conclusion") == "success" for j in jobs):
++            return f"upload recorded without a matching {tag} ({sha[:7]}): check the tag before another build"
++        if any(map(upload_unclear, jobs)):
++            return f"upload of {tag} ({sha[:7]}) unresolved: check Apple and the tag before another build"
+     return ""
+ 
+ 
+ def decide(head: str, app: str, runs: list[dict], tags: dict[str, str], setup: tuple[list, list, list],
+-           app_of, passed_check, docs_only=lambda sha: False, owner_built: frozenset[str] = frozenset()) -> tuple[bool, str]:
++           app_of, passed_check, docs_only=lambda sha: False, owner_built: frozenset[str] = frozenset(), *, jobs_of) -> tuple[bool, str]:
+     """(start, why). app_of(sha) -> app fingerprint or None; passed_check(run) -> bool;
+     docs_only(sha) -> whether only documentation changed from sha to head; owner_built: the tags of
+-    owner builds (owner_tags)."""
++    owner builds (owner_tags). jobs_of(run) reads all attempts for evidence of an upload."""
+     problems = setup[0]
+     if problems:
+         return False, (f"{'; '.join(problems)}: the daily build starts once the upload environment is set up "
+@@ -148,7 +183,7 @@ def decide(head: str, app: str, runs: list[dict], tags: dict[str, str], setup: t
+         what = "waits" if r.get("status") in ("waiting", "queued", "pending", "requested") else r.get("status")
+         return False, (f"TestFlight run {r.get('run_number')} ({r.get('head_sha', '')[:7]}) {what}: no second run is "
+                        f"started behind it ({r.get('html_url', '')})")
+-    if reason := already_uploaded(app, tags, app_of, owner_built):
++    if reason := already_uploaded(app, tags, app_of, owner_built, runs, jobs_of):
+         return False, reason
+     for r in runs:
+         if is_owner_run(r):
+@@ -173,8 +208,18 @@ def main(argv: list[str] | None = None) -> int:
+     head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ui_groups.ROOT, capture_output=True,
+                           text=True, check=True).stdout.strip()
+     app = ui_groups.app_fingerprint(ui_groups.GitTree(head))
++    # The upload check and the question about earlier tests share one view of a run.
++    call = cache(ui_evidence.counted(ui_evidence.api))
++
++    def jobs_of(run):
++        return ui_evidence.job_list(call, run)
++
+     if args.command == "recheck":
+-        reason = already_uploaded(app, build_tags(), ui_evidence.Verifier().app, owner_tags())
++        try:
++            others = [run for run in runs_of(call) if str(run["id"]) != os.environ["GITHUB_RUN_ID"]]
++            reason = already_uploaded(app, build_tags(), ui_evidence.Verifier().app, owner_tags(), others, jobs_of)
++        except ui_evidence.ApiError as error:
++            reason = f"cannot verify earlier uploads ({error})"
+         if reason:
+             print(upload_approval.command("error", "Automatic build stopped", reason))
+             return 1
+@@ -184,7 +229,6 @@ def main(argv: list[str] | None = None) -> int:
+         environment = upload_approval.fetch()
+         public = upload_approval.fetch_public()
+         branches = upload_approval.branches_of(environment)
+-        call = ui_evidence.api
+         runs = runs_of(call)
+     except (upload_approval.ApiError, ui_evidence.ApiError) as error:
+         start, why, unread = False, f"GitHub API did not answer ({error}); no daily build today, or start it by hand", True
+@@ -195,7 +239,7 @@ def main(argv: list[str] | None = None) -> int:
+                                                                              upload_approval.private_plan_ok()),
+                                 verifier.app,
+                                 lambda run: got_past_the_check(call, run), lambda sha: docs_only_since(sha, head),
+-                                owner_built=owner_tags())
++                                owner_built=owner_tags(), jobs_of=jobs_of)
+         except ui_evidence.ApiError as error:
+             start, why, unread = False, f"GitHub API did not answer ({error}); no daily build today, or start it by hand", True
+     print(f"DAILY_BUILD {'start' if start else 'no build'}: {why}")
+diff --git a/.github/scripts/tests/test_owner_gate.py b/.github/scripts/tests/test_owner_gate.py
+index 6ece1db..54554f9 100644
+--- a/.github/scripts/tests/test_owner_gate.py
++++ b/.github/scripts/tests/test_owner_gate.py
+@@ -1155,7 +1155,7 @@ class DailyBuildTests(unittest.TestCase):
+     def decide(self, runs, tags=None, owner_built=frozenset(), passed=lambda run: True):
+         apps = {self.owner["head_sha"]: self.app, self.daily["head_sha"]: self.app}
+         return daily_build.decide(self.owner["head_sha"], self.app, runs, tags or {}, ([], [], []), apps.get, passed,
+-                                  lambda sha: False, owner_built=owner_built)
++                                  lambda sha: False, owner_built=owner_built, jobs_of=lambda run: [])
+ 
+     @unittest.skipIf(yaml is None, NO_YAML)
+     def test_automatic_order_rechecks_tags_after_a_manual_build(self):
+@@ -1173,6 +1173,7 @@ class DailyBuildTests(unittest.TestCase):
+                 if "if" in step and not holds(step["if"], {"inputs": {"automatic": automatic}}):
+                     continue
+                 if command.startswith("python3 .github/scripts/daily_build.py "):
++                    self.assertEqual(step["env"]["GH_TOKEN"], "${{ github.token }}")
+                     self.assertNotIn("continue-on-error", step)
+                     self.assertTrue(automatic)
+                     if daily_build.main(command.split()[2:]):
+@@ -1197,6 +1198,67 @@ class DailyBuildTests(unittest.TestCase):
+         marker = FLOW[True]["workflow_dispatch"]["inputs"]["automatic"]
+         self.assertEqual((marker["type"], marker["default"]), ("boolean", False))
+ 
++    def automatic_order(self, runs, command="decide", api=None):
++        with tempfile.TemporaryDirectory() as folder:
++            out = os.path.join(folder, "out")
++            files = {"GITHUB_OUTPUT": out, "GITHUB_STEP_SUMMARY": os.devnull, "GITHUB_EVENT_NAME": "workflow_dispatch", "GITHUB_RUN_ID": "10058"}
++            with mock.patch.object(daily_build, "build_tags", return_value={}), mock.patch.object(daily_build, "owner_tags", return_value=set()), \
++                    mock.patch.object(ui_groups, "app_fingerprint", return_value=self.app), \
++                    mock.patch.object(ui_evidence.Verifier, "app", return_value=self.app), \
++                    mock.patch.object(daily_build, "docs_only_since", return_value=False), \
++                    mock.patch.object(ui_evidence, "api", api or tue.fake_api(runs, per_page=1)), \
++                    mock.patch.object(upload_approval, "fetch", return_value={}), mock.patch.object(upload_approval, "fetch_public", return_value=True), \
++                    mock.patch.object(upload_approval, "review", return_value=([], [], [])), \
++                    mock.patch.dict(os.environ, files), contextlib.redirect_stdout(io.StringIO()) as log:
++                code = daily_build.main([command])
++            if command == "recheck":
++                return code == 0, log.getvalue()
++            return tw.read(out) == "start=true\n", log.getvalue()
++
++    def test_upload_without_tag_stops_both_automatic_decisions(self):
++        # The real owner upload. Apple accepts, but the tag job fails. Even a change to tests keeps this app.
++        owner, jobs = real_run("testflight-46938410115.json")
++        upload = next(j for j in jobs if j["name"] == "Archive and upload to TestFlight")
++        tag = dict(next(j for j in jobs if j["name"] == "Tag the TestFlight build"), conclusion="failure")
++        apple = {"id": 701, "name": "Apple's answer to the build", "conclusion": "success"}
++        for run in (owner, self.daily):
++            for command in ("decide", "recheck"):
++                with self.subTest(gate=run["run_number"], command=command):
++                    start, why = self.automatic_order([(dict(run, conclusion="failure"), [upload, tag, apple])], command)
++                    self.assertFalse(start, why)
++                    self.assertIn(f"build-{run['run_number']}", why)
++
++    def test_the_first_attempt_and_a_lost_reply_do_not_start_another_build(self):
++        # A later attempt or a job after the upload may have failed. A handover to a Mac alone sent nothing.
++        later = dict(self.owner, id=900, run_number=59, created_at="2026-12-03T00:00:00Z", conclusion="failure")
++        failed = dict(self.owner, conclusion="failure")
++        gate = {"id": 801, "name": "UI gate", "conclusion": "failure"}
++        send = {"name": "Upload sent to Apple", "conclusion": "success"}
++        hand = {"name": "Upload handed to a Mac", "conclusion": "success"}
++        done = {"name": "Upload to TestFlight", "conclusion": "success"}
++        for steps in ([send, done], [dict(send, conclusion="failure")], [send, dict(done, conclusion="cancelled")]):
++            job = {"id": 802, "name": "Sign on Linux and upload to TestFlight", "run_attempt": 1, "conclusion": "failure", "steps": steps}
++            with self.subTest(steps=steps):
++                start, why = self.automatic_order([(later, [gate]), (failed, [job, dict(gate, run_attempt=2)])])
++                self.assertFalse(start, why)
++                self.assertIn("build-57", why)
++        for steps in ([], [dict(send, conclusion=None, started_at="2026-12-03T00:00:00Z")]):
++            with self.subTest(steps=steps):
++                self.assertFalse(self.automatic_order([(failed, [dict(job, steps=steps)])])[0])
++        self.assertTrue(self.automatic_order([(failed, [gate])])[0])
++        self.assertTrue(self.automatic_order([(failed, [dict(job, steps=[send, hand])])])[0])
++        active = dict(later, id=10058, status="in_progress", conclusion=None)
++        self.assertTrue(self.automatic_order([(active, [])], "recheck")[0])
++
++    def test_an_unknown_upload_blocks_the_automatic_order(self):
++        def incomplete(path, **params):
++            if path.endswith("/runs"):
++                return {"total_count": 1, "workflow_runs": [self.owner]}
++            return {"total_count": 2, "jobs": []}
++        for command in ("decide", "recheck"):
++            with self.subTest(command=command):
++                self.assertFalse(self.automatic_order([], command, incomplete)[0])
++
+     def test_an_owner_run_tested_nothing(self):
+         # The review's case: the owner build on exactly this commit ended red in its UI gate; the daily build, which
+         # would run CI, TSan, the Release smoke test and the groups, did not start ("tested ... already").
+@@ -1206,7 +1268,7 @@ class DailyBuildTests(unittest.TestCase):
+                 start, why = self.decide([dict(self.owner, conclusion=conclusion)],
+                                          passed=lambda run: asked.append(run["id"]) or True)
+                 self.assertTrue(start, why)
+-                self.assertEqual(asked, [])  # not even asked for its jobs
++                self.assertEqual(asked, [])  # never asked whether this run tested
+         # A run of another gate on exactly this commit tested it, as before.
+         big = dict(self.owner, name="TestFlight", display_title="TestFlight", conclusion="failure")
+         start, why = self.decide([big])
+diff --git a/.github/scripts/tests/test_upload_approval.py b/.github/scripts/tests/test_upload_approval.py
+index 042977a..859646e 100644
+--- a/.github/scripts/tests/test_upload_approval.py
++++ b/.github/scripts/tests/test_upload_approval.py
+@@ -351,7 +351,7 @@ def run(number, sha, status="completed", conclusion="success"):
+ 
+ class DailyBuildTests(unittest.TestCase):
+     def decide(self, runs=(), tags=None, approval=APPROVED, passed=lambda r: True, docs_only=lambda sha: False):
+-        return daily_build.decide(HEAD, APPS[HEAD], list(runs), tags or {}, approval, APPS.get, passed, docs_only)
++        return daily_build.decide(HEAD, APPS[HEAD], list(runs), tags or {}, approval, APPS.get, passed, docs_only, jobs_of=lambda run: [])
+ 
+     def test_a_new_app_starts_the_small_gate(self):
+         start, why = self.decide([run(40, OLD)], {"build-40": OLD})
+@@ -468,7 +468,7 @@ class DailyBuildTests(unittest.TestCase):
+ 
+         def runs(path, **params):
+             if path.endswith("/runs"):
+-                return {"workflow_runs": [run(50, OLD, status="waiting", conclusion=None)]}
++                return {"total_count": 1, "workflow_runs": [run(50, OLD, status="waiting", conclusion=None)]}
+             raise AssertionError(path)
+         upload_approval.fetch, ui_evidence.api = (lambda: SET_UP), runs
+         with contextlib.redirect_stdout(io.StringIO()) as log:
+diff --git a/.github/workflows/testflight.yml b/.github/workflows/testflight.yml
+index c126fff..86faddb 100644
+--- a/.github/workflows/testflight.yml
++++ b/.github/workflows/testflight.yml
+@@ -283,6 +283,8 @@ jobs:
+       - name: Upload still needed for this automatic order
+         # A manual build may have won the TestFlight group after daily_build.py decided to start this one.
+         if: ${{ inputs.automatic }}
++        env:
++          GH_TOKEN: ${{ github.token }}
+         run: python3 .github/scripts/daily_build.py recheck
+       - name: Upload setup checked
+         id: setup
+diff --git a/docs/TESTFLIGHT.md b/docs/TESTFLIGHT.md
+index faa0e0c..df35334 100644
+--- a/docs/TESTFLIGHT.md
++++ b/docs/TESTFLIGHT.md
+@@ -2481,6 +2481,9 @@ TestFlight > Run workflow auf `main`, **gate** `owner`, Fuchs' eigene Worte in *
+ - Morgenlauf und Merge setzen `automatic=true`. Sobald der bestellte Lauf in der Gruppe `testflight` an der Reihe ist,
+   prüft er die Build-Tags für die tatsächlich bestellte App erneut. Hat ein Handstart dieselbe App inzwischen hochgeladen
+   oder ist der Vergleich unklar, stoppt die Automatik vor den Tests. Bei einem direkten Handstart bleibt `automatic` aus.
++- Fehlt der Tag, lesen beide Automatiken auch die Jobs aller noch sichtbaren TestFlight-Versuche derselben App.
++  Ein belegter Versand oder eine verlorene Antwort sperrt die nächste Bestellung bis zur Klärung, auch nach einem
++  Owner-Build und nach Änderungen nur an Tests. Ein Owner-Build, der schon am Tor scheiterte, sperrt so keinen Tagesbuild.
+ - Der tägliche Build achtet nicht auf die Mac-Warteschlange (eigene Gruppen wie jeder
+   TestFlight-Lauf); er braucht höchstens vier Macs zugleich (zwei UI-Gruppen, den Härtetest und den
+   Release-Kurztest), um
