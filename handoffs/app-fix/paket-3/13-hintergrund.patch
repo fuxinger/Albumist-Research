@@ -1,0 +1,76 @@
+diff --git a/App/Albumist/Model/AppModel.swift b/App/Albumist/Model/AppModel.swift
+index 0cb91bf..8f69b44 100644
+--- a/App/Albumist/Model/AppModel.swift
++++ b/App/Albumist/Model/AppModel.swift
+@@ -2189,5 +2189,5 @@ final class AppModel {
+         if analysis.stage != .content, !analysisRecent.isEmpty { analysisRecent = [] }
+         // No time while it waits, is paused, or is held in the background (S4).
+-        let background = ContinuedAnalysis.status
++        let background = ContinuedAnalysis.currentStatus
+         let idle = analysis.waiting != nil || analysis.pausing || (!isOnScreen && background != .running)
+         if idle {
+diff --git a/App/Albumist/Platform/ContinuedAnalysis.swift b/App/Albumist/Platform/ContinuedAnalysis.swift
+index 97c400a..8d03aaf 100644
+--- a/App/Albumist/Platform/ContinuedAnalysis.swift
++++ b/App/Albumist/Platform/ContinuedAnalysis.swift
+@@ -72,4 +72,6 @@ enum ContinuedAnalysis {
+     /// Mirrored into `AppModel.analysisBackground` by the card's tick (this is not observable).
+     private(set) static var status: Status = .idle
++    private static var statusOwner = 0
++    static var currentStatus: Status { gate.ownsStatus(from: statusOwner) ? status : .idle }
+ 
+     /// The system runs one of our tasks right now (progress is on the Lock Screen).
+@@ -153,4 +155,5 @@ enum ContinuedAnalysis {
+         lastRequest = Date()
+         let run = gate.asked()
++        statusOwner = run
+         logRunStart()
+         // A new request: what iOS said to an earlier one no longer holds for the card.
+@@ -192,5 +195,6 @@ enum ContinuedAnalysis {
+     }
+ 
+-    private static func started() {
++    private static func started(for owner: Int) {
++        statusOwner = owner
+         status = .running
+         lastRequest = nil
+@@ -227,5 +231,5 @@ enum ContinuedAnalysis {
+         }
+         let box = ContinuedTaskBox(task: continued)
+-        Task { @MainActor in started() }
++        Task { @MainActor in started(for: taskRun) }
+         let monitor = Task.detached(priority: .userInitiated) {
+             box.task.progress.totalUnitCount = ContinuedTaskHeartbeat.units
+diff --git a/Sources/AlbumistEngine/BackgroundTimeGate.swift b/Sources/AlbumistEngine/BackgroundTimeGate.swift
+index 1108e3e..19ed203 100644
+--- a/Sources/AlbumistEngine/BackgroundTimeGate.swift
++++ b/Sources/AlbumistEngine/BackgroundTimeGate.swift
+@@ -67,4 +67,8 @@ public struct BackgroundTimeGate: Sendable, Equatable {
+     }
+ 
++    public func ownsStatus(from owner: Int) -> Bool {
++        Self.taskShows(run: owner, current: run, running: !ended)
++    }
++
+     /// For the diagnostic report: "last run 3 tap (user), background time asked yes, ended no".
+     public var summary: String {
+diff --git a/Tests/AlbumistEngineTests/BackgroundTimeGateTests.swift b/Tests/AlbumistEngineTests/BackgroundTimeGateTests.swift
+index a599d3b..e4a4d8d 100644
+--- a/Tests/AlbumistEngineTests/BackgroundTimeGateTests.swift
++++ b/Tests/AlbumistEngineTests/BackgroundTimeGateTests.swift
+@@ -12,4 +12,15 @@ import AlbumistTestSupport
+ @Suite("Background time: only for runs the user started")
+ struct BackgroundTimeGateTests {
++    @Test func aRunningTaskFromBeforePauseDoesNotPromiseMoreTime() {
++        var gate = BackgroundTimeGate()
++        let old = gate.runStarted(cause: .tap)
++        #expect(gate.ownsStatus(from: old))
++        gate.runEnded()
++        #expect(!gate.ownsStatus(from: old))
++        let next = gate.runStarted(cause: .tap)
++        #expect(!gate.ownsStatus(from: old))
++        #expect(gate.ownsStatus(from: next))
++    }
++
+     typealias Cause = AnalysisStartCause
+ 

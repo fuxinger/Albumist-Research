@@ -1,0 +1,47 @@
+diff --git a/App/Albumist/Platform/ContinuedAnalysis.swift b/App/Albumist/Platform/ContinuedAnalysis.swift
+index 8d03aaf..03fa12e 100644
+--- a/App/Albumist/Platform/ContinuedAnalysis.swift
++++ b/App/Albumist/Platform/ContinuedAnalysis.swift
+@@ -284,5 +284,5 @@ enum ContinuedAnalysis {
+     static func ending(_ analysis: AppModel.AnalysisState) -> (title: String, subtitle: String, complete: Bool) {
+         let report = analysis.lastReport
+-        if !analysis.needsResume, let report, report.isComplete {
++        if let report, AnalysisRunEnd.showsCompletion(paused: analysis.isPausedByUser, needsResume: analysis.needsResume, complete: report.isComplete) {
+             // Point 5: "Analyse fertig" / "216 Vorschläge" (the suggestions of this run).
+             let subtitle = report.proposals > 0
+@@ -291,5 +291,5 @@ enum ContinuedAnalysis {
+             return (String(localized: "Analyse fertig"), subtitle, true)
+         }
+-        if !analysis.needsResume, report?.pausedBecause == .userPaused {
++        if analysis.isPausedByUser {
+             return (String(localized: "Analyse pausiert"), String(localized: "Öffne Albumist, um sie fortzusetzen."), false)
+         }
+diff --git a/Sources/AlbumistEngine/AnalysisRunEnd.swift b/Sources/AlbumistEngine/AnalysisRunEnd.swift
+index 6e125a8..452484f 100644
+--- a/Sources/AlbumistEngine/AnalysisRunEnd.swift
++++ b/Sources/AlbumistEngine/AnalysisRunEnd.swift
+@@ -27,4 +27,8 @@ import AlbumistCore
+ ///   little later (`retry`); the overnight refinement leaves that to its next window.
+ public struct AnalysisRunEnd: Sendable, Equatable {
++    public static func showsCompletion(paused: Bool, needsResume: Bool, complete: Bool) -> Bool {
++        complete && !paused && !needsResume
++    }
++
+     public enum Next: Sendable, Equatable {
+         /// Nothing starts: the analysis is done, waits for "Fortsetzen", or a run that is due
+diff --git a/Tests/AlbumistEngineTests/AnalysisDisplayTests.swift b/Tests/AlbumistEngineTests/AnalysisDisplayTests.swift
+index 9a16f3c..574c588 100644
+--- a/Tests/AlbumistEngineTests/AnalysisDisplayTests.swift
++++ b/Tests/AlbumistEngineTests/AnalysisDisplayTests.swift
+@@ -9,4 +9,11 @@ import AlbumistStore
+ @Suite("Analysis card: steps, widths, finish time, gliding bar, states")
+ struct AnalysisDisplayTests {
++    @Test func aPauseWithoutANewReportTakesPrecedenceOverEarlierSuccess() {
++        #expect(!AnalysisRunEnd.showsCompletion(paused: true, needsResume: false, complete: true))
++        #expect(!AnalysisRunEnd.showsCompletion(paused: false, needsResume: true, complete: true))
++        #expect(!AnalysisRunEnd.showsCompletion(paused: false, needsResume: false, complete: false))
++        #expect(AnalysisRunEnd.showsCompletion(paused: false, needsResume: false, complete: true))
++    }
++
+     typealias Instant = ContinuousClock.Instant
+     static let t0 = ContinuousClock.now

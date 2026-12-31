@@ -1,0 +1,35 @@
+diff --git a/Sources/AlbumistEngine/AnalysisPipeline.swift b/Sources/AlbumistEngine/AnalysisPipeline.swift
+index 03466e2..03ad69f 100644
+--- a/Sources/AlbumistEngine/AnalysisPipeline.swift
++++ b/Sources/AlbumistEngine/AnalysisPipeline.swift
+@@ -1513,5 +1513,5 @@ public actor AnalysisPipeline {
+                             // its utility check failed: then it does not say (Z200).
+                             if result.utilityCheckFailed == true { report.utilityCheckFailed += 1 }
+-                            if !result.needsTextRecognition(for: asset) && result.utilityCheckFailed != true {
++                            if !asset.isScreenshotLike && !result.needsTextRecognition(for: asset) && result.utilityCheckFailed != true {
+                                 lookedAt.append(asset.id)
+                                 if lookedAt.count > 3 { lookedAt.removeFirst() }
+diff --git a/Tests/AlbumistEngineTests/PreviewRankFactsTests.swift b/Tests/AlbumistEngineTests/PreviewRankFactsTests.swift
+index 46c2488..e80dc22 100644
+--- a/Tests/AlbumistEngineTests/PreviewRankFactsTests.swift
++++ b/Tests/AlbumistEngineTests/PreviewRankFactsTests.swift
+@@ -202,4 +202,19 @@ struct OtherDocumentStatusTests {
+ @Suite("Analysis card thumbnails")
+ struct AnalysisRecentThumbnailTests {
++    @Test func aRecordingNeverBecomesARecentThumbnail() async throws {
++        let start = Date(timeIntervalSince1970: 1_750_000_000)
++        let items = [AssetSnapshot(id: "film", kind: .video, creationDate: start),
++                     AssetSnapshot(id: "capture", kind: .video, subtypes: .screenRecording, creationDate: start.addingTimeInterval(60))]
++        let pipeline = AnalysisPipeline(
++            store: try AlbumistStore(url: nil), reader: InMemoryLibraryReader(assets: items), analyzer: FakeContentAnalyzer(labels: { _ in [] }),
++            geocoder: FakeGeocoder(), map: EmptyLibraryPipelineTests.map, conditions: FakeConditions(), settings: OrganizationSettings(),
++            calendar: Fixture.calendar, time: ManualTime().source)
++        let seen = Locked<[AssetID]>([])
++        _ = try await pipeline.run(onProgress: { progress in seen.withLock { $0 += progress.recent } })
++        let recent = seen.withLock { $0 }
++        #expect(recent.contains("film"))
++        #expect(!recent.contains("capture"))
++    }
++
+     @Test func theRecentThumbnailsLeaveDocumentsOut() async throws {
+         let start = Date(timeIntervalSince1970: 1_750_000_000)

@@ -1,0 +1,59 @@
+diff --git a/App/Albumist/Model/AppModel.swift b/App/Albumist/Model/AppModel.swift
+index 0cb91bf..bcd37c9 100644
+--- a/App/Albumist/Model/AppModel.swift
++++ b/App/Albumist/Model/AppModel.swift
+@@ -2848,12 +2848,11 @@ final class AppModel {
+             .prefix(limit)).inDisplayOrder()
+     }
+ 
+-    /// "Die ersten N jetzt anlegen": the preview keeps its biggest suggestions within the free
++    /// "Die ersten N jetzt anlegen": the preview keeps its first suggestions within the free
+     /// albums; the others are given back as if never picked (nothing is lost: they show what
+     /// they showed before) and its plan is made again.
+     func keepFirst(_ limit: Int, in selection: PreviewSelection) async -> ChangePlan? {
+-        let planned = plannedProposals(in: selection).sorted { ($0.assetIDs.count, $1.title) > ($1.assetIDs.count, $0.title) }
+-        let others = Set(planned.dropFirst(max(0, limit)).map(\.id))
++        let others = plannedProposals(in: selection).omittedFromPreview(keepingFirst: limit)
+         show(previewPicks.giveBack(selection, only: others, shown: decisions))
+         return await buildPlan(for: selection)
+     }
+diff --git a/Sources/AlbumistCore/Proposals/ProposalOrder.swift b/Sources/AlbumistCore/Proposals/ProposalOrder.swift
+index 29f69fe..36600cd 100644
+--- a/Sources/AlbumistCore/Proposals/ProposalOrder.swift
++++ b/Sources/AlbumistCore/Proposals/ProposalOrder.swift
+@@ -1,6 +1,11 @@
+ import Foundation
+ 
+ extension Array where Element == AlbumProposal {
++    /// The free selection promises the first rows already shown, including dated trips.
++    public func omittedFromPreview(keepingFirst limit: Int) -> Set<AlbumistID> {
++        Set(dropFirst(Swift.max(0, limit)).map(\.id))
++    }
++
+     /// The order in which the app lists suggestions everywhere (suggestions list, "Dein
+     /// Startpaket", plan preview): areas in app order, trips newest first, everything else
+     /// biggest first, then by title. A stable order: rows never jump when one is accepted, and
+diff --git a/Tests/AlbumistCoreTests/PurchaseRulesTests.swift b/Tests/AlbumistCoreTests/PurchaseRulesTests.swift
+index 1e0496a..67df2b7 100644
+--- a/Tests/AlbumistCoreTests/PurchaseRulesTests.swift
++++ b/Tests/AlbumistCoreTests/PurchaseRulesTests.swift
+@@ -31,6 +31,19 @@ struct PurchaseRulesTests {
+         return p
+     }
+ 
++    @Test func firstFreeTripsFollowThePreviewEvenWhenTheNewestIsSmallest() {
++        func trip(_ title: String, _ count: Int, _ day: Double) -> AlbumProposal {
++            AlbumProposal(id: AlbumistID(title), kind: .trip, title: title,
++                          assetIDs: Set((0..<count).map { AssetID("\(title)-\($0)") }),
++                          dateRange: DateInterval(start: Date(timeIntervalSince1970: day * 86400), duration: 1))
++        }
++        let preview = [trip("Rom", 60, 1), trip("Paris", 40, 2), trip("Wien", 20, 3)].inDisplayOrder()
++        let omitted = preview.omittedFromPreview(keepingFirst: 2)
++        #expect(preview.filter { !omitted.contains($0.id) }.map(\.title) == ["Wien", "Paris"])
++        #expect(preview.omittedFromPreview(keepingFirst: -1).count == 3)
++        #expect(preview.omittedFromPreview(keepingFirst: 3).isEmpty)
++    }
++
+     // MARK: Limit
+ 
+     @Test func exactlyAtTheLimitIsAllowedOneMoreIsNot() {

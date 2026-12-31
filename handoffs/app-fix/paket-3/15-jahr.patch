@@ -1,0 +1,64 @@
+diff --git a/App/Albumist/Model/AppModel.swift b/App/Albumist/Model/AppModel.swift
+index 8f69b44..4e3b065 100644
+--- a/App/Albumist/Model/AppModel.swift
++++ b/App/Albumist/Model/AppModel.swift
+@@ -1486,14 +1486,14 @@ final class AppModel {
+     /// progress stops first; the new one goes on from what is analysed already.
+     func changeScope(_ scope: OrganizationScope) {
+-        guard scope != analysisScope else { return }
+-        analysisScope = scope
+-        // The ring counts the new part at once, over what is analysed already, like the lists
+-        // (`analysisScope` makes them anew): "Sortiert" and "x von y" agree right away, not only
+-        // once the run for the new part has ended (second review 18.11.).
+-        Task { await refreshDerived() }
++        guard scope != analysisScope, let pipeline else { return }
+         Task {
+-            // Stored first: whichever run starts next (this one, a catch-up, the next launch)
+-            // works on the new part, also if another run slips in before ours.
+-            try? await pipeline?.setScope(scope)
++            do {
++                analysisScope = try await AnalysisPipeline.savedScope(scope) { try await pipeline.setScope($0) }
++            } catch {
++                message = .failure(error.localizedDescription)
++                return
++            }
++            await refreshDerived()
++            guard analysisScope == scope else { return }
+             if analysis.isRunning { analysisControl?.pause() }
+             // Also the end of a run that started the one in progress, or that is still at its end.
+diff --git a/Sources/AlbumistEngine/AnalysisPipeline.swift b/Sources/AlbumistEngine/AnalysisPipeline.swift
+index aff324c..f9856e6 100644
+--- a/Sources/AlbumistEngine/AnalysisPipeline.swift
++++ b/Sources/AlbumistEngine/AnalysisPipeline.swift
+@@ -698,4 +698,10 @@ public actor AnalysisPipeline {
+     }
+ 
++    public static func savedScope(_ requested: OrganizationScope,
++                                  write: @Sendable (OrganizationScope) async throws -> Void) async throws -> OrganizationScope {
++        try await write(requested)
++        return requested
++    }
++
+     public func setScope(_ scope: OrganizationScope) async throws {
+         try await store.setValue(scope, forKey: Key.scope)
+diff --git a/Tests/AlbumistEngineTests/DiskFullPlanTests.swift b/Tests/AlbumistEngineTests/DiskFullPlanTests.swift
+index 9c740b1..197b433 100644
+--- a/Tests/AlbumistEngineTests/DiskFullPlanTests.swift
++++ b/Tests/AlbumistEngineTests/DiskFullPlanTests.swift
+@@ -19,4 +19,16 @@ import AlbumistTestSupport
+ @Suite("Full disk during a plan: explained, offered after the next start, finished")
+ struct DiskFullPlanTests {
++    @Test func aFailedWriteNeverPublishesTheRequestedYear() async throws {
++        struct Full: Error {}
++        var shown = OrganizationScope.all
++        do {
++            shown = try await AnalysisPipeline.savedScope(.year(2026)) { _ in throw Full() }
++            Issue.record("Storage failure was ignored")
++        } catch is Full {}
++        #expect(shown == .all)
++        shown = try await AnalysisPipeline.savedScope(.year(2026)) { _ in }
++        #expect(shown == .year(2026))
++    }
++
+     /// The store as the plan's journal, with the disk full once the first change in Photos has
+     /// been written down (the first step that succeeded): every write after it fails as SQLite

@@ -1,0 +1,102 @@
+diff --git a/App/Albumist/Platform/Purchases.swift b/App/Albumist/Platform/Purchases.swift
+index 5db211e..9cef3cc 100644
+--- a/App/Albumist/Platform/Purchases.swift
++++ b/App/Albumist/Platform/Purchases.swift
+@@ -466,6 +466,13 @@ final class Purchases {
+     /// Two cheap re-reads of StoreKit's entitlements close that gap; merged with `known`,
+     /// they never undo anything.
+     @ObservationIgnored private var pendingWatch: Task<Void, Never>?
++    @ObservationIgnored private var pendingNotice: Int?
++
++    func dismissPendingNotice() {
++        guard PurchaseRules.expirePendingNotice(event: errorEvents, pending: pendingNotice) else { return }
++        pendingNotice = nil
++        lastError = nil
++    }
+     /// While a purchase waits for approval: how often, and for how long, the list is re-read.
+     @ObservationIgnored var pendingCheckInterval: Duration = .seconds(5)
+     @ObservationIgnored var pendingCheckCount = 120
+@@ -480,6 +487,7 @@ final class Purchases {
+     /// missed it, locks here too.
+     func becameActive() async {
+         guard !staysAwayFromStoreKit else { return }
++        dismissPendingNotice()
+         let refunded = known.saw(latest: await latestEntitlement(), unlockProductID: productID)
+         await mergeList(mayLock: refunded)
+         if isUnlocked {
+@@ -515,6 +523,7 @@ final class Purchases {
+                     return
+                 }
+             }
++            if !Task.isCancelled { self?.dismissPendingNotice() }
+         }
+     }
+ 
+@@ -702,6 +711,7 @@ final class Purchases {
+             }
+         case .pending:
+             lastError = String(localized: "Der Kauf muss noch bestätigt werden, zum Beispiel über eine Kaufanfrage in der Familienfreigabe. Danach schaltet sich Albumist von selbst frei.")
++            pendingNotice = errorEvents
+             watchPending()
+         case .userCancelled:
+             // The user decided against it: an older message would only confuse.
+diff --git a/App/Albumist/Views/UnlockButton.swift b/App/Albumist/Views/UnlockButton.swift
+index f318d28..8697fe1 100644
+--- a/App/Albumist/Views/UnlockButton.swift
++++ b/App/Albumist/Views/UnlockButton.swift
+@@ -57,6 +57,8 @@ struct UnlockButton: View {
+         }
+         .disabled(!state.isEnabled)
+         .accessibilityIdentifier("unlock.buy")
++        .onAppear { purchases.dismissPendingNotice() }
++        .onDisappear { purchases.dismissPendingNotice() }
+         .task { await purchases.loadPriceUntilShown() }
+         // No price within the wait: the button says so (I-13). A price that comes later turns it into "Für … freischalten".
+         .task(id: waitedForPrice) {
+diff --git a/App/AlbumistTests/PurchaseStoreKitTests.swift b/App/AlbumistTests/PurchaseStoreKitTests.swift
+index 2389a0e..d7667a2 100644
+--- a/App/AlbumistTests/PurchaseStoreKitTests.swift
++++ b/App/AlbumistTests/PurchaseStoreKitTests.swift
+@@ -580,6 +580,7 @@ struct PurchaseStoreKitTests {
+         await limited.handle(.pending)
+         try await Task.sleep(for: .milliseconds(1500))
+         #expect(limited.entitlementReads == 3, "reads: \(limited.entitlementReads)")
++        #expect(limited.lastError == nil)
+         #expect(!limited.isUnlocked)
+     }
+ 
+diff --git a/Sources/AlbumistCore/Planning/PurchaseRules.swift b/Sources/AlbumistCore/Planning/PurchaseRules.swift
+index e1698ee..b592ff0 100644
+--- a/Sources/AlbumistCore/Planning/PurchaseRules.swift
++++ b/Sources/AlbumistCore/Planning/PurchaseRules.swift
+@@ -109,6 +109,11 @@ public enum PurchaseRules {
+         entitlements.contains { $0.productID == productID && $0.isVerified && !$0.isRevoked }
+     }
+ 
++    /// A declined request has no final notification. Retire only the original notice.
++    public static func expirePendingNotice(event: Int, pending: Int?) -> Bool {
++        event == pending
++    }
++
+     /// What the unlock button shows (plugin review W7). Without a price from the App Store the
+     /// button cannot buy anything: it says "Preis wird geladen …" and cannot be tapped, instead
+     /// of "Freischalten" followed by "Der Kauf ist gerade nicht verfügbar" (App Review 2.1).
+diff --git a/Tests/AlbumistCoreTests/PurchaseRulesTests.swift b/Tests/AlbumistCoreTests/PurchaseRulesTests.swift
+index 67df2b7..64dca3a 100644
+--- a/Tests/AlbumistCoreTests/PurchaseRulesTests.swift
++++ b/Tests/AlbumistCoreTests/PurchaseRulesTests.swift
+@@ -44,6 +44,14 @@ struct PurchaseRulesTests {
+         #expect(preview.omittedFromPreview(keepingFirst: 3).isEmpty)
+     }
+ 
++    @Test func pendingApprovalIsNotAStandingStatus() {
++        let pending = ErrorAnnouncement.afterSet(0, new: "pending")
++        let later = ErrorAnnouncement.afterSet(pending, new: "offline")
++        #expect(PurchaseRules.expirePendingNotice(event: pending, pending: pending))
++        #expect(!PurchaseRules.expirePendingNotice(event: later, pending: pending))
++        #expect(!PurchaseRules.expirePendingNotice(event: later, pending: nil))
++    }
++
+     // MARK: Limit
+ 
+     @Test func exactlyAtTheLimitIsAllowedOneMoreIsNot() {

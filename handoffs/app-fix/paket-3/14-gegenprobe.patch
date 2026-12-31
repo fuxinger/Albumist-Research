@@ -1,0 +1,34 @@
+diff --git a/Sources/AlbumistEngine/AnalysisPipeline.swift b/Sources/AlbumistEngine/AnalysisPipeline.swift
+index 7b7326b..aff324c 100644
+--- a/Sources/AlbumistEngine/AnalysisPipeline.swift
++++ b/Sources/AlbumistEngine/AnalysisPipeline.swift
+@@ -2684,5 +2684,8 @@ public actor AnalysisPipeline {
+             if !suspects.isEmpty, outcome.paused == nil, !cancelled, photosQuiet == nil {
+                 do {
+-                    _ = try await countIfVisionReads(suspects, last: readLast, of: all, done: done, control: control)
++                    if try await countIfVisionReads(suspects, last: readLast, of: all, done: done, control: control) == .fails {
++                        outcome.analyzerUnavailable = true
++                        outcome.paused = .timeBudget
++                    }
+                 } catch is CancellationError {
+                     if control.isPaused, !Task.isCancelled { outcome.paused = .userPaused } else { cancelled = true }
+diff --git a/Tests/AlbumistEngineTests/TextFailureTests.swift b/Tests/AlbumistEngineTests/TextFailureTests.swift
+index f4498b5..b29740d 100644
+--- a/Tests/AlbumistEngineTests/TextFailureTests.swift
++++ b/Tests/AlbumistEngineTests/TextFailureTests.swift
+@@ -11,4 +11,15 @@ import AlbumistTestSupport
+ @Suite("Text that cannot be read")
+ struct TextFailureTests {
++    @Test func theOnlyScreenshotCannotFinishWithNoTextAndNoControl() async throws {
++        let w = try World(photos: 0, screenshots: 1, lanes: 1)
++        w.breaks(w.screenshots)
++        let first = try await w.pipeline.run()
++        #expect(first.analyzerUnavailable && !first.isComplete)
++        #expect(try await w.texts().isEmpty)
++        w.breaks([])
++        #expect(try await w.pipeline.run().isComplete)
++        #expect(try await w.texts().count == 1)
++    }
++
+     struct VisionFailed: Error {}
+ 

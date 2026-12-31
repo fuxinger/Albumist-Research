@@ -1,0 +1,131 @@
+diff --git a/App/Albumist/Platform/Purchases.swift b/App/Albumist/Platform/Purchases.swift
+index 2d39fdb..2c8932d 100644
+--- a/App/Albumist/Platform/Purchases.swift
++++ b/App/Albumist/Platform/Purchases.swift
+@@ -77,6 +77,7 @@ final class Purchases {
+     var displayPrice: String? { UITestSupport.price ?? product?.displayPrice }
+     /// A purchase or a restore is in progress (buttons are disabled, the button shows progress).
+     private(set) var isPurchasing = false
++    private(set) var isRestoring = false
+     var lastError: String? {
+         didSet {
+             let next = ErrorAnnouncement.afterSet(errorEvents, new: lastError)
+@@ -416,10 +417,11 @@ final class Purchases {
+ 
+     /// Marks a purchase or restore as running, with the time limit above. Returns the
+     /// attempt's number for `endAttempt`.
+-    private func beginAttempt() -> Int {
++    private func beginAttempt(restoring: Bool = false) -> Int {
+         attempt += 1
+         let mine = attempt
+         isPurchasing = true
++        isRestoring = restoring
+         let limit = purchaseTimeLimit
+         Task { [weak self] in
+             try? await Task.sleep(for: limit)
+@@ -431,7 +433,9 @@ final class Purchases {
+     /// Only the attempt still running ends it: a late end of an older one never re-enables
+     /// the buttons during a newer purchase.
+     private func endAttempt(_ mine: Int) {
+-        if attempt == mine { isPurchasing = false }
++        guard attempt == mine else { return }
++        isPurchasing = false
++        isRestoring = false
+     }
+ 
+     /// Unit tests: stops the transaction listener (each test's own Purchases object).
+@@ -764,7 +768,7 @@ final class Purchases {
+     /// usually knows the purchase without it; the sync asks the App Store when it does not.
+     func restore() async {
+         guard !isPurchasing else { return }
+-        let mine = beginAttempt()
++        let mine = beginAttempt(restoring: true)
+         defer { endAttempt(mine) }
+         // Asks afresh (KAUF-01): a refund Apple took back unlocks now, one still in force is StoreKit's latest
+         // transaction and locks again with the read below.
+diff --git a/App/Albumist/Resources/Localizable.xcstrings b/App/Albumist/Resources/Localizable.xcstrings
+index 16e1137..62cb047 100644
+--- a/App/Albumist/Resources/Localizable.xcstrings
++++ b/App/Albumist/Resources/Localizable.xcstrings
+@@ -15676,6 +15676,16 @@
+         }
+       }
+     },
++    "Kauf wird wiederhergestellt" : {
++      "localizations" : {
++        "en" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Restoring purchase"
++          }
++        }
++      }
++    },
+     "Kauf läuft" : {
+       "localizations" : {
+         "en" : {
+diff --git a/App/Albumist/Views/UnlockButton.swift b/App/Albumist/Views/UnlockButton.swift
+index 92904ae..f02071e 100644
+--- a/App/Albumist/Views/UnlockButton.swift
++++ b/App/Albumist/Views/UnlockButton.swift
+@@ -28,6 +28,7 @@ struct UnlockButton: View {
+     private var button: some View {
+         let shownPrice = purchases.displayPrice
+         let state = PurchaseRules.unlockButton(hasPrice: purchases.displayPrice != nil, isPurchasing: purchases.isPurchasing,
++                                               isRestoring: purchases.isRestoring,
+                                                waitedForPrice: waitedForPrice ? Double(PurchaseRules.priceWaitLimit) : 0)
+         Button {
+             if state.tapLoadsPrice {
+@@ -42,6 +43,9 @@ struct UnlockButton: View {
+             }
+         } label: {
+             switch state {
++            case .restoring:
++                ProgressView().tint(prominent ? Theme.onFill : nil)
++                    .accessibilityLabel(Text("Kauf wird wiederhergestellt"))
+             case .purchasing:
+                 ProgressView().tint(prominent ? Theme.onFill : nil)
+                     .accessibilityLabel(Text("Kauf läuft"))
+diff --git a/Sources/AlbumistCore/Planning/PurchaseRules.swift b/Sources/AlbumistCore/Planning/PurchaseRules.swift
+index ca30011..e3f536f 100644
+--- a/Sources/AlbumistCore/Planning/PurchaseRules.swift
++++ b/Sources/AlbumistCore/Planning/PurchaseRules.swift
+@@ -136,7 +136,7 @@ public enum PurchaseRules {
+     /// button cannot buy anything: it says "Preis wird geladen …" and cannot be tapped, instead
+     /// of "Freischalten" followed by "Der Kauf ist gerade nicht verfügbar" (App Review 2.1).
+     public enum UnlockButton: Hashable, Sendable {
+-        case loadingPrice, buy, purchasing
++        case loadingPrice, buy, purchasing, restoring
+         /// No price came within `priceWaitLimit` (A101 I-13, 2.12.2026: without the agreement for
+         /// paid apps the App Store hands out no product, also in TestFlight, and the button said
+         /// "Preis wird geladen …" for good). It says the purchase is not available right now; a
+@@ -156,7 +156,8 @@ public enum PurchaseRules {
+ 
+     /// - Parameter waitedForPrice: seconds since the button began to wait for a price (since it
+     ///   appeared, or since a tap loaded the price again).
+-    public static func unlockButton(hasPrice: Bool, isPurchasing: Bool, waitedForPrice: Double = 0) -> UnlockButton {
++    public static func unlockButton(hasPrice: Bool, isPurchasing: Bool, isRestoring: Bool = false, waitedForPrice: Double = 0) -> UnlockButton {
++        if isRestoring { return .restoring }
+         if isPurchasing { return .purchasing }
+         if hasPrice { return .buy }
+         return waitedForPrice >= Double(priceWaitLimit) ? .unavailable : .loadingPrice
+diff --git a/Tests/AlbumistCoreTests/PurchaseRulesTests.swift b/Tests/AlbumistCoreTests/PurchaseRulesTests.swift
+index 0aacf72..ae14ed2 100644
+--- a/Tests/AlbumistCoreTests/PurchaseRulesTests.swift
++++ b/Tests/AlbumistCoreTests/PurchaseRulesTests.swift
+@@ -64,6 +64,15 @@ struct PurchaseRulesTests {
+         #expect(offer.value == "9,99 €")
+     }
+ 
++    @Test func restoreProgressNeverAnnouncesAPurchase() {
++        for hasPrice in [false, true] {
++            let state = PurchaseRules.unlockButton(hasPrice: hasPrice, isPurchasing: true, isRestoring: true)
++            #expect(state == .restoring)
++            #expect(!state.isEnabled && !state.tapLoadsPrice)
++            #expect(PurchaseRules.unlockButton(hasPrice: hasPrice, isPurchasing: true) == .purchasing)
++        }
++    }
++
+     // MARK: Limit
+ 
+     @Test func exactlyAtTheLimitIsAllowedOneMoreIsNot() {

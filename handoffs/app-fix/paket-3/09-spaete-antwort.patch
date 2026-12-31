@@ -1,0 +1,157 @@
+diff --git a/App/Albumist/Platform/Purchases.swift b/App/Albumist/Platform/Purchases.swift
+index db03127..e91316e 100644
+--- a/App/Albumist/Platform/Purchases.swift
++++ b/App/Albumist/Platform/Purchases.swift
+@@ -429,15 +429,18 @@ final class Purchases {
+         let limit = purchaseTimeLimit
+         Task { [weak self] in
+             try? await Task.sleep(for: limit)
+-            self?.endAttempt(mine)
++            self?.endAttempt(mine, expired: true)
+         }
+         return mine
+     }
+ 
+     /// Only the attempt still running ends it: a late end of an older one never re-enables
+     /// the buttons during a newer purchase.
+-    private func endAttempt(_ mine: Int) {
+-        guard attempt == mine else { return }
++    private func endAttempt(_ mine: Int, expired: Bool = false) {
++        guard isPurchasing, PurchaseRules.mayReport(attempt: mine, current: attempt) else { return }
++        if expired && !isUnlocked {
++            lastError = String(localized: "Der App Store antwortet noch nicht. Bitte prüfe deinen Kauf später erneut.")
++        }
+         isPurchasing = false
+         isRestoring = false
+     }
+@@ -718,19 +721,21 @@ final class Purchases {
+         let mine = beginAttempt()
+         defer { endAttempt(mine) }
+         await loadProductIfNeeded()
++        guard isPurchasing, PurchaseRules.mayReport(attempt: mine, current: attempt) else { return }
+         guard let product else {
+             lastError = String(localized: "Der Kauf ist gerade nicht verfügbar. Bitte versuche es später noch einmal.")
+             return
+         }
+         do {
+-            await handle(try await confirm(product))
++            await handle(try await confirm(product), from: mine)
+         } catch {
+-            handle(error)
++            if PurchaseRules.mayReport(attempt: mine, current: attempt) { handle(error) }
+         }
+     }
+ 
+     /// What a purchase ended with (separate from `purchase()` so every outcome is tested).
+-    func handle(_ result: Product.PurchaseResult) async {
++    func handle(_ result: Product.PurchaseResult, from mine: Int? = nil) async {
++        let current = PurchaseRules.mayReport(attempt: mine ?? attempt, current: attempt)
+         switch result {
+         case .success(let verification):
+             switch verification {
+@@ -739,21 +744,21 @@ final class Purchases {
+                    known.saw(transactionID: transaction.id, productID: transaction.productID, isRevoked: false, unlockProductID: productID) {
+                     isUnlocked = true
+                 }
+-                lastError = nil
++                if current { lastError = nil }
+                 Self.finishLater(transaction)
+             case .unverified(let transaction, _):
+                 // Never unlock on an unverified receipt, but close the transaction so
+                 // it does not come back on every launch.
+                 Self.finishLater(transaction)
+-                lastError = Self.verificationMessage
++                if current { lastError = Self.verificationMessage }
+             }
+         case .pending:
++            guard current else { return }
+             lastError = String(localized: "Der Kauf muss noch bestätigt werden, zum Beispiel über eine Kaufanfrage in der Familienfreigabe. Danach schaltet sich Albumist von selbst frei.")
+             pendingNotice = errorEvents
+             watchPending()
+         case .userCancelled:
+-            // The user decided against it: an older message would only confuse.
+-            lastError = nil
++            if current { lastError = nil }
+         @unknown default:
+             break
+         }
+@@ -809,6 +814,7 @@ final class Purchases {
+         var syncError: (any Error)?
+         do { try await AppStore.sync() } catch { syncError = error }
+         let needsVerification = await checkEntitlements()
++        guard PurchaseRules.mayReport(attempt: mine, current: attempt) else { return }
+         if isUnlocked {
+             lastError = nil
+         } else if let syncError {
+diff --git a/App/Albumist/Resources/Localizable.xcstrings b/App/Albumist/Resources/Localizable.xcstrings
+index 1117cba..84ab6c7 100644
+--- a/App/Albumist/Resources/Localizable.xcstrings
++++ b/App/Albumist/Resources/Localizable.xcstrings
+@@ -15696,6 +15696,16 @@
+         }
+       }
+     },
++    "Der App Store antwortet noch nicht. Bitte prüfe deinen Kauf später erneut." : {
++      "localizations" : {
++        "en" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "The App Store hasn’t replied yet. Please check your purchase again later."
++          }
++        }
++      }
++    },
+     "Kauf läuft" : {
+       "localizations" : {
+         "en" : {
+diff --git a/App/AlbumistTests/PurchaseStoreKitTests.swift b/App/AlbumistTests/PurchaseStoreKitTests.swift
+index b3567ec..339b877 100644
+--- a/App/AlbumistTests/PurchaseStoreKitTests.swift
++++ b/App/AlbumistTests/PurchaseStoreKitTests.swift
+@@ -498,8 +498,10 @@ struct PurchaseStoreKitTests {
+         #expect(purchases.lastError == String(localized: "Kein Kauf gefunden. Wenn du die Vollversion mit einem anderen Apple Account gekauft hast, melde dich damit im App Store an."),
+                 "message: \(purchases.lastError ?? "none")")
+         // The hung sheet ends at last: nothing stays disabled.
++        let restoredMessage = purchases.lastError
+         hung.cancel()
+         await hung.value
++        #expect(purchases.lastError == restoredMessage)
+         #expect(!purchases.isPurchasing)
+         #expect(!purchases.isUnlocked)
+     }
+diff --git a/Sources/AlbumistCore/Planning/PurchaseRules.swift b/Sources/AlbumistCore/Planning/PurchaseRules.swift
+index bc8ea12..3d5f75f 100644
+--- a/Sources/AlbumistCore/Planning/PurchaseRules.swift
++++ b/Sources/AlbumistCore/Planning/PurchaseRules.swift
+@@ -154,6 +154,11 @@ public enum PurchaseRules {
+         (!forFilm, purchase != .unlocked)
+     }
+ 
++    /// Only feedback is scoped to the most recent attempt. Verified transactions are still processed.
++    public static func mayReport(attempt: Int, current: Int) -> Bool {
++        attempt == current
++    }
++
+     /// What the unlock button shows (plugin review W7). Without a price from the App Store the
+     /// button cannot buy anything: it says "Preis wird geladen …" and cannot be tapped, instead
+     /// of "Freischalten" followed by "Der Kauf ist gerade nicht verfügbar" (App Review 2.1).
+diff --git a/Tests/AlbumistCoreTests/PurchaseRulesTests.swift b/Tests/AlbumistCoreTests/PurchaseRulesTests.swift
+index d8f6a3b..df0e322 100644
+--- a/Tests/AlbumistCoreTests/PurchaseRulesTests.swift
++++ b/Tests/AlbumistCoreTests/PurchaseRulesTests.swift
+@@ -117,6 +117,15 @@ struct PurchaseRulesTests {
+         #expect(paidPlan.albums && !paidPlan.films)
+     }
+ 
++    @Test func aLateCancellationCannotClearANewerRestoreResult() {
++        let restore = "restore failed"
++        var message: String? = restore
++        if PurchaseRules.mayReport(attempt: 1, current: 2) { message = nil }
++        if PurchaseRules.mayReport(attempt: 1, current: 2) { message = "offline" }
++        #expect(message == restore)
++        #expect(PurchaseRules.mayReport(attempt: 2, current: 2))
++    }
++
+     // MARK: Limit
+ 
+     @Test func exactlyAtTheLimitIsAllowedOneMoreIsNot() {

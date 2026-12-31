@@ -1,0 +1,136 @@
+diff --git a/App/Albumist/Platform/Purchases.swift b/App/Albumist/Platform/Purchases.swift
+index 7f509cc..71bbcf4 100644
+--- a/App/Albumist/Platform/Purchases.swift
++++ b/App/Albumist/Platform/Purchases.swift
+@@ -648,13 +648,27 @@ final class Purchases {
+         let first = await mergeList(mayLock: false)
+         let latest = await latestEntitlement()
+         known.saw(latest: latest, unlockProductID: productID)
+-        let second = await mergeList(mayLock: true)
++        let second = await listedEntitlements()
++        if PurchaseRules.needsRecheck(first: first, next: second, revoked: known.revoked, productID: productID) {
++            let checked = await mergeList(mayLock: true)
++            if !isUnlocked, PurchaseRules.needsRecheck(first: first, next: checked, revoked: known.revoked, productID: productID) {
++                hasReadEntitlements = false
++                return true
++            }
++            return PurchaseRules.verificationFailed(in: checked, productID: productID)
++        }
++        merge(second, mayLock: true)
+         return PurchaseRules.verificationFailed(in: first + second + [latest].compactMap { $0 }, productID: productID)
+     }
+ 
+     @discardableResult
+     private func mergeList(mayLock: Bool) async -> [PurchaseRules.Entitlement] {
+         let listed = await listedEntitlements()
++        merge(listed, mayLock: mayLock)
++        return listed
++    }
++
++    private func merge(_ listed: [PurchaseRules.Entitlement], mayLock: Bool) {
+         // From now on a locked purchase is known as locked (`purchaseState`, KAUF-02): the gates may show the sheet.
+         hasReadEntitlements = true
+         let merged = known.isUnlocked(listed: listed, productID: productID)
+@@ -663,7 +677,6 @@ final class Purchases {
+         } else if merged {
+             isUnlocked = true
+         }
+-        return listed
+     }
+ 
+     private func listedEntitlements() async -> [PurchaseRules.Entitlement] {
+diff --git a/App/Albumist/Views/SettingsView.swift b/App/Albumist/Views/SettingsView.swift
+index 54f4006..10bfa70 100644
+--- a/App/Albumist/Views/SettingsView.swift
++++ b/App/Albumist/Views/SettingsView.swift
+@@ -323,6 +323,9 @@ extension SettingsView {
+                 Text("Albumist fragt den App Store noch, ob du die Vollversion hast.")
+                     .foregroundStyle(.noteText)
+                     .accessibilityIdentifier("settings.purchaseNotRead")
++                if let error = purchases.lastError {
++                    ErrorNote(text: error, event: purchases.errorEvents, source: .purchases)
++                }
+                 Button("Kauf wiederherstellen") { Task { await purchases.restore() } }
+                     .disabled(purchases.isPurchasing)
+             } else {
+diff --git a/App/AlbumistTests/PurchaseStoreKitTests.swift b/App/AlbumistTests/PurchaseStoreKitTests.swift
+index d7667a2..b3567ec 100644
+--- a/App/AlbumistTests/PurchaseStoreKitTests.swift
++++ b/App/AlbumistTests/PurchaseStoreKitTests.swift
+@@ -508,6 +508,32 @@ struct PurchaseStoreKitTests {
+     @MainActor final class ListAnswers {
+         var list: [PurchaseRules.Entitlement] = []
+         var latest: PurchaseRules.Entitlement?
++        var lists: [[PurchaseRules.Entitlement]] = []
++    }
++
++    @Test func conflictingLaunchListsAreRecheckedOnce() async {
++        typealias E = PurchaseRules.Entitlement
++        let owned = E(productID: Purchases.unlockProductID, transactionID: 7)
++        let revoked = E(productID: Purchases.unlockProductID, isRevoked: true, transactionID: 7)
++        let (purchases, _) = freshInstall()
++        let answers = ListAnswers()
++        purchases.latestReader = { answers.latest }
++        answers.lists = [[owned], [], [owned]]
++        purchases.entitlementsReader = { answers.lists.isEmpty ? [] : answers.lists.removeFirst() }
++        await purchases.refreshEntitlements()
++        #expect(purchases.entitlementReads == 3)
++        #expect(purchases.purchaseState == .unlocked)
++        answers.lists = [[owned], [], []]
++        await purchases.refreshEntitlements()
++        #expect(purchases.purchaseState == .unknown)
++        answers.lists = [[], []]
++        await purchases.refreshEntitlements()
++        #expect(purchases.purchaseState == .locked)
++        answers.lists = [[owned], []]
++        answers.latest = revoked
++        await purchases.refreshEntitlements()
++        #expect(purchases.purchaseState == .locked)
++        #expect(purchases.entitlementReads == 10)
+     }
+ 
+     /// The re-read back on screen may only unlock: one empty or lagging list never locks a
+diff --git a/Sources/AlbumistCore/Planning/PurchaseRules.swift b/Sources/AlbumistCore/Planning/PurchaseRules.swift
+index 3cb2ddb..bfb478f 100644
+--- a/Sources/AlbumistCore/Planning/PurchaseRules.swift
++++ b/Sources/AlbumistCore/Planning/PurchaseRules.swift
+@@ -141,6 +141,14 @@ public enum PurchaseRules {
+         results.contains { $0.productID == productID && !$0.isVerified }
+     }
+ 
++    /// Only recheck a purchase that went missing in this same read. A confirmed refund stands.
++    public static func needsRecheck(first: [Entitlement], next: [Entitlement], revoked: Set<UInt64>, productID: String) -> Bool {
++        guard !next.contains(where: { $0.productID == productID }) else { return false }
++        return first.contains { item in
++            item.productID == productID && item.isVerified && !item.isRevoked && !(item.transactionID.map(revoked.contains) ?? false)
++        }
++    }
++
+     /// What the unlock button shows (plugin review W7). Without a price from the App Store the
+     /// button cannot buy anything: it says "Preis wird geladen …" and cannot be tapped, instead
+     /// of "Freischalten" followed by "Der Kauf ist gerade nicht verfügbar" (App Review 2.1).
+diff --git a/Tests/AlbumistCoreTests/PurchaseRulesTests.swift b/Tests/AlbumistCoreTests/PurchaseRulesTests.swift
+index e8fda2d..8fdc598 100644
+--- a/Tests/AlbumistCoreTests/PurchaseRulesTests.swift
++++ b/Tests/AlbumistCoreTests/PurchaseRulesTests.swift
+@@ -92,6 +92,20 @@ struct PurchaseRulesTests {
+         #expect(!PurchaseRules.verificationFailed(in: [], productID: unlock))
+     }
+ 
++    @Test func aMissingSecondListNeedsConfirmationUnlessThePurchaseWasRevoked() {
++        let first = [PurchaseRules.Entitlement(productID: unlock, transactionID: 7)]
++        let other = [PurchaseRules.Entitlement(productID: "different", transactionID: 1)]
++        func retry(_ old: [PurchaseRules.Entitlement], _ next: [PurchaseRules.Entitlement], _ revoked: Set<UInt64> = []) -> Bool {
++            PurchaseRules.needsRecheck(first: old, next: next, revoked: revoked, productID: unlock)
++        }
++        #expect(retry(first, []))
++        #expect(retry(first, other))
++        #expect(!retry(first, first))
++        #expect(!retry(first, [], [7]))
++        #expect(!retry([], []))
++        #expect(!retry(other, []))
++    }
++
+     // MARK: Limit
+ 
+     @Test func exactlyAtTheLimitIsAllowedOneMoreIsNot() {
