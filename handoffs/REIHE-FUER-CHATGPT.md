@@ -15,7 +15,7 @@ Diese Datei und `GEMEINSAM.md` änderst du nicht. Du führst nichts zusammen, st
 
 ## Die Reihe
 
-Fuchs, 31.12., 07:48: „Aber maximal 5 aufgsben noch“. Offen sind genau fünf: 28, 29, 31, 25 und 30. Mehr kommen nicht dazu, danach ist Schluss.
+Fuchs, 31.12., 07:48: „Aber maximal 5 aufgsben noch“, 08:51: „Ich gebe weitere 2 Aufgaben an chati frei“. Fertig sind 27, 28, 29, 31 und 25. Offen sind genau drei: 30 (läuft seit 08:50), 32 und 33. Mehr kommen nicht dazu, danach ist Schluss.
 
 | Teil | Auftrag | Ablage | braucht einen Anhang |
 |---|---|---|---|
@@ -25,3 +25,5 @@ Fuchs, 31.12., 07:48: „Aber maximal 5 aufgsben noch“. Offen sind genau fünf
 | 31 | [Womit werden die auffälligsten Stellen im Film besser?](claude-20261231-AUFGABEN-31-FUER-CHATGPT.md) | `handoffs/chatgpt-ZUTATEN-1.md` | nein |
 | 25 | [Plan für eine einfachere Bau-Strecke](claude-20261231-AUFGABEN-25-FUER-CHATGPT.md) | `handoffs/chatgpt-BAUPLAN-1.md` | nein |
 | 30 | [Welche Fehler würden unsere Tests nicht merken?](claude-20261231-AUFGABEN-30-FUER-CHATGPT.md) | `handoffs/chatgpt-TESTLUECKEN-1.md` | nein |
+| 32 | [Häuser und Boden aus der Nähe](claude-20261231-AUFGABEN-32-FUER-CHATGPT.md) | `handoffs/chatgpt-NAHBILD-1.md` | `zeichenprogramm.zip` aus Teil 27 |
+| 33 | [Der Blick von weit oben](claude-20261231-AUFGABEN-33-FUER-CHATGPT.md) | `handoffs/chatgpt-FERNSICHT-1.md` | nein |
