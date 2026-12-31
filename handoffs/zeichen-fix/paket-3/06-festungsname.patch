@@ -1,0 +1,60 @@
+diff --git a/a231r/programm/regeln/festung.py b/a231r/programm/regeln/festung.py
+index ac12f56..a07ff8a 100644
+--- a/a231r/programm/regeln/festung.py
++++ b/a231r/programm/regeln/festung.py
+@@ -12,5 +12,5 @@ WORT = re.compile(r"""\b(fort|forte|fuerte|fort[aă]lea[tț]a|fortaleza|fortezza
+ |zitadelle|alcazaba|kasbah|casbah|qasba|ksar|tvr[đd]j?ava|utvrda|utvr[đd]enje|trdnjava|twierdza|zamczysko|hrad|pevnos[tť]|v[aá]r|er[oő]d|cetatea?|kale|kalesi|hisar[ıi]?|kastro|k[aá]stro|κάστρο|φρούριο|крепост|крепость|тврђава|утврда|форт
+ |f[äa]stning|f[æe]stning|festning|linnoitus|linnus|castrum|presidio|qala|qal[aʿ']?at|qila)\b|قلعة|قصبة|حصن|किला|城跡|城郭|要塞|산성""".replace('\n', ''), re.I)
+-AUS = re.compile(r"hotel|hostel|restaurant|caf[eé]|\bbar\b|apartm|pension|schul|school|gara[gž]|park|muse|muze|bank|shop|markt|market|theat|teat|gallery|galer|church|kirche|crkva|kapel|chapel", re.I)
++AUS = re.compile(r"h[oô]tel|hostel|restaurant|caf[eé]|\bbar\b|apartm|pension|schul|school|gara[gž]|park|muse|muze|bank|shop|markt|market|theat|teat|gallery|galer|church|kirche|crkva|kapel|chapel", re.I)
+ WOHNEN = {'residential', 'commercial', 'education', 'medical', 'industrial', 'agricultural', 'outbuilding', 'transportation', 'religious', 'service'}
+ 
+@@ -19,6 +19,7 @@ def finden(o):
+     import shapely
+     G, e = o.tabelle('building', ['name', 'class', 'subtype', 'roof_shape', 'num_floors', 'quelle', 'height'])
+-    return np.array([bool(n and WORT.search(n) and not AUS.search(n) and not d and not f and (s not in WOHNEN) and __import__('regeln').unbekannt(q) and a > 120.) for n, d, f, s, q, a in
+-                     zip(e['name'], e['roof_shape'], e['num_floors'], e['subtype'], e['quelle'], shapely.area(G))], bool), G, e
++    return np.array([bool(n and WORT.search(n) and not AUS.search(n) and not d and not f and s not in WOHNEN and c not in WOHNEN
++                          and not AUS.search(c or '') and __import__('regeln').unbekannt(q) and a > 120.) for n, c, d, f, s, q, a in
++                     zip(e['name'], e['class'], e['roof_shape'], e['num_floors'], e['subtype'], e['quelle'], shapely.area(G))], bool), G, e
+ 
+ 
+diff --git a/a231r/programm/regeln/test_festungsname.py b/a231r/programm/regeln/test_festungsname.py
+new file mode 100644
+index 0000000..750b894
+--- /dev/null
++++ b/a231r/programm/regeln/test_festungsname.py
+@@ -0,0 +1,33 @@
++"""Festung nur, wenn der Kartenklasse und dem Namen nichts widerspricht."""
++import ast
++from pathlib import Path
++import sys
++from types import SimpleNamespace
++from unittest.mock import patch
++import shapely
++import festung
++
++
++def test_festungsname():
++    p = Path(__file__).with_name('regeln.py')
++    b = ast.parse(p.read_text())
++    b.body = [x for x in b.body if getattr(x, 'name', '') == 'unbekannt'
++              or isinstance(x, ast.Assign) and ast.unparse(x.targets[0]) == 'GESCHAETZT']
++    ns = {}
++    exec(compile(b, str(p), 'exec'), ns)
++
++    def tabelle(n, spalten):
++        e = {s: [None] * 6 for s in spalten}
++        e.update(name=['Hotel Kasbah', 'Hôtel Kasbah', 'Riad Kasbah', 'Hôtel Kasbah', 'Kasbah', 'Kasbah'],
++                 quelle=[5] * 6, height=[8.] * 6)
++        e['class'] = ['hotel', 'hotel', 'hotel', None, 'museum', 'castle']
++        return [shapely.box(0, 0, 30, 30)] * 6, e
++
++    with patch.dict(sys.modules, regeln=SimpleNamespace(**ns)):
++        treffer, _, _ = festung.finden(SimpleNamespace(tabelle=tabelle))
++    print('Festungen', treffer.astype(int).tolist())
++    assert treffer.tolist() == [False] * 5 + [True]
++
++
++if __name__ == '__main__':
++    test_festungsname()

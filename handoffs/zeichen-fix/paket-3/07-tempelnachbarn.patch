@@ -1,0 +1,60 @@
+diff --git a/a231r/programm/regeln/tempel.py b/a231r/programm/regeln/tempel.py
+index 69c2b55..57c6073 100644
+--- a/a231r/programm/regeln/tempel.py
++++ b/a231r/programm/regeln/tempel.py
+@@ -263,7 +263,12 @@ class Tempel(modelle.Modelle):
+ 
+ 
++def ausgeschlossen(x, n):
++    # Die Nutzung gilt auch fuer einen schwachen Namen in der Nachbarsuche (z.B. das letzte Zeichen einer Firma).
++    return KEIN.search(n) or x.get('subtype') in ('residential', 'commercial', 'education', 'medical', 'industrial') or x.get('class') == 'office'
++
++
+ def ist(x):
+     n = x.get('name') or ''
+-    if KEIN.search(n) or x.get('subtype') in ('residential', 'commercial', 'education', 'medical', 'industrial'):
++    if ausgeschlossen(x, n):
+         return False
+     if n.endswith('舞台') and x.get('class') is None:                                     # die Buehne vor der Halle, auf Pfosten ueber dem Hang [M: Kiyomizu-dera]
+@@ -290,5 +295,5 @@ def herausnehmen(G, E, land, bodenfn, frei=None):
+     if land in ('JP', 'KR', 'CN', 'TW'):
+         nah_ = cKDTree(mitte[k]).query(mitte)[0]
+-        k |= np.array([d < 130. and bool(NEBEN.search(x.get('name') or '')) and not KEIN.search(x.get('name') or '') for d, x in zip(nah_, E)])
++        k |= np.array([d < 130. and bool(NEBEN.search(x.get('name') or '')) and not ausgeschlossen(x, x.get('name') or '') for d, x in zip(nah_, E)])
+         if land == 'JP':                                                                 # Wohn- und Nebenhaeuser im Tempelbezirk: Holz oder Putz unter grauen Ziegeln, keine weissen Kaesten [M: Kiyomizu-dera]
+             gr = k & (shapely.area(G) > 90.)
+diff --git a/a231r/programm/regeln/test_tempelnachbarn.py b/a231r/programm/regeln/test_tempelnachbarn.py
+new file mode 100644
+index 0000000..75ed3c1
+--- /dev/null
++++ b/a231r/programm/regeln/test_tempelnachbarn.py
+@@ -0,0 +1,29 @@
++"""Nachbarprüfung in einem künstlichen japanischen Tempelbezirk."""
++from pathlib import Path
++import sys
++from types import SimpleNamespace
++from unittest.mock import patch
++import numpy as np
++import shapely
++
++
++def test_tempelnachbarn():
++    p = Path(__file__).with_name('tempel.py')
++    ns = {}
++    with patch.dict(sys.modules, modelle=SimpleNamespace(Modelle=object)):
++        exec(compile(p.read_text(), str(p), 'exec'), ns)
++    punkte = [(0, 0), (129.9, 0), (0, 100), (0, -100), (-129.9, 0), (0, 130)]
++    g = np.array([shapely.box(x - 10, y - 5, x + 10, y + 5) for x, y in punkte], object)
++    e = [dict(name=n, height=6., num_floors=2) for n in
++         ('本堂', '山田株式会社', '北堂', '南堂', '光明堂', '東堂')]
++    e[1].update({'class': 'office', 'subtype': 'commercial'})
++    e[2]['subtype'] = 'residential'
++    e[3]['class'] = 'office'
++    bleibt, tempel = ns['herausnehmen'](g, e, ['JP'], lambda x, y: np.zeros_like(x))
++    print('Hallen', [m['name'] for m in tempel.L])
++    assert bleibt.tolist() == [False, True, True, True, False, True]
++    assert len(tempel.L) == 2 and all(m['dreiecke'] > 0 for m in tempel.L)
++
++
++if __name__ == '__main__':
++    test_tempelnachbarn()

@@ -1,0 +1,92 @@
+diff --git a/a231r/programm/regeln/dachwerk.py b/a231r/programm/regeln/dachwerk.py
+index f22b305..60d6c0d 100644
+--- a/a231r/programm/regeln/dachwerk.py
++++ b/a231r/programm/regeln/dachwerk.py
+@@ -844,4 +844,13 @@ def bauen(W, bodenfn, regel=None, saat=4, umkreis=5200., wahr=None):
+     np.minimum.at(zmin, I, zb)
+     zm = np.bincount(I, zb, n) / np.maximum(np.bincount(I, minlength=n), 1)
++    # Ein freistehendes Flachdach darf am Hang nicht im Boden enden. Den Sockel gerade so weit anheben,
++    # dass bergseitig die oben bereits verwendete Mindestwand von 1,5 m bleibt. Unterkante bleibt im Boden.
++    frei_ = (art == FLACH) & (h0 == 0) & ~zu_
++    if frei_.any():
++        zmax = zmin.copy()
++        np.maximum.at(zmax, I, zb)
++        for i in np.flatnonzero(frei_ & (zm + h < zmax + 1.5)):
++            if not (E[i].get('teil') or E[i].get('has_parts') or E[i].get('klettert')):
++                zm[i] = zmax[i] + 1.5 - h[i]
+     z0, ze = np.where(h0 > 0, zm + h0, zmin - 1.2), zm + h - steig
+     ue = np.where(h0 > 1, 0., np.minimum(R.get('ueber', .4), .12 * np.sqrt(A)))
+diff --git a/a231r/programm/regeln/test_hangdach.py b/a231r/programm/regeln/test_hangdach.py
+new file mode 100644
+index 0000000..2185634
+--- /dev/null
++++ b/a231r/programm/regeln/test_hangdach.py
+@@ -0,0 +1,68 @@
++"""Kleine Probe der echten Dachgeometrie ohne Ortsdateien oder Renderer."""
++import ast
++import math
++import re
++import sys
++import time
++from pathlib import Path
++from types import SimpleNamespace as NS
++from unittest.mock import patch
++
++import numpy as np
++import shapely
++import ortsbild
++import traufe
++import wurf
++
++
++def quelle(datei, namen=None, **werte):
++    p = Path(__file__).parent / datei
++    baum = ast.parse(p.read_text())
++    baum.body = [x for x in baum.body if not isinstance(x, (ast.Import, ast.ImportFrom))
++                 and (namen is None or getattr(x, 'name', '') in namen)]
++    ns = dict(np=np, shapely=shapely, math=math, re=re, time=time, Path=Path, wurf=wurf, **werte)
++    exec(compile(baum, str(p), 'exec'), ns)
++    return ns
++
++
++def zeichner(haeuser, amt):
++    # Die echte Funktion bauen mit vorgegebenen Eingabedaten und ohne Dateizugriffe.
++    welt = quelle('../welt/haeuser.py', {'Netz', 'pt', 'ringe'})
++    geo = {k: welt[k] for k in ('Netz', 'pt', 'ringe')}
++    w = NS(name='probe', g={}, nx=0., ny=0.)
++    d = quelle('dachwerk.py', **geo, ortsbild=ortsbild, traufe=traufe,
++               wahrzeichen=NS(**quelle('wahrzeichen.py')), amtlich=amt,
++               bauplan=NS(HIER='.'), luft=NS(gibt_es=lambda p: False),
++               merkmal=NS(kalkdach=lambda r, c, w, d, f: d, typ_mit_laeden=lambda r, c, t, a: t))
++    d.update(laden=lambda w: haeuser, glaubhaft=lambda x: x, im_wald=lambda w, x, r: x,
++             auf_dem_wasser=lambda w, x: x, bvh=lambda t: ([], np.arange(len(t))),
++             satellit=lambda w: (np.ones((4, 4, 3)), -20, 20),
++             von_oben=lambda w, g, c, d, rot, fest: (d, {}))
++    r = dict(stadt3d=False, modelle=False, kloster=False, tempel=False, hausstoff=False,
++             kaimauern=False, gleise=False, bruecken=False, h=(4., 8.), dach='flach', typ=(0,),
++             wand=[(.4, .4, .4)], wandneu=[(.4, .4, .4)], ziegelanteil=0., ziegelmenge=[1.],
++             ziegel=[(.3, .1, .1)], sonst=[(.2, .2, .2)], flachstoff=[(.2, .2, .2)], gauben=100.)
++    return d['bauen'], w, r
++
++
++def test_hangdach():
++    haus = [(shapely.box(x - 8, -4, x + 8, 4), dict(height=4., roof_shape='flat'))
++            for x in (0, 5095)]
++    amt = NS(lesen=lambda *args: None, wandzeilen=quelle('amtlich.py', {'wandzeilen'})['wandzeilen'])
++    bauen, w, r = zeichner(haus, amt)
++
++    def hang(x, y):
++        return np.maximum(0., (x - 5087.) * 12. / 16.)
++
++    with patch.dict(sys.modules, haeuser=NS(REGEL={w.name: r})):
++        netz = bauen(w, hang)
++    dach = netz['tatt'] >> 24 == 2
++    z = netz['tri'][dach, 2]
++    print('Dreiecke beider Dächer in m', z.tolist())
++    assert len(z) == 4 and np.all(z[:2] == 4.) and np.all(z[2:] > 12.)
++    assert np.all(netz['haus'][:2, 1] == 4.)
++    assert np.all(netz['haus'][:2, 0] + 4. == z[::2])
++
++
++if __name__ == '__main__':
++    test_hangdach()
