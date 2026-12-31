@@ -1,0 +1,94 @@
+diff --git a/App/Albumist/Model/AppModel.swift b/App/Albumist/Model/AppModel.swift
+index 0cb91bf..f71262d 100644
+--- a/App/Albumist/Model/AppModel.swift
++++ b/App/Albumist/Model/AppModel.swift
+@@ -923,4 +923,5 @@ final class AppModel {
+                     """))
+             }
++            settings.privacy = settings.privacy.respectingRefusals(in: .standard)
+             // "Nicht an diese Reise erinnern", chosen on a notification while Albumist was closed (A158).
+             await followReminders(store)
+@@ -1332,5 +1333,5 @@ final class AppModel {
+         // stays, before any run reads the settings, and is stored anew (second review of PRIV-14, N3).
+         settings.followTitleLanguage(of: .deviceDefault)
+-        let privacy = settings.privacy.keepingStricterChoices(of: chosen.privacy)
++        let privacy = settings.privacy.keepingStricterChoices(of: chosen.privacy).respectingRefusals(in: .standard)
+         let keepsChoice = privacy != settings.privacy
+         settings.privacy = privacy
+@@ -1511,4 +1512,5 @@ final class AppModel {
+     func saveSettings() {
+         let settings = settings
++        settings.privacy.rememberRefusals(in: .standard)
+         Task {
+             // The analysis first, then the store: "Orte online genauer bestimmen" or the iCloud
+@@ -1516,6 +1518,15 @@ final class AppModel {
+             // has written it (audit 9.12.2026, PRIV-11, second review, finding Z134).
+             let previous = await pipeline?.update(settings: settings)
+-            try? await store?.setValue(settings, forKey: Key.settings)
+-            saveSafetyBackup()
++            guard store != nil else { return }
++            do {
++                try await store?.setValue(settings, forKey: Key.settings)
++                if self.settings.privacy == settings.privacy {
++                    settings.privacy.confirmPermissions(in: .standard)
++                }
++                saveSafetyBackup()
++            } catch {
++                message = .failure(error.localizedDescription)
++                return
++            }
+             // Compared with the settings the runs used until now: "Themen" or "Dokumente" turned
+             // on (labels for the photos analysed before), the text step, finer places, online
+diff --git a/Sources/AlbumistCore/Proposals/PrivacySettings+Unreadable.swift b/Sources/AlbumistCore/Proposals/PrivacySettings+Unreadable.swift
+index d9cc584..c09b8bd 100644
+--- a/Sources/AlbumistCore/Proposals/PrivacySettings+Unreadable.swift
++++ b/Sources/AlbumistCore/Proposals/PrivacySettings+Unreadable.swift
+@@ -8,4 +8,25 @@ import Foundation
+ /// choices are read one by one, and one nobody can read any more counts as the more private one.
+ extension PrivacySettings {
++    // Keep only refusals outside the database. A failed write must never restore permission at launch.
++    public func rememberRefusals(in defaults: UserDefaults) {
++        for (name, path) in Self.storedNames where PrivacySettings()[keyPath: path] && !self[keyPath: path] {
++            defaults.set(true, forKey: "privacy.off." + name)
++        }
++    }
++
++    public func respectingRefusals(in defaults: UserDefaults) -> Self {
++        var result = self
++        for (name, path) in Self.storedNames where defaults.bool(forKey: "privacy.off." + name) {
++            result[keyPath: path] = false
++        }
++        return result
++    }
++
++    public func confirmPermissions(in defaults: UserDefaults) {
++        for (name, path) in Self.storedNames where self[keyPath: path] {
++            defaults.removeObject(forKey: "privacy.off." + name)
++        }
++    }
++
+     /// Every switch on its more private side: off (`switches`).
+     public static var mostPrivate: PrivacySettings {
+diff --git a/Tests/AlbumistCoreTests/PrivacyChoicesTests.swift b/Tests/AlbumistCoreTests/PrivacyChoicesTests.swift
+index dbc45e7..b8b2011 100644
+--- a/Tests/AlbumistCoreTests/PrivacyChoicesTests.swift
++++ b/Tests/AlbumistCoreTests/PrivacyChoicesTests.swift
+@@ -8,4 +8,18 @@ import Testing
+ @Suite("Privacy choices made while the copy was not in")
+ struct PrivacyChoicesTests {
++    @Test func aFailedWriteDoesNotReviveOnlinePlacesAtLaunch() throws {
++        let suite = UUID().uuidString
++        let first = try #require(UserDefaults(suiteName: suite))
++        defer { first.removePersistentDomain(forName: suite) }
++        let stored = PrivacySettings()
++        var edited = stored
++        edited.allowOnlineGeocoding = false
++        edited.rememberRefusals(in: first)
++        let reopened = try #require(UserDefaults(suiteName: suite))
++        #expect(!stored.respectingRefusals(in: reopened).allowOnlineGeocoding)
++        stored.confirmPermissions(in: reopened)
++        #expect(stored.respectingRefusals(in: reopened).allowOnlineGeocoding)
++    }
++
+     /// Every switch of the settings is in the list, once, so a new one is never forgotten; besides
+     /// the switches there are only the albums left out.

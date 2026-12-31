@@ -1,0 +1,50 @@
+diff --git a/App/Albumist/Views/SettingsView.swift b/App/Albumist/Views/SettingsView.swift
+index cd11b76..1a9b438 100644
+--- a/App/Albumist/Views/SettingsView.swift
++++ b/App/Albumist/Views/SettingsView.swift
+@@ -278,5 +278,8 @@ struct SettingsView: View {
+             ToolbarItem(placement: .confirmationAction) { Button("Fertig") { dismiss() }.accessibilityIdentifier("settings.done") }
+         }
+-        .onChange(of: model.settings) { model.saveSettings() }
++        .onChange(of: model.settings) { before, after in
++            after.privacy.rememberRefusals(in: .standard, previous: before.privacy)
++            model.saveSettings()
++        }
+         .task { rejectedCount = await model.rejectedProposalCount() }
+         .confirmationDialog("Analyse neu aufbauen?", isPresented: $confirmReset, titleVisibility: .visible) {
+diff --git a/Sources/AlbumistCore/Proposals/PrivacySettings+Unreadable.swift b/Sources/AlbumistCore/Proposals/PrivacySettings+Unreadable.swift
+index c09b8bd..7becc51 100644
+--- a/Sources/AlbumistCore/Proposals/PrivacySettings+Unreadable.swift
++++ b/Sources/AlbumistCore/Proposals/PrivacySettings+Unreadable.swift
+@@ -9,6 +9,6 @@ import Foundation
+ extension PrivacySettings {
+     // Keep only refusals outside the database. A failed write must never restore permission at launch.
+-    public func rememberRefusals(in defaults: UserDefaults) {
+-        for (name, path) in Self.storedNames where PrivacySettings()[keyPath: path] && !self[keyPath: path] {
++    public func rememberRefusals(in defaults: UserDefaults, previous: PrivacySettings = PrivacySettings()) {
++        for (name, path) in Self.storedNames where previous[keyPath: path] && !self[keyPath: path] {
+             defaults.set(true, forKey: "privacy.off." + name)
+         }
+diff --git a/Tests/AlbumistCoreTests/PrivacyChoicesTests.swift b/Tests/AlbumistCoreTests/PrivacyChoicesTests.swift
+index b8b2011..2bed3ab 100644
+--- a/Tests/AlbumistCoreTests/PrivacyChoicesTests.swift
++++ b/Tests/AlbumistCoreTests/PrivacyChoicesTests.swift
+@@ -8,4 +8,18 @@ import Testing
+ @Suite("Privacy choices made while the copy was not in")
+ struct PrivacyChoicesTests {
++    @Test func decliningCloudAfterEnablingItSurvivesALateRestore() throws {
++        let suite = UUID().uuidString
++        let defaults = try #require(UserDefaults(suiteName: suite))
++        defer { defaults.removePersistentDomain(forName: suite) }
++        var copy = PrivacySettings()
++        copy.allowNetworkForAnalysis = true
++        let untouched = PrivacySettings()
++        untouched.rememberRefusals(in: defaults)
++        let restored = copy.keepingStricterChoices(of: untouched)
++        #expect(restored.respectingRefusals(in: defaults).allowNetworkForAnalysis)
++        untouched.rememberRefusals(in: defaults, previous: copy)
++        #expect(!restored.respectingRefusals(in: defaults).allowNetworkForAnalysis)
++    }
++
+     @Test func aFailedWriteDoesNotReviveOnlinePlacesAtLaunch() throws {
+         let suite = UUID().uuidString

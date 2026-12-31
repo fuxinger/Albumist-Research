@@ -1,0 +1,137 @@
+diff --git a/App/Albumist/Model/AppModel.swift b/App/Albumist/Model/AppModel.swift
+index 0996cd0..fdeb409 100644
+--- a/App/Albumist/Model/AppModel.swift
++++ b/App/Albumist/Model/AppModel.swift
+@@ -1083,8 +1083,11 @@ final class AppModel {
+     }
+ 
+     var copyWarning: String? {
+-        guard copyStatus.needsUpdate else { return nil }
+-        return String(localized: "Die Kopie auf dem iPhone ist nicht aktuell. Neue Änderungen können fehlen.")
++        switch copyStatus.warning(waitingForAlbums: libraryRestoreWaits) {
++        case .waitingForAlbums?: String(localized: "Solange Albumist auf die Alben wartet, kommen neue Entscheidungen nicht in die Kopie.")
++        case .missingChanges?: String(localized: "Die Kopie auf dem iPhone ist nicht aktuell. Neue Änderungen können fehlen.")
++        case nil: nil
++        }
+     }
+ 
+     /// Set when this start restored the decisions from the copy; the overview says so once.
+@@ -1229,7 +1232,7 @@ final class AppModel {
+     @ObservationIgnored private(set) var restoreFailed: SafetyBackupRestore.Failure?
+     /// Album records and history of the copy wait for photo access (`SafetyBackupRestore.Albums.waiting`).
+     /// The database marks them as open, so the copy keeps them, also for a later start.
+-    @ObservationIgnored private var libraryRestoreWaits = false
++    private var libraryRestoreWaits = false
+     /// What a copy held about albums that were not there when it was restored (`bringBackAlbums`).
+     @ObservationIgnored var albumsAside: AlbumsAside?
+     /// The copy is settled and no change runs: what the memory of the albums holds may come back (`bringBackAlbums`).
+diff --git a/App/Albumist/Resources/Localizable.xcstrings b/App/Albumist/Resources/Localizable.xcstrings
+index 4684cce..42d5856 100644
+--- a/App/Albumist/Resources/Localizable.xcstrings
++++ b/App/Albumist/Resources/Localizable.xcstrings
+@@ -1,6 +1,16 @@
+ {
+   "sourceLanguage" : "de",
+   "strings" : {
++    "Solange Albumist auf die Alben wartet, kommen neue Entscheidungen nicht in die Kopie." : {
++      "localizations" : {
++        "en" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "While Albumist waits for the albums, new decisions stay out of the copy."
++          }
++        }
++      }
++    },
+     "Die Kopie auf dem iPhone ist nicht aktuell. Neue Änderungen können fehlen." : {
+       "localizations" : {
+         "en" : {
+diff --git a/Sources/AlbumistStore/SafetyBackup.swift b/Sources/AlbumistStore/SafetyBackup.swift
+index 38eae19..3903381 100644
+--- a/Sources/AlbumistStore/SafetyBackup.swift
++++ b/Sources/AlbumistStore/SafetyBackup.swift
+@@ -167,6 +167,14 @@ public actor SafetyBackupWriter {
+ 
+         public init(needsUpdate: Bool) { self.needsUpdate = needsUpdate }
+ 
++        public enum Warning: Sendable, Equatable { case waitingForAlbums, missingChanges }
++
++        // A second launch may restore nothing today while the copy still protects yesterday's albums.
++        public func warning(waitingForAlbums: Bool) -> Warning? {
++            if waitingForAlbums { return .waitingForAlbums }
++            return needsUpdate ? .missingChanges : nil
++        }
++
+         @discardableResult
+         public mutating func record(attempt: Int, written: Bool) -> Bool {
+             guard attempt > latest else { return false }
+diff --git a/Tests/AlbumistCoreTests/RestoreCardWordsTests.swift b/Tests/AlbumistCoreTests/RestoreCardWordsTests.swift
+index 5a32701..e7aaf45 100644
+--- a/Tests/AlbumistCoreTests/RestoreCardWordsTests.swift
++++ b/Tests/AlbumistCoreTests/RestoreCardWordsTests.swift
+@@ -66,6 +66,14 @@ struct RestoreCardWordsTests {
+         #expect(root.contains("Neuere Änderungen können fehlen."))
+     }
+ 
++    @Test func copyWarningFollowsTheAlbumWaitEvenWithoutARestoreCard() throws {
++        let model = AppSource.code(try AppSource.read(Self.model), keepStrings: true)
++        let warning = try #require(AppSource.body(of: "var copyWarning: String?", in: model))
++        #expect(warning.contains("copyStatus.warning(waitingForAlbums: libraryRestoreWaits)"))
++        #expect(!warning.contains("restoredFromBackup"))
++        #expect(!model.contains("@ObservationIgnored private var libraryRestoreWaits"))
++    }
++
+     /// "Zuletzt gesichert" under the history, from the copy's date: read at launch after the
+     /// restore, and set after each write of the copy.
+     @Test func zuletztGesichertComesFromTheCopy() throws {
+diff --git a/Tests/AlbumistStoreTests/SafetyBackupRestoreFailureTests.swift b/Tests/AlbumistStoreTests/SafetyBackupRestoreFailureTests.swift
+index 37fdb5e..3b93759 100644
+--- a/Tests/AlbumistStoreTests/SafetyBackupRestoreFailureTests.swift
++++ b/Tests/AlbumistStoreTests/SafetyBackupRestoreFailureTests.swift
+@@ -211,6 +211,46 @@ struct SafetyBackupRestoreFailureTests {
+         try await expectEverythingBack(in: second, from: full)
+     }
+ 
++    @Test func waitingForAlbumsWarnsEvenWhenTheSecondStartRestoresNothing() async throws {
++        let f = try files()
++        defer { try? FileManager.default.removeItem(at: f.dir) }
++        let (first, original) = try await backUpAndRebuild(f, overrides: 1, photos: 5)
++        let before = try f.copyBytes()
++        let started = await SafetyBackup.restoreAtLaunch(from: f.copy, into: first) { _ in nil }
++        #expect(started.restored && started.albums == .waiting)
++
++        let second = try AlbumistStore(url: f.database)
++        let waiting = await SafetyBackup.restoreAtLaunch(from: f.copy, into: second) { backup in
++            backup.belongsToLibrary(access: .limited, visibleAlbums: [])
++        }
++        #expect(!waiting.restored && waiting.albums == .waiting)
++        var status = SafetyBackupWriter.CopyStatus(needsUpdate: false)
++        #expect(status.warning(waitingForAlbums: waiting.albums == .waiting) == .waitingForAlbums)
++        var settings = OrganizationSettings()
++        settings.pickTitleLanguage(.english, device: .german)
++        try await second.setValue(settings, forKey: AlbumistStore.userSettingsKey)
++        await #expect(throws: SafetyBackupError.restoreOpen) { _ = try await second.safetyBackupSnapshot() }
++        status.record(attempt: 1, written: false)
++        #expect(status.warning(waitingForAlbums: true) == .waitingForAlbums)
++        #expect(try f.copyBytes() == before)
++
++        let matched = await SafetyBackup.restoreAtLaunch(from: f.copy, into: second) { _ in true }
++        #expect(matched.albums == .included)
++        #expect(status.warning(waitingForAlbums: false) == .missingChanges)
++        let next = try await second.safetyBackupSnapshot()
++        #expect(next.backup.managedAlbums == original.managedAlbums)
++        let writer = SafetyBackupWriter(url: f.copy)
++        let saved = try await writer.write(next.backup, sequence: next.sequence)
++        status.record(attempt: 2, written: saved)
++        #expect(saved && status.warning(waitingForAlbums: false) == nil)
++
++        let fresh = try AlbumistStore(url: nil)
++        let restored = await SafetyBackup.restoreAtLaunch(from: f.copy, into: fresh) { _ in true }
++        #expect(restored.albums == .included)
++        let back = try await fresh.value(OrganizationSettings.self, forKey: AlbumistStore.userSettingsKey)
++        #expect(back?.titleLanguage == .english && back?.titleLanguageIsPicked == true)
++    }
++
+     /// While the restore is open, a change of the user's (a setting changed while the analysis
+     /// waits) does not keep the decisions out: the next start still brings them (each part of the
+     /// copy is due as long as its mark stands, not only into a database without decisions).
