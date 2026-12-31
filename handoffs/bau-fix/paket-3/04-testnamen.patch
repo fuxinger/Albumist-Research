@@ -1,0 +1,120 @@
+diff --git a/.github/scripts/only_testing.py b/.github/scripts/only_testing.py
+index 0de68d6..ffe3422 100644
+--- a/.github/scripts/only_testing.py
++++ b/.github/scripts/only_testing.py
+@@ -14,6 +14,8 @@ import os
+ import re
+ import sys
+ 
++import ui_groups
++
+ 
+ def sources(folder):
+     """The Swift files under `folder` without their line comments."""
+@@ -24,21 +26,52 @@ def sources(folder):
+     return found
+ 
+ 
++def swift_tests(source):
++    """Swift Testing selectors in this target, including the suite path and external parameter labels."""
++    stack, kind, marked = [], None, False
++    tokens = r"\b(?:struct|class|enum|actor|extension)\s+([\w.]+)|[{}]|@Test\b|\bfunc\s+(\w+)(?:\s*\(([^()]*)\))?"
++    for token in re.finditer(tokens, ui_groups.strip_swift(source)):
++        if token[1]:
++            kind = token[1].replace(".", "/")
++        elif token[0] == "{":
++            stack.append(kind)
++            kind, marked = None, False
++        elif token[0] == "}":
++            if stack:
++                stack.pop()
++            marked = False
++        elif token[0] == "@Test":
++            marked = True
++        elif token[2]:
++            test, marked = marked, False
++            if not test or not stack or not all(stack) or token[3] is None:
++                continue
++            labels = []
++            for part in token[3].split(",") if token[3].strip() else []:
++                label = re.match(r"\s*(\w+)(?:\s+\w+)?\s*:", part)
++                if not label:
++                    break
++                labels.append(label[1] + ":")
++            else:
++                yield f"{'/'.join(stack)}/{token[2]}({''.join(labels)})"
++
++
++def selectors(folder):
++    files = sources(folder)
++    # Use the UI plan's XCTest inventory for inherited methods and extensions too.
++    names = set(ui_groups.all_tests({str(i): ui_groups.SwiftFile(str(i), text) for i, text in enumerate(files)}))
++    names.update(name for text in files for name in swift_tests(text))
++    return names | {name.rsplit("/", 1)[0] for name in names}
++
++
+ def in_vain(names, app="App"):
+     """The names of which the target, a type or the test does not exist."""
+     targets, wrong = {}, []
+     for name in names:
+-        target, *types = name.split("/")
+-        files = targets.setdefault(target, sources(os.path.join(app, target)))
+-        # The last part is a test when it has brackets, or when it begins with a small letter as XCTest's do.
+-        test = types.pop() if len(types) > 1 and re.match(r"[a-z_`]|.*\(", types[-1]) else None
+-        for kind in types:
+-            files = [text for text in files if re.search(rf"\b(?:struct|class|enum|actor|extension)\s+(?:\w+\.)*{re.escape(kind)}\b", text)]
+-        if test and "(" not in test and not any("XCTestCase" in text for text in files):
+-            files = []  # a Swift test without its brackets: xcodebuild does not know that name
+-        if test:
+-            files = [text for text in files if re.search(rf"\bfunc\s+{re.escape(test.split('(')[0])}\s*[(<]", text)]
+-        if not types or not all(types) or not files:
++        target, _, selector = name.partition("/")
++        if target not in targets:
++            targets[target] = selectors(os.path.join(app, target))
++        if selector not in targets[target]:
+             wrong.append(name)
+     return wrong
+ 
+diff --git a/.github/scripts/tests/test_only_testing.py b/.github/scripts/tests/test_only_testing.py
+index e8dc266..db2cf93 100644
+--- a/.github/scripts/tests/test_only_testing.py
++++ b/.github/scripts/tests/test_only_testing.py
+@@ -33,6 +33,25 @@ class OnlyTestingTests(unittest.TestCase):
+             with self.subTest(wrong=wrong):
+                 self.assertEqual(only_testing.in_vain([*PROOF, wrong], APP), [wrong])
+ 
++    def test_a_real_test_cannot_hide_a_helper_or_a_wrong_signature(self):
++        suite = "AlbumistTests/ScreenImageTests/"
++        good = suite + "theRunDrawsInItsOwnLanguage()"
++        wrong = [suite + "checkSkipInReach(_:)", suite + "mainScreens()", suite + "mainScreens(variant:)",
++                 "AlbumistTests/FilmSprintBAppTests/makeColorImage", "AlbumistTests/VisionTaxonomyTests/authorizationMapping()"]
++        code, said = self.run_main(" ".join([good, *wrong]))
++        self.assertEqual(code, 1)
++        self.assertEqual(said.count("::error"), len(wrong))
++        self.assertNotIn(good, said)
++        for bad in wrong:
++            self.assertIn(bad + " is not in this commit", said)
++
++    def test_external_argument_labels_of_tests_in_extensions(self):
++        suite = "AlbumistTests/EarthModelTests/"
++        good = [suite + "aSmallZoomKeepsTheTrip(by:)", suite + "theTappedPlaceStaysInSight(width:height:top:bottom:card:)",
++                "AlbumistTests/TimeJourneyTests/itLandsOnACardThatIsSeen(_:_:)", "AlbumistUITests/AlbumistFlowUITests/test1_FullFlow"]
++        bad = [suite + "aSmallZoomKeepsTheTrip(zoom:)", suite + "theTappedPlaceStaysInSight(height:width:top:bottom:card:)"]
++        self.assertEqual(only_testing.in_vain(good + bad, APP), bad)
++
+     def test_a_comment_is_no_test(self):
+         self.assertEqual(only_testing.sources(os.path.join(HERE, "nothing here")), [])
+         self.assertFalse(any(re.search(r"^\s*//", text, re.M) for text in only_testing.sources(os.path.join(APP, "AlbumistTests"))))
+diff --git a/docs/TESTFLIGHT.md b/docs/TESTFLIGHT.md
+index 23629ad..484d0ad 100644
+--- a/docs/TESTFLIGHT.md
++++ b/docs/TESTFLIGHT.md
+@@ -1654,6 +1654,8 @@ Mac, während der frühere 46748528487 auch noch wartete.
+   SUCCEEDED“ auch dann, wenn die genannte Testklasse gar nicht existiert (Mac-Beweis 52189543838). Jeder Schritt, der
+   App-Tests startet (`mac-proof.yml`, `ui.yml`, `ci.yml`, `nightly.yml`, `sanitize.yml`), wird deshalb rot, wenn weder „Test
+   run with 1 …“ noch „Executed 1 …“ oder mehr im Log steht. Die Bedienungstests prüfen das schon in `ui_tests.py`.
++  Vor dem Bau prüft `only_testing.py` im Job `proof` jeden Namen einzeln. Für Swift Testing zählt die mit `@Test` markierte Funktion
++  im genannten Typ mitsamt ihren äußeren Parameternamen, etwa `mainScreens(_:)`. Eine Hilfsfunktion im selben Typ zählt nicht.
+ - **Versucht und verworfen: Kopien eines vorbereiteten Simulators** (A221, 28.12.2026, Mac-Beweis 52201028205, ein Mac): Bis die Tests
+   beginnen können, braucht ein frischer Simulator 268 s, ein gelöschter 264 s, eine Kopie (`simctl clone`, 6 bis 8 s) 100 bis 113 s.
+   Kopieren lässt sich aber nur ein ausgeschaltetes Gerät: Die erste Gruppe müsste noch einmal starten (rund 100 s mehr). Gewonnen wären

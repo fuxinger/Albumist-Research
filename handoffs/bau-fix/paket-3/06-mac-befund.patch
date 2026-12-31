@@ -1,0 +1,94 @@
+diff --git a/.github/scripts/owner_gate.py b/.github/scripts/owner_gate.py
+index d9d0b40..22fceb6 100644
+--- a/.github/scripts/owner_gate.py
++++ b/.github/scripts/owner_gate.py
+@@ -568,10 +568,11 @@ def gate(run_id: int | None, accepts: str = "", must: str = "flow-full", stress:
+     call = ui_evidence.counted(call or ui_evidence.api)
+     try:
+         info: dict = {}
+-        history = ui_evidence.fetch_history(app, run_id, verifier, call=call, now=now, info=info, core=True,
+-                                            keys=ui_evidence.keys(groups, size.groups(), core=core_tests))
++        wanted = ui_evidence.keys(groups, size.groups(), core=core_tests)
++        history = ui_evidence.fetch_history(app, run_id, verifier, call=call, now=now, info=info, core=True, keys=wanted)
+         history += testflight_history(app, verifier, call, now, {run["id"] for run, _ in history})
+         entries = ui_evidence.results(history, logs=ui_evidence.log_reader(call), now=now)
++        waiting = ui_evidence.unsettled(history, run_id, wanted, verifier)
+     except (ui_evidence.ApiError, KeyError) as error:
+         print(f"UI_API_CALLS {call.count} (budget {ui_evidence.MAX_CALLS})")
+         text = ui_evidence.unreadable(error) if isinstance(error, ui_evidence.ApiError) else \
+@@ -621,6 +622,10 @@ def gate(run_id: int | None, accepts: str = "", must: str = "flow-full", stress:
+         short.append(f"{word} ({state})")
+         print(command("warning", f"Accepted on the owner's word: {word}", f"{what}; owner_accepts, not green"))
+ 
++    # Until the group is known, this could be a required test that no word accepts.
++    for url in waiting:
++        parts.append(f"UI red not settled: {url}")
++        block("UI red not settled", f"{url} has a Mac result still to check. Check the group jobs before the upload.")
+     aside = [d for d in decisions + [pass_of, core] if light and d["group"] not in required]
+     called = lambda d: CORE_WORD if d is core else d["group"]  # noqa: E731
+     for d in aside:
+@@ -735,6 +740,8 @@ def gate(run_id: int | None, accepts: str = "", must: str = "flow-full", stress:
+     scope = f"owner build, no new test in this run; must be green: {' '.join(required)}" + ("" if light else f", stress pass {stress}")
+     md = [f"### UI groups for app {app[:ui_groups.SHORT]} ({scope}): {'NOT green' if blocked else 'green'}", "",
+           ui_evidence.table(rows), check_rows(checks + [linux])]
++    if waiting:
++        md += [f"- UI red not settled: {url}" for url in waiting] + [""]
+     if taken:
+         md += ["Accepted on the owner's word (owner_accepts), not green:", ""] + [f"- {t}" for t in taken] + [""]
+     if missing:
+diff --git a/.github/scripts/tests/test_small_gate.py b/.github/scripts/tests/test_small_gate.py
+index 39175bb..3f89d1a 100644
+--- a/.github/scripts/tests/test_small_gate.py
++++ b/.github/scripts/tests/test_small_gate.py
+@@ -676,6 +676,41 @@ class OwnerGateTests(tog.FilesTestCase):
+ 
+     LIGHT_RUN = {tog.MAC_CI: "skipped", "Release build smoke test (UI)": "skipped"}
+ 
++    def test_an_unsettled_mac_blocks_the_direct_upload(self):
++        _, passed = self.full_run(run_id=7)
++        runs = [tog.tf_run(run_id=6, changed=self.LIGHT_RUN), tue.run(7, tog.THIS, passed, event="pull_request")]
++        # The failure-only upload has finished, but the Mac still tests the second group.
++        upload = {"name": "Upload results (1)", "status": "completed", "conclusion": "skipped"}
++        mac = {"id": 800, "name": "UI Mac 1", "run_attempt": 1, "status": "in_progress", "conclusion": None, "steps": [
++            {"name": "Run UI tests (1)", "status": "completed", "conclusion": "success"}, upload,
++            {"name": "Run UI tests (2)", "status": "in_progress", "conclusion": None}]}
++        other, jobs = tue.run(8, tog.SAME_APP, [mac], event="pull_request")
++        other["status"] = "in_progress"
++        runs.append((other, jobs))
++        self.assertEqual(self.gate(runs)[0], 0)
++        upload["conclusion"] = "success"
++        code, log = self.gate(runs)
++        self.assertEqual(code, 1, log)
++        self.assertIn("::error title=UI red not settled::run 8", log)
++        self.assertIn("NOT green", self.read(self.summary))
++        self.assertIn("UI red not settled: run 8", self.read(self.summary))
++        self.assertIn("UI red not settled: run 8", self.outputs()["text"])
++        ci = tog.tf_run(run_id=6, changed=dict(self.LIGHT_RUN, **{"Tests / App rules and strings": "failure"}))
++        code, log = self.gate([ci] + runs[1:], accepts="ci")
++        self.assertEqual(self.outputs()["accepted"], "ci")
++        self.assertEqual(code, 1, log)
++        self.assertIn("::error title=UI red not settled::run 8", log)
++        # Once the named groups have finished, their own results decide.
++        other["status"] = mac["status"] = mac["steps"][-1]["status"] = "completed"
++        mac["conclusion"] = mac["steps"][-1]["conclusion"] = "success"
++        for state, expected in (("failure", 1), ("success", 0)):
++            jobs[1:] = [dict(tue.job("full", state, state, job_id=801), status="completed"),
++                        dict(tue.job("small", job_id=802), status="completed")]
++            code, log = self.gate(runs)
++            self.assertEqual(code, expected, log)
++            self.assertNotIn("UI red not settled", log)
++            self.assertEqual("::error title=UI full::red" in log, state == "failure")
++
+     def test_the_small_gates_groups_and_the_linux_checks_are_enough(self):
+         runs = [tog.ui_run(groups=("full", "small"), core=None), tog.tf_run(changed=self.LIGHT_RUN)]
+         code, log = self.gate(runs)
+diff --git a/docs/TESTFLIGHT.md b/docs/TESTFLIGHT.md
+index 5821a60..cb43d1a 100644
+--- a/docs/TESTFLIGHT.md
++++ b/docs/TESTFLIGHT.md
+@@ -2445,2 +2445,5 @@ TestFlight > Run workflow auf `main`, **gate** `owner`, Fuchs' eigene Worte in *
+   sperren auch nicht und stehen noch nicht in der Zusammenfassung.
++- Meldet ein Mac für diese App einen möglichen Fehler, bevor das Ergebnis der Gruppe feststeht, sperrt auch der
++  Direkt-Upload mit „UI red not settled“. Das gilt bei der ersten Prüfung und unmittelbar vor dem Senden.
++  Erst wenn die Gruppe feststeht, gelten für sie die Regeln zu `owner_accepts`.
+ - **Läuft**: kein neuer Test in diesem Lauf. Das UI-Tor (`owner_gate.py gate --groups flow-full --stress 10000-15`)

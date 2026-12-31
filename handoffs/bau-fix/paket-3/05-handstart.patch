@@ -1,0 +1,85 @@
+diff --git a/.github/scripts/tests/test_workflows.py b/.github/scripts/tests/test_workflows.py
+index a07492e..4f994ed 100644
+--- a/.github/scripts/tests/test_workflows.py
++++ b/.github/scripts/tests/test_workflows.py
+@@ -2502,6 +2502,24 @@ class LinuxGateWiringTests(unittest.TestCase):
+         self.assertEqual(env["HEAD_SHA"], "github.event.pull_request.head.sha || github.sha")
+         self.assertIn('linux_gate.py --sha "$HEAD_SHA" ${BY_HAND:+--wait 0 --core-only}\n', text + "\n")
+ 
++    def test_a_full_hand_start_rechecks_linux_after_the_queue(self):
++        from test_linux_gate import linux_gate, only
++        rules = {name: rule[4:-3] for name, rule, _ in job_steps(self.ui, "plan")}
++        full = dispatch_context("refs/heads/claude/x")
++        full["inputs"] = {"quick": False, "night": False, "release": False}
++        red = dict(only("be07af56", linux_gate.CORE)[0], name="Core tests, load (Linux)")
++        pending = dict(red, status="in_progress", conclusion=None)
++        self.assertTrue(gh_expr(rules[self.STEP], full))
++        self.assertEqual(linux_gate.gate(lambda: [pending], wait=0)[0], 0)
++        for outcome in ("success", "failure", "skipped"):
++            with self.subTest(queue=outcome):
++                ctx = dict(full, steps={"queue": {"outcome": outcome}})
++                checked = gh_expr(rules[self.AGAIN], ctx)
++                status = linux_gate.gate(lambda: [red], wait=0)[0] if checked else 0
++                self.assertEqual(status, 0 if outcome == "skipped" else 1)
++        for other in ("quick", "night", "release"):
++            self.assertFalse(gh_expr(rules[self.AGAIN], dict(full, inputs={other: True}, steps={"queue": {"outcome": "success"}})))
++
+     def test_the_gate_runs_after_the_plan_and_before_every_mac_job(self):
+         names = [name for name, _, _ in job_steps(self.ui, "plan")]
+         # B2: after the plan, whose minute covers most of the wait for the quick checks; then the
+@@ -2515,10 +2533,11 @@ class LinuxGateWiringTests(unittest.TestCase):
+         # Its failure fails the plan job, and no Mac job starts without a plan job that passed.
+         runs = dict((name, run) for name, _, run in job_steps(self.ui, "plan"))
+         self.assertIn("python3 .github/scripts/linux_gate.py --sha \"$HEAD_SHA\"", runs[self.STEP])
+-        self.assertEqual(runs[self.AGAIN], "python3 .github/scripts/linux_gate.py --sha \"$HEAD_SHA\" --wait 0")
++        self.assertEqual(runs[self.AGAIN], 'python3 .github/scripts/linux_gate.py --sha "$HEAD_SHA" --wait 0 ${BY_HAND:+--core-only}')
+         again = job_blocks(self.ui)["plan"].split(f"- name: {self.AGAIN}\n", 1)[1].split("\n      - ", 1)[0]
+         self.assertNotIn("continue-on-error", again)  # a red there fails the plan job
+-        self.assertIn("HEAD_SHA: ${{ github.event.pull_request.head.sha }}", again)
++        self.assertIn("HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}", again)
++        self.assertIn("BY_HAND: ${{ github.event_name == 'workflow_dispatch' && 'true' || '' }}", again)
+         rounds = dict(zip(("again", "third", "fourth"), mac_keep.ROUNDS))
+         later = {f"mac-{n}-{word}": f"needs.{job}.outputs.{key} == 'true'" for word, job in rounds.items() for n, key in ((1, "first"), (2, "second"))}
+         for job in ("build", "core-macos", *mac_keep.MACS):
+diff --git a/.github/workflows/ui.yml b/.github/workflows/ui.yml
+index bd4f1b0..8b6a034 100644
+--- a/.github/workflows/ui.yml
++++ b/.github/workflows/ui.yml
+@@ -396,16 +396,16 @@ jobs:
+           MAC_QUEUE_RELEASE: ${{ inputs.release && 'true' || '' }}
+         run: python3 .github/scripts/mac_queue.py ${MAC_QUEUE_RELEASE:+--release}
+       - name: Linux checks of this commit again (after the Mac queue)
+-        # Second review of A100 step 2, M2: the run may have waited up to 90 min for its turn, long
+-        # enough for the Linux core tests of its commit (8 to 15 min) to end. Red by now: this job
+-        # fails and no Mac starts (A71, CLAUDE.md rule 9). One read, no waiting (--wait 0); open or
+-        # unreadable never blocks (linux_gate.py). Only where the queue step ran.
+-        if: ${{ github.event_name == 'pull_request' && steps.docs.outputs.docs_only != 'true' && steps.queue.outcome != 'skipped' }}
++        # Core tests may finish red while the queue waits. By hand, keep the same core-only scope as before the queue.
++        if: >-
++          ${{ steps.queue.outcome != 'skipped' && ((github.event_name == 'pull_request' && steps.docs.outputs.docs_only != 'true')
++          || (github.event_name == 'workflow_dispatch' && !inputs.release && !inputs.quick && !inputs.night)) }}
+         timeout-minutes: 5
+         env:
+           GH_TOKEN: ${{ github.token }}
+-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+-        run: python3 .github/scripts/linux_gate.py --sha "$HEAD_SHA" --wait 0
++          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
++          BY_HAND: ${{ github.event_name == 'workflow_dispatch' && 'true' || '' }}
++        run: python3 .github/scripts/linux_gate.py --sha "$HEAD_SHA" --wait 0 ${BY_HAND:+--core-only}
+ 
+   known-red:
+     # Tempo plan 20.11.: a group that is red for exactly this app and its test code makes the
+diff --git a/docs/TESTFLIGHT.md b/docs/TESTFLIGHT.md
+index 484d0ad..5821a60 100644
+--- a/docs/TESTFLIGHT.md
++++ b/docs/TESTFLIGHT.md
+@@ -1533,7 +1533,8 @@ Mac, während der frühere 46748528487 auch noch wartete.
+ - **Linux danach noch einmal** (Schritt „Linux checks of this commit again (after the Mac queue)“, `linux_gate.py
+   --wait 0`): Ein Lauf kann bis 90 Min. warten, lang genug für die Linux-Kerntests seines Commits. Sind sie bis dahin
+   rot, scheitert der Plan-Job und kein Mac startet (A71, CLAUDE.md Regel 9; Zweitprüfung M2). Ein Abruf, kein Warten;
+-  offen oder nicht lesbar hält nichts auf.
++  offen oder nicht lesbar hält nichts auf. Beim vollen Handstart prüft der zweite Blick wie der erste nur die
++  Kerntests des gewählten Commits.
+ - **Wie viele Macs**: immer alle 5, die Gruppen 4 gleichzeitig (`max-parallel` im Job „ui“ von `ui.yml`), auch wenn
+   gerade etwas anderes auf einen Mac wartet (Fuchs 2.12.2026, 15:34, E30-32). Ein wartender Mac-Beweis, CI- oder
+   TestFlight-Job bekommt einen frei werdenden Mac nur, wenn GitHub ihn diesem Job gibt (bei allen 5 werden Macs rund 28,

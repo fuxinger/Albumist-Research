@@ -1,0 +1,122 @@
+diff --git a/.github/scripts/release_notes.py b/.github/scripts/release_notes.py
+index e64e6f1..f86ffa6 100644
+--- a/.github/scripts/release_notes.py
++++ b/.github/scripts/release_notes.py
+@@ -2,11 +2,14 @@
+ 
+   python3 release_notes.py version     prints MARKETING_VERSION from App/project.yml (X.Y.Z) and
+                                        fails if CFBundleShortVersionString says something else
+-  python3 release_notes.py notes X.Y.Z prints the section "## X.Y.Z ..." of docs/CHANGELOG.md
++  python3 release_notes.py notes X.Y.Z prints the version section or an excerpt if too long for GitHub
+ """
++import os
+ import re
+ import sys
+ 
++LIMIT = 125000  # GitHub rejects longer release bodies (cli/cli#7705).
++
+ 
+ def version():
+     project = open("App/project.yml", encoding="utf-8").read()
+@@ -23,12 +26,28 @@ def version():
+ 
+ 
+ def notes(value):
+-    text = open("docs/CHANGELOG.md", encoding="utf-8").read()
++    with open("docs/CHANGELOG.md", encoding="utf-8") as changelog:
++        text = changelog.read()
+     match = re.search(rf"^## {re.escape(value)}\b[^\n]*\n(.*?)(?=^## |\Z)", text, re.S | re.M)
+     if not match:
+         sys.exit(f"docs/CHANGELOG.md has no section '## {value}'")
+     body = re.sub(r"^### ", "## ", match.group(1).strip(), flags=re.M)
+-    print(body + "\n\nVollständige Liste: docs/CHANGELOG.md")
++    full = body + "\n\nVollständige Liste: docs/CHANGELOG.md\n"
++    if len(full) <= LIMIT:
++        print(full, end="")
++        return
++
++    # Keep whole entries and link to the release commit, since main may already describe another version.
++    path = "docs/CHANGELOG.md"
++    repo, sha = os.getenv("GITHUB_REPOSITORY"), os.getenv("GITHUB_SHA")
++    if repo and sha:
++        path = f"{os.getenv('GITHUB_SERVER_URL', 'https://github.com')}/{repo}/blob/{sha}/{path}"
++    link = f"\n\n[Vollständige Liste für {value}]({path})\n"
++    short = f"Albumist {value} (Auszug)"
++    for entry in re.findall(r"^## [^\n]+\n- [^\n]+(?:\n  [^\n]*)*", body, re.M):
++        if len(short) + 2 + len(entry) + len(link) <= LIMIT:
++            short += "\n\n" + entry
++    print(short + link, end="")
+ 
+ 
+ if __name__ == "__main__":
+diff --git a/.github/scripts/tests/test_release_notes.py b/.github/scripts/tests/test_release_notes.py
+new file mode 100644
+index 0000000..57559c5
+--- /dev/null
++++ b/.github/scripts/tests/test_release_notes.py
+@@ -0,0 +1,52 @@
++"""The notes file handed to gh release create, including its final newline."""
++import contextlib
++import io
++import os
++from pathlib import Path
++import subprocess
++import sys
++import unittest
++from unittest.mock import mock_open, patch
++
++SCRIPTS = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(SCRIPTS))
++import release_notes  # noqa: E402
++
++ENV = dict(GITHUB_REPOSITORY="example/app", GITHUB_SHA="a" * 40, GITHUB_SERVER_URL="https://github.com")
++LINK = f"https://github.com/example/app/blob/{'a' * 40}/docs/CHANGELOG.md"
++
++
++class ReleaseNotesTests(unittest.TestCase):
++    def test_release_file_fits(self):
++        def run(*args):
++            return subprocess.check_output([sys.executable, str(SCRIPTS / "release_notes.py"), *args],
++                                           cwd=SCRIPTS.parents[1], env={**os.environ, **ENV}, text=True)
++
++        body = run("notes", run("version").strip())
++        self.assertLessEqual(len(body), 125000)
++        if "Auszug" in body.splitlines()[0]:
++            self.assertIn(LINK, body)
++
++    def notes(self, body):
++        source = f"## 1.0.0\n{body}\n## 0.9.0\n### Alt\n- Ältere Version\n"
++        with patch("builtins.open", mock_open(read_data=source)), patch.dict(os.environ, ENV), contextlib.redirect_stdout(io.StringIO()) as out:
++            release_notes.notes("1.0.0")
++        return out.getvalue()
++
++    def test_limit_includes_footer_and_newline(self):
++        footer = "\n\nVollständige Liste: docs/CHANGELOG.md\n"
++        body = "ß" * (125000 - len(footer) - len("## Neu\n- "))
++        self.assertEqual(self.notes("### Neu\n- " + body), "## Neu\n- " + body + footer)
++        long = self.notes("### Neu\n- " + body + "x")
++        self.assertLessEqual(len(long), 125000)
++        self.assertIn(LINK, long)
++        self.assertNotIn("ß", long)
++
++    def test_excerpt_keeps_whole_entries(self):
++        first = "- Neu\n  mit Fortsetzung"
++        body = self.notes(f"### Hinzugefügt\n{first}\n- " + "x" * 125000 + "\n### Korrigiert\n- Repariert")
++        self.assertLessEqual(len(body), 125000)
++        self.assertIn(first, body)
++        self.assertIn("- Repariert", body)
++        self.assertNotIn("Ältere Version", body)
++        self.assertIn(LINK, body)
+diff --git a/docs/TESTFLIGHT.md b/docs/TESTFLIGHT.md
+index d11ab4c..ebeb49b 100644
+--- a/docs/TESTFLIGHT.md
++++ b/docs/TESTFLIGHT.md
+@@ -226,6 +226,8 @@ Actions > **TestFlight feedback** > Run workflow.
+   Lauf **UI flow** genau dieses Commits; die Tests im TestFlight-Lauf zählen dafür nicht
+   (`.github/scripts/ci_gate.py`). Das Tor liest alle Seiten der CI- und UI-Läufe dieses Commits. Auch das älteste Rot
+   oder eine frühere Wiederholung sperrt das Tag. Fehlen Läufe oder widersprechen sich die Seiten, bleibt es gesperrt.
++  Übersteigt der Text der Veröffentlichung mit Schlusszeile 125.000 Zeichen, nimmt `release_notes.py` aus jeder Rubrik
++  den ersten Eintrag, soweit er hineinpasst, und verlinkt auf die vollständige `docs/CHANGELOG.md` des veröffentlichten Commits.
+ - Welcher Commit in einem Build steckt: die App trägt ihn in ihrer Info.plist (`AlbumistCommit`,
+   daneben die Build-Nummer `CFBundleVersion` und das Xcode `DTXcodeBuild`). Vor dem Hochladen prüft
+   der Lauf alle drei. Archiv und Export laufen im selben Job auf demselben Mac, dazwischen wird
