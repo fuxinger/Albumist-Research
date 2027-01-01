@@ -1,0 +1,768 @@
+diff --git a/a231r/programm/hilfen/stadtvergleich.py b/a231r/programm/hilfen/stadtvergleich.py
+new file mode 100644
+index 0000000..8d6a446
+--- /dev/null
++++ b/a231r/programm/hilfen/stadtvergleich.py
+@@ -0,0 +1,640 @@
++#!/usr/bin/env python3
++"""Offline-Vergleich zweier 700-m-Quadrate, Nord oben. Aufruf siehe --help."""
++import argparse
++import json
++import re
++import struct
++from pathlib import Path
++
++import numpy as np
++from scipy import ndimage as nd, fft, spatial
++import pyarrow.parquet as pq
++
++N = 1400                          # 2 Abtastungen pro Meter
++M = N / 2
++HOME = {'residential', 'house', 'detached', 'semidetached_house', 'apartments', 'terrace'}
++STREET = {'residential', 'living_street', 'primary', 'secondary', 'tertiary', 'unclassified'}
++
++
++def read(path):
++    if path.suffix.lower() == '.ppm':
++        with path.open('rb') as src:
++            if src.readline().strip() != b'P6':
++                raise ValueError('PPM als P6 speichern')
++            w, h = map(int, src.readline().split())
++            if src.readline().strip() != b'255':
++                raise ValueError('8 Bit benötigt')
++            a = np.frombuffer(src.read(), np.uint8).reshape(h, w, 3)
++    else:
++        import cv2
++        a = cv2.imread(str(path), cv2.IMREAD_COLOR)
++        if a is None:
++            raise ValueError(f'Kein Bild in {path}')
++        a = a[:, :, ::-1]
++    if a.shape[0] != a.shape[1] or a.shape[0] < 700:
++        raise ValueError('Quadrat mit mindestens einem Pixel je Meter erwartet')
++    return nd.zoom(a, (N / len(a), N / len(a), 1), order=1, mode='nearest', grid_mode=True)
++
++
++def utm(ll, zone):
++    """Transversale Mercatorprojektion bis A^6, WGS84. Eingabe Länge, Breite."""
++    lon, lat = np.radians(np.asarray(ll).T)
++    e = 0.00669437999014
++    r = 6378137.
++    v = r / np.sqrt(1 - e * np.sin(lat)**2)
++    a = (lon - np.radians(zone * 6 - 183)) * np.cos(lat)
++    t = np.tan(lat)**2
++    k = e / (1-e)
++    c = k * np.cos(lat)**2
++    m = r * ((1-e/4-3*e**2/64-5*e**3/256)*lat
++             - (3*e/8+3*e**2/32+45*e**3/1024)*np.sin(2*lat)
++             + (15*e**2/256+45*e**3/1024)*np.sin(4*lat) - 35*e**3/3072*np.sin(6*lat))
++    x = 500000 + .9996*v*(a+(1-t+c)*a**3/6+(5-18*t+t*t+72*c-58*k)*a**5/120)
++    y = .9996*(m + v*np.tan(lat)*(a*a/2+(5-t+9*c+4*c*c)*a**4/24+
++                                   (61-58*t+t*t+600*c-330*k)*a**6/720))
++    return np.column_stack((x, np.where(lat < 0, y + 10000000, y)))
++
++
++def parts(blob):
++    """OGC-WKB, einfache 2-D-Objekte sowie Multi*. Löcher bleiben erhalten."""
++    pos = 0
++
++    def shape():
++        nonlocal pos
++        order = '<' if blob[pos] else '>'
++        pos += 1
++
++        def size():
++            nonlocal pos
++            n = struct.unpack_from(order+'I', blob, pos)[0]
++            pos += 4
++            return n
++
++        def coords(n):
++            nonlocal pos
++            a = np.frombuffer(blob, order+'f8', 2*n, pos).reshape(n, 2)
++            pos += 16*n
++            return a
++
++        tag = size()
++        if tag in (1, 2):
++            yield tag, [coords(1 if tag == 1 else size())]
++        elif tag == 3:
++            yield tag, [coords(size()) for _ in range(size())]
++        elif tag in (4, 5, 6, 7):
++            for _ in range(size()):
++                yield from shape()
++        else:
++            raise ValueError(f'WKB-Typ {tag} nicht unterstützt')
++    yield from shape()
++
++
++def polygon(a, rings, label):
++    # Gerade/ungerade Schnittzahl pro Zeile. Pixelzentren bei i + 0,5.
++    edges = np.vstack([np.column_stack((r[:-1], r[1:])) for r in rings])
++    x, y, u, v = edges.T
++    for j in range(max(0, int(y.min())), min(N, int(y.max())+1)):
++        mask = (y > j+.5) != (v > j+.5)
++        p = x[mask]+(u-x)[mask]*(j+.5-y[mask])/(v-y)[mask]
++        q = np.clip(np.ceil(np.sort(p)-.5).astype(int), 0, N)
++        for start, end in q.reshape(-1, 2):
++            a[j, start:end] = label
++
++
++def walk(r, step):
++    delta = np.diff(r, axis=0)
++    lengths = np.linalg.norm(delta, axis=1)
++    ends = lengths.cumsum()
++    if not len(ends) or ends[-1] < step:
++        return np.empty((0, 2)), np.empty((0, 2))
++    t = np.arange(step/2, ends[-1], step)
++    j = np.searchsorted(ends, t, side='right')
++    dirs = delta[j]/lengths[j, None]
++    return r[j+1] + dirs*(t-ends[j])[:, None], dirs
++
++
++def inside(p, border=0):
++    return ((p >= border) & (p < N-border)).all(axis=-1)
++
++
++def xy(p):
++    return tuple(np.asarray(p, int).T[::-1])
++
++
++class Plan:
++    def __init__(self, path, offset=None):
++        base = path if (path/'building.parquet').exists() else path.parent
++        lat, lon = json.loads((base/'angaben.json').read_text())['mitte']
++        zone = int((lon + 180)//6) + 1
++        center = 10*np.round(utm([[lon, lat]], zone)[0]/10)
++        if offset is None and path != base:
++            table = (base/'LIESMICH.md').read_text()
++            match = re.search(re.escape(path.name)+r'/`?\s*\|\s*([+-]?\d+),\s*([+-]?\d+)', table)
++            if not match:
++                raise ValueError('Teilquadrat braucht --versatz OST NORD')
++            offset = list(map(float, match.groups()))
++        center += offset or [0, 0]
++        self.houses = np.zeros((N, N), np.int32)
++        self.wet = np.zeros((N, N), bool)
++        self.street = np.zeros((N, N), bool)
++        self.heights = [0.]
++        self.homes = [False]
++        self.pools, self.sections, self.hedges = [], [], []
++        self.length = 0.
++        self.residential = np.zeros_like(self.street)
++        self.haswater = (base/'water.parquet').exists()
++        self.hasroads = (base/'segment.parquet').exists()
++
++        def records(stem):
++            file = base/(stem+'.parquet')
++            if not file.exists():
++                return
++            for row in pq.read_table(file).to_pylist():
++                if not row.get('geometry'):
++                    continue
++                for tag, rings in parts(row['geometry']):
++                    if not rings or not len(rings[0]):
++                        continue
++                    size = np.cumsum([len(x) for x in rings])
++                    points = M+(utm(np.vstack(rings), zone)-center)*[2, -2]
++                    if (points.max(0) < -50).any() or (points.min(0) > N+50).any():
++                        continue
++                    yield row, tag, np.split(points, size[:-1])
++
++        for row, tag, rings in records('building'):
++            if tag != 3 or row.get('is_underground'):
++                continue
++            polygon(self.houses, rings, len(self.heights))
++            self.heights.append(float(row.get('height') or 0))
++            use = row.get('class') or row.get('subtype')
++            self.homes.append(use in HOME)
++        for row, tag, rings in records('water'):
++            if row.get('class') == 'swimming_pool':
++                p = rings[0].mean(0)
++                if inside(p):
++                    self.pools.append(p)
++            elif tag == 3:
++                polygon(self.wet, rings, True)
++        for row, tag, rings in records('infra'):
++            if tag == 2 and row.get('class') == 'hedge':
++                p, _ = walk(rings[0], 1)
++                self.hedges.extend(p[inside(p, 3)])
++        for row, tag, rings in records('segment'):
++            if tag != 2 or row.get('class') not in STREET:
++                continue
++            p, d = walk(rings[0], 1)
++            self.street[xy(p[inside(p)])] = True
++            if row['class'] == 'residential':
++                self.length += inside(p, 22).sum()/2
++                self.residential[xy(p[inside(p, 22)])] = True
++            p, d = walk(rings[0], 10)
++            use = inside(p, 22)
++            self.sections.extend(zip(p[use], d[use, ::-1]*[-1, 1]))
++        if self.length:
++            self.residential = nd.distance_transform_edt(~self.residential) <= 11
++        self.homes = np.array(self.homes)
++        self.heights = np.array(self.heights)
++        self.ds = nd.distance_transform_edt(~self.street) if self.street.any() else np.full((N,N), np.inf)
++        self.dh = nd.distance_transform_edt(self.houses == 0) if self.houses.any() else np.full((N,N), np.inf)
++        self.outer = (self.dh > 80) & (self.ds > 14) & ~self.wet
++        self.lots = (self.dh > 4) & (self.dh <= 30) & (self.ds > 10) & ~self.wet
++
++def gray(a):
++    return .299*a[..., 0] + .587*a[..., 1] + .114*a[..., 2]
++
++
++def register(a, b):
++    # Globale Verschiebung nur bei deutlichem Korrelationsmaximum übernehmen.
++    # Bei unterschiedlichen Szenen keine lokale Verzerrung passend rechnen.
++    v = np.hanning(N).astype('f')
++
++    def high(x):
++        g = gray(x).astype('f')
++        return fft.rfft2((g-nd.uniform_filter(g, 9))*v[:, None]*v[None, :])
++    ab = high(a)*high(b).conj()
++    corr = fft.irfft2(ab/np.maximum(np.abs(ab), 1e-6))
++    window = corr[np.ix_(np.arange(-30, 31), np.arange(-30, 31))]
++    delta = np.array(np.unravel_index(window.argmax(), window.shape))-30
++    z = (window.max()-np.median(window))/max(window.std(), 1e-9)
++    certain = z > 9 and np.max(np.abs(delta)) < 30
++    if not certain:
++        return a, None
++    moved = np.roll(a, -delta, axis=(0, 1))
++    # Kein Bildinhalt von der gegenüberliegenden Seite.
++    for j, k in enumerate(delta):
++        if k:
++            cut = [slice(None)]*2
++            cut[j] = slice(-k, None) if k > 0 else slice(-k)
++            moved[tuple(cut)] = b[tuple(cut)]
++    return moved, delta
++
++
++def tone(a, b, p):
++    # Gemeinsame, möglichst unveränderte Helligkeitsanker abseits der Messflächen.
++    x, y = gray(a), gray(b)
++    support = (p.dh > 4) & (p.ds > 23) & (x > 25) & (y > 25) & (x < 242) & (y < 242)
++    if support.sum() < 5000:
++        support = (x > 25) & (y > 25)
++    ratio = y[support]/x[support]
++    gain = np.median(ratio) if ratio.size else 1.
++    scaled = np.clip(a * np.clip(gain, .65, 1.55), 0, 255)
++    # Bei globaler Belichtungsänderung höchstens die Rundungsfehler der
++    # 8-Bit-Umrechnung und erwartete Übersteuerung neutralisieren.
++    if abs(gain-1) > .001 and np.mean(np.abs(scaled-b) < 1) > .94:
++        rounding = (np.abs(scaled-b) < 1) | ((a == 255) & (b >= 254*gain))
++        scaled[rounding] = b[rounding]
++    return scaled
++
++
++def chroma(a):
++    # Farbabstand bei derselben Summe R+G+B = 300. Grau bleibt grau.
++    return 300*a/np.maximum(a.sum(axis=-1, keepdims=True), 1)
++
++
++def field(x):
++    r, g, b = np.moveaxis(x, 2, 0)
++    # Überschuss gegen beide Nachbarkanäle. Trockene Wiese bleibt unbestimmt.
++    green = np.minimum((g-r)/(g+r+20), (g-b)/(g+b+20))
++    l = gray(x)
++    mean = nd.uniform_filter(l, 11)
++    texture = np.sqrt(np.maximum(nd.uniform_filter(l*l, 11)-mean**2, 0))/(mean+15)
++    return green, l, texture
++
++
++def roofs(p):
++    for i, sl in enumerate(nd.find_objects(p.houses), 1):
++        if sl is None:
++            continue
++        mask = p.houses[sl] == i
++        y, x = np.where(nd.binary_erosion(mask, iterations=3))
++        if len(y) < 48:
++            continue
++        q = np.column_stack((x+sl[1].start, y+sl[0].start))
++        pos = q.mean(0)
++        if not inside(pos, 18):
++            continue
++        yield i, q, pos
++
++
++def profiles(image, p):
++    # Median über eine 2,5 m lange Strecke quer zur Normalen.
++    centers, normals = map(np.array, zip(*p.sections))
++    tangent = normals[:, ::-1]*[-1, 1]
++    q = centers[:, None, None, :]+normals[:, None, None, :]*np.arange(-18, 19)[None, :, None, None]
++    q = (q + tangent[:, None, None, :]*np.arange(-2, 3)[None, None, :, None]).astype(int)
++    rgb = np.median(image[q[..., 1], q[..., 0]], axis=2)
++    mid = np.median(rgb[:, 17:20], axis=1)
++    # Den Farbton der Mittelspur und die äußeren Kanten getrennt abtasten.
++    # Bei einer anderen Markierung in der Mitte bleiben die Schultern gleich.
++    # Mindestbreite 4 m. Schmale Gassen eignen sich für diese Probe nicht.
++    profiles_out = []
++    for sign in (-1, 1):
++        half = rgb[:, 18+sign*np.arange(4, 19)]
++        anchor = np.median(half[:, :2], axis=1)
++        dist = np.linalg.norm(half-anchor[:, None], axis=2)
++        profiles_out.append(nd.uniform_filter1d(dist, 3, axis=1))
++    widths = []
++    for threshold in (23, 30, 37):
++        sides = []
++        for d in profiles_out:
++            flags = d > threshold
++            sides.append(np.where(flags.any(1), flags.argmax(1)+3.5, np.nan))
++        width = (sides[0]+sides[1])/2
++        width[(width < 4) | (width > 14)] = np.nan
++        widths.append(width)
++    return mid, np.array(widths), centers
++
++
++def objects(mask, minarea, maxarea, occupancy=.4):
++    # Fläche in m², kleinste und größte Ausdehnung über die Trägheitsachsen.
++    lab, _ = nd.label(mask, np.ones((3, 3)))
++    counts = np.bincount(lab.ravel())
++    for k, sl in enumerate(nd.find_objects(lab), 1):
++        if sl is None or not minarea*4 <= counts[k] <= maxarea*4:
++            continue
++        block = lab[sl] == k
++        if counts[k] < occupancy*block.size:
++            continue
++        y, x = np.where(block)
++        c = np.array([x.mean()+sl[1].start, y.mean()+sl[0].start])
++        if not inside(c, 10):
++            continue
++        coords = np.array([x-x.mean(), y-y.mean()])
++        size = np.sqrt(np.maximum(0, 3*np.linalg.eigvalsh(coords@coords.T/len(x))))
++        yield c, size, counts[k]/4
++
++
++def pools(x, p):
++    r, g, b = np.moveaxis(x, 2, 0)
++    # Wasserfarbe, danach kompakte Form und Gartenkontext. Große Gewässer und
++    # Dachflächen nicht nachträglich in kleine, türkise Stücke zerschneiden.
++    mask = (g-r > 16) & (b-r > 18) & (g > 108) & (b > 132) & (b > g-12) & (b < g+60)
++    result = []
++    for c, (w, h), area in objects(mask, 6, 180, .4):
++        if not (w > 2.15 and h < 26 and 1 < p.dh[xy(c)] < 50 and p.ds[xy(c)] > 16):
++            continue
++        x0, y0 = c.astype(int)
++        win = np.s_[max(0,y0-16):y0+16, max(0,x0-16):x0+16]
++        garden = (g[win]-r[win] > 10) & (g[win]-b[win] > 8)
++        if garden.mean() > .04 and not p.wet[xy(c)]:
++            result.append(c)
++    return result
++
++
++def cars(l, p, shift=0):
++    # Kompakte kontrastreiche Flecken in der Größe eines PKW.
++    # Fahrzeugart und genaue Zuordnung lassen sich aus RGB allein nicht sichern.
++    near = (p.ds >= 3) & (p.ds <= 11) & (p.dh > 2)
++    yard = p.lots & (p.ds > 11)
++    diff = l-nd.uniform_filter(l, 15)
++    street, drive = [], []
++    for sign in (-1, 1):
++        mask = (sign*diff > 44+shift) & (near | yard)
++        for c, (w, h), area in objects(mask, 3, 16, .43):
++            if 1.05 < w < 2.8 and 2.6 < h < 5.9 and h/w > 1.35:
++                if near[xy(c)] and p.residential[xy(c)]:
++                    street.append(c)
++                elif yard[xy(c)]:
++                    drive.append(c)
++    return [len(street)*100/max(p.length, 1), len(drive)]
++
++
++def trees(green, texture, mask):
++    woods = (green > .03) & (texture > .115) & mask
++    # Lokale Maxima des Innenabstands als grobe Radien isolierter Kronen.
++    d = nd.distance_transform_edt(woods)
++    peaks = (d >= 3) & (d == nd.maximum_filter(d, 11))
++    return np.median(d[peaks]) if peaks.sum() >= 10 else None
++
++
++def boundary(green, texture, land):
++    # Drei Meter glätten, kleine Flecken entfernen. Keine Baumhöhen verfügbar.
++    a = nd.uniform_filter(((green > .03) & (texture > .115)).astype('f'), 13) > .45
++    a &= land
++    lab, _ = nd.label(a)
++    a &= np.bincount(lab.ravel())[lab] >= 800
++    edge = (a ^ nd.binary_erosion(a)) & nd.binary_erosion(land, iterations=3)
++    return a, np.column_stack(np.where(edge))
++
++
++def scatter(values):
++    return np.median(np.abs(values-np.median(values))) * 1.4826
++
++
++def compare(drawing, photo, p, perspective=True):
++    a, shift = register(drawing, photo)
++    a, b = a.astype('f'), photo.astype('f')
++    a = tone(a, b, p)
++    # Auch ein versetztes Eigenbild soll keine perspektivische Verschiebung erhalten.
++    same_scene = np.median(np.abs(a[::4, ::4]-b[::4, ::4])) < 2
++    fa, fb = field(a), field(b)
++    rows, spots, individual = {}, [], []
++
++    def put(name, unit, x=None, y=None, error=None, reason='', n=None):
++        def number(z):
++            return round(float(z), 3) if z is not None and np.isfinite(z) else None
++        rows[name] = dict(einheit=unit, zeichnung=number(x), luftbild=number(y),
++                          differenz=number(x-y) if x is not None and y is not None else None,
++                          unsicherheit=number(error), stichprobe=n,
++                          status='ungeprüft' if reason or x is None else 'Messwert',
++                          hinweis=reason or ('zu wenig gemeinsame Fläche' if x is None else ''))
++
++    def paired(name, unit, x, y, floor, reason='', minimum=12):
++        ok = np.isfinite(x) & np.isfinite(y)
++        if ok.sum() < minimum:
++            put(name, unit, reason='zu wenige verwertbare Paare', n=int(ok.sum()))
++            return
++        dx = x[ok]-y[ok]
++        put(name, unit, np.median(x[ok]), np.median(y[ok]),
++            max(floor, 1.253*scatter(dx)/np.sqrt(len(dx))), reason, len(dx))
++
++    if shift is not None:
++        put('Lagefehler', 'm', max(0., np.linalg.norm(shift)/2-2.), 0., .36)
++    else:
++        put('Lagefehler', 'm', reason='kein eindeutiger gemeinsamer Bildversatz')
++    ds, solar, homes = [], [0, 0], []
++    for i, q, pos in roofs(p):
++        z = pos-M
++        height = np.clip(np.nan_to_num(p.heights[i]), 0, 150)
++        if perspective and not same_scene:
++            move = np.rint(z*height/(2700-height)).astype(int)
++        else:
++            move = np.zeros(2, int)
++        qa = q+move
++        if not inside(qa, 1).all():
++            continue
++        ca, cb = a[xy(qa)], b[xy(q)]
++        col = []
++        for j, c in enumerate((ca, cb)):
++            t = gray(c)
++            sun = c[(t >= np.percentile(t, 35)) & (t < 249)]
++            if len(sun) < 20 or np.median(t) < 28:
++                break
++            col.append(chroma(np.median(sun, axis=0)))
++        if len(col) < 2:
++            continue
++        dist = float(np.linalg.norm(col[0]-col[1]))
++        ds.append(dist)
++        info = dict(haus=i, pixel_xy=np.rint(pos).astype(int).tolist(),
++                    farbabstand=round(dist, 2), unsicherheit=5.)
++        for j, c in enumerate((ca, cb)):
++            r, g, blue = c.T
++            dark = (blue-r > 12) & (blue-g > 4) & (gray(c) < 118)
++            solar[j] += int(dark.sum() >= max(24, .12*len(c)))
++        if p.homes[i] and p.hasroads:
++            lo, hi = np.maximum(0, q.min(0)-36), np.minimum(N, q.max(0)+37)
++            sl = np.s_[lo[1]:hi[1], lo[0]:hi[0]]
++            area = p.lots[sl] & (nd.distance_transform_edt(p.houses[sl] != i) <= 30)
++            if area.sum() >= 80:
++                fractions = []
++                for green, l, tex in (fa, fb):
++                    # Neutral oder erdfarben. Schatten, Wasser und dichter Bewuchs aussparen.
++                    neutral = (l[sl] > 45) & (tex[sl] < .24)
++                    fractions.append([100*np.mean((neutral & (green[sl] < v))[area])
++                                      for v in (.01, .03, .05)])
++                homes.append(fractions)
++                info['hof_prozent'] = [round(float(f[1]), 2) for f in fractions]
++                info['hof_unsicherheit'] = round(float(max(5, np.ptp(fractions, axis=1).max())), 1)
++                spots.append((abs(fractions[0][1]-fractions[1][1])/25, pos, 'Hof'))
++        individual.append(info)
++        spots.append((dist/15, pos, 'Dach'))
++    ds = np.asarray(ds)
++    if len(ds) >= 12:
++        put('Dachfarbe', 'RGB-Norm', np.median(ds), 0, max(5, 1.253*scatter(ds)/np.sqrt(len(ds))), n=len(ds))
++        # 15 entspricht bei gleichem Licht einer Farbdifferenz von rund 11 je Gegenkanal.
++        hit = 100*np.mean(ds <= 15)
++        put('Dachtreffer', '%', hit, 100, max(100/len(ds), 50*np.mean((ds>10)&(ds<=20))), n=len(ds))
++        put('Solarverdacht', 'Dächer', *solar, max(1, *solar), 'blaue Schatten und Gauben nicht trennbar', len(ds))
++    else:
++        for name, unit in [('Dachfarbe', 'RGB-Norm'), ('Dachtreffer', '%'), ('Solarverdacht', 'Dächer')]:
++            put(name, unit, reason='weniger als zwölf Dächer', n=len(ds))
++
++    if len(p.sections) >= 12:
++        rgb, widths, centers = profiles(a, p)
++        ref, rw, _ = profiles(b, p)
++        valid = np.ones(len(rgb), bool)
++        varied = [np.median((w-z)[np.isfinite(w+z)]) for w,z in zip(widths, rw) if np.isfinite(w+z).any()]
++        paired('Straßenbreite', 'm', widths[1], rw[1], max(.5, np.ptp(varied) if varied else 0),
++               'Kanten ab 2 m je Seite, auch Bordsteine und Schatten')
++        x, y = gray(rgb), gray(ref)
++        valid &= (x > 40) & (y > 40) & (x < 245) & (y < 245)
++        paired('Straßenhelligkeit', '0–255', x[valid], y[valid], 8)
++        d = np.linalg.norm(chroma(rgb)-chroma(ref), axis=1)
++        paired('Straßenfarbton', 'RGB-Norm', d[valid], np.zeros(valid.sum()), 5)
++        for pos, dl in zip(centers[valid], (x-y)[valid]):
++            spots.append((abs(dl)/50, pos, 'Belag'))
++    else:
++        for name, unit in [('Straßenbreite', 'm'), ('Straßenhelligkeit', '0–255'), ('Straßenfarbton', 'RGB-Norm')]:
++            put(name, unit, reason='Straßenachsen fehlen oder zu wenige Querprofile')
++    if len(homes) >= 12:
++        h = np.array(homes)
++        paired('Hof und Einfahrt', '%', h[:, 0, 1], h[:, 1, 1], max(5, np.median(np.ptp(h, axis=2))),
++               'Anteil heller, glatter Flächen im 15-m-Ring. Kies, Erde und Pflaster nicht trennbar')
++    else:
++        put('Hof und Einfahrt', '%', reason='Straßenachsen oder genügend ausgewiesene Wohnhäuser fehlen')
++
++
++    def shares(name, region, what, caution):
++        if region.sum() < 4000:
++            put(name, '%', reason='Bezugsfläche kleiner als 1000 m² oder Karte fehlt')
++            return
++        stats = np.array([[100*what(g, t, v)[region].mean() for v in (-1, 0, 1)]
++                          for g, _, t in (fa, fb)])
++        put(name, '%', *stats[:, 1], max(3, np.ptp(stats, axis=1).max()/2), caution)
++
++    def smooth(g, t, v):
++        return (g > .03+.01*v) & (t <= .115+.02*v)
++
++    def woody(g, t, v):
++        return (g > .03+.01*v) & (t > .115+.02*v)
++
++    yard = p.lots & p.hasroads
++    shares('Grün am Haus', yard, lambda g,t,v: g > .03+.01*v, 'sichtbares Grün, abhängig von Vegetationszeit')
++    shares('Rasenverdacht', yard, smooth, 'glattes Grün, auch niedrige Büsche möglich')
++    shares('Gehölzverdacht', yard, woody, 'strukturiertes Grün, keine Trennung Busch/Baum')
++    shares('Lücken im Grün', yard, lambda g,t,v: g <= .03+.01*v, 'ohne sichtbares Grün, Gebäudeschatten enthalten')
++    shares('Wiese am Rand', p.outer, smooth, 'glattes Grün über 40 m von Häusern, auch Äcker')
++    shares('Wald am Rand', p.outer, woody, 'strukturiertes Grün über 40 m von Häusern, auch Schatten')
++    if yard.any():
++        sizes = [trees(g, t, yard) for g, _, t in (fa, fb)]
++    else:
++        sizes = [None, None]
++    put('Kronendurchmesser', 'm', *sizes, max(1.5, max(sizes)/2) if all(sizes) else None,
++        'eingeschriebene Durchmesser, zusammenhängende Kronen nicht getrennt')
++    put('Büsche separat', '%', reason='keine Pflanzenhöhe oder Höhenklassifikation')
++    if p.outer.sum() > 4000:
++        ea, eb = [boundary(g, t, p.outer)[1] for g, _, t in (fa, fb)]
++    else:
++        ea, eb = [], []
++    if min(len(ea), len(eb)) >= 120:
++        both = np.hstack([spatial.cKDTree(u).query(v)[0] for u,v in [(ea, eb), (eb, ea)]])/2
++        put('Waldkante', 'm', np.median(both), 0, max(3, scatter(both)),
++            'symmetrischer Abstand der Texturkanten, kein Höhenbeleg')
++    else:
++        put('Waldkante', 'm', reason='keine zwei ausreichend langen Kanten')
++    if p.hedges:
++        k = xy(p.hedges)
++        hedges = [np.count_nonzero(nd.maximum_filter(g, 5)[k] > .03)/2 for g, _, _ in (fa, fb)]
++        put('Grün an Heckenlinien', 'm', *hedges, max(1, len(p.hedges)/2),
++            'Obergrenze entlang kartierter Linien, auch Gras')
++    else:
++        put('Grün an Heckenlinien', 'm', reason='keine Heckenlinien')
++    put('Hecke je Grundstück', 'm', reason='keine Parzellen, Häuser sind keine Grundstücke')
++    if p.length > 100:
++        counts = np.array([[cars(l, p, k) for k in (-8, 0, 8)] for _, l, _ in (fa, fb)])
++        for j, (name, unit) in enumerate([('Autos am Rand', '/100 m'), ('Autos im Hof', 'Stück')]):
++            put(name, unit, *counts[:, 1, j], max(.1 if not j else 1, counts[:, :, j].max()),
++                'Kontrastobjekte, keine bestätigten Fahrzeuge oder Stellplätze')
++    else:
++        for name, unit in [('Autos am Rand', '/100 m'), ('Autos im Hof', 'Stück')]:
++            put(name, unit, reason='keine ausreichenden Wohnstraßenachsen')
++    poolsets = [pools(im, p) for im in (a, b)]
++    lengths = [len(k) for k in poolsets]
++    put('Türkisflächen', 'Stück', *lengths, max(1, *lengths), 'Beckenkandidaten, Kartenabgleich separat')
++    if p.haswater:
++        put('Kartierte Becken', 'Objekte', len(p.pools), len(p.pools), 0,
++            'exakte Zahl im Kartenausschnitt, Vollständigkeit unbekannt')
++    else:
++        put('Kartierte Becken', 'Objekte', reason='Wasserkarte fehlt')
++    for j in (0, 1):
++        for c in poolsets[j]:
++            if all(np.linalg.norm(c-d)>10 for d in poolsets[1-j]):
++                spots.append((2.5, c, 'Türkis'))
++    idx = []
++    for score, pos, label in sorted(spots, key=lambda x: -x[0]):
++        if score <= 0 or len(idx) == 10:
++            break
++        if all(np.linalg.norm(pos-pt) > 40 for _, pt in idx):
++            idx.append((label, pos))
++
++    def location(pt):
++        return dict(pixel_xy=np.rint(pt).astype(int).tolist(), unsicherheit_m=3,
++                    karte_5m=any(np.linalg.norm(pt-q) <= 10 for q in p.pools) if p.haswater else None)
++    return dict(messungen=rows, haeuser=individual,
++                verschiebung_px=None if shift is None else shift[::-1].tolist(),
++                raster='1400 × 1400, 0,5 m pro Pixel, Ursprung oben links, Lage ±0,36 m bei eindeutiger Korrelation',
++                becken={k: [location(q) for q in ps] for k,ps in
++                        zip(['zeichnung', 'luftbild', 'karte'], poolsets+[p.pools])},
++                stellen=[dict(merkmal=label, pixel_xy=np.rint(pos).astype(int).tolist())
++                         for label, pos in idx])
++
++
++def overview(dest, a, b, result):
++    """SVG mit lokalen PNG-Ausschnitten ohne externe Verweise."""
++    import base64
++    import zlib
++
++    def chunk(key, data):
++        return struct.pack('!I', len(data))+key+data+struct.pack('!I', zlib.crc32(key+data))
++
++    def png(image):
++        h, w, _ = image.shape
++        data = b''.join(b'\0'+line.tobytes() for line in image)
++        buf = (b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR', struct.pack('!2I5B', w, h, 8, 2, 0, 0, 0))
++               + chunk(b'IDAT', zlib.compress(data))+chunk(b'IEND', b''))
++        return base64.b64encode(buf).decode()
++    nodes = ['<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
++             'width="1040" height="1300" font-family="sans-serif" fill="#f3f5f4">',
++             '<rect width="100%" height="100%" fill="#132431"/>',
++             '<text x="25" y="36" font-size="23">Prüfstellen · jeweils Zeichnung links und Luftbild rechts · 80 m</text>']
++    if not result['stellen']:
++        nodes.append('<text x="25" y="90">Keine unterscheidbaren Prüfstellen</text>')
++    for i, spot in enumerate(result['stellen']):
++        x, y = spot['pixel_xy']
++        ox, oy = 25+510*(i%2), 75+245*(i//2)
++        nodes.append(f'<text x="{ox}" y="{oy}">{i+1} · {spot["merkmal"]} · x {x} / y {y}</text>')
++        for j, image in enumerate((a,b)):
++            crop = np.pad(image, ((80,80),(80,80),(0,0)), mode='edge')[y:y+160, x:x+160]
++            nodes.append(f'<image x="{ox+235*j}" y="{oy+9}" width="220" height="220" '
++                         f'xlink:href="data:image/png;base64,{png(crop)}"/>')
++    dest.write_text('\n'.join(nodes+['</svg>']), encoding='utf-8')
++
++
++def run():
++    cli = argparse.ArgumentParser(description=__doc__)
++    cli.add_argument('zeichnung', type=Path)
++    cli.add_argument('luftbild', type=Path)
++    cli.add_argument('ort', type=Path, help='Ordner mit den beiden Bildern und Ortsdaten')
++    cli.add_argument('--versatz', type=float, nargs=2, metavar=('OST', 'NORD'))
++    cli.add_argument('--orthogonal', action='store_true', help='beide Aufnahmen entzerrt')
++    cli.add_argument('--ausgabe', type=Path, default=Path('vergleich'))
++    args = cli.parse_args()
++    p = Plan(args.ort, args.versatz)
++    a, b = read(args.zeichnung), read(args.luftbild)
++    result = compare(a, b, p, not args.orthogonal)
++    args.ausgabe.mkdir(parents=True, exist_ok=True)
++    (args.ausgabe/'werte.json').write_text(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False)+'\n')
++    delta = result['verschiebung_px']
++    if delta:
++        a = np.roll(a, (-delta[1], -delta[0]), axis=(0, 1))
++    overview(args.ausgabe/'stellen.svg', a, b, result)
++    print(f'{"Eigenschaft":24} {"Zeichnung":>10} {"Luftbild":>10} {"Differenz":>10} {"± ca.":>8} Einheit / Stand')
++    for name, r in result['messungen'].items():
++        def val(key):
++            return '–' if r[key] is None else f'{r[key]:.2f}'
++        print(f'{name:24} {val("zeichnung"):>10} {val("luftbild"):>10} {val("differenz"):>10} '
++              f'{val("unsicherheit"):>8} {r["einheit"]} {r["status"]} {r["hinweis"]}')
++
++
++if __name__ == '__main__':
++    run()
+diff --git a/a231r/programm/hilfen/test_stadtvergleich.py b/a231r/programm/hilfen/test_stadtvergleich.py
+new file mode 100644
+index 0000000..2d70fd5
+--- /dev/null
++++ b/a231r/programm/hilfen/test_stadtvergleich.py
+@@ -0,0 +1,116 @@
++"""Aufruf mit dem privaten Ordner des Wohnviertels. Keine Dateien werden verändert."""
++import argparse
++from pathlib import Path
++
++import numpy as np
++from scipy import ndimage as nd
++
++from stadtvergleich import Plan, read, compare, gray, field, N
++
++
++def mutations(src, plan):
++    yield 'gleich', src
++    yield 'heller', np.clip(np.rint(src*1.07), 0, 255).astype('uint8')
++    yield '2m', np.roll(src, 4, 0)
++    yield '5m', np.roll(src, 10, 1)
++    y = src.copy()
++    mask = plan.houses > 0
++    y[mask] = gray(y[mask])[:, None]
++    yield 'grau', y
++
++    # Auf beiden Seiten den Abstand zur Straßenmitte halbieren, gleiche Farbe
++    # und Textur wie im Original. Die Häuser werden nicht skaliert.
++    y = src.copy()
++    nearest = nd.distance_transform_edt(~plan.street, return_distances=False, return_indices=True)
++    mask = (plan.ds <= 16) & (plan.houses == 0)
++    loc = (np.array(np.where(mask)) + nearest[:, mask])//2
++    y[mask] = src[tuple(loc)]
++    yield 'breiter', y
++
++    mask = (plan.ds <= 3) & (plan.houses == 0)
++    y = src.copy()
++    y[mask] = np.rint(.68*y[mask])
++    yield 'dunkler', y
++    y = src.copy()
++    y[mask, 2] = np.minimum(255, y[mask, 2].astype(int)+40)
++    yield 'blau', y
++
++    y = src.copy()
++    green = field(src.astype('f'))[0] > .03
++    y[plan.outer & green] = [133, 157, 99]
++    yield 'gerodet', y
++
++    y = src.copy()
++    y[plan.lots & green] = [166, 155, 141]
++    yield 'gepflastert', y
++
++    rng = np.random.default_rng(38)
++    y = src.copy()
++    ok = (plan.ds > 5) & (plan.ds < 9) & plan.residential & (plan.dh > 8)
++    count = 0
++    for v, u in rng.permutation(np.column_stack(np.where(ok))):
++        if not ok[v, u]:
++            continue
++        y[v-2:v+2, u-4:u+4] = [248, 249, 250]
++        ok[v-8:v+8, u-13:u+13] = False
++        count += 1
++        if count == 200:
++            break
++    assert count == 200, 'Keine 200 Plätze im Testausschnitt'
++    yield '200_Autos', y
++
++    y = src.copy()
++    mask = nd.minimum_filter((plan.lots & green).astype('uint8'), 15)
++    for v, u in np.column_stack(np.where(mask)):
++        if min(u, v, N-u, N-v) < 20 or not mask[v, u]:
++            continue
++        y[v-4:v+4, u-6:u+6] = [80, 194, 214]
++        break
++    else:
++        raise ValueError('Kein freier Garten für Beckenprobe')
++    yield 'Becken', y
++
++
++def check(ort, suffix):
++    plan = Plan(ort)
++    expected = {'grau': ('Dachfarbe', 8), 'breiter': ('Straßenbreite', 1),
++                'dunkler': ('Straßenhelligkeit', -15), 'blau': ('Straßenfarbton', 8),
++                'gerodet': ('Wald am Rand', -5), '200_Autos': ('Autos am Rand', 2),
++                'gepflastert': ('Grün am Haus', -15), 'Becken': ('Türkisflächen', 1),
++                '5m': ('Lagefehler', 3)}
++    # Vorher und nachher auf jeweils demselben Ausgangsbild. So bleibt der
++    # absichtliche Fehler von schon vorhandenen Abweichungen getrennt.
++    for stem in ('luftbild-gleiches-feld', 'unser-bild-von-oben'):
++        src = read(ort/(stem+suffix))
++        for test, drawing in mutations(src, plan):
++            result = compare(drawing, src, plan, perspective=False)
++            rows = result['messungen']
++            changes = {k: v['differenz'] for k, v in rows.items() if v['differenz']}
++            print(stem, test, changes, flush=True)
++            assert all(x['unsicherheit'] is not None or x['differenz'] is None for x in rows.values())
++            assert rows['Hecke je Grundstück']['status'] == 'ungeprüft'
++            if test in expected:
++                key, value = expected[test]
++                assert changes.get(key, 0)/value >= 1, (test, key, value)
++            else:
++                assert all(abs(d) <= rows[k]['unsicherheit'] for k, d in changes.items())
++            if test in ('2m', '5m'):
++                assert not (changes.keys()-{'Lagefehler'})
++            if test not in ('grau', 'heller'):
++                assert abs(changes.get('Dachfarbe', 0)) < 1
++            if test in ('grau', 'gerodet', '200_Autos', 'Becken', 'dunkler', 'blau'):
++                assert abs(changes.get('Straßenbreite', 0)) <= .5
++                if test not in ('dunkler', 'blau'):
++                    assert abs(changes.get('Straßenhelligkeit', 0)) < 4
++            if test in ('grau', '200_Autos', 'Becken'):
++                assert abs(changes.get('Wald am Rand', 0)) < 1
++            if test == '200_Autos':
++                assert abs(changes['Autos am Rand']*plan.length/100-200) < 60
++
++
++if __name__ == '__main__':
++    cli = argparse.ArgumentParser(description=__doc__)
++    cli.add_argument('wohnviertel', type=Path)
++    cli.add_argument('--ppm', action='store_true')
++    args = cli.parse_args()
++    check(args.wohnviertel, '.ppm' if args.ppm else '.jpg')
