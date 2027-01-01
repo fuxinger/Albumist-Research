@@ -1,0 +1,2647 @@
+[
+  {
+    "Name": "Basis · H",
+    "Format": "R16F 2048×2048×8 L8",
+    "Bytes": 89477120
+  },
+  {
+    "Name": "Basis · C",
+    "Format": "R8 2048×2048×10 L1",
+    "Bytes": 41943040
+  },
+  {
+    "Name": "Basis · Cf",
+    "Format": "RG8 1024×1024×10 L1",
+    "Bytes": 20971520
+  },
+  {
+    "Name": "Basis · Kd",
+    "Format": "RG8 2048×2048×4 L1",
+    "Bytes": 33554432
+  },
+  {
+    "Name": "Basis · A",
+    "Format": "RGBA8 2048×2048×7 L1",
+    "Bytes": 117440512
+  },
+  {
+    "Name": "Basis · Fk",
+    "Format": "RGBA8 128×128×128 3D L5",
+    "Bytes": 9586688
+  },
+  {
+    "Name": "Basis · G3",
+    "Format": "RGBA8 64×64×195 3D L1",
+    "Bytes": 3194880
+  },
+  {
+    "Name": "Basis · W3",
+    "Format": "R8 128×128×128 3D L1",
+    "Bytes": 2097152
+  },
+  {
+    "Name": "Basis · N2",
+    "Format": "RGBA8 1024×1024×1 L11",
+    "Bytes": 5592404
+  },
+  {
+    "Name": "Basis · W2",
+    "Format": "RGBA8 1024×1024×1 L1",
+    "Bytes": 4194304
+  },
+  {
+    "Name": "Basis · T",
+    "Format": "RGBA16F 256×64×1 L1",
+    "Bytes": 131072
+  },
+  {
+    "Name": "Basis · M",
+    "Format": "RGBA16F 32×32×1 L1",
+    "Bytes": 8192
+  },
+  {
+    "Name": "Basis · La",
+    "Format": "RGBA16F 1024×256×1 L1",
+    "Bytes": 2097152
+  },
+  {
+    "Name": "Basis · Hi",
+    "Format": "RGBA16F 128×128×1 L1",
+    "Bytes": 131072
+  },
+  {
+    "Name": "Basis · leer",
+    "Format": "RGBA8 1×1×1 L1",
+    "Bytes": 4
+  },
+  {
+    "Name": "Basis · Fe",
+    "Format": "R8 4×4×1 L3",
+    "Bytes": 21
+  },
+  {
+    "Name": "Basis · Bo",
+    "Format": "RGBA8 512×512×11 L10",
+    "Bytes": 15379100
+  },
+  {
+    "Name": "Basis · WL leer",
+    "Format": "R16F 1×1×1 L1",
+    "Bytes": 2
+  },
+  {
+    "Name": "Basis · Wolkenschatten",
+    "Format": "R8 2048×2048×1 L12",
+    "Bytes": 5592405
+  },
+  {
+    "Name": "Basis · WL",
+    "Format": "R16F 512×512×16 3D L1",
+    "Bytes": 8388608
+  },
+  {
+    "Name": "Basis · WF",
+    "Format": "R8 1024×1024×8 3D L4",
+    "Bytes": 9584640
+  },
+  {
+    "Name": "Basis · WG",
+    "Format": "R16F 1024×1024×1 L1",
+    "Bytes": 2097152
+  },
+  {
+    "Name": "Basis · WA",
+    "Format": "R8 512×512×16 3D L1",
+    "Bytes": 4194304
+  },
+  {
+    "Name": "Basis · WB",
+    "Format": "R8 512×512×8 3D L1",
+    "Bytes": 2097152
+  },
+  {
+    "Name": "Wolkenbau · hart",
+    "Format": "R8 2048×2048×1 L1",
+    "Bytes": 4194304
+  },
+  {
+    "Name": "Wolkenbau · Weg 1",
+    "Format": "R16F 512×512×1 L1",
+    "Bytes": 524288
+  },
+  {
+    "Name": "Wolkenbau · Weg 2",
+    "Format": "R16F 512×512×1 L1",
+    "Bytes": 524288
+  },
+  {
+    "Name": "Wolkenbau · Be 16",
+    "Format": "R8 512×512×16 3D L1",
+    "Bytes": 4194304
+  },
+  {
+    "Name": "Wolkenbau · Be 8",
+    "Format": "R8 512×512×8 3D L1",
+    "Bytes": 2097152
+  },
+  {
+    "Name": "Aufbau · Roh 1",
+    "Format": "RGBA8 2048×2048×1 L1",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Aufbau · Roh 2",
+    "Format": "RGBA8 2048×2048×1 L1",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Aufbau · g3",
+    "Format": "RGBA8 1024×512×1 L1",
+    "Bytes": 2097152
+  },
+  {
+    "Name": "Aufbau · w3",
+    "Format": "RGBA8 2048×1024×1 L1",
+    "Bytes": 8388608
+  },
+  {
+    "Name": "Aufbau · bo",
+    "Format": "RGBA8 1024×1024×1 L1",
+    "Bytes": 4194304
+  },
+  {
+    "Name": "Aufbau · wk",
+    "Format": "RGBA8 1024×512×1 L1",
+    "Bytes": 2097152
+  },
+  {
+    "Name": "Aufbau · nb",
+    "Format": "RGBA8 2048×1024×1 L1",
+    "Bytes": 8388608
+  },
+  {
+    "Name": "Aufbau · Hausprobe",
+    "Format": "RGBA8 1024×2054×1 L1",
+    "Bytes": 8413184
+  },
+  {
+    "Name": "Kotor · Hs",
+    "Format": "RGBA8 1024×2054×1 L1",
+    "Bytes": 8413184
+  },
+  {
+    "Name": "Kotor · V Oberwert",
+    "Format": "12 B × 3n",
+    "Bytes": 10465416
+  },
+  {
+    "Name": "Kotor · J",
+    "Format": "Uint32 × 3n",
+    "Bytes": 3488472
+  },
+  {
+    "Name": "Kotor · I",
+    "Format": "RG32UI 2048×2048×1 L1",
+    "Bytes": 33554432
+  },
+  {
+    "Name": "Kotor · Ms",
+    "Format": "RGBA8 1536×1536×1 L1",
+    "Bytes": 9437184
+  },
+  {
+    "Name": "RAM Kotor · Leinwand",
+    "Format": "RGBA8",
+    "Bytes": 10739712
+  },
+  {
+    "Name": "RAM Kotor · Lesekopie d",
+    "Format": "RGBA8",
+    "Bytes": 10739712
+  },
+  {
+    "Name": "RAM Kotor · E",
+    "Format": "Float32 × 9n",
+    "Bytes": 10465416
+  },
+  {
+    "Name": "RAM Kotor · key",
+    "Format": "Uint16 × n",
+    "Bytes": 581412
+  },
+  {
+    "Name": "RAM Kotor · ab und p",
+    "Format": "Uint32 × 2050",
+    "Bytes": 8200
+  },
+  {
+    "Name": "RAM Kotor · I",
+    "Format": "Uint32 × n",
+    "Bytes": 1162824
+  },
+  {
+    "Name": "RAM Kotor · V roh",
+    "Format": "36 B × n",
+    "Bytes": 10465416
+  },
+  {
+    "Name": "RAM Kotor · frei",
+    "Format": "Uint8 × 3n",
+    "Bytes": 872118
+  },
+  {
+    "Name": "RAM Kotor · merk",
+    "Format": "Int32 × 8192",
+    "Bytes": 32768
+  },
+  {
+    "Name": "RAM Kotor · J",
+    "Format": "Uint32 × 3n",
+    "Bytes": 3488472
+  },
+  {
+    "Name": "RAM Kotor · V Kopie Oberwert",
+    "Format": "12 B × 3n",
+    "Bytes": 10465416
+  },
+  {
+    "Name": "RAM Listen · Kotor von/bis",
+    "Format": "Uint32 × 2048",
+    "Bytes": 8192
+  },
+  {
+    "Name": "Florenz · Hs",
+    "Format": "RGBA8 1024×7998×1 L1",
+    "Bytes": 32759808
+  },
+  {
+    "Name": "Florenz · V Oberwert",
+    "Format": "12 B × 3n",
+    "Bytes": 40248000
+  },
+  {
+    "Name": "Florenz · J",
+    "Format": "Uint32 × 3n",
+    "Bytes": 13416000
+  },
+  {
+    "Name": "Florenz · I",
+    "Format": "RG32UI 2048×2048×1 L1",
+    "Bytes": 33554432
+  },
+  {
+    "Name": "Florenz · Ms",
+    "Format": "RGBA8 1536×1536×1 L1",
+    "Bytes": 9437184
+  },
+  {
+    "Name": "RAM Florenz · Leinwand",
+    "Format": "RGBA8",
+    "Bytes": 41705472
+  },
+  {
+    "Name": "RAM Florenz · Lesekopie d",
+    "Format": "RGBA8",
+    "Bytes": 41705472
+  },
+  {
+    "Name": "RAM Florenz · E",
+    "Format": "Float32 × 9n",
+    "Bytes": 40248000
+  },
+  {
+    "Name": "RAM Florenz · key",
+    "Format": "Uint16 × n",
+    "Bytes": 2236000
+  },
+  {
+    "Name": "RAM Florenz · ab und p",
+    "Format": "Uint32 × 2050",
+    "Bytes": 8200
+  },
+  {
+    "Name": "RAM Florenz · I",
+    "Format": "Uint32 × n",
+    "Bytes": 4472000
+  },
+  {
+    "Name": "RAM Florenz · V roh",
+    "Format": "36 B × n",
+    "Bytes": 40248000
+  },
+  {
+    "Name": "RAM Florenz · frei",
+    "Format": "Uint8 × 3n",
+    "Bytes": 3354000
+  },
+  {
+    "Name": "RAM Florenz · merk",
+    "Format": "Int32 × 8192",
+    "Bytes": 32768
+  },
+  {
+    "Name": "RAM Florenz · J",
+    "Format": "Uint32 × 3n",
+    "Bytes": 13416000
+  },
+  {
+    "Name": "RAM Florenz · V Kopie Oberwert",
+    "Format": "12 B × 3n",
+    "Bytes": 40248000
+  },
+  {
+    "Name": "RAM Listen · Florenz von/bis",
+    "Format": "Uint32 × 2048",
+    "Bytes": 8192
+  },
+  {
+    "Name": "Wechsel · b0 C",
+    "Format": "R8 2048×2048×1 L1",
+    "Bytes": 4194304
+  },
+  {
+    "Name": "Wechsel · b0 Cf",
+    "Format": "RG8 1024×1024×1 L1",
+    "Bytes": 2097152
+  },
+  {
+    "Name": "Wechsel · b0 A",
+    "Format": "RGBA8 2048×2048×1 L1",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Wechsel · b0 H",
+    "Format": "R16F 2048×2048×1 L8",
+    "Bytes": 11184640
+  },
+  {
+    "Name": "Wechsel · b1 C",
+    "Format": "R8 2048×2048×1 L1",
+    "Bytes": 4194304
+  },
+  {
+    "Name": "Wechsel · b1 Cf",
+    "Format": "RG8 1024×1024×1 L1",
+    "Bytes": 2097152
+  },
+  {
+    "Name": "Wechsel · b1 A",
+    "Format": "RGBA8 2048×2048×1 L1",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Wechsel · b1 H",
+    "Format": "R16F 2048×2048×1 L8",
+    "Bytes": 11184640
+  },
+  {
+    "Name": "Wechsel · b2 C",
+    "Format": "R8 2048×2048×1 L1",
+    "Bytes": 4194304
+  },
+  {
+    "Name": "Wechsel · b2 Cf",
+    "Format": "RG8 1024×1024×1 L1",
+    "Bytes": 2097152
+  },
+  {
+    "Name": "Wechsel · b2 A",
+    "Format": "RGBA8 2048×2048×1 L1",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Wechsel · b2 H",
+    "Format": "R16F 2048×2048×1 L8",
+    "Bytes": 11184640
+  },
+  {
+    "Name": "Wechsel · b3 C",
+    "Format": "R8 2048×2048×1 L1",
+    "Bytes": 4194304
+  },
+  {
+    "Name": "Wechsel · b3 Cf",
+    "Format": "RG8 1024×1024×1 L1",
+    "Bytes": 2097152
+  },
+  {
+    "Name": "Wechsel · b3 A",
+    "Format": "RGBA8 2048×2048×1 L1",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Wechsel · b3 H",
+    "Format": "R16F 2048×2048×1 L8",
+    "Bytes": 11184640
+  },
+  {
+    "Name": "Wechsel · b4 C",
+    "Format": "R8 2048×2048×1 L1",
+    "Bytes": 4194304
+  },
+  {
+    "Name": "Wechsel · b4 Cf",
+    "Format": "RG8 1024×1024×1 L1",
+    "Bytes": 2097152
+  },
+  {
+    "Name": "Wechsel · b4 A",
+    "Format": "RGBA8 2048×2048×1 L1",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Wechsel · b4 H",
+    "Format": "R16F 2048×2048×1 L8",
+    "Bytes": 11184640
+  },
+  {
+    "Name": "Wechsel · b5 C",
+    "Format": "R8 2048×2048×1 L1",
+    "Bytes": 4194304
+  },
+  {
+    "Name": "Wechsel · b5 Cf",
+    "Format": "RG8 1024×1024×1 L1",
+    "Bytes": 2097152
+  },
+  {
+    "Name": "Wechsel · b5 A",
+    "Format": "RGBA8 2048×2048×1 L1",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Wechsel · b5 H",
+    "Format": "R16F 2048×2048×1 L8",
+    "Bytes": 11184640
+  },
+  {
+    "Name": "Wechsel · b6 C",
+    "Format": "R8 2048×2048×1 L1",
+    "Bytes": 4194304
+  },
+  {
+    "Name": "Wechsel · b6 Cf",
+    "Format": "RG8 1024×1024×1 L1",
+    "Bytes": 2097152
+  },
+  {
+    "Name": "Wechsel · b6 A",
+    "Format": "RGBA8 2048×2048×1 L1",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Wechsel · b6 H",
+    "Format": "R16F 2048×2048×1 L8",
+    "Bytes": 11184640
+  },
+  {
+    "Name": "Wechsel · Kd Vorhaltung",
+    "Format": "RG8 2048×2048×1 L1",
+    "Bytes": 8388608
+  },
+  {
+    "Name": "Wechsel · Kd real",
+    "Format": "RG8 2048×2048×2 L1",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Wechsel · Bd",
+    "Format": "R16F 2048×2048×1 L1",
+    "Bytes": 8388608
+  },
+  {
+    "Name": "Wechsel · Ks",
+    "Format": "RG8 2048×2048×1 L1",
+    "Bytes": 8388608
+  },
+  {
+    "Name": "Wechsel · Kt",
+    "Format": "RG8 2048×2048×1 L1",
+    "Bytes": 8388608
+  },
+  {
+    "Name": "Wechsel · N0",
+    "Format": "R8 2048×2048×1 L1",
+    "Bytes": 4194304
+  },
+  {
+    "Name": "Wechsel · Nf0",
+    "Format": "RG8 1024×1024×1 L1",
+    "Bytes": 2097152
+  },
+  {
+    "Name": "Wechsel · N1",
+    "Format": "R8 2048×2048×1 L1",
+    "Bytes": 4194304
+  },
+  {
+    "Name": "Wechsel · Nf1",
+    "Format": "RG8 1024×1024×1 L1",
+    "Bytes": 2097152
+  },
+  {
+    "Name": "Wechsel · N2",
+    "Format": "R8 2048×2048×1 L1",
+    "Bytes": 4194304
+  },
+  {
+    "Name": "Wechsel · Nf2",
+    "Format": "RG8 1024×1024×1 L1",
+    "Bytes": 2097152
+  },
+  {
+    "Name": "Wechsel · Tiefe",
+    "Format": "D24 2048×2048×1 L1",
+    "Bytes": 12582912
+  },
+  {
+    "Name": "Wechsel · Streifen 1",
+    "Format": "RGBA8 2048×256×1 L1",
+    "Bytes": 2097152
+  },
+  {
+    "Name": "Wechsel · Streifen 2",
+    "Format": "RGBA8 2048×256×1 L1",
+    "Bytes": 2097152
+  },
+  {
+    "Name": "Wechsel · Kr Kotor",
+    "Format": "RGBA8 1024×1536×1 L1",
+    "Bytes": 6291456
+  },
+  {
+    "Name": "Wechsel · Kr Florenz",
+    "Format": "RGBA8 1024×512×1 L1",
+    "Bytes": 2097152
+  },
+  {
+    "Name": "Wechsel · ms roh",
+    "Format": "R8 1536×4608×1 L1",
+    "Bytes": 7077888
+  },
+  {
+    "Name": "Wechsel · Busch Vorrat",
+    "Format": "RGBA8 752×752×1 L1",
+    "Bytes": 2262016
+  },
+  {
+    "Name": "Film · Schwarz",
+    "Format": "RGBA16F 64×136×1 L1",
+    "Bytes": 69632
+  },
+  {
+    "Name": "Film · Rücklesen",
+    "Format": "PBO RGBA32F",
+    "Bytes": 139264
+  },
+  {
+    "Name": "Messung · Zähler",
+    "Format": "RGBA32F 64×128×1 L1",
+    "Bytes": 131072
+  },
+  {
+    "Name": "Messung · Synchronprobe",
+    "Format": "RGBA8 1×1×1 L1",
+    "Bytes": 4
+  },
+  {
+    "Name": "Erde · we0",
+    "Format": "RGBA8 2048×2048×1 L12",
+    "Bytes": 22369620
+  },
+  {
+    "Name": "Erde · we1",
+    "Format": "RGBA8 2560×2560×1 L12",
+    "Bytes": 34952520
+  },
+  {
+    "Name": "Erde · we2",
+    "Format": "RGBA8 2048×1024×1 L12",
+    "Bytes": 11184812
+  },
+  {
+    "Name": "SE 1 · Z0",
+    "Format": "RGBA16F 752×1328×1 L1",
+    "Bytes": 7989248
+  },
+  {
+    "Name": "SE 1 · K0",
+    "Format": "RGBA16F 126×222×1 L1",
+    "Bytes": 223776
+  },
+  {
+    "Name": "SE 1 · Z1",
+    "Format": "RGBA16F 752×1328×1 L1",
+    "Bytes": 7989248
+  },
+  {
+    "Name": "SE 1 · K1",
+    "Format": "RGBA16F 126×222×1 L1",
+    "Bytes": 223776
+  },
+  {
+    "Name": "SE 1 1 · A",
+    "Format": "RGBA16F 752×1328×1 L1",
+    "Bytes": 7989248
+  },
+  {
+    "Name": "SE 1 1 · V",
+    "Format": "R16F 94×166×1 L1",
+    "Bytes": 31208
+  },
+  {
+    "Name": "SE 1 1 · Wo",
+    "Format": "RGBA16F 251×443×1 L1",
+    "Bytes": 889544
+  },
+  {
+    "Name": "SE 1 1 · Ww",
+    "Format": "R16F 251×443×1 L1",
+    "Bytes": 222386
+  },
+  {
+    "Name": "SE 1 1 · WZ0",
+    "Format": "RGBA16F 752×1328×1 L1",
+    "Bytes": 7989248
+  },
+  {
+    "Name": "SE 1 1 · WZ1",
+    "Format": "RGBA16F 752×1328×1 L1",
+    "Bytes": 7989248
+  },
+  {
+    "Name": "SE 1 1 · HT",
+    "Format": "D32F 752×1328×1 L1",
+    "Bytes": 3994624
+  },
+  {
+    "Name": "SE 1 1 · TR",
+    "Format": "RG32UI 752×1328×1 L1",
+    "Bytes": 7989248
+  },
+  {
+    "Name": "SE 1 1 · Tiefe",
+    "Format": "D32F 752×1328×1 L1",
+    "Bytes": 3994624
+  },
+  {
+    "Name": "SE · Ausgabe einfach",
+    "Format": "RGBA8 750×1334×1 L1",
+    "Bytes": 4002000
+  },
+  {
+    "Name": "SE 0.8333 · Z0",
+    "Format": "RGBA16F 624×1104×1 L1",
+    "Bytes": 5511168
+  },
+  {
+    "Name": "SE 0.8333 · K0",
+    "Format": "RGBA16F 104×184×1 L1",
+    "Bytes": 153088
+  },
+  {
+    "Name": "SE 0.8333 · Z1",
+    "Format": "RGBA16F 624×1104×1 L1",
+    "Bytes": 5511168
+  },
+  {
+    "Name": "SE 0.8333 · K1",
+    "Format": "RGBA16F 104×184×1 L1",
+    "Bytes": 153088
+  },
+  {
+    "Name": "SE 0.8333 0.5 · A",
+    "Format": "RGBA16F 312×552×1 L1",
+    "Bytes": 1377792
+  },
+  {
+    "Name": "SE 0.8333 0.5 · V",
+    "Format": "R16F 39×69×1 L1",
+    "Bytes": 5382
+  },
+  {
+    "Name": "SE 0.8333 0.5 · Wo",
+    "Format": "RGBA16F 104×184×1 L1",
+    "Bytes": 153088
+  },
+  {
+    "Name": "SE 0.8333 0.5 · Ww",
+    "Format": "R16F 104×184×1 L1",
+    "Bytes": 38272
+  },
+  {
+    "Name": "SE 0.8333 0.5 · WZ0",
+    "Format": "RGBA16F 312×552×1 L1",
+    "Bytes": 1377792
+  },
+  {
+    "Name": "SE 0.8333 0.5 · WZ1",
+    "Format": "RGBA16F 312×552×1 L1",
+    "Bytes": 1377792
+  },
+  {
+    "Name": "SE 0.8333 0.5 · HT",
+    "Format": "D32F 312×552×1 L1",
+    "Bytes": 688896
+  },
+  {
+    "Name": "SE 0.8333 0.5 · TR",
+    "Format": "RG32UI 312×552×1 L1",
+    "Bytes": 1377792
+  },
+  {
+    "Name": "SE 0.8333 0.5 · Tiefe",
+    "Format": "D32F 312×552×1 L1",
+    "Bytes": 688896
+  },
+  {
+    "Name": "SE 0.8333 0.4375 · A",
+    "Format": "RGBA16F 273×483×1 L1",
+    "Bytes": 1054872
+  },
+  {
+    "Name": "SE 0.8333 0.4375 · V",
+    "Format": "R16F 35×61×1 L1",
+    "Bytes": 4270
+  },
+  {
+    "Name": "SE 0.8333 0.4375 · Wo",
+    "Format": "RGBA16F 91×161×1 L1",
+    "Bytes": 117208
+  },
+  {
+    "Name": "SE 0.8333 0.4375 · Ww",
+    "Format": "R16F 91×161×1 L1",
+    "Bytes": 29302
+  },
+  {
+    "Name": "SE 0.8333 0.4375 · WZ0",
+    "Format": "RGBA16F 273×483×1 L1",
+    "Bytes": 1054872
+  },
+  {
+    "Name": "SE 0.8333 0.4375 · WZ1",
+    "Format": "RGBA16F 273×483×1 L1",
+    "Bytes": 1054872
+  },
+  {
+    "Name": "SE 0.8333 0.4375 · HT",
+    "Format": "D32F 273×483×1 L1",
+    "Bytes": 527436
+  },
+  {
+    "Name": "SE 0.8333 0.4375 · TR",
+    "Format": "RG32UI 273×483×1 L1",
+    "Bytes": 1054872
+  },
+  {
+    "Name": "SE 0.8333 0.4375 · Tiefe",
+    "Format": "D32F 273×483×1 L1",
+    "Bytes": 527436
+  },
+  {
+    "Name": "SE 0.8333 0.375 · A",
+    "Format": "RGBA16F 234×414×1 L1",
+    "Bytes": 775008
+  },
+  {
+    "Name": "SE 0.8333 0.375 · V",
+    "Format": "R16F 30×52×1 L1",
+    "Bytes": 3120
+  },
+  {
+    "Name": "SE 0.8333 0.375 · Wo",
+    "Format": "RGBA16F 78×138×1 L1",
+    "Bytes": 86112
+  },
+  {
+    "Name": "SE 0.8333 0.375 · Ww",
+    "Format": "R16F 78×138×1 L1",
+    "Bytes": 21528
+  },
+  {
+    "Name": "SE 0.8333 0.375 · WZ0",
+    "Format": "RGBA16F 234×414×1 L1",
+    "Bytes": 775008
+  },
+  {
+    "Name": "SE 0.8333 0.375 · WZ1",
+    "Format": "RGBA16F 234×414×1 L1",
+    "Bytes": 775008
+  },
+  {
+    "Name": "SE 0.8333 0.375 · HT",
+    "Format": "D32F 234×414×1 L1",
+    "Bytes": 387504
+  },
+  {
+    "Name": "SE 0.8333 0.375 · TR",
+    "Format": "RG32UI 234×414×1 L1",
+    "Bytes": 775008
+  },
+  {
+    "Name": "SE 0.8333 0.375 · Tiefe",
+    "Format": "D32F 234×414×1 L1",
+    "Bytes": 387504
+  },
+  {
+    "Name": "SE 0.8333 0.3125 · A",
+    "Format": "RGBA16F 195×345×1 L1",
+    "Bytes": 538200
+  },
+  {
+    "Name": "SE 0.8333 0.3125 · V",
+    "Format": "R16F 25×44×1 L1",
+    "Bytes": 2200
+  },
+  {
+    "Name": "SE 0.8333 0.3125 · Wo",
+    "Format": "RGBA16F 65×115×1 L1",
+    "Bytes": 59800
+  },
+  {
+    "Name": "SE 0.8333 0.3125 · Ww",
+    "Format": "R16F 65×115×1 L1",
+    "Bytes": 14950
+  },
+  {
+    "Name": "SE 0.8333 0.3125 · WZ0",
+    "Format": "RGBA16F 195×345×1 L1",
+    "Bytes": 538200
+  },
+  {
+    "Name": "SE 0.8333 0.3125 · WZ1",
+    "Format": "RGBA16F 195×345×1 L1",
+    "Bytes": 538200
+  },
+  {
+    "Name": "SE 0.8333 0.3125 · HT",
+    "Format": "D32F 195×345×1 L1",
+    "Bytes": 269100
+  },
+  {
+    "Name": "SE 0.8333 0.3125 · TR",
+    "Format": "RG32UI 195×345×1 L1",
+    "Bytes": 538200
+  },
+  {
+    "Name": "SE 0.8333 0.3125 · Tiefe",
+    "Format": "D32F 195×345×1 L1",
+    "Bytes": 269100
+  },
+  {
+    "Name": "SE 0.8333 0.25 · A",
+    "Format": "RGBA16F 156×276×1 L1",
+    "Bytes": 344448
+  },
+  {
+    "Name": "SE 0.8333 0.25 · V",
+    "Format": "R16F 20×35×1 L1",
+    "Bytes": 1400
+  },
+  {
+    "Name": "SE 0.8333 0.25 · Wo",
+    "Format": "RGBA16F 52×92×1 L1",
+    "Bytes": 38272
+  },
+  {
+    "Name": "SE 0.8333 0.25 · Ww",
+    "Format": "R16F 52×92×1 L1",
+    "Bytes": 9568
+  },
+  {
+    "Name": "SE 0.8333 0.25 · WZ0",
+    "Format": "RGBA16F 156×276×1 L1",
+    "Bytes": 344448
+  },
+  {
+    "Name": "SE 0.8333 0.25 · WZ1",
+    "Format": "RGBA16F 156×276×1 L1",
+    "Bytes": 344448
+  },
+  {
+    "Name": "SE 0.8333 0.25 · HT",
+    "Format": "D32F 156×276×1 L1",
+    "Bytes": 172224
+  },
+  {
+    "Name": "SE 0.8333 0.25 · TR",
+    "Format": "RG32UI 156×276×1 L1",
+    "Bytes": 344448
+  },
+  {
+    "Name": "SE 0.8333 0.25 · Tiefe",
+    "Format": "D32F 156×276×1 L1",
+    "Bytes": 172224
+  },
+  {
+    "Name": "SE 0.6667 · Z0",
+    "Format": "RGBA16F 496×896×1 L1",
+    "Bytes": 3555328
+  },
+  {
+    "Name": "SE 0.6667 · K0",
+    "Format": "RGBA16F 83×150×1 L1",
+    "Bytes": 99600
+  },
+  {
+    "Name": "SE 0.6667 · Z1",
+    "Format": "RGBA16F 496×896×1 L1",
+    "Bytes": 3555328
+  },
+  {
+    "Name": "SE 0.6667 · K1",
+    "Format": "RGBA16F 83×150×1 L1",
+    "Bytes": 99600
+  },
+  {
+    "Name": "SE 0.6667 0.5 · A",
+    "Format": "RGBA16F 248×448×1 L1",
+    "Bytes": 888832
+  },
+  {
+    "Name": "SE 0.6667 0.5 · V",
+    "Format": "R16F 31×56×1 L1",
+    "Bytes": 3472
+  },
+  {
+    "Name": "SE 0.6667 0.5 · Wo",
+    "Format": "RGBA16F 83×150×1 L1",
+    "Bytes": 99600
+  },
+  {
+    "Name": "SE 0.6667 0.5 · Ww",
+    "Format": "R16F 83×150×1 L1",
+    "Bytes": 24900
+  },
+  {
+    "Name": "SE 0.6667 0.5 · WZ0",
+    "Format": "RGBA16F 248×448×1 L1",
+    "Bytes": 888832
+  },
+  {
+    "Name": "SE 0.6667 0.5 · WZ1",
+    "Format": "RGBA16F 248×448×1 L1",
+    "Bytes": 888832
+  },
+  {
+    "Name": "SE 0.6667 0.5 · HT",
+    "Format": "D32F 248×448×1 L1",
+    "Bytes": 444416
+  },
+  {
+    "Name": "SE 0.6667 0.5 · TR",
+    "Format": "RG32UI 248×448×1 L1",
+    "Bytes": 888832
+  },
+  {
+    "Name": "SE 0.6667 0.5 · Tiefe",
+    "Format": "D32F 248×448×1 L1",
+    "Bytes": 444416
+  },
+  {
+    "Name": "SE 0.6667 0.4375 · A",
+    "Format": "RGBA16F 217×392×1 L1",
+    "Bytes": 680512
+  },
+  {
+    "Name": "SE 0.6667 0.4375 · V",
+    "Format": "R16F 28×49×1 L1",
+    "Bytes": 2744
+  },
+  {
+    "Name": "SE 0.6667 0.4375 · Wo",
+    "Format": "RGBA16F 73×131×1 L1",
+    "Bytes": 76504
+  },
+  {
+    "Name": "SE 0.6667 0.4375 · Ww",
+    "Format": "R16F 73×131×1 L1",
+    "Bytes": 19126
+  },
+  {
+    "Name": "SE 0.6667 0.4375 · WZ0",
+    "Format": "RGBA16F 217×392×1 L1",
+    "Bytes": 680512
+  },
+  {
+    "Name": "SE 0.6667 0.4375 · WZ1",
+    "Format": "RGBA16F 217×392×1 L1",
+    "Bytes": 680512
+  },
+  {
+    "Name": "SE 0.6667 0.4375 · HT",
+    "Format": "D32F 217×392×1 L1",
+    "Bytes": 340256
+  },
+  {
+    "Name": "SE 0.6667 0.4375 · TR",
+    "Format": "RG32UI 217×392×1 L1",
+    "Bytes": 680512
+  },
+  {
+    "Name": "SE 0.6667 0.4375 · Tiefe",
+    "Format": "D32F 217×392×1 L1",
+    "Bytes": 340256
+  },
+  {
+    "Name": "SE 0.6667 0.375 · A",
+    "Format": "RGBA16F 186×336×1 L1",
+    "Bytes": 499968
+  },
+  {
+    "Name": "SE 0.6667 0.375 · V",
+    "Format": "R16F 24×42×1 L1",
+    "Bytes": 2016
+  },
+  {
+    "Name": "SE 0.6667 0.375 · Wo",
+    "Format": "RGBA16F 62×112×1 L1",
+    "Bytes": 55552
+  },
+  {
+    "Name": "SE 0.6667 0.375 · Ww",
+    "Format": "R16F 62×112×1 L1",
+    "Bytes": 13888
+  },
+  {
+    "Name": "SE 0.6667 0.375 · WZ0",
+    "Format": "RGBA16F 186×336×1 L1",
+    "Bytes": 499968
+  },
+  {
+    "Name": "SE 0.6667 0.375 · WZ1",
+    "Format": "RGBA16F 186×336×1 L1",
+    "Bytes": 499968
+  },
+  {
+    "Name": "SE 0.6667 0.375 · HT",
+    "Format": "D32F 186×336×1 L1",
+    "Bytes": 249984
+  },
+  {
+    "Name": "SE 0.6667 0.375 · TR",
+    "Format": "RG32UI 186×336×1 L1",
+    "Bytes": 499968
+  },
+  {
+    "Name": "SE 0.6667 0.375 · Tiefe",
+    "Format": "D32F 186×336×1 L1",
+    "Bytes": 249984
+  },
+  {
+    "Name": "SE 0.6667 0.3125 · A",
+    "Format": "RGBA16F 155×280×1 L1",
+    "Bytes": 347200
+  },
+  {
+    "Name": "SE 0.6667 0.3125 · V",
+    "Format": "R16F 20×35×1 L1",
+    "Bytes": 1400
+  },
+  {
+    "Name": "SE 0.6667 0.3125 · Wo",
+    "Format": "RGBA16F 52×94×1 L1",
+    "Bytes": 39104
+  },
+  {
+    "Name": "SE 0.6667 0.3125 · Ww",
+    "Format": "R16F 52×94×1 L1",
+    "Bytes": 9776
+  },
+  {
+    "Name": "SE 0.6667 0.3125 · WZ0",
+    "Format": "RGBA16F 155×280×1 L1",
+    "Bytes": 347200
+  },
+  {
+    "Name": "SE 0.6667 0.3125 · WZ1",
+    "Format": "RGBA16F 155×280×1 L1",
+    "Bytes": 347200
+  },
+  {
+    "Name": "SE 0.6667 0.3125 · HT",
+    "Format": "D32F 155×280×1 L1",
+    "Bytes": 173600
+  },
+  {
+    "Name": "SE 0.6667 0.3125 · TR",
+    "Format": "RG32UI 155×280×1 L1",
+    "Bytes": 347200
+  },
+  {
+    "Name": "SE 0.6667 0.3125 · Tiefe",
+    "Format": "D32F 155×280×1 L1",
+    "Bytes": 173600
+  },
+  {
+    "Name": "SE 0.6667 0.25 · A",
+    "Format": "RGBA16F 124×224×1 L1",
+    "Bytes": 222208
+  },
+  {
+    "Name": "SE 0.6667 0.25 · V",
+    "Format": "R16F 16×28×1 L1",
+    "Bytes": 896
+  },
+  {
+    "Name": "SE 0.6667 0.25 · Wo",
+    "Format": "RGBA16F 42×75×1 L1",
+    "Bytes": 25200
+  },
+  {
+    "Name": "SE 0.6667 0.25 · Ww",
+    "Format": "R16F 42×75×1 L1",
+    "Bytes": 6300
+  },
+  {
+    "Name": "SE 0.6667 0.25 · WZ0",
+    "Format": "RGBA16F 124×224×1 L1",
+    "Bytes": 222208
+  },
+  {
+    "Name": "SE 0.6667 0.25 · WZ1",
+    "Format": "RGBA16F 124×224×1 L1",
+    "Bytes": 222208
+  },
+  {
+    "Name": "SE 0.6667 0.25 · HT",
+    "Format": "D32F 124×224×1 L1",
+    "Bytes": 111104
+  },
+  {
+    "Name": "SE 0.6667 0.25 · TR",
+    "Format": "RG32UI 124×224×1 L1",
+    "Bytes": 222208
+  },
+  {
+    "Name": "SE 0.6667 0.25 · Tiefe",
+    "Format": "D32F 124×224×1 L1",
+    "Bytes": 111104
+  },
+  {
+    "Name": "P 1 · Z0",
+    "Format": "RGBA16F 1200×2624×1 L1",
+    "Bytes": 25190400
+  },
+  {
+    "Name": "P 1 · K0",
+    "Format": "RGBA16F 200×438×1 L1",
+    "Bytes": 700800
+  },
+  {
+    "Name": "P 1 · Z1",
+    "Format": "RGBA16F 1200×2624×1 L1",
+    "Bytes": 25190400
+  },
+  {
+    "Name": "P 1 · K1",
+    "Format": "RGBA16F 200×438×1 L1",
+    "Bytes": 700800
+  },
+  {
+    "Name": "P 1 1 · A",
+    "Format": "RGBA16F 1200×2624×1 L1",
+    "Bytes": 25190400
+  },
+  {
+    "Name": "P 1 1 · V",
+    "Format": "R16F 150×328×1 L1",
+    "Bytes": 98400
+  },
+  {
+    "Name": "P 1 1 · Wo",
+    "Format": "RGBA16F 400×875×1 L1",
+    "Bytes": 2800000
+  },
+  {
+    "Name": "P 1 1 · Ww",
+    "Format": "R16F 400×875×1 L1",
+    "Bytes": 700000
+  },
+  {
+    "Name": "P 1 1 · WZ0",
+    "Format": "RGBA16F 1200×2624×1 L1",
+    "Bytes": 25190400
+  },
+  {
+    "Name": "P 1 1 · WZ1",
+    "Format": "RGBA16F 1200×2624×1 L1",
+    "Bytes": 25190400
+  },
+  {
+    "Name": "P 1 1 · HT",
+    "Format": "D32F 1200×2624×1 L1",
+    "Bytes": 12595200
+  },
+  {
+    "Name": "P 1 1 · TR",
+    "Format": "RG32UI 1200×2624×1 L1",
+    "Bytes": 25190400
+  },
+  {
+    "Name": "P 1 1 · Tiefe",
+    "Format": "D32F 1200×2624×1 L1",
+    "Bytes": 12595200
+  },
+  {
+    "Name": "P · Ausgabe einfach",
+    "Format": "RGBA8 1206×2622×1 L1",
+    "Bytes": 12648528
+  },
+  {
+    "Name": "P 0.8333 · Z0",
+    "Format": "RGBA16F 1008×2192×1 L1",
+    "Bytes": 17676288
+  },
+  {
+    "Name": "P 0.8333 · K0",
+    "Format": "RGBA16F 168×366×1 L1",
+    "Bytes": 491904
+  },
+  {
+    "Name": "P 0.8333 · Z1",
+    "Format": "RGBA16F 1008×2192×1 L1",
+    "Bytes": 17676288
+  },
+  {
+    "Name": "P 0.8333 · K1",
+    "Format": "RGBA16F 168×366×1 L1",
+    "Bytes": 491904
+  },
+  {
+    "Name": "P 0.8333 0.5 · A",
+    "Format": "RGBA16F 504×1096×1 L1",
+    "Bytes": 4419072
+  },
+  {
+    "Name": "P 0.8333 0.5 · V",
+    "Format": "R16F 63×137×1 L1",
+    "Bytes": 17262
+  },
+  {
+    "Name": "P 0.8333 0.5 · Wo",
+    "Format": "RGBA16F 168×366×1 L1",
+    "Bytes": 491904
+  },
+  {
+    "Name": "P 0.8333 0.5 · Ww",
+    "Format": "R16F 168×366×1 L1",
+    "Bytes": 122976
+  },
+  {
+    "Name": "P 0.8333 0.5 · WZ0",
+    "Format": "RGBA16F 504×1096×1 L1",
+    "Bytes": 4419072
+  },
+  {
+    "Name": "P 0.8333 0.5 · WZ1",
+    "Format": "RGBA16F 504×1096×1 L1",
+    "Bytes": 4419072
+  },
+  {
+    "Name": "P 0.8333 0.5 · HT",
+    "Format": "D32F 504×1096×1 L1",
+    "Bytes": 2209536
+  },
+  {
+    "Name": "P 0.8333 0.5 · TR",
+    "Format": "RG32UI 504×1096×1 L1",
+    "Bytes": 4419072
+  },
+  {
+    "Name": "P 0.8333 0.5 · Tiefe",
+    "Format": "D32F 504×1096×1 L1",
+    "Bytes": 2209536
+  },
+  {
+    "Name": "P 0.8333 0.4375 · A",
+    "Format": "RGBA16F 441×959×1 L1",
+    "Bytes": 3383352
+  },
+  {
+    "Name": "P 0.8333 0.4375 · V",
+    "Format": "R16F 56×120×1 L1",
+    "Bytes": 13440
+  },
+  {
+    "Name": "P 0.8333 0.4375 · Wo",
+    "Format": "RGBA16F 147×320×1 L1",
+    "Bytes": 376320
+  },
+  {
+    "Name": "P 0.8333 0.4375 · Ww",
+    "Format": "R16F 147×320×1 L1",
+    "Bytes": 94080
+  },
+  {
+    "Name": "P 0.8333 0.4375 · WZ0",
+    "Format": "RGBA16F 441×959×1 L1",
+    "Bytes": 3383352
+  },
+  {
+    "Name": "P 0.8333 0.4375 · WZ1",
+    "Format": "RGBA16F 441×959×1 L1",
+    "Bytes": 3383352
+  },
+  {
+    "Name": "P 0.8333 0.4375 · HT",
+    "Format": "D32F 441×959×1 L1",
+    "Bytes": 1691676
+  },
+  {
+    "Name": "P 0.8333 0.4375 · TR",
+    "Format": "RG32UI 441×959×1 L1",
+    "Bytes": 3383352
+  },
+  {
+    "Name": "P 0.8333 0.4375 · Tiefe",
+    "Format": "D32F 441×959×1 L1",
+    "Bytes": 1691676
+  },
+  {
+    "Name": "P 0.8333 0.375 · A",
+    "Format": "RGBA16F 378×822×1 L1",
+    "Bytes": 2485728
+  },
+  {
+    "Name": "P 0.8333 0.375 · V",
+    "Format": "R16F 48×103×1 L1",
+    "Bytes": 9888
+  },
+  {
+    "Name": "P 0.8333 0.375 · Wo",
+    "Format": "RGBA16F 126×274×1 L1",
+    "Bytes": 276192
+  },
+  {
+    "Name": "P 0.8333 0.375 · Ww",
+    "Format": "R16F 126×274×1 L1",
+    "Bytes": 69048
+  },
+  {
+    "Name": "P 0.8333 0.375 · WZ0",
+    "Format": "RGBA16F 378×822×1 L1",
+    "Bytes": 2485728
+  },
+  {
+    "Name": "P 0.8333 0.375 · WZ1",
+    "Format": "RGBA16F 378×822×1 L1",
+    "Bytes": 2485728
+  },
+  {
+    "Name": "P 0.8333 0.375 · HT",
+    "Format": "D32F 378×822×1 L1",
+    "Bytes": 1242864
+  },
+  {
+    "Name": "P 0.8333 0.375 · TR",
+    "Format": "RG32UI 378×822×1 L1",
+    "Bytes": 2485728
+  },
+  {
+    "Name": "P 0.8333 0.375 · Tiefe",
+    "Format": "D32F 378×822×1 L1",
+    "Bytes": 1242864
+  },
+  {
+    "Name": "P 0.8333 0.3125 · A",
+    "Format": "RGBA16F 315×685×1 L1",
+    "Bytes": 1726200
+  },
+  {
+    "Name": "P 0.8333 0.3125 · V",
+    "Format": "R16F 40×86×1 L1",
+    "Bytes": 6880
+  },
+  {
+    "Name": "P 0.8333 0.3125 · Wo",
+    "Format": "RGBA16F 105×229×1 L1",
+    "Bytes": 192360
+  },
+  {
+    "Name": "P 0.8333 0.3125 · Ww",
+    "Format": "R16F 105×229×1 L1",
+    "Bytes": 48090
+  },
+  {
+    "Name": "P 0.8333 0.3125 · WZ0",
+    "Format": "RGBA16F 315×685×1 L1",
+    "Bytes": 1726200
+  },
+  {
+    "Name": "P 0.8333 0.3125 · WZ1",
+    "Format": "RGBA16F 315×685×1 L1",
+    "Bytes": 1726200
+  },
+  {
+    "Name": "P 0.8333 0.3125 · HT",
+    "Format": "D32F 315×685×1 L1",
+    "Bytes": 863100
+  },
+  {
+    "Name": "P 0.8333 0.3125 · TR",
+    "Format": "RG32UI 315×685×1 L1",
+    "Bytes": 1726200
+  },
+  {
+    "Name": "P 0.8333 0.3125 · Tiefe",
+    "Format": "D32F 315×685×1 L1",
+    "Bytes": 863100
+  },
+  {
+    "Name": "P 0.8333 0.25 · A",
+    "Format": "RGBA16F 252×548×1 L1",
+    "Bytes": 1104768
+  },
+  {
+    "Name": "P 0.8333 0.25 · V",
+    "Format": "R16F 32×69×1 L1",
+    "Bytes": 4416
+  },
+  {
+    "Name": "P 0.8333 0.25 · Wo",
+    "Format": "RGBA16F 84×183×1 L1",
+    "Bytes": 122976
+  },
+  {
+    "Name": "P 0.8333 0.25 · Ww",
+    "Format": "R16F 84×183×1 L1",
+    "Bytes": 30744
+  },
+  {
+    "Name": "P 0.8333 0.25 · WZ0",
+    "Format": "RGBA16F 252×548×1 L1",
+    "Bytes": 1104768
+  },
+  {
+    "Name": "P 0.8333 0.25 · WZ1",
+    "Format": "RGBA16F 252×548×1 L1",
+    "Bytes": 1104768
+  },
+  {
+    "Name": "P 0.8333 0.25 · HT",
+    "Format": "D32F 252×548×1 L1",
+    "Bytes": 552384
+  },
+  {
+    "Name": "P 0.8333 0.25 · TR",
+    "Format": "RG32UI 252×548×1 L1",
+    "Bytes": 1104768
+  },
+  {
+    "Name": "P 0.8333 0.25 · Tiefe",
+    "Format": "D32F 252×548×1 L1",
+    "Bytes": 552384
+  },
+  {
+    "Name": "P 0.6667 · Z0",
+    "Format": "RGBA16F 800×1744×1 L1",
+    "Bytes": 11161600
+  },
+  {
+    "Name": "P 0.6667 · K0",
+    "Format": "RGBA16F 134×291×1 L1",
+    "Bytes": 311952
+  },
+  {
+    "Name": "P 0.6667 · Z1",
+    "Format": "RGBA16F 800×1744×1 L1",
+    "Bytes": 11161600
+  },
+  {
+    "Name": "P 0.6667 · K1",
+    "Format": "RGBA16F 134×291×1 L1",
+    "Bytes": 311952
+  },
+  {
+    "Name": "P 0.6667 0.5 · A",
+    "Format": "RGBA16F 400×872×1 L1",
+    "Bytes": 2790400
+  },
+  {
+    "Name": "P 0.6667 0.5 · V",
+    "Format": "R16F 50×109×1 L1",
+    "Bytes": 10900
+  },
+  {
+    "Name": "P 0.6667 0.5 · Wo",
+    "Format": "RGBA16F 134×291×1 L1",
+    "Bytes": 311952
+  },
+  {
+    "Name": "P 0.6667 0.5 · Ww",
+    "Format": "R16F 134×291×1 L1",
+    "Bytes": 77988
+  },
+  {
+    "Name": "P 0.6667 0.5 · WZ0",
+    "Format": "RGBA16F 400×872×1 L1",
+    "Bytes": 2790400
+  },
+  {
+    "Name": "P 0.6667 0.5 · WZ1",
+    "Format": "RGBA16F 400×872×1 L1",
+    "Bytes": 2790400
+  },
+  {
+    "Name": "P 0.6667 0.5 · HT",
+    "Format": "D32F 400×872×1 L1",
+    "Bytes": 1395200
+  },
+  {
+    "Name": "P 0.6667 0.5 · TR",
+    "Format": "RG32UI 400×872×1 L1",
+    "Bytes": 2790400
+  },
+  {
+    "Name": "P 0.6667 0.5 · Tiefe",
+    "Format": "D32F 400×872×1 L1",
+    "Bytes": 1395200
+  },
+  {
+    "Name": "P 0.6667 0.4375 · A",
+    "Format": "RGBA16F 350×763×1 L1",
+    "Bytes": 2136400
+  },
+  {
+    "Name": "P 0.6667 0.4375 · V",
+    "Format": "R16F 44×96×1 L1",
+    "Bytes": 8448
+  },
+  {
+    "Name": "P 0.6667 0.4375 · Wo",
+    "Format": "RGBA16F 117×255×1 L1",
+    "Bytes": 238680
+  },
+  {
+    "Name": "P 0.6667 0.4375 · Ww",
+    "Format": "R16F 117×255×1 L1",
+    "Bytes": 59670
+  },
+  {
+    "Name": "P 0.6667 0.4375 · WZ0",
+    "Format": "RGBA16F 350×763×1 L1",
+    "Bytes": 2136400
+  },
+  {
+    "Name": "P 0.6667 0.4375 · WZ1",
+    "Format": "RGBA16F 350×763×1 L1",
+    "Bytes": 2136400
+  },
+  {
+    "Name": "P 0.6667 0.4375 · HT",
+    "Format": "D32F 350×763×1 L1",
+    "Bytes": 1068200
+  },
+  {
+    "Name": "P 0.6667 0.4375 · TR",
+    "Format": "RG32UI 350×763×1 L1",
+    "Bytes": 2136400
+  },
+  {
+    "Name": "P 0.6667 0.4375 · Tiefe",
+    "Format": "D32F 350×763×1 L1",
+    "Bytes": 1068200
+  },
+  {
+    "Name": "P 0.6667 0.375 · A",
+    "Format": "RGBA16F 300×654×1 L1",
+    "Bytes": 1569600
+  },
+  {
+    "Name": "P 0.6667 0.375 · V",
+    "Format": "R16F 38×82×1 L1",
+    "Bytes": 6232
+  },
+  {
+    "Name": "P 0.6667 0.375 · Wo",
+    "Format": "RGBA16F 100×218×1 L1",
+    "Bytes": 174400
+  },
+  {
+    "Name": "P 0.6667 0.375 · Ww",
+    "Format": "R16F 100×218×1 L1",
+    "Bytes": 43600
+  },
+  {
+    "Name": "P 0.6667 0.375 · WZ0",
+    "Format": "RGBA16F 300×654×1 L1",
+    "Bytes": 1569600
+  },
+  {
+    "Name": "P 0.6667 0.375 · WZ1",
+    "Format": "RGBA16F 300×654×1 L1",
+    "Bytes": 1569600
+  },
+  {
+    "Name": "P 0.6667 0.375 · HT",
+    "Format": "D32F 300×654×1 L1",
+    "Bytes": 784800
+  },
+  {
+    "Name": "P 0.6667 0.375 · TR",
+    "Format": "RG32UI 300×654×1 L1",
+    "Bytes": 1569600
+  },
+  {
+    "Name": "P 0.6667 0.375 · Tiefe",
+    "Format": "D32F 300×654×1 L1",
+    "Bytes": 784800
+  },
+  {
+    "Name": "P 0.6667 0.3125 · A",
+    "Format": "RGBA16F 250×545×1 L1",
+    "Bytes": 1090000
+  },
+  {
+    "Name": "P 0.6667 0.3125 · V",
+    "Format": "R16F 32×69×1 L1",
+    "Bytes": 4416
+  },
+  {
+    "Name": "P 0.6667 0.3125 · Wo",
+    "Format": "RGBA16F 84×182×1 L1",
+    "Bytes": 122304
+  },
+  {
+    "Name": "P 0.6667 0.3125 · Ww",
+    "Format": "R16F 84×182×1 L1",
+    "Bytes": 30576
+  },
+  {
+    "Name": "P 0.6667 0.3125 · WZ0",
+    "Format": "RGBA16F 250×545×1 L1",
+    "Bytes": 1090000
+  },
+  {
+    "Name": "P 0.6667 0.3125 · WZ1",
+    "Format": "RGBA16F 250×545×1 L1",
+    "Bytes": 1090000
+  },
+  {
+    "Name": "P 0.6667 0.3125 · HT",
+    "Format": "D32F 250×545×1 L1",
+    "Bytes": 545000
+  },
+  {
+    "Name": "P 0.6667 0.3125 · TR",
+    "Format": "RG32UI 250×545×1 L1",
+    "Bytes": 1090000
+  },
+  {
+    "Name": "P 0.6667 0.3125 · Tiefe",
+    "Format": "D32F 250×545×1 L1",
+    "Bytes": 545000
+  },
+  {
+    "Name": "P 0.6667 0.25 · A",
+    "Format": "RGBA16F 200×436×1 L1",
+    "Bytes": 697600
+  },
+  {
+    "Name": "P 0.6667 0.25 · V",
+    "Format": "R16F 25×55×1 L1",
+    "Bytes": 2750
+  },
+  {
+    "Name": "P 0.6667 0.25 · Wo",
+    "Format": "RGBA16F 67×146×1 L1",
+    "Bytes": 78256
+  },
+  {
+    "Name": "P 0.6667 0.25 · Ww",
+    "Format": "R16F 67×146×1 L1",
+    "Bytes": 19564
+  },
+  {
+    "Name": "P 0.6667 0.25 · WZ0",
+    "Format": "RGBA16F 200×436×1 L1",
+    "Bytes": 697600
+  },
+  {
+    "Name": "P 0.6667 0.25 · WZ1",
+    "Format": "RGBA16F 200×436×1 L1",
+    "Bytes": 697600
+  },
+  {
+    "Name": "P 0.6667 0.25 · HT",
+    "Format": "D32F 200×436×1 L1",
+    "Bytes": 348800
+  },
+  {
+    "Name": "P 0.6667 0.25 · TR",
+    "Format": "RG32UI 200×436×1 L1",
+    "Bytes": 697600
+  },
+  {
+    "Name": "P 0.6667 0.25 · Tiefe",
+    "Format": "D32F 200×436×1 L1",
+    "Bytes": 348800
+  },
+  {
+    "Name": "Download · a0.webp",
+    "Format": "komprimiert",
+    "Bytes": 665990
+  },
+  {
+    "Name": "Einzelbild · a0.webp",
+    "Format": "RGBA8 2048×2048",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Download · a1.webp",
+    "Format": "komprimiert",
+    "Bytes": 1264634
+  },
+  {
+    "Name": "Einzelbild · a1.webp",
+    "Format": "RGBA8 2048×2048",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Download · a2.webp",
+    "Format": "komprimiert",
+    "Bytes": 584352
+  },
+  {
+    "Name": "Einzelbild · a2.webp",
+    "Format": "RGBA8 2048×2048",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Download · a3.webp",
+    "Format": "komprimiert",
+    "Bytes": 276438
+  },
+  {
+    "Name": "Einzelbild · a3.webp",
+    "Format": "RGBA8 2048×2048",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Download · a4.webp",
+    "Format": "komprimiert",
+    "Bytes": 158744
+  },
+  {
+    "Name": "Einzelbild · a4.webp",
+    "Format": "RGBA8 2048×2048",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Download · a5.webp",
+    "Format": "komprimiert",
+    "Bytes": 134504
+  },
+  {
+    "Name": "Einzelbild · a5.webp",
+    "Format": "RGBA8 2048×2048",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Download · a6.webp",
+    "Format": "komprimiert",
+    "Bytes": 79772
+  },
+  {
+    "Name": "Einzelbild · a6.webp",
+    "Format": "RGBA8 2048×2048",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Download · b_a0.webp",
+    "Format": "komprimiert",
+    "Bytes": 642868
+  },
+  {
+    "Name": "Einzelbild · b_a0.webp",
+    "Format": "RGBA8 2048×2048",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Download · b_a1.webp",
+    "Format": "komprimiert",
+    "Bytes": 1160458
+  },
+  {
+    "Name": "Einzelbild · b_a1.webp",
+    "Format": "RGBA8 2048×2048",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Download · b_a2.webp",
+    "Format": "komprimiert",
+    "Bytes": 828508
+  },
+  {
+    "Name": "Einzelbild · b_a2.webp",
+    "Format": "RGBA8 2048×2048",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Download · b_a3.webp",
+    "Format": "komprimiert",
+    "Bytes": 246530
+  },
+  {
+    "Name": "Einzelbild · b_a3.webp",
+    "Format": "RGBA8 2048×2048",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Download · b_a4.webp",
+    "Format": "komprimiert",
+    "Bytes": 118692
+  },
+  {
+    "Name": "Einzelbild · b_a4.webp",
+    "Format": "RGBA8 2048×2048",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Download · b_a5.webp",
+    "Format": "komprimiert",
+    "Bytes": 136296
+  },
+  {
+    "Name": "Einzelbild · b_a5.webp",
+    "Format": "RGBA8 2048×2048",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Download · b_a6.webp",
+    "Format": "komprimiert",
+    "Bytes": 56588
+  },
+  {
+    "Name": "Einzelbild · b_a6.webp",
+    "Format": "RGBA8 2048×2048",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Download · b_f0.webp",
+    "Format": "komprimiert",
+    "Bytes": 1104954
+  },
+  {
+    "Name": "Einzelbild · b_f0.webp",
+    "Format": "RGBA8 2048×2048",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Download · b_f1.webp",
+    "Format": "komprimiert",
+    "Bytes": 2022688
+  },
+  {
+    "Name": "Einzelbild · b_f1.webp",
+    "Format": "RGBA8 2048×2048",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Download · b_f2.webp",
+    "Format": "komprimiert",
+    "Bytes": 2426358
+  },
+  {
+    "Name": "Einzelbild · b_f2.webp",
+    "Format": "RGBA8 2048×2048",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Download · b_f3.webp",
+    "Format": "komprimiert",
+    "Bytes": 2159208
+  },
+  {
+    "Name": "Einzelbild · b_f3.webp",
+    "Format": "RGBA8 2048×2048",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Download · b_f4.webp",
+    "Format": "komprimiert",
+    "Bytes": 1514990
+  },
+  {
+    "Name": "Einzelbild · b_f4.webp",
+    "Format": "RGBA8 2048×2048",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Download · b_f5.webp",
+    "Format": "komprimiert",
+    "Bytes": 1150620
+  },
+  {
+    "Name": "Einzelbild · b_f5.webp",
+    "Format": "RGBA8 2048×2048",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Download · b_f6.webp",
+    "Format": "komprimiert",
+    "Bytes": 887032
+  },
+  {
+    "Name": "Einzelbild · b_f6.webp",
+    "Format": "RGBA8 2048×2048",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Download · b_h0.webp",
+    "Format": "komprimiert",
+    "Bytes": 403852
+  },
+  {
+    "Name": "Einzelbild · b_h0.webp",
+    "Format": "RGBA8 2048×2048",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Download · b_h1.webp",
+    "Format": "komprimiert",
+    "Bytes": 1308318
+  },
+  {
+    "Name": "Einzelbild · b_h1.webp",
+    "Format": "RGBA8 2048×2048",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Download · b_h2.webp",
+    "Format": "komprimiert",
+    "Bytes": 2485672
+  },
+  {
+    "Name": "Einzelbild · b_h2.webp",
+    "Format": "RGBA8 2048×2048",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Download · b_h3.webp",
+    "Format": "komprimiert",
+    "Bytes": 2308710
+  },
+  {
+    "Name": "Einzelbild · b_h3.webp",
+    "Format": "RGBA8 2048×2048",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Download · b_h4.webp",
+    "Format": "komprimiert",
+    "Bytes": 2532158
+  },
+  {
+    "Name": "Einzelbild · b_h4.webp",
+    "Format": "RGBA8 2048×2048",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Download · b_h5.webp",
+    "Format": "komprimiert",
+    "Bytes": 2474534
+  },
+  {
+    "Name": "Einzelbild · b_h5.webp",
+    "Format": "RGBA8 2048×2048",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Download · b_h6.webp",
+    "Format": "komprimiert",
+    "Bytes": 1244622
+  },
+  {
+    "Name": "Einzelbild · b_h6.webp",
+    "Format": "RGBA8 2048×2048",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Download · b_haus.png",
+    "Format": "komprimiert",
+    "Bytes": 12552969
+  },
+  {
+    "Name": "Einzelbild · b_haus.png",
+    "Format": "RGBA8 1024×10182",
+    "Bytes": 41705472
+  },
+  {
+    "Name": "Download · b_ka.png",
+    "Format": "komprimiert",
+    "Bytes": 3654363
+  },
+  {
+    "Name": "Einzelbild · b_ka.png",
+    "Format": "RGBA8 2048×2048",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Download · b_kb.png",
+    "Format": "komprimiert",
+    "Bytes": 4560389
+  },
+  {
+    "Name": "Einzelbild · b_kb.png",
+    "Format": "RGBA8 2048×2048",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Download · b_kr.png",
+    "Format": "komprimiert",
+    "Bytes": 707817
+  },
+  {
+    "Name": "Einzelbild · b_kr.png",
+    "Format": "RGBA8 1024×324",
+    "Bytes": 1327104
+  },
+  {
+    "Name": "Download · b_ks.png",
+    "Format": "komprimiert",
+    "Bytes": 1085976
+  },
+  {
+    "Name": "Einzelbild · b_ks.png",
+    "Format": "RGBA8 2048×2048",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Download · b_kt.png",
+    "Format": "komprimiert",
+    "Bytes": 1777099
+  },
+  {
+    "Name": "Einzelbild · b_kt.png",
+    "Format": "RGBA8 2048×2048",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Download · b_ms.webp",
+    "Format": "komprimiert",
+    "Bytes": 330336
+  },
+  {
+    "Name": "Einzelbild · b_ms.webp",
+    "Format": "RGBA8 1536×4608",
+    "Bytes": 28311552
+  },
+  {
+    "Name": "Download · b_n0.webp",
+    "Format": "komprimiert",
+    "Bytes": 296882
+  },
+  {
+    "Name": "Einzelbild · b_n0.webp",
+    "Format": "RGBA8 2048×2048",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Download · b_n1.webp",
+    "Format": "komprimiert",
+    "Bytes": 237082
+  },
+  {
+    "Name": "Einzelbild · b_n1.webp",
+    "Format": "RGBA8 2048×2048",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Download · b_n2.webp",
+    "Format": "komprimiert",
+    "Bytes": 494614
+  },
+  {
+    "Name": "Einzelbild · b_n2.webp",
+    "Format": "RGBA8 2048×2048",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Download · bo.webp",
+    "Format": "komprimiert",
+    "Bytes": 491272
+  },
+  {
+    "Name": "Einzelbild · bo.webp",
+    "Format": "RGBA8 1024×1024",
+    "Bytes": 4194304
+  },
+  {
+    "Name": "Download · f0.webp",
+    "Format": "komprimiert",
+    "Bytes": 1223986
+  },
+  {
+    "Name": "Einzelbild · f0.webp",
+    "Format": "RGBA8 2048×2048",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Download · f1.webp",
+    "Format": "komprimiert",
+    "Bytes": 2138064
+  },
+  {
+    "Name": "Einzelbild · f1.webp",
+    "Format": "RGBA8 2048×2048",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Download · f2.webp",
+    "Format": "komprimiert",
+    "Bytes": 2014202
+  },
+  {
+    "Name": "Einzelbild · f2.webp",
+    "Format": "RGBA8 2048×2048",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Download · f3.webp",
+    "Format": "komprimiert",
+    "Bytes": 1704184
+  },
+  {
+    "Name": "Einzelbild · f3.webp",
+    "Format": "RGBA8 2048×2048",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Download · f4.webp",
+    "Format": "komprimiert",
+    "Bytes": 1146914
+  },
+  {
+    "Name": "Einzelbild · f4.webp",
+    "Format": "RGBA8 2048×2048",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Download · f5.webp",
+    "Format": "komprimiert",
+    "Bytes": 736014
+  },
+  {
+    "Name": "Einzelbild · f5.webp",
+    "Format": "RGBA8 2048×2048",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Download · f6.webp",
+    "Format": "komprimiert",
+    "Bytes": 689660
+  },
+  {
+    "Name": "Einzelbild · f6.webp",
+    "Format": "RGBA8 2048×2048",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Download · felskachel.webp",
+    "Format": "komprimiert",
+    "Bytes": 1922722
+  },
+  {
+    "Name": "Einzelbild · felskachel.webp",
+    "Format": "RGBA8 2048×4096",
+    "Bytes": 33554432
+  },
+  {
+    "Name": "Download · g3.png",
+    "Format": "komprimiert",
+    "Bytes": 883011
+  },
+  {
+    "Name": "Einzelbild · g3.png",
+    "Format": "RGBA8 1024×512",
+    "Bytes": 2097152
+  },
+  {
+    "Name": "Download · h0.webp",
+    "Format": "komprimiert",
+    "Bytes": 729188
+  },
+  {
+    "Name": "Einzelbild · h0.webp",
+    "Format": "RGBA8 2048×2048",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Download · h1.webp",
+    "Format": "komprimiert",
+    "Bytes": 1522296
+  },
+  {
+    "Name": "Einzelbild · h1.webp",
+    "Format": "RGBA8 2048×2048",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Download · h2.webp",
+    "Format": "komprimiert",
+    "Bytes": 1873974
+  },
+  {
+    "Name": "Einzelbild · h2.webp",
+    "Format": "RGBA8 2048×2048",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Download · h3.webp",
+    "Format": "komprimiert",
+    "Bytes": 2040194
+  },
+  {
+    "Name": "Einzelbild · h3.webp",
+    "Format": "RGBA8 2048×2048",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Download · h4.webp",
+    "Format": "komprimiert",
+    "Bytes": 2244062
+  },
+  {
+    "Name": "Einzelbild · h4.webp",
+    "Format": "RGBA8 2048×2048",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Download · h5.webp",
+    "Format": "komprimiert",
+    "Bytes": 1580764
+  },
+  {
+    "Name": "Einzelbild · h5.webp",
+    "Format": "RGBA8 2048×2048",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Download · h6.webp",
+    "Format": "komprimiert",
+    "Bytes": 1507360
+  },
+  {
+    "Name": "Einzelbild · h6.webp",
+    "Format": "RGBA8 2048×2048",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Download · haus.png",
+    "Format": "komprimiert",
+    "Bytes": 3177214
+  },
+  {
+    "Name": "Einzelbild · haus.png",
+    "Format": "RGBA8 1024×2622",
+    "Bytes": 10739712
+  },
+  {
+    "Name": "Download · ka.png",
+    "Format": "komprimiert",
+    "Bytes": 808412
+  },
+  {
+    "Name": "Einzelbild · ka.png",
+    "Format": "RGBA8 2048×2048",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Download · kb.png",
+    "Format": "komprimiert",
+    "Bytes": 1076024
+  },
+  {
+    "Name": "Einzelbild · kb.png",
+    "Format": "RGBA8 2048×2048",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Download · kr.png",
+    "Format": "komprimiert",
+    "Bytes": 2239943
+  },
+  {
+    "Name": "Einzelbild · kr.png",
+    "Format": "RGBA8 1024×1056",
+    "Bytes": 4325376
+  },
+  {
+    "Name": "Download · ks.png",
+    "Format": "komprimiert",
+    "Bytes": 652713
+  },
+  {
+    "Name": "Einzelbild · ks.png",
+    "Format": "RGBA8 2048×2048",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Download · kt.png",
+    "Format": "komprimiert",
+    "Bytes": 500972
+  },
+  {
+    "Name": "Einzelbild · kt.png",
+    "Format": "RGBA8 2048×2048",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Download · ms.webp",
+    "Format": "komprimiert",
+    "Bytes": 496546
+  },
+  {
+    "Name": "Einzelbild · ms.webp",
+    "Format": "RGBA8 1536×4608",
+    "Bytes": 28311552
+  },
+  {
+    "Name": "Download · n0.webp",
+    "Format": "komprimiert",
+    "Bytes": 706246
+  },
+  {
+    "Name": "Einzelbild · n0.webp",
+    "Format": "RGBA8 2048×2048",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Download · n1.webp",
+    "Format": "komprimiert",
+    "Bytes": 404662
+  },
+  {
+    "Name": "Einzelbild · n1.webp",
+    "Format": "RGBA8 2048×2048",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Download · n2.png",
+    "Format": "komprimiert",
+    "Bytes": 1326509
+  },
+  {
+    "Name": "Einzelbild · n2.png",
+    "Format": "RGBA8 1024×1024",
+    "Bytes": 4194304
+  },
+  {
+    "Name": "Download · n2.webp",
+    "Format": "komprimiert",
+    "Bytes": 773938
+  },
+  {
+    "Name": "Einzelbild · n2.webp",
+    "Format": "RGBA8 2048×2048",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Download · nb.webp",
+    "Format": "komprimiert",
+    "Bytes": 2254606
+  },
+  {
+    "Name": "Einzelbild · nb.webp",
+    "Format": "RGBA8 2048×1024",
+    "Bytes": 8388608
+  },
+  {
+    "Name": "Download · w2.png",
+    "Format": "komprimiert",
+    "Bytes": 278286
+  },
+  {
+    "Name": "Einzelbild · w2.png",
+    "Format": "RGBA8 1024×1024",
+    "Bytes": 4194304
+  },
+  {
+    "Name": "Download · w3.png",
+    "Format": "komprimiert",
+    "Bytes": 1071081
+  },
+  {
+    "Name": "Einzelbild · w3.png",
+    "Format": "RGBA8 2048×1024",
+    "Bytes": 8388608
+  },
+  {
+    "Name": "Download · we0.webp",
+    "Format": "komprimiert",
+    "Bytes": 776972
+  },
+  {
+    "Name": "Einzelbild · we0.webp",
+    "Format": "RGBA8 2048×2048",
+    "Bytes": 16777216
+  },
+  {
+    "Name": "Download · we1.webp",
+    "Format": "komprimiert",
+    "Bytes": 1100082
+  },
+  {
+    "Name": "Einzelbild · we1.webp",
+    "Format": "RGBA8 2560×2560",
+    "Bytes": 26214400
+  },
+  {
+    "Name": "Download · we2.webp",
+    "Format": "komprimiert",
+    "Bytes": 188534
+  },
+  {
+    "Name": "Einzelbild · we2.webp",
+    "Format": "RGBA8 2048×1024",
+    "Bytes": 8388608
+  },
+  {
+    "Name": "Download · wk.webp",
+    "Format": "komprimiert",
+    "Bytes": 155532
+  },
+  {
+    "Name": "Einzelbild · wk.webp",
+    "Format": "RGBA8 1024×512",
+    "Bytes": 2097152
+  },
+  {
+    "Name": "Soll klein · Z Paar",
+    "Format": "RGBA16F",
+    "Bytes": 1179648
+  },
+  {
+    "Name": "Soll klein · K Paar",
+    "Format": "RGBA16F",
+    "Bytes": 32768
+  },
+  {
+    "Name": "Soll klein · A",
+    "Format": "RGBA16F",
+    "Bytes": 147456
+  },
+  {
+    "Name": "Soll klein · V",
+    "Format": "R16F",
+    "Bytes": 576
+  },
+  {
+    "Name": "Soll klein · Wo",
+    "Format": "RGBA16F",
+    "Bytes": 16384
+  },
+  {
+    "Name": "Soll klein · Ww",
+    "Format": "R16F",
+    "Bytes": 4096
+  },
+  {
+    "Name": "Soll klein · WZ Paar",
+    "Format": "RGBA16F",
+    "Bytes": 294912
+  },
+  {
+    "Name": "Soll klein · HT",
+    "Format": "D32F",
+    "Bytes": 73728
+  },
+  {
+    "Name": "Soll klein · TR",
+    "Format": "RG32UI",
+    "Bytes": 147456
+  },
+  {
+    "Name": "Soll klein · Tiefe",
+    "Format": "D32F",
+    "Bytes": 73728
+  },
+  {
+    "Name": "Soll groß · Z Paar",
+    "Format": "RGBA16F",
+    "Bytes": 7372800
+  },
+  {
+    "Name": "Soll groß · K Paar",
+    "Format": "RGBA16F",
+    "Bytes": 204800
+  },
+  {
+    "Name": "Soll groß · A",
+    "Format": "RGBA16F",
+    "Bytes": 3686400
+  },
+  {
+    "Name": "Soll groß · V",
+    "Format": "R16F",
+    "Bytes": 14400
+  },
+  {
+    "Name": "Soll groß · Wo",
+    "Format": "RGBA16F",
+    "Bytes": 409600
+  },
+  {
+    "Name": "Soll groß · Ww",
+    "Format": "R16F",
+    "Bytes": 102400
+  },
+  {
+    "Name": "Soll groß · WZ Paar",
+    "Format": "RGBA16F",
+    "Bytes": 7372800
+  },
+  {
+    "Name": "Soll groß · HT",
+    "Format": "D32F",
+    "Bytes": 1843200
+  },
+  {
+    "Name": "Soll groß · TR",
+    "Format": "RG32UI",
+    "Bytes": 3686400
+  },
+  {
+    "Name": "Soll groß · Tiefe",
+    "Format": "D32F",
+    "Bytes": 1843200
+  },
+  {
+    "Name": "Varianten · Fels Bitmap",
+    "Format": "RGBA8",
+    "Bytes": 33554432
+  },
+  {
+    "Name": "Varianten · Fels Canvas",
+    "Format": "RGBA8",
+    "Bytes": 33554432
+  },
+  {
+    "Name": "Varianten · Fels Auslese",
+    "Format": "RGBA8",
+    "Bytes": 33554432
+  },
+  {
+    "Name": "Varianten · Fels 3D",
+    "Format": "Uint8",
+    "Bytes": 8388608
+  },
+  {
+    "Name": "Varianten · Sechs Warteslots Beispiel",
+    "Format": "6 × RGBA8 2048²",
+    "Bytes": 100663296
+  },
+  {
+    "Name": "Varianten · Kotor Haus Vorabkopie",
+    "Format": "RGBA8",
+    "Bytes": 10739712
+  },
+  {
+    "Name": "Varianten · Florenz Haus Bitmap",
+    "Format": "RGBA8",
+    "Bytes": 41705472
+  },
+  {
+    "Name": "Varianten · F H A Band",
+    "Format": "Y+UV und 2 × RGBA8",
+    "Bytes": 39845888
+  },
+  {
+    "Name": "Varianten · D24 mit Padding zusätzlich",
+    "Format": "8 Bits je Pixel",
+    "Bytes": 4194304
+  },
+  {
+    "Name": "Varianten · Soll Ausgabe",
+    "Format": "RGBA8",
+    "Bytes": 1843200
+  },
+  {
+    "Name": "Varianten · Soll Lesepuffer",
+    "Format": "RGBA8",
+    "Bytes": 1843200
+  },
+  {
+    "Name": "Varianten · Schwarz Lesepuffer",
+    "Format": "RGBA32F",
+    "Bytes": 139264
+  },
+  {
+    "Name": "Varianten · Zähler Lesepuffer",
+    "Format": "RGBA32F",
+    "Bytes": 131072
+  },
+  {
+    "Name": "Varianten · SE Flimmern",
+    "Format": "6 × Float32 × 64 × Höhe",
+    "Bytes": 1695744
+  },
+  {
+    "Name": "Varianten · P Flimmern",
+    "Format": "6 × Float32 × 64 × Höhe",
+    "Bytes": 3366912
+  }
+]
