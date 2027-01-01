@@ -204,6 +204,35 @@
       "pixel_cm": 25,
       "erfassung": "2023-04-17 bis 2023-10-08 gebietsweit",
       "true_ortho": null
+    },
+    "AGEA_MIND_EARTH": {
+      "typ": "luftbild",
+      "herausgeber": "AGEA (Originale), MindEarth (Mosaik)",
+      "produkt": "Italy aerial imagery AGEA, Zarr v3",
+      "beleg": "https://source.coop/mindearth/italy-aerial",
+      "ladeweg": "https://source.coop/mindearth/italy-aerial",
+      "lizenz": "CC BY 4.0",
+      "lizenzwortlaut": "This dataset is released under CC BY 4.0.",
+      "attribution": [
+        "AGEA",
+        "MindEarth"
+      ],
+      "effektiv_pixel_m_bereich_italien": [
+        0.4,
+        0.48
+      ],
+      "ziel_pixel_m": 0.42,
+      "aufnahmejahre": [
+        2022,
+        2023,
+        2024
+      ],
+      "ausgeschlossen": [
+        {
+          "region": "Basilikata",
+          "pixel_m_ca": 1.8
+        }
+      ]
     }
   },
   "lerngebiete": [
@@ -399,7 +428,7 @@
         11.2558,
         43.774
       ],
-      "luftbild": "AGEA22",
+      "luftbild": "AGEA_MIND_EARTH",
       "hoehen": "FI_DSM",
       "terrain": "FI_DTM",
       "merkmale": [
@@ -417,7 +446,8 @@
       },
       "flaeche_km2": 1,
       "mitten_crs": "EPSG:4326",
-      "status": "vorab festgelegt; Kacheln und Referenzgüte vor Inferenz abnehmen"
+      "status": "vorab festgelegt; Kacheln und Referenzgüte vor Inferenz abnehmen",
+      "luftbild_alternative_getrennter_vergleich": "AGEA22"
     },
     {
       "id": "firenze-novoli",
@@ -427,7 +457,7 @@
         11.222,
         43.796
       ],
-      "luftbild": "AGEA22",
+      "luftbild": "AGEA_MIND_EARTH",
       "hoehen": "FI_DSM",
       "terrain": "FI_DTM",
       "merkmale": [
@@ -445,7 +475,8 @@
       },
       "flaeche_km2": 1,
       "mitten_crs": "EPSG:4326",
-      "status": "vorab festgelegt; Kacheln und Referenzgüte vor Inferenz abnehmen"
+      "status": "vorab festgelegt; Kacheln und Referenzgüte vor Inferenz abnehmen",
+      "luftbild_alternative_getrennter_vergleich": "AGEA22"
     },
     {
       "id": "firenze-gavinana",
@@ -455,7 +486,7 @@
         11.2823,
         43.7566
       ],
-      "luftbild": "AGEA22",
+      "luftbild": "AGEA_MIND_EARTH",
       "hoehen": "FI_DSM",
       "terrain": "FI_DTM",
       "merkmale": [
@@ -473,7 +504,8 @@
       },
       "flaeche_km2": 1,
       "mitten_crs": "EPSG:4326",
-      "status": "vorab festgelegt; Kacheln und Referenzgüte vor Inferenz abnehmen"
+      "status": "vorab festgelegt; Kacheln und Referenzgüte vor Inferenz abnehmen",
+      "luftbild_alternative_getrennter_vergleich": "AGEA22"
     },
     {
       "id": "girona",
@@ -696,5 +728,17 @@
       "grund": "Gemeinsamer anonymer Bezug und ≤25 cm nicht bestätigt",
       "beleg": "https://geoportal.dgu.hr/cms/en/data-and-services/"
     }
-  ]
+  ],
+  "bildprotokoll": {
+    "hauptfall_pixel_m": 0.42,
+    "bereich_pixel_m_mosaik_italien": [
+      0.4,
+      0.48
+    ],
+    "feineres_material": "Flächenmittel auf Zielraster, vergleichbare JPEG-Güte",
+    "groeberes_material": "Effektive Schärfe separat prüfen. Ungeeignetes Material ausschließen.",
+    "optional_getrennter_vergleich_pixel_m": 0.2,
+    "sollwerte_unveraendert": true,
+    "beleg": "https://github.com/fuxinger/Albumist-Research/blob/dbce9c82322112f4f3eef6cdd8b45b7940886ad7/handoffs/claude-20270101-AUFGABE-43-FUER-CHATGPT.md#nachtrag-nach-der-gegenprobe-zu-teil-40-112027-gilt-vor-dem-text-oben-und-vor-dem-plan"
+  }
 }
