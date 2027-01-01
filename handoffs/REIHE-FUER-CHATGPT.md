@@ -15,7 +15,7 @@ Diese Datei und `GEMEINSAM.md` änderst du nicht. Du führst nichts zusammen, st
 
 ## Die Reihe
 
-Fuchs, 31.12., 07:48: „Aber maximal 5 aufgsben noch“, 08:51: „Ich gebe weitere 2 Aufgaben an chati frei“. Fertig sind 27, 28, 29, 31 und 25. 30 und 33 sind seit dem Mittag auch fertig. 17:28: „Und eine aufgsben kannst du Chati noch geben“. 18:43: „Soll chati machen“ (Teil 35). 19:44: „Soll er nochmal nach Verbesserungen im rechenprogram suchen?“ (Teil 36). 20:48: „Du kannst chatgpt nach dieser Aufgabe  noch 3 sinnvolle aufgsben geben“ (Teile 37, 38 und 39). Seit dem 1.1. sind 36, 37 und 38 zusammengeführt, 39 (#271) ist geliefert. 1.1., 19:27: „Ja“ (Teil 40). 19:44: „Sehr viel Limit frei bei Chati“ (Teile 41 bis 44). **Offen sind 40, 41, 42, 43 und 44, in dieser Reihenfolge, danach ist die Reihe zu Ende.** Teil 35 (#257) und Teil 34 (#258) sind seit dem 31.12. abends zusammengeführt. Teil 32 (Häuser) hat Claude gemacht. Neues kommt nur, wenn Fuchs es sagt.
+Fuchs, 31.12., 07:48: „Aber maximal 5 aufgsben noch“, 08:51: „Ich gebe weitere 2 Aufgaben an chati frei“. Fertig sind 27, 28, 29, 31 und 25. 30 und 33 sind seit dem Mittag auch fertig. 17:28: „Und eine aufgsben kannst du Chati noch geben“. 18:43: „Soll chati machen“ (Teil 35). 19:44: „Soll er nochmal nach Verbesserungen im rechenprogram suchen?“ (Teil 36). 20:48: „Du kannst chatgpt nach dieser Aufgabe  noch 3 sinnvolle aufgsben geben“ (Teile 37, 38 und 39). Seit dem 1.1. sind 36, 37 und 38 zusammengeführt, 39 (#271) ist geliefert. 1.1., 19:27: „Ja“ (Teil 40). 19:44: „Sehr viel Limit frei bei Chati“ (Teile 41 bis 44). 40 bis 44 sind geprüft und zusammengeführt. **Offen ist nur Teil 45, danach ist die Reihe zu Ende.** Teil 35 (#257) und Teil 34 (#258) sind seit dem 31.12. abends zusammengeführt. Teil 32 (Häuser) hat Claude gemacht. Neues kommt nur, wenn Fuchs es sagt.
 
 | Teil | Auftrag | Ablage | braucht einen Anhang |
 |---|---|---|---|
@@ -38,3 +38,4 @@ Fuchs, 31.12., 07:48: „Aber maximal 5 aufgsben noch“, 08:51: „Ich gebe wei
 | **42** | [Läuft der Film auf einem echten iPhone?](claude-20270101-AUFGABE-42-FUER-CHATGPT.md) | `handoffs/chatgpt-IPHONEFILM-1.md` und `.json` | nein, derselbe Zweig, `chatgpt/teil-42/` |
 | **43** | [Das Dachprogramm, erste Fassung](claude-20270101-AUFGABE-43-FUER-CHATGPT.md) | `handoffs/dachleser/` | nein |
 | **44** | [Die App-Korrekturen einbaufertig machen](claude-20270101-AUFGABE-44-FUER-CHATGPT.md) | `handoffs/app-fix/gesamt/` | nein |
+| **45** | [Echte Hecken aus echten Höhen](claude-20270101-AUFGABE-45-FUER-CHATGPT.md) | `handoffs/heckenleser/` | nein, privates Logs-Repo wie in Teil 41 |
