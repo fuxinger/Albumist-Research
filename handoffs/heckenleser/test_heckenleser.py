@@ -125,6 +125,53 @@ class Tests(unittest.TestCase):
         self.assertEqual(werte([], q)[2], 0)
         self.assertEqual(werte(q, [])[2], 0)
 
+    def test_verbund(self):
+        from gaerten import VERBUND
+        from messen import knoten
+        from shapely import LineString, Point
+
+        for f in VERBUND:
+            with self.subTest(fall=f):
+                d, g, a, r, t = garten(f, 6230 + 100 * FAELLE.index(f))
+                pred = lesen(d, g, a, r, y1=40)
+                echt, gemeldet, treffer, *_ = werte(t, pred)
+                self.assertGreater(treffer, 0.85 * echt)
+                self.assertGreater(treffer, 0.9 * gemeldet)
+                self.assertEqual(list(knoten(t, pred)[1:]), [0, 0])
+                if f == "Ring mit Tor":
+                    mitte = Point((t[0]["P"][0] + t[-1]["P"][-1]) / 2)
+                    self.assertGreater(
+                        min(mitte.distance(LineString(q["P"])) for q in pred), 0.5
+                    )
+
+    def test_anschluss(self):
+        from messen import knoten
+
+        def ecke(start):
+            return [
+                dict(P=np.array([[start, 0], [8, 0]])),
+                dict(P=np.array([[0, start], [0, 8]])),
+            ]
+
+        t = ecke(0)
+        np.testing.assert_array_equal(knoten(t, ecke(0.3)), [1, 0, 0])
+        np.testing.assert_array_equal(knoten(t, ecke(0.65)), [1, 0, 1])
+        np.testing.assert_array_equal(knoten(t, t[:1]), [1, 1, 0])
+
+    def test_kronenrand(self):
+        ergaenzt = 0
+        for j in range(6):
+            for ende in (False, True):
+                d, g, a, r, _ = garten("Baum", 1620 + j, endet=ende)
+                for img in (None, r):
+                    zusatz = any(
+                        q["sicher"] == 0.30 for q in lesen(d, g, a, img, y1=40)
+                    )
+                    if ende or img is None:
+                        self.assertFalse(zusatz)
+                    ergaenzt += zusatz
+        self.assertGreater(ergaenzt, 0)
+
 
 if __name__ == "__main__":
     cv.setNumThreads(1)
