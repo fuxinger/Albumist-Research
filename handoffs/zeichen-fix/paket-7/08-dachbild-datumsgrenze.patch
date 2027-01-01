@@ -25,10 +25,10 @@ index 409e4b7..bfbc44d 100644
              for y in range(ya, yb + 1):
 diff --git a/a231r/programm/regeln/test_dachbild_datumsgrenze.py b/a231r/programm/regeln/test_dachbild_datumsgrenze.py
 new file mode 100644
-index 0000000..a13f3a1
+index 0000000..2ad75eb
 --- /dev/null
 +++ b/a231r/programm/regeln/test_dachbild_datumsgrenze.py
-@@ -0,0 +1,61 @@
+@@ -0,0 +1,65 @@
 +"""Die Amtstafel für ein Motiv auf der Südhalbkugel trifft beide Seiten der Datumsgrenze."""
 +import io
 +import math
@@ -73,7 +73,11 @@ index 0000000..a13f3a1
 +        daten[kachel(lon, lat, 9)] = f.getvalue()
 +    assert {x for x, _ in daten} == {0, 511}
 +    lager = SimpleNamespace(offen=offen)
-+    with patch.dict(os.environ, DACHBILD=''), patch.dict(
++    # Kleine Parquet-Dateien aus dem Speicher ohne Hintergrund-Threads lesen.
++    def lesen(quelle):
++        return pq.ParquetFile(quelle).read(use_threads=False)
++
++    with patch.object(pq, 'read_table', lesen), patch.dict(os.environ, DACHBILD=''), patch.dict(
 +            sys.modules, gitter=SimpleNamespace(kachel=kachel), pflanzfelder=SimpleNamespace(_lager=lambda: lager)):
 +        p, art = dachbild.becken(ort, lambda x, y: np.zeros_like(x))
 +        vorher = list(aufrufe)

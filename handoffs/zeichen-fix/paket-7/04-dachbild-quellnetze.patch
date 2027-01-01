@@ -69,12 +69,13 @@ index d86ef38..409e4b7 100644
  
 diff --git a/a231r/programm/regeln/test_dachbild_streifen.py b/a231r/programm/regeln/test_dachbild_streifen.py
 new file mode 100644
-index 0000000..d47b2b1
+index 0000000..9fca588
 --- /dev/null
 +++ b/a231r/programm/regeln/test_dachbild_streifen.py
-@@ -0,0 +1,49 @@
+@@ -0,0 +1,55 @@
 +"""Über die Grenze zweier Vermessungsstreifen bleiben Dächer am richtigen Ort."""
 +import io
++import os
 +import sys
 +from types import SimpleNamespace
 +from unittest.mock import patch
@@ -108,7 +109,12 @@ index 0000000..d47b2b1
 +        return SimpleNamespace(transform=lambda x,y: (np.asarray(x) + verschiebung[neu] - verschiebung[alt], np.asarray(y)))
 +    pyproj = SimpleNamespace(Transformer=SimpleNamespace(from_crs=von_nach))
 +    W = SimpleNamespace(g={'T': SimpleNamespace(transform=lambda x,y,direction=None: (np.asarray(x), np.asarray(y)))}, nx=0., ny=0., op={})
-+    with patch.dict(sys.modules, gitter=gitter, pflanzfelder=pflanzfelder, pyproj=pyproj):
++    # Kleine Parquet-Dateien aus dem Speicher ohne Hintergrund-Threads lesen.
++    def lesen(quelle):
++        return pq.ParquetFile(quelle).read(use_threads=False)
++
++    with patch.object(pq, 'read_table', lesen), patch.dict(os.environ, DACHBILD=''), patch.dict(
++            sys.modules, gitter=gitter, pflanzfelder=pflanzfelder, pyproj=pyproj):
 +        t = dachbild.tafel('haeuser', W)
 +        m,u,v = dachbild.achsen(t, W)
 +        assert np.allclose(m, [[10.,0.],[20.,0.]]), m
