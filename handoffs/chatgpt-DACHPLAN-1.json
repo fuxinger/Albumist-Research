@@ -1,0 +1,700 @@
+{
+  "version": 1,
+  "stand": "2027-01-01",
+  "auftrag": "Teil 40",
+  "research_main": "a39c194e31028aee5d10acf5f2d053455f63e713",
+  "belegstatus": "Quellen- und Lizenzprüfung anhand veröffentlichter Metadaten. Keine Ortsdaten geladen und keine Modellläufe.",
+  "mittenreihenfolge": "Längengrad, Breitengrad",
+  "quellen": {
+    "FR_BD": {
+      "typ": "luftbild",
+      "herausgeber": "IGN",
+      "produkt": "BD ORTHO RGB",
+      "beleg": "https://geobretagne.fr/geonetwork/srv/api/records/IGNF_BD-ORTHO",
+      "ladeweg": "https://data.geopf.fr/telechargement/resource/BDORTHO",
+      "lizenz": "Licence Ouverte Etalab 2.0",
+      "lizenzwortlaut": "Licence Ouverte / Open License",
+      "lizenz_beleg": "https://www.ign.fr/appel-projets-ignfab-lidar/faq",
+      "pixel_cm": 20,
+      "erfassung": "Flugjahr und Monat je Paket/Flugmetadatum",
+      "true_ortho": false,
+      "geometrie_beleg": "https://geoservices.ign.fr/sites/default/files/2025-04/DC_BDORTHO_2-0.pdf#page=17",
+      "zugang": "öffentliches Ressourcenauswahlportal; kein Großpaket für die Probe laden",
+      "mb_km2_roh_rgb": 75
+    },
+    "FR_HD": {
+      "typ": "hoehen",
+      "herausgeber": "IGN",
+      "produkt": "LiDAR HD – klassifizierte Punktwolke",
+      "beleg": "https://www.data.gouv.fr/datasets/nuages-de-points-lidar-hd",
+      "ladeweg": "https://www.data.gouv.fr/datasets/nuages-de-points-lidar-hd",
+      "lizenz": "Licence Ouverte Etalab 2.0",
+      "lizenzwortlaut": "Licence Ouverte / Open Licence version 2.0",
+      "mindestens_impulse_m2": 10,
+      "einheit": "COPC/LAZ, 1-km²-Kachel",
+      "erfassung": "je Flugblock nachsehen",
+      "fertige_dachformen": false,
+      "groesse_mb_km2_roh_beispiel": "280 bei 10 Punkten/m² und 28 Bytes/Punkt; Impulse ≠ Punkte"
+    },
+    "CH_RGB": {
+      "typ": "luftbild",
+      "herausgeber": "swisstopo",
+      "produkt": "SWISSIMAGE 10 cm",
+      "beleg": "https://www.swisstopo.admin.ch/en/orthoimage-swissimage-10",
+      "ladeweg": "https://www.swisstopo.admin.ch/en/orthoimage-swissimage-10#download",
+      "lizenz": "swisstopo OGD mit Quellenangabe",
+      "lizenzwortlaut": "they may be enriched and processed and also used commercially",
+      "lizenz_beleg": "https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices",
+      "pixel_cm": 10,
+      "true_ortho_ab_flugjahr": 2026,
+      "zugang": "OGD-Download nach Ort und Jahr, Kachel 1 km²",
+      "mb_km2_2017_bis_2025_ca": 55,
+      "ausschluss": "RapidEye-Ersatzbilder und Musterdaten"
+    },
+    "CH_PTS": {
+      "typ": "hoehen",
+      "herausgeber": "swisstopo",
+      "produkt": "swissSURFACE3D",
+      "beleg": "https://www.swisstopo.admin.ch/en/height-model-swisssurface3d",
+      "ladeweg": "https://www.swisstopo.admin.ch/en/height-model-swisssurface3d#download",
+      "lizenz": "swisstopo OGD mit Quellenangabe",
+      "lizenzwortlaut": "they may be enriched and processed and also used commercially",
+      "lizenz_beleg": "https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices",
+      "mindestens_punkte_m2_erster_zyklus": 5,
+      "mindestens_punkte_m2_neuer_zyklus": 15,
+      "einheit": "1-km²-Kacheln, alt ZIP/LAS, neu COPC",
+      "fertige_dachformen": false,
+      "groesse_mb_km2_roh_beispiel": "140–420 bei 5–15 Punkten/m² und 28 Bytes/Punkt",
+      "ausschluss": "Musterdaten"
+    },
+    "BZ_RGB": {
+      "typ": "luftbild",
+      "herausgeber": "Autonome Provinz Bozen",
+      "produkt": "Ortofoto 2011 fondovalle",
+      "beleg": "https://data.civis.bz.it/dataset/ortofoto-2011-fondovalle",
+      "ladeweg": "https://data.civis.bz.it/dataset/ortofoto-2011-fondovalle",
+      "lizenz": "CC0 1.0",
+      "lizenzwortlaut": "Creative Commons CCZero",
+      "pixel_cm": 20,
+      "flugjahr": 2011,
+      "flugmonat": null,
+      "true_ortho": null,
+      "zugang": "angebotene offene Dienste; nativer Ausschnitt nicht geprüft",
+      "mb_km2_roh_rgb": 75
+    },
+    "BZ_Z": {
+      "typ": "hoehen",
+      "herausgeber": "Autonome Provinz Bozen",
+      "produkt": "DSM Siedlungen 0,5 m",
+      "beleg": "https://data.civis.bz.it/it/dataset/modello-digitale-della-superficie-dsm-05m/resource/34c3e79c-c3e7-443f-a016-274d96be9488",
+      "ladeweg": "https://data.civis.bz.it/it/dataset/modello-digitale-della-superficie-dsm-05m/resource/34c3e79c-c3e7-443f-a016-274d96be9488",
+      "lizenz": "CC0 1.0",
+      "lizenzwortlaut": "Creative Commons CC0 1.0 Universale",
+      "raster_m": 0.5,
+      "publikationsdatum": "2013-11-30",
+      "flugjahr": null,
+      "flugmonat": null,
+      "einheit": "numerisches WCS, kein WMS-Vorschaubild",
+      "fertige_dachformen": false,
+      "mb_km2_float32": 16
+    },
+    "LY_RGB": {
+      "typ": "luftbild",
+      "herausgeber": "Métropole de Lyon",
+      "produkt": "Orthophotographie 2023",
+      "beleg": "https://www.data.gouv.fr/datasets/orthophotographie-2023-de-la-metropole-de-lyon",
+      "ladeweg": "https://data.grandlyon.com/portail/fr/jeux-de-donnees/dalles-d-orthophotographie-2023-de-la-metropole-de-lyon/info",
+      "lizenz": "Licence Ouverte Etalab 2.0",
+      "lizenzwortlaut": "Licence Ouverte / Open Licence version 2.0",
+      "pixel_cm": 5,
+      "erfassung_zentrum": "2023-07 bis 2023-08",
+      "true_ortho": null,
+      "einheit": "COG, JPEG Q=50; Fenster lesen",
+      "mb_km2_roh_rgb": 1200
+    },
+    "LY_PTS": {
+      "typ": "hoehen",
+      "herausgeber": "Métropole de Lyon",
+      "produkt": "Nuage de points LiDAR 2023",
+      "beleg": "https://data.grandlyon.com/portail/fr/datasets/nuage-de-points-lidar-2023-de-la-metropole-de-lyon",
+      "ladeweg": "https://data.grandlyon.com/share/datasets/nuage-de-points-lidar-2023-de-la-metropole-de-lyon",
+      "lizenz": "Licence Ouverte Etalab 2.0",
+      "lizenzwortlaut": "Pas de restriction d'accès public. Licence Ouverte.",
+      "mittlere_punkte_m2": 30,
+      "flugjahr": 2023,
+      "flugmonat": null,
+      "fertige_dachformen": false,
+      "groesse_mb_km2_roh_beispiel": "840 bei 30 Punkten/m² und 28 Bytes/Punkt",
+      "zellweg": "Öffentlicher Katalog; konkrete LAS/LAZ-Datei noch nicht abgerufen"
+    },
+    "AGEA22": {
+      "typ": "luftbild",
+      "herausgeber": "AGEA",
+      "produkt": "Original-Ortofoto AgEA 2022",
+      "beleg": "https://geodati.gov.it/geoportal-catalog/rest/metadata/item/agea%3AOI%3ADATEVOLO%3Am001%2B-%2B%2B-%2B2026-09-25%2B12%3A42%3A55/html",
+      "ladeweg": "https://geoportale.agea.gov.it/",
+      "lizenz": "CC BY 4.0",
+      "lizenzwortlaut": "Altri vincoli: http://publications.europa.eu/resource/authority/licence/CC_BY_4_0",
+      "pixel_cm": 20,
+      "flugjahr": 2022,
+      "flugmonat": null,
+      "true_ortho": null,
+      "zugang": "Original: geführte Auswahl; Adressangabe für Zustellung dokumentiert",
+      "mb_km2_roh_rgb": 75
+    },
+    "FI_DSM": {
+      "typ": "hoehen",
+      "herausgeber": "Comune di Firenze",
+      "produkt": "DSM LiDAR 2023",
+      "beleg": "https://www.dati.gov.it/node/view-dataset/dataset?id=ec59265a-b10a-42b9-80ed-253eb6cb5322",
+      "ladeweg": "https://dati.toscana.it/dataset/dsm-lidar-2023",
+      "lizenz": "CC BY 4.0",
+      "lizenzwortlaut": "Creative Commons Attribuzione 4.0 Internazionale",
+      "flugdatum": "2023-06-27",
+      "raster_m": null,
+      "einheit": "MDS ASCII; WMS nur Vorschau, Zellgröße aus ASCII-Kopf prüfen",
+      "fertige_dachformen": false
+    },
+    "FI_DTM": {
+      "typ": "terrain",
+      "herausgeber": "Comune di Firenze",
+      "produkt": "DTM LiDAR 2023",
+      "beleg": "https://www.dati.toscana.it/dataset/dtm-lidar-2023",
+      "ladeweg": "https://www.dati.toscana.it/dataset/dtm-lidar-2023",
+      "lizenz": "CC BY 4.0",
+      "lizenzwortlaut": "Creative Commons Attribuzione 4.0 Internazionale",
+      "flugdatum": "2023-06-27",
+      "raster_m": null,
+      "einheit": "MDT ASCII; Datum und Raster vor Gebrauch gegen DSM prüfen"
+    },
+    "CAT_L": {
+      "typ": "hoehen",
+      "herausgeber": "Institut Cartogràfic i Geològic de Catalunya",
+      "produkt": "LiDAR Territorial, dritte Abdeckung",
+      "beleg": "https://www.icgc.cat/es/Geoinformacion-y-mapas/Datos-y-productos/Elevaciones/Elevaciones-territorial/LiDAR-Territorial",
+      "ladeweg": "https://visors.icgc.cat/appdownloads/",
+      "lizenz": "CC BY 4.0",
+      "lizenzwortlaut": "Reconocimiento 4.0 Internacional de Creative Commons",
+      "erfassung": "2021–2023 je Blatt",
+      "mindestens_punkte_m2": 8,
+      "fertige_dachformen": false,
+      "einheit": "1 km × 1 km, klassifizierte Punktwolke"
+    },
+    "CAT_RGB": {
+      "typ": "luftbild",
+      "herausgeber": "Institut Cartogràfic i Geològic de Catalunya",
+      "produkt": "Simultanes 15-cm-Orthobild, dritte LiDAR-Abdeckung",
+      "beleg": "https://www.icgc.cat/es/Geoinformacion-y-mapas/Datos-y-productos/Elevaciones/Elevaciones-territorial/LiDAR-Territorial",
+      "ladeweg": "https://visors.icgc.cat/appdownloads/",
+      "lizenz": "CC BY 4.0",
+      "lizenzwortlaut": "Reconocimiento 4.0 Internacional de Creative Commons",
+      "pixel_cm": 15,
+      "erfassung": "gleichzeitig mit CAT_L",
+      "true_ortho": null,
+      "zugang": "15-cm-Produkt im Katalog prüfen. Reservierte Alternative CAT_RGB25."
+    },
+    "CAT_RGB25": {
+      "typ": "luftbild",
+      "herausgeber": "Institut Cartogràfic i Geològic de Catalunya",
+      "produkt": "Ortofoto Territorial RGB 2023",
+      "beleg": "https://catalegs.ide.cat/geonetwork/geonetwork/api/records/ortofoto-25cm-v4r0-color-2023",
+      "ladeweg": "https://www.icgc.cat/es/Geoinformacion-y-mapas/Datos-y-productos/Imagen/Ortofoto-Territorial",
+      "lizenz": "CC BY 4.0",
+      "lizenzwortlaut": "Creative Commons Attribution 4.0 International",
+      "pixel_cm": 25,
+      "erfassung": "2023-04-17 bis 2023-10-08 gebietsweit",
+      "true_ortho": null
+    }
+  },
+  "lerngebiete": [
+    {
+      "rang": 1,
+      "gebiet": "Alpes-Maritimes",
+      "status": "Katalog belegt, Paar je Kachel prüfen",
+      "orte": [
+        {
+          "id": "nice",
+          "name": "Nice, Altstadt",
+          "region": "FR-06",
+          "mitte_lon_lat": [
+            7.276,
+            43.698
+          ],
+          "luftbild": "FR_BD",
+          "hoehen": "FR_HD"
+        },
+        {
+          "id": "menton",
+          "name": "Menton, Altstadt",
+          "region": "FR-06",
+          "mitte_lon_lat": [
+            7.505,
+            43.776
+          ],
+          "luftbild": "FR_BD",
+          "hoehen": "FR_HD"
+        }
+      ],
+      "quelle_flug": "https://www.crige-paca.org/thematiques_idgeo/imagerie-et-occupation-du-sol/",
+      "flug_rgb": "26.06.–20.07.2023",
+      "flug_z": null,
+      "jahresabstand": null,
+      "kriterium": "enge Ziegelaltstadt mit Höhenwechsel"
+    },
+    {
+      "rang": 2,
+      "gebiet": "Var",
+      "status": "Katalog belegt, Paar je Kachel prüfen",
+      "orte": [
+        {
+          "id": "hyeres",
+          "name": "Hyères, Altstadt",
+          "region": "FR-83",
+          "mitte_lon_lat": [
+            6.128,
+            43.121
+          ],
+          "luftbild": "FR_BD",
+          "hoehen": "FR_HD"
+        }
+      ],
+      "quelle_flug": "https://www.crige-paca.org/thematiques_idgeo/imagerie-et-occupation-du-sol/",
+      "flug_rgb": "27.06.–13.07.2023",
+      "flug_z": null,
+      "jahresabstand": null,
+      "kriterium": "sonnige Ziegeldächer, dicht und kleinteilig"
+    },
+    {
+      "rang": 3,
+      "gebiet": "Korsika",
+      "status": "Paar und Flugzeiten noch nicht geprüft",
+      "orte": [
+        {
+          "id": "bastia",
+          "name": "Bastia, Terra Vecchia",
+          "region": "FR-2B",
+          "mitte_lon_lat": [
+            9.45,
+            42.697
+          ],
+          "luftbild": "FR_BD",
+          "hoehen": "FR_HD"
+        },
+        {
+          "id": "ajaccio",
+          "name": "Ajaccio, Altstadt",
+          "region": "FR-2A",
+          "mitte_lon_lat": [
+            8.739,
+            41.917
+          ],
+          "luftbild": "FR_BD",
+          "hoehen": "FR_HD"
+        }
+      ],
+      "quelle_flug": "https://macarte.ign.fr/carte/59e0c2cf64808e861e24744d2bdb527e/Diffusion-BDORTHO",
+      "flug_rgb": null,
+      "flug_z": null,
+      "jahresabstand": null,
+      "kriterium": "Küstenaltstadt, Ziegel, geneigtes Gelände"
+    },
+    {
+      "rang": 4,
+      "gebiet": "Tessin",
+      "status": "Katalog belegt, Paar und Aktualität je Kachel prüfen",
+      "orte": [
+        {
+          "id": "locarno",
+          "name": "Locarno, Altstadt",
+          "region": "CH-TI",
+          "mitte_lon_lat": [
+            8.793,
+            46.169
+          ],
+          "luftbild": "CH_RGB",
+          "hoehen": "CH_PTS"
+        },
+        {
+          "id": "bellinzona",
+          "name": "Bellinzona, Zentrum",
+          "region": "CH-TI",
+          "mitte_lon_lat": [
+            9.023,
+            46.192
+          ],
+          "luftbild": "CH_RGB",
+          "hoehen": "CH_PTS"
+        }
+      ],
+      "quelle_flug": "https://www.swisstopo.admin.ch/it/orthoimmagini-swissimage-update-20240814",
+      "flug_rgb": "Locarno 2024; Bellinzona und Monate nicht geprüft",
+      "flug_z": null,
+      "jahresabstand": null,
+      "kriterium": "Ziegel, Innenhöfe und Alpenrand"
+    },
+    {
+      "rang": 5,
+      "gebiet": "Südtirol",
+      "status": "Zugang und Flugdatum des DSM vor Nutzung prüfen",
+      "orte": [
+        {
+          "id": "bozen",
+          "name": "Bozen, Altstadt",
+          "region": "IT-BZ",
+          "mitte_lon_lat": [
+            11.356,
+            46.499
+          ],
+          "luftbild": "BZ_RGB",
+          "hoehen": "BZ_Z"
+        },
+        {
+          "id": "meran",
+          "name": "Meran, Zentrum",
+          "region": "IT-BZ",
+          "mitte_lon_lat": [
+            11.165,
+            46.671
+          ],
+          "luftbild": "BZ_RGB",
+          "hoehen": "BZ_Z"
+        }
+      ],
+      "quelle_flug": "https://data.civis.bz.it/dataset/ortofoto-2011-fondovalle",
+      "flug_rgb": "2011, Monat nicht geprüft",
+      "flug_z": null,
+      "jahresabstand": null,
+      "kriterium": "italienischer Kontrollschnitt im Alpenraum; alte, gleichzeitige Paare nur nach Nachweis"
+    },
+    {
+      "rang": 6,
+      "gebiet": "Métropole de Lyon",
+      "status": "Beide Produkte 2023 im amtlichen Katalog; Kachelprüfung offen",
+      "orte": [
+        {
+          "id": "lyon",
+          "name": "Lyon, Vieux Lyon",
+          "region": "FR-69",
+          "mitte_lon_lat": [
+            4.826,
+            45.761
+          ],
+          "luftbild": "LY_RGB",
+          "hoehen": "LY_PTS"
+        }
+      ],
+      "quelle_flug": "https://www.data.gouv.fr/datasets/orthophotographie-2023-de-la-metropole-de-lyon",
+      "flug_rgb": "Juli–August 2023, Kerngebiet",
+      "flug_z": "2023, Monat nicht geprüft",
+      "jahresabstand": 0,
+      "kriterium": "Ziegel, Gassen und Innenhöfe; anderes Stadtklima als Küstenitalien"
+    }
+  ],
+  "prueforte": [
+    {
+      "id": "firenze-centro",
+      "name": "Firenze, San Lorenzo und Centro",
+      "region": "IT-Toscana",
+      "mitte_lon_lat": [
+        11.2558,
+        43.774
+      ],
+      "luftbild": "AGEA22",
+      "hoehen": "FI_DSM",
+      "terrain": "FI_DTM",
+      "merkmale": [
+        "enge Gassen",
+        "angrenzende historische Dächer"
+      ],
+      "soll": {
+        "flach_geneigt_richtig_pct": 82,
+        "dachform_richtig_pct": 53,
+        "firstachse_15_grad_pct": 64,
+        "firsthoehe_1_m_pct": 57,
+        "traufhoehe_1_m_pct": 55,
+        "dachflaeche_unter_1_m_pct": 50,
+        "neigung_5_grad_pct": 60
+      },
+      "flaeche_km2": 1,
+      "mitten_crs": "EPSG:4326",
+      "status": "vorab festgelegt; Kacheln und Referenzgüte vor Inferenz abnehmen"
+    },
+    {
+      "id": "firenze-novoli",
+      "name": "Firenze, Novoli",
+      "region": "IT-Toscana",
+      "mitte_lon_lat": [
+        11.222,
+        43.796
+      ],
+      "luftbild": "AGEA22",
+      "hoehen": "FI_DSM",
+      "terrain": "FI_DTM",
+      "merkmale": [
+        "Mischgebiet",
+        "neuere Bebauung"
+      ],
+      "soll": {
+        "flach_geneigt_richtig_pct": 85,
+        "dachform_richtig_pct": 58,
+        "firstachse_15_grad_pct": 66,
+        "firsthoehe_1_m_pct": 61,
+        "traufhoehe_1_m_pct": 60,
+        "dachflaeche_unter_1_m_pct": 55,
+        "neigung_5_grad_pct": 65
+      },
+      "flaeche_km2": 1,
+      "mitten_crs": "EPSG:4326",
+      "status": "vorab festgelegt; Kacheln und Referenzgüte vor Inferenz abnehmen"
+    },
+    {
+      "id": "firenze-gavinana",
+      "name": "Firenze, Gavinana",
+      "region": "IT-Toscana",
+      "mitte_lon_lat": [
+        11.2823,
+        43.7566
+      ],
+      "luftbild": "AGEA22",
+      "hoehen": "FI_DSM",
+      "terrain": "FI_DTM",
+      "merkmale": [
+        "Wohnquartier",
+        "einzelne und verbundene Bauten"
+      ],
+      "soll": {
+        "flach_geneigt_richtig_pct": 84,
+        "dachform_richtig_pct": 58,
+        "firstachse_15_grad_pct": 68,
+        "firsthoehe_1_m_pct": 61,
+        "traufhoehe_1_m_pct": 59,
+        "dachflaeche_unter_1_m_pct": 55,
+        "neigung_5_grad_pct": 65
+      },
+      "flaeche_km2": 1,
+      "mitten_crs": "EPSG:4326",
+      "status": "vorab festgelegt; Kacheln und Referenzgüte vor Inferenz abnehmen"
+    },
+    {
+      "id": "girona",
+      "name": "Girona, Barri Vell",
+      "region": "ES-Katalonien",
+      "mitte_lon_lat": [
+        2.8269,
+        41.9869
+      ],
+      "luftbild": "CAT_RGB",
+      "hoehen": "CAT_L",
+      "luftbild_alternative": "CAT_RGB25",
+      "merkmale": [
+        "mittelalterliche Gassen",
+        "Hanglage"
+      ],
+      "soll": {
+        "flach_geneigt_richtig_pct": 82,
+        "dachform_richtig_pct": 53,
+        "firstachse_15_grad_pct": 64,
+        "firsthoehe_1_m_pct": 57,
+        "traufhoehe_1_m_pct": 55,
+        "dachflaeche_unter_1_m_pct": 50,
+        "neigung_5_grad_pct": 60
+      },
+      "flaeche_km2": 1,
+      "mitten_crs": "EPSG:4326",
+      "status": "vorab festgelegt; Kacheln und Referenzgüte vor Inferenz abnehmen"
+    },
+    {
+      "id": "poblenou",
+      "name": "Barcelona, Poblenou",
+      "region": "ES-Katalonien",
+      "mitte_lon_lat": [
+        2.2037,
+        41.4007
+      ],
+      "luftbild": "CAT_RGB",
+      "hoehen": "CAT_L",
+      "luftbild_alternative": "CAT_RGB25",
+      "merkmale": [
+        "Küste",
+        "Flachdach-Stratum vorhersageblind sichern"
+      ],
+      "soll": {
+        "flach_geneigt_richtig_pct": 86,
+        "dachform_richtig_pct": 60,
+        "firstachse_15_grad_pct": 65,
+        "firsthoehe_1_m_pct": 58,
+        "traufhoehe_1_m_pct": 57,
+        "dachflaeche_unter_1_m_pct": 54,
+        "neigung_5_grad_pct": 63
+      },
+      "flaeche_km2": 1,
+      "mitten_crs": "EPSG:4326",
+      "status": "vorab festgelegt; Kacheln und Referenzgüte vor Inferenz abnehmen"
+    },
+    {
+      "id": "marseille",
+      "name": "Marseille, Le Panier",
+      "region": "FR-13",
+      "mitte_lon_lat": [
+        5.368,
+        43.2986
+      ],
+      "luftbild": "FR_BD",
+      "hoehen": "FR_HD",
+      "merkmale": [
+        "dichte Küstenaltstadt"
+      ],
+      "soll": {
+        "flach_geneigt_richtig_pct": 82,
+        "dachform_richtig_pct": 54,
+        "firstachse_15_grad_pct": 65,
+        "firsthoehe_1_m_pct": 58,
+        "traufhoehe_1_m_pct": 56,
+        "dachflaeche_unter_1_m_pct": 51,
+        "neigung_5_grad_pct": 60
+      },
+      "flaeche_km2": 1,
+      "mitten_crs": "EPSG:4326",
+      "status": "vorab festgelegt; Kacheln und Referenzgüte vor Inferenz abnehmen"
+    },
+    {
+      "id": "montpellier",
+      "name": "Montpellier, Mosson / La Paillade",
+      "region": "FR-34",
+      "mitte_lon_lat": [
+        3.8194,
+        43.6314
+      ],
+      "luftbild": "FR_BD",
+      "hoehen": "FR_HD",
+      "merkmale": [
+        "Wohnungsbau seit den 1960ern"
+      ],
+      "soll": {
+        "flach_geneigt_richtig_pct": 86,
+        "dachform_richtig_pct": 60,
+        "firstachse_15_grad_pct": 65,
+        "firsthoehe_1_m_pct": 57,
+        "traufhoehe_1_m_pct": 56,
+        "dachflaeche_unter_1_m_pct": 53,
+        "neigung_5_grad_pct": 62
+      },
+      "flaeche_km2": 1,
+      "mitten_crs": "EPSG:4326",
+      "status": "vorab festgelegt; Kacheln und Referenzgüte vor Inferenz abnehmen"
+    },
+    {
+      "id": "zuerich",
+      "name": "Zürich, Altstetten",
+      "region": "CH-ZH",
+      "mitte_lon_lat": [
+        8.487,
+        47.387
+      ],
+      "luftbild": "CH_RGB",
+      "hoehen": "CH_PTS",
+      "merkmale": [
+        "geografischer Transfer",
+        "gemischte Dachtypen"
+      ],
+      "soll": {
+        "flach_geneigt_richtig_pct": 85,
+        "dachform_richtig_pct": 58,
+        "firstachse_15_grad_pct": 68,
+        "firsthoehe_1_m_pct": 60,
+        "traufhoehe_1_m_pct": 59,
+        "dachflaeche_unter_1_m_pct": 55,
+        "neigung_5_grad_pct": 65
+      },
+      "flaeche_km2": 1,
+      "mitten_crs": "EPSG:4326",
+      "status": "vorab festgelegt; Kacheln und Referenzgüte vor Inferenz abnehmen"
+    }
+  ],
+  "metriken": [
+    "flach_geneigt_richtig_pct",
+    "dachform_richtig_pct",
+    "firstachse_15_grad_pct",
+    "firsthoehe_1_m_pct",
+    "traufhoehe_1_m_pct",
+    "dachflaeche_unter_1_m_pct",
+    "neigung_5_grad_pct"
+  ],
+  "begruendung_quellen": {
+    "klasse": "https://isprs-archives.copernicus.org/articles/XLIII-B3-2021/55/2021/isprs-archives-XLIII-B3-2021-55-2021.pdf",
+    "richtung_und_neigung": "https://arxiv.org/html/2605.26370v1",
+    "hoehe_und_flaeche": "https://www.mdpi.com/2072-4292/11/19/2219"
+  },
+  "sperrgebiete_training": [
+    "IT-Toscana",
+    "ES-Katalonien",
+    "FR-13",
+    "FR-34",
+    "CH-ZH"
+  ],
+  "tor": {
+    "min_referenzhaeuser_je_feld": 100,
+    "min_geltungsfaelle_zusatzmetrik_je_feld": 30,
+    "min_uebernahmeabdeckung_je_feld_pct": 50,
+    "max_lokaler_verlust_gegen_baseline_pp": 3,
+    "intervall": 0.95,
+    "max_trainingsbudget_gpu_stunden": 30,
+    "globaler_abbruch": [
+      "Konflikt bei Rechten oder Train/Test-Trennung",
+      "Keine Verbesserung der Gesamtfläche <1 m im gepaarten Vergleich",
+      "Weniger als sechs der acht vorab festgelegten Felder referenzfähig",
+      "Kein merkmalweiser Nutzen bei ausreichender Abdeckung"
+    ],
+    "falls_unzureichend": "Aktuelles Dach beibehalten. Nur unabhängig bestandene Merkmale einzeln übernehmen, wenn die Geometrie konsistent bleibt.",
+    "pflicht_strata": [
+      "historische enge Altstadt",
+      "Küstenfeld mit Flachdach-Stratum",
+      "Wohnungsbau seit den 1960ern",
+      "Toskana",
+      "Katalonien"
+    ],
+    "vorbedingung": "Alle Pflicht-Strata vor Inferenz belegen. Ungeklärte Flugzeit, numerische Referenz, Rechtslage oder Bezug sperren die jeweilige Kachel."
+  },
+  "offene_alternativen": [
+    {
+      "gebiet": "Slowenische Küste",
+      "orte": [
+        {
+          "name": "Koper",
+          "mitte_lon_lat": [
+            13.727,
+            45.548
+          ]
+        },
+        {
+          "name": "Piran",
+          "mitte_lon_lat": [
+            13.568,
+            45.529
+          ]
+        }
+      ],
+      "freigabe": false,
+      "grund": "DOF025-Vollzugang ohne Anmeldung nicht bestätigt",
+      "luftbild": "https://podatki.gov.si/dataset/ortofoto",
+      "hoehen": "https://www.gov.si/novice/2026-06-03-lidarski-podatki-za-celotno-slovenijo-dostopni-v-pregledovalniku-3d-podatkov/",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "https://www.e-prostor.gov.si/en/access-to-geodetic-data/"
+    },
+    {
+      "gebiet": "Kroatische Küste",
+      "orte": [
+        {
+          "name": "Rovinj",
+          "mitte_lon_lat": [
+            13.636,
+            45.083
+          ]
+        }
+      ],
+      "freigabe": false,
+      "grund": "Gemeinsamer anonymer Bezug und ≤25 cm nicht bestätigt",
+      "beleg": "https://geoportal.dgu.hr/cms/en/data-and-services/"
+    }
+  ]
+}
