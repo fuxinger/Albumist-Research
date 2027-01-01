@@ -1,0 +1,124 @@
+diff --git a/a231r/programm/regeln/dachbild.py b/a231r/programm/regeln/dachbild.py
+index d86ef38..409e4b7 100644
+--- a/a231r/programm/regeln/dachbild.py
++++ b/a231r/programm/regeln/dachbild.py
+@@ -41,6 +41,13 @@ def tafel(was, W=None):
+                 if was + '.parquet' in namen:
+                     t = pq.read_table(io.BytesIO(z.read(was + '.parquet')))
+-                    mx, my = pyproj.Transformer.from_crs(4326, int(t.schema.metadata[b'epsg']), always_xy=True).transform(np.mean(lon), np.mean(lat))
+-                    teile.append(t.filter(pa.array(np.hypot(t['ost'].to_numpy() - mx, t['nord'].to_numpy() - my) < WEIT * 1.1)))
++                    epsg = (t.schema.metadata or {}).get(b'epsg')
++                    if epsg is None:
++                        print('Dachbild: Tafel ohne Koordinatennetz übersprungen', flush=True)
++                        continue
++                    epsg = int(epsg)
++                    mx, my = pyproj.Transformer.from_crs(4326, epsg, always_xy=True).transform(np.mean(lon), np.mean(lat))
++                    nah = t.filter(pa.array(np.hypot(t['ost'].to_numpy() - mx, t['nord'].to_numpy() - my) < WEIT * 1.1))
++                    # concat_tables übernimmt nur eine Schema-Metadatenkarte.
++                    teile.append(nah.append_column('_epsg', pa.array(np.full(nah.num_rows, epsg, np.int32))))
+         W._dachbild[was] = pa.concat_tables(teile) if teile else None
+     return W._dachbild[was]
+@@ -101,4 +108,20 @@ def gedaempft(c):
+ 
+ 
++def _quellnetze(t):
++    if '_epsg' in t.schema.names:
++        return t['_epsg'].to_numpy()
++    return np.full(t.num_rows, int((t.schema.metadata or {}).get(b'epsg', b'25832')))
++
++
++def _ortkoordinaten(x, y, netze, W):
++    import pyproj
++    p = np.empty((len(x), 2), float)
++    for epsg in np.unique(netze):
++        k = netze == epsg
++        hin = pyproj.Transformer.from_crs(int(epsg), 4326, always_xy=True)
++        p[k] = np.column_stack(W.g['T'].transform(*hin.transform(x[k], y[k])))
++    return p - (W.nx, W.ny)
++
++
+ def nach_ort(G, d, W, frei=None):
+     """Dachfarbe d je Umriss G aus der freien Karte, wo ein gemessenes Haus darin steht. Die amtlichen Dachformen reichen nur ein paar Kilometer um die Halte der Filme, die Farben ganz Bayern: Dachau hatte ohne das
+@@ -110,9 +133,7 @@ def nach_ort(G, d, W, frei=None):
+     if c is None:
+         return d, 0
+-    import pyproj
+-    hin = pyproj.Transformer.from_crs(int((t.schema.metadata or {}).get(b'epsg', b'25832')), 4326, always_xy=True)
+-    x, y = W.g['T'].transform(*hin.transform(t['ost'].to_numpy(), t['nord'].to_numpy()))
+     k = np.flatnonzero(lesbar(t))
+-    p = shapely.points(np.asarray(x)[k] - W.nx, np.asarray(y)[k] - W.ny)
++    xy = _ortkoordinaten(t['ost'].to_numpy()[k], t['nord'].to_numpy()[k], _quellnetze(t)[k], W)
++    p = shapely.points(xy)
+     i, j = shapely.STRtree(G).query(p, predicate='intersects')
+     m, A = t['dach_m2'].to_numpy().astype(float)[k[i]], shapely.area(G)[j]
+@@ -129,12 +150,11 @@ def nach_ort(G, d, W, frei=None):
+ def achsen(t, W):
+     """Mitte, halbe lange und halbe breite Achse der Rechtecke der Tafel im Netz des Orts: Es darf ein anderer Streifen sein als der des Amts, dann dreht sich alles um bis zu 5 Grad."""
+-    import pyproj
+     s = {k: np.array(t[k].to_pylist(), float) for k in ('ost', 'nord', 'lang_m', 'breit_m', 'winkel')}
+     w = np.radians(s['winkel'])
+     m = np.c_[s['ost'], s['nord']]
+     u, v = np.c_[np.cos(w), -np.sin(w)] * s['lang_m'][:, None] / 2, np.c_[np.sin(w), np.cos(w)] * s['breit_m'][:, None] / 2
+-    hin = pyproj.Transformer.from_crs(int((t.schema.metadata or {}).get(b'epsg', b'25832')), 4326, always_xy=True)
+-    x, y = W.g['T'].transform(*hin.transform(*np.concatenate([m, m + u, m + v]).T))
+-    a, b, c = np.split(np.c_[x, y] - (W.nx, W.ny), 3)
++    x, y = np.concatenate([m, m + u, m + v]).T
++    xy = _ortkoordinaten(x, y, np.tile(_quellnetze(t), 3), W)
++    a, b, c = np.split(xy, 3)
+     return a, b - a, c - a
+ 
+diff --git a/a231r/programm/regeln/test_dachbild_streifen.py b/a231r/programm/regeln/test_dachbild_streifen.py
+new file mode 100644
+index 0000000..d47b2b1
+--- /dev/null
++++ b/a231r/programm/regeln/test_dachbild_streifen.py
+@@ -0,0 +1,49 @@
++"""Über die Grenze zweier Vermessungsstreifen bleiben Dächer am richtigen Ort."""
++import io
++import sys
++from types import SimpleNamespace
++from unittest.mock import patch
++
++import numpy as np
++import pyarrow as pa
++import pyarrow.parquet as pq
++import shapely
++
++import dachbild
++
++
++def test_zwei_quellnetze():
++    def tabelle(epsg, ost, rot):
++        t = pa.table(dict(ost=[ost], nord=[0.], lang_m=[4.], breit_m=[2.], winkel=[0.],
++                          dach_m2=[30.], rot=[rot], gruen=[110], blau=[80],
++                          punkte=[400], verdeckt=[0.]))
++        return t.replace_schema_metadata({b'epsg': str(epsg).encode()})
++
++    def ablage(t):
++        aus = io.BytesIO()
++        pq.write_table(t, aus)
++        return SimpleNamespace(read=lambda name: aus.getvalue())
++
++    a, b = ablage(tabelle(25832, 1010., 160)), ablage(tabelle(25833, 2020., 130))
++    L = SimpleNamespace(offen=lambda art, x, y: (None, (a, b)[x], {'haeuser.parquet'}))
++    gitter = SimpleNamespace(kachel=lambda lon, lat, stufe: (int(lon > 0), 0))
++    pflanzfelder = SimpleNamespace(_lager=lambda: L)
++    verschiebung = {4326: 0., 25832: 1000., 25833: 2000.}
++    def von_nach(alt, neu, always_xy):
++        return SimpleNamespace(transform=lambda x,y: (np.asarray(x) + verschiebung[neu] - verschiebung[alt], np.asarray(y)))
++    pyproj = SimpleNamespace(Transformer=SimpleNamespace(from_crs=von_nach))
++    W = SimpleNamespace(g={'T': SimpleNamespace(transform=lambda x,y,direction=None: (np.asarray(x), np.asarray(y)))}, nx=0., ny=0., op={})
++    with patch.dict(sys.modules, gitter=gitter, pflanzfelder=pflanzfelder, pyproj=pyproj):
++        t = dachbild.tafel('haeuser', W)
++        m,u,v = dachbild.achsen(t, W)
++        assert np.allclose(m, [[10.,0.],[20.,0.]]), m
++        assert np.allclose(u, [[2.,0.],[2.,0.]]) and np.allclose(v, [[0.,1.],[0.,1.]])
++        G = [shapely.box(7.,-3.,13.,3.),shapely.box(17.,-3.,23.,3.)]
++        farben = np.array([[.4,.2,.1],[.3,.15,.07]])
++        with patch.object(dachbild,'ton',return_value=farben):
++            erhalten,zahl = dachbild.nach_ort(G, np.zeros((2,3)), W)
++        assert zahl == 2 and np.allclose(erhalten, farben)
++
++
++if __name__ == '__main__':
++    test_zwei_quellnetze()
