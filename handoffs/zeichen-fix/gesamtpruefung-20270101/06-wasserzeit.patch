@@ -1,0 +1,72 @@
+diff --git a/a231r/programm/regeln/filmen.py b/a231r/programm/regeln/filmen.py
+index ab492a0..66bd54e 100644
+--- a/a231r/programm/regeln/filmen.py
++++ b/a231r/programm/regeln/filmen.py
+@@ -293,6 +293,9 @@ def film(W, kamera, dauer, ordner, breite=1320, hoehe=2868, nw=50, fps=30, jedes
+             gew = np.zeros(faecher, np.float32)
+             for j in nachbarn:
+                 gew[roh(j)] = math.exp(-.5 * ((j - i) / (.62 * fenster)) ** 2)
++            # roh(j) kann die Uhr auf ein Nachbarbild gestellt haben.
++            # Tiefe und direkte Nachrechnung gehoeren zum Zielbild.
++            W.w.zeit = 0. if getattr(W, 'stillstand', False) else i / fps
+             k = kamera_K.strahl(K_(i / fps))
+             c = i // jedes % faecher if i in nachbarn else -1
+             t0 = time.time()
+diff --git a/a231r/programm/regeln/test_wasserzeit.py b/a231r/programm/regeln/test_wasserzeit.py
+new file mode 100644
+index 0000000..e793f74
+--- /dev/null
++++ b/a231r/programm/regeln/test_wasserzeit.py
+@@ -0,0 +1,52 @@
++"""Direkt nachgerechnete Bildstellen gehoeren zur Zeit des gezeigten Bilds."""
++import concurrent.futures as cf
++import math
++from pathlib import Path
++from tempfile import TemporaryDirectory
++import time
++from types import SimpleNamespace as NS
++
++import numpy as np
++import kamera_K
++from test_baumfreie_fahrt import lade
++
++
++def zeiten(still):
++    roh, tief = [], []
++    def rechne(welt, k, b, h, spp, nl, nw, saat):
++        roh.append((saat - 1, welt.w.zeit))
++        return None, None
++    def tiefe(welt, k, b, h):
++        tief.append(welt.w.zeit)
++    def schreiben(name, daten, optionen):
++        Path(name).touch()
++        return True
++
++    # Ein verdeckter Punkt in 4 x 4 loest die direkte Nachrechnung aus.
++    loch = np.zeros((4, 4), bool)
++    loch[0, 0] = True
++    cv = NS(imwrite=schreiben, IMWRITE_JPEG_QUALITY=1, IMWRITE_JPEG_SAMPLING_FACTOR=2,
++            IMWRITE_JPEG_SAMPLING_FACTOR_444=3)
++    schnell = NS(stauchen=lambda *a: a[-1].fill(1), nah=lambda x: x,
++                 mischen=lambda *a: (np.ones((4, 4, 4)), 1, loch), entwickeln=lambda x, *a: x)
++    regeln = NS(look=lambda w: None, dunstkurve=lambda *a, **k: None)
++    f = lade('filmen.py', 'film', '_kamera', 'versetzt', cf=cf, math=math, time=time,
++             Path=Path, kamera_K=kamera_K, regeln=regeln, LOCH=.003, cv2=cv, tiefe=tiefe,
++             filmschnell=schnell, rechne=rechne)
++    with TemporaryDirectory() as d:
++        f.film(NS(w=NS(), stillstand=still), lambda t: kamera_K.aus_winkeln([0., 0., 0.], 0., 0., 0., 1.),
++               1., d, 4, 4, von=9, bis=10, verschluss=0, licht=([0.], np.ones((1, 3)), [1.], [1.]))
++    return roh, tief
++
++
++def test_wasserzeit():
++    for still in (False, True):
++        roh, tief = zeiten(still)
++        print('Bildnummer und Zeit zum Zeichnen, Tiefe', roh, tief)
++        assert roh[-1][0] == 9
++        assert all(t == (0. if still else i / 30.) for i, t in roh)
++        assert tief == [0. if still else 9 / 30.]
++
++
++if __name__ == '__main__':
++    test_wasserzeit()

@@ -1,0 +1,62 @@
+diff --git a/a231r/programm/regeln/ort.py b/a231r/programm/regeln/ort.py
+index 62f02e0..20e5d65 100644
+--- a/a231r/programm/regeln/ort.py
++++ b/a231r/programm/regeln/ort.py
+@@ -401,5 +401,9 @@ def vorbereiten(name, lat, lon, neu=False):
+     if p.exists() and not neu:
+         m = json.loads(p.read_text())
+-        if m.get('genannt') == [lat, lon] and (HEIM / name / 'angaben.json').exists():
++        # Die Farben liegen bereits mit Gras und Laub des alten Reisetags vor.
++        # Bei Datumswechsel aus den Zutaten neu aufbauen, nicht zweimal faerben.
++        stand = p.with_name('bergschatten.json')
++        if (m.get('genannt') == [lat, lon] and p.with_name('angaben.json').exists()
++                and stand.exists() and json.loads(stand.read_text()).get('tag') == str(bergschatten.reisetag(regeln.Ort(name)))):
+             if 'aussicht' not in m or 'breite' not in m:
+                 m['aussicht'] = m.get('aussicht') or uhr('Aussichtspunkte', aussicht.um, m)
+diff --git a/a231r/programm/regeln/test_ort_reisetag.py b/a231r/programm/regeln/test_ort_reisetag.py
+new file mode 100644
+index 0000000..ff5fc0a
+--- /dev/null
++++ b/a231r/programm/regeln/test_ort_reisetag.py
+@@ -0,0 +1,41 @@
++"""--zeit aendert auch bei unveraendertem Ortsnamen die Bodenfarben."""
++import datetime as dt
++import json
++from pathlib import Path
++from tempfile import TemporaryDirectory
++from types import SimpleNamespace as NS
++from test_kuestenmessung import lade
++
++
++def test_reisetag():
++    with TemporaryDirectory() as d:
++        heim = Path(d)
++        p = heim / 'ort'
++        p.mkdir()
++        ort = NS(D=p, aufnahme=dt.datetime(2026, 6, 1))
++        m = dict(genannt=[31.,-8.], aussicht=[], breite=80)
++        (p / 'angaben.json').write_text('{}')
++        (p / 'motiv.json').write_text(json.dumps(m))
++        a = p / 'bergschatten.json'
++        a.write_text(json.dumps(dict(tag='2026-01-15')))
++        neu = []
++        def holen(name, lat, lon, L, neu=False):
++            assert neu
++        def nach(name):
++            neu.append(str(b.reisetag(ort)))
++            a.write_text(json.dumps(dict(tag=neu[-1])))
++        b = lade('bergschatten.py', 'reisetag', dt=dt, json=json, TAG=None)
++        r = NS(Ort=lambda name: ort, motiv=lambda *args: {}, ringmitte=lambda m: (31.,-8.), bergbreite=lambda *args: 80)
++        z = lade('ort.py', 'vorbereiten', HEIM=heim, json=json, bergschatten=b, regeln=r,
++                 zutaten=NS(Vorrat=object, holen=holen), aussicht=NS(um=lambda m: []),
++                 uhr=lambda name, fn, *a, **k: fn(*a, **k),
++                 luftbild_dazu=lambda *args: None, nachbessern=nach)
++        for tag in ('2026-01-15','2026-07-15','2026-07-15',None,None):
++            b.reisetag.__globals__['TAG'] = b.TAG = dt.date.fromisoformat(tag) if tag else None
++            z.vorbereiten('ort',31.,-8.)
++        print('Tage mit neuem Boden', neu)
++        assert neu == ['2026-07-15', '2026-06-01']
++
++
++if __name__ == '__main__':
++    test_reisetag()

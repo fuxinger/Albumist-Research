@@ -1,0 +1,117 @@
+diff --git a/a231r/programm/reise/ganzer_film.py b/a231r/programm/reise/ganzer_film.py
+index 2620f2b..c649e1b 100644
+--- a/a231r/programm/reise/ganzer_film.py
++++ b/a231r/programm/reise/ganzer_film.py
+@@ -188,6 +188,10 @@ class Film:
+         import stempel
+         bilder = [s.D / x for x in ('film.json', 'film.npz', 'sonne.json', 'faden.json', 'schnitte.json')] + [H / s.w2 / 'motiv.json', *(s.D / 'fertig').glob('*'), *stempel.programme(H)]
+         stempel.frisch(s.D / 'teile', stempel.stand(bilder, s.breite), ('teil-*.mp4', 'roh-*.mp4', 'arbeit-*', f'{s.k}-ganz.mp4'))
++        # Der Helfer darf keine Bilder des alten Stands lesen, waehrend
++        # der Zeichner noch startet. Gleicher Stempel wie in zeichnen_reise.py.
++        roh = [s.D / x for x in ('film.json', 'film.npz', 'sonne.json')] + [H / s.w2 / 'motiv.json', *stempel.programme(H)]
++        stempel.frisch(s.D / 'gross_film', stempel.stand(roh, s.breite, False), ('*.jpg', 'tief/*.png'))
+         with (s.D / 'faden.txt').open('a') as f:
+             neben = subprocess.Popen(['nice', '-n', '19', PY, '-P', str(H / 'reise/nebenher.py'), *(str(s.D / x) for x in ('faden.json', 'gross_film', 'teile', 'schnitte.json')), '2'], stdout=f, stderr=f)
+             try:
+@@ -238,9 +242,23 @@ class Film:
+ 
+     def alles(s, bis=None, neu=None):
+         M, ganz = s.karte(), time.time()
++        fotostand = None
+         for n in SCHRITTE:
+             ein, aus = M[n]
+             da = all(p.exists() for p in aus) and min(p.stat().st_mtime for p in aus) >= max(p.stat().st_mtime for p in ein)
++            if n in ('blick', 'bilder'):
++                import stempel
++                if fotostand is None:
++                    fotos = [s.D / 'fertig' / w['datei'] for w in s.wahl]
++                    for p in fotos:
++                        if not p.is_file():
++                            raise SystemExit(f'ANGEHALTEN: Foto fehlt: {p.name}')
++                    fotostand = stempel.stand(fotos)
++                nachweis = s.D / ('blick.fotos' if n == 'blick' else 'bilder.fertig')
++                eingang = fotostand if n == 'blick' else f'{fotostand} {s.breite}'
++                da = da and nachweis.is_file() and nachweis.read_text() == eingang
++            if n == 'schnitte' and da:
++                da = lies(s.D / 'faden.json').get('breite') == s.breite
+             test = {'tempo': 'bahn', 'probe': 'probe'}.get(n)
+             if test:
+                 beleg = s.D / (test + '.gruen')
+@@ -254,9 +272,11 @@ class Film:
+                 print(f'{n} …', flush=True)
+                 if test:
+                     beleg.unlink(missing_ok=True)
++                if n in ('blick', 'bilder'):
++                    nachweis.unlink(missing_ok=True)
+                 getattr(s, n)()
+-                if n == 'bilder':
+-                    (s.D / 'bilder.fertig').write_text('ja')
++                if n in ('blick', 'bilder'):
++                    nachweis.write_text(eingang)
+                 fehlt = [str(p) for p in aus if not p.exists()]
+                 if fehlt:
+                     raise SystemExit(f'ANGEHALTEN: {n} hat {fehlt} nicht geschrieben')
+diff --git a/a231r/programm/reise/test_filmeingaben.py b/a231r/programm/reise/test_filmeingaben.py
+new file mode 100644
+index 0000000..8d6ad1c
+--- /dev/null
++++ b/a231r/programm/reise/test_filmeingaben.py
+@@ -0,0 +1,58 @@
++"""Film.alles muss nach Fototausch und Breitenwechsel die richtigen Schritte starten."""
++import os
++from pathlib import Path
++from tempfile import TemporaryDirectory
++from unittest.mock import patch
++
++import ganzer_film as film
++
++
++def test_eingaben():
++    schritte = ['blick', 'schnitte', 'bilder']
++    with TemporaryDirectory() as d, patch.object(film, 'SCHRITTE', schritte), patch.object(film, 'H', Path(d)):
++        D = Path(d)
++        film.schreib(D / 'wahl.json', [dict(datei='a.jpg')])
++        (D / 'fertig').mkdir()
++        foto = D / 'fertig/a.jpg'
++        foto.write_bytes(b'alt')
++        f = film.Film(D, 'Test', 1320)
++        for n in schritte:
++            for p in f.karte()[n][0]:
++                p.parent.mkdir(parents=True, exist_ok=True)
++                p.touch()
++                os.utime(p, (1, 1))
++        aufrufe = []
++
++        def rechne(n):
++            def lauf():
++                aufrufe.append(n)
++                for ziel in f.karte()[n][1]:
++                    film.schreib(ziel, dict(breite=f.breite))
++                if n == 'bilder':
++                    (D / 'export').write_bytes(foto.read_bytes())
++            return lauf
++
++        for n in schritte:
++            setattr(f, n, rechne(n))
++        def starte():
++            aufrufe.clear()
++            f.alles()
++            return list(aufrufe)
++        assert starte() == schritte
++        assert starte() == []
++        zeit = foto.stat().st_mtime_ns
++        foto.write_bytes(b'neu')
++        os.utime(foto, ns=(zeit, zeit))
++        tausch = starte()
++        export = (D / 'export').read_bytes()
++        f.breite = 660
++        breite = starte()
++        print('Tausch, Breite', tausch, breite, export)
++        assert 'blick' in tausch and 'bilder' in tausch and export == b'neu'
++        assert 'schnitte' in breite and 'bilder' in breite
++        assert film.lies(D / 'faden.json')['breite'] == 660
++        assert starte() == []
++
++
++if __name__ == '__main__':
++    test_eingaben()

@@ -1,0 +1,77 @@
+diff --git a/a231r/programm/regeln/test_osm_unvollstaendig.py b/a231r/programm/regeln/test_osm_unvollstaendig.py
+new file mode 100644
+index 0000000..1ed4817
+--- /dev/null
++++ b/a231r/programm/regeln/test_osm_unvollstaendig.py
+@@ -0,0 +1,43 @@
++"""Ein fehlendes OSM-Archiv ist kein Beleg fuer unbebautes Land."""
++import math
++from pathlib import Path
++from tempfile import TemporaryDirectory
++from types import SimpleNamespace as NS
++from unittest.mock import patch
++import zipfile
++import numpy as np
++from test_kuestenmessung import lade
++
++
++def test_fehlende_karte():
++    # Mitte der Stufe-9-Kachel. Der gesamte 5200-m-Pruefkreis liegt darin.
++    x, y = 247, 208
++    lon = (x + .5) / 512 * 360 - 180
++    lat = math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * (y + .5) / 512))))
++    g = NS(kachel=lambda *_: (x, y))
++    z = lade('zutaten.py', 'Vorrat', Lager=object, gitter=g, zipfile=zipfile)
++    p = lade('pruefung.py', 'gegend_fehlt', 'Bericht', math=math)
++    with TemporaryDirectory() as d, patch.dict('sys.modules', shapely=NS()):
++        pfad = Path(d) / 'osm.zip'
++        with zipfile.ZipFile(pfad, 'w'):
++            pass
++        for da in (True, False):
++            v = object.__new__(z.Vorrat)
++            v._osm, v.fehlt = {}, set()
++            v.datei = lambda art, i, j: pfad if da else None
++            try:
++                assert v.tabelle('gebaeude', (lon-.01,lat-.01,lon+.01,lat+.01)) is None
++                anteil = p.gegend_fehlt(lat, lon, list(v.fehlt))
++                b = p.Bericht(Path(d))
++                b.dazu('gegend_fehlt', anteil, .02, 'Pruefkreis')
++                print('OSM vorhanden, Fehlanteil und Rot', da, anteil, b.rot)
++                assert anteil == int(not da)
++                assert bool(b.rot) == (not da)
++            finally:
++                for f in v._osm.values():
++                    if f is not None:
++                        f.close()
++
++
++if __name__ == '__main__':
++    test_fehlende_karte()
+diff --git a/a231r/programm/regeln/zutaten.py b/a231r/programm/regeln/zutaten.py
+index 2be36b6..3a2c256 100644
+--- a/a231r/programm/regeln/zutaten.py
++++ b/a231r/programm/regeln/zutaten.py
+@@ -301,5 +301,9 @@ class Vorrat(Lager):
+                     self._osm[x, y] = zipfile.ZipFile(p) if p else None
+                 z = self._osm[x, y]
+-                if z is None or f'{ebene}.parquet' not in z.namelist():
++                if z is None:
++                    # Ein fehlender Vektorblock laesst ganze Strassenzuege verschwinden.
++                    self.fehlt.add((x % 512, y))
++                    continue
++                if f'{ebene}.parquet' not in z.namelist():
+                     continue
+                 b = z.read(f'{ebene}.parquet')
+@@ -622,5 +626,4 @@ def holen(name, lat, lon, L=None, neu=False):
+     for gl, r in zip(RINGE, fertig):
+         ang['aus_der_ferne'][f'{gl:.0f} m'], ang['luecken'][f'{gl:.0f} m'] = r.result()
+-    ang['fehlende_bloecke'] = sorted(map(list, L.fehlt))
+     ang['luecken']['nah'], ang['zahl'] = nah.result(), tab.result()
+     ex.shutdown()
+@@ -640,4 +643,6 @@ def holen(name, lat, lon, L=None, neu=False):
+             ang['amtliche_daecher'] = q
+             sag('Amtliche Daecher', q)
++    # Auch Tabellen, Nahbereich und Baeume muessen fertig sein.
++    ang['fehlende_bloecke'] = sorted(map(list, L.fehlt))
+     ang['sekunden'] = round(time.time() - t0, 1)
+     import hausmass

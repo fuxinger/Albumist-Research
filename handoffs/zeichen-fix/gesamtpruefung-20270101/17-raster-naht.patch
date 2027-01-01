@@ -1,0 +1,55 @@
+diff --git a/a231r/programm/regeln/test_vorrat_datumsgrenze.py b/a231r/programm/regeln/test_vorrat_datumsgrenze.py
+new file mode 100644
+index 0000000..b21b5a5
+--- /dev/null
++++ b/a231r/programm/regeln/test_vorrat_datumsgrenze.py
+@@ -0,0 +1,33 @@
++"""Am 180. Grad wechselt nur die Kacheladresse, nicht die Lage im Zielfeld."""
++from types import SimpleNamespace as NS
++import numpy as np
++from test_kuestenmessung import lade
++
++
++def test_naht():
++    n = 2 ** 13
++    zeile = 4096
++    def block(x, y):
++        # Die beiden geoeffneten Archive haben ihre ueblichen globalen Namen.
++        spalte = (x % 512) * 16
++        dateien = {f'hoehewelle/13/{i}/{zeile}.j2k': i for i in range(spalte, spalte+16)}
++        return None, NS(read=dateien.__getitem__), set(dateien)
++    def lesen(i):
++        return np.full((512, 512), 20. if i == 0 else 10.), np.ones((512, 512)), 0
++    class Lager:
++        def _kachel(self, art, z, x, y):
++            return x, y
++    z = lade('zutaten.py', 'Vorrat', Lager=Lager, dicht=NS(RAND=0, hoehe_kachel=lesen))
++    v = object.__new__(z.Vorrat)
++    v._merken, v._block = [], block
++    for start in (n*512 - 2, -2):
++        a = v._hoehe(start, zeile*512, 4, 2)
++        print('Start', start, a[0])
++        np.testing.assert_equal(a, [[10.,10.,20.,20.]] * 2)
++    for stufe in (13, 14):
++        for x in (-1, 0, 5, 2 ** stufe):
++            assert v._kachel('farbe', stufe, x, zeile) == (x % 2 ** stufe, zeile)
++
++
++if __name__ == '__main__':
++    test_naht()
+diff --git a/a231r/programm/regeln/zutaten.py b/a231r/programm/regeln/zutaten.py
+index 2be36b6..2a81296 100644
+--- a/a231r/programm/regeln/zutaten.py
++++ b/a231r/programm/regeln/zutaten.py
+@@ -191,6 +191,11 @@ class Vorrat(Lager):
+         self._merken.append((x - n, x + n, y - n, y + n))
+ 
++    def _kachel(self, art, z, x, y):
++        # Das Feld rechnet ueber die Naht hinaus, die Dateinamen beginnen bei null.
++        return super()._kachel(art, z, x % (2 ** z), y)
++
+     def _hoehenkachel(self, kx, ky):
+         """(gewichtete Hoehen, Gewichte, Rand) einer Kachel der Stufe 13 oder None."""
++        kx %= 2 ** 13
+         _, zf, namen = self._block(kx >> 4, ky >> 4)
+         if f'hoehewelle/13/{kx}/{ky}.j2k' in namen:
