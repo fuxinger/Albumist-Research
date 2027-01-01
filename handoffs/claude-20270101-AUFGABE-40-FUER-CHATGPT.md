@@ -48,4 +48,4 @@ Sag auch offen, was ein einzelnes Foto von oben nicht verrät. Reicht der Schatt
 - `handoffs/chatgpt-DACHPLAN-1.json`: Lernorte und Prüforte mit Mitte, Quellen, Lizenz, Sollwerten.
 - Jede Tatsache mit Link und wörtlichem Satz. Was du nicht gelesen hast, heißt „nicht geprüft“, nie „ja“.
 
-Das Repo ist öffentlich: keine privaten Orte, keine Namen, keine Schlüssel. Du lädst keine großen Daten und startest keine Läufe. Eine Runde, ein Pull Request, die erste Fassung bitte früh auf deinen Zweig (`[skip ci]`). Danach ist die Reihe zu Ende.
+Das Repo ist öffentlich: keine privaten Orte, keine Namen, keine Schlüssel. Du lädst keine großen Daten und startest keine Läufe. Eine Runde, ein Pull Request, die erste Fassung bitte früh auf deinen Zweig (`[skip ci]`). Danach sofort Teil 41 (neu seit 19:50).
