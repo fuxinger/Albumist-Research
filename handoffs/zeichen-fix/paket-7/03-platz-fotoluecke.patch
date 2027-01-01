@@ -48,18 +48,21 @@ index d5416e0..c0430b7 100644
      return zahl
 diff --git a/a231r/programm/regeln/test_platzbild_fotoluecke.py b/a231r/programm/regeln/test_platzbild_fotoluecke.py
 new file mode 100644
-index 0000000..7fb949b
+index 0000000..5a30f10
 --- /dev/null
 +++ b/a231r/programm/regeln/test_platzbild_fotoluecke.py
-@@ -0,0 +1,34 @@
+@@ -0,0 +1,40 @@
 +"""Nur belegte Fotopixel können die Platzzeichnung ersetzen."""
 +import sys
++from inspect import signature
++from pathlib import Path
 +from types import SimpleNamespace
 +from unittest.mock import patch
 +
 +import numpy as np
 +from shapely import box
 +
++sys.path.append(str(Path(__file__).resolve().parents[1] / "welt"))
 +import platzbild
 +
 +
@@ -76,7 +79,10 @@ index 0000000..7fb949b
 +    fein = SimpleNamespace(linear=lambda p: p.astype(np.float32)/255.)
 +    baum = SimpleNamespace(umrisse=lambda *args: np.zeros((n, n), bool))
 +    with patch.dict(sys.modules, feinbild=fein, fotobaum=baum):
-+        assert platzbild.setzen(W, o, bild, v, a, 0., n*g, g, da) == 1
++        # Auf dem alten Stand das alte Argumentformat benutzen. Der Test
++        # soll am falschen Pflaster scheitern, nicht am Aufruf.
++        maske = {'da': da} if 'da' in signature(platzbild.setzen).parameters else {}
++        assert platzbild.setzen(W, o, bild, v, a, 0., n*g, g, **maske) == 1
 +    assert a[130, 70] > .8
 +    assert ((W.ak[130,70] >> 8) & 255) == 9
 +    assert not a[:, 130:].any()
