@@ -1,0 +1,129 @@
+diff --git a/Sources/AlbumistCore/Geo/GeoMath.swift b/Sources/AlbumistCore/Geo/GeoMath.swift
+index 90dfc23..2847eec 100644
+--- a/Sources/AlbumistCore/Geo/GeoMath.swift
++++ b/Sources/AlbumistCore/Geo/GeoMath.swift
+@@ -3,6 +3,16 @@ import Foundation
+ public enum GeoMath {
+     public static let earthRadiusMeters = 6_371_008.8
+ 
++    /// The two central observations have equal weight. Choosing the larger one privileges the east.
++    /// Callers supply a non-empty sample. Avoid inventing a point near Greenwich across the date line.
++    static func coordinateMedian(_ points: [GeoCoordinate]) -> GeoCoordinate {
++        let lower = (points.count - 1) / 2, upper = points.count / 2
++        let lat = points.map(\.latitude).sorted(), lon = points.map(\.longitude).sorted()
++        let middle = (lon[lower] + lon[upper]) / 2
++        let longitude = lon[upper] - lon[lower] > 180 ? middle + (middle < 0 ? 180.0 : -180.0) : middle
++        return GeoCoordinate(latitude: (lat[lower] + lat[upper]) / 2, longitude: longitude)
++    }
++
+     /// Great-circle distance in metres (haversine).
+     public static func distance(_ a: GeoCoordinate, _ b: GeoCoordinate) -> Double {
+         let lat1 = a.latitude * .pi / 180
+diff --git a/Sources/AlbumistCore/Places/HomeCandidates.swift b/Sources/AlbumistCore/Places/HomeCandidates.swift
+index 587f55b..e45d7ee 100644
+--- a/Sources/AlbumistCore/Places/HomeCandidates.swift
++++ b/Sources/AlbumistCore/Places/HomeCandidates.swift
+@@ -108,12 +108,10 @@ public enum HomeCandidates {
+             cells[Cell(lat: Int((c.latitude * 10).rounded(.down)), lon: Int((c.longitude * 10).rounded(.down))), default: []].append(c)
+         }
+         let busiest = cells.max { a, b in (a.value.count, b.key.lat, b.key.lon) < (b.value.count, a.key.lat, a.key.lon) }!.value
+-        let anchor = GeoCoordinate(latitude: busiest.map(\.latitude).sorted()[busiest.count / 2],
+-                                   longitude: busiest.map(\.longitude).sorted()[busiest.count / 2])
++        let anchor = GeoMath.coordinateMedian(busiest)
+         let near = coordinates.filter { GeoMath.distance($0, anchor) <= RecurringPlaceAnswers.matchRadiusMeters }
+         // The median, not the mean: a few photos at the edge of a large town do not move it.
+-        return GeoCoordinate(latitude: near.map(\.latitude).sorted()[near.count / 2],
+-                             longitude: near.map(\.longitude).sorted()[near.count / 2])
++        return GeoMath.coordinateMedian(near)
+     }
+ 
+     /// The candidates whose town, region or country contains `query` (case, accents and "ß"
+diff --git a/Sources/AlbumistCore/Proposals/ProposalEngine.swift b/Sources/AlbumistCore/Proposals/ProposalEngine.swift
+index 398141f..2849ec1 100644
+--- a/Sources/AlbumistCore/Proposals/ProposalEngine.swift
++++ b/Sources/AlbumistCore/Proposals/ProposalEngine.swift
+@@ -648,9 +648,8 @@ public struct ProposalEngine: Sendable {
+             }
+             for (day, items) in byDay.sorted(by: { $0.key < $1.key }) {
+                 // The median, not the mean: the drive there does not move the spot.
+-                let lat = items.map(\.1.latitude).sorted()[items.count / 2]
+-                let lon = items.map(\.1.longitude).sorted()[items.count / 2]
+-                points.append(DayPoint(trip: index, day: day, short: short, members: items.map(\.0), point: GeoCoordinate(latitude: lat, longitude: lon)))
++                let point = GeoMath.coordinateMedian(items.map(\.1))
++                points.append(DayPoint(trip: index, day: day, short: short, members: items.map(\.0), point: point))
+             }
+         }
+         guard !points.isEmpty else { return RegularDestinations() }
+diff --git a/Sources/AlbumistCore/Trips/RegularPlaces.swift b/Sources/AlbumistCore/Trips/RegularPlaces.swift
+index ec2e4a5..c141a98 100644
+--- a/Sources/AlbumistCore/Trips/RegularPlaces.swift
++++ b/Sources/AlbumistCore/Trips/RegularPlaces.swift
+@@ -163,10 +163,13 @@ enum RegularPlaces {
+             if isNewDay { cells[cell]!.days += 1 }
+         }
+         var left = cells.keys.sorted(), found: [(GeoCoordinate, [Int])] = []
+-        for cell in cells.filter({ $0.value.days >= 3 }).sorted(by: { (-$0.value.days, $0.key) < (-$1.value.days, $1.key) }).map(\.key) {
++        // A tie belongs to the first visit on either side of the meridian.
++        let seeds = cells.filter { $0.value.days >= 3 }.sorted {
++            (-$0.value.days, $0.value.photos[0]) < (-$1.value.days, $1.value.photos[0])
++        }
++        for (cell, seed) in seeds {
+             guard left.contains(cell) else { continue }
+-            let own = cells[cell]!.photos.map { photos[$0].place }, middle = own.count / 2
+-            let center = GeoCoordinate(latitude: own.map(\.latitude).sorted()[middle], longitude: own.map(\.longitude).sorted()[middle])
++            let center = GeoMath.coordinateMedian(seed.photos.map { photos[$0].place })
+             let near = left.filter { isNear(photos[cells[$0]!.photos[0]].place, center) }
+             left.removeAll(where: Set(near).contains)
+             let members = near.flatMap { cells[$0]!.photos }.sorted()
+diff --git a/Tests/AlbumistCoreTests/RegularPlacesTests.swift b/Tests/AlbumistCoreTests/RegularPlacesTests.swift
+index 595d07a..f121851 100644
+--- a/Tests/AlbumistCoreTests/RegularPlacesTests.swift
++++ b/Tests/AlbumistCoreTests/RegularPlacesTests.swift
+@@ -327,3 +327,47 @@ struct RegularPlacesTests {
+         #expect(try JSONDecoder().decode(RecurringPlaceReport.self, from: JSONEncoder().encode(report)).regular == found)
+     }
+ }
++
++extension RegularPlacesTests {
++    @Test func aFortnightlyCommuteSurvivesReflection() throws {
++        func visits(_ sign: Double, last: Double = 1.134, tied: Bool = false) -> [RegularPlaces.Found] {
++            let home = GeoCoordinate(latitude: 1, longitude: sign)
++            var photos: [RegularPlaces.Photo] = []
++            func take(_ place: GeoCoordinate, _ day: Int, _ hour: Int) {
++                let second = Double(hour * 3_600)
++                photos.append(.init(place: place, day: day, second: second, time: Double(day * 86_400) + second, isSure: true))
++            }
++            for visit in 0..<10 {
++                let day = visit * 14
++                let ordinary = visit < 6 ? (visit.isMultiple(of: 2) ? 0.982 : 1.018) : last
++                let longitude = tied ? (visit < 5 ? 1.0 : (visit == 5 ? 1.140 : 1.131)) : ordinary
++                let away = GeoCoordinate(latitude: 0, longitude: sign * longitude)
++                take(home, day, 8)
++                take(away, day, 18)
++                take(away, day + 1, 8)
++                take(home, day + 1, 18)
++            }
++            return RegularPlaces.found(in: photos, home: home)
++        }
++        let east = visits(1), west = visits(-1)
++        try #require(east.count == 1 && west.count == 1)
++        #expect(east[0].days == west[0].days)
++        #expect(east[0].center.longitude == -west[0].center.longitude)
++        #expect(visits(1, last: 1.160).isEmpty)
++        #expect(visits(-1, last: 1.160).isEmpty)
++        #expect(visits(-1).first?.days == west.first?.days)
++        // The second cell's first point is outside 15 km, its median inside.
++        // On a tie always try the first cell visited first.
++        #expect(visits(1, tied: true).isEmpty)
++        #expect(visits(-1, tied: true).isEmpty)
++    }
++
++    @Test func theMiddleOfAnEvenHomeSampleMirrorsToo() throws {
++        func center(_ sign: Double) throws -> GeoCoordinate {
++            let points = [1.01, 1.07].map { GeoCoordinate(latitude: 1, longitude: sign * $0) }
++            return try #require(HomeCandidates.center(of: points))
++        }
++        let east = try center(1), west = try center(-1)
++        #expect(east.longitude == -west.longitude)
++    }
++}

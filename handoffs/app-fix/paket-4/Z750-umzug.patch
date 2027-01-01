@@ -1,0 +1,73 @@
+diff --git a/Sources/AlbumistCore/Proposals/ProposalEngine.swift b/Sources/AlbumistCore/Proposals/ProposalEngine.swift
+index 398141f..d1676e8 100644
+--- a/Sources/AlbumistCore/Proposals/ProposalEngine.swift
++++ b/Sources/AlbumistCore/Proposals/ProposalEngine.swift
+@@ -986,12 +986,14 @@ public struct ProposalEngine: Sendable {
+     /// The evenings (or all the days) of the photos at home. Days and hours by the offset of the photo's zone:
+     /// one lookup per photo, no `startOfDay` (this runs with every refresh of the suggestions).
+     private struct HomeDays {
++        let onlyEvenings: Bool
+         var ofAsset: [AssetID: Int] = [:]
+         var atHome = Set<AssetID>()
+         /// The days per square of a kilometre: photos at home lie within the home radius, so there are few.
+         private var bySquare: [GeoCell: Set<Int>] = [:]
+ 
+         init(_ facts: [AssetFacts], calendar: Calendar, onlyEvenings: Bool) {
++            self.onlyEvenings = onlyEvenings
+             for f in facts where f.atHome {
+                 atHome.insert(f.id)
+                 guard let date = f.asset.creationDate,
+@@ -1042,6 +1044,14 @@ public struct ProposalEngine: Sendable {
+             && GeoMath.distance(places[other.index].centroid, center) <= 2 * radius {
+             let theirs = HomeDays.between(other.days, first, last)
+             guard theirs > 0 else { continue }
++            // Two equally strong parts of one flat used to veto each other before
++            // joiningSplitHomes could see either. Require the overlap in BOTH directions.
++            if days.onlyEvenings, GeoMath.distance(places[other.index].centroid, center) <= sameHomeMeters {
++                let mine = Set(candidate.days)
++                let shared = other.days.lazy.filter(mine.contains).count
++                let larger = max(candidate.days.count, other.days.count)
++                if Double(shared) >= sameHomeSharedEvenings * Double(larger) { continue }
++            }
+             // Only a real competitor lowers the share needed (fourth review: a place with
+             // one evening there made a café easier to take for the home).
+             if theirs >= minimumHomeEvenings { lone = false }
+diff --git a/Tests/AlbumistCoreTests/HomeAlbumTests.swift b/Tests/AlbumistCoreTests/HomeAlbumTests.swift
+index 5307164..462dad0 100644
+--- a/Tests/AlbumistCoreTests/HomeAlbumTests.swift
++++ b/Tests/AlbumistCoreTests/HomeAlbumTests.swift
+@@ -279,3 +279,34 @@ struct HomeAlbumTests {
+         #expect(ProposalEngine(settings: settings, calendar: Fixture.calendar).suggestions(for: Self.year()).homePlaces.isEmpty)
+     }
+ }
++
++extension HomeAlbumTests {
++    @Test func theTwoHalvesOfANewFlatCannotVetoEachOther() {
++        let old = GeoCoordinate(latitude: 4, longitude: 4)
++        let flat = GeoCoordinate(latitude: 2, longitude: 4)
++        let town = PlaceComponents(isoCountryCode: "DE", locality: "Nordhafen")
++        let past = Self.facts("past", at: old, town: town, days: 10, every: 1, from: "2024-01-01")
++        let now = Self.facts("now", at: flat, town: town, days: 10, every: 1)
++        func homes(_ offset: Double, _ start: String) -> Set<AlbumistID> {
++            let second = GeoCoordinate(latitude: 2 + offset / 111_320, longitude: 4)
++            let other = Self.facts("other", at: second, town: town, days: 10, every: 1, from: start, hour: 20)
++            let places = [Self.place("old", at: old, past), Self.place("new", at: flat, now), Self.place("other", at: second, other)]
++            return ProposalEngine.homePlaces(places, facts: past + now + other, calendar: Fixture.calendar, radius: 30_000)
++        }
++        let both = Set([AlbumistID("old"), AlbumistID("new"), AlbumistID("other")])
++        let justOld = Set([AlbumistID("old")])
++        #expect(homes(100, "2025-01-01") == both)
++        #expect(homes(100, "2025-01-03") == both)
++        #expect(homes(100, "2025-01-04") == justOld)
++        #expect(homes(250, "2025-01-01") == justOld)
++        #expect(homes(100, "2025-01-01") == both)
++
++        let near = GeoCoordinate(latitude: 2.0009, longitude: 4)
++        let same = Self.facts("same", at: near, town: town, days: 10, every: 1, hour: 20)
++        let places = [Self.place("new", at: flat, now), Self.place("other", at: near, same)]
++        let engine = ProposalEngine(settings: OrganizationSettings(), calendar: Fixture.calendar)
++        let kept = engine.withoutHome(places, facts: now + same, users: [AlbumistID("new")])
++        #expect(kept.places.map(\.id) == [AlbumistID("new")])
++        #expect(kept.homes == Set([AlbumistID("other")]))
++    }
++}

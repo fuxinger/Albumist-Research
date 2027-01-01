@@ -1,0 +1,21 @@
+diff --git a/Tests/AlbumistMapTests/AirborneFilterTests+Reference.swift b/Tests/AlbumistMapTests/AirborneFilterTests+Reference.swift
+index af057d0..f4633f1 100644
+--- a/Tests/AlbumistMapTests/AirborneFilterTests+Reference.swift
++++ b/Tests/AlbumistMapTests/AirborneFilterTests+Reference.swift
+@@ -254,8 +254,14 @@ extension AirborneFilterTests {
+             guard flownBefore != flownAfter else { return false }
+             if let b, let a, !onTheWay(b, i, a) { return false }
+             if stays(i, b, a, moving: AirborneFilter.stayMovingSpeed) { return false }
+-            if let b, let p = neighbour(b, -1), turning(p, b), !onTheWay(p, b, i) { return false }
+-            if let a, let q = neighbour(a, 1), turning(a, q), !onTheWay(i, a, q) { return false }
++            func stop(_ here: Int, _ far: Int) -> Bool {
++                let between = stride(from: here, to: far, by: far < here ? -1 : 1)
++                return between.prefix { meters(here, $0) < leg }.contains {
++                    abs(t[$0] - t[here]) >= 2_400 && abs(fixTime[$0] - fixTime[here]) >= 2_400
++                }
++            }
++            if let b, let p = neighbour(b, -1), turning(p, b), !onTheWay(p, b, i), !stop(b, p) { return false }
++            if let a, let q = neighbour(a, 1), turning(a, q), !onTheWay(i, a, q), !stop(a, q) { return false }
+             return !comesBack(i)
+         }
+ 

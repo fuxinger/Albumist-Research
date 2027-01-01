@@ -1,0 +1,84 @@
+diff --git a/Sources/AlbumistMap/FlightTrack+Judging.swift b/Sources/AlbumistMap/FlightTrack+Judging.swift
+index e16286c..dca11b1 100644
+--- a/Sources/AlbumistMap/FlightTrack+Judging.swift
++++ b/Sources/AlbumistMap/FlightTrack+Judging.swift
+@@ -106,15 +106,30 @@ extension FlightTrack {
+     /// Whether a run turns back at the photo at `i` between its neighbours `before` and `after`
+     /// (either -1 where it has none, and then not on that side): the leg into the photo before (or
+     /// out of the photo after) is faster than `AirborneFilter.turnBackSpeed` and leaves the way.
+-    /// Rule 2 and the maybe share it.
+-    private func turnsBack(_ i: Int, before: Int, after: Int, neighbours: inout Neighbours) -> Bool {
++    /// Only the one-leg judgement can separate two flights at a documented stop.
++    private func turnsBack(_ i: Int, before: Int, after: Int, neighbours: inout Neighbours, separateFlights: Bool = false) -> Bool {
+         if before >= 0 {
+             let previous = neighbours.turnBefore(before, in: self)
+-            if previous >= 0, !onTheWay(previous, before, i) { return true }
++            if previous >= 0, !onTheWay(previous, before, i), !(separateFlights && stopped(at: before, towards: previous)) { return true }
+         }
+         if after >= 0 {
+             let next = neighbours.turnAfter(after, in: self)
+-            if next >= 0, !onTheWay(i, after, next) { return true }
++            if next >= 0, !onTheWay(i, after, next), !(separateFlights && stopped(at: after, towards: next)) { return true }
++        }
++        return false
++    }
++
++    /// Two fixes at the stop at least 40 minutes apart. Neither silence on the way
++    /// back nor one frozen position documents a stop. The far photo never counts.
++    private func stopped(at anchor: Int, towards far: Int) -> Bool {
++        let minimum: TimeInterval = 40 * 60
++        let step = far > anchor ? 1 : -1
++        guard seconds(anchor, far - step) >= minimum else { return false }
++        var k = anchor + step
++        while k != far {
++            guard meters(anchor, k) < AirborneFilter.minimumLegMeters else { return false }
++            if seconds(anchor, k) >= minimum && abs(fixTimes[k] - fixTimes[anchor]) >= minimum { return true }
++            k += step
+         }
+         return false
+     }
+@@ -138,7 +153,7 @@ extension FlightTrack {
+         if before == Neighbours.staying || after == Neighbours.staying { return false }
+         if before >= 0, after >= 0, !onTheWay(before, i, after) { return false }
+         if stays(i, before: before, after: after, movingSpeed: AirborneFilter.stayMovingSpeed) { return false }
+-        if turnsBack(i, before: before, after: after, neighbours: &neighbours) { return false }
++        if turnsBack(i, before: before, after: after, neighbours: &neighbours, separateFlights: true) { return false }
+         return !comesBack(i)
+     }
+ 
+diff --git a/Tests/AlbumistMapTests/AirborneFilterTests.swift b/Tests/AlbumistMapTests/AirborneFilterTests.swift
+index c924501..c435dc0 100644
+--- a/Tests/AlbumistMapTests/AirborneFilterTests.swift
++++ b/Tests/AlbumistMapTests/AirborneFilterTests.swift
+@@ -276,3 +276,31 @@ struct AirborneFilterTests {
+         }
+     }
+ }
++
++extension AirborneFilterTests {
++    @Test func aReturnAfterFortyMinutesDoesNotGroundAWindowPhoto() {
++        let start = MapFixture.date("2025-02-01 08:00")
++        let window = AssetID("window")
++        func flight(_ wait: Double, backwards: Bool = false, shift: Double = 0.0002, secondFix: Bool = true) -> FlightJudgement {
++            func picture(_ id: String, _ seconds: Double, _ longitude: Double) -> AssetSnapshot {
++                let t = backwards ? 5_400 + wait - seconds : seconds
++                return Self.shot(id, start.addingTimeInterval(t), GeoCoordinate(latitude: 1, longitude: longitude))
++            }
++            var frames = [picture("window", 0, 0), picture("gate", 1_800, 3)]
++            if secondFix { frames.append(picture("exit", 1_800 + wait, 3 + shift)) }
++            frames.append(picture("home", 5_400 + wait, -2))
++            return AirborneFilter.judge(frames)
++        }
++        for backwards in [false, true] {
++            let atLimit = flight(2_400, backwards: backwards)
++            #expect(atLimit.maybeInFlight.contains(window))
++            #expect(flight(2_400, backwards: backwards).maybeInFlight == atLimit.maybeInFlight)
++            #expect(!atLimit.airborne.contains(window))
++            #expect(atLimit.isOnTheGround(AssetID("gate")))
++            #expect(atLimit.isOnTheGround(AssetID("exit")))
++            #expect(!flight(2_399, backwards: backwards).maybeInFlight.contains(window))
++            #expect(!flight(2_400, backwards: backwards, shift: 0).maybeInFlight.contains(window))
++            #expect(!flight(2_400, backwards: backwards, secondFix: false).maybeInFlight.contains(window))
++        }
++    }
++}

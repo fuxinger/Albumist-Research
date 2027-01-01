@@ -1,0 +1,149 @@
+diff --git a/Sources/AlbumistCore/SelfCheck/SelfCheckDetection.swift b/Sources/AlbumistCore/SelfCheck/SelfCheckDetection.swift
+index b8f3c98..4605433 100644
+--- a/Sources/AlbumistCore/SelfCheck/SelfCheckDetection.swift
++++ b/Sources/AlbumistCore/SelfCheck/SelfCheckDetection.swift
+@@ -39,9 +39,10 @@ public struct SelfCheckDetection: Sendable {
+         return Baseline(trips: Self.trips(analysis), atHome: analysis.atHome)
+     }
+ 
+-    private func analysis(stoppingWhen stop: () -> Bool) throws -> TripAnalysis {
+-        try TripDetector(configuration: configuration, calendar: calendar)
+-            .analyse(in: assets, corrections: corrections, places: answers, home: home, stoppingWhen: stop)
++    private func analysis(stoppingWhen stop: () -> Bool, eveningLongitudes: [AssetID: Double] = [:]) throws -> TripAnalysis {
++        var detector = TripDetector(configuration: configuration, calendar: calendar)
++        detector.eveningLongitudes = eveningLongitudes
++        return try detector.analyse(in: assets, corrections: corrections, places: answers, home: home, stoppingWhen: stop)
+     }
+ 
+     private static func trips(_ analysis: TripAnalysis) -> Trips { Set(analysis.trips.map { Set($0.geotaggedAssetIDs) }) }
+@@ -217,7 +218,13 @@ public struct SelfCheckDetection: Sendable {
+                 homeIsLost = homeMayChange && before.atHome != baseline.atHome.intersection(side.assets.map(\.id))
+             }
+         }
+-        let analysis = try side.changed(by: change).analysis(stoppingWhen: stop)
++        // F13 compares geometry. A mirror must not also turn a photo at the end of
++        // a commute into an afternoon photo. Keep its sun clock only for Evenings.
++        var longitudes: [AssetID: Double] = [:]
++        if case .world = change {
++            for asset in side.assets { longitudes[asset.id] = asset.location?.longitude }
++        }
++        let analysis = try side.changed(by: change).analysis(stoppingWhen: stop, eveningLongitudes: longitudes)
+         let after = Self.trips(analysis)
+         var found = side.compared(after, after: change, from: before, ignoring: ignoring, onTrips: onTrips)
+         if homeMayChange {
+diff --git a/Sources/AlbumistCore/Trips/HabitualArea+Moves.swift b/Sources/AlbumistCore/Trips/HabitualArea+Moves.swift
+index 2b97447..c5be782 100644
+--- a/Sources/AlbumistCore/Trips/HabitualArea+Moves.swift
++++ b/Sources/AlbumistCore/Trips/HabitualArea+Moves.swift
+@@ -9,8 +9,9 @@ struct Evenings {
+     private(set) var places: [Date: GeoCoordinate] = [:]
+ 
+     /// - Precondition: photos are added in time order.
+-    mutating func add(_ date: Date, at place: GeoCoordinate, in calendar: Calendar) {
+-        let hour = date.timeIntervalSinceReferenceDate / 3_600 + place.longitude / 15, ofTheDay = hour - 24 * (hour / 24).rounded(.down)
++    mutating func add(_ date: Date, at place: GeoCoordinate, in calendar: Calendar, solarLongitude: Double? = nil) {
++        let hour = date.timeIntervalSinceReferenceDate / 3_600 + (solarLongitude ?? place.longitude) / 15
++        let ofTheDay = hour - 24 * (hour / 24).rounded(.down)
+         if ofTheDay >= 17 { places[calendar.startOfDay(for: date.addingTimeInterval((17 - ofTheDay) * 3_600))] = place }
+     }
+ }
+diff --git a/Sources/AlbumistCore/Trips/HabitualArea.swift b/Sources/AlbumistCore/Trips/HabitualArea.swift
+index 459f415..9262691 100644
+--- a/Sources/AlbumistCore/Trips/HabitualArea.swift
++++ b/Sources/AlbumistCore/Trips/HabitualArea.swift
+@@ -66,7 +66,7 @@ struct HabitualArea: HomeDetection {
+     ///   id). The point of a day with more than `GeoMath.daySample` photos is taken from photos
+     ///   spread over the day in this order; out of order, the sample would not cover the day.
+     init(assets: [AssetSnapshot], calendar: Calendar, windowDays: Int, homeRadius: Double = 30_000, extraHomes: [GeoCoordinate] = [],
+-         tripPlaces: [GeoCoordinate] = []) {
++         tripPlaces: [GeoCoordinate] = [], eveningLongitudes: [AssetID: Double] = [:]) {
+         self.calendar = calendar
+         self.windowDays = windowDays
+         self.homeRadius = homeRadius
+@@ -76,7 +76,7 @@ struct HabitualArea: HomeDetection {
+         for asset in assets {
+             guard let c = asset.usableLocation, let d = asset.creationDate else { continue }
+             perDay[calendar.startOfDay(for: d), default: []].append(c)
+-            evenings.add(d, at: c, in: calendar)
++            evenings.add(d, at: c, in: calendar, solarLongitude: eveningLongitudes.isEmpty ? nil : eveningLongitudes[asset.id])
+         }
+         // One representative point per day (`GeoMath.dayPoint`): of up to 15 photos spread over
+         // the whole day in time order, the one with the most others within 1 km, the most
+diff --git a/Sources/AlbumistCore/Trips/HomeDetection.swift b/Sources/AlbumistCore/Trips/HomeDetection.swift
+index 67296fb..50f9b4f 100644
+--- a/Sources/AlbumistCore/Trips/HomeDetection.swift
++++ b/Sources/AlbumistCore/Trips/HomeDetection.swift
+@@ -50,11 +50,12 @@ public enum HomeRule: String, Sendable, Codable {
+     /// excursion from there starts there. A place the user called trips keeps its short stays away (Z219).
+     /// - Precondition: `assets` are in time order (`TripDetector.located`).
+     func detection(assets: [AssetSnapshot], calendar: Calendar, configuration: TripDetector.Configuration,
+-                   places: RecurringPlaceAnswers) -> any HomeDetection {
++                   places: RecurringPlaceAnswers, eveningLongitudes: [AssetID: Double] = [:]) -> any HomeDetection {
+         let (window, radius) = (configuration.homeWindowDays, configuration.homeRadiusMeters)
+         let (often, trips) = (places.oftenHere.map(\.center), places.staysAreTrips.map(\.center))
+         return switch self {
+-        case .time: HabitualArea(assets: assets, calendar: calendar, windowDays: window, homeRadius: radius, extraHomes: often, tripPlaces: trips)
++        case .time: HabitualArea(assets: assets, calendar: calendar, windowDays: window, homeRadius: radius, extraHomes: often, tripPlaces: trips,
++                                 eveningLongitudes: eveningLongitudes)
+         case .photoDays: CommuterArea(assets: assets, calendar: calendar, windowDays: window, homeRadius: radius, extraHomes: often, tripPlaces: trips)
+         }
+     }
+diff --git a/Sources/AlbumistCore/Trips/TripDetector.swift b/Sources/AlbumistCore/Trips/TripDetector.swift
+index 764f0a9..424132c 100644
+--- a/Sources/AlbumistCore/Trips/TripDetector.swift
++++ b/Sources/AlbumistCore/Trips/TripDetector.swift
+@@ -129,6 +129,8 @@ public struct TripDetector: Sendable {
+     public var calendar: Calendar
+     /// How the home is found; nil: as these photos ask for it.
+     public var homeRule: HomeRule?
++    /// Original longitudes for evening evidence only in a synthetic world comparison.
++    var eveningLongitudes: [AssetID: Double] = [:]
+ 
+     public init(configuration: Configuration = .init(), calendar: Calendar = .albumistDefault, homeRule: HomeRule? = nil) {
+         self.configuration = configuration
+@@ -196,7 +198,8 @@ public struct TripDetector: Sendable {
+ 
+         let oftenHere = places.oftenHere
+         let rule = homeRule ?? HomeRule(for: geotagged, calendar: calendar)
+-        let detection = rule.detection(assets: geotagged, calendar: calendar, configuration: configuration, places: places)
++        let detection = rule.detection(assets: geotagged, calendar: calendar, configuration: configuration, places: places,
++                                       eveningLongitudes: eveningLongitudes)
+         try check()
+         // The home the user chose wins over the detection, date by date (`HomeSettings.home(at:)`).
+         let home = HomeReference(detection: detection, settings: homeSettings, radius: configuration.homeRadiusMeters,
+diff --git a/Tests/AlbumistCoreTests/SelfCheckDetectionTests.swift b/Tests/AlbumistCoreTests/SelfCheckDetectionTests.swift
+index 8ed0ed8..13b9ffa 100644
+--- a/Tests/AlbumistCoreTests/SelfCheckDetectionTests.swift
++++ b/Tests/AlbumistCoreTests/SelfCheckDetectionTests.swift
+@@ -298,3 +298,31 @@ struct SelfCheckDetectionTests {
+         #expect(SelfCheckDigest.of(ProposalKind.placeCollection(.locality)) != SelfCheckDigest.of(ProposalKind.placeCollection(.country)))
+     }
+ }
++
++extension SelfCheckDetectionTests {
++    @Test func aMirrorComparesTheSameEveningOfACommute() throws {
++        let start = Fixture.date("2025-01-01")
++        var frames: [AssetSnapshot] = []
++        func take(_ day: Int, _ minute: Int, _ latitude: Double) {
++            let when = start.addingTimeInterval(Double(day * 86_400 + minute * 60))
++            let spot = GeoCoordinate(latitude: latitude, longitude: 15)
++            frames.append(AssetSnapshot(id: AssetID("frame-\(frames.count)"), creationDate: when, location: spot))
++        }
++        for day in 0..<80 {
++            take(day, 5 * 60, 1)
++            if day >= 40 {
++                for minute in 30...34 { take(day, 16 * 60 + minute, 2) }
++            }
++        }
++        let library = SelfCheckDetection(assets: frames, calendar: Fixture.calendar)
++        let mirror = SelfCheckDetection.Change.world(.mirroredAtTheZeroMeridian)
++        let old = try library.baseline()
++        let reverse = library.changed(by: mirror)
++        let other = try reverse.baseline()
++        // The raw clocks really are different. Only the controlled comparison fixes the clock.
++        #expect(old.trips != other.trips)
++        #expect(try library.difference(after: mirror, from: old).isEmpty)
++        #expect(try reverse.difference(after: mirror, from: other).isEmpty)
++        #expect(try library.baseline().trips == old.trips)
++    }
++}

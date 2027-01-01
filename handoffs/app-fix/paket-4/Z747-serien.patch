@@ -1,0 +1,181 @@
+diff --git a/Sources/AlbumistCore/Proposals/LibraryProfile.swift b/Sources/AlbumistCore/Proposals/LibraryProfile.swift
+index c414d6d..16b4603 100644
+--- a/Sources/AlbumistCore/Proposals/LibraryProfile.swift
++++ b/Sources/AlbumistCore/Proposals/LibraryProfile.swift
+@@ -43,6 +43,8 @@ public struct LibraryProfile: Sendable, Hashable {
+         var onTrip = Set<AssetID>()
+         for trip in trips { onTrip.formUnion(trip.albumAssetIDs) }
+         var counts: [PlaceKey: Int] = [:]
++        let shared = Self.sharedShots(of: facts)
++        let representatives = Self.representatives(in: facts, sharing: shared, excluding: onTrip)
+         var everyday = 0
+         var photos = 0, screenshots = 0
+         // Keys once per distinct place: working them out normalizes names, slow per photo.
+@@ -50,6 +52,7 @@ public struct LibraryProfile: Sendable, Hashable {
+         for f in facts {
+             if f.asset.isScreenshotLike { screenshots += 1 } else { photos += 1 }
+             guard !onTrip.contains(f.id), let place = f.gpsPlace else { continue }
++            if let shot = shared[f.id], representatives[shot] != f.id { continue }
+             everyday += 1
+             placeCounts[place, default: 0] += 1
+         }
+@@ -63,10 +66,22 @@ public struct LibraryProfile: Sendable, Hashable {
+             everydayPlaces: everyday >= Self.minimumEverydayPhotos ? Set(counts.filter { Double($0.value) >= needed }.keys) : [],
+             photoCount: photos,
+             screenshotCount: screenshots,
+-            shotOf: Self.sharedShots(of: facts)
++            shotOf: shared
+         )
+     }
+ 
++    /// One eligible observation per shared shot for geographic votes. For conflicting
++    /// place labels the smallest asset id wins independently of the order of the library.
++    static func representatives(in facts: [AssetFacts], sharing shots: [AssetID: String], excluding excluded: Set<AssetID> = []) -> [String: AssetID] {
++        guard !shots.isEmpty else { return [:] }
++        var result: [String: AssetID] = [:]
++        for f in facts {
++            guard let shot = shots[f.id], !excluded.contains(f.id), f.gpsPlace != nil else { continue }
++            result[shot] = min(result[shot] ?? f.id, f.id)
++        }
++        return result
++    }
++
+     public func isEveryday(_ key: PlaceKey) -> Bool { everydayPlaces.contains(key) }
+ 
+     /// How many photos `ids` are for minimum sizes: every burst counts once, and so does a picture that was loaded again.
+diff --git a/Sources/AlbumistCore/Proposals/ProposalEngine.swift b/Sources/AlbumistCore/Proposals/ProposalEngine.swift
+index 398141f..e1db0c5 100644
+--- a/Sources/AlbumistCore/Proposals/ProposalEngine.swift
++++ b/Sources/AlbumistCore/Proposals/ProposalEngine.swift
+@@ -89,7 +89,8 @@ public struct ProposalEngine: Sendable {
+         }
+         if stop() { return none }
+         let users = analysis.applied.union(analysis.chosen)
+-        let notHome = areas.contains(.frequentPlaces) ? withoutHome(analysis.frequentPlaces, facts: usable, home: analysis.home, users: users)
++        let notHome = areas.contains(.frequentPlaces)
++            ? withoutHome(analysis.frequentPlaces, facts: usable, home: analysis.home, users: users, shots: profile.shotOf)
+             : (places: [], homes: [])
+         let frequentPlaces = notHome.places
+         // A place the user is often at gets one album instead of its trips, so it comes with
+@@ -896,10 +897,11 @@ public struct ProposalEngine: Sendable {
+     /// `FrequentPlaceSettings.suggestHome`), named it, chose its suggestion or already has its
+     /// album (`users`). Which places are home: `homePlaces`. Returns the places to suggest and
+     /// the homes left out (`Suggestions.homePlaces`: their photos are not counted as unsorted).
+-    func withoutHome(_ places: [FrequentPlace], facts: [AssetFacts], home: HomeSettings = HomeSettings(), users: Set<AlbumistID>)
++    func withoutHome(_ places: [FrequentPlace], facts: [AssetFacts], home: HomeSettings = HomeSettings(), users: Set<AlbumistID>,
++                     shots: [AssetID: String]? = nil)
+         -> (places: [FrequentPlace], homes: Set<AlbumistID>) {
+         guard !settings.frequentPlaces.suggestHome else { return (places, []) }
+-        let homes = Self.homePlaces(places, facts: facts, home: home, calendar: calendar, radius: settings.trips.advanced.homeRadiusMeters)
++        let homes = Self.homePlaces(places, facts: facts, home: home, calendar: calendar, radius: settings.trips.advanced.homeRadiusMeters, shots: shots)
+             .filter { id in !users.contains(id) && places.first { $0.id == id }.map { frequentPlaceName($0) == nil } == true }
+         guard !homes.isEmpty else { return (places, []) }
+         return (places.filter { !homes.contains($0.id) }, homes)
+@@ -935,18 +937,19 @@ public struct ProposalEngine: Sendable {
+     /// studio next door. With no place there (they chose the town, whose middle is elsewhere), the same shares count as for
+     /// evenings, of all days with photos. Only for a home they chose: without it the place could as well be where they work.
+     static func homePlaces(_ places: [FrequentPlace], facts: [AssetFacts], home: HomeSettings = HomeSettings(), calendar: Calendar,
+-                           radius: Double) -> Set<AlbumistID> {
++                           radius: Double, shots: [AssetID: String]? = nil) -> Set<AlbumistID> {
+         guard !places.isEmpty else { return [] }
+         let evenings = HomeDays(facts, calendar: calendar, onlyEvenings: true)
+         guard !evenings.atHome.isEmpty else { return [] }
+-        let byEvening = homeCandidates(places, days: evenings)
++        let shared = shots ?? LibraryProfile.sharedShots(of: facts)
++        let byEvening = homeCandidates(places, days: evenings, sharing: shared)
+         var homes = byEvening.filter { isHome($0, among: byEvening, places: places, days: evenings, radius: radius) }
+         let onlyByDay = home.chosenPlaces.filter { chosen in
+             !byEvening.contains { GeoMath.distance(places[$0.index].centroid, chosen.center) <= radius }
+         }
+         if !onlyByDay.isEmpty {
+             let days = HomeDays(facts, calendar: calendar, onlyEvenings: false)
+-            let candidates = homeCandidates(places, days: days)
++            let candidates = homeCandidates(places, days: days, sharing: shared)
+             for chosen in onlyByDay {
+                 let near = candidates.map { (candidate: $0, meters: GeoMath.distance(places[$0.index].centroid, chosen.center)) }
+                     .filter { $0.meters <= radius }
+@@ -962,9 +965,10 @@ public struct ProposalEngine: Sendable {
+     }
+ 
+     /// The places with most of their photos at home, evening or not, and photos on enough of `days`.
+-    private static func homeCandidates(_ places: [FrequentPlace], days: HomeDays) -> [HomeCandidate] {
++    private static func homeCandidates(_ places: [FrequentPlace], days: HomeDays, sharing shots: [AssetID: String]) -> [HomeCandidate] {
+         places.enumerated().compactMap { index, place in
+-            guard place.assetIDs.lazy.filter(days.atHome.contains).count * 2 > place.assetIDs.count else { return nil }
++            let here = LibraryProfile.shots(in: place.assetIDs.lazy.filter(days.atHome.contains), sharing: shots)
++            guard here * 2 > LibraryProfile.shots(in: place.assetIDs, sharing: shots) else { return nil }
+             let own = Set(place.assetIDs.compactMap { days.ofAsset[$0] }).sorted()
+             return own.count >= minimumHomeEvenings ? HomeCandidate(index: index, days: own) : nil
+         }
+diff --git a/Sources/AlbumistCore/Trips/Home.swift b/Sources/AlbumistCore/Trips/Home.swift
+index 2695164..540e0ca 100644
+--- a/Sources/AlbumistCore/Trips/Home.swift
++++ b/Sources/AlbumistCore/Trips/Home.swift
+@@ -301,7 +301,7 @@ public struct HomeContext: Sendable {
+         let chosen = settings.chosenPlaces
+         if !chosen.isEmpty {
+             // The places of every photo once; per home only the distance is measured.
+-            let table = PlaceKeyTable(facts: facts)
++            let table = PlaceKeyTable(facts: facts, sharing: profile.shotOf)
+             placeKeyLookups = table.lookups
+             for place in chosen where keys[place.id] == nil {
+                 keys[place.id] = place.keys.union(table.homeKeys(around: place.center, radius: radius))
+@@ -342,10 +342,12 @@ struct PlaceKeyTable {
+     private(set) var everywhere: [PlaceKey: Int] = [:]
+     var lookups: Int { keys.count }
+ 
+-    init(facts: [AssetFacts]) {
++    init(facts: [AssetFacts], sharing shots: [AssetID: String] = [:]) {
++        let representatives = LibraryProfile.representatives(in: facts, sharing: shots)
+         var index: [PlaceComponents: Int] = [:]
+         for f in facts {
+             guard let place = f.gpsPlace else { continue }
++            if let shot = shots[f.id], representatives[shot] != f.id { continue }
+             let i: Int
+             if let known = index[place] {
+                 i = known
+diff --git a/Tests/AlbumistCoreTests/HomeAlbumTests.swift b/Tests/AlbumistCoreTests/HomeAlbumTests.swift
+index 5307164..9f6dd00 100644
+--- a/Tests/AlbumistCoreTests/HomeAlbumTests.swift
++++ b/Tests/AlbumistCoreTests/HomeAlbumTests.swift
+@@ -40,6 +40,40 @@ struct HomeAlbumTests {
+         return ProposalEngine(settings: settings, calendar: Fixture.calendar).proposals(for: analysis).filter { $0.kind == .frequentPlace }
+     }
+ 
++    @Test func aBurstOnAVisitBeforeMovingIsOneVote() throws {
++        let spot = GeoCoordinate(latitude: 2, longitude: 4)
++        let town = PlaceComponents(isoCountryCode: "DE", locality: "Nordhafen")
++        let here = Self.facts("here", at: spot, town: town, days: 6, every: 1)
++        var visit = Self.facts("before", at: spot, town: town, days: 15, every: 1, from: "2024-01-01", atHome: false)
++        for i in visit.indices {
++            visit[i].asset.creationDate = Fixture.date("2024-01-01").addingTimeInterval(Double(i) / 10)
++            visit[i].asset.burstIdentifier = "one"
++        }
++        func homes(_ photos: [AssetFacts]) -> Set<AlbumistID> {
++            ProposalEngine.homePlaces([Self.place("flat", at: spot, photos)], facts: photos, calendar: Fixture.calendar, radius: 30_000)
++        }
++        #expect(homes(visit + here) == Set([AlbumistID("flat")]))
++        #expect(homes([visit[0]] + here) == Set([AlbumistID("flat")]))
++        #expect(homes(here + visit) == Set([AlbumistID("flat")]))
++        var independent = visit
++        for i in independent.indices { independent[i].asset.burstIdentifier = nil }
++        #expect(homes(independent + here).isEmpty)
++
++        // The same vote in the global and chosen-home tables. Two shots of this
++        // town far away prevent the separate majority-of-this-town rule.
++        let other = PlaceComponents(isoCountryCode: "DE", locality: "Suedhafen")
++        let nearby = Self.facts("other", at: spot, town: other, days: 6, every: 1)
++        let far = Self.facts("far", at: GeoCoordinate(latitude: 4, longitude: 4), town: town, days: 1, every: 1, atHome: false)
++        let all = visit + nearby + far
++        let key = try #require(town.key(at: .locality))
++        let profile = LibraryProfile(facts: all, trips: [])
++        #expect(profile.photoCount == 44)
++        #expect(!profile.isEveryday(key))
++        let chosen = HomeSettings().choosing(HomePlace(center: spot, components: nil), from: nil, date: Fixture.date("2025-01-10"))
++        let context = HomeContext(settings: chosen, profile: profile, facts: all, radius: 30_000)
++        #expect(!context.isHome(key, at: Fixture.date("2025-01-11")))
++    }
++
+     /// A year at home: photos at the flat every second day, in the park every ninth.
+     static func year() -> AnalysisSnapshot {
+         let home = facts("flat", at: flat, days: 180, every: 2)
