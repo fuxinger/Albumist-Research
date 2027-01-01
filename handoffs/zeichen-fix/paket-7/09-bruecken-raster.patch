@@ -1,0 +1,100 @@
+diff --git a/a231r/programm/regeln/bruecken.py b/a231r/programm/regeln/bruecken.py
+index 311650e..14703b6 100644
+--- a/a231r/programm/regeln/bruecken.py
++++ b/a231r/programm/regeln/bruecken.py
+@@ -596,7 +596,8 @@ def anschuetten(W):
+                 k0, k1, j0, j1 = (int(np.clip(v, 0, n)) for v in ((r['a'][0] - w - x0) / g, (r['a'][0] + w - x0) / g + 1, (y1 - r['a'][1] - w) / g, (y1 - r['a'][1] + w) / g + 1))
+                 if k1 <= k0 or j1 <= j0:
+                     continue
+-                X, Y = np.meshgrid(x0 + np.arange(k0, k1) * g - r['a'][0], y1 - np.arange(j0, j1) * g - r['a'][1])
++                # Wie rendern.bilin beziehen sich Hoehe und Wasser auf die Mitte der Rasterzelle.
++                X, Y = np.meshgrid(x0 + (np.arange(k0, k1) + .5) * g - r['a'][0], y1 - (np.arange(j0, j1) + .5) * g - r['a'][1])
+                 u, v = X * r['r'][0] + Y * r['r'][1], np.abs(Y * r['r'][0] - X * r['r'][1])
+                 ziel = r['z'][0] + (r['z'][1] - r['z'][0]) * np.clip(u / r['lang'], 0., 1.) - .03 - .5 * np.maximum(v - r['halb'] - 1., 0.)
+                 F = slice(j0, j1), slice(k0, k1)
+@@ -612,7 +613,7 @@ def anschuetten(W):
+ 
+ 
+ def _bilin(a, q, W, x, y):
+-    u, v = (np.asarray(x, float) - q['x0'] + W.nx) / q['g'], (q['y1'] - W.ny - np.asarray(y, float)) / q['g']
++    u, v = (np.asarray(x, float) - q['x0'] + W.nx) / q['g'] - .5, (q['y1'] - W.ny - np.asarray(y, float)) / q['g'] - .5
+     n = a.shape[0]
+     i, j = np.clip(np.floor(v).astype(int), 0, n - 2), np.clip(np.floor(u).astype(int), 0, n - 2)
+     fy, fx = np.clip(v - i, 0, 1), np.clip(u - j, 0, 1)
+diff --git a/a231r/programm/regeln/test_bruecken_raster.py b/a231r/programm/regeln/test_bruecken_raster.py
+new file mode 100644
+index 0000000..728e52c
+--- /dev/null
++++ b/a231r/programm/regeln/test_bruecken_raster.py
+@@ -0,0 +1,71 @@
++"""Aufschuettung und Fahrbahn muessen im selben Raster liegen. Keine Ortsdaten noetig."""
++import ast
++from pathlib import Path
++import sys
++from types import SimpleNamespace
++from unittest.mock import patch
++
++import numpy as np
++
++
++def funktionen(pfad, namen):
++    # Keine Renderer-Bibliothek und keine Kartendateien fuer diese beiden Rasteroperationen.
++    baum = ast.parse(pfad.read_text())
++    baum.body = [f for f in baum.body if isinstance(f, ast.FunctionDef) and f.name in namen]
++    raum = dict(np=np)
++    exec(compile(baum, str(pfad), 'exec'), raum)
++    return raum
++
++
++H = Path(__file__).resolve().parent
++br = funktionen(H / 'bruecken.py', ('anschuetten', '_bilin'))
++bilin = funktionen(H.parent / 'welt' / 'rendern.py', ('bilin',))['bilin']
++
++
++def welt(g):
++    W = SimpleNamespace(nx=350., ny=-150.)
++    feld = np.zeros((128, 128), np.float32)
++    q = dict(x0=W.nx - 64 * g, y1=W.ny + 64 * g, g=g, h_=feld, h=feld, hk=feld.copy(),
++             s_=feld.copy(), c_=np.zeros_like(feld, np.uint32), m3=np.zeros((16, 16)), m6=np.zeros((2, 2)))
++    W.E = [q]
++    return W, q
++
++
++def test_abtasten():
++    W, q = welt(2.5)
++    x, y = np.array([1.25, -1.25, 0.]), np.array([-1.25, 1.25, 0.])
++    q['h_'][64, 64] = -4.
++    q['c_'][64, 64] = 255 << 24
++    for feld in (q['h_'], q['c_'] >> 24):
++        soll = bilin(feld, q['x0'] - W.nx, q['y1'] - W.ny, q['g'], x, y)
++        ist = br['_bilin'](feld, q, W, x, y)
++        np.testing.assert_array_equal(ist, soll)
++
++
++def test_auffahrt():
++    # Fest vorgegebene Rampe, in beiden Richtungen und auf beiden Gitterweiten.
++    def anschluss(richtung, g):
++        W, q = welt(g)
++        r = dict(a=np.zeros(2), r=np.array([richtung, 0.]), lang=20., halb=5., z=(2.03, .03))
++        bau = lambda *a, **k: SimpleNamespace(B=[dict(rampen=[r])])
++        def blockmax(h, n):
++            return h.reshape(128 // n, n, 128 // n, n).max((1, 3))
++        with patch.dict(sys.modules, bauen=SimpleNamespace(blockmax=blockmax)), patch.dict(br, Bruecken=bau):
++            assert br['anschuetten'](W) == 1
++        np.testing.assert_array_equal(q['h_'], q['hk'])
++        np.testing.assert_array_equal(q['h_'], q['s_'])
++        return q['h_']
++
++    for g in (2.5, 10.):
++        ost = anschluss(1., g)
++        west = anschluss(-1., g)
++        # 2 m auf 20 m, erste Rastermitte g/2 vom Beginn der Rampe.
++        assert np.isclose(ost[64, 64], 2. - .1 * g / 2), (g, ost[64, 64])
++        np.testing.assert_array_equal(ost, west[:, ::-1])
++        np.testing.assert_array_equal(ost, ost[::-1])
++
++
++if __name__ == '__main__':
++    test_abtasten()
++    test_auffahrt()
++    print('ok Rastermitte, Wasser, Null- und Negativhoehe, Auffahrt in beide Richtungen')

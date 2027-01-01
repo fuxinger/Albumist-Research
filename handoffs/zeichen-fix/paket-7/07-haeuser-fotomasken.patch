@@ -1,0 +1,60 @@
+diff --git a/a231r/programm/regeln/fotohaus.py b/a231r/programm/regeln/fotohaus.py
+index 583990e..f1f1fa0 100644
+--- a/a231r/programm/regeln/fotohaus.py
++++ b/a231r/programm/regeln/fotohaus.py
+@@ -168,5 +168,5 @@ def ergaenzen(o):
+         return 0
+     bild, g = q[0], feinbild.G
+-    gilt = cv2.erode((bild.max(2) > 0).astype(np.uint8), np.ones((5, 5), np.uint8)) > 0
++    gilt = cv2.erode(((q[1] > 0) & (bild.max(2) > 0)).astype(np.uint8), np.ones((5, 5), np.uint8)) > 0
+     haus = np.zeros(bild.shape[:2], np.uint8)
+     for f in [*o.tabelle('building')[0], *amtlich.grundrisse(o.D / 'lod2.parquet', o.g['nx'], o.g['ny'], 2048.)]:
+diff --git a/a231r/programm/regeln/test_fotohaus_fotomasken.py b/a231r/programm/regeln/test_fotohaus_fotomasken.py
+new file mode 100644
+index 0000000..99d4315
+--- /dev/null
++++ b/a231r/programm/regeln/test_fotohaus_fotomasken.py
+@@ -0,0 +1,43 @@
++"""Farbige Füllung in einer Fotolücke darf kein Gebäude in die Karte schreiben."""
++import sys
++import tempfile
++from pathlib import Path
++from types import SimpleNamespace
++from unittest.mock import patch
++
++import numpy as np
++import pyarrow as pa
++import pyarrow.parquet as pq
++import shapely
++
++import fotohaus
++from test_fotohaus import bild
++
++
++def test_verdecktes_bildschreibt_kein_haus():
++    b, _ = bild()
++    da = np.ones(b.shape[:2], np.uint8)
++    da[175:248, 25:105] = 0
++
++    def umriss(x, y, w, h):
++        return shapely.box(x*.4, 160.-(y+h)*.4, (x+w)*.4, 160.-y*.4)
++
++    bekannte = [umriss(x,40,30,40) for x in (40,140,240,340)] + [umriss(260,200,22,32)]
++    F = SimpleNamespace(G=.4, ecke=lambda o: (0.,160.), aufnahme=lambda *args: (b,da,'Probe'))
++    with tempfile.TemporaryDirectory() as d:
++        o = SimpleNamespace(D=Path(d), tabelle=lambda *args: (bekannte,), ergaenzt=set(),
++                            g=dict(nx=0.,ny=0.,T=SimpleNamespace(transform=lambda x,y,**kw: (x,y))))
++        p = o.D/'building.parquet'
++        pq.write_table(pa.table({'geometry':shapely.to_wkb(bekannte).tolist()}),p)
++        with patch.dict(sys.modules, feinbild=F,
++                        amtlich=SimpleNamespace(grundrisse=lambda *args: []),
++                        regeln=SimpleNamespace(tabelle_schreiben=pq.write_table)):
++            assert fotohaus.ergaenzen(o) == 0
++            assert pq.read_table(p).num_rows == len(bekannte)
++            da[:] = 1
++            assert fotohaus.ergaenzen(o) == 1
++            assert pq.read_table(p).num_rows == len(bekannte)+1
++
++
++if __name__ == '__main__':
++    test_verdecktes_bildschreibt_kein_haus()

@@ -1,0 +1,87 @@
+diff --git a/a231r/programm/regeln/dachwerk.py b/a231r/programm/regeln/dachwerk.py
+index e6ff022..3b30dae 100644
+--- a/a231r/programm/regeln/dachwerk.py
++++ b/a231r/programm/regeln/dachwerk.py
+@@ -1653,14 +1653,26 @@ def _ext(I, x, n):
+ 
+ 
+ def _ecken(r):
+-    """Woran ein Haus wiederzuerkennen ist, auch wenn die Liste neu gebaut wird: seine ersten zwei Ecken, Hoehen, Wandfarbe und Art. Die Ecken allein reichen nicht: Gruendach, Gelaender und Haus teilen sich
+-    oft das erste Dreieck, und in manchen Zeilen der Haustabelle stehen in den Spalten der Dachfarbe Orte. So bekamen 783 Flachdaecher in Koeln Signalfarben [M: 1.1.2027]."""
+-    hn = (r['tatt'] & 0xffffff).astype(np.int64)
++    """Erste Ecke und Kantenvektor eines eindeutig gewaehlten Dreiecks, Hoehen, Wandfarbe und Art.
++    Die Geometrie allein reicht nicht aus, weil sich Haus und Gruendach ein Dreieck teilen koennen."""
++    hn = r['tatt'] & 0xffffff
+     h = np.asarray(r['haus'])
++    tri = np.asarray(r['tri']).reshape(len(hn), 9)
++    # Der raeumliche Suchbaum sortiert auch nahe Dreiecke um, wenn ferne Haeuser dazukommen.
++    # Je Haus die lexikographisch kleinsten sechs Werte nehmen. Bei Gleichstand ist der Schluessel identisch.
++    klein = np.full(len(h), np.inf)
++    np.minimum.at(klein, hn, tri[:, 0])
++    k = np.flatnonzero(tri[:, 0] == klein[hn])
++    for spalte in range(1, 6):
++        haus = hn[k]
++        wert = tri[k, spalte]
++        klein.fill(np.inf)
++        np.minimum.at(klein, haus, wert)
++        k = k[wert == klein[haus]]
+     erste = np.full(len(h), -1, np.int64)
+-    erste[hn[::-1]] = np.arange(len(hn))[::-1]
++    erste[hn[k]] = k
+     ja = np.flatnonzero(erste >= 0)
+-    return ja, np.c_[np.asarray(r['tri']).reshape(len(hn), -1)[erste[ja], :6], h[ja, :5], h[ja, 9]]
++    return ja, np.c_[tri[erste[ja], :6], h[ja, :5], h[ja, 9]]
+ 
+ 
+ def dachton_merken(r):
+diff --git a/a231r/programm/regeln/test_dachton_bvh.py b/a231r/programm/regeln/test_dachton_bvh.py
+new file mode 100644
+index 0000000..9e80eaf
+--- /dev/null
++++ b/a231r/programm/regeln/test_dachton_bvh.py
+@@ -0,0 +1,45 @@
++"""Ein Haus mehr im Fernblick darf die Fotofarben der nahen Daecher nicht loeschen."""
++import sys
++from pathlib import Path
++
++import numpy as np
++
++sys.path.append(str(Path(__file__).resolve().parents[1] / 'welt'))
++import dachwerk
++from haeuser import Netz, bvh
++
++
++def welt(orte):
++    """Erfundene Flachdaecher von 8 mal 9 m in 5 m Hoehe, je zwei Dreiecke."""
++    netz = Netz()
++    for i, x in enumerate(orte):
++        a, b, c, d = [[x + dx, y, 5.] for dx, y in ((0, 0), (8, 0), (8, 9), (0, 9))]
++        netz.dazu(np.float32([a, c]), np.float32([b, d]), np.float32([d, b]), i, 1)
++    tri = np.concatenate(netz.T)
++    _, idx = bvh(tri)
++    haus = np.zeros((len(orte), 12), np.float32)
++    haus[:, 1] = 5.
++    haus[:, 5:8] = .4
++    return dict(tri=tri[idx], tatt=np.concatenate(netz.A)[idx], haus=haus)
++
++
++def test_tele_mit_fernhaus():
++    nah = welt([0., 12.])
++    nah['haus'][:, 5:8] = [[.3, .1, .05], [.15, .16, .17]]
++    ton = dachwerk.dachton_merken(nah)
++    # Vier Dreiecke passen in ein Blatt. Mit dem Haus 6 km westlich wird geteilt.
++    for orte in ([0., 12., -6000.], [-6000., 12., 0.], [12., 0.]):
++        neu = welt(orte)
++        soll = neu['haus'].copy()
++        for i, x in enumerate(orte):
++            if x >= 0:
++                soll[i] = nah['haus'][int(x / 12)]
++        for _ in range(2):
++            anzahl = dachwerk.dachton_zurueck(neu, ton)
++            assert anzahl == 2, (orte, anzahl)
++            assert np.array_equal(neu['haus'], soll), orte
++
++
++if __name__ == '__main__':
++    test_tele_mit_fernhaus()
++    print('GRUEN test_dachton_bvh')

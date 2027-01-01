@@ -1,0 +1,85 @@
+diff --git a/a231r/programm/regeln/strassenlage.py b/a231r/programm/regeln/strassenlage.py
+index f81e8d5..b44422c 100644
+--- a/a231r/programm/regeln/strassenlage.py
++++ b/a231r/programm/regeln/strassenlage.py
+@@ -131,5 +131,5 @@ def ruecken(o, wege, foto=None):
+         foto = (q[0], q[1], x0, y1, feinbild.G)
+     bild, da, x0, y1, g = foto
+-    da8 = (da > 0).astype(np.uint8)
++    maske = (da > 0).astype(np.float32)
+     n, r = bild.shape[0], np.arange(-36, 37) * D                                          # quer bis 10,8 m
+     L = []
+@@ -153,9 +153,11 @@ def ruecken(o, wege, foto=None):
+             X = p[:, None] + r[None, :, None] * N[:, None] + v * T[:, None]
+             mx, my = ((X[..., 0] - x0) / g - .5).astype(np.float32), ((y1 - X[..., 1]) / g - .5).astype(np.float32)
+-            F = F + _linear(cv2.remap(bild, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT))
+-            G_ = G_ + cv2.remap(da8, mx, my, cv2.INTER_NEAREST, borderMode=cv2.BORDER_CONSTANT)
++            farbe = _linear(cv2.remap(bild, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT))
++            erlaubt = cv2.remap(maske, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT) >= 1.
++            F = F + farbe * erlaubt[..., None]
++            G_ = G_ + erlaubt.astype(np.uint8)
+         ok = (G_ > 0).mean(1) > .97
+         if ok.sum() >= 3:
+-            Q[i] = [p, N, F / 5, ok, b]
++            Q[i] = [p, N, F / np.maximum(G_, 1)[..., None], ok, b]
+     if not Q:
+         return wege
+@@ -165,4 +167,6 @@ def ruecken(o, wege, foto=None):
+     a = float(np.percentile(h, 65))
+     k = kern[(h > .6 * a) & (h < 1.6 * a)]
++    if not len(k):
++        return wege
+     A = np.median(k / (k @ H)[:, None], 0)
+     V, neu_b, zahl, weite = {}, {}, 0, []
+diff --git a/a231r/programm/regeln/test_strassenlage_fotomasken.py b/a231r/programm/regeln/test_strassenlage_fotomasken.py
+new file mode 100644
+index 0000000..7b8a98c
+--- /dev/null
++++ b/a231r/programm/regeln/test_strassenlage_fotomasken.py
+@@ -0,0 +1,46 @@
++"""Nicht belegte Bildpixel dürfen Lage, Breite und Belagsfarbe nicht bestimmen."""
++from types import SimpleNamespace
++import warnings
++
++import numpy as np
++
++import strassenlage
++
++
++def test_maskierte_pixel():
++    n, g = 256, .4
++    x0, y1 = -n*g/2, n*g/2
++    bild = np.full((n, n, 3), (55, 90, 50), np.uint8)
++    mitte = np.abs(y1 - (np.arange(n) + .5)*g - 2.) < 3.2
++    bild[mitte, :] = (150, 146, 140)
++
++    # In jeder Querschnittsprobe liegen gültige und ungültige Längsstützstellen.
++    sichtbar = np.ones((n, n), np.uint8)
++    sichtbar[:, 1::4] = 0
++    sichtbar[:, 2::4] = 0
++    wege = [(np.array([[-35., 0.], [35., 0.]]), 5., False, 'residential', set())]
++    aus = []
++    for fuellung in (0, 255):
++        t = bild.copy()
++        t[sichtbar == 0] = fuellung
++        o = SimpleNamespace(notiz={})
++        wege_neu = strassenlage.ruecken(o, wege, (t, sichtbar, x0, y1, g))
++        aus.append((wege_neu[0][0], wege_neu[0][1]))
++    a, b = aus
++    assert a[0].shape == b[0].shape and np.max(np.abs(a[0] - b[0])) < .01 and abs(a[1]-b[1]) < .01, 'Lochfüllung verändert die Fahrbahn'
++    assert np.median(a[0][:,1]) > 1., 'Die belegten Stützstellen zeigen eine verschobene Straße'
++
++
++def test_schwarzes_bild():
++    with warnings.catch_warnings():
++        warnings.simplefilter('error', RuntimeWarning)
++        o = SimpleNamespace(notiz={})
++        wege = [(np.array([[-35., 0.], [35., 0.]]), 5., False, 'residential', set())]
++        b = np.zeros((256,256,3), np.uint8)
++        m = np.ones(b.shape[:2], np.uint8)
++        assert strassenlage.ruecken(o, wege, (b, m, -51.2, 51.2, .4)) is wege
++
++
++if __name__ == '__main__':
++    test_maskierte_pixel()
++    test_schwarzes_bild()
