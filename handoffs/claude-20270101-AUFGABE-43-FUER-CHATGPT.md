@@ -15,3 +15,12 @@ Das Messen zuerst, dann das Lernen: Ein Programm, das gut aussieht und falsch mi
 Python mit numpy, opencv-python-headless, scipy, shapely, pyarrow und torch. Kein Netz im Programm: Die Daten legen wir bereit, schreib dazu eine Liste, welche Dateien in welchem Format wohin gehören. Keine Adresse des Umweltministeriums in Rom.
 
 **Ablieferung:** `handoffs/dachleser/` mit den fünf Dateien und `BERICHT.md` (was gelaufen ist, was nur geschrieben ist, bekannte Schwächen, geschätzte Rechenzeit, die drei Zeilen, mit denen wir starten). Eine Runde, ein Pull Request. Danach sofort Teil 44.
+
+## Nachtrag nach der Gegenprobe zu Teil 40 (1.1.2027, gilt vor dem Text oben und vor dem Plan)
+
+1. **Hauptfall sind 0,42 m je Bildpunkt, nicht 0,20 m.** Unser Bild von Italien ist das Mosaik von MindEarth aus AGEAs Kartendienst, Stufe 18: 0,597 m am Äquator, in Italien 0,40 bis 0,48 m ([Seite des Anbieters](https://source.coop/mindearth/italy-aerial)), bei uns an Gebäuden nachgemessen 0,42 m. Die 20-cm-Originale gibt es nach deinem Fund nur auf Bestellung mit E-Mail. Darauf bauen wir nicht.
+2. Darum alle Lern- und Prüfbilder (Frankreich, Schweiz, Katalonien, Bozen, Lyon) zuerst auf 0,42 m verkleinern, mit Flächenmittel und danach JPEG in ähnlicher Güte, und so lernen und messen. 0,20 m nur als zweite, getrennte Messung, damit wir sehen, was die gröbere Auflösung kostet.
+3. Die Sollwerte aus Teil 40 bleiben, wie sie sind, und gelten für 0,42 m. Was sie dort verfehlt, wird nicht übernommen. Sie werden nicht nachträglich gesenkt.
+4. Basilikata hat im Mosaik nur rund 1,8 m: Dort liest das Programm nichts, das heutige Dach bleibt. Das Programm misst die wirkliche Schärfe eines Bildes selbst und lehnt zu unscharfe ab.
+5. Höhen für die Prüffelder liegen bei uns bereit: Florenz (Laser vom 27.06.2023), Barcelona (0,25 m, 2022), Katalonien (1 m, 2021 bis 2023), dazu Frankreich und die Schweiz aus den freien Laserdaten. Für die übrige Toskana haben wir nur Höhen aus Luftbildern, keinen Laser: nicht als Prüfung nehmen. Die drei Felder in Florenz zählen, wie in deinem Plan, als eine Stadt.
+6. Die Stichprobe von Hand (dein Punkt 1 der Messregeln) machen zwei unabhängige Prüf-Agenten von uns. Schreib dafür ein kleines Programm, das die Dächer als Bildtafel mit Nummern ausgibt.
