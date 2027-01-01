@@ -1,0 +1,51 @@
+diff --git a/App/Albumist/Voyage/Start/VoyagePhotos.swift b/App/Albumist/Voyage/Start/VoyagePhotos.swift
+index 6e3cc1e..03f96c5 100644
+--- a/App/Albumist/Voyage/Start/VoyagePhotos.swift
++++ b/App/Albumist/Voyage/Start/VoyagePhotos.swift
+@@ -87,11 +87,18 @@ final class VoyagePhotos {
+     /// Finds the photos in this order, the one that is seen first. Asked again it only looks for what is not there yet.
+     func load(_ wanted: [Wanted], size: Size) async {
++        guard !Task.isCancelled else { return }
+         if self.size != size { (self.size, made) = (size, [:]) }
+-        let near = Set(wanted.map(\.trip))
+-        for trip in shown.keys where !near.contains(trip) { (shown[trip], made[trip]) = (nil, nil) }
++        let requested = Dictionary(wanted.map { ($0.trip, $0) }, uniquingKeysWith: { first, _ in first })
++        // Revoke obsolete previews for every page before the first photo request can suspend.
++        for trip in shown.keys {
++            guard let next = requested[trip], !next.photos.isEmpty else {
++                (shown[trip], made[trip]) = (nil, nil)
++                continue
++            }
++            if made[trip] != next { made[trip] = nil }
++            if case .photo(let old)? = shown[trip], !next.photos.contains(old.id) { shown[trip] = nil }
++        }
+         for one in wanted where made[one.trip] != one {
+             guard !Task.isCancelled else { return }
+-            // Never a photo the person took out of the trip.
+-            if case .photo(let old)? = shown[one.trip], !one.photos.contains(old.id) { shown[one.trip] = nil }
+             for wait in CoverLoader.retryDelays.map(Optional.some) + [nil] {
+                 let found = await VoyagePhotoLoader.first(of: one.photos, size: size, from: source, front: finder)
+diff --git a/Tests/AlbumistCoreTests/VoyagePreviewInvalidationSourceTests.swift b/Tests/AlbumistCoreTests/VoyagePreviewInvalidationSourceTests.swift
+new file mode 100644
+index 0000000..c0f0bae
+--- /dev/null
++++ b/Tests/AlbumistCoreTests/VoyagePreviewInvalidationSourceTests.swift
+@@ -0,0 +1,18 @@
++import Foundation
++import Testing
++import AlbumistTestSupport
++
++struct VoyagePreviewInvalidationSourceTests {
++    @Test func allObsoletePreviewsAreRemovedBeforeTheFirstPhotoRequest() throws {
++        let source = AppSource.code(try AppSource.read("App/Albumist/Voyage/Start/VoyagePhotos.swift"), keepStrings: true)
++        let load = try #require(AppSource.body(of: ["final class VoyagePhotos", "func load"], in: source))
++        let firstRequest = try #require(load.range(of: "await VoyagePhotoLoader.first"))
++        let beforeRequest = load[..<firstRequest.lowerBound]
++        #expect(beforeRequest.contains("for trip in shown.keys"))
++        #expect(beforeRequest.contains("!next.photos.contains(old.id)"))
++        #expect(beforeRequest.contains("(shown[trip], made[trip]) = (nil, nil)"))
++        let invalidation = try #require(beforeRequest.range(of: "for trip in shown.keys"))
++        let wanted = try #require(beforeRequest.range(of: "for one in wanted"))
++        #expect(invalidation.lowerBound < wanted.lowerBound)
++    }
++}

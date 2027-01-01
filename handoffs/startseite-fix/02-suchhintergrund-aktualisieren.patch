@@ -1,0 +1,50 @@
+diff --git a/App/Albumist/Voyage/Start/VoyageStart.swift b/App/Albumist/Voyage/Start/VoyageStart.swift
+index f6e63f6..a3f824f 100644
+--- a/App/Albumist/Voyage/Start/VoyageStart.swift
++++ b/App/Albumist/Voyage/Start/VoyageStart.swift
+@@ -69,4 +69,7 @@ struct VoyageStart: View {
+             withAnimation(.easeInOut(duration: 0.8)) { story = nil }
+         }
++        .onChange(of: searchPhoto(in: trips), initial: true) { _, photo in
++            backdrop?.photo = photo?.soft
++        }
+         .toolbar { if begins || story != nil { away } else { bar } }
+         .navigationBarTitleDisplayMode(.inline)
+@@ -202,6 +205,4 @@ struct VoyageStart: View {
+         .task(id: loading) { await photos.load(loading.wanted, size: loading.size) }
+         .onChange(of: lying, initial: true) { _, now in strip.shows(now.pages, in: now.room) }
+-        // The search behind the magnifier lies over this photo.
+-        .onChange(of: photos[ids[middle]]?.id, initial: true) { backdrop?.photo = photos[ids[middle]]?.soft }
+         .onChange(of: reduceMotion, initial: true) { strip.isCalm = reduceMotion }
+         .onChange(of: ids) { old, new in
+@@ -211,4 +212,10 @@ struct VoyageStart: View {
+     }
+ 
++    private func searchPhoto(in trips: [AlbumProposal]) -> VoyagePhoto? {
++        let middle = seen.flatMap { id in trips.first { $0.id == id } } ?? trips.last
++        guard let middle, !model.previewHidden(for: middle) else { return nil }
++        return photos[middle.id]
++    }
++
+     private struct Loading: Equatable {
+         var wanted: [VoyagePhotos.Wanted]
+diff --git a/Tests/AlbumistCoreTests/VoyageSearchBackdropSourceTests.swift b/Tests/AlbumistCoreTests/VoyageSearchBackdropSourceTests.swift
+new file mode 100644
+index 0000000..65724a3
+--- /dev/null
++++ b/Tests/AlbumistCoreTests/VoyageSearchBackdropSourceTests.swift
+@@ -0,0 +1,14 @@
++import Foundation
++import Testing
++import AlbumistTestSupport
++
++struct VoyageSearchBackdropSourceTests {
++    @Test func backgroundFollowsTheCurrentUsablePreviewEvenWhenTheStripDisappears() throws {
++        let source = AppSource.code(try AppSource.read("App/Albumist/Voyage/Start/VoyageStart.swift"), keepStrings: true)
++        let body = try #require(AppSource.body(of: ["struct VoyageStart", "var body: some View"], in: source))
++        let picker = try #require(AppSource.body(of: ["struct VoyageStart", "private func searchPhoto"], in: source))
++        #expect(body.contains(".onChange(of: searchPhoto(in: trips), initial: true)"))
++        #expect(body.contains("backdrop?.photo = photo?.soft"))
++        #expect(picker.contains("guard let middle, !model.previewHidden(for: middle) else { return nil }"))
++    }
++}

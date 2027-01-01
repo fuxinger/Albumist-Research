@@ -1,0 +1,64 @@
+diff --git a/App/Albumist/Voyage/Start/VoyageStrip.swift b/App/Albumist/Voyage/Start/VoyageStrip.swift
+index 2ea4b2d..b3a0980 100644
+--- a/App/Albumist/Voyage/Start/VoyageStrip.swift
++++ b/App/Albumist/Voyage/Start/VoyageStrip.swift
+@@ -37,4 +37,5 @@ final class VoyageStrip {
+     private var bundles: [Yarn: SilkBundle] = [:]
+     private var making: Set<Yarn> = []
++    private var unavailable: Set<Yarn> = []
+     private var sway = VoyageSway()
+     private var last = (time: 0.0, place: 0.0, speed: 0.0, way: 0.0)
+@@ -61,4 +62,5 @@ final class VoyageStrip {
+         if isNew {
+             (rests, fronts) = ([:], [:])
++            unavailable.removeAll()
+             bundles = bundles.filter { $0.key.isFree == ($0.key.number == pages.count - 1) && (!$0.key.isFall || $0.key.isFree) }
+         } else {
+@@ -76,5 +78,8 @@ final class VoyageStrip {
+ 
+     /// Back in the app: the layer may have lost its picture.
+-    func returns() { view?.changed() }
++    func returns() {
++        unavailable.removeAll()
++        if view?.isMoving == true { view?.changed() } else { rest() }
++    }
+ 
+     private func moves() {
+@@ -186,8 +191,13 @@ final class VoyageStrip {
+         let key = Yarn(number: number, isFree: number == pages.count - 1, isFall: isFall)
+         if let known = bundles[key] { return known }
+-        guard let machine, making.insert(key).inserted else { return nil }
++        guard !unavailable.contains(key), let machine, making.insert(key).inserted else { return nil }
+         Task {
+             let made = await Self.spun(key, on: machine)
+             making.remove(key)
++            // Redrawing after a failed allocation would request the same bundle again.
++            guard let made else {
++                unavailable.insert(key)
++                return
++            }
+             bundles[key] = made
+             // Only what is near stays.
+diff --git a/Tests/AlbumistCoreTests/VoyageBundleFailureSourceTests.swift b/Tests/AlbumistCoreTests/VoyageBundleFailureSourceTests.swift
+new file mode 100644
+index 0000000..2cd6503
+--- /dev/null
++++ b/Tests/AlbumistCoreTests/VoyageBundleFailureSourceTests.swift
+@@ -0,0 +1,17 @@
++import Foundation
++import Testing
++import AlbumistTestSupport
++
++struct VoyageBundleFailureSourceTests {
++    @Test func aFailedMetalAllocationDoesNotRequestAnotherDraw() throws {
++        let raw = try AppSource.read("App/Albumist/Voyage/Start/VoyageStrip.swift")
++        let source = AppSource.code(raw, keepStrings: true)
++        let bundle = try #require(AppSource.body(of: ["final class VoyageStrip", "private func bundle"], in: source))
++        let returns = try #require(AppSource.body(of: ["final class VoyageStrip", "func returns"], in: source))
++        #expect(bundle.contains("guard !unavailable.contains(key)"))
++        let failure = try #require(AppSource.body(of: ["guard let made else"], in: bundle))
++        #expect(failure.contains("unavailable.insert(key)"))
++        #expect(!failure.contains("rest()"))
++        #expect(returns.contains("unavailable.removeAll()"))
++    }
++}
