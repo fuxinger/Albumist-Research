@@ -1,0 +1,117 @@
+diff --git a/Sources/AlbumistMap/TripGeometryBuilder+Places.swift b/Sources/AlbumistMap/TripGeometryBuilder+Places.swift
+index 58e6b6c..6f35c0f 100644
+--- a/Sources/AlbumistMap/TripGeometryBuilder+Places.swift
++++ b/Sources/AlbumistMap/TripGeometryBuilder+Places.swift
+@@ -38,7 +38,9 @@ extension TripGeometryBuilder {
+             var end = first + 1
+             while end < byDay.count && keys[byDay[end]] == keys[byDay[first]] { end += 1 }
+             var members: [[Int]] = [], sums: [UnitVector] = [], centres: [UnitVector] = []
+-            for i in byDay[first..<end] {
++            let today = byDay[first..<end]
++            // Only independent shots can start a group or move its centre.
++            for i in today where !photos[i].isCopy {
+                 let point = UnitVector(photos[i].coordinate)
+                 var nearest = -1, nearestChord = Double.infinity
+                 for k in centres.indices {
+@@ -55,8 +57,21 @@ extension TripGeometryBuilder {
+                     centres.append(point)
+                 }
+             }
+-            for group in members where group.count(where: { !photos[$0].isCopy }) >= TripGeometry.minimumPhotosPerPlace {
+-                let points = group.map { photos[$0].coordinate }
++            // Restore album membership only after the geometry is fixed. Never make a copy
++            // stand in for an original excluded from this day (e.g. filtered out in flight).
++            if today.contains(where: { photos[$0].isCopy }) {
++                var owner = [Int: Int]()
++                for k in members.indices {
++                    for i in members[k] { owner[photos[i].source] = k }
++                }
++                for i in today where photos[i].isCopy {
++                    if let original = photos[i].originalSource, let k = owner[original] { members[k].append(i) }
++                }
++                for k in members.indices { members[k].sort() }
++            }
++            for group in members {
++                let points = group.compactMap { photos[$0].isCopy ? nil : photos[$0].coordinate }
++                guard points.count >= TripGeometry.minimumPhotosPerPlace else { continue }
+                 groups.append(DayGroup(day: photos[group[0]].day, members: group, coordinate: GeoMath.dayPoint(points) ?? points[0]))
+             }
+             first = end
+@@ -200,10 +215,10 @@ extension TripGeometryBuilder {
+         }
+ 
+         // Where most of its photos were over the whole trip, a real photo location:
+-        // `GeoMath.dayPoint` over all its photos in time order, whose sample spreads over its days
++        // `GeoMath.dayPoint` over its distinct shots in time order, whose sample spreads over its days
+         // by their photos (for a place of one day place, that day place's point: the same photos).
+         let coordinate = dayPlaces.count == 1 ? dayPlaces[0].coordinate
+-            : GeoMath.dayPoint(members.map { photos[$0].coordinate }) ?? photos[members[0]].coordinate
++            : GeoMath.dayPoint(members.compactMap { photos[$0].isCopy ? nil : photos[$0].coordinate }) ?? photos[members[0]].coordinate
+         var days: [LocalDay] = []
+         for day in dayPlaces.map({ $0.day }).sorted() where days.last != day { days.append(day) }
+ 
+diff --git a/Sources/AlbumistMap/TripGeometryBuilder.swift b/Sources/AlbumistMap/TripGeometryBuilder.swift
+index f126c02..1f61577 100644
+--- a/Sources/AlbumistMap/TripGeometryBuilder.swift
++++ b/Sources/AlbumistMap/TripGeometryBuilder.swift
+@@ -57,6 +57,8 @@ enum TripGeometryBuilder {
+         /// The same picture as another of the trip's, loaded again (`SameShot`, Z711): it is in the album, but no second shot where one
+         /// is needed for a place, a country or a height.
+         var isCopy = false
++        /// Stable across the chronological sort, even when the copy sorts first.
++        var originalSource: Int? = nil
+     }
+ 
+     /// What the later steps need of a photo on the map besides its time and place.
+@@ -258,6 +260,8 @@ extension TripGeometryBuilder {
+             var airborneCount = 0
+             var someAtHome = false
+             let copies = SameShot.copies(in: facts.lazy.map(\.asset))
++            let repeated = Set(copies.values)
++            var originals = [AssetID: Int]()
+             for (index, fact) in facts.enumerated() {
+                 let inFlight = !airborne.isEmpty && airborne.contains(fact.id)
+                 if inFlight { airborneCount += 1 }
+@@ -277,7 +281,9 @@ extension TripGeometryBuilder {
+                 }
+                 dated.append(DatedPhoto(date: date, zone: zone, photo: photos.count))
+                 let isCopy = copies[fact.id] != nil
+-                photos.append(Photo(source: photos.count, date: date, coordinate: coordinate, isCopy: isCopy))
++                if repeated.contains(fact.id) { originals[fact.id] = photos.count }
++                let original = copies[fact.id].flatMap { originals[$0] }
++                photos.append(Photo(source: photos.count, date: date, coordinate: coordinate, isCopy: isCopy, originalSource: original))
+                 let names = Names(place)
+                 if !isCopy { countries.add(names.countryKey) }
+                 sources.append(Source(id: fact.id, names: names, cover: Cover(fact, at: index)))
+diff --git a/Tests/AlbumistMapTests/TripGeometryTests.swift b/Tests/AlbumistMapTests/TripGeometryTests.swift
+index 7310bcc..aac91e6 100644
+--- a/Tests/AlbumistMapTests/TripGeometryTests.swift
++++ b/Tests/AlbumistMapTests/TripGeometryTests.swift
+@@ -282,3 +282,27 @@ struct TripGeometryTests {
+         #expect(single.dayCounts == [TripDay(day: Self.day("2023-03-01"), photoCount: 1, placeIndex: nil)])
+     }
+ }
++
++extension TripGeometryTests {
++    @Test func aReloadedPictureCannotMoveOrRemoveAStop() throws {
++        let start = MapFixture.date("2025-02-01 09:00").addingTimeInterval(0.25)
++        let origin = MapFixture.at(2, 4)
++        func photo(_ id: String, _ east: Double, _ minute: Int) -> AssetFacts {
++            MapFixture.photo(id, at: start.addingTimeInterval(Double(minute * 60)), Self.offset(origin, east: east))
++        }
++        let first = photo("first", 0, 0), copy = photo("copy", 0, 0)
++        let secondTown = [photo("d", 50_000, 180), photo("e", 50_100, 181), photo("f", 50_200, 182)]
++        for (middle, end) in [(2_800.0, 4_300.0), (1_500.0, 2_800.0)] {
++            let walk = [first, photo("b", middle, 30), photo("c", end, 60)] + secondTown
++            let once = Self.build(walk)
++            try #require(once.places.count == 2)
++            let again = photo("again", 0, 0)
++            for facts in [walk + [copy], [copy] + walk, [copy, again] + walk, walk + [copy]] {
++                let twice = Self.build(facts)
++                #expect(twice.dayPlaces.map(\.coordinate) == once.dayPlaces.map(\.coordinate))
++                #expect(twice.places.map(\.coordinate) == once.places.map(\.coordinate))
++                #expect(twice.places.first?.photoCount == facts.count - secondTown.count)
++            }
++        }
++    }
++}
