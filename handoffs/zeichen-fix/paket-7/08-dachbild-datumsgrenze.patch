@@ -1,0 +1,92 @@
+diff --git a/a231r/programm/regeln/dachbild.py b/a231r/programm/regeln/dachbild.py
+index 409e4b7..bfbc44d 100644
+--- a/a231r/programm/regeln/dachbild.py
++++ b/a231r/programm/regeln/dachbild.py
+@@ -35,5 +35,17 @@ def tafel(was, W=None):
+         L, teile = pflanzfelder._lager(), []
+-        lon, lat = W.g['T'].transform(W.nx + np.float64([-WEIT, WEIT]), W.ny + np.float64([-WEIT, WEIT]), direction='INVERSE')
+-        (xa, ya), (xb, yb) = gitter.kachel(min(lon), max(lat), 9), gitter.kachel(max(lon), min(lat), 9)
+-        for x in range(xa, xb + 1):
++        # Alle vier Ecken, auch bei gedrehtem Ortsnetz. An 180 Grad liegen
++        # die Spalten 511 und 0 nebeneinander. Die Mitte kommt aus dem Ortsnetz.
++        dx = WEIT * np.array([-1., 1., 1., -1., 0.])
++        dy = WEIT * np.array([-1., -1., 1., 1., 0.])
++        xs, ys = W.g['T'].transform(W.nx + dx, W.ny + dy, direction='INVERSE')
++        ecken = [gitter.kachel(x, y, 9) for x, y in zip(xs[:4], ys[:4])]
++        lon, lat = xs[-1], ys[-1]
++        n = 2 ** 9
++        spalten = [int(x) % n for x, _ in ecken]
++        if max(spalten) - min(spalten) > n // 2:
++            spalten = [x - n if x >= n // 2 else x for x in spalten]
++        zeilen = [int(y) for _, y in ecken]
++        ya, yb = min(zeilen), max(zeilen)
++        for spalte in range(min(spalten), max(spalten) + 1):
++            x = spalte % n
+             for y in range(ya, yb + 1):
+diff --git a/a231r/programm/regeln/test_dachbild_datumsgrenze.py b/a231r/programm/regeln/test_dachbild_datumsgrenze.py
+new file mode 100644
+index 0000000..a13f3a1
+--- /dev/null
++++ b/a231r/programm/regeln/test_dachbild_datumsgrenze.py
+@@ -0,0 +1,61 @@
++"""Die Amtstafel für ein Motiv auf der Südhalbkugel trifft beide Seiten der Datumsgrenze."""
++import io
++import math
++import os
++import sys
++from types import SimpleNamespace
++from unittest.mock import patch
++
++import numpy as np
++import pyarrow as pa
++import pyarrow.parquet as pq
++import pyproj
++
++import dachbild
++
++
++def test_becken_an_der_datumsgrenze():
++    netz = pyproj.Transformer.from_crs(4326, 32760, always_xy=True)
++    nx, ny = netz.transform(179.99, -17.)
++    ort = SimpleNamespace(nx=nx, ny=ny, g={'T': netz})
++    aufrufe, daten = [], {}
++
++    def kachel(lon, lat, stufe):
++        n = 2 ** stufe
++        x = math.floor(n * (lon + 180.) / 360.) % n
++        y = math.floor(n * (1 - math.asinh(math.tan(math.radians(lat))) / math.pi) / 2)
++        return x, y
++
++    def offen(art, x, y):
++        aufrufe.append((x, y))
++        if (x, y) in daten:
++            return None, SimpleNamespace(read=lambda name: daten[x, y]), {'becken.parquet'}
++        return None, None, set()
++
++    # Beide Becken liegen im 6-km-Kreis. Das östliche liegt schon jenseits der Naht.
++    for dx in (-2000., 2000.):
++        x, y = nx + dx, ny
++        lon, lat = netz.transform(x, y, direction='INVERSE')
++        t = pa.table(dict(ost=[x], nord=[y], lang_m=[8.], breit_m=[4.], winkel=[0.], rund=[0]))
++        f = io.BytesIO()
++        pq.write_table(t.replace_schema_metadata({b'epsg': b'32760'}), f)
++        daten[kachel(lon, lat, 9)] = f.getvalue()
++    assert {x for x, _ in daten} == {0, 511}
++    lager = SimpleNamespace(offen=offen)
++    with patch.dict(os.environ, DACHBILD=''), patch.dict(
++            sys.modules, gitter=SimpleNamespace(kachel=kachel), pflanzfelder=SimpleNamespace(_lager=lambda: lager)):
++        p, art = dachbild.becken(ort, lambda x, y: np.zeros_like(x))
++        vorher = list(aufrufe)
++        p2, art2 = dachbild.becken(ort, lambda x, y: np.zeros_like(x))
++    wasser = p[art == 1, 0, :2]
++    print('Kachelzugriffe', len(aufrufe), 'Wasserdreiecke', len(wasser))
++    assert {x for x, _ in aufrufe} == {0, 511}
++    assert aufrufe == vorher and len(aufrufe) == len(set(aufrufe))
++    assert np.array_equal(p, p2) and np.array_equal(art, art2)
++    assert len(wasser) == 8   # zwei rechteckige Becken mit je vier Dreiecken
++    np.testing.assert_allclose(np.sort(wasser[:, 0]), [-2000.] * 4 + [2000.] * 4, atol=.001)
++    np.testing.assert_allclose(wasser[:, 1], 0., atol=.001)
++
++
++if __name__ == '__main__':
++    test_becken_an_der_datumsgrenze()

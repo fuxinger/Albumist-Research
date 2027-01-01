@@ -1,0 +1,68 @@
+diff --git a/a231r/programm/regeln/strassenlage.py b/a231r/programm/regeln/strassenlage.py
+index b44422c..aaf25d5 100644
+--- a/a231r/programm/regeln/strassenlage.py
++++ b/a231r/programm/regeln/strassenlage.py
+@@ -215,7 +215,11 @@ def ruecken(o, wege, foto=None):
+         M = (g_[:, None, None] * N_[j][:, :, None] * N_[j][:, None]).sum(0) + np.eye(2) * .04 * max(g_.sum(), 1e-6)
+         v = np.linalg.solve(M, (g_[:, None] * N_[j] * d_[j][:, None]).sum(0))
+         return v * min(1., 1.3 * WEIT / max(np.hypot(*v), 1e-6))
+-    aus, ende = list(wege), {}
++    # Das Brueckendeck bleibt auf der Kartenachse. Auch die Zufahrten muessen
++    # diesen Knoten halten. Ihr Versatz laeuft im vorhandenen Uebergang aus.
++    ende = {tuple(np.round(e, 1)): np.zeros(2) for _, l, _, _, merk in L
++            if 'is_bridge' in merk for e in (l[0], l[-1])}
++    aus = list(wege)
+     for i, l, b, fest, merk in L:
+         if merk & {'is_bridge', 'is_tunnel'}:
+             continue
+diff --git a/a231r/programm/regeln/test_strassenlage_brueckenkopf.py b/a231r/programm/regeln/test_strassenlage_brueckenkopf.py
+new file mode 100644
+index 0000000..987c385
+--- /dev/null
++++ b/a231r/programm/regeln/test_strassenlage_brueckenkopf.py
+@@ -0,0 +1,45 @@
++"""Am festen Brueckenkopf darf das Luftbild die Zufahrt nicht abreissen."""
++from types import SimpleNamespace
++
++import numpy as np
++
++import strassenlage
++
++
++def test_brueckenkopf():
++    # 128 m bei 0,4 m je Pixel. Zwei unverschobene Vergleichsstrassen liefern
++    # den Belag. Die obere Zufahrt liegt im Bild um 4,2 m versetzt.
++    n, g = 320, .4
++    y = 64 - (np.arange(n) + .5) * g
++    bild = np.full((n, n, 3), (55, 90, 50), np.uint8)
++    for mitte in (4.2, -22., -44.):
++        bild[np.abs(y - mitte) < 1.7] = (150, 146, 140)
++
++    def weg(a, b, hoehe=0., bruecke=False):
++        linie = np.array([[a, hoehe], [b, hoehe]], float)
++        return linie, 3.4, False, 'service', {'is_bridge'} if bruecke else set()
++
++    zufahrt, bruecke = weg(-56, 0), weg(0, 40, bruecke=True)
++    andere = [weg(-56, 56, -22.), weg(-56, 56, -44.)]
++    for ende in (n, n // 2, n):
++        maske = np.ones((n, n), np.uint8)
++        maske[:, ende:] = 0
++
++        def messen(wege):
++            return strassenlage.ruecken(SimpleNamespace(notiz={}), wege, (bild, maske, -64., 64., g))
++
++        for wege in ([zufahrt, bruecke] + andere, [bruecke, zufahrt] + andere):
++            aus = messen(wege)
++            i = int(wege[0] is bruecke)
++            anfahrt, deck = aus[i][0], aus[1-i][0]
++            assert np.array_equal(deck, bruecke[0])
++            assert np.array_equal(anfahrt[-1], deck[0]), np.linalg.norm(anfahrt[-1] - deck[0])
++            assert np.median(anfahrt[:, 1]) > 3., 'Abseits der Bruecke gilt das Foto'
++        # Ohne festes Bauwerk wandert derselbe Knoten mit dem Belag.
++        frei = messen([zufahrt, weg(0, 40)] + andere)
++        assert np.array_equal(frei[0][0][-1], frei[1][0][0])
++        assert frei[0][0][-1, 1] > 3.
++
++
++if __name__ == '__main__':
++    test_brueckenkopf()
