@@ -1,0 +1,36 @@
+diff --git a/a231r/programm/regeln/test_relief.py b/a231r/programm/regeln/test_relief.py
+index be07a78..df3d6c5 100644
+--- a/a231r/programm/regeln/test_relief.py
++++ b/a231r/programm/regeln/test_relief.py
+@@ -31,5 +31,13 @@ except ImportError:
+         return d, np.ravel_multi_index(i, mask.shape)
+ 
+-    cv2 = NS(resize=resize, INTER_AREA=1, INTER_CUBIC=2, DIST_L2=2, DIST_LABEL_PIXEL=1,
++    def remap(a, u, v, methode, borderMode, borderValue):
++        # Nur die lineare Abtastung mit NaN ausserhalb aus aus_ring.
++        assert methode == cv2.INTER_LINEAR and borderMode == cv2.BORDER_CONSTANT
++        assert np.isnan(borderValue).all()
++        def kanal(b):
++            return ndimage.map_coordinates(b, [v, u], order=1, mode='constant', cval=np.nan)
++        return kanal(a) if a.ndim == 2 else np.stack([kanal(b) for b in a.transpose(2, 0, 1)], axis=2)
++
++    cv2 = NS(remap=remap, INTER_LINEAR=0, BORDER_CONSTANT=0, resize=resize, INTER_AREA=1, INTER_CUBIC=2, DIST_L2=2, DIST_LABEL_PIXEL=1,
+              distanceTransform=lambda a, *args: ndimage.distance_transform_edt(a),
+              distanceTransformWithLabels=labels,
+diff --git a/a231r/programm/regeln/test_trockenbett.py b/a231r/programm/regeln/test_trockenbett.py
+index 3a7c3df..9d20ccd 100644
+--- a/a231r/programm/regeln/test_trockenbett.py
++++ b/a231r/programm/regeln/test_trockenbett.py
+@@ -17,4 +17,12 @@ def rechtecke(links, unten, rechts, oben):
+             box = staticmethod(lambda *a: np.column_stack(a))
+ 
++            @staticmethod
++            def area(a):
++                return (a[:, 2] - a[:, 0]) * (a[:, 3] - a[:, 1])
++
++            @staticmethod
++            def length(a):
++                return 2 * ((a[:, 2] - a[:, 0]) + (a[:, 3] - a[:, 1]))
++
+             @staticmethod
+             def covers(a, b):

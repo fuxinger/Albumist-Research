@@ -1,0 +1,92 @@
+diff --git a/a231r/programm/regeln/test_vektoren_naht.py b/a231r/programm/regeln/test_vektoren_naht.py
+new file mode 100644
+index 0000000..d233a5e
+--- /dev/null
++++ b/a231r/programm/regeln/test_vektoren_naht.py
+@@ -0,0 +1,54 @@
++"""Jenseits der Datumsgrenze im Koordinatenrahmen der jeweiligen Datei filtern."""
++import io
++import math
++from pathlib import Path
++from tempfile import TemporaryDirectory
++from types import SimpleNamespace as NS
++import zipfile
++
++import numpy as np
++import pyarrow as pa
++import pyarrow.parquet as pq
++import shapely
++from test_kuestenmessung import lade
++
++
++def test_fenster():
++    def kachel(lon, lat, stufe):
++        n = 2 ** stufe
++        return int((lon/360 + .5)*n), int((.5 - math.asinh(math.tan(math.radians(lat)))/(2*math.pi))*n)
++    def lesen(b, spalten):
++        return pq.ParquetFile(io.BytesIO(b)).read(columns=spalten, use_threads=False)
++    def vorauswahl(b, spalten, rahmen):
++        # Auch die fruehe Aussonderung darf die andere Seite nicht verlieren.
++        w, _, o, _ = rahmen
++        t = lesen(b, spalten)
++        return t if any(w < x < o for x in t['mitte'].to_pylist()) else False
++    z = lade('zutaten.py', 'Vorrat', Lager=object, gitter=NS(kachel=kachel), io=io, zipfile=zipfile,
++             TABELLEN={}, SPALTEN={'gebaeude':['mitte']}, dicht=NS(tabelle_lesen=lesen),
++             im_kasten=vorauswahl)
++    with TemporaryDirectory() as d:
++        for i, x in [(511,179.99), (0,-179.99), (256,.01)]:
++            mitte = [x, x - .2 if i == 511 else x + .2]
++            haus = [shapely.to_wkb(shapely.box(q-.0001,-17.001,q+.0001,-16.999)) for q in mitte]
++            b = io.BytesIO()
++            pq.write_table(pa.table(dict(geometry=haus, mitte=mitte)), b)
++            with zipfile.ZipFile(Path(d)/str(i), 'w') as f:
++                f.writestr('gebaeude.parquet', b.getvalue())
++        for west, ost, erwartet in [(0., .03, [.01]), (179.98, 180.02, [-179.99, 179.99]),
++                                    (-180.02, -179.98, [-179.99, 179.99])]:
++            v = object.__new__(z.Vorrat)
++            v._osm, v.fehlt = {}, set()
++            v.datei = lambda art, i, j: Path(d)/str(i)
++            try:
++                t = v.tabelle('gebaeude',(west, -17.01, ost, -16.99))
++                ist = sorted(t['mitte'].to_pylist()) if t is not None else []
++                print(ost, ist)
++                assert ist == erwartet
++            finally:
++                for f in v._osm.values():
++                    f.close()
++
++
++if __name__ == '__main__':
++    test_fenster()
+diff --git a/a231r/programm/regeln/zutaten.py b/a231r/programm/regeln/zutaten.py
+index 2be36b6..6a13db9 100644
+--- a/a231r/programm/regeln/zutaten.py
++++ b/a231r/programm/regeln/zutaten.py
+@@ -294,6 +294,12 @@ class Vorrat(Lager):
+         import shapely
+         w, s, o, n = kasten
+-        (x0, y0), (x1, y1), teile = gitter.kachel(w, n, 9), gitter.kachel(o, s, 9), []
++        y0, y1 = gitter.kachel(w, n, 9)[1], gitter.kachel(o, s, 9)[1]
++        # Westlich von -180 Grad liegt -0.01 schon in Spalte -1, nicht 0.
++        x0, x1 = (int(np.floor((lon + 180.) * 512 / 360.)) for lon in (w, o))
++        teile = []
+         for x in range(x0, x1 + 1):
++            # Die Kachel laeuft um, ihre gespeicherten Laengen bleiben in [-180, 180].
++            umlauf = 360. * (x // 512)
++            west, ost = w - umlauf, o - umlauf
+             for y in range(y0, y1 + 1):
+                 if (x, y) not in self._osm:
+@@ -307,5 +313,5 @@ class Vorrat(Lager):
+                 neu = {a for a in TABELLEN.values() if a[0] == ebene for a in a[2].values()}
+                 will = [c for c in ['geometry', *SPALTEN[ebene], *sorted(neu - set(SPALTEN[ebene]))] if c == 'geometry' or c in da]
+-                t = im_kasten(b, will, kasten)
++                t = im_kasten(b, will, (west, s, ost, n))
+                 if t is False:
+                     continue
+@@ -317,5 +323,5 @@ class Vorrat(Lager):
+                         t = t.append_column(c, pa.nulls(t.num_rows))
+                 k = shapely.bounds(shapely.from_wkb(np.array(t['geometry'].to_pylist(), dtype=object)))
+-                m = (k[:, 2] > w) & (k[:, 0] < o) & (k[:, 3] > s) & (k[:, 1] < n)
++                m = (k[:, 2] > west) & (k[:, 0] < ost) & (k[:, 3] > s) & (k[:, 1] < n)
+                 if m.any():
+                     teile.append(t.filter(pa.array(m)))

@@ -1,0 +1,83 @@
+diff --git a/a231r/programm/regeln/reisefilm.py b/a231r/programm/regeln/reisefilm.py
+index c415e06..f0fa4ae 100644
+--- a/a231r/programm/regeln/reisefilm.py
++++ b/a231r/programm/regeln/reisefilm.py
+@@ -152,17 +152,27 @@ def _kahl(W, P, r):
+     b = _baeume(W)
+     if b is None or not len(P):
+         return 0
+-    a, e = P[:, :2].min(0) - r - 6, P[:, :2].max(0) + r + 6
++    if not len(b):
++        return 0
++    reichweite = r + float(b[:, 3].max())
++    a, e = P[:, :2].min(0) - reichweite, P[:, :2].max(0) + reichweite
+     k = np.nonzero((b[:, 0] > a[0]) & (b[:, 1] > a[1]) & (b[:, 0] < e[0]) & (b[:, 1] < e[1]) & (b[:, 2] > -800))[0]
+     if not len(k):
+         return 0
+-    d, i = cKDTree(P[:, :2]).query(b[k, :2], k=min(6, len(P)), distance_upper_bound=r + 8.)
+-    d, i = d.reshape(len(k), -1), i.reshape(len(k), -1)
+-    ok = np.isfinite(d) & (d - b[k, None, 3] < r)
+-    if P.shape[1] > 2:                                                                   # nur Kronen auf Hoehe der Kamera
+-        z = P[np.minimum(i, len(P) - 1), 2]
+-        ok &= z < b[k, None, 2] + b[k, None, 4] + r
+-    weg = k[ok.any(1)]
++    # In jeder Hoehe den ganzen Flug pruefen. Bei der Rueckkehr koennen
++    # beliebig viele hohe Proben in der Draufsicht naeher sein als die tiefe.
++    kronen = cKDTree(b[k, :2])
++    getroffen = np.zeros(len(k), bool)
++    for p in P:
++        i = kronen.query_ball_point(p[:2], reichweite)
++        if not i:
++            continue
++        baum = b[k[i]]
++        ok = np.hypot(baum[:, 0] - p[0], baum[:, 1] - p[1]) - baum[:, 3] < r
++        if P.shape[1] > 2:
++            ok &= p[2] < baum[:, 2] + baum[:, 4] + r
++        getroffen[i] |= ok
++    weg = k[getroffen]
+     b[weg, 2] = -900.
+     return len(weg)
+ 
+diff --git a/a231r/programm/regeln/test_rueckflug_baum.py b/a231r/programm/regeln/test_rueckflug_baum.py
+new file mode 100644
+index 0000000..3cbab50
+--- /dev/null
++++ b/a231r/programm/regeln/test_rueckflug_baum.py
+@@ -0,0 +1,37 @@
++"""Mehr als sechs hohe Kameraproben duerfen einen niedrigen Rueckflug nicht verdecken."""
++from types import SimpleNamespace as NS
++
++import numpy as np
++from test_baumfreie_fahrt import lade
++
++
++film = lade("reisefilm.py", "frei_machen", "_baeume", "_kegel", "_kahl")
++
++
++def flug(durchgang, radius=3.):
++    b = np.zeros((1, 8))
++    b[0, 3:5] = radius, 10.
++    f = NS(D=dict(fotos=[dict(art=0)]), F=durchgang)
++    n = film.frei_machen(NS(halt=[dict(baum=b)]), f)
++    return n, b[0, 2]
++
++
++def test_rueckflug():
++    # 30 Hz, 5 Proben/s. Erst 2 s direkt ueber der Krone, dann
++    # 10 s Abstieg um 50 m bei 1 m seitlichem Versatz.
++    t = np.linspace(0., 12., 361)
++    x = np.clip((t - 2.) / 10., 0., 1.)
++    P = np.c_[x, np.zeros_like(t), 58. - 50. * x]
++    vor = flug(P[t <= 2.])
++    hin = flug(P)
++    rueck = flug(P[::-1])
++    print("oben, mit Abstieg, umgekehrt", vor, hin, rueck)
++    assert vor == (0, 0)
++    assert hin == rueck == (1, -900)
++    # Der bisherige Mindestabstand von 14 m gilt auch fuer eine breite Krone.
++    assert flug(np.array([[21., 0., 8.]]), 8.) == (1, -900)
++    assert flug(np.array([[22., 0., 8.]]), 8.) == (0, 0)
++
++
++if __name__ == '__main__':
++    test_rueckflug()

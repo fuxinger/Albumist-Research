@@ -1,0 +1,76 @@
+diff --git a/a231r/programm/regeln/test_turmkranz_doppelschaft.py b/a231r/programm/regeln/test_turmkranz_doppelschaft.py
+new file mode 100644
+index 0000000..22ae7b7
+--- /dev/null
++++ b/a231r/programm/regeln/test_turmkranz_doppelschaft.py
+@@ -0,0 +1,40 @@
++"""Doppelte Turmzeile darf hinter der Glockenstube keinen vollen Schaft erzeugen."""
++from pathlib import Path
++import sys
++import numpy as np
++import shapely
++
++sys.path.append(str(Path(__file__).resolve().parents[1] / 'welt'))
++import turmkranz
++
++
++def test_schaft():
++    palast, turm = shapely.box(0, 0, 60, 40), shapely.box(10, 10, 19, 19)
++    for folge in ((False, True), (True, False)):
++        G = np.array([palast, turm, turm], object)
++        E = [dict(name='Palazzo Pubblico', height=33.)] + [dict(height=94., teil=t) for t in folge]
++        G, E, K = turmkranz.teilen(G, E, ['IT'])
++        assert len(K) == 1
++        spitzen = [g.area for g, x in zip(G, E) if x['height'] == 94.]
++        np.testing.assert_allclose(spitzen, [turm.area * turmkranz.ENG**2])
++        assert len(G) == len(E) == 4
++        assert sum(g.equals(turm) for g in G) == 1
++
++
++def test_keine_dublette():
++    palast, turm = shapely.box(0, 0, 60, 40), shapely.box(10, 10, 19, 19)
++    for teil, h, h0 in ((turm, 94.5, 0.), (turm, 94., 1.), (shapely.box(10, 10, 18, 19), 94., 0.),
++                        (shapely.box(12, 12, 17, 17), 102., 0.)):
++        G = np.array([palast, turm, teil], object)
++        E = [dict(name='Palazzo Pubblico', height=33.), dict(height=94.),
++             dict(height=h, min_height=h0, teil=True)]
++        G, E, K = turmkranz.teilen(G, E, ['IT'])
++        assert len(G) == len(E) == 3 + 2 * len(K)
++        assert G[2].equals(teil) and E[2]['height'] == h and E[2]['min_height'] == h0
++        if h == 102.:
++            assert not K
++
++
++if __name__ == '__main__':
++    test_schaft()
++    test_keine_dublette()
+diff --git a/a231r/programm/regeln/turmkranz.py b/a231r/programm/regeln/turmkranz.py
+index 4a8a841..55e1cd4 100644
+--- a/a231r/programm/regeln/turmkranz.py
++++ b/a231r/programm/regeln/turmkranz.py
+@@ -62,6 +62,7 @@ def _rathaustuerme(G, E, laender, farbe, amt):
+     t = [i for i in t if E[i].get('wehrpalast')]
+     if not t:
+         return G, E, []
++    doppelt = set()
+     baum, neu_g, neu_e, kraenze, fertig = shapely.STRtree(G), [], [], [], set()
+     for i in t:
+         nah = baum.query(G[i], predicate='intersects')
+@@ -72,6 +73,9 @@ def _rathaustuerme(G, E, laender, farbe, amt):
+         if any(j in fertig and shapely.area(shapely.intersection(G[j], G[i])) > .5 * A[i] for j in nah):
+             continue                                                                     # derselbe Turm steht zweimal in der Karte
+         fertig.add(i)
++        # Nur genau deckungsgleiche Schaefte gleicher Hoehe entfernen. Sonst
++        # ragt das zweite Exemplar bis durch die schmalere Glockenstube.
++        doppelt.update(j for j in nah if j != i and h[j] == h[i] and h0[j] == h0[i] and G[j].equals(G[i]))
+         H, b, x = h[i], float(np.sqrt(A[i])), {**E[i], 'roof_shape': 'flat', 'roof_height': None}
+         E[i] = {**x, 'height': SCHAFT * H + .3}
+         gang, stube = _ring(G[i], BREIT), _ring(G[i], ENG)
+@@ -85,4 +89,7 @@ def _rathaustuerme(G, E, laender, farbe, amt):
+             kraenze.append(dict(P=r, b=.5, h=z + .9, fuss=z - .2, fest=True, zinnen=True, farbe=np.float32(farbe), art='turm', aussen=-1.))
+     if not neu_g:
+         return G, E, []
++    if doppelt:
++        behalten = [i for i in range(len(G)) if i not in doppelt]
++        G, E = G[behalten], [E[i] for i in behalten]
+     return np.r_[G, np.array(neu_g, object)], E + neu_e, kraenze

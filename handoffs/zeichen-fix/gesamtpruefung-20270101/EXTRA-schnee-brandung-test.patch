@@ -1,0 +1,9 @@
+diff --git a/a231r/programm/welt/test_schnee_brandung.py b/a231r/programm/welt/test_schnee_brandung.py
+index fcbf692..6aa563b 100644
+--- a/a231r/programm/welt/test_schnee_brandung.py
++++ b/a231r/programm/welt/test_schnee_brandung.py
+@@ -59,3 +59,3 @@ def test_schnee_brandung():
+         exe = Path(tmp) / 'probe'
+-        src = ('#include <algorithm>\nusing std::max;\nstruct {float x[6] = {0,0,0,0,0,2};} w;\n'
++        src = ('#include <algorithm>\nusing std::max; using std::min;\nstruct {float x[6] = {0,0,0,0,0,2};} w;\n'
+                'bool ok(float was, bool istwasser, float sn, float soll) { ' + st +

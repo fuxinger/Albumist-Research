@@ -1,0 +1,67 @@
+diff --git a/a231r/programm/regeln/moschee.py b/a231r/programm/regeln/moschee.py
+index c5ef487..df4d0b5 100644
+--- a/a231r/programm/regeln/moschee.py
++++ b/a231r/programm/regeln/moschee.py
+@@ -184,10 +184,20 @@ def setzen(G, E, land, bodenfn):
+             continue
+         s, m = np.hypot(*(R_[1:3] - R_[:2]).T), R_[:4].mean(0)
+         w = float(np.clip(math.sqrt(s[0] * s[1]), 1.8, 14.))
+-        H = float(x.get('height') or 0) or 4.6 * w + 3.
+-        H = float(np.clip(H, 2.6 * w, 12. * w + 6.))
++        H = float(x.get('height') or 0)
++        bekannt = math.isfinite(H) and H > 0.
++        if not bekannt:
++            H = 4.6 * w + 3.
++        K = turm(w, H, np.hypot(*m) < 2600.)
++        if bekannt:
++            # Auch Kuppel, Stange und landestypische Verlaengerung zaehlen zur Gesamthoehe.
++            faktor = H / max(float(t[..., 2].max()) for teile in K.T.values() for t in teile)
++            for teile in K.T.values():
++                for t in teile:
++                    z_ = t[..., 2]
++                    z_[z_ > 0.] *= faktor
+         z = wurf.einzeln(*m, 57).uniform(size=3)
+-        dazu(turm(w, H, np.hypot(*m) < 2600.), m, (R_[1] - R_[0]) / max(s[0], .01), float(np.min(bodenfn(R_[:4, 0], R_[:4, 1]))), tafel(z), g, H, m)
++        dazu(K, m, (R_[1] - R_[0]) / max(s[0], .01), float(np.min(bodenfn(R_[:4, 0], R_[:4, 1]))), tafel(z), g, H, m)
+         bleibt[i] = False
+     for i in k:
+         g, x = G[i], E[i]
+diff --git a/a231r/programm/regeln/test_moschee_kartenhoehe.py b/a231r/programm/regeln/test_moschee_kartenhoehe.py
+new file mode 100644
+index 0000000..725afc8
+--- /dev/null
++++ b/a231r/programm/regeln/test_moschee_kartenhoehe.py
+@@ -0,0 +1,33 @@
++"""Bekannte Hoehe im fertigen Minarett pruefen, einschliesslich Spitze."""
++import sys
++from pathlib import Path
++from types import SimpleNamespace
++from unittest.mock import patch
++
++import numpy as np
++import shapely
++
++with patch.dict(sys.modules, zutaten=SimpleNamespace(GEO=Path(), HEIM=Path())):
++    import moschee
++
++
++def test_kartenhoehe():
++    g = np.array([shapely.box(-2.3, -2.3, 2.3, 2.3)], object)
++    def zeichnen(land, h):
++        bleibt, modelle = moschee.setzen(g, [{'class': 'minaret', 'height': h}], [land], lambda x, y: x * 0.)
++        assert not bleibt[0] and len(modelle.L) == 1
++        m = modelle.L[0]
++        spitze = max(np.max(p[..., 2]) for p, *_ in m['stoffe'])
++        return m['hoehe'], spitze
++
++    # 4,6 m ist die Ersatzbreite eines Punktes in regeln.tuerme_und_kirchen.
++    faelle = [('MA', 120.), ('TR', 40.), ('EG', 40.), ('MA', 30.)]
++    werte = [zeichnen(land, h) for land, h in faelle]
++    print('Hoehe in Tabelle und Netz', werte)
++    for (_, h), ist in zip(faelle, werte):
++        np.testing.assert_allclose(ist, h)
++    np.testing.assert_allclose(zeichnen('MA', None)[0], 4.6 * 4.6 + 3.)
++
++
++if __name__ == '__main__':
++    test_kartenhoehe()

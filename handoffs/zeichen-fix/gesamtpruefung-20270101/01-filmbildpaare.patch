@@ -1,0 +1,104 @@
+diff --git a/a231r/programm/regeln/filmen.py b/a231r/programm/regeln/filmen.py
+index ab492a0..080597e 100644
+--- a/a231r/programm/regeln/filmen.py
++++ b/a231r/programm/regeln/filmen.py
+@@ -258,7 +258,9 @@ def film(W, kamera, dauer, ordner, breite=1320, hoehe=2868, nw=50, fps=30, jedes
+         (ordner / 'tief').mkdir(exist_ok=True)
+     n = round(dauer * fps)
+     bis = n if bis is None else min(bis, n)
+-    offen = [i for i in range(von, bis) if not (ordner / f'{i:04d}.jpg').exists()]
++    # nebenher.py wartet bei der Reise auf ein vollstaendiges Bildpaar.
++    offen = [i for i in range(von, bis) if not (ordner / f'{i:04d}.jpg').is_file()
++             or (tiefen and not (ordner / 'tief' / f'{i:04d}.png').is_file())]
+     uhr_ = dict(rechnen=0., mischen=0., zahl=0)
+     faecher = 2 * (fenster // jedes) + 1                                                 # Ringspeicher: Jedes gerechnete Bild bleibt an seinem Platz, bis es keins mehr braucht
+     FF, KK, liegt = np.zeros((faecher, hoehe, breite, 4), np.float32), np.zeros((faecher, 16)), [-1] * faecher
+@@ -279,11 +281,19 @@ def film(W, kamera, dauer, ordner, breite=1320, hoehe=2868, nw=50, fps=30, jedes
+     def fertig(i, F, e):
+         t = i / fps
+         b = filmschnell.entwickeln(F, e, [jetzt(farbe[:, c], t) for c in range(3)], jetzt(weit, t), jetzt(ev, t), look, regeln.dunstkurve(jetzt(weit, t), blick=(float(K_(t)[2]), jetzt(licht[4][:, 1], t)) if len(licht) > 4 else None))
+-        cv2.imwrite(str(ordner / f'neu{i:04d}.jpg'), b[..., ::-1], [cv2.IMWRITE_JPEG_QUALITY, 96, cv2.IMWRITE_JPEG_SAMPLING_FACTOR, cv2.IMWRITE_JPEG_SAMPLING_FACTOR_444])
++        neu, jpg = ordner / f'neu{i:04d}.jpg', ordner / f'{i:04d}.jpg'
++        if not cv2.imwrite(str(neu), b[..., ::-1], [cv2.IMWRITE_JPEG_QUALITY, 96, cv2.IMWRITE_JPEG_SAMPLING_FACTOR, cv2.IMWRITE_JPEG_SAMPLING_FACTOR_444]):
++            raise OSError(f'Filmbild nicht geschrieben: {neu}')
+         if tiefen:                                                                       # 16 Bit, Logarithmus: 1 m bis 180 km auf 0,02 % genau; 0 = Himmel
+             q = F[::tiefen, ::tiefen, 3]
+-            cv2.imwrite(str(ordner / 'tief' / f'{i:04d}.png'), np.where(q > 0, np.clip(np.log(np.maximum(q, 1.)) * 5400., 1, 65535), 0).astype(np.uint16), [cv2.IMWRITE_PNG_COMPRESSION, 3])
+-        (ordner / f'neu{i:04d}.jpg').rename(ordner / f'{i:04d}.jpg')
++            png = ordner / 'tief' / f'neu{i:04d}.png'
++            if not cv2.imwrite(str(png), np.where(q > 0, np.clip(np.log(np.maximum(q, 1.)) * 5400., 1, 65535), 0).astype(np.uint16), [cv2.IMWRITE_PNG_COMPRESSION, 3]):
++                raise OSError(f'Tiefenbild nicht geschrieben: {png}')
++            # Auch bei der Reparatur eines fehlenden PNG das Paar erst
++            # freigeben, nachdem beide Schreibvorgaenge erfolgreich waren.
++            jpg.unlink(missing_ok=True)
++            png.replace(ordner / 'tief' / f'{i:04d}.png')
++        neu.replace(jpg)
+     start, wartet = time.time(), []
+     with cf.ThreadPoolExecutor(1) as ex:
+         for i in offen:
+diff --git a/a231r/programm/regeln/test_filmbildpaare.py b/a231r/programm/regeln/test_filmbildpaare.py
+new file mode 100644
+index 0000000..7efe6e3
+--- /dev/null
++++ b/a231r/programm/regeln/test_filmbildpaare.py
+@@ -0,0 +1,60 @@
++"""Neustart nach einem fehlenden Tiefenbild. Bilddateien sind hier nur Marken."""
++import concurrent.futures as cf
++import math
++from pathlib import Path
++from tempfile import TemporaryDirectory
++import time
++from types import SimpleNamespace as NS
++
++import numpy as np
++import kamera_K
++from test_baumfreie_fahrt import lade
++
++
++def rechnen(D, tiefen, fehler=''):
++    def schreiben(name, daten, optionen):
++        if fehler and name.endswith(fehler):
++            return False
++        Path(name).write_bytes(b'neu')
++        return True
++
++    img = np.ones((4, 4, 4))
++    cv = NS(imwrite=schreiben, IMWRITE_JPEG_QUALITY=1, IMWRITE_JPEG_SAMPLING_FACTOR=2,
++            IMWRITE_JPEG_SAMPLING_FACTOR_444=3, IMWRITE_PNG_COMPRESSION=4)
++    schnell = NS(stauchen=lambda *a: None, nah=lambda x: x,
++                 mischen=lambda *a: (img, 0, np.zeros(img.shape[:2], bool)), entwickeln=lambda *a: img)
++    regeln = NS(look=lambda w: None, dunstkurve=lambda *a, **k: None)
++    f = lade('filmen.py', 'film', '_kamera', 'versetzt', cf=cf, math=math, time=time,
++             Path=Path, kamera_K=kamera_K, regeln=regeln, LOCH=.003, cv2=cv,
++             filmschnell=schnell, rechne=lambda *a: (None, None))
++    f.film(NS(w=NS()), lambda t: kamera_K.aus_winkeln([0., 0., 0.], 0., 0., 0., 1.),
++           1/30, D, 4, 4, verschluss=0, licht=([0.], np.ones((1, 3)), [1.], [1.]), tiefen=tiefen)
++
++
++def test_paar():
++    with TemporaryDirectory() as d:
++        D = Path(d)
++        jpg, png = D / '0000.jpg', D / 'tief/0000.png'
++        jpg.write_bytes(b'alt')
++        rechnen(D, 0)
++        assert jpg.read_bytes() == b'alt' and not png.exists()
++        rechnen(D, 4)
++        print("Paar vorhanden", jpg.exists(), png.exists())
++        assert png.is_file() and jpg.read_bytes() == png.read_bytes() == b'neu'
++        jpg.write_bytes(b'fertig')
++        rechnen(D, 4)
++        assert jpg.read_bytes() == b'fertig'
++        for fehler in ('.png', '.jpg'):
++            png.unlink(missing_ok=True)
++            try:
++                rechnen(D, 4, fehler)
++            except OSError:
++                assert not (jpg.exists() and png.exists())
++            else:
++                raise AssertionError('Schreibfehler wurde verschluckt')
++            rechnen(D, 4)
++            assert jpg.read_bytes() == png.read_bytes() == b'neu'
++
++
++if __name__ == '__main__':
++    test_paar()

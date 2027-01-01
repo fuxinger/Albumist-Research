@@ -1,0 +1,65 @@
+diff --git a/a231r/programm/regeln/dachfoto.py b/a231r/programm/regeln/dachfoto.py
+index a801f70..2682114 100644
+--- a/a231r/programm/regeln/dachfoto.py
++++ b/a231r/programm/regeln/dachfoto.py
+@@ -83,7 +83,13 @@ def verschattet(foto, K, i, j, z, n, mittel, g=.4):
+     nr = np.zeros(K.shape, np.float32)
+     nr[i, j] = z + 1
+     r = int(round(2.4 / g))
+-    ring = np.where(frei, cv2.dilate(nr, np.ones((2 * r + 1,) * 2, np.uint8)), 0).astype(np.int32)
++    kern = np.ones((2 * r + 1,) * 2, np.uint8)
++    ring = np.where(frei, cv2.dilate(nr, kern), 0).astype(np.int32)
++    # Gassen in Reichweite mehrerer Daecher gehoeren nicht allein der hoechsten
++    # Hausnummer. Nur bei gleicher kleinster und groesster Nummer ist die Lage eindeutig.
++    nr[nr == 0] = n + 1
++    ring[cv2.erode(nr, kern) != ring] = 0
++    del nr
+     a, b = np.nonzero(ring)
+     m = ring[a, b] - 1
+     nah = np.exp(np.bincount(m, np.log(np.maximum(hell[a, b], 1e-4)), n) / np.maximum(np.bincount(m, minlength=n), 1))
+diff --git a/a231r/programm/regeln/test_dachfoto_gasse.py b/a231r/programm/regeln/test_dachfoto_gasse.py
+new file mode 100644
+index 0000000..1473a7a
+--- /dev/null
++++ b/a231r/programm/regeln/test_dachfoto_gasse.py
+@@ -0,0 +1,40 @@
++"""Dieselbe dunkle Gasse darf beim Umsortieren der Dachliste keine Dachfarbe kippen."""
++import numpy as np
++import dachfoto
++
++
++def test_gasse():
++    K = np.zeros((300, 300), np.int32)
++    K[40:80, 40:50] = 1
++    K[40:80, 56:66] = 2
++    for t in range(28):   # verschattet verlangt mindestens 30 Flaechen
++        x, y = 120 + 20 * (t % 7), 30 + 40 * (t // 7)
++        K[y:y+12, x:x+12] = 3 + t
++    F = np.full(K.shape + (3,), .2, np.float32)
++    F[34:86, 50:56] = .02  # 6 Punkte zu 0,4 m zwischen den beiden Daechern
++    F[K == 1] = .1
++    i, j = np.nonzero(K)
++
++    def probe(nr):
++        z = nr[K[i, j] - 1]
++        Q = np.zeros_like(K)
++        Q[i, j] = z + 1
++        mittel = np.full((30, 3), .2, np.float32)
++        mittel[nr[0]] = .1
++        dunkel, neu = dachfoto.verschattet(F, Q, i, j, z, 30, mittel)
++        return dunkel[nr], neu[nr]
++
++    normal = np.arange(30)
++    d, farbe = probe(normal)
++    for folge in (normal[::-1], np.roll(normal, -1), np.random.default_rng(1).permutation(normal)):
++        d2, farbe2 = probe(folge)
++        np.testing.assert_array_equal(farbe, farbe2)
++        np.testing.assert_array_equal(d, d2)
++    # Liegt der Boden auf allen Seiten im Schatten, muss die Regel weiter greifen.
++    F[34:86, 34:50][K[34:86, 34:50] == 0] = .02
++    dunkel, neu = probe(normal)
++    assert dunkel[0] and np.allclose(neu[0], .2)
++
++
++if __name__ == '__main__':
++    test_gasse()

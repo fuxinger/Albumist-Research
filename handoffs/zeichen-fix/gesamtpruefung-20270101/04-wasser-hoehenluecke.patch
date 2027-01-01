@@ -1,0 +1,92 @@
+diff --git a/a231r/programm/regeln/test_wasser_hoehenluecke.py b/a231r/programm/regeln/test_wasser_hoehenluecke.py
+new file mode 100644
+index 0000000..3e73cc0
+--- /dev/null
++++ b/a231r/programm/regeln/test_wasser_hoehenluecke.py
+@@ -0,0 +1,49 @@
++"""Eine kleine Luecke der Hoehenkarte darf einen ebenen See nicht zum Krater machen."""
++import ast
++from pathlib import Path
++from tempfile import TemporaryDirectory
++import time
++from types import SimpleNamespace
++
++import cv2
++import numpy as np
++
++
++def ring(hoehe, gl=10., luecke=True, rand=0.):
++    # Der echte innere Schritt von holen() ohne Kartenlager, Netz und die anderen Threads.
++    quelle = Path(__file__).with_name('zutaten.py')
++    baum = ast.parse(quelle.read_text())
++    teile = [q for q in baum.body if isinstance(q, ast.FunctionDef)
++             and q.name in ('zuziehen', 'farbluecke', 'kein_wasser_am_hang')]
++    holen = next(q for q in baum.body if getattr(q, 'name', '') == 'holen')
++    teile.append(next(q for q in holen.body if getattr(q, 'name', '') == 'ring'))
++    n = 256
++    h = np.full((n, n), hoehe + rand, np.float32)
++    h[122:134, 122:134] = hoehe
++    k = np.full((n, n), 3., np.float32)
++    k[122:134, 122:134] = 8.   # Blockklasse 8 ist Wasser
++    f = np.full((n, n, 3), .12, np.float32)
++    if luecke:
++        h[126:130, 126:130] = np.nan
++    vorab = SimpleNamespace(result=lambda: ((h, f, k), 0.))
++    with TemporaryDirectory() as d:
++        ort = Path(d)
++        raum = dict(np=np, cv2=cv2, time=time, t0=time.time(), sag=lambda *a: None, D=ort,
++                    ringe=[vorab], RINGE=[gl], KLASSE=np.array([0,10,20,30,40,50,60,70,80], np.uint8))
++        exec(compile(ast.Module(teile, type_ignores=[]), str(quelle), 'exec'), raum)
++        raum['ring'](0)
++        return np.load(ort / 'hoehe0.npy'), np.load(ort / 'klasse0.npy')
++
++
++def test_wasserspiegel():
++    for hoehe, rand in ((1600., 0.), (0., 2.), (-25., 2.), (1600., 3.)):
++        soll, k = ring(hoehe, luecke=False, rand=rand)
++        h, neu = ring(hoehe, rand=rand)
++        print(hoehe, h[128, 128], int((neu == 80).sum()))
++        np.testing.assert_allclose(h, soll, rtol=0., atol=.001)
++        np.testing.assert_array_equal(neu, k)
++        assert np.count_nonzero(neu == 80) == 12 * 12
++
++
++if __name__ == '__main__':
++    test_wasserspiegel()
+diff --git a/a231r/programm/regeln/zutaten.py b/a231r/programm/regeln/zutaten.py
+index 2be36b6..d4e1bf0 100644
+--- a/a231r/programm/regeln/zutaten.py
++++ b/a231r/programm/regeln/zutaten.py
+@@ -560,14 +560,30 @@ def holen(name, lat, lon, L=None, neu=False):
+         lh, lf, lk = ~np.isfinite(h), farbluecke(f), ~np.isfinite(k)
+         leer = lh | lf | lk
+         nichts = ~lf & (f.max(-1) <= 0) & (k != 8) & (h > .5)                          # Land ohne Farbe gilt dem Zeichner als Schnee: fuellen
+-        h, f = zuziehen(h, lh), zuziehen(f, lf | nichts)
+         k = KLASSE[np.where(lk, 3, np.nan_to_num(k)).astype(np.uint8)]
+         if lk.any() and not lk.all():                                                # ohne Karte gilt, was am Rand der Luecke liegt: Meer bleibt Meer
+             _, z = cv2.distanceTransformWithLabels(lk.astype(np.uint8), cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL)
+             nr = np.zeros(int(z.max()) + 1, bool)
+             nr[z[~lk]] = k[~lk] == 80
+             k[lk & nr[z]] = 80
+-        h[lh & (k == 80)] = 0.
++        # Bei einer Luecke im See gilt die Hoehe des naechsten Wasserpunkts
++        # an ihrem Rand. Null waere am Berg ein Krater, die Landhoehe ein Huegel.
++        if lh.any() and (lh & (k == 80)).any():
++            from scipy.ndimage import distance_transform_edt
++            h = h.copy()  # die Rohdaten der Ringe koennen zugleich anderswo gelesen werden
++            fehlt = lh & (k == 80)
++            _, nr, st, _ = cv2.connectedComponentsWithStats(fehlt.astype(np.uint8), connectivity=8)
++            for i, (x, y, b, t, _) in enumerate(st[1:], 1):
++                a = np.s_[max(0, y - 1):y + t + 1, max(0, x - 1):x + b + 1]
++                innen = nr[a] == i
++                saum = cv2.dilate(innen.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
++                rand = saum & (k[a] == 80) & ~lh[a]
++                if rand.any():
++                    z, s = distance_transform_edt(~rand, return_distances=False, return_indices=True)
++                    h[a][innen] = h[a][z[innen], s[innen]]
++            lh = ~np.isfinite(h)
++        h, f = zuziehen(h, lh), zuziehen(f, lf | nichts)
++        h[lh & (k == 80)] = 0.  # wie bisher, wenn am Rand kein einziger Wasserwert vorliegt
+         k = kein_wasser_am_hang(h, k, gl)
+         np.save(D / f'hoehe{l}.npy', h.astype(np.float32))
+         np.save(D / f'farbe{l}.npy', np.moveaxis(np.clip(np.pad(f, ((0, 0), (0, 0), (0, 1))) * 10000, 0, 65535), -1, 0).astype(np.uint16))

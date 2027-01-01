@@ -1,0 +1,65 @@
+diff --git a/a231r/programm/regeln/stadtbaum.py b/a231r/programm/regeln/stadtbaum.py
+index 74e3024..e205814 100644
+--- a/a231r/programm/regeln/stadtbaum.py
++++ b/a231r/programm/regeln/stadtbaum.py
+@@ -118,6 +118,18 @@ def einsetzen(o, gesetzt, darf, bodenfn, maske=None, artfn=None):
+     from scipy.spatial import cKDTree
+     n1 = 2 * regeln.bauen.NAH                                                            # gesetzte Baeume stehen in Punkten der 1-m-Karte (Zeile 0 im Norden)
+     B = np.c_[B[:, 0] + n1 / 2, n1 / 2 - B[:, 1], np.asarray(bodenfn(B[:, 0], B[:, 1]), np.float32) - .05, B[:, 2:]].astype(np.float32)
++    # Gleiche Grenze wie in ort.welt, jetzt mit der endgueltigen Lage
++    # nach neben_die_fahrbahn. Erst dann darf ein Baum Nachbarn verdraengen.
++    hoch = (B[:, 2] > o.klima['waldgrenze'] + 200.) & (B[:, 4] > 2.)
++    if hoch.any():
++        B = B[~hoch]
++        o.notiz['baeume_ueber_waldgrenze'] = o.notiz.get('baeume_ueber_waldgrenze', 0) + int(hoch.sum())
++        if maske is None:
++            o.notiz['stadtbaeume'] = len(B)
++        else:
++            o.notiz['stadtbaeume'].update(baeume=len(B), weg=w_ + int(hoch.sum()))
++    if not len(B):
++        return gesetzt
+     if len(gesetzt):
+         d, _ = cKDTree(B[:, :2]).query(gesetzt[:, :2], distance_upper_bound=9.)
+         gesetzt = gesetzt[~np.isfinite(d)]
+diff --git a/a231r/programm/regeln/test_stadtbaum_waldgrenze.py b/a231r/programm/regeln/test_stadtbaum_waldgrenze.py
+new file mode 100644
+index 0000000..5e33f8e
+--- /dev/null
++++ b/a231r/programm/regeln/test_stadtbaum_waldgrenze.py
+@@ -0,0 +1,36 @@
++"""Auch ein Registerbaum muss zur Hoehenregel aus ort.welt passen."""
++from importlib.util import module_from_spec, spec_from_file_location
++from pathlib import Path
++from types import SimpleNamespace
++from unittest.mock import patch
++import sys
++
++import numpy as np
++
++
++def test_stadtbaum_waldgrenze():
++    spec = spec_from_file_location('stadtbaum_test', Path(__file__).with_name('stadtbaum.py'))
++    stadt = module_from_spec(spec)
++    regeln = SimpleNamespace(bauen=SimpleNamespace(NAH=64))
++    with patch.dict(sys.modules, regeln=regeln, wurf=SimpleNamespace()):
++        spec.loader.exec_module(stadt)
++    # Der erste Registerbaum steht oberhalb von 2100 + 200 m. Der zweite
++    # bleibt im Tal, das dritte Exemplar ist ein niedriger Strauch am Berg.
++    register = np.float32([[-32, 0, 3, 15, 1, 0, 0], [0, 0, 3, 15, 1, 0, 0], [32, 0, 1, 2, 0, 0, 0]])
++    def boden(x, y):
++        return np.where(x == 0, 1600., 2580.)
++    o = SimpleNamespace(klima={'waldgrenze': 2100.}, notiz={'baeume_ueber_waldgrenze': 3})
++    darf = np.ones((128, 128), np.uint8)
++    # Der Baum am Berg darf vor dem Aussortieren auch keinen Strauch verdrängen.
++    busch = np.float32([[31, 64, 2579.95, 1, 1.8, 0, .1, .2]])
++    with patch.object(stadt, 'holen', return_value=register):
++        result = stadt.einsetzen(o, busch, darf, boden)
++    print(result[:, [0, 2, 4]].tolist())
++    assert result[:, 0].tolist() == [31., 64., 96.]
++    np.testing.assert_array_equal(result[:1], busch)
++    assert darf[64, 32] == 1 and darf[64, 64] == 0
++    assert o.notiz['baeume_ueber_waldgrenze'] == 4 and o.notiz['stadtbaeume'] == 2
++
++
++if __name__ == '__main__':
++    test_stadtbaum_waldgrenze()

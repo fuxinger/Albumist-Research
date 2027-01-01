@@ -1,0 +1,63 @@
+diff --git a/a231r/programm/reise/ganzer_film.py b/a231r/programm/reise/ganzer_film.py
+index 2620f2b..7830cbd 100644
+--- a/a231r/programm/reise/ganzer_film.py
++++ b/a231r/programm/reise/ganzer_film.py
+@@ -70,7 +70,16 @@ class Film:
+     # ---- die Schritte: (Eingaben, Ergebnisse, Arbeit) --------------------------------------------------------------------------------------
+     def ort(s):
+         la, lo = ([w[a] for w in s.wahl] for a in ('breite', 'laenge'))
+-        s.lauf(PY, '-P', H / 'regeln/ort.py', (min(la) + max(la)) / 2, (min(lo) + max(lo)) / 2, '--name', s.w1, '--neu', '--nur-zutaten')
++        # Ein lokaler Ausschnitt kann an der Datumsgrenze liegen. Nur
++        # dort auf den kuerzeren Bogen wechseln. +180 entspraeche Zone 61.
++        if max(lo) - min(lo) > 180:
++            rund = [x + 360 if x < 0 else x for x in lo]
++            if max(rund) - min(rund) < max(lo) - min(lo):
++                lo = rund
++        mitte = (min(lo) + max(lo)) / 2
++        if mitte >= 180:
++            mitte -= 360
++        s.lauf(PY, '-P', H / 'regeln/ort.py', (min(la) + max(la)) / 2, mitte, '--name', s.w1, '--neu', '--nur-zutaten')
+ 
+     def hoehen(s):
+         s.lauf(PY, '-P', H / 'reise/vorbereiten.py', s.w1, s.titel, s.D, 'regel')
+diff --git a/a231r/programm/reise/test_reisemitte.py b/a231r/programm/reise/test_reisemitte.py
+new file mode 100644
+index 0000000..76c161b
+--- /dev/null
++++ b/a231r/programm/reise/test_reisemitte.py
+@@ -0,0 +1,35 @@
++"""Film.ort muss schon vor dem Kartenabruf den kurzen Laengengradbogen waehlen."""
++import json
++import math
++from pathlib import Path
++from tempfile import TemporaryDirectory
++from unittest.mock import Mock
++
++from ganzer_film import Film
++
++
++def mitte(*laengen):
++    with TemporaryDirectory() as d:
++        fotos = [dict(breite=-17., laenge=x) for x in laengen]
++        (Path(d) / 'wahl.json').write_text(json.dumps(fotos))
++        film = Film(d, 'Reise')
++        film.lauf = Mock()  # Nichts abrufen. Den Auftrag an ort.py pruefen.
++        film.ort()
++        a = film.lauf.call_args.args
++        assert Path(a[2]).name == 'ort.py' and a[3] == -17.
++        return a[4]
++
++
++def test_reisemitte():
++    x = mitte(179.99, -179.99)
++    print("Mitte", x)
++    assert x == -180.
++    assert mitte(180.) == mitte(-180.) == -180.
++    assert math.isclose(mitte(-179.98, 179.99, 179.99), -179.995)
++    assert math.isclose(mitte(179.98, -179.99, 179.99), 179.995)
++    assert mitte(-.02, .02) == 0.
++    assert mitte(-8.2, -8., -7.8) == -8.
++
++
++if __name__ == '__main__':
++    test_reisemitte()

@@ -1,0 +1,144 @@
+diff --git a/a231r/programm/regeln/feinbild.py b/a231r/programm/regeln/feinbild.py
+index 3de5bc8..c022423 100644
+--- a/a231r/programm/regeln/feinbild.py
++++ b/a231r/programm/regeln/feinbild.py
+@@ -47,10 +47,17 @@ def _holen(o, x0, y1):
+     p = o.D / 'feinbild.npz'
+     wo_ = tuple(np.round((x0, y1, N, G, o.g['nx'], o.g['ny']), 2))
++    ang = o.D / 'angaben.json'
++    stand = ang.stat().st_mtime_ns if ang.exists() else 0
++    epsg = int(o.g.get('epsg', 0))
+     if p.exists():
+-        z = np.load(p)
+-        if tuple(np.round(z['wo'], 2)) == wo_ and not (str(z['art'] if 'art' in z.files else '') == 'paket' and (laden.erlaubt() or aus_rohkacheln(o, x0, y1))):
+-            # auch derselbe Nahpunkt: Wandert der Ort mit seinem Motiv, lag sonst das alte Bild 1 km daneben, Fluss auf den Daechern [M: Kinderdijk, 31.12.2026]
+-            o.feinart = str(z['art']) if 'art' in z.files else 'roh'
+-            return z['bild'], z['da'], str(z['quelle'])
++        with np.load(p) as z:
++            # Gleiche Ost- und Nordwerte wiederholen sich alle sechs Laengengrade.
++            # Alte Dateien ohne Herkunftskennzeichen werden wie bisher behandelt.
++            art = str(z['art']) if 'art' in z.files else 'roh'
++            auto = 'automatisch' in z.files and bool(z['automatisch'])
++            aktuell = not auto or (int(z['epsg']) == epsg and int(z['stand']) == stand)
++            if aktuell and tuple(np.round(z['wo'], 2)) == wo_ and not (art == 'paket' and (laden.erlaubt() or aus_rohkacheln(o, x0, y1))):
++                o.feinart = art
++                return z['bild'], z['da'], str(z['quelle'])
+     fertig = aus_rohkacheln(o, x0, y1)
+     fertig = fertig or vom_amt(o, x0, y1)
+@@ -59,5 +66,5 @@ def _holen(o, x0, y1):
+     o.feinart = art if fertig else None
+     if fertig:
+-        np.savez(p, wo=wo_, bild=fertig[0], da=fertig[1], quelle=fertig[2], art=art)
++        np.savez(p, wo=wo_, bild=fertig[0], da=fertig[1], quelle=fertig[2], art=art, automatisch=True, stand=stand, epsg=epsg)
+     return fertig
+ 
+diff --git a/a231r/programm/regeln/ort.py b/a231r/programm/regeln/ort.py
+index 62f02e0..ec17d05 100644
+--- a/a231r/programm/regeln/ort.py
++++ b/a231r/programm/regeln/ort.py
+@@ -481,6 +481,12 @@ def main():
+     alt = veraltet(name)
+     if alt and not a.neu:                                                                # ein von Hand gelegtes Foto haengt an der Mitte des Orts: dort nur melden
+-        print('Neue Daten seit dem letzten Mal:', ', '.join(alt), '- bleibt alt, das Foto wurde von Hand gelegt; --neu holt alles' if (HEIM / name / 'feinbild.npz').exists() else '- wird neu geholt', flush=True)
+-        a.neu = not (HEIM / name / 'feinbild.npz').exists()
++        foto = HEIM / name / 'feinbild.npz'
++        a.neu = not foto.exists()
++        if not a.neu:
++            # Nur der Zeichner selbst kennzeichnet seinen Zwischenspeicher.
++            # Ungekennzeichnete und aeltere Handeinlagen weiter schuetzen.
++            with np.load(foto) as z:
++                a.neu = 'automatisch' in z.files and bool(z['automatisch'])
++        print('Neue Daten seit dem letzten Mal:', ', '.join(alt), '- wird neu geholt' if a.neu else '- Herkunft des Fotos unklar, bleibt alt. --neu holt alles', flush=True)
+     motiv = vorbereiten(name, a.breite, a.laenge, a.neu)
+     if a.nur_zutaten:
+diff --git a/a231r/programm/regeln/test_feinbild_streifen.py b/a231r/programm/regeln/test_feinbild_streifen.py
+new file mode 100644
+index 0000000..3fbfe3c
+--- /dev/null
++++ b/a231r/programm/regeln/test_feinbild_streifen.py
+@@ -0,0 +1,27 @@
++"""Derselbe UTM-Zahlenwert beschreibt in zwei Streifen verschiedene Orte."""
++from pathlib import Path
++from tempfile import TemporaryDirectory
++from types import SimpleNamespace as NS
++import numpy as np
++from test_kuestenmessung import lade
++
++
++def test_streifen():
++    with TemporaryDirectory() as d:
++        o = NS(D=Path(d), g=dict(nx=500000., ny=3430000., epsg=32629))
++        geladen = []
++        def foto(o, *a):
++            geladen.append(o.g['epsg'])
++            wert = o.g['epsg'] % 100
++            return np.full((2,2,3), wert, np.uint8), np.ones((2,2), np.uint8), 'Probe'
++        f = lade('feinbild.py', '_holen', N=2, G=.4, aus_rohkacheln=foto)
++        for streifen in (29, 29, 30, 30):
++            o.g['epsg'] = 32600 + streifen
++            b, _, _ = f._holen(o, -.4, .4)
++            print('Streifen und Kennfarbe', streifen, b[0,0,0])
++            assert (b == streifen).all()
++        assert geladen == [32629,32630]
++
++
++if __name__ == '__main__':
++    test_streifen()
+diff --git a/a231r/programm/regeln/test_ort_neue_daten.py b/a231r/programm/regeln/test_ort_neue_daten.py
+new file mode 100644
+index 0000000..ea23de5
+--- /dev/null
++++ b/a231r/programm/regeln/test_ort_neue_daten.py
+@@ -0,0 +1,52 @@
++"""Eine vom Programm geschriebene Luftbilddatei ist keine Handeinlage."""
++import argparse
++import datetime as dt
++import json
++import os
++from pathlib import Path
++import sys
++from tempfile import TemporaryDirectory
++import time
++from types import SimpleNamespace as NS
++from unittest.mock import patch
++import numpy as np
++from test_kuestenmessung import lade
++
++
++def test_neue_daten():
++    with TemporaryDirectory() as d:
++        heim = Path(d)
++        ort = heim / 'ort'
++        ort.mkdir()
++        p = ort / 'angaben.json'
++        f = ort / 'feinbild.npz'
++        p.write_text(json.dumps(dict(mitte=[31., -8.])))
++        o = NS(D=ort, g=dict(nx=0., ny=0., epsg=32629))
++        foto = lambda *a: (np.ones((2,2,3)), np.ones((2,2)), 'Probe')
++        b = lade('feinbild.py', '_holen', N=2, G=.4, aus_rohkacheln=foto)
++        b._holen(o, -.4, .4)
++        l = 512
++        x = int((-8 + 180) / 360 * l)
++        y = int((1 - np.arcsinh(np.tan(np.radians(31.))) / np.pi) / 2 * l)
++        q = heim / f'baumamt-9-{x}-{y}.zip'
++        q.touch()
++        t = p.stat().st_mtime
++        os.utime(q, (t+5, t+5))
++        ab = []
++        z = lade('ort.py', 'main', 'veraltet', HEIM=heim, zutaten=NS(LAGER=heim),
++                 argparse=argparse, dt=dt, time=time, bergschatten=NS(), json=json,
++                 vorbereiten=lambda *a: ab.append(a[-1]))
++        with patch.object(sys, 'argv', ['ort.py','31','-8','--name','ort','--nur-zutaten']):
++            z.main()
++            os.utime(p, (t+6, t+6))
++            b._holen.__globals__['aus_rohkacheln'] = lambda *a: (*foto()[:2], 'Neu')
++            assert b._holen(o, -.4, .4)[2] == 'Neu'
++            os.utime(q, (t+7, t+7))
++            np.savez(f, wo=[-.4,.4,2.,.4,0.,0.], bild=np.ones((2,2,3)), da=np.ones((2,2)), quelle='Hand')
++            z.main()
++        print('Neu mit Automat und Hand', ab)
++        assert ab == [True, False]
++
++
++if __name__ == '__main__':
++    test_neue_daten()

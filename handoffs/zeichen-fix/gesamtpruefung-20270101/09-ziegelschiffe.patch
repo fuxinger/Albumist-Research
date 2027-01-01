@@ -1,0 +1,55 @@
+diff --git a/a231r/programm/regeln/moschee.py b/a231r/programm/regeln/moschee.py
+index c5ef487..189941e 100644
+--- a/a231r/programm/regeln/moschee.py
++++ b/a231r/programm/regeln/moschee.py
+@@ -125,7 +125,11 @@ def rund(w, H, nah, stil):
+ 
+ def schiffe(P, L, B, hof):
+     """Gebetssaal des Maghreb: Schiffe nebeneinander, jedes unter einem eigenen Satteldach aus glasierten Ziegeln; davor der offene Hof. P: Umriss um die Mitte, laengs der x-Achse; jedes Schiff endet am Umriss."""
+-    K, n, P = Bau(), max(1, int(round(B / 5.4))), shapely.buffer(P, -.8, join_style='mitre')
++    K, n, rand = Bau(), max(1, int(round(B / 5.4))), .8
++    P = shapely.buffer(P, -rand, join_style='mitre')
++    B -= 2 * rand   # Die Schiffe samt aeusseren Traufen auf die nutzbare Breite verteilen.
++    if P.is_empty or B <= 0.:
++        return K
+     b = B / n / 2
+     h = min(.62 * b, 2.)
+     for i in range(n):
+diff --git a/a231r/programm/regeln/test_moschee_schiffe.py b/a231r/programm/regeln/test_moschee_schiffe.py
+new file mode 100644
+index 0000000..e658458
+--- /dev/null
++++ b/a231r/programm/regeln/test_moschee_schiffe.py
+@@ -0,0 +1,32 @@
++"""Die aeusseren Schiffe eines rechteckigen Saals muessen in den Rand passen."""
++import sys
++from pathlib import Path
++from types import SimpleNamespace
++from unittest.mock import patch
++
++import numpy as np
++import shapely
++
++with patch.dict(sys.modules, zutaten=SimpleNamespace(GEO=Path(), HEIM=Path())):
++    import moschee
++
++
++def test_ziegelschiffe():
++    for hof in (False, True):
++        for B, n in [(10., 2), (20., 4), (5., 1)]:
++            L = 30.
++            saal = shapely.box(-L/2, -B/2, L/2, B/2)
++            K = moschee.schiffe(saal, L, B, hof)
++            # Je Schiff zwei Dachseiten mit je zwei Dreiecken.
++            count = sum(len(a) for a in K.T.get('roof', []))
++            assert count == 4 * n, (B, n, count)
++            xyz = np.concatenate(K.T['roof']).reshape(-1, 3)
++            assert np.abs(xyz[:, 1]).max() <= B/2 - .8
++            np.testing.assert_allclose(xyz[:, 0].min(), -L/2 + (.38 * L if hof else .8))
++            np.testing.assert_allclose(xyz[:, 0].max(), L/2 - .8)
++    # Eine zu schmale Flaeche bleibt leer.
++    assert not moschee.schiffe(shapely.box(-50., -.7, 50., .7), 100., 1.4, False).T
++
++
++if __name__ == '__main__':
++    test_ziegelschiffe()

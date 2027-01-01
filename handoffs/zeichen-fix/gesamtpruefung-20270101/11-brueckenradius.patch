@@ -1,0 +1,52 @@
+diff --git a/a231r/programm/regeln/bruecken.py b/a231r/programm/regeln/bruecken.py
+index 14703b6..29d4260 100644
+--- a/a231r/programm/regeln/bruecken.py
++++ b/a231r/programm/regeln/bruecken.py
+@@ -97,7 +97,8 @@ LANG = 3.
+ def im_umkreis(l, umkreis, ragt):
+     """Ganz im Umkreis, oder (ragt) wenigstens mit einem Ende. Grund: Die 3,7 km lange Bruecke von Venedig zum Festland reicht 400 m weiter als der Umkreis und fehlte darum ganz [M: 1.1.2027]; das traf jede lange Bruecke am Rand."""
+     d = np.hypot(*np.asarray(l.coords)[:, :2].T)
+-    return np.hypot(*np.abs(np.asarray(l.coords)[:, :2]).max(0)) < umkreis or bool(ragt and shapely.distance(l, shapely.Point(0, 0)) < .8 * umkreis and d.max() < LANG * umkreis)
++    # Groesstes x und groesstes y koennen zu verschiedenen Punkten gehoeren.
++    return d.max() < umkreis or bool(ragt and shapely.distance(l, shapely.Point(0, 0)) < .8 * umkreis and d.max() < LANG * umkreis)
+ 
+ 
+ def strecken(W, umkreis, ragt=False):
+diff --git a/a231r/programm/regeln/test_bruecke_radius.py b/a231r/programm/regeln/test_bruecke_radius.py
+new file mode 100644
+index 0000000..f0938a7
+--- /dev/null
++++ b/a231r/programm/regeln/test_bruecke_radius.py
+@@ -0,0 +1,32 @@
++"""Auch eine schräge Brücke nahe dem Rand liegt vollständig im Kreis."""
++import sys
++from pathlib import Path
++from types import SimpleNamespace
++from unittest.mock import patch
++
++import numpy as np
++import shapely
++
++sys.path.append(str(Path(__file__).resolve().parents[1] / 'welt'))
++import bruecken
++
++
++def test_diagonale():
++    a, b = (3470., 3570.), (3570., 3470.)
++    assert np.hypot(*a) < 5000 < np.hypot(b[0], a[1])
++    for linie in ([a, b], [b, a]):
++        l = shapely.LineString(linie)
++        for ragt in (False, True):
++            w = SimpleNamespace(name='probe')
++            wege = {'class': ['tertiary'], 'subtype': ['road'],
++                    'road_flags': [[dict(values=['is_bridge'])]]}
++            with patch.object(bruecken.bauplan, 'lies', return_value=([l], wege)):
++                s = bruecken.strecken(w, 5000., ragt)
++            assert len(s) == 1
++            np.testing.assert_allclose(s[0][0].length, np.hypot(100., 100.))
++        assert not bruecken.im_umkreis(l, 4900., True)
++        assert not bruecken.im_umkreis(shapely.LineString([a, (5100., 0.), b]), 5000., False)
++
++
++if __name__ == '__main__':
++    test_diagonale()
