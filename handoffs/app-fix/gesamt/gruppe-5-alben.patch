@@ -1,0 +1,535 @@
+diff --git a/App/Albumist/Model/AppModel.swift b/App/Albumist/Model/AppModel.swift
+index 408c61f34175d6c8c6ebfd5fccaaab0e88dd02a0..49b12f2636fd8e6a3313ae943b5e610b99be57c8 100644
+--- a/App/Albumist/Model/AppModel.swift
++++ b/App/Albumist/Model/AppModel.swift
+@@ -3993,14 +3993,10 @@ final class AppModel {
+         guard let store, let pending = try? await store.value([AlbumistID].self, forKey: Key.pendingFinalization), !pending.isEmpty else { return }
+         var drop = Set<AlbumistID>()
+         for id in pending {
+-            guard let plan = try? await store.plan(id) else { drop.insert(id); continue }
+-            switch plan.status {
+-            case .completed, .completedWithErrors:
+-                if plan.finalizedAt == nil { await finalize(plan) } else { drop.insert(id) }
+-            case .running, .confirmed:
+-                continue
+-            case .draft, .cancelled:
+-                drop.insert(id)
++            switch await store.finalizationAction(id) {
++            case .finish(let plan): await finalize(plan)
++            case .keep: continue
++            case .drop: drop.insert(id)
+             }
+         }
+         if !drop.isEmpty { try? await setPendingFinalization(removing: drop) }
+diff --git a/Sources/AlbumistCore/Planning/AlbumMemory.swift b/Sources/AlbumistCore/Planning/AlbumMemory.swift
+index 8c18f5f73781d98f9519e31e8c64f6d114a20232..88eb59290fd94e883f8c36d30e750770b52331bf 100644
+--- a/Sources/AlbumistCore/Planning/AlbumMemory.swift
++++ b/Sources/AlbumistCore/Planning/AlbumMemory.swift
+@@ -44,6 +44,35 @@ public struct AlbumMemory: Sendable {
+         self.letGo = letGo
+     }
+ 
++    /// One backup may contain only part of a change. Check the album as well as the change,
++    /// including an album that came back after its change was taken back.
++    public struct Coverage: Sendable {
++        private var albums: [AlbumistID: Set<CollectionID>] = [:]
++        private let undone: Set<AlbumistID>
++
++        public init(plans: [ChangePlan], undone: Set<AlbumistID>) {
++            self.undone = undone
++            for plan in plans {
++                var ids = plan.touchedCollections
++                for wish in plan.wanted ?? [] {
++                    if case .existing(let id) = wish.album { ids.insert(id) }
++                }
++                ids.formUnion(plan.record?.mayStillLand(resolved: plan.resolvedKeys) ?? [])
++                albums[plan.id, default: []].formUnion(ids)
++                if undone.contains(plan.id) { continue }
++                for (id, changes) in plan.letGo ?? [:] {
++                    for change in changes { albums[change, default: []].insert(id) }
++                }
++            }
++        }
++
++        public func contains(_ change: AlbumistID, collection: CollectionID) -> Bool {
++            if albums[change]?.contains(collection) == true { return true }
++            let open = AlbumMemoryRecall.openChange(change, undone: undone)
++            return albums[open]?.contains(collection) == true
++        }
++    }
++
+     /// The records as they will be once `plans`, whose results are not stored yet, are: the albums such a change deleted are gone, and
+     /// the photos it took out are nobody's at once. The app may end here and be deleted, and a photo the user then puts back by hand
+     /// must never count as Albumist's.
+@@ -52,6 +81,19 @@ public struct AlbumMemory: Sendable {
+         for plan in plans {
+             for step in plan.steps {
+                 if case .deleteCollection(let id, _) = step.operation, case .succeeded = step.state { byID[id] = nil }
++                // An undo can put photos back before its results reach the album records.
++                // Keep only verified additions. Returning photos never makes the album ours.
++                guard plan.reverts != nil, case .addAssets(.existing(let album), _) = step.operation,
++                      case .succeeded = step.state else { continue }
++                let returned = plan.confirmedMedia(of: step)
++                guard !returned.isEmpty else { continue }
++                let source = step.sourceID ?? plan.id
++                var state = byID[album] ?? ManagedAlbumState(
++                    albumID: album, sourceID: source, lastKnownTitle: "", lastKnownParentID: nil,
++                    lastKnownMembers: [], addedByAlbumist: [], createdByAlbumist: false)
++                state.addedByAlbumist.formUnion(returned)
++                if state.sourceID != source { state.otherSourceIDs.insert(source) }
++                byID[album] = state
+             }
+             for (album, photos) in plan.takenOut {
+                 byID[album]?.addedByAlbumist.subtract(photos)
+@@ -62,6 +104,10 @@ public struct AlbumMemory: Sendable {
+         return byID
+     }
+ 
++    private func hasStoredResults(_ plan: ChangePlan) -> Bool {
++        (plan.status == .completed || plan.status == .completedWithErrors) && !awaiting.contains(plan.id)
++    }
++
+     /// The entries of one change, and the accounts whose stored entry is to stay as it is: an album without a record, unless
+     /// Albumist itself let go of it ("Album entfernen" where the user's photos are in, too). The album check drops the record
+     /// of an album Photos does not show; it may only be missing for a while (iCloud, W3), so the memory never forgets it for that.
+@@ -75,7 +121,7 @@ public struct AlbumMemory: Sendable {
+     public func part(of plan: ChangePlan, only: Set<CollectionID>? = nil) -> Part {
+         guard plan.reverts == nil, plan.status != .draft else { return Part() }
+         let isClosed = plan.status == .cancelled || undone.contains(plan.id)
+-        let isStored = (plan.status == .completed || plan.status == .completedWithErrors) && !awaiting.contains(plan.id)
++        let isStored = hasStoredResults(plan)
+         var part = Part()
+         let wishes = isClosed ? [:] : plan.wantedMembers(in: only)
+         if isClosed { part.entries = late(of: plan) }
+@@ -131,6 +177,9 @@ public struct AlbumMemory: Sendable {
+         for plan in plans where plan.reverts == nil && plan.status != .draft && plan.status != .cancelled && !undone.contains(plan.id) {
+             let wishes = plan.wantedMembers(in: only)
+             for touched in Touched.all(of: plan, only: only) where !touched.isFolder {
++                // Once stored, an extension with no remaining photos has no entry in part(of:).
++                // It cannot stand for an empty album whose original creation was taken back.
++                if touched.origin == .extended, hasStoredResults(plan), records[touched.id]?.addedByAlbumist.isEmpty == true { continue }
+                 named[touched.id, default: []].formUnion(removals.still(touched.added.union(wishes[touched.id] ?? []), of: plan, in: touched.id))
+             }
+         }
+diff --git a/Sources/AlbumistEngine/AlbumMemoryKeeper.swift b/Sources/AlbumistEngine/AlbumMemoryKeeper.swift
+index d36a63178759ff83d9b854a9cfe03b861e41f95c..b8088c76650e9971f43599bd6936e2afd27641e9 100644
+--- a/Sources/AlbumistEngine/AlbumMemoryKeeper.swift
++++ b/Sources/AlbumistEngine/AlbumMemoryKeeper.swift
+@@ -195,10 +195,12 @@ public actor AlbumMemoryKeeper {
+         let undone = try await store.undoneTargets()
+         let changes = Set(accounts.values.compactMap(\.change))
+         let known = try await store.plans(changes.union(changes.map { AlbumMemoryRecall.openChange($0, undone: undone) }))
+-        let knownIDs = Set(known.map(\.id))
+-        // A change the database holds is up to date there (its safety copy came back): only what was missing then is new.
++        let coverage = AlbumMemory.Coverage(plans: known, undone: undone)
+         let wanted = accounts.filter { account, parts in
+-            state.waiting.contains(account) || !state.isSettled && parts.change.map { !knownIDs.contains($0) } ?? true
++            if state.waiting.contains(account) { return true }
++            guard !state.isSettled else { return false }
++            guard let change = parts.change else { return true }
++            return !coverage.contains(change, collection: parts.collection)
+         }
+         guard !wanted.isEmpty else {
+             state.isSettled = true
+diff --git a/Sources/AlbumistStore/AlbumistStore+Memory.swift b/Sources/AlbumistStore/AlbumistStore+Memory.swift
+index 2f97c0679609c77232e1d9baa452128773432630..0f46fefede3d761db878f067a7bf0d21377c08eb 100644
+--- a/Sources/AlbumistStore/AlbumistStore+Memory.swift
++++ b/Sources/AlbumistStore/AlbumistStore+Memory.swift
+@@ -26,7 +26,7 @@ extension AlbumistStore {
+         /// Entries that stay as they are (`AlbumMemory.Part.untouched`).
+         public var untouched: Set<String> = []
+         /// The changes this database holds, and the albums it speaks for without one (`AlbumMemory.spokenFor`).
+-        var changes: Set<AlbumistID> = []
++        var coverage = AlbumMemory.Coverage(plans: [], undone: [])
+         var albums: Set<CollectionID> = []
+         /// Albums Photos does not show (`MissingAlbum`): also the entry of a change that was taken back meanwhile is still needed for one.
+         public var missing: Set<CollectionID> = []
+@@ -35,7 +35,8 @@ extension AlbumistStore {
+         /// Whether this database knows better than the entry stored at `account`: only then is it its to remove.
+         public func answers(for account: String) -> Bool {
+             guard let parts = AlbumMemoryEntry.parts(of: account) else { return false }
+-            return parts.change.map(changes.contains) ?? albums.contains(parts.collection)
++            guard let change = parts.change else { return albums.contains(parts.collection) }
++            return coverage.contains(change, collection: parts.collection)
+         }
+     }
+ 
+@@ -59,7 +60,8 @@ extension AlbumistStore {
+                 awaiting.insert(running.id)
+             }
+             let memory = AlbumMemory(plans: plans, records: records, undone: undone, awaiting: awaiting)
+-            var content = MemoryContent(changes: Set(plans.map(\.id)), albums: memory.spokenFor, missing: missing, state: state)
++            let coverage = AlbumMemory.Coverage(plans: plans, undone: undone)
++            var content = MemoryContent(coverage: coverage, albums: memory.spokenFor, missing: missing, state: state)
+             for plan in plans {
+                 let part = memory.part(of: plan, only: only)
+                 content.entries += part.entries
+diff --git a/Sources/AlbumistStore/AlbumistStore.swift b/Sources/AlbumistStore/AlbumistStore.swift
+index 4db3730af95d1dea85b9ea02116fbae3c03debab..d93d9cb57dd8102aa68df613c951017634d52156 100644
+--- a/Sources/AlbumistStore/AlbumistStore.swift
++++ b/Sources/AlbumistStore/AlbumistStore.swift
+@@ -1113,6 +1113,29 @@ public actor AlbumistStore: PlanJournal {
+         try unfinishedPlans().last
+     }
+ 
++    public enum FinalizationAction: Sendable {
++        case keep
++        case drop
++        case finish(ChangePlan)
++    }
++
++    /// Only a successful read can prove there is nothing left to finalize.
++    public func finalizationAction(_ id: AlbumistID) -> FinalizationAction {
++        do {
++            guard let plan = try plan(id) else { return .drop }
++            switch plan.status {
++            case .completed, .completedWithErrors:
++                return plan.finalizedAt == nil ? .finish(plan) : .drop
++            case .running, .confirmed:
++                return .keep
++            case .draft, .cancelled:
++                return .drop
++            }
++        } catch {
++            return .keep
++        }
++    }
++
+     /// Plans that finished but whose results are not stored yet (on the app's list of plans to
+     /// finalize). They are finalized at the next launch, and before an undo of them is planned.
+     public func plansAwaitingFinalization() throws -> [ChangePlan] {
+diff --git a/Sources/AlbumistStore/DatabaseFile.swift b/Sources/AlbumistStore/DatabaseFile.swift
+index 593903d4a53b6ca5bc8830f035b9371fe559d957..5ff593e30cbedfc6634149129161f5533b5ff117 100644
+--- a/Sources/AlbumistStore/DatabaseFile.swift
++++ b/Sources/AlbumistStore/DatabaseFile.swift
+@@ -10,6 +10,8 @@ public enum DatabaseFile {
+     public static let name = "albumist.sqlite"
+     /// The name older builds wrote. Never renamed.
+     public static let legacyName = "sortly.sqlite"
++    /// An explicit rebuild with an older database beside the current one must not restart migration.
++    static let rebuildMarker = ".albumist-rebuild"
+     /// The files of one database: the write-ahead log and shared memory first, the database file
+     /// last (a move cut off half way leaves the database where it was, so the next start retries).
+     static let suffixes = ["-wal", "-shm", ""]
+@@ -109,10 +111,8 @@ public enum DatabaseFile {
+         return Set(candidates.filter { FileManager.default.fileExists(atPath: folder.appendingPathComponent($0).path) })
+     }
+ 
+-    /// Moves an earlier database in `folder` to the current name when the plan says so and
+-    /// returns the file to open: the current name, or the earlier one (with its log next to it)
+-    /// when the move failed and everything went back. Never a new, empty database next to the
+-    /// user's data. Call before the database opens.
++    /// Prepares the path before opening SQLite. A failed migration returns the original path
++    /// after rollback. An explicit rebuild starts fresh.
+     ///
+     /// `move` is the file move (tests hand in one that fails).
+     /// - Throws: `RollbackFailed` when a failed move cannot be undone completely.
+@@ -120,7 +120,15 @@ public enum DatabaseFile {
+                                move: (URL, URL) throws -> Void = { try FileManager.default.moveItem(at: $0, to: $1) })
+         throws -> (url: URL, outcome: Outcome) {
+         let url = { (file: String) in folder.appendingPathComponent(file) }
+-        switch plan(existing: existing(in: folder, legacy: legacy, current: current), legacy: legacy, current: current) {
++        let files = existing(in: folder, legacy: legacy, current: current)
++        var directory: ObjCBool = false
++        if legacy == legacyName, current == name,
++           FileManager.default.fileExists(atPath: url(rebuildMarker).path, isDirectory: &directory), !directory.boolValue {
++            // Keep the marker across a crash between choosing the path and opening the new file.
++            guard files.contains(current) else { return (url(current), .unchanged) }
++            try? FileManager.default.removeItem(at: url(rebuildMarker))
++        }
++        switch plan(existing: files, legacy: legacy, current: current) {
+         case .openCurrent:
+             return (url(current), .unchanged)
+         case .setAsideStrayLog:
+diff --git a/Sources/AlbumistStore/Quarantine.swift b/Sources/AlbumistStore/Quarantine.swift
+index d6509ddd36eb504c16c3a26eaa48b0227428a13c..8ea6bf1aea9966453a35e77587b7a3ddc07a5c13 100644
+--- a/Sources/AlbumistStore/Quarantine.swift
++++ b/Sources/AlbumistStore/Quarantine.swift
+@@ -68,6 +68,13 @@ extension AlbumistStore {
+         var moved: [(from: String, to: String)] = []
+         do {
+             try fm.createDirectory(at: target, withIntermediateDirectories: true)
++            // Mark this before moving anything. A second database belongs to an earlier build,
++            // not to the restore, and stays in place together with its own log.
++            let base = url.deletingLastPathComponent()
++            if url.lastPathComponent == DatabaseFile.name, DatabaseFile.name != DatabaseFile.legacyName,
++               files.contains(url.path), fm.fileExists(atPath: base.appendingPathComponent(DatabaseFile.legacyName).path) {
++                try Data().write(to: base.appendingPathComponent(DatabaseFile.rebuildMarker), options: .atomic)
++            }
+             // The database file last: if the log cannot be moved, the database stays usable
+             // together with its log.
+             for path in files.reversed() {
+diff --git a/Tests/AlbumistEngineTests/AlbumMemoryGapTests.swift b/Tests/AlbumistEngineTests/AlbumMemoryGapTests.swift
+index db8844da71c3945fe154708ccc3714c632458234..e3f2bf84431b54ea6d41e5373356458630a4ee0b 100644
+--- a/Tests/AlbumistEngineTests/AlbumMemoryGapTests.swift
++++ b/Tests/AlbumistEngineTests/AlbumMemoryGapTests.swift
+@@ -310,3 +310,132 @@ extension AlbumMemoryGapTests {
+         #expect(try await world.folders() == ["Privat"])
+     }
+ }
++
++extension AlbumMemoryGapTests {
++    private func emptiedRome() async throws -> ReinstallWorld {
++        let world = try await ReinstallWorld()
++        let created = try await world.make([Album("Rom", Array(0..<10))])
++        _ = try await world.add(Array(10..<16), to: "Rom")
++        try await world.undo(created)
++        #expect(try await world.albums() == ["Rom": Set(10..<16)])
++        try await world.userTakesOut(Array(10..<16), of: "Rom")
++        try await world.open()
++        #expect(try await world.ownAlbums() == ["Rom"])
++        return world
++    }
++
++    @Test func emptyExtensionKeepsTheOriginalAlbum() async throws {
++        let world = try await emptiedRome()
++        try await reinstall(world)
++        #expect(try await world.ownAlbums() == ["Rom"])
++        #expect(try await world.history().isEmpty)
++        #expect(try await world.remove("Rom") != nil)
++        #expect(try await world.albums().isEmpty)
++    }
++
++    @Test func emptyExtensionLeavesAnotherRomeAlone() async throws {
++        let world = try await emptiedRome()
++        try await world.userMakes("Rom", in: ["Privat"], [10, 11])
++        try await reinstall(world)
++        #expect(try await world.remove("Privat/Rom") == nil)
++        #expect(try await world.remove("Rom") != nil)
++        #expect(try await world.albums() == ["Privat/Rom": [10, 11]])
++    }
++}
++
++extension AlbumMemoryGapTests {
++    private func restorePartialCopy(_ world: ReinstallWorld) async throws -> AlbumistID {
++        let change = try await world.make([Album("Rom", [1, 2]), Album("Paris", [3, 4])])
++        let paris = try await world.find("Paris")
++        let account = AlbumMemoryEntry.account(change, paris)
++        try await world.photosHides("Paris", true)
++        try await reinstall(world)
++        #expect(try await world.store.memoryState().waiting == [account])
++        let copy = try await world.store.safetyBackup()
++        try await world.deleteApp()
++        let store = await world.store
++        #expect(try await store.restore(copy, includingLibraryState: true))
++        #expect(try await store.memoryState().waiting.isEmpty)
++        #expect(try await store.plan(change) != nil)
++        #expect(try await !store.memoryContent().answers(for: account))
++        return change
++    }
++
++    @Test func partialCopyAcceptsMissingAlbumOfKnownChange() async throws {
++        let world = try await ReinstallWorld()
++        let change = try await restorePartialCopy(world)
++        try await world.photosHides("Paris", false)
++        try await world.open()
++        #expect(try await world.history().map(\.albums) == [["Paris", "Rom"]])
++        #expect(try await world.ownAlbums() == ["Paris", "Rom"])
++        try await world.undo(change)
++        #expect(try await world.albums().isEmpty)
++        #expect(await world.memory.items.isEmpty)
++    }
++
++    @Test func partialCopyIgnoresAnotherParisWhileOriginalIsMissing() async throws {
++        let world = try await ReinstallWorld()
++        let change = try await restorePartialCopy(world)
++        try await world.userMakes("Paris", in: ["Privat"], [3, 4])
++        try await world.open()
++        #expect(try await world.ownAlbums() == ["Rom"])
++        #expect(try await world.store.memoryState().waiting.count == 1)
++        try await world.photosHides("Paris", false)
++        try await world.open()
++        try await world.undo(change)
++        #expect(try await world.albums() == ["Privat/Paris": [3, 4]])
++    }
++}
++
++extension AlbumMemoryGapTests {
++    private func returnTwoBeforeFinalization(_ world: ReinstallWorld) async throws -> ChangePlan {
++        try await world.userMakes("Familie", Array(0..<20))
++        _ = try await world.add([20, 21], to: "Familie")
++        let removed = try #require(try await world.remove("Familie"))
++        try await world.open()
++        #expect(try await world.store.managedAlbums().isEmpty)
++        #expect(await world.memory.items.isEmpty)
++        var undo = try #require(try await world.undoPlan(removed))
++        undo.status = .confirmed
++        undo.confirmedAt = Date()
++        let store = await world.store
++        try await store.setValue([undo.id], forKey: AlbumistStore.pendingFinalizationKey)
++        let journal = RememberingPlanStore(store: store, keeper: await world.keeper)
++        let result = try await ChangeExecutor(library: world.photosApp, store: journal).execute(undo)
++        #expect(result.status == .completed)
++        #expect(try await store.awaitsFinalization(result.id))
++        #expect(try await store.managedAlbums().isEmpty)
++        #expect(try await world.albums()["Familie"] == Set(0..<22))
++        return result
++    }
++
++    @Test func verifiedReturnSurvivesDeletionBeforeFinalization() async throws {
++        let world = try await ReinstallWorld()
++        _ = try await returnTwoBeforeFinalization(world)
++        try await reinstall(world)
++        let record = try #require(try await world.store.managedAlbums().first)
++        #expect(!record.createdByAlbumist)
++        #expect(record.addedByAlbumist == [ReinstallWorld.photo(20), ReinstallWorld.photo(21)])
++        #expect(try await world.remove("Familie") != nil)
++        #expect(try await world.albums() == ["Familie": Set(0..<20)])
++    }
++
++    @Test func verifiedReturnDoesNotClaimAnotherFamilyAlbum() async throws {
++        let world = try await ReinstallWorld()
++        _ = try await returnTwoBeforeFinalization(world)
++        try await world.userMakes("Familie", in: ["Privat"], [20, 21])
++        try await reinstall(world)
++        #expect(try await world.remove("Privat/Familie") == nil)
++        #expect(try await world.remove("Familie") != nil)
++        #expect(try await world.albums() == ["Familie": Set(0..<20), "Privat/Familie": [20, 21]])
++    }
++
++    @Test func unverifiedReturnClaimsNothing() async throws {
++        let world = try await ReinstallWorld()
++        var undo = try await returnTwoBeforeFinalization(world)
++        let step = try #require(undo.steps.first)
++        undo.record?.unverified.insert(step.id)
++        let memory = AlbumMemory(plans: [undo], records: [], undone: [], awaiting: [undo.id])
++        #expect(memory.records.isEmpty)
++    }
++}
+diff --git a/Tests/AlbumistStoreTests/InFlightAlbumsTests.swift b/Tests/AlbumistStoreTests/InFlightAlbumsTests.swift
+index 4c2ad65e5e794e55460ab19d34b15a788eac75b6..6ff3d9a8d4bc8a04fcb249b563f9d98464be7c9e 100644
+--- a/Tests/AlbumistStoreTests/InFlightAlbumsTests.swift
++++ b/Tests/AlbumistStoreTests/InFlightAlbumsTests.swift
+@@ -95,3 +95,67 @@ struct InFlightAlbumsTests {
+         #expect(try await store.collectionsInFlight() == ["sommer"])
+     }
+ }
++
++private extension AlbumistStore {
++    func pendingWithOneUnreadableHeader(_ id: AlbumistID) throws -> FinalizationAction {
++        let key = SQLValue.text(id.rawValue)
++        let row = try db.query("SELECT payload FROM plans WHERE id = ?", [key]).first
++        let header = try #require(row?["payload"])
++        try db.execute("UPDATE plans SET payload = ? WHERE id = ?", [.blob(Data([0xff])), key])
++        let action = finalizationAction(id)
++        try db.execute("UPDATE plans SET payload = ? WHERE id = ?", [header, key])
++        return action
++    }
++}
++
++extension InFlightAlbumsTests {
++    private func pendingUndo(in store: AlbumistStore, library: InMemoryPhotoLibrary) async throws -> ChangePlan {
++        let (made, _) = try await romeStored(in: store, library: library)
++        let undo = confirmed(UndoPlanner().undoPlan(for: made, current: try await library.currentInventory()))
++        try await store.setValue([undo.id], forKey: AlbumistStore.pendingFinalizationKey)
++        let result = try await ChangeExecutor(library: library, store: store).execute(undo)
++        #expect(result.status == .completed)
++        return result
++    }
++
++    @Test func unreadableUndoIsKeptUntilItCanBeRead() async throws {
++        let store = try AlbumistStore(url: nil)
++        let library = InMemoryPhotoLibrary(assets: photos(0..<50))
++        let undo = try await pendingUndo(in: store, library: library)
++        guard case .keep = try await store.pendingWithOneUnreadableHeader(undo.id) else {
++            Issue.record("An unreadable change must stay on the list")
++            return
++        }
++        guard case .finish(let retry) = await store.finalizationAction(undo.id) else {
++            Issue.record("The next read should recover the undo")
++            return
++        }
++        #expect(retry.id == undo.id)
++        guard case .drop = await store.finalizationAction(AlbumistID("never-started")) else {
++            Issue.record("A missing plan can leave the list")
++            return
++        }
++    }
++
++    @Test func unreadableUndoDoesNotClaimAnotherRome() async throws {
++        let store = try AlbumistStore(url: nil)
++        let other = CollectionSnapshot(id: "other", title: "Rom", assetIDs: photos(20..<25))
++        let library = InMemoryPhotoLibrary(assets: photos(0..<50))
++        let undo = try await pendingUndo(in: store, library: library)
++        await library.userEdit { $0.upsert(other) }
++        guard case .keep = try await store.pendingWithOneUnreadableHeader(undo.id) else {
++            Issue.record("A failed read must keep the original album protected")
++            return
++        }
++        let tracker = ManagedAlbumTracker()
++        let changing = try await store.collectionsInFlight()
++        let stored = try await store.managedAlbums()
++        let now = try await library.currentInventory()
++        #expect(!changing.contains(other.id))
++        let rome = try #require(stored.first?.albumID)
++        #expect(changing.contains(rome))
++        #expect(tracker.reconcile(stored, with: now, changing: changing).newOverrides.isEmpty)
++        #expect(tracker.record(undo, into: stored, inventory: now).isEmpty)
++        #expect(now[other.id] == other)
++    }
++}
+diff --git a/Tests/AlbumistStoreTests/RebuildRestoreTests.swift b/Tests/AlbumistStoreTests/RebuildRestoreTests.swift
+index 95055a08f21f06416ce400d1033856b80f2a2b42..1b62619a4d5413c288db1f88adc327647a0ef421 100644
+--- a/Tests/AlbumistStoreTests/RebuildRestoreTests.swift
++++ b/Tests/AlbumistStoreTests/RebuildRestoreTests.swift
+@@ -133,3 +133,60 @@ struct RebuildRestoreTests {
+         #expect(asked.withLock { $0 } == 0)
+     }
+ }
++
++extension RebuildRestoreTests {
++    private func rebuildWithEarlierFile(_ f: Files) async throws -> (AlbumistStore, SafetyBackup) {
++        let earlier = f.dir.appendingPathComponent(DatabaseFile.legacyName)
++        do {
++            let old = try AlbumistStore(url: earlier)
++            try await old.setValue("Reisen", forKey: "user.folder")
++            let stale = ManagedAlbumState(albumID: "foreign", sourceID: AlbumistID("earlier"), lastKnownTitle: "Rom im Mai",
++                                          lastKnownParentID: nil, lastKnownMembers: ["1"], addedByAlbumist: ["1"], createdByAlbumist: true)
++            try await old.saveManagedAlbums([stale])
++        }
++        do {
++            let current = try AlbumistStore(url: f.database)
++            _ = try await decide(in: current)
++            try await current.setValue("Ausflüge", forKey: "user.folder")
++            let copy = try await current.safetyBackupSnapshot()
++            #expect(try await SafetyBackupWriter(url: f.copy).write(copy.backup, sequence: copy.sequence))
++        }
++        let selected = try DatabaseFile.prepare(in: f.dir)
++        #expect(selected.url == f.database)
++        #expect(AlbumistStore.quarantineDatabase(at: selected.url) != nil)
++        // The app may end after choosing the file and before opening SQLite.
++        #expect(try DatabaseFile.prepare(in: f.dir).outcome == .unchanged)
++        let next = try DatabaseFile.prepare(in: f.dir)
++        #expect(FileManager.default.fileExists(atPath: earlier.path))
++        let rebuilt = try AlbumistStore(url: next.url)
++        return (rebuilt, try #require(try SafetyBackup.read(from: f.copy)))
++    }
++
++    @Test func rebuildRestoresCurrentCopyWithEarlierDatabaseBesideIt() async throws {
++        let f = try files()
++        defer { try? FileManager.default.removeItem(at: f.dir) }
++        let (store, copy) = try await rebuildWithEarlierFile(f)
++        #expect(try await !store.hasSafetyData())
++        let restored = await copy.restoreAtLaunch(into: store) { copy.belongsToLibrary(access: .full, visibleAlbums: ["album-rom"]) }
++        #expect(restored == SafetyBackupRestore(restored: true, albums: .included))
++        #expect(try await store.value(String.self, forKey: "user.folder") == "Ausflüge")
++        #expect(try await store.managedAlbums().map(\.albumID) == ["album-rom"])
++        let old = try AlbumistStore(url: f.dir.appendingPathComponent(DatabaseFile.legacyName))
++        #expect(try await old.value(String.self, forKey: "user.folder") == "Reisen")
++    }
++
++    @Test func rebuildDoesNotAdoptAnotherRomeFromEarlierDatabase() async throws {
++        let f = try files()
++        defer { try? FileManager.default.removeItem(at: f.dir) }
++        let (store, copy) = try await rebuildWithEarlierFile(f)
++        let other = CollectionSnapshot(id: "foreign", title: "Rom im Mai", assetIDs: ["1"])
++        let library = InMemoryPhotoLibrary(assets: ["1"], collections: [other])
++        let inventory = try await library.currentInventory()
++        let visible = Set(inventory.albums.map(\.id))
++        let result = await copy.restoreAtLaunch(into: store) { copy.belongsToLibrary(access: .full, visibleAlbums: visible) }
++        #expect(result == SafetyBackupRestore(restored: true, albums: .otherLibrary))
++        #expect(try await store.managedAlbums().isEmpty)
++        #expect(try await store.planHistory().isEmpty)
++        #expect(try await library.currentInventory()[other.id] == other)
++    }
++}

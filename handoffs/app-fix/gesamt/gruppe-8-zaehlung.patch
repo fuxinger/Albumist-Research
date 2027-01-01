@@ -1,0 +1,394 @@
+diff --git a/App/Albumist/Resources/Localizable.xcstrings b/App/Albumist/Resources/Localizable.xcstrings
+index 21a7f47b81eab9d2b5a0b4a1e25ef255c7e3012d..f4a0d04de78cb5f908685ffb26df5b0a8623898b 100644
+--- a/App/Albumist/Resources/Localizable.xcstrings
++++ b/App/Albumist/Resources/Localizable.xcstrings
+@@ -14015,12 +14015,12 @@
+         }
+       }
+     },
+-    "Sortiert heißt: in allen Alben, in die das Foto gehört. Nur eingeschaltete Bereiche zählen." : {
++    "Nur gewählte Bereiche zählen. Im passenden Reisealbum braucht ein Foto kein zusätzliches Themen- oder Monatsalbum." : {
+       "localizations" : {
+         "en" : {
+           "stringUnit" : {
+             "state" : "translated",
+-            "value" : "Sorted means the photo is in every album it belongs in. Only areas that are turned on count."
++            "value" : "Only selected areas count. A photo in its matching trip album needs no additional theme or monthly album."
+           }
+         }
+       }
+diff --git a/App/Albumist/Views/SettingsView.swift b/App/Albumist/Views/SettingsView.swift
+index bc30bc2b350c3e48a0b724cbd5e5b5c81021825c..f39eb2791fbb64afb509b48dce9938785e3706f4 100644
+--- a/App/Albumist/Views/SettingsView.swift
++++ b/App/Albumist/Views/SettingsView.swift
+@@ -106,7 +106,7 @@ struct SettingsView: View {
+             } header: {
+                 Text("Zählt als sortiert")
+             } footer: {
+-                Text("Sortiert heißt: in allen Alben, in die das Foto gehört. Nur eingeschaltete Bereiche zählen.")
++                Text("Nur gewählte Bereiche zählen. Im passenden Reisealbum braucht ein Foto kein zusätzliches Themen- oder Monatsalbum.")
+             }
+ 
+             Section("Alben") {
+diff --git a/App/Albumist/Views/SortedSheet.swift b/App/Albumist/Views/SortedSheet.swift
+index e4d3f4b455e4d5c15ebd5fd5428601a18db593b7..2089bcae9c7f385b9ada78fcbd774fa24463bed1 100644
+--- a/App/Albumist/Views/SortedSheet.swift
++++ b/App/Albumist/Views/SortedSheet.swift
+@@ -215,6 +215,11 @@ struct SortedSheet: View {
+                 """))
+         }
+         lines.append(Text(areas))
++        let counted = SortedCountCard.countedAreas(model.settings)
++        let monthly = counted.contains(.chronology) && model.settings.chronology.levels.sorted().last == .month
++        if counted.contains(.trips) && (counted.contains(.imageCategories) || monthly) {
++            lines.append(Text("Nur gewählte Bereiche zählen. Im passenden Reisealbum braucht ein Foto kein zusätzliches Themen- oder Monatsalbum."))
++        }
+         if let notCounted { lines.append(Text(notCounted)) }
+         return lines
+     }
+diff --git a/Sources/AlbumistCore/Status/OrganizationStatusResolver.swift b/Sources/AlbumistCore/Status/OrganizationStatusResolver.swift
+index d5383c4a6d67219860f7bb031deb8916e7e9af68..dc4a2e1880999b56db105a30cda11755569c9d2a 100644
+--- a/Sources/AlbumistCore/Status/OrganizationStatusResolver.swift
++++ b/Sources/AlbumistCore/Status/OrganizationStatusResolver.swift
+@@ -11,6 +11,8 @@ public struct AssetOrganizationState: Hashable, Sendable, Codable {
+     public var isIgnored: Bool
+     /// Excluded from the analysis; as `isIgnored`, also without any area.
+     public var isExcluded: Bool
++    /// Monthly leaf only. Years and custom periods share the area, not this exception.
++    public var monthlyOnly = false
+ 
+     public init(assetID: AssetID, areas: [OrganizationArea: AreaStatus] = [:], isUncertain: Bool = false,
+                 isIgnored: Bool = false, isExcluded: Bool = false) {
+@@ -22,13 +24,14 @@ public struct AssetOrganizationState: Hashable, Sendable, Codable {
+     }
+ 
+     private enum CodingKeys: String, CodingKey {
+-        case assetID, areas, isUncertain, isIgnored, isExcluded
++        case assetID, areas, isUncertain, isIgnored, isExcluded, monthlyOnly
+     }
+ 
+     /// A state encoded before `isIgnored` and `isExcluded` existed reads them as `false` (its
+     /// areas still say "ignored" or "excluded"). Nothing stores states today; this keeps it so.
+     public init(from decoder: any Decoder) throws {
+         let c = try decoder.container(keyedBy: CodingKeys.self)
++        monthlyOnly = try c.decodeIfPresent(Bool.self, forKey: .monthlyOnly) ?? false
+         assetID = try c.decode(AssetID.self, forKey: .assetID)
+         areas = try c.decode([OrganizationArea: AreaStatus].self, forKey: .areas)
+         isUncertain = try c.decode(Bool.self, forKey: .isUncertain)
+@@ -148,6 +151,10 @@ public struct OrganizationStatusResolver: Sendable {
+         for (area, status) in state.areas {
+             if status == .excluded { r.excluded = true } else if status == .ignored { r.ignored = true }
+             guard primaryAreas.contains(area), status != .notApplicable, status != .analysisImpossible else { continue }
++            // T2-F2 changes the count only. Keep both suggestions and their individual status.
++            let covered = area == .imageCategories || (area == .chronology && state.monthlyOnly)
++            if covered && primaryAreas.contains(.trips),
++               let trip = state.areas[.trips], trip == .organized || trip == .preExisting { continue }
+             r.relevant += 1
+             if status == .organized || status == .preExisting { r.done += 1 }
+             if status == .analysisPending { r.pending = true }
+diff --git a/Sources/AlbumistEngine/LibraryStatus.swift b/Sources/AlbumistEngine/LibraryStatus.swift
+index 33868b4b0976b1013d17addb04162ae483082c64..f7bbaca17441e98ef505b3f029817090111f65d3 100644
+--- a/Sources/AlbumistEngine/LibraryStatus.swift
++++ b/Sources/AlbumistEngine/LibraryStatus.swift
+@@ -144,9 +144,19 @@ public enum LibraryStatus {
+             guard !albums.isEmpty else { return }
+             for id in ids { fitting[source, default: [:]][area, default: [:]][id, default: []].formUnion(albums) }
+         }
++        // The last chronology level is the album, its ancestors are folders.
++        // Never dismiss another period just because a month applies too.
++        let monthlyLeaf = settings.chronology.levels.sorted().last == .month
++        var otherPeriods = Set<AssetID>()
++        func notePeriod(_ p: AlbumProposal) {
++            guard monthlyLeaf, p.kind.area == .chronology else { return }
++            if case .chronology(.month) = p.kind { return }
++            otherPeriods.formUnion(p.assetIDs)
++        }
+         let open = snapshot?.proposals ?? []
+         let dismissed = snapshot?.dismissed ?? []
+         for p in open {
++            notePeriod(p)
+             suggestionReads += 1
+             let area = p.kind.area
+             proposedIn[area, default: []].formUnion(p.assetIDs)
+@@ -155,6 +165,7 @@ public enum LibraryStatus {
+             note(fittingAlbums(snapshot?.matches[p.id], kind: p.kind, title: p.title), .own, area, p.assetIDs)
+         }
+         for p in dismissed {
++            notePeriod(p)
+             suggestionReads += 1
+             albumIn[p.kind.area, default: []].formUnion(p.assetIDs)
+             note(fittingAlbums(snapshot?.matches[p.id], kind: p.kind, title: p.title), .dismissed, p.kind.area, p.assetIDs)
+@@ -173,6 +184,7 @@ public enum LibraryStatus {
+         // album (E30-23): only a photo in an album that fits it counts for it, as sorted. Albumist
+         // makes no album for the others, so they do not count (as a place with too few photos).
+         for p in snapshot?.withheld ?? [] {
++            notePeriod(p)
+             suggestionReads += 1
+             note(fittingAlbums(snapshot?.matches[p.id], kind: p.kind, title: p.title), .withheld, p.kind.area, p.assetIDs)
+         }
+@@ -279,9 +291,15 @@ public enum LibraryStatus {
+                 }
+             }
+             let ignored = overrides.isIgnored(f.id), excluded = overrides.isExcluded(f.id)
+-            result[f.id] = resolver.state(for: f.id, facts: areas, ignored: ignored, excluded: excluded)
++            let onlyMonth = monthlyLeaf && areas[.chronology] != nil && !otherPeriods.contains(f.id)
++                && !settings.chronology.customPeriods.contains(where: { $0.contains(f.asset.creationDate) })
++            var state = resolver.state(for: f.id, facts: areas, ignored: ignored, excluded: excluded)
++            state.monthlyOnly = onlyMonth
++            result[f.id] = state
+             if ignored && !excluded {
+-                ifNotIgnored[f.id] = resolver.state(for: f.id, facts: areas, ignored: false, excluded: false)
++                var shown = resolver.state(for: f.id, facts: areas, ignored: false, excluded: false)
++                shown.monthlyOnly = onlyMonth
++                ifNotIgnored[f.id] = shown
+             }
+         }
+         return (result, reasons, ifNotIgnored)
+diff --git a/Tests/AlbumistCoreTests/RingDefinitionTests.swift b/Tests/AlbumistCoreTests/RingDefinitionTests.swift
+index f60829a190debd31bc32b0de3db04febb26b38df..347ff09b8c02e9a391e2e9a0c99fe2d763d2ab0d 100644
+--- a/Tests/AlbumistCoreTests/RingDefinitionTests.swift
++++ b/Tests/AlbumistCoreTests/RingDefinitionTests.swift
+@@ -32,6 +32,40 @@ struct RingDefinitionTests {
+         return LibraryBuckets.make(facts: facts, states: byID, resolver: resolver)!
+     }
+ 
++    @Test func tripCoverageSurvivesRecountAndAnEmptyLibrary() {
++        let r = OrganizationStatusResolver(primaryAreas: [.trips, .imageCategories])
++        #expect(r.progress([AssetOrganizationState]()).total == 0)
++        let many = (0..<100_000).lazy.map { i in
++            r.state(for: AssetID("f\(i)"), facts: [
++                .trips: AreaFacts(organizedByAlbumist: i.isMultiple(of: 2)),
++                .imageCategories: AreaFacts(proposed: true)
++            ])
++        }
++        for _ in 0..<2 {
++            let count = r.progress(many)
++            #expect(count.fully == 50_000 && count.unorganized == 50_000 && count.total == 100_000)
++        }
++    }
++
++    @Test func tripAlbumCoversTheThemeButLeavesTheSuggestion() {
++        let r = OrganizationStatusResolver(primaryAreas: [.trips, .imageCategories])
++        let states = (1...7).map { n in
++            r.state(for: AssetID("p\(n)"), facts: [
++                .trips: AreaFacts(applicable: n <= 5, inMatchingExistingAlbum: n == 1, organizedByAlbumist: (2...5).contains(n)),
++                .imageCategories: AreaFacts(applicable: n <= 2 || n > 5, proposed: true)
++            ])
++        }
++        let progress = r.progress(states)
++        #expect(progress.fully == 5 && progress.total == 7)
++        #expect(Set(Self.lists(states, resolver: r)[.unorganized].map(\.id)) == Set<AssetID>(["p6", "p7"]))
++        #expect(r.buckets(states[0]) == [.all, .organized, .suggestions])
++        #expect(r.overall(states[1]) == .fullyOrganized)
++        let themesOnly = OrganizationStatusResolver(primaryAreas: [.imageCategories])
++        #expect(themesOnly.ringPart(states[1]) == .unsorted)
++        let unconfirmed = r.state(for: "x", facts: [.trips: AreaFacts(pendingInPlan: true), .imageCategories: AreaFacts(proposed: true)])
++        #expect(r.ringPart(unconfirmed) == .unsorted)
++    }
++
+     @Test func ringWithIgnoredPhotosReachesOneHundredPercent() {
+         // Three sorted, two open: 60 %.
+         let before = Self.resolver.progress([Self.sorted("s1"), Self.sorted("s2"), Self.sorted("s3"), Self.open("o1"), Self.open("o2")])
+diff --git a/Tests/AlbumistCoreTests/SortedMeaningSourceTests.swift b/Tests/AlbumistCoreTests/SortedMeaningSourceTests.swift
+index 7e11fe84432107c3da9af8f6e7670f4033890533..eda5e24eada7ed8844f91172eaa2d8b99618aa39 100644
+--- a/Tests/AlbumistCoreTests/SortedMeaningSourceTests.swift
++++ b/Tests/AlbumistCoreTests/SortedMeaningSourceTests.swift
+@@ -44,7 +44,7 @@ struct SortedMeaningSourceTests {
+         // The travel line only while both areas count (`RingSubjectTests.travelAlbumsOnlyWhileBothCount`).
+         #expect(AppSource.code(sheet).contains("WhatSorted.meaning(travel: SortedCountCard.namesTravelAlbums(settings: model.settings))"))
+         let settings = try AppSource.read("App/Albumist/Views/SettingsView.swift")
+-        #expect(settings.contains("Text(\"Sortiert heißt: in allen Alben, in die das Foto gehört. Nur eingeschaltete Bereiche zählen.\")"))
++        #expect(settings.contains("Text(\"Nur gewählte Bereiche zählen. Im passenden Reisealbum braucht ein Foto kein zusätzliches Themen- oder Monatsalbum.\")"))
+         #expect(!settings.contains("in einem dieser Bereiche in einem Album"))
+     }
+ }
+diff --git a/Tests/AlbumistEngineTests/LabelsHoldFollowUpTests.swift b/Tests/AlbumistEngineTests/LabelsHoldFollowUpTests.swift
+index 5e869761c8f26a35601387198a9001b4b12cd46a..e0b02904c9e227281c95984b12eb83cc38f8b957 100644
+--- a/Tests/AlbumistEngineTests/LabelsHoldFollowUpTests.swift
++++ b/Tests/AlbumistEngineTests/LabelsHoldFollowUpTests.swift
+@@ -10,7 +10,7 @@ import AlbumistTestSupport
+ /// refinement too (C); the end of a plan keeps the wait before a retry (D).
+ @Suite("Labels hold: follow-ups")
+ struct LabelsHoldFollowUpTests {
+-    /// Photos sorted by their trip, then "Themen" made a main area. Five photos leave their trip
++    /// Photos sorted by their frequent place, then "Themen" made a main area. Five photos leave their frequent place
+     /// album in Photos before any label came: that fall is shown at once, not held. Then the labels
+     /// come in: held at the count on screen (25), and when the new count is lower, the overview
+     /// says so once.
+@@ -18,7 +18,7 @@ struct LabelsHoldFollowUpTests {
+         let s = try LabelsLaterTests.setup(photos: 30, screenshots: 0, labels: false, delay: .milliseconds(2))
+         _ = try await s.pipeline.run()
+         var on = LabelsLaterTests.settings(labels: true)
+-        on.primaryAreas = [.trips, .imageCategories]
++        on.primaryAreas = [.frequentPlaces, .imageCategories]
+         await s.pipeline.update(settings: on)
+         let resolver = OrganizationStatusResolver(primaryAreas: on.primaryAreas)
+         func status(inAlbum: Set<AssetID>) async throws -> DerivedLibraryStatus {
+@@ -26,7 +26,8 @@ struct LabelsHoldFollowUpTests {
+             let contents = try await s.store.results(ContentAnalysis.self, kind: "content")
+             let facts = try await s.pipeline.currentFacts().map { f -> AssetFacts in
+                 var f = f
+-                f.tripID = AlbumistID("trip")
++                f.tripID = nil
++                f.frequentPlaceID = AlbumistID("visit")
+                 return f
+             }
+             var status = DerivedLibraryStatus.derive(facts: facts, snapshot: nil, settings: on, overrides: OverrideSet(),
+@@ -34,7 +35,7 @@ struct LabelsHoldFollowUpTests {
+                                                      managed: [], inventory: CollectionInventory(), scope: .all)
+             let analysed = Set(contents.filter { $0.value.failedAttempts == nil }.keys)
+             let states = LibraryStatus.compute(facts: facts, snapshot: nil, settings: on, contentAnalyzed: analysed,
+-                                               organizedByAlbumist: [.trips: inAlbum])
++                                               organizedByAlbumist: [.frequentPlaces: inAlbum])
+             status.progress = resolver.progress(states.values)
+             return status
+         }
+diff --git a/Tests/AlbumistEngineTests/LabelsLaterTests.swift b/Tests/AlbumistEngineTests/LabelsLaterTests.swift
+index 03aebec82815ee35c19e256d5263e72835041ee7..769aae83e81d3030ec7684e55e402cd374311f08 100644
+--- a/Tests/AlbumistEngineTests/LabelsLaterTests.swift
++++ b/Tests/AlbumistEngineTests/LabelsLaterTests.swift
+@@ -447,7 +447,40 @@ struct LabelsLaterTests {
+         #expect(ring.fully == 2 && ring.total == 2 && ring.partially == 0)
+     }
+ 
+-    /// Third review of the labels fix, finding 2: photos sorted by their trip, then "Themen" made a
++    @Test func tripCoversOnlyTheMonthLeafAndKeepsTheMonthVisible() throws {
++        var lib = LibraryBuilder()
++        let id = lib.photo(at: Fixture.date("2026-03-01 10:00"), Fixture.Places.munichHome)
++        let facts = lib.assets.map { AssetFacts(asset: $0, tripID: AlbumistID("trip")) }
++        var settings = Self.settings(labels: false)
++        settings.enabledAreas = [.trips, .chronology]
++        settings.primaryAreas = settings.enabledAreas
++        let resolver = OrganizationStatusResolver(primaryAreas: settings.primaryAreas)
++        func state(_ options: OrganizationSettings, verified: Bool) throws -> AssetOrganizationState {
++            let states = LibraryStatus.compute(facts: facts, snapshot: nil, settings: options, contentAnalyzed: [id],
++                                               organizedByAlbumist: [.trips: verified ? [id] : []])
++            return try #require(states[id])
++        }
++        let monthly = try state(settings, verified: true)
++        #expect(resolver.overall(monthly) == .fullyOrganized)
++        #expect(monthly.areas[.chronology] == .unorganized)
++        let onlyTime = OrganizationStatusResolver(primaryAreas: [.chronology])
++        #expect(onlyTime.ringPart(monthly) == .unsorted)
++        let pending = try state(settings, verified: false)
++        #expect(resolver.ringPart(pending) == .unsorted)
++        let day = Fixture.date("2026-03-01 10:00")
++        settings.chronology.customPeriods = [CustomPeriod(title: "Separate", start: day, end: day)]
++        let custom = try state(settings, verified: true)
++        #expect(resolver.overall(custom) == .partiallyOrganized)
++        settings.chronology.customPeriods.removeAll()
++        settings.chronology.levels = [.year]
++        let annual = try state(settings, verified: true)
++        #expect(resolver.overall(annual) == .partiallyOrganized)
++        let data = try JSONEncoder().encode(monthly)
++        let saved = try JSONDecoder().decode(AssetOrganizationState.self, from: data)
++        #expect(resolver.overall(saved) == .fullyOrganized)
++    }
++
++    /// Third review of the labels fix, finding 2: photos sorted by their frequent place, then "Themen" made a
+     /// main area. As their labels come in, a photo with a theme needs a theme album too, and the
+     /// sorted count fell photo by photo. From the first refresh that would show it fall, the ring
+     /// holds the count it showed ("Wird neu gezählt · Zuletzt 30 von 30 sortiert") until every
+@@ -457,7 +490,7 @@ struct LabelsLaterTests {
+         let s = try Self.setup(photos: 30, screenshots: 0, labels: false, delay: .milliseconds(2))
+         let first = try await s.pipeline.run()
+         var on = Self.settings(labels: true)
+-        on.primaryAreas = [.trips, .imageCategories]
++        on.primaryAreas = [.frequentPlaces, .imageCategories]
+         await s.pipeline.update(settings: on)
+         let resolver = OrganizationStatusResolver(primaryAreas: on.primaryAreas)
+         func status() async throws -> DerivedLibraryStatus {
+@@ -465,16 +498,17 @@ struct LabelsLaterTests {
+             let contents = try await s.store.results(ContentAnalysis.self, kind: "content")
+             let facts = try await s.pipeline.currentFacts().map { f -> AssetFacts in
+                 var f = f
+-                f.tripID = AlbumistID("trip")
++                f.tripID = nil
++                f.frequentPlaceID = AlbumistID("visit")
+                 return f
+             }
+             var status = DerivedLibraryStatus.derive(facts: facts, snapshot: nil, settings: on, overrides: OverrideSet(),
+                                                      contents: contents, labelsMissing: labels.missing, labelsRetrying: labels.retrying,
+                                                      managed: [], inventory: CollectionInventory(), scope: .all)
+-            // Every photo is in its trip's album, put there by Albumist.
++            // Every photo is in its frequent place's album, put there by Albumist.
+             let analysed = Set(contents.filter { $0.value.failedAttempts == nil }.keys)
+             let states = LibraryStatus.compute(facts: facts, snapshot: nil, settings: on, contentAnalyzed: analysed,
+-                                               organizedByAlbumist: [.trips: Set(s.photos)])
++                                               organizedByAlbumist: [.frequentPlaces: Set(s.photos)])
+             status.progress = resolver.progress(states.values)
+             return status
+         }
+diff --git a/Tests/AlbumistEngineTests/LibraryRuleTests+Reference.swift b/Tests/AlbumistEngineTests/LibraryRuleTests+Reference.swift
+index f6da828aec5b81069c0578614d5816f396da2eb3..b32df6bc92c538939a4daf7c521fc8017e7ab3a3 100644
+--- a/Tests/AlbumistEngineTests/LibraryRuleTests+Reference.swift
++++ b/Tests/AlbumistEngineTests/LibraryRuleTests+Reference.swift
+@@ -54,7 +54,7 @@ extension LibraryRuleTests {
+         let settings = ReferenceSettings(enabledAreas: enabled, countedAreas: Set(primary.map(referenceArea)), onlyYear: nil,
+                                          countriesAsAlbums: true)
+         let photo = ReferencePhoto(id: id, hasLocation: true, atHome: false, ignored: OrganizationStatusResolver.isIgnored(state),
+-                                   excluded: OrganizationStatusResolver.isExcluded(state), isScreenshot: false, year: nil)
++                                   excluded: OrganizationStatusResolver.isExcluded(state), isScreenshot: false, year: nil, monthLeaf: state.monthlyOnly)
+         return ReferenceLibrary(settings: settings, photos: [photo], suggestions: suggestions, albums: albums)
+     }
+ 
+diff --git a/Tests/AlbumistEngineTests/SortedCountReference+Cases.swift b/Tests/AlbumistEngineTests/SortedCountReference+Cases.swift
+index 1f0a82831b4e36dc5a97f388df99548af628897a..ba50dff89b58bceab5f71566f931ceace9103217 100644
+--- a/Tests/AlbumistEngineTests/SortedCountReference+Cases.swift
++++ b/Tests/AlbumistEngineTests/SortedCountReference+Cases.swift
+@@ -19,7 +19,7 @@ struct ReferenceCase: Sendable {
+ 
+ private func photo(_ id: String, _ flags: String = "", year: Int? = 2024) -> ReferencePhoto {
+     ReferencePhoto(id: id, hasLocation: !flags.contains("-"), atHome: flags.contains("H"), ignored: flags.contains("I"),
+-                   excluded: flags.contains("X"), isScreenshot: flags.contains("S"), year: year)
++                   excluded: flags.contains("X"), isScreenshot: flags.contains("S"), year: year, monthLeaf: flags.contains("M"))
+ }
+ 
+ private func photos(_ ids: String...) -> [ReferencePhoto] { ids.map { photo($0) } }
+@@ -100,10 +100,10 @@ enum ReferenceCases {
+                                    [sug("V1", .trips, ["f1", "f2"], .made)], [made("A1", for: "V1", ["f1", "f2"])]),
+                       expected: ["f1": so, "f2": so, "f3": nm], ring: ring(2, 2), rule: "R5, R9"),
+         ReferenceCase(name: "C08 Zuhause-Foto, Monate zählen",
+-                      library: lib(counting([.trips, .chronology]), [photo("f1"), photo("f2", "H")],
++                      library: lib(counting([.trips, .chronology]), [photo("f1", "M"), photo("f2", "HM")],
+                                    [sug("V1", .trips, ["f1"], .made), sug("V2", .chronology, ["f1"], .open),
+                                     sug("V3", .chronology, ["f2"], .open)], [made("A1", for: "V1", ["f1"])]),
+-                      expected: ["f1": ts, "f2": ns], ring: ring(0, 2), rule: "R9, R15, R18"),
++                      expected: ["f1": so, "f2": ns], ring: ring(1, 2), rule: "R9, R15, R18, T2-F2"),
+         ReferenceCase(name: "C09 Zuhause-Album gewünscht",
+                       library: lib(ReferenceSettings(enabledAreas: [.frequentPlaces], countedAreas: [.frequentPlaces],
+                                                      homeGetsAlbum: true),
+@@ -221,7 +221,7 @@ enum ReferenceCases {
+                       library: lib(counting([.trips, .themes]), [photo("f1"), photo("f2"), photo("f3", "H")],
+                                    [sug("V1", .trips, ["f1", "f2"], .made), sug("V2", .themes, ["f1", "f3"], .open)],
+                                    [made("A1", for: "V1", ["f1", "f2"])]),
+-                      expected: ["f1": ts, "f2": so, "f3": ns], ring: ring(1, 3), rule: "R15"),
++                      expected: ["f1": so, "f2": so, "f3": ns], ring: ring(2, 3), rule: "R15, T2-F2"),
+         ReferenceCase(name: "C30 Zeitraum „Nur 2026“",
+                       library: lib(ReferenceSettings(enabledAreas: [.trips], countedAreas: [.trips], onlyYear: 2026),
+                                    [photo("f1", year: 2026), photo("f2", year: 2025)],
+diff --git a/Tests/AlbumistEngineTests/SortedCountReference.swift b/Tests/AlbumistEngineTests/SortedCountReference.swift
+index eb8a6bb75b14956f003f48e896af98bcbceaf566..5a1c175cb435fe87c6af5cfa21196f7c28fc9275 100644
+--- a/Tests/AlbumistEngineTests/SortedCountReference.swift
++++ b/Tests/AlbumistEngineTests/SortedCountReference.swift
+@@ -27,6 +27,7 @@ struct ReferencePhoto: Sendable {
+     var excluded: Bool
+     var isScreenshot: Bool
+     var year: Int?
++    var monthLeaf = false
+ }
+ 
+ struct ReferenceSuggestion: Sendable {
+@@ -138,7 +139,11 @@ enum SortedCountReference {
+ 
+     /// Status unter einer Antwort auf die offenen Fragen (R1, R4, R5, R15).
+     static func status(of photo: ReferencePhoto, in library: ReferenceLibrary, reading: ReferenceReading) -> ReferenceStatus {
+-        let memberships = albumsBelongedTo(photo: photo, in: library, reading: reading)
++        var memberships = albumsBelongedTo(photo: photo, in: library, reading: reading)
++        // T2-F2, 17 December: only a counted, verified trip satisfies these other obligations.
++        if memberships.contains(where: { $0.area == .trips && $0.done }) {
++            memberships.removeAll { $0.area == .themes || ($0.area == .chronology && photo.monthLeaf) }
++        }
+         // R4, R5: gehört in kein Album eines zählenden Bereichs.
+         if memberships.isEmpty { return .notCounted }
+         if reading.perArea { return judgePerArea(memberships) }

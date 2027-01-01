@@ -1,0 +1,746 @@
+diff --git a/Sources/AlbumistCore/Geo/GeoMath.swift b/Sources/AlbumistCore/Geo/GeoMath.swift
+index 90dfc2319b1dc97f4dae9c98d4af16944cecc980..2847eec2bcd81d910d865b46caad25f9fbeb9463 100644
+--- a/Sources/AlbumistCore/Geo/GeoMath.swift
++++ b/Sources/AlbumistCore/Geo/GeoMath.swift
+@@ -3,6 +3,16 @@ import Foundation
+ public enum GeoMath {
+     public static let earthRadiusMeters = 6_371_008.8
+ 
++    /// The two central observations have equal weight. Choosing the larger one privileges the east.
++    /// Callers supply a non-empty sample. Avoid inventing a point near Greenwich across the date line.
++    static func coordinateMedian(_ points: [GeoCoordinate]) -> GeoCoordinate {
++        let lower = (points.count - 1) / 2, upper = points.count / 2
++        let lat = points.map(\.latitude).sorted(), lon = points.map(\.longitude).sorted()
++        let middle = (lon[lower] + lon[upper]) / 2
++        let longitude = lon[upper] - lon[lower] > 180 ? middle + (middle < 0 ? 180.0 : -180.0) : middle
++        return GeoCoordinate(latitude: (lat[lower] + lat[upper]) / 2, longitude: longitude)
++    }
++
+     /// Great-circle distance in metres (haversine).
+     public static func distance(_ a: GeoCoordinate, _ b: GeoCoordinate) -> Double {
+         let lat1 = a.latitude * .pi / 180
+diff --git a/Sources/AlbumistCore/Places/HomeCandidates.swift b/Sources/AlbumistCore/Places/HomeCandidates.swift
+index 587f55bd13e157f342a2b9afb87ad05e36d1aec3..e45d7ee5eeb8085703ce07616918168f53f22729 100644
+--- a/Sources/AlbumistCore/Places/HomeCandidates.swift
++++ b/Sources/AlbumistCore/Places/HomeCandidates.swift
+@@ -108,12 +108,10 @@ public enum HomeCandidates {
+             cells[Cell(lat: Int((c.latitude * 10).rounded(.down)), lon: Int((c.longitude * 10).rounded(.down))), default: []].append(c)
+         }
+         let busiest = cells.max { a, b in (a.value.count, b.key.lat, b.key.lon) < (b.value.count, a.key.lat, a.key.lon) }!.value
+-        let anchor = GeoCoordinate(latitude: busiest.map(\.latitude).sorted()[busiest.count / 2],
+-                                   longitude: busiest.map(\.longitude).sorted()[busiest.count / 2])
++        let anchor = GeoMath.coordinateMedian(busiest)
+         let near = coordinates.filter { GeoMath.distance($0, anchor) <= RecurringPlaceAnswers.matchRadiusMeters }
+         // The median, not the mean: a few photos at the edge of a large town do not move it.
+-        return GeoCoordinate(latitude: near.map(\.latitude).sorted()[near.count / 2],
+-                             longitude: near.map(\.longitude).sorted()[near.count / 2])
++        return GeoMath.coordinateMedian(near)
+     }
+ 
+     /// The candidates whose town, region or country contains `query` (case, accents and "ß"
+diff --git a/Sources/AlbumistCore/Proposals/LibraryProfile.swift b/Sources/AlbumistCore/Proposals/LibraryProfile.swift
+index c414d6d341d83f080d42be238d3d1908548eff21..16b4603e343621ea8191bcac265df62b5310e9c7 100644
+--- a/Sources/AlbumistCore/Proposals/LibraryProfile.swift
++++ b/Sources/AlbumistCore/Proposals/LibraryProfile.swift
+@@ -43,6 +43,8 @@ public struct LibraryProfile: Sendable, Hashable {
+         var onTrip = Set<AssetID>()
+         for trip in trips { onTrip.formUnion(trip.albumAssetIDs) }
+         var counts: [PlaceKey: Int] = [:]
++        let shared = Self.sharedShots(of: facts)
++        let representatives = Self.representatives(in: facts, sharing: shared, excluding: onTrip)
+         var everyday = 0
+         var photos = 0, screenshots = 0
+         // Keys once per distinct place: working them out normalizes names, slow per photo.
+@@ -50,6 +52,7 @@ public struct LibraryProfile: Sendable, Hashable {
+         for f in facts {
+             if f.asset.isScreenshotLike { screenshots += 1 } else { photos += 1 }
+             guard !onTrip.contains(f.id), let place = f.gpsPlace else { continue }
++            if let shot = shared[f.id], representatives[shot] != f.id { continue }
+             everyday += 1
+             placeCounts[place, default: 0] += 1
+         }
+@@ -63,10 +66,22 @@ public struct LibraryProfile: Sendable, Hashable {
+             everydayPlaces: everyday >= Self.minimumEverydayPhotos ? Set(counts.filter { Double($0.value) >= needed }.keys) : [],
+             photoCount: photos,
+             screenshotCount: screenshots,
+-            shotOf: Self.sharedShots(of: facts)
++            shotOf: shared
+         )
+     }
+ 
++    /// One eligible observation per shared shot for geographic votes. For conflicting
++    /// place labels the smallest asset id wins independently of the order of the library.
++    static func representatives(in facts: [AssetFacts], sharing shots: [AssetID: String], excluding excluded: Set<AssetID> = []) -> [String: AssetID] {
++        guard !shots.isEmpty else { return [:] }
++        var result: [String: AssetID] = [:]
++        for f in facts {
++            guard let shot = shots[f.id], !excluded.contains(f.id), f.gpsPlace != nil else { continue }
++            result[shot] = min(result[shot] ?? f.id, f.id)
++        }
++        return result
++    }
++
+     public func isEveryday(_ key: PlaceKey) -> Bool { everydayPlaces.contains(key) }
+ 
+     /// How many photos `ids` are for minimum sizes: every burst counts once, and so does a picture that was loaded again.
+diff --git a/Sources/AlbumistCore/Proposals/ProposalEngine.swift b/Sources/AlbumistCore/Proposals/ProposalEngine.swift
+index 398141f20604424ae38a0358ced73d8490586df9..6e02a4f0475fce052b3e58c86b2dfa920237edb3 100644
+--- a/Sources/AlbumistCore/Proposals/ProposalEngine.swift
++++ b/Sources/AlbumistCore/Proposals/ProposalEngine.swift
+@@ -89,7 +89,8 @@ public struct ProposalEngine: Sendable {
+         }
+         if stop() { return none }
+         let users = analysis.applied.union(analysis.chosen)
+-        let notHome = areas.contains(.frequentPlaces) ? withoutHome(analysis.frequentPlaces, facts: usable, home: analysis.home, users: users)
++        let notHome = areas.contains(.frequentPlaces)
++            ? withoutHome(analysis.frequentPlaces, facts: usable, home: analysis.home, users: users, shots: profile.shotOf)
+             : (places: [], homes: [])
+         let frequentPlaces = notHome.places
+         // A place the user is often at gets one album instead of its trips, so it comes with
+@@ -648,9 +649,8 @@ public struct ProposalEngine: Sendable {
+             }
+             for (day, items) in byDay.sorted(by: { $0.key < $1.key }) {
+                 // The median, not the mean: the drive there does not move the spot.
+-                let lat = items.map(\.1.latitude).sorted()[items.count / 2]
+-                let lon = items.map(\.1.longitude).sorted()[items.count / 2]
+-                points.append(DayPoint(trip: index, day: day, short: short, members: items.map(\.0), point: GeoCoordinate(latitude: lat, longitude: lon)))
++                let point = GeoMath.coordinateMedian(items.map(\.1))
++                points.append(DayPoint(trip: index, day: day, short: short, members: items.map(\.0), point: point))
+             }
+         }
+         guard !points.isEmpty else { return RegularDestinations() }
+@@ -896,10 +896,11 @@ public struct ProposalEngine: Sendable {
+     /// `FrequentPlaceSettings.suggestHome`), named it, chose its suggestion or already has its
+     /// album (`users`). Which places are home: `homePlaces`. Returns the places to suggest and
+     /// the homes left out (`Suggestions.homePlaces`: their photos are not counted as unsorted).
+-    func withoutHome(_ places: [FrequentPlace], facts: [AssetFacts], home: HomeSettings = HomeSettings(), users: Set<AlbumistID>)
++    func withoutHome(_ places: [FrequentPlace], facts: [AssetFacts], home: HomeSettings = HomeSettings(), users: Set<AlbumistID>,
++                     shots: [AssetID: String]? = nil)
+         -> (places: [FrequentPlace], homes: Set<AlbumistID>) {
+         guard !settings.frequentPlaces.suggestHome else { return (places, []) }
+-        let homes = Self.homePlaces(places, facts: facts, home: home, calendar: calendar, radius: settings.trips.advanced.homeRadiusMeters)
++        let homes = Self.homePlaces(places, facts: facts, home: home, calendar: calendar, radius: settings.trips.advanced.homeRadiusMeters, shots: shots)
+             .filter { id in !users.contains(id) && places.first { $0.id == id }.map { frequentPlaceName($0) == nil } == true }
+         guard !homes.isEmpty else { return (places, []) }
+         return (places.filter { !homes.contains($0.id) }, homes)
+@@ -935,18 +936,19 @@ public struct ProposalEngine: Sendable {
+     /// studio next door. With no place there (they chose the town, whose middle is elsewhere), the same shares count as for
+     /// evenings, of all days with photos. Only for a home they chose: without it the place could as well be where they work.
+     static func homePlaces(_ places: [FrequentPlace], facts: [AssetFacts], home: HomeSettings = HomeSettings(), calendar: Calendar,
+-                           radius: Double) -> Set<AlbumistID> {
++                           radius: Double, shots: [AssetID: String]? = nil) -> Set<AlbumistID> {
+         guard !places.isEmpty else { return [] }
+         let evenings = HomeDays(facts, calendar: calendar, onlyEvenings: true)
+         guard !evenings.atHome.isEmpty else { return [] }
+-        let byEvening = homeCandidates(places, days: evenings)
++        let shared = shots ?? LibraryProfile.sharedShots(of: facts)
++        let byEvening = homeCandidates(places, days: evenings, sharing: shared)
+         var homes = byEvening.filter { isHome($0, among: byEvening, places: places, days: evenings, radius: radius) }
+         let onlyByDay = home.chosenPlaces.filter { chosen in
+             !byEvening.contains { GeoMath.distance(places[$0.index].centroid, chosen.center) <= radius }
+         }
+         if !onlyByDay.isEmpty {
+             let days = HomeDays(facts, calendar: calendar, onlyEvenings: false)
+-            let candidates = homeCandidates(places, days: days)
++            let candidates = homeCandidates(places, days: days, sharing: shared)
+             for chosen in onlyByDay {
+                 let near = candidates.map { (candidate: $0, meters: GeoMath.distance(places[$0.index].centroid, chosen.center)) }
+                     .filter { $0.meters <= radius }
+@@ -962,9 +964,10 @@ public struct ProposalEngine: Sendable {
+     }
+ 
+     /// The places with most of their photos at home, evening or not, and photos on enough of `days`.
+-    private static func homeCandidates(_ places: [FrequentPlace], days: HomeDays) -> [HomeCandidate] {
++    private static func homeCandidates(_ places: [FrequentPlace], days: HomeDays, sharing shots: [AssetID: String]) -> [HomeCandidate] {
+         places.enumerated().compactMap { index, place in
+-            guard place.assetIDs.lazy.filter(days.atHome.contains).count * 2 > place.assetIDs.count else { return nil }
++            let here = LibraryProfile.shots(in: place.assetIDs.lazy.filter(days.atHome.contains), sharing: shots)
++            guard here * 2 > LibraryProfile.shots(in: place.assetIDs, sharing: shots) else { return nil }
+             let own = Set(place.assetIDs.compactMap { days.ofAsset[$0] }).sorted()
+             return own.count >= minimumHomeEvenings ? HomeCandidate(index: index, days: own) : nil
+         }
+@@ -986,12 +989,14 @@ public struct ProposalEngine: Sendable {
+     /// The evenings (or all the days) of the photos at home. Days and hours by the offset of the photo's zone:
+     /// one lookup per photo, no `startOfDay` (this runs with every refresh of the suggestions).
+     private struct HomeDays {
++        let onlyEvenings: Bool
+         var ofAsset: [AssetID: Int] = [:]
+         var atHome = Set<AssetID>()
+         /// The days per square of a kilometre: photos at home lie within the home radius, so there are few.
+         private var bySquare: [GeoCell: Set<Int>] = [:]
+ 
+         init(_ facts: [AssetFacts], calendar: Calendar, onlyEvenings: Bool) {
++            self.onlyEvenings = onlyEvenings
+             for f in facts where f.atHome {
+                 atHome.insert(f.id)
+                 guard let date = f.asset.creationDate,
+@@ -1042,6 +1047,14 @@ public struct ProposalEngine: Sendable {
+             && GeoMath.distance(places[other.index].centroid, center) <= 2 * radius {
+             let theirs = HomeDays.between(other.days, first, last)
+             guard theirs > 0 else { continue }
++            // Two equally strong parts of one flat used to veto each other before
++            // joiningSplitHomes could see either. Require the overlap in BOTH directions.
++            if days.onlyEvenings, GeoMath.distance(places[other.index].centroid, center) <= sameHomeMeters {
++                let mine = Set(candidate.days)
++                let shared = other.days.lazy.filter(mine.contains).count
++                let larger = max(candidate.days.count, other.days.count)
++                if Double(shared) >= sameHomeSharedEvenings * Double(larger) { continue }
++            }
+             // Only a real competitor lowers the share needed (fourth review: a place with
+             // one evening there made a café easier to take for the home).
+             if theirs >= minimumHomeEvenings { lone = false }
+diff --git a/Sources/AlbumistCore/SelfCheck/SelfCheckDetection.swift b/Sources/AlbumistCore/SelfCheck/SelfCheckDetection.swift
+index b8f3c98fe4eed851d6d9c0b61634976ee88cedb5..4605433fb026e80e186e95249f1c5bd1245714f4 100644
+--- a/Sources/AlbumistCore/SelfCheck/SelfCheckDetection.swift
++++ b/Sources/AlbumistCore/SelfCheck/SelfCheckDetection.swift
+@@ -39,9 +39,10 @@ public struct SelfCheckDetection: Sendable {
+         return Baseline(trips: Self.trips(analysis), atHome: analysis.atHome)
+     }
+ 
+-    private func analysis(stoppingWhen stop: () -> Bool) throws -> TripAnalysis {
+-        try TripDetector(configuration: configuration, calendar: calendar)
+-            .analyse(in: assets, corrections: corrections, places: answers, home: home, stoppingWhen: stop)
++    private func analysis(stoppingWhen stop: () -> Bool, eveningLongitudes: [AssetID: Double] = [:]) throws -> TripAnalysis {
++        var detector = TripDetector(configuration: configuration, calendar: calendar)
++        detector.eveningLongitudes = eveningLongitudes
++        return try detector.analyse(in: assets, corrections: corrections, places: answers, home: home, stoppingWhen: stop)
+     }
+ 
+     private static func trips(_ analysis: TripAnalysis) -> Trips { Set(analysis.trips.map { Set($0.geotaggedAssetIDs) }) }
+@@ -217,7 +218,13 @@ public struct SelfCheckDetection: Sendable {
+                 homeIsLost = homeMayChange && before.atHome != baseline.atHome.intersection(side.assets.map(\.id))
+             }
+         }
+-        let analysis = try side.changed(by: change).analysis(stoppingWhen: stop)
++        // F13 compares geometry. A mirror must not also turn a photo at the end of
++        // a commute into an afternoon photo. Keep its sun clock only for Evenings.
++        var longitudes: [AssetID: Double] = [:]
++        if case .world = change {
++            for asset in side.assets { longitudes[asset.id] = asset.location?.longitude }
++        }
++        let analysis = try side.changed(by: change).analysis(stoppingWhen: stop, eveningLongitudes: longitudes)
+         let after = Self.trips(analysis)
+         var found = side.compared(after, after: change, from: before, ignoring: ignoring, onTrips: onTrips)
+         if homeMayChange {
+diff --git a/Sources/AlbumistCore/Trips/HabitualArea+Moves.swift b/Sources/AlbumistCore/Trips/HabitualArea+Moves.swift
+index 2b97447f51966ae722bb47b1b04a95ce92b2a6a4..c5be782c5eac2f1b7fc37c1760f98832747a510c 100644
+--- a/Sources/AlbumistCore/Trips/HabitualArea+Moves.swift
++++ b/Sources/AlbumistCore/Trips/HabitualArea+Moves.swift
+@@ -9,8 +9,9 @@ struct Evenings {
+     private(set) var places: [Date: GeoCoordinate] = [:]
+ 
+     /// - Precondition: photos are added in time order.
+-    mutating func add(_ date: Date, at place: GeoCoordinate, in calendar: Calendar) {
+-        let hour = date.timeIntervalSinceReferenceDate / 3_600 + place.longitude / 15, ofTheDay = hour - 24 * (hour / 24).rounded(.down)
++    mutating func add(_ date: Date, at place: GeoCoordinate, in calendar: Calendar, solarLongitude: Double? = nil) {
++        let hour = date.timeIntervalSinceReferenceDate / 3_600 + (solarLongitude ?? place.longitude) / 15
++        let ofTheDay = hour - 24 * (hour / 24).rounded(.down)
+         if ofTheDay >= 17 { places[calendar.startOfDay(for: date.addingTimeInterval((17 - ofTheDay) * 3_600))] = place }
+     }
+ }
+diff --git a/Sources/AlbumistCore/Trips/HabitualArea.swift b/Sources/AlbumistCore/Trips/HabitualArea.swift
+index 459f41598be2b44b6620780f784e57b57a79fa5d..92626916549e555a732edda7c28fade992014218 100644
+--- a/Sources/AlbumistCore/Trips/HabitualArea.swift
++++ b/Sources/AlbumistCore/Trips/HabitualArea.swift
+@@ -66,7 +66,7 @@ struct HabitualArea: HomeDetection {
+     ///   id). The point of a day with more than `GeoMath.daySample` photos is taken from photos
+     ///   spread over the day in this order; out of order, the sample would not cover the day.
+     init(assets: [AssetSnapshot], calendar: Calendar, windowDays: Int, homeRadius: Double = 30_000, extraHomes: [GeoCoordinate] = [],
+-         tripPlaces: [GeoCoordinate] = []) {
++         tripPlaces: [GeoCoordinate] = [], eveningLongitudes: [AssetID: Double] = [:]) {
+         self.calendar = calendar
+         self.windowDays = windowDays
+         self.homeRadius = homeRadius
+@@ -76,7 +76,7 @@ struct HabitualArea: HomeDetection {
+         for asset in assets {
+             guard let c = asset.usableLocation, let d = asset.creationDate else { continue }
+             perDay[calendar.startOfDay(for: d), default: []].append(c)
+-            evenings.add(d, at: c, in: calendar)
++            evenings.add(d, at: c, in: calendar, solarLongitude: eveningLongitudes.isEmpty ? nil : eveningLongitudes[asset.id])
+         }
+         // One representative point per day (`GeoMath.dayPoint`): of up to 15 photos spread over
+         // the whole day in time order, the one with the most others within 1 km, the most
+diff --git a/Sources/AlbumistCore/Trips/Home.swift b/Sources/AlbumistCore/Trips/Home.swift
+index 26951645c3c2adbd7ed1f9bafac88f15763c2716..540e0ca2d344a2708435e05d57e7bcbabfb12304 100644
+--- a/Sources/AlbumistCore/Trips/Home.swift
++++ b/Sources/AlbumistCore/Trips/Home.swift
+@@ -301,7 +301,7 @@ public struct HomeContext: Sendable {
+         let chosen = settings.chosenPlaces
+         if !chosen.isEmpty {
+             // The places of every photo once; per home only the distance is measured.
+-            let table = PlaceKeyTable(facts: facts)
++            let table = PlaceKeyTable(facts: facts, sharing: profile.shotOf)
+             placeKeyLookups = table.lookups
+             for place in chosen where keys[place.id] == nil {
+                 keys[place.id] = place.keys.union(table.homeKeys(around: place.center, radius: radius))
+@@ -342,10 +342,12 @@ struct PlaceKeyTable {
+     private(set) var everywhere: [PlaceKey: Int] = [:]
+     var lookups: Int { keys.count }
+ 
+-    init(facts: [AssetFacts]) {
++    init(facts: [AssetFacts], sharing shots: [AssetID: String] = [:]) {
++        let representatives = LibraryProfile.representatives(in: facts, sharing: shots)
+         var index: [PlaceComponents: Int] = [:]
+         for f in facts {
+             guard let place = f.gpsPlace else { continue }
++            if let shot = shots[f.id], representatives[shot] != f.id { continue }
+             let i: Int
+             if let known = index[place] {
+                 i = known
+diff --git a/Sources/AlbumistCore/Trips/HomeDetection.swift b/Sources/AlbumistCore/Trips/HomeDetection.swift
+index 67296fb2c4fab1754cbddcd6f7551e14ff6995a1..50f9b4f9fb12f93f261d78b7aeb61e1a149b9d74 100644
+--- a/Sources/AlbumistCore/Trips/HomeDetection.swift
++++ b/Sources/AlbumistCore/Trips/HomeDetection.swift
+@@ -50,11 +50,12 @@ public enum HomeRule: String, Sendable, Codable {
+     /// excursion from there starts there. A place the user called trips keeps its short stays away (Z219).
+     /// - Precondition: `assets` are in time order (`TripDetector.located`).
+     func detection(assets: [AssetSnapshot], calendar: Calendar, configuration: TripDetector.Configuration,
+-                   places: RecurringPlaceAnswers) -> any HomeDetection {
++                   places: RecurringPlaceAnswers, eveningLongitudes: [AssetID: Double] = [:]) -> any HomeDetection {
+         let (window, radius) = (configuration.homeWindowDays, configuration.homeRadiusMeters)
+         let (often, trips) = (places.oftenHere.map(\.center), places.staysAreTrips.map(\.center))
+         return switch self {
+-        case .time: HabitualArea(assets: assets, calendar: calendar, windowDays: window, homeRadius: radius, extraHomes: often, tripPlaces: trips)
++        case .time: HabitualArea(assets: assets, calendar: calendar, windowDays: window, homeRadius: radius, extraHomes: often, tripPlaces: trips,
++                                 eveningLongitudes: eveningLongitudes)
+         case .photoDays: CommuterArea(assets: assets, calendar: calendar, windowDays: window, homeRadius: radius, extraHomes: often, tripPlaces: trips)
+         }
+     }
+diff --git a/Sources/AlbumistCore/Trips/RegularPlaces.swift b/Sources/AlbumistCore/Trips/RegularPlaces.swift
+index ec2e4a55c7134558f4a570c1a6ac86f89ed0e61e..c141a98d9ae8778068ea91ed5a93ae53763207e2 100644
+--- a/Sources/AlbumistCore/Trips/RegularPlaces.swift
++++ b/Sources/AlbumistCore/Trips/RegularPlaces.swift
+@@ -163,10 +163,13 @@ enum RegularPlaces {
+             if isNewDay { cells[cell]!.days += 1 }
+         }
+         var left = cells.keys.sorted(), found: [(GeoCoordinate, [Int])] = []
+-        for cell in cells.filter({ $0.value.days >= 3 }).sorted(by: { (-$0.value.days, $0.key) < (-$1.value.days, $1.key) }).map(\.key) {
++        // A tie belongs to the first visit on either side of the meridian.
++        let seeds = cells.filter { $0.value.days >= 3 }.sorted {
++            (-$0.value.days, $0.value.photos[0]) < (-$1.value.days, $1.value.photos[0])
++        }
++        for (cell, seed) in seeds {
+             guard left.contains(cell) else { continue }
+-            let own = cells[cell]!.photos.map { photos[$0].place }, middle = own.count / 2
+-            let center = GeoCoordinate(latitude: own.map(\.latitude).sorted()[middle], longitude: own.map(\.longitude).sorted()[middle])
++            let center = GeoMath.coordinateMedian(seed.photos.map { photos[$0].place })
+             let near = left.filter { isNear(photos[cells[$0]!.photos[0]].place, center) }
+             left.removeAll(where: Set(near).contains)
+             let members = near.flatMap { cells[$0]!.photos }.sorted()
+diff --git a/Sources/AlbumistCore/Trips/TripDetector.swift b/Sources/AlbumistCore/Trips/TripDetector.swift
+index 764f0a99805dc4019a00df0379a9656e1ccaa673..424132c84089a011fe03a3156839b2bc947d6352 100644
+--- a/Sources/AlbumistCore/Trips/TripDetector.swift
++++ b/Sources/AlbumistCore/Trips/TripDetector.swift
+@@ -129,6 +129,8 @@ public struct TripDetector: Sendable {
+     public var calendar: Calendar
+     /// How the home is found; nil: as these photos ask for it.
+     public var homeRule: HomeRule?
++    /// Original longitudes for evening evidence only in a synthetic world comparison.
++    var eveningLongitudes: [AssetID: Double] = [:]
+ 
+     public init(configuration: Configuration = .init(), calendar: Calendar = .albumistDefault, homeRule: HomeRule? = nil) {
+         self.configuration = configuration
+@@ -196,7 +198,8 @@ public struct TripDetector: Sendable {
+ 
+         let oftenHere = places.oftenHere
+         let rule = homeRule ?? HomeRule(for: geotagged, calendar: calendar)
+-        let detection = rule.detection(assets: geotagged, calendar: calendar, configuration: configuration, places: places)
++        let detection = rule.detection(assets: geotagged, calendar: calendar, configuration: configuration, places: places,
++                                       eveningLongitudes: eveningLongitudes)
+         try check()
+         // The home the user chose wins over the detection, date by date (`HomeSettings.home(at:)`).
+         let home = HomeReference(detection: detection, settings: homeSettings, radius: configuration.homeRadiusMeters,
+diff --git a/Sources/AlbumistMap/FlightTrack+Judging.swift b/Sources/AlbumistMap/FlightTrack+Judging.swift
+index e16286c4f62735d0d33f94df5b85c4509a613cee..dca11b17f7a4d7f272eabef1e3057186e5484583 100644
+--- a/Sources/AlbumistMap/FlightTrack+Judging.swift
++++ b/Sources/AlbumistMap/FlightTrack+Judging.swift
+@@ -106,15 +106,30 @@ extension FlightTrack {
+     /// Whether a run turns back at the photo at `i` between its neighbours `before` and `after`
+     /// (either -1 where it has none, and then not on that side): the leg into the photo before (or
+     /// out of the photo after) is faster than `AirborneFilter.turnBackSpeed` and leaves the way.
+-    /// Rule 2 and the maybe share it.
+-    private func turnsBack(_ i: Int, before: Int, after: Int, neighbours: inout Neighbours) -> Bool {
++    /// Only the one-leg judgement can separate two flights at a documented stop.
++    private func turnsBack(_ i: Int, before: Int, after: Int, neighbours: inout Neighbours, separateFlights: Bool = false) -> Bool {
+         if before >= 0 {
+             let previous = neighbours.turnBefore(before, in: self)
+-            if previous >= 0, !onTheWay(previous, before, i) { return true }
++            if previous >= 0, !onTheWay(previous, before, i), !(separateFlights && stopped(at: before, towards: previous)) { return true }
+         }
+         if after >= 0 {
+             let next = neighbours.turnAfter(after, in: self)
+-            if next >= 0, !onTheWay(i, after, next) { return true }
++            if next >= 0, !onTheWay(i, after, next), !(separateFlights && stopped(at: after, towards: next)) { return true }
++        }
++        return false
++    }
++
++    /// Two fixes at the stop at least 40 minutes apart. Neither silence on the way
++    /// back nor one frozen position documents a stop. The far photo never counts.
++    private func stopped(at anchor: Int, towards far: Int) -> Bool {
++        let minimum: TimeInterval = 40 * 60
++        let step = far > anchor ? 1 : -1
++        guard seconds(anchor, far - step) >= minimum else { return false }
++        var k = anchor + step
++        while k != far {
++            guard meters(anchor, k) < AirborneFilter.minimumLegMeters else { return false }
++            if seconds(anchor, k) >= minimum && abs(fixTimes[k] - fixTimes[anchor]) >= minimum { return true }
++            k += step
+         }
+         return false
+     }
+@@ -138,7 +153,7 @@ extension FlightTrack {
+         if before == Neighbours.staying || after == Neighbours.staying { return false }
+         if before >= 0, after >= 0, !onTheWay(before, i, after) { return false }
+         if stays(i, before: before, after: after, movingSpeed: AirborneFilter.stayMovingSpeed) { return false }
+-        if turnsBack(i, before: before, after: after, neighbours: &neighbours) { return false }
++        if turnsBack(i, before: before, after: after, neighbours: &neighbours, separateFlights: true) { return false }
+         return !comesBack(i)
+     }
+ 
+diff --git a/Sources/AlbumistMap/TripGeometryBuilder+Places.swift b/Sources/AlbumistMap/TripGeometryBuilder+Places.swift
+index 58e6b6c85861a069844b9100840443f31315191b..6f35c0fa71be4fc242c31fda51777443b2891233 100644
+--- a/Sources/AlbumistMap/TripGeometryBuilder+Places.swift
++++ b/Sources/AlbumistMap/TripGeometryBuilder+Places.swift
+@@ -38,7 +38,9 @@ extension TripGeometryBuilder {
+             var end = first + 1
+             while end < byDay.count && keys[byDay[end]] == keys[byDay[first]] { end += 1 }
+             var members: [[Int]] = [], sums: [UnitVector] = [], centres: [UnitVector] = []
+-            for i in byDay[first..<end] {
++            let today = byDay[first..<end]
++            // Only independent shots can start a group or move its centre.
++            for i in today where !photos[i].isCopy {
+                 let point = UnitVector(photos[i].coordinate)
+                 var nearest = -1, nearestChord = Double.infinity
+                 for k in centres.indices {
+@@ -55,8 +57,21 @@ extension TripGeometryBuilder {
+                     centres.append(point)
+                 }
+             }
+-            for group in members where group.count(where: { !photos[$0].isCopy }) >= TripGeometry.minimumPhotosPerPlace {
+-                let points = group.map { photos[$0].coordinate }
++            // Restore album membership only after the geometry is fixed. Never make a copy
++            // stand in for an original excluded from this day (e.g. filtered out in flight).
++            if today.contains(where: { photos[$0].isCopy }) {
++                var owner = [Int: Int]()
++                for k in members.indices {
++                    for i in members[k] { owner[photos[i].source] = k }
++                }
++                for i in today where photos[i].isCopy {
++                    if let original = photos[i].originalSource, let k = owner[original] { members[k].append(i) }
++                }
++                for k in members.indices { members[k].sort() }
++            }
++            for group in members {
++                let points = group.compactMap { photos[$0].isCopy ? nil : photos[$0].coordinate }
++                guard points.count >= TripGeometry.minimumPhotosPerPlace else { continue }
+                 groups.append(DayGroup(day: photos[group[0]].day, members: group, coordinate: GeoMath.dayPoint(points) ?? points[0]))
+             }
+             first = end
+@@ -200,10 +215,10 @@ extension TripGeometryBuilder {
+         }
+ 
+         // Where most of its photos were over the whole trip, a real photo location:
+-        // `GeoMath.dayPoint` over all its photos in time order, whose sample spreads over its days
++        // `GeoMath.dayPoint` over its distinct shots in time order, whose sample spreads over its days
+         // by their photos (for a place of one day place, that day place's point: the same photos).
+         let coordinate = dayPlaces.count == 1 ? dayPlaces[0].coordinate
+-            : GeoMath.dayPoint(members.map { photos[$0].coordinate }) ?? photos[members[0]].coordinate
++            : GeoMath.dayPoint(members.compactMap { photos[$0].isCopy ? nil : photos[$0].coordinate }) ?? photos[members[0]].coordinate
+         var days: [LocalDay] = []
+         for day in dayPlaces.map({ $0.day }).sorted() where days.last != day { days.append(day) }
+ 
+diff --git a/Sources/AlbumistMap/TripGeometryBuilder.swift b/Sources/AlbumistMap/TripGeometryBuilder.swift
+index f126c028665b83c2b4a3308c6637201b584b3624..1f6157799bec4f0f90b7f33e4b606a74d7794762 100644
+--- a/Sources/AlbumistMap/TripGeometryBuilder.swift
++++ b/Sources/AlbumistMap/TripGeometryBuilder.swift
+@@ -57,6 +57,8 @@ enum TripGeometryBuilder {
+         /// The same picture as another of the trip's, loaded again (`SameShot`, Z711): it is in the album, but no second shot where one
+         /// is needed for a place, a country or a height.
+         var isCopy = false
++        /// Stable across the chronological sort, even when the copy sorts first.
++        var originalSource: Int? = nil
+     }
+ 
+     /// What the later steps need of a photo on the map besides its time and place.
+@@ -258,6 +260,8 @@ extension TripGeometryBuilder {
+             var airborneCount = 0
+             var someAtHome = false
+             let copies = SameShot.copies(in: facts.lazy.map(\.asset))
++            let repeated = Set(copies.values)
++            var originals = [AssetID: Int]()
+             for (index, fact) in facts.enumerated() {
+                 let inFlight = !airborne.isEmpty && airborne.contains(fact.id)
+                 if inFlight { airborneCount += 1 }
+@@ -277,7 +281,9 @@ extension TripGeometryBuilder {
+                 }
+                 dated.append(DatedPhoto(date: date, zone: zone, photo: photos.count))
+                 let isCopy = copies[fact.id] != nil
+-                photos.append(Photo(source: photos.count, date: date, coordinate: coordinate, isCopy: isCopy))
++                if repeated.contains(fact.id) { originals[fact.id] = photos.count }
++                let original = copies[fact.id].flatMap { originals[$0] }
++                photos.append(Photo(source: photos.count, date: date, coordinate: coordinate, isCopy: isCopy, originalSource: original))
+                 let names = Names(place)
+                 if !isCopy { countries.add(names.countryKey) }
+                 sources.append(Source(id: fact.id, names: names, cover: Cover(fact, at: index)))
+diff --git a/Tests/AlbumistCoreTests/HomeAlbumTests.swift b/Tests/AlbumistCoreTests/HomeAlbumTests.swift
+index 530716465ff5eb35cf0c3c767b18ee257832a51d..473f74970fc719ff2a94a858c9f18da343936608 100644
+--- a/Tests/AlbumistCoreTests/HomeAlbumTests.swift
++++ b/Tests/AlbumistCoreTests/HomeAlbumTests.swift
+@@ -40,6 +40,40 @@ struct HomeAlbumTests {
+         return ProposalEngine(settings: settings, calendar: Fixture.calendar).proposals(for: analysis).filter { $0.kind == .frequentPlace }
+     }
+ 
++    @Test func aBurstOnAVisitBeforeMovingIsOneVote() throws {
++        let spot = GeoCoordinate(latitude: 2, longitude: 4)
++        let town = PlaceComponents(isoCountryCode: "DE", locality: "Nordhafen")
++        let here = Self.facts("here", at: spot, town: town, days: 6, every: 1)
++        var visit = Self.facts("before", at: spot, town: town, days: 15, every: 1, from: "2024-01-01", atHome: false)
++        for i in visit.indices {
++            visit[i].asset.creationDate = Fixture.date("2024-01-01").addingTimeInterval(Double(i) / 10)
++            visit[i].asset.burstIdentifier = "one"
++        }
++        func homes(_ photos: [AssetFacts]) -> Set<AlbumistID> {
++            ProposalEngine.homePlaces([Self.place("flat", at: spot, photos)], facts: photos, calendar: Fixture.calendar, radius: 30_000)
++        }
++        #expect(homes(visit + here) == Set([AlbumistID("flat")]))
++        #expect(homes([visit[0]] + here) == Set([AlbumistID("flat")]))
++        #expect(homes(here + visit) == Set([AlbumistID("flat")]))
++        var independent = visit
++        for i in independent.indices { independent[i].asset.burstIdentifier = nil }
++        #expect(homes(independent + here).isEmpty)
++
++        // The same vote in the global and chosen-home tables. Two shots of this
++        // town far away prevent the separate majority-of-this-town rule.
++        let other = PlaceComponents(isoCountryCode: "DE", locality: "Suedhafen")
++        let nearby = Self.facts("other", at: spot, town: other, days: 6, every: 1)
++        let far = Self.facts("far", at: GeoCoordinate(latitude: 4, longitude: 4), town: town, days: 1, every: 1, atHome: false)
++        let all = visit + nearby + far
++        let key = try #require(town.key(at: .locality))
++        let profile = LibraryProfile(facts: all, trips: [])
++        #expect(profile.photoCount == 44)
++        #expect(!profile.isEveryday(key))
++        let chosen = HomeSettings().choosing(HomePlace(center: spot, components: nil), from: nil, date: Fixture.date("2025-01-10"))
++        let context = HomeContext(settings: chosen, profile: profile, facts: all, radius: 30_000)
++        #expect(!context.isHome(key, at: Fixture.date("2025-01-11")))
++    }
++
+     /// A year at home: photos at the flat every second day, in the park every ninth.
+     static func year() -> AnalysisSnapshot {
+         let home = facts("flat", at: flat, days: 180, every: 2)
+@@ -279,3 +313,34 @@ struct HomeAlbumTests {
+         #expect(ProposalEngine(settings: settings, calendar: Fixture.calendar).suggestions(for: Self.year()).homePlaces.isEmpty)
+     }
+ }
++
++extension HomeAlbumTests {
++    @Test func theTwoHalvesOfANewFlatCannotVetoEachOther() {
++        let old = GeoCoordinate(latitude: 4, longitude: 4)
++        let flat = GeoCoordinate(latitude: 2, longitude: 4)
++        let town = PlaceComponents(isoCountryCode: "DE", locality: "Nordhafen")
++        let past = Self.facts("past", at: old, town: town, days: 10, every: 1, from: "2024-01-01")
++        let now = Self.facts("now", at: flat, town: town, days: 10, every: 1)
++        func homes(_ offset: Double, _ start: String) -> Set<AlbumistID> {
++            let second = GeoCoordinate(latitude: 2 + offset / 111_320, longitude: 4)
++            let other = Self.facts("other", at: second, town: town, days: 10, every: 1, from: start, hour: 20)
++            let places = [Self.place("old", at: old, past), Self.place("new", at: flat, now), Self.place("other", at: second, other)]
++            return ProposalEngine.homePlaces(places, facts: past + now + other, calendar: Fixture.calendar, radius: 30_000)
++        }
++        let both = Set([AlbumistID("old"), AlbumistID("new"), AlbumistID("other")])
++        let justOld = Set([AlbumistID("old")])
++        #expect(homes(100, "2025-01-01") == both)
++        #expect(homes(100, "2025-01-03") == both)
++        #expect(homes(100, "2025-01-04") == justOld)
++        #expect(homes(250, "2025-01-01") == justOld)
++        #expect(homes(100, "2025-01-01") == both)
++
++        let near = GeoCoordinate(latitude: 2.0009, longitude: 4)
++        let same = Self.facts("same", at: near, town: town, days: 10, every: 1, hour: 20)
++        let places = [Self.place("new", at: flat, now), Self.place("other", at: near, same)]
++        let engine = ProposalEngine(settings: OrganizationSettings(), calendar: Fixture.calendar)
++        let kept = engine.withoutHome(places, facts: now + same, users: [AlbumistID("new")])
++        #expect(kept.places.map(\.id) == [AlbumistID("new")])
++        #expect(kept.homes == Set([AlbumistID("other")]))
++    }
++}
+diff --git a/Tests/AlbumistCoreTests/RegularPlacesTests.swift b/Tests/AlbumistCoreTests/RegularPlacesTests.swift
+index 595d07ad636c5ccf1081aa9c68e5d1b56fa829aa..f121851cd0d56b9585730517243abbc15b21fbbe 100644
+--- a/Tests/AlbumistCoreTests/RegularPlacesTests.swift
++++ b/Tests/AlbumistCoreTests/RegularPlacesTests.swift
+@@ -327,3 +327,47 @@ struct RegularPlacesTests {
+         #expect(try JSONDecoder().decode(RecurringPlaceReport.self, from: JSONEncoder().encode(report)).regular == found)
+     }
+ }
++
++extension RegularPlacesTests {
++    @Test func aFortnightlyCommuteSurvivesReflection() throws {
++        func visits(_ sign: Double, last: Double = 1.134, tied: Bool = false) -> [RegularPlaces.Found] {
++            let home = GeoCoordinate(latitude: 1, longitude: sign)
++            var photos: [RegularPlaces.Photo] = []
++            func take(_ place: GeoCoordinate, _ day: Int, _ hour: Int) {
++                let second = Double(hour * 3_600)
++                photos.append(.init(place: place, day: day, second: second, time: Double(day * 86_400) + second, isSure: true))
++            }
++            for visit in 0..<10 {
++                let day = visit * 14
++                let ordinary = visit < 6 ? (visit.isMultiple(of: 2) ? 0.982 : 1.018) : last
++                let longitude = tied ? (visit < 5 ? 1.0 : (visit == 5 ? 1.140 : 1.131)) : ordinary
++                let away = GeoCoordinate(latitude: 0, longitude: sign * longitude)
++                take(home, day, 8)
++                take(away, day, 18)
++                take(away, day + 1, 8)
++                take(home, day + 1, 18)
++            }
++            return RegularPlaces.found(in: photos, home: home)
++        }
++        let east = visits(1), west = visits(-1)
++        try #require(east.count == 1 && west.count == 1)
++        #expect(east[0].days == west[0].days)
++        #expect(east[0].center.longitude == -west[0].center.longitude)
++        #expect(visits(1, last: 1.160).isEmpty)
++        #expect(visits(-1, last: 1.160).isEmpty)
++        #expect(visits(-1).first?.days == west.first?.days)
++        // The second cell's first point is outside 15 km, its median inside.
++        // On a tie always try the first cell visited first.
++        #expect(visits(1, tied: true).isEmpty)
++        #expect(visits(-1, tied: true).isEmpty)
++    }
++
++    @Test func theMiddleOfAnEvenHomeSampleMirrorsToo() throws {
++        func center(_ sign: Double) throws -> GeoCoordinate {
++            let points = [1.01, 1.07].map { GeoCoordinate(latitude: 1, longitude: sign * $0) }
++            return try #require(HomeCandidates.center(of: points))
++        }
++        let east = try center(1), west = try center(-1)
++        #expect(east.longitude == -west.longitude)
++    }
++}
+diff --git a/Tests/AlbumistCoreTests/SelfCheckDetectionTests.swift b/Tests/AlbumistCoreTests/SelfCheckDetectionTests.swift
+index 8ed0ed8da351ea518da1ca30507f2528b73c1c3e..13b9ffa0e338bf24979e7e91622afe749a52ce58 100644
+--- a/Tests/AlbumistCoreTests/SelfCheckDetectionTests.swift
++++ b/Tests/AlbumistCoreTests/SelfCheckDetectionTests.swift
+@@ -298,3 +298,31 @@ struct SelfCheckDetectionTests {
+         #expect(SelfCheckDigest.of(ProposalKind.placeCollection(.locality)) != SelfCheckDigest.of(ProposalKind.placeCollection(.country)))
+     }
+ }
++
++extension SelfCheckDetectionTests {
++    @Test func aMirrorComparesTheSameEveningOfACommute() throws {
++        let start = Fixture.date("2025-01-01")
++        var frames: [AssetSnapshot] = []
++        func take(_ day: Int, _ minute: Int, _ latitude: Double) {
++            let when = start.addingTimeInterval(Double(day * 86_400 + minute * 60))
++            let spot = GeoCoordinate(latitude: latitude, longitude: 15)
++            frames.append(AssetSnapshot(id: AssetID("frame-\(frames.count)"), creationDate: when, location: spot))
++        }
++        for day in 0..<80 {
++            take(day, 5 * 60, 1)
++            if day >= 40 {
++                for minute in 30...34 { take(day, 16 * 60 + minute, 2) }
++            }
++        }
++        let library = SelfCheckDetection(assets: frames, calendar: Fixture.calendar)
++        let mirror = SelfCheckDetection.Change.world(.mirroredAtTheZeroMeridian)
++        let old = try library.baseline()
++        let reverse = library.changed(by: mirror)
++        let other = try reverse.baseline()
++        // The raw clocks really are different. Only the controlled comparison fixes the clock.
++        #expect(old.trips != other.trips)
++        #expect(try library.difference(after: mirror, from: old).isEmpty)
++        #expect(try reverse.difference(after: mirror, from: other).isEmpty)
++        #expect(try library.baseline().trips == old.trips)
++    }
++}
+diff --git a/Tests/AlbumistMapTests/AirborneFilterTests+Reference.swift b/Tests/AlbumistMapTests/AirborneFilterTests+Reference.swift
+index af057d04083c0e020248a888c1f2a6ca38064bc7..f4633f13a68d9167aa644d2c3e48df1e820660c9 100644
+--- a/Tests/AlbumistMapTests/AirborneFilterTests+Reference.swift
++++ b/Tests/AlbumistMapTests/AirborneFilterTests+Reference.swift
+@@ -254,8 +254,14 @@ extension AirborneFilterTests {
+             guard flownBefore != flownAfter else { return false }
+             if let b, let a, !onTheWay(b, i, a) { return false }
+             if stays(i, b, a, moving: AirborneFilter.stayMovingSpeed) { return false }
+-            if let b, let p = neighbour(b, -1), turning(p, b), !onTheWay(p, b, i) { return false }
+-            if let a, let q = neighbour(a, 1), turning(a, q), !onTheWay(i, a, q) { return false }
++            func stop(_ here: Int, _ far: Int) -> Bool {
++                let between = stride(from: here, to: far, by: far < here ? -1 : 1)
++                return between.prefix { meters(here, $0) < leg }.contains {
++                    abs(t[$0] - t[here]) >= 2_400 && abs(fixTime[$0] - fixTime[here]) >= 2_400
++                }
++            }
++            if let b, let p = neighbour(b, -1), turning(p, b), !onTheWay(p, b, i), !stop(b, p) { return false }
++            if let a, let q = neighbour(a, 1), turning(a, q), !onTheWay(i, a, q), !stop(a, q) { return false }
+             return !comesBack(i)
+         }
+ 
+diff --git a/Tests/AlbumistMapTests/AirborneFilterTests.swift b/Tests/AlbumistMapTests/AirborneFilterTests.swift
+index c9245013ab4063b23650106eb10a7af5235cab73..efe4bf34dea07fe920d5c76d37f911795138acb7 100644
+--- a/Tests/AlbumistMapTests/AirborneFilterTests.swift
++++ b/Tests/AlbumistMapTests/AirborneFilterTests.swift
+@@ -276,3 +276,35 @@ struct AirborneFilterTests {
+         }
+     }
+ }
++
++extension AirborneFilterTests {
++    @Test func aReturnAfterFortyMinutesDoesNotGroundAWindowPhoto() {
++        let start = MapFixture.date("2025-02-01 08:00")
++        let window = AssetID("window")
++        func flight(_ wait: Double, backwards: Bool = false, shift: Double = 0.0002, secondFix: Bool = true) -> FlightJudgement {
++            func picture(_ id: String, _ seconds: Double, _ longitude: Double) -> AssetSnapshot {
++                let t = backwards ? 5_400 + wait - seconds : seconds
++                return Self.shot(id, start.addingTimeInterval(t), GeoCoordinate(latitude: 1, longitude: longitude))
++            }
++            var frames = [picture("window", 0, 0), picture("gate", 1_800, 3)]
++            if secondFix { frames.append(picture("exit", 1_800 + wait, 3 + shift)) }
++            frames.append(picture("home", 5_400 + wait, -2))
++            let result = AirborneFilter.judge(frames)
++            let direct = Self.reference(frames)
++            #expect(direct.maybe == result.maybeInFlight)
++            #expect(direct.all == result.airborne)
++            return result
++        }
++        for backwards in [false, true] {
++            let atLimit = flight(2_400, backwards: backwards)
++            #expect(atLimit.maybeInFlight.contains(window))
++            #expect(flight(2_400, backwards: backwards).maybeInFlight == atLimit.maybeInFlight)
++            #expect(!atLimit.airborne.contains(window))
++            #expect(atLimit.isOnTheGround(AssetID("gate")))
++            #expect(atLimit.isOnTheGround(AssetID("exit")))
++            #expect(!flight(2_399, backwards: backwards).maybeInFlight.contains(window))
++            #expect(!flight(2_400, backwards: backwards, shift: 0).maybeInFlight.contains(window))
++            #expect(!flight(2_400, backwards: backwards, secondFix: false).maybeInFlight.contains(window))
++        }
++    }
++}
+diff --git a/Tests/AlbumistMapTests/TripGeometryTests.swift b/Tests/AlbumistMapTests/TripGeometryTests.swift
+index 7310bcc5469eac632a83173b281ae78f7c74e5b0..aac91e6ba671f5d5f204d16c6b2bd7d914f72ebb 100644
+--- a/Tests/AlbumistMapTests/TripGeometryTests.swift
++++ b/Tests/AlbumistMapTests/TripGeometryTests.swift
+@@ -282,3 +282,27 @@ struct TripGeometryTests {
+         #expect(single.dayCounts == [TripDay(day: Self.day("2023-03-01"), photoCount: 1, placeIndex: nil)])
+     }
+ }
++
++extension TripGeometryTests {
++    @Test func aReloadedPictureCannotMoveOrRemoveAStop() throws {
++        let start = MapFixture.date("2025-02-01 09:00").addingTimeInterval(0.25)
++        let origin = MapFixture.at(2, 4)
++        func photo(_ id: String, _ east: Double, _ minute: Int) -> AssetFacts {
++            MapFixture.photo(id, at: start.addingTimeInterval(Double(minute * 60)), Self.offset(origin, east: east))
++        }
++        let first = photo("first", 0, 0), copy = photo("copy", 0, 0)
++        let secondTown = [photo("d", 50_000, 180), photo("e", 50_100, 181), photo("f", 50_200, 182)]
++        for (middle, end) in [(2_800.0, 4_300.0), (1_500.0, 2_800.0)] {
++            let walk = [first, photo("b", middle, 30), photo("c", end, 60)] + secondTown
++            let once = Self.build(walk)
++            try #require(once.places.count == 2)
++            let again = photo("again", 0, 0)
++            for facts in [walk + [copy], [copy] + walk, [copy, again] + walk, walk + [copy]] {
++                let twice = Self.build(facts)
++                #expect(twice.dayPlaces.map(\.coordinate) == once.dayPlaces.map(\.coordinate))
++                #expect(twice.places.map(\.coordinate) == once.places.map(\.coordinate))
++                #expect(twice.places.first?.photoCount == facts.count - secondTown.count)
++            }
++        }
++    }
++}
