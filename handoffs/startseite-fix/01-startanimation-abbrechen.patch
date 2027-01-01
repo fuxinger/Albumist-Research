@@ -1,0 +1,159 @@
+diff --git a/App/Albumist/Voyage/Start/VoyageStart.swift b/App/Albumist/Voyage/Start/VoyageStart.swift
+index cff40b7..f6e63f6 100644
+--- a/App/Albumist/Voyage/Start/VoyageStart.swift
++++ b/App/Albumist/Voyage/Start/VoyageStart.swift
+@@ -32,4 +32,5 @@ struct VoyageStart: View {
+     /// The first opening while it lies over the page.
+     @State private var story: VoyageStory?
++    @State private var preparation: Task<Void, Never>?
+     @Environment(\.accessibilityVoiceOverEnabled) private var speaks
+     @Namespace private var zoom
+@@ -49,5 +50,5 @@ struct VoyageStart: View {
+                         if screen.isMeasured { pages(trips).accessibilityHidden(begins || story != nil) }
+                         if let story {
+-                            VoyageBeginning(story: story, screen: screen, words: { words(of: $0, trips) }, onSkip: { story.ends() }).transition(.opacity)
++                            VoyageBeginning(story: story, screen: screen, words: { words(of: $0, trips) }, onSkip: skipBeginning).transition(.opacity)
+                         } else if begins {
+                             Color.black
+@@ -58,7 +59,11 @@ struct VoyageStart: View {
+         }
+         // Not a `task`: an analysis that starts meanwhile does not end it.
+-        .onChange(of: begins && screen.isMeasured, initial: true) { _, isTime in if isTime { Task { await tells(trips) } } }
++        .onChange(of: begins && screen.isMeasured, initial: true) { _, isTime in
++            guard isTime, story == nil, preparation == nil else { return }
++            preparation = Task { await tells(trips) }
++        }
+         .onChange(of: story?.phase == .over) { _, isOver in
+             guard isOver else { return }
++            stopPreparation()
+             VoyageSwitch.shared.beginningWasSeen()
+             withAnimation(.easeInOut(duration: 0.8)) { story = nil }
+@@ -81,5 +86,8 @@ struct VoyageStart: View {
+             if phase == .active, isUp { earth.wakes() }
+         }
+-        .onDisappear { model.startPageLeft() }
++        .onDisappear {
++            stopPreparation()
++            model.startPageLeft()
++        }
+         .onAppear { VoyageAccessAsk.wasSeen(limited: model.access == .limited) }
+     }
+@@ -277,5 +285,5 @@ struct VoyageStart: View {
+     private var away: some ToolbarContent {
+         ToolbarItem(placement: .topBarTrailing) {
+-            Button { story?.ends() } label: { Text(verbatim: "Überspringen") }
++            Button(action: skipBeginning) { Text(verbatim: "Überspringen") }
+                 .accessibilityIdentifier("voyage.beginning.skip")
+         }
+@@ -298,6 +306,20 @@ extension VoyageStart {
+     }
+ 
++    private func stopPreparation() {
++        preparation?.cancel()
++        preparation = nil
++    }
++
++    private func skipBeginning() {
++        stopPreparation()
++        if let story {
++            story.ends()
++        } else {
++            VoyageSwitch.shared.beginningWasSeen()
++        }
++    }
++
+     private func tells(_ trips: [AlbumProposal]) async {
+-        guard story == nil, let newest = trips.last else { return }
++        guard !Task.isCancelled, story == nil, let newest = trips.last else { return }
+         let stage = VoyageStage(width: screen.size.width, height: screen.size.height, bar: max(screen.top - 54, 20))
+         let made = VoyageStory(stage: stage, isCalm: reduceMotion)
+@@ -305,13 +327,17 @@ extension VoyageStart {
+         // The start page's own photo comes first, under it: the opening ends with it.
+         var waits = 0
+-        while photos[newest.id] == nil || strip.newest == nil, waits < 80, made.phase != .over {
++        while photos[newest.id] == nil || strip.newest == nil, waits < 80, made.phase == .words, !Task.isCancelled {
+             waits += 1
+             try? await Task.sleep(for: .milliseconds(100))
+         }
++        guard !Task.isCancelled, made.phase == .words else { return }
+         if let page = photos[newest.id], let rest = strip.newest, let tale = await model.voyageTale(trips, last: page.id),
+-           await made.prepares(.init(tale: tale, newest: page, rest: rest, screen: screen.size, scale: displayScale, source: photos.source,
++           !Task.isCancelled, made.phase == .words, await made.prepares(.init(tale: tale, newest: page, rest: rest, screen: screen.size, scale: displayScale, source: photos.source,
+                                      finder: photos.finder)) { return }
+         // Nothing to tell with: its two sentences, and the start page.
+-        while made.phase == .words, made.time < VoyageStory.words { try? await Task.sleep(for: .milliseconds(100)) }
++        while made.phase == .words, made.time < VoyageStory.words, !Task.isCancelled {
++            try? await Task.sleep(for: .milliseconds(100))
++        }
++        guard !Task.isCancelled else { return }
+         made.ends()
+     }
+diff --git a/App/Albumist/Voyage/Start/VoyageStory.swift b/App/Albumist/Voyage/Start/VoyageStory.swift
+index 4aef671..0a14b28 100644
+--- a/App/Albumist/Voyage/Start/VoyageStory.swift
++++ b/App/Albumist/Voyage/Start/VoyageStory.swift
+@@ -75,4 +75,5 @@ final class VoyageStory {
+     /// Brings the photos and begins with them when the words have been read; false: there is nothing to tell with.
+     func prepares(_ order: Order) async -> Bool {
++        guard !Task.isCancelled, phase == .words else { return false }
+         let tale = isCalm ? order.tale.calmed : order.tale, began = ContinuousClock.now
+         self.order = order
+@@ -80,5 +81,5 @@ final class VoyageStory {
+         await brings(tale, order, until: began + .seconds(Self.patience))
+         bringing = "\(pictures.count) of \(tale.photos.count) photos after \(Int((ContinuousClock.now - began) / .milliseconds(1))) ms"
+-        guard phase == .words, let left = tale.without(Set(tale.photos.map(\.id)).subtracting(pictures.keys)), let last = left.photos.last,
++        guard !Task.isCancelled, phase == .words, let left = tale.without(Set(tale.photos.map(\.id)).subtracting(pictures.keys)), let last = left.photos.last,
+               let small = pictures[last.id] else { return false }
+         let score = VoyageTaleScore(left), growth = stage.growth(stage: small.window, page: order.newest.window,
+@@ -87,8 +88,8 @@ final class VoyageStory {
+         (page, newest) = ((order.newest, growth), order.rest)
+         // They are read in peace.
+-        while phase == .words, time < Self.words {
++        while phase == .words, time < Self.words, !Task.isCancelled {
+             try? await Task.sleep(for: .milliseconds(50))
+         }
+-        guard phase == .words else { return true }
++        guard !Task.isCancelled, phase == .words else { return false }
+         self.score = score
+         (phase, time) = (.photos, 0)
+@@ -112,5 +113,5 @@ final class VoyageStory {
+             for _ in 0..<3 { next() }
+             while await group.next() != nil {
+-                if ContinuousClock.now > end || phase == .over { group.cancelAll() } else { next() }
++                if Task.isCancelled || ContinuousClock.now > end || phase != .words { group.cancelAll() } else { next() }
+             }
+         }
+@@ -118,7 +119,7 @@ final class VoyageStory {
+ 
+     private func brings(_ photo: String, size: VoyagePhotos.Size) async {
+-        guard let order else { return }
++        guard !Task.isCancelled, phase == .words, let order else { return }
+         let found = await VoyagePhotoLoader.first(of: [AssetID(photo)], size: size, from: order.source, front: order.finder)
+-        if case .photo(let made)? = found { pictures[photo] = made }
++        if !Task.isCancelled, phase == .words, case .photo(let made)? = found { pictures[photo] = made }
+     }
+ 
+diff --git a/Tests/AlbumistCoreTests/VoyagePreparationSourceTests.swift b/Tests/AlbumistCoreTests/VoyagePreparationSourceTests.swift
+new file mode 100644
+index 0000000..fde9183
+--- /dev/null
++++ b/Tests/AlbumistCoreTests/VoyagePreparationSourceTests.swift
+@@ -0,0 +1,18 @@
++import Foundation
++import Testing
++import AlbumistTestSupport
++
++struct VoyagePreparationSourceTests {
++    @Test func skipAndDisappearanceCancelThePhotoWork() throws {
++        let path = "App/Albumist/Voyage/Start/"
++        let start = AppSource.code(try AppSource.read(path + "VoyageStart.swift"), keepStrings: true)
++        let story = AppSource.code(try AppSource.read(path + "VoyageStory.swift"), keepStrings: true)
++        let skip = try #require(AppSource.body(of: ["extension VoyageStart", "private func skipBeginning"], in: start))
++        let stop = try #require(AppSource.body(of: ["extension VoyageStart", "private func stopPreparation"], in: start))
++        #expect(skip.contains("stopPreparation()"))
++        #expect(stop.contains("preparation?.cancel()"))
++        #expect(start.contains(".onDisappear {\n            stopPreparation()"))
++        #expect(story.contains("guard !Task.isCancelled, phase == .words, let left"))
++        #expect(story.contains("if !Task.isCancelled, phase == .words, case .photo"))
++    }
++}
