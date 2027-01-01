@@ -26,10 +26,22 @@ FAELLE = (
     "Wein",
     "Busch",
 )
+ALT = FAELLE
+VERBUND = (
+    "Gerade",
+    "T-Stoß",
+    "U-Form",
+    "Ring mit Tor",
+    "Vier Gärten",
+    "Bogen",
+    "Hausring",
+    "Waldanschluss",
+)
+FAELLE = ALT + VERBUND
 N = 200
 
 
-def garten(fall, seed):
+def garten(fall, seed, *, endet=False):
     """40 × 40 m, Rückgabe DOM20, DGM1, Polygonliste, RGB, Wahrheit."""
     if fall not in FAELLE:
         raise ValueError(fall)
@@ -104,7 +116,68 @@ def garten(fall, seed):
     house(-6, 1, -12, -8)
     obj((u - 9) ** 2 + (v + 7) ** 2 < 1.6, 1.4, [54, 93, 42])
     shadow = abs(v + 0.35 * u + U(-4, 4)) < U(1.2, 3.8)
-    if fall == "Tor":
+    if fall in VERBUND:
+        # Gleicher Messfehler wie bei den alten Gärten, unterschiedliche
+        # Maße und Lage. Für die neuen Formen Platz im selben 40-m-Feld schaffen.
+        z.fill(0)
+        rgb[:] = [104, 138, 63]
+        buildings.clear()
+
+        def arm(p, q):
+            a, c = np.asarray(p, float), np.asarray(q, float)
+            length = np.linalg.norm(c - a)
+            dx, dy = (c - a) / length
+            t = (u - a[0]) * dx + (v - a[1]) * dy
+            off = (v - a[1]) * dx - (u - a[0]) * dy
+            use = (
+                (abs(off) < B / 2 + 0.035 * np.sin(t * 2))
+                & (t >= -B * 0.25)
+                & (t <= length + B * 0.25)
+            )
+            obj(use, H + 0.06 * np.cos(2 * t), crown)
+            truth.append(dict(P=np.array([world(*a), world(*c)]), b=B, h=H))
+
+        def walk(*pts):
+            for a, b in zip(pts, pts[1:]):
+                arm(a, b)
+
+        X, Y = U(8, 11.7), U(6.7, 10)
+        if fall == "Gerade":
+            arm((-L, 0), (L, 0))
+        elif fall == "T-Stoß":
+            arm((-X, 0), (X, 0))
+            a = U(-2, 2)
+            arm((a, 0), (a, Y))
+        elif fall == "U-Form":
+            walk((-X, Y), (-X, -Y), (X, -Y), (X, Y))
+            house(-3, 4, -2, 4)
+        elif fall in ("Ring mit Tor", "Hausring"):
+            if fall == "Hausring":
+                walk((-X, -Y), (X, -Y), (X, Y), (-X, Y), (-X, -Y))
+                house(-5, 5, Y - 5 - B / 2, Y - B / 2)
+            else:
+                walk((-1.15, -Y), (-X, -Y), (-X, Y), (X, Y), (X, -Y), (1.15, -Y))
+                house(-4, 3, -3, 3)
+        elif fall == "Vier Gärten":
+            arm((-X, 0), (X, 0))
+            for a in (-X, 0, X):
+                arm((a, -Y), (a, Y))
+            for a in (-X + 2, 2):
+                for b in (-Y + 1.6, 1.8):
+                    house(a, a + 3.5, b, b + 3)
+        elif fall == "Bogen":
+            radius = U(10, 14)
+            theta = np.linspace(-1.06, 1.06, 17)
+            walk(*np.c_[radius * np.sin(theta), radius * (np.cos(theta) - 0.75)])
+        else:
+            arm((-X, 0), (4, 0))
+            for a in np.arange(-8, 9, 2.4):
+                obj(
+                    (u - U(7, 8)) ** 2 + (v - a) ** 2 < U(3.1, 4.2) ** 2,
+                    U(6, 13),
+                    [58, 82, 44],
+                )
+    elif fall == "Tor":
         opening = U(1.35, 2.15)
         hedge(-L, -opening / 2)
         hedge(opening / 2, L)
@@ -116,7 +189,8 @@ def garten(fall, seed):
         hedge(-L, L)
         hedge(-L, L, B + gap)
     elif fall in FAELLE[:8]:
-        hedge(-L, L)
+        # Negative Paarprobe mit identischem Baum und Ende am Kronenrand.
+        hedge(-L, -0.04 * L if fall == "Baum" and endet else L)
         if fall == "Hauswand":
             house(-L + 0.5, L - 0.5, B / 2, B / 2 + 6)
         if fall == "Baum":

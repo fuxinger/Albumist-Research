@@ -1,4 +1,4 @@
-"""Gerade Gartenhecken und rechtwinklige Ecken aus lokalen Rasterdaten. Meter, Nord oben."""
+"""Gerade, verzweigte und gebogene Gartenhecken aus lokalen Rasterdaten. Meter, Nord oben."""
 
 import argparse
 import json
@@ -55,8 +55,262 @@ def _maske(dom, dgm, haeuser, x0, y1):
     return z, mask
 
 
+# Zhang-Suen: Jede der beiden Teilrunden löscht nur einfache Randpixel.
+# Bitfolge ab Norden im Uhrzeigersinn, Zentrum separat.
+_CODE = np.array([[128, 1, 2], [64, 0, 4], [32, 16, 8]], np.float32)
+
+
+def _tabellen():
+    nb = ((np.arange(256)[:, None] >> np.arange(8)) & 1).astype(bool)
+    n, _, e, _, s, _, w, _ = nb.T
+    count = nb.sum(axis=1)
+    simple = (
+        (count >= 2) & (count <= 6) & ((nb & ~np.roll(nb, 1, axis=1)).sum(axis=1) == 1)
+    )
+    return [np.uint8(~(simple & ~v)) for v in (e & s & (n | w), n & w & (e | s))]
+
+
+_KEEP = _tabellen()
+
+
+def _gerippe(fleck):
+    # Kleine Löcher erzeugen sonst zusätzliche Ringe. Einen durchgehenden
+    # Weg oder ein Tor niemals mit einer flächigen Schließung überbrücken.
+    a = np.pad(fleck.astype("B"), 1)
+    _, hole, stats, _ = cv.connectedComponentsWithStats(1 - a, connectivity=4)
+    small = stats[:, 4] <= 12
+    a[small[hole]] = 1
+    del hole, stats
+    for _ in range(12):
+        before = cv.countNonZero(a)
+        for keep in _KEEP:
+            a &= cv.LUT(cv.filter2D(a, -1, _CODE, borderType=cv.BORDER_CONSTANT), keep)
+        if cv.countNonZero(a) == before:
+            break
+    # Breite Restflächen sind keine Linien.
+    a[cv.filter2D(a, -1, K) >= 7] = 0
+    return a[1:-1, 1:-1]
+
+
+def _knicke(path, loop):
+    """Ecken vom abgerundeten Gerippe zum Schnitt der inneren Achsen verschieben."""
+    knots = cv.approxPolyDP(np.float32(path), 2.85, loop).reshape(-1, 2).astype(float)
+    if len(knots) < 3:
+        return knots
+    points = np.array(path, float)
+    if loop:
+        points = points[:-1]
+        idx = np.argmin(np.linalg.norm(points - knots[0], axis=1))
+        points = np.roll(points, -idx, axis=0)
+        points = np.vstack([points, points[0]])
+        knots = np.vstack([knots, knots[0]])
+    lookup = {tuple(p): i for i, p in enumerate(points)}
+    cuts = [0] + [lookup[tuple(p)] for p in knots[1:-1]] + [len(points) - 1]
+    fits = []
+    for lo, hi in zip(cuts, cuts[1:]):
+        margin = min(5, (hi - lo) // 5)
+        part = points[lo + margin : hi + 1 - margin]
+        c = part.mean(axis=0)
+        v = np.linalg.eigh((part - c).T @ (part - c))[1][:, -1]
+        fits.append((c, v))
+    for j in range(0 if loop else 1, len(fits)):
+        a, u = fits[j - 1]
+        b, v = fits[j]
+        if abs(u @ v) > 0.64:
+            continue
+        point = a + u * np.linalg.solve(np.column_stack([u, -v]), b - a)[0]
+        if np.linalg.norm(point - knots[j]) < 5:
+            knots[j] = point
+    if loop:
+        knots[-1] = knots[0]
+    return knots
+
+
+def _wege(fleck):
+    """Graph ohne diagonale Abkürzungen. Jede Kante nur einmal besuchen."""
+    y, x = np.nonzero(_gerippe(fleck))
+    vertices = list(zip(x.tolist(), y.tolist()))
+    graph = {p: set() for p in vertices}
+    for x, y in vertices:
+        for i, j in ((1, 0), (0, 1), (1, 1), (-1, 1)):
+            q = (x + i, y + j)
+            if q not in graph:
+                continue
+            if i and j and ((x + i, y) in graph or (x, y + j) in graph):
+                continue
+            graph[x, y].add(q)
+            graph[q].add((x, y))
+
+    def follow(p, q):
+        path = [p, q]
+        while q != path[0] and len(graph[q]) == 2:
+            p, q = q, next(v for v in graph[q] if v != p)
+            path.append(q)
+        return path
+
+    # Kurze Seitensporne an rauen Kanten entfernen.
+    for p in vertices:
+        if len(graph[p]) == 1:
+            path = follow(p, next(iter(graph[p])))
+            if len(path) <= 8 and len(graph[path[-1]]) >= 3:
+                for a, b in zip(path, path[1:]):
+                    graph[a].remove(b)
+                    graph[b].remove(a)
+    seen = set()
+    for p in sorted(vertices, key=lambda v: len(graph[v]) == 2):
+        for q in sorted(graph[p]):
+            if (p, q) in seen:
+                continue
+            path = follow(p, q)
+            for a, b in zip(path, path[1:]):
+                seen.add((a, b))
+                seen.add((b, a))
+            if len(path) < 9:
+                continue
+            loop = path[0] == path[-1]
+            knots = _knicke(path, loop)
+            for i, (a, b) in enumerate(zip(knots, knots[1:])):
+                yield a, b, i == 0 and len(graph[path[0]]) == 1, i == len(
+                    knots
+                ) - 2 and len(graph[path[-1]]) == 1
+
+
+def _profil(a, b, start, end, mask, z, rgb, factor):
+    """Querprofile auf einem einzelnen Arm, ohne Nachbararme mitzuzählen."""
+    length = np.linalg.norm(b - a)
+    if length < (13 if start and end else 8):
+        return
+    u = (b - a) / length
+    normal = np.array([-u[1], u[0]])
+    t = np.linspace(1, length - 1, max(5, int(length / 1.5)))
+    center = a + t[:, None] * u
+    offsets = np.arange(-8, 9)
+    m, n = mask.shape
+
+    def coords(P):
+        x, y = np.rint(P).astype(int).T
+        return y.clip(0, m - 1), x.clip(0, n - 1)
+
+    y, x = coords(center[:, None, :] + offsets[:, None] * normal)
+    inside = mask[y, x].T.astype(bool)
+    # Erster Austritt zu jeder Seite. Eine zweite, nahe Hecke bleibt separat.
+    left = np.cumprod(inside.astype(int)[:, 7::-1], axis=1).sum(axis=1)
+    right = np.cumprod(inside.astype(int)[:, 9:], axis=1).sum(axis=1)
+    widths = (left + right + 1) * D
+    ok = inside[:, 8] & (widths >= 0.39) & (widths <= 1.99)
+    if ok.mean() < 0.57:
+        return
+    mid = center + ((right - left) / 2)[:, None] * normal
+    yy, xx = coords(mid)
+    profile = z[yy, xx]
+    valid = ok & np.isfinite(profile)
+    if valid.mean() < 0.52:
+        return
+    h = float(np.median(profile[valid]))
+    if not 0.43 <= h <= 3.45 or np.median(abs(profile[valid] - h)) > 0.30:
+        return
+    width = float(np.median(widths[ok]))
+    if np.median(abs(widths[ok] - width)) > 0.41:
+        return
+    near = any(
+        np.mean(z[coords(mid + sign * normal * (width / 2 + 0.64) / D)] > 4) > 0.36
+        for sign in (-1, 1)
+    )
+    if width < 0.59 and (not near or h < 0.95 or length < 26):
+        return
+    if start and end and (length * D < 3.1 or length * D < 3.4 * width):
+        return
+    green = None
+    if rgb is not None:
+        use = valid[:, None] & (offsets >= -left[:, None]) & (offsets <= right[:, None])
+        r, g, bv = rgb[y.T[use] // factor, x.T[use] // factor].astype("f").T
+        usable = r + g + bv > 15
+        if usable.mean() > 0.5:
+            green = float(np.mean(((g > 1.085 * r) & (g > 1.10 * bv))[usable]))
+            if green < 0.48:
+                return
+    ends = np.array([a, b], float)
+    # Nur freie Enden bis zum sichtbaren Rand verlängern. Innere Knoten
+    # haben auf allen beteiligten Armen exakt dieselben Koordinaten.
+    for j, free in enumerate((start, end)):
+        if free:
+            direction = (2 * j - 1) * u
+            for _ in range(5):
+                new = ends[j] + direction
+                if not (0 <= new[0] < n and 0 <= new[1] < m and mask[coords(new)]):
+                    break
+                ends[j] = new
+    return (
+        ends,
+        width + (0.24 if near else 0),
+        h,
+        float(0.44 + 0.21 * valid.mean() + 0.24 * (green or 0)),
+    )
+
+
+def _verbinden(lines, mask):
+    """Gerundete Knicke und kurze Verbindungsstücke am Achsenschnitt vereinigen.
+    Nur im selben Fleck, mit zwei Richtungen und Rückhalt im Höhenbild.
+    """
+    if len(lines) < 2:
+        return lines
+    nodes = np.array([l[0] for l in lines]).reshape(-1, 2)
+    span = nodes[1::2] - nodes[::2]
+    length = np.linalg.norm(span, axis=1)
+    directions = span / length[:, None]
+    anchors = np.flatnonzero(np.repeat(length >= 14, 2))
+    if len(anchors) < 2:
+        return lines
+    search = cKDTree(nodes)
+    used = set()
+    for i in anchors:
+        if i in used:
+            continue
+        near = [
+            k for k in sorted(search.query_ball_point(nodes[i], 12)) if k not in used
+        ]
+        arms = [k for k in near if length[k // 2] >= 14]
+        if len(arms) < 2:
+            continue
+        normals = directions[np.array(arms) // 2][:, ::-1] * [1, -1]
+        if np.max(abs(normals @ directions[i // 2])) < 0.57:
+            continue
+        meet = np.linalg.lstsq(
+            normals, (normals * nodes[arms]).sum(axis=1), rcond=None
+        )[0]
+        if np.linalg.norm(nodes[arms] - meet, axis=1).max() > 10:
+            continue
+        if np.max(abs((normals * (nodes[arms] - meet)).sum(axis=1))) > 2:
+            continue
+        # Der Anschluss darf keine leere Gasse abkürzen.
+        samples = np.linspace(nodes[arms], meet, 9)
+        x, y = np.moveaxis(np.rint(samples).astype(int), -1, 0)
+        if (
+            x.min() < 0
+            or y.min() < 0
+            or x.max() >= mask.shape[1]
+            or y.max() >= mask.shape[0]
+        ):
+            continue
+        if np.min(mask[y, x].mean(axis=0)) < 0.75:
+            continue
+        for k in near:
+            lines[k // 2][0][k % 2] = meet
+            used.add(k)
+    return [l for l in lines if np.linalg.norm(l[0][0] - l[0][1]) >= 4]
+
+
+def _lokal(fleck, x, y, mask, z, rgb, factor):
+    lines = []
+    for a, b, start, end in _wege(fleck):
+        line = _profil(a + [x, y], b + [x, y], start, end, mask, z, rgb, factor)
+        if line is not None:
+            lines.append(line)
+    return _verbinden(lines, mask)
+
+
 def _segmente(q):
-    """Pixelzentren einer Komponente auf ein oder zwei tragende Streifen aufteilen."""
+    """Pixelzentren einer Komponente auf Geraden und parallele Bänder prüfen."""
     center = q.mean(axis=0)
     pts = q - center
     _, axes = np.linalg.eigh(pts.T @ pts)
@@ -78,29 +332,6 @@ def _segmente(q):
                 yield q[split]
                 yield q[~split]
                 return
-    hull = cv.convexHull(pts.astype("f")).reshape(-1, 2)
-    # Beim L ist die längste Hüllkante oft die Diagonale. Beide Schenkel testen.
-    edges = np.roll(hull, -1, axis=0) - hull
-    best = 0
-    for side in edges[np.argsort(-np.linalg.norm(edges, axis=1))[:6]]:
-        if np.linalg.norm(side) < 12:
-            continue
-        u = side / np.linalg.norm(side)
-        v = np.array([-u[1], u[0]])
-        a, b = pts @ u, pts @ v
-
-        def mode(w):
-            freq, e = np.histogram(w, bins=np.arange(w.min() - 6, w.max() + 8))
-            return e[np.convolve(freq, np.ones(9), "same").argmax()] + 0.5
-
-        da, db = np.abs(a - mode(a)), np.abs(b - mode(b))
-        score = np.mean(np.minimum(da, db) < 5.2)
-        if score > best:
-            best = score
-            cols = da < db
-    if best > 0.86 and min(cols.sum(), (~cols).sum()) >= 42:
-        yield q[cols]
-        yield q[~cols]
 
 
 def _linie(q, z, rgb, factor):
@@ -163,6 +394,95 @@ def _linie(q, z, rgb, factor):
     return ends, width + (0.24 if clipped else 0), h, float(np.clip(confidence, 0, 1))
 
 
+def _unter_krone(ends, width, height, z, rgb, factor):
+    """Verdeckte Fortsetzung nur mit grünem Gegenstück hinter einer einzelnen Krone.
+    Eigene, als unsicher gekennzeichnete Linie. Ohne Foto keine Ergänzung.
+    """
+    if rgb is None or height < 0.85:
+        return
+    m, n = z.shape
+    length = np.linalg.norm(ends[1] - ends[0])
+    if length < 24:
+        return
+    for p, q in (ends, ends[::-1]):
+        u = (q - p) / length
+        v = np.array([-u[1], u[0]])
+        # Erst prüfen, ob die Achse überhaupt auf einen hohen Gegenstand trifft.
+        x, y = np.rint(q + 6 * u).astype(int)
+        if not (0 <= x < n and 0 <= y < m and z[y, x] > 4.0):
+            continue
+        samples = np.arange(0, 77)
+        off = np.array([-1.5, -1.2, -0.9, -0.22, 0, 0.22, 0.9, 1.2, 1.5]) * width / D
+        grid = q + samples[:, None, None] * u + off[None, :, None] * v
+        x, y = np.moveaxis(np.rint(grid).astype(int), -1, 0)
+        if np.any((x < 0) | (x >= n) | (y < 0) | (y >= m)):
+            continue
+        values = z[y, x]
+        high = np.count_nonzero(values[:, 3:6] > 4.0, axis=1) >= 2
+        k = np.flatnonzero(high)
+        if not len(k):
+            continue
+        runs = np.split(k, np.where(np.diff(k) > 2)[0] + 1)
+        core = runs[0]
+        if core[0] > 6 or not 11 <= len(core) <= 60 or core[-1] > 1.45 * length:
+            continue
+        color = rgb[y // factor, x // factor].astype(float)
+        crown = color[core, 4]
+        if (
+            np.mean(
+                (crown[:, 1] > 1.12 * crown[:, 0]) & (crown[:, 1] > 1.1 * crown[:, 2])
+            )
+            < 0.72
+        ):
+            continue
+        # Längsprofile an der 4-m-Kante ausrichten, um die Rundung der
+        # Baumkrone nicht mit einem schmalen Austritt zu verwechseln.
+        edge = core[-1]
+        ends_at = []
+        for column in values.T:
+            ii = np.flatnonzero(column[: edge + 5] > 4)
+            if not len(ii):
+                break
+            ends_at.append(ii[-1])
+        if (
+            len(ends_at) != 9
+            or np.ptp(ends_at) > 10
+            or max(ends_at) + 9 >= len(samples)
+        ):
+            continue
+        idx = np.array(ends_at)[None, :] + np.arange(1, 5)[:, None]
+        band = color[idx, np.arange(9)]
+        profile = values[idx, np.arange(9)]
+        # Der Reststreifen ist dunkler als seine beiden Flanken und erhöht.
+        bright = band.mean(axis=2)
+        center = np.median(bright[:, 3:6], axis=1)
+        flank = np.minimum(
+            np.median(bright[:, :3], axis=1), np.median(bright[:, 6:], axis=1)
+        )
+        difference = flank - center
+        # Beim Schatten einer Seite zusätzlich den Kontrast relativ zum
+        # weiter dahinter liegenden Boden jeder Spur vergleichen.
+        ground = np.median(color[idx + 5, np.arange(9)].mean(axis=2), axis=0)
+        relative = bright / np.maximum(ground, 25)
+        contrast = np.median(relative[:, [0, 1, 2, 6, 7, 8]], axis=1) - np.median(
+            relative[:, 3:6], axis=1
+        )
+        if not (
+            (np.sum(difference > 9) >= 2 and np.mean(difference) > 7)
+            or (
+                np.sum(contrast > 0.14) >= 2
+                and np.mean(contrast) > 0.11
+                and np.median(ground[3:6]) > 40
+            )
+        ):
+            continue
+        if np.count_nonzero((profile[1:, 3:6] > 0.55) & (profile[1:, 3:6] < 3.5)) < 3:
+            continue
+        if np.median(band[:3, 3:6, 1] - band[:3, 3:6, 0]) < 8:
+            continue
+        yield np.array([q, q + u * (edge + 3)]), width, height, 0.30
+
+
 def _reihen(lines):
     """Mindestens drei ähnlich lange, eng parallele Zeilen sprechen für Anbau."""
     if len(lines) < 3:
@@ -213,26 +533,35 @@ def lesen(dom, dgm, haeuser=(), luft=None, x0=0.0, y1=0.0):
             raise ValueError("RGB 20/40 cm, uint8 erwartet")
     z, mask = _maske(dom, dgm, haeuser, x0, y1)
     _, labels, stats, _ = cv.connectedComponentsWithStats(mask, connectivity=8)
-    del mask
     lines = []
-    for i in np.flatnonzero(
-        (stats[:, 4] >= 38) & (stats[:, 4] <= 30000) & (stats[:, 2:4].max(axis=1) >= 13)
-    ):
+    for i in np.flatnonzero((stats[:, 4] >= 38) & (stats[:, 2:4].max(axis=1) >= 13)):
         if not i:
             continue
         x, y, w, h, area = map(int, stats[i])
-        if area > 13 * (w + h):
+        fleck = labels[y : y + h, x : x + w] == i
+        # Große Verbünde ohne globalen Formtest direkt in lokale Arme zerlegen.
+        if area > 30000:
+            lines.extend(_lokal(fleck, x, y, mask, z, luft, factor))
             continue
-        row, col = np.nonzero(labels[y : y + h, x : x + w] == i)
+        row, col = np.nonzero(fleck)
+        straight = []
         for q in _segmente(np.column_stack((col + x, row + y))):
             line = _linie(q, z, luft, factor)
             if line is not None:
-                lines.append(line)
+                straight.append(line)
+        if straight:
+            lines.extend(straight)
+        elif min(w, h) >= 3 and area >= 60:
+            lines.extend(_lokal(fleck, x, y, mask, z, luft, factor))
     skip = _reihen(lines)
+    kept = [line for i, line in enumerate(lines) if i not in skip]
+    hidden = [
+        extra
+        for ends, b, h, s in kept
+        for extra in _unter_krone(ends, b, h, z, luft, factor)
+    ]
     result = []
-    for i, (ends, b, h, s) in enumerate(lines):
-        if i in skip:
-            continue
+    for ends, b, h, s in kept + hidden:
         start, end = (ends + 0.5) * [D, -D] + [x0, y1]
         P = np.linspace(start, end, 1 + int(np.ceil(np.linalg.norm(end - start) / 2)))
         result.append(dict(P=P, b=b, h=h, sicher=s))

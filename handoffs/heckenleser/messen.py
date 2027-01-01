@@ -6,11 +6,11 @@ import numpy as np
 import cv2 as cv
 from scipy.spatial import cKDTree
 from shapely.affinity import translate
-from gaerten import garten, FAELLE
+from gaerten import garten, FAELLE, ALT
 from lesen import lesen
 
-START = 45012027
-ANZAHL = 20
+START = 46012027
+ANZAHL = 40
 ZIELE = np.array([85, 90, 0.30, 0.30, 0.40])
 MODI = ("Ohne Bild", "RGB20", "RGB40")
 
@@ -71,15 +71,64 @@ def metrics(row):
     return np.array([quot(100 * m, t), quot(100 * m, p), *(quot(s, m) for s in errors)])
 
 
-def tableline(label, row):
-    def fmt(x):
-        return "–" if not np.isfinite(x) else f"{x:.2f}".replace(".", ",")
+def knoten(truth, found):
+    """Ecken, T- und Kreuzstöße. Ausfälle und echte Trennungen separat zählen."""
+    from shapely import LineString, Point, union_all, get_parts
 
-    print("| " + " | ".join([label, *map(fmt, [*row[:3], *metrics(row)])]) + " |")
+    def key(p):
+        return tuple(np.round(p, 5))
+
+    arms = {}
+    for line in get_parts(
+        union_all([LineString(q["P"]) for q in truth], grid_size=0.001)
+    ):
+        points = np.array(line.coords)
+        for a, b in zip(points, points[1:]):
+            if np.linalg.norm(a - b) < 0.001:
+                continue
+            u = (b - a) / np.linalg.norm(b - a)
+            arms.setdefault(key(a), []).append(u)
+            arms.setdefault(key(b), []).append(-u)
+    parts = [LineString(q["P"]) for q in found]
+    result = np.zeros(3, int)
+    for p, directions in arms.items():
+        if len(directions) < 2 or (
+            len(directions) == 2 and directions[0] @ directions[1] < -0.8
+        ):
+            continue
+        result[0] += 1
+        zone = Point(p).buffer(1.8)
+        nearby = [x.intersection(zone) for x in parts if x.intersects(zone)]
+        tips = [Point(p + u) for u in directions]
+        if any(not any(t.distance(x) <= 0.60 for x in nearby) for t in tips):
+            result[1] += 1
+            continue
+        # Eine Kette aus Linien mit Lücken bis 50 cm muss alle Arme verbinden.
+        reach = {i for i, x in enumerate(nearby) if tips[0].distance(x) <= 0.6}
+        while True:
+            expanded = reach | {
+                i
+                for i, x in enumerate(nearby)
+                if any(x.distance(nearby[k]) <= 0.500001 for k in reach)
+            }
+            if expanded == reach:
+                break
+            reach = expanded
+        if not all(any(t.distance(nearby[k]) <= 0.60 for k in reach) for t in tips):
+            result[2] += 1
+    return result
 
 
-def messen():
+def messen(vergleich=None):
+    if vergleich:
+        from importlib.util import spec_from_file_location, module_from_spec
+
+        spec = spec_from_file_location("basis45", vergleich)
+        alt = module_from_spec(spec)
+        spec.loader.exec_module(alt)
     rows = {mode: [] for mode in MODI}
+    gaps = {mode: {} for mode in MODI}
+    checks = {mode: 0 for mode in MODI}
     for i, fall in enumerate(FAELLE):
         for j in range(ANZAHL):
             seed = START + i * 100 + j
@@ -93,33 +142,80 @@ def messen():
                 ],
             ):
                 pred = lesen(d, g, a, img, y1=40)
-                rows[mode].append((fall, seed, werte(t, pred)))
+                old = (
+                    werte(t, alt.lesen(d, g, a, img, y1=40))
+                    if vergleich
+                    else np.zeros(6)
+                )
+                rows[mode].append((fall, seed, werte(t, pred), old))
+                if fall in (
+                    "Ecke",
+                    "T-Stoß",
+                    "U-Form",
+                    "Ring mit Tor",
+                    "Vier Gärten",
+                    "Hausring",
+                ):
+                    gaps[mode].setdefault(fall, np.zeros(3, int))[:] += knoten(t, pred)
+            if fall == "Baum":
+                d, g, a, r, _ = garten(fall, seed, endet=True)
+                for mode, img in zip(
+                    MODI,
+                    [
+                        None,
+                        r,
+                        cv.resize(r, None, fx=0.5, fy=0.5, interpolation=cv.INTER_AREA),
+                    ],
+                ):
+                    checks[mode] += any(
+                        q["sicher"] == 0.30 for q in lesen(d, g, a, img, y1=40)
+                    )
     for mode, cases in rows.items():
         print(f"\n### {mode}\n")
         print(
-            "| Fall | Echt m | Gemeldet m | Treffer m | Gefunden % | Präzision % | Breite Δ m | Höhe Δ m | Lage Δ m |"
+            "| Fall | Echt m | Gemeldet m | Treffer m | Fund 45 % | Fund 46 % | Präz. 45 % | Präz. 46 % | Δ b m | Δ h m | Δ Lage m |"
         )
-        print("|---|---:|---:|---:|---:|---:|---:|---:|---:|")
+        print("|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
+
+        def table(label, selected):
+            new, old = np.sum([[r, b] for f, s, r, b in selected], axis=0)
+            a = metrics(old)
+            b = metrics(new)
+            cells = [*new[:3], a[0], b[0], a[1], b[1], *b[2:]]
+
+            def fmt(x):
+                return "–" if not np.isfinite(x) else f"{x:.2f}".replace(".", ",")
+
+            print("| " + " | ".join([label, *map(fmt, cells)]) + " |")
+            return b
+
         for f in FAELLE:
-            tableline(f, np.sum([r for k, s, r in cases if k == f], axis=0))
-        total = np.sum([r for k, s, r in cases], axis=0)
-        tableline("**Gesamt**", total)
-        ok = (metrics(total) - ZIELE) * [1, 1, -1, -1, -1] >= 0
+            table(f, [q for q in cases if q[0] == f])
+        table("Alte Fälle", [q for q in cases if q[0] in ALT])
+        all_metrics = table("**Gesamt**", cases)
+        ok = (all_metrics - ZIELE) * [1, 1, -1, -1, -1] >= 0
         print(
-            "\nZiele in Spaltenreihenfolge ab „Gefunden“ — "
+            "\nGesamtziele für Fund, Präzision, Breite, Höhe und Lage — "
             + ", ".join("ja" if x else "nein" for x in ok)
             + ".\n"
+        )
+        print(
+            "| Anschluss | Anzahl | Arm fehlt | Lücke > 50 cm bei vorhandenen Armen |"
+        )
+        print("|---|---:|---:|---:|")
+        for f, v in gaps[mode].items():
+            print(f"| {f} | {v[0]} | {v[1]} | {v[2]} |")
+        print(
+            f"\nPaarprobe mit Ende am Baum — {checks[mode]} von {ANZAHL} Gärten fälschlich verlängert.\n"
         )
         worst = sorted(
             cases, key=lambda q: q[2][0] + q[2][1] - 2 * q[2][2], reverse=True
         )[:3]
-        for f, s, (t, p, m, *_) in worst:
+        for f, s, (t, p, m, *_), _ in worst:
             print(
-                f"- {f} (Seed {s}) — {t-m:.2f} m übersehen, {p-m:.2f} m zu viel gemeldet.".replace(
-                    ".", ","
-                ).rstrip(
-                    ","
-                )
+                (
+                    f"- {f} (Seed {s}) — {t-m:.2f} m übersehen, {p-m:.2f} m zu viel gemeldet"
+                ).replace(".", ",")
                 + "."
             )
 
@@ -160,7 +256,12 @@ if __name__ == "__main__":
     cv.setNumThreads(1)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--km", action="store_true")
-    if parser.parse_args().km:
+    parser.add_argument(
+        "--vergleich",
+        help="Lokale unveränderte lesen.py aus Teil 45 für die beiden alten Spalten",
+    )
+    args = parser.parse_args()
+    if args.km:
         kilometer()
     else:
-        messen()
+        messen(args.vergleich)
