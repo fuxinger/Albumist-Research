@@ -1,0 +1,471 @@
+diff --git a/App/Albumist/Model/AppModel.swift b/App/Albumist/Model/AppModel.swift
+index a2875977e20fe2fc642c3111c17152ce6b3e8d36..39a802d24b4f388758b2e551f528d3b01de732fe 100644
+--- a/App/Albumist/Model/AppModel.swift
++++ b/App/Albumist/Model/AppModel.swift
+@@ -2863,12 +2863,11 @@ final class AppModel {
+             .prefix(limit)).inDisplayOrder()
+     }
+ 
+-    /// "Die ersten N jetzt anlegen": the preview keeps its biggest suggestions within the free
++    /// "Die ersten N jetzt anlegen": the preview keeps its first suggestions within the free
+     /// albums; the others are given back as if never picked (nothing is lost: they show what
+     /// they showed before) and its plan is made again.
+     func keepFirst(_ limit: Int, in selection: PreviewSelection) async -> ChangePlan? {
+-        let planned = plannedProposals(in: selection).sorted { ($0.assetIDs.count, $1.title) > ($1.assetIDs.count, $0.title) }
+-        let others = Set(planned.dropFirst(max(0, limit)).map(\.id))
++        let others = plannedProposals(in: selection).omittedFromPreview(keepingFirst: limit)
+         show(previewPicks.giveBack(selection, only: others, shown: decisions))
+         return await buildPlan(for: selection)
+     }
+diff --git a/App/Albumist/Platform/Purchases.swift b/App/Albumist/Platform/Purchases.swift
+index 5db211ecd4f0aa206606127eab811462197052a6..ef0aa6ae2762490d2158eed59123685a4534692d 100644
+--- a/App/Albumist/Platform/Purchases.swift
++++ b/App/Albumist/Platform/Purchases.swift
+@@ -61,7 +61,7 @@ final class Purchases {
+     /// (unit tests pass a stand-in).
+     private let keychain: LedgerKeychain.Copy?
+     /// Reads the keychain copy and merges it in; `keychainRead()` waits for it.
+-    @ObservationIgnored private var keychainMerge: Task<Void, Never>?
++    private var keychainMerge: Task<Void, Never>?
+     /// False when the stored album count could not be read (damaged, or written by a later version): it is never
+     /// written over (Fable B10, KAUF-04), the keychain copy keeps counting.
+     @ObservationIgnored private var ledgerDefaultsWritable = true
+@@ -70,12 +70,14 @@ final class Purchases {
+     /// Whether StoreKit's list of entitlements was read once since launch (`PurchaseState`, KAUF-02): before that
+     /// every buyer looks locked.
+     private(set) var hasReadEntitlements = false
+-    private(set) var product: Product?
++    private var offer = PurchaseRules.Offer<Product>()
++    var product: Product? { offer.value }
+     /// The price the purchase button shows, from StoreKit (`product.displayPrice`); in a UI run
+     /// with `-AlbumistUITestPrice` that price instead (`UITestSupport.price`, U-06).
+     var displayPrice: String? { UITestSupport.price ?? product?.displayPrice }
+     /// A purchase or a restore is in progress (buttons are disabled, the button shows progress).
+     private(set) var isPurchasing = false
++    private(set) var isRestoring = false
+     var lastError: String? {
+         didSet {
+             let next = ErrorAnnouncement.afterSet(errorEvents, new: lastError)
+@@ -106,7 +108,7 @@ final class Purchases {
+     /// This iPhone's mark (`DeviceMark`): nil until it is read, or when it cannot be read (then every slot counts).
+     private(set) var device: String?
+     /// Reads this iPhone's mark and the films' keychain copy and merges it in; `ready()` waits for it.
+-    @ObservationIgnored private var filmsMerge: Task<Void, Never>?
++    private var filmsMerge: Task<Void, Never>?
+     /// The longest `ready()` waits for StoreKit's first answer.
+     @ObservationIgnored var readyTimeLimit: Duration = .seconds(5)
+     /// How each copy of the two counts looked when it was read (BEFUNDE Z210, Z212), for the diagnosis report only: no
+@@ -142,6 +144,7 @@ final class Purchases {
+             keychainMerge = Task { [weak self] in
+                 let saved = await answer()
+                 self?.merge(keychainCopy: saved)
++                self?.keychainMerge = nil
+             }
+         }
+         // The films' copy and this iPhone's mark, the same way: off the main thread, the read queued before any write.
+@@ -151,6 +154,7 @@ final class Purchases {
+                 let mark = await Task.detached(priority: .userInitiated) { deviceMark?() }.value
+                 let saved = await filmAnswer?()
+                 self?.merge(filmsCopy: saved, device: mark)
++                self?.filmsMerge = nil
+             }
+         }
+     }
+@@ -201,6 +205,10 @@ final class Purchases {
+         if ledger != before || saved.value != ledger { saveLedger() }
+     }
+ 
++    var canShowCounts: Bool {
++        PurchaseRules.canShowCounts(hasRead: hasReadEntitlements, albumsReady: keychainMerge == nil, filmsReady: filmsMerge == nil)
++    }
++
+     /// Albums created or extended so far. A completed undo gives its albums back.
+     var albumsUsed: Int { ledger.used }
+ 
+@@ -415,10 +423,11 @@ final class Purchases {
+ 
+     /// Marks a purchase or restore as running, with the time limit above. Returns the
+     /// attempt's number for `endAttempt`.
+-    private func beginAttempt() -> Int {
++    private func beginAttempt(restoring: Bool = false) -> Int {
+         attempt += 1
+         let mine = attempt
+         isPurchasing = true
++        isRestoring = restoring
+         let limit = purchaseTimeLimit
+         Task { [weak self] in
+             try? await Task.sleep(for: limit)
+@@ -430,7 +439,9 @@ final class Purchases {
+     /// Only the attempt still running ends it: a late end of an older one never re-enables
+     /// the buttons during a newer purchase.
+     private func endAttempt(_ mine: Int) {
+-        if attempt == mine { isPurchasing = false }
++        guard attempt == mine else { return }
++        isPurchasing = false
++        isRestoring = false
+     }
+ 
+     /// Unit tests: stops the transaction listener (each test's own Purchases object).
+@@ -466,6 +477,13 @@ final class Purchases {
+     /// Two cheap re-reads of StoreKit's entitlements close that gap; merged with `known`,
+     /// they never undo anything.
+     @ObservationIgnored private var pendingWatch: Task<Void, Never>?
++    @ObservationIgnored private var pendingNotice: Int?
++
++    func dismissPendingNotice() {
++        guard PurchaseRules.expirePendingNotice(event: errorEvents, pending: pendingNotice) else { return }
++        pendingNotice = nil
++        lastError = nil
++    }
+     /// While a purchase waits for approval: how often, and for how long, the list is re-read.
+     @ObservationIgnored var pendingCheckInterval: Duration = .seconds(5)
+     @ObservationIgnored var pendingCheckCount = 120
+@@ -480,6 +498,7 @@ final class Purchases {
+     /// missed it, locks here too.
+     func becameActive() async {
+         guard !staysAwayFromStoreKit else { return }
++        dismissPendingNotice()
+         let refunded = known.saw(latest: await latestEntitlement(), unlockProductID: productID)
+         await mergeList(mayLock: refunded)
+         if isUnlocked {
+@@ -515,6 +534,7 @@ final class Purchases {
+                     return
+                 }
+             }
++            if !Task.isCancelled { self?.dismissPendingNotice() }
+         }
+     }
+ 
+@@ -559,8 +579,11 @@ final class Purchases {
+     /// a start without network does not leave the button without a price for good.
+     func loadProduct() async {
+         guard !staysAwayFromStoreKit else { return }
++        let request = offer.beginLoad()
+         do {
+-            if let loaded = try await Product.products(for: [productID]).first { product = loaded }
++            if let loaded = try await Product.products(for: [productID]).first {
++                offer.receive(loaded, for: request)
++            }
+         } catch {
+             // Offline or App Store not reachable: tried again when the unlock is shown.
+         }
+@@ -574,6 +597,7 @@ final class Purchases {
+     /// offline when a price button appears, it says the price once the App Store answers. For the
+     /// views that show it in a `.task` (the purchase button, the unlock card of a plan).
+     func loadPriceUntilShown() async {
++        if product != nil { await loadProduct() }
+         var attempt = 0
+         while displayPrice == nil, !Task.isCancelled {
+             await loadProductIfNeeded()
+@@ -702,6 +726,7 @@ final class Purchases {
+             }
+         case .pending:
+             lastError = String(localized: "Der Kauf muss noch bestätigt werden, zum Beispiel über eine Kaufanfrage in der Familienfreigabe. Danach schaltet sich Albumist von selbst frei.")
++            pendingNotice = errorEvents
+             watchPending()
+         case .userCancelled:
+             // The user decided against it: an older message would only confuse.
+@@ -749,7 +774,7 @@ final class Purchases {
+     /// usually knows the purchase without it; the sync asks the App Store when it does not.
+     func restore() async {
+         guard !isPurchasing else { return }
+-        let mine = beginAttempt()
++        let mine = beginAttempt(restoring: true)
+         defer { endAttempt(mine) }
+         // Asks afresh (KAUF-01): a refund Apple took back unlocks now, one still in force is StoreKit's latest
+         // transaction and locks again with the read below.
+diff --git a/App/Albumist/Resources/Localizable.xcstrings b/App/Albumist/Resources/Localizable.xcstrings
+index afbfe30c327b3639acac515e6ce4539f8cddaee2..635e4928232339e050694c92e2ad031966b54d26 100644
+--- a/App/Albumist/Resources/Localizable.xcstrings
++++ b/App/Albumist/Resources/Localizable.xcstrings
+@@ -15676,6 +15676,26 @@
+         }
+       }
+     },
++    "Kauf wird wiederhergestellt" : {
++      "localizations" : {
++        "en" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Restoring purchase"
++          }
++        }
++      }
++    },
++    "Wird geprüft …" : {
++      "localizations" : {
++        "en" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Checking …"
++          }
++        }
++      }
++    },
+     "Kauf läuft" : {
+       "localizations" : {
+         "en" : {
+diff --git a/App/Albumist/Views/SettingsView.swift b/App/Albumist/Views/SettingsView.swift
+index 30b84fe15c7c4541589d7d9ea71b6ad1f0316ca3..97ebfcca342d9046007744cdf9455ca479e608a9 100644
+--- a/App/Albumist/Views/SettingsView.swift
++++ b/App/Albumist/Views/SettingsView.swift
+@@ -344,18 +344,22 @@ extension SettingsView {
+                     .disabled(purchases.isPurchasing)
+             } else {
+                 // What is still free without the purchase (E30-21): the films on this iPhone, and the albums.
+-                LabeledContent {
+-                    Text("noch \(purchases.remainingFreeFilms) von \(FreeFilmLedger.limit) kostenlos")
+-                } label: {
+-                    Text("Reisen als Film")
+-                }
+-                .accessibilityIdentifier("settings.freeFilms")
+-                LabeledContent {
+-                    Text("noch \(purchases.remainingFreeAlbums) von \(Purchases.freeAlbumLimit) kostenlos")
+-                } label: {
+-                    Text("Alben")
++                if purchases.canShowCounts {
++                    LabeledContent {
++                        Text("noch \(purchases.remainingFreeFilms) von \(FreeFilmLedger.limit) kostenlos")
++                    } label: {
++                        Text("Reisen als Film")
++                    }
++                    .accessibilityIdentifier("settings.freeFilms")
++                    LabeledContent {
++                        Text("noch \(purchases.remainingFreeAlbums) von \(Purchases.freeAlbumLimit) kostenlos")
++                    } label: {
++                        Text("Alben")
++                    }
++                    .accessibilityIdentifier("settings.freeAlbums")
++                } else {
++                    Text("Wird geprüft …").foregroundStyle(.noteText)
+                 }
+-                .accessibilityIdentifier("settings.freeAlbums")
+                 UnlockButton() // without a price: "Preis wird geladen …", not tappable (W7)
+                     // The line under it began at the words beside the spinner and stayed there once the price had come (A229).
+                     .alignmentGuide(.listRowSeparatorLeading) { $0[.leading] }
+diff --git a/App/Albumist/Views/UnlockButton.swift b/App/Albumist/Views/UnlockButton.swift
+index f318d28d09886dd201050b8542b89117d710d862..f02071eb99b98f8390a99c624d3c6cf2e8fcb9f8 100644
+--- a/App/Albumist/Views/UnlockButton.swift
++++ b/App/Albumist/Views/UnlockButton.swift
+@@ -26,7 +26,9 @@ struct UnlockButton: View {
+ 
+     @ViewBuilder
+     private var button: some View {
++        let shownPrice = purchases.displayPrice
+         let state = PurchaseRules.unlockButton(hasPrice: purchases.displayPrice != nil, isPurchasing: purchases.isPurchasing,
++                                               isRestoring: purchases.isRestoring,
+                                                waitedForPrice: waitedForPrice ? Double(PurchaseRules.priceWaitLimit) : 0)
+         Button {
+             if state.tapLoadsPrice {
+@@ -34,10 +36,16 @@ struct UnlockButton: View {
+                 waitedForPrice = false
+                 Task { await purchases.loadProduct() }
+             } else {
+-                Task { await purchases.purchase() }
++                Task {
++                    guard let shownPrice, purchases.displayPrice == shownPrice else { return }
++                    await purchases.purchase()
++                }
+             }
+         } label: {
+             switch state {
++            case .restoring:
++                ProgressView().tint(prominent ? Theme.onFill : nil)
++                    .accessibilityLabel(Text("Kauf wird wiederhergestellt"))
+             case .purchasing:
+                 ProgressView().tint(prominent ? Theme.onFill : nil)
+                     .accessibilityLabel(Text("Kauf läuft"))
+@@ -57,6 +65,8 @@ struct UnlockButton: View {
+         }
+         .disabled(!state.isEnabled)
+         .accessibilityIdentifier("unlock.buy")
++        .onAppear { purchases.dismissPendingNotice() }
++        .onDisappear { purchases.dismissPendingNotice() }
+         .task { await purchases.loadPriceUntilShown() }
+         // No price within the wait: the button says so (I-13). A price that comes later turns it into "Für … freischalten".
+         .task(id: waitedForPrice) {
+diff --git a/App/AlbumistTests/PurchaseStoreKitTests.swift b/App/AlbumistTests/PurchaseStoreKitTests.swift
+index 2389a0ed9bfb770da2e62744470f33590acce9de..d7667a25ee287cb3c7e82f5aa810aa04f1243b3e 100644
+--- a/App/AlbumistTests/PurchaseStoreKitTests.swift
++++ b/App/AlbumistTests/PurchaseStoreKitTests.swift
+@@ -580,6 +580,7 @@ struct PurchaseStoreKitTests {
+         await limited.handle(.pending)
+         try await Task.sleep(for: .milliseconds(1500))
+         #expect(limited.entitlementReads == 3, "reads: \(limited.entitlementReads)")
++        #expect(limited.lastError == nil)
+         #expect(!limited.isUnlocked)
+     }
+ 
+diff --git a/App/AlbumistTests/PurchasesKeychainTests.swift b/App/AlbumistTests/PurchasesKeychainTests.swift
+index 7aafd31b6e3a139ec94468bdacd3e593eca3b271..1e9a4f7c5e1088d1c6f21ad40e6fc25ae7825d48 100644
+--- a/App/AlbumistTests/PurchasesKeychainTests.swift
++++ b/App/AlbumistTests/PurchasesKeychainTests.swift
+@@ -60,6 +60,18 @@ struct PurchasesKeychainTests {
+         return defaults
+     }
+ 
++    @Test func anEmptyReinstallHasNoFiguresWhileTheSavedCountIsOnItsWay() async {
++        let keychain = Keychain(holding: FreeAlbumLedger(startingWithUsed: 10), slow: true)
++        let purchases = Purchases(defaults: freshDefaults(), keychain: keychain.copy)
++        purchases.assumeEntitlementsRead()
++        #expect(!purchases.canShowCounts)
++        keychain.answer.signal()
++        await purchases.keychainRead()
++        #expect(purchases.canShowCounts)
++        #expect(purchases.remainingFreeAlbums == 0)
++        await keychain.drained()
++    }
++
+     @Test func theKeychainIsReadOffTheMainThread() async {
+         let keychain = Keychain(holding: nil)
+         let purchases = Purchases(defaults: freshDefaults(), keychain: keychain.copy)
+diff --git a/Sources/AlbumistCore/Planning/PurchaseRules.swift b/Sources/AlbumistCore/Planning/PurchaseRules.swift
+index e1698ee76d2b6b40258942ee0c504fb5a7f16ad0..b6528174de9ee3022c1cc87d8356d09a8e1a3703 100644
+--- a/Sources/AlbumistCore/Planning/PurchaseRules.swift
++++ b/Sources/AlbumistCore/Planning/PurchaseRules.swift
+@@ -109,11 +109,38 @@ public enum PurchaseRules {
+         entitlements.contains { $0.productID == productID && $0.isVerified && !$0.isRevoked }
+     }
+ 
++    /// A declined request has no final notification. Retire only the original notice.
++    public static func expirePendingNotice(event: Int, pending: Int?) -> Bool {
++        event == pending
++    }
++
++    /// A price is valid only for the latest request. Never sell the old offer while loading a new one.
++    public struct Offer<Value: Sendable>: Sendable {
++        public private(set) var value: Value?
++        private var request = 0
++
++        public init() {}
++
++        public mutating func beginLoad() -> Int {
++            request &+= 1
++            value = nil
++            return request
++        }
++
++        public mutating func receive(_ value: Value, for number: Int) {
++            if number == request { self.value = value }
++        }
++    }
++
++    public static func canShowCounts(hasRead: Bool, albumsReady: Bool, filmsReady: Bool) -> Bool {
++        hasRead && albumsReady && filmsReady
++    }
++
+     /// What the unlock button shows (plugin review W7). Without a price from the App Store the
+     /// button cannot buy anything: it says "Preis wird geladen …" and cannot be tapped, instead
+     /// of "Freischalten" followed by "Der Kauf ist gerade nicht verfügbar" (App Review 2.1).
+     public enum UnlockButton: Hashable, Sendable {
+-        case loadingPrice, buy, purchasing
++        case loadingPrice, buy, purchasing, restoring
+         /// No price came within `priceWaitLimit` (A101 I-13, 2.12.2026: without the agreement for
+         /// paid apps the App Store hands out no product, also in TestFlight, and the button said
+         /// "Preis wird geladen …" for good). It says the purchase is not available right now; a
+@@ -133,7 +160,8 @@ public enum PurchaseRules {
+ 
+     /// - Parameter waitedForPrice: seconds since the button began to wait for a price (since it
+     ///   appeared, or since a tap loaded the price again).
+-    public static func unlockButton(hasPrice: Bool, isPurchasing: Bool, waitedForPrice: Double = 0) -> UnlockButton {
++    public static func unlockButton(hasPrice: Bool, isPurchasing: Bool, isRestoring: Bool = false, waitedForPrice: Double = 0) -> UnlockButton {
++        if isRestoring { return .restoring }
+         if isPurchasing { return .purchasing }
+         if hasPrice { return .buy }
+         return waitedForPrice >= Double(priceWaitLimit) ? .unavailable : .loadingPrice
+diff --git a/Sources/AlbumistCore/Proposals/ProposalOrder.swift b/Sources/AlbumistCore/Proposals/ProposalOrder.swift
+index 29f69fe88bbc8e473799397aa6f4f7f177d5cfec..36600cd705f6be43b26ff0c2dc739e2d689e6b6f 100644
+--- a/Sources/AlbumistCore/Proposals/ProposalOrder.swift
++++ b/Sources/AlbumistCore/Proposals/ProposalOrder.swift
+@@ -1,6 +1,11 @@
+ import Foundation
+ 
+ extension Array where Element == AlbumProposal {
++    /// The free selection promises the first rows already shown, including dated trips.
++    public func omittedFromPreview(keepingFirst limit: Int) -> Set<AlbumistID> {
++        Set(dropFirst(Swift.max(0, limit)).map(\.id))
++    }
++
+     /// The order in which the app lists suggestions everywhere (suggestions list, "Dein
+     /// Startpaket", plan preview): areas in app order, trips newest first, everything else
+     /// biggest first, then by title. A stable order: rows never jump when one is accepted, and
+diff --git a/Tests/AlbumistCoreTests/PurchasePriceSourceTests.swift b/Tests/AlbumistCoreTests/PurchasePriceSourceTests.swift
+index 6c9b5b4b792fc81567e6a8a431d6670321b66b06..ca6483b4b3024ee29f7ecd5b8386e2d5ae732d20 100644
+--- a/Tests/AlbumistCoreTests/PurchasePriceSourceTests.swift
++++ b/Tests/AlbumistCoreTests/PurchasePriceSourceTests.swift
+@@ -52,6 +52,7 @@ struct PurchasePriceSourceTests {
+         #expect(try Self.code("App/Albumist/Views/UnlockButton.swift").contains(".task { await purchases.loadPriceUntilShown() }"))
+         let purchases = AppSource.code(try AppSource.read("App/Albumist/Platform/Purchases.swift"))
+         let loop = try #require(AppSource.body(of: "func loadPriceUntilShown() async", in: purchases))
++        #expect(loop.contains("if product != nil { await loadProduct() }"), "Reopen with a cached product must refresh the price")
+         #expect(loop.contains("PurchaseRules.priceRetryDelay(attempt: attempt)"), "\(loop)")
+         let tests = try Self.code("App/AlbumistUITests/AlbumistLockedUITests.swift")
+         #expect(tests.contains("let says = \"Freischalten · \\(Self.price)\""))
+diff --git a/Tests/AlbumistCoreTests/PurchaseRulesTests.swift b/Tests/AlbumistCoreTests/PurchaseRulesTests.swift
+index 1e0496ae46f00918d437c463235bec1fca0ab3b0..0e928e07e650c3f8ac8a8f5209365debfd8b710e 100644
+--- a/Tests/AlbumistCoreTests/PurchaseRulesTests.swift
++++ b/Tests/AlbumistCoreTests/PurchaseRulesTests.swift
+@@ -31,6 +31,63 @@ struct PurchaseRulesTests {
+         return p
+     }
+ 
++    @Test func firstFreeTripsFollowThePreviewEvenWhenTheNewestIsSmallest() {
++        func trip(_ title: String, _ count: Int, _ day: Double) -> AlbumProposal {
++            AlbumProposal(id: AlbumistID(title), kind: .trip, title: title,
++                          assetIDs: Set((0..<count).map { AssetID("\(title)-\($0)") }),
++                          dateRange: DateInterval(start: Date(timeIntervalSince1970: day * 86400), duration: 1))
++        }
++        let preview = [trip("Rom", 60, 1), trip("Paris", 40, 2), trip("Wien", 20, 3)].inDisplayOrder()
++        let omitted = preview.omittedFromPreview(keepingFirst: 2)
++        #expect(preview.filter { !omitted.contains($0.id) }.map(\.title) == ["Wien", "Paris"])
++        #expect(preview.omittedFromPreview(keepingFirst: -1).count == 3)
++        #expect(preview.omittedFromPreview(keepingFirst: 3).isEmpty)
++        #expect([AlbumProposal]().omittedFromPreview(keepingFirst: 1).isEmpty)
++        let many = (0..<10_000).map { trip(String($0), 1, Double($0)) }
++        let left = many.omittedFromPreview(keepingFirst: 10)
++        #expect(left.count == 9_990 && !left.contains(many[0].id))
++        #expect(left == many.omittedFromPreview(keepingFirst: 10))
++    }
++
++    @Test func pendingApprovalIsNotAStandingStatus() {
++        let pending = ErrorAnnouncement.afterSet(0, new: "pending")
++        let later = ErrorAnnouncement.afterSet(pending, new: "offline")
++        #expect(PurchaseRules.expirePendingNotice(event: pending, pending: pending))
++        #expect(!PurchaseRules.expirePendingNotice(event: later, pending: pending))
++        #expect(!PurchaseRules.expirePendingNotice(event: later, pending: nil))
++    }
++
++    @Test func reopeningAStoreOfferReplacesTheLaunchPrice() {
++        var offer = PurchaseRules.Offer<String>()
++        let launch = offer.beginLoad()
++        offer.receive("6,99 €", for: launch)
++        #expect(offer.value == "6,99 €")
++        let sheet = offer.beginLoad()
++        #expect(offer.value == nil)
++        offer.receive("9,99 €", for: sheet)
++        offer.receive("6,99 €", for: launch)
++        #expect(offer.value == "9,99 €")
++    }
++
++    @Test func restoreProgressNeverAnnouncesAPurchase() {
++        for hasPrice in [false, true] {
++            let state = PurchaseRules.unlockButton(hasPrice: hasPrice, isPurchasing: true, isRestoring: true)
++            #expect(state == .restoring)
++            #expect(!state.isEnabled && !state.tapLoadsPrice)
++            #expect(PurchaseRules.unlockButton(hasPrice: hasPrice, isPurchasing: true) == .purchasing)
++        }
++    }
++
++    @Test func settingsWaitForBothCountsEvenAfterTheStoreAnswered() {
++        for albums in [false, true] {
++            for films in [false, true] {
++                let ready = PurchaseRules.canShowCounts(hasRead: true, albumsReady: albums, filmsReady: films)
++                #expect(ready == (albums && films))
++            }
++        }
++        #expect(!PurchaseRules.canShowCounts(hasRead: false, albumsReady: true, filmsReady: true))
++    }
++
+     // MARK: Limit
+ 
+     @Test func exactlyAtTheLimitIsAllowedOneMoreIsNot() {

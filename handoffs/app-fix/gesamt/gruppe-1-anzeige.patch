@@ -1,0 +1,468 @@
+diff --git a/App/Albumist/DesignSystem/Presentation.swift b/App/Albumist/DesignSystem/Presentation.swift
+index 18b94066672db97c2089063e1c642010fe747dd7..7c4e4e2794e343112d92cba1f058efa01fd6bf39 100644
+--- a/App/Albumist/DesignSystem/Presentation.swift
++++ b/App/Albumist/DesignSystem/Presentation.swift
+@@ -220,7 +220,7 @@ extension AnalysisStep {
+         case .trips: String(localized: "Reisen werden erkannt")
+         case .places: String(localized: "Orte werden bestimmt")
+         case .content: String(localized: "Bildinhalte werden erkannt")
+-        case .text: String(localized: "Text auf Screenshots wird gelesen")
++        case .text: String(localized: "Text auf Bildern wird gelesen")
+         case .proposals: String(localized: "Vorschläge werden erstellt")
+         }
+     }
+@@ -232,7 +232,7 @@ extension AnalysisStep {
+         case .trips: "Reisen erkennen"
+         case .places: "Orte bestimmen"
+         case .content: "Bildinhalte erkennen"
+-        case .text: "Text auf Screenshots lesen"
++        case .text: "Text auf Bildern lesen"
+         case .proposals: "Vorschläge erstellen"
+         }
+     }
+@@ -256,7 +256,7 @@ enum AnalysisText {
+         switch unit {
+         case .photos: String(localized: "von \(total) \(total.formatted()) Fotos")
+         case .places: String(localized: "von \(total) \(total.formatted()) Orten")
+-        case .screenshots: String(localized: "von \(total) \(total.formatted()) Screenshots")
++        case .images: String(localized: "von \(total) \(total.formatted()) Bildern")
+         case .none: ""
+         }
+     }
+diff --git a/App/Albumist/Resources/Localizable.xcstrings b/App/Albumist/Resources/Localizable.xcstrings
+index 16e1137d90a5fa3a2192de425d0bd19a47ed6bab..afbfe30c327b3639acac515e6ce4539f8cddaee2 100644
+--- a/App/Albumist/Resources/Localizable.xcstrings
++++ b/App/Albumist/Resources/Localizable.xcstrings
+@@ -5969,12 +5969,12 @@
+         }
+       }
+     },
+-    "Deine Entscheidungen, Alben und der Verlauf liegen als kleine Kopie im Backup deines Geräts. Zuletzt gesichert: %@." : {
++    "Deine Entscheidungen, Alben und der Verlauf als Kopie auf dem iPhone. Zuletzt gesichert: %@. Das nächste Backup kann die Kopie enthalten." : {
+       "localizations" : {
+         "en" : {
+           "stringUnit" : {
+             "state" : "translated",
+-            "value" : "A small copy of your decisions, albums and history is part of your device backup. Last saved: %@."
++            "value" : "Your decisions, albums and history. Last saved on this iPhone: %@. Your next backup may include them."
+           }
+         }
+       }
+@@ -8080,12 +8080,12 @@
+         }
+       }
+     },
+-    "Text auf Screenshots wird gelesen" : {
++    "Text auf Bildern wird gelesen" : {
+       "localizations" : {
+         "en" : {
+           "stringUnit" : {
+             "state" : "translated",
+-            "value" : "Reading text in screenshots"
++            "value" : "Reading text in images"
+           }
+         }
+       }
+@@ -11125,7 +11125,7 @@
+         }
+       }
+     },
+-    "Beim Prüfen %lld %@ neue Fotos analysiert." : {
++    "Beim Prüfen %lld %@ Fotos analysiert." : {
+       "localizations" : {
+         "en" : {
+           "stringUnit" : {
+@@ -11141,13 +11141,13 @@
+                   "one" : {
+                     "stringUnit" : {
+                       "state" : "translated",
+-                      "value" : "Analyzed %2$@ new photo in this check."
++                      "value" : "Analyzed %2$@ photo in this check."
+                     }
+                   },
+                   "other" : {
+                     "stringUnit" : {
+                       "state" : "translated",
+-                      "value" : "Analyzed %2$@ new photos in this check."
++                      "value" : "Analyzed %2$@ photos in this check."
+                     }
+                   }
+                 }
+@@ -11169,13 +11169,13 @@
+                   "one" : {
+                     "stringUnit" : {
+                       "state" : "translated",
+-                      "value" : "Beim Prüfen %2$@ neues Foto analysiert."
++                      "value" : "Beim Prüfen %2$@ Foto analysiert."
+                     }
+                   },
+                   "other" : {
+                     "stringUnit" : {
+                       "state" : "translated",
+-                      "value" : "Beim Prüfen %2$@ neue Fotos analysiert."
++                      "value" : "Beim Prüfen %2$@ Fotos analysiert."
+                     }
+                   }
+                 }
+@@ -11185,7 +11185,7 @@
+         }
+       }
+     },
+-    "Beim Prüfen %lld %@ neue Fotos analysiert und %lld %@ weitere für die neuen Bereiche angesehen." : {
++    "Beim Prüfen %lld %@ Fotos analysiert und %lld %@ weitere für die neuen Bereiche angesehen." : {
+       "localizations" : {
+         "de" : {
+           "stringUnit" : {
+@@ -11201,13 +11201,13 @@
+                   "one" : {
+                     "stringUnit" : {
+                       "state" : "translated",
+-                      "value" : "%2$@ neues Foto"
++                      "value" : "%2$@ Foto"
+                     }
+                   },
+                   "other" : {
+                     "stringUnit" : {
+                       "state" : "translated",
+-                      "value" : "%2$@ neue Fotos"
++                      "value" : "%2$@ Fotos"
+                     }
+                   }
+                 }
+@@ -11249,13 +11249,13 @@
+                   "one" : {
+                     "stringUnit" : {
+                       "state" : "translated",
+-                      "value" : "%2$@ new photo"
++                      "value" : "%2$@ photo"
+                     }
+                   },
+                   "other" : {
+                     "stringUnit" : {
+                       "state" : "translated",
+-                      "value" : "%2$@ new photos"
++                      "value" : "%2$@ photos"
+                     }
+                   }
+                 }
+@@ -14905,12 +14905,12 @@
+         }
+       }
+     },
+-    "Text auf Screenshots lesen" : {
++    "Text auf Bildern lesen" : {
+       "localizations" : {
+         "en" : {
+           "stringUnit" : {
+             "state" : "translated",
+-            "value" : "Read text in screenshots"
++            "value" : "Read text in images"
+           }
+         }
+       }
+@@ -15115,15 +15115,15 @@
+         }
+       }
+     },
+-    "von %lld %@ Screenshots" : {
++    "von %lld %@ Bildern" : {
+       "localizations" : {
+         "de" : {
+           "stringUnit" : {
+             "state" : "translated",
+-            "value" : "%#@screenshots@"
++            "value" : "%#@images@"
+           },
+           "substitutions" : {
+-            "screenshots" : {
++            "images" : {
+               "argNum" : 1,
+               "formatSpecifier" : "lld",
+               "variations" : {
+@@ -15131,13 +15131,13 @@
+                   "one" : {
+                     "stringUnit" : {
+                       "state" : "translated",
+-                      "value" : "von %2$@ Screenshot"
++                      "value" : "von %2$@ Bild"
+                     }
+                   },
+                   "other" : {
+                     "stringUnit" : {
+                       "state" : "translated",
+-                      "value" : "von %2$@ Screenshots"
++                      "value" : "von %2$@ Bildern"
+                     }
+                   }
+                 }
+@@ -15148,10 +15148,10 @@
+         "en" : {
+           "stringUnit" : {
+             "state" : "translated",
+-            "value" : "%#@screenshots@"
++            "value" : "%#@images@"
+           },
+           "substitutions" : {
+-            "screenshots" : {
++            "images" : {
+               "argNum" : 1,
+               "formatSpecifier" : "lld",
+               "variations" : {
+@@ -15159,13 +15159,13 @@
+                   "one" : {
+                     "stringUnit" : {
+                       "state" : "translated",
+-                      "value" : "of %2$@ screenshot"
++                      "value" : "of %2$@ image"
+                     }
+                   },
+                   "other" : {
+                     "stringUnit" : {
+                       "state" : "translated",
+-                      "value" : "of %2$@ screenshots"
++                      "value" : "of %2$@ images"
+                     }
+                   }
+                 }
+diff --git a/App/Albumist/Views/AnalysisSummarySheet.swift b/App/Albumist/Views/AnalysisSummarySheet.swift
+index 56f92ac8aaa385b4f67c59fa5b448a67255675b5..f2b0e4e70efe87eab3e2fdfdc4aca3b501889ac8 100644
+--- a/App/Albumist/Views/AnalysisSummarySheet.swift
++++ b/App/Albumist/Views/AnalysisSummarySheet.swift
+@@ -79,11 +79,11 @@ struct AnalysisSummarySheet: View {
+             Group {
+                 if report.newPhotosAnalyzed > 0 && report.labelsAdded > 0 {
+                     Text("""
+-                        Beim Prüfen \(report.newPhotosAnalyzed) \(report.newPhotosAnalyzed.formatted()) neue Fotos analysiert \
++                        Beim Prüfen \(report.newPhotosAnalyzed) \(report.newPhotosAnalyzed.formatted()) Fotos analysiert \
+                         und \(report.labelsAdded) \(report.labelsAdded.formatted()) weitere für die neuen Bereiche angesehen.
+                         """)
+                 } else if report.newPhotosAnalyzed > 0 {
+-                    Text("Beim Prüfen \(report.newPhotosAnalyzed) \(report.newPhotosAnalyzed.formatted()) neue Fotos analysiert.")
++                    Text("Beim Prüfen \(report.newPhotosAnalyzed) \(report.newPhotosAnalyzed.formatted()) Fotos analysiert.")
+                 } else if report.labelsAdded > 0 {
+                     Text("Beim Prüfen \(report.labelsAdded) \(report.labelsAdded.formatted()) Fotos für die neuen Bereiche angesehen.")
+                 } else if report.newOrChanged == 0 && report.removed == 0 {
+diff --git a/App/Albumist/Views/SettingsView.swift b/App/Albumist/Views/SettingsView.swift
+index d0b10957a95078209f59faa62ea2f9a966298917..30b84fe15c7c4541589d7d9ea71b6ad1f0316ca3 100644
+--- a/App/Albumist/Views/SettingsView.swift
++++ b/App/Albumist/Views/SettingsView.swift
+@@ -522,10 +522,13 @@ struct HistoryView: View {
+                         .textCase(nil)
+                 }
+             } footer: {
+-                // The analysis can be rebuilt, the decisions cannot: they are copied into the
+-                // device backup (I12), so a new iPhone or a rebuilt database gets them back.
++                // We can date our copy. Only the device knows whether its backup already includes it.
+                 if let saved = model.lastSafetyBackup {
+-                    Text("Deine Entscheidungen, Alben und der Verlauf liegen als kleine Kopie im Backup deines Geräts. Zuletzt gesichert: \(saved.formatted(date: .abbreviated, time: .shortened)).")
++                    Text("""
++                        Deine Entscheidungen, Alben und der Verlauf \
++                        als Kopie auf dem iPhone. Zuletzt gesichert: \(saved.formatted(date: .abbreviated, time: .shortened)). \
++                        Das nächste Backup kann die Kopie enthalten.
++                        """)
+                 }
+             }
+         }
+diff --git a/App/AlbumistTests/AlbumistAppTests.swift b/App/AlbumistTests/AlbumistAppTests.swift
+index 4b425feff43c1cbb5ccd516f81fbce1aa11629ed..7d1f14eac0563d7a3defa3a4b0e0de88bed690cc 100644
+--- a/App/AlbumistTests/AlbumistAppTests.swift
++++ b/App/AlbumistTests/AlbumistAppTests.swift
+@@ -484,7 +484,7 @@ struct AnalysisTextTests {
+     @Test func unitsFollowTheStepWithSingular() {
+         #expect(AnalysisText.ofTotal(1, .photos) == String(localized: "von \(1) \(1.formatted()) Fotos"))
+         #expect(AnalysisText.ofTotal(1_600, .places) == String(localized: "von \(1_600) \(1_600.formatted()) Orten"))
+-        #expect(AnalysisText.ofTotal(1_040, .screenshots) == String(localized: "von \(1_040) \(1_040.formatted()) Screenshots"))
++        #expect(AnalysisText.ofTotal(1_040, .images) == String(localized: "von \(1_040) \(1_040.formatted()) Bildern"))
+         #expect(AnalysisText.ofTotal(1, .photos) != AnalysisText.ofTotal(2, .photos).replacingOccurrences(of: "2", with: "1"))
+     }
+ 
+diff --git a/Sources/AlbumistEngine/AnalysisDisplay.swift b/Sources/AlbumistEngine/AnalysisDisplay.swift
+index b7badb3e53b8dd0f42768da73c9003772a39abae..f18384b019ad34215f8fb2b984cca97e477fcd3b 100644
+--- a/Sources/AlbumistEngine/AnalysisDisplay.swift
++++ b/Sources/AlbumistEngine/AnalysisDisplay.swift
+@@ -32,13 +32,13 @@ public enum AnalysisStep: Int, CaseIterable, Sendable, Codable, Comparable {
+     public static func < (a: Self, b: Self) -> Bool { a.rawValue < b.rawValue }
+ 
+     /// What the step counts.
+-    public enum Unit: Sendable { case photos, places, screenshots, none }
++    public enum Unit: Sendable { case photos, places, images, none }
+ 
+     public var unit: Unit {
+         switch self {
+         case .library, .trips, .content: .photos
+         case .places: .places
+-        case .text: .screenshots
++        case .text: .images
+         case .proposals: .none
+         }
+     }
+@@ -1078,12 +1078,12 @@ public enum AnalysisCardState: Sendable, Equatable {
+             }
+             // Before the quick check too: a check that waits for Photos says so.
+             if i.photosNotResponding { return .waiting(.photos, shown) }
+-            if i.isQuickCheck { return .quickCheck(showsPause: i.runningFor >= pauseShownAfter) }
+             switch i.waiting {
+             case .thermal?: return .waiting(.cooling, shown)
+             case .batteryLow?: return .waiting(.charging, shown)
+             default: break
+             }
++            if i.isQuickCheck { return .quickCheck(showsPause: i.runningFor >= pauseShownAfter) }
+             return .running(shown, slower: i.slower, appleWait: i.appleWait, catchingUp: i.catchingUpTo)
+         }
+         if i.pausedByUser { return .paused(i.pausedAt) }
+diff --git a/Sources/AlbumistEngine/AnalysisPipeline.swift b/Sources/AlbumistEngine/AnalysisPipeline.swift
+index 03466e2c6b9096b1d6deaf0f45122a354cdcc5f1..e365640caf818dd080223e7653381dd48cb5003d 100644
+--- a/Sources/AlbumistEngine/AnalysisPipeline.swift
++++ b/Sources/AlbumistEngine/AnalysisPipeline.swift
+@@ -266,11 +266,8 @@ public actor AnalysisPipeline {
+         /// labels, or one more full look for a photo given up before (it has nothing to add the
+         /// labels to). Either way no new photo (second review of the labels fix, nit).
+         public var labelsAdded = 0
+-        /// Of `contentAnalyzed`: the photos looked at in full, without those that only got
+-        /// their labels ("Themen" or "Dokumente" turned on later). The overview calls only these
+-        /// new photos (review of the labels fix, M2: "Beim Prüfen 5.683 neue Fotos analysiert"
+-        /// after "Themen" was turned on, with no new photo at all), and without photos given up
+-        /// as unreadable and read again a week later (`givenUpReadAgain`, second review of P1-08).
++        /// Full analyses include edits to known photos. The check names what it analyzed
++        /// without claiming the photos are new. Label updates and weekly retries stay separate.
+         public var newPhotosAnalyzed: Int { max(0, contentAnalyzed - labelsAdded - givenUpReadAgain) }
+         /// Of `contentAnalyzed`: photos given up as unreadable that were read in their weekly
+         /// further try (`reopenGivenUpPhotos`), not counted in `labelsAdded`.
+diff --git a/Tests/AlbumistCoreTests/RestoreCardWordsTests.swift b/Tests/AlbumistCoreTests/RestoreCardWordsTests.swift
+index 89e9da84c007f66c1ffdda2912b6b1ac55a42ac1..927710803eda66ef4894f112ee31717164572c97 100644
+--- a/Tests/AlbumistCoreTests/RestoreCardWordsTests.swift
++++ b/Tests/AlbumistCoreTests/RestoreCardWordsTests.swift
+@@ -41,6 +41,18 @@ struct RestoreCardWordsTests {
+         #expect(code[shown.upperBound...].prefix(120).contains("RestoredFromBackupCard(restore: restore)"))
+     }
+ 
++    @Test func historyNamesTheLocalCopyAndOnlyAPossibleDeviceBackup() throws {
++        let settings = AppSource.code(try AppSource.read(Self.settings), keepStrings: true)
++        let saved = try #require(settings.range(of: "if let saved = model.lastSafetyBackup {"))
++        let footer = settings[saved.upperBound...].prefix(300)
++        #expect(footer.contains("als Kopie auf dem iPhone. Zuletzt gesichert:"))
++        #expect(footer.contains("Das nächste Backup kann die Kopie enthalten."))
++        let key = "Deine Entscheidungen, Alben und der Verlauf als Kopie auf dem iPhone. Zuletzt gesichert: %@. Das nächste Backup kann die Kopie enthalten."
++        let entry = try #require(try StringCatalogTests.catalog()[key])
++        let english = try #require(StringCatalogTests.localization(entry, "en")?["stringUnit"] as? [String: Any])
++        #expect(english["value"] as? String == "Your decisions, albums and history. Last saved on this iPhone: %@. Your next backup may include them.")
++    }
++
+     /// "Zuletzt gesichert" under the history, from the copy's date: read at launch after the
+     /// restore, and set after each write of the copy.
+     @Test func zuletztGesichertComesFromTheCopy() throws {
+diff --git a/Tests/AlbumistCoreTests/StringCatalogTests.swift b/Tests/AlbumistCoreTests/StringCatalogTests.swift
+index 9d791451d99cb365727d41087969a235dfde2531..c786a25426c1a10c817790ee4d438df803a380a1 100644
+--- a/Tests/AlbumistCoreTests/StringCatalogTests.swift
++++ b/Tests/AlbumistCoreTests/StringCatalogTests.swift
+@@ -25,6 +25,15 @@ struct StringCatalogTests {
+         return plural["one"] != nil && plural["other"] != nil
+     }
+ 
++    @Test func copyDateDescribesTheLocalWrite() throws {
++        let key = "Deine Entscheidungen, Alben und der Verlauf als Kopie auf dem iPhone. Zuletzt gesichert: %@. Das nächste Backup kann die Kopie enthalten."
++        let entry = try #require(try Self.catalog()[key])
++        let en = try #require(Self.localization(entry, "en")?["stringUnit"] as? [String: Any])
++        let format = try #require(en["value"] as? String)
++        #expect(String(format: format, "14:30") == "Your decisions, albums and history. Last saved on this iPhone: 14:30. Your next backup may include them.")
++        #expect(String(format: key, "14:30").hasSuffix("14:30. Das nächste Backup kann die Kopie enthalten."))
++    }
++
+     @Test func everySubstitutionIsDefined() throws {
+         let pattern = try Regex("%#@([A-Za-z0-9_]+)@")
+         var problems: [String] = []
+@@ -47,6 +56,7 @@ struct StringCatalogTests {
+     /// Counts that can be 1 and were singled out by the design review.
+     static let countStrings = [
+         "%lld %@ Fotos und Videos",
++        "von %lld %@ Bildern",
+         "Erledigt: %lld von %lld Schritten",
+         "Unterbrochen: %lld von %lld Schritten erledigt",
+         "%lld von %lld Schritten",
+@@ -71,7 +81,8 @@ struct StringCatalogTests {
+         "%lld %@ Fotos sind teilweise sortiert: Sie liegen schon in einem passenden Album, aber noch nicht in allen.",
+         // A check that gave photos analysed before their labels ("Themen" or "Dokumente" on).
+         "Beim Prüfen %lld %@ Fotos für die neuen Bereiche angesehen.",
+-        "Beim Prüfen %lld %@ neue Fotos analysiert und %lld %@ weitere für die neuen Bereiche angesehen.",
++        "Beim Prüfen %lld %@ Fotos analysiert.",
++        "Beim Prüfen %lld %@ Fotos analysiert und %lld %@ weitere für die neuen Bereiche angesehen.",
+         "Für die neuen Bereiche fehlen noch %lld %@ Fotos.",
+     ]
+ 
+diff --git a/Tests/AlbumistEngineTests/AnalysisDisplayTests.swift b/Tests/AlbumistEngineTests/AnalysisDisplayTests.swift
+index 9a16f3cb47c67ad419a3161e779a02328681a33c..4b82803bf7f208523ec9cd9c26e77c9ebb6c4063 100644
+--- a/Tests/AlbumistEngineTests/AnalysisDisplayTests.swift
++++ b/Tests/AlbumistEngineTests/AnalysisDisplayTests.swift
+@@ -936,6 +936,23 @@ struct AnalysisDisplayTests {
+         #expect(!AnalysisCardState.Position(step: .trips, completed: 1, total: 1).hasCount)
+     }
+ 
++    @Test func quickCheckNamesTheWaitBeforeAndAfterFiveSeconds() {
++        let start = AnalysisCardState.Position(step: .library, completed: 0, total: 0)
++        var input = AnalysisCardState.Inputs()
++        input.isRunning = true
++        input.isQuickCheck = true
++        input.position = start
++        for seconds in [2, 6] {
++            input.runningFor = .seconds(seconds)
++            input.waiting = .batteryLow
++            #expect(AnalysisCardState.resolve(input) == .waiting(.charging, start))
++            input.waiting = .thermal
++            #expect(AnalysisCardState.resolve(input) == .waiting(.cooling, start))
++            input.waiting = nil
++            #expect(AnalysisCardState.resolve(input) == .quickCheck(showsPause: seconds >= 5))
++        }
++    }
++
+     @Test func quickCheckShowsPauseAfterFiveSeconds() {
+         #expect(Self.running { $0.isQuickCheck = true; $0.runningFor = .seconds(2) } == .quickCheck(showsPause: false))
+         #expect(Self.running { $0.isQuickCheck = true; $0.runningFor = .seconds(5) } == .quickCheck(showsPause: true))
+diff --git a/Tests/AlbumistEngineTests/ChangedPhotosOnlyTests.swift b/Tests/AlbumistEngineTests/ChangedPhotosOnlyTests.swift
+index 7adac49508a9e26f42b950dfa046dbe495e9f920..4aa4628b8b4a9965aa991a5e4ed3b248d03621ea 100644
+--- a/Tests/AlbumistEngineTests/ChangedPhotosOnlyTests.swift
++++ b/Tests/AlbumistEngineTests/ChangedPhotosOnlyTests.swift
+@@ -217,6 +217,20 @@ struct ChangedPhotosOnlyTests {
+         #expect(work.changed.albumWalks == 1)
+     }
+ 
++    @Test func editsDoNotPromiseNewPhotos() async throws {
++        let w = try Self.world()
++        _ = try await Self.run(w)
++        var assets = await w.reader.assets
++        for index in assets.indices.prefix(2) {
++            assets[index].modificationDate = Fixture.date("2026-06-30 08:00")
++        }
++        await w.reader.set(assets: assets)
++        let (report, _) = try await Self.run(w)
++        #expect(report.newOrChanged == 2 && report.newPhotosAnalyzed == 2)
++        let (again, _) = try await Self.run(w)
++        #expect(again.newPhotosAnalyzed == 0)
++    }
++
+     @Test func editedLocationAndDateGiveTheSameResult() async throws {
+         let home = Self.library().home
+         let work = try await Self.expectSameAsWholeRead { reader, _ in
+diff --git a/Tests/AlbumistEngineTests/PaperCoverTests.swift b/Tests/AlbumistEngineTests/PaperCoverTests.swift
+index aed0aa02be394078994ec3a0701a18206d56781a..d4797a35d59040059d2384f3f3183e8df299c40e 100644
+--- a/Tests/AlbumistEngineTests/PaperCoverTests.swift
++++ b/Tests/AlbumistEngineTests/PaperCoverTests.swift
+@@ -185,6 +185,19 @@ struct PaperCoverTests {
+ 
+     // MARK: What stays
+ 
++    @Test(arguments: [0, 10])
++    func textCountsImagesIncludingThreeReceipts(_ screenshots: Int) {
++        let images = (0..<(screenshots + 3)).filter { index in
++            let screen = index < screenshots
++            let image = AssetSnapshot(id: AssetID("image-\(index)"), subtypes: screen ? .screenshot : [])
++            let content = ContentAnalysis(labels: screen ? [] : [LabelScore("receipt", 0.12)])
++            return content.needsTextRecognition(for: image)
++        }
++        let position = AnalysisCardState.Position(step: .text, completed: 1, total: images.count)
++        #expect(position.total == screenshots + 3 && position.hasCount)
++        #expect(String(describing: position.step.unit) == "images")
++    }
++
+     /// But for a trace of a paper (Z785): one photo of the reference has one, `passport` 0.1.
+     @Test("Whether a text is read still hangs on what it hung on before")
+     func theTextStepReadsTheSame() throws {

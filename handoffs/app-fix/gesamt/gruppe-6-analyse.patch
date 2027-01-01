@@ -1,0 +1,419 @@
+diff --git a/App/Albumist/Model/AppModel.swift b/App/Albumist/Model/AppModel.swift
+index 49b12f2636fd8e6a3313ae943b5e610b99be57c8..bf7f5c50c37206c4821927263559a17bce91fb59 100644
+--- a/App/Albumist/Model/AppModel.swift
++++ b/App/Albumist/Model/AppModel.swift
+@@ -1531,16 +1531,16 @@ final class AppModel {
+     /// "Nur 2026" or the whole library, also later in Settings and on the overview. A run in
+     /// progress stops first; the new one goes on from what is analysed already.
+     func changeScope(_ scope: OrganizationScope) {
+-        guard scope != analysisScope else { return }
+-        analysisScope = scope
+-        // The ring counts the new part at once, over what is analysed already, like the lists
+-        // (`analysisScope` makes them anew): "Sortiert" and "x von y" agree right away, not only
+-        // once the run for the new part has ended (second review 18.11.).
+-        Task { await refreshDerived() }
++        guard scope != analysisScope, let pipeline else { return }
+         Task {
+-            // Stored first: whichever run starts next (this one, a catch-up, the next launch)
+-            // works on the new part, also if another run slips in before ours.
+-            try? await pipeline?.setScope(scope)
++            do {
++                analysisScope = try await AnalysisPipeline.savedScope(scope) { try await pipeline.setScope($0) }
++            } catch {
++                message = .failure(error.localizedDescription)
++                return
++            }
++            await refreshDerived()
++            guard analysisScope == scope else { return }
+             if analysis.isRunning { analysisControl?.pause() }
+             // Also the end of a run that started the one in progress, or that is still at its end.
+             await analysisTasksEnded()
+@@ -2244,7 +2244,7 @@ final class AppModel {
+         }
+         if analysis.stage != .content, !analysisRecent.isEmpty { analysisRecent = [] }
+         // No time while it waits, is paused, or is held in the background (S4).
+-        let background = ContinuedAnalysis.status
++        let background = ContinuedAnalysis.currentStatus
+         let idle = analysis.waiting != nil || analysis.pausing || (!isOnScreen && background != .running)
+         if idle {
+             estimator.idle()
+diff --git a/App/Albumist/Platform/ContinuedAnalysis.swift b/App/Albumist/Platform/ContinuedAnalysis.swift
+index 97c400a6d302626c2eea2c2953b76a7681d41645..03fa12e11034196573dec55731eab25e92feb8df 100644
+--- a/App/Albumist/Platform/ContinuedAnalysis.swift
++++ b/App/Albumist/Platform/ContinuedAnalysis.swift
+@@ -71,6 +71,8 @@ enum ContinuedAnalysis {
+ 
+     /// Mirrored into `AppModel.analysisBackground` by the card's tick (this is not observable).
+     private(set) static var status: Status = .idle
++    private static var statusOwner = 0
++    static var currentStatus: Status { gate.ownsStatus(from: statusOwner) ? status : .idle }
+ 
+     /// The system runs one of our tasks right now (progress is on the Lock Screen).
+     static var isActive: Bool { status == .running }
+@@ -152,6 +154,7 @@ enum ContinuedAnalysis {
+         if let lastRequest, Date().timeIntervalSince(lastRequest) < 60 { return }
+         lastRequest = Date()
+         let run = gate.asked()
++        statusOwner = run
+         logRunStart()
+         // A new request: what iOS said to an earlier one no longer holds for the card.
+         if status == .refused { status = .idle }
+@@ -191,7 +194,8 @@ enum ContinuedAnalysis {
+         }
+     }
+ 
+-    private static func started() {
++    private static func started(for owner: Int) {
++        statusOwner = owner
+         status = .running
+         lastRequest = nil
+         let analysis = AppModel.shared.analysis
+@@ -226,7 +230,7 @@ enum ContinuedAnalysis {
+             return
+         }
+         let box = ContinuedTaskBox(task: continued)
+-        Task { @MainActor in started() }
++        Task { @MainActor in started(for: taskRun) }
+         let monitor = Task.detached(priority: .userInitiated) {
+             box.task.progress.totalUnitCount = ContinuedTaskHeartbeat.units
+             var heartbeat = ContinuedTaskHeartbeat(start: Date())
+@@ -279,14 +283,14 @@ enum ContinuedAnalysis {
+     /// The Lock Screen text once a run has ended, by how it ended.
+     static func ending(_ analysis: AppModel.AnalysisState) -> (title: String, subtitle: String, complete: Bool) {
+         let report = analysis.lastReport
+-        if !analysis.needsResume, let report, report.isComplete {
++        if let report, AnalysisRunEnd.showsCompletion(paused: analysis.isPausedByUser, needsResume: analysis.needsResume, complete: report.isComplete) {
+             // Point 5: "Analyse fertig" / "216 Vorschläge" (the suggestions of this run).
+             let subtitle = report.proposals > 0
+                 ? String(localized: "\(report.proposals) Vorschläge")
+                 : String(localized: "Öffne Albumist, um die Vorschläge zu prüfen.")
+             return (String(localized: "Analyse fertig"), subtitle, true)
+         }
+-        if !analysis.needsResume, report?.pausedBecause == .userPaused {
++        if analysis.isPausedByUser {
+             return (String(localized: "Analyse pausiert"), String(localized: "Öffne Albumist, um sie fortzusetzen."), false)
+         }
+         return (String(localized: "Analyse wartet auf dich"), waitBody(analysis.stoppedAt), false)
+diff --git a/App/Albumist/Platform/VisionAnalyzer.swift b/App/Albumist/Platform/VisionAnalyzer.swift
+index 45ca6f8dcb23fd284ee65ba0f5939dc6b28d0c90..8fdf3cdca0ba5c115fdfc11846d4bd2a210afee6 100644
+--- a/App/Albumist/Platform/VisionAnalyzer.swift
++++ b/App/Albumist/Platform/VisionAnalyzer.swift
+@@ -170,7 +170,7 @@ enum ImageLoader {
+         // No small preview: the image is made from the original on the device instead, never from iCloud. The fast format has no
+         // preview of a photo Photos has not made thumbnails for yet (every photo the simulator's demo library had just created).
+         return try await load(asset, manager: PHImageManager.default(), target: PreviewCache.size,
+-                              options: fromOriginal(allowNetwork: false), waitsForFinal: true, stat: "local original")
++                              options: fromOriginal(allowNetwork: false), waitsForFinal: true, stat: "local original", localFallback: true)
+     }
+ 
+     /// The current version, answered later (both Apple's defaults).
+@@ -186,7 +186,7 @@ enum ImageLoader {
+     /// with CancellationError when the analysis stops (the PhotoKit request, maybe an iCloud
+     /// download, is cancelled with it instead of running on).
+     private static func load(_ asset: PHAsset, manager: PHImageManager, target: CGSize, options: PHImageRequestOptions,
+-                             waitsForFinal: Bool, stat: String) async throws -> LoadedImage? {
++                             waitsForFinal: Bool, stat: String, localFallback: Bool = false) async throws -> LoadedImage? {
+         let request = ImageRequest(manager: manager)
+         return try await withTaskCancellationHandler {
+             try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<LoadedImage?, Error>) in
+@@ -217,7 +217,7 @@ enum ImageLoader {
+                 // instead of hanging the analysis. A download from iCloud gets longer.
+                 let limit: Double = options.isNetworkAccessAllowed ? 180 : 30
+                 DispatchQueue.global(qos: .utility).asyncAfter(deadline: .now() + limit) {
+-                    if request.timeOut() { ImageLoadStats.note("\(stat) timed out") }
++                    if request.timeOut(localFallback: localFallback) { ImageLoadStats.note("\(stat) timed out") }
+                 }
+             }
+         } onCancel: {
+@@ -287,9 +287,9 @@ private final class ImageRequest: @unchecked Sendable {
+         pending?.resume(with: result)
+     }
+ 
+-    /// Gives up on a request PhotoKit never answered: resumes with no image and cancels it in
++    /// Gives up on a request PhotoKit never answered: resumes the caller and cancels it in
+     /// PhotoKit. True if the request was still waiting.
+-    func timeOut() -> Bool {
++    func timeOut(localFallback: Bool) -> Bool {
+         lock.lock()
+         let pending = continuation
+         continuation = nil
+@@ -297,7 +297,11 @@ private final class ImageRequest: @unchecked Sendable {
+         lock.unlock()
+         guard let pending else { return false }
+         if let id { manager.cancelImageRequest(id) }
+-        pending.resume(returning: nil)
++        if let error = PhotosNotResponding.forImageTimeout(localFallback: localFallback) {
++            pending.resume(throwing: error)
++        } else {
++            pending.resume(returning: nil)
++        }
+         return true
+     }
+ 
+diff --git a/Sources/AlbumistCore/Analysis/PhotosDeadline.swift b/Sources/AlbumistCore/Analysis/PhotosDeadline.swift
+index 8e3f20624d27cf32618af53700b4d50fa7c7cb1e..d8a9dd7713bab9a4a4ec421df2dce07d89732f11 100644
+--- a/Sources/AlbumistCore/Analysis/PhotosDeadline.swift
++++ b/Sources/AlbumistCore/Analysis/PhotosDeadline.swift
+@@ -9,6 +9,10 @@ import Foundation
+ ///   the request was on its way (the step stays journaled with its intent), and the ways out of
+ ///   an interrupted plan settle it from what the library shows later.
+ public struct PhotosNotResponding: Error, Sendable, Equatable {
++    public static func forImageTimeout(localFallback: Bool) -> Self? {
++        localFallback ? Self(lane: .image, what: "local original", notSent: false) : nil
++    }
++
+     public var lane: PhotosDeadline.Lane
+     /// The call, for the diagnostic report ("createAlbum", "fetchAssets").
+     public var what: String
+diff --git a/Sources/AlbumistEngine/AnalysisPipeline.swift b/Sources/AlbumistEngine/AnalysisPipeline.swift
+index e365640caf818dd080223e7653381dd48cb5003d..1f3c0f2115687ea156dd4feb730cfc89b2400a43 100644
+--- a/Sources/AlbumistEngine/AnalysisPipeline.swift
++++ b/Sources/AlbumistEngine/AnalysisPipeline.swift
+@@ -694,6 +694,12 @@ public actor AnalysisPipeline {
+         try await store.value(OrganizationScope.self, forKey: Key.scope) ?? .all
+     }
+ 
++    public static func savedScope(_ requested: OrganizationScope,
++                                  write: @Sendable (OrganizationScope) async throws -> Void) async throws -> OrganizationScope {
++        try await write(requested)
++        return requested
++    }
++
+     public func setScope(_ scope: OrganizationScope) async throws {
+         try await store.setValue(scope, forKey: Key.scope)
+     }
+@@ -1509,7 +1515,7 @@ public actor AnalysisPipeline {
+                             // says whether the picture is one, before any text is read. Not when
+                             // its utility check failed: then it does not say (Z200).
+                             if result.utilityCheckFailed == true { report.utilityCheckFailed += 1 }
+-                            if !result.needsTextRecognition(for: asset) && result.utilityCheckFailed != true {
++                            if !asset.isScreenshotLike && !result.needsTextRecognition(for: asset) && result.utilityCheckFailed != true {
+                                 lookedAt.append(asset.id)
+                                 if lookedAt.count > 3 { lookedAt.removeFirst() }
+                             }
+@@ -2489,9 +2495,13 @@ public actor AnalysisPipeline {
+         // Those whose original did not come on three evenings come last, the one that waits longest first.
+         let candidates = due.filter { done[$0.id]?.comesLast != true } + due.filter { done[$0.id]?.comesLast == true }
+             .sorted { (done[$0.id]?.lastAttempt ?? .distantPast) < (done[$1.id]?.lastAttempt ?? .distantPast) }
+-        // They are read later, as the sheet "Analyse" says in every run and not only in the first one, while originals may be loaded (Z800).
++        // Missing originals stay visible between runs even without permission to download them.
+         let mayLoad = settings.privacy.allowNetworkForAnalysis
+-        var late = mayLoad ? Set(needing.lazy.map(\.id).filter { done[$0]?.isReadLater == true }) : []
++        func waiting(_ item: TextResult) -> Bool { mayLoad ? item.isReadLater : item.waitingForOriginal }
++        var late = Set(needing.lazy.map(\.id).filter { id in
++            guard let item = done[id] else { return false }
++            return waiting(item)
++        })
+         // Of those last ones, how many in a row brought no text today either; and how long this run waited in a row for originals that did
+         // not come. Then what needs its original waits for the next run, and what is new is read from its preview (Z800: in a Wi-Fi that
+         // hangs, each of 200 pictures ran into its time limit of three minutes, and the final suggestions came only after them).
+@@ -2626,8 +2636,6 @@ public actor AnalysisPipeline {
+                         result = result.failedAgain(isMissing: true, at: now())
+                     } else {
+                         result.waitingForOriginal = true
+-                        // Said once where originals may not be loaded; the others are counted below.
+-                        if !mayLoad { outcome.waiting += 1 }
+                     }
+                 case .failure(let error):
+                     if error is CancellationError, control.isPaused, !Task.isCancelled {
+@@ -2676,14 +2684,17 @@ public actor AnalysisPipeline {
+                 }
+                 if previous?.comesLast == true { lateMisses = result.comesLast ? lateMisses + 1 : 0 }
+                 if allowNetwork { waitedInVain = result.readsOriginal ? 0 : waitedInVain + now().timeIntervalSince(askedAt) }
+-                if !result.isReadLater { late.remove(asset.id) } else if mayLoad { late.insert(asset.id) }
++                if !waiting(result) { late.remove(asset.id) } else { late.insert(asset.id) }
+                 try await store.saveResult(result, kind: "text", asset: asset.id, version: Self.textVersion)
+                 counted()
+             }
+             // The last pictures failed and none came after them: the same question, so they are not read in every run from now on.
+             if !suspects.isEmpty, outcome.paused == nil, !cancelled, photosQuiet == nil {
+                 do {
+-                    _ = try await countIfVisionReads(suspects, last: readLast, of: all, done: done, control: control)
++                    if try await countIfVisionReads(suspects, last: readLast, of: all, done: done, control: control) == .fails {
++                        outcome.analyzerUnavailable = true
++                        outcome.paused = .timeBudget
++                    }
+                 } catch is CancellationError {
+                     if control.isPaused, !Task.isCancelled { outcome.paused = .userPaused } else { cancelled = true }
+                 } catch is PhotosNotResponding {
+diff --git a/Sources/AlbumistEngine/AnalysisRunEnd.swift b/Sources/AlbumistEngine/AnalysisRunEnd.swift
+index 6e125a8e9278ad4501ae0e0ea5b71cd25e114d31..452484f32ef98f0d351b4fbba9948b917243b800 100644
+--- a/Sources/AlbumistEngine/AnalysisRunEnd.swift
++++ b/Sources/AlbumistEngine/AnalysisRunEnd.swift
+@@ -26,6 +26,10 @@ import AlbumistCore
+ /// - Ended early by itself (an error, heat, the app's time, the photo access): it goes on a
+ ///   little later (`retry`); the overnight refinement leaves that to its next window.
+ public struct AnalysisRunEnd: Sendable, Equatable {
++    public static func showsCompletion(paused: Bool, needsResume: Bool, complete: Bool) -> Bool {
++        complete && !paused && !needsResume
++    }
++
+     public enum Next: Sendable, Equatable {
+         /// Nothing starts: the analysis is done, waits for "Fortsetzen", or a run that is due
+         /// anyway takes the work (after a plan being written, a rebuild, the photo access).
+diff --git a/Sources/AlbumistEngine/BackgroundTimeGate.swift b/Sources/AlbumistEngine/BackgroundTimeGate.swift
+index 1108e3ec28726913dcf266175f0036cc10f94ae9..19ed2039b91d66dfee6bd37745233db880750d67 100644
+--- a/Sources/AlbumistEngine/BackgroundTimeGate.swift
++++ b/Sources/AlbumistEngine/BackgroundTimeGate.swift
+@@ -66,6 +66,10 @@ public struct BackgroundTimeGate: Sendable, Equatable {
+         running && taskRun == current
+     }
+ 
++    public func ownsStatus(from owner: Int) -> Bool {
++        Self.taskShows(run: owner, current: run, running: !ended)
++    }
++
+     /// For the diagnostic report: "last run 3 tap (user), background time asked yes, ended no".
+     public var summary: String {
+         guard let cause else { return "last run none this launch" }
+diff --git a/Tests/AlbumistCoreTests/PhotosDeadlineTests.swift b/Tests/AlbumistCoreTests/PhotosDeadlineTests.swift
+index 5f49b522e8389b1bf2da595dcf61cc9bcb93a3cd..d0392f8e69e97780df475cd41be6d7b2cb239d01 100644
+--- a/Tests/AlbumistCoreTests/PhotosDeadlineTests.swift
++++ b/Tests/AlbumistCoreTests/PhotosDeadlineTests.swift
+@@ -7,6 +7,12 @@ import AlbumistTestSupport
+ /// a plan for good (`PhotosDeadline`). Short limits here; the app waits seconds.
+ @Suite("Bounded waits for Photos", .timeLimit(.minutes(15)))
+ struct PhotosDeadlineTests {
++    @Test func aSilentLocalFallbackIsNotAFileFailure() {
++        let error = PhotosNotResponding.forImageTimeout(localFallback: true)
++        #expect(error == PhotosNotResponding(lane: .image, what: "local original", notSent: false))
++        #expect(PhotosNotResponding.forImageTimeout(localFallback: false) == nil)
++    }
++
+     /// How long a call may wait for a thread before it counts as not answering. The app gives
+     /// 60 s (`PhotosDeadline.notBegunGrace`); in the full parallel test run Swift's shared pool
+     /// was busy for 78 s once (CI 44380367650 on Linux: every test, even a trivial one, took 78 s),
+diff --git a/Tests/AlbumistEngineTests/AnalysisDisplayTests.swift b/Tests/AlbumistEngineTests/AnalysisDisplayTests.swift
+index 4b82803bf7f208523ec9cd9c26e77c9ebb6c4063..734dd39978056ec7264e3bc1499090eac4415bb2 100644
+--- a/Tests/AlbumistEngineTests/AnalysisDisplayTests.swift
++++ b/Tests/AlbumistEngineTests/AnalysisDisplayTests.swift
+@@ -8,6 +8,13 @@ import AlbumistStore
+ /// The rules of the analysis card (progress display v3, cases P1–P18 in docs/TEST_PLAN.md).
+ @Suite("Analysis card: steps, widths, finish time, gliding bar, states")
+ struct AnalysisDisplayTests {
++    @Test func aPauseWithoutANewReportTakesPrecedenceOverEarlierSuccess() {
++        #expect(!AnalysisRunEnd.showsCompletion(paused: true, needsResume: false, complete: true))
++        #expect(!AnalysisRunEnd.showsCompletion(paused: false, needsResume: true, complete: true))
++        #expect(!AnalysisRunEnd.showsCompletion(paused: false, needsResume: false, complete: false))
++        #expect(AnalysisRunEnd.showsCompletion(paused: false, needsResume: false, complete: true))
++    }
++
+     typealias Instant = ContinuousClock.Instant
+     static let t0 = ContinuousClock.now
+     static func at(_ seconds: Double) -> Instant { t0.advanced(by: .seconds(seconds)) }
+diff --git a/Tests/AlbumistEngineTests/BackgroundTimeGateTests.swift b/Tests/AlbumistEngineTests/BackgroundTimeGateTests.swift
+index a599d3bed6857182830c6408f4c32bd8d670ce6c..e4a4d8d27c24e1f1b25ff228527abaf4eaa48195 100644
+--- a/Tests/AlbumistEngineTests/BackgroundTimeGateTests.swift
++++ b/Tests/AlbumistEngineTests/BackgroundTimeGateTests.swift
+@@ -11,6 +11,17 @@ import AlbumistTestSupport
+ /// the later requests (every progress step, every return to the app) asked without it.
+ @Suite("Background time: only for runs the user started")
+ struct BackgroundTimeGateTests {
++    @Test func aRunningTaskFromBeforePauseDoesNotPromiseMoreTime() {
++        var gate = BackgroundTimeGate()
++        let old = gate.runStarted(cause: .tap)
++        #expect(gate.ownsStatus(from: old))
++        gate.runEnded()
++        #expect(!gate.ownsStatus(from: old))
++        let next = gate.runStarted(cause: .tap)
++        #expect(!gate.ownsStatus(from: old))
++        #expect(gate.ownsStatus(from: next))
++    }
++
+     typealias Cause = AnalysisStartCause
+ 
+     private func started(_ cause: Cause) -> BackgroundTimeGate {
+diff --git a/Tests/AlbumistEngineTests/DiskFullPlanTests.swift b/Tests/AlbumistEngineTests/DiskFullPlanTests.swift
+index 9c740b112418ea9c21d70f7ce32cab08218bda64..197b433d25f710085b9f36cea84ee6b282e8ae40 100644
+--- a/Tests/AlbumistEngineTests/DiskFullPlanTests.swift
++++ b/Tests/AlbumistEngineTests/DiskFullPlanTests.swift
+@@ -18,6 +18,18 @@ import AlbumistTestSupport
+ /// `DeviceConditionRunTests.fullDiskDuringTheAnalysisThenSpaceAgainEndsWithEveryPhoto`.
+ @Suite("Full disk during a plan: explained, offered after the next start, finished")
+ struct DiskFullPlanTests {
++    @Test func aFailedWriteNeverPublishesTheRequestedYear() async throws {
++        struct Full: Error {}
++        var shown = OrganizationScope.all
++        do {
++            shown = try await AnalysisPipeline.savedScope(.year(2026)) { _ in throw Full() }
++            Issue.record("Storage failure was ignored")
++        } catch is Full {}
++        #expect(shown == .all)
++        shown = try await AnalysisPipeline.savedScope(.year(2026)) { _ in }
++        #expect(shown == .year(2026))
++    }
++
+     /// The store as the plan's journal, with the disk full once the first change in Photos has
+     /// been written down (the first step that succeeded): every write after it fails as SQLite
+     /// fails on a full iPhone (SQLITE_FULL, 13; `StorageFault` makes SQLite itself say so in the
+diff --git a/Tests/AlbumistEngineTests/PipelineTests.swift b/Tests/AlbumistEngineTests/PipelineTests.swift
+index 2a26c45b14969fa0c0db7ad19f9277eaa1b4ea4d..8e90757703563d265efb86821ec130d5c5a05fb1 100644
+--- a/Tests/AlbumistEngineTests/PipelineTests.swift
++++ b/Tests/AlbumistEngineTests/PipelineTests.swift
+@@ -9,6 +9,18 @@ import AlbumistTestSupport
+ 
+ @Suite("Analysis pipeline")
+ struct PipelineTests {
++    @Test func aSecondPassWithoutPermissionKeepsTheMissingOriginalVisible() async throws {
++        let s = try setup()
++        #expect(try await s.pipeline.run().textWaitingForOriginal == 1)
++        let before = s.analyzer.counts.withLock { $0.text }
++        #expect(try await s.pipeline.run().textWaitingForOriginal == 1)
++        #expect(s.analyzer.counts.withLock { $0.text } == before)
++        var settings = await s.pipeline.settings
++        settings.privacy.allowNetworkForAnalysis = true
++        await s.pipeline.update(settings: settings)
++        #expect(try await s.pipeline.run(mode: .refinement).textWaitingForOriginal == 0)
++    }
++
+     static let map: OfflineWorldMap = try! WorldMapResource.load()
+ 
+     struct Setup {
+diff --git a/Tests/AlbumistEngineTests/PreviewRankFactsTests.swift b/Tests/AlbumistEngineTests/PreviewRankFactsTests.swift
+index 46c2488d10a60a01b0be211bdfb32b3c255d97c0..e80dc221b2a0f880c608df44368b90056eade380 100644
+--- a/Tests/AlbumistEngineTests/PreviewRankFactsTests.swift
++++ b/Tests/AlbumistEngineTests/PreviewRankFactsTests.swift
+@@ -201,6 +201,21 @@ struct OtherDocumentStatusTests {
+ /// document, receipt or card (second review of the build 36 fix).
+ @Suite("Analysis card thumbnails")
+ struct AnalysisRecentThumbnailTests {
++    @Test func aRecordingNeverBecomesARecentThumbnail() async throws {
++        let start = Date(timeIntervalSince1970: 1_750_000_000)
++        let items = [AssetSnapshot(id: "film", kind: .video, creationDate: start),
++                     AssetSnapshot(id: "capture", kind: .video, subtypes: .screenRecording, creationDate: start.addingTimeInterval(60))]
++        let pipeline = AnalysisPipeline(
++            store: try AlbumistStore(url: nil), reader: InMemoryLibraryReader(assets: items), analyzer: FakeContentAnalyzer(labels: { _ in [] }),
++            geocoder: FakeGeocoder(), map: EmptyLibraryPipelineTests.map, conditions: FakeConditions(), settings: OrganizationSettings(),
++            calendar: Fixture.calendar, time: ManualTime().source)
++        let seen = Locked<[AssetID]>([])
++        _ = try await pipeline.run(onProgress: { progress in seen.withLock { $0 += progress.recent } })
++        let recent = seen.withLock { $0 }
++        #expect(recent.contains("film"))
++        #expect(!recent.contains("capture"))
++    }
++
+     @Test func theRecentThumbnailsLeaveDocumentsOut() async throws {
+         let start = Date(timeIntervalSince1970: 1_750_000_000)
+         let assets = (0..<12).map { i in
+diff --git a/Tests/AlbumistEngineTests/TextFailureTests.swift b/Tests/AlbumistEngineTests/TextFailureTests.swift
+index f4498b5ca2b2519ecfb1c9f3c2837fe76bdfbc2f..b29740d55f7be78933f8afd5d3334b521d674ba6 100644
+--- a/Tests/AlbumistEngineTests/TextFailureTests.swift
++++ b/Tests/AlbumistEngineTests/TextFailureTests.swift
+@@ -10,6 +10,17 @@ import AlbumistTestSupport
+ /// then on before the suggestions, so new photos brought none. Now a picture that was read before is asked first.
+ @Suite("Text that cannot be read")
+ struct TextFailureTests {
++    @Test func theOnlyScreenshotCannotFinishWithNoTextAndNoControl() async throws {
++        let w = try World(photos: 0, screenshots: 1, lanes: 1)
++        w.breaks(w.screenshots)
++        let first = try await w.pipeline.run()
++        #expect(first.analyzerUnavailable && !first.isComplete)
++        #expect(try await w.texts().isEmpty)
++        w.breaks([])
++        #expect(try await w.pipeline.run().isComplete)
++        #expect(try await w.texts().count == 1)
++    }
++
+     struct VisionFailed: Error {}
+ 
+     /// Reads every picture but `broken` (an error of Vision) and `cloud` (nothing of it on the iPhone). `quietAgain`: Photos does not

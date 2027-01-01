@@ -1,0 +1,494 @@
+diff --git a/App/Albumist/Map/World/Film/FilmStart.swift b/App/Albumist/Map/World/Film/FilmStart.swift
+index 1b8bf30d91fe909fba2b2caf350f225f4015fc12..c263689c1d72b1eb7443938e13efd507e935a820 100644
+--- a/App/Albumist/Map/World/Film/FilmStart.swift
++++ b/App/Albumist/Map/World/Film/FilmStart.swift
+@@ -234,7 +234,7 @@ enum FilmStart {
+     @MainActor
+     static func decide(_ request: FilmRequest, purchases: Purchases) async -> Outcome {
+         guard let free = request.free else { return .play(request) }
+-        await purchases.ready()
++        await purchases.ready(forFilm: true)
+         switch purchases.filmDecision(free.trip, in: free.trips) {
+         case .play: return .play(request)
+         case .unlock: return .unlock(request)
+diff --git a/App/Albumist/Platform/Purchases.swift b/App/Albumist/Platform/Purchases.swift
+index ef0aa6ae2762490d2158eed59123685a4534692d..9cdcfb18313859248511b60bde1f31e9d111b524 100644
+--- a/App/Albumist/Platform/Purchases.swift
++++ b/App/Albumist/Platform/Purchases.swift
+@@ -62,6 +62,7 @@ final class Purchases {
+     private let keychain: LedgerKeychain.Copy?
+     /// Reads the keychain copy and merges it in; `keychainRead()` waits for it.
+     private var keychainMerge: Task<Void, Never>?
++    @ObservationIgnored private var pendingReleases: [AlbumistID: Set<CollectionID>] = [:]
+     /// False when the stored album count could not be read (damaged, or written by a later version): it is never
+     /// written over (Fable B10, KAUF-04), the keychain copy keeps counting.
+     @ObservationIgnored private var ledgerDefaultsWritable = true
+@@ -166,12 +167,10 @@ final class Purchases {
+         await keychainMerge?.value
+     }
+ 
+-    /// Waits until everything a gate needs is known (KAUF-02, N-01, B11): both counts merged with their keychain copies,
+-    /// this iPhone's mark, and StoreKit's list read once, the list at most `readyTimeLimit`. After that a purchase still
+-    /// not read stays `.unknown`, and the gates never show the purchase sheet for it.
+-    func ready() async {
+-        await keychainRead()
+-        await filmsMerge?.value
++    /// Read only the counts the gate needs. The StoreKit time limit stays the same.
++    func ready(forFilm: Bool = false) async {
++        if PurchaseRules.requiredCounts(forFilm: forFilm, purchase: purchaseState).albums { await keychainRead() }
++        if PurchaseRules.requiredCounts(forFilm: forFilm, purchase: purchaseState).films { await filmsMerge?.value }
+         let deadline = ContinuousClock.now.advanced(by: readyTimeLimit)
+         while purchaseState == .unknown, ContinuousClock.now < deadline, !Task.isCancelled {
+             try? await Task.sleep(for: .milliseconds(100))
+@@ -201,7 +200,8 @@ final class Purchases {
+     private func merge(keychainCopy saved: StoredCopy<FreeAlbumLedger>) {
+         albumCopies.keychain = saved.state { $0.looksDamaged }
+         let before = ledger
+-        ledger = before.merged(with: saved.value ?? FreeAlbumLedger())
++        ledger = before.merged(with: saved.value ?? FreeAlbumLedger(), pendingReleases: pendingReleases)
++        pendingReleases.removeAll()
+         if ledger != before || saved.value != ledger { saveLedger() }
+     }
+ 
+@@ -256,6 +256,7 @@ final class Purchases {
+ 
+     /// The finished `plan` let go of these albums: they give their places back (`FreeAlbumLedger.letGo(of:by:)`).
+     func letGo(of albums: Set<CollectionID>, by plan: AlbumistID) {
++        if keychainMerge != nil, !albums.isEmpty { pendingReleases[plan, default: []].formUnion(albums) }
+         if ledger.letGo(of: albums, by: plan) { saveLedger() }
+     }
+ 
+@@ -431,15 +432,18 @@ final class Purchases {
+         let limit = purchaseTimeLimit
+         Task { [weak self] in
+             try? await Task.sleep(for: limit)
+-            self?.endAttempt(mine)
++            self?.endAttempt(mine, expired: true)
+         }
+         return mine
+     }
+ 
+     /// Only the attempt still running ends it: a late end of an older one never re-enables
+     /// the buttons during a newer purchase.
+-    private func endAttempt(_ mine: Int) {
+-        guard attempt == mine else { return }
++    private func endAttempt(_ mine: Int, expired: Bool = false) {
++        guard isPurchasing, PurchaseRules.mayReport(attempt: mine, current: attempt) else { return }
++        if expired && !isUnlocked {
++            lastError = String(localized: "Der App Store antwortet noch nicht. Bitte prüfe deinen Kauf später erneut.")
++        }
+         isPurchasing = false
+         isRestoring = false
+     }
+@@ -636,14 +640,39 @@ final class Purchases {
+     /// The list is read first: a paying user is unlocked without waiting for the latest transaction.
+     func refreshEntitlements(mayLock: Bool = true) async {
+         guard !staysAwayFromStoreKit else { return }
+-        guard mayLock else { return await mergeList(mayLock: false) }
+-        await mergeList(mayLock: false)
+-        known.saw(latest: await latestEntitlement(), unlockProductID: productID)
+-        await mergeList(mayLock: true)
++        if mayLock {
++            _ = await checkEntitlements()
++        } else {
++            await mergeList(mayLock: false)
++        }
++    }
++
++    /// Keep the reason local to this read, even when a foreground check runs alongside it.
++    private func checkEntitlements() async -> Bool {
++        let first = await mergeList(mayLock: false)
++        let latest = await latestEntitlement()
++        known.saw(latest: latest, unlockProductID: productID)
++        let second = await listedEntitlements()
++        if PurchaseRules.needsRecheck(first: first, next: second, revoked: known.revoked, productID: productID) {
++            let checked = await mergeList(mayLock: true)
++            if !isUnlocked, PurchaseRules.needsRecheck(first: first, next: checked, revoked: known.revoked, productID: productID) {
++                hasReadEntitlements = false
++                return true
++            }
++            return PurchaseRules.verificationFailed(in: checked, productID: productID)
++        }
++        merge(second, mayLock: true)
++        return PurchaseRules.verificationFailed(in: first + second + [latest].compactMap { $0 }, productID: productID)
+     }
+ 
+-    private func mergeList(mayLock: Bool) async {
++    @discardableResult
++    private func mergeList(mayLock: Bool) async -> [PurchaseRules.Entitlement] {
+         let listed = await listedEntitlements()
++        merge(listed, mayLock: mayLock)
++        return listed
++    }
++
++    private func merge(_ listed: [PurchaseRules.Entitlement], mayLock: Bool) {
+         // From now on a locked purchase is known as locked (`purchaseState`, KAUF-02): the gates may show the sheet.
+         hasReadEntitlements = true
+         let merged = known.isUnlocked(listed: listed, productID: productID)
+@@ -695,19 +724,21 @@ final class Purchases {
+         let mine = beginAttempt()
+         defer { endAttempt(mine) }
+         await loadProductIfNeeded()
++        guard isPurchasing, PurchaseRules.mayReport(attempt: mine, current: attempt) else { return }
+         guard let product else {
+             lastError = String(localized: "Der Kauf ist gerade nicht verfügbar. Bitte versuche es später noch einmal.")
+             return
+         }
+         do {
+-            await handle(try await confirm(product))
++            await handle(try await confirm(product), from: mine)
+         } catch {
+-            handle(error)
++            if PurchaseRules.mayReport(attempt: mine, current: attempt) { handle(error) }
+         }
+     }
+ 
+     /// What a purchase ended with (separate from `purchase()` so every outcome is tested).
+-    func handle(_ result: Product.PurchaseResult) async {
++    func handle(_ result: Product.PurchaseResult, from mine: Int? = nil) async {
++        let current = PurchaseRules.mayReport(attempt: mine ?? attempt, current: attempt)
+         switch result {
+         case .success(let verification):
+             switch verification {
+@@ -716,21 +747,21 @@ final class Purchases {
+                    known.saw(transactionID: transaction.id, productID: transaction.productID, isRevoked: false, unlockProductID: productID) {
+                     isUnlocked = true
+                 }
+-                lastError = nil
++                if current { lastError = nil }
+                 Self.finishLater(transaction)
+             case .unverified(let transaction, _):
+                 // Never unlock on an unverified receipt, but close the transaction so
+                 // it does not come back on every launch.
+                 Self.finishLater(transaction)
+-                lastError = String(localized: "Der Kauf konnte nicht bestätigt werden. Tippe auf „Kauf wiederherstellen“ oder versuche es später noch einmal.")
++                if current { lastError = Self.verificationMessage }
+             }
+         case .pending:
++            guard current else { return }
+             lastError = String(localized: "Der Kauf muss noch bestätigt werden, zum Beispiel über eine Kaufanfrage in der Familienfreigabe. Danach schaltet sich Albumist von selbst frei.")
+             pendingNotice = errorEvents
+             watchPending()
+         case .userCancelled:
+-            // The user decided against it: an older message would only confuse.
+-            lastError = nil
++            if current { lastError = nil }
+         @unknown default:
+             break
+         }
+@@ -766,6 +797,10 @@ final class Purchases {
+         lastError = error.localizedDescription
+     }
+ 
++    private static var verificationMessage: String {
++        String(localized: "Der Kauf konnte nicht bestätigt werden. Tippe auf „Kauf wiederherstellen“ oder versuche es später noch einmal.")
++    }
++
+     private static var offlineMessage: String {
+         String(localized: "Keine Verbindung zum App Store. Bitte prüfe deine Internetverbindung und versuche es noch einmal.")
+     }
+@@ -773,7 +808,7 @@ final class Purchases {
+     /// "Kauf wiederherstellen": also on a second device or after a new install. StoreKit
+     /// usually knows the purchase without it; the sync asks the App Store when it does not.
+     func restore() async {
+-        guard !isPurchasing else { return }
++        guard !isPurchasing, !staysAwayFromStoreKit else { return }
+         let mine = beginAttempt(restoring: true)
+         defer { endAttempt(mine) }
+         // Asks afresh (KAUF-01): a refund Apple took back unlocks now, one still in force is StoreKit's latest
+@@ -781,11 +816,14 @@ final class Purchases {
+         known.forgetRevoked()
+         var syncError: (any Error)?
+         do { try await AppStore.sync() } catch { syncError = error }
+-        await refreshEntitlements()
++        let needsVerification = await checkEntitlements()
++        guard PurchaseRules.mayReport(attempt: mine, current: attempt) else { return }
+         if isUnlocked {
+             lastError = nil
+         } else if let syncError {
+             handle(syncError)
++        } else if needsVerification {
++            lastError = Self.verificationMessage
+         } else {
+             // Without a word the button would seem to do nothing.
+             lastError = String(localized: "Kein Kauf gefunden. Wenn du die Vollversion mit einem anderen Apple Account gekauft hast, melde dich damit im App Store an.")
+diff --git a/App/Albumist/Resources/Localizable.xcstrings b/App/Albumist/Resources/Localizable.xcstrings
+index 635e4928232339e050694c92e2ad031966b54d26..df5d7f34147c35ffe48a87a31156538d6bd7ecb2 100644
+--- a/App/Albumist/Resources/Localizable.xcstrings
++++ b/App/Albumist/Resources/Localizable.xcstrings
+@@ -15696,6 +15696,16 @@
+         }
+       }
+     },
++    "Der App Store antwortet noch nicht. Bitte prüfe deinen Kauf später erneut." : {
++      "localizations" : {
++        "en" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "The App Store hasn’t replied yet. Please check your purchase again later."
++          }
++        }
++      }
++    },
+     "Kauf läuft" : {
+       "localizations" : {
+         "en" : {
+diff --git a/App/Albumist/Views/SettingsView.swift b/App/Albumist/Views/SettingsView.swift
+index 97ebfcca342d9046007744cdf9455ca479e608a9..36715b1774093902915b5b9ed72fe185a65accb9 100644
+--- a/App/Albumist/Views/SettingsView.swift
++++ b/App/Albumist/Views/SettingsView.swift
+@@ -340,6 +340,9 @@ extension SettingsView {
+                 Text("Albumist fragt den App Store noch, ob du die Vollversion hast.")
+                     .foregroundStyle(.noteText)
+                     .accessibilityIdentifier("settings.purchaseNotRead")
++                if let error = purchases.lastError {
++                    ErrorNote(text: error, event: purchases.errorEvents, source: .purchases)
++                }
+                 Button("Kauf wiederherstellen") { Task { await purchases.restore() } }
+                     .disabled(purchases.isPurchasing)
+             } else {
+diff --git a/App/AlbumistTests/PurchaseStoreKitTests.swift b/App/AlbumistTests/PurchaseStoreKitTests.swift
+index d7667a25ee287cb3c7e82f5aa810aa04f1243b3e..339b877e73172155a1263e93e16a9267ce27148c 100644
+--- a/App/AlbumistTests/PurchaseStoreKitTests.swift
++++ b/App/AlbumistTests/PurchaseStoreKitTests.swift
+@@ -498,8 +498,10 @@ struct PurchaseStoreKitTests {
+         #expect(purchases.lastError == String(localized: "Kein Kauf gefunden. Wenn du die Vollversion mit einem anderen Apple Account gekauft hast, melde dich damit im App Store an."),
+                 "message: \(purchases.lastError ?? "none")")
+         // The hung sheet ends at last: nothing stays disabled.
++        let restoredMessage = purchases.lastError
+         hung.cancel()
+         await hung.value
++        #expect(purchases.lastError == restoredMessage)
+         #expect(!purchases.isPurchasing)
+         #expect(!purchases.isUnlocked)
+     }
+@@ -508,6 +510,32 @@ struct PurchaseStoreKitTests {
+     @MainActor final class ListAnswers {
+         var list: [PurchaseRules.Entitlement] = []
+         var latest: PurchaseRules.Entitlement?
++        var lists: [[PurchaseRules.Entitlement]] = []
++    }
++
++    @Test func conflictingLaunchListsAreRecheckedOnce() async {
++        typealias E = PurchaseRules.Entitlement
++        let owned = E(productID: Purchases.unlockProductID, transactionID: 7)
++        let revoked = E(productID: Purchases.unlockProductID, isRevoked: true, transactionID: 7)
++        let (purchases, _) = freshInstall()
++        let answers = ListAnswers()
++        purchases.latestReader = { answers.latest }
++        answers.lists = [[owned], [], [owned]]
++        purchases.entitlementsReader = { answers.lists.isEmpty ? [] : answers.lists.removeFirst() }
++        await purchases.refreshEntitlements()
++        #expect(purchases.entitlementReads == 3)
++        #expect(purchases.purchaseState == .unlocked)
++        answers.lists = [[owned], [], []]
++        await purchases.refreshEntitlements()
++        #expect(purchases.purchaseState == .unknown)
++        answers.lists = [[], []]
++        await purchases.refreshEntitlements()
++        #expect(purchases.purchaseState == .locked)
++        answers.lists = [[owned], []]
++        answers.latest = revoked
++        await purchases.refreshEntitlements()
++        #expect(purchases.purchaseState == .locked)
++        #expect(purchases.entitlementReads == 10)
+     }
+ 
+     /// The re-read back on screen may only unlock: one empty or lagging list never locks a
+diff --git a/App/AlbumistTests/PurchasesFilmsTests.swift b/App/AlbumistTests/PurchasesFilmsTests.swift
+index 69251835edf50062d6fa5f0f57a304d9327813cd..c228353db83835c116df3391669def014d57c437 100644
+--- a/App/AlbumistTests/PurchasesFilmsTests.swift
++++ b/App/AlbumistTests/PurchasesFilmsTests.swift
+@@ -59,6 +59,27 @@ struct PurchasesFilmsTests {
+         return purchases
+     }
+ 
++    @Test func aPaidFilmDoesNotWaitForAnUnrelatedAlbumRead() async {
++        let albums = PurchasesKeychainTests.Keychain(holding: nil, slow: true)
++        let purchases = Purchases(defaults: freshDefaults(), keychain: albums.copy)
++        purchases.entitlementsReader = { [PurchaseRules.Entitlement(productID: Purchases.unlockProductID, transactionID: 8)] }
++        await purchases.refreshEntitlements()
++        let trip = Self.trip("rom")
++        let play = Task {
++            await purchases.ready(forFilm: true)
++            return purchases.filmDecision(trip, in: FilmTrips([trip]))
++        }
++        let check = Task {
++            let decision = await play.value
++            return decision == .play(claims: false) && !purchases.canShowCounts
++        }
++        await purchases.copiesRead(within: .milliseconds(200))
++        albums.answer.signal()
++        #expect(await check.value)
++        await purchases.keychainRead()
++        await albums.drained()
++    }
++
+     @Test func aFilmIsTakenOnlyWhenItCountsAndThenSavedInBothCopies() async {
+         let defaults = freshDefaults()
+         let keychain = FilmKeychainStandIn(holding: .none)
+diff --git a/App/AlbumistTests/PurchasesKeychainTests.swift b/App/AlbumistTests/PurchasesKeychainTests.swift
+index 1e9a4f7c5e1088d1c6f21ad40e6fc25ae7825d48..fc174d09690881c54fcc6734bc399e9a3a05eb40 100644
+--- a/App/AlbumistTests/PurchasesKeychainTests.swift
++++ b/App/AlbumistTests/PurchasesKeychainTests.swift
+@@ -72,6 +72,25 @@ struct PurchasesKeychainTests {
+         await keychain.drained()
+     }
+ 
++    @Test func aReplayedSingleReturnSurvivesTheDelayedKeychainAndAnotherLaunch() async {
++        let saved = FreeAlbumLedger(legacyUsed: 9, albums: ["rom": ["make"]])
++        let keychain = Keychain(holding: saved, slow: true)
++        let defaults = freshDefaults()
++        let damaged = Data("invalid".utf8)
++        defaults.set(damaged, forKey: "purchases.ledger")
++        let purchases = Purchases(defaults: defaults, keychain: keychain.copy)
++        for _ in 0..<2 { purchases.letGo(of: ["rom"], by: AlbumistID("remove")) }
++        keychain.answer.signal()
++        await purchases.keychainRead()
++        await keychain.drained()
++        #expect(purchases.albumsUsed == 9)
++        #expect(defaults.data(forKey: "purchases.ledger") == damaged)
++        let relaunched = Purchases(defaults: defaults, keychain: keychain.copy)
++        await relaunched.keychainRead()
++        #expect(relaunched.albumsUsed == 9)
++        await keychain.drained()
++    }
++
+     @Test func theKeychainIsReadOffTheMainThread() async {
+         let keychain = Keychain(holding: nil)
+         let purchases = Purchases(defaults: freshDefaults(), keychain: keychain.copy)
+diff --git a/Sources/AlbumistCore/Planning/FreeAlbumLedger.swift b/Sources/AlbumistCore/Planning/FreeAlbumLedger.swift
+index 80a860bb3e0a465555bd177b6f7cbfa46c947c19..fb445880bbcffcc269e00ed006ba75fb752fa715 100644
+--- a/Sources/AlbumistCore/Planning/FreeAlbumLedger.swift
++++ b/Sources/AlbumistCore/Planning/FreeAlbumLedger.swift
+@@ -232,6 +232,13 @@ public struct FreeAlbumLedger: Hashable, Sendable, Codable {
+         return true
+     }
+ 
++    /// Replayed removals also apply to the late copy. Never remove a newer holding from the live count.
++    public func merged(with other: FreeAlbumLedger, pendingReleases: [AlbumistID: Set<CollectionID>]) -> FreeAlbumLedger {
++        var older = other
++        for (plan, gone) in pendingReleases { older.letGo(of: gone, by: plan) }
++        return merged(with: older)
++    }
++
+     /// The two copies of the count put together (plugin review N4: the count lived only in the
+     /// user defaults, so deleting and installing Albumist again handed out new free albums;
+     /// the app now keeps a second copy in the keychain, which survives that). Nothing used is
+diff --git a/Sources/AlbumistCore/Planning/PurchaseRules.swift b/Sources/AlbumistCore/Planning/PurchaseRules.swift
+index b6528174de9ee3022c1cc87d8356d09a8e1a3703..3d5f75fd2afd863d3ac2d16abc98f6e2f84ec7b6 100644
+--- a/Sources/AlbumistCore/Planning/PurchaseRules.swift
++++ b/Sources/AlbumistCore/Planning/PurchaseRules.swift
+@@ -136,6 +136,29 @@ public enum PurchaseRules {
+         hasRead && albumsReady && filmsReady
+     }
+ 
++    /// Only for a restore that did not unlock. A receipt we could not check is different from no receipt.
++    public static func verificationFailed(in results: [Entitlement], productID: String) -> Bool {
++        results.contains { $0.productID == productID && !$0.isVerified }
++    }
++
++    /// Only recheck a purchase that went missing in this same read. A confirmed refund stands.
++    public static func needsRecheck(first: [Entitlement], next: [Entitlement], revoked: Set<UInt64>, productID: String) -> Bool {
++        guard !next.contains(where: { $0.productID == productID }) else { return false }
++        return first.contains { item in
++            item.productID == productID && item.isVerified && !item.isRevoked && !(item.transactionID.map(revoked.contains) ?? false)
++        }
++    }
++
++    /// Playback never spends an album. A paid film spends no film slot either.
++    public static func requiredCounts(forFilm: Bool, purchase: PurchaseState) -> (albums: Bool, films: Bool) {
++        (!forFilm, purchase != .unlocked)
++    }
++
++    /// Only feedback is scoped to the most recent attempt. Verified transactions are still processed.
++    public static func mayReport(attempt: Int, current: Int) -> Bool {
++        attempt == current
++    }
++
+     /// What the unlock button shows (plugin review W7). Without a price from the App Store the
+     /// button cannot buy anything: it says "Preis wird geladen …" and cannot be tapped, instead
+     /// of "Freischalten" followed by "Der Kauf ist gerade nicht verfügbar" (App Review 2.1).
+diff --git a/Tests/AlbumistCoreTests/FreeAlbumSingleUndoTests.swift b/Tests/AlbumistCoreTests/FreeAlbumSingleUndoTests.swift
+index 6a3827533e71324a32106fced0711bc9e535dfcc..c019884488c2b22452a16ed2f3609eb5a6c3bd46 100644
+--- a/Tests/AlbumistCoreTests/FreeAlbumSingleUndoTests.swift
++++ b/Tests/AlbumistCoreTests/FreeAlbumSingleUndoTests.swift
+@@ -49,6 +49,24 @@ struct FreeAlbumSingleUndoTests {
+ 
+     let base = Base()
+ 
++    @Test func replayedRemovalAppliesToTheLateCopyAndSurvivesRelaunch() throws {
++        let saved = FreeAlbumLedger(legacyUsed: 8, albums: ["rom": ["make"], "wien": ["make"]])
++        var local = FreeAlbumLedger()
++        let plan = AlbumistID("remove")
++        let gone: Set<CollectionID> = ["rom"]
++        #expect(saved.used == 10)
++        let changed = local.letGo(of: gone, by: plan)
++        #expect(!changed)
++        let merged = local.merged(with: saved, pendingReleases: [plan: gone])
++        #expect(merged.used == 9)
++        #expect(merged.albums["wien"] == ["make"])
++        let reread = try JSONDecoder().decode(FreeAlbumLedger.self, from: JSONEncoder().encode(merged))
++        #expect(reread.merged(with: saved).used == 9)
++        local.record(plan: AlbumistID("again"), use: FreeAlbumUse(albums: ["rom"]))
++        let renewed = local.merged(with: saved, pendingReleases: [plan: gone])
++        #expect(renewed.albums["rom"] == ["again"])
++    }
++
+     @Test func theAlbumGivesItsPlaceBack() async throws {
+         let app = App(InMemoryPhotoLibrary(assets: base.allAssets))
+         let made = try await app.make([base.newAlbum("r", "Rom", ids("a", 0..<10)), base.newAlbum("w", "Wien", ids("a", 10..<20))])
+diff --git a/Tests/AlbumistCoreTests/PurchaseRulesTests.swift b/Tests/AlbumistCoreTests/PurchaseRulesTests.swift
+index 0e928e07e650c3f8ac8a8f5209365debfd8b710e..f5e0ef6ddfde6f97af3b586ccf785abe63e7913d 100644
+--- a/Tests/AlbumistCoreTests/PurchaseRulesTests.swift
++++ b/Tests/AlbumistCoreTests/PurchaseRulesTests.swift
+@@ -88,6 +88,49 @@ struct PurchaseRulesTests {
+         #expect(!PurchaseRules.canShowCounts(hasRead: false, albumsReady: true, filmsReady: true))
+     }
+ 
++    @Test func aReceiptThatCannotBeCheckedDoesNotMeanNoPurchase() {
++        let unverified = PurchaseRules.Entitlement(productID: unlock, isVerified: false)
++        let other = PurchaseRules.Entitlement(productID: "other", isVerified: false)
++        #expect(!PurchaseRules.isUnlocked(by: [unverified], productID: unlock))
++        #expect(PurchaseRules.verificationFailed(in: [unverified], productID: unlock))
++        #expect(!PurchaseRules.verificationFailed(in: [other], productID: unlock))
++        #expect(!PurchaseRules.verificationFailed(in: [], productID: unlock))
++    }
++
++    @Test func aMissingSecondListNeedsConfirmationUnlessThePurchaseWasRevoked() {
++        let first = [PurchaseRules.Entitlement(productID: unlock, transactionID: 7)]
++        let other = [PurchaseRules.Entitlement(productID: "different", transactionID: 1)]
++        func retry(_ old: [PurchaseRules.Entitlement], _ next: [PurchaseRules.Entitlement], _ revoked: Set<UInt64> = []) -> Bool {
++            PurchaseRules.needsRecheck(first: old, next: next, revoked: revoked, productID: unlock)
++        }
++        #expect(retry(first, []))
++        #expect(retry(first, other))
++        #expect(!retry(first, first))
++        #expect(!retry(first, [], [7]))
++        #expect(!retry([], []))
++        #expect(!retry(other, []))
++    }
++
++    @Test func aPaidFilmNeedsNeitherFreeCount() {
++        let paid = PurchaseRules.requiredCounts(forFilm: true, purchase: .unlocked)
++        #expect(!paid.albums && !paid.films)
++        for state in [PurchaseState.locked, .unknown] {
++            let film = PurchaseRules.requiredCounts(forFilm: true, purchase: state)
++            #expect(!film.albums && film.films)
++        }
++        let paidPlan = PurchaseRules.requiredCounts(forFilm: false, purchase: .unlocked)
++        #expect(paidPlan.albums && !paidPlan.films)
++    }
++
++    @Test func aLateCancellationCannotClearANewerRestoreResult() {
++        let restore = "restore failed"
++        var message: String? = restore
++        if PurchaseRules.mayReport(attempt: 1, current: 2) { message = nil }
++        if PurchaseRules.mayReport(attempt: 1, current: 2) { message = "offline" }
++        #expect(message == restore)
++        #expect(PurchaseRules.mayReport(attempt: 2, current: 2))
++    }
++
+     // MARK: Limit
+ 
+     @Test func exactlyAtTheLimitIsAllowedOneMoreIsNot() {
