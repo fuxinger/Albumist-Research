@@ -1,0 +1,47 @@
+diff --git a/a231r/programm/regeln/gartenbecken.py b/a231r/programm/regeln/gartenbecken.py
+index b25df3a..4bd2ec7 100644
+--- a/a231r/programm/regeln/gartenbecken.py
++++ b/a231r/programm/regeln/gartenbecken.py
+@@ -46,5 +46,5 @@ def aus_foto(o):
+     import feinbild
+     x0, y1 = feinbild.ecke(o)
+-    q = feinbild.holen(o, x0, y1)
++    q = feinbild.aufnahme(o, x0, y1)
+     if q is None:
+         return []
+diff --git a/a231r/programm/regeln/test_gartenbecken_bildquelle.py b/a231r/programm/regeln/test_gartenbecken_bildquelle.py
+new file mode 100644
+index 0000000..108b093
+--- /dev/null
++++ b/a231r/programm/regeln/test_gartenbecken_bildquelle.py
+@@ -0,0 +1,30 @@
++"""Ein fertig bearbeitetes Gebietsbild ist keine unabhängige Beckenbeobachtung."""
++import sys
++import tempfile
++from pathlib import Path
++from types import SimpleNamespace
++from unittest.mock import patch
++
++import numpy as np
++
++import gartenbecken
++
++
++def test_nur_rohaufnahme():
++    b = np.full((100, 100, 3), (75, 96, 67), np.uint8)
++    b[35:48, 40:61] = (120, 205, 215)
++    r = (b, np.ones(b.shape[:2], np.uint8), 'Probe')
++    with tempfile.TemporaryDirectory() as d:
++        o = SimpleNamespace(D=Path(d))
++        (o.D/'feinbild.npz').touch()
++        (o.D/'motiv.json').touch()
++        quelle = SimpleNamespace(ecke=lambda o: (0., 0.), G=.4,
++                                 holen=lambda *args: r, aufnahme=lambda *args: None)
++        with patch.dict(sys.modules, feinbild=quelle):
++            assert not gartenbecken.aus_foto(o), 'Bild aus dem Paket erzeugt ein Becken'
++            quelle.aufnahme = quelle.holen
++            assert len(gartenbecken.aus_foto(o)) == 1
++
++
++if __name__ == '__main__':
++    test_nur_rohaufnahme()
