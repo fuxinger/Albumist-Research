@@ -10,7 +10,8 @@ function seite({bit=0,probe=false,speicher={},fehler=false}={}){
  const sections=['intro','ladenetz','kino','frage','fertig'].map(id=>Object.assign(el(id),{id}));
  const quer={matches:false,addEventListener:(k,fn)=>events.drehen=fn};
  const on=(k,fn)=>events[k]=fn;
- const doc={hidden:false,getElementById:el,querySelectorAll:s=>s==='section'?sections:[radio],
+ const klassen=new Set(),classList={add:k=>klassen.add(k),remove:k=>klassen.delete(k),toggle:(k,an)=>an?klassen.add(k):klassen.delete(k)};
+ const doc={hidden:false,body:{classList},getElementById:el,querySelectorAll:s=>s==='section'?sections:[radio],
   querySelector:()=>radio,addEventListener:on,createElement(){return {
    paused:true,ended:false,videoWidth:180,playbackRate:1,
    set src(blob){this.url=blob;this.duration=blob.sek;this.played={length:1,start:()=>0,end:()=>blob.sek};
@@ -34,7 +35,7 @@ function seite({bit=0,probe=false,speicher={},fehler=false}={}){
   sessionStorage:{getItem:k=>speicher[k]??null,setItem:(k,v)=>speicher[k]=v},
   setTimeout:(fn,delay)=>{timer.set(++seq,{fn,delay});return seq},clearTimeout:n=>timer.delete(n),
   XMLHttpRequest:XHR});
- return {el,events,doc,quer,nav,radio,speicher,film:()=>video,warte:ms=>t+=ms,
+ return {el,events,doc,klassen,quer,nav,radio,speicher,film:()=>video,warte:ms=>t+=ms,
   async laden(){
    const p=el('laden').onclick();
    assert.deepEqual(requests,['film-x.mp4','film-y.mp4']);
@@ -62,11 +63,12 @@ function pruefen(text){
   assert(s.el('frage').hidden);
   for(const name of ['blur','visibilitychange','drehen']){
    s.warte(1000);s.doc.hidden=name==='visibilitychange';s.quer.matches=name==='drehen';
-   s.events[name]();assert(s.film().paused);s.warte(8000);
+   assert(s.klassen.has('kino')&&s.klassen.has('spielt')); // Im Vollbild sind Titel und Abbruch beim Abspielen weg, in der Pause da
+   s.events[name]();assert(s.film().paused);assert(!s.klassen.has('spielt'));s.warte(8000);
    s.doc.hidden=s.quer.matches=false;s.el('weiter').onclick();assert(!s.film().paused);
   }
-  s.warte(s.film().duration*1000-3000);s.film().ende();assert(s.el('frage').hidden);
-  s.el('weiter').onclick();s.ende();assert(!s.el('frage').hidden);
+  s.warte(s.film().duration*1000-3000);s.film().ende();assert(s.el('frage').hidden);assert(!s.klassen.has('spielt'));
+  s.el('weiter').onclick();s.ende();assert(!s.el('frage').hidden);assert(!s.klassen.has('kino'));
   const a=s.antwort(),d=pruefen(a);
   assert.deepEqual([d[0],d[2],d[3],d[4]],['T',bit?'YX':'XY',2,'So schön!']);
   let gesendet,kopie;
