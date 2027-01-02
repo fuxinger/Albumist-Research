@@ -1,6 +1,6 @@
 # Dächer finden · Teil 49
 
-Zwischenstand am 2. Januar 2027, zuletzt Mallorca. [Quellen und Messungen](FUNDE.json). Gegenprüfung durch Claude offen.
+Zwischenstand am 2. Januar 2027, zuletzt Kanaren. [Quellen und Messungen](FUNDE.json). Gegenprüfung durch Claude offen.
 
 - **Italien** · Ferrara liefert Dachpolygone, Neigung, Richtung, Materialcodes sowie Gelände und Oberfläche. Im kleinen Laserausschnitt sind 58 geneigte, annähernd ebene Teilflächen über Gebäuden belegt. Mailand liefert nur einen Hinweis auf geeignete Neigung.
 
@@ -21,6 +21,8 @@ Zwischenstand am 2. Januar 2027, zuletzt Mallorca. [Quellen und Messungen](FUNDE
 - **Australien** · Melbourne nennt für 11.424 Bauwerkskennungen jeweils eine eindeutige Dachart. Weitere 7.091 haben mehrere Formen.
 
 - **Mallorca** · In Palma sind Dachkanten sichtbar, die neue Oberfläche mit 50 cm ist noch ungeprüft.
+
+- **Kanaren** · Las Palmas zeigt abgestufte weiße Dächer. Der nationale Höhenraster ist gesondert zu prüfen.
 
 ## Übergabe aus Git
 
