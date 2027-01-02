@@ -1,0 +1,225 @@
+{
+  "basis": "7b1f1e649ce7a9556d9b84e8f991a83e5635a460",
+  "hoehen": "Meter",
+  "quer": "Absoluter Differenzfehler je vier Meter",
+  "ok": "Anteil mit Querfehler bis einschließlich 0,5 m",
+  "dauer": "Median von fünf warmen Aufrufen von richten in Sekunden. Nur Boden, ohne Straßendaten. Separate Prozesse je Stand.",
+  "messwerte": {
+    "vorher": {
+      "304_5603": {
+        "grundflaechen": 647,
+        "versuche": [
+          {
+            "g": 1.0,
+            "gemessen": true,
+            "sekunden": 0.0877,
+            "n": 1754,
+            "mae": 1.0474638938903809,
+            "p95": 10.06572265624996,
+            "ok": 0.22291904218928163
+          },
+          {
+            "g": 2.5,
+            "gemessen": true,
+            "sekunden": 0.0186,
+            "n": 1754,
+            "mae": 0.8928921222686768,
+            "p95": 5.010946655273434,
+            "ok": 0.2702394526795895
+          },
+          {
+            "g": 2.5,
+            "gemessen": false,
+            "sekunden": 0.017,
+            "n": 1754,
+            "mae": 0.8928921222686768,
+            "p95": 5.010946655273434,
+            "ok": 0.2702394526795895
+          }
+        ],
+        "bisherige_rss_spitze_kib": 388128
+      },
+      "370_5680": {
+        "grundflaechen": 3638,
+        "versuche": [
+          {
+            "g": 1.0,
+            "gemessen": true,
+            "sekunden": 0.3633,
+            "n": 9758,
+            "mae": 0.565747082233429,
+            "p95": 5.070124816894529,
+            "ok": 0.4493748718999795
+          },
+          {
+            "g": 2.5,
+            "gemessen": true,
+            "sekunden": 0.1413,
+            "n": 9758,
+            "mae": 0.49975311756134033,
+            "p95": 3.0482093811035136,
+            "ok": 0.5295142447222791
+          },
+          {
+            "g": 2.5,
+            "gemessen": false,
+            "sekunden": 0.0857,
+            "n": 9758,
+            "mae": 0.49975311756134033,
+            "p95": 3.0482093811035136,
+            "ok": 0.5295142447222791
+          }
+        ],
+        "bisherige_rss_spitze_kib": 446760
+      },
+      "431_5636": {
+        "grundflaechen": 2538,
+        "versuche": [
+          {
+            "g": 1.0,
+            "gemessen": true,
+            "sekunden": 0.2799,
+            "n": 10552,
+            "mae": 0.7753955125808716,
+            "p95": 6.862979125976559,
+            "ok": 0.32619408642911296
+          },
+          {
+            "g": 2.5,
+            "gemessen": true,
+            "sekunden": 0.0478,
+            "n": 10552,
+            "mae": 0.6705492734909058,
+            "p95": 3.977734374999998,
+            "ok": 0.3931008339651251
+          },
+          {
+            "g": 2.5,
+            "gemessen": false,
+            "sekunden": 0.0384,
+            "n": 10552,
+            "mae": 0.6705492734909058,
+            "p95": 3.977734374999998,
+            "ok": 0.3931008339651251
+          }
+        ],
+        "bisherige_rss_spitze_kib": 446760
+      },
+      "ort_mit_strassen": {
+        "haeuser": 1408,
+        "linien": 22,
+        "durchgaenge": 9,
+        "gesamt_s": 0.66288262,
+        "rss_kib": 323308
+      }
+    },
+    "nachher": {
+      "304_5603": {
+        "grundflaechen": 647,
+        "versuche": [
+          {
+            "g": 1.0,
+            "gemessen": true,
+            "sekunden": 0.0697,
+            "n": 1754,
+            "mae": 0.0,
+            "p95": 0.0,
+            "ok": 1.0
+          },
+          {
+            "g": 2.5,
+            "gemessen": true,
+            "sekunden": 0.017,
+            "n": 1754,
+            "mae": 0.13657915592193604,
+            "p95": 1.1490676879882797,
+            "ok": 0.8164196123147093
+          },
+          {
+            "g": 2.5,
+            "gemessen": false,
+            "sekunden": 0.0182,
+            "n": 1754,
+            "mae": 0.144156813621521,
+            "p95": 1.2265808105468747,
+            "ok": 0.7890535917901939
+          }
+        ],
+        "bisherige_rss_spitze_kib": 359068
+      },
+      "370_5680": {
+        "grundflaechen": 3638,
+        "versuche": [
+          {
+            "g": 1.0,
+            "gemessen": true,
+            "sekunden": 0.4425,
+            "n": 9758,
+            "mae": 0.0,
+            "p95": 0.0,
+            "ok": 1.0
+          },
+          {
+            "g": 2.5,
+            "gemessen": true,
+            "sekunden": 0.1041,
+            "n": 9758,
+            "mae": 0.08135956525802612,
+            "p95": 0.7015060424804687,
+            "ok": 0.9115597458495593
+          },
+          {
+            "g": 2.5,
+            "gemessen": false,
+            "sekunden": 0.1048,
+            "n": 9758,
+            "mae": 0.08881665766239166,
+            "p95": 0.8505867004394528,
+            "ok": 0.8843000614880099
+          }
+        ],
+        "bisherige_rss_spitze_kib": 400608
+      },
+      "431_5636": {
+        "grundflaechen": 2538,
+        "versuche": [
+          {
+            "g": 1.0,
+            "gemessen": true,
+            "sekunden": 0.2034,
+            "n": 10552,
+            "mae": 0.0,
+            "p95": 0.0,
+            "ok": 1.0
+          },
+          {
+            "g": 2.5,
+            "gemessen": true,
+            "sekunden": 0.0489,
+            "n": 10552,
+            "mae": 0.10742548108100891,
+            "p95": 1.089984130859374,
+            "ok": 0.839746019711903
+          },
+          {
+            "g": 2.5,
+            "gemessen": false,
+            "sekunden": 0.0447,
+            "n": 10552,
+            "mae": 0.11467079818248749,
+            "p95": 1.1234222412109371,
+            "ok": 0.8182335102350266
+          }
+        ],
+        "bisherige_rss_spitze_kib": 400608
+      },
+      "ort_mit_strassen": {
+        "haeuser": 1408,
+        "linien": 22,
+        "durchgaenge": 9,
+        "gesamt_s": 0.5922916,
+        "rss_kib": 325416
+      }
+    }
+  }
+}
