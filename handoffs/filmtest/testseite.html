@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="de"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zwei Reisefilme</title>
+<style>
+*{box-sizing:border-box}body{font:1.08rem/1.45 system-ui;background:#101b22;color:#eef6fa;margin:0 auto;padding:1rem;max-width:31rem}
+h1{font-size:1.5rem}button,input,textarea,a{display:block;width:100%;margin:.65rem 0;padding:.75rem;font:inherit;border:0;border-radius:.5rem}
+button,a{background:#b6efda;color:#052928;text-align:center}button:disabled{opacity:.55}
+video{display:block;width:100%;height:64vh;height:64dvh;object-fit:contain;background:#000;pointer-events:none}
+[hidden]{display:none!important}.leise{background:#263a46;color:white}label{display:block}
+input[type=radio]{display:inline;width:auto;transform:scale(1.3);margin:1rem}
+</style>
+<main>
+<section id="ein"><h1>Vorbereitung</h1>
+<label>X<input id="x" type="file" accept="video/*"></label>
+<label>Y<input id="y" type="file" accept="video/*"></label>
+<label>Los<input id="los" autocomplete="off" maxlength="8" autocapitalize="off"></label>
+<button id="bereit">Beide lokal laden</button><p id="meldung" role="status"></p></section>
+<section id="intro" hidden><h1>Zwei Reisefilme</h1>
+<p>Sie sehen zwei stumme Filme nacheinander. Danach wählen Sie einen. Uns interessiert Ihr eigener Geschmack. Die Teilnahme ist freiwillig.</p>
+<p>Die Wahl, Ihre freiwillige Erklärung, die Abspieldauer und Abbrüche werden lokal unter einer Losnummer erfasst. Keine persönlichen Angaben. Bitte bleiben Sie im Hochformat auf dieser Seite.</p>
+<button id="start">Film 1 starten</button></section>
+<section id="kino" hidden><div id="titel"></div><div id="bild"></div>
+<button id="weiter">Weiter</button></section>
+<section id="frage" hidden><h1>Welchen Film würden Sie lieber noch einmal sehen?</h1>
+<label><input name="wahl" type="radio" value="1">Film 1</label>
+<label><input name="wahl" type="radio" value="2">Film 2</label>
+<label>Warum? <small>Freiwillig, ein Satz ohne persönliche Angaben.</small>
+<textarea id="warum" autocomplete="off" maxlength="280" rows="3"></textarea></label>
+<button id="ab" disabled>Antwort abgeben</button></section>
+<button id="ende" hidden class="leise">Teilnahme abbrechen</button>
+<section id="fertig" hidden><h1 id="dank"></h1><p>Bitte geben Sie das Gerät zurück.</p>
+<a id="datei">Beleg lokal speichern</a><button class="leise" id="kopie">Beleg als Text anzeigen</button>
+<textarea id="text" readonly hidden rows="7"></textarea>
+<button id="neu">Nach Sicherung zum nächsten Los</button></section></main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+function zeige(id){
+ for(const s of document.querySelectorAll('section'))s.hidden=s.id!==id;
+ el('ende').hidden=['ein','fertig'].includes(id);window.scrollTo(0,0);
+}
+let filme={},daten=null,nr,v,seit,zeit,beleg,aktiv=false;
+function laden(id){
+ const film=document.createElement('video'); film.muted=true;film.playsInline=true;
+ film.disablePictureInPicture=true;film.disableRemotePlayback=true;
+ film.preload='auto';filme[id]=film;
+ return new Promise((ok,fail)=>{
+   const timer=setTimeout(()=>fail(Error('Laden dauert zu lange.')),30000);
+   film.oncanplay=()=>{clearTimeout(timer);ok()};
+   film.onerror=()=>{clearTimeout(timer);fail(Error('Format nicht abspielbar.'))};
+   film.src=URL.createObjectURL(el(id.toLowerCase()).files[0]);
+ });
+}
+el('bereit').onclick=async()=>{
+ const los=el('los').value.trim().toLowerCase();
+ if(!/^[a-f0-9]{8}$/.test(los)||!el('x').files.length||!el('y').files.length)
+  return el('meldung').textContent='Zwei Dateien und Los prüfen.';
+ el('bereit').disabled=true;el('meldung').textContent='Lädt …';
+ try{
+  for(const f of Object.values(filme))URL.revokeObjectURL(f.src);
+  await Promise.all(['X','Y'].map(laden));
+  daten={los,id:Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-'),
+    folge:parseInt(los,16)%2?'YX':'XY',filme:[],wahl:null,warum:''};
+  nr=0;aktiv=true;zeige('intro');
+ }catch(e){el('meldung').textContent=e.message}
+ el('bereit').disabled=false;
+};
+function messen(){if(seit!==null){zeit+=(performance.now()-seit)/1000;seit=null}}
+function schluss(wahl,grund){
+ if(!aktiv)return;
+ aktiv=false;if(v)v.pause();
+ daten.wahl=wahl;daten.warum=wahl?el('warum').value:'';daten.grund=grund;
+ el('dank').textContent=wahl?'Danke für Ihre Wahl.':'Abbruch erfasst.';
+ const zeile=JSON.stringify(daten)+'\n';
+ el('text').value=zeile;el('text').hidden=true;
+ beleg=URL.createObjectURL(new Blob([zeile],{type:'text/plain'}));
+ el('datei').href=beleg;el('datei').download='los-'+daten.id+'.txt';
+ zeige('fertig');
+}
+function spiel(){
+ const b=el('weiter');b.disabled=true;b.textContent='Lädt …';
+ v.play().catch(()=>{b.disabled=false;b.textContent='Erneut starten'});
+}
+function film(){
+ zeige('kino');v=filme[daten.folge[nr]];seit=null;zeit=0;
+ el('bild').replaceChildren(v);el('titel').textContent='Film '+(nr+1);
+ const btn=el('weiter');
+ btn.onclick=()=>v.paused?spiel():v.pause();
+ v.onplaying=()=>{if(seit===null)seit=performance.now();btn.textContent='Pause';btn.disabled=false};
+ v.onwaiting=messen;
+ v.onpause=()=>{messen();if(v.ended)return;btn.textContent='Fortsetzen';btn.disabled=false};
+ v.onseeking=v.onratechange=v.onerror=()=>schluss(null,'Wiedergabe gestört');
+ v.onended=()=>{
+  if(!aktiv)return;
+  messen();
+  const gesehen=v.played.length===1?v.played.end(0)-v.played.start(0):0;
+  if(!Number.isFinite(v.duration)||gesehen<v.duration-.25||zeit<v.duration-.25)
+    return schluss(null,'unvollständig');
+  daten.filme.push({dauer:v.duration,gesehen,zeit,ende:true});
+  if(++nr===2)zeige('frage');
+  else {btn.textContent='Film 2 starten';btn.disabled=false;btn.onclick=film}
+ };
+ spiel();
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&aktiv&&v&&!v.paused)v.pause()});
+el('start').onclick=film;
+document.querySelectorAll('[name=wahl]').forEach(r=>r.onchange=()=>el('ab').disabled=false);
+el('ab').onclick=()=>schluss(Number(document.querySelector('[name=wahl]:checked').value),'');
+el('ende').onclick=()=>schluss(null,'freiwillig');
+el('kopie').onclick=()=>el('text').hidden=false;
+el('neu').onclick=()=>{
+ URL.revokeObjectURL(beleg);el('text').value=el('los').value=el('warum').value=el('meldung').textContent='';
+ document.querySelectorAll('[name=wahl]').forEach(r=>r.checked=false);
+ el('ab').disabled=true;el('bild').replaceChildren();v=daten=null;zeige('ein');
+};
+</script></html>
