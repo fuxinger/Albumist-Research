@@ -1,6 +1,6 @@
 # Dächer finden · Teil 49
 
-Zwischenstand am 2. Januar 2027, zuletzt Kastilien. [Quellen und Messungen](FUNDE.json). Gegenprüfung durch Claude offen.
+Zwischenstand am 2. Januar 2027, zuletzt Indonesien. [Quellen und Messungen](FUNDE.json). Gegenprüfung durch Claude offen.
 
 - **Italien** · Ferrara liefert Dachpolygone, Neigung, Richtung, Materialcodes sowie Gelände und Oberfläche. Im kleinen Laserausschnitt sind 58 geneigte, annähernd ebene Teilflächen über Gebäuden belegt. Mailand liefert nur einen Hinweis auf geeignete Neigung.
 
@@ -27,6 +27,8 @@ Zwischenstand am 2. Januar 2027, zuletzt Kastilien. [Quellen und Messungen](FUND
 - **Galicien** · In Santiago ist der Innenhof im Farbbild zu erkennen.
 
 - **Kastilien** · In Burgos und Toledo sind Dachkonturen im Farbbild erkennbar.
+
+- **Indonesien** · Pangandaran ist eine hochaufgelöste LiDAR-Spur mit noch ungeprüften Punktdateien. In drei Farbproben auf Bali und Java sind Dächer sichtbar.
 
 ## Übergabe aus Git
 

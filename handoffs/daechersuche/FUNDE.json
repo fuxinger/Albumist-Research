@@ -1532,6 +1532,173 @@
       "bedingungen": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf"
     },
     {
+      "id": "ID-01",
+      "teil": "A",
+      "land": "Indonesien",
+      "anteil_reisetage_prozent": null,
+      "titel": "Drone LiDAR dataset of Pangandaran coastal tourism hotspots for tsunami and climate risk valuation and exposure mapping",
+      "ort": "Pangandaran, Westjava, West- und Oststrand mit Stadtbebauung",
+      "bbox": [
+        108.649214,
+        -7.705765,
+        108.665776,
+        -7.691772
+      ],
+      "flaeche_km2": 0.94,
+      "jahr": "2025-06-24",
+      "aufloesung": "Laut Autoren im Mittel ca. 865 Punkte/m², auf Dächern und Straßen oft 600–800 Punkte/m². Höhen-RMSE 0,138 m an acht unabhängigen Kontrollpunkten.",
+      "format": "LAS 1.4 in RAR-Archiven, WGS84 / UTM 49S, laut Artikel auch DSM und DTM",
+      "groesse": "18,9 GB laut indexierter Zenodo-Dateiliste. Beispiel pointclouds_4-4.rar mit 1,7 GB.",
+      "urheber": "Mega Laksmini Syamsuddin et al., DOI 10.5281/zenodo.17073404",
+      "url": "https://api.datacite.org/dois/10.5281/zenodo.17073404",
+      "lizenz_url": "https://api.datacite.org/dois/10.5281/zenodo.17073404",
+      "lizenz_original": "Creative Commons Attribution 4.0 International",
+      "rechte": "offen",
+      "konto": null,
+      "bitte": null,
+      "probe": "nicht geprüft",
+      "nutzen": "Aus dem Drohnenscan über Hotels und Restaurants lassen sich geneigte Dachflächen bestimmen und mit Geländehöhen vergleichen. Überlappungen der 260-m-Blöcke bereinigen.",
+      "grenze": "DOI-Datensatz beim Register DataCite und Fachartikel direkt geöffnet. Dateiliste nur über den Suchindex sichtbar. Zenodo selbst antwortete mit HTTP 403. Punktdichten und Gebäudeinhalt sind Angaben der Autoren. Kein Zugriff auf Punktdateien.",
+      "flaechenbezug": "ca. 94 ha laut Veröffentlichung, nur Teile des Rahmens",
+      "archiv": "https://zenodo.org/records/17073404",
+      "dokumentation": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12891782/pdf/"
+    },
+    {
+      "id": "ID-02",
+      "teil": "B1",
+      "land": "Indonesien",
+      "anteil_reisetage_prozent": null,
+      "titel": "Sanur_Tsunami_Risk_Reduction_BPBD_Bali",
+      "ort": "Sanur, Bali",
+      "bbox": [
+        115.246239,
+        -8.713867,
+        115.267195,
+        -8.665273
+      ],
+      "flaeche_km2": 12.4465,
+      "jahr": "2026-06-10",
+      "aufloesung": "0.04992 m/Pixel laut OAM. DJI Mini 4 Pro and Mini 5 Pro with DroneTM",
+      "format": "GeoTIFF EPSG:32750, 3 Kanäle uint8",
+      "groesse": "837535557 Byte",
+      "urheber": "BPBD laut OAM, Namensnennung auch „contributors of Open Imagery Network“",
+      "url": "https://api.openaerialmap.org/meta/6a6a4bbd7db1a530ba4f5bed",
+      "lizenz_url": "https://api.openaerialmap.org/meta/6a6a4bbd7db1a530ba4f5bed",
+      "lizenz_original": "CC-BY 4.0",
+      "rechte": "offen",
+      "konto": "nein, Metadaten und Bildausschnitt anonym gelesen",
+      "bitte": null,
+      "probe": "512 × 512 Pixel an Kachelindex (44, 104) der Originalauflösung, ab links oben von null gezählt. 574967 Byte einschließlich TIFF-Kopf. Rote Ziegelfläche mit fast waagerechtem First und angrenzendem grauen Dach.",
+      "nutzen": "Firstverläufe und Dachfarben an Wohnhäusern erfassen.",
+      "grenze": "Ein orthorektifiziertes Bild belegt keine Dachneigung. Gebiet überschneidet sich mit der Aufnahme von 2024.",
+      "flaechenbezug": "Näherung aus dem Rechteck der Metadaten, einschließlich möglicher Leerflächen",
+      "lizenz_ergaenzung": "https://openaerialmap.org/legal/",
+      "datei": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/6a6a470b7db1a530ba4f51ff/0/6a6a470b7db1a530ba4f5200.tif",
+      "kontrolle": "luftprobe.py FUNDE.json",
+      "messung": {
+        "x": 44,
+        "y": 104,
+        "probe_bytes": 574967,
+        "raster": [
+          45706,
+          107454
+        ],
+        "min": 0,
+        "max": 255,
+        "median": 119
+      }
+    },
+    {
+      "id": "ID-03",
+      "teil": "B1",
+      "land": "Indonesien",
+      "anteil_reisetage_prozent": null,
+      "titel": "Sanur, Denpasar Selatan, Denpasar, Bali",
+      "ort": "Sanur, Denpasar Selatan, Bali",
+      "bbox": [
+        115.250587,
+        -8.710726,
+        115.26837,
+        -8.678968
+      ],
+      "flaeche_km2": 6.9025,
+      "jahr": "2024-06-19",
+      "aufloesung": "0.07465 m/Pixel laut OAM. DJI Matrice 300 RTK",
+      "format": "GeoTIFF EPSG:3857, 3 Kanäle uint8",
+      "groesse": "220530736 Byte",
+      "urheber": "Saragis Multikencana laut OAM, Namensnennung auch „contributors of Open Imagery Network“",
+      "url": "https://api.openaerialmap.org/meta/6a45b563589838804da305bb",
+      "lizenz_url": "https://api.openaerialmap.org/meta/6a45b563589838804da305bb",
+      "lizenz_original": "CC-BY 4.0",
+      "rechte": "offen",
+      "konto": "nein, Metadaten und Bildausschnitt anonym gelesen",
+      "bitte": null,
+      "probe": "512 × 512 Pixel an Kachelindex (25, 46) der Originalauflösung, ab links oben von null gezählt. 561459 Byte einschließlich TIFF-Kopf. Oranger Dachkomplex mit mehreren Graten und Firsten, teilweise durch Bäume verdeckt.",
+      "nutzen": "Prüfbeispiel für Walmdächer und Anschlüsse an schmale Anbauten.",
+      "grenze": "Nur RGB. Bei Vergleich mit 2026 erst Lage, Blickwinkel und Umbauten prüfen.",
+      "flaechenbezug": "Näherung aus dem Rechteck der Metadaten, einschließlich möglicher Leerflächen",
+      "lizenz_ergaenzung": "https://openaerialmap.org/legal/",
+      "datei": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/6a45afb0589838804da30370/0/6a45afb0589838804da30371.tif",
+      "kontrolle": "luftprobe.py FUNDE.json",
+      "messung": {
+        "x": 25,
+        "y": 46,
+        "probe_bytes": 561459,
+        "raster": [
+          26520,
+          47911
+        ],
+        "min": 0,
+        "max": 255,
+        "median": 100
+      }
+    },
+    {
+      "id": "ID-04",
+      "teil": "B1",
+      "land": "Indonesien",
+      "anteil_reisetage_prozent": null,
+      "titel": "Cluster_Azalea",
+      "ort": "Cluster Azalea, südlich von Jakarta",
+      "bbox": [
+        106.825804,
+        -6.437262,
+        106.826871,
+        -6.435768
+      ],
+      "flaeche_km2": 0.0196,
+      "jahr": "2020-03-02",
+      "aufloesung": "0.01120 m/Pixel laut OAM. DJI Phantom 4 Pro +",
+      "format": "GeoTIFF EPSG:4326, 4 Kanäle uint8",
+      "groesse": "410319096 Byte",
+      "urheber": "Damar Fauzan Bayuhasta laut OAM, Namensnennung auch „contributors of Open Imagery Network“",
+      "url": "https://api.openaerialmap.org/meta/5e5f3070d5d2e900063dbaff",
+      "lizenz_url": "https://api.openaerialmap.org/meta/5e5f3070d5d2e900063dbaff",
+      "lizenz_original": "CC-BY 4.0",
+      "rechte": "offen",
+      "konto": "nein, Metadaten und Bildausschnitt anonym gelesen",
+      "bitte": null,
+      "probe": "512 × 512 Pixel an Kachelindex (7, 15) der Originalauflösung, ab links oben von null gezählt. 1079144 Byte einschließlich TIFF-Kopf. Reihen einzelner roter und verwitterter Dachziegel, angrenzende graue Wellplatten und Übergänge zwischen Belägen sichtbar. Die Mittelkachel zeigt nur Straße und Vegetation.",
+      "nutzen": "Material- und Texturprobe mit hoher Detailauflösung.",
+      "grenze": "Sehr kleiner Ausschnitt. Die 512-Pixel-Probe deckt nur ca. 5,7 m Seitenlänge ab und zeigt Teile mehrerer Dächer.",
+      "flaechenbezug": "Näherung aus dem Rechteck der Metadaten, einschließlich möglicher Leerflächen",
+      "lizenz_ergaenzung": "https://openaerialmap.org/legal/",
+      "datei": "https://oin-hotosm-temp.s3.amazonaws.com/5e5f2f8fd5d2e900063dbafd/0/5e5f2f8fd5d2e900063dbafe.tif",
+      "kontrolle": "luftprobe.py FUNDE.json",
+      "messung": {
+        "x": 7,
+        "y": 15,
+        "probe_bytes": 1079144,
+        "raster": [
+          10589,
+          14833
+        ],
+        "min": 0,
+        "max": 255,
+        "median": 123
+      }
+    },
+    {
       "id": "IT-07",
       "teil": "A",
       "land": "Italien",
@@ -2363,6 +2530,13 @@
       "gebiet": "Kastilien",
       "ergebnis_oder_luecke": [
         "Kastilien · Keine einzelne CNIG-Kachel zugänglich. Die nationale Lizenz bezieht sich nur auf das gelistete SCNE-Produkt, nicht auf den ITACyL-Server. Beide kastilischen Regionen getrennt betrachtet."
+      ]
+    },
+    {
+      "gebiet": "Indonesien",
+      "ergebnis_oder_luecke": [
+        "Unter „Pemodelan Bangunan LoD2“, „UAV LiDAR“ und „bangunan 3D“ in Jakarta, Semarang und Bandung Facharbeiten gefunden. Kein unmittelbar nutzbarer offener Datendownload der dortigen Stadtmodelle belegt.",
+        "In OAM für Java und Bali mit Rahmen 106,-9,116,-6 nach DSM und Zentimeterbildern gefiltert. Mehrere Mittelkacheln enthalten nur Straße, Gelände oder Bäume. Sanur 2024 und 2026 sind zwei zeitlich verschiedene Aufnahmen mit deutlicher Überlappung."
       ]
     }
   ],
