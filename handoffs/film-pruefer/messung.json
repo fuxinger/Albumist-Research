@@ -1,3114 +1,5426 @@
 {
-  "seed": 5402917,
-  "unveraendert": [
-    {
-      "id": "100",
-      "sekunden": 102.76936666666667,
-      "bilder": 3080,
-      "meldungen": 11,
-      "je_messung": {
-        "horizont": 2,
-        "doppel": 9
-      }
-    },
-    {
-      "id": "101",
-      "sekunden": 143.40033333333332,
-      "bilder": 4301,
-      "meldungen": 19,
-      "je_messung": {
-        "takt": 1,
-        "auftauchen": 1,
-        "detail": 1,
-        "doppel": 4,
-        "matsch": 5,
-        "lauf": 4,
-        "ruck": 1,
-        "horizont": 2
-      }
-    },
-    {
-      "id": "102",
-      "sekunden": 7.266333333333333,
-      "bilder": 218,
-      "meldungen": 4,
-      "je_messung": {
-        "matsch": 4
-      }
-    },
-    {
-      "id": "103",
-      "sekunden": 49.6,
-      "bilder": 1240,
-      "meldungen": 82,
-      "je_messung": {
-        "weiss": 2,
-        "detail": 16,
-        "auftauchen": 22,
-        "flimmern": 10,
-        "lauf": 9,
-        "ruck": 10,
-        "farbe": 9,
-        "loch": 1,
-        "horizont": 2,
-        "doppel": 1
-      }
-    },
-    {
-      "id": "104",
-      "sekunden": 67.60000000000001,
-      "bilder": 1690,
-      "meldungen": 50,
-      "je_messung": {
-        "detail": 17,
-        "auftauchen": 9,
-        "flimmern": 3,
-        "farbe": 6,
-        "ruck": 5,
-        "horizont": 3,
-        "lauf": 5,
-        "doppel": 2
-      }
-    },
-    {
-      "id": "105",
-      "sekunden": 47.24,
-      "bilder": 1181,
-      "meldungen": 31,
-      "je_messung": {
-        "horizont": 2,
-        "auftauchen": 5,
-        "detail": 7,
-        "flimmern": 4,
-        "farbe": 5,
-        "ruck": 4,
-        "weiss": 1,
-        "lauf": 2,
-        "doppel": 1
-      }
-    },
-    {
-      "id": "106",
-      "sekunden": 56.4,
-      "bilder": 1410,
-      "meldungen": 40,
-      "je_messung": {
-        "detail": 11,
-        "auftauchen": 10,
-        "flimmern": 1,
-        "farbe": 6,
-        "ruck": 6,
-        "weiss": 1,
-        "horizont": 2,
-        "lauf": 2,
-        "doppel": 1
-      }
-    }
-  ],
-  "faelle": [
-    {
-      "id": "100",
-      "klasse": 1,
-      "stufe": 0,
-      "versuch": 6,
-      "bild": 1184,
-      "sekunde": 39.506,
-      "alt": [
-        "doppel"
-      ],
-      "neu": [
-        "doppel"
-      ],
-      "treffer": false
-    },
-    {
-      "id": "100",
-      "klasse": 1,
-      "stufe": 1,
-      "versuch": 3,
-      "bild": 2791,
-      "sekunde": 93.126,
-      "alt": [],
-      "neu": [
-        "doppel"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "100",
-      "klasse": 1,
-      "stufe": 2,
-      "versuch": 0,
-      "bild": 713,
-      "sekunde": 23.79,
-      "alt": [],
-      "neu": [
-        "doppel"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "100",
-      "klasse": 1,
-      "stufe": 2,
-      "versuch": 7,
-      "bild": 491,
-      "sekunde": 16.383,
-      "alt": [],
-      "neu": [
-        "doppel"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "100",
-      "klasse": 2,
-      "stufe": 0,
-      "versuch": 5,
-      "bild": 2464,
-      "sekunde": 82.215,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "100",
-      "klasse": 2,
-      "stufe": 1,
-      "versuch": 2,
-      "bild": 534,
-      "sekunde": 17.818,
-      "alt": [],
-      "neu": [
-        "ruck"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "100",
-      "klasse": 2,
-      "stufe": 1,
-      "versuch": 9,
-      "bild": 105,
-      "sekunde": 3.504,
-      "alt": [],
-      "neu": [
-        "ruck"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "100",
-      "klasse": 2,
-      "stufe": 2,
-      "versuch": 6,
-      "bild": 1515,
-      "sekunde": 50.551,
-      "alt": [],
-      "neu": [
-        "ruck"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "100",
-      "klasse": 3,
-      "stufe": 0,
-      "versuch": 4,
-      "bild": 2444,
-      "sekunde": 81.548,
-      "alt": [],
-      "neu": [
-        "auftauchen"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "100",
-      "klasse": 3,
-      "stufe": 1,
-      "versuch": 1,
-      "bild": 1086,
-      "sekunde": 36.236,
-      "alt": [],
-      "neu": [
-        "auftauchen",
-        "detail"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "100",
-      "klasse": 3,
-      "stufe": 1,
-      "versuch": 8,
-      "bild": 676,
-      "sekunde": 22.556,
-      "alt": [],
-      "neu": [
-        "auftauchen",
-        "detail"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "100",
-      "klasse": 3,
-      "stufe": 2,
-      "versuch": 5,
-      "bild": 2413,
-      "sekunde": 80.514,
-      "alt": [],
-      "neu": [
-        "auftauchen",
-        "detail"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "100",
-      "klasse": 4,
-      "stufe": 0,
-      "versuch": 3,
-      "bild": 1939,
-      "sekunde": 64.698,
-      "alt": [],
-      "neu": [
-        "flimmern"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "100",
-      "klasse": 4,
-      "stufe": 1,
-      "versuch": 0,
-      "bild": 2836,
-      "sekunde": 94.628,
-      "alt": [],
-      "neu": [
-        "flimmern"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "100",
-      "klasse": 4,
-      "stufe": 1,
-      "versuch": 7,
-      "bild": 2138,
-      "sekunde": 71.338,
-      "alt": [],
-      "neu": [
-        "flimmern"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "100",
-      "klasse": 4,
-      "stufe": 2,
-      "versuch": 4,
-      "bild": 2929,
-      "sekunde": 97.731,
-      "alt": [],
-      "neu": [
-        "flimmern"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "100",
-      "klasse": 5,
-      "stufe": 0,
-      "versuch": 2,
-      "bild": 2026,
-      "sekunde": 67.601,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "100",
-      "klasse": 5,
-      "stufe": 0,
-      "versuch": 9,
-      "bild": 338,
-      "sekunde": 11.278,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "100",
-      "klasse": 5,
-      "stufe": 1,
-      "versuch": 6,
-      "bild": 438,
-      "sekunde": 14.615,
-      "alt": [],
-      "neu": [
-        "loch"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "100",
-      "klasse": 5,
-      "stufe": 2,
-      "versuch": 3,
-      "bild": 992,
-      "sekunde": 33.1,
-      "alt": [],
-      "neu": [
-        "loch"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "100",
-      "klasse": 6,
-      "stufe": 0,
-      "versuch": 1,
-      "bild": 400,
-      "sekunde": 13.347,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "100",
-      "klasse": 6,
-      "stufe": 0,
-      "versuch": 8,
-      "bild": 1169,
-      "sekunde": 39.006,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "100",
-      "klasse": 6,
-      "stufe": 1,
-      "versuch": 5,
-      "bild": 476,
-      "sekunde": 15.883,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "100",
-      "klasse": 6,
-      "stufe": 2,
-      "versuch": 2,
-      "bild": 2081,
-      "sekunde": 69.436,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "100",
-      "klasse": 6,
-      "stufe": 2,
-      "versuch": 9,
-      "bild": 83,
-      "sekunde": 2.769,
-      "alt": [],
-      "neu": [
-        "muster"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "100",
-      "klasse": 7,
-      "stufe": 0,
-      "versuch": 0,
-      "bild": 162,
-      "sekunde": 5.405,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "100",
-      "klasse": 7,
-      "stufe": 0,
-      "versuch": 7,
-      "bild": 2584,
-      "sekunde": 86.219,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "100",
-      "klasse": 7,
-      "stufe": 1,
-      "versuch": 4,
-      "bild": 2948,
-      "sekunde": 98.365,
-      "alt": [],
-      "neu": [
-        "farbe"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "100",
-      "klasse": 7,
-      "stufe": 2,
-      "versuch": 1,
-      "bild": 43,
-      "sekunde": 1.435,
-      "alt": [],
-      "neu": [
-        "farbe"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "100",
-      "klasse": 7,
-      "stufe": 2,
-      "versuch": 8,
-      "bild": 1886,
-      "sekunde": 62.93,
-      "alt": [],
-      "neu": [
-        "farbe"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "100",
-      "klasse": 8,
-      "stufe": 0,
-      "versuch": 6,
-      "bild": 355,
-      "sekunde": 11.845,
-      "alt": [],
-      "neu": [
-        "horizont"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "100",
-      "klasse": 8,
-      "stufe": 1,
-      "versuch": 3,
-      "bild": 698,
-      "sekunde": 23.29,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "100",
-      "klasse": 8,
-      "stufe": 2,
-      "versuch": 0,
-      "bild": 1068,
-      "sekunde": 35.636,
-      "alt": [],
-      "neu": [
-        "horizont"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "100",
-      "klasse": 8,
-      "stufe": 2,
-      "versuch": 7,
-      "bild": 2438,
-      "sekunde": 81.348,
-      "alt": [],
-      "neu": [
-        "horizont"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "101",
-      "klasse": 1,
-      "stufe": 0,
-      "versuch": 0,
-      "bild": 3070,
-      "sekunde": 102.367,
-      "alt": [],
-      "neu": [
-        "doppel"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "101",
-      "klasse": 1,
-      "stufe": 0,
-      "versuch": 7,
-      "bild": 3528,
-      "sekunde": 117.633,
-      "alt": [],
-      "neu": [
-        "doppel",
-        "lauf"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "101",
-      "klasse": 1,
-      "stufe": 1,
-      "versuch": 4,
-      "bild": 1451,
-      "sekunde": 48.4,
-      "alt": [],
-      "neu": [
-        "doppel"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "101",
-      "klasse": 1,
-      "stufe": 2,
-      "versuch": 1,
-      "bild": 2236,
-      "sekunde": 74.567,
-      "alt": [],
-      "neu": [
-        "doppel"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "101",
-      "klasse": 1,
-      "stufe": 2,
-      "versuch": 8,
-      "bild": 3467,
-      "sekunde": 115.6,
-      "alt": [],
-      "neu": [
-        "doppel",
-        "lauf"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "101",
-      "klasse": 2,
-      "stufe": 0,
-      "versuch": 6,
-      "bild": 3225,
-      "sekunde": 107.533,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "101",
-      "klasse": 2,
-      "stufe": 1,
-      "versuch": 3,
-      "bild": 1402,
-      "sekunde": 46.767,
-      "alt": [],
-      "neu": [
-        "ruck"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "101",
-      "klasse": 2,
-      "stufe": 2,
-      "versuch": 0,
-      "bild": 1893,
-      "sekunde": 63.133,
-      "alt": [],
-      "neu": [
-        "ruck"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "101",
-      "klasse": 2,
-      "stufe": 2,
-      "versuch": 7,
-      "bild": 233,
-      "sekunde": 7.8,
-      "alt": [],
-      "neu": [
-        "ruck"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "101",
-      "klasse": 3,
-      "stufe": 0,
-      "versuch": 5,
-      "bild": 2333,
-      "sekunde": 77.8,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "101",
-      "klasse": 3,
-      "stufe": 1,
-      "versuch": 2,
-      "bild": 3645,
-      "sekunde": 121.533,
-      "alt": [],
-      "neu": [
-        "auftauchen"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "101",
-      "klasse": 3,
-      "stufe": 1,
-      "versuch": 9,
-      "bild": 954,
-      "sekunde": 31.833,
-      "alt": [],
-      "neu": [
-        "auftauchen",
-        "detail"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "101",
-      "klasse": 3,
-      "stufe": 2,
-      "versuch": 6,
-      "bild": 2255,
-      "sekunde": 75.2,
-      "alt": [],
-      "neu": [
-        "auftauchen",
-        "detail"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "101",
-      "klasse": 4,
-      "stufe": 0,
-      "versuch": 4,
-      "bild": 1416,
-      "sekunde": 47.233,
-      "alt": [],
-      "neu": [
-        "flimmern"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "101",
-      "klasse": 4,
-      "stufe": 1,
-      "versuch": 1,
-      "bild": 3607,
-      "sekunde": 120.267,
-      "alt": [],
-      "neu": [
-        "flimmern"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "101",
-      "klasse": 4,
-      "stufe": 1,
-      "versuch": 8,
-      "bild": 3630,
-      "sekunde": 121.033,
-      "alt": [],
-      "neu": [
-        "flimmern"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "101",
-      "klasse": 4,
-      "stufe": 2,
-      "versuch": 5,
-      "bild": 833,
-      "sekunde": 27.8,
-      "alt": [],
-      "neu": [
-        "flimmern"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "101",
-      "klasse": 5,
-      "stufe": 0,
-      "versuch": 3,
-      "bild": 4085,
-      "sekunde": 136.2,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "101",
-      "klasse": 5,
-      "stufe": 1,
-      "versuch": 0,
-      "bild": 3956,
-      "sekunde": 131.9,
-      "alt": [],
-      "neu": [
-        "loch"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "101",
-      "klasse": 5,
-      "stufe": 1,
-      "versuch": 7,
-      "bild": 3639,
-      "sekunde": 121.333,
-      "alt": [],
-      "neu": [
-        "loch"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "101",
-      "klasse": 5,
-      "stufe": 2,
-      "versuch": 4,
-      "bild": 3790,
-      "sekunde": 126.367,
-      "alt": [],
-      "neu": [
-        "loch"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "101",
-      "klasse": 6,
-      "stufe": 0,
-      "versuch": 2,
-      "bild": 1657,
-      "sekunde": 55.267,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "101",
-      "klasse": 6,
-      "stufe": 0,
-      "versuch": 9,
-      "bild": 2472,
-      "sekunde": 82.433,
-      "alt": [],
-      "neu": [
-        "matsch"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "101",
-      "klasse": 6,
-      "stufe": 1,
-      "versuch": 6,
-      "bild": 3745,
-      "sekunde": 124.867,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "101",
-      "klasse": 6,
-      "stufe": 2,
-      "versuch": 3,
-      "bild": 2057,
-      "sekunde": 68.6,
-      "alt": [],
-      "neu": [
-        "muster"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "101",
-      "klasse": 7,
-      "stufe": 0,
-      "versuch": 1,
-      "bild": 2924,
-      "sekunde": 97.5,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "101",
-      "klasse": 7,
-      "stufe": 0,
-      "versuch": 8,
-      "bild": 845,
-      "sekunde": 28.2,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "101",
-      "klasse": 7,
-      "stufe": 1,
-      "versuch": 5,
-      "bild": 1072,
-      "sekunde": 35.767,
-      "alt": [],
-      "neu": [
-        "farbe"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "101",
-      "klasse": 7,
-      "stufe": 2,
-      "versuch": 2,
-      "bild": 1099,
-      "sekunde": 36.667,
-      "alt": [],
-      "neu": [
-        "farbe"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "101",
-      "klasse": 7,
-      "stufe": 2,
-      "versuch": 9,
-      "bild": 145,
-      "sekunde": 4.867,
-      "alt": [],
-      "neu": [
-        "farbe",
-        "weiss"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "101",
-      "klasse": 8,
-      "stufe": 0,
-      "versuch": 0,
-      "bild": 1391,
-      "sekunde": 46.4,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "101",
-      "klasse": 8,
-      "stufe": 0,
-      "versuch": 7,
-      "bild": 3938,
-      "sekunde": 131.3,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "101",
-      "klasse": 8,
-      "stufe": 1,
-      "versuch": 4,
-      "bild": 2659,
-      "sekunde": 88.667,
-      "alt": [],
-      "neu": [
-        "horizont"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "101",
-      "klasse": 8,
-      "stufe": 2,
-      "versuch": 1,
-      "bild": 3792,
-      "sekunde": 126.433,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "101",
-      "klasse": 8,
-      "stufe": 2,
-      "versuch": 8,
-      "bild": 241,
-      "sekunde": 8.067,
-      "alt": [],
-      "neu": [
-        "horizont"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "102",
-      "klasse": 1,
-      "stufe": 0,
-      "versuch": 1,
-      "bild": 72,
-      "sekunde": 2.4,
-      "alt": [],
-      "neu": [
-        "doppel"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "102",
-      "klasse": 1,
-      "stufe": 0,
-      "versuch": 8,
-      "bild": 36,
-      "sekunde": 1.2,
-      "alt": [],
-      "neu": [
-        "doppel",
-        "lauf"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "102",
-      "klasse": 1,
-      "stufe": 1,
-      "versuch": 5,
-      "bild": 182,
-      "sekunde": 6.067,
-      "alt": [],
-      "neu": [
-        "doppel"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "102",
-      "klasse": 1,
-      "stufe": 2,
-      "versuch": 2,
-      "bild": 144,
-      "sekunde": 4.8,
-      "alt": [],
-      "neu": [
-        "doppel"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "102",
-      "klasse": 1,
-      "stufe": 2,
-      "versuch": 9,
-      "bild": 127,
-      "sekunde": 4.233,
-      "alt": [],
-      "neu": [
-        "doppel"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "102",
-      "klasse": 2,
-      "stufe": 0,
-      "versuch": 0,
-      "bild": 113,
-      "sekunde": 3.767,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "102",
-      "klasse": 2,
-      "stufe": 0,
-      "versuch": 7,
-      "bild": 89,
-      "sekunde": 2.967,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "102",
-      "klasse": 2,
-      "stufe": 1,
-      "versuch": 4,
-      "bild": 147,
-      "sekunde": 4.9,
-      "alt": [],
-      "neu": [
-        "ruck"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "102",
-      "klasse": 2,
-      "stufe": 2,
-      "versuch": 1,
-      "bild": 25,
-      "sekunde": 0.833,
-      "alt": [],
-      "neu": [
-        "ruck"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "102",
-      "klasse": 2,
-      "stufe": 2,
-      "versuch": 8,
-      "bild": 102,
-      "sekunde": 3.4,
-      "alt": [],
-      "neu": [
-        "ruck"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "102",
-      "klasse": 3,
-      "stufe": 0,
-      "versuch": 6,
-      "bild": 123,
-      "sekunde": 4.1,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "102",
-      "klasse": 3,
-      "stufe": 1,
-      "versuch": 3,
-      "bild": 31,
-      "sekunde": 1.033,
-      "alt": [],
-      "neu": [
-        "auftauchen",
-        "detail"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "102",
-      "klasse": 3,
-      "stufe": 2,
-      "versuch": 0,
-      "bild": 184,
-      "sekunde": 6.133,
-      "alt": [],
-      "neu": [
-        "auftauchen"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "102",
-      "klasse": 3,
-      "stufe": 2,
-      "versuch": 7,
-      "bild": 121,
-      "sekunde": 4.033,
-      "alt": [],
-      "neu": [
-        "auftauchen",
-        "detail"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "102",
-      "klasse": 4,
-      "stufe": 0,
-      "versuch": 5,
-      "bild": 117,
-      "sekunde": 3.9,
-      "alt": [],
-      "neu": [
-        "flimmern"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "102",
-      "klasse": 4,
-      "stufe": 1,
-      "versuch": 2,
-      "bild": 164,
-      "sekunde": 5.467,
-      "alt": [],
-      "neu": [
-        "flimmern"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "102",
-      "klasse": 4,
-      "stufe": 1,
-      "versuch": 9,
-      "bild": 65,
-      "sekunde": 2.167,
-      "alt": [],
-      "neu": [
-        "flimmern"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "102",
-      "klasse": 4,
-      "stufe": 2,
-      "versuch": 6,
-      "bild": 116,
-      "sekunde": 3.867,
-      "alt": [],
-      "neu": [
-        "flimmern"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "102",
-      "klasse": 5,
-      "stufe": 0,
-      "versuch": 4,
-      "bild": 28,
-      "sekunde": 0.933,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "102",
-      "klasse": 5,
-      "stufe": 1,
-      "versuch": 1,
-      "bild": 59,
-      "sekunde": 1.967,
-      "alt": [],
-      "neu": [
-        "loch"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "102",
-      "klasse": 5,
-      "stufe": 1,
-      "versuch": 8,
-      "bild": 31,
-      "sekunde": 1.033,
-      "alt": [],
-      "neu": [
-        "loch"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "102",
-      "klasse": 5,
-      "stufe": 2,
-      "versuch": 5,
-      "bild": 162,
-      "sekunde": 5.4,
-      "alt": [],
-      "neu": [
-        "loch"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "102",
-      "klasse": 6,
-      "stufe": 0,
-      "versuch": 3,
-      "bild": 124,
-      "sekunde": 4.133,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "102",
-      "klasse": 6,
-      "stufe": 1,
-      "versuch": 0,
-      "bild": 120,
-      "sekunde": 4.0,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "102",
-      "klasse": 6,
-      "stufe": 1,
-      "versuch": 7,
-      "bild": 133,
-      "sekunde": 4.433,
-      "alt": [
-        "matsch"
-      ],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "102",
-      "klasse": 6,
-      "stufe": 2,
-      "versuch": 4,
-      "bild": 193,
-      "sekunde": 6.433,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "102",
-      "klasse": 7,
-      "stufe": 0,
-      "versuch": 2,
-      "bild": 116,
-      "sekunde": 3.867,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "102",
-      "klasse": 7,
-      "stufe": 0,
-      "versuch": 9,
-      "bild": 73,
-      "sekunde": 2.433,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "102",
-      "klasse": 7,
-      "stufe": 1,
-      "versuch": 6,
-      "bild": 163,
-      "sekunde": 5.433,
-      "alt": [],
-      "neu": [
-        "farbe"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "102",
-      "klasse": 7,
-      "stufe": 2,
-      "versuch": 3,
-      "bild": 175,
-      "sekunde": 5.833,
-      "alt": [],
-      "neu": [
-        "farbe",
-        "weiss"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "102",
-      "klasse": 8,
-      "stufe": 0,
-      "versuch": 1,
-      "bild": 22,
-      "sekunde": 0.733,
-      "alt": [],
-      "neu": [
-        "horizont"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "102",
-      "klasse": 8,
-      "stufe": 0,
-      "versuch": 8,
-      "bild": 96,
-      "sekunde": 3.2,
-      "alt": [],
-      "neu": [
-        "horizont"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "102",
-      "klasse": 8,
-      "stufe": 1,
-      "versuch": 5,
-      "bild": 81,
-      "sekunde": 2.7,
-      "alt": [],
-      "neu": [
-        "horizont"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "102",
-      "klasse": 8,
-      "stufe": 2,
-      "versuch": 2,
-      "bild": 82,
-      "sekunde": 2.733,
-      "alt": [],
-      "neu": [
-        "horizont"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "102",
-      "klasse": 8,
-      "stufe": 2,
-      "versuch": 9,
-      "bild": 57,
-      "sekunde": 1.9,
-      "alt": [],
-      "neu": [
-        "horizont"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "103",
-      "klasse": 1,
-      "stufe": 0,
-      "versuch": 2,
-      "bild": 607,
-      "sekunde": 24.28,
-      "alt": [],
-      "neu": [
-        "doppel"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "103",
-      "klasse": 1,
-      "stufe": 0,
-      "versuch": 9,
-      "bild": 780,
-      "sekunde": 31.2,
-      "alt": [],
-      "neu": [
-        "doppel"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "103",
-      "klasse": 1,
-      "stufe": 1,
-      "versuch": 6,
-      "bild": 693,
-      "sekunde": 27.72,
-      "alt": [],
-      "neu": [
-        "doppel"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "103",
-      "klasse": 1,
-      "stufe": 2,
-      "versuch": 3,
-      "bild": 754,
-      "sekunde": 30.16,
-      "alt": [],
-      "neu": [
-        "doppel"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "103",
-      "klasse": 2,
-      "stufe": 0,
-      "versuch": 1,
-      "bild": 326,
-      "sekunde": 13.04,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "103",
-      "klasse": 2,
-      "stufe": 0,
-      "versuch": 8,
-      "bild": 291,
-      "sekunde": 11.64,
-      "alt": [
-        "ruck"
-      ],
-      "neu": [
-        "ruck"
-      ],
-      "treffer": false
-    },
-    {
-      "id": "103",
-      "klasse": 2,
-      "stufe": 1,
-      "versuch": 5,
-      "bild": 613,
-      "sekunde": 24.52,
-      "alt": [],
-      "neu": [
-        "ruck"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "103",
-      "klasse": 2,
-      "stufe": 2,
-      "versuch": 2,
-      "bild": 833,
-      "sekunde": 33.32,
-      "alt": [],
-      "neu": [
-        "ruck"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "103",
-      "klasse": 2,
-      "stufe": 2,
-      "versuch": 9,
-      "bild": 441,
-      "sekunde": 17.64,
-      "alt": [],
-      "neu": [
-        "ruck"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "103",
-      "klasse": 3,
-      "stufe": 0,
-      "versuch": 0,
-      "bild": 798,
-      "sekunde": 31.92,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "103",
-      "klasse": 3,
-      "stufe": 0,
-      "versuch": 7,
-      "bild": 772,
-      "sekunde": 30.88,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "103",
-      "klasse": 3,
-      "stufe": 1,
-      "versuch": 4,
-      "bild": 216,
-      "sekunde": 8.64,
-      "alt": [],
-      "neu": [
-        "detail",
-        "auftauchen"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "103",
-      "klasse": 3,
-      "stufe": 2,
-      "versuch": 1,
-      "bild": 195,
-      "sekunde": 7.8,
-      "alt": [
-        "auftauchen"
-      ],
-      "neu": [
-        "auftauchen"
-      ],
-      "treffer": false
-    },
-    {
-      "id": "103",
-      "klasse": 3,
-      "stufe": 2,
-      "versuch": 8,
-      "bild": 117,
-      "sekunde": 4.68,
-      "alt": [],
-      "neu": [
-        "auftauchen",
-        "detail"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "103",
-      "klasse": 4,
-      "stufe": 0,
-      "versuch": 6,
-      "bild": 502,
-      "sekunde": 20.08,
-      "alt": [],
-      "neu": [
-        "flimmern"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "103",
-      "klasse": 4,
-      "stufe": 1,
-      "versuch": 3,
-      "bild": 339,
-      "sekunde": 13.56,
-      "alt": [],
-      "neu": [
-        "flimmern"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "103",
-      "klasse": 4,
-      "stufe": 2,
-      "versuch": 0,
-      "bild": 954,
-      "sekunde": 38.16,
-      "alt": [],
-      "neu": [
-        "flimmern"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "103",
-      "klasse": 4,
-      "stufe": 2,
-      "versuch": 7,
-      "bild": 606,
-      "sekunde": 24.24,
-      "alt": [],
-      "neu": [
-        "flimmern"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "103",
-      "klasse": 5,
-      "stufe": 0,
-      "versuch": 5,
-      "bild": 554,
-      "sekunde": 22.16,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "103",
-      "klasse": 5,
-      "stufe": 1,
-      "versuch": 2,
-      "bild": 254,
-      "sekunde": 10.16,
-      "alt": [],
-      "neu": [
-        "loch"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "103",
-      "klasse": 5,
-      "stufe": 1,
-      "versuch": 9,
-      "bild": 1041,
-      "sekunde": 41.64,
-      "alt": [],
-      "neu": [
-        "loch"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "103",
-      "klasse": 5,
-      "stufe": 2,
-      "versuch": 6,
-      "bild": 1183,
-      "sekunde": 47.32,
-      "alt": [],
-      "neu": [
-        "loch"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "103",
-      "klasse": 6,
-      "stufe": 0,
-      "versuch": 4,
-      "bild": 274,
-      "sekunde": 10.96,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "103",
-      "klasse": 6,
-      "stufe": 1,
-      "versuch": 1,
-      "bild": 275,
-      "sekunde": 11.0,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "103",
-      "klasse": 6,
-      "stufe": 1,
-      "versuch": 8,
-      "bild": 700,
-      "sekunde": 28.0,
-      "alt": [],
-      "neu": [
-        "matsch"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "103",
-      "klasse": 6,
-      "stufe": 2,
-      "versuch": 5,
-      "bild": 188,
-      "sekunde": 7.52,
-      "alt": [],
-      "neu": [
-        "muster"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "103",
-      "klasse": 7,
-      "stufe": 0,
-      "versuch": 3,
-      "bild": 87,
-      "sekunde": 3.48,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "103",
-      "klasse": 7,
-      "stufe": 1,
-      "versuch": 0,
-      "bild": 827,
-      "sekunde": 33.08,
-      "alt": [],
-      "neu": [
-        "farbe"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "103",
-      "klasse": 7,
-      "stufe": 1,
-      "versuch": 7,
-      "bild": 1206,
-      "sekunde": 48.24,
-      "alt": [],
-      "neu": [
-        "farbe",
-        "weiss"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "103",
-      "klasse": 7,
-      "stufe": 2,
-      "versuch": 4,
-      "bild": 502,
-      "sekunde": 20.08,
-      "alt": [],
-      "neu": [
-        "farbe"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "103",
-      "klasse": 8,
-      "stufe": 0,
-      "versuch": 2,
-      "bild": 977,
-      "sekunde": 39.08,
-      "alt": [],
-      "neu": [
-        "horizont"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "103",
-      "klasse": 8,
-      "stufe": 0,
-      "versuch": 9,
-      "bild": 28,
-      "sekunde": 1.12,
-      "alt": [],
-      "neu": [
-        "horizont"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "103",
-      "klasse": 8,
-      "stufe": 1,
-      "versuch": 6,
-      "bild": 717,
-      "sekunde": 28.68,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "103",
-      "klasse": 8,
-      "stufe": 2,
-      "versuch": 3,
-      "bild": 884,
-      "sekunde": 35.36,
-      "alt": [],
-      "neu": [
-        "horizont"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "104",
-      "klasse": 1,
-      "stufe": 0,
-      "versuch": 3,
-      "bild": 370,
-      "sekunde": 14.8,
-      "alt": [],
-      "neu": [
-        "doppel"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "104",
-      "klasse": 1,
-      "stufe": 1,
-      "versuch": 0,
-      "bild": 970,
-      "sekunde": 38.8,
-      "alt": [],
-      "neu": [
-        "doppel"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "104",
-      "klasse": 1,
-      "stufe": 1,
-      "versuch": 7,
-      "bild": 831,
-      "sekunde": 33.24,
-      "alt": [],
-      "neu": [
-        "doppel"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "104",
-      "klasse": 1,
-      "stufe": 2,
-      "versuch": 4,
-      "bild": 782,
-      "sekunde": 31.28,
-      "alt": [],
-      "neu": [
-        "doppel"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "104",
-      "klasse": 2,
-      "stufe": 0,
-      "versuch": 2,
-      "bild": 1582,
-      "sekunde": 63.28,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "104",
-      "klasse": 2,
-      "stufe": 0,
-      "versuch": 9,
-      "bild": 1286,
-      "sekunde": 51.44,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "104",
-      "klasse": 2,
-      "stufe": 1,
-      "versuch": 6,
-      "bild": 429,
-      "sekunde": 17.16,
-      "alt": [],
-      "neu": [
-        "ruck"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "104",
-      "klasse": 2,
-      "stufe": 2,
-      "versuch": 3,
-      "bild": 230,
-      "sekunde": 9.2,
-      "alt": [
-        "ruck"
-      ],
-      "neu": [
-        "ruck"
-      ],
-      "treffer": false
-    },
-    {
-      "id": "104",
-      "klasse": 3,
-      "stufe": 0,
-      "versuch": 1,
-      "bild": 493,
-      "sekunde": 19.72,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "104",
-      "klasse": 3,
-      "stufe": 0,
-      "versuch": 8,
-      "bild": 502,
-      "sekunde": 20.08,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "104",
-      "klasse": 3,
-      "stufe": 1,
-      "versuch": 5,
-      "bild": 1227,
-      "sekunde": 49.08,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "104",
-      "klasse": 3,
-      "stufe": 2,
-      "versuch": 2,
-      "bild": 284,
-      "sekunde": 11.36,
-      "alt": [],
-      "neu": [
-        "auftauchen"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "104",
-      "klasse": 3,
-      "stufe": 2,
-      "versuch": 9,
-      "bild": 498,
-      "sekunde": 19.92,
-      "alt": [],
-      "neu": [
-        "auftauchen",
-        "detail"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "104",
-      "klasse": 4,
-      "stufe": 0,
-      "versuch": 0,
-      "bild": 871,
-      "sekunde": 34.84,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "104",
-      "klasse": 4,
-      "stufe": 0,
-      "versuch": 7,
-      "bild": 1431,
-      "sekunde": 57.24,
-      "alt": [],
-      "neu": [
-        "flimmern"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "104",
-      "klasse": 4,
-      "stufe": 1,
-      "versuch": 4,
-      "bild": 976,
-      "sekunde": 39.04,
-      "alt": [],
-      "neu": [
-        "flimmern"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "104",
-      "klasse": 4,
-      "stufe": 2,
-      "versuch": 1,
-      "bild": 63,
-      "sekunde": 2.52,
-      "alt": [],
-      "neu": [
-        "flimmern"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "104",
-      "klasse": 4,
-      "stufe": 2,
-      "versuch": 8,
-      "bild": 495,
-      "sekunde": 19.8,
-      "alt": [],
-      "neu": [
-        "flimmern"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "104",
-      "klasse": 5,
-      "stufe": 0,
-      "versuch": 6,
-      "bild": 1340,
-      "sekunde": 53.6,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "104",
-      "klasse": 5,
-      "stufe": 1,
-      "versuch": 3,
-      "bild": 1277,
-      "sekunde": 51.08,
-      "alt": [],
-      "neu": [
-        "loch"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "104",
-      "klasse": 5,
-      "stufe": 2,
-      "versuch": 0,
-      "bild": 31,
-      "sekunde": 1.24,
-      "alt": [],
-      "neu": [
-        "loch"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "104",
-      "klasse": 5,
-      "stufe": 2,
-      "versuch": 7,
-      "bild": 1528,
-      "sekunde": 61.12,
-      "alt": [],
-      "neu": [
-        "loch"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "104",
-      "klasse": 6,
-      "stufe": 0,
-      "versuch": 5,
-      "bild": 1180,
-      "sekunde": 47.2,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "104",
-      "klasse": 6,
-      "stufe": 1,
-      "versuch": 2,
-      "bild": 1428,
-      "sekunde": 57.12,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "104",
-      "klasse": 6,
-      "stufe": 1,
-      "versuch": 9,
-      "bild": 1477,
-      "sekunde": 59.08,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "104",
-      "klasse": 6,
-      "stufe": 2,
-      "versuch": 6,
-      "bild": 901,
-      "sekunde": 36.04,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "104",
-      "klasse": 7,
-      "stufe": 0,
-      "versuch": 4,
-      "bild": 1669,
-      "sekunde": 66.76,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "104",
-      "klasse": 7,
-      "stufe": 1,
-      "versuch": 1,
-      "bild": 1041,
-      "sekunde": 41.64,
-      "alt": [
-        "farbe"
-      ],
-      "neu": [
-        "farbe"
-      ],
-      "treffer": false
-    },
-    {
-      "id": "104",
-      "klasse": 7,
-      "stufe": 1,
-      "versuch": 8,
-      "bild": 753,
-      "sekunde": 30.12,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "104",
-      "klasse": 7,
-      "stufe": 2,
-      "versuch": 5,
-      "bild": 455,
-      "sekunde": 18.2,
-      "alt": [],
-      "neu": [
-        "farbe"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "104",
-      "klasse": 8,
-      "stufe": 0,
-      "versuch": 3,
-      "bild": 1401,
-      "sekunde": 56.04,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "104",
-      "klasse": 8,
-      "stufe": 1,
-      "versuch": 0,
-      "bild": 1144,
-      "sekunde": 45.76,
-      "alt": [],
-      "neu": [
-        "horizont"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "104",
-      "klasse": 8,
-      "stufe": 1,
-      "versuch": 7,
-      "bild": 701,
-      "sekunde": 28.04,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "104",
-      "klasse": 8,
-      "stufe": 2,
-      "versuch": 4,
-      "bild": 35,
-      "sekunde": 1.4,
-      "alt": [],
-      "neu": [
-        "horizont"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "105",
-      "klasse": 1,
-      "stufe": 0,
-      "versuch": 4,
-      "bild": 998,
-      "sekunde": 39.92,
-      "alt": [],
-      "neu": [
-        "doppel"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "105",
-      "klasse": 1,
-      "stufe": 1,
-      "versuch": 1,
-      "bild": 773,
-      "sekunde": 30.92,
-      "alt": [],
-      "neu": [
-        "doppel"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "105",
-      "klasse": 1,
-      "stufe": 1,
-      "versuch": 8,
-      "bild": 808,
-      "sekunde": 32.32,
-      "alt": [],
-      "neu": [
-        "doppel"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "105",
-      "klasse": 1,
-      "stufe": 2,
-      "versuch": 5,
-      "bild": 749,
-      "sekunde": 29.96,
-      "alt": [],
-      "neu": [
-        "doppel",
-        "lauf"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "105",
-      "klasse": 2,
-      "stufe": 0,
-      "versuch": 3,
-      "bild": 62,
-      "sekunde": 2.48,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "105",
-      "klasse": 2,
-      "stufe": 1,
-      "versuch": 0,
-      "bild": 1033,
-      "sekunde": 41.32,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "105",
-      "klasse": 2,
-      "stufe": 1,
-      "versuch": 7,
-      "bild": 51,
-      "sekunde": 2.04,
-      "alt": [],
-      "neu": [
-        "ruck"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "105",
-      "klasse": 2,
-      "stufe": 2,
-      "versuch": 4,
-      "bild": 629,
-      "sekunde": 25.16,
-      "alt": [],
-      "neu": [
-        "ruck"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "105",
-      "klasse": 3,
-      "stufe": 0,
-      "versuch": 2,
-      "bild": 613,
-      "sekunde": 24.52,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "105",
-      "klasse": 3,
-      "stufe": 0,
-      "versuch": 9,
-      "bild": 1120,
-      "sekunde": 44.8,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "105",
-      "klasse": 3,
-      "stufe": 1,
-      "versuch": 6,
-      "bild": 90,
-      "sekunde": 3.6,
-      "alt": [],
-      "neu": [
-        "detail"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "105",
-      "klasse": 3,
-      "stufe": 2,
-      "versuch": 3,
-      "bild": 880,
-      "sekunde": 35.2,
-      "alt": [],
-      "neu": [
-        "auftauchen",
-        "detail"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "105",
-      "klasse": 4,
-      "stufe": 0,
-      "versuch": 1,
-      "bild": 398,
-      "sekunde": 15.92,
-      "alt": [],
-      "neu": [
-        "flimmern"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "105",
-      "klasse": 4,
-      "stufe": 0,
-      "versuch": 8,
-      "bild": 118,
-      "sekunde": 4.72,
-      "alt": [],
-      "neu": [
-        "flimmern"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "105",
-      "klasse": 4,
-      "stufe": 1,
-      "versuch": 5,
-      "bild": 392,
-      "sekunde": 15.68,
-      "alt": [],
-      "neu": [
-        "flimmern"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "105",
-      "klasse": 4,
-      "stufe": 2,
-      "versuch": 2,
-      "bild": 298,
-      "sekunde": 11.92,
-      "alt": [],
-      "neu": [
-        "flimmern"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "105",
-      "klasse": 4,
-      "stufe": 2,
-      "versuch": 9,
-      "bild": 267,
-      "sekunde": 10.68,
-      "alt": [],
-      "neu": [
-        "flimmern"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "105",
-      "klasse": 5,
-      "stufe": 0,
-      "versuch": 0,
-      "bild": 1111,
-      "sekunde": 44.44,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "105",
-      "klasse": 5,
-      "stufe": 0,
-      "versuch": 7,
-      "bild": 1071,
-      "sekunde": 42.84,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "105",
-      "klasse": 5,
-      "stufe": 1,
-      "versuch": 4,
-      "bild": 94,
-      "sekunde": 3.76,
-      "alt": [],
-      "neu": [
-        "loch"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "105",
-      "klasse": 5,
-      "stufe": 2,
-      "versuch": 1,
-      "bild": 479,
-      "sekunde": 19.16,
-      "alt": [],
-      "neu": [
-        "loch"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "105",
-      "klasse": 5,
-      "stufe": 2,
-      "versuch": 8,
-      "bild": 110,
-      "sekunde": 4.4,
-      "alt": [],
-      "neu": [
-        "loch"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "105",
-      "klasse": 6,
-      "stufe": 0,
-      "versuch": 6,
-      "bild": 961,
-      "sekunde": 38.44,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "105",
-      "klasse": 6,
-      "stufe": 1,
-      "versuch": 3,
-      "bild": 773,
-      "sekunde": 30.92,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "105",
-      "klasse": 6,
-      "stufe": 2,
-      "versuch": 0,
-      "bild": 171,
-      "sekunde": 6.84,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "105",
-      "klasse": 6,
-      "stufe": 2,
-      "versuch": 7,
-      "bild": 349,
-      "sekunde": 13.96,
-      "alt": [],
-      "neu": [
-        "muster"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "105",
-      "klasse": 7,
-      "stufe": 0,
-      "versuch": 5,
-      "bild": 304,
-      "sekunde": 12.16,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "105",
-      "klasse": 7,
-      "stufe": 1,
-      "versuch": 2,
-      "bild": 806,
-      "sekunde": 32.24,
-      "alt": [],
-      "neu": [
-        "farbe"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "105",
-      "klasse": 7,
-      "stufe": 1,
-      "versuch": 9,
-      "bild": 381,
-      "sekunde": 15.24,
-      "alt": [],
-      "neu": [
-        "farbe",
-        "weiss"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "105",
-      "klasse": 7,
-      "stufe": 2,
-      "versuch": 6,
-      "bild": 868,
-      "sekunde": 34.72,
-      "alt": [],
-      "neu": [
-        "farbe"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "105",
-      "klasse": 8,
-      "stufe": 0,
-      "versuch": 4,
-      "bild": 332,
-      "sekunde": 13.28,
-      "alt": [],
-      "neu": [
-        "horizont"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "105",
-      "klasse": 8,
-      "stufe": 1,
-      "versuch": 1,
-      "bild": 412,
-      "sekunde": 16.48,
-      "alt": [],
-      "neu": [
-        "horizont"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "105",
-      "klasse": 8,
-      "stufe": 1,
-      "versuch": 8,
-      "bild": 121,
-      "sekunde": 4.84,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "105",
-      "klasse": 8,
-      "stufe": 2,
-      "versuch": 5,
-      "bild": 447,
-      "sekunde": 17.88,
-      "alt": [],
-      "neu": [
-        "horizont"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "106",
-      "klasse": 1,
-      "stufe": 0,
-      "versuch": 5,
-      "bild": 1149,
-      "sekunde": 45.96,
-      "alt": [],
-      "neu": [
-        "doppel"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "106",
-      "klasse": 1,
-      "stufe": 1,
-      "versuch": 2,
-      "bild": 255,
-      "sekunde": 10.2,
-      "alt": [],
-      "neu": [
-        "doppel"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "106",
-      "klasse": 1,
-      "stufe": 1,
-      "versuch": 9,
-      "bild": 664,
-      "sekunde": 26.56,
-      "alt": [
-        "lauf"
-      ],
-      "neu": [
-        "doppel",
-        "lauf"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "106",
-      "klasse": 1,
-      "stufe": 2,
-      "versuch": 6,
-      "bild": 387,
-      "sekunde": 15.48,
-      "alt": [],
-      "neu": [
-        "doppel"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "106",
-      "klasse": 2,
-      "stufe": 0,
-      "versuch": 4,
-      "bild": 931,
-      "sekunde": 37.24,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "106",
-      "klasse": 2,
-      "stufe": 1,
-      "versuch": 1,
-      "bild": 1106,
-      "sekunde": 44.24,
-      "alt": [],
-      "neu": [
-        "ruck"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "106",
-      "klasse": 2,
-      "stufe": 1,
-      "versuch": 8,
-      "bild": 617,
-      "sekunde": 24.68,
-      "alt": [],
-      "neu": [
-        "ruck"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "106",
-      "klasse": 2,
-      "stufe": 2,
-      "versuch": 5,
-      "bild": 1264,
-      "sekunde": 50.56,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "106",
-      "klasse": 3,
-      "stufe": 0,
-      "versuch": 3,
-      "bild": 658,
-      "sekunde": 26.32,
-      "alt": [
-        "detail"
-      ],
-      "neu": [
-        "detail"
-      ],
-      "treffer": false
-    },
-    {
-      "id": "106",
-      "klasse": 3,
-      "stufe": 1,
-      "versuch": 0,
-      "bild": 1023,
-      "sekunde": 40.92,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "106",
-      "klasse": 3,
-      "stufe": 1,
-      "versuch": 7,
-      "bild": 604,
-      "sekunde": 24.16,
-      "alt": [],
-      "neu": [
-        "auftauchen"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "106",
-      "klasse": 3,
-      "stufe": 2,
-      "versuch": 4,
-      "bild": 328,
-      "sekunde": 13.12,
-      "alt": [],
-      "neu": [
-        "auftauchen",
-        "detail"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "106",
-      "klasse": 4,
-      "stufe": 0,
-      "versuch": 2,
-      "bild": 1301,
-      "sekunde": 52.04,
-      "alt": [],
-      "neu": [
-        "flimmern"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "106",
-      "klasse": 4,
-      "stufe": 0,
-      "versuch": 9,
-      "bild": 251,
-      "sekunde": 10.04,
-      "alt": [],
-      "neu": [
-        "flimmern"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "106",
-      "klasse": 4,
-      "stufe": 1,
-      "versuch": 6,
-      "bild": 229,
-      "sekunde": 9.16,
-      "alt": [],
-      "neu": [
-        "flimmern"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "106",
-      "klasse": 4,
-      "stufe": 2,
-      "versuch": 3,
-      "bild": 542,
-      "sekunde": 21.68,
-      "alt": [],
-      "neu": [
-        "flimmern"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "106",
-      "klasse": 5,
-      "stufe": 0,
-      "versuch": 1,
-      "bild": 364,
-      "sekunde": 14.56,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "106",
-      "klasse": 5,
-      "stufe": 0,
-      "versuch": 8,
-      "bild": 1095,
-      "sekunde": 43.8,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "106",
-      "klasse": 5,
-      "stufe": 1,
-      "versuch": 5,
-      "bild": 61,
-      "sekunde": 2.44,
-      "alt": [],
-      "neu": [
-        "loch"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "106",
-      "klasse": 5,
-      "stufe": 2,
-      "versuch": 2,
-      "bild": 1034,
-      "sekunde": 41.36,
-      "alt": [],
-      "neu": [
-        "loch"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "106",
-      "klasse": 5,
-      "stufe": 2,
-      "versuch": 9,
-      "bild": 731,
-      "sekunde": 29.24,
-      "alt": [],
-      "neu": [
-        "loch"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "106",
-      "klasse": 6,
-      "stufe": 0,
-      "versuch": 0,
-      "bild": 75,
-      "sekunde": 3.0,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "106",
-      "klasse": 6,
-      "stufe": 0,
-      "versuch": 7,
-      "bild": 271,
-      "sekunde": 10.84,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "106",
-      "klasse": 6,
-      "stufe": 1,
-      "versuch": 4,
-      "bild": 804,
-      "sekunde": 32.16,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "106",
-      "klasse": 6,
-      "stufe": 2,
-      "versuch": 1,
-      "bild": 1002,
-      "sekunde": 40.08,
-      "alt": [],
-      "neu": [
-        "muster"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "106",
-      "klasse": 6,
-      "stufe": 2,
-      "versuch": 8,
-      "bild": 568,
-      "sekunde": 22.72,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "106",
-      "klasse": 7,
-      "stufe": 0,
-      "versuch": 6,
-      "bild": 1046,
-      "sekunde": 41.84,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "106",
-      "klasse": 7,
-      "stufe": 1,
-      "versuch": 3,
-      "bild": 757,
-      "sekunde": 30.28,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "106",
-      "klasse": 7,
-      "stufe": 2,
-      "versuch": 0,
-      "bild": 662,
-      "sekunde": 26.48,
-      "alt": [],
-      "neu": [
-        "farbe"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "106",
-      "klasse": 7,
-      "stufe": 2,
-      "versuch": 7,
-      "bild": 105,
-      "sekunde": 4.2,
-      "alt": [],
-      "neu": [
-        "farbe",
-        "weiss"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "106",
-      "klasse": 8,
-      "stufe": 0,
-      "versuch": 5,
-      "bild": 23,
-      "sekunde": 0.92,
-      "alt": [],
-      "neu": [
-        "horizont"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "106",
-      "klasse": 8,
-      "stufe": 1,
-      "versuch": 2,
-      "bild": 1071,
-      "sekunde": 42.84,
-      "alt": [],
-      "neu": [
-        "horizont"
-      ],
-      "treffer": true
-    },
-    {
-      "id": "106",
-      "klasse": 8,
-      "stufe": 1,
-      "versuch": 9,
-      "bild": 859,
-      "sekunde": 34.36,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    },
-    {
-      "id": "106",
-      "klasse": 8,
-      "stufe": 2,
-      "versuch": 6,
-      "bild": 610,
-      "sekunde": 24.4,
-      "alt": [],
-      "neu": [],
-      "treffer": false
-    }
-  ]
+ "seed": 54079231,
+ "unveraendert": [
+  {
+   "id": "201",
+   "sekunden": 71.36,
+   "bilder": 1784,
+   "wechsel": {
+    "Blende": 6,
+    "Schnitt": 6
+   },
+   "hinweise": [
+    [
+     3,
+     "detail",
+     1.2695198059082031,
+     0.24
+    ],
+    [
+     3,
+     "auftauchen",
+     1.1635833467755998,
+     4.2
+    ],
+    [
+     3,
+     "detail",
+     1.2303693559434679,
+     4.2
+    ],
+    [
+     1,
+     "lauf",
+     3.32709534164139,
+     4.2
+    ],
+    [
+     3,
+     "auftauchen",
+     2.1160618918282643,
+     7.28
+    ],
+    [
+     8,
+     "horizont",
+     2.7866666666666666,
+     34.28
+    ],
+    [
+     3,
+     "auftauchen",
+     1.2009427206856864,
+     49.6
+    ],
+    [
+     2,
+     "ruck",
+     1.159030551973142,
+     49.6
+    ],
+    [
+     3,
+     "auftauchen",
+     2.3298342568533763,
+     53.84
+    ],
+    [
+     3,
+     "auftauchen",
+     1.497572353907994,
+     54.08
+    ],
+    [
+     3,
+     "auftauchen",
+     1.103966440473284,
+     54.64
+    ],
+    [
+     3,
+     "auftauchen",
+     1.3431203024727958,
+     54.76
+    ],
+    [
+     3,
+     "auftauchen",
+     1.3790179661342077,
+     55.52
+    ],
+    [
+     7,
+     "farbe",
+     1.5376844976164288,
+     64.92
+    ],
+    [
+     3,
+     "auftauchen",
+     1.1009738104684013,
+     64.96
+    ],
+    [
+     6,
+     "muster",
+     1.162524140158365,
+     65.2
+    ],
+    [
+     6,
+     "matsch",
+     1.4120435392534412,
+     66.08
+    ],
+    [
+     1,
+     "doppel",
+     1.0,
+     67.08
+    ]
+   ]
+  },
+  {
+   "id": "202",
+   "sekunden": 60.68,
+   "bilder": 1517,
+   "wechsel": {
+    "Schnitt": 3,
+    "Blende": 2
+   },
+   "hinweise": [
+    [
+     3,
+     "auftauchen",
+     1.254417828151158,
+     0.44
+    ],
+    [
+     3,
+     "detail",
+     1.2714691162109375,
+     0.52
+    ],
+    [
+     3,
+     "detail",
+     1.6060962677001953,
+     4.44
+    ],
+    [
+     3,
+     "auftauchen",
+     1.0828638076782227,
+     4.52
+    ],
+    [
+     4,
+     "flimmern",
+     2.623014970259233,
+     4.56
+    ],
+    [
+     3,
+     "auftauchen",
+     1.7587096350533622,
+     5.36
+    ],
+    [
+     8,
+     "horizont",
+     6.146666666666666,
+     6.24
+    ],
+    [
+     3,
+     "detail",
+     4.976625230577257,
+     6.4
+    ],
+    [
+     3,
+     "auftauchen",
+     1.9759540557861328,
+     6.44
+    ],
+    [
+     4,
+     "flimmern",
+     1.3336901231245561,
+     6.68
+    ],
+    [
+     3,
+     "auftauchen",
+     1.6145005907331194,
+     11.96
+    ],
+    [
+     6,
+     "matsch",
+     1.726485587455131,
+     12.04
+    ],
+    [
+     3,
+     "auftauchen",
+     2.518459047589983,
+     17.96
+    ],
+    [
+     7,
+     "farbe",
+     1.3548221488815548,
+     17.96
+    ],
+    [
+     3,
+     "detail",
+     2.1618033515082464,
+     18.16
+    ],
+    [
+     4,
+     "flimmern",
+     2.00109204378995,
+     18.28
+    ],
+    [
+     3,
+     "auftauchen",
+     1.8830867494855608,
+     23.76
+    ],
+    [
+     6,
+     "matsch",
+     1.0874525115296647,
+     24.08
+    ],
+    [
+     3,
+     "auftauchen",
+     1.1287249156406947,
+     24.68
+    ],
+    [
+     7,
+     "farbe",
+     1.3280997891455812,
+     24.68
+    ],
+    [
+     6,
+     "matsch",
+     1.6930588193841882,
+     24.72
+    ],
+    [
+     8,
+     "horizont",
+     2.0933333333333337,
+     25.72
+    ],
+    [
+     6,
+     "matsch",
+     1.5254655399838009,
+     26.8
+    ],
+    [
+     6,
+     "matsch",
+     1.1329487368867204,
+     28.8
+    ],
+    [
+     3,
+     "detail",
+     4.356879340277778,
+     29.28
+    ],
+    [
+     3,
+     "auftauchen",
+     1.9902387346540178,
+     29.36
+    ],
+    [
+     4,
+     "flimmern",
+     1.9590254696932705,
+     29.52
+    ],
+    [
+     6,
+     "matsch",
+     1.07571990103335,
+     29.76
+    ],
+    [
+     6,
+     "matsch",
+     1.075958158518817,
+     31.76
+    ],
+    [
+     3,
+     "auftauchen",
+     1.8265567507062639,
+     34.8
+    ],
+    [
+     6,
+     "matsch",
+     1.3133546790561161,
+     35.0
+    ],
+    [
+     3,
+     "auftauchen",
+     3.572608402797154,
+     37.08
+    ],
+    [
+     7,
+     "farbe",
+     2.178409195086175,
+     37.08
+    ],
+    [
+     2,
+     "ruck",
+     1.5053366752047288,
+     37.08
+    ],
+    [
+     6,
+     "matsch",
+     1.5411269020389866,
+     37.12
+    ],
+    [
+     8,
+     "horizont",
+     2.6400000000000006,
+     38.4
+    ],
+    [
+     6,
+     "matsch",
+     1.0610259062535055,
+     39.72
+    ],
+    [
+     3,
+     "detail",
+     1.8003425598144531,
+     39.84
+    ],
+    [
+     3,
+     "auftauchen",
+     2.250719887869699,
+     39.88
+    ],
+    [
+     4,
+     "flimmern",
+     3.6439392783425073,
+     40.12
+    ],
+    [
+     3,
+     "detail",
+     1.2853469848632812,
+     40.2
+    ],
+    [
+     6,
+     "matsch",
+     1.0288156367637016,
+     44.4
+    ],
+    [
+     6,
+     "matsch",
+     1.029699154802271,
+     45.12
+    ],
+    [
+     3,
+     "auftauchen",
+     2.12756415775844,
+     45.32
+    ],
+    [
+     6,
+     "matsch",
+     1.1875228301898852,
+     45.6
+    ],
+    [
+     1,
+     "lauf",
+     8.985081840963925,
+     46.2
+    ],
+    [
+     3,
+     "auftauchen",
+     2.127419880458287,
+     46.32
+    ],
+    [
+     7,
+     "farbe",
+     2.766714567290062,
+     46.32
+    ],
+    [
+     2,
+     "ruck",
+     2.115845092033085,
+     46.32
+    ],
+    [
+     6,
+     "matsch",
+     1.1985888352265228,
+     46.48
+    ],
+    [
+     6,
+     "matsch",
+     1.0235942698813774,
+     46.92
+    ],
+    [
+     3,
+     "auftauchen",
+     3.442164557320731,
+     51.76
+    ],
+    [
+     7,
+     "farbe",
+     2.7706985698569855,
+     51.76
+    ],
+    [
+     2,
+     "ruck",
+     2.3253599279805233,
+     51.76
+    ],
+    [
+     1,
+     "lauf",
+     15.045225480023554,
+     51.8
+    ],
+    [
+     6,
+     "matsch",
+     1.3946790952940245,
+     51.84
+    ],
+    [
+     6,
+     "matsch",
+     1.1849647438203967,
+     52.6
+    ],
+    [
+     5,
+     "loch",
+     2.0565945483437233,
+     53.16
+    ],
+    [
+     3,
+     "auftauchen",
+     1.8432445526123047,
+     56.04
+    ],
+    [
+     3,
+     "auftauchen",
+     2.420436041695731,
+     57.08
+    ],
+    [
+     3,
+     "auftauchen",
+     3.617006846836635,
+     57.2
+    ],
+    [
+     7,
+     "farbe",
+     1.1007563256325634,
+     57.2
+    ],
+    [
+     2,
+     "ruck",
+     4.554261763244672,
+     57.24
+    ],
+    [
+     8,
+     "horizont",
+     1.1199999999999999,
+     57.32
+    ],
+    [
+     1,
+     "lauf",
+     4.061999320983887,
+     57.32
+    ],
+    [
+     3,
+     "auftauchen",
+     1.1290780476161413,
+     57.64
+    ],
+    [
+     3,
+     "detail",
+     1.9676695929633246,
+     57.64
+    ],
+    [
+     1,
+     "doppel",
+     1.0,
+     58.08
+    ]
+   ]
+  },
+  {
+   "id": "203",
+   "sekunden": 66.4,
+   "bilder": 1660,
+   "wechsel": {
+    "Blende": 7,
+    "Schnitt": 3
+   },
+   "hinweise": [
+    [
+     3,
+     "auftauchen",
+     1.293531826564244,
+     0.08
+    ],
+    [
+     3,
+     "detail",
+     1.164660029941135,
+     0.2
+    ],
+    [
+     4,
+     "flimmern",
+     2.6909699873490767,
+     4.2
+    ],
+    [
+     6,
+     "matsch",
+     1.133724966564694,
+     4.24
+    ],
+    [
+     3,
+     "auftauchen",
+     1.5059935706002372,
+     10.24
+    ],
+    [
+     7,
+     "farbe",
+     1.2201993949394943,
+     10.24
+    ],
+    [
+     2,
+     "ruck",
+     1.4127015479301153,
+     10.24
+    ],
+    [
+     6,
+     "matsch",
+     1.055496367248329,
+     14.52
+    ],
+    [
+     3,
+     "auftauchen",
+     2.7212085723876953,
+     17.92
+    ],
+    [
+     7,
+     "farbe",
+     3.602611156949029,
+     17.92
+    ],
+    [
+     2,
+     "ruck",
+     2.7129689329548885,
+     17.92
+    ],
+    [
+     6,
+     "matsch",
+     1.0223579567831915,
+     18.08
+    ],
+    [
+     6,
+     "matsch",
+     1.118075122704377,
+     19.08
+    ],
+    [
+     6,
+     "matsch",
+     1.0010874754673726,
+     20.08
+    ],
+    [
+     6,
+     "matsch",
+     1.239582896232605,
+     21.72
+    ],
+    [
+     6,
+     "matsch",
+     1.1983406704825323,
+     22.32
+    ],
+    [
+     6,
+     "matsch",
+     1.1719797108624432,
+     22.72
+    ],
+    [
+     6,
+     "matsch",
+     1.2635347005483266,
+     23.12
+    ],
+    [
+     6,
+     "matsch",
+     1.0379656746580794,
+     23.52
+    ],
+    [
+     6,
+     "matsch",
+     1.212693630038081,
+     23.92
+    ],
+    [
+     6,
+     "matsch",
+     1.192666227753098,
+     24.52
+    ],
+    [
+     6,
+     "matsch",
+     1.2612559505411096,
+     25.32
+    ],
+    [
+     3,
+     "auftauchen",
+     1.5087458746773856,
+     26.64
+    ],
+    [
+     7,
+     "farbe",
+     5.438593005133847,
+     26.64
+    ],
+    [
+     1,
+     "lauf",
+     34.41962073830997,
+     26.64
+    ],
+    [
+     6,
+     "muster",
+     1.0523295679757763,
+     26.64
+    ],
+    [
+     2,
+     "ruck",
+     4.096828008952894,
+     26.64
+    ],
+    [
+     6,
+     "matsch",
+     1.0414527074710742,
+     27.12
+    ],
+    [
+     6,
+     "matsch",
+     1.2324242978482634,
+     28.76
+    ],
+    [
+     3,
+     "detail",
+     1.2271934085422092,
+     29.56
+    ],
+    [
+     6,
+     "matsch",
+     1.0349243879318237,
+     29.76
+    ],
+    [
+     6,
+     "matsch",
+     1.079388808559727,
+     30.16
+    ],
+    [
+     6,
+     "matsch",
+     1.095798289453661,
+     30.76
+    ],
+    [
+     6,
+     "matsch",
+     1.2028506478747807,
+     31.36
+    ],
+    [
+     6,
+     "matsch",
+     1.1854717860350739,
+     31.76
+    ],
+    [
+     3,
+     "detail",
+     1.0345834096272786,
+     33.08
+    ],
+    [
+     6,
+     "muster",
+     1.0329281174859335,
+     36.6
+    ],
+    [
+     6,
+     "matsch",
+     1.0671733198939144,
+     47.6
+    ],
+    [
+     3,
+     "auftauchen",
+     1.4023729051862444,
+     59.96
+    ],
+    [
+     6,
+     "muster",
+     1.1611846990363544,
+     60.24
+    ],
+    [
+     1,
+     "lauf",
+     1.1610930106219124,
+     60.36
+    ],
+    [
+     6,
+     "matsch",
+     1.1439718910165735,
+     61.12
+    ],
+    [
+     1,
+     "doppel",
+     1.0,
+     62.12
+    ]
+   ]
+  },
+  {
+   "id": "204",
+   "sekunden": 40.36,
+   "bilder": 1009,
+   "wechsel": {
+    "Schnitt": 1,
+    "Blende": 3
+   },
+   "hinweise": [
+    [
+     8,
+     "horizont",
+     2.7466666666666666,
+     0.0
+    ],
+    [
+     3,
+     "detail",
+     1.0340468088785808,
+     0.28
+    ],
+    [
+     3,
+     "auftauchen",
+     1.5998225893293108,
+     4.28
+    ],
+    [
+     1,
+     "lauf",
+     2.078254468383401,
+     4.28
+    ],
+    [
+     3,
+     "detail",
+     1.2805972629123263,
+     4.32
+    ],
+    [
+     1,
+     "lauf",
+     1.9001579871637955,
+     6.04
+    ],
+    [
+     1,
+     "lauf",
+     1.511603542719131,
+     6.52
+    ],
+    [
+     1,
+     "lauf",
+     1.446932099432125,
+     8.04
+    ],
+    [
+     1,
+     "lauf",
+     1.34702540727163,
+     8.52
+    ],
+    [
+     6,
+     "muster",
+     1.1189531448275545,
+     12.48
+    ],
+    [
+     6,
+     "muster",
+     1.0405367890069652,
+     16.28
+    ],
+    [
+     3,
+     "detail",
+     1.1417005327012804,
+     22.64
+    ],
+    [
+     3,
+     "auftauchen",
+     1.1255755424499512,
+     27.36
+    ],
+    [
+     3,
+     "auftauchen",
+     1.1969777515956335,
+     27.92
+    ],
+    [
+     3,
+     "detail",
+     1.0742423799302843,
+     27.92
+    ],
+    [
+     3,
+     "detail",
+     1.1156208250257704,
+     28.24
+    ],
+    [
+     3,
+     "auftauchen",
+     1.3987440381731306,
+     33.92
+    ],
+    [
+     7,
+     "farbe",
+     2.107826824349101,
+     33.92
+    ],
+    [
+     6,
+     "matsch",
+     1.4514636349033665,
+     33.92
+    ],
+    [
+     6,
+     "muster",
+     1.1518869289132052,
+     34.2
+    ],
+    [
+     1,
+     "doppel",
+     1.0,
+     36.04
+    ]
+   ]
+  },
+  {
+   "id": "205",
+   "sekunden": 44.4,
+   "bilder": 1110,
+   "wechsel": {
+    "Blende": 12,
+    "Schnitt": 1
+   },
+   "hinweise": [
+    [
+     3,
+     "auftauchen",
+     1.524467604500907,
+     0.08
+    ],
+    [
+     3,
+     "detail",
+     1.2195601993136935,
+     0.16
+    ],
+    [
+     6,
+     "matsch",
+     1.0040818033991634,
+     0.4
+    ],
+    [
+     5,
+     "loch",
+     1.9351240679623518,
+     2.84
+    ],
+    [
+     3,
+     "auftauchen",
+     1.2716873713902064,
+     4.16
+    ],
+    [
+     6,
+     "matsch",
+     1.0513802637925018,
+     4.84
+    ],
+    [
+     5,
+     "loch",
+     1.628010023224545,
+     4.88
+    ],
+    [
+     6,
+     "matsch",
+     1.6371118055807579,
+     5.48
+    ],
+    [
+     3,
+     "auftauchen",
+     2.095958982195173,
+     8.24
+    ],
+    [
+     7,
+     "farbe",
+     3.043843967730106,
+     8.24
+    ],
+    [
+     2,
+     "ruck",
+     5.405669149599578,
+     8.24
+    ],
+    [
+     1,
+     "lauf",
+     11.557945924646715,
+     8.28
+    ],
+    [
+     6,
+     "matsch",
+     1.7427674821905188,
+     8.4
+    ],
+    [
+     4,
+     "flimmern",
+     3.9923525723544033,
+     8.6
+    ],
+    [
+     1,
+     "lauf",
+     2.0113201702342316,
+     8.88
+    ],
+    [
+     6,
+     "matsch",
+     1.915786717389081,
+     9.12
+    ],
+    [
+     1,
+     "lauf",
+     3.777102302102482,
+     9.2
+    ],
+    [
+     4,
+     "flimmern",
+     2.9790795066139917,
+     9.4
+    ],
+    [
+     6,
+     "matsch",
+     1.421474282805984,
+     9.4
+    ],
+    [
+     3,
+     "auftauchen",
+     1.0090539796011788,
+     9.96
+    ],
+    [
+     6,
+     "matsch",
+     1.1470992822904844,
+     10.04
+    ],
+    [
+     6,
+     "matsch",
+     1.6418104236190383,
+     10.36
+    ],
+    [
+     6,
+     "matsch",
+     1.4436003324147817,
+     10.96
+    ],
+    [
+     3,
+     "auftauchen",
+     1.1245006833757674,
+     11.36
+    ],
+    [
+     3,
+     "auftauchen",
+     1.2968243190220423,
+     12.2
+    ],
+    [
+     6,
+     "matsch",
+     1.127530835770272,
+     12.2
+    ],
+    [
+     5,
+     "loch",
+     2.322836450311698,
+     12.28
+    ],
+    [
+     4,
+     "flimmern",
+     1.691562999378551,
+     12.48
+    ],
+    [
+     6,
+     "matsch",
+     1.125161873327719,
+     12.48
+    ],
+    [
+     5,
+     "loch",
+     1.5997433076641,
+     13.0
+    ],
+    [
+     6,
+     "matsch",
+     1.4710830675589073,
+     13.08
+    ],
+    [
+     4,
+     "flimmern",
+     1.8436586206609553,
+     13.32
+    ],
+    [
+     3,
+     "auftauchen",
+     1.1582221984863281,
+     13.72
+    ],
+    [
+     6,
+     "matsch",
+     1.7906182521098368,
+     14.28
+    ],
+    [
+     5,
+     "loch",
+     8.81615939371715,
+     14.4
+    ],
+    [
+     3,
+     "auftauchen",
+     1.2273781640189034,
+     14.44
+    ],
+    [
+     4,
+     "flimmern",
+     2.3759762157093394,
+     14.52
+    ],
+    [
+     3,
+     "auftauchen",
+     1.1183757781982422,
+     15.12
+    ],
+    [
+     3,
+     "auftauchen",
+     1.4263322012765067,
+     15.2
+    ],
+    [
+     6,
+     "matsch",
+     2.068141505524919,
+     15.28
+    ],
+    [
+     4,
+     "flimmern",
+     2.497095975008878,
+     15.4
+    ],
+    [
+     5,
+     "loch",
+     3.6590117345067843,
+     15.44
+    ],
+    [
+     3,
+     "auftauchen",
+     1.7199355534144811,
+     15.96
+    ],
+    [
+     5,
+     "loch",
+     1.211648942672045,
+     16.08
+    ],
+    [
+     6,
+     "matsch",
+     1.8892987354381665,
+     16.08
+    ],
+    [
+     6,
+     "matsch",
+     1.1532537840508126,
+     17.24
+    ],
+    [
+     3,
+     "auftauchen",
+     2.9516419001988004,
+     19.84
+    ],
+    [
+     7,
+     "farbe",
+     4.482945544554456,
+     19.84
+    ],
+    [
+     2,
+     "ruck",
+     3.1952424661109324,
+     19.84
+    ],
+    [
+     6,
+     "matsch",
+     1.239213830715901,
+     19.96
+    ],
+    [
+     3,
+     "detail",
+     1.1109452777438693,
+     20.52
+    ],
+    [
+     3,
+     "detail",
+     1.0123102400037978,
+     20.6
+    ],
+    [
+     6,
+     "matsch",
+     1.0030250291566591,
+     21.12
+    ],
+    [
+     5,
+     "loch",
+     1.1428920669844764,
+     22.08
+    ],
+    [
+     5,
+     "loch",
+     1.2284561789512287,
+     22.76
+    ],
+    [
+     3,
+     "auftauchen",
+     3.8587657383510043,
+     27.4
+    ],
+    [
+     7,
+     "farbe",
+     6.367596488815549,
+     27.4
+    ],
+    [
+     8,
+     "horizont",
+     1.7466666666666673,
+     27.4
+    ],
+    [
+     2,
+     "ruck",
+     1.158083053795915,
+     27.4
+    ],
+    [
+     5,
+     "loch",
+     1.3476347634763477,
+     29.68
+    ],
+    [
+     7,
+     "farbe",
+     1.5997902915291529,
+     37.96
+    ],
+    [
+     6,
+     "muster",
+     1.1612115211265033,
+     38.24
+    ],
+    [
+     6,
+     "matsch",
+     1.078434892602869,
+     39.12
+    ],
+    [
+     1,
+     "doppel",
+     1.0,
+     40.08
+    ]
+   ]
+  },
+  {
+   "id": "206",
+   "sekunden": 76.36,
+   "bilder": 1909,
+   "wechsel": {
+    "Blende": 7,
+    "Schnitt": 5
+   },
+   "hinweise": [
+    [
+     5,
+     "loch",
+     3.6414405329421835,
+     0.0
+    ],
+    [
+     3,
+     "auftauchen",
+     2.023624965122768,
+     0.08
+    ],
+    [
+     3,
+     "detail",
+     1.925018310546875,
+     0.08
+    ],
+    [
+     6,
+     "matsch",
+     1.2581966213277869,
+     0.28
+    ],
+    [
+     6,
+     "matsch",
+     1.4006136236964046,
+     0.8
+    ],
+    [
+     6,
+     "matsch",
+     1.2439673011367385,
+     1.12
+    ],
+    [
+     6,
+     "matsch",
+     1.0900809958174422,
+     1.96
+    ],
+    [
+     6,
+     "matsch",
+     1.1032338883425739,
+     3.12
+    ],
+    [
+     6,
+     "matsch",
+     1.1176386395016231,
+     3.44
+    ],
+    [
+     6,
+     "matsch",
+     1.2866982737103023,
+     4.12
+    ],
+    [
+     3,
+     "auftauchen",
+     1.3341214316231864,
+     4.16
+    ],
+    [
+     3,
+     "auftauchen",
+     1.4598041261945451,
+     4.36
+    ],
+    [
+     6,
+     "matsch",
+     1.4612299364966315,
+     4.88
+    ],
+    [
+     6,
+     "matsch",
+     1.5023378101555076,
+     5.92
+    ],
+    [
+     3,
+     "auftauchen",
+     2.6112496512276784,
+     11.8
+    ],
+    [
+     7,
+     "farbe",
+     1.1567995966263291,
+     11.8
+    ],
+    [
+     6,
+     "matsch",
+     1.1334039069510795,
+     12.8
+    ],
+    [
+     5,
+     "loch",
+     1.802576090942428,
+     14.0
+    ],
+    [
+     6,
+     "matsch",
+     1.1334006850783889,
+     14.12
+    ],
+    [
+     4,
+     "flimmern",
+     2.1324650157581675,
+     14.56
+    ],
+    [
+     3,
+     "auftauchen",
+     1.7206833703177316,
+     14.84
+    ],
+    [
+     6,
+     "matsch",
+     1.3267719262355082,
+     15.16
+    ],
+    [
+     3,
+     "detail",
+     1.002226193745931,
+     15.2
+    ],
+    [
+     3,
+     "auftauchen",
+     1.547823224748884,
+     15.36
+    ],
+    [
+     6,
+     "matsch",
+     1.0675230541744747,
+     16.04
+    ],
+    [
+     6,
+     "matsch",
+     1.1692418439968213,
+     19.08
+    ],
+    [
+     6,
+     "matsch",
+     1.0017063166644122,
+     21.96
+    ],
+    [
+     8,
+     "horizont",
+     1.9200000000000006,
+     24.04
+    ],
+    [
+     5,
+     "loch",
+     1.1509137024813594,
+     38.24
+    ],
+    [
+     5,
+     "loch",
+     7.803523407896346,
+     39.56
+    ],
+    [
+     3,
+     "auftauchen",
+     1.5506095886230469,
+     40.0
+    ],
+    [
+     1,
+     "lauf",
+     2.0538022803419502,
+     40.2
+    ],
+    [
+     4,
+     "flimmern",
+     1.3166913119229404,
+     40.64
+    ],
+    [
+     5,
+     "loch",
+     4.4397842562033984,
+     41.6
+    ],
+    [
+     6,
+     "matsch",
+     1.2547455123952918,
+     41.88
+    ],
+    [
+     6,
+     "matsch",
+     1.0852533417779047,
+     43.08
+    ],
+    [
+     3,
+     "auftauchen",
+     1.4258334296090263,
+     43.24
+    ],
+    [
+     6,
+     "matsch",
+     1.4597306380400787,
+     43.96
+    ],
+    [
+     8,
+     "horizont",
+     1.2266666666666666,
+     55.0
+    ],
+    [
+     5,
+     "loch",
+     1.996623273438455,
+     55.04
+    ],
+    [
+     6,
+     "matsch",
+     1.0331268246109422,
+     69.72
+    ],
+    [
+     7,
+     "farbe",
+     1.9998872387238729,
+     69.92
+    ],
+    [
+     6,
+     "muster",
+     1.1613737705142,
+     70.2
+    ],
+    [
+     1,
+     "doppel",
+     1.0,
+     72.04
+    ]
+   ]
+  },
+  {
+   "id": "207",
+   "sekunden": 51.92,
+   "bilder": 1298,
+   "wechsel": {
+    "Blende": 7
+   },
+   "hinweise": [
+    [
+     3,
+     "auftauchen",
+     1.6409293583461217,
+     0.08
+    ],
+    [
+     3,
+     "auftauchen",
+     1.0308247293744768,
+     0.36
+    ],
+    [
+     3,
+     "detail",
+     1.1465928819444444,
+     0.36
+    ],
+    [
+     3,
+     "auftauchen",
+     1.1290177617754256,
+     4.16
+    ],
+    [
+     3,
+     "auftauchen",
+     1.0077389989580428,
+     5.68
+    ],
+    [
+     6,
+     "matsch",
+     1.09019529175114,
+     10.68
+    ],
+    [
+     3,
+     "auftauchen",
+     3.2863036564418246,
+     11.28
+    ],
+    [
+     7,
+     "farbe",
+     2.91422098459846,
+     11.28
+    ],
+    [
+     2,
+     "ruck",
+     5.60462435609416,
+     11.28
+    ],
+    [
+     3,
+     "auftauchen",
+     3.338641575404576,
+     17.92
+    ],
+    [
+     7,
+     "farbe",
+     2.9808232489915665,
+     17.92
+    ],
+    [
+     2,
+     "ruck",
+     3.8733337270586117,
+     17.92
+    ],
+    [
+     6,
+     "matsch",
+     1.6763516374536462,
+     18.08
+    ],
+    [
+     6,
+     "matsch",
+     1.7530177090619061,
+     18.56
+    ],
+    [
+     6,
+     "matsch",
+     1.2039107245367926,
+     22.56
+    ],
+    [
+     6,
+     "matsch",
+     1.6581317862948857,
+     22.96
+    ],
+    [
+     6,
+     "matsch",
+     1.205336081015097,
+     24.56
+    ],
+    [
+     6,
+     "matsch",
+     1.5136823460862443,
+     25.04
+    ],
+    [
+     3,
+     "auftauchen",
+     2.9975291660853793,
+     26.72
+    ],
+    [
+     7,
+     "farbe",
+     1.3364782728272824,
+     26.72
+    ],
+    [
+     8,
+     "horizont",
+     1.7866666666666664,
+     26.72
+    ],
+    [
+     3,
+     "auftauchen",
+     4.190093449183872,
+     32.08
+    ],
+    [
+     2,
+     "ruck",
+     5.446452059243855,
+     32.08
+    ],
+    [
+     3,
+     "auftauchen",
+     3.322951998029436,
+     37.36
+    ],
+    [
+     2,
+     "ruck",
+     2.517252964408774,
+     37.36
+    ],
+    [
+     7,
+     "farbe",
+     2.5071131279794647,
+     45.48
+    ],
+    [
+     6,
+     "muster",
+     1.1570781469345093,
+     45.8
+    ],
+    [
+     6,
+     "matsch",
+     1.1452036129461753,
+     46.64
+    ],
+    [
+     1,
+     "doppel",
+     1.0,
+     47.64
+    ]
+   ]
+  }
+ ],
+ "faelle": [
+  {
+   "id": "201",
+   "klasse": 1,
+   "stufe": 0,
+   "versuch": 6,
+   "bild": 487,
+   "sekunde": 19.48,
+   "alt": [],
+   "neu": [
+    [
+     "doppel",
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "201",
+   "klasse": 1,
+   "stufe": 1,
+   "versuch": 3,
+   "bild": 1628,
+   "sekunde": 65.12,
+   "alt": [],
+   "neu": [
+    [
+     "doppel",
+     1.0,
+     0.0
+    ],
+    [
+     "lauf",
+     10.301097421085133,
+     0.1599999999999966
+    ]
+   ]
+  },
+  {
+   "id": "201",
+   "klasse": 1,
+   "stufe": 2,
+   "versuch": 0,
+   "bild": 741,
+   "sekunde": 29.64,
+   "alt": [],
+   "neu": [
+    [
+     "doppel",
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "201",
+   "klasse": 1,
+   "stufe": 2,
+   "versuch": 7,
+   "bild": 309,
+   "sekunde": 12.36,
+   "alt": [],
+   "neu": [
+    [
+     "doppel",
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "201",
+   "klasse": 2,
+   "stufe": 0,
+   "versuch": 5,
+   "bild": 424,
+   "sekunde": 16.96,
+   "alt": [],
+   "neu": []
+  },
+  {
+   "id": "201",
+   "klasse": 2,
+   "stufe": 1,
+   "versuch": 2,
+   "bild": 455,
+   "sekunde": 18.2,
+   "alt": [],
+   "neu": [
+    [
+     "ruck",
+     2.037907780339607,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "201",
+   "klasse": 2,
+   "stufe": 1,
+   "versuch": 9,
+   "bild": 1567,
+   "sekunde": 62.68,
+   "alt": [],
+   "neu": [
+    [
+     "ruck",
+     2.1303811747776833,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "201",
+   "klasse": 2,
+   "stufe": 2,
+   "versuch": 6,
+   "bild": 867,
+   "sekunde": 34.68,
+   "alt": [],
+   "neu": [
+    [
+     "ruck",
+     6.373987873643087,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "201",
+   "klasse": 3,
+   "stufe": 0,
+   "versuch": 4,
+   "bild": 1746,
+   "sekunde": 69.84,
+   "alt": [],
+   "neu": [
+    [
+     "auftauchen",
+     1.977806636265346,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "201",
+   "klasse": 3,
+   "stufe": 1,
+   "versuch": 1,
+   "bild": 1300,
+   "sekunde": 52.0,
+   "alt": [],
+   "neu": [
+    [
+     "auftauchen",
+     1.2833900451660156,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "201",
+   "klasse": 3,
+   "stufe": 1,
+   "versuch": 8,
+   "bild": 960,
+   "sekunde": 38.4,
+   "alt": [],
+   "neu": [
+    [
+     "auftauchen",
+     1.334252085004534,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "201",
+   "klasse": 3,
+   "stufe": 2,
+   "versuch": 5,
+   "bild": 1227,
+   "sekunde": 49.08,
+   "alt": [],
+   "neu": []
+  },
+  {
+   "id": "201",
+   "klasse": 4,
+   "stufe": 0,
+   "versuch": 3,
+   "bild": 1002,
+   "sekunde": 40.08,
+   "alt": [],
+   "neu": [
+    [
+     "flimmern",
+     1.2022586302323774,
+     0.0799999999999983
+    ]
+   ]
+  },
+  {
+   "id": "201",
+   "klasse": 4,
+   "stufe": 1,
+   "versuch": 0,
+   "bild": 245,
+   "sekunde": 9.8,
+   "alt": [],
+   "neu": [
+    [
+     "flimmern",
+     3.8079681396484375,
+     0.03999999999999915
+    ]
+   ]
+  },
+  {
+   "id": "201",
+   "klasse": 4,
+   "stufe": 1,
+   "versuch": 7,
+   "bild": 524,
+   "sekunde": 20.96,
+   "alt": [],
+   "neu": [
+    [
+     "flimmern",
+     3.84506572376598,
+     0.03999999999999915
+    ]
+   ]
+  },
+  {
+   "id": "201",
+   "klasse": 4,
+   "stufe": 2,
+   "versuch": 4,
+   "bild": 1327,
+   "sekunde": 53.08,
+   "alt": [],
+   "neu": [
+    [
+     "flimmern",
+     7.554666692560369,
+     0.03999999999999915
+    ]
+   ]
+  },
+  {
+   "id": "201",
+   "klasse": 5,
+   "stufe": 0,
+   "versuch": 2,
+   "bild": 480,
+   "sekunde": 19.2,
+   "alt": [],
+   "neu": []
+  },
+  {
+   "id": "201",
+   "klasse": 5,
+   "stufe": 0,
+   "versuch": 9,
+   "bild": 32,
+   "sekunde": 1.28,
+   "alt": [],
+   "neu": []
+  },
+  {
+   "id": "201",
+   "klasse": 5,
+   "stufe": 1,
+   "versuch": 6,
+   "bild": 1507,
+   "sekunde": 60.28,
+   "alt": [],
+   "neu": [
+    [
+     "loch",
+     2.7598245935704684,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "201",
+   "klasse": 5,
+   "stufe": 2,
+   "versuch": 3,
+   "bild": 486,
+   "sekunde": 19.44,
+   "alt": [],
+   "neu": [
+    [
+     "loch",
+     9.059100354479893,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "201",
+   "klasse": 6,
+   "stufe": 0,
+   "versuch": 1,
+   "bild": 692,
+   "sekunde": 27.68,
+   "alt": [],
+   "neu": [
+    [
+     "muster",
+     1.1594796596571457,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "201",
+   "klasse": 6,
+   "stufe": 0,
+   "versuch": 8,
+   "bild": 947,
+   "sekunde": 37.88,
+   "alt": [],
+   "neu": [
+    [
+     "matsch",
+     2.0197924729940055,
+     0.03999999999999915
+    ]
+   ]
+  },
+  {
+   "id": "201",
+   "klasse": 6,
+   "stufe": 1,
+   "versuch": 5,
+   "bild": 1615,
+   "sekunde": 64.6,
+   "alt": [],
+   "neu": [
+    [
+     "muster",
+     1.1627906976744187,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "201",
+   "klasse": 6,
+   "stufe": 2,
+   "versuch": 2,
+   "bild": 65,
+   "sekunde": 2.6,
+   "alt": [],
+   "neu": [
+    [
+     "matsch",
+     2.5588575247171765,
+     0.040000000000000036
+    ]
+   ]
+  },
+  {
+   "id": "201",
+   "klasse": 6,
+   "stufe": 2,
+   "versuch": 9,
+   "bild": 858,
+   "sekunde": 34.32,
+   "alt": [],
+   "neu": [
+    [
+     "muster",
+     1.1609618053879849,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "201",
+   "klasse": 7,
+   "stufe": 0,
+   "versuch": 0,
+   "bild": 567,
+   "sekunde": 22.68,
+   "alt": [],
+   "neu": []
+  },
+  {
+   "id": "201",
+   "klasse": 7,
+   "stufe": 0,
+   "versuch": 7,
+   "bild": 1214,
+   "sekunde": 48.56,
+   "alt": [],
+   "neu": []
+  },
+  {
+   "id": "201",
+   "klasse": 7,
+   "stufe": 1,
+   "versuch": 4,
+   "bild": 251,
+   "sekunde": 10.04,
+   "alt": [],
+   "neu": [
+    [
+     "farbe",
+     1.5977880913091307,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "201",
+   "klasse": 7,
+   "stufe": 2,
+   "versuch": 1,
+   "bild": 1738,
+   "sekunde": 69.52,
+   "alt": [],
+   "neu": [
+    [
+     "farbe",
+     1.899661716171617,
+     0.0
+    ],
+    [
+     "weiss",
+     3.3058665008291874,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "201",
+   "klasse": 7,
+   "stufe": 2,
+   "versuch": 8,
+   "bild": 1199,
+   "sekunde": 47.96,
+   "alt": [],
+   "neu": [
+    [
+     "farbe",
+     3.522340942427576,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "201",
+   "klasse": 8,
+   "stufe": 0,
+   "versuch": 6,
+   "bild": 218,
+   "sekunde": 8.72,
+   "alt": [],
+   "neu": [
+    [
+     "horizont",
+     1.1466666666666663,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "201",
+   "klasse": 8,
+   "stufe": 1,
+   "versuch": 3,
+   "bild": 824,
+   "sekunde": 32.96,
+   "alt": [],
+   "neu": [
+    [
+     "horizont",
+     1.1466666666666663,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "201",
+   "klasse": 8,
+   "stufe": 2,
+   "versuch": 0,
+   "bild": 1261,
+   "sekunde": 50.44,
+   "alt": [],
+   "neu": [
+    [
+     "horizont",
+     1.1466666666666685,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "201",
+   "klasse": 8,
+   "stufe": 2,
+   "versuch": 7,
+   "bild": 648,
+   "sekunde": 25.92,
+   "alt": [],
+   "neu": [
+    [
+     "horizont",
+     1.1466666666666663,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "202",
+   "klasse": 1,
+   "stufe": 0,
+   "versuch": 0,
+   "bild": 1318,
+   "sekunde": 52.72,
+   "alt": [],
+   "neu": [
+    [
+     "doppel",
+     1.0,
+     0.0
+    ],
+    [
+     "lauf",
+     1.0302233695983887,
+     0.0799999999999983
+    ]
+   ]
+  },
+  {
+   "id": "202",
+   "klasse": 1,
+   "stufe": 0,
+   "versuch": 7,
+   "bild": 253,
+   "sekunde": 10.12,
+   "alt": [],
+   "neu": [
+    [
+     "doppel",
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "202",
+   "klasse": 1,
+   "stufe": 1,
+   "versuch": 4,
+   "bild": 1335,
+   "sekunde": 53.4,
+   "alt": [],
+   "neu": [
+    [
+     "doppel",
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "202",
+   "klasse": 1,
+   "stufe": 2,
+   "versuch": 1,
+   "bild": 293,
+   "sekunde": 11.72,
+   "alt": [],
+   "neu": [
+    [
+     "doppel",
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "202",
+   "klasse": 1,
+   "stufe": 2,
+   "versuch": 8,
+   "bild": 1431,
+   "sekunde": 57.24,
+   "alt": [
+    [
+     "lauf",
+     4.061999320983887,
+     0.0799999999999983
+    ]
+   ],
+   "neu": [
+    [
+     "doppel",
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "202",
+   "klasse": 2,
+   "stufe": 0,
+   "versuch": 6,
+   "bild": 878,
+   "sekunde": 35.12,
+   "alt": [],
+   "neu": []
+  },
+  {
+   "id": "202",
+   "klasse": 2,
+   "stufe": 1,
+   "versuch": 3,
+   "bild": 774,
+   "sekunde": 30.96,
+   "alt": [],
+   "neu": [
+    [
+     "ruck",
+     2.1646703008446058,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "202",
+   "klasse": 2,
+   "stufe": 2,
+   "versuch": 0,
+   "bild": 1000,
+   "sekunde": 40.0,
+   "alt": [],
+   "neu": [
+    [
+     "ruck",
+     6.175290716550966,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "202",
+   "klasse": 2,
+   "stufe": 2,
+   "versuch": 7,
+   "bild": 235,
+   "sekunde": 9.4,
+   "alt": [],
+   "neu": [
+    [
+     "ruck",
+     6.326085398861685,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "202",
+   "klasse": 3,
+   "stufe": 0,
+   "versuch": 5,
+   "bild": 1415,
+   "sekunde": 56.6,
+   "alt": [],
+   "neu": [
+    [
+     "auftauchen",
+     1.1097135543823242,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "202",
+   "klasse": 3,
+   "stufe": 1,
+   "versuch": 2,
+   "bild": 926,
+   "sekunde": 37.04,
+   "alt": [
+    [
+     "auftauchen",
+     3.572608402797154,
+     0.03999999999999915
+    ]
+   ],
+   "neu": [
+    [
+     "auftauchen",
+     1.8177488871983118,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "202",
+   "klasse": 3,
+   "stufe": 1,
+   "versuch": 9,
+   "bild": 284,
+   "sekunde": 11.36,
+   "alt": [],
+   "neu": [
+    [
+     "auftauchen",
+     1.9775479180472237,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "202",
+   "klasse": 3,
+   "stufe": 2,
+   "versuch": 6,
+   "bild": 215,
+   "sekunde": 8.6,
+   "alt": [],
+   "neu": [
+    [
+     "auftauchen",
+     2.3547701154436385,
+     0.0
+    ],
+    [
+     "detail",
+     2.549939261542426,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "202",
+   "klasse": 4,
+   "stufe": 0,
+   "versuch": 4,
+   "bild": 853,
+   "sekunde": 34.12,
+   "alt": [],
+   "neu": [
+    [
+     "flimmern",
+     1.2460129477761008,
+     0.0800000000000054
+    ]
+   ]
+  },
+  {
+   "id": "202",
+   "klasse": 4,
+   "stufe": 1,
+   "versuch": 1,
+   "bild": 897,
+   "sekunde": 35.88,
+   "alt": [],
+   "neu": [
+    [
+     "flimmern",
+     3.8992365056818183,
+     0.03999999999999915
+    ]
+   ]
+  },
+  {
+   "id": "202",
+   "klasse": 4,
+   "stufe": 1,
+   "versuch": 8,
+   "bild": 379,
+   "sekunde": 15.16,
+   "alt": [],
+   "neu": [
+    [
+     "flimmern",
+     3.8164554942737925,
+     0.03999999999999915
+    ]
+   ]
+  },
+  {
+   "id": "202",
+   "klasse": 4,
+   "stufe": 2,
+   "versuch": 5,
+   "bild": 715,
+   "sekunde": 28.6,
+   "alt": [],
+   "neu": [
+    [
+     "flimmern",
+     6.803522283380682,
+     0.03999999999999915
+    ]
+   ]
+  },
+  {
+   "id": "202",
+   "klasse": 5,
+   "stufe": 0,
+   "versuch": 3,
+   "bild": 713,
+   "sekunde": 28.52,
+   "alt": [],
+   "neu": []
+  },
+  {
+   "id": "202",
+   "klasse": 5,
+   "stufe": 1,
+   "versuch": 0,
+   "bild": 1284,
+   "sekunde": 51.36,
+   "alt": [],
+   "neu": [
+    [
+     "loch",
+     2.7598245935704684,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "202",
+   "klasse": 5,
+   "stufe": 1,
+   "versuch": 7,
+   "bild": 1226,
+   "sekunde": 49.04,
+   "alt": [],
+   "neu": [
+    [
+     "loch",
+     2.7598245935704684,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "202",
+   "klasse": 5,
+   "stufe": 2,
+   "versuch": 4,
+   "bild": 265,
+   "sekunde": 10.6,
+   "alt": [],
+   "neu": [
+    [
+     "loch",
+     9.059100354479893,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "202",
+   "klasse": 6,
+   "stufe": 0,
+   "versuch": 2,
+   "bild": 833,
+   "sekunde": 33.32,
+   "alt": [],
+   "neu": [
+    [
+     "matsch",
+     1.8664579133729677,
+     0.03999999999999915
+    ]
+   ]
+  },
+  {
+   "id": "202",
+   "klasse": 6,
+   "stufe": 0,
+   "versuch": 9,
+   "bild": 110,
+   "sekunde": 4.4,
+   "alt": [],
+   "neu": [
+    [
+     "muster",
+     1.16060639536658,
+     0.0
+    ],
+    [
+     "matsch",
+     1.0322911513818278,
+     0.08000000000000007
+    ]
+   ]
+  },
+  {
+   "id": "202",
+   "klasse": 6,
+   "stufe": 1,
+   "versuch": 6,
+   "bild": 1367,
+   "sekunde": 54.68,
+   "alt": [],
+   "neu": [
+    [
+     "matsch",
+     2.357958458565377,
+     0.03999999999999915
+    ]
+   ]
+  },
+  {
+   "id": "202",
+   "klasse": 6,
+   "stufe": 2,
+   "versuch": 3,
+   "bild": 542,
+   "sekunde": 21.68,
+   "alt": [],
+   "neu": [
+    [
+     "muster",
+     1.162411237871924,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "202",
+   "klasse": 7,
+   "stufe": 0,
+   "versuch": 1,
+   "bild": 97,
+   "sekunde": 3.88,
+   "alt": [],
+   "neu": []
+  },
+  {
+   "id": "202",
+   "klasse": 7,
+   "stufe": 0,
+   "versuch": 8,
+   "bild": 1252,
+   "sekunde": 50.08,
+   "alt": [],
+   "neu": []
+  },
+  {
+   "id": "202",
+   "klasse": 7,
+   "stufe": 1,
+   "versuch": 5,
+   "bild": 1307,
+   "sekunde": 52.28,
+   "alt": [],
+   "neu": [
+    [
+     "farbe",
+     1.528390630729739,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "202",
+   "klasse": 7,
+   "stufe": 2,
+   "versuch": 2,
+   "bild": 525,
+   "sekunde": 21.0,
+   "alt": [],
+   "neu": [
+    [
+     "farbe",
+     3.4632609094242763,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "202",
+   "klasse": 7,
+   "stufe": 2,
+   "versuch": 9,
+   "bild": 621,
+   "sekunde": 24.84,
+   "alt": [],
+   "neu": []
+  },
+  {
+   "id": "202",
+   "klasse": 8,
+   "stufe": 0,
+   "versuch": 0,
+   "bild": 717,
+   "sekunde": 28.68,
+   "alt": [],
+   "neu": []
+  },
+  {
+   "id": "202",
+   "klasse": 8,
+   "stufe": 0,
+   "versuch": 7,
+   "bild": 536,
+   "sekunde": 21.44,
+   "alt": [],
+   "neu": []
+  },
+  {
+   "id": "202",
+   "klasse": 8,
+   "stufe": 1,
+   "versuch": 4,
+   "bild": 74,
+   "sekunde": 2.96,
+   "alt": [],
+   "neu": [
+    [
+     "horizont",
+     1.1466666666666667,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "202",
+   "klasse": 8,
+   "stufe": 2,
+   "versuch": 1,
+   "bild": 268,
+   "sekunde": 10.72,
+   "alt": [],
+   "neu": []
+  },
+  {
+   "id": "202",
+   "klasse": 8,
+   "stufe": 2,
+   "versuch": 8,
+   "bild": 1054,
+   "sekunde": 42.16,
+   "alt": [],
+   "neu": []
+  },
+  {
+   "id": "203",
+   "klasse": 1,
+   "stufe": 0,
+   "versuch": 1,
+   "bild": 516,
+   "sekunde": 20.64,
+   "alt": [],
+   "neu": [
+    [
+     "doppel",
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "203",
+   "klasse": 1,
+   "stufe": 0,
+   "versuch": 8,
+   "bild": 672,
+   "sekunde": 26.88,
+   "alt": [],
+   "neu": [
+    [
+     "doppel",
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "203",
+   "klasse": 1,
+   "stufe": 1,
+   "versuch": 5,
+   "bild": 1429,
+   "sekunde": 57.16,
+   "alt": [],
+   "neu": [
+    [
+     "doppel",
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "203",
+   "klasse": 1,
+   "stufe": 2,
+   "versuch": 2,
+   "bild": 194,
+   "sekunde": 7.76,
+   "alt": [],
+   "neu": [
+    [
+     "doppel",
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "203",
+   "klasse": 1,
+   "stufe": 2,
+   "versuch": 9,
+   "bild": 158,
+   "sekunde": 6.32,
+   "alt": [],
+   "neu": [
+    [
+     "doppel",
+     1.0,
+     0.0
+    ],
+    [
+     "lauf",
+     8.361602110021256,
+     0.3199999999999994
+    ]
+   ]
+  },
+  {
+   "id": "203",
+   "klasse": 2,
+   "stufe": 0,
+   "versuch": 0,
+   "bild": 1359,
+   "sekunde": 54.36,
+   "alt": [],
+   "neu": []
+  },
+  {
+   "id": "203",
+   "klasse": 2,
+   "stufe": 0,
+   "versuch": 7,
+   "bild": 1148,
+   "sekunde": 45.92,
+   "alt": [],
+   "neu": []
+  },
+  {
+   "id": "203",
+   "klasse": 2,
+   "stufe": 1,
+   "versuch": 4,
+   "bild": 1626,
+   "sekunde": 65.04,
+   "alt": [],
+   "neu": [
+    [
+     "ruck",
+     2.151861944198457,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "203",
+   "klasse": 2,
+   "stufe": 2,
+   "versuch": 1,
+   "bild": 1504,
+   "sekunde": 60.16,
+   "alt": [],
+   "neu": []
+  },
+  {
+   "id": "203",
+   "klasse": 2,
+   "stufe": 2,
+   "versuch": 8,
+   "bild": 1093,
+   "sekunde": 43.72,
+   "alt": [],
+   "neu": [
+    [
+     "ruck",
+     6.305904461564335,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "203",
+   "klasse": 3,
+   "stufe": 0,
+   "versuch": 6,
+   "bild": 1404,
+   "sekunde": 56.16,
+   "alt": [],
+   "neu": []
+  },
+  {
+   "id": "203",
+   "klasse": 3,
+   "stufe": 1,
+   "versuch": 3,
+   "bild": 793,
+   "sekunde": 31.72,
+   "alt": [],
+   "neu": [
+    [
+     "auftauchen",
+     1.7893732615879603,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "203",
+   "klasse": 3,
+   "stufe": 2,
+   "versuch": 0,
+   "bild": 399,
+   "sekunde": 15.96,
+   "alt": [],
+   "neu": [
+    [
+     "auftauchen",
+     3.292759214128767,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "203",
+   "klasse": 3,
+   "stufe": 2,
+   "versuch": 7,
+   "bild": 496,
+   "sekunde": 19.84,
+   "alt": [],
+   "neu": []
+  },
+  {
+   "id": "203",
+   "klasse": 4,
+   "stufe": 0,
+   "versuch": 5,
+   "bild": 1446,
+   "sekunde": 57.84,
+   "alt": [],
+   "neu": [
+    [
+     "flimmern",
+     1.2168180292302913,
+     0.0799999999999983
+    ]
+   ]
+  },
+  {
+   "id": "203",
+   "klasse": 4,
+   "stufe": 1,
+   "versuch": 2,
+   "bild": 282,
+   "sekunde": 11.28,
+   "alt": [],
+   "neu": [
+    [
+     "flimmern",
+     3.821329290216619,
+     0.08000000000000007
+    ]
+   ]
+  },
+  {
+   "id": "203",
+   "klasse": 4,
+   "stufe": 1,
+   "versuch": 9,
+   "bild": 1081,
+   "sekunde": 43.24,
+   "alt": [],
+   "neu": [
+    [
+     "flimmern",
+     3.831601229580966,
+     0.03999999999999915
+    ]
+   ]
+  },
+  {
+   "id": "203",
+   "klasse": 4,
+   "stufe": 2,
+   "versuch": 6,
+   "bild": 1028,
+   "sekunde": 41.12,
+   "alt": [],
+   "neu": [
+    [
+     "flimmern",
+     7.614945151589134,
+     0.03999999999999915
+    ]
+   ]
+  },
+  {
+   "id": "203",
+   "klasse": 5,
+   "stufe": 0,
+   "versuch": 4,
+   "bild": 646,
+   "sekunde": 25.84,
+   "alt": [],
+   "neu": []
+  },
+  {
+   "id": "203",
+   "klasse": 5,
+   "stufe": 1,
+   "versuch": 1,
+   "bild": 244,
+   "sekunde": 9.76,
+   "alt": [],
+   "neu": [
+    [
+     "loch",
+     2.7598245935704684,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "203",
+   "klasse": 5,
+   "stufe": 1,
+   "versuch": 8,
+   "bild": 1486,
+   "sekunde": 59.44,
+   "alt": [],
+   "neu": [
+    [
+     "loch",
+     2.7598245935704684,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "203",
+   "klasse": 5,
+   "stufe": 2,
+   "versuch": 5,
+   "bild": 256,
+   "sekunde": 10.24,
+   "alt": [],
+   "neu": [
+    [
+     "loch",
+     9.059100354479893,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "203",
+   "klasse": 6,
+   "stufe": 0,
+   "versuch": 3,
+   "bild": 464,
+   "sekunde": 18.56,
+   "alt": [],
+   "neu": [
+    [
+     "muster",
+     1.16199019343354,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "203",
+   "klasse": 6,
+   "stufe": 1,
+   "versuch": 0,
+   "bild": 451,
+   "sekunde": 18.04,
+   "alt": [
+    [
+     "matsch",
+     1.0223579567831915,
+     0.03999999999999915
+    ]
+   ],
+   "neu": [
+    [
+     "matsch",
+     2.4672590397499703,
+     0.03999999999999915
+    ]
+   ]
+  },
+  {
+   "id": "203",
+   "klasse": 6,
+   "stufe": 1,
+   "versuch": 7,
+   "bild": 1276,
+   "sekunde": 51.04,
+   "alt": [],
+   "neu": [
+    [
+     "muster",
+     1.1616272288699483,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "203",
+   "klasse": 6,
+   "stufe": 2,
+   "versuch": 4,
+   "bild": 758,
+   "sekunde": 30.32,
+   "alt": [
+    [
+     "matsch",
+     1.027159594200753,
+     0.4400000000000013
+    ]
+   ],
+   "neu": []
+  },
+  {
+   "id": "203",
+   "klasse": 7,
+   "stufe": 0,
+   "versuch": 2,
+   "bild": 1258,
+   "sekunde": 50.32,
+   "alt": [],
+   "neu": []
+  },
+  {
+   "id": "203",
+   "klasse": 7,
+   "stufe": 0,
+   "versuch": 9,
+   "bild": 831,
+   "sekunde": 33.24,
+   "alt": [],
+   "neu": []
+  },
+  {
+   "id": "203",
+   "klasse": 7,
+   "stufe": 1,
+   "versuch": 6,
+   "bild": 1303,
+   "sekunde": 52.12,
+   "alt": [],
+   "neu": [
+    [
+     "farbe",
+     1.566717775944261,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "203",
+   "klasse": 7,
+   "stufe": 2,
+   "versuch": 3,
+   "bild": 1197,
+   "sekunde": 47.88,
+   "alt": [],
+   "neu": [
+    [
+     "farbe",
+     3.404852860286029,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "203",
+   "klasse": 8,
+   "stufe": 0,
+   "versuch": 1,
+   "bild": 1343,
+   "sekunde": 53.72,
+   "alt": [],
+   "neu": []
+  },
+  {
+   "id": "203",
+   "klasse": 8,
+   "stufe": 0,
+   "versuch": 8,
+   "bild": 275,
+   "sekunde": 11.0,
+   "alt": [],
+   "neu": []
+  },
+  {
+   "id": "203",
+   "klasse": 8,
+   "stufe": 1,
+   "versuch": 5,
+   "bild": 124,
+   "sekunde": 4.96,
+   "alt": [],
+   "neu": []
+  },
+  {
+   "id": "203",
+   "klasse": 8,
+   "stufe": 2,
+   "versuch": 2,
+   "bild": 373,
+   "sekunde": 14.92,
+   "alt": [],
+   "neu": [
+    [
+     "horizont",
+     1.1466666666666667,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "203",
+   "klasse": 8,
+   "stufe": 2,
+   "versuch": 9,
+   "bild": 1254,
+   "sekunde": 50.16,
+   "alt": [],
+   "neu": []
+  },
+  {
+   "id": "204",
+   "klasse": 1,
+   "stufe": 0,
+   "versuch": 2,
+   "bild": 520,
+   "sekunde": 20.8,
+   "alt": [],
+   "neu": [
+    [
+     "doppel",
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "204",
+   "klasse": 1,
+   "stufe": 0,
+   "versuch": 9,
+   "bild": 303,
+   "sekunde": 12.12,
+   "alt": [],
+   "neu": [
+    [
+     "doppel",
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "204",
+   "klasse": 1,
+   "stufe": 1,
+   "versuch": 6,
+   "bild": 974,
+   "sekunde": 38.96,
+   "alt": [],
+   "neu": []
+  },
+  {
+   "id": "204",
+   "klasse": 1,
+   "stufe": 2,
+   "versuch": 3,
+   "bild": 373,
+   "sekunde": 14.92,
+   "alt": [],
+   "neu": [
+    [
+     "doppel",
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "204",
+   "klasse": 2,
+   "stufe": 0,
+   "versuch": 1,
+   "bild": 201,
+   "sekunde": 8.04,
+   "alt": [],
+   "neu": []
+  },
+  {
+   "id": "204",
+   "klasse": 2,
+   "stufe": 0,
+   "versuch": 8,
+   "bild": 292,
+   "sekunde": 11.68,
+   "alt": [],
+   "neu": []
+  },
+  {
+   "id": "204",
+   "klasse": 2,
+   "stufe": 1,
+   "versuch": 5,
+   "bild": 794,
+   "sekunde": 31.76,
+   "alt": [],
+   "neu": [
+    [
+     "ruck",
+     2.1517482635221983,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "204",
+   "klasse": 2,
+   "stufe": 2,
+   "versuch": 2,
+   "bild": 402,
+   "sekunde": 16.08,
+   "alt": [],
+   "neu": [
+    [
+     "ruck",
+     6.2564646582016,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "204",
+   "klasse": 2,
+   "stufe": 2,
+   "versuch": 9,
+   "bild": 131,
+   "sekunde": 5.24,
+   "alt": [],
+   "neu": [
+    [
+     "ruck",
+     6.289799026476024,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "204",
+   "klasse": 3,
+   "stufe": 0,
+   "versuch": 0,
+   "bild": 525,
+   "sekunde": 21.0,
+   "alt": [],
+   "neu": []
+  },
+  {
+   "id": "204",
+   "klasse": 3,
+   "stufe": 0,
+   "versuch": 7,
+   "bild": 669,
+   "sekunde": 26.76,
+   "alt": [],
+   "neu": []
+  },
+  {
+   "id": "204",
+   "klasse": 3,
+   "stufe": 1,
+   "versuch": 4,
+   "bild": 193,
+   "sekunde": 7.72,
+   "alt": [],
+   "neu": []
+  },
+  {
+   "id": "204",
+   "klasse": 3,
+   "stufe": 2,
+   "versuch": 1,
+   "bild": 417,
+   "sekunde": 16.68,
+   "alt": [],
+   "neu": [
+    [
+     "auftauchen",
+     1.8076968874250139,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "204",
+   "klasse": 3,
+   "stufe": 2,
+   "versuch": 8,
+   "bild": 300,
+   "sekunde": 12.0,
+   "alt": [],
+   "neu": [
+    [
+     "auftauchen",
+     1.6946135929652624,
+     0.0
+    ],
+    [
+     "detail",
+     2.050599839952257,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "204",
+   "klasse": 4,
+   "stufe": 0,
+   "versuch": 6,
+   "bild": 615,
+   "sekunde": 24.6,
+   "alt": [],
+   "neu": [
+    [
+     "flimmern",
+     1.2407069639726118,
+     0.0799999999999983
+    ]
+   ]
+  },
+  {
+   "id": "204",
+   "klasse": 4,
+   "stufe": 1,
+   "versuch": 3,
+   "bild": 950,
+   "sekunde": 38.0,
+   "alt": [],
+   "neu": [
+    [
+     "flimmern",
+     3.749595295299183,
+     0.03999999999999915
+    ]
+   ]
+  },
+  {
+   "id": "204",
+   "klasse": 4,
+   "stufe": 2,
+   "versuch": 0,
+   "bild": 653,
+   "sekunde": 26.12,
+   "alt": [],
+   "neu": [
+    [
+     "flimmern",
+     7.623217496004972,
+     0.03999999999999915
+    ]
+   ]
+  },
+  {
+   "id": "204",
+   "klasse": 4,
+   "stufe": 2,
+   "versuch": 7,
+   "bild": 706,
+   "sekunde": 28.24,
+   "alt": [],
+   "neu": [
+    [
+     "flimmern",
+     7.46703407981179,
+     0.0400000000000027
+    ]
+   ]
+  },
+  {
+   "id": "204",
+   "klasse": 5,
+   "stufe": 0,
+   "versuch": 5,
+   "bild": 390,
+   "sekunde": 15.6,
+   "alt": [],
+   "neu": []
+  },
+  {
+   "id": "204",
+   "klasse": 5,
+   "stufe": 1,
+   "versuch": 2,
+   "bild": 401,
+   "sekunde": 16.04,
+   "alt": [],
+   "neu": [
+    [
+     "loch",
+     2.7598245935704684,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "204",
+   "klasse": 5,
+   "stufe": 1,
+   "versuch": 9,
+   "bild": 913,
+   "sekunde": 36.52,
+   "alt": [],
+   "neu": [
+    [
+     "loch",
+     2.7598245935704684,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "204",
+   "klasse": 5,
+   "stufe": 2,
+   "versuch": 6,
+   "bild": 621,
+   "sekunde": 24.84,
+   "alt": [],
+   "neu": [
+    [
+     "loch",
+     9.059100354479893,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "204",
+   "klasse": 6,
+   "stufe": 0,
+   "versuch": 4,
+   "bild": 445,
+   "sekunde": 17.8,
+   "alt": [],
+   "neu": [
+    [
+     "matsch",
+     2.210657499931954,
+     0.03999999999999915
+    ]
+   ]
+  },
+  {
+   "id": "204",
+   "klasse": 6,
+   "stufe": 1,
+   "versuch": 1,
+   "bild": 908,
+   "sekunde": 36.32,
+   "alt": [],
+   "neu": [
+    [
+     "muster",
+     1.1609207059061806,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "204",
+   "klasse": 6,
+   "stufe": 1,
+   "versuch": 8,
+   "bild": 939,
+   "sekunde": 37.56,
+   "alt": [],
+   "neu": []
+  },
+  {
+   "id": "204",
+   "klasse": 6,
+   "stufe": 2,
+   "versuch": 5,
+   "bild": 361,
+   "sekunde": 14.44,
+   "alt": [],
+   "neu": []
+  },
+  {
+   "id": "204",
+   "klasse": 7,
+   "stufe": 0,
+   "versuch": 3,
+   "bild": 146,
+   "sekunde": 5.84,
+   "alt": [],
+   "neu": []
+  },
+  {
+   "id": "204",
+   "klasse": 7,
+   "stufe": 1,
+   "versuch": 0,
+   "bild": 860,
+   "sekunde": 34.4,
+   "alt": [],
+   "neu": [
+    [
+     "farbe",
+     1.6755381371470472,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "204",
+   "klasse": 7,
+   "stufe": 1,
+   "versuch": 7,
+   "bild": 816,
+   "sekunde": 32.64,
+   "alt": [],
+   "neu": [
+    [
+     "farbe",
+     1.557986798679868,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "204",
+   "klasse": 7,
+   "stufe": 2,
+   "versuch": 4,
+   "bild": 571,
+   "sekunde": 22.84,
+   "alt": [],
+   "neu": [
+    [
+     "farbe",
+     3.4690147139713967,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "204",
+   "klasse": 8,
+   "stufe": 0,
+   "versuch": 2,
+   "bild": 766,
+   "sekunde": 30.64,
+   "alt": [],
+   "neu": [
+    [
+     "horizont",
+     1.1466666666666663,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "204",
+   "klasse": 8,
+   "stufe": 0,
+   "versuch": 9,
+   "bild": 21,
+   "sekunde": 0.84,
+   "alt": [],
+   "neu": []
+  },
+  {
+   "id": "204",
+   "klasse": 8,
+   "stufe": 1,
+   "versuch": 6,
+   "bild": 886,
+   "sekunde": 35.44,
+   "alt": [],
+   "neu": [
+    [
+     "horizont",
+     1.1466666666666685,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "204",
+   "klasse": 8,
+   "stufe": 2,
+   "versuch": 3,
+   "bild": 800,
+   "sekunde": 32.0,
+   "alt": [],
+   "neu": []
+  },
+  {
+   "id": "205",
+   "klasse": 1,
+   "stufe": 0,
+   "versuch": 3,
+   "bild": 784,
+   "sekunde": 31.36,
+   "alt": [],
+   "neu": [
+    [
+     "doppel",
+     1.0,
+     0.0
+    ],
+    [
+     "lauf",
+     1.831961519577924,
+     0.08000000000000185
+    ]
+   ]
+  },
+  {
+   "id": "205",
+   "klasse": 1,
+   "stufe": 1,
+   "versuch": 0,
+   "bild": 782,
+   "sekunde": 31.28,
+   "alt": [],
+   "neu": [
+    [
+     "doppel",
+     1.0,
+     0.0
+    ],
+    [
+     "lauf",
+     5.488378861371209,
+     0.16000000000000014
+    ]
+   ]
+  },
+  {
+   "id": "205",
+   "klasse": 1,
+   "stufe": 1,
+   "versuch": 7,
+   "bild": 523,
+   "sekunde": 20.92,
+   "alt": [],
+   "neu": [
+    [
+     "doppel",
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "205",
+   "klasse": 1,
+   "stufe": 2,
+   "versuch": 4,
+   "bild": 208,
+   "sekunde": 8.32,
+   "alt": [],
+   "neu": [
+    [
+     "doppel",
+     1.0,
+     0.0
+    ],
+    [
+     "lauf",
+     2.9100426505593693,
+     0.3200000000000003
+    ]
+   ]
+  },
+  {
+   "id": "205",
+   "klasse": 2,
+   "stufe": 0,
+   "versuch": 2,
+   "bild": 844,
+   "sekunde": 33.76,
+   "alt": [],
+   "neu": []
+  },
+  {
+   "id": "205",
+   "klasse": 2,
+   "stufe": 0,
+   "versuch": 9,
+   "bild": 546,
+   "sekunde": 21.84,
+   "alt": [],
+   "neu": []
+  },
+  {
+   "id": "205",
+   "klasse": 2,
+   "stufe": 1,
+   "versuch": 6,
+   "bild": 200,
+   "sekunde": 8.0,
+   "alt": [
+    [
+     "ruck",
+     5.405669149599578,
+     0.2400000000000002
+    ]
+   ],
+   "neu": [
+    [
+     "ruck",
+     5.097598621719762,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "205",
+   "klasse": 2,
+   "stufe": 2,
+   "versuch": 3,
+   "bild": 228,
+   "sekunde": 9.12,
+   "alt": [],
+   "neu": [
+    [
+     "ruck",
+     6.472644005587643,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "205",
+   "klasse": 3,
+   "stufe": 0,
+   "versuch": 1,
+   "bild": 1012,
+   "sekunde": 40.48,
+   "alt": [],
+   "neu": [
+    [
+     "auftauchen",
+     3.166366304670061,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "205",
+   "klasse": 3,
+   "stufe": 0,
+   "versuch": 8,
+   "bild": 1012,
+   "sekunde": 40.48,
+   "alt": [],
+   "neu": [
+    [
+     "auftauchen",
+     2.1278371810913086,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "205",
+   "klasse": 3,
+   "stufe": 1,
+   "versuch": 5,
+   "bild": 471,
+   "sekunde": 18.84,
+   "alt": [],
+   "neu": [
+    [
+     "auftauchen",
+     1.606233733040946,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "205",
+   "klasse": 3,
+   "stufe": 2,
+   "versuch": 2,
+   "bild": 66,
+   "sekunde": 2.64,
+   "alt": [],
+   "neu": [
+    [
+     "auftauchen",
+     1.8830603190830775,
+     0.0
+    ],
+    [
+     "detail",
+     1.5804808934529622,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "205",
+   "klasse": 3,
+   "stufe": 2,
+   "versuch": 9,
+   "bild": 1063,
+   "sekunde": 42.52,
+   "alt": [],
+   "neu": [
+    [
+     "auftauchen",
+     4.2190543583461215,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "205",
+   "klasse": 4,
+   "stufe": 0,
+   "versuch": 0,
+   "bild": 655,
+   "sekunde": 26.2,
+   "alt": [],
+   "neu": [
+    [
+     "flimmern",
+     1.2182137749411843,
+     0.08000000000000185
+    ]
+   ]
+  },
+  {
+   "id": "205",
+   "klasse": 4,
+   "stufe": 0,
+   "versuch": 7,
+   "bild": 1044,
+   "sekunde": 41.76,
+   "alt": [],
+   "neu": [
+    [
+     "flimmern",
+     1.21470798145641,
+     0.0800000000000054
+    ]
+   ]
+  },
+  {
+   "id": "205",
+   "klasse": 4,
+   "stufe": 1,
+   "versuch": 4,
+   "bild": 511,
+   "sekunde": 20.44,
+   "alt": [],
+   "neu": [
+    [
+     "flimmern",
+     3.8274463306773794,
+     0.03999999999999915
+    ]
+   ]
+  },
+  {
+   "id": "205",
+   "klasse": 4,
+   "stufe": 2,
+   "versuch": 1,
+   "bild": 790,
+   "sekunde": 31.6,
+   "alt": [],
+   "neu": [
+    [
+     "flimmern",
+     7.421119689941406,
+     0.03999999999999915
+    ]
+   ]
+  },
+  {
+   "id": "205",
+   "klasse": 4,
+   "stufe": 2,
+   "versuch": 8,
+   "bild": 592,
+   "sekunde": 23.68,
+   "alt": [],
+   "neu": [
+    [
+     "flimmern",
+     7.498453313654119,
+     0.03999999999999915
+    ]
+   ]
+  },
+  {
+   "id": "205",
+   "klasse": 5,
+   "stufe": 0,
+   "versuch": 6,
+   "bild": 753,
+   "sekunde": 30.12,
+   "alt": [],
+   "neu": []
+  },
+  {
+   "id": "205",
+   "klasse": 5,
+   "stufe": 1,
+   "versuch": 3,
+   "bild": 194,
+   "sekunde": 7.76,
+   "alt": [],
+   "neu": [
+    [
+     "loch",
+     2.7598245935704684,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "205",
+   "klasse": 5,
+   "stufe": 2,
+   "versuch": 0,
+   "bild": 344,
+   "sekunde": 13.76,
+   "alt": [],
+   "neu": [
+    [
+     "loch",
+     9.061010267693437,
+     0.0
+    ],
+    [
+     "loch",
+     9.059100354479893,
+     0.35999999999999943
+    ]
+   ]
+  },
+  {
+   "id": "205",
+   "klasse": 5,
+   "stufe": 2,
+   "versuch": 7,
+   "bild": 724,
+   "sekunde": 28.96,
+   "alt": [],
+   "neu": [
+    [
+     "loch",
+     9.06864992054761,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "205",
+   "klasse": 6,
+   "stufe": 0,
+   "versuch": 5,
+   "bild": 769,
+   "sekunde": 30.76,
+   "alt": [],
+   "neu": [
+    [
+     "muster",
+     1.1541069247001825,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "205",
+   "klasse": 6,
+   "stufe": 1,
+   "versuch": 2,
+   "bild": 39,
+   "sekunde": 1.56,
+   "alt": [],
+   "neu": [
+    [
+     "matsch",
+     2.5048901905884615,
+     0.040000000000000036
+    ]
+   ]
+  },
+  {
+   "id": "205",
+   "klasse": 6,
+   "stufe": 1,
+   "versuch": 9,
+   "bild": 257,
+   "sekunde": 10.28,
+   "alt": [
+    [
+     "matsch",
+     1.6418104236190383,
+     0.08000000000000007
+    ]
+   ],
+   "neu": [
+    [
+     "muster",
+     1.1613526316576226,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "205",
+   "klasse": 6,
+   "stufe": 2,
+   "versuch": 6,
+   "bild": 867,
+   "sekunde": 34.68,
+   "alt": [],
+   "neu": [
+    [
+     "matsch",
+     2.5528614585464067,
+     0.03999999999999915
+    ]
+   ]
+  },
+  {
+   "id": "205",
+   "klasse": 7,
+   "stufe": 0,
+   "versuch": 4,
+   "bild": 504,
+   "sekunde": 20.16,
+   "alt": [],
+   "neu": []
+  },
+  {
+   "id": "205",
+   "klasse": 7,
+   "stufe": 1,
+   "versuch": 1,
+   "bild": 844,
+   "sekunde": 33.76,
+   "alt": [],
+   "neu": [
+    [
+     "farbe",
+     1.6142791987532084,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "205",
+   "klasse": 7,
+   "stufe": 1,
+   "versuch": 8,
+   "bild": 800,
+   "sekunde": 32.0,
+   "alt": [],
+   "neu": [
+    [
+     "farbe",
+     1.5979455445544555,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "205",
+   "klasse": 7,
+   "stufe": 2,
+   "versuch": 5,
+   "bild": 377,
+   "sekunde": 15.08,
+   "alt": [],
+   "neu": [
+    [
+     "weiss",
+     1.0145107794361528,
+     0.08000000000000007
+    ]
+   ]
+  },
+  {
+   "id": "205",
+   "klasse": 8,
+   "stufe": 0,
+   "versuch": 3,
+   "bild": 913,
+   "sekunde": 36.52,
+   "alt": [],
+   "neu": []
+  },
+  {
+   "id": "205",
+   "klasse": 8,
+   "stufe": 1,
+   "versuch": 0,
+   "bild": 645,
+   "sekunde": 25.8,
+   "alt": [],
+   "neu": [
+    [
+     "horizont",
+     1.1466666666666663,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "205",
+   "klasse": 8,
+   "stufe": 1,
+   "versuch": 7,
+   "bild": 402,
+   "sekunde": 16.08,
+   "alt": [],
+   "neu": [
+    [
+     "horizont",
+     1.1466666666666674,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "205",
+   "klasse": 8,
+   "stufe": 2,
+   "versuch": 4,
+   "bild": 224,
+   "sekunde": 8.96,
+   "alt": [],
+   "neu": [
+    [
+     "horizont",
+     1.1466666666666663,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "206",
+   "klasse": 1,
+   "stufe": 0,
+   "versuch": 4,
+   "bild": 1731,
+   "sekunde": 69.24,
+   "alt": [],
+   "neu": [
+    [
+     "doppel",
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "206",
+   "klasse": 1,
+   "stufe": 1,
+   "versuch": 1,
+   "bild": 1127,
+   "sekunde": 45.08,
+   "alt": [],
+   "neu": [
+    [
+     "doppel",
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "206",
+   "klasse": 1,
+   "stufe": 1,
+   "versuch": 8,
+   "bild": 1386,
+   "sekunde": 55.44,
+   "alt": [],
+   "neu": [
+    [
+     "doppel",
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "206",
+   "klasse": 1,
+   "stufe": 2,
+   "versuch": 5,
+   "bild": 1191,
+   "sekunde": 47.64,
+   "alt": [],
+   "neu": [
+    [
+     "doppel",
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "206",
+   "klasse": 2,
+   "stufe": 0,
+   "versuch": 3,
+   "bild": 355,
+   "sekunde": 14.2,
+   "alt": [],
+   "neu": []
+  },
+  {
+   "id": "206",
+   "klasse": 2,
+   "stufe": 1,
+   "versuch": 0,
+   "bild": 1552,
+   "sekunde": 62.08,
+   "alt": [],
+   "neu": [
+    [
+     "ruck",
+     2.118220650836041,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "206",
+   "klasse": 2,
+   "stufe": 1,
+   "versuch": 7,
+   "bild": 563,
+   "sekunde": 22.52,
+   "alt": [],
+   "neu": [
+    [
+     "ruck",
+     2.1225623786449432,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "206",
+   "klasse": 2,
+   "stufe": 2,
+   "versuch": 4,
+   "bild": 212,
+   "sekunde": 8.48,
+   "alt": [],
+   "neu": [
+    [
+     "ruck",
+     6.269209050403709,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "206",
+   "klasse": 3,
+   "stufe": 0,
+   "versuch": 2,
+   "bild": 1337,
+   "sekunde": 53.48,
+   "alt": [],
+   "neu": [
+    [
+     "auftauchen",
+     2.207803181239537,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "206",
+   "klasse": 3,
+   "stufe": 0,
+   "versuch": 9,
+   "bild": 745,
+   "sekunde": 29.8,
+   "alt": [],
+   "neu": []
+  },
+  {
+   "id": "206",
+   "klasse": 3,
+   "stufe": 1,
+   "versuch": 6,
+   "bild": 764,
+   "sekunde": 30.56,
+   "alt": [],
+   "neu": [
+    [
+     "auftauchen",
+     3.0041255950927734,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "206",
+   "klasse": 3,
+   "stufe": 2,
+   "versuch": 3,
+   "bild": 781,
+   "sekunde": 31.24,
+   "alt": [],
+   "neu": [
+    [
+     "auftauchen",
+     3.641739981515067,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "206",
+   "klasse": 4,
+   "stufe": 0,
+   "versuch": 1,
+   "bild": 846,
+   "sekunde": 33.84,
+   "alt": [],
+   "neu": [
+    [
+     "flimmern",
+     1.2428030534224077,
+     0.0799999999999983
+    ]
+   ]
+  },
+  {
+   "id": "206",
+   "klasse": 4,
+   "stufe": 0,
+   "versuch": 8,
+   "bild": 59,
+   "sekunde": 2.36,
+   "alt": [],
+   "neu": [
+    [
+     "flimmern",
+     1.3012957139448686,
+     0.08000000000000007
+    ]
+   ]
+  },
+  {
+   "id": "206",
+   "klasse": 4,
+   "stufe": 1,
+   "versuch": 5,
+   "bild": 533,
+   "sekunde": 21.32,
+   "alt": [],
+   "neu": [
+    [
+     "flimmern",
+     3.925597450949929,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "206",
+   "klasse": 4,
+   "stufe": 2,
+   "versuch": 2,
+   "bild": 92,
+   "sekunde": 3.68,
+   "alt": [],
+   "neu": [
+    [
+     "flimmern",
+     7.381091031161222,
+     0.040000000000000036
+    ]
+   ]
+  },
+  {
+   "id": "206",
+   "klasse": 4,
+   "stufe": 2,
+   "versuch": 9,
+   "bild": 1229,
+   "sekunde": 49.16,
+   "alt": [],
+   "neu": [
+    [
+     "flimmern",
+     7.594603798606179,
+     0.04000000000000625
+    ]
+   ]
+  },
+  {
+   "id": "206",
+   "klasse": 5,
+   "stufe": 0,
+   "versuch": 0,
+   "bild": 871,
+   "sekunde": 34.84,
+   "alt": [],
+   "neu": []
+  },
+  {
+   "id": "206",
+   "klasse": 5,
+   "stufe": 0,
+   "versuch": 7,
+   "bild": 1391,
+   "sekunde": 55.64,
+   "alt": [],
+   "neu": []
+  },
+  {
+   "id": "206",
+   "klasse": 5,
+   "stufe": 1,
+   "versuch": 4,
+   "bild": 1098,
+   "sekunde": 43.92,
+   "alt": [],
+   "neu": [
+    [
+     "loch",
+     2.7598245935704684,
+     0.0
+    ],
+    [
+     "loch",
+     2.7598245935704684,
+     0.0799999999999983
+    ],
+    [
+     "loch",
+     2.7598245935704684,
+     0.1599999999999966
+    ]
+   ]
+  },
+  {
+   "id": "206",
+   "klasse": 5,
+   "stufe": 2,
+   "versuch": 1,
+   "bild": 317,
+   "sekunde": 12.68,
+   "alt": [],
+   "neu": [
+    [
+     "loch",
+     9.059100354479893,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "206",
+   "klasse": 5,
+   "stufe": 2,
+   "versuch": 8,
+   "bild": 559,
+   "sekunde": 22.36,
+   "alt": [],
+   "neu": [
+    [
+     "loch",
+     9.059100354479893,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "206",
+   "klasse": 6,
+   "stufe": 0,
+   "versuch": 6,
+   "bild": 570,
+   "sekunde": 22.8,
+   "alt": [],
+   "neu": [
+    [
+     "matsch",
+     1.8608396117751662,
+     0.03999999999999915
+    ]
+   ]
+  },
+  {
+   "id": "206",
+   "klasse": 6,
+   "stufe": 1,
+   "versuch": 3,
+   "bild": 1430,
+   "sekunde": 57.2,
+   "alt": [],
+   "neu": [
+    [
+     "muster",
+     1.1605081863181537,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "206",
+   "klasse": 6,
+   "stufe": 2,
+   "versuch": 0,
+   "bild": 1265,
+   "sekunde": 50.6,
+   "alt": [],
+   "neu": [
+    [
+     "matsch",
+     2.5764499161694503,
+     0.03999999999999915
+    ]
+   ]
+  },
+  {
+   "id": "206",
+   "klasse": 6,
+   "stufe": 2,
+   "versuch": 7,
+   "bild": 950,
+   "sekunde": 38.0,
+   "alt": [],
+   "neu": [
+    [
+     "muster",
+     1.161504484886347,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "206",
+   "klasse": 7,
+   "stufe": 0,
+   "versuch": 5,
+   "bild": 1384,
+   "sekunde": 55.36,
+   "alt": [],
+   "neu": []
+  },
+  {
+   "id": "206",
+   "klasse": 7,
+   "stufe": 1,
+   "versuch": 2,
+   "bild": 809,
+   "sekunde": 32.36,
+   "alt": [],
+   "neu": [
+    [
+     "farbe",
+     1.5902647139713972,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "206",
+   "klasse": 7,
+   "stufe": 1,
+   "versuch": 9,
+   "bild": 906,
+   "sekunde": 36.24,
+   "alt": [],
+   "neu": [
+    [
+     "farbe",
+     1.6060948386505325,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "206",
+   "klasse": 7,
+   "stufe": 2,
+   "versuch": 6,
+   "bild": 975,
+   "sekunde": 39.0,
+   "alt": [],
+   "neu": [
+    [
+     "farbe",
+     3.4157856618995237,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "206",
+   "klasse": 8,
+   "stufe": 0,
+   "versuch": 4,
+   "bild": 646,
+   "sekunde": 25.84,
+   "alt": [],
+   "neu": []
+  },
+  {
+   "id": "206",
+   "klasse": 8,
+   "stufe": 1,
+   "versuch": 1,
+   "bild": 1695,
+   "sekunde": 67.8,
+   "alt": [],
+   "neu": [
+    [
+     "horizont",
+     1.1466666666666685,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "206",
+   "klasse": 8,
+   "stufe": 1,
+   "versuch": 8,
+   "bild": 265,
+   "sekunde": 10.6,
+   "alt": [],
+   "neu": [
+    [
+     "horizont",
+     1.1466666666666667,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "206",
+   "klasse": 8,
+   "stufe": 2,
+   "versuch": 5,
+   "bild": 1567,
+   "sekunde": 62.68,
+   "alt": [],
+   "neu": [
+    [
+     "horizont",
+     1.1466666666666663,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "207",
+   "klasse": 1,
+   "stufe": 0,
+   "versuch": 5,
+   "bild": 1127,
+   "sekunde": 45.08,
+   "alt": [],
+   "neu": [
+    [
+     "doppel",
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "207",
+   "klasse": 1,
+   "stufe": 1,
+   "versuch": 2,
+   "bild": 35,
+   "sekunde": 1.4,
+   "alt": [],
+   "neu": [
+    [
+     "doppel",
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "207",
+   "klasse": 1,
+   "stufe": 1,
+   "versuch": 9,
+   "bild": 513,
+   "sekunde": 20.52,
+   "alt": [],
+   "neu": [
+    [
+     "doppel",
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "207",
+   "klasse": 1,
+   "stufe": 2,
+   "versuch": 6,
+   "bild": 535,
+   "sekunde": 21.4,
+   "alt": [],
+   "neu": [
+    [
+     "doppel",
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "207",
+   "klasse": 2,
+   "stufe": 0,
+   "versuch": 4,
+   "bild": 297,
+   "sekunde": 11.88,
+   "alt": [],
+   "neu": []
+  },
+  {
+   "id": "207",
+   "klasse": 2,
+   "stufe": 1,
+   "versuch": 1,
+   "bild": 417,
+   "sekunde": 16.68,
+   "alt": [],
+   "neu": [
+    [
+     "ruck",
+     2.1199919283390045,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "207",
+   "klasse": 2,
+   "stufe": 1,
+   "versuch": 8,
+   "bild": 1153,
+   "sekunde": 46.12,
+   "alt": [],
+   "neu": [
+    [
+     "ruck",
+     2.1073165300645327,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "207",
+   "klasse": 2,
+   "stufe": 2,
+   "versuch": 5,
+   "bild": 496,
+   "sekunde": 19.84,
+   "alt": [],
+   "neu": [
+    [
+     "ruck",
+     6.297284835263302,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "207",
+   "klasse": 3,
+   "stufe": 0,
+   "versuch": 3,
+   "bild": 1209,
+   "sekunde": 48.36,
+   "alt": [],
+   "neu": []
+  },
+  {
+   "id": "207",
+   "klasse": 3,
+   "stufe": 1,
+   "versuch": 0,
+   "bild": 851,
+   "sekunde": 34.04,
+   "alt": [],
+   "neu": [
+    [
+     "auftauchen",
+     3.125992911202567,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "207",
+   "klasse": 3,
+   "stufe": 1,
+   "versuch": 7,
+   "bild": 1213,
+   "sekunde": 48.52,
+   "alt": [],
+   "neu": [
+    [
+     "auftauchen",
+     3.7792560032435825,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "207",
+   "klasse": 3,
+   "stufe": 2,
+   "versuch": 4,
+   "bild": 94,
+   "sekunde": 3.76,
+   "alt": [
+    [
+     "auftauchen",
+     1.1290177617754256,
+     0.40000000000000036
+    ]
+   ],
+   "neu": [
+    [
+     "auftauchen",
+     3.178719929286412,
+     0.0
+    ],
+    [
+     "auftauchen",
+     1.1330276216779436,
+     0.40000000000000036
+    ]
+   ]
+  },
+  {
+   "id": "207",
+   "klasse": 4,
+   "stufe": 0,
+   "versuch": 2,
+   "bild": 1243,
+   "sekunde": 49.72,
+   "alt": [],
+   "neu": [
+    [
+     "flimmern",
+     1.212419336492365,
+     0.0799999999999983
+    ]
+   ]
+  },
+  {
+   "id": "207",
+   "klasse": 4,
+   "stufe": 0,
+   "versuch": 9,
+   "bild": 409,
+   "sekunde": 16.36,
+   "alt": [],
+   "neu": [
+    [
+     "flimmern",
+     1.2219432484019885,
+     0.08000000000000185
+    ]
+   ]
+  },
+  {
+   "id": "207",
+   "klasse": 4,
+   "stufe": 1,
+   "versuch": 6,
+   "bild": 1090,
+   "sekunde": 43.6,
+   "alt": [],
+   "neu": [
+    [
+     "flimmern",
+     3.8025921908291904,
+     0.03999999999999915
+    ]
+   ]
+  },
+  {
+   "id": "207",
+   "klasse": 4,
+   "stufe": 2,
+   "versuch": 3,
+   "bild": 1167,
+   "sekunde": 46.68,
+   "alt": [],
+   "neu": [
+    [
+     "flimmern",
+     7.1534576416015625,
+     0.03999999999999915
+    ]
+   ]
+  },
+  {
+   "id": "207",
+   "klasse": 5,
+   "stufe": 0,
+   "versuch": 1,
+   "bild": 364,
+   "sekunde": 14.56,
+   "alt": [],
+   "neu": []
+  },
+  {
+   "id": "207",
+   "klasse": 5,
+   "stufe": 0,
+   "versuch": 8,
+   "bild": 762,
+   "sekunde": 30.48,
+   "alt": [],
+   "neu": []
+  },
+  {
+   "id": "207",
+   "klasse": 5,
+   "stufe": 1,
+   "versuch": 5,
+   "bild": 850,
+   "sekunde": 34.0,
+   "alt": [],
+   "neu": [
+    [
+     "loch",
+     2.7598245935704684,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "207",
+   "klasse": 5,
+   "stufe": 2,
+   "versuch": 2,
+   "bild": 348,
+   "sekunde": 13.92,
+   "alt": [],
+   "neu": [
+    [
+     "loch",
+     9.059100354479893,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "207",
+   "klasse": 5,
+   "stufe": 2,
+   "versuch": 9,
+   "bild": 822,
+   "sekunde": 32.88,
+   "alt": [],
+   "neu": [
+    [
+     "loch",
+     9.059100354479893,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "207",
+   "klasse": 6,
+   "stufe": 0,
+   "versuch": 0,
+   "bild": 27,
+   "sekunde": 1.08,
+   "alt": [],
+   "neu": [
+    [
+     "matsch",
+     1.589309363751798,
+     0.040000000000000036
+    ]
+   ]
+  },
+  {
+   "id": "207",
+   "klasse": 6,
+   "stufe": 0,
+   "versuch": 7,
+   "bild": 205,
+   "sekunde": 8.2,
+   "alt": [],
+   "neu": [
+    [
+     "muster",
+     1.1601172907407893,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "207",
+   "klasse": 6,
+   "stufe": 1,
+   "versuch": 4,
+   "bild": 616,
+   "sekunde": 24.64,
+   "alt": [
+    [
+     "matsch",
+     1.5136823460862443,
+     0.3999999999999986
+    ]
+   ],
+   "neu": [
+    [
+     "matsch",
+     1.513796078192221,
+     0.3999999999999986
+    ]
+   ]
+  },
+  {
+   "id": "207",
+   "klasse": 6,
+   "stufe": 2,
+   "versuch": 1,
+   "bild": 758,
+   "sekunde": 30.32,
+   "alt": [],
+   "neu": [
+    [
+     "muster",
+     1.1624960705291394,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "207",
+   "klasse": 6,
+   "stufe": 2,
+   "versuch": 8,
+   "bild": 425,
+   "sekunde": 17.0,
+   "alt": [],
+   "neu": [
+    [
+     "matsch",
+     2.2082671925828263,
+     0.03999999999999915
+    ]
+   ]
+  },
+  {
+   "id": "207",
+   "klasse": 7,
+   "stufe": 0,
+   "versuch": 6,
+   "bild": 1116,
+   "sekunde": 44.64,
+   "alt": [],
+   "neu": []
+  },
+  {
+   "id": "207",
+   "klasse": 7,
+   "stufe": 1,
+   "versuch": 3,
+   "bild": 217,
+   "sekunde": 8.68,
+   "alt": [],
+   "neu": [
+    [
+     "farbe",
+     1.5949436193619362,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "207",
+   "klasse": 7,
+   "stufe": 2,
+   "versuch": 0,
+   "bild": 768,
+   "sekunde": 30.72,
+   "alt": [],
+   "neu": [
+    [
+     "farbe",
+     3.4128465346534655,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "207",
+   "klasse": 7,
+   "stufe": 2,
+   "versuch": 7,
+   "bild": 542,
+   "sekunde": 21.68,
+   "alt": [],
+   "neu": [
+    [
+     "farbe",
+     3.497269664466446,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "207",
+   "klasse": 8,
+   "stufe": 0,
+   "versuch": 5,
+   "bild": 848,
+   "sekunde": 33.92,
+   "alt": [],
+   "neu": [
+    [
+     "horizont",
+     1.1466666666666663,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "207",
+   "klasse": 8,
+   "stufe": 1,
+   "versuch": 2,
+   "bild": 352,
+   "sekunde": 14.08,
+   "alt": [],
+   "neu": [
+    [
+     "horizont",
+     1.1466666666666667,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "207",
+   "klasse": 8,
+   "stufe": 1,
+   "versuch": 9,
+   "bild": 709,
+   "sekunde": 28.36,
+   "alt": [],
+   "neu": []
+  },
+  {
+   "id": "207",
+   "klasse": 8,
+   "stufe": 2,
+   "versuch": 6,
+   "bild": 1001,
+   "sekunde": 40.04,
+   "alt": [],
+   "neu": [
+    [
+     "horizont",
+     1.1466666666666663,
+     0.0
+    ]
+   ]
+  }
+ ]
 }

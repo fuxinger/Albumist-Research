@@ -1,53 +1,37 @@
-# Teil 54 · Wo lohnt sich der zweite Blick?
+# Teil 54 · Filmprüfung nach der Gegenprobe
 
-**Nur als Suchhilfe verwenden.** Der Prüfer fand 130 von 160 deutlichen oder groben Eingriffen (81,25 % statt mindestens 95 %). Auch ein Film ohne Meldungen braucht eine Sichtung. Besonders Unschärfe, Wiederholungen und die Fernlinie am bewegten Original prüfen. Der private Toskana-Film lag nicht vor.
+**Keine der acht Klassen erfüllt unter der gemeinsamen Meldegrenze beide Ziele.** Alle Kandidaten erscheinen unter „Unsicher“. Null Meldungen bedeuten hier, dass keine Klasse freigeschaltet ist. Den Film weiterhin vollständig ansehen.
 
-## Lokaler Einsatz
+## Was die zweite Blindprobe zeigt
 
-Im Ordner mit `referenz.json` ausführen. Getestet mit Python 3.12.16, NumPy 2.3.5, OpenCV 5.1.0 und FFmpeg samt ffprobe 7.1.6.
+Sieben neue Filme, 411,48 Sekunden unverändertes Material, 240 paarweise geprüfte Eingriffe, neuer Zufallsstartwert 54079231. Die Treffer müssen im Zeitfenster von 0,5 Sekunden liegen. Ziel sind mindestens 152 von 160 stärkeren Fehlern und höchstens eine falsche Meldung pro Minute insgesamt.
+
+| Auswertung | Schwach | Deutlich | Grob | Zusammen deutlich und grob | Fehlalarme je Minute |
+|---|---:|---:|---:|---:|---:|
+| Alle Kandidaten | 38/80 | 71/80 | 69/80 | 140/160 (87,5 %) | 287 · 41,85/min |
+| Gemeinsame Grenze vor Klassenauswahl | 4/80 | 13/80 | 22/80 | 35/160 (21,9 %) | 30 · 4,37/min |
+| Als Meldung ausgegeben | 0/80 | 0/80 | 0/80 | 0/160 | 0 · 0/min |
+
+Die gemeinsame Grenze verteilt das Budget gleichmäßig auf acht Klassen. Die drei Lernfilme umfassen nur 153,24 Sekunden. Dadurch muss jede Klasse auf dem Lernmaterial fehlerfrei bleiben. Das kostet viele Treffer, vor allem bei der binären Wiederholungserkennung. Umgekehrt findet die Lochprüfung alle 20 stärkeren schwarzen Quadrate, erzeugt aber 1,75 Fehlalarme je Minute.
+
+**Flimmern ist der aussichtsreichste Einzelfall.** Beim eigenen Lernziel von einer Falschmeldung je Minute trifft die Klasse 20/20 stärkere und 0/10 schwache Eingriffe bei 0,58 Fehlalarmen je Minute. Das ist ein anderes Profil als die gemeinsame Grenze. Ein Wechsel nach Sichtung dieser Zahlen wäre eine Anpassung an die Prüfmenge. [Alle Klassen bei den Lernzielen 1, 3 und 10](BLINDPROBE.md) zeigen die tatsächlichen Raten. [Prüfprotokoll und Nachrechnung](PRUEFUNG.md) beschreiben die Grenzen der Stichprobe.
+
+Die erste Messung bestätigt 130/160 stärkere Treffer und 237 Fehlalarme in 474,28 Sekunden. Von den 7/30 Treffern der sechsten Klasse entfiel nur einer auf Unschärfe, sechs auf Kacheln. In der neuen Rohmessung sind es 11/15 und 14/15. Filme und Eingriffe unterscheiden sich, ein direkter Leistungsvergleich wäre irreführend.
+
+## Einsatz vor Ort
+
+Python 3.12.16, NumPy 2.3.5, OpenCV 5.1 ohne Oberfläche und FFmpeg mit ffprobe 7.1.6. Hoch- und Querformat bis drei Minuten, 30 oder 60 Bilder/s. Die neuen Prüfaufnahmen selbst haben 25 Bilder/s.
 
 ```sh
 python film_pruefen.py film.mp4 ausgabe --zeitplan zeiten.json --kamera weg.json
 ```
 
-Beide Optionen sind einzeln weglassbar. Für Fotos und Schrift **Zeitliste mitgeben**, etwa `{"ausblenden":[[1.2,2.4]],"schnitte":[4.5]}`. Sekunden zählen ab dem ersten Bild. Von 1,2 bis ausschließlich 2,4 s entfällt das ganze Bild samt Übergängen zum Nachbarbild. Dort bleiben auch Fehler unsichtbar. Ein Schnitt trennt Bewegungsmessungen. Ohne Liste erkennt der Prüfer die Absicht hinter einem Wechsel nicht.
+Beide Optionen sind einzeln weglassbar. Für Fotos und Schrift die gesamte Einblendung angeben, zum Beispiel `{"ausblenden":[[1.2,2.4]],"schnitte":[4.5]}` in Sekunden ab dem ersten Bild, Ende exklusiv. Der Weg folgt Teil 50 mit 60 Einträgen je Sekunde. Harte Schnitte und Helligkeitsblenden werden auch automatisch gesucht. Kurze Blenden, Überblendungen und echte Sprünge können verwechselt werden. Eine bekannte Schnittliste mitgeben.
 
-`weg.json` ist die 60-Hz-Liste aus Teil 50. Neigung und Brennweite liefern die Fernlinie, Einstellungswechsel die Schnitte. Optionale Anteile für Himmel, Nähe und Verdeckung sowie der Wandabstand ergänzen das Bild. Ohne Weg schätzt der Prüfer den Himmel aus Farbe und Struktur am oberen Rand. Er meldet ab drei Sekunden durchgehend außerhalb des Horizontbands von 4 bis 48 % der Bildhöhe oder unter 4 % Himmel, auch über Schnitte hinweg.
+`pruefung.html` zeigt bis zu zwölf Bildpaare mit Zeit und Grund, unsichere Stellen zum Aufklappen und Zeitmarken je Klasse für die drei Einzelprofile. `pruefung.json` enthält alle Kandidaten, Übergänge und je Messgröße den Vergleich mit 36 gemischten Vorbildern aus Teil 50 und zwölf Ausschnitten aus drei weiteren freien Drohnenfilmen. Ein Maximum steigt oft mit der Filmlänge. Die Referenzen sind kürzer. Ausgaben lokal behalten, für jede Prüfung einen neuen Ordner verwenden.
 
-`pruefung.html` zeigt bis zu zwölf Bildpaare, zuerst je Klasse den stärksten Hinweis nach Grenzüberschreitung und Dauer. **Lokal behalten**, die Seite enthält Filmbilder. `pruefung.json` enthält alle Zeitfenster, Gründe, Spitzenwerte und Grenzen. Gleiche Hinweise mit höchstens 0,25 s Abstand werden innerhalb einer Einstellung gebündelt. Die lange Messkante hat höchstens 288 Pixel. Feine Kanten können dabei verschwinden.
+## Was sich am Bildvergleich geändert hat
 
-## Blindprobe vom 2. Januar 2027
+Die lange Kante umfasst bis zu 720 Pixel. Dichter DIS-Fluss auf bis zu 240 Pixeln gleicht Bewegungen vor- und rückwärts ab. Widersprüche an Kanten sprechen für Verdeckung. An einem bewegten Zaun bleibt trotzdem ein falscher Detailhinweis. Die Schärfeprüfung verfolgt Flächen über drei Bilder, die Bildzeile dient als grober Ersatz für die unbekannte Tiefe. Fünf Fenster prüfen Wiederholungen. Bei ausgewählten Funden ergänzen bis zu 224 × 224 Originalpixel Schärfe- und Musterwerte, ohne die Entscheidung zu ändern.
 
-Je Zelle zehn Fälle. Die Stufen bezeichnen die Stärke des Eingriffs, ihre Sichtbarkeit wurde nicht von Menschen kalibriert.
-
-| Eingriff | Schwach | Deutlich | Grob |
-|---|---:|---:|---:|
-| Bild anhalten | 9 | 10 | 10 |
-| Seitlicher Ruck | 0 | 9 | 8 |
-| Bildteil einfügen | 1 | 8 | 9 |
-| Lokales Flimmern | 9 | 10 | 10 |
-| Schwarzes Loch | 0 | 10 | 10 |
-| Weichzeichnen oder Kacheln | 1 | 1 | 5 |
-| Licht oder Farbe ändern | 0 | 7 | 10 |
-| Oberen Bildteil abschneiden | 7 | 5 | 8 |
-| **Treffer von je 80** | **27** | **60** | **70** |
-
-Schwache Eingriffe erreichten 33,75 %. Auf sieben separaten freien Filmen (IDs 100–106, Seed 5402917) entstanden 240 gepaarte Versuche. Jeweils ein Eingriff nach Dekodierung und Skalierung, ohne erneute Kompression. Ausschnitte können sich überschneiden. Ein Treffer verlangt ab Eingriffsbeginn binnen 0,5 s eine neue Meldung der richtigen Klasse gegenüber dem unveränderten Fenster. Der Horizont zählt ab Beginn der nachträglich erkannten Strecke. Messkern und Versuchsplan blieben seit `b945ace` unverändert.
-
-Nur 1 von 15 Weichzeichnungen löste aus. Der Flächenvergleich verlangt Reststruktur und einen scharfen Nachbarn zugleich. Lokale Kacheln gehen in der bildweiten Korrelation unter. Ein großer Ruck kann die verfolgten Punkte verlieren. Der Beschnitt garantiert keinen fehlenden Himmel, helle Flächen können ihm ähneln.
-
-**Fehlalarmziel verfehlt.** Alle 237 Hinweise auf 13 120 unveränderten Bildern in 474,28 s zählen vorsorglich als Fehlalarm, also 29,98 pro Minute statt höchstens einem. Keine manuelle Bereinigung oder Schnitt- und Titelliste. 99 Meldungen betreffen neue Details oder Bildteile. Schnitte, Titel und unterschiedlich schnelle Vorder- und Hintergrundbewegung können nach globalem Bewegungsausgleich solche Unterschiede hinterlassen.
-
-## Nachprüfung
-
-`vergleich` ordnet jedes Maximum mit Median, 90. Perzentil und Anzahlen kleinerer und gleicher Werte ein. Getrennt ausgewiesen sind die 36 teils gemischten Vorbilder aus Teil 50 und zwölf Viersekundenfenster aus drei weiteren freien Drohnenfilmen. Längere Filme haben mehr Chancen auf Extremwerte. Daraus folgt keine Schönheitsnote.
-
-Eine Minute H.264 (Quelle 109 auf 1280 × 720, 60 Bilder/s mit Wiederholungen) benötigte auf vier CPU-Kernen einschließlich Ausgabe 32,88 s. Die RSS-Spitzen von Python und größtem Kindprozess summierten sich auf 153,4 MiB. Zwei Durchgänge ergaben bytegleiche HTML- und JSON-Dateien. Diese Stichprobe belegt keine Laufzeitgarantie für andere Codecs.
-
-`quellen.json` enthält Links, Lizenzstand und SHA-256. Nur rechtmäßig vorliegende Dateien unter ihrer ID ohne Endung ablegen. Die Skripte prüfen die Bytes. `messung.json` enthält alle Fälle.
-
-```sh
-python -m unittest -v
-python referenz.py clips vergleich-neu.json
-python gegenprobe.py clips messung-neu.json
-```
+**23 Tests bestanden.** Eine Minute H.264 mit 1280 × 720 Pixeln und 60 Bildern/s benötigte auf vier Kernen 52,43 und 64,44 Sekunden inklusive Ausgabe. Die Summe der RSS-Spitzen von Python und größtem Kindprozess blieb pro Lauf unter 152 MiB. JSON und HTML waren bytegleich. Die Zeit- und Speicherziele gelten damit für diese Probe, nicht pauschal für andere Codecs oder Geräte.

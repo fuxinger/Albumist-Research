@@ -32,6 +32,8 @@ def rechnen(root):
             # Exakter Index trotz gerundeter Containerzeit.
             start = max(0, float(ts[i]) - 0.0001)
             a = analyse(frames(p, sz, start, j - i), ts[i:j] - ts[i], fps)
+            if a["maxima"]["doppel"] is None and a["maxima"]["takt"] is not None:
+                a["maxima"]["doppel"] = 0.0
             rows.append(
                 dict(
                     nr=int(nr),

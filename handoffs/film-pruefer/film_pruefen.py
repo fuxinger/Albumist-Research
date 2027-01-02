@@ -108,7 +108,7 @@ REGELN = {
 }
 
 
-def info(path):
+def info(path, original=False):
     p = str(Path(path).resolve(strict=True))
     args = [
         "ffprobe",
@@ -143,11 +143,13 @@ def info(path):
     if not 15 <= fps <= 65:
         raise ValueError("Bildrate außerhalb des Messbereichs")
     # Das reale Raster bleibt erhalten. Bei 29,97 und 59,94 nicht aufrunden.
+    if original:
+        return ts, fps, (w, h)
     k = min(1, 720 / max(w, h))
     return ts, fps, tuple(max(64, 2 * round(a * k / 2)) for a in (w, h))
 
 
-def frames(path, size, start=0, limit=None):
+def frames(path, size, start=0, limit=None, auswahl=None):
     w, h = size
     args = [
         "ffmpeg",
@@ -172,7 +174,11 @@ def frames(path, size, start=0, limit=None):
         "-an",
         "-sn",
         "-vf",
-        f"scale={w}:{h}:flags=area",
+        (
+            "select=" + "+".join(f"eq(n\\,{i})" for i in auswahl)
+            if auswahl
+            else f"scale={w}:{h}:flags=area"
+        ),
         "-fps_mode",
         "passthrough",
     ]
@@ -225,7 +231,7 @@ def statisch(im, y):
     if cv.countNonZero(loch) > 0:
         _, _, stats, _ = cv.connectedComponentsWithStats(loch)
         anteil = float(stats[1:, 4].max(initial=0) / (w * h))
-    # Vergleich nur bei sichtbarer Textur und starker Nachbarschaft.
+    # Strukturlose Flächen als mögliches Hindernis zählen.
     klein = cv.resize(y, (120, 96), interpolation=cv.INTER_LINEAR)
     m = raster(klein)
     std = np.sqrt(np.maximum(0, raster(klein.astype("f") ** 2) - m * m))
@@ -456,34 +462,153 @@ def auswahl(funde):
     ]
 
 
-def seite(path, sz, result):
-    funde = auswahl(result["funde"])
-    gesucht = {e[k] for e in funde for k in ("vorher", "nachher")}
+NAMEN = [
+    "Bildlauf",
+    "Kamerasprung",
+    "Auftauchen",
+    "Flimmern",
+    "Leere oder Wand",
+    "Schärfe und Muster",
+    "Belichtung und Farbe",
+    "Horizont",
+]
+
+
+def trennen(result, kalibrierung, nachweis):
+    # Die Grenzwerte sind unabhängig vom Prüfergebnis. Nur die Freigabe
+    # einzelner Klassen darf die neue Stichprobe nach unten korrigieren.
+    aktiv = nachweis["aktiv"]
+    stark = []
+    schwach = []
+    for e in result["funde"]:
+        faktor = e["wert"] / REGELN[e["messung"]][1]
+        k = e["klasse"]
+        e["profile"] = [
+            p for p, g in kalibrierung["grenzen"].items() if faktor >= g[k - 1]
+        ]
+        if k in aktiv and "gesamt" in e["profile"]:
+            stark.append(e)
+        else:
+            e["vorbehalt"] = (
+                "Klasse ohne Zielnachweis"
+                if k not in aktiv
+                else "Unter der Meldegrenze"
+            )
+            schwach.append(e)
+    result.update(funde=stark, unsicher=schwach, aktive_klassen=aktiv)
+    for k, g in result["vergleich"].items():
+        nr = REGELN[k][0]
+        g["als_meldung"] = nr in aktiv
+        g["meldegrenze"] = (
+            g["grenze"] * kalibrierung["grenzen"]["gesamt"][nr - 1]
+            if nr in aktiv
+            else None
+        )
+
+
+def zeitmarken(stellen):
+    """Leseliste ohne neue Schwellen oder Änderungen der Klassenauswahl."""
+    teile = [
+        "<h2>Unsichere Stellen nach Klasse</h2>"
+        "<p>Je Klasse stehen zuerst die Zeiten für das strengste Einzelprofil. "
+        "Die Zahlen 1, 3 und 10 sind Lernziele für Fehlalarme je Minute, "
+        "keine Zusagen für diesen Film. Zeiten in Sekunden.</p>"
+    ]
+    for k, name in enumerate(NAMEN, 1):
+        gruppe = sorted((e for e in stellen if e["klasse"] == k), key=lambda e: e["von_s"])
+        if not gruppe:
+            continue
+        teile.append(f"<details><summary>{name} · {len(gruppe)} Stellen</summary>")
+        for profil in ("1", "3", "10", None):
+            zeiten = [f"{e['von_s']:.3f}" for e in gruppe
+                      if profil is None or profil in e["profile"]]
+            titel = "Alle" if profil is None else "Lernziel " + profil
+            teile.append(f"<p><strong>{titel} ({len(zeiten)})</strong> · "
+                         + (" · ".join(zeiten) or "keine") + "</p>")
+        teile.append("</details>")
+    return "".join(teile)
+
+
+def jpg(im):
+    ok, b = cv.imencode(".jpg", im, [cv.IMWRITE_JPEG_QUALITY, 94])
+    if not ok:
+        raise ValueError("Vorschaubild nicht lesbar")
+    return base64.b64encode(b).decode("ascii")
+
+
+def bildpaare(path, sz, funde):
+    # Dekodieren nach Bildnummer, auch bei ungleichmäßigen Zeitstempeln.
+    # Nur die ausgewählten Bilder passieren die Pipe in Originalauflösung.
+    import collections
+
+    paare = collections.defaultdict(list)
+    for nr, e in enumerate(funde):
+        for j in ("vorher", "nachher"):
+            paare[e[j]].append((nr, j))
+    if not paare:
+        return {}, {}
+    _, _, original = info(path, original=True)
+    breite, hoehe = original
+    punkte = sorted(paare)
     fotos = {}
-    if gesucht:
-        for i, im in enumerate(frames(path, sz, limit=max(gesucht) + 1)):
-            if i in gesucht:
-                ok, b = cv.imencode(".jpg", im, [cv.IMWRITE_JPEG_QUALITY, 94])
-                if not ok:
-                    raise ValueError("Vorschaubild nicht lesbar")
-                fotos[i] = base64.b64encode(b).decode("ascii")
+    details = {}
+    for i, im in zip(
+        punkte, frames(path, original, limit=len(punkte), auswahl=punkte), strict=True
+    ):
+        fotos[i] = jpg(cv.resize(im, sz, interpolation=cv.INTER_AREA))
+        for nr, j in paare[i]:
+            e = funde[nr]
+            if e["klasse"] not in (3, 4, 5, 6):
+                continue
+            u, v = e.get("ort", (0.5, 0.5))
+            w = min(224, breite)
+            h = min(224, hoehe)
+            x = max(0, min(breite - w, round(u * breite) - w // 2))
+            y = max(0, min(hoehe - h, round(v * hoehe) - h // 2))
+            roi = im[y : y + h, x : x + w]
+            grau = cv.cvtColor(roi, cv.COLOR_BGR2GRAY)
+            details[nr, j] = jpg(roi)
+            e.setdefault(
+                "original",
+                dict(
+                    rechteck_xywh=[x, y, w, h],
+                    lage="Messfeld" if "ort" in e else "Bildmitte",
+                ),
+            )
+            e["original"][j] = dict(
+                kantenstaerke=round(
+                    cv.mean(cv.convertScaleAbs(cv.Laplacian(grau, cv.CV_16S)))[0], 3
+                ),
+                muster=round(fenster(grau), 4),
+            )
+    return fotos, details
+
+
+def seite(path, sz, result):
+    prioritaet = auswahl(result["funde"])
+    rest = auswahl(result["unsicher"])[: 12 - len(prioritaet)]
+    funde = prioritaet + rest
+    fotos, details = bildpaare(path, sz, funde)
     s = [
         """<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Filmprüfung</title><style>
-body{max-width:920px;margin:3rem auto;padding:0 1rem;font:17px/1.45 system-ui;color:#192f34;background:#f3f4ee}
-article{background:white;padding:1rem;margin:1.5rem 0;break-inside:avoid}
-h1,h2{line-height:1.2;color:#035757} h2{font-size:1.15rem}figure{display:inline-block;width:49%;margin:0}img{width:98%;max-height:420px;object-fit:contain;background:#142421}figcaption{font-size:.9rem}
+body{max-width:920px;margin:2.5rem auto;padding:0 1rem;font:17px/1.48 system-ui;color:#192f34;background:#f3f4ee}
+article,details{background:white;padding:1rem;margin:1.2rem 0;break-inside:avoid;border-radius:8px}
+h1,h2{line-height:1.2;color:#035757}h2{font-size:1.15rem}figure{display:inline-block;width:49%;margin:0}img{width:98%;max-height:420px;object-fit:contain;background:#142421}figcaption{font-size:.9rem}
+summary{cursor:pointer;font-weight:650}details article{background:#f8f6f0}small{color:#48595a}.detail{max-width:224px}
 </style><main><h1>Filmprüfung</h1>"""
     ]
     s.append(
-        f"<p>{result['bilder']} Bilder · {result['ausgeblendet']} ausgeblendet · {len(result['funde'])} Hinweise. Hier stehen {len(funde)} Bildpaare. Alle Zeiten ab Filmbeginn.</p>"
+        f"<p><strong>{len(result['funde'])} Meldungen</strong> · {result['bilder']} Bilder · {result['ausgeblendet']} ausgeblendet · {len(result['wechsel'])} Übergänge</p>"
     )
     if result["ausgeblendet"] == result["bilder"]:
         s.append("<p>Kein auswertbares Bild.</p>")
+    aktiv = ", ".join(NAMEN[k - 1] for k in result["aktive_klassen"]) or "keine"
     s.append(
-        "<p>Die Blindprobe ergab viele Fehlalarme und übersehene Fehler. Bitte am bewegten Original prüfen. Ein gewollter Schnitt oder eine Einblendung ohne Zeitangabe kann ebenfalls auffallen.</p>"
+        f"<p>Klassen mit Zielnachweis in der Stichprobe – {aktiv}. Auch bei null Meldungen bitte den Film ansehen. Zeiten ab dem ersten Bild.</p>"
     )
-    for e in funde:
+
+    def paar(nr, e):
         s.append(
             f"<article><h2>{e['von_s']:.3f} bis {e['bis_s']:.3f} s · {e['grund']}</h2>"
         )
@@ -491,7 +616,35 @@ h1,h2{line-height:1.2;color:#035757} h2{font-size:1.15rem}figure{display:inline-
             s.append(
                 f'<figure><img alt="Bild bei {t:.3f} Sekunden" src="data:image/jpeg;base64,{fotos[e[k]]}"><figcaption>{t:.3f} s · Bild {e[k]}</figcaption></figure>'
             )
+        if "original" in e:
+            s.append(
+                f"<p>Ausschnitt aus dem Original · {e['original']['lage']}. Gleiche Bildposition, bei Bewegung kann sich das Motiv verschieben.</p>"
+            )
+            for k in ("vorher", "nachher"):
+                a = e["original"][k]
+                s.append(
+                    f'<figure><img class="detail" alt="Ausschnitt {k}" src="data:image/jpeg;base64,{details[nr,k]}"><figcaption>Kanten {a["kantenstaerke"]:.2f} · Muster {a["muster"]:.2f}</figcaption></figure>'
+                )
         s.append("</article>")
+
+    for i, e in enumerate(prioritaet):
+        paar(i, e)
+    if result["unsicher"]:
+        s.append(
+            f"<details><summary>Unsicher · {len(result['unsicher'])} weitere Stellen, davon {len(rest)} mit Bildpaar</summary><p>Diese Stellen zählen nicht als Meldungen. Pro Klasse wird zuerst ein Beispiel gezeigt.</p>"
+        )
+        s.append(zeitmarken(result["unsicher"]))
+        for i, e in enumerate(rest, len(prioritaet)):
+            paar(i, e)
+        s.append("</details>")
+    if result["wechsel"]:
+        s.append("<details><summary>Schnitte, Blenden und Vorgaben</summary><ul>")
+        for e in result["wechsel"]:
+            s.append(f"<li>{e['von_s']:.3f}–{e['bis_s']:.3f} s · {e['art']}</li>")
+        s.append("</ul></details>")
+    s.append(
+        "<small>Alle Stellen und die Vergleichswerte stehen in pruefung.json. Die Bildpaare bleiben privat.</small>"
+    )
     return "".join(s) + "</main></html>"
 
 
@@ -544,11 +697,18 @@ def pruefen(path, ziel, plan=None, weg=None):
     if ts[-1] > 180.05:
         raise ValueError("Mehr als drei Minuten")
     result = analyse(frames(path, sz), ts, fps, plan, weg)
+    if result["maxima"]["takt"] is not None and result["maxima"]["doppel"] is None:
+        result["maxima"]["doppel"] = 0.0
     result["messformat"] = list(sz)
     result["vergleich"] = vergleichswerte(result["maxima"])
     result["zeitplan"] = plan
-    j = json.dumps(result, ensure_ascii=False, allow_nan=False, indent=2)
+    trennen(
+        result,
+        json.loads((ROOT / "kalibrierung.json").read_text()),
+        json.loads((ROOT / "ergebnis.json").read_text()),
+    )
     html = seite(path, sz, result)
+    j = json.dumps(result, ensure_ascii=False, allow_nan=False, indent=2)
     ziel = Path(ziel)
     ziel.mkdir(parents=True, exist_ok=True)
     for name in ("pruefung.json", "pruefung.html"):
@@ -591,4 +751,10 @@ if __name__ == "__main__":
         subprocess.CalledProcessError,
     ) as exc:
         parser.error(f"Film, Bildzeiten und Eingabedateien prüfen. {exc}")
-    print(len(ergebnis["funde"]), "Hinweise in", args.ziel)
+    print(
+        len(ergebnis["funde"]),
+        "Meldungen,",
+        len(ergebnis["unsicher"]),
+        "unsichere Stellen in",
+        args.ziel,
+    )
