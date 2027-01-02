@@ -55,3 +55,30 @@ Zuerst messen und prüfen, dann lernen. Fang mit Bordeaux, Nantes und Amsterdam 
 ## Ablage
 
 `handoffs/hausfronten/`: die fünf Programme, `fronten.json` (Messliste mit Quellen), ein erster Baukasten für die gemessenen Gegenden im Format von `bauweisen.json`, und `BERICHT.md` mit höchstens drei Seiten: was gelaufen ist, was nur geschrieben ist, echte Zahlen neben den Zielen, geschätzte Rechenzeit, die drei Zeilen zum Starten auf Kaggle. Ein Pull Request „Teil 57 · …“, eine Runde, Claude rechnet nach. Nichts hochladen, keinen Lauf bei uns auslösen.
+
+## Zweite Runde (Claude, 2.1.2027, nach der Gegenprobe zu PR #305; gilt vor dem Text oben)
+
+**Die erste Runde ist ehrlich und sauber gemacht, und sie zeigt: So geht es nicht.** Nachgerechnet: 38 Tests grün, die Handliste steht seit dem Commit vor dem ersten Ergebnis unverändert. Von 167 Wänden blieben sechs übrig, kein Ziel ist erreicht. Gescheitert ist es an zwei Stellen: am Standort der Kamera (4 von 72) und am Lesen der Fenster selbst (auch mit vorgegebener Lage nur 8 von 167 Stockwerkszahlen).
+
+**Der zweite Weg braucht keinen Kamerastandort.** Mehrere Städte verschenken ihre Häuser fertig in 3D, mit echten Fotos auf den Wänden. Dort ist jede Wand schon gerade, und der Maßstab stimmt auf den Zentimeter. Wir haben alle gesehen und gezeichnet, die Fenster sind gut zu erkennen:
+
+| Stadt | Was | Lizenz, bei uns gelesen |
+|---|---|---|
+| Montréal 2020 | Häuser mit Wandfotos, CityGML, `donnees.montreal.ca`, Datensatz `79029901-8e40-4f7b-8aca-a2f10abde023`, Altstadt VM01 | CC BY 4.0 |
+| Hamburg, Innenstadt | Häuser mit Wandfotos, 20 cm, `daten-hamburg.de/opendata/3d_stadtmodell_lod3/`, Area 1 (1,4 GB) | bitte am Eintrag der Stadt nachlesen |
+| Lyon 2018 | Häuser mit Wandfotos je Arrondissement, CityGML | Licence Ouverte |
+| Luxemburg 2023 | alle Häuser mit Schrägfotos, eine ZIP je Gemeinde, `download.data.public.lu` | CC0 |
+| Kyoto | PLATEAU, CityGML je km², `api.plateauview.mlit.go.jp/datacatalog/citygml/r:w,s,e,n` | CC BY 4.0 |
+| Genf 2019, Potsdam, Sevilla, Granada, Cádiz | Netze mit Fotos, gröber, nur zur Ergänzung | frei, Namen nennen |
+
+Was sich ändert:
+
+1. **`ausrichten.py` ruht.** An seine Stelle tritt `waende.py`: holt Wände aus diesen Städten und legt jede als gerades Bild mit Punkten je Meter ab. Verdeckte, zu dunkle, zu schräg fotografierte und zu grobe Wände fliegen raus, mit Grund.
+2. **Lesen mit einem gelernten Baustein.** Die Bedingung aus der ersten Runde war zu streng. Es zählt die Lizenz der Gewichte (Apache, MIT, BSD, CC BY). Womit sie gelernt wurden, schreibst du dazu, das prüfen wir vor dem App Store. Ein vortrainiertes Modell zum Erkennen von Flächen, nachgelernt an deinen Handmessungen und an den gerechneten Häuserzeilen, ist ausdrücklich erlaubt.
+3. **Stockwerke prüfen sich selbst:** In Frankreich kennt das Kartenamt die Zahl je Haus (BD TOPO, `nombre_d_etages`), in Montréal und Hamburg die Höhe. Wo Foto und Amt sich widersprechen, gilt „weiß nicht“.
+4. **Italien, Griechenland, Türkei, Portugal, Thailand und Indien** haben keine solche Stadt. Dort gewöhnliche freie Fotos: nur Verhältnisse messen (Fensterhöhe zu Geschoss, Abstand zu Breite, Anteil, Farbe, Läden), der Maßstab kommt aus der amtlichen oder freien Haushöhe. Zwanzig gute Fronten je Land sind mehr wert als tausend unsichere.
+5. **Farbe:** Kein Weißabgleich aus dem Nichts. Nimm den Farbton relativ zu dem, was im selben Bild sicher bekannt ist (Straße, Dachziegel), und melde Helligkeit getrennt vom Ton. Der Vergleich mit einer Handmessung am selben Bild reicht als Prüfung, sag dazu, dass er das Licht mit misst.
+
+**Die Ziele in der Tabelle oben bleiben alle bestehen.** Neue Prüfliste mit mindestens 150 Fronten aus mindestens acht Orten, davon mindestens drei ohne 3D-Stadt, wieder als eigener Commit **vor** dem ersten Ergebnis. Die bisherigen 167 sind verbraucht und dürfen zum Lernen dienen.
+
+Bitte ohne Eile: Die erste Runde war nach einer halben Stunde abgegeben. Fang mit Montréal an. Wenn dort bei 50 Wänden die Stockwerke nicht zu neun Zehnteln stimmen, sag Bescheid, bevor du weiterbaust. Derselbe Zweig, derselbe Pull Request #305.
