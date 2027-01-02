@@ -1250,6 +1250,68 @@
       }
     },
     {
+      "id": "MALLORCA-01",
+      "teil": "A",
+      "land": "Spanien",
+      "anteil_reisetage_prozent": null,
+      "titel": "PNOA Máxima Actualidad · Palma, La Seu",
+      "ort": "Palma, La Seu",
+      "bbox": [
+        2.64724,
+        39.5671,
+        2.64924,
+        39.5687
+      ],
+      "flaeche_km2": 0.0305,
+      "jahr": "2024-05",
+      "aufloesung": "Quellmosaik 0.25 m am Mittelpunkt, Ausgabe ca. 0.335 × 0.336 m/Pixel",
+      "format": "WMS 1.1.1, JPEG RGB 512 × 530",
+      "groesse": "66264 B Probe",
+      "urheber": "Sistema Cartográfico Nacional, IGN España",
+      "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=2.64724,39.5671,2.64924,39.5687&WIDTH=512&HEIGHT=530&FORMAT=image/jpeg",
+      "lizenz_url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities",
+      "lizenz_original": "CC BY 4.0 scne.es",
+      "rechte": "offen",
+      "konto": "nein",
+      "bitte": "Produkt, Jahr, CC BY 4.0, scne.es und Bearbeitung sichtbar nennen. Keine pauschale Zusage für Massenabruf.",
+      "probe": "Kirchendach mit durchlaufender Mittellinie und seitlichen Streben sichtbar. RGB-Median 17 × 17 in Bildmitte [79, 89, 85]. Datum und Bodenauflösung aus OI.MosaicElement.",
+      "nutzen": "Sichtbare Firste, Dachkanten und Innenhöfe mit den Hausumrissen abgleichen, Höhen separat messen.",
+      "grenze": "Kein Höhenwert aus dem Einzelbild. Ausgabepixel und Bodenauflösung des Originalmosaiks unterscheiden sich. Der Dienst aktualisiert das Mosaik.",
+      "gebiet": "Mallorca",
+      "flaechenbezug": "WMS-Probe, Näherung aus Δλ × Δφ × 111,195² × cos(Mittelbreite)",
+      "metadaten": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetFeatureInfo&LAYERS=OI.MosaicElement&STYLES=&SRS=EPSG:4326&BBOX=2.64724,39.5671,2.64924,39.5687&WIDTH=512&HEIGHT=530&FORMAT=image/jpeg&QUERY_LAYERS=OI.MosaicElement&INFO_FORMAT=application/json&X=256&Y=265",
+      "bedingungen": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+      "messung": "spanien.py <GetMap.jpg> <GetFeatureInfo.json>"
+    },
+    {
+      "id": "MALLORCA-02",
+      "teil": "A",
+      "land": "Spanien",
+      "anteil_reisetage_prozent": null,
+      "titel": "PNOA · MDS50cm-cob3 · Mallorca",
+      "ort": "Mallorca",
+      "bbox": null,
+      "flaeche_km2": null,
+      "jahr": "März bis Mai 2024",
+      "aufloesung": "0,5-m-Oberflächenraster aus Flug mit nominell 5 Punkten/m²",
+      "format": "COG, orthometrische Höhen",
+      "groesse": null,
+      "urheber": "Sistema Cartográfico Nacional, IGN España und Partner laut SCNE-Produkttabelle",
+      "url": "https://pnoa.ign.es/pnoa-lidar/productos-a-descarga",
+      "lizenz_url": "https://www.scne.es/tablaProductos.php",
+      "lizenz_original": "MDS50cm-cob3 2022-2025 CC-BY 4.0 scne.es",
+      "rechte": "offen",
+      "konto": "Produktseite frei, Einzelabruf ungeklärt",
+      "bitte": "Nationale Produktquelle und Bearbeitung gemäß IGN-Lizenz nennen. Keine regionale Lizenz übertragen.",
+      "probe": "nicht geprüft",
+      "nutzen": "Gebäudeumrisse gegen die Oberfläche schneiden und mit den Punktdaten Dachflächen und Firstverläufe prüfen.",
+      "grenze": "Die Zeile Illes Balears meldet MDT/MDS v1 und NPC03 veröffentlicht. Die nationale Produktseite wurde geöffnet. Die Kachelauswahl beim CNIG lieferte HTTP 503. Keine einzelne Kachel bestätigt.",
+      "gebiet": "Mallorca",
+      "flaechenbezug": "Kachelschnitt 1:5.000, keine konkrete Datei abgerufen",
+      "flugstand": "https://pnoa.ign.es/pnoa-lidar/tercera-cobertura",
+      "bedingungen": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf"
+    },
+    {
       "id": "IT-07",
       "teil": "A",
       "land": "Italien",
@@ -1843,6 +1905,40 @@
       "dokumentation": "https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/intranet/api/records/b0ee59d3-56ba-423e-83ce-58b9c442eccd",
       "abweichender_eintrag": "GNU General Public License v3.0",
       "register": "https://registry.opendata.aws/pmsp-lidar/"
+    },
+    {
+      "id": "MALLORCA-03",
+      "teil": "A",
+      "land": "Spanien",
+      "anteil_reisetage_prozent": null,
+      "titel": "GOIB Altimetria · MDS_LIDAR_2014_2x2",
+      "ort": "Palma, Probe über der Kathedrale",
+      "bbox": [
+        2.64724,
+        39.5671,
+        2.64924,
+        39.5687
+      ],
+      "flaeche_km2": 0.0305,
+      "jahr": 2014,
+      "aufloesung": "2 m, Ebene 7, gegen Ebene 3 (Gelände)",
+      "format": "ArcGIS MapServer, Identify JSON",
+      "groesse": "385 B Einzelabfrage",
+      "urheber": "Administració de la Comunitat Autònoma de les Illes Balears, GOIB",
+      "url": "https://ideib.caib.es/geoserveis/rest/services/public/GOIB_Altimetria_IB/MapServer/7?f=pjson",
+      "lizenz_url": "https://ideib.caib.es/geoserveis/rest/services/public/GOIB_Altimetria_IB/MapServer/info/iteminfo?f=pjson",
+      "lizenz_original": "es pot utilitzar amb la llicència anomenada Creative Commons en la modalitat Reconeixement-Compartir Igual (by-sa).",
+      "rechte": "ausgeschlossen",
+      "konto": "nein",
+      "bitte": "Sonderlizenz und Erklärung der Werte wären nötig.",
+      "probe": "Bei 2,64824° E, 39,56740° N liefern Boden und Oberfläche denselben Wert 16,637613. Auch die acht Vergleichspunkte bei gleicher Länge und Breiten von 39,56755 bis 39,56825 in Schritten von 0,00010 Grad ergeben paarweise identische Werte.",
+      "nutzen": "Eine positive Höhendifferenz wäre ein Dachhinweis, diese Stichprobe liefert keinen.",
+      "grenze": "Das Luftbild zeigt dort das Kirchendach. Die Stützwerte bestätigen es nicht. Der Befund gilt nur für diese Abfragen.",
+      "gebiet": "Mallorca",
+      "flaechenbezug": "Vergleichsbild, nicht Inselabdeckung",
+      "proben": [
+        "https://ideib.caib.es/geoserveis/rest/services/public/GOIB_Altimetria_IB/MapServer/identify?geometry=2.64824,39.56740&geometryType=esriGeometryPoint&sr=4326&layers=all:3,7&mapExtent=2.647,39.566,2.65,39.569&imageDisplay=512,512,96&tolerance=0&returnGeometry=false&f=pjson"
+      ]
     }
   ],
   "anfrageliste": [
@@ -1950,6 +2046,11 @@
       "id": "BR-01",
       "ansprechstelle": "Prefeitura do Município de São Paulo, SF und SMUL / GEOINFO",
       "grund": "GEOINFO bei SMUL, geosampa@prefeitura.sp.gov.br, um schriftliche Erlaubnis zur kommerziellen Nutzung und Weitergabe abgeleiteter Dachformen ohne Weitergabepflicht unter gleicher Lizenz bitten."
+    },
+    {
+      "id": "MALLORCA-03",
+      "ansprechstelle": "Administració de la Comunitat Autònoma de les Illes Balears, GOIB",
+      "grund": "Sonderlizenz und Erklärung der Werte wären nötig."
     }
   ],
   "gesucht": [
@@ -2018,6 +2119,12 @@
       "ergebnis_oder_luecke": [
         "Digital Twin Victoria 2021–24 nennt LAZ und stellt eine Vorschau bereit, verweist für private Nutzung aber auf den Vertrieb über Lizenzpartner. https://www.land.vic.gov.au/maps-and-spatial/imagery/elevation-data/major-lidar-projects/digital-twin-victoria-lidar-2021-24",
         "Zu Sydney mit „roof geometry“, „3D model“, „LOD2“ und „CityGML“ gesucht. Keine vergleichbar belegte Kombination aus offener Lizenz und direkt prüfbarem Datensatz gefunden."
+      ]
+    },
+    {
+      "gebiet": "Mallorca",
+      "ergebnis_oder_luecke": [
+        "Mallorca · Der regionale Altimetrieservice ist BY-SA. Der Atlas Fotovoltaico belegt Solarerträge, keine frei exportierbaren Dachpolygone. Das IGN liefert ein anderes Produkt unter CC BY."
       ]
     }
   ],
