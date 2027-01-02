@@ -1,0 +1,142 @@
+{
+  "K1": {
+    "adresse": "https://www.kaggle.com/terms/en/20250622#:~:text=You%20will%20only%20use,that%20apply%20to%20you.",
+    "abrufdatum": "2027-01-02",
+    "stelle": "§ 3, Auszug. Link markiert den vollständigen Satz. Abruf über aktuell indexierten Anbietertext, die Direktansicht lädt dynamisch.",
+    "wortlaut": "You will only use the Services for your own internal, personal, non-commercial use, […]",
+    "wofuer": "Gilt für den Dienst insgesamt, auch private Ablage. Ohne dokumentierte Ausnahme für die Kauf-App alle drei Rechner und Lagerung mit null ansetzen. Eigentum an eigenen Inhalten (§ 9) und Rechte an Eingangsdaten separat prüfen. Konto für eigene Sitzungen."
+  },
+  "K2": {
+    "adresse": "https://www.kaggle.com/docs/notebooks",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Technical Specifications, Listenpunkt und Abschnitt /kaggle/working",
+    "wortlaut": "12 hours execution time for CPU and GPU notebook sessions and 9 hours for TPU notebook sessions",
+    "wofuer": "Laufgrenzen und 20 GB automatisch gesicherte Ausgabe je Sitzung. Keine verbindliche CPU-Wochenzusage gefunden."
+  },
+  "K3": {
+    "adresse": "https://www.kaggle.com/docs/efficient-gpu-usage",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Quota",
+    "wortlaut": "The quota resets weekly and is 30 hours or sometimes higher depending on demand and resources",
+    "wofuer": "GPU-Richtwert, keine garantierte Restzeit."
+  },
+  "K4": {
+    "adresse": "https://www.kaggle.com/general/281826",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Kaggle Staff, TPU Capacity > Quota Decrease",
+    "wortlaut": "Starting November 4th TPU Quota will be reduced from 30 to 20 hrs/week.",
+    "wofuer": "Ältere Betreiberankündigung, keine aktuelle Zusicherung."
+  },
+  "K5": {
+    "adresse": "https://www.kaggle.com/competitions/google-tunix-hackathon/overview/tracks-and-awards",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Tunix, Auszug",
+    "wortlaut": "Given limited compute on Kaggle TPUs (9 hours per session, 20 hours per week):",
+    "wofuer": "Bestätigt die Größenordnung in einem Wettbewerb, keine allgemeine Garantie."
+  },
+  "O1": {
+    "adresse": "https://www.oracle.com/contracts/docs/cloud_csa_online_v062223_de_deu.pdf",
+    "abrufdatum": "2027-01-02",
+    "stelle": "§ 1.1, langer Satz gekürzt",
+    "wortlaut": "[…] ausschließlich für Ihren internen Geschäftsbetrieb zu nutzen […]",
+    "wofuer": "Interne Vorberechnung eigener Inhalte plausibel. § 3.4(c) betrifft die Vermarktung des Dienstes selbst. Laut § 19.2 geht der Auftrag vor. Deutsche Fassung als Annahme. Tatsächlicher Vertrag, Trial-Zusätze und Rechte an Ergebnissen vor Nutzung offen."
+  },
+  "O2": {
+    "adresse": "https://www.oracle.com/contracts/docs/cloud_csa_online_v062223_de_deu.pdf#page=2",
+    "abrufdatum": "2027-01-02",
+    "stelle": "§ 3.1",
+    "wortlaut": "Sie oder Ihre Lizenzgeber behalten alle Eigentumsrechte und gewerblichen Schutzrechte an Ihren Inhalten (wie unten definiert).",
+    "wofuer": "Eigene Inhalte, keine pauschale Lizenz für alle erzeugten Daten."
+  },
+  "O3": {
+    "adresse": "https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Compute, Block Volume, Idle Compute Instances",
+    "wortlaut": "For Always Free tenancies, this is equivalent to 2 OCPUs and 12 GB of memory.",
+    "wofuer": "A1 in Heimatregion soweit verfügbar. 1.500 OCPU-h und 9.000 GB-h im Monat. Wochenmaximum im Dauerbetrieb 2 × 24 × 7 = 336 OCPU-h, kein Durchsatzversprechen. 200 GB Boot und Block zusammen. Rücknahme bei Leerlauf anhand von sieben Tagen möglich."
+  },
+  "O4": {
+    "adresse": "https://www.oracle.com/contracts/docs/paas_iaas_universal_credits_3940775.pdf#page=30",
+    "abrufdatum": "2027-01-02",
+    "stelle": "E, S. 29–30, Auszug",
+    "wortlaut": "[…] combined Object Storage and Archive Storage above 20 gigabytes, all of Your data will be permanently deleted.",
+    "wofuer": "Beim Wechsel vom Trial auf kostenlos über der gemeinsamen 20-GB-Grenze sind alle Objekte dieser Speicher gefährdet. Das ist keine Grenze für die Blockplatte. Auch O3, Object Storage, Important."
+  },
+  "O5": {
+    "adresse": "https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier.htm",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Ende der Testphase",
+    "wortlaut": "Paid resources that were provisioned with your credits during your free trial are reclaimed by Oracle unless you upgrade your account.",
+    "wofuer": "A2 fällt weg. Keine Nachfrist verplanen, nie hochstufen."
+  },
+  "G1": {
+    "adresse": "https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Actions, Use for Development and Testing und voranstehende Ausschlüsse sowie Excessive usage",
+    "wortlaut": "You may only access and use GitHub Actions to develop and test your application(s).",
+    "wofuer": "Projektbezogener Bau und Test der eigenen App auf Linux und Mac. Kein allgemeines Verkaufsverbot der App gefunden. Kein kommerzielles Anbieten von Actions, keine Fremdlast, unverhältnismäßige Last oder Auslieferung. Deshalb keine Landschaftsfabrik."
+  },
+  "G2": {
+    "adresse": "https://docs.github.com/en/actions/reference/limits",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Job execution time und Job concurrency",
+    "wortlaut": "Each job in a workflow can run for up to 6 hours of execution time.",
+    "wofuer": "GitHub Free Standard, höchstens 20 gleichzeitig, davon bis 5 macOS. Weder reservierte Plätze noch eine Stundenmenge."
+  },
+  "G3": {
+    "adresse": "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Standard runners, Liste gekürzt",
+    "wortlaut": "The use of standard GitHub-hosted runners is free: […] In public repositories",
+    "wofuer": "Nur öffentliche Repositories auf Standardrechnern. Keine feste Wochenquote genannt. Private Abrechnung nicht übertragen."
+  },
+  "G4": {
+    "adresse": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Standard GitHub-hosted runners for public repositories, Tabellenauszug",
+    "wortlaut": "Linux | 4 | 16 GB | 14 GB | x64",
+    "wofuer": "Öffentlich Linux x64. macOS M1 3 CPU, 7 GB RAM und 14 GB SSD. Platte flüchtig, nicht zwingend leer."
+  },
+  "D1": {
+    "adresse": "https://deepnote.com/terms",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Lizenz zum Order Form, Auszug und Restrictions",
+    "wortlaut": "[…] solely for Customer’s business purposes, in accordance with these Terms.",
+    "wofuer": "Interne Analyse unter einschlägigem Auftrag plausibel. Kein Drittbetrieb. Geltung des Geschäftsrechts für den konkreten Free-Zugang nicht belegt. Kein Produktionsbudget."
+  },
+  "D2": {
+    "adresse": "https://deepnote.com/terms",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Education Accounts",
+    "wortlaut": "Education Accounts are for academic/non-profit, noncommercial use only.",
+    "wofuer": "Education ausgeschlossen, nicht mit gewöhnlichem Free gleichsetzen."
+  },
+  "D3": {
+    "adresse": "https://deepnote.com/pricing",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Free includes",
+    "wortlaut": "Unlimited Basic machines with 5 GB RAM, 2 vCPU",
+    "wofuer": "Free Basic, keine belastbare Angabe zu freiem Plattenplatz gefunden. Leerzeichen vereinheitlicht."
+  },
+  "D4": {
+    "adresse": "https://deepnote.com/docs/long-running-jobs",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Runtime limit",
+    "wortlaut": "Hardware of projects running on the Free plan gets turned off automatically after running continuously for 8 hours.",
+    "wofuer": "Früherer Abbruch möglich."
+  },
+  "D5": {
+    "adresse": "https://deepnote.com/docs/machine-hours",
+    "abrufdatum": "2027-01-02",
+    "stelle": "How many machine hours are offered for free?",
+    "wortlaut": "Our goal is to provide an unlimited number of free machine hours for all workspaces.",
+    "wofuer": "Bei starker Nutzung Beschränkung möglich, keine garantierte Wochenmenge."
+  },
+  "D6": {
+    "adresse": "https://deepnote.com/docs/acceptable-use-policy",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Prohibited actions",
+    "wortlaut": "Overwhelming or attempting to overwhelm our infrastructure by imposing an unreasonably large load on our systems.",
+    "wofuer": "Keine Massenlast einplanen."
+  }
+}
