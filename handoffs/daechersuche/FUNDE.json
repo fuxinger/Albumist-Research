@@ -1047,6 +1047,96 @@
       "kontrolle": "capella_probe.py FUNDE.json"
     },
     {
+      "id": "BR-02",
+      "teil": "B1",
+      "land": "Brasilien",
+      "anteil_reisetage_prozent": null,
+      "titel": "sao carlos centro",
+      "ort": "São Carlos, Zentrum",
+      "bbox": [
+        -47.895851,
+        -22.021788,
+        -47.886241,
+        -22.013508
+      ],
+      "flaeche_km2": 0.9121,
+      "jahr": "2019-06-08",
+      "aufloesung": "0.03615 m/Pixel laut OAM. dji phantom 4",
+      "format": "GeoTIFF EPSG:4326, 3 Kanäle uint8",
+      "groesse": "164452594 Byte",
+      "urheber": "UFSCar laut OAM, Namensnennung auch „contributors of Open Imagery Network“",
+      "url": "https://api.openaerialmap.org/meta/5d9cf6b3fd16f600065395be",
+      "lizenz_url": "https://api.openaerialmap.org/meta/5d9cf6b3fd16f600065395be",
+      "lizenz_original": "CC-BY 4.0",
+      "rechte": "offen",
+      "konto": "nein, Metadaten und Bildausschnitt anonym gelesen",
+      "bitte": null,
+      "probe": "512 × 512 Pixel an Kachelindex (28, 24) der Originalauflösung, ab links oben von null gezählt. 563033 Byte einschließlich TIFF-Kopf. Neben einer braunen gerippten Dachfläche sind mehrere blaue, pyramidenförmige Überdachungen zu erkennen.",
+      "nutzen": "Prüfbeispiel für Kanten und ungewöhnliche Farben kleiner Überdachungen.",
+      "grenze": "Markise und massives Dach sind aus einem Bild schwer zu unterscheiden. Keine Höhe.",
+      "flaechenbezug": "Näherung aus dem Rechteck der Metadaten, einschließlich möglicher Leerflächen",
+      "lizenz_ergaenzung": "https://openaerialmap.org/legal/",
+      "datei": "https://oin-hotosm-temp.s3.amazonaws.com/5d9cf52cfd16f600065395bc/0/5d9cf52cfd16f600065395bd.tif",
+      "kontrolle": "luftprobe.py FUNDE.json",
+      "messung": {
+        "x": 28,
+        "y": 24,
+        "probe_bytes": 563033,
+        "raster": [
+          29560,
+          25469
+        ],
+        "min": 0,
+        "max": 255,
+        "median": 89
+      }
+    },
+    {
+      "id": "BR-03",
+      "teil": "B1",
+      "land": "Brasilien",
+      "anteil_reisetage_prozent": null,
+      "titel": "IPT - Instituto de Pesquisas Tecnológicas do Estado de São Paulo (2018)",
+      "ort": "São Paulo, Campus des IPT",
+      "bbox": [
+        -46.742449,
+        -23.559424,
+        -46.732836,
+        -23.553523
+      ],
+      "flaeche_km2": 0.6429,
+      "jahr": "2018-09-06",
+      "aufloesung": "0.03954 m/Pixel laut OAM. DJI Phantom",
+      "format": "GeoTIFF EPSG:4326, 3 Kanäle uint8",
+      "groesse": "46089816 Byte",
+      "urheber": "IPT - Instituto de Pesquisas Tecnológicas do Estado de São Paulo laut OAM, Namensnennung auch „contributors of Open Imagery Network“",
+      "url": "https://api.openaerialmap.org/meta/66ce332611a1ae0001f7af85",
+      "lizenz_url": "https://api.openaerialmap.org/meta/66ce332611a1ae0001f7af85",
+      "lizenz_original": "CC-BY 4.0",
+      "rechte": "offen",
+      "konto": "nein, Metadaten und Bildausschnitt anonym gelesen",
+      "bitte": null,
+      "probe": "512 × 512 Pixel an Kachelindex (26, 16) der Originalauflösung, ab links oben von null gezählt. 581595 Byte einschließlich TIFF-Kopf. Gerippte Dachflächen und unten rechts eine diagonal verlaufende Dachkante unter teils überhängenden Baumkronen.",
+      "nutzen": "Gut zum Nachzeichnen von Dachkanten und für die Prüfung von Verdeckungen.",
+      "grenze": "Aufnahme von 2018. Keine direkt gemessene Höhe.",
+      "flaechenbezug": "Näherung aus dem Rechteck der Metadaten, einschließlich möglicher Leerflächen",
+      "lizenz_ergaenzung": "https://openaerialmap.org/legal/",
+      "datei": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/66ce30a311a1ae0001f7af82/0/66ce30a311a1ae0001f7af83.tif",
+      "kontrolle": "luftprobe.py FUNDE.json",
+      "messung": {
+        "x": 26,
+        "y": 16,
+        "probe_bytes": 581595,
+        "raster": [
+          27035,
+          16595
+        ],
+        "min": 0,
+        "max": 255,
+        "median": 158
+      }
+    },
+    {
       "id": "IT-07",
       "teil": "A",
       "land": "Italien",
@@ -1605,6 +1695,41 @@
       "probe": "nicht geprüft",
       "nutzen": "Photogrammetrisch erfasste Dachkanten zu Flächen zusammensetzen oder LoD3 einschließlich Gauben übernehmen.",
       "grenze": "Alte Teilabdeckung, kein freier Download nachgewiesen. Das auf derselben Seite genannte Höjdgrid liefert nur Boden."
+    },
+    {
+      "id": "BR-01",
+      "teil": "A",
+      "land": "Brasilien",
+      "anteil_reisetage_prozent": null,
+      "titel": "Nuvem de pontos MDS 2017 · M3DC",
+      "ort": "Município de São Paulo",
+      "bbox": [
+        -46.837089,
+        -24.014501,
+        -46.361148,
+        -23.351317
+      ],
+      "flaeche_km2": 1544,
+      "jahr": 2017,
+      "aufloesung": "5 bis 30 Punkte/m², fünf Klassen einschließlich Gebäude",
+      "format": "LAZ und EPT mit LASzip, SIRGAS 2000 / UTM 23S",
+      "groesse": "31.730.305.220 Punkte im EPT, Beispiel MDS_color_2122-211.laz hat 4.648.744 Byte",
+      "urheber": "Prefeitura do Município de São Paulo, SF und SMUL / GEOINFO",
+      "url": "https://laz-m3dc-pmsp.s3.amazonaws.com/?list-type=2&max-keys=5",
+      "lizenz_url": "https://prefeitura.sp.gov.br/web/licenciamento/w/licen%C3%A7a-para-uso-de-dados-do-geosampa",
+      "lizenz_original": "Creative Commons Attribution Share-Alike 4.0",
+      "rechte": "ausgeschlossen",
+      "konto": "nein, beide Speicher anonym geprüft",
+      "bitte": "GEOINFO bei SMUL, geosampa@prefeitura.sp.gov.br, um schriftliche Erlaubnis zur kommerziellen Nutzung und Weitergabe abgeleiteter Dachformen ohne Weitergabepflicht unter gleicher Lizenz bitten.",
+      "probe": "EPT-Index und die ersten 375 Byte von MDS_color_2122-211.laz gelesen. LASF 1.2, 726.472 Punkte im Dateikopf. Inhalt der Punktklassen nicht geprüft.",
+      "nutzen": "Die Gebäude sind als eigene Klasse erfasst. Nach Sonderfreigabe könnten die Originalpunkte je Grundriss zu Dachflächen gruppiert werden.",
+      "grenze": "GeoSampa nennt CC BY-SA 4.0, das AWS-Verzeichnis GPLv3. Keine passende Freigabe für diesen Auftrag. Die erste Datei liegt am Rand des Gebiets und belegt keine Dachqualität.",
+      "flaechenbezug": "Gebiet laut GeoSampa. Rahmen aus EPT boundsConforming in EPSG:31983, nach WGS84 transformiert.",
+      "datei": "https://laz-m3dc-pmsp.s3.amazonaws.com/MDS_color_2122-211.laz",
+      "index": "https://ept-m3dc-pmsp.s3.amazonaws.com/ept.json",
+      "dokumentation": "https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/intranet/api/records/b0ee59d3-56ba-423e-83ce-58b9c442eccd",
+      "abweichender_eintrag": "GNU General Public License v3.0",
+      "register": "https://registry.opendata.aws/pmsp-lidar/"
     }
   ],
   "anfrageliste": [
@@ -1707,6 +1832,11 @@
       "id": "SE-02",
       "ansprechstelle": "Göteborgs Stad",
       "grund": "Gebühren laut Stadt, um kostenfreie Sonderfreigabe zur kommerziellen Nutzung bitten."
+    },
+    {
+      "id": "BR-01",
+      "ansprechstelle": "Prefeitura do Município de São Paulo, SF und SMUL / GEOINFO",
+      "grund": "GEOINFO bei SMUL, geosampa@prefeitura.sp.gov.br, um schriftliche Erlaubnis zur kommerziellen Nutzung und Weitergabe abgeleiteter Dachformen ohne Weitergabepflicht unter gleicher Lizenz bitten."
     }
   ],
   "gesucht": [
@@ -1760,6 +1890,14 @@
       "gebiet": "Schweden",
       "ergebnis_oder_luecke": [
         "Schweden · Sökord 3D-byggnader, takkonstruktioner, punktmoln, öppna data. Stockholm stellt LoD1-Flachdachblöcke offen bereit, LoD2 gegen Gebühr. Malmö und Trollhättan ohne nachgewiesene freie LoD2-Datei. Zenodo und Dataportalen ohne bessere städtische Dachprobe. https://kartor.stockholm/kartor-geodata/ und https://www.trollhattan.se/startsida/bygga-bo-och-miljo/kartor-och-matning/3d-modeller-digital-tvilling/"
+      ]
+    },
+    {
+      "gebiet": "Brasilien",
+      "ergebnis_oder_luecke": [
+        "Pernambuco Tridimensional (PE3D) ist laut https://srhs.pe.gov.br/programas-acoes/pe3d ein landesweites Laser- und Orthofotoprojekt im Maßstab 1:5.000, in 17 Städten 1:1.000. Die Landesregierung verlangt eine Anmeldung. Keine konkrete Datei und keine kommerzielle Nachnutzung ohne Anmeldung belegt. Zuständig ist APAC https://www.apac.pe.gov.br/pe3d .",
+        "In Rio de Janeiro und Curitiba mit „modelo digital de superfície“, „nuvem de pontos“, „perfilamento“ und „licença“ gesucht. Kein gleichzeitig auflösbarer, hinreichend feiner und eindeutig freigegebener Dachdatensatz nachgewiesen.",
+        "Die mittlere Originalkachel des Luftbilds Enseada in Guarujá zeigte Strand, keine Dachprobe. OAM-ID 67ede18abc26a4d8e0d51fda."
       ]
     }
   ],

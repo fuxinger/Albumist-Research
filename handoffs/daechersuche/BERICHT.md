@@ -1,6 +1,6 @@
 # Dächer finden · Teil 49
 
-Zwischenstand am 2. Januar 2027, zuletzt Schweden. [Quellen und Messungen](FUNDE.json). Gegenprüfung durch Claude offen.
+Zwischenstand am 2. Januar 2027, zuletzt Brasilien. [Quellen und Messungen](FUNDE.json). Gegenprüfung durch Claude offen.
 
 - **Italien** · Ferrara liefert Dachpolygone, Neigung, Richtung, Materialcodes sowie Gelände und Oberfläche. Im kleinen Laserausschnitt sind 58 geneigte, annähernd ebene Teilflächen über Gebäuden belegt. Mailand liefert nur einen Hinweis auf geeignete Neigung.
 
@@ -15,6 +15,8 @@ Zwischenstand am 2. Januar 2027, zuletzt Schweden. [Quellen und Messungen](FUNDE
 - **Nachtrag zu den fünf Ländern** · Bozcaada liefert ein geprüftes Farbfoto mit roten Walmdächern. Alle sieben Radarproben enthalten Intensitäten. Einzelfotos ergeben keine eindeutige Höhe.
 
 - **Schweden** · Das Waldlaserprodukt kommt für weitere Tests infrage. Zugang und Verarbeitung sind eingeschränkt.
+
+- **Brasilien** · Geprüfte Farbbilder in São Carlos und São Paulo. Die große Stadtpunktwolke in São Paulo bleibt wegen widersprüchlicher Lizenzen und SA getrennt.
 
 ## Übergabe aus Git
 
