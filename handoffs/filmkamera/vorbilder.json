@@ -1,12 +1,7 @@
 {
   "stand": "2027-01-02",
-  "anzahl": 32,
-  "auswahl": "Analysierte Schnitte aus acht direkt abrufbaren Filmdateien. Bewusste Auswahl einschließlich Gegenbeispielen. Keine repräsentative Stichprobe und keine Aussage, dass alle Einstellungen mit einer Drohne gefilmt wurden. Insbesondere belegt die Preisquelle zu den Reisfeldern die Luftaufnahme, das Fluggerät bleibt offen. Beim Apple-Beitrag zeigt das Archiv eine ISS-Sequenz. Keine Medien übernommen.",
-  "auszeichnung": {
-    "film": "Ahbeegyd · An aerial view of a 10,000 hectares of rice farm",
-    "preis": "Wiki Loves Africa 2025, International Clip Video Prize",
-    "quelle": "https://diff.wikimedia.org/2026/01/30/farm-to-plate-celebrating-the-international-prize-winners-of-wiki-loves-africa-2025/"
-  },
+  "anzahl": 36,
+  "auswahl": "Analysierte Schnitte aus zehn direkt abrufbaren Filmdateien. Bewusste Auswahl einschließlich Gegenbeispielen. Keine repräsentative Stichprobe und keine Aussage, dass alle Einstellungen mit einer Drohne gefilmt wurden. Insbesondere belegt die Preisquelle zu den Reisfeldern die Luftaufnahme, das Fluggerät bleibt offen. Beim Apple-Beitrag zeigt das Archiv eine ISS-Sequenz. Keine Medien übernommen.",
   "lesen": "Zeit relativ zum Direktlink url, Sekunden ab null, Ende exklusiv. Dateihash über die untersuchte Fassung. Bildtempo ist der Median der Beträge in Quellbildbreiten pro Sekunde, inklusive Vertikalanteil. Keinesfalls Meter pro Sekunde. Horizont von oben zwischen 0 und 1 in der zeitlichen Mitte, teils ersatzweise eine beschriebene Fernkante. Neigung von 0° im Lot bis 90° waagerecht, darüber aufwärts. Sonnenhöhe über dem Horizont. null bedeutet keine sichtbare Fernlinie, nicht bestimmbarer Sonnenwinkel bzw. kein P90 in Reihe B. Visuelle Schätzungen ohne Telemetrie, typischer Ablesespielraum der Kante einige Hundertstel, Winkel mitunter um mehr als 10° unsicher.",
   "methoden": {
     "C": "ADC-Beitrag mit 1920 × 1072 bei 24 Bildern/s. Schnittgrenzen verglichen. 320 × 180, Lucas-Kanade im Abstand von drei Bildern, Rücklauffehler <1 px. Median der Mediane bzw. 90. Perzentile. Horizont, Dunst und Licht geschätzt. Grobe Neigung gegen Nadir unter Annahme eines vertikalen Bildwinkels um 55° und einer Erdrandrichtung um 70° vom Nadir bei der im Archiv genannten ISS-Höhe. Kein Objektiv- oder Telemetriewert.",
@@ -17,8 +12,8 @@
       "sicht": "Horizont als wirksame Grenze zum Himmel bzw. zur Ferne in der zeitlichen Mitte, bei verdeckter Fernlinie ist der Ersatz ausdrücklich benannt. Für Flying Camera Company wurden die schwarzen Ränder beim Ablesen der Höhe ausgeklammert. Neigung von 0° senkrecht abwärts über 90° waagerecht bis >90° aufwärts. Die Winkel sind visuelle Größenordnungen ohne bekannte Brennweite, keine aus Gebirgskämmen berechnete Kamerapose. Auch Sonnenhöhen sind grobe visuelle Schätzungen, kein Nachweis eines Aufnahmezeitpunkts."
     },
     "B": {
-      "material": "Ahbeegyd in der 480p-VP9-Fassung und drei Kurzfilme der DJI-Produktseite, darunter eine Hochformatfassung. Aufnahmeformat und nachträglicher Beschnitt offen. Die Bergspiegelung kommt nur einmal vor.",
-      "zeiten": "Alle Bilder dekodiert. Schnitt über mittlere absolute Helligkeitsdifferenz und Sichtvergleich davor und danach. Zeitstempel im gewählten Bereich gegen Bildnummer / 50 (Reisfelder) bzw. / 25 (DJI) geprüft. Das Wiederholungsbild am Schluss des Querfilms mit der Bucht ist ausgeschlossen.",
+      "material": "Ahbeegyd in der 480p-VP9-Fassung und drei Kurzfilme der DJI-Produktseite, darunter eine Hochformatfassung. Dazu die Archivfassungen von Above The Arctic und Drive 2 Extremes. Aufnahmeformat und nachträglicher Beschnitt offen. Die Bergspiegelung kommt nur einmal vor.",
+      "zeiten": "Alle Bilder dekodiert. Schnitt über mittlere absolute Helligkeitsdifferenz und Sichtvergleich davor und danach. Zeitstempel im gewählten Bereich gegen Bildnummer / 50 (Reisfelder) bzw. / 25 (DJI und Drive 2 Extremes) bzw. / 24 (Above The Arctic) geprüft. Das Wiederholungsbild am Schluss des Querfilms mit der Bucht ist ausgeschlossen. Bei Drive 2 Extremes gibt es verdeckte Übergänge. Bild 346 gilt als erste freie Schneefläche nach dem Ballon, Bild 428 als Beginn der Wischblende. Die Grenzen sind visuell geschätzte Abschnitte der fertigen Montage. In den ersten beiden Abschnitten beeinflusst auch die Schrift den Messwert.",
       "bewegung": "OpenCV. Graustufen nach INTER_AREA auf Breite 320, proportionale Höhe gerundet. Jedes Bild gegen das drei Bilder spätere innerhalb derselben Einstellung, überlappende Paare. Bis 240 Shi-Tomasi-Ecken (Qualität 0,006, Abstand 6 px, Block 5 px). Lucas-Kanade 17 × 17, maxLevel 3, Hin- und Rücklauf erfolgreich, Rückkehrfehler < 1 px, mindestens sechs Treffer. Median der euklidischen Wege pro Paar × Bildrate / (3 × 320), dann Median je Einstellung. Wie bei A beeinflussen bewegte Motive, Kontrast und der Bildausschnitt die Messung. Die beiden Verfahren unterscheiden sich in der Abtastung. Kleine Werte nahe null sind besonders unsicher."
     }
   },
@@ -1041,6 +1036,154 @@
       ],
       "nr": 32,
       "schaetzung": "Schätzung von Bewegungsart, Fernlinie, Neigung, Sonnenhöhe, Lichtrichtung und Dunst. Bildtempo aus Merkmalsverfolgung."
+    },
+    {
+      "film": "Intel · Above The Arctic: An Intel Drone Expedition",
+      "url": "https://d2z00kf51ll94q.cloudfront.net/archive/2018/media/OS_BE18076M_1.mp4",
+      "filmseite": "https://www.oneclub.org/awards/theoneshow/-award/30095/above-the-arctic-an-intel-drone-expedition/",
+      "sha256_film": "69ac827d015d7dd26b51e3efa3bbd3f4982bfeeec340c46f0c29b9c559f10d69",
+      "aufloesung": [
+        1920,
+        1072
+      ],
+      "von_s": 4.0,
+      "bis_s": 15.416666666666666,
+      "dauer_s": 11.416666666666666,
+      "frames_ab_bis_exklusiv": [
+        96,
+        370
+      ],
+      "bewegung": "Über dem Eis in einem flachen Bogen auf das Schiff zu. Es wächst, bleibt nahe der Mitte und dreht sich vor den Schollen ins Profil.",
+      "horizont_von_oben": null,
+      "horizontbezug": "Die obere Kante zeigt noch Wasser und Schollen, keinen freien Horizont.",
+      "neigung_grad": 49,
+      "bildbreiten_s": 0.0199,
+      "p90_bildbreiten_s": null,
+      "messpaare": 271,
+      "sonne_hoehe_grad": null,
+      "lichtrichtung": "Diffuses Oberlicht, keine eindeutige Seite oder Sonnenhöhe erkennbar.",
+      "dunst": "Grauer Schleier im oberen Bildteil, wenig Schatten.",
+      "einordnung": "Die Größe des Schiffs ändert sich über mehr als elf Sekunden. Trotz des guten Maßstabs wäre der dauernde Blick hinab für die App zu lang.",
+      "methode": "B",
+      "nr": 33,
+      "schaetzung": "Schätzung von Bewegungsart, Fernlinie, Neigung, Sonnenhöhe, Lichtrichtung und Dunst. Bildtempo aus Merkmalsverfolgung."
+    },
+    {
+      "film": "Intel · Above The Arctic: An Intel Drone Expedition",
+      "url": "https://d2z00kf51ll94q.cloudfront.net/archive/2018/media/OS_BE18076M_1.mp4",
+      "filmseite": "https://www.oneclub.org/awards/theoneshow/-award/30095/above-the-arctic-an-intel-drone-expedition/",
+      "sha256_film": "69ac827d015d7dd26b51e3efa3bbd3f4982bfeeec340c46f0c29b9c559f10d69",
+      "aufloesung": [
+        1920,
+        1072
+      ],
+      "von_s": 159.20833333333334,
+      "bis_s": 163.04166666666666,
+      "dauer_s": 3.8333333333333335,
+      "frames_ab_bis_exklusiv": [
+        3821,
+        3913
+      ],
+      "bewegung": "Seitliche Fahrt entlang der Gletscherfront. Das Eis wandert nach links, die Gipfel dahinter viel langsamer.",
+      "horizont_von_oben": 0.3,
+      "horizontbezug": "Hintere Grate links und rechts der Mitte. Die Wasserlinie des Gletschers liegt wesentlich tiefer.",
+      "neigung_grad": 79,
+      "bildbreiten_s": 0.0553,
+      "p90_bildbreiten_s": null,
+      "messpaare": 89,
+      "sonne_hoehe_grad": 21,
+      "lichtrichtung": "Von links oben, rechts schiebt sich ein dunkler Schatten auf die helle Front.",
+      "dunst": "Klare Konturen. Leichter Schleier vor dem fernen Eis, Spiegelung im Wasser.",
+      "einordnung": "Wasser, Eisfront, Gipfel und Himmel bleiben selbst bei deutlicher Querbewegung getrennt.",
+      "methode": "B",
+      "nr": 34,
+      "schaetzung": "Schätzung von Bewegungsart, Fernlinie, Neigung, Sonnenhöhe, Lichtrichtung und Dunst. Bildtempo aus Merkmalsverfolgung."
+    },
+    {
+      "film": "Porsche Middle East & Africa / Johnny FPV · Drive 2 Extremes",
+      "url": "https://d2z00kf51ll94q.cloudfront.net//archive/2022/media/OS22_MI098M_0.mp4",
+      "filmseite": "https://www.oneclub.org/awards/theoneshow/-award/44291/drive-2-extremes/",
+      "sha256_film": "b2b023791064b237f8e997d8dade379b074bba985bb3f7f08a46ffdc461e28ba",
+      "aufloesung": [
+        1920,
+        1080
+      ],
+      "von_s": 0.0,
+      "bis_s": 13.84,
+      "dauer_s": 13.84,
+      "frames_ab_bis_exklusiv": [
+        0,
+        346
+      ],
+      "bewegung": "Aus blauem Himmel mit Titeln über einen schrägen Horizont zum Ballon, dann dicht über die Hülle zum Lotblick.",
+      "horizont_von_oben": 0.69,
+      "horizontbezug": "Schräg stehende Fernkante, ungefähr in der Bildmitte bei 6,92 s hinter dem Ballon interpoliert. Am Anfang und Ende fehlt die Linie.",
+      "neigung_grad": 101,
+      "bildbreiten_s": 0.1425,
+      "p90_bildbreiten_s": null,
+      "messpaare": 321,
+      "sonne_hoehe_grad": 7,
+      "lichtrichtung": "Sonne sichtbar rechts vorn nahe dem Horizont.",
+      "dunst": "Warmer flacher Schleier vor der Winterlandschaft.",
+      "einordnung": "Die Kippbewegung liefert ein deutliches Vorher und Nachher. Die Rollbewegung, Titel und das extreme Annähern treiben den Bildfluss. Für die App nur das Freilegen übernehmen.",
+      "methode": "B",
+      "nr": 35,
+      "schaetzung": "Schätzung von Bewegungsart, Fernlinie, Neigung, Sonnenhöhe, Lichtrichtung und Dunst. Bildtempo aus Merkmalsverfolgung."
+    },
+    {
+      "film": "Porsche Middle East & Africa / Johnny FPV · Drive 2 Extremes",
+      "url": "https://d2z00kf51ll94q.cloudfront.net//archive/2022/media/OS22_MI098M_0.mp4",
+      "filmseite": "https://www.oneclub.org/awards/theoneshow/-award/44291/drive-2-extremes/",
+      "sha256_film": "b2b023791064b237f8e997d8dade379b074bba985bb3f7f08a46ffdc461e28ba",
+      "aufloesung": [
+        1920,
+        1080
+      ],
+      "von_s": 13.84,
+      "bis_s": 17.12,
+      "dauer_s": 3.28,
+      "frames_ab_bis_exklusiv": [
+        346,
+        428
+      ],
+      "bewegung": "Von oben der geschwungenen Spur über dem verschneiten Wald folgen. Der Bildausschnitt driftet leicht, eine Einblendung steht über dem Weg.",
+      "horizont_von_oben": null,
+      "horizontbezug": "Senkrechter Blick auf eine Schneepiste und Bäume. Kein Himmel.",
+      "neigung_grad": 4,
+      "bildbreiten_s": 0.0181,
+      "p90_bildbreiten_s": null,
+      "messpaare": 79,
+      "sonne_hoehe_grad": 14,
+      "lichtrichtung": "Lange Schatten im Schnee, Streiflicht etwa von rechts oben in der Bildebene.",
+      "dunst": "Klarer Nahbereich, keine einsehbare Ferne.",
+      "einordnung": "Nach dem Ballon gibt der Verlauf der Straße die Richtung vor. Nur der reine Schneeteil vor dem Übergang zur Wüste wurde gezählt. Als Lotblick schon länger als das App-Limit.",
+      "methode": "B",
+      "nr": 36,
+      "schaetzung": "Schätzung von Bewegungsart, Fernlinie, Neigung, Sonnenhöhe, Lichtrichtung und Dunst. Bildtempo aus Merkmalsverfolgung."
+    }
+  ],
+  "auszeichnungen": [
+    {
+      "film": "Ahbeegyd · An aerial view of a 10,000 hectares of rice farm",
+      "preis": "Wiki Loves Africa 2025, International Clip Video Prize",
+      "quelle": "https://diff.wikimedia.org/2026/01/30/farm-to-plate-celebrating-the-international-prize-winners-of-wiki-loves-africa-2025/"
+    },
+    {
+      "film": "Apple TV Aerials · Beitrag für die ADC Awards 2019, Bronze Cube",
+      "preis": "ADC Awards 2019, Bronze Cube",
+      "quelle": "https://www.oneclub.org/awards/adcawards/-award/32042/apple-tv-aerials/"
+    },
+    {
+      "film": "Intel · Above The Arctic: An Intel Drone Expedition",
+      "preis": "The One Show 2018, Merit Award",
+      "quelle": "https://www.oneclub.org/awards/theoneshow/-award/30095/above-the-arctic-an-intel-drone-expedition/",
+      "hinweis": "Expedition mit Kameradrohnen. Das Archiv weist den Träger je Einstellung nicht separat aus."
+    },
+    {
+      "film": "Porsche Middle East & Africa / Johnny FPV · Drive 2 Extremes",
+      "preis": "The One Show 2022, Merit Award",
+      "quelle": "https://www.oneclub.org/awards/theoneshow/-award/44291/drive-2-extremes/",
+      "hinweis": "Die Juryseite nennt Johnny FPV und bestätigt, dass der Hauptfilm vollständig per FPV-Drohne aufgenommen wurde."
     }
   ]
 }
