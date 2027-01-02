@@ -183,6 +183,9 @@ def _serie(draw_dir, photo_dir, plan, seed, size, schreiben):
         if (ort, blick) in blicke:
             raise ValueError("Doppelter Blick am selben Ort")
         blicke.add((ort, blick))
+        kontrolle = eintrag.get("kontrolle", False)
+        if type(kontrolle) is not bool:
+            raise ValueError("kontrolle muss ein Wahrheitswert sein")
         datenpaar = {"ort": ort}
         werte = {"ort": ort, "blick": blick}
         for feld, root, art in (("zeichnung", draw_dir, "z"), ("foto", photo_dir, "f")):
@@ -200,12 +203,24 @@ def _serie(draw_dir, photo_dir, plan, seed, size, schreiben):
             datenpaar[art] = (w, h, (w, h), p.stat().st_size)
             datenpaar["m"+art], werte[feld] = _werte(im, len(datei))
             bilder.append({"id": name, "ort": ort, "blick": blick, "alias": alias, "echt": art == "f",
-                           "sha256": signatur, "ursprung": hashlib.sha256(p.read_bytes()).hexdigest(),
+                           "kontrolle": kontrolle, "sha256": signatur, "ursprung": hashlib.sha256(p.read_bytes()).hexdigest(),
                            "merkmale": datenpaar["m"+art]})
         werte["Zeichnung_minus_Foto"] = _delta(werte["zeichnung"], werte["foto"])
         hinweise.append(werte)
-        daten.append(datenpaar)
+        # Absichtlich schwache Kontrollen dürfen die Diagnose nicht verfälschen.
+        if not kontrolle:
+            daten.append(datenpaar)
+    if not daten:
+        raise ValueError("Keine eigentlichen Testpaare")
     meldungen, pruefung = _selbsttest(daten)
+    orte = sorted({row["ort"] for row in daten})
+    if len(orte) > 1:
+        pruefung["je_ort"] = {}
+        for ort in orte:
+            teil = [row for row in daten if row["ort"] == ort]
+            if len(teil) >= 2:
+                lokal, pruefung["je_ort"][ort] = _selbsttest(teil)
+                meldungen.extend(f"{ort} – {w}" for w in lokal)
     return {"bilder": sorted(bilder, key=lambda b: b["id"]), "warnungen": warnungen + meldungen,
             "hinweise": hinweise, "selbsttest": pruefung, "seed": seed, "format": list(size)}
 
@@ -250,8 +265,9 @@ def verify(draw_dir, photo_dir, plan, out, seed, size=(1024, 768)):
         raise ValueError("Unerwartete Namen, fehlende Datei oder Schlüssel im Blindordner")
     def vergleichen(name, datei):
         p = blind/name
-        if p.is_symlink() or not p.is_file() or datei != p.read_bytes():
-            raise ValueError(f"Bild, Metadaten oder Kompression verändert ({name})")
+        if (p.is_symlink() or not p.is_file() or p.stat().st_mtime_ns != 946684800000000000
+                or datei != p.read_bytes()):
+            raise ValueError(f"Bild, Zeitstempel, Metadaten oder Kompression verändert ({name})")
     key = _serie(draw_dir, photo_dir, plan, seed, size, vergleichen)
     if _key_bytes(key) != privat.read_bytes():
         raise ValueError("Schlüssel, Reihenfolge, Prüfwerte oder Quellen verändert")
@@ -379,7 +395,7 @@ def _auswertung(ids, bilder, antworten, warnungen, mehrere_orte=False):
     ergebnis = statistik(np.ones(len(ids), dtype=bool))
     sperren = []
     if warnungen:
-        sperren.append("Selbstprüfung meldet mögliche Herkunftshinweise")
+        sperren.extend(warnungen)
     if any(v != 2 for v in Counter(gruppen).values()):
         sperren.append("Unvollständige Vergleichspaare")
     if len(set(gruppen)) < _MIN_PAARE or len(zeilen) < _MIN_PRUEFER:
@@ -423,15 +439,41 @@ def score(key, answers):
     """Alle Personen müssen alle IDs genau einmal beurteilen. Keine Imputation."""
     bilder, antworten = _daten(key, answers)
     sets = defaultdict(list)
+    kontroll_ids = []
     for i, b in bilder.items():
-        sets[b["ort"]].append(i)
-    orte = {ort: _auswertung(ids, bilder, antworten, key["warnungen"])
+        if type(b.get("kontrolle", False)) is not bool:
+            raise ValueError("Ungültige Kontrollmarkierung")
+        if b.get("kontrolle"):
+            kontroll_ids.append(i)
+        else:
+            sets[b["ort"]].append(i)
+    if not sets:
+        raise ValueError("Testbilder fehlen")
+    paare = Counter((bilder[i]["ort"], bilder[i]["blick"]) for i in kontroll_ids)
+    if any(n != 2 or ort in sets for (ort, blick), n in paare.items()):
+        raise ValueError("Kontrollen brauchen vollständige Paare an separaten Orten")
+    sperren = list(key["warnungen"])
+    nachweis = {}
+    if len(paare) < 12:
+        sperren.append("Weniger als zwölf verdeckte Kontrollpaare")
+    for person, urteile in antworten.items():
+        zahlen = {}
+        for klasse, name in ((True, "foto"), (False, "zeichnung")):
+            richtig = sum(urteile[i][0] == klasse for i in kontroll_ids
+                          if bilder[i]["echt"] == klasse)
+            zahlen[name] = richtig
+            if paare and richtig * 6 < len(paare) * 5:
+                sperren.append(f"Kontrolle {person}, {name} verfehlt")
+        nachweis[person] = zahlen
+    test_ids = [i for i in bilder if not bilder[i].get("kontrolle")]
+    orte = {ort: _auswertung(ids, bilder, antworten, sperren)
             for ort, ids in sets.items()}
-    gesamt = _auswertung(list(bilder), bilder, antworten, key["warnungen"], len(orte) > 1)
+    gesamt = _auswertung(test_ids, bilder, antworten, sperren, len(orte) > 1)
     if any(not teil["bestanden"] for teil in orte.values()):
         gesamt["sperren"].append("Mindestens ein Ort ohne Freigabe")
         gesamt["bestanden"] = False
-    return {"gesamt": gesamt, "orte": orte, "warnungen": key["warnungen"]}
+    return {"gesamt": gesamt, "orte": orte, "warnungen": sperren,
+            "kontrollpaare": len(paare), "kontrolltreffer": nachweis}
 
 
 def _fenster(n, zaehler, nenner):

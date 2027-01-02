@@ -2,6 +2,7 @@
 import contextlib
 from decimal import Decimal
 import io
+import os
 import json
 import tempfile
 import unittest
@@ -65,6 +66,24 @@ class Mischen(unittest.TestCase):
 
     def pruefen(self):
         return d.verify(self.z, self.f, self.plan, self.out, 1907, ZIEL)
+
+    def test_zeitstempel_als_seitenkanal(self):
+        self.paar()
+        k = self.mischen()
+        os.utime(self.out/'blind'/k['bilder'][0]['id'], (42, 42))
+        with self.assertRaises(ValueError):
+            self.pruefen()
+
+    def test_kontrollen_im_blindsatz_ohne_einfluss_auf_klassierer(self):
+        self.paar()
+        self.paar()
+        self.paar()
+        self.plan[-1].update(kontrolle=True, ort="Hafenstadt")
+        key = self.mischen()
+        self.assertEqual(len([b for b in key['bilder'] if b['kontrolle']]), 2)
+        self.assertEqual(key['selbsttest']['Gruppierung'], 'Blick')
+        self.assertEqual(d.score(key, antworten(key))['gesamt']['bilder'], 4)
+        self.pruefen()
 
     def test_blind_gemischte_formate_und_groessen(self):
         self.paar(muster(78, 162, 2), muster(1440, 512, 3))
@@ -233,6 +252,7 @@ class Mischen(unittest.TestCase):
                     self.pruefen()
                 extra.unlink(missing_ok=True)
                 p.write_bytes(original)
+                os.utime(p, (946684800, 946684800))
         self.pruefen()
 
 
@@ -303,8 +323,23 @@ class Auswertung(unittest.TestCase):
             for i in range(120)], 'warnungen': []}
         a = [dict(x, echt=bool(rng.integers(2)), sicherheit=50)
              for i in range(12) for x in antworten(key, f"Person{i}")]
-        r = d.score(key, a)['gesamt']
+        self.assertFalse(d.score(key, a)['gesamt']['bestanden'])
+        kontrollen = [dict(id=f'{i+120:06d}.png', ort='Kontrollort', echt=i%2==0,
+                           blick=str(i//2), kontrolle=True) for i in range(24)]
+        key['bilder'].extend(kontrollen)
+        def mit_kontrolle(urteile):
+            kontrollantworten = [x for name in sorted({z['pruefer'] for z in urteile})
+                                 for x in antworten({'bilder': kontrollen}, name)]
+            return urteile + kontrollantworten
+        voll = mit_kontrolle(a)
+        r = d.score(key, voll)['gesamt']
         self.assertTrue(r['bestanden'], r['sperren'])
+        # 10 von 12 je Klasse ist die Untergrenze. Ein einzelner Rater reicht zur Sperre.
+        for j in (0, 2):
+            voll[len(a)+j]['echt'] = False
+        self.assertTrue(d.score(key, voll)['gesamt']['bestanden'])
+        voll[len(a)+4]['echt'] = False
+        self.assertFalse(d.score(key, voll)['gesamt']['bestanden'])
         self.assertEqual(r['antworten'], 1440)
         self.assertEqual(r['gruende'], {'schatten am hang': 1440})
         self.assertLess(r['trefferbereich'][0], .5)
@@ -323,9 +358,9 @@ class Auswertung(unittest.TestCase):
         }
         for fall, antwort in faelle.items():
             with self.subTest(fall=fall):
-                self.assertFalse(d.score(key, antwort)['gesamt']['bestanden'])
+                self.assertFalse(d.score(key, mit_kontrolle(antwort))['gesamt']['bestanden'])
         key['warnungen'] = ['Dateigröße verrät Quelle']
-        self.assertFalse(d.score(key, a)['gesamt']['bestanden'])
+        self.assertFalse(d.score(key, mit_kontrolle(a))['gesamt']['bestanden'])
 
     def test_risiko_keine_freigabe_durch_viele_stimmen_allein(self):
         t = d.risk_table()
