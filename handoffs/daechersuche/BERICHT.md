@@ -1,6 +1,6 @@
 # Dächer finden · Teil 49
 
-Zwischenstand am 2. Januar 2027, zuletzt Portugal. [Quellen und Messungen](FUNDE.json). Gegenprüfung durch Claude offen.
+Zwischenstand am 2. Januar 2027, zuletzt Philippinen. [Quellen und Messungen](FUNDE.json). Gegenprüfung durch Claude offen.
 
 - **Italien** · Ferrara liefert Dachpolygone, Neigung, Richtung, Materialcodes sowie Gelände und Oberfläche. Im kleinen Laserausschnitt sind 58 geneigte, annähernd ebene Teilflächen über Gebäuden belegt. Mailand liefert nur einen Hinweis auf geeignete Neigung.
 
@@ -35,6 +35,8 @@ Zwischenstand am 2. Januar 2027, zuletzt Portugal. [Quellen und Messungen](FUNDE
 - **Mexiko** · Ein im LiDAR-Verzeichnis geführtes Oberflächenmodell beruht laut Metadaten auf Satellitenstereo.
 
 - **Portugal** · Festland und neun Azoreninseln haben LiDAR-Kataloge. Kein Konto angelegt.
+
+- **Philippinen** · In Lupang Arenda, Dumaguete und Batad sind geneigte Profile und passende Dächer im Bild nachgewiesen.
 
 ## Übergabe aus Git
 
