@@ -4435,6 +4435,82 @@
       "beleg": "https://github.com/cscrs/kate-cd"
     },
     {
+      "id": "TRPLUS-01",
+      "teil": "A",
+      "land": "Türkei",
+      "anteil_reisetage_prozent": 2.9,
+      "titel": "YTU3D",
+      "ort": "Istanbul, Campus Davutpaşa",
+      "bbox": null,
+      "flaeche_km2": 2,
+      "jahr": "Publikation 2023",
+      "aufloesung": "ca. 1000 Punkte/m² laut Projekt",
+      "format": "Pix4D-Punktwolke aus Drohnenfotos, Dateiformat offen",
+      "groesse": "ca. 1,7 Milliarden Punkte, 43 Bereiche",
+      "urheber": "O. C. Bayrak, F. Remondino, M. Uzar, Yıldız Technical University und 3DOM-FBK",
+      "url": "https://github.com/3DOM-FBK/YTU3D",
+      "lizenz_url": "https://github.com/3DOM-FBK/YTU3D",
+      "lizenz_original": "The data provided here is licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License.",
+      "rechte": "ausgeschlossen",
+      "konto": "Anfrage nötig",
+      "bitte": "3DOM-FBK und YTU um Daten und Sonderlizenz für verkaufte App sowie Training bitten.",
+      "probe": "nicht geprüft",
+      "nutzen": "Mit 75 % Bildüberdeckung in beiden Achsen gemessene Ebenen der Campusdächer gegen den Dachleser prüfen.",
+      "grenze": "Kein direkter Dateizugriff. 45 Klassen angegeben, keine inhaltliche Dachprobe.",
+      "artikel": "https://isprs-archives.copernicus.org/articles/XLVIII-1-W3-2023/1/2023/",
+      "flaechenbezug": "Ungefähr laut Projektseite"
+    },
+    {
+      "id": "TRPLUS-02",
+      "teil": "A",
+      "land": "Türkei",
+      "anteil_reisetage_prozent": 2.9,
+      "titel": "Selimiye Mosque and Selimiye Arasta Bazaar",
+      "ort": "Edirne",
+      "bbox": null,
+      "flaeche_km2": null,
+      "jahr": "2025-01-07",
+      "aufloesung": "DJI Mini 3 und Mini 4 Pro, kein gesicherter Bodenmaßstab",
+      "format": "Drohnenfotos und Kameraposen, ZIP",
+      "groesse": "1122 Fotos, 7406905833 Byte",
+      "urheber": "FUNES.WORLD",
+      "url": "https://huggingface.co/datasets/FUNESWORLD/open-3d-architecture-dataset",
+      "lizenz_url": "https://huggingface.co/datasets/FUNESWORLD/open-3d-architecture-dataset",
+      "lizenz_original": "cc-by-nc-4.0",
+      "rechte": "ausgeschlossen",
+      "konto": "Dateiliste offen, Archivzugriff nicht getestet",
+      "bitte": "FUNES.WORLD müsste eine kommerzielle Ableitung gestatten.",
+      "probe": "nicht geprüft",
+      "nutzen": "Nach Freigabe mit den Kameraposen ein Dachnetz der historischen Anlage rekonstruieren.",
+      "grenze": "Nur die Dateitabelle geprüft. NC und beide Archive über der Probengrenze.",
+      "datei": "https://huggingface.co/datasets/FUNESWORLD/open-3d-architecture-dataset/resolve/main/archives/selimiye-mosque-and-selimiye-arasta-bazaar.zip"
+    },
+    {
+      "id": "TRPLUS-03",
+      "teil": "A",
+      "land": "Türkei",
+      "anteil_reisetage_prozent": 2.9,
+      "titel": "Ali Paşa Çarşısı",
+      "ort": "Edirne",
+      "bbox": null,
+      "flaeche_km2": null,
+      "jahr": "2025-01-07",
+      "aufloesung": "DJI Mini 3 und Mini 4 Pro, kein gesicherter Bodenmaßstab",
+      "format": "Drohnenfotos und Kameraposen, ZIP",
+      "groesse": "728 Fotos, 4235011351 Byte",
+      "urheber": "FUNES.WORLD",
+      "url": "https://huggingface.co/datasets/FUNESWORLD/open-3d-architecture-dataset",
+      "lizenz_url": "https://huggingface.co/datasets/FUNESWORLD/open-3d-architecture-dataset",
+      "lizenz_original": "cc-by-nc-4.0",
+      "rechte": "ausgeschlossen",
+      "konto": "Dateiliste offen, Archivzugriff nicht getestet",
+      "bitte": "FUNES.WORLD müsste eine kommerzielle Ableitung gestatten.",
+      "probe": "nicht geprüft",
+      "nutzen": "Nach Freigabe mit den Kameraposen ein Dachnetz der historischen Anlage rekonstruieren.",
+      "grenze": "Nur die Dateitabelle geprüft. NC und beide Archive über der Probengrenze.",
+      "datei": "https://huggingface.co/datasets/FUNESWORLD/open-3d-architecture-dataset/resolve/main/archives/ali-pasha-bazaar.zip"
+    },
+    {
       "id": "IN-03",
       "teil": "A",
       "land": "Indien",
@@ -5134,6 +5210,21 @@
       "grund": "Vor Nutzung Rechte der Bildanbieter und des Datensatzteams klären."
     },
     {
+      "id": "TRPLUS-01",
+      "ansprechstelle": "O. C. Bayrak, F. Remondino, M. Uzar, Yıldız Technical University und 3DOM-FBK",
+      "grund": "3DOM-FBK und YTU um Daten und Sonderlizenz für verkaufte App sowie Training bitten."
+    },
+    {
+      "id": "TRPLUS-02",
+      "ansprechstelle": "FUNES.WORLD",
+      "grund": "FUNES.WORLD müsste eine kommerzielle Ableitung gestatten."
+    },
+    {
+      "id": "TRPLUS-03",
+      "ansprechstelle": "FUNES.WORLD",
+      "grund": "FUNES.WORLD müsste eine kommerzielle Ableitung gestatten."
+    },
+    {
       "id": "IN-03",
       "ansprechstelle": "Office of the Registrar General & Census Commissioner, India (ORGI), Aufbereitung ganeshv/pigshell",
       "grund": "ORGI Data Dissemination Unit um Bestätigung für kommerzielle Ableitungen aus aggregierten Anteilen bitten."
@@ -5426,6 +5517,12 @@
       "ergebnis_oder_luecke": [
         "Mexiko · Weitere INEGI-Orthofotos F13D69c4 und E14B42a3 sind ebenfalls farbig mit 1 m Raster. Die gelesenen Streifen zeigten Bäume und offenes Gelände, keine eindeutigen Dächer. Die Stichprobe für F13D59f2 war nicht mit demselben Verfahren lesbar.",
         "Türkei · Mittelkacheln der Flüge Florya, Karakütük-Tarihi Ev und Akasya Sokağı geprüft. Dort sind Vegetation und Wege statt klarer Dächer zu sehen."
+      ]
+    },
+    {
+      "gebiet": "Türkei · Forschungsflüge und Basare",
+      "ergebnis_oder_luecke": [
+        "Türkei, Nachsuche nach klassifizierten Uni-Punktwolken und Fotogrammetrie. YTU3D nur auf Anfrage und NC-SA. Zwei große Serien aus Edirne haben NC. Keine Kontaktaufnahme."
       ]
     }
   ],
