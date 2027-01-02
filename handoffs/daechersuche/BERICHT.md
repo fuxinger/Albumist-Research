@@ -1,6 +1,6 @@
 # Dächer finden · Teil 49
 
-Zwischenstand am 2. Januar 2027, zuletzt Indonesien. [Quellen und Messungen](FUNDE.json). Gegenprüfung durch Claude offen.
+Zwischenstand am 2. Januar 2027, zuletzt Italien, zweite Probe. [Quellen und Messungen](FUNDE.json). Gegenprüfung durch Claude offen.
 
 - **Italien** · Ferrara liefert Dachpolygone, Neigung, Richtung, Materialcodes sowie Gelände und Oberfläche. Im kleinen Laserausschnitt sind 58 geneigte, annähernd ebene Teilflächen über Gebäuden belegt. Mailand liefert nur einen Hinweis auf geeignete Neigung.
 
@@ -29,6 +29,8 @@ Zwischenstand am 2. Januar 2027, zuletzt Indonesien. [Quellen und Messungen](FUN
 - **Kastilien** · In Burgos und Toledo sind Dachkonturen im Farbbild erkennbar.
 
 - **Indonesien** · Pangandaran ist eine hochaufgelöste LiDAR-Spur mit noch ungeprüften Punktdateien. In drei Farbproben auf Bali und Java sind Dächer sichtbar.
+
+- **Italien, zweite Probe** · Umbrien enthält 26.262 Objekte mit demselben Typ 07, einem Hinweis auf Vordächer. Die Piemont-Probe hat Dachteilumrisse ohne Höhen. Beide bleiben zurückgestellt.
 
 ## Übergabe aus Git
 

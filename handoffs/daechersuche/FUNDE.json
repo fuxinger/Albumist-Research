@@ -1723,6 +1723,71 @@
       "grenze": "NC und SA. Bodenscans können Dächer aussparen."
     },
     {
+      "id": "DBT-01",
+      "teil": "A",
+      "land": "Italien",
+      "anteil_reisetage_prozent": 4.3,
+      "titel": "Elemento di copertura ELE_CP · Umbria",
+      "ort": "Umbrien, Teilgebiete",
+      "bbox": [
+        11.975087,
+        42.389349,
+        12.530126,
+        43.556165
+      ],
+      "flaeche_km2": 5277.75,
+      "jahr": "Erstes Objekt DATA_AGG 2013",
+      "aufloesung": "Einzelpolygone",
+      "format": "ArcGIS PolygonZ, EPSG:7792",
+      "groesse": "26262 Objekte nach Gruppenabfrage, 464974 Byte für 1000",
+      "urheber": "Regione Umbria – SIAT",
+      "url": "https://maps.regione.umbria.it/server/rest/services/STRATO_02_Immobili_ed_antropizzazioni/MapServer/5",
+      "lizenz_url": "https://maps.regione.umbria.it/server/rest/services/STRATO_02_Immobili_ed_antropizzazioni/MapServer/info/iteminfo",
+      "lizenz_original": null,
+      "rechte": "unklar",
+      "konto": "nein",
+      "bitte": "Rechte und Codeliste des konkreten Dienstes bestätigen lassen.",
+      "probe": "Alle 26262 Objekte tragen ELE_CP_TY=07. 771 der ersten 1000 zeigen eine Z-Spanne über 20 cm. 07 steht in der vergleichbaren DBGT-Spezifikation für pensilina, tettoia.",
+      "nutzen": "Als Kandidaten für Überdachungen behandeln und gesondert gegen Hausumrisse prüfen.",
+      "grenze": "Kein Nachweis regulärer Hausdächer. Keine automatische Übertragung der Lizenz eines anderen topografischen Produkts.",
+      "codevergleich": "https://www.geoportale.regione.lombardia.it/documents/10180/0/Specifiche_Contenuto_Regionali_DBGT.pdf/19458997-44c0-4d54-b07d-d26ae5d4c6d8?t=1681218372225",
+      "messung": "python dachklasse.py",
+      "flaechenbezug": "Dienstrechteck, einschließlich Leerflächen (EPSG:7792, vier Ecken umgerechnet)"
+    },
+    {
+      "id": "DBT-02",
+      "teil": "A",
+      "land": "Italien",
+      "anteil_reisetage_prozent": 4.3,
+      "titel": "BDTRE · Elemento di copertura",
+      "ort": "Piemont",
+      "bbox": null,
+      "flaeche_km2": null,
+      "jahr": "u. a. 2010 und 2019, Aktualisierung auch 2020",
+      "aufloesung": "u. a. 1:2000 und 1:10000",
+      "format": "WFS 1.0, GML, EPSG:32632",
+      "groesse": "205796 Byte Probe",
+      "urheber": "Regione Piemonte / CSI Piemonte",
+      "url": "https://www.geoportale.piemonte.it/geonetwork/srv/api/records/r_piemon:8da36e63-d3a7-4198-b4ba-b223d59741f7",
+      "lizenz_url": "https://www.geoportale.piemonte.it/geonetwork/srv/api/records/r_piemon:8da36e63-d3a7-4198-b4ba-b223d59741f7",
+      "lizenz_original": "Condizioni sconosciute",
+      "rechte": "unklar",
+      "konto": "nein",
+      "bitte": "Nutzungsbedingungen für genau ELE_CP bestätigen lassen.",
+      "probe": "66 falda und 34 pensilina, tettoia in 100 Objekten. Sämtliche Ringpunkte zweidimensional, alle ELE_CP_QE leer.",
+      "nutzen": "Nach Freigabe Dachteilumrisse als Hinweise auf Knicke verwenden.",
+      "grenze": "Keine Neigung, unbekannte Abdeckung, keine Aussage zum gesamten Piemont.",
+      "datei": "https://geoservices.csi.it/ms/wfs/taims/rp-01/taimswfs/bdtre_imm?request=GetFeature&service=WFS&version=1.0.0&typename=ele_cp&maxfeatures=100",
+      "messung": "python dachklasse.py",
+      "bbox_probe": [
+        7.907745,
+        44.957656,
+        8.241168,
+        45.120315
+      ],
+      "flaechenbezug": "Rahmen der Stichprobe (EPSG:32632, aus GML-Kopf)"
+    },
+    {
       "id": "TR-03",
       "teil": "A",
       "land": "Türkei",
@@ -2335,6 +2400,16 @@
       "grund": "Sonderlizenz und Rechtekette bei UNIVPM klären"
     },
     {
+      "id": "DBT-01",
+      "ansprechstelle": "Regione Umbria – SIAT",
+      "grund": "Rechte und Codeliste des konkreten Dienstes bestätigen lassen."
+    },
+    {
+      "id": "DBT-02",
+      "ansprechstelle": "Regione Piemonte / CSI Piemonte",
+      "grund": "Nutzungsbedingungen für genau ELE_CP bestätigen lassen."
+    },
+    {
       "id": "TR-03",
       "ansprechstelle": "Ember, Ufuk Alparslan und Azem Yıldırım",
       "grund": "Ember um gesonderte Rechte für die Klassenstatistik bitten, Bildherkunft klären."
@@ -2537,6 +2612,12 @@
       "ergebnis_oder_luecke": [
         "Unter „Pemodelan Bangunan LoD2“, „UAV LiDAR“ und „bangunan 3D“ in Jakarta, Semarang und Bandung Facharbeiten gefunden. Kein unmittelbar nutzbarer offener Datendownload der dortigen Stadtmodelle belegt.",
         "In OAM für Java und Bali mit Rahmen 106,-9,116,-6 nach DSM und Zentimeterbildern gefiltert. Mehrere Mittelkacheln enthalten nur Straße, Gelände oder Bäume. Sanur 2024 und 2026 sind zwei zeitlich verschiedene Aufnahmen mit deutlicher Überlappung."
+      ]
+    },
+    {
+      "gebiet": "Italien, zweite Probe",
+      "ergebnis_oder_luecke": [
+        "Zusatzsuche Italien, Dachklasse ELE_CP in regionalen Geobasisdaten. Weder der Name des Layers noch eine gefüllte Höhenachse reicht. In Piemont unterscheiden sich die Lizenzangaben je Produkt."
       ]
     }
   ],
