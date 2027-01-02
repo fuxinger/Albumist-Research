@@ -1,6 +1,6 @@
 # Dächer finden · Teil 49
 
-Zwischenstand am 2. Januar 2027, zuletzt Thailand. [Quellen und Messungen](FUNDE.json). Gegenprüfung durch Claude offen.
+Zwischenstand am 2. Januar 2027, zuletzt Griechenland. [Quellen und Messungen](FUNDE.json). Gegenprüfung durch Claude offen.
 
 - **Italien** · Ferrara liefert Dachpolygone, Neigung, Richtung, Materialcodes sowie Gelände und Oberfläche. Im kleinen Laserausschnitt sind 58 geneigte, annähernd ebene Teilflächen über Gebäuden belegt. Mailand liefert nur einen Hinweis auf geeignete Neigung.
 
@@ -9,6 +9,8 @@ Zwischenstand am 2. Januar 2027, zuletzt Thailand. [Quellen und Messungen](FUNDE
 - **Indien** · Der Zensus unterscheidet Dachmaterial für 640 Distrikte. Nutzungsrechte sind offen. Im Hochwassermodell von Bhavanipuram liegen zwei Dächer rund 6 und 11 Rasterhöhen über der Straße. In Singhnagar gibt es ein offenes Farbbild.
 
 - **Thailand** · San Pa Tong liefert im Flug von 2019 einen First mit zwei ähnlich geneigten Seiten. Das Geländemodell steigt ins Haus. Die absolute Gebäudehöhe bleibt offen.
+
+- **Griechenland** · ELSTAT zählt flache und geneigte Dächer bis auf 13.586 Siedlungen herunter. Oia hat 1.029 von 1.030 flach, Kalambaka 435 von 2.628. Im Modell von Ios ist ein Dach erkennbar, seine Herkunft bleibt zu klären.
 
 ## Übergabe aus Git
 

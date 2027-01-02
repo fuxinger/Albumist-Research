@@ -561,6 +561,137 @@
       "original": "https://vimeo.com/253931452"
     },
     {
+      "id": "GR-01",
+      "teil": "A",
+      "land": "Griechenland",
+      "anteil_reisetage_prozent": 1.8,
+      "titel": "Απογραφή Κτιρίων 2021 · Πίνακας 9",
+      "ort": "Griechenland landesweit",
+      "bbox": [
+        19.64648,
+        34.93447,
+        28.23184,
+        41.7438
+      ],
+      "flaeche_km2": 130276,
+      "jahr": 2021,
+      "aufloesung": "Bis zur Siedlung (Ebene 8), 13586 eindeutige Schlüssel",
+      "format": "XLSX",
+      "groesse": "1983323 Byte",
+      "urheber": "Ελληνική Στατιστική Αρχή (ELSTAT)",
+      "url": "https://www.statistics.gr/el/2021-build-tables",
+      "lizenz_url": "https://www.statistics.gr/documents/20181/1412250/Copyright_Reuse_Policy_EN.pdf",
+      "lizenz_original": "The Hellenic Statistical Authority (ELSTAT) encourages the free reuse of its data, both for non-commercial and commercial purposes.",
+      "rechte": "offen",
+      "konto": "nein",
+      "bitte": "Keine Anfrage. www.statistics.gr und Quelle angeben. Eigene Umrechnung und Übersetzung kennzeichnen, ELSTAT trägt dafür keine Verantwortung. Ausnahmen für Fremdinhalte und Logo.",
+      "probe": "Alle vier Klassen je Zeile summiert. Alle neun Ebenen einzeln ergeben dieselben 4285084 Gebäude, davon 1664718 mit Flachdach, 2205096 mit Ziegeln, 410852 mit Platten/Bahnen, 4418 mit anderem geneigten Dach. Eigene Auswertung, ELSTAT ist nicht für Änderungen verantwortlich.",
+      "nutzen": "Ortsanteile von Dachterrasse und geneigten Dächern mit Ziegeln, Platten oder anderem Belag als Schätzhilfe setzen. Schlüssel und Gebietsjahr verwenden.",
+      "grenze": "Keine Neigung, Richtung oder Hauszuordnung. Verwaltungsebenen nie addieren. Köpfe der XLSX Zeilen 5–7, Werte D sowie K–N.",
+      "flaechenbezug": "Natural Earth GRC, nur Orientierung",
+      "messung": "python elstat.py el21.xlsx el.xls (openpyxl, xlrd)",
+      "datei": "https://www.statistics.gr/documents/20181/18660884/A1601_SKT01_TB_DC_00_2021_09A_F_GR.xlsx/a0794b8f-2179-389c-8ebd-26dd0974fc63?t=1756386669263",
+      "beispiele": "Οία (4626001020101) 1029 von 1030 flach, Καλαμπάκα (2312602010101) 435 von 2628. Gemeinden Athen 57502/63294, Thessaloniki 20085/24832, Thira 15272/15610."
+    },
+    {
+      "id": "GR-02",
+      "teil": "A",
+      "land": "Griechenland",
+      "anteil_reisetage_prozent": 1.8,
+      "titel": "Απογραφή Κτιρίων 2011 · Πίνακας 8",
+      "ort": "Griechenland landesweit",
+      "bbox": [
+        19.64648,
+        34.93447,
+        28.23184,
+        41.7438
+      ],
+      "flaeche_km2": 130276,
+      "jahr": 2011,
+      "aufloesung": "Bis örtliche Gemeinschaft, landesweit konsistent bis Ebene 5",
+      "format": "XLS",
+      "groesse": "1595904 Byte",
+      "urheber": "Ελληνική Στατιστική Αρχή (ELSTAT)",
+      "url": "https://www.statistics.gr/census-buildings-2011",
+      "lizenz_url": "https://www.statistics.gr/documents/20181/1412250/Copyright_Reuse_Policy_EN.pdf",
+      "lizenz_original": "The Hellenic Statistical Authority (ELSTAT) encourages the free reuse of its data, both for non-commercial and commercial purposes.",
+      "rechte": "offen",
+      "konto": "nein",
+      "bitte": "Keine Anfrage. www.statistics.gr und Quelle angeben. Eigene Umrechnung und Übersetzung kennzeichnen, ELSTAT trägt dafür keine Verantwortung. Ausnahmen für Fremdinhalte und Logo.",
+      "probe": "4105637 Gebäude, 1660455 flach. Auf Ebene 5 sind alle 326 Schlüssel zusammen vollständig, Ebene 6 ergibt nur 3546472, Ebene 7 nur 3561426. Eigene Auswertung, ELSTAT ist nicht für Änderungen verantwortlich.",
+      "nutzen": "Ortsanteile von Dachterrasse und geneigten Dächern mit Ziegeln, Platten oder anderem Belag als Schätzhilfe setzen. Schlüssel und Gebietsjahr verwenden.",
+      "grenze": "Untere Ebenen decken nicht die Landessumme. Fußnote zu geschätzten Angaben beachten. Niemals unbesehen 2011 und 2021 verschneiden.",
+      "flaechenbezug": "Natural Earth GRC, nur Orientierung",
+      "messung": "python elstat.py el21.xlsx el.xls (openpyxl, xlrd)",
+      "datei": "https://www.statistics.gr/documents/20181/1204362/A1601_SKT01_TB_DC_00_2011_08A_F_GR.xls/5de67fd6-d6af-417b-8e35-7564edd0c9d3"
+    },
+    {
+      "id": "GR-05",
+      "teil": "B1",
+      "land": "Griechenland",
+      "anteil_reisetage_prozent": 1.8,
+      "titel": "Crete, Bali. Epoch 2010.0",
+      "ort": "Bali, Kreta",
+      "bbox": [
+        24.774392,
+        35.399593,
+        24.790287,
+        35.420922
+      ],
+      "flaeche_km2": 3.41643,
+      "jahr": "2019-09-28",
+      "aufloesung": "0.05720 m Rasterweite (EPSG:32635), keine Lagegenauigkeit",
+      "format": "GeoTIFF uint8",
+      "groesse": "163559752 Byte",
+      "urheber": "Sergey Astakhov (Katalog), contributors of Open Imagery Network",
+      "url": "https://api.openaerialmap.org/meta/5f09c094577f160006c1ab69",
+      "lizenz_url": "https://api.openaerialmap.org/meta/5f09c094577f160006c1ab69",
+      "lizenz_original": "CC-BY 4.0",
+      "rechte": "offen",
+      "konto": "nein",
+      "bitte": "nein",
+      "probe": "RGB, 24335 × 40842. In Kachel (26,52) liegen rechts oben weiße Flächen mit roten Ziegelstreifen über parkenden Autos.",
+      "nutzen": "Teilflächen, Dachfarben und Konturen als Bildhinweis extrahieren.",
+      "grenze": "Datum des Katalogs 2019, im Titel Epoch 2010.0. Vor zeitlichem Abgleich auflösen.",
+      "flaechenbezug": "Rahmen, angenähert mit 111,195 km je Breitengrad und Kosinus der Mittelbreite. Auch Leerflächen.",
+      "datei": "https://oin-hotosm-temp.s3.amazonaws.com/5f09be59577f160006c1ab64/0/5f09be59577f160006c1ab65.tif",
+      "bedingungen": "https://openaerialmap.org/about/",
+      "messung": "aegaeis.py mit GDAL und NumPy"
+    },
+    {
+      "id": "GR-06",
+      "teil": "A",
+      "land": "Griechenland",
+      "anteil_reisetage_prozent": 1.8,
+      "titel": "Crete, Bali. DEM. Epoch 2010.0",
+      "ort": "Bali, Kreta",
+      "bbox": [
+        24.773261,
+        35.399055,
+        24.790897,
+        35.42111
+      ],
+      "flaeche_km2": 3.91967,
+      "jahr": "2019-09-28",
+      "aufloesung": "0.11439 m Rasterweite (EPSG:32635), keine Lagegenauigkeit",
+      "format": "GeoTIFF uint8",
+      "groesse": "43636329 Byte",
+      "urheber": "Sergey Astakhov (Katalog), contributors of Open Imagery Network",
+      "url": "https://api.openaerialmap.org/meta/5f09bf28577f160006c1ab68",
+      "lizenz_url": "https://api.openaerialmap.org/meta/5f09bf28577f160006c1ab68",
+      "lizenz_original": "CC-BY 4.0",
+      "rechte": "offen",
+      "konto": "nein",
+      "bitte": "nein",
+      "probe": "Kachel (13,26) mit drei Byte-Kanälen, Median 24/141/150, Vorschau farbkodiert.",
+      "nutzen": "Nur zum Vergleich mit dem Farbfoto verwenden.",
+      "grenze": "Trotz DEM im Titel kein metrischer Höhenkanal, keine Höhen aus Farben ableiten. Datumswiderspruch wie GR-05.",
+      "flaechenbezug": "Rahmen, angenähert mit 111,195 km je Breitengrad und Kosinus der Mittelbreite. Auch Leerflächen.",
+      "datei": "https://oin-hotosm-temp.s3.amazonaws.com/5f09be8c577f160006c1ab66/0/5f09be8c577f160006c1ab67.tif",
+      "bedingungen": "https://openaerialmap.org/about/",
+      "messung": "aegaeis.py mit GDAL und NumPy"
+    },
+    {
       "id": "IT-07",
       "teil": "A",
       "land": "Italien",
@@ -665,8 +796,13 @@
       "anteil_reisetage_prozent": 2,
       "titel": "Houselisting Primary Census Abstract 2011 · hlpca-full.csv",
       "ort": "Indien, 640 Distrikte des Zensus 2011",
-      "bbox": null,
-      "flaeche_km2": null,
+      "bbox": [
+        68.16504,
+        6.74868,
+        97.34355,
+        35.4959
+      ],
+      "flaeche_km2": 3148263,
       "jahr": 2011,
       "aufloesung": "Distrikt, jeweils Total sowie Urban und Rural, soweit vorhanden",
       "format": "CSV",
@@ -685,7 +821,8 @@
       "katalog": "https://catalog.ihsn.org/catalog/4161",
       "spalten": "https://github.com/pigshell/india-census-2011/blob/master/hlpca-colnames.csv",
       "messung": "indien.py zensus hlpca-full.csv",
-      "git_blob": "0181d8380f8c4b1b368869ba7d8feeba69455b50"
+      "git_blob": "0181d8380f8c4b1b368869ba7d8feeba69455b50",
+      "flaechenbezug": "Natural Earth IND, nur Orientierung. Zensus 2011 separat abgrenzen."
     },
     {
       "id": "IN-04",
@@ -970,6 +1107,72 @@
       "grenze": "Keine Geometrie und keine landesweite Gemeindetabelle. Allgemeine Websitebedingungen, keine ausdrücklich offene Tabellenlizenz.",
       "zusatzbericht": "https://www.unicef.org/thailand/media/11846/file/MICS%202022%20Thailand%2012%20selected%20provinces%20EN.pdf#page=33",
       "bericht": "https://www.unicef.org/thailand/reports/thailand-multiple-indicator-cluster-survey-2022"
+    },
+    {
+      "id": "GR-03",
+      "teil": "A",
+      "land": "Griechenland",
+      "anteil_reisetage_prozent": 1.8,
+      "titel": "DEM Chora Ios",
+      "ort": "Chora, Ios",
+      "bbox": [
+        25.276905,
+        36.718266,
+        25.287432,
+        36.727327
+      ],
+      "flaeche_km2": 0.94531,
+      "jahr": "2024-09-13",
+      "aufloesung": "0.02468 m Rasterweite (EPSG:32635), keine Lagegenauigkeit",
+      "format": "GeoTIFF float32",
+      "groesse": "2455640072 Byte",
+      "urheber": "DEM Chora Ios (Katalog), contributors of Open Imagery Network",
+      "url": "https://api.openaerialmap.org/meta/66e9e2017bec8a000175b6d7",
+      "lizenz_url": "https://api.openaerialmap.org/meta/66e9e2017bec8a000175b6d7",
+      "lizenz_original": "CC-BY 4.0",
+      "rechte": "unklar",
+      "konto": "nein",
+      "bitte": "Originalbefliegung und Rechteinhaber bei OAM klären.",
+      "probe": "Float32, Block (36,33) mit RGB geprüft. Dach bei 25,282199° E / 36,723467° N Median 141,414, gepflasterte Gasse 133,232. Fenster jeweils 61 × 61 Pixel. 5.–95. Perzentil auf dem Dach 141,395–141,439.",
+      "nutzen": "Das als DEM bezeichnete Raster enthält ein flaches Dach. Im Höhenbild Kanten unter dem Farbbild suchen.",
+      "grenze": "Rund 8,18 Rastereinheiten Abstand zur Gasse, keine gesicherte Gebäudehöhe. Quelle nennt als Plattform satellite und als Sensor Drone. Vor Übernahme Herkunft und Höhenbezug klären.",
+      "flaechenbezug": "Rahmen, angenähert mit 111,195 km je Breitengrad und Kosinus der Mittelbreite. Auch Leerflächen.",
+      "datei": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/66e9db687bec8a000175b6d5/0/66e9db687bec8a000175b6d6.tif",
+      "bedingungen": "https://openaerialmap.org/about/",
+      "messung": "aegaeis.py mit GDAL und NumPy"
+    },
+    {
+      "id": "GR-04",
+      "teil": "B1",
+      "land": "Griechenland",
+      "anteil_reisetage_prozent": 1.8,
+      "titel": "Ios Chora 2",
+      "ort": "Chora, Ios",
+      "bbox": [
+        25.276905,
+        36.718266,
+        25.287432,
+        36.727327
+      ],
+      "flaeche_km2": 0.94531,
+      "jahr": "2024-09-13",
+      "aufloesung": "0.02468 m Rasterweite (EPSG:32635), keine Lagegenauigkeit",
+      "format": "GeoTIFF uint8",
+      "groesse": "264799474 Byte",
+      "urheber": "Agnostos (Katalog), contributors of Open Imagery Network",
+      "url": "https://api.openaerialmap.org/meta/66e58749cd0baa0001b62167",
+      "lizenz_url": "https://api.openaerialmap.org/meta/66e58749cd0baa0001b62167",
+      "lizenz_original": "CC-BY 4.0",
+      "rechte": "unklar",
+      "konto": "nein",
+      "bitte": "Originalbefliegung und Rechteinhaber bei OAM klären.",
+      "probe": "Drei Farbkanäle, 37388 × 40072. Im Block (36,33) liegen rechts oben ein flaches Dach und mittig eine schmale gepflasterte Gasse.",
+      "nutzen": "Dachkanten und Dachaufbauten im Farbfoto gegen GR-03 abgrenzen.",
+      "grenze": "Herkunft unklar, Anbieter Agnostos. Plattform satellite bei Sensor Drone. Bild eine Zeile höher als das DEM, nach Koordinaten registrieren.",
+      "flaechenbezug": "Rahmen, angenähert mit 111,195 km je Breitengrad und Kosinus der Mittelbreite. Auch Leerflächen.",
+      "datei": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/66e583d5cd0baa0001b62163/0/66e583d5cd0baa0001b62164.tif",
+      "bedingungen": "https://openaerialmap.org/about/",
+      "messung": "aegaeis.py mit GDAL und NumPy"
     }
   ],
   "anfrageliste": [
@@ -1047,6 +1250,16 @@
       "id": "TH-14",
       "ansprechstelle": "National Statistical Office Thailand und UNICEF",
       "grund": "NSO und UNICEF nach freigegebenen aggregierten HC5-Materialgruppen fragen."
+    },
+    {
+      "id": "GR-03",
+      "ansprechstelle": "DEM Chora Ios (Katalog), contributors of Open Imagery Network",
+      "grund": "Originalbefliegung und Rechteinhaber bei OAM klären."
+    },
+    {
+      "id": "GR-04",
+      "ansprechstelle": "Agnostos (Katalog), contributors of Open Imagery Network",
+      "grund": "Originalbefliegung und Rechteinhaber bei OAM klären."
     }
   ],
   "gesucht": [
@@ -1082,6 +1295,19 @@
         "Thailand – Zenodo, Mendeley, Dryad, PANGAEA, Figshare, OSF, Dataverse, Sketchfab, Open Heritage 3D und Wikimedia. EcoCropsAID trotz CC BY aus Google Earth (https://data.mendeley.com/datasets/g8fhf7fbds/1). Don Ramey Logans Wat-Pariwat-Foto führt BY und BY-SA zugleich. Keine Freigabe angenommen.",
         "Thailand – keine für Dachform belastbare freie Stereopaar- oder Submeter-Radarprobe aus Umbra oder Capella belegt. OpenAerialMap im Rahmen 97,3–105,6° O und 5,6–20,5° N nach DSM, DTM, Farbe und Einzelrechten gefiltert, auch Treffer in Nachbarländern."
       ]
+    },
+    {
+      "gebiet": "Griechenland",
+      "ergebnis_oder_luecke": [
+        "ELSTAT, INSPIRE/Ktimatologio, Thessaloniki, Athen, Samos-Erdbeben, Santorin, Delos, Knossos, ZENODO, Figshare, PANGAEA, Dryad, OSF, Dataverse und Mendeley. Keine flächendeckend frei belegte 3D-Dachkarte. Santorin-Lidar deckt Nea und Palea Kameni ab, keine Evidenz für Oia (https://portal.opentopography.org/dataspace/dataset?opentopoID=OTDS.112018.32635.1).",
+        "ISPRS, JAXA, s2p und Pléiades-Samples ergaben kein kommerziell geklärtes optisches Stereopaar unter einem Meter für die fünf Länder. Kein Rückschluss von Softwarelizenz auf Bilder."
+      ]
     }
-  ]
+  ],
+  "gebietsbezug": {
+    "quelle": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries-2/",
+    "lizenz_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "lizenz_original": "All versions of Natural Earth raster + vector map data found on this website are in the public domain.",
+    "bezug": "Nur bei Einträgen mit Zusatz Natural Earth. Gerundete Orientierung für nationale Tabellen aus ne_50m_admin_0_countries.zip v5.1.1 mit OGR GetEnvelope und GetArea in EPSG:6933. Generalisierte Landfläche, keine Zensusgrenze oder Scanabdeckung. Gebietsstand und Grenzverlauf können abweichen."
+  }
 }
