@@ -1,0 +1,868 @@
+{
+ "stand": "2027-01-02",
+ "liste_sha256": "bfeb5e7b80c0a27a81ce3639a68857f761cee6cd78f20e79549a85aafbbeb9ea",
+ "rechenstand": "b0592ae65dc952d84ea738aa3600c348932f8b23493f58c34180688b638105f2",
+ "ziele": {
+  "geschosse_richtig": 0.9,
+  "achse_innerhalb_10_prozent": 0.85,
+  "fenster_b_mae_m": 0.15,
+  "fenster_h_mae_m": 0.15,
+  "wandfarbe_mittel_de2000": 8,
+  "sicher_praezision": 0.95,
+  "baukasten_relative_verbesserung": 0.3333333333333333
+ },
+ "pilot": {
+  "fotos": 10,
+  "lagen": 1,
+  "ablehnungen": {
+   "Zu wenig tragfähige Dachlinie oder Suchgrenze erreicht": 4,
+   "Mehrdeutige Kameralage": 3,
+   "Zu wenig freie Dachlinie": 1
+  },
+  "hauptlauf": {
+   "fronten": 17,
+   "verworfen": 15,
+   "geschosse": {
+    "richtig": 0,
+    "n": 16,
+    "anteil": 0.0,
+    "ausgegeben": 0,
+    "ohne_referenz": 1
+   },
+   "achse_m": {
+    "richtig": 1,
+    "n": 15,
+    "anteil": 0.06666666666666667,
+    "ausgegeben": 1,
+    "ohne_referenz": 2
+   },
+   "fenster_b_m": {
+    "mittel": 0.5312,
+    "n": 1,
+    "fehlend": 14,
+    "ohne_referenz": 2
+   },
+   "fenster_h_m": {
+    "mittel": 1.3,
+    "n": 1,
+    "fehlend": 14,
+    "ohne_referenz": 2
+   },
+   "wandfarbe": {
+    "mittel": null,
+    "n": 0,
+    "fehlend": 0,
+    "ohne_referenz": 17
+   },
+   "sicher": {
+    "richtig": 0,
+    "n": 0,
+    "anteil": null
+   },
+   "fototon_de2000": {
+    "mittel": null,
+    "n": 0,
+    "fehlend": 12
+   }
+  },
+  "diagnose": {
+   "fronten": 16,
+   "verworfen": 0,
+   "geschosse": {
+    "richtig": 1,
+    "n": 16,
+    "anteil": 0.0625,
+    "ausgegeben": 1,
+    "ohne_referenz": 0
+   },
+   "achse_m": {
+    "richtig": 5,
+    "n": 15,
+    "anteil": 0.3333333333333333,
+    "ausgegeben": 8,
+    "ohne_referenz": 1
+   },
+   "fenster_b_m": {
+    "mittel": 0.596125,
+    "n": 4,
+    "fehlend": 11,
+    "ohne_referenz": 1
+   },
+   "fenster_h_m": {
+    "mittel": 1.19375,
+    "n": 2,
+    "fehlend": 13,
+    "ohne_referenz": 1
+   },
+   "wandfarbe": {
+    "mittel": null,
+    "n": 0,
+    "fehlend": 0,
+    "ohne_referenz": 16
+   },
+   "sicher": {
+    "richtig": 0,
+    "n": 0,
+    "anteil": null
+   },
+   "fototon_de2000": {
+    "mittel": 7.382618947873364,
+    "n": 4,
+    "fehlend": 8
+   }
+  },
+  "orte": {
+   "Amsterdam": {
+    "fronten": 1,
+    "verworfen": 1,
+    "geschosse": {
+     "richtig": 0,
+     "n": 1,
+     "anteil": 0.0,
+     "ausgegeben": 0,
+     "ohne_referenz": 0
+    },
+    "achse_m": {
+     "richtig": 0,
+     "n": 0,
+     "anteil": null,
+     "ausgegeben": 0,
+     "ohne_referenz": 1
+    },
+    "fenster_b_m": {
+     "mittel": null,
+     "n": 0,
+     "fehlend": 0,
+     "ohne_referenz": 1
+    },
+    "fenster_h_m": {
+     "mittel": null,
+     "n": 0,
+     "fehlend": 0,
+     "ohne_referenz": 1
+    },
+    "wandfarbe": {
+     "mittel": null,
+     "n": 0,
+     "fehlend": 0,
+     "ohne_referenz": 1
+    },
+    "sicher": {
+     "richtig": 0,
+     "n": 0,
+     "anteil": null
+    },
+    "fototon_de2000": {
+     "mittel": null,
+     "n": 0,
+     "fehlend": 0
+    }
+   },
+   "Bologna": {
+    "fronten": 1,
+    "verworfen": 1,
+    "geschosse": {
+     "richtig": 0,
+     "n": 0,
+     "anteil": null,
+     "ausgegeben": 0,
+     "ohne_referenz": 1
+    },
+    "achse_m": {
+     "richtig": 0,
+     "n": 0,
+     "anteil": null,
+     "ausgegeben": 0,
+     "ohne_referenz": 1
+    },
+    "fenster_b_m": {
+     "mittel": null,
+     "n": 0,
+     "fehlend": 0,
+     "ohne_referenz": 1
+    },
+    "fenster_h_m": {
+     "mittel": null,
+     "n": 0,
+     "fehlend": 0,
+     "ohne_referenz": 1
+    },
+    "wandfarbe": {
+     "mittel": null,
+     "n": 0,
+     "fehlend": 0,
+     "ohne_referenz": 1
+    },
+    "sicher": {
+     "richtig": 0,
+     "n": 0,
+     "anteil": null
+    },
+    "fototon_de2000": {
+     "mittel": null,
+     "n": 0,
+     "fehlend": 0
+    }
+   },
+   "Bordeaux": {
+    "fronten": 14,
+    "verworfen": 12,
+    "geschosse": {
+     "richtig": 0,
+     "n": 14,
+     "anteil": 0.0,
+     "ausgegeben": 0,
+     "ohne_referenz": 0
+    },
+    "achse_m": {
+     "richtig": 1,
+     "n": 14,
+     "anteil": 0.07142857142857142,
+     "ausgegeben": 1,
+     "ohne_referenz": 0
+    },
+    "fenster_b_m": {
+     "mittel": 0.5312,
+     "n": 1,
+     "fehlend": 13,
+     "ohne_referenz": 0
+    },
+    "fenster_h_m": {
+     "mittel": 1.3,
+     "n": 1,
+     "fehlend": 13,
+     "ohne_referenz": 0
+    },
+    "wandfarbe": {
+     "mittel": null,
+     "n": 0,
+     "fehlend": 0,
+     "ohne_referenz": 14
+    },
+    "sicher": {
+     "richtig": 0,
+     "n": 0,
+     "anteil": null
+    },
+    "fototon_de2000": {
+     "mittel": null,
+     "n": 0,
+     "fehlend": 11
+    }
+   },
+   "Nantes": {
+    "fronten": 1,
+    "verworfen": 1,
+    "geschosse": {
+     "richtig": 0,
+     "n": 1,
+     "anteil": 0.0,
+     "ausgegeben": 0,
+     "ohne_referenz": 0
+    },
+    "achse_m": {
+     "richtig": 0,
+     "n": 1,
+     "anteil": 0.0,
+     "ausgegeben": 0,
+     "ohne_referenz": 0
+    },
+    "fenster_b_m": {
+     "mittel": null,
+     "n": 0,
+     "fehlend": 1,
+     "ohne_referenz": 0
+    },
+    "fenster_h_m": {
+     "mittel": null,
+     "n": 0,
+     "fehlend": 1,
+     "ohne_referenz": 0
+    },
+    "wandfarbe": {
+     "mittel": null,
+     "n": 0,
+     "fehlend": 0,
+     "ohne_referenz": 1
+    },
+    "sicher": {
+     "richtig": 0,
+     "n": 0,
+     "anteil": null
+    },
+    "fototon_de2000": {
+     "mittel": null,
+     "n": 0,
+     "fehlend": 1
+    }
+   }
+  }
+ },
+ "test": {
+  "fotos": 72,
+  "lagen": 4,
+  "ablehnungen": {
+   "Zu wenig tragfähige Dachlinie oder Suchgrenze erreicht": 33,
+   "Zu wenig freie Dachlinie": 30,
+   "Mehrdeutige Kameralage": 5
+  },
+  "hauptlauf": {
+   "fronten": 167,
+   "verworfen": 161,
+   "geschosse": {
+    "richtig": 0,
+    "n": 167,
+    "anteil": 0.0,
+    "ausgegeben": 0,
+    "ohne_referenz": 0
+   },
+   "achse_m": {
+    "richtig": 5,
+    "n": 160,
+    "anteil": 0.03125,
+    "ausgegeben": 5,
+    "ohne_referenz": 7
+   },
+   "fenster_b_m": {
+    "mittel": 0.25077499999999997,
+    "n": 4,
+    "fehlend": 163,
+    "ohne_referenz": 0
+   },
+   "fenster_h_m": {
+    "mittel": 0.9781,
+    "n": 3,
+    "fehlend": 164,
+    "ohne_referenz": 0
+   },
+   "wandfarbe": {
+    "mittel": null,
+    "n": 0,
+    "fehlend": 0,
+    "ohne_referenz": 167
+   },
+   "sicher": {
+    "richtig": 0,
+    "n": 0,
+    "anteil": null
+   },
+   "fototon_de2000": {
+    "mittel": 6.466587756090186,
+    "n": 3,
+    "fehlend": 63
+   }
+  },
+  "diagnose": {
+   "fronten": 167,
+   "verworfen": 0,
+   "geschosse": {
+    "richtig": 8,
+    "n": 167,
+    "anteil": 0.04790419161676647,
+    "ausgegeben": 16,
+    "ohne_referenz": 0
+   },
+   "achse_m": {
+    "richtig": 61,
+    "n": 160,
+    "anteil": 0.38125,
+    "ausgegeben": 91,
+    "ohne_referenz": 7
+   },
+   "fenster_b_m": {
+    "mittel": 0.34465593220338986,
+    "n": 59,
+    "fehlend": 108,
+    "ohne_referenz": 0
+   },
+   "fenster_h_m": {
+    "mittel": 0.7670775862068966,
+    "n": 58,
+    "fehlend": 109,
+    "ohne_referenz": 0
+   },
+   "wandfarbe": {
+    "mittel": null,
+    "n": 0,
+    "fehlend": 0,
+    "ohne_referenz": 167
+   },
+   "sicher": {
+    "richtig": 0,
+    "n": 0,
+    "anteil": null
+   },
+   "fototon_de2000": {
+    "mittel": 9.170020517514153,
+    "n": 47,
+    "fehlend": 19
+   }
+  },
+  "orte": {
+   "Angers": {
+    "fronten": 18,
+    "verworfen": 18,
+    "geschosse": {
+     "richtig": 0,
+     "n": 18,
+     "anteil": 0.0,
+     "ausgegeben": 0,
+     "ohne_referenz": 0
+    },
+    "achse_m": {
+     "richtig": 0,
+     "n": 18,
+     "anteil": 0.0,
+     "ausgegeben": 0,
+     "ohne_referenz": 0
+    },
+    "fenster_b_m": {
+     "mittel": null,
+     "n": 0,
+     "fehlend": 18,
+     "ohne_referenz": 0
+    },
+    "fenster_h_m": {
+     "mittel": null,
+     "n": 0,
+     "fehlend": 18,
+     "ohne_referenz": 0
+    },
+    "wandfarbe": {
+     "mittel": null,
+     "n": 0,
+     "fehlend": 0,
+     "ohne_referenz": 18
+    },
+    "sicher": {
+     "richtig": 0,
+     "n": 0,
+     "anteil": null
+    },
+    "fototon_de2000": {
+     "mittel": null,
+     "n": 0,
+     "fehlend": 10
+    }
+   },
+   "Dijon": {
+    "fronten": 2,
+    "verworfen": 2,
+    "geschosse": {
+     "richtig": 0,
+     "n": 2,
+     "anteil": 0.0,
+     "ausgegeben": 0,
+     "ohne_referenz": 0
+    },
+    "achse_m": {
+     "richtig": 0,
+     "n": 2,
+     "anteil": 0.0,
+     "ausgegeben": 0,
+     "ohne_referenz": 0
+    },
+    "fenster_b_m": {
+     "mittel": null,
+     "n": 0,
+     "fehlend": 2,
+     "ohne_referenz": 0
+    },
+    "fenster_h_m": {
+     "mittel": null,
+     "n": 0,
+     "fehlend": 2,
+     "ohne_referenz": 0
+    },
+    "wandfarbe": {
+     "mittel": null,
+     "n": 0,
+     "fehlend": 0,
+     "ohne_referenz": 2
+    },
+    "sicher": {
+     "richtig": 0,
+     "n": 0,
+     "anteil": null
+    },
+    "fototon_de2000": {
+     "mittel": null,
+     "n": 0,
+     "fehlend": 2
+    }
+   },
+   "Lille": {
+    "fronten": 63,
+    "verworfen": 63,
+    "geschosse": {
+     "richtig": 0,
+     "n": 63,
+     "anteil": 0.0,
+     "ausgegeben": 0,
+     "ohne_referenz": 0
+    },
+    "achse_m": {
+     "richtig": 0,
+     "n": 63,
+     "anteil": 0.0,
+     "ausgegeben": 0,
+     "ohne_referenz": 0
+    },
+    "fenster_b_m": {
+     "mittel": null,
+     "n": 0,
+     "fehlend": 63,
+     "ohne_referenz": 0
+    },
+    "fenster_h_m": {
+     "mittel": null,
+     "n": 0,
+     "fehlend": 63,
+     "ohne_referenz": 0
+    },
+    "wandfarbe": {
+     "mittel": null,
+     "n": 0,
+     "fehlend": 0,
+     "ohne_referenz": 63
+    },
+    "sicher": {
+     "richtig": 0,
+     "n": 0,
+     "anteil": null
+    },
+    "fototon_de2000": {
+     "mittel": null,
+     "n": 0,
+     "fehlend": 14
+    }
+   },
+   "Montpellier": {
+    "fronten": 17,
+    "verworfen": 16,
+    "geschosse": {
+     "richtig": 0,
+     "n": 17,
+     "anteil": 0.0,
+     "ausgegeben": 0,
+     "ohne_referenz": 0
+    },
+    "achse_m": {
+     "richtig": 0,
+     "n": 15,
+     "anteil": 0.0,
+     "ausgegeben": 0,
+     "ohne_referenz": 2
+    },
+    "fenster_b_m": {
+     "mittel": null,
+     "n": 0,
+     "fehlend": 17,
+     "ohne_referenz": 0
+    },
+    "fenster_h_m": {
+     "mittel": null,
+     "n": 0,
+     "fehlend": 17,
+     "ohne_referenz": 0
+    },
+    "wandfarbe": {
+     "mittel": null,
+     "n": 0,
+     "fehlend": 0,
+     "ohne_referenz": 17
+    },
+    "sicher": {
+     "richtig": 0,
+     "n": 0,
+     "anteil": null
+    },
+    "fototon_de2000": {
+     "mittel": null,
+     "n": 0,
+     "fehlend": 10
+    }
+   },
+   "Orléans": {
+    "fronten": 25,
+    "verworfen": 25,
+    "geschosse": {
+     "richtig": 0,
+     "n": 25,
+     "anteil": 0.0,
+     "ausgegeben": 0,
+     "ohne_referenz": 0
+    },
+    "achse_m": {
+     "richtig": 0,
+     "n": 20,
+     "anteil": 0.0,
+     "ausgegeben": 0,
+     "ohne_referenz": 5
+    },
+    "fenster_b_m": {
+     "mittel": null,
+     "n": 0,
+     "fehlend": 25,
+     "ohne_referenz": 0
+    },
+    "fenster_h_m": {
+     "mittel": null,
+     "n": 0,
+     "fehlend": 25,
+     "ohne_referenz": 0
+    },
+    "wandfarbe": {
+     "mittel": null,
+     "n": 0,
+     "fehlend": 0,
+     "ohne_referenz": 25
+    },
+    "sicher": {
+     "richtig": 0,
+     "n": 0,
+     "anteil": null
+    },
+    "fototon_de2000": {
+     "mittel": null,
+     "n": 0,
+     "fehlend": 8
+    }
+   },
+   "Paris": {
+    "fronten": 16,
+    "verworfen": 16,
+    "geschosse": {
+     "richtig": 0,
+     "n": 16,
+     "anteil": 0.0,
+     "ausgegeben": 0,
+     "ohne_referenz": 0
+    },
+    "achse_m": {
+     "richtig": 0,
+     "n": 16,
+     "anteil": 0.0,
+     "ausgegeben": 0,
+     "ohne_referenz": 0
+    },
+    "fenster_b_m": {
+     "mittel": null,
+     "n": 0,
+     "fehlend": 16,
+     "ohne_referenz": 0
+    },
+    "fenster_h_m": {
+     "mittel": null,
+     "n": 0,
+     "fehlend": 16,
+     "ohne_referenz": 0
+    },
+    "wandfarbe": {
+     "mittel": null,
+     "n": 0,
+     "fehlend": 0,
+     "ohne_referenz": 16
+    },
+    "sicher": {
+     "richtig": 0,
+     "n": 0,
+     "anteil": null
+    },
+    "fototon_de2000": {
+     "mittel": null,
+     "n": 0,
+     "fehlend": 4
+    }
+   },
+   "Strasbourg": {
+    "fronten": 8,
+    "verworfen": 8,
+    "geschosse": {
+     "richtig": 0,
+     "n": 8,
+     "anteil": 0.0,
+     "ausgegeben": 0,
+     "ohne_referenz": 0
+    },
+    "achse_m": {
+     "richtig": 0,
+     "n": 8,
+     "anteil": 0.0,
+     "ausgegeben": 0,
+     "ohne_referenz": 0
+    },
+    "fenster_b_m": {
+     "mittel": null,
+     "n": 0,
+     "fehlend": 8,
+     "ohne_referenz": 0
+    },
+    "fenster_h_m": {
+     "mittel": null,
+     "n": 0,
+     "fehlend": 8,
+     "ohne_referenz": 0
+    },
+    "wandfarbe": {
+     "mittel": null,
+     "n": 0,
+     "fehlend": 0,
+     "ohne_referenz": 8
+    },
+    "sicher": {
+     "richtig": 0,
+     "n": 0,
+     "anteil": null
+    },
+    "fototon_de2000": {
+     "mittel": null,
+     "n": 0,
+     "fehlend": 5
+    }
+   },
+   "Toulouse": {
+    "fronten": 18,
+    "verworfen": 13,
+    "geschosse": {
+     "richtig": 0,
+     "n": 18,
+     "anteil": 0.0,
+     "ausgegeben": 0,
+     "ohne_referenz": 0
+    },
+    "achse_m": {
+     "richtig": 5,
+     "n": 18,
+     "anteil": 0.2777777777777778,
+     "ausgegeben": 5,
+     "ohne_referenz": 0
+    },
+    "fenster_b_m": {
+     "mittel": 0.25077499999999997,
+     "n": 4,
+     "fehlend": 14,
+     "ohne_referenz": 0
+    },
+    "fenster_h_m": {
+     "mittel": 0.9781,
+     "n": 3,
+     "fehlend": 15,
+     "ohne_referenz": 0
+    },
+    "wandfarbe": {
+     "mittel": null,
+     "n": 0,
+     "fehlend": 0,
+     "ohne_referenz": 18
+    },
+    "sicher": {
+     "richtig": 0,
+     "n": 0,
+     "anteil": null
+    },
+    "fototon_de2000": {
+     "mittel": 6.466587756090186,
+     "n": 3,
+     "fehlend": 10
+    }
+   }
+  }
+ },
+ "baukasten": {
+  "basis": 0.3187412415936409,
+  "neu": 0.3187412415936409,
+  "verbesserung": 0.0,
+  "mit_aktiver_gruppe": 0,
+  "orte": {
+   "Angers": {
+    "basis": 0.3340605128053515,
+    "neu": 0.3340605128053515,
+    "n": 18
+   },
+   "Dijon": {
+    "basis": 0.8078183356676003,
+    "neu": 0.8078183356676003,
+    "n": 2
+   },
+   "Lille": {
+    "basis": 0.34462796559922154,
+    "neu": 0.34462796559922154,
+    "n": 63
+   },
+   "Montpellier": {
+    "basis": 0.19504332639075272,
+    "neu": 0.19504332639075272,
+    "n": 17
+   },
+   "Orléans": {
+    "basis": 0.3033603256404268,
+    "neu": 0.3033603256404268,
+    "n": 25
+   },
+   "Paris": {
+    "basis": 0.06724066245452727,
+    "neu": 0.06724066245452727,
+    "n": 16
+   },
+   "Strasbourg": {
+    "basis": 0.31144106938724103,
+    "neu": 0.31144106938724103,
+    "n": 8
+   },
+   "Toulouse": {
+    "basis": 0.18633773480400637,
+    "neu": 0.18633773480400637,
+    "n": 18
+   }
+  }
+ },
+ "handpilot": {
+  "basis": 0.3187412415936409,
+  "neu": 0.27884611826653233,
+  "verbesserung": 0.12516461041452043,
+  "mit_aktiver_gruppe": 114,
+  "orte": {
+   "Angers": {
+    "basis": 0.3340605128053515,
+    "neu": 0.2349864387312774,
+    "n": 18
+   },
+   "Dijon": {
+    "basis": 0.8078183356676003,
+    "neu": 0.8078183356676003,
+    "n": 2
+   },
+   "Lille": {
+    "basis": 0.34462796559922154,
+    "neu": 0.2599718809431369,
+    "n": 63
+   },
+   "Montpellier": {
+    "basis": 0.19504332639075272,
+    "neu": 0.17445509109663507,
+    "n": 17
+   },
+   "Orléans": {
+    "basis": 0.3033603256404268,
+    "neu": 0.2748603256404268,
+    "n": 25
+   },
+   "Paris": {
+    "basis": 0.06724066245452727,
+    "neu": 0.13026149578786062,
+    "n": 16
+   },
+   "Strasbourg": {
+    "basis": 0.31144106938724103,
+    "neu": 0.20050356938724107,
+    "n": 8
+   },
+   "Toulouse": {
+    "basis": 0.18633773480400637,
+    "neu": 0.14791180887808045,
+    "n": 18
+   }
+  }
+ }
+}
