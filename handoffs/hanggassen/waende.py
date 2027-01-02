@@ -39,8 +39,7 @@ def stadt():
     return haeuser, boden
 
 
-def pruefen():
-    haus, boden = stadt()
+def bauen_netz(haus, boden):
     amt = NS(
         lesen=lambda *args: None,
         BETON=(9.0, 9.0, 9.0),
@@ -51,29 +50,61 @@ def pruefen():
         io.StringIO()
     ):
         a = bauen(w, boden, umkreis=16000.0)
+    return a
+
+
+def pruefen():
+    haus, boden = stadt()
+    a = bauen_netz(haus, boden)
     mask = a["tatt"] >> 24 == 0
-    ix = a["tatt"][mask] & 0xFFFFFF
-    ix = (ix - len(haus)) // 4  # Vier Wandzeilen je Rechteck.
-    assert np.array_equal(np.unique(ix), np.arange(len(haus)))
-    tri = a["tri"][mask].reshape(-1, 3, 3).copy()
+    ids = a["tatt"][mask] & 0xFFFFFF
+    tri = a["tri"][mask].reshape(-1, 3, 3).astype(float)
     tri[:, 1:] += tri[:, :1]
+    zu = shapely.STRtree([p for p, _ in haus]).nearest(
+        shapely.points(tri[:, :, :2].mean(1))
+    )
+    assert np.array_equal(np.unique(zu), np.arange(len(haus)))
+    anschnitt = set()
+    sockel = []
+    for j in np.unique(ids):
+        k = ids == j
+        i = int(zu[k][0])
+        t = tri[k].reshape(-1, 3)
+        xy = np.unique(t[:, :2], axis=0)
+        assert len(xy) == 2
+        w = a["haus"][j]
+        # Brandwände und fensterlose Teilwände enthalten keine Fenster.
+        if int(w[9]) == 5 or w[7] > 0.5:
+            continue
+        z = boden(
+            *np.linspace(
+                *xy, 1 + max(2, int(np.ceil(np.linalg.norm(xy[1] - xy[0]) / 0.05)))
+            ).T
+        )
+        if w[0] < z.max() - 0.001:
+            anschnitt.add(i)
+        sockel.append(float(w[0] - z.min()))
     result = []
     for i, (p, _) in enumerate(haus):
         xy = shapely.get_coordinates(shapely.segmentize(p.exterior, 0.25))
         z = boden(*xy.T)
-        fuss = tri[ix == i, :, 2].min()
+        fuss = tri[zu == i, :, 2].min()
         basis, wand = a["haus"][i, :2]
         result.append(
-            [
-                fuss > z.min() + 0.01,
-                basis + wand < z.max() - 0.01,
-                basis < z.max() - 0.01,
-            ]
+            [fuss > z.min() + 0.01, basis + wand < z.max() - 0.01, i in anschnitt]
         )
     print(
         len(result),
-        "Häuser, Luft, über Traufe, über Geschossbeginn",
+        "Häuser, Luft, über Traufe, über Fensterbezug",
         np.sum(result, axis=0),
+    )
+    assert sockel and max(sockel) <= 1.5
+    print(
+        len(sockel),
+        "Teilwände mit Fensterbezug, davon Sockel > 1,5 m",
+        sum(x > 1.5 for x in sockel),
+        "Maximum",
+        max(sockel),
     )
     return np.array(result)
 

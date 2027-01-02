@@ -142,7 +142,12 @@ class Probe(unittest.TestCase):
             io.StringIO()
         ):
             a = bauen(w, profil)
-        self.assertGreaterEqual(a["haus"][1, 0], 108.0 - 0.01)
+        # Eine lokale, 8 m hohe Stufe darf das gemessene 5-m-Dach
+        # nicht verschieben. Am Konflikt ist keine ganze Reihe möglich.
+        self.assertAlmostEqual(float(a["haus"][1, :2].sum()), 105.0, places=3)
+        dach = (a["tatt"] >> 24 == 2) & ((a["tatt"] & 0xFFFFFF) == 1)
+        np.testing.assert_allclose(a["tri"][dach, 2], 105.0, atol=0.001)
+        self.assertTrue((a["haus"][6:, 9] == 5).any())
         self.assertLessEqual(a["tri"][:, 2].min(), 97.0)
 
 

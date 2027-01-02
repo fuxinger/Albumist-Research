@@ -94,38 +94,103 @@
 +        flink.hanggassen(h, alt if d is None else meer, eh, ew, g, gemessen)
 --- a/regeln/dachwerk.py
 +++ b/regeln/dachwerk.py
-@@ -1342,0 +1343,34 @@
-+    # Gewöhnliche Häuser am Hang: Wandfuß bis unter den tiefsten Rand,
-+    # Geschosse oberhalb des höchsten Randes. Keine Brücken oder Sonderaufbauten.
-+    if n:
-+        normal_ = (h0 == 0) & ~zu_ & (h - steig >= 1.5)
-+        if BR is not None and BR.B:
-+            normal_[I[np.isfinite(auf)]] = False
-+        for ii_ in np.flatnonzero(normal_):
-+            obj_ = E[ii_]
-+            if obj_.get('teil') or obj_.get('has_parts') or obj_.get('klettert'):
-+                normal_[ii_] = False
-+        oben58 = np.full(n, -np.inf)
-+        np.maximum.at(oben58, I, zb)
-+        # Lange Wände auch zwischen den Eckpunkten messen, in kleinen Blöcken.
-+        for start58 in range(0, len(I), 4096):
-+            ix58 = np.arange(start58, min(len(I), start58+4096))
-+            ix58 = ix58[normal_[I[ix58]]]
-+            delta58 = Q[ix58]-P[ix58]
-+            m58 = np.ceil(np.hypot(*delta58.T)).astype(int)
-+            cnt58 = np.maximum(m58-1, 0)
-+            k58 = np.repeat(np.arange(len(ix58)), cnt58)
-+            if not len(k58):
-+                continue
-+            t58 = (1 + np.arange(len(k58)) - np.repeat(np.cumsum(cnt58)-cnt58, cnt58)) / m58[k58]
-+            # Direkt neben Ecken kann die Gasse in einen Platz münden.
-+            nahe58 = np.flatnonzero(m58 > 1)
-+            rand58 = .25 / np.hypot(*delta58[nahe58].T)
-+            k58 = np.concatenate((k58, nahe58, nahe58))
-+            t58 = np.concatenate((t58, rand58, 1.-rand58))
-+            p58 = P[ix58[k58]] + delta58[k58]*t58[:, None]
-+            zb58 = bodenfn(p58[:, 0], p58[:, 1])
-+            np.maximum.at(oben58, I[ix58[k58]], zb58)
-+            np.minimum.at(zmin, I[ix58[k58]], zb58)
-+        hang58 = normal_ & (oben58-zmin > .02)
-+        zm[hang58] = np.maximum(zm[hang58], oben58[hang58])
+@@ -1342,0 +1343,42 @@
++    # Die ehemalige Hausplatte nur für die Dachhöhe rekonstruieren.
++    # Ohne nahe Nachbarn bleibt der ursprüngliche Eckmittelwert.
++    normal58 = (h0 == 0) & ~zu_ & (h - steig >= 1.5)
++    if BR is not None and BR.B:
++        normal58[I[np.isfinite(auf)]] = False
++    for i58 in np.flatnonzero(normal58):
++        if any(E[i58].get(k58) for k58 in ('teil', 'has_parts', 'klettert')):
++            normal58[i58] = False
++    if normal58.any():
++        spitze58 = np.full(n,-np.inf)
++        np.maximum.at(spitze58,I,zb)
++        rand58 = np.flatnonzero(normal58 & (spitze58-zmin>.02))
++        # Nur bei gegenüberliegenden Nachbarn bis zur Reichweite der Gassenkorrektur.
++        if len(rand58):
++            such58 = shapely.bounds(G[rand58]) + np.array([-8.,-8.,8.,8.])
++            a58, b58 = tree.query(shapely.box(*such58.T))
++            ok58 = (rand58[a58] != b58)
++            a58,b58 = a58[ok58],b58[ok58]
++            ok58 = shapely.distance(G[rand58[a58]],G[b58]) <= 8.
++            rand58 = rand58[np.unique(a58[ok58])]
++        # Jede vierte Zelle, je Achse sechs Proben pro Streifen. Keine Bodenänderung.
++        u58,v58 = np.indices((24,24))
++        uv58 = (np.stack([u58,v58],axis=-1)[(u58+v58)%4==1]+.5)/24.
++        for start58 in range(0,len(rand58),128):
++            ii58 = rand58[start58:start58+128]
++            box58 = shapely.bounds(G[ii58])
++            x58 = box58[:,0,None]+uv58[:,0]*(box58[:,2,None]-box58[:,0,None])
++            y58 = box58[:,1,None]+uv58[:,1]*(box58[:,3,None]-box58[:,1,None])
++            gut58 = np.ones(x58.shape,bool)
++            komplex58 = np.prod(box58[:,2:]-box58[:,:2],axis=1) > A[ii58]+1.e-6
++            if komplex58.any():
++                gut58[komplex58] = shapely.contains_xy(G[ii58[komplex58],None],x58[komplex58],y58[komplex58])
++            z58 = bodenfn(x58.ravel(),y58.ravel()).reshape(x58.shape)
++            ok58 = gut58.sum(1) >= 24
++            if ok58.any():
++                ref58 = np.percentile(z58[ok58],40,axis=1)
++                teil58 = komplex58[ok58]
++                if teil58.any():
++                    ref58[teil58] = np.nanpercentile(np.where(gut58[ok58][teil58],z58[ok58][teil58],np.nan),40,axis=1)
++                j58 = ii58[ok58]
++                # Bestehenden Schutz flacher Dächer am Steilhang nicht zurücknehmen.
++                zm[j58] = np.where(frei_[j58],np.maximum(ref58,zmax[j58]+1.5-h[j58]),ref58) if frei_.any() else ref58
+@@ -1422,0 +1465,41 @@
++    # Jede Wand bekommt einen eigenen Fensterbezug. Nur steile Wände teilen.
++    def profil58(p, q, aktiv):
++        tief = np.full(len(p), np.inf)
++        hoch = np.full(len(p), -np.inf)
++        auswahl = np.flatnonzero(aktiv)
++        for start in range(0, len(auswahl), 1024):
++            k = auswahl[start:start+1024]
++            v = q[k]-p[k]
++            m = np.maximum(1, np.ceil(4*np.hypot(*v.T)).astype(int))
++            u = np.repeat(np.arange(len(k)), m+1)
++            j = np.cumsum(m+1)-m-1
++            t = (np.arange(len(u))-j[u])/m[u]
++            xy = p[k[u]]+v[u]*t[:,None]
++            z = bodenfn(*xy.T)
++            tief[k] = np.minimum.reduceat(z,j)
++            hoch[k] = np.maximum.reduceat(z,j)
++        return tief, hoch
++
++    normal58 &= ~luftig
++    lo58, hi58 = profil58(P,Q,normal58[I])
++    l58 = np.hypot(*(Q-P).T)
++    anz58 = np.maximum(1,np.minimum(np.floor(l58/1.8),
++        np.ceil(np.maximum(hi58-lo58,0.)/1.05))).astype(int)
++    if np.any(anz58 > 1):
++        ix58 = np.repeat(np.arange(len(P)),anz58)
++        j58 = np.arange(len(ix58))-(np.cumsum(anz58)-anz58)[ix58]
++        v58 = Q[ix58]-P[ix58]
++        a58 = P[ix58]+v58*(j58/anz58[ix58])[:,None]
++        b58 = P[ix58]+v58*((j58+1)/anz58[ix58])[:,None]
++        b58[j58+1==anz58[ix58]] = Q[ix58[j58+1==anz58[ix58]]]
++        P,Q,I,wand = a58,b58,I[ix58],wand[ix58]
++        if WF is not None:
++            WF = WF[ix58]
++        lo58,hi58 = lo58[ix58],hi58[ix58]
++        k58 = np.flatnonzero(anz58[ix58]>1)
++        lo58[k58],hi58[k58] = profil58(P[k58],Q[k58],normal58[I[k58]])
++    np.minimum.at(z0,I,lo58-1.2)
++    tief58,hoch58 = np.full(n,np.inf),np.full(n,-np.inf)
++    np.minimum.at(tief58,I,lo58)
++    np.maximum.at(hoch58,I,hi58)
++    hang58 = normal58 & (hoch58-tief58 > .02)
+@@ -1654,0 +1738,14 @@
++    # Vom festen Traufpunkt abwärts nur vollständige Reihen einpassen.
++    # Die oberen Bits der Bauweise bleiben unangetastet.
++    k58 = np.flatnonzero(hang58[I] & np.isin(HW[:,9].astype(int), (0,2,4,6,7)))
++    if len(k58):
++        code58 = np.rint((HW[k58,11]-1.)*8192).astype(int)
++        haus58 = I[k58]
++        soll58 = np.maximum(2.35,(HW[k58,1]-.5)/np.maximum(1,code58 & 63))
++        frei58 = ze[haus58]-hi58[k58]-.03
++        nutz58 = frei58-.5
++        zahl58 = np.clip(np.minimum(np.floor(nutz58/soll58+.5),np.floor(nutz58/2.35)),0,63)
++        HW[k58,0] = ze[haus58]-np.maximum(.01,frei58)
++        HW[k58,1] = np.maximum(.01,frei58)
++        HW[k58,11] = 1.+((code58 & ~63)+zahl58)/8192.
++        HW[k58[zahl58==0],9] = 5.  # Geschlossene Wand unterhalb einer ganzen Reihe.
