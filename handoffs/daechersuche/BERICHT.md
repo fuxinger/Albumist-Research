@@ -1,6 +1,6 @@
 # Dächer finden · Teil 49
 
-Zwischenstand am 2. Januar 2027, zuletzt Türkei · Forschungsflüge und Basare. [Quellen und Messungen](FUNDE.json). Gegenprüfung durch Claude offen.
+Zwischenstand am 2. Januar 2027, zuletzt B4 · Klang. [Quellen und Messungen](FUNDE.json). Gegenprüfung durch Claude offen.
 
 - **Italien** · Ferrara liefert Dachpolygone, Neigung, Richtung, Materialcodes sowie Gelände und Oberfläche. Im kleinen Laserausschnitt sind 58 geneigte, annähernd ebene Teilflächen über Gebäuden belegt. Mailand liefert nur einen Hinweis auf geeignete Neigung.
 
@@ -57,6 +57,8 @@ Zwischenstand am 2. Januar 2027, zuletzt Türkei · Forschungsflüge und Basare.
 - **B1 · Mexiko und Türkei, erweiterte Prüfung** · Ein amtliches Bild aus dem Bundesstaat México zeigt zwei rote Dächer, ein Flug in Elbistan eingeschneite Dachflächen. Der strengere Test in Zagreb bestätigt die 283 Firstpaare.
 
 - **Türkei · Forschungsflüge und Basare** · Istanbul hat eine dichte Punktwolke des Campus Davutpaşa. Sie und die beiden Drohnenserien von Edirne stehen auf der Anfrageliste.
+
+- **B4 · Klang** · Zwölf Aufnahmen für alle acht Klänge gehört. Sieben Originale, fünf Vorschauen. Bei Markt und Altstadt die angegebenen Schnitte beachten.
 
 ## Übergabe aus Git
 
