@@ -59,6 +59,14 @@ def probe(url, x=None, y=None):
         _, n, off = tags[347]
         jpg = b[off:off+n-2] + data[2:]
         a = np.array(Image.open(io.BytesIO(jpg)).convert("RGB"))
+    elif (big and feld(259)==8 and feld(317)==3 and feld(277)==4
+          and tags[258][2]==0x0020002000200020 and tags[339][2]==0x0003000300030003):
+        raw = zlib.decompressobj().decompress(data, 4194305)
+        if len(raw) != 4194304:
+            raise ValueError("Unerwartete Größe")
+        arr = np.frombuffer(raw, dtype=np.uint8).reshape(512,-1,4)
+        tmp = arr.cumsum(axis=1, dtype=np.uint8)
+        a = tmp.reshape(512,4,512,4).transpose(0,2,3,1).copy().view(">f4")[:,:,:3,0]
     elif feld(259) == 8 and feld(317) in (2,3):
         raw = zlib.decompressobj().decompress(data, 1048577)
         if len(raw) != 1048576:

@@ -1699,6 +1699,175 @@
       }
     },
     {
+      "id": "MX-01",
+      "teil": "A",
+      "land": "Mexiko",
+      "anteil_reisetage_prozent": null,
+      "titel": "Modelo digital de elevación de tipo superficie · E14A39b4",
+      "ort": "Ciudad de México",
+      "bbox": [
+        -99.167008,
+        19.374692,
+        -99.110792,
+        19.437808
+      ],
+      "flaeche_km2": 41.15462,
+      "jahr": "Stereoaufnahme 2018, Punktwolke 2019, Ausgabe 2020",
+      "aufloesung": "1,5 m Raster aus optischer Satellitenstereoskopie laut Metadaten im Archiv",
+      "format": "ZIP mit BIL Float32, alternativ TIFF. ITRF08 / UTM 14N.",
+      "groesse": "40.330.974 Byte für das BIL-Archiv",
+      "urheber": "Instituto Nacional de Estadística y Geografía (INEGI)",
+      "url": "https://www.inegi.org.mx/app/biblioteca/ficha.html?upc=889463843191",
+      "lizenz_url": "https://inegi.org.mx/inegi/terminos.html",
+      "lizenz_original": "Puede explotar comercialmente la información, utilizándola como insumo para generar otros productos o servicios.",
+      "rechte": "offen",
+      "konto": "nein, anonyme Teilabfrage",
+      "bitte": "INEGI als Urheber nennen, Produkt und Stand angeben. Eigene Verarbeitung offenlegen, bei Kopien Metadaten erhalten, keine amtliche Billigung suggerieren.",
+      "probe": "Aus ZIP-Anfang und Ende 160 vollständige Zeilen gelesen. 621.159 gültige Werte zwischen 2.221,45 und 2.358,89 m. Nur 472 Zellen über 2.340 m, alle in den Zeilen 76 bis 100 und Spalten 1.252 bis 1.277. In Zeile 80 über 21 Zellen fast eben von 2.358,69 bis 2.358,86 m. Danach 2.304,87 und 2.251,95 m.",
+      "nutzen": "Das scharf abgegrenzte hohe Plateau bei etwa −99,14892°, 19,43669° ist ein möglicher Hochhausabschluss. Mit passenden Gebäudegrundrissen lassen sich große ebene Flächen prüfen.",
+      "grenze": "Das Verzeichnis heißt lidar, die Archivmetadaten belegen Satellitenbilder. Der Höhenabsatz kann durch Interpolation geglättet sein. Die Probe belegt keine Firste oder kleinen Dachdetails.",
+      "flaechenbezug": "3.931 × 4.653 Rasterzellen zu je 2,25 m², einschließlich Rand ohne Werte",
+      "datei": "https://www.inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/geografia/imagen_cartografica/1_10_000/lidar/1_5m/Superficie/889463843191_b.zip",
+      "dateiliste": "https://www.inegi.org.mx/app/api/productos/interna_v2/ficha/datos?upc=889463843191&lang=false",
+      "kontrolle": "inegi.py"
+    },
+    {
+      "id": "MX-03",
+      "teil": "B1",
+      "land": "Mexiko",
+      "anteil_reisetage_prozent": null,
+      "titel": "VN-07-2024",
+      "ort": "Ciudad de México, Vivero Nezahualcóyotl",
+      "bbox": [
+        -99.085641,
+        19.290314,
+        -99.077263,
+        19.299447
+      ],
+      "flaeche_km2": 0.8929,
+      "jahr": "2024-08-02",
+      "aufloesung": "0.06264 m/Pixel laut OAM. RGB",
+      "format": "GeoTIFF EPSG:32614, 3 Kanäle uint8",
+      "groesse": "21016063 Byte",
+      "urheber": "GC laut OAM, Namensnennung auch „contributors of Open Imagery Network“",
+      "url": "https://api.openaerialmap.org/meta/66b57c497f12df0001cdd07a",
+      "lizenz_url": "https://api.openaerialmap.org/meta/66b57c497f12df0001cdd07a",
+      "lizenz_original": "CC-BY 4.0",
+      "rechte": "offen",
+      "konto": "nein, Metadaten und Bildausschnitt anonym gelesen",
+      "bitte": null,
+      "probe": "512 × 512 Pixel an Kachelindex (13, 15) der Originalauflösung, ab links oben von null gezählt. 554294 Byte einschließlich TIFF-Kopf. Zwei langgestreckte weiße Überdachungen und gärtnerische Beete sichtbar. Über dem linken Dach liegt das erhöhte mittlere DSM-Profil.",
+      "nutzen": "Die Lage der mittigen hellen Linie lässt sich mit dem Höhenprofil aus derselben Kachel des DSM vergleichen.",
+      "grenze": "Farbbild als UAV deklariert, sechs Tage Abstand zum Datum des DSM. Die Aufnahme belegt keine Wohnhäuser.",
+      "flaechenbezug": "Näherung aus dem Rechteck der Metadaten, einschließlich möglicher Leerflächen",
+      "lizenz_ergaenzung": "https://openaerialmap.org/legal/",
+      "datei": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/66b57a1a7f12df0001cdd078/0/66b57a1a7f12df0001cdd079.tif",
+      "kontrolle": "luftprobe.py FUNDE.json",
+      "messung": {
+        "x": 13,
+        "y": 15,
+        "probe_bytes": 554294,
+        "raster": [
+          14044,
+          16129
+        ],
+        "min": 14,
+        "max": 255,
+        "median": 144
+      },
+      "hoehenmodell": "https://api.openaerialmap.org/meta/66b6b9987f12df0001cdd0b5"
+    },
+    {
+      "id": "MX-04",
+      "teil": "B1",
+      "land": "Mexiko",
+      "anteil_reisetage_prozent": null,
+      "titel": "Centro Universitario de Guadalajara- CUGDL - 10/13/2025",
+      "ort": "Guadalajara, Centro Universitario",
+      "bbox": [
+        -103.350496,
+        20.692672,
+        -103.348167,
+        20.694381
+      ],
+      "flaeche_km2": 0.046,
+      "jahr": "2025-10-13",
+      "aufloesung": "0.05000 m/Pixel laut OAM. DJI FC3582",
+      "format": "GeoTIFF EPSG:32613, 3 Kanäle uint8",
+      "groesse": "2970097 Byte",
+      "urheber": "WebODM laut OAM, Namensnennung auch „contributors of Open Imagery Network“",
+      "url": "https://api.openaerialmap.org/meta/68f00c3c077903b8097103b7",
+      "lizenz_url": "https://api.openaerialmap.org/meta/68f00c3c077903b8097103b7",
+      "lizenz_original": "CC-BY 4.0",
+      "rechte": "offen",
+      "konto": "nein, Metadaten und Bildausschnitt anonym gelesen",
+      "bitte": null,
+      "probe": "512 × 512 Pixel an Kachelindex (4, 3) der Originalauflösung, ab links oben von null gezählt. 561922 Byte einschließlich TIFF-Kopf. Helle Flächen um einen verschatteten Hof oder Zwischenraum, daneben ein orangefarbener Streifen.",
+      "nutzen": "Farbprobe für einen Campus mit hellen, offenbar flachen Dachflächen.",
+      "grenze": "Aus der Einzelansicht ist die Trennung von Dach und Hof unsicher. WebODM ist die Anbieterangabe, der aufnehmende Betreiber bleibt ungenannt.",
+      "flaechenbezug": "Näherung aus dem Rechteck der Metadaten, einschließlich möglicher Leerflächen",
+      "lizenz_ergaenzung": "https://openaerialmap.org/legal/",
+      "datei": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/68f00a0c077903b809710155/0/68f00a0c077903b809710156.tif",
+      "kontrolle": "luftprobe.py FUNDE.json",
+      "messung": {
+        "x": 4,
+        "y": 3,
+        "probe_bytes": 561922,
+        "raster": [
+          4815,
+          3735
+        ],
+        "min": 0,
+        "max": 255,
+        "median": 136
+      }
+    },
+    {
+      "id": "MX-05",
+      "teil": "B1",
+      "land": "Mexiko",
+      "anteil_reisetage_prozent": null,
+      "titel": "Lerma Guadalupe la Cienega",
+      "ort": "Lerma, Guadalupe la Ciénega",
+      "bbox": [
+        -99.510326,
+        19.291935,
+        -99.500665,
+        19.304629
+      ],
+      "flaeche_km2": 1.4311,
+      "jahr": "2025-09-23",
+      "aufloesung": "0.05000 m/Pixel laut OAM. tif",
+      "format": "GeoTIFF EPSG:32614, 4 Kanäle float32",
+      "groesse": "3267205928 Byte",
+      "urheber": "Municipio de Lerma  laut OAM, Namensnennung auch „contributors of Open Imagery Network“",
+      "url": "https://api.openaerialmap.org/meta/68def2efadd3ebe36cc3fac6",
+      "lizenz_url": "https://api.openaerialmap.org/meta/68def2efadd3ebe36cc3fac6",
+      "lizenz_original": "CC-BY 4.0",
+      "rechte": "offen",
+      "konto": "nein, Metadaten und Bildausschnitt anonym gelesen",
+      "bitte": null,
+      "probe": "512 × 512 Pixel an Kachelindex (19, 27) der Originalauflösung, ab links oben von null gezählt. 1271778 Byte einschließlich TIFF-Kopf. Rechts unten ein klar begrenztes helles Wellblechdach mit erkennbaren Rippen. Links ein weiterer Dachrand, dazwischen ein offenes, bewachsenes Grundstück.",
+      "nutzen": "Beispiel für Blechdächer und die Abgrenzung von Materiallagern.",
+      "grenze": "Die vier Float32-Bänder sind als grau und dreimal undefiniert bezeichnet. Die ersten drei ergeben optisch ein Farbbild, passend zur farbigen Vorschau. Die Zahlen sind keine Geländehöhen.",
+      "flaechenbezug": "Näherung aus dem Rechteck der Metadaten, einschließlich möglicher Leerflächen",
+      "lizenz_ergaenzung": "https://openaerialmap.org/legal/",
+      "datei": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/68deea06add3ebe36cc3e205/0/68deea06add3ebe36cc3e206.tif",
+      "kontrolle": "luftprobe.py FUNDE.json",
+      "messung": {
+        "x": 19,
+        "y": 27,
+        "probe_bytes": 1271778,
+        "raster": [
+          20219,
+          28036
+        ],
+        "min": 1,
+        "max": 255,
+        "median": 106
+      }
+    },
+    {
       "id": "IT-07",
       "teil": "A",
       "land": "Italien",
@@ -2391,6 +2560,53 @@
       "proben": [
         "https://ideib.caib.es/geoserveis/rest/services/public/GOIB_Altimetria_IB/MapServer/identify?geometry=2.64824,39.56740&geometryType=esriGeometryPoint&sr=4326&layers=all:3,7&mapExtent=2.647,39.566,2.65,39.569&imageDisplay=512,512,96&tolerance=0&returnGeometry=false&f=pjson"
       ]
+    },
+    {
+      "id": "MX-02",
+      "teil": "A",
+      "land": "Mexiko",
+      "anteil_reisetage_prozent": null,
+      "titel": "DSM-VN-2024",
+      "ort": "Ciudad de México, Vivero Nezahualcóyotl",
+      "bbox": [
+        -99.085641,
+        19.290314,
+        -99.077263,
+        19.299447
+      ],
+      "flaeche_km2": 0.8929,
+      "jahr": "2024-08-08",
+      "aufloesung": "0.06264 m/Pixel laut OAM. RGB",
+      "format": "GeoTIFF EPSG:32614, 1 Kanäle float32",
+      "groesse": "125534668 Byte",
+      "urheber": "GC laut OAM, Namensnennung auch „contributors of Open Imagery Network“",
+      "url": "https://api.openaerialmap.org/meta/66b6b9987f12df0001cdd0b5",
+      "lizenz_url": "https://api.openaerialmap.org/meta/66b6b9987f12df0001cdd0b5",
+      "lizenz_original": "CC-BY 4.0",
+      "rechte": "unklar",
+      "konto": "nein, Metadaten und Bildausschnitt anonym gelesen",
+      "bitte": "GC bei OpenAerialMap nach Ausgangsaufnahmen, Rechten am abgeleiteten DSM und vertikalem Bezug fragen.",
+      "probe": "512 × 512 Pixel an Kachelindex (13, 15) der Originalauflösung, ab links oben von null gezählt. 824946 Byte einschließlich TIFF-Kopf. Drei Querprofile über eine helle Überdachung mit dem passenden Farbbild verglichen. Im mittleren Profil bei y = 256 betragen die fünf lokalen Mediane 2.198,31 / 2.199,60 / 2.201,37 / 2.199,90 / 2.198,21. Die mittlere Erhöhung ist auch in beiden anderen Profilen sichtbar.",
+      "nutzen": "Das Profil steigt auf der hellen Überdachung zur Mitte an und fällt wieder. Bei Metern als Z-Einheit liegt die Mitte etwa 3,1 m über den seitlichen Vergleichsflächen.",
+      "grenze": "Wahrscheinlich ein Gewächshaus oder eine ähnliche Überdachung. Keine Wohnhausprobe. OAM führt das DSM als Satellitenprodukt mit Sensor RGB, das deckungsgleiche Farbbild als Drohnenflug. Z-Einheit, Herkunft und Freigabe vor Einsatz klären.",
+      "flaechenbezug": "Näherung aus dem Rechteck der Metadaten, einschließlich möglicher Leerflächen",
+      "lizenz_ergaenzung": "https://openaerialmap.org/legal/",
+      "datei": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/66b6b7297f12df0001cdd0b3/0/66b6b7297f12df0001cdd0b4.tif",
+      "kontrolle": "luftprobe.py FUNDE.json",
+      "messung": {
+        "x": 13,
+        "y": 15,
+        "probe_bytes": 824946,
+        "raster": [
+          14044,
+          16129
+        ],
+        "min": 2197.99365234375,
+        "max": 2212.300048828125,
+        "median": 2198.912109375
+      },
+      "vergleich": "vivero.py",
+      "farbbild": "https://api.openaerialmap.org/meta/66b57c497f12df0001cdd07a"
     }
   ],
   "anfrageliste": [
@@ -2513,6 +2729,11 @@
       "id": "MALLORCA-03",
       "ansprechstelle": "Administració de la Comunitat Autònoma de les Illes Balears, GOIB",
       "grund": "Sonderlizenz und Erklärung der Werte wären nötig."
+    },
+    {
+      "id": "MX-02",
+      "ansprechstelle": "GC laut OAM, Namensnennung auch „contributors of Open Imagery Network“",
+      "grund": "GC bei OpenAerialMap nach Ausgangsaufnahmen, Rechten am abgeleiteten DSM und vertikalem Bezug fragen."
     }
   ],
   "gesucht": [
@@ -2618,6 +2839,14 @@
       "gebiet": "Italien, zweite Probe",
       "ergebnis_oder_luecke": [
         "Zusatzsuche Italien, Dachklasse ELE_CP in regionalen Geobasisdaten. Weder der Name des Layers noch eine gefüllte Höhenachse reicht. In Piemont unterscheiden sich die Lizenzangaben je Produkt."
+      ]
+    },
+    {
+      "gebiet": "Mexiko",
+      "ergebnis_oder_luecke": [
+        "In Mexiko-Stadt nach „nube de puntos“, „LiDAR“, „azoteas“, „modelo digital de superficie“ und „3D“ gesucht. Für Blatt E14A39b4 ergab die Prüfung Stereoauswertung statt Laserscan.",
+        "Die 3D-Rekonstruktion der Kathedrale von Mexiko-Stadt aus CyArk-Fotos trägt laut indexierter Zenodo-Dateiseite 10.5281/zenodo.10230968 eine NC-SA-Lizenz. Für abweichende Rechte wären CyArk und der Modellanbieter Agisoft anzusprechen.",
+        "OAM Huayas zeigte numerische Float32-Höhenwerte. Die Metadaten nennen zugleich Satellit und eine Phantom-3-Drohne. Ohne gesicherte Quelle und Vergleichsbild kein Nachweis einer Dachform."
       ]
     }
   ],
