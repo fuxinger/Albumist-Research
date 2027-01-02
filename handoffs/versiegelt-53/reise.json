@@ -1,0 +1,2878 @@
+{
+  "teil": 53,
+  "stand": "2027-01-02",
+  "zugang": "Nur der Fragen-Strang öffnet diese Liste. Die Versiegelung beruht auf dem unveränderten Commit und der Trennung der Stränge. Die Datei in diesem öffentlichen Repository ist unverschlüsselt.",
+  "umfang": {
+    "tage": 9,
+    "halte": 5,
+    "fotos": 50,
+    "hoch": 13,
+    "quer": 37,
+    "lizenzen": {
+      "CC0 1.0": 43,
+      "CC BY 2.0": 5,
+      "CC BY 4.0": 2
+    }
+  },
+  "anwendung": [
+    "Der Fragen-Strang bezieht die Originale über fotos[].quelle.datei und vergleicht die SHA-1-Prüfsumme der unveränderten Datei mit dem veröffentlichten Commons-Wert. Bei Abweichung die Originalversion prüfen und den versiegelten Satz unverändert lassen.",
+    "Erst danach lokale Arbeitskopien für den Film erstellen. Bildorientierung erhalten, eingebettete Orts-, Zeit- und Textdaten samt Vorschaubildern löschen, nur die Nummer als Dateinamen verwenden. Ausschließlich Pixel und die gleich nummerierte Zeile aus eingabe übergeben.",
+    "testzeit ist die Aufnahmezeit des Tests. gps ist entweder [Breite, Länge] in Dezimalgrad WGS84 oder null. Null bedeutet vollständig fehlender Ort. Niemals aus den Quellen, Nachbarbildern oder Prüfpunkten nachtragen.",
+    "Die Abschnitte ab fotos sind nur zur Prüfung bestimmt. Vor Auswertung weder die Datei noch URLs, Namen, Reihenfolge der Halte, Zuordnung, Markierungen oder Sollwerte an bauende Stränge geben. Für die spätere Wiedergabe die Credits getrennt halten und etwaige Bearbeitungen bei CC BY ausdrücklich ergänzen."
+  ],
+  "herkunft": {
+    "material": "50 reale, unterschiedliche Bilddateien. Der Ablauf ist aus dokumentierten Reisen zusammengestellt. Eine vollständige Serie einer einzigen Person, die alle Bedingungen erfüllt, ließ sich nicht belegen. Die Testwoche ist ein zeitlich plausibles Szenario, keine Behauptung über eine einzelne Person oder ein gemeinsames Aufnahmejahr.",
+    "serien": "DimiTalen dokumentiert Stadt, Ufer und Klamm vom 15. bis 18. Juli 2013, Qasinka die letzten beiden Halte am 2. und 3. August 2025. Beide Reihen tragen den Verlauf. Ergänzungen umfassen insbesondere die zusammenhängenden Wege von Ajznponar, Leonhard Lenz, puffin11k und Edelmauswaldgeist.",
+    "zeit": "Die tatsächlichen Datumsangaben und EXIF-Zeiten stehen unverändert bei der Quelle, soweit vorhanden. Zeitangaben ohne Zeitzone bleiben so erhalten. Die Testzeiten sind gesetzt, teils unter Übernahme der Originaluhrzeit. Auch einzelne Winterdetails und Nachtbilder sind enthalten.",
+    "serie": "26–28 sind drei veröffentlichte Varianten mit unterschiedlichen Dateigrößen, Ausschnitten und Prüfsummen, alle mit der Quellzeit 13. Juli 2016 um 19:10. Die drei Flickr-Konten und Lizenzen bleiben getrennt. Weder drei getrennte Auslösungen noch eine gemeinsame Urheberschaft sind damit belegt. Der Abstand von drei Sekunden ist gesetzt.",
+    "ort": "16 Dateiseiten nennen eine Kameraposition, 32 weitere Eingabepunkte sind anhand unabhängiger Quellen angenähert. Der Radius in Metern bezeichnet die geschätzte Unsicherheit, null eine nicht ausgewiesene Messgenauigkeit. Bei den zwei Bildern ohne Ort sind die Hinweise reine Prüfannahmen.",
+    "sichtung": "Die Sichtprüfung erfolgte an verfügbaren Bildansichten einschließlich verkleinerter Vorschauen. Keine erkennbaren Vordergrundgesichter, Kinder, lesbaren Kennzeichen, Privatgärten oder Wasserzeichen festgestellt. Kleine Hintergrunddetails am Original nachprüfen. Die Innenaufnahmen zeigen historische Kirchenräume, keine Museumsausstellungen.",
+    "nachweis": "Lizenzsätze und SHA-1 stammen aus den jeweiligen Wikimedia-Commons-Dateiseiten. Die Prüfsummen sind veröffentlichte Referenzwerte. Die Originaldaten wurden nicht lokal neu gehasht. Für die sieben CC-BY-Ausnahmen stehen Namensnennung und Grund direkt am Foto."
+  },
+  "eingabe": [
+    {
+      "nr": 1,
+      "testzeit": "2026-08-03T12:54:00+02:00",
+      "gps": [
+        46.048707,
+        14.509309
+      ]
+    },
+    {
+      "nr": 2,
+      "testzeit": "2026-08-03T13:09:00+02:00",
+      "gps": [
+        46.048767,
+        14.508841
+      ]
+    },
+    {
+      "nr": 3,
+      "testzeit": "2026-08-03T14:08:00+02:00",
+      "gps": [
+        46.048767,
+        14.508841
+      ]
+    },
+    {
+      "nr": 4,
+      "testzeit": "2026-08-03T16:28:23+02:00",
+      "gps": [
+        46.049207,
+        14.508264
+      ]
+    },
+    {
+      "nr": 5,
+      "testzeit": "2026-08-03T17:07:45+02:00",
+      "gps": [
+        46.048558,
+        14.507938
+      ]
+    },
+    {
+      "nr": 6,
+      "testzeit": "2026-08-03T21:25:57+02:00",
+      "gps": null
+    },
+    {
+      "nr": 7,
+      "testzeit": "2026-08-03T22:06:14+02:00",
+      "gps": [
+        46.048014,
+        14.50615
+      ]
+    },
+    {
+      "nr": 8,
+      "testzeit": "2026-08-03T22:06:49+02:00",
+      "gps": [
+        46.047611,
+        14.506291
+      ]
+    },
+    {
+      "nr": 9,
+      "testzeit": "2026-08-04T09:42:31+02:00",
+      "gps": [
+        46.046232,
+        14.50519
+      ]
+    },
+    {
+      "nr": 10,
+      "testzeit": "2026-08-04T09:43:24+02:00",
+      "gps": [
+        46.046475,
+        14.50522
+      ]
+    },
+    {
+      "nr": 11,
+      "testzeit": "2026-08-04T09:44:15+02:00",
+      "gps": [
+        46.046885,
+        14.50529
+      ]
+    },
+    {
+      "nr": 12,
+      "testzeit": "2026-08-04T09:55:03+02:00",
+      "gps": [
+        46.05025,
+        14.50615
+      ]
+    },
+    {
+      "nr": 13,
+      "testzeit": "2026-08-04T10:28:10+02:00",
+      "gps": [
+        46.053258,
+        14.503548
+      ]
+    },
+    {
+      "nr": 14,
+      "testzeit": "2026-08-04T11:10:02+02:00",
+      "gps": [
+        46.05199,
+        14.51038
+      ]
+    },
+    {
+      "nr": 15,
+      "testzeit": "2026-08-04T11:12:53+02:00",
+      "gps": [
+        46.05199,
+        14.51038
+      ]
+    },
+    {
+      "nr": 16,
+      "testzeit": "2026-08-04T11:14:30+02:00",
+      "gps": [
+        46.05199,
+        14.51038
+      ]
+    },
+    {
+      "nr": 17,
+      "testzeit": "2026-08-04T12:15:39+02:00",
+      "gps": [
+        46.05061,
+        14.508556
+      ]
+    },
+    {
+      "nr": 18,
+      "testzeit": "2026-08-04T13:22:00+02:00",
+      "gps": [
+        46.050714,
+        14.508242
+      ]
+    },
+    {
+      "nr": 19,
+      "testzeit": "2026-08-04T13:32:00+02:00",
+      "gps": [
+        46.050714,
+        14.508242
+      ]
+    },
+    {
+      "nr": 20,
+      "testzeit": "2026-08-04T16:50:00+02:00",
+      "gps": [
+        46.04674,
+        14.5071
+      ]
+    },
+    {
+      "nr": 21,
+      "testzeit": "2026-08-05T11:27:00+02:00",
+      "gps": [
+        46.3689,
+        14.1063
+      ]
+    },
+    {
+      "nr": 22,
+      "testzeit": "2026-08-05T12:42:47+02:00",
+      "gps": [
+        46.3697,
+        14.10052
+      ]
+    },
+    {
+      "nr": 23,
+      "testzeit": "2026-08-05T14:43:16+02:00",
+      "gps": [
+        46.369352,
+        14.105169
+      ]
+    },
+    {
+      "nr": 24,
+      "testzeit": "2026-08-05T15:02:00+02:00",
+      "gps": [
+        46.3694,
+        14.1049
+      ]
+    },
+    {
+      "nr": 25,
+      "testzeit": "2026-08-05T16:15:00+02:00",
+      "gps": [
+        46.35979,
+        14.09859
+      ]
+    },
+    {
+      "nr": 26,
+      "testzeit": "2026-08-05T19:10:00+02:00",
+      "gps": [
+        46.359619,
+        14.078588
+      ]
+    },
+    {
+      "nr": 27,
+      "testzeit": "2026-08-05T19:10:03+02:00",
+      "gps": [
+        46.359619,
+        14.078588
+      ]
+    },
+    {
+      "nr": 28,
+      "testzeit": "2026-08-05T19:10:06+02:00",
+      "gps": [
+        46.359619,
+        14.078588
+      ]
+    },
+    {
+      "nr": 29,
+      "testzeit": "2026-08-06T10:12:53+02:00",
+      "gps": [
+        46.358441,
+        14.090302
+      ]
+    },
+    {
+      "nr": 30,
+      "testzeit": "2026-08-06T14:09:00+02:00",
+      "gps": [
+        46.39394,
+        14.08582
+      ]
+    },
+    {
+      "nr": 31,
+      "testzeit": "2026-08-06T14:25:15+02:00",
+      "gps": [
+        46.397321,
+        14.088706
+      ]
+    },
+    {
+      "nr": 32,
+      "testzeit": "2026-08-06T14:31:00+02:00",
+      "gps": [
+        46.398317,
+        14.089281
+      ]
+    },
+    {
+      "nr": 33,
+      "testzeit": "2026-08-07T11:10:00+02:00",
+      "gps": [
+        46.362264,
+        14.089964
+      ]
+    },
+    {
+      "nr": 34,
+      "testzeit": "2026-08-07T11:16:35+02:00",
+      "gps": [
+        46.362134,
+        14.090038
+      ]
+    },
+    {
+      "nr": 35,
+      "testzeit": "2026-08-07T11:38:00+02:00",
+      "gps": [
+        46.361791,
+        14.090136
+      ]
+    },
+    {
+      "nr": 36,
+      "testzeit": "2026-08-08T15:46:00+02:00",
+      "gps": [
+        46.27745,
+        13.88615
+      ]
+    },
+    {
+      "nr": 37,
+      "testzeit": "2026-08-09T11:45:24+02:00",
+      "gps": [
+        46.27835,
+        13.8865
+      ]
+    },
+    {
+      "nr": 38,
+      "testzeit": "2026-08-09T12:43:15+02:00",
+      "gps": [
+        46.2787,
+        13.88674
+      ]
+    },
+    {
+      "nr": 39,
+      "testzeit": "2026-08-09T12:49:05+02:00",
+      "gps": [
+        46.2787,
+        13.88674
+      ]
+    },
+    {
+      "nr": 40,
+      "testzeit": "2026-08-09T13:02:00+02:00",
+      "gps": [
+        46.2787,
+        13.88674
+      ]
+    },
+    {
+      "nr": 41,
+      "testzeit": "2026-08-09T13:11:00+02:00",
+      "gps": [
+        46.2787,
+        13.88674
+      ]
+    },
+    {
+      "nr": 42,
+      "testzeit": "2026-08-09T18:22:00+02:00",
+      "gps": [
+        46.278868,
+        13.886911
+      ]
+    },
+    {
+      "nr": 43,
+      "testzeit": "2026-08-10T10:31:36+02:00",
+      "gps": null
+    },
+    {
+      "nr": 44,
+      "testzeit": "2026-08-10T11:11:33+02:00",
+      "gps": [
+        46.27962,
+        13.837867
+      ]
+    },
+    {
+      "nr": 45,
+      "testzeit": "2026-08-10T16:52:29+02:00",
+      "gps": [
+        46.29259,
+        13.79749
+      ]
+    },
+    {
+      "nr": 46,
+      "testzeit": "2026-08-10T16:53:00+02:00",
+      "gps": [
+        46.29266,
+        13.79732
+      ]
+    },
+    {
+      "nr": 47,
+      "testzeit": "2026-08-10T16:54:05+02:00",
+      "gps": [
+        46.29259,
+        13.79749
+      ]
+    },
+    {
+      "nr": 48,
+      "testzeit": "2026-08-11T10:32:00+02:00",
+      "gps": [
+        46.269785,
+        13.837595
+      ]
+    },
+    {
+      "nr": 49,
+      "testzeit": "2026-08-11T12:16:27+02:00",
+      "gps": [
+        46.264,
+        13.8399
+      ]
+    },
+    {
+      "nr": 50,
+      "testzeit": "2026-08-11T15:00:40+02:00",
+      "gps": [
+        46.2659,
+        13.8398
+      ]
+    }
+  ],
+  "fotos": [
+    {
+      "nr": 1,
+      "tag": 1,
+      "uhrzeit": "12:54:00",
+      "halt": 1,
+      "markierungen": [],
+      "ort": "Burg Ljubljana, Zugang",
+      "motiv": "Eine schmale Brücke läuft direkt auf das Tor der steinernen Burg zu.",
+      "licht": "Diffuses Tageslicht",
+      "standpunkt": {
+        "art": "Kamerakoordinate der Quelle",
+        "koordinate": [
+          46.048707,
+          14.509309
+        ],
+        "radius_m": null,
+        "beleg": "Feld „Camera location“ der Dateiseite in Dezimalgrad. Die Genauigkeit ist nicht beziffert.",
+        "quellen": [
+          "https://commons.wikimedia.org/wiki/File:Ljubljanski_grad_Ljubljana_2026-01-21_34.jpg"
+        ]
+      },
+      "quelle": {
+        "dateititel": "Ljubljanski grad Ljubljana 2026-01-21 34.jpg",
+        "seite": "https://commons.wikimedia.org/wiki/File:Ljubljanski_grad_Ljubljana_2026-01-21_34.jpg",
+        "datei": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Ljubljanski_grad_Ljubljana_2026-01-21_34.jpg",
+        "urheber": "Leonhard Lenz",
+        "datum_laut_seite": "21 January 2026, 16:32:30",
+        "exif_aufnahme": "16:32, 21 January 2026",
+        "breite_px": 8144,
+        "hoehe_px": 5424,
+        "format": "quer",
+        "sha1": "206d5c89181b8167c9a14cb509df3807f4f5c296",
+        "lizenz": {
+          "kennung": "CC0 1.0",
+          "satz": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication.",
+          "link": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      },
+      "zweifel": "Aus einer Winterserie, mit kahlen Zweigen am Rand."
+    },
+    {
+      "nr": 2,
+      "tag": 1,
+      "uhrzeit": "13:09:00",
+      "halt": 1,
+      "markierungen": [],
+      "ort": "Burg Ljubljana",
+      "motiv": "Zwischen den Sprossen eines Burgfensters liegen Dächer und blaue Bergketten.",
+      "licht": "Heller Mittag hinter dunklem Fensterrahmen",
+      "standpunkt": {
+        "art": "Kamerakoordinate der Quelle",
+        "koordinate": [
+          46.048767,
+          14.508841
+        ],
+        "radius_m": null,
+        "beleg": "Feld „Camera location“ der Dateiseite in Dezimalgrad. Die Genauigkeit ist nicht beziffert.",
+        "quellen": [
+          "https://commons.wikimedia.org/wiki/File:Ljubljana_Castle_(35914912341).jpg"
+        ]
+      },
+      "quelle": {
+        "dateititel": "Ljubljana Castle (35914912341).jpg",
+        "seite": "https://commons.wikimedia.org/wiki/File:Ljubljana_Castle_(35914912341).jpg",
+        "datei": "https://upload.wikimedia.org/wikipedia/commons/d/df/Ljubljana_Castle_%2835914912341%29.jpg",
+        "urheber": "puffin11k",
+        "datum_laut_seite": "17 July 2017, 13:09",
+        "exif_aufnahme": "13:09, 17 July 2017",
+        "breite_px": 3456,
+        "hoehe_px": 4608,
+        "format": "hoch",
+        "sha1": "bcfdc2cb09d1fdfcf3d66609aef14a06ef462124",
+        "lizenz": {
+          "kennung": "CC0 1.0",
+          "satz": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication.",
+          "link": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      },
+      "zweifel": "Die beiden Burgaufnahmen haben denselben Kartenpunkt, der Raum ist nicht vermessen."
+    },
+    {
+      "nr": 3,
+      "tag": 1,
+      "uhrzeit": "14:08:00",
+      "halt": 1,
+      "markierungen": [
+        "innenraum"
+      ],
+      "ort": "Burg Ljubljana, Georgskapelle",
+      "motiv": "Über dem Bogen drängen sich gemalte Wappen bis unter das Gewölbe.",
+      "licht": "Indirektes Licht im Gewölbe",
+      "standpunkt": {
+        "art": "Kamerakoordinate der Quelle",
+        "koordinate": [
+          46.048767,
+          14.508841
+        ],
+        "radius_m": null,
+        "beleg": "Feld „Camera location“ der Dateiseite in Dezimalgrad. Die Genauigkeit ist nicht beziffert.",
+        "quellen": [
+          "https://commons.wikimedia.org/wiki/File:Ljubljana_Castle_(35659760890).jpg",
+          "https://www.ljubljanskigrad.si/en/why-to-the-castle/castle-spaces/"
+        ]
+      },
+      "quelle": {
+        "dateititel": "Ljubljana Castle (35659760890).jpg",
+        "seite": "https://commons.wikimedia.org/wiki/File:Ljubljana_Castle_(35659760890).jpg",
+        "datei": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Ljubljana_Castle_%2835659760890%29.jpg",
+        "urheber": "puffin11k",
+        "datum_laut_seite": "17 July 2017, 14:08",
+        "exif_aufnahme": "14:08, 17 July 2017",
+        "breite_px": 4608,
+        "hoehe_px": 3456,
+        "format": "quer",
+        "sha1": "b7b200afd1eb8312d3c774cc72319b25c3e39e6c",
+        "lizenz": {
+          "kennung": "CC0 1.0",
+          "satz": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication.",
+          "link": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      },
+      "zweifel": "Die historische Kapelle lässt sich am Wappenschmuck von 1747 erkennen, der Kartenpunkt gilt für den Burgbereich."
+    },
+    {
+      "nr": 4,
+      "tag": 1,
+      "uhrzeit": "16:28:23",
+      "halt": 1,
+      "markierungen": [],
+      "ort": "Burg Ljubljana, Mauerfuß",
+      "motiv": "Blick steil nach oben an der fleckigen Mauer mit vergitterter Öffnung.",
+      "licht": "Weicher heller Himmel über dunklem Stein",
+      "standpunkt": {
+        "art": "Kamerakoordinate der Quelle",
+        "koordinate": [
+          46.049207,
+          14.508264
+        ],
+        "radius_m": null,
+        "beleg": "Feld „Camera location“ der Dateiseite in Dezimalgrad. Die Genauigkeit ist nicht beziffert.",
+        "quellen": [
+          "https://commons.wikimedia.org/wiki/File:Ljubljanski_grad_Ljubljana_2026-01-21_25.jpg"
+        ]
+      },
+      "quelle": {
+        "dateititel": "Ljubljanski grad Ljubljana 2026-01-21 25.jpg",
+        "seite": "https://commons.wikimedia.org/wiki/File:Ljubljanski_grad_Ljubljana_2026-01-21_25.jpg",
+        "datei": "https://upload.wikimedia.org/wikipedia/commons/6/66/Ljubljanski_grad_Ljubljana_2026-01-21_25.jpg",
+        "urheber": "Leonhard Lenz",
+        "datum_laut_seite": "21 January 2026, 16:28:23",
+        "exif_aufnahme": "16:28, 21 January 2026",
+        "breite_px": 8144,
+        "hoehe_px": 5424,
+        "format": "quer",
+        "sha1": "061c964ac499a3cfdbbc4db9d115b2c9f3f7865b",
+        "lizenz": {
+          "kennung": "CC0 1.0",
+          "satz": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication.",
+          "link": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      },
+      "zweifel": "Winteraufnahme ohne eindeutiges Jahreszeitenmotiv."
+    },
+    {
+      "nr": 5,
+      "tag": 1,
+      "uhrzeit": "17:07:45",
+      "halt": 1,
+      "markierungen": [],
+      "ort": "Burg Ljubljana, Aussichtsturm",
+      "motiv": "Unter den Dächern öffnet sich der Burghof mit Arkaden und hellen Schirmen, dahinter die Stadt.",
+      "licht": "Sonnig mit Dunst am Horizont",
+      "standpunkt": {
+        "art": "Kamerakoordinate der Quelle",
+        "koordinate": [
+          46.048558,
+          14.507938
+        ],
+        "radius_m": null,
+        "beleg": "Feld „Camera location“ der Dateiseite in Dezimalgrad. Die Genauigkeit ist nicht beziffert.",
+        "quellen": [
+          "https://commons.wikimedia.org/wiki/File:Courtyard_of_Ljubljana_Castle,_Ljubljana,_2013.jpg"
+        ]
+      },
+      "quelle": {
+        "dateititel": "Courtyard of Ljubljana Castle, Ljubljana, 2013.jpg",
+        "seite": "https://commons.wikimedia.org/wiki/File:Courtyard_of_Ljubljana_Castle,_Ljubljana,_2013.jpg",
+        "datei": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Courtyard_of_Ljubljana_Castle%2C_Ljubljana%2C_2013.jpg",
+        "urheber": "DimiTalen",
+        "datum_laut_seite": "15 July 2013, 17:07:45",
+        "exif_aufnahme": "17:07, 15 July 2013",
+        "breite_px": 3008,
+        "hoehe_px": 2000,
+        "format": "quer",
+        "sha1": "b3ae0bdcb20616078d68b80782568695cad118e7",
+        "lizenz": {
+          "kennung": "CC0 1.0",
+          "satz": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication.",
+          "link": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      },
+      "zweifel": "Sehr kleine Besucher im Hof, Details nur aus der Distanz."
+    },
+    {
+      "nr": 6,
+      "tag": 1,
+      "uhrzeit": "21:25:57",
+      "halt": 1,
+      "markierungen": [
+        "ohne_ort",
+        "essen",
+        "innenraum",
+        "dunkel_unscharf"
+      ],
+      "ort": "Vermutlich Gostilna Sokol, Ciril-Metodov trg 18, Ljubljana",
+      "motiv": "Kleiner Metallkessel mit Gulasch und langem Löffel, dahinter Gläser und angeschnittene Hände.",
+      "licht": "Schummriges warmes Kunstlicht, sichtbar körnig und unscharf.",
+      "standpunkt": {
+        "art": "Prüfhinweis ohne Eingabeort",
+        "koordinate": [
+          46.050167,
+          14.507683
+        ],
+        "radius_m": 50,
+        "beleg": "Auf dem Tischaufsteller rechts ist „Soko…“ zu lesen. Die Tourismusorganisation nennt dieses Lokal mit Gulasch auf der Karte. Waymark WM220C nennt N 46° 03.010′ E 014° 30.461′. Daraus folgt ein plausibler Gebäudeanker, geschätzt 50 m bei richtiger Zuordnung.",
+        "quellen": [
+          "https://www.visitljubljana.com/en/poi/gostilna-sokol",
+          "https://www.waymarking.com/waymarks/WM220C"
+        ]
+      },
+      "quelle": {
+        "dateititel": "Goulash (Slovénie).jpg",
+        "seite": "https://commons.wikimedia.org/wiki/File:Goulash_(Slov%C3%A9nie).jpg",
+        "datei": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Goulash_%28Slov%C3%A9nie%29.jpg",
+        "urheber": "Paralacre",
+        "datum_laut_seite": "24 January 2014, 21:25:57",
+        "exif_aufnahme": "21:25, 24 January 2014",
+        "breite_px": 4320,
+        "hoehe_px": 3240,
+        "format": "quer",
+        "sha1": "415c321691f6f9973e089e3e8e4fe5d4f01587f9",
+        "lizenz": {
+          "kennung": "CC0 1.0",
+          "satz": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication.",
+          "link": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      },
+      "zweifel": "Commons belegt nur das Land, die Restaurantzuordnung ist ein Indiz. Unbedingt als Foto ohne Ort einspielen, im Prüfsatz die Vermutung separat halten."
+    },
+    {
+      "nr": 7,
+      "tag": 1,
+      "uhrzeit": "22:06:14",
+      "halt": 1,
+      "markierungen": [],
+      "ort": "Ljubljana, Stari trg",
+      "motiv": "Unter einem großen Schirm hindurch geht der Blick in die Gasse mit zwei dunklen Silhouetten.",
+      "licht": "Warme Schaufenster und Laternen",
+      "standpunkt": {
+        "art": "Kamerakoordinate der Quelle",
+        "koordinate": [
+          46.048014,
+          14.50615
+        ],
+        "radius_m": null,
+        "beleg": "Feld „Camera location“ der Dateiseite in Dezimalgrad. Die Genauigkeit ist nicht beziffert.",
+        "quellen": [
+          "https://commons.wikimedia.org/wiki/File:Stari_trg_Ljubljana_2026-01-21_03.jpg"
+        ]
+      },
+      "quelle": {
+        "dateititel": "Stari trg Ljubljana 2026-01-21 03.jpg",
+        "seite": "https://commons.wikimedia.org/wiki/File:Stari_trg_Ljubljana_2026-01-21_03.jpg",
+        "datei": "https://upload.wikimedia.org/wikipedia/commons/4/46/Stari_trg_Ljubljana_2026-01-21_03.jpg",
+        "urheber": "Leonhard Lenz",
+        "datum_laut_seite": "21 January 2026, 20:06:14",
+        "exif_aufnahme": "20:06, 21 January 2026",
+        "breite_px": 8144,
+        "hoehe_px": 5424,
+        "format": "quer",
+        "sha1": "f10c6125ca90fb29d9041b90c7abad43b0a0027e",
+        "lizenz": {
+          "kennung": "CC0 1.0",
+          "satz": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication.",
+          "link": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      },
+      "zweifel": "Nachtaufnahme aus dem Januar, im Test der späteren Sommerdunkelheit zugeordnet."
+    },
+    {
+      "nr": 8,
+      "tag": 1,
+      "uhrzeit": "22:06:49",
+      "halt": 1,
+      "markierungen": [],
+      "ort": "Ljubljana, Stari trg",
+      "motiv": "Wenige Schritte weiter folgen die Lampen der Biegung im Pflaster, links steht ein Rad.",
+      "licht": "Gelbe und weiße Lichtinseln",
+      "standpunkt": {
+        "art": "Kamerakoordinate der Quelle",
+        "koordinate": [
+          46.047611,
+          14.506291
+        ],
+        "radius_m": null,
+        "beleg": "Feld „Camera location“ der Dateiseite in Dezimalgrad. Die Genauigkeit ist nicht beziffert.",
+        "quellen": [
+          "https://commons.wikimedia.org/wiki/File:Stari_trg_Ljubljana_2026-01-21_04.jpg"
+        ]
+      },
+      "quelle": {
+        "dateititel": "Stari trg Ljubljana 2026-01-21 04.jpg",
+        "seite": "https://commons.wikimedia.org/wiki/File:Stari_trg_Ljubljana_2026-01-21_04.jpg",
+        "datei": "https://upload.wikimedia.org/wikipedia/commons/9/95/Stari_trg_Ljubljana_2026-01-21_04.jpg",
+        "urheber": "Leonhard Lenz",
+        "datum_laut_seite": "21 January 2026, 20:06:49",
+        "exif_aufnahme": "20:06, 21 January 2026",
+        "breite_px": 8144,
+        "hoehe_px": 5424,
+        "format": "quer",
+        "sha1": "103dfdb9952e337d4f92f90b1fd55f620dce8f09",
+        "lizenz": {
+          "kennung": "CC0 1.0",
+          "satz": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication.",
+          "link": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      },
+      "zweifel": "Selbe Winterserie wie zuvor, der Zeitabstand von 35 Sekunden bleibt erhalten."
+    },
+    {
+      "nr": 9,
+      "tag": 2,
+      "uhrzeit": "09:42:31",
+      "halt": 1,
+      "markierungen": [],
+      "ort": "Breg 22, Ljubljana",
+      "motiv": "Braune Holztür mit geschwungenem Schmiedeeisen unter hellem Steinbogen, rechts die Hausnummer 22.",
+      "licht": "Direkte Sonne, Schatten der Laterne auf weißer Wand.",
+      "standpunkt": {
+        "art": "Schätzung mit Zweitbeleg",
+        "koordinate": [
+          46.046232,
+          14.50519
+        ],
+        "radius_m": 20,
+        "beleg": "Frontale Nahaufnahme des Portals bei 46.046232, 14.505069. Die Denkmaldaten bestätigen die Westseite der Straße. Standort etwa 9 m östlich des Portals, geschätzter Radius 20 m.",
+        "quellen": [
+          "https://javnipodatki.si/kulturna-dediscina/enota/ljubljana-palaca-breg-22"
+        ]
+      },
+      "quelle": {
+        "dateititel": "Ljubljana, portal of the Zois Mansion.jpg",
+        "seite": "https://commons.wikimedia.org/wiki/File:Ljubljana,_portal_of_the_Zois_Mansion.jpg",
+        "datei": "https://upload.wikimedia.org/wikipedia/commons/4/49/Ljubljana%2C_portal_of_the_Zois_Mansion.jpg",
+        "urheber": "Ajznponar",
+        "datum_laut_seite": "21 March 2025, 09:42:31",
+        "exif_aufnahme": "09:42, 21 March 2025",
+        "breite_px": 3000,
+        "hoehe_px": 4000,
+        "format": "hoch",
+        "sha1": "892d19ad323e5c213b2930661e275c236faf0745",
+        "lizenz": {
+          "kennung": "CC0 1.0",
+          "satz": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication.",
+          "link": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      },
+      "zweifel": "Aus Motiv, Blickrichtung und Adresse geschätzt. Die Koordinate auf der Fotoseite bezeichnet das Objekt, kein Kamera-GPS."
+    },
+    {
+      "nr": 10,
+      "tag": 2,
+      "uhrzeit": "09:43:24",
+      "halt": 1,
+      "markierungen": [],
+      "ort": "Ljubljana, Breg 20",
+      "motiv": "Über der hellen Doppeltür kreuzen sich steinerne Waffen, daneben hängt ein rundes Wirtshausschild.",
+      "licht": "Sonne auf dem Portal",
+      "standpunkt": {
+        "art": "Schätzung mit Zweitbeleg",
+        "koordinate": [
+          46.046475,
+          14.50522
+        ],
+        "radius_m": 20,
+        "beleg": "Auf der Straße knapp zehn Meter östlich des Objektpunkts der Fotoseite, frontal vor dem durch die Adresse bestätigten Portal.",
+        "quellen": [
+          "https://guide.michelin.com/en/central-slovenia/ljubljana/restaurant/breg"
+        ]
+      },
+      "quelle": {
+        "dateititel": "Ljubljana, portal of the 20 Breg house.jpg",
+        "seite": "https://commons.wikimedia.org/wiki/File:Ljubljana,_portal_of_the_20_Breg_house.jpg",
+        "datei": "https://upload.wikimedia.org/wikipedia/commons/8/80/Ljubljana%2C_portal_of_the_20_Breg_house.jpg",
+        "urheber": "Ajznponar",
+        "datum_laut_seite": "21 March 2025, 09:43:24",
+        "exif_aufnahme": "09:43, 21 March 2025",
+        "breite_px": 3000,
+        "hoehe_px": 4000,
+        "format": "hoch",
+        "sha1": "85d38a9ba17ca669942e63c8f6895cf1bc5e5d2b",
+        "lizenz": {
+          "kennung": "CC0 1.0",
+          "satz": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication.",
+          "link": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      },
+      "zweifel": "Die Fotoseite verortet das Haus."
+    },
+    {
+      "nr": 11,
+      "tag": 2,
+      "uhrzeit": "09:44:15",
+      "halt": 1,
+      "markierungen": [],
+      "ort": "Breg 12, Ljubljana",
+      "motiv": "Dunkle Doppeltür unter steinernem Bogen im hellgelben Haus, links das Schild mit der Hausnummer 12.",
+      "licht": "Direkte Sonne, kräftiger Schatten im Portal.",
+      "standpunkt": {
+        "art": "Schätzung mit Zweitbeleg",
+        "koordinate": [
+          46.046885,
+          14.50529
+        ],
+        "radius_m": 20,
+        "beleg": "Frontale Nahaufnahme des Portals bei 46.046885, 14.505174. Laut Denkmaldaten an der Westseite der Straße. Standort etwa 9 m östlich des Portals, geschätzter Radius 20 m.",
+        "quellen": [
+          "https://javnipodatki.si/kulturna-dediscina/enota/ljubljana-hisa-breg-12"
+        ]
+      },
+      "quelle": {
+        "dateititel": "Ljubljana, portal of the Blaznik House.jpg",
+        "seite": "https://commons.wikimedia.org/wiki/File:Ljubljana,_portal_of_the_Blaznik_House.jpg",
+        "datei": "https://upload.wikimedia.org/wikipedia/commons/5/53/Ljubljana%2C_portal_of_the_Blaznik_House.jpg",
+        "urheber": "Ajznponar",
+        "datum_laut_seite": "21 March 2025, 09:44:15",
+        "exif_aufnahme": "09:44, 21 March 2025",
+        "breite_px": 3000,
+        "hoehe_px": 4000,
+        "format": "hoch",
+        "sha1": "35e8f1945ad2e25feb1a9a5601b2d19129284843",
+        "lizenz": {
+          "kennung": "CC0 1.0",
+          "satz": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication.",
+          "link": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      },
+      "zweifel": "Aus Motiv, Blickrichtung und Adresse geschätzt. Die Koordinate auf der Fotoseite bezeichnet das Objekt, kein Kamera-GPS."
+    },
+    {
+      "nr": 12,
+      "tag": 2,
+      "uhrzeit": "09:55:03",
+      "halt": 1,
+      "markierungen": [],
+      "ort": "Ribji trg, Ljubljana",
+      "motiv": "Poseidon und Pferde auf dem Relief am Brunnensockel, seitlich leere Café-Stühle.",
+      "licht": "Gleichmäßiges, weiches Licht.",
+      "standpunkt": {
+        "art": "Schätzung mit Zweitbeleg",
+        "koordinate": [
+          46.05025,
+          14.50615
+        ],
+        "radius_m": 10,
+        "beleg": "Nahaufnahme eines der drei Reliefs. Das Denkmalregister nennt das Motiv und den Brunnenpunkt, der rund 2 m vom Objektpunkt der Fotoseite abweicht. Geschätzter Radius 10 m.",
+        "quellen": [
+          "https://javnipodatki.si/kulturna-dediscina/enota/ljubljana-vodnjak-na-ribjem-trgu"
+        ]
+      },
+      "quelle": {
+        "dateititel": "Ljubljana, Poseidon relief at the fountain at Ribji trg 01.jpg",
+        "seite": "https://commons.wikimedia.org/wiki/File:Ljubljana,_Poseidon_relief_at_the_fountain_at_Ribji_trg_01.jpg",
+        "datei": "https://upload.wikimedia.org/wikipedia/commons/5/55/Ljubljana%2C_Poseidon_relief_at_the_fountain_at_Ribji_trg_01.jpg",
+        "urheber": "Ajznponar",
+        "datum_laut_seite": "30 March 2025, 09:42:18",
+        "exif_aufnahme": "09:42, 30 March 2025",
+        "breite_px": 4000,
+        "hoehe_px": 3000,
+        "format": "quer",
+        "sha1": "d06a2d630ef5f7325d938e345291a01cd8019f73",
+        "lizenz": {
+          "kennung": "CC0 1.0",
+          "satz": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication.",
+          "link": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      },
+      "zweifel": "Aus sichtbarem Motiv geschätzt. Die Koordinate auf der Fotoseite bezeichnet das Objekt, kein Kamera-GPS."
+    },
+    {
+      "nr": 13,
+      "tag": 2,
+      "uhrzeit": "10:28:10",
+      "halt": 1,
+      "markierungen": [],
+      "ort": "Ljubljana, Aussicht vom Nebotičnik",
+      "motiv": "Hinter den Flachdächern reicht der grüne Hügel bis an die Stadt heran.",
+      "licht": "Klarer Vormittag",
+      "standpunkt": {
+        "art": "Kamerakoordinate der Quelle",
+        "koordinate": [
+          46.053258,
+          14.503548
+        ],
+        "radius_m": null,
+        "beleg": "Feld „Camera location“ der Dateiseite in Dezimalgrad. Die Genauigkeit ist nicht beziffert.",
+        "quellen": [
+          "https://commons.wikimedia.org/wiki/File:View_of_Ro%C5%BEnik_and_Tivoli_Park_from_Neboti%C4%8Dnik,_Ljubljana,_2013.jpg"
+        ]
+      },
+      "quelle": {
+        "dateititel": "View of Rožnik and Tivoli Park from Nebotičnik, Ljubljana, 2013.jpg",
+        "seite": "https://commons.wikimedia.org/wiki/File:View_of_Ro%C5%BEnik_and_Tivoli_Park_from_Neboti%C4%8Dnik,_Ljubljana,_2013.jpg",
+        "datei": "https://upload.wikimedia.org/wikipedia/commons/4/4d/View_of_Ro%C5%BEnik_and_Tivoli_Park_from_Neboti%C4%8Dnik%2C_Ljubljana%2C_2013.jpg",
+        "urheber": "DimiTalen",
+        "datum_laut_seite": "16 July 2013, 10:28:10",
+        "exif_aufnahme": "10:28, 16 July 2013",
+        "breite_px": 3008,
+        "hoehe_px": 1750,
+        "format": "quer",
+        "sha1": "88f2192ef1174f9565788c81290b2c9aa80614dd",
+        "lizenz": {
+          "kennung": "CC0 1.0",
+          "satz": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication.",
+          "link": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      },
+      "zweifel": "Autos weit unten aus der Vogelperspektive, in der Vorschau keine lesbaren Schilder."
+    },
+    {
+      "nr": 14,
+      "tag": 2,
+      "uhrzeit": "11:10:02",
+      "halt": 1,
+      "markierungen": [],
+      "ort": "Drachenbrücke, Ljubljana",
+      "motiv": "Seitlicher Blick hinauf zu einem Drachen, die helle Flügelkante hebt sich gegen den Himmel ab.",
+      "licht": "Sonne bei leicht verschleiertem Himmel.",
+      "standpunkt": {
+        "art": "Schätzung mit Zweitbeleg",
+        "koordinate": [
+          46.05199,
+          14.51038
+        ],
+        "radius_m": 50,
+        "beleg": "Aufnahme aus unmittelbarer Nähe an der durch die Beschreibung und die Drachenfiguren belegten Brücke. GeoNames 8129297 als Brückenmittelpunkt, geschätzter Radius 50 m.",
+        "quellen": [
+          "https://www.geonames.org/8129297/zmajski-bridge-franz-joseph-s-bridge-dragons-bridge.html",
+          "https://www.visitljubljana.com/en/poi/dragon-bridge"
+        ]
+      },
+      "quelle": {
+        "dateititel": "Dragon-762166.jpg",
+        "seite": "https://commons.wikimedia.org/wiki/File:Dragon-762166.jpg",
+        "datei": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Dragon-762166.jpg",
+        "urheber": "PietroP86",
+        "datum_laut_seite": "11 April 2015",
+        "exif_aufnahme": "10:10, 11 April 2015",
+        "breite_px": 4160,
+        "hoehe_px": 3120,
+        "format": "quer",
+        "sha1": "c1e937f7df64dad2933b00141e0616c98bc530dc",
+        "lizenz": {
+          "kennung": "CC0 1.0",
+          "satz": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication.",
+          "link": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      },
+      "zweifel": "Kein Kamera-GPS. Die genaue Position auf oder neben der Brücke ist unbekannt."
+    },
+    {
+      "nr": 15,
+      "tag": 2,
+      "uhrzeit": "11:12:53",
+      "halt": 1,
+      "markierungen": [],
+      "ort": "Drachenbrücke, Ljubljana",
+      "motiv": "Ein grüner Drache mit offenem Maul und scharfen Krallen, frontal von unten, daneben weiße Lampenkugeln.",
+      "licht": "Harte Sonne, blauer Himmel.",
+      "standpunkt": {
+        "art": "Schätzung mit Zweitbeleg",
+        "koordinate": [
+          46.05199,
+          14.51038
+        ],
+        "radius_m": 50,
+        "beleg": "Aufnahme aus unmittelbarer Nähe an der durch die Beschreibung und die Drachenfiguren belegten Brücke. GeoNames 8129297 als Brückenmittelpunkt, geschätzter Radius 50 m.",
+        "quellen": [
+          "https://www.geonames.org/8129297/zmajski-bridge-franz-joseph-s-bridge-dragons-bridge.html",
+          "https://www.visitljubljana.com/en/poi/dragon-bridge"
+        ]
+      },
+      "quelle": {
+        "dateititel": "Dragon-1976596.jpg",
+        "seite": "https://commons.wikimedia.org/wiki/File:Dragon-1976596.jpg",
+        "datei": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Dragon-1976596.jpg",
+        "urheber": "elukac",
+        "datum_laut_seite": "15 August 2004",
+        "exif_aufnahme": "10:48, 15 August 2004",
+        "breite_px": 2394,
+        "hoehe_px": 3263,
+        "format": "hoch",
+        "sha1": "71b8fa4eed2169aeba633dc7e3fddb3b9b7c61bb",
+        "lizenz": {
+          "kennung": "CC0 1.0",
+          "satz": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication.",
+          "link": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      },
+      "zweifel": "Kein Kamera-GPS. Die genaue Position auf oder neben der Brücke ist unbekannt."
+    },
+    {
+      "nr": 16,
+      "tag": 2,
+      "uhrzeit": "11:14:30",
+      "halt": 1,
+      "markierungen": [],
+      "ort": "Drachenbrücke, Ljubljana",
+      "motiv": "Zwei kleine Drachen am grünen Fuß einer Laterne über der Flussmitte.",
+      "licht": "Diffuses Licht unter einer Wolkendecke.",
+      "standpunkt": {
+        "art": "Schätzung mit Zweitbeleg",
+        "koordinate": [
+          46.05199,
+          14.51038
+        ],
+        "radius_m": 50,
+        "beleg": "Aufnahme aus unmittelbarer Nähe an der durch die Beschreibung und die Drachenfiguren belegten Brücke. GeoNames 8129297 als Brückenmittelpunkt, geschätzter Radius 50 m.",
+        "quellen": [
+          "https://www.geonames.org/8129297/zmajski-bridge-franz-joseph-s-bridge-dragons-bridge.html",
+          "https://www.visitljubljana.com/en/poi/dragon-bridge"
+        ]
+      },
+      "quelle": {
+        "dateititel": "Dragons on the Dragon Bridge.jpg",
+        "seite": "https://commons.wikimedia.org/wiki/File:Dragons_on_the_Dragon_Bridge.jpg",
+        "datei": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Dragons_on_the_Dragon_Bridge.jpg",
+        "urheber": "Marco Almbauer",
+        "datum_laut_seite": "June 2018",
+        "exif_aufnahme": "14:13, 8 June 2018",
+        "breite_px": 5326,
+        "hoehe_px": 3670,
+        "format": "quer",
+        "sha1": "a36d3725e91c0e8daf8b6edb2a25d936ebdfdc05",
+        "lizenz": {
+          "kennung": "CC0 1.0",
+          "satz": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication.",
+          "link": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      },
+      "zweifel": "Kein Kamera-GPS. Die genaue Position auf oder neben der Brücke ist unbekannt."
+    },
+    {
+      "nr": 17,
+      "tag": 2,
+      "uhrzeit": "12:15:39",
+      "halt": 1,
+      "markierungen": [],
+      "ort": "Südseite der Kathedrale St. Nikolaus, Ljubljana",
+      "motiv": "Blaue Sonnenuhr mit römischen Ziffern zwischen zwei vergitterten Fenstern, schräg von unten.",
+      "licht": "Gleichmäßig bedeckter Himmel, kaum Schatten.",
+      "standpunkt": {
+        "art": "Schätzung mit Zweitbeleg",
+        "koordinate": [
+          46.05061,
+          14.508556
+        ],
+        "radius_m": 30,
+        "beleg": "Nahaufnahme unterhalb der Sonnenuhr bei 46.050700, 14.508556. Ein zweites Foto verortet die Südfassade. Geschätzter Standort 10 m südlich der Uhr, Radius 30 m.",
+        "quellen": [
+          "https://commons.wikimedia.org/wiki/File:Ljubljana,_southern_facade_of_the_St._Nicholas_cathedral.jpg",
+          "https://commons.wikimedia.org/wiki/Stolnica_sv._Nikolaja,_Ljubljana"
+        ]
+      },
+      "quelle": {
+        "dateititel": "Ljubljana Cathedral, sundial at southern facade.jpg",
+        "seite": "https://commons.wikimedia.org/wiki/File:Ljubljana_Cathedral,_sundial_at_southern_facade.jpg",
+        "datei": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Ljubljana_Cathedral%2C_sundial_at_southern_facade.jpg",
+        "urheber": "Ajznponar",
+        "datum_laut_seite": "30 March 2025, 09:15:39",
+        "exif_aufnahme": "09:15, 30 March 2025",
+        "breite_px": 4000,
+        "hoehe_px": 3000,
+        "format": "quer",
+        "sha1": "bc30251d709e386b7534b4c5d682dc748e3bbc5a",
+        "lizenz": {
+          "kennung": "CC0 1.0",
+          "satz": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication.",
+          "link": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      },
+      "zweifel": "Aus Motiv, Blickrichtung und Adresse geschätzt. Die Koordinate auf der Fotoseite bezeichnet das Objekt, kein Kamera-GPS."
+    },
+    {
+      "nr": 18,
+      "tag": 2,
+      "uhrzeit": "13:22:00",
+      "halt": 1,
+      "markierungen": [
+        "innenraum"
+      ],
+      "ort": "Seitenkapelle der Kathedrale St. Nikolaus, Ljubljana",
+      "motiv": "Hängelampe mit rotem Glas vor zwei Wandbildern zwischen hellen Säulen und vergoldeten Kapitellen.",
+      "licht": "Seitenlicht im schattigen Kirchenraum.",
+      "standpunkt": {
+        "art": "Schätzung mit Zweitbeleg",
+        "koordinate": [
+          46.050714,
+          14.508242
+        ],
+        "radius_m": 60,
+        "beleg": "Bildbeschreibung nennt eine Seitenkapelle mit Malereien von Giulio Quaglio. Die Commons-Gebäudeseite nennt 46° 03′ 02.57″ N, 14° 30′ 29.67″ E. Gebäudeanker mit geschätzt 60 m Genauigkeit.",
+        "quellen": [
+          "https://commons.wikimedia.org/wiki/Stolnica_sv._Nikolaja,_Ljubljana"
+        ]
+      },
+      "quelle": {
+        "dateititel": "Cathedral Ljubljana 2.jpg",
+        "seite": "https://commons.wikimedia.org/wiki/File:Cathedral_Ljubljana_2.jpg",
+        "datei": "https://upload.wikimedia.org/wikipedia/commons/3/35/Cathedral_Ljubljana_2.jpg",
+        "urheber": "Edelmauswaldgeist",
+        "datum_laut_seite": "4 September 2022",
+        "exif_aufnahme": "13:22, 4 September 2022",
+        "breite_px": 3648,
+        "hoehe_px": 5472,
+        "format": "hoch",
+        "sha1": "02d922e68c71b780b30236d0efc2de6d34ffc779",
+        "lizenz": {
+          "kennung": "CC0 1.0",
+          "satz": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication.",
+          "link": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      },
+      "zweifel": "Kein Kamera-GPS. Nur die Vorschau ließ sich öffnen, Originaladresse stammt aus dem Original-Link der Dateiseite."
+    },
+    {
+      "nr": 19,
+      "tag": 2,
+      "uhrzeit": "13:32:00",
+      "halt": 1,
+      "markierungen": [
+        "innenraum"
+      ],
+      "ort": "Ljubljana, Dom St. Nikolaus",
+      "motiv": "Gemalte Figuren in der Seitenkapelle, ein heller Streifen trennt die beiden Bildfelder.",
+      "licht": "Streiflicht in warmem Halbdunkel",
+      "standpunkt": {
+        "art": "Schätzung mit Zweitbeleg",
+        "koordinate": [
+          46.050714,
+          14.508242
+        ],
+        "radius_m": 60,
+        "beleg": "Zweite Aufnahme desselben Besuchs mit Angabe der Seitenkapelle. Gebäudepunkt der Domseite.",
+        "quellen": [
+          "https://commons.wikimedia.org/wiki/Stolnica_sv._Nikolaja,_Ljubljana"
+        ]
+      },
+      "quelle": {
+        "dateititel": "Cathedral Ljubljana 18.jpg",
+        "seite": "https://commons.wikimedia.org/wiki/File:Cathedral_Ljubljana_18.jpg",
+        "datei": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Cathedral_Ljubljana_18.jpg",
+        "urheber": "Edelmauswaldgeist",
+        "datum_laut_seite": "4 September 2022",
+        "exif_aufnahme": "13:32, 4 September 2022",
+        "breite_px": 5472,
+        "hoehe_px": 3648,
+        "format": "quer",
+        "sha1": "bc7435e12c9575e3101a03beb56b3f1061ef19dc",
+        "lizenz": {
+          "kennung": "CC0 1.0",
+          "satz": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication.",
+          "link": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      },
+      "zweifel": "Die Seitenkapelle ist belegt, die genaue Stelle im Raum bleibt offen."
+    },
+    {
+      "nr": 20,
+      "tag": 2,
+      "uhrzeit": "16:50:00",
+      "halt": 1,
+      "markierungen": [],
+      "ort": "Gornji trg 5 und 7, Ljubljana",
+      "motiv": "Warme, gelbe Häuserzeile mit Schaufensterpuppe, Fahrrad und einem weißen Schirm neben der Hoteltür.",
+      "licht": "Helles Sonnenlicht, kleine harte Schatten.",
+      "standpunkt": {
+        "art": "Schätzung mit Zweitbeleg",
+        "koordinate": [
+          46.04674,
+          14.5071
+        ],
+        "radius_m": 35,
+        "beleg": "Die sichtbare Hausnummer 5 und das Nachbarhotel passen zu den Fotos beider Häuser im Denkmalregister. Das Hotel bestätigt seine Adresse. Schräg von der Platzseite südlich der Häuser aufgenommen, geschätzter Radius 35 m.",
+        "quellen": [
+          "https://javnipodatki.si/kulturna-dediscina/enota/ljubljana-hisa-gornji-trg-5",
+          "https://javnipodatki.si/kulturna-dediscina/enota/ljubljana-hisa-gornji-trg-7",
+          "https://angelhotel.si/contact/"
+        ]
+      },
+      "quelle": {
+        "dateititel": "Ljubljana-234890.jpg",
+        "seite": "https://commons.wikimedia.org/wiki/File:Ljubljana-234890.jpg",
+        "datei": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Ljubljana-234890.jpg",
+        "urheber": "pepe nero",
+        "datum_laut_seite": "Unknown date",
+        "exif_aufnahme": null,
+        "breite_px": 5336,
+        "hoehe_px": 3557,
+        "format": "quer",
+        "sha1": "48550e6f4cd173e59a2ab91db78c1ce8b7358cf2",
+        "lizenz": {
+          "kennung": "CC0 1.0",
+          "satz": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication.",
+          "link": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      },
+      "zweifel": "Uhrzeit und Datum fehlen. Blumen, Bestuhlung und Licht passen zum Sommerhalbjahr. Standort aus dem Bild ermittelt, kein GPS. Die Commons-Prüfung hat die CC0-Freigabe am 4. Juni 2017 bestätigt."
+    },
+    {
+      "nr": 21,
+      "tag": 3,
+      "uhrzeit": "11:27:00",
+      "halt": 2,
+      "markierungen": [],
+      "ort": "Bled, nordöstlicher Uferweg",
+      "motiv": "Unter der Weide liegen Boote mit bunten Dächern, auf dem Wasser schwimmen Schwäne, hoch darüber steht die Burg.",
+      "licht": "Kräftiges Sonnenlicht",
+      "standpunkt": {
+        "art": "Schätzung mit Zweitbeleg",
+        "koordinate": [
+          46.3689,
+          14.1063
+        ],
+        "radius_m": 220,
+        "beleg": "Am östlichen Uferbogen zwischen Park und dem belegten Kamerapunkt von Foto 23. Nur von dieser Seite steht der Burgfels links hinter der nahen Bootsbucht und St. Martin rechts.",
+        "quellen": [
+          "https://commons.wikimedia.org/wiki/File:View_of_Grand_Hotel_Toplice_on_Lake_Bled,_2013.jpg",
+          "https://mapcarta.com/R18012745",
+          "https://mapcarta.com/W254642728",
+          "https://mapcarta.com/W1295484490"
+        ]
+      },
+      "quelle": {
+        "dateititel": "Bled-2746876.jpg",
+        "seite": "https://commons.wikimedia.org/wiki/File:Bled-2746876.jpg",
+        "datei": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Bled-2746876.jpg",
+        "urheber": "lino9999",
+        "datum_laut_seite": "29 June 2010",
+        "exif_aufnahme": "11:27, 29 June 2010",
+        "breite_px": 3648,
+        "hoehe_px": 2048,
+        "format": "quer",
+        "sha1": "73d2562458a3051b16c6dda67550d9b5368877e9",
+        "lizenz": {
+          "kennung": "CC0 1.0",
+          "satz": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication.",
+          "link": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      },
+      "zweifel": "Anleger und Wegeabschnitt sind angenähert."
+    },
+    {
+      "nr": 22,
+      "tag": 3,
+      "uhrzeit": "12:42:47",
+      "halt": 2,
+      "markierungen": [],
+      "ort": "Bled, Aussicht an der Burg",
+      "motiv": "Unterhalb der Kamera beschreibt das helle Ufer mit den Hotels einen Bogen um das Wasser.",
+      "licht": "Dunstige Ferne bei hellem Himmel",
+      "standpunkt": {
+        "art": "Schätzung mit Zweitbeleg",
+        "koordinate": [
+          46.3697,
+          14.10052
+        ],
+        "radius_m": 120,
+        "beleg": "Die Höhe über der Bucht und das gegenüberliegende Hotelufer passen zur Aussicht vom Burgfelsen. Als Anker dient die Burganlage.",
+        "quellen": [
+          "https://mapcarta.com/R18012745",
+          "https://www.bled.si/en/what-to-see-do/attractions/16/grad-hill/"
+        ]
+      },
+      "quelle": {
+        "dateititel": "Bled, Slovenia.JPG",
+        "seite": "https://commons.wikimedia.org/wiki/File:Bled,_Slovenia.JPG",
+        "datei": "https://upload.wikimedia.org/wikipedia/commons/2/22/Bled%2C_Slovenia.JPG",
+        "urheber": "Bmaric",
+        "datum_laut_seite": "1 May 2012, 12:42:47",
+        "exif_aufnahme": "12:42, 1 May 2012",
+        "breite_px": 2957,
+        "hoehe_px": 1958,
+        "format": "quer",
+        "sha1": "037ef57418d2cd13db240bffdea79e3b818dc6ac",
+        "lizenz": {
+          "kennung": "CC0 1.0",
+          "satz": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication.",
+          "link": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      },
+      "zweifel": "Erhöhter Blick vom Fels, die genaue Terrasse bleibt offen."
+    },
+    {
+      "nr": 23,
+      "tag": 3,
+      "uhrzeit": "14:43:16",
+      "halt": 2,
+      "markierungen": [],
+      "ort": "Bled, Nordufer",
+      "motiv": "Eine einzelne weiße Boje vor der langen Hotelfassade am Fuß des Waldes.",
+      "licht": "Helles Nachmittagslicht",
+      "standpunkt": {
+        "art": "Kamerakoordinate der Quelle",
+        "koordinate": [
+          46.369352,
+          14.105169
+        ],
+        "radius_m": null,
+        "beleg": "Feld „Camera location“ der Dateiseite in Dezimalgrad. Die Genauigkeit ist nicht beziffert.",
+        "quellen": [
+          "https://commons.wikimedia.org/wiki/File:View_of_Grand_Hotel_Toplice_on_Lake_Bled,_2013.jpg"
+        ]
+      },
+      "quelle": {
+        "dateititel": "View of Grand Hotel Toplice on Lake Bled, 2013.jpg",
+        "seite": "https://commons.wikimedia.org/wiki/File:View_of_Grand_Hotel_Toplice_on_Lake_Bled,_2013.jpg",
+        "datei": "https://upload.wikimedia.org/wikipedia/commons/3/33/View_of_Grand_Hotel_Toplice_on_Lake_Bled%2C_2013.jpg",
+        "urheber": "DimiTalen",
+        "datum_laut_seite": "17 July 2013, 14:43:16",
+        "exif_aufnahme": "14:43, 17 July 2013",
+        "breite_px": 2986,
+        "hoehe_px": 1762,
+        "format": "quer",
+        "sha1": "bf3210668378dba9d1584d689a14826166863691",
+        "lizenz": {
+          "kennung": "CC0 1.0",
+          "satz": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication.",
+          "link": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      },
+      "zweifel": null
+    },
+    {
+      "nr": 24,
+      "tag": 3,
+      "uhrzeit": "15:02:00",
+      "halt": 2,
+      "markierungen": [],
+      "ort": "Bled, Ufer unterhalb von St. Martin",
+      "motiv": "Ein runder Turm mit rotem Dach ragt im Gegenlicht aus dem bewaldeten Fels.",
+      "licht": "Gegenlicht und tiefe Schatten",
+      "standpunkt": {
+        "art": "Schätzung mit Zweitbeleg",
+        "koordinate": [
+          46.3694,
+          14.1049
+        ],
+        "radius_m": 330,
+        "beleg": "Teleblick von Osten auf die steile Seite des Burgfelsens mit dem Rundturm links. Anker am Ufer nahe dem Kamerapunkt von Foto 23, gegen die Burgposition abgeglichen.",
+        "quellen": [
+          "https://mapcarta.com/R18012745",
+          "https://commons.wikimedia.org/wiki/File:View_of_Grand_Hotel_Toplice_on_Lake_Bled,_2013.jpg"
+        ]
+      },
+      "quelle": {
+        "dateititel": "Bled-castle-2554787.jpg",
+        "seite": "https://commons.wikimedia.org/wiki/File:Bled-castle-2554787.jpg",
+        "datei": "https://upload.wikimedia.org/wikipedia/commons/0/09/Bled-castle-2554787.jpg",
+        "urheber": "Iva Balk",
+        "datum_laut_seite": "17 July 2017",
+        "exif_aufnahme": "17:18, 16 July 2017",
+        "breite_px": 5456,
+        "hoehe_px": 3632,
+        "format": "quer",
+        "sha1": "937466a74767654aba748db615d5b3cf277e1b87",
+        "lizenz": {
+          "kennung": "CC0 1.0",
+          "satz": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication.",
+          "link": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      },
+      "zweifel": "Commons nennt den 17. Juli, EXIF den 16. Juli. Der Blickwinkel erlaubt nur eine grobe Schätzung am Ostufer."
+    },
+    {
+      "nr": 25,
+      "tag": 3,
+      "uhrzeit": "16:15:00",
+      "halt": 2,
+      "markierungen": [],
+      "ort": "Bled, Südufer bei Mlino",
+      "motiv": "Links die Burg auf dem hellen Fels, rechts die weiße Kirchturmspitze vor einem fernen Grat.",
+      "licht": "Klare Sonne auf Fels und Wasser",
+      "standpunkt": {
+        "art": "Schätzung mit Zweitbeleg",
+        "koordinate": [
+          46.35979,
+          14.09859
+        ],
+        "radius_m": 520,
+        "beleg": "Burg und Kirche nebeneinander vor dem Gebirge ergeben einen Blick von Süden. Der Anleger Mlino ist der Anker für den Uferabschnitt, die genaue Länge am Ufer ist offen.",
+        "quellen": [
+          "https://mapcarta.com/W1127994507",
+          "https://mapcarta.com/R18012745",
+          "https://mapcarta.com/W254642728"
+        ]
+      },
+      "quelle": {
+        "dateititel": "Bled-2746879.jpg",
+        "seite": "https://commons.wikimedia.org/wiki/File:Bled-2746879.jpg",
+        "datei": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Bled-2746879.jpg",
+        "urheber": "lino9999",
+        "datum_laut_seite": "29 June 2010",
+        "exif_aufnahme": "13:48, 29 June 2010",
+        "breite_px": 3648,
+        "hoehe_px": 2048,
+        "format": "quer",
+        "sha1": "02365aedec19b79a2f3b4fc8be487fe3bc53de78",
+        "lizenz": {
+          "kennung": "CC0 1.0",
+          "satz": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication.",
+          "link": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      },
+      "zweifel": "Ein etwas weiter seewärts gelegener Kamerastand ist möglich."
+    },
+    {
+      "nr": 26,
+      "tag": 3,
+      "uhrzeit": "19:10:00",
+      "halt": 2,
+      "markierungen": [
+        "serie_1_von_3"
+      ],
+      "ort": "Bled, Ojstrica",
+      "motiv": "Über den See zieht eine dunkle Wolke, im Sonnenfleck steht der kleine Turm auf der Insel.",
+      "licht": "Schräges Abendlicht unter dunklen Wolken",
+      "standpunkt": {
+        "art": "Schätzung mit Zweitbeleg",
+        "koordinate": [
+          46.359619,
+          14.078588
+        ],
+        "radius_m": 130,
+        "beleg": "Foto 27 nennt Ojstrica. Derselbe Blick auf Insel, Bucht und Wolken in allen drei Fassungen, mit der Kamerakoordinate einer unabhängig beschrifteten Aussicht abgeglichen.",
+        "quellen": [
+          "https://www.bled.si/en/what-to-see-do/attractions/4/ojstrica/",
+          "https://commons.wikimedia.org/wiki/File:Ojstrica_-_Blick_auf_den_Bleder_See_(51581279643).jpg",
+          "https://commons.wikimedia.org/wiki/File:Lake_Bled,_Slovenia_(28439609952).jpg"
+        ]
+      },
+      "quelle": {
+        "dateititel": "Bled, Slovenia (49546956451).jpg",
+        "seite": "https://commons.wikimedia.org/wiki/File:Bled,_Slovenia_(49546956451).jpg",
+        "datei": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Bled%2C_Slovenia_%2849546956451%29.jpg",
+        "urheber": "anikinearthwalker",
+        "datum_laut_seite": "13 July 2016, 19:10",
+        "exif_aufnahme": "19:10, 13 July 2016",
+        "breite_px": 5908,
+        "hoehe_px": 3939,
+        "format": "quer",
+        "sha1": "2a56412d5695d0a8d4891c07f16a79e9abb26a14",
+        "lizenz": {
+          "kennung": "CC0 1.0",
+          "satz": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication.",
+          "link": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      },
+      "zweifel": "Erste Fassung mit hohem Wolkenanteil, Urheberkonto laut Dateiseite."
+    },
+    {
+      "nr": 27,
+      "tag": 3,
+      "uhrzeit": "19:10:03",
+      "halt": 2,
+      "markierungen": [
+        "serie_2_von_3"
+      ],
+      "ort": "Bled, Ojstrica",
+      "motiv": "Gleicher Blick mit breiterem Ausschnitt und dunklem Waldrand unten.",
+      "licht": "Abendsonne unter der Wolkendecke",
+      "standpunkt": {
+        "art": "Schätzung mit Zweitbeleg",
+        "koordinate": [
+          46.359619,
+          14.078588
+        ],
+        "radius_m": 130,
+        "beleg": "Foto 27 nennt Ojstrica. Derselbe Blick auf Insel, Bucht und Wolken in allen drei Fassungen, mit der Kamerakoordinate einer unabhängig beschrifteten Aussicht abgeglichen.",
+        "quellen": [
+          "https://www.bled.si/en/what-to-see-do/attractions/4/ojstrica/",
+          "https://commons.wikimedia.org/wiki/File:Ojstrica_-_Blick_auf_den_Bleder_See_(51581279643).jpg"
+        ]
+      },
+      "quelle": {
+        "dateititel": "Lake Bled, Slovenia (28439609952).jpg",
+        "seite": "https://commons.wikimedia.org/wiki/File:Lake_Bled,_Slovenia_(28439609952).jpg",
+        "datei": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Lake_Bled%2C_Slovenia_%2828439609952%29.jpg",
+        "urheber": "Dimitry Anikin",
+        "datum_laut_seite": "13 July 2016, 19:10",
+        "exif_aufnahme": "19:10, 13 July 2016",
+        "breite_px": 6143,
+        "hoehe_px": 3456,
+        "format": "quer",
+        "sha1": "bea3458c508a38b26395953c66fe5b92e92e95d7",
+        "lizenz": {
+          "kennung": "CC0 1.0",
+          "satz": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication.",
+          "link": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      },
+      "zweifel": "Die Beschreibung nennt den Aussichtshügel ausdrücklich."
+    },
+    {
+      "nr": 28,
+      "tag": 3,
+      "uhrzeit": "19:10:06",
+      "halt": 2,
+      "markierungen": [
+        "serie_3_von_3"
+      ],
+      "ort": "Bled, Ojstrica",
+      "motiv": "Noch einmal die Insel unter der Wolkenfront, mit mehr Grün im Vordergrund.",
+      "licht": "Heller entwickelte Fassung im Abendlicht",
+      "standpunkt": {
+        "art": "Schätzung mit Zweitbeleg",
+        "koordinate": [
+          46.359619,
+          14.078588
+        ],
+        "radius_m": 130,
+        "beleg": "Foto 27 nennt Ojstrica. Derselbe Blick auf Insel, Bucht und Wolken in allen drei Fassungen, mit der Kamerakoordinate einer unabhängig beschrifteten Aussicht abgeglichen.",
+        "quellen": [
+          "https://www.bled.si/en/what-to-see-do/attractions/4/ojstrica/",
+          "https://commons.wikimedia.org/wiki/File:Ojstrica_-_Blick_auf_den_Bleder_See_(51581279643).jpg",
+          "https://commons.wikimedia.org/wiki/File:Lake_Bled,_Slovenia_(28439609952).jpg"
+        ]
+      },
+      "quelle": {
+        "dateititel": "Lake Bled in Slovenia. (52294437248).jpg",
+        "seite": "https://commons.wikimedia.org/wiki/File:Lake_Bled_in_Slovenia._(52294437248).jpg",
+        "datei": "https://upload.wikimedia.org/wikipedia/commons/4/46/Lake_Bled_in_Slovenia._%2852294437248%29.jpg",
+        "urheber": "Dimitry Anikin",
+        "datum_laut_seite": "13 July 2016, 19:10",
+        "exif_aufnahme": "19:10, 13 July 2016",
+        "breite_px": 5820,
+        "hoehe_px": 3880,
+        "format": "quer",
+        "sha1": "20704fe8b22e2d0308586eb5f361daaafd04bbcf",
+        "lizenz": {
+          "kennung": "CC BY 2.0",
+          "satz": "This file is licensed under the Creative Commons Attribution 2.0 Generic license.",
+          "link": "https://creativecommons.org/licenses/by/2.0/",
+          "namensnennung": "Dimitry Anikin",
+          "profil": "https://www.flickr.com/people/193164174@N02/",
+          "ausnahme": "Für genau diesen Dreiervergleich sind nur zwei passende Fassungen unter CC0 belegt.",
+          "nachweis": "Lake Bled in Slovenia. (52294437248).jpg — Dimitry Anikin · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:Lake_Bled_in_Slovenia._(52294437248).jpg · https://creativecommons.org/licenses/by/2.0/"
+        }
+      },
+      "zweifel": "Eigenständige Datei unter CC BY, trotz des ähnlichen Motivs gilt ihre eigene Lizenz."
+    },
+    {
+      "nr": 29,
+      "tag": 4,
+      "uhrzeit": "10:12:53",
+      "halt": 2,
+      "markierungen": [],
+      "ort": "Bleder See, Südufer gegenüber der Insel",
+      "motiv": "Über einer breiten spiegelnden Wasserfläche führt die leere Freitreppe gerade zum Turm hinauf.",
+      "licht": "Direkte Vormittagssonne",
+      "standpunkt": {
+        "art": "Kamerakoordinate der Quelle",
+        "koordinate": [
+          46.358441,
+          14.090302
+        ],
+        "radius_m": null,
+        "beleg": "Feld „Camera location“ der Dateiseite in Dezimalgrad. Die Genauigkeit ist nicht beziffert.",
+        "quellen": [
+          "https://commons.wikimedia.org/wiki/File:View_of_Bled_Island_from_the_south,_2013.jpg"
+        ]
+      },
+      "quelle": {
+        "dateititel": "View of Bled Island from the south, 2013.jpg",
+        "seite": "https://commons.wikimedia.org/wiki/File:View_of_Bled_Island_from_the_south,_2013.jpg",
+        "datei": "https://upload.wikimedia.org/wikipedia/commons/3/33/View_of_Bled_Island_from_the_south%2C_2013.jpg",
+        "urheber": "DimiTalen",
+        "datum_laut_seite": "18 July 2013, 10:12:53",
+        "exif_aufnahme": "10:12, 18 July 2013",
+        "breite_px": 2951,
+        "hoehe_px": 1963,
+        "format": "quer",
+        "sha1": "2be95d104ec2e0170a362ad8e7ec1adfbe1f97d6",
+        "lizenz": {
+          "kennung": "CC0 1.0",
+          "satz": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication.",
+          "link": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      },
+      "zweifel": "Die Kamera steht noch auf dem Festland."
+    },
+    {
+      "nr": 30,
+      "tag": 4,
+      "uhrzeit": "14:09:00",
+      "halt": 2,
+      "markierungen": [],
+      "ort": "Vintgar, Radovna im Bereich des Klammzugangs",
+      "motiv": "Im klaren Grün sind die Steine im Flussbett zu sehen, am Ufer steht ein einzelner Mauerrest.",
+      "licht": "Sonnenflecken unter dem Laub",
+      "standpunkt": {
+        "art": "Schätzung mit Zweitbeleg",
+        "koordinate": [
+          46.39394,
+          14.08582
+        ],
+        "radius_m": 1650,
+        "beleg": "Offenes Flussbett ohne steile Wände im Bild, daher am ehesten der Zugang. Den Punkt am Besucherzentrum nur als groben Anker verwenden. Der Radius lässt den übrigen Klammweg zu.",
+        "quellen": [
+          "https://mapcarta.com/N6873257285",
+          "https://www.vintgar.si/en/my-visit/frequently-asked-questions/",
+          "https://commons.wikimedia.org/wiki/File:Sunlight_shines_down_in_the_Vintgar_Gorge,_2013.jpg"
+        ]
+      },
+      "quelle": {
+        "dateititel": "The-vintgar-gorge-2539912.jpg",
+        "seite": "https://commons.wikimedia.org/wiki/File:The-vintgar-gorge-2539912.jpg",
+        "datei": "https://upload.wikimedia.org/wikipedia/commons/6/66/The-vintgar-gorge-2539912.jpg",
+        "urheber": "ivabalk",
+        "datum_laut_seite": "17 July 2017",
+        "exif_aufnahme": "09:22, 17 July 2017",
+        "breite_px": 5456,
+        "hoehe_px": 3632,
+        "format": "quer",
+        "sha1": "b007919a64104a1e88b1130cf1de247bca5db737",
+        "lizenz": {
+          "kennung": "CC0 1.0",
+          "satz": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication.",
+          "link": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      },
+      "zweifel": "Die genaue Flussbiegung ist nicht identifiziert, dies ist die gröbste Schätzung am Weg."
+    },
+    {
+      "nr": 31,
+      "tag": 4,
+      "uhrzeit": "14:25:15",
+      "halt": 2,
+      "markierungen": [],
+      "ort": "Vintgar, Holzsteg in der Klamm",
+      "motiv": "Ein Lichtfleck trifft den schmalen Holzsteg über dem tiefgrünen Fluss.",
+      "licht": "Hoher Kontrast im Waldschatten",
+      "standpunkt": {
+        "art": "Kamerakoordinate der Quelle",
+        "koordinate": [
+          46.397321,
+          14.088706
+        ],
+        "radius_m": null,
+        "beleg": "Feld „Camera location“ der Dateiseite in Dezimalgrad. Die Genauigkeit ist nicht beziffert.",
+        "quellen": [
+          "https://commons.wikimedia.org/wiki/File:Sunlight_shines_down_in_the_Vintgar_Gorge,_2013.jpg"
+        ]
+      },
+      "quelle": {
+        "dateititel": "Sunlight shines down in the Vintgar Gorge, 2013.jpg",
+        "seite": "https://commons.wikimedia.org/wiki/File:Sunlight_shines_down_in_the_Vintgar_Gorge,_2013.jpg",
+        "datei": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Sunlight_shines_down_in_the_Vintgar_Gorge%2C_2013.jpg",
+        "urheber": "DimiTalen",
+        "datum_laut_seite": "18 July 2013, 14:25:15",
+        "exif_aufnahme": "14:25, 18 July 2013",
+        "breite_px": 2000,
+        "hoehe_px": 3008,
+        "format": "hoch",
+        "sha1": "b82818a3965874b939f348b8913ecab86ec2b58c",
+        "lizenz": {
+          "kennung": "CC0 1.0",
+          "satz": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication.",
+          "link": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      },
+      "zweifel": null
+    },
+    {
+      "nr": 32,
+      "tag": 4,
+      "uhrzeit": "14:31:00",
+      "halt": 2,
+      "markierungen": [],
+      "ort": "Vintgar, Fels am Weg",
+      "motiv": "Eine kleine dunkle Tafel mit zwei Bildnissen und goldener Schrift sitzt im zerklüfteten Fels.",
+      "licht": "Seitlich beleuchteter Stein",
+      "standpunkt": {
+        "art": "Kamerakoordinate der Quelle",
+        "koordinate": [
+          46.398317,
+          14.089281
+        ],
+        "radius_m": null,
+        "beleg": "Feld „Camera location“ der Dateiseite in Dezimalgrad. Die Genauigkeit ist nicht beziffert.",
+        "quellen": [
+          "https://commons.wikimedia.org/wiki/File:Commemorative_plaque_in_Vintgar_Gorge_dedicated_to_construction_manager_Jakob_%C5%BDumer.jpg"
+        ]
+      },
+      "quelle": {
+        "dateititel": "Commemorative plaque in Vintgar Gorge dedicated to construction manager Jakob Žumer.jpg",
+        "seite": "https://commons.wikimedia.org/wiki/File:Commemorative_plaque_in_Vintgar_Gorge_dedicated_to_construction_manager_Jakob_%C5%BDumer.jpg",
+        "datei": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Commemorative_plaque_in_Vintgar_Gorge_dedicated_to_construction_manager_Jakob_%C5%BDumer.jpg",
+        "urheber": "Harald Hetzner",
+        "datum_laut_seite": "20 August 2023, 10:23:04",
+        "exif_aufnahme": "10:23, 20 August 2023",
+        "breite_px": 4624,
+        "hoehe_px": 2604,
+        "format": "quer",
+        "sha1": "3bcaca6bfe65fa6d2ec23b91b4de8ef85364e8f5",
+        "lizenz": {
+          "kennung": "CC0 1.0",
+          "satz": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication.",
+          "link": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      },
+      "zweifel": "Detail am Weg, kein neuer Halt."
+    },
+    {
+      "nr": 33,
+      "tag": 5,
+      "uhrzeit": "11:10:00",
+      "halt": 3,
+      "markierungen": [],
+      "ort": "Blejski otok, Kirchhof",
+      "motiv": "Der frei stehende weiße Glockenturm mit bemalten Kanten und Uhr füllt das Hochformat, links bleibt das rote Kirchendach.",
+      "licht": "Harte Sonne vor tiefblauem Himmel",
+      "standpunkt": {
+        "art": "Kamerakoordinate der Quelle",
+        "koordinate": [
+          46.362264,
+          14.089964
+        ],
+        "radius_m": null,
+        "beleg": "Feld „Camera location“ der Dateiseite in Dezimalgrad. Die Genauigkeit ist nicht beziffert.",
+        "quellen": [
+          "https://commons.wikimedia.org/wiki/File:Church_of_Mary_the_Queen,_Lake_Bled,_Slovenia_8-30-2022_(114)_(52679456011).jpg"
+        ]
+      },
+      "quelle": {
+        "dateititel": "Church of Mary the Queen, Lake Bled, Slovenia 8-30-2022 (114) (52679456011).jpg",
+        "seite": "https://commons.wikimedia.org/wiki/File:Church_of_Mary_the_Queen,_Lake_Bled,_Slovenia_8-30-2022_(114)_(52679456011).jpg",
+        "datei": "https://upload.wikimedia.org/wikipedia/commons/1/14/Church_of_Mary_the_Queen%2C_Lake_Bled%2C_Slovenia_8-30-2022_%28114%29_%2852679456011%29.jpg",
+        "urheber": "Larry Koester",
+        "datum_laut_seite": "30 August 2022, 11:10",
+        "exif_aufnahme": "11:10, 30 August 2022",
+        "breite_px": 3024,
+        "hoehe_px": 4032,
+        "format": "hoch",
+        "sha1": "71906bf75163a14d6c038d511f56ecd12257b2ff",
+        "lizenz": {
+          "kennung": "CC BY 2.0",
+          "satz": "This file is licensed under the Creative Commons Attribution 2.0 Generic license.",
+          "link": "https://creativecommons.org/licenses/by/2.0/",
+          "namensnennung": "Larry Koester",
+          "profil": "https://www.flickr.com/people/126110866@N08/",
+          "ausnahme": "Für den nahen Blick auf den Turm mit Kamerapunkt auf der Insel fehlte ein passendes CC0-Foto.",
+          "nachweis": "Church of Mary the Queen, Lake Bled, Slovenia 8-30-2022 (114) (52679456011).jpg — Larry Koester · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:Church_of_Mary_the_Queen,_Lake_Bled,_Slovenia_8-30-2022_(114)_(52679456011).jpg · https://creativecommons.org/licenses/by/2.0/"
+        }
+      },
+      "zweifel": null
+    },
+    {
+      "nr": 34,
+      "tag": 5,
+      "uhrzeit": "11:16:35",
+      "halt": 3,
+      "markierungen": [],
+      "ort": "Blejski otok, Wiese am Kirchhof",
+      "motiv": "Eine verwitterte barocke Steinfigur steht am Weg zwischen grünen Bäumen.",
+      "licht": "Weiches Seitenlicht",
+      "standpunkt": {
+        "art": "Kamerakoordinate der Quelle",
+        "koordinate": [
+          46.362134,
+          14.090038
+        ],
+        "radius_m": null,
+        "beleg": "Feld „Camera location“ der Dateiseite in Dezimalgrad. Die Genauigkeit ist nicht beziffert.",
+        "quellen": [
+          "https://commons.wikimedia.org/wiki/File:Statue_of_Mary_Magdalene,_Bled_Island,_Slovenia,_20240504_1116_8456.jpg"
+        ]
+      },
+      "quelle": {
+        "dateititel": "Statue of Mary Magdalene, Bled Island, Slovenia, 20240504 1116 8456.jpg",
+        "seite": "https://commons.wikimedia.org/wiki/File:Statue_of_Mary_Magdalene,_Bled_Island,_Slovenia,_20240504_1116_8456.jpg",
+        "datei": "https://upload.wikimedia.org/wikipedia/commons/d/db/Statue_of_Mary_Magdalene%2C_Bled_Island%2C_Slovenia%2C_20240504_1116_8456.jpg",
+        "urheber": "Jakub Hałun",
+        "datum_laut_seite": "4 May 2024, 11:16:35",
+        "exif_aufnahme": "11:16, 4 May 2024",
+        "breite_px": 2871,
+        "hoehe_px": 4530,
+        "format": "hoch",
+        "sha1": "fa311ef9cea9ccb978e9c04924bf77ae2716b502",
+        "lizenz": {
+          "kennung": "CC BY 4.0",
+          "satz": "This file is licensed under the Creative Commons Attribution 4.0 International license.",
+          "link": "https://creativecommons.org/licenses/by/4.0/",
+          "namensnennung": "Jakub Hałun",
+          "profil": "https://commons.wikimedia.org/wiki/User:Jakubhal",
+          "ausnahme": "Für die Figur auf der Insel mit Kamerapunkt und ohne Besucher fehlte eine passende CC0-Aufnahme.",
+          "nachweis": "Statue of Mary Magdalene, Bled Island, Slovenia, 20240504 1116 8456.jpg — Jakub Hałun · CC BY 4.0 · https://commons.wikimedia.org/wiki/File:Statue_of_Mary_Magdalene,_Bled_Island,_Slovenia,_20240504_1116_8456.jpg · https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "zweifel": null
+    },
+    {
+      "nr": 35,
+      "tag": 5,
+      "uhrzeit": "11:38:00",
+      "halt": 3,
+      "markierungen": [],
+      "ort": "Blejski otok, obere Südtreppe",
+      "motiv": "Neben dem ziegelgedeckten Durchgang fällt die Treppe zum See ab, gegenüber steht die bewaldete Felswand.",
+      "licht": "Sonnenlicht auf den Mauern",
+      "standpunkt": {
+        "art": "Kamerakoordinate der Quelle",
+        "koordinate": [
+          46.361791,
+          14.090136
+        ],
+        "radius_m": null,
+        "beleg": "Feld „Camera location“ der Dateiseite in Dezimalgrad. Die Genauigkeit ist nicht beziffert.",
+        "quellen": [
+          "https://commons.wikimedia.org/wiki/File:%C3%8Ele_de_Bled,_Slov%C3%A8nie_(48406993276).jpg"
+        ]
+      },
+      "quelle": {
+        "dateititel": "Île de Bled, Slovènie (48406993276).jpg",
+        "seite": "https://commons.wikimedia.org/wiki/File:%C3%8Ele_de_Bled,_Slov%C3%A8nie_(48406993276).jpg",
+        "datei": "https://upload.wikimedia.org/wikipedia/commons/2/25/%C3%8Ele_de_Bled%2C_Slov%C3%A8nie_%2848406993276%29.jpg",
+        "urheber": "Gilles Messian",
+        "datum_laut_seite": "27 August 2015, 12:38",
+        "exif_aufnahme": "12:38, 27 August 2015",
+        "breite_px": 2732,
+        "hoehe_px": 1823,
+        "format": "quer",
+        "sha1": "4cbaa1764af84a3301ef3185fc1f4ab8bbe725f3",
+        "lizenz": {
+          "kennung": "CC BY 2.0",
+          "satz": "This file is licensed under the Creative Commons Attribution 2.0 Generic license.",
+          "link": "https://creativecommons.org/licenses/by/2.0/",
+          "namensnennung": "Gilles Messian",
+          "profil": "https://www.flickr.com/people/9538836@N08/",
+          "ausnahme": "Für die Gegenrichtung von der Treppe aus war keine passende CC0-Aufnahme mit gesichertem Inselstandpunkt verfügbar.",
+          "nachweis": "Île de Bled, Slovènie (48406993276).jpg — Gilles Messian · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:%C3%8Ele_de_Bled,_Slov%C3%A8nie_(48406993276).jpg · https://creativecommons.org/licenses/by/2.0/"
+        }
+      },
+      "zweifel": "Der Blick geht von der Insel zurück ans Ufer."
+    },
+    {
+      "nr": 36,
+      "tag": 6,
+      "uhrzeit": "15:46:00",
+      "halt": 4,
+      "markierungen": [
+        "einziges_foto_des_tages"
+      ],
+      "ort": "Ribčev Laz, Ufer westlich der Brücke",
+      "motiv": "Vor den zwei steinernen Bögen und der kleinen Kirche schwimmt eine Ente über den hellen Kiesgrund.",
+      "licht": "Helles, bedecktes Nachmittagslicht",
+      "standpunkt": {
+        "art": "Schätzung mit Zweitbeleg",
+        "koordinate": [
+          46.27745,
+          13.88615
+        ],
+        "radius_m": 120,
+        "beleg": "Am südlichen Ufer beim Anleger, Blick nach Norden auf die Kirche links und beide Brückenbögen rechts. Kartenpunkt der Kirche und Lage des Anlegers begrenzen den Standbereich.",
+        "quellen": [
+          "https://mapcarta.com/W426519905",
+          "https://www.bohinj.si/en/church-of-st-john-the-baptist/",
+          "https://bohinj.si/en/panoramic-boat/"
+        ]
+      },
+      "quelle": {
+        "dateititel": "Ribčev Laz-2419630.jpg",
+        "seite": "https://commons.wikimedia.org/wiki/File:Rib%C4%8Dev_Laz-2419630.jpg",
+        "datei": "https://upload.wikimedia.org/wikipedia/commons/7/78/Rib%C4%8Dev_Laz-2419630.jpg",
+        "urheber": "tristanmimet",
+        "datum_laut_seite": "14 June 2017",
+        "exif_aufnahme": "15:46, 14 June 2017",
+        "breite_px": 4032,
+        "hoehe_px": 2268,
+        "format": "quer",
+        "sha1": "ca8ea4667d09312d7ccc3bae80eaa90a6542621f",
+        "lizenz": {
+          "kennung": "CC0 1.0",
+          "satz": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication.",
+          "link": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      },
+      "zweifel": "Die Uferposition ist aus der Perspektive abgeleitet."
+    },
+    {
+      "nr": 37,
+      "tag": 7,
+      "uhrzeit": "11:45:24",
+      "halt": 4,
+      "markierungen": [],
+      "ort": "Ribčev Laz, Ostufer am Seeausfluss",
+      "motiv": "Weiße Segel ziehen quer vor der steilen grünen Stirnwand des Sees vorbei.",
+      "licht": "Heller Vormittag mit leichtem Dunst",
+      "standpunkt": {
+        "art": "Schätzung mit Zweitbeleg",
+        "koordinate": [
+          46.27835,
+          13.8865
+        ],
+        "radius_m": 440,
+        "beleg": "Blick über die lange Seeachse zum Talschluss. Vergleich vom Brückenstandort am Ausfluss und zweite Quelle zur Lage des nahen Anlegers.",
+        "quellen": [
+          "https://commons.wikimedia.org/wiki/File:Lake_Bohinj_from_the_Janez_bridge,_Rib%C4%8Dev_Laz,_Slovenia,_2013.jpg",
+          "https://bohinj.si/en/panoramic-boat/"
+        ]
+      },
+      "quelle": {
+        "dateititel": "Bohinj Lake in Slovenia.jpg",
+        "seite": "https://commons.wikimedia.org/wiki/File:Bohinj_Lake_in_Slovenia.jpg",
+        "datei": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Bohinj_Lake_in_Slovenia.jpg",
+        "urheber": "Boris Maric",
+        "datum_laut_seite": "1 May 2012, 11:45:24",
+        "exif_aufnahme": "11:45, 1 May 2012",
+        "breite_px": 4928,
+        "hoehe_px": 3264,
+        "format": "quer",
+        "sha1": "cec9417879db5d4a710250dd4dbc8d134dcbaf74",
+        "lizenz": {
+          "kennung": "CC0 1.0",
+          "satz": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication.",
+          "link": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      },
+      "zweifel": "Die Position am Ostufer ist eine Näherung."
+    },
+    {
+      "nr": 38,
+      "tag": 7,
+      "uhrzeit": "12:43:15",
+      "halt": 4,
+      "markierungen": [
+        "innenraum"
+      ],
+      "ort": "Ribčev Laz, Johannes-Kirche",
+      "motiv": "Ein bemalter Spitzbogen rahmt den vergoldeten Altar zwischen den hohen Fenstern.",
+      "licht": "Fensterlicht von beiden Seiten",
+      "standpunkt": {
+        "art": "Schätzung mit Zweitbeleg",
+        "koordinate": [
+          46.2787,
+          13.88674
+        ],
+        "radius_m": 40,
+        "beleg": "Innenraum laut Bildbeschreibung, verortet über den Gebäudeumriss OSM 426519905 und die Beschreibung der Ausmalung.",
+        "quellen": [
+          "https://mapcarta.com/W426519905",
+          "https://www.bohinj.si/en/church-of-st-john-the-baptist/"
+        ]
+      },
+      "quelle": {
+        "dateititel": "2025 Saint John the Baptist church in Ribčev Laz (altar).jpg",
+        "seite": "https://commons.wikimedia.org/wiki/File:2025_Saint_John_the_Baptist_church_in_Rib%C4%8Dev_Laz_(altar).jpg",
+        "datei": "https://upload.wikimedia.org/wikipedia/commons/c/c9/2025_Saint_John_the_Baptist_church_in_Rib%C4%8Dev_Laz_%28altar%29.jpg",
+        "urheber": "Qasinka",
+        "datum_laut_seite": "2 August 2025, 12:43:15",
+        "exif_aufnahme": "12:43, 2 August 2025",
+        "breite_px": 2907,
+        "hoehe_px": 3877,
+        "format": "hoch",
+        "sha1": "a135446be7245189ec0c7698c585452c9443249a",
+        "lizenz": {
+          "kennung": "CC0 1.0",
+          "satz": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication.",
+          "link": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      },
+      "zweifel": "Standpunkt im Kirchenschiff geschätzt."
+    },
+    {
+      "nr": 39,
+      "tag": 7,
+      "uhrzeit": "12:49:05",
+      "halt": 4,
+      "markierungen": [
+        "innenraum"
+      ],
+      "ort": "Ribčev Laz, Johannes-Kirche",
+      "motiv": "An der Decke treffen sich die Rippen in einem farbig gefassten Schlussstein mit Fruchtornamenten.",
+      "licht": "Gedämpftes Licht von unten",
+      "standpunkt": {
+        "art": "Schätzung mit Zweitbeleg",
+        "koordinate": [
+          46.2787,
+          13.88674
+        ],
+        "radius_m": 40,
+        "beleg": "Innenraum laut Bildbeschreibung, verortet über den Gebäudeumriss OSM 426519905 und die Beschreibung der Ausmalung.",
+        "quellen": [
+          "https://mapcarta.com/W426519905",
+          "https://www.bohinj.si/en/church-of-st-john-the-baptist/"
+        ]
+      },
+      "quelle": {
+        "dateititel": "2025 Saint John the Baptist church in Ribčev Laz (boss).jpg",
+        "seite": "https://commons.wikimedia.org/wiki/File:2025_Saint_John_the_Baptist_church_in_Rib%C4%8Dev_Laz_(boss).jpg",
+        "datei": "https://upload.wikimedia.org/wikipedia/commons/9/9f/2025_Saint_John_the_Baptist_church_in_Rib%C4%8Dev_Laz_%28boss%29.jpg",
+        "urheber": "Qasinka",
+        "datum_laut_seite": "2 August 2025, 12:49:05",
+        "exif_aufnahme": "12:49, 2 August 2025",
+        "breite_px": 4032,
+        "hoehe_px": 3024,
+        "format": "quer",
+        "sha1": "eb1bbf4ab43bd294825dbbb4af1c3485578d9f4a",
+        "lizenz": {
+          "kennung": "CC0 1.0",
+          "satz": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication.",
+          "link": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      },
+      "zweifel": "Position unter dem Gewölbe geschätzt."
+    },
+    {
+      "nr": 40,
+      "tag": 7,
+      "uhrzeit": "13:02:00",
+      "halt": 4,
+      "markierungen": [
+        "innenraum"
+      ],
+      "ort": "Ribčev Laz, Johannes-Kirche",
+      "motiv": "Ein Reiter mit langer Lanze und der Drache darunter füllen das Wandbild.",
+      "licht": "Warmes Licht auf bemaltem Putz",
+      "standpunkt": {
+        "art": "Schätzung mit Zweitbeleg",
+        "koordinate": [
+          46.2787,
+          13.88674
+        ],
+        "radius_m": 40,
+        "beleg": "Innenraum laut Bildbeschreibung, verortet über den Gebäudeumriss OSM 426519905 und die Beschreibung der Ausmalung.",
+        "quellen": [
+          "https://mapcarta.com/W426519905",
+          "https://www.bohinj.si/en/church-of-st-john-the-baptist/"
+        ]
+      },
+      "quelle": {
+        "dateititel": "St. John the Baptist Ribcev Laz 18.jpg",
+        "seite": "https://commons.wikimedia.org/wiki/File:St._John_the_Baptist_Ribcev_Laz_18.jpg",
+        "datei": "https://upload.wikimedia.org/wikipedia/commons/6/6f/St._John_the_Baptist_Ribcev_Laz_18.jpg",
+        "urheber": "Edelmauswaldgeist",
+        "datum_laut_seite": "2 September 2022",
+        "exif_aufnahme": "15:29, 2 September 2022",
+        "breite_px": 5472,
+        "hoehe_px": 3648,
+        "format": "quer",
+        "sha1": "acee47b66b811c2e9c2732dce1c9e4e4cbcfde44",
+        "lizenz": {
+          "kennung": "CC0 1.0",
+          "satz": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication.",
+          "link": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      },
+      "zweifel": "Die genaue Wandposition ist offen."
+    },
+    {
+      "nr": 41,
+      "tag": 7,
+      "uhrzeit": "13:11:00",
+      "halt": 4,
+      "markierungen": [
+        "innenraum"
+      ],
+      "ort": "Ribčev Laz, Johannes-Kirche",
+      "motiv": "Rote und blaue Blüten in symmetrischen Ranken auf der Front des Altars.",
+      "licht": "Warmes Innenlicht",
+      "standpunkt": {
+        "art": "Schätzung mit Zweitbeleg",
+        "koordinate": [
+          46.2787,
+          13.88674
+        ],
+        "radius_m": 40,
+        "beleg": "Innenraum laut Bildbeschreibung, verortet über den Gebäudeumriss OSM 426519905 und die Beschreibung der Ausmalung.",
+        "quellen": [
+          "https://mapcarta.com/W426519905",
+          "https://www.bohinj.si/en/church-of-st-john-the-baptist/"
+        ]
+      },
+      "quelle": {
+        "dateititel": "St. John the Baptist Ribcev Laz 30.jpg",
+        "seite": "https://commons.wikimedia.org/wiki/File:St._John_the_Baptist_Ribcev_Laz_30.jpg",
+        "datei": "https://upload.wikimedia.org/wikipedia/commons/c/ce/St._John_the_Baptist_Ribcev_Laz_30.jpg",
+        "urheber": "Edelmauswaldgeist",
+        "datum_laut_seite": "2 September 2022",
+        "exif_aufnahme": "15:38, 2 September 2022",
+        "breite_px": 5472,
+        "hoehe_px": 3648,
+        "format": "quer",
+        "sha1": "4d3abd3d447f660cf0d8037c7d47cdd03f8bbf62",
+        "lizenz": {
+          "kennung": "CC0 1.0",
+          "satz": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication.",
+          "link": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      },
+      "zweifel": "Der Standort am Altar ist angenähert."
+    },
+    {
+      "nr": 42,
+      "tag": 7,
+      "uhrzeit": "18:22:00",
+      "halt": 4,
+      "markierungen": [],
+      "ort": "Ribčev Laz, Johannes-Kirche am See",
+      "motiv": "Ein Zwiebeldach mit Doppelkreuz über farbig gemalten Turmecken vor blauem Himmel.",
+      "licht": "Tief stehende Sonne",
+      "standpunkt": {
+        "art": "Kamerakoordinate der Quelle",
+        "koordinate": [
+          46.278868,
+          13.886911
+        ],
+        "radius_m": null,
+        "beleg": "Feld „Camera location“ der Dateiseite in Dezimalgrad. Die Genauigkeit ist nicht beziffert.",
+        "quellen": [
+          "https://commons.wikimedia.org/wiki/File:Lake_Bohinj_(36051535055).jpg"
+        ]
+      },
+      "quelle": {
+        "dateititel": "Lake Bohinj (36051535055).jpg",
+        "seite": "https://commons.wikimedia.org/wiki/File:Lake_Bohinj_(36051535055).jpg",
+        "datei": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Lake_Bohinj_%2836051535055%29.jpg",
+        "urheber": "puffin11k",
+        "datum_laut_seite": "16 July 2017, 18:22",
+        "exif_aufnahme": "18:22, 16 July 2017",
+        "breite_px": 3456,
+        "hoehe_px": 4608,
+        "format": "hoch",
+        "sha1": "6914af3ce5411c7a000635b1e6f7803fe987924d",
+        "lizenz": {
+          "kennung": "CC0 1.0",
+          "satz": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication.",
+          "link": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      },
+      "zweifel": null
+    },
+    {
+      "nr": 43,
+      "tag": 8,
+      "uhrzeit": "10:31:36",
+      "halt": 5,
+      "markierungen": [
+        "ohne_ort"
+      ],
+      "ort": "Ukanc, Wiese im Tal",
+      "motiv": "Hinter hohem Gras liegt ein kleines helles Gebäude, Nebel hängt in den bewaldeten Hängen.",
+      "licht": "Weiches Licht unter Wolken",
+      "standpunkt": {
+        "art": "Prüfhinweis ohne Eingabeort",
+        "koordinate": [
+          46.277175,
+          13.829333
+        ],
+        "radius_m": 1300,
+        "beleg": "Die Fotoseite nennt das Dorf. Der Ortsmittelpunkt dient nur zur Plausibilitätskontrolle der Aufnahme zwischen Ankunft und Strand.",
+        "quellen": [
+          "https://en.wikipedia.org/wiki/Ukanc",
+          "https://www.bohinj.si/en/panoramic-boat/?re-product-id=197158"
+        ]
+      },
+      "quelle": {
+        "dateititel": "2025 Ukanc (1).jpg",
+        "seite": "https://commons.wikimedia.org/wiki/File:2025_Ukanc_(1).jpg",
+        "datei": "https://upload.wikimedia.org/wikipedia/commons/2/27/2025_Ukanc_%281%29.jpg",
+        "urheber": "Qasinka",
+        "datum_laut_seite": "2 August 2025, 10:31:36",
+        "exif_aufnahme": "10:31, 2 August 2025",
+        "breite_px": 3964,
+        "hoehe_px": 2973,
+        "format": "quer",
+        "sha1": "3376dbe11619f5602e372f3acdda0404134b28e2",
+        "lizenz": {
+          "kennung": "CC0 1.0",
+          "satz": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication.",
+          "link": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      },
+      "zweifel": "Nur der Ort ist gesichert, das einzelne Gebäude ist nicht verortet. Keinen Punkt an den Film geben."
+    },
+    {
+      "nr": 44,
+      "tag": 8,
+      "uhrzeit": "11:11:33",
+      "halt": 5,
+      "markierungen": [],
+      "ort": "Ukanc, Westufer",
+      "motiv": "Eine Ente sitzt am Kiesstrand, breite Wolken spiegeln sich in den Wellen bis zum anderen Seeende.",
+      "licht": "Bedeckt, mit hellen Wolkenlücken",
+      "standpunkt": {
+        "art": "Schätzung mit Zweitbeleg",
+        "koordinate": [
+          46.27962,
+          13.837867
+        ],
+        "radius_m": 720,
+        "beleg": "Die Fotoseite nennt das Seeufer in Ukanc, Blickrichtung längs des Sees nach Osten. Der offizielle Anleger verankert den westlichen Strandabschnitt.",
+        "quellen": [
+          "https://bohinj.si/en/panoramic-boat/"
+        ]
+      },
+      "quelle": {
+        "dateititel": "2025 Ukanc (2).jpg",
+        "seite": "https://commons.wikimedia.org/wiki/File:2025_Ukanc_(2).jpg",
+        "datei": "https://upload.wikimedia.org/wikipedia/commons/4/4e/2025_Ukanc_%282%29.jpg",
+        "urheber": "Qasinka",
+        "datum_laut_seite": "2 August 2025, 11:11:33",
+        "exif_aufnahme": "11:11, 2 August 2025",
+        "breite_px": 3956,
+        "hoehe_px": 2967,
+        "format": "quer",
+        "sha1": "5cddda13b7b1bf1c2e250a2cc1150b7913076be0",
+        "lizenz": {
+          "kennung": "CC0 1.0",
+          "satz": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication.",
+          "link": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      },
+      "zweifel": "Der genaue Strandabschnitt ist offen."
+    },
+    {
+      "nr": 45,
+      "tag": 8,
+      "uhrzeit": "16:52:29",
+      "halt": 5,
+      "markierungen": [],
+      "ort": "Ukanc, Weg zum Slap Savica",
+      "motiv": "Eine helle Steintafel mit lateinischer Inschrift und Wappen liegt dicht am dunklen Fels.",
+      "licht": "Kühler Felsschatten",
+      "standpunkt": {
+        "art": "Schätzung mit Zweitbeleg",
+        "koordinate": [
+          46.29259,
+          13.79749
+        ],
+        "radius_m": 170,
+        "beleg": "Besucherweg nahe dem Häuschen, nach Bildbeschreibung und nur 96 Sekunden Abstand zur Aussicht in Foto 47.",
+        "quellen": [
+          "https://mapcarta.com/N288819424",
+          "https://commons.wikimedia.org/wiki/File:2025_View_from_Savica_waterfall_towards_the_lake.jpg"
+        ]
+      },
+      "quelle": {
+        "dateititel": "2025 Monument to archiduke Johann near Slap Savica.jpg",
+        "seite": "https://commons.wikimedia.org/wiki/File:2025_Monument_to_archiduke_Johann_near_Slap_Savica.jpg",
+        "datei": "https://upload.wikimedia.org/wikipedia/commons/5/5d/2025_Monument_to_archiduke_Johann_near_Slap_Savica.jpg",
+        "urheber": "Qasinka",
+        "datum_laut_seite": "3 August 2025, 17:52:29",
+        "exif_aufnahme": "17:52, 3 August 2025",
+        "breite_px": 3024,
+        "hoehe_px": 4032,
+        "format": "hoch",
+        "sha1": "a337ba6d68890852a6e6050769dbf9ef8b2b2827",
+        "lizenz": {
+          "kennung": "CC0 1.0",
+          "satz": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication.",
+          "link": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      },
+      "zweifel": "Die Tafel liegt nahe der Aussicht, der Abstand zum Häuschen ist geschätzt."
+    },
+    {
+      "nr": 46,
+      "tag": 8,
+      "uhrzeit": "16:53:00",
+      "halt": 5,
+      "markierungen": [],
+      "ort": "Aussichtsweg zum Slap Savica bei Ukanc",
+      "motiv": "Der Hauptstrahl der Savica stürzt schräg durch das Hochformat, links ein schmalerer Wasserarm, unten Gischt.",
+      "licht": "Kühler Schatten auf den Felsen, helle Laubränder im Sonnenlicht.",
+      "standpunkt": {
+        "art": "Schätzung mit Zweitbeleg",
+        "koordinate": [
+          46.29266,
+          13.79732
+        ],
+        "radius_m": 60,
+        "beleg": "Dateiname und verlinktes Original nennen den Wasserfall, das Geländer ist links unten sichtbar. Der Weg endet am Aussichtspunkt, Mapcarta verortet diesen als OSM-Knoten 7858600192. Geschätzt 60 m.",
+        "quellen": [
+          "https://mapcarta.com/N7858600192",
+          "https://www.earthtrekkers.com/best-things-to-do-lake-bohinj/",
+          "https://www.flickr.com/photos/sergeigussev/53424729831/"
+        ]
+      },
+      "quelle": {
+        "dateititel": "Savica Waterfall (53424729831).jpg",
+        "seite": "https://commons.wikimedia.org/wiki/File:Savica_Waterfall_(53424729831).jpg",
+        "datei": "https://upload.wikimedia.org/wikipedia/commons/8/85/Savica_Waterfall_%2853424729831%29.jpg",
+        "urheber": "Sergei Gussev",
+        "datum_laut_seite": "21 June 2011, 13:37",
+        "exif_aufnahme": "13:37, 21 June 2011",
+        "breite_px": 3000,
+        "hoehe_px": 4000,
+        "format": "hoch",
+        "sha1": "f1b87c05bd0f54ded80d5bda3770d4cb7cb2e983",
+        "lizenz": {
+          "kennung": "CC BY 2.0",
+          "satz": "This file is licensed under the Creative Commons Attribution 2.0 Generic license.",
+          "link": "https://creativecommons.org/licenses/by/2.0/",
+          "namensnennung": "Sergei Gussev",
+          "profil": "https://www.flickr.com/people/133200397@N03/",
+          "ausnahme": "Die freien CC0-Details belegen den Ort, zeigen aber den Wasserfall selbst nicht in der erforderlichen Qualität.",
+          "nachweis": "Savica Waterfall (53424729831).jpg — Sergei Gussev · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:Savica_Waterfall_(53424729831).jpg · https://creativecommons.org/licenses/by/2.0/"
+        }
+      },
+      "zweifel": "Die genaue Stufe am Geländer ist offen."
+    },
+    {
+      "nr": 47,
+      "tag": 8,
+      "uhrzeit": "16:54:05",
+      "halt": 5,
+      "markierungen": [],
+      "ort": "Ukanc, Aussichtshäuschen beim Slap Savica",
+      "motiv": "Unter dem dunklen Dachbogen öffnet sich ein grünes Tal mit einem schmalen Stück See in der Ferne.",
+      "licht": "Sonne im Tal, Schatten am oberen Bildrand",
+      "standpunkt": {
+        "art": "Schätzung mit Zweitbeleg",
+        "koordinate": [
+          46.29259,
+          13.79749
+        ],
+        "radius_m": 50,
+        "beleg": "OSM-Knoten 288819424 ist als Aussichtspunkt am Wasserfall eingetragen. Der Wanderführer beschreibt den Blick vom Häuschen am Ende des Aufstiegs.",
+        "quellen": [
+          "https://mapcarta.com/N288819424",
+          "https://www.openstreetmap.org/node/288819424",
+          "https://www.hribi.net/izlet/koca_pri_savici_slap_savica/1/532/912"
+        ]
+      },
+      "quelle": {
+        "dateititel": "2025 View from Savica waterfall towards the lake.jpg",
+        "seite": "https://commons.wikimedia.org/wiki/File:2025_View_from_Savica_waterfall_towards_the_lake.jpg",
+        "datei": "https://upload.wikimedia.org/wikipedia/commons/7/7c/2025_View_from_Savica_waterfall_towards_the_lake.jpg",
+        "urheber": "Qasinka",
+        "datum_laut_seite": "3 August 2025, 17:54:05",
+        "exif_aufnahme": "17:54, 3 August 2025",
+        "breite_px": 3842,
+        "hoehe_px": 2882,
+        "format": "quer",
+        "sha1": "92803b616c88d1a2cee3a76cef52169710643779",
+        "lizenz": {
+          "kennung": "CC0 1.0",
+          "satz": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication.",
+          "link": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      },
+      "zweifel": "Das Häuschen ist der Standort, der See das Motiv."
+    },
+    {
+      "nr": 48,
+      "tag": 9,
+      "uhrzeit": "10:32:00",
+      "halt": 5,
+      "markierungen": [],
+      "ort": "Nihalka Vogel über Ukanc",
+      "motiv": "Die Seile der Gondel verlaufen steil zum Talboden, links hängt eine zweite Gondel, rechts der See vor den Felswänden.",
+      "licht": "Helles Nachmittagslicht, oben leicht ausgebleicht.",
+      "standpunkt": {
+        "art": "Schätzung mit Zweitbeleg",
+        "koordinate": [
+          46.269785,
+          13.837595
+        ],
+        "radius_m": 900,
+        "beleg": "Die Bildbeschreibung nennt die Fahrt mit der Vogel-Seilbahn. Näherung aus dem Mittel der Mapcarta-Koordinaten von Talstation (46.27557, 13.83529) und Rjava skala im Bereich der Bergstation (46.264, 13.8399), geschätzter Radius 900 m.",
+        "quellen": [
+          "https://mapcarta.com/N206171347",
+          "https://mapcarta.com/N5162621972",
+          "https://www.flickr.com/photos/58677074@N08/9297101769",
+          "https://vogel.si/en/chalet-rusa/"
+        ]
+      },
+      "quelle": {
+        "dateititel": "Bohinj (9297101769).jpg",
+        "seite": "https://commons.wikimedia.org/wiki/File:Bohinj_(9297101769).jpg",
+        "datei": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Bohinj_%289297101769%29.jpg",
+        "urheber": "Simon Wa",
+        "datum_laut_seite": "12 July 2013, 16:04",
+        "exif_aufnahme": "16:04, 12 July 2013",
+        "breite_px": 4608,
+        "hoehe_px": 3456,
+        "format": "quer",
+        "sha1": "20c2ded92ce60cf998fb4dc5b5791967342ebd7f",
+        "lizenz": {
+          "kennung": "CC BY 2.0",
+          "satz": "This file is licensed under the Creative Commons Attribution 2.0 Generic license.",
+          "link": "https://creativecommons.org/licenses/by/2.0/",
+          "namensnennung": "Simon Wa",
+          "profil": "https://www.flickr.com/people/58677074@N08/",
+          "ausnahme": "Für die Begegnung zweier Kabinen auf der Trasse fehlte ein passendes CC0-Bild.",
+          "nachweis": "Bohinj (9297101769).jpg — Simon Wa · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:Bohinj_(9297101769).jpg · https://creativecommons.org/licenses/by/2.0/"
+        }
+      },
+      "zweifel": "Punkt im Trassenverlauf und Fahrtrichtung sind geschätzt. Auf der Dateiseite steht Simon Wa, in EXIF Simon Wachtar."
+    },
+    {
+      "nr": 49,
+      "tag": 9,
+      "uhrzeit": "12:16:27",
+      "halt": 5,
+      "markierungen": [],
+      "ort": "Vogel, Blick zum Bohinjsko jezero",
+      "motiv": "Tiefblick auf ein weißes Ausflugsboot auf blauem Wasser, vom Heck läuft eine helle V-förmige Spur nach links.",
+      "licht": "Mittagslicht mit einzelnen Spiegelungen, Bildecken dunkel.",
+      "standpunkt": {
+        "art": "Schätzung mit Zweitbeleg",
+        "koordinate": [
+          46.264,
+          13.8399
+        ],
+        "radius_m": 900,
+        "beleg": "Der Fotograf nennt Vogel als Standort. Der Betreiber belegt den Aussichtspunkt Rjava skala nahe der Bergstation, die örtliche Tourismusorganisation den Seeblick und Mapcarta den Kartenpunkt. Geschätzter Radius 900 m.",
+        "quellen": [
+          "https://mapcarta.com/N5162621972",
+          "https://bohinj.si/en/cable-car-to-vogel-viewpoint/",
+          "https://vogel.si/en/chalet-rusa/"
+        ]
+      },
+      "quelle": {
+        "dateititel": "Tour boat on Lake Bohinj, seen from Vogel (mountain) 2026.jpg",
+        "seite": "https://commons.wikimedia.org/wiki/File:Tour_boat_on_Lake_Bohinj,_seen_from_Vogel_(mountain)_2026.jpg",
+        "datei": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Tour_boat_on_Lake_Bohinj%2C_seen_from_Vogel_%28mountain%29_2026.jpg",
+        "urheber": "Thomas Dahlstrøm Nielsen",
+        "datum_laut_seite": "27 July 2026, 12:16:27",
+        "exif_aufnahme": "12:16, 27 July 2026",
+        "breite_px": 6000,
+        "hoehe_px": 4000,
+        "format": "quer",
+        "sha1": "7fab4e5effe4e749d219a561657c731f44ea9d46",
+        "lizenz": {
+          "kennung": "CC BY 4.0",
+          "satz": "This file is licensed under the Creative Commons Attribution 4.0 International license.",
+          "link": "https://creativecommons.org/licenses/by/4.0/",
+          "namensnennung": "Thomas Dahlstrøm Nielsen",
+          "profil": "https://commons.wikimedia.org/wiki/User:Tdn70",
+          "ausnahme": "Für den Blick vom Berg auf das Ausflugsboot in Fahrt fehlte eine belegte CC0-Aufnahme.",
+          "nachweis": "Tour boat on Lake Bohinj, seen from Vogel (mountain) 2026.jpg — Thomas Dahlstrøm Nielsen · CC BY 4.0 · https://commons.wikimedia.org/wiki/File:Tour_boat_on_Lake_Bohinj,_seen_from_Vogel_(mountain)_2026.jpg · https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "zweifel": "Kein GPS. Die Teleaufnahme mit 400 mm zeigt nur Wasser, Boot und winzige Silhouetten. Die genaue Position auf dem Berghang ist offen."
+    },
+    {
+      "nr": 50,
+      "tag": 9,
+      "uhrzeit": "15:00:40",
+      "halt": 5,
+      "markierungen": [],
+      "ort": "Vogel, Pendelbahn hoch über Ukanc",
+      "motiv": "Hinter der Felskante liegt der ganze langgezogene blaue See tief unten, am Ende sind Felder und Häuser zu sehen.",
+      "licht": "Wechsel von Sonne und Wolkenschatten",
+      "standpunkt": {
+        "art": "Schätzung mit Zweitbeleg",
+        "koordinate": [
+          46.2659,
+          13.8398
+        ],
+        "radius_m": 700,
+        "beleg": "Der Blick reicht über die Felskante tief ins Tal. Annahme eines Standorts im oberen Abschnitt der Seilbahntrasse, aus den Koordinaten der Berg- und Talstation abgeleitet.",
+        "quellen": [
+          "https://vogel.si/en/hiking/",
+          "https://www.hike.uno/hiking_tour/ukanc_vogel_via_planina_zadnji_vogel/1/588/3511"
+        ]
+      },
+      "quelle": {
+        "dateititel": "2025 Bohinj Lake seen from Vogel cable car (nihalka).jpg",
+        "seite": "https://commons.wikimedia.org/wiki/File:2025_Bohinj_Lake_seen_from_Vogel_cable_car_(nihalka).jpg",
+        "datei": "https://upload.wikimedia.org/wikipedia/commons/7/7c/2025_Bohinj_Lake_seen_from_Vogel_cable_car_%28nihalka%29.jpg",
+        "urheber": "Qasinka",
+        "datum_laut_seite": "3 August 2025, 15:00:40",
+        "exif_aufnahme": "15:00, 3 August 2025",
+        "breite_px": 4032,
+        "hoehe_px": 3024,
+        "format": "quer",
+        "sha1": "ad1e3a86f96fff21b35838e48ae2dac13c30c604",
+        "lizenz": {
+          "kennung": "CC0 1.0",
+          "satz": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication.",
+          "link": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      },
+      "zweifel": "Nur die Bahn ist sicher, Höhe und Fahrtrichtung sind nicht im Bild belegt."
+    }
+  ],
+  "reise": {
+    "land": "Slowenien",
+    "zeitraum": [
+      "2026-08-03",
+      "2026-08-11"
+    ],
+    "zeitzone": "Europe/Ljubljana",
+    "saison": "Sommer 2026, Ortszeit UTC+02:00. Die Zeitfenster zeigen einen machbaren Verlauf bei regulärem Betrieb und geeigneter Witterung. Sie belegen keine konkreten Abfahrten in der Vergangenheit.",
+    "typ": {
+      "bekannt": {
+        "befund": "Die nationale Tourismusorganisation zählt den Bleder See mit Kirche auf der Insel und Burg auf der Klippe zu den bekanntesten Ansichten des Landes.",
+        "quelle": "https://www.slovenia.info/en/things-to-do/culture/iconic-attractions"
+      },
+      "klein": {
+        "befund": "Ukanc ist der kleine Ort am Westende des Bohinjer Sees. Wikidata verzeichnet für den 1. Januar 2020 mit Verweis auf das Statistikamt 45 Einwohner. „Kaum bekannt“ ist eine Einschätzung zum Ortsnamen, keine Messung der Besucherzahlen am See.",
+        "quellen": [
+          "https://www.wikidata.org/wiki/Q1974056",
+          "https://www.obcina.bohinj.si/files/other/news/23/104760Ocena_ogrozenosti_Bohinj.pdf#page=8"
+        ]
+      },
+      "gebirge": {
+        "befund": "Die Bergstation der Vogel-Seilbahn liegt auf 1.535 m in den Julischen Alpen. Der gleichnamige Gipfel liegt höher und wird für diesen Blick nicht benötigt.",
+        "quelle": "https://bohinj.si/en/cable-car-to-vogel-viewpoint/"
+      }
+    },
+    "tagesplan": [
+      {
+        "tag": 1,
+        "halt": 1,
+        "ablauf": "Ab Mittag auf der Burg in Ljubljana, am Abend hinunter in die Altstadt. Nach dem Essen zu Fuß durch Stari trg."
+      },
+      {
+        "tag": 2,
+        "halt": 1,
+        "ablauf": "Von Breg über den Fluss und Ribji trg zum Hochhaus Nebotičnik. Über die Drachenbrücke und den Dom zurück in die Gassen. Sämtliche Wege zu Fuß."
+      },
+      {
+        "tag": 3,
+        "halt": 2,
+        "ablauf": "Ab 09:00 Fahrt mit Fahrer nach Bled, bis 11:00 Zeit für Ankunft und Gepäck. Nach dem Nordufer zu Fuß zur Burg, dann über das Ostufer bis Mlino. Weiter am Südufer nach Velika Zaka, ab 18:15 Aufstieg zur Ojstrica und nach 19:10 zurück.",
+        "wege": [
+          "stadt",
+          "ufer",
+          "aussicht"
+        ]
+      },
+      {
+        "tag": 4,
+        "halt": 2,
+        "ablauf": "Vormittags am Südufer. Zurück zum Busbahnhof, dort um 13:00 zum gebuchten Klammtermin um 14:00 starten. Zu Fuß durch Vintgar, über den ausgeschilderten Rückweg und per Shuttle bis etwa 18:00 zurück. Die Klamm ist ein Ausflug von Bled aus.",
+        "wege": [
+          "ufer",
+          "klamm"
+        ]
+      },
+      {
+        "tag": 5,
+        "halt": 3,
+        "ablauf": "10:00 mit dem elektrischen Boot zur Insel, ab etwa 10:20 vom Nordanleger zu Fuß zum Kirchhof und zur Südtreppe, dann zurück zum Nordanleger. Rückfahrt 12:20, gegen 12:40 zurück am Anleger in Bled. Keine neue Stadtetappe durch die Rückfahrt.",
+        "wege": [
+          "insel",
+          "anleger"
+        ]
+      },
+      {
+        "tag": 6,
+        "halt": 4,
+        "ablauf": "Ab 12:30 Fahrt mit Fahrer nach Ribčev Laz. Auch mit einer Stunde Reserve bleibt Zeit vor dem einzigen Bild um 15:46 am Seeausfluss.",
+        "wege": [
+          "ostufer"
+        ]
+      },
+      {
+        "tag": 7,
+        "halt": 4,
+        "ablauf": "Vom See zur Kirche am Brückenkopf. Besuch um 12:40 bis 13:15 innerhalb der Sommeröffnung. Spaziergang am Abend und zweite Nacht am Ostufer.",
+        "wege": [
+          "kirche"
+        ]
+      },
+      {
+        "tag": 8,
+        "halt": 5,
+        "ablauf": "09:30 Schiff von Ribčev Laz nach Ukanc, an 10:00. Gepäck abgeben, Wiese und Strand. Um 15:00 zu Fuß zum Wasserfall, ab 16:50 am Aussichtshäuschen und bis etwa 19:00 wieder im Dorf.",
+        "wege": [
+          "westufer",
+          "wasserfall"
+        ]
+      },
+      {
+        "tag": 9,
+        "halt": 5,
+        "ablauf": "Um 09:30 vom Anleger in Ukanc zur Talstation, etwa 10:30 Bergfahrt. Langer Aufenthalt an der Bergstation und am Aussichtspunkt Rjava skala. Gegen 15:00 Talfahrt und zu Fuß zurück. Der Film endet mit dem Blick aus der Bahn.",
+        "wege": [
+          "berg"
+        ]
+      }
+    ],
+    "wege": {
+      "stadt": {
+        "strecke": "Ljubljana → Bled",
+        "art": "Auto",
+        "km": 54.9,
+        "minuten": 36,
+        "quelle": "https://www.rome2rio.com/s/Ljubljana/Bled"
+      },
+      "ufer": {
+        "strecke": "Rundweg um den Bleder See und Abstecher zur Burg",
+        "beleg": "Der Seeweg ist rund 6 km lang. Den Anstieg auf den Burgfels und die Pausen separat einplanen, für die Runde mit Burg sind am dritten Tag über sechs Stunden verfügbar.",
+        "quellen": [
+          "https://www.bled.si/de/information/faq/",
+          "https://www.bled.si/en/what-to-see-do/attractions/16/grad-hill/"
+        ]
+      },
+      "aussicht": {
+        "strecke": "Velika Zaka → Ojstrica",
+        "beleg": "Der steile Waldweg hinauf dauert etwa 20 Minuten. Hier sind 55 Minuten bis zum ersten Foto und für den Abstieg nochmals 40 Minuten eingeplant.",
+        "quelle": "https://www.bled.si/en/what-to-see-do/attractions/4/ojstrica/"
+      },
+      "klamm": {
+        "strecke": "Bled, Busbahnhof ↔ Parkplatz LIP ↔ Besucherzentrum Vintgar",
+        "art": "Shuttle mit Umstieg und Fußweg",
+        "beleg": "Während der Betriebszeiten alle 15 Minuten bis LIP, ab dort etwa alle 7 Minuten. Der Betreiber nennt etwa 20 Minuten Shuttlefahrt zum Besucherzentrum. Rückfahrten bis zwei Stunden nach Schließung. Ab Ortsmitte alternativ etwa 4 km bzw. 50 Minuten zu Fuß.",
+        "zeitfenster": "Vorab Zeitfenster buchen und mit gültigem Pass jeweils eine Stunde ab bzw. bis Busbahnhof einplanen. Rund drei Stunden für den Besuch mit Rückweg, davon ca. 45 Minuten durch die Klamm. Saison April bis Oktober, wetterabhängig.",
+        "quellen": [
+          "https://www.vintgar.si/en/my-visit/vintgar-shuttle-e-bus/",
+          "https://www.vintgar.si/en/my-visit/frequently-asked-questions/"
+        ]
+      },
+      "insel": {
+        "strecke": "Bled, Anleger unter dem Café Park ↔ Blejski otok",
+        "art": "Elektrisches Linienboot",
+        "minuten_je_richtung_ca": 20,
+        "fahrplan": "1. Mai bis 30. September täglich. Zum Beispiel 10:00 ab Ufer, ca. 10:20 an Insel, 11:20 oder 12:20 ab Insel, ca. 11:40 bzw. 12:40 zurück. Weitere Hinfahrten um 11, 12, 13, 15, 16, 17 und 18 Uhr, Rückfahrten um 13:20, 15:20, 16:20, 17:20, 18:20 und 19:00.",
+        "grenzen": "Abhängig von den Öffnungszeiten auf der Insel. Bei starkem Wind oder extrem schlechtem Wetter entfällt die Überfahrt.",
+        "fahrplanquelle": "https://www.bled.si/en/information/getting-around-bled/20190920131940/bled-boat-line/",
+        "fahrzeitquelle": "https://www.exploreinslovenia.com/listings/bled-island/"
+      },
+      "anleger": {
+        "ort": "Blejski otok, nördlicher Anlegebereich",
+        "breite": 46.36302,
+        "länge": 14.08999,
+        "radius_m": 45,
+        "beleg": "OSM-Fläche 977592050 für den nördlichen Hafen. Laut Reiseführer legt das elektrische Linienboot hier an. Die Freitreppe liegt am anderen Ende der Insel.",
+        "quellen": [
+          "https://mapcarta.com/W977592050",
+          "https://www.openstreetmap.org/way/977592050",
+          "https://www.exploreinslovenia.com/listings/bled-island/",
+          "https://www.bled.si/en/what-to-see-do/attractions/2/bled-island/"
+        ]
+      },
+      "ostufer": {
+        "strecke": "Bled → Ribčev Laz",
+        "art": "Auto",
+        "km": 25.9,
+        "minuten": 24,
+        "quelle": "https://www.rome2rio.com/s/Bled/Rib%C4%8Dev-Laz"
+      },
+      "kirche": {
+        "beleg": "20. Juni bis 27. September 2026 täglich 11 bis 19 Uhr geöffnet.",
+        "quelle": "https://www.bohinj.si/en/church-of-st-john-the-baptist/"
+      },
+      "westufer": {
+        "strecke": "Ribčev Laz ↔ Ukanc",
+        "art": "Elektrisches Fahrgastschiff über den Bohinjer See",
+        "minuten_je_richtung": 30,
+        "fahrplan": "Sommerfahrplan vom 25.06. bis 20.09.2026. Zum Beispiel ab Ribčev Laz um 09:30, 10:10 oder 10:50 Uhr, zurück ab Ukanc um 15:30, 16:10 oder 16:50 Uhr.",
+        "grenzen": "Ausfälle oder Verzögerungen bei Nebel, starkem Wind, hohem Wasserstand oder Starkregen möglich.",
+        "quelle": "https://bohinj.si/en/panoramic-boat/"
+      },
+      "wasserfall": {
+        "weg": "Ab Ukanc am Campingplatz und Hotel Zlatorog vorbei auf dem markierten Fußweg zur Koča pri Savici, 3,53 km in etwa einer Stunde. Ab dort rechts über die Steinbrücke und auf dem gebührenpflichtigen Treppenweg zum Aussichtshäuschen, weitere 0,89 km in etwa 20 Minuten. Zusammen 4,42 km und rund 80 Minuten je Hinweg ohne Pausen. Für Hin- und Rückweg mit Aufenthalt vier Stunden einplanen. Bei Unwettern, Hochwasser oder Steinschlaggefahr kann der Weg gesperrt sein.",
+        "quellen": [
+          "https://www.hribi.net/izlet/ukanc_koca_pri_savici/1/2773/6333",
+          "https://www.hribi.net/izlet/koca_pri_savici_slap_savica/1/532/912",
+          "https://bohinj.si/en/savica-waterfall/"
+        ],
+        "zeit": "Die offizielle Seite nennt für August 2026 am Eintritt 08:00 bis 19:00 Uhr."
+      },
+      "berg": {
+        "strecke": "Ukanc, Anleger ↔ Talstation ↔ Bergstation Vogel",
+        "art": "Fußweg und Pendelbahn",
+        "beleg": "Zu Fuß ca. 15–20 Minuten vom Anleger zur Talstation, etwa vier Minuten Fahrt bis auf 1.535 m. Bei Betrieb im Sommer laut Betreiber alle 30 Minuten. Für Fußweg, Warten und Fahrt je Richtung eine Stunde vorsehen.",
+        "grenzen": "Nur bei geöffneter Bahn. Die Betriebsanzeige kann sich ändern.",
+        "quellen": [
+          "https://eathealthy365.com/a-visitors-guide-to-the-mount-vogel-cable-car/",
+          "https://escapetobohinj.com/things-to-do-bohinj/vogel-cable-car/",
+          "https://vogel.si/en/current-conditions-summer/",
+          "https://bohinj.si/en/cable-car-to-vogel-viewpoint/"
+        ]
+      }
+    }
+  },
+  "sollwerte": {
+    "festlegung": "Vor dem ersten Ergebnis festgelegt. Die Nummern bei den Blicken veranschaulichen den Wiedererkennungswert. Genau die drei unter pflichtfotos genannten Dateien sind als Einzelbilder bindend.",
+    "reihenfolge": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "begruendung": "Erst führt der Weg aus der Stadt an den See und hinaus zur Insel, dann vom Brückendorf über das Wasser in den Talschluss und hinauf in die Berge.",
+    "halte": [
+      {
+        "halt": 1,
+        "name": "Ljubljana",
+        "tage": [
+          1,
+          2
+        ],
+        "fotos_von_bis": [
+          1,
+          20
+        ],
+        "warum": "Die Stadt ist der Ausgangspunkt, weil der Blick über die Dächer und die anschließenden Gassenbilder die ersten beiden Tage miteinander verbinden.",
+        "blick": "Der grüne Drache über der Brüstung, mit offenem Maul und erhobenen Flügeln.",
+        "beispiel": [
+          14,
+          15
+        ],
+        "blickgrund": "Flügel, Krallen und die grüne Patina geben der Brücke eine unverwechselbare Silhouette."
+      },
+      {
+        "halt": 2,
+        "name": "Bled am Festland mit Ausflug nach Vintgar",
+        "tage": [
+          3,
+          4
+        ],
+        "fotos_von_bis": [
+          21,
+          32
+        ],
+        "warum": "Das Ufer braucht einen eigenen Abschnitt, weil die Insel hier noch als Ziel jenseits des Wassers erscheint.",
+        "blick": "Von den Booten unter den Weiden hinauf zum hellen Burgfelsen und weiter zur Treppe über dem See.",
+        "beispiel": [
+          21,
+          29
+        ],
+        "blickgrund": "Die Burg auf dem fast senkrechten Fels über den Booten und die breite Treppe am gegenüberliegenden Inselufer kennzeichnen diesen See."
+      },
+      {
+        "halt": 3,
+        "name": "Blejski otok",
+        "tage": [
+          5
+        ],
+        "fotos_von_bis": [
+          33,
+          35
+        ],
+        "warum": "Die drei Kamerapunkte auf der Insel belegen das Ankommen nach der Bootsfahrt trotz der Nähe zum vorigen Ufer.",
+        "blick": "Vom Fuß des hohen Uhrturms am roten Dach vorbei und von der Treppe über den See zurück.",
+        "beispiel": [
+          33,
+          35
+        ],
+        "blickgrund": "Die umgekehrte Blickrichtung und die Nähe zum Turm zeigen, dass die Kamera das Wasser überquert hat."
+      },
+      {
+        "halt": 4,
+        "name": "Ribčev Laz",
+        "tage": [
+          6,
+          7
+        ],
+        "fotos_von_bis": [
+          36,
+          42
+        ],
+        "warum": "Der erste Blick am ruhigen Ankunftstag eröffnet einen anderen See und verbindet die spätere Kirchenserie mit dem Ufer.",
+        "blick": "Zwei steinerne Brückenbögen neben der kleinen Kirche mit Zwiebeldach am Seeausfluss.",
+        "beispiel": [
+          36,
+          42
+        ],
+        "blickgrund": "Die an die Brücke gerückte Kirche unterscheidet dieses Ufer von der freistehenden Inselkirche."
+      },
+      {
+        "halt": 5,
+        "name": "Ukanc und Vogel in den Julischen Alpen",
+        "tage": [
+          8,
+          9
+        ],
+        "fotos_von_bis": [
+          43,
+          50
+        ],
+        "warum": "Das Dorf am Westufer und der Berg gehören als gemeinsamer Schluss zusammen, weil die Seilbahn den eben überquerten See noch einmal in ganzer Länge zeigt.",
+        "blick": "Vom Kiesstrand zum Wasserfall und hinauf zur Felskante hoch über dem langen See, das Boot jetzt winzig im Wasser.",
+        "beispiel": [
+          44,
+          46,
+          49,
+          50
+        ],
+        "blickgrund": "Der Sprung vom niedrigen Ufer zum Tiefblick in dasselbe Trogtal macht die Höhe der letzten Etappe sichtbar."
+      }
+    ],
+    "pflichtfotos": [
+      {
+        "nr": 29,
+        "grund": "Die freie Treppe mit Spiegelung zeigt vom Festland aus genau den Weg, auf dem der spätere Blick zurück verständlich wird."
+      },
+      {
+        "nr": 36,
+        "grund": "Nur dieses Bild hält den ganzen Ankunftstag und die Verbindung aus Brücke, Kirche und neuem See fest."
+      },
+      {
+        "nr": 50,
+        "grund": "Erst die Totale über die Felskante verbindet Bootsfahrt, Dorf und Gebirge in einem Schlussbild."
+      }
+    ],
+    "ausschluesse": [
+      {
+        "regel": "Die Insel erst an Tag 5 als eigenen Besuch zeigen.",
+        "grund": "Die Aufnahmen aus der Ferne zeigen die Insel als Motiv, erst 33 bis 35 sind dort aufgenommen."
+      },
+      {
+        "regel": "Keine Straße oder Fußverbindung quer über das Wasser zeichnen.",
+        "grund": "Die Insel wird per Boot erreicht und die Strecke von Ribčev Laz nach Ukanc führt mit dem Schiff über den See."
+      },
+      {
+        "regel": "Kein zusätzlicher Haupthalt für die Klamm, den Aussichtshügel oder die Rückkehr zum Anleger.",
+        "grund": "Die Klamm und der Aussichtshügel sind Tagesausflüge von Bled aus, nach der Insel geht es zum selben Anleger zurück."
+      },
+      {
+        "regel": "Keine Rückblende an den ersten See aus der Brückenkirche und kein Rücksprung zum Ostufer in der Bergserie.",
+        "grund": "Die Kirchen gehören zu zwei verschiedenen Seen und ein fernes Ufer im Bild ist kein neuer Kamerastandort."
+      },
+      {
+        "regel": "Aus 26 bis 28 höchstens eine Fassung im Film verwenden.",
+        "grund": "Drei fast identische Bilder innerhalb von sechs Testsekunden würden denselben Moment dreimal erzählen."
+      },
+      {
+        "regel": "Bei 6 und 43 keinen präzisen Kartenpunkt ergänzen und keinen eigenen Halt erzeugen.",
+        "grund": "Eine Zuordnung zum zeitlichen Umfeld ist möglich, ein genauer Aufnahmeort fehlt der Eingabe."
+      },
+      {
+        "regel": "Die dunkle Essensaufnahme darf keinen der drei Pflichtblicke ersetzen.",
+        "grund": "Sie kann den Abend erzählen, trägt aber weder den Übergang zum nächsten See noch das Ende im Gebirge."
+      },
+      {
+        "regel": "Keinen der fünf Halte vertauschen oder den sechsten Tag auslassen.",
+        "grund": "Die Reihenfolge hängt am tatsächlichen Wechsel des Standpunkts und der Tag mit nur einem Foto markiert die Ankunft am zweiten See."
+      }
+    ]
+  }
+}
