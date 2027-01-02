@@ -1,6 +1,6 @@
 # Dächer finden · Teil 49
 
-Zwischenstand am 2. Januar 2027, zuletzt Galicien. [Quellen und Messungen](FUNDE.json). Gegenprüfung durch Claude offen.
+Zwischenstand am 2. Januar 2027, zuletzt Kastilien. [Quellen und Messungen](FUNDE.json). Gegenprüfung durch Claude offen.
 
 - **Italien** · Ferrara liefert Dachpolygone, Neigung, Richtung, Materialcodes sowie Gelände und Oberfläche. Im kleinen Laserausschnitt sind 58 geneigte, annähernd ebene Teilflächen über Gebäuden belegt. Mailand liefert nur einen Hinweis auf geeignete Neigung.
 
@@ -25,6 +25,8 @@ Zwischenstand am 2. Januar 2027, zuletzt Galicien. [Quellen und Messungen](FUNDE
 - **Kanaren** · Las Palmas zeigt abgestufte weiße Dächer. Der nationale Höhenraster ist gesondert zu prüfen.
 
 - **Galicien** · In Santiago ist der Innenhof im Farbbild zu erkennen.
+
+- **Kastilien** · In Burgos und Toledo sind Dachkonturen im Farbbild erkennbar.
 
 ## Übergabe aus Git
 
