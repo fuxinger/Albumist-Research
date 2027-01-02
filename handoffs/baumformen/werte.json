@@ -1,78 +1,15 @@
-{
-  "front": {
-    "richtig": 326,
-    "je_art": [
-      17,
-      18,
-      18,
-      18,
-      18,
-      16,
-      17,
-      17,
-      13,
-      15,
-      13,
-      18,
-      18,
-      18,
-      18,
-      14,
-      15,
-      17,
-      18,
-      10
-    ]
-  },
-  "seite": {
-    "richtig": 336,
-    "je_art": [
-      18,
-      18,
-      18,
-      18,
-      17,
-      17,
-      16,
-      15,
-      11,
-      18,
-      18,
-      18,
-      17,
-      18,
-      18,
-      17,
-      16,
-      16,
-      18,
-      14
-    ]
-  },
-  "wechsel_max_px": [
-    19.79899024963379,
-    13.34166431427002,
-    11.180340766906738
-  ],
-  "wechsel_bis_1px": [
-    0,
-    96,
-    302
-  ],
-  "wechsel_pro_grenze": 720,
-  "maximum": [
-    3680,
-    570,
-    58,
-    2
-  ],
-  "dreiecke": 2134416,
-  "modelle_byte": 28150344,
-  "gesamt_byte": 29750344,
-  "budget": [
-    100,
-    1000,
-    20000,
-    28900
-  ]
-}
+[
+{"name": "Zypresse", "stand": "frei", "n": 5, "status": "gemessen", "mae": 0.137044, "profil_ok": false, "pruefspanne": [[0.110393, 0.040143, 0.462644], [0.517662, 0.244311, 0.580364]], "innerhalb": [true, true, true], "prognosen": [12, 2, 4, 19, 19], "treffer": 1},
+{"name": "Pinie", "stand": "frei", "n": 5, "status": "gemessen", "mae": 0.122496, "profil_ok": false, "pruefspanne": [[0.739502, 0.296654, 0.658478], [1.336161, 0.63288, 0.81415]], "innerhalb": [true, true, true], "prognosen": [13, 17, 24, 17, 13], "treffer": 2},
+{"name": "Waldkiefer", "stand": "frei", "n": 5, "status": "gemessen", "mae": 0.116466, "profil_ok": false, "pruefspanne": [[0.748714, 0.113269, 0.494143], [1.336463, 0.183686, 0.531418]], "innerhalb": [true, true, false], "prognosen": [12, 14, 1, 4, 3], "treffer": 1},
+{"name": "Fichte", "stand": "frei", "n": 3, "status": "geschätzt", "mae": 0.080433, "profil_ok": false, "pruefspanne": [[0.561345, 0.048542, 0.425399], [0.646399, 0.07916, 0.439864]], "innerhalb": [false, false, true], "prognosen": [2, 2, 2], "treffer": 3},
+{"name": "Tanne", "stand": "frei", "n": 1, "status": "geschätzt", "mae": 0.093972, "profil_ok": false, "pruefspanne": [[0.59751, 0.103734, 0.455984], [0.59751, 0.103734, 0.455984]], "innerhalb": [false, false, false], "prognosen": [14], "treffer": 1},
+{"name": "Eiche", "stand": "frei", "n": 4, "status": "geschätzt", "mae": 0.174268, "profil_ok": false, "pruefspanne": [[0.678135, 0.095746, 0.502525], [1.35952, 0.352726, 0.657947]], "innerhalb": [true, true, true], "prognosen": [12, 17, 19, 22], "treffer": 0},
+{"name": "Steineiche", "stand": "frei", "n": 6, "status": "gemessen", "mae": 0.124925, "profil_ok": false, "pruefspanne": [[0.942884, 0.093563, 0.505538], [1.592271, 0.217583, 0.626318]], "innerhalb": [true, true, true], "prognosen": [14, 21, 21, 22, 14, 17], "treffer": 0},
+{"name": "Korkeiche", "stand": "frei", "n": 2, "status": "geschätzt", "mae": 0.188666, "profil_ok": false, "pruefspanne": [[0.722929, 0.191515, 0.579358], [1.334646, 0.228687, 0.592106]], "innerhalb": [true, false, false], "prognosen": [22, 20], "treffer": 0},
+{"name": "Birke", "stand": "frei", "n": 5, "status": "gemessen", "mae": 0.126915, "profil_ok": false, "pruefspanne": [[0.618389, 0.03671, 0.47007], [0.819447, 0.157288, 0.555739]], "innerhalb": [false, false, true], "prognosen": [21, 12, 19, 3, 4], "treffer": 0},
+{"name": "Platane", "stand": "frei", "n": 6, "status": "gemessen", "mae": 0.070227, "profil_ok": true, "pruefspanne": [[0.733586, 0.115492, 0.540431], [0.862433, 0.256621, 0.585447]], "innerhalb": [true, true, true], "prognosen": [19, 26, 21, 4, 19, 18], "treffer": 2},
+{"name": "Linde", "stand": "frei", "n": 5, "status": "gemessen", "mae": 0.082328, "profil_ok": false, "pruefspanne": [[0.70937, 0.104913, 0.537484], [0.919474, 0.243023, 0.577708]], "innerhalb": [true, true, true], "prognosen": [3, 4, 22, 18, 3], "treffer": 0},
+{"name": "Olive", "stand": "frei", "n": 6, "status": "gemessen", "mae": 0.106836, "profil_ok": false, "pruefspanne": [[0.978571, 0.115629, 0.542511], [1.616511, 0.367677, 0.680947]], "innerhalb": [true, true, true], "prognosen": [13, 22, 22, 19, 19, 19], "treffer": 2},
+{"name": "Dattelpalme", "stand": "frei", "n": 5, "status": "gemessen", "mae": 0.102912, "profil_ok": false, "pruefspanne": [[0.645859, 0.272746, 0.62151], [0.883846, 0.505089, 0.743558]], "innerhalb": [false, true, true], "prognosen": [25, 23, 20, 13, 25], "treffer": 1}
+]

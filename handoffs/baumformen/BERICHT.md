@@ -1,24 +1,35 @@
-# Baumformen · 2. Januar 2027
+# Teil 60 · Wie weit trägt die Kronenform?
 
-**Die gebauten Sommerformen sind im Test unterscheidbar. Die Übereinstimmung mit echten Bäumen ist offen. Der harte Stufenwechsel fällt durch.** Stand zum [Auftrag](../claude-20270102-AUFGABE-60-FUER-CHATGPT.md) und zum vorab abgelegten [Messplan](MESSPLAN.md).
+**Die Platane erfüllt beide Formziele.** Von 20 Arten haben neun mindestens zehn Fotoansichten verschiedener Bäume im Freistand. Ziel waren zwölf. Bei diesen neun beträgt der mittlere absolute Fehler über die 48 Prüfbäume **0,1094 Kronenradien**. Gefordert waren höchstens 0,08. Die Spanne der natürlichen Formen ist groß. Bei der Pinie etwa schwankt der Kronenbeginn in der Prüfhälfte zwischen 30 und 63 Prozent der Baumhöhe (P10 bis P90).
 
-## Ergebnisse
+[Blatt mit 20 Umrissen](umrisse.svg) · [Rohmessungen und Bildnachweise](messungen.json) · [Profile](profile.json) · [Prüfwerte](werte.json) · [Einbau und Nummern](ANLEITUNG.md)
 
-| Prüfung | Ergebnis | Urteil |
-|---|---|---|
-| 20 Arten × 3 Alter × 6 Exemplare | 360 verschiedene Modelle, vier Stufen | gebaut |
-| Nur schwarze Form, Ziel 80 % | vorn 326/360 (90,6 %), seitlich 336/360 (93,3 %) | erreicht für synthetische Formen |
-| Gegen je zehn freie Fotos, Ziel 17 Arten | 0/20 mit vollständiger Referenzgruppe, 0 Fotos gewertet | unbelegt |
-| Dreiecke nah, mittel, fern, Maske | maximal 3.680 / 570 / 58 / 2 | eingehalten |
-| 50.000 Instanzen | 2.134.416 Dreiecke, 29.750.344 Byte | statisches Datenbudget eingehalten |
-| Höchstens 1 Pixel bei 160 / 48 / 16 Pixeln Höhe | maximal 19,80 / 13,34 / 11,18 Pixel | verfehlt |
+## Prüfung an zurückgehaltenen Fotos
 
-![Zwanzig Strichumrisse, auf gemeinsame Felder eingepasst](umrisse.svg)
+| Art | Lernen / Prüfen | Fehler | Außerhalb P10–P90 | Treffer |
+|---|---:|---:|---|---:|
+| Zypresse | 6 / 5 | 0,1370 | keine | 1 |
+| Pinie | 6 / 5 | 0,1225 | keine | 2 |
+| Olive | 6 / 6 | 0,1068 | keine | 2 |
+| Steineiche | 6 / 6 | 0,1249 | keine | 0 |
+| Dattelpalme | 5 / 5 | 0,1029 | Breite/Höhe | 1 |
+| Platane | 6 / 6 | **0,0702** | keine | 2 |
+| Linde | 5 / 5 | 0,0823 | keine | 0 |
+| Waldkiefer | 5 / 5 | 0,1165 | Schwerpunkt | 1 |
+| Birke | 5 / 5 | 0,1269 | Breite/Höhe, Ansatz | 0 |
 
-**Erkennung** – Der nächste Nachbar minimiert die Zahl abweichender Pixel im 64 Pixel hohen binären Bild. Alle 20 Klassen bleiben getrennt. Lernmenge Saat 0–5, Prüfung 100–105, alle Alter, keine Farbe, keine Größenangabe. Die absoluten Höhen sind normiert. Frontal am schwächsten ist die Mango mit 10/18, seitlich die Steineiche mit 11/18. Der Versuch erkennt die eigenen Baupläne wieder. Er ist kein Nachweis menschlicher Erkennung. Die erste Messung hatte ebenfalls 326 und 336 Treffer. Danach habe ich den zu breiten Zypressengipfel und die Wedelbiegung korrigiert und dieselben Prüfsaaten nochmals ausgewertet. [Einzelwerte](werte.json)
+Jeder Prüfbaum wird dem nächstgelegenen der 20 Profile nach dem Mittel der 32 absoluten Radiusdifferenzen zugeordnet. Gleichstand geht an den ersten Eintrag. **9/48 (18,75 %) gegenüber 5 %** bei Gleichverteilung. Einschließlich der kleineren Stichproben mit geschätztem Vergleichsprofil sind es 13/58 (22,4 %). Die frühere Zahl von 326/360 maß die Wiedererkennung eigener Modellvarianten. Ich habe sie ebenso wie die 336 seitlichen Treffer, 2.134.416 Dreiecke und 29.750.344 Byte am alten Stand reproduziert. Das rechtfertigt keine Aussage über echte Bäume. Der Einwand aus [#8](https://github.com/fuxinger/Albumist-Research/pull/8#issuecomment-8304751514) trifft zu.
 
-**Fotoprüfung** – Keine geeignete Sammlung mit je zehn unabhängigen, belegten Seitenansichten gefunden. [CurioTreeData](https://huggingface.co/datasets/BreadboardLabs/CurioTreeData) nennt CC BY-NC, [BAMspecies](https://www.dlr.de/en/eoc/about-us/remote-sensing-technology-institute/photogrammetry-and-image-analysis/public-datasets/bamspecies) liefert keine passende Serie von seitlichen Ganzbäumen aller Arten. Keine fremden Fotos oder Messreihen übernommen. Die Fachwerte und Links in [baeume.json](baeume.json) sind Größenordnungen aus botanischen Artbeschreibungen und Gartenbau. Dichte, Licht, Farbwerte, Altersfaktoren, Profil und Jahresverlauf sind Schätzungen. Offene Äste im Winter und sommerliche Kronenhüllen bilden einzelne Blätter und Lichtlücken nur näherungsweise ab.
+## Was gemessen wurde
 
-**Wechsel** – Symmetrischer maximaler euklidischer Abstand der binären Ränder einschließlich Lücken bei gleicher Projektionshöhe. Von je 720 Paaren liegen 0, 96 und 302 innerhalb eines Pixels. Einzelne Äste fallen weg, die Fernkrone hat nur fünf Seiten, die letzte Maske kennt nur die Vorderansicht. Die Überblendung mischt die Deckung stetig, sie behebt die Abstände nicht. Ein unsichtbarer Wechsel im Film ist nicht belegt. Für die nächste Fassung wären identische Außenäste in benachbarten Stufen und mehrere Maskenrichtungen besonders wichtig.
+126 manuell abgelesene Fotoansichten, davon 124 im offenen Stand einschließlich Straße, Park und Plantage. Wald ist separat erfasst, mit je einem Beleg für Fichte und Tanne. Dort bleiben alle Profile geschätzt. Pro Bild ein ausgewählter Baum. Sichtbar gleiche Motive wurden ausgesondert. Aufnahmeort, Saison und Blickwinkel sind ungleich verteilt. Artangaben stammen aus Bildbeschreibung oder Commons-Kategorie, einzelne Zuordnungen und der Stand sind unsicher. Verdeckte Randbereiche, die Bodenlinie und der Übergang zu Einzelästen sind teils nur näherungsweise ablesbar. Eine sichere Identifikation aller Individuen ist ohne Inventarnummern nicht möglich.
 
-**Budget** – Eine Jahreszeit, sämtliche 360 Modellvarianten in vier Stufen mit 28.150.344 Byte plus 50.000 × 32 Byte. Tatsächlich erzeugte NumPy-Felder, keine Schätzung des Prozessspeichers. 100 nah, 1.000 mittel, 20.000 fern, 28.900 Masken. Beschränkt auf diese Verteilung ohne gleichzeitig gezeichnete Übergänge. Keine Zusage für zusätzliche Puffer, andere Verteilungen oder Bildrate auf dem iPhone. Die [Bedienung](ANLEITUNG.md) erklärt Export, Anschluss und Nachprüfung.
+Bei 200 Einheiten Bildbreite habe ich Wipfel, Kronenunterkante und Boden sowie zehn Breiten an den Mitten gleich hoher Kronenstreifen mit einem Hilfsraster geschätzt. Die 32 Stützwerte sind interpoliert. Die Fotospanne beschreibt die Streuung der Lernbäume, keine Messgenauigkeit. Das Bild ist eine Projektion. Ein schlanker Baum nahe der Kamera kann breit erscheinen. Die Aufteilung wurde bei der Erweiterung der Stichprobe je Gruppe mit demselben Startwert neu erzeugt. Zwischenstände wurden eingesehen. Die Prüfung ist explorativ.
+
+Die Nachweise führen zu den jeweiligen Commons-Dateiseiten mit Urheber und Lizenz. Nur CC BY, CC0 und gemeinfreie Bilder wurden herangezogen. Keine Bilder übernommen. Beim [deutschen Laserdatensatz](https://doi.org/10.1594/PANGAEA.942856) schließt CC BY-SA die Verwendung in dieser Auswahl aus. Die Datenpakete aus [Spanien](https://zenodo.org/records/6962717), [Tallo](https://zenodo.org/records/6637599) und dem [US-Stadtbaumarchiv](https://www.fs.usda.gov/rds/archive/catalog/RDS-2016-0005) ließen sich hier nicht als auswertbare Reihen abrufen.
+
+## Zeichnen
+
+Der lokale Test vergleicht den Baumstrahl der Originalfassung mit dem geänderten Zeichner. Für Nummer 0 stimmten Treffer, Tiefe, Normale, Kennung und Laubtiefe bei sieben Formen mit und ohne Nahlaub byteweise überein. Das sind 129.024 Strahlenpaare. Die ersten fünf Formen ändern sich mit passender Artnummer. Palmen behalten ihre Wedel.
+
+Bei der ersten Implementierung waren es rund 7 % Mehrzeit. Nach dem Wegfall doppelter Formberechnung und der Begrenzung auf den Kronenbereich ergab die Schlussmessung ohne Nummer 108,01 → 103,56 ms (−4,12 %), mit Nummer 76,40 → 76,69 ms (+0,38 %). Jeweils Median von elf abwechselnden Durchgängen nach einem Aufwärmpaar, 184.320 Strahlen pro Durchgang. Die absolute Dauer schwankt. Die 5-%-Grenze hielt in dieser lokalen Stichprobe. Kein Nachweis für ganze Filmbilder, gemischte Waldbestände oder die Leistung auf dem iPhone. Wegen der dünnen Waldstichprobe empfehle ich zunächst einen Sichtvergleich mit ausdrücklich zugeordneten Einzelbäumen.

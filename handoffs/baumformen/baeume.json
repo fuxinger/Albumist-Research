@@ -1,6 +1,5 @@
 {
-  "legende": "Fachwert = Höhe × Breite aus Gartenbauprofilen, keine übernommenen Einzelmessungen. Ein Fuß entspricht 0,3048 m. Sämtliche Modellparameter geschätzt, auch bei gerundeter Entsprechung. Artquelle je Zeile ist Orientierung für Wuchs und Größenordnung, kein Messbeleg für Farbe, Dichte oder Profil. Form ist eine technische Nummer des Zeichners. Höhe und Breite in m für ausgewachsene Exemplare, Ansatz in Prozent der Höhe, Dichte und sichtbarer Himmel in Prozent, getrennte Näherungen. Profil von unten nach oben in Neunteln des Halbmessers (9 = voller Radius), bei Palmen stattdessen Wedel. Sommerfarben sRGB hex.",
-  "spannen": "Geschätzt um die Nennwerte: Ansatz ±2 Prozentpunkte, Dichte und Himmel ±5 Punkte, Radius ±8 % je Richtung, Farbkanäle ±10 %. Lebensalter jung/reif/alt mit Höhenfaktoren 0,52/1/1,08 und Breitenfaktoren 0,44/1/1,18. Nordhalbkugel, grobe Monatsstufen. Gold und Kupfer im Herbst, unbelaubt im Winter. Immergrün mit schwacher Schwankung.",
+  "hinweis": "Eigene Schätzungen aus der ersten Fassung. Fachwert als Orientierung. Höhe und Breite in m, Ansatz in Prozent, gleichmäßige Profilstützen von unten nach oben in Neunteln des Radius. Keine Fremdmessreihen.",
   "arten": [
     {
       "name": "Zypresse",
@@ -17,13 +16,8 @@
         1.8
       ],
       "ansatz": 9,
-      "dichte": 97,
-      "himmel": 12,
-      "blatt": "31523c",
-      "unten": "657956",
-      "rinde": "71553d",
       "profil": "6899998651",
-      "laub": "immer"
+      "nummer": 12
     },
     {
       "name": "Pinie",
@@ -40,13 +34,8 @@
         12
       ],
       "ansatz": 65,
-      "dichte": 86,
-      "himmel": 19,
-      "blatt": "416039",
-      "unten": "768250",
-      "rinde": "8a4c34",
       "profil": "6599998752",
-      "laub": "immer"
+      "nummer": 13
     },
     {
       "name": "Waldkiefer",
@@ -63,13 +52,8 @@
         12
       ],
       "ansatz": 48,
-      "dichte": 69,
-      "himmel": 37,
-      "blatt": "405943",
-      "unten": "889074",
-      "rinde": "a06643",
       "profil": "3679687852",
-      "laub": "immer"
+      "nummer": 3
     },
     {
       "name": "Fichte",
@@ -86,13 +70,8 @@
         9
       ],
       "ansatz": 8,
-      "dichte": 94,
-      "himmel": 9,
-      "blatt": "25483b",
-      "unten": "547161",
-      "rinde": "654735",
       "profil": "9987754321",
-      "laub": "immer"
+      "nummer": 2
     },
     {
       "name": "Tanne",
@@ -109,13 +88,8 @@
         8
       ],
       "ansatz": 13,
-      "dichte": 92,
-      "himmel": 11,
-      "blatt": "254f40",
-      "unten": "8b9b8d",
-      "rinde": "726b5f",
       "profil": "8998776543",
-      "laub": "immer"
+      "nummer": 14
     },
     {
       "name": "Lärche",
@@ -132,13 +106,8 @@
         9
       ],
       "ansatz": 21,
-      "dichte": 60,
-      "himmel": 39,
-      "blatt": "719c42",
-      "unten": "9eb763",
-      "rinde": "795e47",
       "profil": "7986745421",
-      "laub": "gold"
+      "nummer": 1
     },
     {
       "name": "Zeder",
@@ -155,13 +124,8 @@
         15
       ],
       "ansatz": 30,
-      "dichte": 77,
-      "himmel": 25,
-      "blatt": "38554c",
-      "unten": "6b826e",
-      "rinde": "685341",
       "profil": "8695894795",
-      "laub": "immer"
+      "nummer": 15
     },
     {
       "name": "Eiche",
@@ -178,13 +142,8 @@
         21
       ],
       "ansatz": 26,
-      "dichte": 84,
-      "himmel": 19,
-      "blatt": "49722a",
-      "unten": "859456",
-      "rinde": "604c3e",
       "profil": "5789999874",
-      "laub": "kupfer"
+      "nummer": 5
     },
     {
       "name": "Steineiche",
@@ -201,13 +160,8 @@
         16
       ],
       "ansatz": 19,
-      "dichte": 95,
-      "himmel": 8,
-      "blatt": "364f32",
-      "unten": "879377",
-      "rinde": "544a43",
       "profil": "5899999863",
-      "laub": "immer"
+      "nummer": 16
     },
     {
       "name": "Korkeiche",
@@ -224,13 +178,8 @@
         30
       ],
       "ansatz": 37,
-      "dichte": 73,
-      "himmel": 32,
-      "blatt": "49613a",
-      "unten": "949e80",
-      "rinde": "625246",
       "profil": "3689799852",
-      "laub": "immer"
+      "nummer": 17
     },
     {
       "name": "Buche",
@@ -247,13 +196,8 @@
         15
       ],
       "ansatz": 13,
-      "dichte": 95,
-      "himmel": 7,
-      "blatt": "54802c",
-      "unten": "91a860",
-      "rinde": "938b80",
       "profil": "5789998752",
-      "laub": "kupfer"
+      "nummer": 4
     },
     {
       "name": "Birke",
@@ -270,13 +214,8 @@
         8
       ],
       "ansatz": 27,
-      "dichte": 58,
-      "himmel": 47,
-      "blatt": "72953e",
-      "unten": "a3b971",
-      "rinde": "dcd9cd",
       "profil": "4789987642",
-      "laub": "gold"
+      "nummer": 18
     },
     {
       "name": "Platane",
@@ -293,13 +232,8 @@
         23
       ],
       "ansatz": 32,
-      "dichte": 80,
-      "himmel": 20,
-      "blatt": "527339",
-      "unten": "94a660",
-      "rinde": "b0a782",
       "profil": "5788999763",
-      "laub": "kupfer"
+      "nummer": 19
     },
     {
       "name": "Linde",
@@ -316,13 +250,8 @@
         15
       ],
       "ansatz": 18,
-      "dichte": 92,
-      "himmel": 12,
-      "blatt": "648a2e",
-      "unten": "a2ae61",
-      "rinde": "6e604f",
       "profil": "6899987531",
-      "laub": "gold"
+      "nummer": 20
     },
     {
       "name": "Pappel",
@@ -339,13 +268,8 @@
         3.7
       ],
       "ansatz": 14,
-      "dichte": 84,
-      "himmel": 18,
-      "blatt": "597631",
-      "unten": "83985f",
-      "rinde": "777264",
       "profil": "5789998753",
-      "laub": "gold"
+      "nummer": 21
     },
     {
       "name": "Olive",
@@ -362,13 +286,8 @@
         8
       ],
       "ansatz": 22,
-      "dichte": 70,
-      "himmel": 35,
-      "blatt": "687952",
-      "unten": "a2ae94",
-      "rinde": "806e57",
       "profil": "5799898742",
-      "laub": "immer"
+      "nummer": 22
     },
     {
       "name": "Dattelpalme",
@@ -385,13 +304,8 @@
         9
       ],
       "ansatz": 66,
-      "dichte": 64,
-      "himmel": 42,
-      "blatt": "557864",
-      "unten": "89a386",
-      "rinde": "866442",
       "profil": "1247998641",
-      "laub": "immer"
+      "nummer": 23
     },
     {
       "name": "Kokospalme",
@@ -408,13 +322,8 @@
         8
       ],
       "ansatz": 74,
-      "dichte": 52,
-      "himmel": 54,
-      "blatt": "458135",
-      "unten": "78a758",
-      "rinde": "827766",
       "profil": "1247998641",
-      "laub": "immer"
+      "nummer": 24
     },
     {
       "name": "Eukalyptus",
@@ -431,13 +340,8 @@
         9
       ],
       "ansatz": 44,
-      "dichte": 58,
-      "himmel": 43,
-      "blatt": "54796e",
-      "unten": "8da497",
-      "rinde": "c5b9a2",
       "profil": "4679878742",
-      "laub": "immer"
+      "nummer": 25
     },
     {
       "name": "Mangobaum",
@@ -454,13 +358,8 @@
         15
       ],
       "ansatz": 16,
-      "dichte": 93,
-      "himmel": 9,
-      "blatt": "305a30",
-      "unten": "648048",
-      "rinde": "655143",
       "profil": "5789999863",
-      "laub": "immer"
+      "nummer": 26
     }
   ]
 }
