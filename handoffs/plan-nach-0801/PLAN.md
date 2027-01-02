@@ -1,4 +1,8 @@
-# Nach dem 8. Januar · Teil 48
+# Teil 48 · Neufassung in Arbeit
+
+**Geänderte Grundlage vom 2. Januar 2027.** Für diese Planung nehmen wir an, Kaggle bis zur Veröffentlichung für Albumist verwenden zu dürfen. Der bisherige Hinweis zu den Standardbedingungen bleibt als Vertragsbefund bestehen. Es gibt keinen Zieltermin. Kleine Ausgaben werden als Optionen geprüft. Keine Freigabe für Betrieb oder Kosten.
+
+## Bisherige Fassung aus #292 zum Abgleich
 
 **Kaggle erlaubt den Dienst nach seinen Standardbedingungen nur für persönliche, nicht gewerbliche Zwecke.** Damit fällt Kaggle auch als Lager für die verkaufte App aus [K1, K6]. Wir müssen die Originale anderswo sichern und bei jeder Datei klären, was wir verwenden dürfen. Wenn das offenbleibt, bauen wir sie aus erlaubten Quellen neu auf.
 
