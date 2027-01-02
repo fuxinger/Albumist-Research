@@ -1,0 +1,1046 @@
+{
+  "stand": "2027-01-02",
+  "anzahl": 32,
+  "auswahl": "Analysierte Schnitte aus acht direkt abrufbaren Filmdateien. Bewusste Auswahl einschließlich Gegenbeispielen. Keine repräsentative Stichprobe und keine Aussage, dass alle Einstellungen mit einer Drohne gefilmt wurden. Insbesondere belegt die Preisquelle zu den Reisfeldern die Luftaufnahme, das Fluggerät bleibt offen. Beim Apple-Beitrag zeigt das Archiv eine ISS-Sequenz. Keine Medien übernommen.",
+  "auszeichnung": {
+    "film": "Ahbeegyd · An aerial view of a 10,000 hectares of rice farm",
+    "preis": "Wiki Loves Africa 2025, International Clip Video Prize",
+    "quelle": "https://diff.wikimedia.org/2026/01/30/farm-to-plate-celebrating-the-international-prize-winners-of-wiki-loves-africa-2025/"
+  },
+  "lesen": "Zeit relativ zum Direktlink url, Sekunden ab null, Ende exklusiv. Dateihash über die untersuchte Fassung. Bildtempo ist der Median der Beträge in Quellbildbreiten pro Sekunde, inklusive Vertikalanteil. Keinesfalls Meter pro Sekunde. Horizont von oben zwischen 0 und 1 in der zeitlichen Mitte, teils ersatzweise eine beschriebene Fernkante. Neigung von 0° im Lot bis 90° waagerecht, darüber aufwärts. Sonnenhöhe über dem Horizont. null bedeutet keine sichtbare Fernlinie, nicht bestimmbarer Sonnenwinkel bzw. kein P90 in Reihe B. Visuelle Schätzungen ohne Telemetrie, typischer Ablesespielraum der Kante einige Hundertstel, Winkel mitunter um mehr als 10° unsicher.",
+  "methoden": {
+    "C": "ADC-Beitrag mit 1920 × 1072 bei 24 Bildern/s. Schnittgrenzen verglichen. 320 × 180, Lucas-Kanade im Abstand von drei Bildern, Rücklauffehler <1 px. Median der Mediane bzw. 90. Perzentile. Horizont, Dunst und Licht geschätzt. Grobe Neigung gegen Nadir unter Annahme eines vertikalen Bildwinkels um 55° und einer Erdrandrichtung um 70° vom Nadir bei der im Archiv genannten ISS-Höhe. Kein Objektiv- oder Telemetriewert.",
+    "A": {
+      "material": "Drei öffentliche Showreels der jeweiligen Produzenten in 1280 × 720, keine Preiszuschreibung. Die gemessenen Sekunden bezeichnen den Schnitt im jeweiligen Reel und keine ungeschnittene Flugdauer. OV und Svanur verwenden insbesondere sehr kurze Montageakzente.",
+      "zeiten": "Mit ffprobe best_effort_timestamp_time ausgelesen, Bildnummern ab null, Ende exklusiv. OV und Flying Camera Company laufen mit 30000/1001 Bildern je Sekunde. Svanur hat zwei längere Bildintervalle, daher einzelne Zeitstempel statt nominaler Rate. Schnitte mit Bilddifferenzen eingegrenzt und die Ansichten beiderseits verglichen.",
+      "bewegung": "OpenCV, Mitschnitt in Originalreihenfolge, INTER_AREA auf 320 × 180, Graustufen. Ab dem ersten Bild einer Einstellung jedes dritte gegen das drei Bilder spätere innerhalb derselben Einstellung. Je Messpaar bis zu 350 Shi-Tomasi-Ecken (qualityLevel 0,008, Mindestabstand 6 px, Block 5 px), Lucas-Kanade-Pyramide (19 × 19, maxLevel 2). Beide Richtungen gültig, Rückkehrfehler < 1 px, mindestens 5 überlebende Merkmale. Euklidischer Weg je Merkmal geteilt durch 320 und die tatsächliche Zeitdifferenz. Je Paar Median und 90. Perzentil, je Einstellung jeweils der Median dieser Paarwerte. Das ist Bildbewegung, einschließlich Motivbewegung, Montageeffekten und ggf. Stabilisierung. Texturlose Flächen sind unterrepräsentiert.",
+      "sicht": "Horizont als wirksame Grenze zum Himmel bzw. zur Ferne in der zeitlichen Mitte, bei verdeckter Fernlinie ist der Ersatz ausdrücklich benannt. Für Flying Camera Company wurden die schwarzen Ränder beim Ablesen der Höhe ausgeklammert. Neigung von 0° senkrecht abwärts über 90° waagerecht bis >90° aufwärts. Die Winkel sind visuelle Größenordnungen ohne bekannte Brennweite, keine aus Gebirgskämmen berechnete Kamerapose. Auch Sonnenhöhen sind grobe visuelle Schätzungen, kein Nachweis eines Aufnahmezeitpunkts."
+    },
+    "B": {
+      "material": "Ahbeegyd in der 480p-VP9-Fassung und drei Kurzfilme der DJI-Produktseite, darunter eine Hochformatfassung. Aufnahmeformat und nachträglicher Beschnitt offen. Die Bergspiegelung kommt nur einmal vor.",
+      "zeiten": "Alle Bilder dekodiert. Schnitt über mittlere absolute Helligkeitsdifferenz und Sichtvergleich davor und danach. Zeitstempel im gewählten Bereich gegen Bildnummer / 50 (Reisfelder) bzw. / 25 (DJI) geprüft. Das Wiederholungsbild am Schluss des Querfilms mit der Bucht ist ausgeschlossen.",
+      "bewegung": "OpenCV. Graustufen nach INTER_AREA auf Breite 320, proportionale Höhe gerundet. Jedes Bild gegen das drei Bilder spätere innerhalb derselben Einstellung, überlappende Paare. Bis 240 Shi-Tomasi-Ecken (Qualität 0,006, Abstand 6 px, Block 5 px). Lucas-Kanade 17 × 17, maxLevel 3, Hin- und Rücklauf erfolgreich, Rückkehrfehler < 1 px, mindestens sechs Treffer. Median der euklidischen Wege pro Paar × Bildrate / (3 × 320), dann Median je Einstellung. Wie bei A beeinflussen bewegte Motive, Kontrast und der Bildausschnitt die Messung. Die beiden Verfahren unterscheiden sich in der Abtastung. Kleine Werte nahe null sind besonders unsicher."
+    }
+  },
+  "nicht_angesehen_ohne_messwerte": [
+    {
+      "titel": "Apple TV Aerial · Dubai",
+      "url": "https://sylvan.apple.com/Videos/comp_DB_D011_C010_PSNK_DENOISE_v19_SDR_PS_20180914_SDR_2K_AVC.mov",
+      "grund": "HTTP 503 beim Abruf der MOV-Datei."
+    },
+    {
+      "titel": "Apple TV Aerial · London",
+      "url": "https://sylvan.apple.com/Videos/comp_L004_C011_PS_v01_SDR_PS_20180925_SDR_2K_AVC.mov",
+      "grund": "HTTP 503 beim Abruf der MOV-Datei."
+    },
+    {
+      "titel": "Apple TV Aerial · Liwa",
+      "url": "https://sylvan.apple.com/Videos/comp_LW_L001_C003__PSNK_DENOISE_v04_SDR_PS_FINAL_20180803_SDR_2K_AVC.mov",
+      "grund": "HTTP 503 beim Abruf der MOV-Datei."
+    },
+    {
+      "titel": "Simply Iceland",
+      "url": "https://www.airvuz.com/video/Simply-Iceland?id=60ff399a18c8190fd527d0e7",
+      "grund": "Videostream bei AirVuz hier nicht abrufbar (HTTP 403)."
+    },
+    {
+      "titel": "Why I travel the world with a drone",
+      "url": "https://www.airvuz.com/video/why-i-travel-the-world-with-a-drone---a-cinematic-short-film?id=66294641eed6a40008da7734",
+      "grund": "Videostream bei AirVuz hier nicht abrufbar (HTTP 403)."
+    }
+  ],
+  "einstellungen": [
+    {
+      "film": "OV Production · Edinburgh (Header EDI)",
+      "url": "https://ovproduction.com/wp-content/uploads/Header-EDI-web.mp4",
+      "filmseite": "https://ovproduction.com/",
+      "sha256_film": "61ea68c2d3d78f9e6d63d5744ae975af7bca938bdcb014a6a44969abefc4a993",
+      "von_s": 0.0,
+      "bis_s": 1.001,
+      "dauer_s": 1.001,
+      "frames_ab_bis_exklusiv": [
+        0,
+        30
+      ],
+      "bewegung": "Seitlich am hellen Turm vorbei. Näheres Mauerwerk wandert nach rechts, der Hintergrund bleibt länger stehen.",
+      "horizont_von_oben": 0.11,
+      "horizontbezug": "Blasse Hügelkante hinter dem Häusermeer, am rechten Rand kaum erkennbar.",
+      "neigung_grad": 74,
+      "bildbreiten_s": 0.0589,
+      "p90_bildbreiten_s": 0.1116,
+      "messpaare": 9,
+      "sonne_hoehe_grad": 10,
+      "lichtrichtung": "Tiefes warmes Licht von der Kameraseite auf der Turmfront.",
+      "dunst": "Blaue Ferne, deutlicher Kontrastverlust.",
+      "einordnung": "Die hohe Turmspitze bleibt unter der blassen Fernkante. Eine Ortsmarke kann sich auch gegen die Stadt abheben.",
+      "methode": "A",
+      "aufloesung": [
+        1280,
+        720
+      ],
+      "nr": 1,
+      "schaetzung": "Schätzung von Bewegungsart, Fernlinie, Neigung, Sonnenhöhe, Lichtrichtung und Dunst. Bildtempo aus Merkmalsverfolgung."
+    },
+    {
+      "film": "OV Production · Edinburgh (Header EDI)",
+      "url": "https://ovproduction.com/wp-content/uploads/Header-EDI-web.mp4",
+      "filmseite": "https://ovproduction.com/",
+      "sha256_film": "61ea68c2d3d78f9e6d63d5744ae975af7bca938bdcb014a6a44969abefc4a993",
+      "von_s": 1.001,
+      "bis_s": 2.002,
+      "dauer_s": 1.001,
+      "frames_ab_bis_exklusiv": [
+        30,
+        60
+      ],
+      "bewegung": "Über der Straßenachse vorwärts. Die Figur rechts driftet auswärts, die ferne Spitze bleibt am Fluchtpunkt.",
+      "horizont_von_oben": 0.47,
+      "horizontbezug": "Helle Lücke rechts zwischen Spitze und Statue. Die Dächer verdecken die übrige Ferne.",
+      "neigung_grad": 89,
+      "bildbreiten_s": 0.0187,
+      "p90_bildbreiten_s": 0.065,
+      "messpaare": 9,
+      "sonne_hoehe_grad": 3,
+      "lichtrichtung": "Gegenlicht längs der Straße, Sonne hinter dem Horizont oder durch Schleier verdeckt.",
+      "dunst": "Rosa Dunst über der Stadt.",
+      "einordnung": "Der nahe Dachrand und der entfernte Turm lassen die geringe mittlere Bewegung lesbar werden.",
+      "methode": "A",
+      "aufloesung": [
+        1280,
+        720
+      ],
+      "nr": 2,
+      "schaetzung": "Schätzung von Bewegungsart, Fernlinie, Neigung, Sonnenhöhe, Lichtrichtung und Dunst. Bildtempo aus Merkmalsverfolgung."
+    },
+    {
+      "film": "OV Production · Edinburgh (Header EDI)",
+      "url": "https://ovproduction.com/wp-content/uploads/Header-EDI-web.mp4",
+      "filmseite": "https://ovproduction.com/",
+      "sha256_film": "61ea68c2d3d78f9e6d63d5744ae975af7bca938bdcb014a6a44969abefc4a993",
+      "von_s": 5.005,
+      "bis_s": 6.006,
+      "dauer_s": 1.001,
+      "frames_ab_bis_exklusiv": [
+        150,
+        180
+      ],
+      "bewegung": "Aufstieg dicht am durchbrochenen Steinbogen. Die Streben ziehen nach unten und geben den Blick auf die Stadt frei.",
+      "horizont_von_oben": 0.27,
+      "horizontbezug": "Ferne Stadtkante nur durch einen Bogen und links davon sichtbar.",
+      "neigung_grad": 82,
+      "bildbreiten_s": 0.137,
+      "p90_bildbreiten_s": 0.1439,
+      "messpaare": 9,
+      "sonne_hoehe_grad": 10,
+      "lichtrichtung": "Streiflicht von links, die schmalen Kanten leuchten.",
+      "dunst": "Leichter Schleier hinter dem Mauerwerk.",
+      "einordnung": "Kurzer Akzent. Die fast rein vertikale Bewegung ist in Bildbreiten gemessen.",
+      "methode": "A",
+      "aufloesung": [
+        1280,
+        720
+      ],
+      "nr": 3,
+      "schaetzung": "Schätzung von Bewegungsart, Fernlinie, Neigung, Sonnenhöhe, Lichtrichtung und Dunst. Bildtempo aus Merkmalsverfolgung."
+    },
+    {
+      "film": "OV Production · Edinburgh (Header EDI)",
+      "url": "https://ovproduction.com/wp-content/uploads/Header-EDI-web.mp4",
+      "filmseite": "https://ovproduction.com/",
+      "sha256_film": "61ea68c2d3d78f9e6d63d5744ae975af7bca938bdcb014a6a44969abefc4a993",
+      "von_s": 6.006,
+      "bis_s": 7.007,
+      "dauer_s": 1.001,
+      "frames_ab_bis_exklusiv": [
+        180,
+        210
+      ],
+      "bewegung": "Ein dunkler Spitzhelm zieht nach links vor dem helleren Uhrturm. Die beiden Türme rücken im Bild zusammen.",
+      "horizont_von_oben": 0.54,
+      "horizontbezug": "Helle Fernkante rechts der Türme, durch Gegenlicht unscharf.",
+      "neigung_grad": 91,
+      "bildbreiten_s": 0.0346,
+      "p90_bildbreiten_s": 0.037,
+      "messpaare": 9,
+      "sonne_hoehe_grad": 5,
+      "lichtrichtung": "Direktes Gegenlicht hinter den Türmen.",
+      "dunst": "Ausgeprägter goldener Schleier, hinten gehen Konturen verloren.",
+      "einordnung": "Die Türme werden zu Silhouetten. Die Richtung der Sonne ist klarer erkennbar als ihre Höhe.",
+      "methode": "A",
+      "aufloesung": [
+        1280,
+        720
+      ],
+      "nr": 4,
+      "schaetzung": "Schätzung von Bewegungsart, Fernlinie, Neigung, Sonnenhöhe, Lichtrichtung und Dunst. Bildtempo aus Merkmalsverfolgung."
+    },
+    {
+      "film": "OV Production · Edinburgh (Header EDI)",
+      "url": "https://ovproduction.com/wp-content/uploads/Header-EDI-web.mp4",
+      "filmseite": "https://ovproduction.com/",
+      "sha256_film": "61ea68c2d3d78f9e6d63d5744ae975af7bca938bdcb014a6a44969abefc4a993",
+      "von_s": 7.007,
+      "bis_s": 7.974633,
+      "dauer_s": 0.967633,
+      "frames_ab_bis_exklusiv": [
+        210,
+        239
+      ],
+      "bewegung": "Vorwärts über Gras und Weg auf die Säulen zu. Die Bodentextur läuft unten hinaus, die Stadt bleibt fast stehen.",
+      "horizont_von_oben": 0.41,
+      "horizontbezug": "Flache Stadt- und Hügelkante rechts der Säulen.",
+      "neigung_grad": 86,
+      "bildbreiten_s": 0.0452,
+      "p90_bildbreiten_s": 0.1223,
+      "messpaare": 9,
+      "sonne_hoehe_grad": 12,
+      "lichtrichtung": "Flaches Licht schräg von rechts hinten, lange Schatten nach links ins Gelände.",
+      "dunst": "Leichter bläulicher Schleier über der fernen Bebauung.",
+      "einordnung": "Die Geschwindigkeit der vorderen Wiese liegt deutlich über dem Median.",
+      "methode": "A",
+      "aufloesung": [
+        1280,
+        720
+      ],
+      "nr": 5,
+      "schaetzung": "Schätzung von Bewegungsart, Fernlinie, Neigung, Sonnenhöhe, Lichtrichtung und Dunst. Bildtempo aus Merkmalsverfolgung."
+    },
+    {
+      "film": "OV Production · Edinburgh (Header EDI)",
+      "url": "https://ovproduction.com/wp-content/uploads/Header-EDI-web.mp4",
+      "filmseite": "https://ovproduction.com/",
+      "sha256_film": "61ea68c2d3d78f9e6d63d5744ae975af7bca938bdcb014a6a44969abefc4a993",
+      "von_s": 10.977633,
+      "bis_s": 11.978633,
+      "dauer_s": 1.001,
+      "frames_ab_bis_exklusiv": [
+        329,
+        359
+      ],
+      "bewegung": "Kurze Bogenfahrt um eine goldene Figur. Die Figur bleibt im mittleren Bereich, die helle Ferne wandert nach rechts.",
+      "horizont_von_oben": 0.35,
+      "horizontbezug": "Weite, nahezu ebene Stadtkante hinter der Figur.",
+      "neigung_grad": 82,
+      "bildbreiten_s": 0.16,
+      "p90_bildbreiten_s": 0.3116,
+      "messpaare": 9,
+      "sonne_hoehe_grad": 3,
+      "lichtrichtung": "Sonne links im Bild knapp über dem Horizont.",
+      "dunst": "Schwacher rosa Dunst in der Lichtbahn.",
+      "einordnung": "Die Figur hält den Blick trotz der schnellen Hintergrundbewegung. Eine Sekunde als Schnittakzent, keine Vorgabe für einen ganzen Halt.",
+      "methode": "A",
+      "aufloesung": [
+        1280,
+        720
+      ],
+      "nr": 6,
+      "schaetzung": "Schätzung von Bewegungsart, Fernlinie, Neigung, Sonnenhöhe, Lichtrichtung und Dunst. Bildtempo aus Merkmalsverfolgung."
+    },
+    {
+      "film": "SvanurFPV · Showreel",
+      "url": "https://www.svanurfpv.com/media/showreel-reel-720.mp4",
+      "filmseite": "https://www.svanurfpv.com/",
+      "sha256_film": "dceeea17358c4a8d6635e8118e43e7153653bded2e2486df11d190b043263a84",
+      "von_s": 2.4,
+      "bis_s": 4.8,
+      "dauer_s": 2.4,
+      "frames_ab_bis_exklusiv": [
+        60,
+        120
+      ],
+      "bewegung": "Über dem Wasser gleitet die Ansicht seitwärts. Das Eis am rechten Rand wandert schneller nach rechts als der Berg.",
+      "horizont_von_oben": 0.49,
+      "horizontbezug": "Uferlinie, nicht der astronomische Horizont. Die Bergspitzen reichen bis etwa 0,2.",
+      "neigung_grad": 88,
+      "bildbreiten_s": 0.0122,
+      "p90_bildbreiten_s": 0.0336,
+      "messpaare": 19,
+      "sonne_hoehe_grad": null,
+      "lichtrichtung": "Links heller, die Sonne ist in den Wolken nicht lokalisierbar.",
+      "dunst": "Waagerechtes Wolkenband vor dem Hang, Spiegelung im Wasser.",
+      "einordnung": "Auch ein geringer Median wirkt durch den Wechsel zwischen Eisschollen und Reflexen bewegt.",
+      "methode": "A",
+      "aufloesung": [
+        1280,
+        720
+      ],
+      "nr": 7,
+      "schaetzung": "Schätzung von Bewegungsart, Fernlinie, Neigung, Sonnenhöhe, Lichtrichtung und Dunst. Bildtempo aus Merkmalsverfolgung."
+    },
+    {
+      "film": "SvanurFPV · Showreel",
+      "url": "https://www.svanurfpv.com/media/showreel-reel-720.mp4",
+      "filmseite": "https://www.svanurfpv.com/",
+      "sha256_film": "dceeea17358c4a8d6635e8118e43e7153653bded2e2486df11d190b043263a84",
+      "von_s": 7.8,
+      "bis_s": 9.64,
+      "dauer_s": 1.84,
+      "frames_ab_bis_exklusiv": [
+        195,
+        240
+      ],
+      "bewegung": "Schräg auf einen Eisbogen zu und durch die Öffnung. Ein Schiff bleibt im hellen Durchblick, die Eiskanten laufen auseinander.",
+      "horizont_von_oben": 0.32,
+      "horizontbezug": "Wasserlinie links vom Eis und in der Öffnung. Durch die Rollbewegung schräg.",
+      "neigung_grad": 79,
+      "bildbreiten_s": 0.1257,
+      "p90_bildbreiten_s": 0.2989,
+      "messpaare": 14,
+      "sonne_hoehe_grad": null,
+      "lichtrichtung": "Weiches Gegenlicht aus der Öffnung, Sonne unter Wolken nicht erkennbar.",
+      "dunst": "Schwacher grauer Schleier über dem Meer, nahes Eis kontrastreich.",
+      "einordnung": "Ein Durchflug mit sehr hoher Randbewegung. Für ein ruhiges Telefonbild nur das Prinzip des gerahmten Ziels übernehmen.",
+      "methode": "A",
+      "aufloesung": [
+        1280,
+        720
+      ],
+      "nr": 8,
+      "schaetzung": "Schätzung von Bewegungsart, Fernlinie, Neigung, Sonnenhöhe, Lichtrichtung und Dunst. Bildtempo aus Merkmalsverfolgung."
+    },
+    {
+      "film": "SvanurFPV · Showreel",
+      "url": "https://www.svanurfpv.com/media/showreel-reel-720.mp4",
+      "filmseite": "https://www.svanurfpv.com/",
+      "sha256_film": "dceeea17358c4a8d6635e8118e43e7153653bded2e2486df11d190b043263a84",
+      "von_s": 21.68,
+      "bis_s": 24.08,
+      "dauer_s": 2.4,
+      "frames_ab_bis_exklusiv": [
+        540,
+        600
+      ],
+      "bewegung": "Nahezu festes Panorama der beiden Wasserfälle mit sehr langsamer Drift nach links. Das fallende Wasser bewegt sich sichtbar.",
+      "horizont_von_oben": 0.23,
+      "horizontbezug": "Oberkante der Felswand, die Ferne ist verdeckt.",
+      "neigung_grad": 86,
+      "bildbreiten_s": 0.004,
+      "p90_bildbreiten_s": 0.0078,
+      "messpaare": 19,
+      "sonne_hoehe_grad": 28,
+      "lichtrichtung": "Seitliches Licht rechts auf Fels und Schnee, großer Teil der Wand im Schatten.",
+      "dunst": "Klare Konturen, örtliche Gischt am Fuß des Falls.",
+      "einordnung": "Gegenprobe für den Stillstandstest. Die geringe Kameradrift allein beschreibt das Motiv nicht.",
+      "methode": "A",
+      "aufloesung": [
+        1280,
+        720
+      ],
+      "nr": 9,
+      "schaetzung": "Schätzung von Bewegungsart, Fernlinie, Neigung, Sonnenhöhe, Lichtrichtung und Dunst. Bildtempo aus Merkmalsverfolgung."
+    },
+    {
+      "film": "SvanurFPV · Showreel",
+      "url": "https://www.svanurfpv.com/media/showreel-reel-720.mp4",
+      "filmseite": "https://www.svanurfpv.com/",
+      "sha256_film": "dceeea17358c4a8d6635e8118e43e7153653bded2e2486df11d190b043263a84",
+      "von_s": 26.48,
+      "bis_s": 28.88,
+      "dauer_s": 2.4,
+      "frames_ab_bis_exklusiv": [
+        660,
+        720
+      ],
+      "bewegung": "Seitliche Fahrt an einer hellen Bergschneide entlang. Der Pfad im Vordergrund gleitet nach rechts, dahinter bleibt die Ebene offen.",
+      "horizont_von_oben": 0.27,
+      "horizontbezug": "Ferne Ebene beidseits der Spitze. Die Spitze selbst liegt bei etwa 0,16.",
+      "neigung_grad": 77,
+      "bildbreiten_s": 0.0211,
+      "p90_bildbreiten_s": 0.0378,
+      "messpaare": 19,
+      "sonne_hoehe_grad": null,
+      "lichtrichtung": "Die rechte Flanke ist heller. Wolken und Gelände lassen keinen belastbaren Sonnenwinkel erkennen.",
+      "dunst": "Leichter blauer Dunst im Hintergrund, Wolken über der Ebene.",
+      "einordnung": "Ein seitlicher Versatz genügt, damit sich die beiden Grate trennen.",
+      "methode": "A",
+      "aufloesung": [
+        1280,
+        720
+      ],
+      "nr": 10,
+      "schaetzung": "Schätzung von Bewegungsart, Fernlinie, Neigung, Sonnenhöhe, Lichtrichtung und Dunst. Bildtempo aus Merkmalsverfolgung."
+    },
+    {
+      "film": "SvanurFPV · Showreel",
+      "url": "https://www.svanurfpv.com/media/showreel-reel-720.mp4",
+      "filmseite": "https://www.svanurfpv.com/",
+      "sha256_film": "dceeea17358c4a8d6635e8118e43e7153653bded2e2486df11d190b043263a84",
+      "von_s": 33.68,
+      "bis_s": 36.08,
+      "dauer_s": 2.4,
+      "frames_ab_bis_exklusiv": [
+        840,
+        900
+      ],
+      "bewegung": "Schnelle seitliche Freigabe. Der dunkle Hang links gleitet hinaus und legt die Inseln am Meer frei.",
+      "horizont_von_oben": 0.61,
+      "horizontbezug": "Freier Meereshorizont rechts, deutlich unter der Bildmitte.",
+      "neigung_grad": 95,
+      "bildbreiten_s": 0.1647,
+      "p90_bildbreiten_s": 0.1772,
+      "messpaare": 19,
+      "sonne_hoehe_grad": 22,
+      "lichtrichtung": "Helles Seitenlicht von rechts auf den fernen Berghängen, Vordergrund dunkel.",
+      "dunst": "Deutlicher blauer Dunst staffelt die Inseln hintereinander.",
+      "einordnung": "Die fast gleichmäßige Verschiebung von Nah- und Ferngrund wirkt eher wie ein Schwenk. Ein Flugweg lässt sich daraus nicht ableiten.",
+      "methode": "A",
+      "aufloesung": [
+        1280,
+        720
+      ],
+      "nr": 11,
+      "schaetzung": "Schätzung von Bewegungsart, Fernlinie, Neigung, Sonnenhöhe, Lichtrichtung und Dunst. Bildtempo aus Merkmalsverfolgung."
+    },
+    {
+      "film": "Flying Camera Company · Startseiten-Showreel",
+      "url": "https://video.wixstatic.com/video/035445_916c690057e4418492296af4c26fd1d6/720p/mp4/file.mp4",
+      "filmseite": "https://www.flyingcameracompany.com/",
+      "sha256_film": "294541eed4f8e0837c6e3c1f6929b9853dc0dccba464da799a1bf18426880153",
+      "von_s": 36.9369,
+      "bis_s": 40.607233,
+      "dauer_s": 3.670333,
+      "frames_ab_bis_exklusiv": [
+        1107,
+        1217
+      ],
+      "bewegung": "Seitwärts über den Hang. Eine Gruppe Reiter bleibt klein vor dem See. Das nahe Gras zieht nach rechts.",
+      "horizont_von_oben": 0.25,
+      "horizontbezug": "Nur die linke Kammlinie am Übergang zum Himmel, rechts verdeckt der Hang die Ferne.",
+      "neigung_grad": 82,
+      "bildbreiten_s": 0.0519,
+      "p90_bildbreiten_s": 0.0743,
+      "messpaare": 36,
+      "sonne_hoehe_grad": null,
+      "lichtrichtung": "Diffuse Helligkeit von links, die Sonne ist durch die Wolken nicht zu orten.",
+      "dunst": "Dunst und Wolken hinter dem See.",
+      "einordnung": "Die Abfolge aus Gras, Reitern, Wasser und Hang gibt dem seitlichen Flug seine Tiefe.",
+      "methode": "A",
+      "aufloesung": [
+        1280,
+        720
+      ],
+      "nr": 12,
+      "schaetzung": "Schätzung von Bewegungsart, Fernlinie, Neigung, Sonnenhöhe, Lichtrichtung und Dunst. Bildtempo aus Merkmalsverfolgung."
+    },
+    {
+      "film": "Flying Camera Company · Startseiten-Showreel",
+      "url": "https://video.wixstatic.com/video/035445_916c690057e4418492296af4c26fd1d6/720p/mp4/file.mp4",
+      "filmseite": "https://www.flyingcameracompany.com/",
+      "sha256_film": "294541eed4f8e0837c6e3c1f6929b9853dc0dccba464da799a1bf18426880153",
+      "von_s": 63.329933,
+      "bis_s": 74.8748,
+      "dauer_s": 11.544867,
+      "frames_ab_bis_exklusiv": [
+        1898,
+        2244
+      ],
+      "bewegung": "Langer Rückflug von einer Person vor einem Steinhaus. Erst werden Felswände, dann die Küste und zuletzt das Wasser am unteren Rand sichtbar.",
+      "horizont_von_oben": null,
+      "horizontbezug": "In der Mitte verdecken Felsen die Ferne. Erst im letzten Drittel erscheint Himmel, am Ende liegt die Klippenkante bei etwa 0,2.",
+      "neigung_grad": 81,
+      "bildbreiten_s": 0.0788,
+      "p90_bildbreiten_s": 0.1568,
+      "messpaare": 115,
+      "sonne_hoehe_grad": 45,
+      "lichtrichtung": "Kräftige Sonne von rechts oben, die linke Wand bleibt dunkel.",
+      "dunst": "Klare Luft und harte Schattengrenzen.",
+      "einordnung": "Der Ausschnitt erweitert sich über mehr als elf Sekunden. Das Haus bleibt als Bezug erhalten, nachdem die Person klein geworden ist.",
+      "methode": "A",
+      "aufloesung": [
+        1280,
+        720
+      ],
+      "nr": 13,
+      "schaetzung": "Schätzung von Bewegungsart, Fernlinie, Neigung, Sonnenhöhe, Lichtrichtung und Dunst. Bildtempo aus Merkmalsverfolgung."
+    },
+    {
+      "film": "Flying Camera Company · Startseiten-Showreel",
+      "url": "https://video.wixstatic.com/video/035445_916c690057e4418492296af4c26fd1d6/720p/mp4/file.mp4",
+      "filmseite": "https://www.flyingcameracompany.com/",
+      "sha256_film": "294541eed4f8e0837c6e3c1f6929b9853dc0dccba464da799a1bf18426880153",
+      "von_s": 74.8748,
+      "bis_s": 77.7777,
+      "dauer_s": 2.9029,
+      "frames_ab_bis_exklusiv": [
+        2244,
+        2331
+      ],
+      "bewegung": "Vorwärts und leicht seitwärts über Nadelbäumen. Eine helle Fahrspur mit einem dunklen Fahrzeug führt zwischen den Bäumen in Richtung der Höhen.",
+      "horizont_von_oben": 0.18,
+      "horizontbezug": "Entfernte Hangkante im oberen Fünftel, beidseits von Bäumen überschnitten.",
+      "neigung_grad": 78,
+      "bildbreiten_s": 0.0376,
+      "p90_bildbreiten_s": 0.0984,
+      "messpaare": 28,
+      "sonne_hoehe_grad": 12,
+      "lichtrichtung": "Warmes Gegenlicht links über der Baumgrenze.",
+      "dunst": "Heller Dunst im Tal, dunkle Bäume davor.",
+      "einordnung": "Der Weg führt das Auge. Der rechte Vordergrund bewegt sich rascher als das ferne Ziel.",
+      "methode": "A",
+      "aufloesung": [
+        1280,
+        720
+      ],
+      "nr": 14,
+      "schaetzung": "Schätzung von Bewegungsart, Fernlinie, Neigung, Sonnenhöhe, Lichtrichtung und Dunst. Bildtempo aus Merkmalsverfolgung."
+    },
+    {
+      "film": "Ahbeegyd · An aerial view of a 10,000 hectares of rice farm",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ed/An_aerial_view_of_a_10%2C000_hectares_of_rice_farm.webm/An_aerial_view_of_a_10%2C000_hectares_of_rice_farm.webm.480p.vp9.webm",
+      "filmseite": "https://commons.wikimedia.org/wiki/File:An_aerial_view_of_a_10,000_hectares_of_rice_farm.webm",
+      "sha256_film": "345a8fb8244da89df0b4836b9719688999a1690806ec6a377684506eb8b81713",
+      "aufloesung": [
+        854,
+        480
+      ],
+      "von_s": 0.0,
+      "bis_s": 6.56,
+      "dauer_s": 6.56,
+      "frames_ab_bis_exklusiv": [
+        0,
+        328
+      ],
+      "bewegung": "Quer über den Beeten. Wege drehen sich leicht, ein Schwarm kreuzt die obere Hälfte.",
+      "horizont_von_oben": 0.44,
+      "horizontbezug": "Übergang der Felder zum blauen Himmel.",
+      "neigung_grad": 87,
+      "bildbreiten_s": 0.0234,
+      "p90_bildbreiten_s": null,
+      "messpaare": 325,
+      "sonne_hoehe_grad": null,
+      "lichtrichtung": "Weiches Licht, links heller. Sonnenhöhe im Schleier offen.",
+      "dunst": "Ausgeprägt. Die hinteren Häuser verschwinden fast.",
+      "einordnung": "Vögel tragen den langen Anfang. Für belebte Szenen kann wenig Drift reichen.",
+      "methode": "B",
+      "nr": 15,
+      "schaetzung": "Schätzung von Bewegungsart, Fernlinie, Neigung, Sonnenhöhe, Lichtrichtung und Dunst. Bildtempo aus Merkmalsverfolgung."
+    },
+    {
+      "film": "Ahbeegyd · An aerial view of a 10,000 hectares of rice farm",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ed/An_aerial_view_of_a_10%2C000_hectares_of_rice_farm.webm/An_aerial_view_of_a_10%2C000_hectares_of_rice_farm.webm.480p.vp9.webm",
+      "filmseite": "https://commons.wikimedia.org/wiki/File:An_aerial_view_of_a_10,000_hectares_of_rice_farm.webm",
+      "sha256_film": "345a8fb8244da89df0b4836b9719688999a1690806ec6a377684506eb8b81713",
+      "aufloesung": [
+        854,
+        480
+      ],
+      "von_s": 6.56,
+      "bis_s": 9.0,
+      "dauer_s": 2.44,
+      "frames_ab_bis_exklusiv": [
+        328,
+        450
+      ],
+      "bewegung": "Vorwärts auf der Achse des roten Wegs. Seine Ränder laufen unten auseinander.",
+      "horizont_von_oben": 0.43,
+      "horizontbezug": "Schmale Baumzeile über dem Wegende.",
+      "neigung_grad": 86,
+      "bildbreiten_s": 0.0219,
+      "p90_bildbreiten_s": null,
+      "messpaare": 119,
+      "sonne_hoehe_grad": null,
+      "lichtrichtung": "Heller Gegenhimmel, Boden im Schatten. Keine sichere Sonnenhöhe.",
+      "dunst": "Starker, heller Schleier.",
+      "einordnung": "Der Weg bleibt lesbar, weil der Fluchtpunkt fast stehen bleibt.",
+      "methode": "B",
+      "nr": 16,
+      "schaetzung": "Schätzung von Bewegungsart, Fernlinie, Neigung, Sonnenhöhe, Lichtrichtung und Dunst. Bildtempo aus Merkmalsverfolgung."
+    },
+    {
+      "film": "Ahbeegyd · An aerial view of a 10,000 hectares of rice farm",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ed/An_aerial_view_of_a_10%2C000_hectares_of_rice_farm.webm/An_aerial_view_of_a_10%2C000_hectares_of_rice_farm.webm.480p.vp9.webm",
+      "filmseite": "https://commons.wikimedia.org/wiki/File:An_aerial_view_of_a_10,000_hectares_of_rice_farm.webm",
+      "sha256_film": "345a8fb8244da89df0b4836b9719688999a1690806ec6a377684506eb8b81713",
+      "aufloesung": [
+        854,
+        480
+      ],
+      "von_s": 9.0,
+      "bis_s": 11.36,
+      "dauer_s": 2.36,
+      "frames_ab_bis_exklusiv": [
+        450,
+        568
+      ],
+      "bewegung": "Blick von weiter oben. Das rechtwinklige Wegenetz verschiebt sich kaum.",
+      "horizont_von_oben": 0.25,
+      "horizontbezug": "Unschärfezone, in der die Felder im Dunst verschwinden. Unsicherheit etwa 0,08 Bildhöhen.",
+      "neigung_grad": 73,
+      "bildbreiten_s": 0.008,
+      "p90_bildbreiten_s": null,
+      "messpaare": 115,
+      "sonne_hoehe_grad": null,
+      "lichtrichtung": "Diffus von vorn, Sonnenstand im Dunst offen.",
+      "dunst": "Sehr dicht. Keine harte Himmelskante.",
+      "einordnung": "Kurze Orientierung. Ein ganzer Halt mit diesem Tempo wäre zu statisch.",
+      "methode": "B",
+      "nr": 17,
+      "schaetzung": "Schätzung von Bewegungsart, Fernlinie, Neigung, Sonnenhöhe, Lichtrichtung und Dunst. Bildtempo aus Merkmalsverfolgung."
+    },
+    {
+      "film": "Ahbeegyd · An aerial view of a 10,000 hectares of rice farm",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ed/An_aerial_view_of_a_10%2C000_hectares_of_rice_farm.webm/An_aerial_view_of_a_10%2C000_hectares_of_rice_farm.webm.480p.vp9.webm",
+      "filmseite": "https://commons.wikimedia.org/wiki/File:An_aerial_view_of_a_10,000_hectares_of_rice_farm.webm",
+      "sha256_film": "345a8fb8244da89df0b4836b9719688999a1690806ec6a377684506eb8b81713",
+      "aufloesung": [
+        854,
+        480
+      ],
+      "von_s": 11.36,
+      "bis_s": 13.92,
+      "dauer_s": 2.56,
+      "frames_ab_bis_exklusiv": [
+        568,
+        696
+      ],
+      "bewegung": "Leichter Bogen am Solardach. Es wandert nach rechts, die Reihen dahinter verschieben sich gegensinnig.",
+      "horizont_von_oben": 0.49,
+      "horizontbezug": "Schmale Baumkante hinter der Wasserfläche.",
+      "neigung_grad": 89,
+      "bildbreiten_s": 0.0231,
+      "p90_bildbreiten_s": null,
+      "messpaare": 125,
+      "sonne_hoehe_grad": null,
+      "lichtrichtung": "Heller Himmel rechts vorn, Schatten unter Paneelen. Sonnenhöhe unklar.",
+      "dunst": "Mäßig, Baumreihe noch durchgezeichnet.",
+      "einordnung": "Die spiegelnden Flächen trennen Vordergrund und Horizont.",
+      "methode": "B",
+      "nr": 18,
+      "schaetzung": "Schätzung von Bewegungsart, Fernlinie, Neigung, Sonnenhöhe, Lichtrichtung und Dunst. Bildtempo aus Merkmalsverfolgung."
+    },
+    {
+      "film": "Ahbeegyd · An aerial view of a 10,000 hectares of rice farm",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ed/An_aerial_view_of_a_10%2C000_hectares_of_rice_farm.webm/An_aerial_view_of_a_10%2C000_hectares_of_rice_farm.webm.480p.vp9.webm",
+      "filmseite": "https://commons.wikimedia.org/wiki/File:An_aerial_view_of_a_10,000_hectares_of_rice_farm.webm",
+      "sha256_film": "345a8fb8244da89df0b4836b9719688999a1690806ec6a377684506eb8b81713",
+      "aufloesung": [
+        854,
+        480
+      ],
+      "von_s": 13.92,
+      "bis_s": 16.54,
+      "dauer_s": 2.62,
+      "frames_ab_bis_exklusiv": [
+        696,
+        827
+      ],
+      "bewegung": "Seitlicher Blickwechsel um das Gestell. Die Stützen wandern vor der fast festen Ferne.",
+      "horizont_von_oben": 0.69,
+      "horizontbezug": "Flacher Feldrand hinter dem schrägen Dach.",
+      "neigung_grad": 99,
+      "bildbreiten_s": 0.0216,
+      "p90_bildbreiten_s": null,
+      "messpaare": 128,
+      "sonne_hoehe_grad": 38,
+      "lichtrichtung": "Kräftige Sonne von links oben, Schatten auf der nahen Seite. Winkel besonders unsicher.",
+      "dunst": "Leicht, heller Saum über den Feldern.",
+      "einordnung": "Die niedrige Fernlinie dient dem einzelnen Bauwerk. Der Blick geht leicht aufwärts, außerhalb des App-Profils.",
+      "methode": "B",
+      "nr": 19,
+      "schaetzung": "Schätzung von Bewegungsart, Fernlinie, Neigung, Sonnenhöhe, Lichtrichtung und Dunst. Bildtempo aus Merkmalsverfolgung."
+    },
+    {
+      "film": "Ahbeegyd · An aerial view of a 10,000 hectares of rice farm",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ed/An_aerial_view_of_a_10%2C000_hectares_of_rice_farm.webm/An_aerial_view_of_a_10%2C000_hectares_of_rice_farm.webm.480p.vp9.webm",
+      "filmseite": "https://commons.wikimedia.org/wiki/File:An_aerial_view_of_a_10,000_hectares_of_rice_farm.webm",
+      "sha256_film": "345a8fb8244da89df0b4836b9719688999a1690806ec6a377684506eb8b81713",
+      "aufloesung": [
+        854,
+        480
+      ],
+      "von_s": 16.54,
+      "bis_s": 19.04,
+      "dauer_s": 2.5,
+      "frames_ab_bis_exklusiv": [
+        827,
+        952
+      ],
+      "bewegung": "Schräg über Wasserparzellen, langsame seitliche Drift am Dach vorbei.",
+      "horizont_von_oben": null,
+      "horizontbezug": "Oben sind weitere Felder. Kein sichtbarer Himmel.",
+      "neigung_grad": 55,
+      "bildbreiten_s": 0.0112,
+      "p90_bildbreiten_s": null,
+      "messpaare": 122,
+      "sonne_hoehe_grad": null,
+      "lichtrichtung": "Breite Reflexe auf Wasser, seitliche Zuordnung und Sonnenhöhe unsicher.",
+      "dunst": "Schwacher Schleier am oberen Rand.",
+      "einordnung": "Kurzer Gegenschuss zum tiefen Blick. Die Form der Beete verbindet beide.",
+      "methode": "B",
+      "nr": 20,
+      "schaetzung": "Schätzung von Bewegungsart, Fernlinie, Neigung, Sonnenhöhe, Lichtrichtung und Dunst. Bildtempo aus Merkmalsverfolgung."
+    },
+    {
+      "film": "Ahbeegyd · An aerial view of a 10,000 hectares of rice farm",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ed/An_aerial_view_of_a_10%2C000_hectares_of_rice_farm.webm/An_aerial_view_of_a_10%2C000_hectares_of_rice_farm.webm.480p.vp9.webm",
+      "filmseite": "https://commons.wikimedia.org/wiki/File:An_aerial_view_of_a_10,000_hectares_of_rice_farm.webm",
+      "sha256_film": "345a8fb8244da89df0b4836b9719688999a1690806ec6a377684506eb8b81713",
+      "aufloesung": [
+        854,
+        480
+      ],
+      "von_s": 21.68,
+      "bis_s": 26.68,
+      "dauer_s": 5.0,
+      "frames_ab_bis_exklusiv": [
+        1084,
+        1334
+      ],
+      "bewegung": "Quer zu zwei Fahrzeugen. Das Grün zieht schnell nach links unten, die Fahrzeuge bleiben nahe der Mitte.",
+      "horizont_von_oben": 0.6,
+      "horizontbezug": "Flache Kante hinter der Straße im Dunst.",
+      "neigung_grad": 95,
+      "bildbreiten_s": 0.081,
+      "p90_bildbreiten_s": null,
+      "messpaare": 247,
+      "sonne_hoehe_grad": null,
+      "lichtrichtung": "Links heller, die Sonne ist im Schleier nicht lokalisierbar.",
+      "dunst": "Dicht über dem Weg, klare Textur im Vordergrund.",
+      "einordnung": "Fahrzeuge binden den Blick. Der Bewegungseindruck entsteht im nahen Grün.",
+      "methode": "B",
+      "nr": 21,
+      "schaetzung": "Schätzung von Bewegungsart, Fernlinie, Neigung, Sonnenhöhe, Lichtrichtung und Dunst. Bildtempo aus Merkmalsverfolgung."
+    },
+    {
+      "film": "DJI Mini 5 Pro · Reisemontage im Hochformat",
+      "url": "https://www-cdn.djiits.com/reactor/assets/_next/static/videos/7dd04498-e2c1-4cac-82b1-73574ac9ae61.mp4",
+      "filmseite": "https://www.dji.com/mini-5-pro",
+      "sha256_film": "e2eaab80dc056287b734f89cfaceed9f76e2b1a70ba406d450e35b81d7ed8b5f",
+      "aufloesung": [
+        1290,
+        1920
+      ],
+      "von_s": 0.0,
+      "bis_s": 1.52,
+      "dauer_s": 1.52,
+      "frames_ab_bis_exklusiv": [
+        0,
+        38
+      ],
+      "bewegung": "Fast ruhiger Blick auf Gipfel und Spiegelung, minimale Verschiebung nach oben.",
+      "horizont_von_oben": 0.42,
+      "horizontbezug": "Seitliche Schneekante. Gipfelspitze bei etwa 0,31 und Wasserkante bei 0,55.",
+      "neigung_grad": 89,
+      "bildbreiten_s": 0.004,
+      "p90_bildbreiten_s": null,
+      "messpaare": 35,
+      "sonne_hoehe_grad": 5,
+      "lichtrichtung": "Tiefes warmes Seitenlicht von rechts, nur die Spitze leuchtet.",
+      "dunst": "Blauer Schleier im Tal, klare Spitze.",
+      "einordnung": "Die Spiegelung nutzt das Hochformat. Das Motiv allein liefert wenig Bewegung.",
+      "methode": "B",
+      "nr": 22,
+      "schaetzung": "Schätzung von Bewegungsart, Fernlinie, Neigung, Sonnenhöhe, Lichtrichtung und Dunst. Bildtempo aus Merkmalsverfolgung."
+    },
+    {
+      "film": "DJI Mini 5 Pro · Reisemontage im Hochformat",
+      "url": "https://www-cdn.djiits.com/reactor/assets/_next/static/videos/7dd04498-e2c1-4cac-82b1-73574ac9ae61.mp4",
+      "filmseite": "https://www.dji.com/mini-5-pro",
+      "sha256_film": "e2eaab80dc056287b734f89cfaceed9f76e2b1a70ba406d450e35b81d7ed8b5f",
+      "aufloesung": [
+        1290,
+        1920
+      ],
+      "von_s": 1.52,
+      "bis_s": 3.08,
+      "dauer_s": 1.56,
+      "frames_ab_bis_exklusiv": [
+        38,
+        77
+      ],
+      "bewegung": "Rasche Parallelfahrt mit zwei Wanderern. Der Nahhang streicht vorbei, die Bergflanke gleitet gegenläufig.",
+      "horizont_von_oben": 0.26,
+      "horizontbezug": "Schneegrat hinter den Wanderern.",
+      "neigung_grad": 87,
+      "bildbreiten_s": 0.3901,
+      "p90_bildbreiten_s": null,
+      "messpaare": 36,
+      "sonne_hoehe_grad": 32,
+      "lichtrichtung": "Hartes Licht schräg von links vorn, lange Schatten rechts unten.",
+      "dunst": "Sehr klar, einzelne Wolken.",
+      "einordnung": "Die größte gemessene Bewegung sitzt im Nahbereich. Zu schnell für einen längeren Halt.",
+      "methode": "B",
+      "nr": 23,
+      "schaetzung": "Schätzung von Bewegungsart, Fernlinie, Neigung, Sonnenhöhe, Lichtrichtung und Dunst. Bildtempo aus Merkmalsverfolgung."
+    },
+    {
+      "film": "DJI Mini 5 Pro · Reisemontage im Hochformat",
+      "url": "https://www-cdn.djiits.com/reactor/assets/_next/static/videos/7dd04498-e2c1-4cac-82b1-73574ac9ae61.mp4",
+      "filmseite": "https://www.dji.com/mini-5-pro",
+      "sha256_film": "e2eaab80dc056287b734f89cfaceed9f76e2b1a70ba406d450e35b81d7ed8b5f",
+      "aufloesung": [
+        1290,
+        1920
+      ],
+      "von_s": 3.08,
+      "bis_s": 4.4,
+      "dauer_s": 1.32,
+      "frames_ab_bis_exklusiv": [
+        77,
+        110
+      ],
+      "bewegung": "Kaum merklicher Vorstoß entlang Bach und Weg auf den Fels zu.",
+      "horizont_von_oben": 0.28,
+      "horizontbezug": "Seitliche Grate neben dem Fels, dessen Spitze bis 0,13 reicht.",
+      "neigung_grad": 82,
+      "bildbreiten_s": 0.0045,
+      "p90_bildbreiten_s": null,
+      "messpaare": 30,
+      "sonne_hoehe_grad": 45,
+      "lichtrichtung": "Hohes Licht von links oben auf Wiese und Grat, Wald links dunkel.",
+      "dunst": "Leichter Blauschleier am Gletscher.",
+      "einordnung": "Bach und Weg ersetzen einen Schwenk. Mehr Vortrieb wäre für eine unbelebte Szene nötig.",
+      "methode": "B",
+      "nr": 24,
+      "schaetzung": "Schätzung von Bewegungsart, Fernlinie, Neigung, Sonnenhöhe, Lichtrichtung und Dunst. Bildtempo aus Merkmalsverfolgung."
+    },
+    {
+      "film": "DJI Mini 5 Pro · Reisemontage im Hochformat",
+      "url": "https://www-cdn.djiits.com/reactor/assets/_next/static/videos/7dd04498-e2c1-4cac-82b1-73574ac9ae61.mp4",
+      "filmseite": "https://www.dji.com/mini-5-pro",
+      "sha256_film": "e2eaab80dc056287b734f89cfaceed9f76e2b1a70ba406d450e35b81d7ed8b5f",
+      "aufloesung": [
+        1290,
+        1920
+      ],
+      "von_s": 4.4,
+      "bis_s": 5.84,
+      "dauer_s": 1.44,
+      "frames_ab_bis_exklusiv": [
+        110,
+        146
+      ],
+      "bewegung": "Zwei Räder am Uferweg, schräg mitgezogen. Die Baumkronen gleiten nach rechts unten.",
+      "horizont_von_oben": 0.03,
+      "horizontbezug": "Oberster Grat. Links berührt er fast den Rand.",
+      "neigung_grad": 60,
+      "bildbreiten_s": 0.0492,
+      "p90_bildbreiten_s": null,
+      "messpaare": 33,
+      "sonne_hoehe_grad": 32,
+      "lichtrichtung": "Sonne schräg von rechts oben, lange Baumschatten über dem Weg.",
+      "dunst": "Leichter Blaustich über dem fernen Wald.",
+      "einordnung": "Die Straße führt hinein, die Bucht hält den Blick. So wenig Himmel nur kurz.",
+      "methode": "B",
+      "nr": 25,
+      "schaetzung": "Schätzung von Bewegungsart, Fernlinie, Neigung, Sonnenhöhe, Lichtrichtung und Dunst. Bildtempo aus Merkmalsverfolgung."
+    },
+    {
+      "film": "DJI Mini 5 Pro · Reisemontage im Hochformat",
+      "url": "https://www-cdn.djiits.com/reactor/assets/_next/static/videos/7dd04498-e2c1-4cac-82b1-73574ac9ae61.mp4",
+      "filmseite": "https://www.dji.com/mini-5-pro",
+      "sha256_film": "e2eaab80dc056287b734f89cfaceed9f76e2b1a70ba406d450e35b81d7ed8b5f",
+      "aufloesung": [
+        1290,
+        1920
+      ],
+      "von_s": 5.84,
+      "bis_s": 7.08,
+      "dauer_s": 1.24,
+      "frames_ab_bis_exklusiv": [
+        146,
+        177
+      ],
+      "bewegung": "Langsamer Vorstoß über Türme, der Hafen öffnet sich in der rechten Hälfte.",
+      "horizont_von_oben": 0.23,
+      "horizontbezug": "Bergrücken jenseits der Stadt.",
+      "neigung_grad": 72,
+      "bildbreiten_s": 0.0156,
+      "p90_bildbreiten_s": null,
+      "messpaare": 28,
+      "sonne_hoehe_grad": 16,
+      "lichtrichtung": "Warmes Seitenlicht von rechts, tiefe Schatten zwischen den Türmen.",
+      "dunst": "In der Ferne deutlich blau.",
+      "einordnung": "Tiefe durch drei Ebenen. Ein kleiner freier Wasserstreifen trennt die Türme.",
+      "methode": "B",
+      "nr": 26,
+      "schaetzung": "Schätzung von Bewegungsart, Fernlinie, Neigung, Sonnenhöhe, Lichtrichtung und Dunst. Bildtempo aus Merkmalsverfolgung."
+    },
+    {
+      "film": "DJI Mini 5 Pro · Reisemontage im Hochformat",
+      "url": "https://www-cdn.djiits.com/reactor/assets/_next/static/videos/7dd04498-e2c1-4cac-82b1-73574ac9ae61.mp4",
+      "filmseite": "https://www.dji.com/mini-5-pro",
+      "sha256_film": "e2eaab80dc056287b734f89cfaceed9f76e2b1a70ba406d450e35b81d7ed8b5f",
+      "aufloesung": [
+        1290,
+        1920
+      ],
+      "von_s": 7.08,
+      "bis_s": 8.72,
+      "dauer_s": 1.64,
+      "frames_ab_bis_exklusiv": [
+        177,
+        218
+      ],
+      "bewegung": "Fast fester Blick über Nebel auf die beleuchteten Türme. Wolken bewegen sich am unteren Rand.",
+      "horizont_von_oben": 0.18,
+      "horizontbezug": "Dunkle Dunstbank unter dem letzten roten Streifen, keine klare Linie.",
+      "neigung_grad": 73,
+      "bildbreiten_s": 0.0048,
+      "p90_bildbreiten_s": null,
+      "messpaare": 38,
+      "sonne_hoehe_grad": -5,
+      "lichtrichtung": "Restlicht links vorn unter dem Horizont. Stadtlichter dominieren.",
+      "dunst": "Sehr dicht an den vorderen Hochhäusern.",
+      "einordnung": "Der Helligkeitswechsel gehört zum Schnitt. Kein Anlass zum Beschleunigen.",
+      "methode": "B",
+      "nr": 27,
+      "schaetzung": "Schätzung von Bewegungsart, Fernlinie, Neigung, Sonnenhöhe, Lichtrichtung und Dunst. Bildtempo aus Merkmalsverfolgung."
+    },
+    {
+      "film": "DJI Mini 5 Pro · Landschaft und Abendlicht",
+      "url": "https://www-cdn.djiits.com/reactor/assets/_next/static/videos/92b3c3e7-3e8a-4783-af4c-a2886991f3c2.mp4",
+      "filmseite": "https://www.dji.com/mini-5-pro",
+      "sha256_film": "79123029ec6a9e771863105355ad60ccb3e101a0ef7066b3bbf1485df5b539e3",
+      "aufloesung": [
+        2400,
+        1200
+      ],
+      "von_s": 0.0,
+      "bis_s": 1.44,
+      "dauer_s": 1.44,
+      "frames_ab_bis_exklusiv": [
+        0,
+        36
+      ],
+      "bewegung": "Sehr langsames Gleiten in die Bucht. Boote staffeln die Tiefe.",
+      "horizont_von_oben": 0.47,
+      "horizontbezug": "Links sichtbare Meereslinie, rechts durch das Kap verdeckt.",
+      "neigung_grad": 88,
+      "bildbreiten_s": 0.0044,
+      "p90_bildbreiten_s": null,
+      "messpaare": 33,
+      "sonne_hoehe_grad": 9,
+      "lichtrichtung": "Helles Streiflicht von links vorn, Gegenhang im Schatten.",
+      "dunst": "Leichter gelber Schleier links.",
+      "einordnung": "Eine freie Seite reicht zur Orientierung am Meer.",
+      "methode": "B",
+      "nr": 28,
+      "schaetzung": "Schätzung von Bewegungsart, Fernlinie, Neigung, Sonnenhöhe, Lichtrichtung und Dunst. Bildtempo aus Merkmalsverfolgung."
+    },
+    {
+      "film": "DJI Mini 5 Pro · Landschaft und Abendlicht",
+      "url": "https://www-cdn.djiits.com/reactor/assets/_next/static/videos/92b3c3e7-3e8a-4783-af4c-a2886991f3c2.mp4",
+      "filmseite": "https://www.dji.com/mini-5-pro",
+      "sha256_film": "79123029ec6a9e771863105355ad60ccb3e101a0ef7066b3bbf1485df5b539e3",
+      "aufloesung": [
+        2400,
+        1200
+      ],
+      "von_s": 1.44,
+      "bis_s": 2.8,
+      "dauer_s": 1.36,
+      "frames_ab_bis_exklusiv": [
+        36,
+        70
+      ],
+      "bewegung": "Langsam seitlich an den Zinnen entlang. Der nahe Grat rückt vor der Ferne nach links.",
+      "horizont_von_oben": 0.45,
+      "horizontbezug": "Ferne rechts neben den Zinnen. Die höchsten Spitzen stehen bei 0,19.",
+      "neigung_grad": 87,
+      "bildbreiten_s": 0.0077,
+      "p90_bildbreiten_s": null,
+      "messpaare": 31,
+      "sonne_hoehe_grad": 6,
+      "lichtrichtung": "Flaches Licht von rechts auf den Felskanten.",
+      "dunst": "Blauer Dunst im Tal, lokale Wolke links.",
+      "einordnung": "Eine schmale helle Kante trennt Vordergrund und Hintergrund.",
+      "methode": "B",
+      "nr": 29,
+      "schaetzung": "Schätzung von Bewegungsart, Fernlinie, Neigung, Sonnenhöhe, Lichtrichtung und Dunst. Bildtempo aus Merkmalsverfolgung."
+    },
+    {
+      "film": "DJI Mini 5 Pro · Landschaft und Abendlicht",
+      "url": "https://www-cdn.djiits.com/reactor/assets/_next/static/videos/92b3c3e7-3e8a-4783-af4c-a2886991f3c2.mp4",
+      "filmseite": "https://www.dji.com/mini-5-pro",
+      "sha256_film": "79123029ec6a9e771863105355ad60ccb3e101a0ef7066b3bbf1485df5b539e3",
+      "aufloesung": [
+        2400,
+        1200
+      ],
+      "von_s": 4.24,
+      "bis_s": 5.76,
+      "dauer_s": 1.52,
+      "frames_ab_bis_exklusiv": [
+        106,
+        144
+      ],
+      "bewegung": "Über den symmetrischen Dächern leicht vorwärts, dahinter Fluss und ferne Türme.",
+      "horizont_von_oben": 0.26,
+      "horizontbezug": "Grundlinie der fernen Hochhäuser, Sonne darüber.",
+      "neigung_grad": 79,
+      "bildbreiten_s": 0.0141,
+      "p90_bildbreiten_s": null,
+      "messpaare": 35,
+      "sonne_hoehe_grad": 4,
+      "lichtrichtung": "Gegenlicht, Sonne links der Mitte unter dem Wolkenband.",
+      "dunst": "Rötlicher Schleier um die Sonne, Vordergrund dunkel.",
+      "einordnung": "Glanz nur hinter dem Schwerpunkt. Das Motiv darf nicht im hellsten Bereich aufgehen.",
+      "methode": "B",
+      "nr": 30,
+      "schaetzung": "Schätzung von Bewegungsart, Fernlinie, Neigung, Sonnenhöhe, Lichtrichtung und Dunst. Bildtempo aus Merkmalsverfolgung."
+    },
+    {
+      "film": "DJI Mini 5 Pro · Unterwegs zu zweit",
+      "url": "https://www-cdn.djiits.com/reactor/assets/_next/static/videos/5dab15d9-51ce-4022-8dea-471dfe9ab851.mp4",
+      "filmseite": "https://www.dji.com/mini-5-pro",
+      "sha256_film": "5a9df9f9c9bad5dafe799084b2213e2b50fe4e84afb2387ff41c3545c5c49a31",
+      "aufloesung": [
+        2400,
+        1200
+      ],
+      "von_s": 3.2,
+      "bis_s": 7.24,
+      "dauer_s": 4.04,
+      "frames_ab_bis_exklusiv": [
+        80,
+        181
+      ],
+      "bewegung": "Vorwärts zwischen parallelen Blütenreihen hinter einem laufenden Paar. Die äußeren Reihen strömen nach unten.",
+      "horizont_von_oben": 0.28,
+      "horizontbezug": "Schmale Feldkante mit einzelnen Bäumen.",
+      "neigung_grad": 79,
+      "bildbreiten_s": 0.0347,
+      "p90_bildbreiten_s": null,
+      "messpaare": 98,
+      "sonne_hoehe_grad": 9,
+      "lichtrichtung": "Tief von links, warme Kanten auf den Personen und Reihen.",
+      "dunst": "Leicht rosa im Hintergrund.",
+      "einordnung": "Bei einem Feld liefern die Reihen Blickrichtung und Tiefenstaffelung.",
+      "methode": "B",
+      "nr": 31,
+      "schaetzung": "Schätzung von Bewegungsart, Fernlinie, Neigung, Sonnenhöhe, Lichtrichtung und Dunst. Bildtempo aus Merkmalsverfolgung."
+    },
+    {
+      "film": "Apple TV Aerials · Beitrag für die ADC Awards 2019, Bronze Cube",
+      "url": "https://d2z00kf51ll94q.cloudfront.net/archive/2019/media/ADC_PHO19006B_1.mp4",
+      "filmseite": "https://www.oneclub.org/awards/adcawards/-award/32042/apple-tv-aerials/",
+      "sha256_film": "e11cf55c42ac7c2e28e8d95ab4fc75400ec660065831e25b184f9b23b6c9474d",
+      "von_s": 30,
+      "bis_s": 45,
+      "dauer_s": 15,
+      "frames_ab_bis_exklusiv": [
+        720,
+        1080
+      ],
+      "bewegung": "Von der ISS aus über Meer und Küste. Die Landspitze wandert nach rechts unten, der gekrümmte Erdrand bleibt fast auf gleicher Höhe.",
+      "horizont_von_oben": 0.05,
+      "horizontbezug": "Oberer Erdrand in Bildmitte, zur Seite abfallend.",
+      "neigung_grad": 45,
+      "bildbreiten_s": 0.0144,
+      "p90_bildbreiten_s": 0.0254,
+      "messpaare": 119,
+      "sonne_hoehe_grad": null,
+      "lichtrichtung": "Reflexe im Wasser unterhalb der Mitte, kein verlässlicher lokaler Sonnenwinkel für diese weite Erdfläche.",
+      "dunst": "Blauer Atmosphärensaum, helle Wolkenfelder über dem Wasser.",
+      "einordnung": "Orbitaufnahme im Auszeichnungsfilm. Die 15 s sind Schnittlänge. Die gekrümmte Erde und das andere Tempo erlauben keinen direkten Übertrag der Neigung auf eine Drohne.",
+      "methode": "C",
+      "aufloesung": [
+        1920,
+        1072
+      ],
+      "nr": 32,
+      "schaetzung": "Schätzung von Bewegungsart, Fernlinie, Neigung, Sonnenhöhe, Lichtrichtung und Dunst. Bildtempo aus Merkmalsverfolgung."
+    }
+  ]
+}
