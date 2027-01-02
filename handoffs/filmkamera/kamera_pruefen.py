@@ -33,7 +33,7 @@ GRENZEN = {
     "VERDECKT": {"verdeckt_anteil_ueber": .20, "dauer_s": .20},
     "WAND": {"nah_anteil_ueber": .35, "nah_wenn_tiefe_unter_vielfache_entfernung": .08, "dauer_s": .10},
     "KOLLISION": {"wandabstand_m_unter": 2, "dauer_s": 0},
-    "ZU_KURZ": {"bilder_unter": 2, "dauer_s": 0},
+    "ZU_KURZ": {"bilder_unter": 3, "dauer_s": 0},
     "LEER": {"bilder": 0, "dauer_s": 0},
 }
 FELDER = {
@@ -194,7 +194,7 @@ def pruefen(bilder, ruhig=False):
             b = frames[i]
             h = GRENZEN["HORIZONT"]
             unten, oben = h["ausserhalb_von_oben"]
-            if not unten <= b["horizont"] <= oben or b.get("himmel_anteil", 1) < h["oder_himmel_anteil_unter"]:
+            if not unten - 1e-12 <= b["horizont"] <= oben + 1e-12 or b.get("himmel_anteil", 1) < h["oder_himmel_anteil_unter"]:
                 himmel.append(i)
             if b.get("verdeckt_anteil", 0) > GRENZEN["VERDECKT"]["verdeckt_anteil_ueber"]:
                 verletzt["VERDECKT"].append(i)
