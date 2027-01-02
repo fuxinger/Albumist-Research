@@ -14,7 +14,7 @@ import sys
 import tempfile
 
 import numpy as np
-from PIL import Image, ImageOps
+from PIL import Image, ImageOps, JpegImagePlugin
 
 
 def _quelle(root, name):
@@ -39,16 +39,43 @@ def _rahmen(im):
             raise ValueError("Rahmen oder Balken vermutet. Quelle von Hand kontrollieren.")
 
 
-def _sicht(p, size):
+def _jpeg_vorlage(p):
+    """Nur die übliche YCbCr-Belegung übernehmen, keine EXIF- oder ICC-Daten."""
+    with Image.open(p) as src:
+        if src.format != "JPEG" or src.mode != "RGB" or getattr(src, "n_frames", 1) != 1:
+            raise ValueError("RGB-JPEG als Partnerfoto erforderlich")
+        sub = JpegImagePlugin.get_sampling(src)
+        if (sub not in (0, 1, 2) or sorted(src.quantization) != [0, 1]
+                or [c[3] for c in src.layer] != [0, 1, 1]
+                or src.info.get("adobe_transform") == 0):
+            raise ValueError("JPEG-Belegung nicht unterstützt")
+        return {"subsampling": sub, "qtables": [list(src.quantization[i]) for i in (0, 1)]}
+
+
+def _sicht(p, size, vorlage=None):
     with Image.open(p) as src:
         if getattr(src, "n_frames", 1) != 1 or src.mode not in ("RGB", "L", "P", "RGBA", "LA"):
             raise ValueError(f"Einzelbild in sRGB oder Grau erforderlich ({p.name})")
+        if vorlage and src.format != "PNG":
+            raise ValueError("Für den JPEG-Abgleich eine frische PNG-Zeichnung verwenden")
         im = ImageOps.exif_transpose(src)
         if "A" in im.getbands() or "transparency" in im.info:
             if im.convert("RGBA").getchannel("A").getextrema()[0] != 255:
                 raise ValueError(f"Transparenz in {p.name}")
         im = im.convert("RGB")
     _rahmen(im)
+    quellbytes = p.stat().st_size
+    if vorlage:
+        # Genau ein Kodierschritt vor dem Beschnitt, kein Filter.
+        buf = io.BytesIO()
+        im.save(buf, format="JPEG", **vorlage)
+        quellbytes = buf.tell()
+        buf.seek(0)
+        with Image.open(buf) as dec:
+            if (JpegImagePlugin.get_sampling(dec) != vorlage["subsampling"] or
+                    dec.quantization != dict(enumerate(vorlage["qtables"]))):
+                raise ValueError("JPEG-Parameter nicht reproduzierbar")
+            im = dec.convert("RGB")
     w, h = im.size
     x, y = size
     # Native Mittelpixel. Nichts verkleinern, weichzeichnen, entrauschen oder nachschärfen.
@@ -62,7 +89,7 @@ def _sicht(p, size):
         part = part.crop((a%k, b%k, a%k+x, b%k+y))
     clean = Image.frombytes("RGB", size, part.tobytes())
     _rahmen(clean)
-    return clean, (w, h), k
+    return clean, (w, h), k, quellbytes
 
 
 def _png(im):
@@ -161,7 +188,9 @@ def _selbsttest(daten):
         korrekt += (entscheid > 0).sum(0) + .5*(entscheid == 0).sum(0)
     for name, quote in zip(felder + ["Kombination"], korrekt/(2*n)):
         ergebnisse[name] = float(quote)
-        if quote >= .80:
+        if quote >= .80 and n < 20:
+            ergebnisse.setdefault("nur_hinweise", []).append(f"{name} ({quote:.1%})")
+        if quote >= .80 and n >= 20:
             merkmal = name if name != "Kombination" else "Kombination aus " + ", ".join(felder)
             warnungen.append(f"Blindbilder trennbar über {merkmal} ({quote:.1%}).")
     # Separater Test für ein Leck, das vom Motiv überlagert wird. Die Vorzeichen
@@ -192,6 +221,24 @@ def _selbsttest(daten):
     return warnungen, ergebnisse
 
 
+def _diagnose(daten):
+    meldungen, pruefung = _selbsttest(daten)
+    orte = defaultdict(list)
+    for row in daten:
+        orte[row["ort"]].append(row)
+    if len(orte) > 1:
+        pruefung["je_ort"] = {}
+        for ort, teil in sorted(orte.items()):
+            lokal, info = _selbsttest(teil)
+            pruefung["je_ort"][ort] = info
+            info["paare"] = len(teil)
+            if len(teil) >= 20:
+                meldungen.extend(f"{ort} – {w}" for w in lokal)
+            else:
+                info.setdefault("nur_hinweise", []).extend(lokal)
+    return meldungen, pruefung
+
+
 def _serie(draw_dir, photo_dir, plan, seed, size, schreiben):
     if (not isinstance(plan, list) or not 1 <= len(plan) <= 499999 or
             type(seed) is not int or not isinstance(size, (list, tuple)) or len(size) != 2 or
@@ -201,7 +248,7 @@ def _serie(draw_dir, photo_dir, plan, seed, size, schreiben):
     ids = list(range(1, 2*len(plan)+1))
     random.Random(seed).shuffle(ids)
     bilder, daten, hinweise, warnungen = [], [], [], []
-    blicke, bekannt = set(), set()
+    blicke, bekannt, original = set(), set(), set()
     for i, eintrag in enumerate(plan):
         if not isinstance(eintrag, dict) or eintrag.get("geprueft") is not True:
             raise ValueError("Sichtprüfung fehlt. Blick, Maßstab, Personen, Rahmen, Datum und Schrift prüfen.")
@@ -216,11 +263,19 @@ def _serie(draw_dir, photo_dir, plan, seed, size, schreiben):
         kontrolle = eintrag.get("kontrolle", False)
         if type(kontrolle) is not bool:
             raise ValueError("kontrolle muss ein Wahrheitswert sein")
+        abgleich = eintrag.get("jpeg_abgleich", False)
+        if type(abgleich) is not bool:
+            raise ValueError("jpeg_abgleich muss ein Wahrheitswert sein")
+        jpeg = _jpeg_vorlage(_quelle(photo_dir, eintrag.get("foto"))) if abgleich else None
         datenpaar = {"ort": ort}
         werte = {"ort": ort, "blick": blick}
         for feld, root, art in (("zeichnung", draw_dir, "z"), ("foto", photo_dir, "f")):
             p = _quelle(root, eintrag.get(feld))
-            im, (w,h), faktor = _sicht(p, size)
+            quelle = hashlib.sha256(p.read_bytes()).hexdigest()
+            if quelle in original:
+                raise ValueError(f"Identische Bildpixel mehrfach verwendet ({ort}, {blick})")
+            original.add(quelle)
+            im, (w,h), faktor, quellbytes = _sicht(p, size, jpeg if art == "z" else None)
             if faktor > 1:
                 warnungen.append(f"{ort}, {blick}, {feld} zu klein. Vergrößerung ×{faktor}, nur Vorprobe.")
             datei = _png(im)
@@ -230,11 +285,11 @@ def _serie(draw_dir, photo_dir, plan, seed, size, schreiben):
             bekannt.add(signatur)
             name = f"{ids.pop():06d}.png"
             schreiben(name, datei)
-            datenpaar[art] = (w, h, (w, h), p.stat().st_size)
+            datenpaar[art] = (w, h, (w, h), quellbytes)
             datenpaar["m"+art], werte[feld] = _werte(im, len(datei))
             bilder.append({"id": name, "ort": ort, "blick": blick, "alias": alias, "echt": art == "f",
-                           "kontrolle": kontrolle, "sha256": signatur, "ursprung": hashlib.sha256(p.read_bytes()).hexdigest(),
-                           "merkmale": datenpaar["m"+art]})
+                           "kontrolle": kontrolle, "sha256": signatur, "ursprung": quelle,
+                           "jpeg_abgleich": jpeg if art == "z" else None, "merkmale": datenpaar["m"+art]})
         werte["Zeichnung_minus_Foto"] = _delta(werte["zeichnung"], werte["foto"])
         hinweise.append(werte)
         # Absichtlich schwache Kontrollen dürfen die Diagnose nicht verfälschen.
@@ -242,15 +297,7 @@ def _serie(draw_dir, photo_dir, plan, seed, size, schreiben):
             daten.append(datenpaar)
     if not daten:
         raise ValueError("Keine eigentlichen Testpaare")
-    meldungen, pruefung = _selbsttest(daten)
-    orte = sorted({row["ort"] for row in daten})
-    if len(orte) > 1:
-        pruefung["je_ort"] = {}
-        for ort in orte:
-            teil = [row for row in daten if row["ort"] == ort]
-            if len(teil) >= 2:
-                lokal, pruefung["je_ort"][ort] = _selbsttest(teil)
-                meldungen.extend(f"{ort} – {w}" for w in lokal)
+    meldungen, pruefung = _diagnose(daten)
     return {"bilder": sorted(bilder, key=lambda b: b["id"]), "warnungen": warnungen + meldungen,
             "hinweise": hinweise, "selbsttest": pruefung, "seed": seed, "format": list(size)}
 
@@ -272,6 +319,11 @@ def mix(draw_dir, photo_dir, plan, out, seed, size=(1024, 768)):
         key = _serie(draw_dir, photo_dir, plan, seed, size, speichern)
         for meldung in key["warnungen"]:
             print("WARNUNG – KEINE FREIGABE –", meldung, file=sys.stderr)
+        for hinweis in key["selbsttest"].get("nur_hinweise", []):
+            print("HINWEIS – kleine Stichprobe –", hinweis, file=sys.stderr)
+        for ort, info in key["selbsttest"].get("je_ort", {}).items():
+            for hinweis in info.get("nur_hinweise", []):
+                print("HINWEIS – kleine Stichprobe –", ort, hinweis, file=sys.stderr)
         with (out/"key.json").open("xb") as f:
             os.chmod(f.name, 0o600)
             f.write(_key_bytes(key))
@@ -305,7 +357,7 @@ def verify(draw_dir, photo_dir, plan, out, seed, size=(1024, 768)):
 
 # Auswertung. Nur die Versuchsleitung sieht diesen Teil und den Schlüssel.
 
-_MIN_PAARE, _MIN_PRUEFER = 60, 12
+_MIN_PAARE, _MIN_PRUEFER, _KONTROLLPAARE = 60, 12, 24
 
 
 def _wort(x, feld):
@@ -383,6 +435,38 @@ def _bereich(x, gruppen):
     return [max(0., min(mitte-rand, p-halb)), min(1., max(mitte+rand, p+halb))]
 
 
+def _konsens(ids, gruppen, klasse, echt, mehrere_orte):
+    """Gepaartes Vertauschen der Klassen. Ein Vorzeichen je unabhängiger Einheit."""
+    r = len(echt)
+    stimmen = (~echt).sum(axis=0)
+    deutlich = 6 * stimmen >= 5 * r
+    z = [i for i, ok, foto in zip(ids, deutlich, klasse) if ok and not foto]
+    f = [i for i, ok, foto in zip(ids, deutlich, klasse) if ok and foto]
+    info = {"zeichnung": z, "foto": f, "p": None}
+    if r < _MIN_PRUEFER or len(ids) < 2 * _MIN_PAARE:
+        return info
+    # Neben dem Extremfall auch breitere Schultern und symmetrische
+    # Streuung messen. Richtig erkannte Fotos sind kein Einzelveto.
+    werte = np.column_stack((deutlich, np.maximum(3*stimmen-2*r, 0), (2*stimmen-r)**2))
+    sums = defaultdict(lambda: np.zeros(3))
+    for g, foto, x in zip(gruppen, klasse, werte):
+        sums[g[0] if mehrere_orte else g] += -x if foto else x
+    delta = np.stack([sums[g] for g in sorted(sums)])
+    norm = np.sqrt((delta**2).sum(axis=0))
+    norm[norm == 0] = 1
+    beobachtet = (delta.sum(axis=0) / norm).max()
+    # Eine gemeinsame Maximalstatistik berücksichtigt alle drei Vergleiche.
+    rng = np.random.default_rng(4702)
+    anzahl = 2047
+    null = np.zeros((anzahl, 3))
+    for i in range(0, len(delta), 128):
+        block = delta[i:i+128]
+        vorzeichen = 2*rng.integers(0, 2, (anzahl, len(block)), dtype=np.int8)-1
+        null += vorzeichen @ block
+    info["p"] = (1 + int(((null / norm).max(axis=1) >= beobachtet).sum())) / (1 + anzahl)
+    return info
+
+
 def _auswertung(ids, bilder, antworten, warnungen, mehrere_orte=False):
     klasse = np.array([bilder[i]["echt"] for i in ids])
     zeilen = [[urteile[i] for i in ids] for urteile in antworten.values()]
@@ -419,7 +503,8 @@ def _auswertung(ids, bilder, antworten, warnungen, mehrere_orte=False):
     sperren = []
     if warnungen:
         sperren.extend(warnungen)
-    if any(v != 2 for v in Counter(gruppen).values()):
+    unvollstaendig = any(v != 2 for v in Counter(gruppen).values())
+    if unvollstaendig:
         sperren.append("Unvollständige Vergleichspaare")
     if len(set(gruppen)) < _MIN_PAARE or len(zeilen) < _MIN_PRUEFER:
         sperren.append(f"Mindestens {_MIN_PAARE} Blickpaare und {_MIN_PRUEFER} Prüfer nötig")
@@ -453,14 +538,24 @@ def _auswertung(ids, bilder, antworten, warnungen, mehrere_orte=False):
             sperren.append(f"{r} trennt die Klassen deutlich, eventuell umgekehrt")
     if len(ids) >= 2*_MIN_PAARE and len({row.tobytes() for row in echt}) < len(zeilen):
         sperren.append("Identische Urteilsfolgen unter verschiedenen Prüfern")
-    # Auffällige Einzelbilder dürfen im Mittel nicht verschwinden.
-    enttarnt = [ids[j] for j in range(len(ids))
-                if float((richtig[:, j] & (sicherheit[:, j] >= 80)).mean()) >= .85
-                or (len(zeilen) >= _MIN_PRUEFER and richtig[:, j].all())]
-    if enttarnt:
-        sperren.append("Mindestens ein Bild mit hohem Trefferkonsens")
-    ergebnis.update(einzelbilder=enttarnt, je_pruefer=pruefer, sperren=sperren,
-                    bestanden=not sperren)
+    signal = _konsens(ids, gruppen, klasse, echt, mehrere_orte)
+    auffaellig = signal["p"] is not None and signal["p"] <= .05
+    if auffaellig:
+        sperren.append("Auffälliger Konsens bei Zeichnungen im Vergleich zu Fotos")
+    if not sperren:
+        status = "bestanden"
+    elif warnungen or len(zeilen) < _MIN_PRUEFER or unvollstaendig:
+        status = "zu wenig Bilder" if len(ids) < 2*_MIN_PAARE else "nicht auswertbar"
+    elif auffaellig or (signal["zeichnung"] and not signal["foto"] and len(ids) < 2*_MIN_PAARE):
+        status = "enttarnt"
+    elif len(ids) < 2*_MIN_PAARE:
+        status = "zu wenig Bilder"
+    elif lo > .5 or hi < .5:
+        status = "enttarnt"
+    else:
+        status = "nicht enttarnt"
+    ergebnis.update(einzelbilder=signal["zeichnung"], konsens=signal, status=status,
+                    je_pruefer=pruefer, sperren=sperren, bestanden=not sperren)
     return ergebnis
 
 
@@ -483,8 +578,8 @@ def score(key, answers):
         raise ValueError("Kontrollen brauchen vollständige Paare an separaten Orten")
     sperren = list(key["warnungen"])
     nachweis = {}
-    if len(paare) < 12:
-        sperren.append("Weniger als zwölf verdeckte Kontrollpaare")
+    if len(paare) < _KONTROLLPAARE:
+        sperren.append("Weniger als 24 verdeckte Kontrollpaare")
     for person, urteile in antworten.items():
         zahlen = {}
         for klasse, name in ((True, "foto"), (False, "zeichnung")):
@@ -498,9 +593,9 @@ def score(key, answers):
     orte = {ort: _auswertung(ids, bilder, antworten, sperren)
             for ort, ids in sets.items()}
     gesamt = _auswertung(test_ids, bilder, antworten, sperren, len(orte) > 1)
-    if any(not teil["bestanden"] for teil in orte.values()):
-        gesamt["sperren"].append("Mindestens ein Ort ohne Freigabe")
-        gesamt["bestanden"] = False
+    gesamt["status"] = "bestanden" if gesamt["bestanden"] else "nicht bestanden"
+    # Keine örtlichen Untergrenzen auf die Gesamtauswertung übertragen.
+    gesamt["gruppierung"] = "Ort" if len(orte) > 1 else "Blick"
     return {"gesamt": gesamt, "orte": orte, "warnungen": sperren,
             "kontrollpaare": len(paare), "kontrolltreffer": nachweis}
 

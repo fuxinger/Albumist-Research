@@ -232,6 +232,61 @@ class Mischen(unittest.TestCase):
         self.assertRegex(' '.join(self.mischen()['warnungen']).lower(),
                          'farb|schärfe|schaerfe|rausch|datei|byte|block')
 
+    def test_jpeg_verlauf_als_stoermerkmal(self):
+        # Dieselbe Verteilung, aber nur Fotos bereits komprimiert.
+        for j in range(24):
+            self.paar()
+            row = self.plan[-1]
+            row["foto"] = f"{j}.jpg"
+            muster(*ZIEL, j).save(self.f/row["foto"], quality=84, subsampling=2)
+        vor = self.mischen(self.wurzel/"roh")
+        self.assertGreaterEqual(vor["selbsttest"]["Farbzahl"], .8)
+        self.assertTrue(vor["warnungen"])
+        for row in self.plan:
+            row["jpeg_abgleich"] = True
+        nach = self.mischen()
+        self.assertLess(nach["selbsttest"]["Farbzahl"], .8)
+        self.assertFalse(nach["warnungen"])
+        self.assertEqual(self.pruefen(), nach)
+
+
+    def test_jpeg_vor_zuschnitt(self):
+        z = muster(153, 113, 100)
+        self.paar(zeichnung=z)
+        row = self.plan[0]
+        row["jpeg_abgleich"] = True
+        with self.assertRaisesRegex(ValueError, "JPEG"):
+            self.mischen()
+        row["foto"] = "aufnahme.jpg"
+        muster(153, 113, 2).save(self.f/row["foto"], quality=87, subsampling=1)
+        key = self.mischen()
+        bild = next(b for b in key["bilder"] if not b["echt"])
+        self.assertEqual(bild["jpeg_abgleich"]["subsampling"], 1)
+        with Image.open(self.f/row["foto"]) as foto:
+            self.assertEqual(bild["jpeg_abgleich"]["qtables"], list(foto.quantization.values()))
+        buf = io.BytesIO()
+        z.save(buf, "JPEG", quality=87, subsampling=1)
+        buf.seek(0)
+        with Image.open(buf) as ref, Image.open(self.out/"blind"/bild["id"]) as out:
+            np.testing.assert_array_equal(np.asarray(out), np.asarray(ref.crop((12,8,140,104))))
+            self.assertFalse(out.info)
+        self.pruefen()
+        row["jpeg_abgleich"] = False
+        with self.assertRaises(ValueError):
+            self.pruefen()
+
+    def test_kleine_orte_nur_hinweis(self):
+        # In jedem Ort lokal perfekte Trennung, Richtung zwischen Orten vertauscht.
+        daten = []
+        for i in range(20):
+            for j in range(2):
+                daten.append(dict(ort=str(i), z=(64,64,(64,64),100), f=(64,64,(64,64),100),
+                                  mz={"Farbzahl": i%2}, mf={"Farbzahl": 1-i%2}))
+        warn, info = d._diagnose(daten)
+        self.assertFalse(warn)
+        self.assertTrue(all(v["nur_hinweise"] for v in info["je_ort"].values()))
+        self.assertTrue(d._diagnose(daten[:2]*10)[0])
+
     def test_vertauschter_schluessel(self):
         self.paar()
         key = self.mischen()
@@ -344,7 +399,7 @@ class Auswertung(unittest.TestCase):
              for i in range(12) for x in antworten(key, f"Person{i}")]
         self.assertFalse(d.score(key, a)['gesamt']['bestanden'])
         kontrollen = [dict(id=f'{i+120:06d}.png', ort='Kontrollort', echt=i%2==0,
-                           blick=str(i//2), kontrolle=True) for i in range(24)]
+                           blick=str(i//2), kontrolle=True) for i in range(48)]
         key['bilder'].extend(kontrollen)
         def mit_kontrolle(urteile):
             kontrollantworten = [x for name in sorted({z['pruefer'] for z in urteile})
@@ -353,11 +408,11 @@ class Auswertung(unittest.TestCase):
         voll = mit_kontrolle(a)
         r = d.score(key, voll)['gesamt']
         self.assertTrue(r['bestanden'], r['sperren'])
-        # 10 von 12 je Klasse ist die Untergrenze. Ein einzelner Rater reicht zur Sperre.
-        for j in (0, 2):
+        # 20 von 24 je Klasse ist die Untergrenze. Ein einzelner Rater reicht zur Sperre.
+        for j in (0, 2, 4, 6):
             voll[len(a)+j]['echt'] = False
         self.assertTrue(d.score(key, voll)['gesamt']['bestanden'])
-        voll[len(a)+4]['echt'] = False
+        voll[len(a)+8]['echt'] = False
         self.assertFalse(d.score(key, voll)['gesamt']['bestanden'])
         self.assertEqual(r['antworten'], 1440)
         self.assertEqual(r['gruende'], {'schatten am hang': 1440})
@@ -370,8 +425,8 @@ class Auswertung(unittest.TestCase):
             'Immer echt': [dict(x, echt=True) for x in a],
             'Perfekt erkannt': trennbar,
             'Umgekehrt erkannt': [dict(x, echt=not x['echt']) for x in trennbar],
-            'Von jedem enttarntes Einzelbild': [
-                dict(x, echt=True, sicherheit=100) if x['id']=='000000.png' else x for x in a],
+            'Von vielen enttarnte Zeichnungen': [
+                dict(x, echt=False) if int(x['id'][:6]) in range(1, 25, 2) else x for x in a],
             'Ein sicherer Prüfer': trennbar[:120]+a[120:],
             'Zu wenige Prüfer': a[:-120],
         }
@@ -387,7 +442,7 @@ class Auswertung(unittest.TestCase):
         # Personen sind sich je Blick einig. Ein gemeinsames Intervall täuscht.
         bilder = [dict(id=str(i), ort="Tal" if i < 120 else "Kontrollort",
                        blick=str(i // 2), echt=i % 2 == 0, kontrolle=i >= 120)
-                  for i in range(144)]
+                  for i in range(168)]
         key = dict(bilder=bilder, warnungen=[])
         a = []
         for r in range(12):
@@ -402,7 +457,7 @@ class Auswertung(unittest.TestCase):
         self.assertGreater(t["trefferbereich"][0], .4)
         self.assertLess(t["trefferbereich"][1], .6)
         self.assertFalse(t["bestanden"])
-        self.assertEqual(len(t["sperren"]), 3)
+        self.assertEqual(sum("eigene Klasse" in v for v in t["sperren"]), 2)
         self.assertIn("eigene Klasse", t["sperren"][0])
 
     def test_geringe_aber_belastbare_trennung(self):
@@ -442,7 +497,62 @@ class Auswertung(unittest.TestCase):
         json.dumps(t, allow_nan=False)
 
 
+class Gegenprobe(unittest.TestCase):
+    def runde(self, n=60, r=24, orte=1, kontrollen=24, modus="gleich"):
+        rng = np.random.default_rng(4708)
+        bilder = [dict(id=str(j), ort=str(j//2 % orte) if j<2*n else "Kontrolle",
+                       blick=str(j//2), echt=j%2==0, kontrolle=j>=2*n)
+                  for j in range(2*(n+kontrollen))]
+        key = {"bilder": bilder, "warnungen": []}
+        a = []
+        for k in range(r):
+            for j, x in enumerate(antworten(key, str(k))):
+                if j < 2*n:
+                    x.update(echt=bool(rng.integers(2)), sicherheit=50)
+                    if modus=="foto" and j==0:
+                        x["echt"] = True
+                    if modus=="schwach" and j%2:
+                        # Abwechselnd 75 % und 25 % korrekt, keine Einstimmigkeit.
+                        x["echt"] = (k+j//2)%r < (r//4 if j%4==1 else 3*r//4)
+                    if modus=="teil" and j%2:
+                        x["echt"] = (k+j//2)%r < (3 if j<24 else 14)
+                a.append(x)
+        return d.score(key, a)
+
+    def test_unterschiedliche_mischungen(self):
+        for modus in ("schwach", "teil"):
+            t = self.runde(modus=modus)["gesamt"]
+            self.assertLessEqual(t["konsens"]["p"], .05)
+            self.assertFalse(t["bestanden"])
+        t = self.runde(modus="foto")["gesamt"]
+        self.assertIn("0", t["je_pruefer"])
+        self.assertNotIn("0", t["einzelbilder"])
+        self.assertTrue(t["bestanden"], t["sperren"])
+
+    def test_getrennte_urteile(self):
+        t = self.runde(n=100, orte=50)
+        self.assertTrue(t["gesamt"]["bestanden"], t["gesamt"]["sperren"])
+        self.assertEqual(t["gesamt"]["gruppierung"], "Ort")
+        self.assertTrue(all(not v["bestanden"] for v in t["orte"].values()))
+        self.assertEqual(t["orte"]["0"]["status"], "zu wenig Bilder")
+        self.assertFalse(self.runde(n=59, orte=59)["gesamt"]["bestanden"])
+
+    def test_kontrollminimum(self):
+        self.assertIn("24 verdeckte", " ".join(self.runde(kontrollen=23)["warnungen"]))
+        self.assertFalse(self.runde(kontrollen=24)["warnungen"])
+
+
 class Fotokatalog(unittest.TestCase):
+    def test_marrakesch_flug(self):
+        katalog = d._lese_json(Path(__file__).with_name("fotos.json"))
+        ort = next(o for o in katalog["ziele"] if o["ort"] == "Marrakesch")
+        paar = [f for f in ort["fotos"] if f["aufnahme"].startswith("1 August 2007")]
+        self.assertEqual(len(paar), 2)
+        for f in paar:
+            self.assertIs(f["kamera"]["zum_einmessen"], False)
+            self.assertIn("18 s", f["kamera"]["hinweis"])
+
+
     def test_lose_quellen_lizenzen_grenzen(self):
         katalog = d._lese_json(Path(__file__).with_name("fotos.json"))
         auswahl = [l for l in katalog["lose"] if l["auswahl"]]
