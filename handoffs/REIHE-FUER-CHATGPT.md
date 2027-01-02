@@ -45,3 +45,8 @@ Fuchs, 31.12., 07:48: „Aber maximal 5 aufgsben noch“, 08:51: „Ich gebe wei
 | **49** | [Dächer finden, wo es angeblich keine gibt, und die übrigen Zutaten](claude-20270102-AUFGABE-49-FUER-CHATGPT.md) | `handoffs/daechersuche/` | nein |
 | **50** | [Die Kamera wie in den besten Drohnenfilmen](claude-20270102-AUFGABE-50-FUER-CHATGPT.md) | `handoffs/filmkamera/` | nein |
 | **51** | [Freie Fotos für eine echte Reise durch die Toskana](claude-20270102-AUFGABE-51-FUER-CHATGPT.md) | `handoffs/reise-toskana/` | nein |
+| **52** | [Der beste Gegner für unseren Toskana-Film](claude-20270102-AUFGABE-52-FUER-CHATGPT.md) | `handoffs/hand-schnitt/` | nein |
+| **53** | [Die versiegelte Überraschungsreise](claude-20270102-AUFGABE-53-FUER-CHATGPT.md) | `handoffs/versiegelt-53/`, bleibt offen | nein |
+| **54** | [Ein Prüfer, der den fertigen Film anschaut](claude-20270102-AUFGABE-54-FUER-CHATGPT.md) | `handoffs/film-pruefer/` | nein |
+| **55** | [Der kostenlose Nachfolger unseres Servers](claude-20270102-AUFGABE-55-FUER-CHATGPT.md) | `handoffs/nachfolger-server/` | nein, privates Logs-Repo `main`, `wartung/` |
+| **56** | [Fünf Orte über Apples Pakete aufs iPhone](claude-20270102-AUFGABE-56-FUER-CHATGPT.md) | `handoffs/apple-paket/` | nein |
