@@ -2752,6 +2752,65 @@
       "rechtehinweis": "https://openaerialmap.org/legal/"
     },
     {
+      "id": "VN-01",
+      "teil": "A",
+      "land": "Vietnam",
+      "anteil_reisetage_prozent": null,
+      "titel": "51 thd",
+      "ort": "Hanoi, Katalogtitel 51 thd",
+      "bbox": [
+        105.850231,
+        21.019351,
+        105.852668,
+        21.021796
+      ],
+      "flaeche_km2": 0.067854,
+      "jahr": 2025,
+      "aufloesung": "0.02477 m/Pixel (Katalog)",
+      "format": "GeoTIFF, RGB, VN-2000 / TM-3 105",
+      "groesse": "18017741 Bytes",
+      "urheber": "house3d",
+      "url": "https://api.openaerialmap.org/meta/68b7e4293a3779100b163547",
+      "lizenz_url": "https://api.openaerialmap.org/meta/68b7e4293a3779100b163547",
+      "lizenz_original": "CC-BY 4.0",
+      "rechte": "offen",
+      "konto": false,
+      "bitte": "Quelle, Lizenz und Änderungen angeben (contributors of Open Imagery Network).",
+      "probe": "Original 10 170 × 10 877 Pixel, laut GDAL-Maske 66 457 083 gültig bzw. 40 774,9 m² im Raster. Im Bild dicht bebaute Blöcke mit schmalen Dächern und eine breite Allee.",
+      "nutzen": "Reihen schmaler Dächer in der städtischen Draufsicht erfassen und die sichtbaren Dachaufbauten gesondert markieren.",
+      "grenze": "Kein Höhenkanal. Vor Verschneiden mit den Umrissen die lokale VN-2000-Projektion kontrollieren.",
+      "flaechenbezug": "Geodätische Fläche des GeoJSON-Rahmens auf WGS84, einschließlich etwaiger Leerstellen.",
+      "datei": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/68b7e2223a3779100b1634fb/0/68b7e2223a3779100b1634fc.tif",
+      "lizenzfeld": "results.properties.license",
+      "rechtehinweis": "https://openaerialmap.org/legal/",
+      "messprogramm": "orthoprobe.py"
+    },
+    {
+      "id": "VN-02",
+      "teil": "A",
+      "land": "Vietnam",
+      "anteil_reisetage_prozent": null,
+      "titel": "UIT-Drone4",
+      "ort": "Städtische Verkehrsaufnahmen in Vietnam, Aufnahmeort je Bild unbekannt",
+      "bbox": null,
+      "flaeche_km2": null,
+      "jahr": null,
+      "aufloesung": null,
+      "format": "ZIP",
+      "groesse": "images.zip 36,9 GB, labels.zip 12,8 MB",
+      "urheber": "University of Information Technology, Vietnam National University Ho Chi Minh City",
+      "url": "https://zenodo.org/records/14862652",
+      "lizenz_url": "https://zenodo.org/records/14862652",
+      "lizenz_original": "Creative Commons Attribution 4.0 International",
+      "rechte": "offen",
+      "konto": null,
+      "bitte": "Urheber und Lizenz nennen, Änderungen kenntlich machen.",
+      "probe": "nicht geprüft",
+      "nutzen": "Bei im Hintergrund sichtbaren Dächern ließe sich auf überlappende Aufnahmen für eine Rekonstruktion prüfen.",
+      "grenze": "Verkehrsobjekte etikettiert, keine Dachlabels. Datensatz 2025 publiziert. Begrenzter Abruf der Bilddatei mit HTTP 403 abgewiesen, keine Bildprobe.",
+      "publikation": "https://www.sciencedirect.com/science/article/abs/pii/S1047320325002172"
+    },
+    {
       "id": "IT-07",
       "teil": "A",
       "land": "Italien",
@@ -3539,6 +3598,30 @@
       "probe": "nicht geprüft",
       "nutzen": "Laut Anbieter werden Dachformen aus Laserpunkten automatisch modelliert.",
       "grenze": "Zugangshinweis, keine freie Lizenz. Genannte Orte sind Beispiele der eingebetteten Videos."
+    },
+    {
+      "id": "VN-03",
+      "teil": "A",
+      "land": "Vietnam",
+      "anteil_reisetage_prozent": null,
+      "titel": "Volkszählung 2019, VN2019A_ROOF",
+      "ort": "Vietnam",
+      "bbox": null,
+      "flaeche_km2": null,
+      "jahr": 2019,
+      "aufloesung": "Haushalte",
+      "format": "IPUMS, DAT",
+      "groesse": null,
+      "urheber": "Central Population and Housing Census Steering Committee, General Statistics Office, IPUMS",
+      "url": "https://datacatalog.ihsn.org/catalog/13434/variable/H/VN2019A_ROOF?name=VN2019A_ROOF",
+      "lizenz_url": "https://international.ipums.org/international/terms.shtml",
+      "lizenz_original": "Commercial use is strictly prohibited",
+      "rechte": "ausgeschlossen",
+      "konto": true,
+      "bitte": "Nur aggregierte Auszählung direkt beim Statistikamt mit expliziter Erlaubnis anfragen.",
+      "probe": "nicht geprüft",
+      "nutzen": "Allenfalls die Häufigkeit einfacher Deckungen würde die Schätzung verfeinern.",
+      "grenze": "Frage 56 gruppiert Beton, Ziegel und Platten zusammen. Keine Formableitung."
     }
   ],
   "anfrageliste": [
@@ -3676,6 +3759,11 @@
       "id": "HU-04",
       "ansprechstelle": "Lechner Tudásközpont, Nemzeti Téradat-ökoszisztéma",
       "grund": "Kostenpflichtiges Angebot. Lechner um kostenfreie Sonderfreigabe für Dachgeometrie bitten."
+    },
+    {
+      "id": "VN-03",
+      "ansprechstelle": "Central Population and Housing Census Steering Committee, General Statistics Office, IPUMS",
+      "grund": "Nur aggregierte Auszählung direkt beim Statistikamt mit expliziter Erlaubnis anfragen."
     }
   ],
   "gesucht": [
@@ -3815,6 +3903,12 @@
       "ergebnis_oder_luecke": [
         "Ungarn – Lechner, Budapest Open Data, Zenodo, Figshare, Open Heritage 3D und ungarische Photogrammetrie-Suche. Für Budapests Solarkarte ist eine Oberflächenaufnahme von 2016 belegt, kein freier Export des Modells (https://okosvaros.lechnerkozpont.hu/hu/peldatar/budapest-szolar-terkep).",
         "Ungarn – OAM, weitere negative Bildproben. Szántó utca und Csonkatorony zeigen im geprüften Ausschnitt einen Feldweg bzw. Gleise statt Dächern."
+      ]
+    },
+    {
+      "gebiet": "Vietnam",
+      "ergebnis_oder_luecke": [
+        "Vietnam – vietnamesische Suche nach UAV- und 3D-Stadtmodellen in Hanoi und Đà Nẵng, Zenodo, Mendeley, Figshare, IPUMS, OpenAerialMap. Bei Tam Điệp (M1) zeigt die 1024er Farbprobe Wege, Plantagen und Teiche. Das benachbarte Int16-Raster hat drei Bänder, kein belastbarer DSM-Nachweis."
       ]
     }
   ],
