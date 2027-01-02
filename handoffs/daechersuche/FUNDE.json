@@ -2653,6 +2653,105 @@
       "rechtehinweis": "https://openaerialmap.org/legal/"
     },
     {
+      "id": "HU-01",
+      "teil": "A",
+      "land": "Ungarn",
+      "anteil_reisetage_prozent": null,
+      "titel": "Balatonszemes 2018.08.04",
+      "ort": "Balatonszemes am Balaton",
+      "bbox": [
+        17.779126,
+        46.807377,
+        17.790649,
+        46.816465
+      ],
+      "flaeche_km2": 0.57478,
+      "jahr": 2018,
+      "aufloesung": "0.04999785 m/Pixel (Katalog)",
+      "format": "GeoTIFF, RGB",
+      "groesse": "44842015 Bytes",
+      "urheber": "WebODM",
+      "url": "https://api.openaerialmap.org/meta/5b7284639102adba313a5c3a",
+      "lizenz_url": "https://api.openaerialmap.org/meta/5b7284639102adba313a5c3a",
+      "lizenz_original": "CC-BY 4.0",
+      "rechte": "offen",
+      "konto": false,
+      "bitte": "Quelle, Lizenz und Änderungen angeben (contributors of Open Imagery Network).",
+      "probe": "1024 × 1024 Originalpixel ab Block 14/16 (je 512 Pixel, nullbasiert). Oben ein orangefarbenes Dach mit dreieckigen Teilflächen, links unten mehrere Gauben und Kamine. RGB-Werte reichen von 0 bis 255.",
+      "nutzen": "Die aneinanderstoßenden Dachflächen und ihre Grate ergeben aus der Farbe und dem Schatten ein lokales Muster.",
+      "grenze": "Kein Höhenkanal. Schatten und Baumkronen verdecken Teilflächen. Als Anbieter steht im Katalog nur WebODM. Urhebernennung vor Import ergänzend prüfen.",
+      "flaechenbezug": "Geodätische Fläche des GeoJSON-Rahmens auf WGS84, einschließlich etwaiger Leerstellen.",
+      "datei": "https://oin-hotosm-temp.s3.amazonaws.com/5b72835a9102ad16463a5c37/0/5b72835a9102ad2f1d3a5c38.tif",
+      "lizenzfeld": "results.properties.license",
+      "rechtehinweis": "https://openaerialmap.org/legal/"
+    },
+    {
+      "id": "HU-02",
+      "teil": "A",
+      "land": "Ungarn",
+      "anteil_reisetage_prozent": null,
+      "titel": "Dunakeszi, Hungary (20171210, high, histogrammer)",
+      "ort": "Dunakeszi",
+      "bbox": [
+        19.148658,
+        47.615941,
+        19.156105,
+        47.621192
+      ],
+      "flaeche_km2": 0.211826,
+      "jahr": 2017,
+      "aufloesung": "0.02499905 m/Pixel (Katalog)",
+      "format": "GeoTIFF, RGB",
+      "groesse": "29978847 Bytes",
+      "urheber": "WebODM",
+      "url": "https://api.openaerialmap.org/meta/5b73a47a115c4ca626fc4df2",
+      "lizenz_url": "https://api.openaerialmap.org/meta/5b73a47a115c4ca626fc4df2",
+      "lizenz_original": "CC-BY 4.0",
+      "rechte": "offen",
+      "konto": false,
+      "bitte": "Quelle, Lizenz und Änderungen angeben (contributors of Open Imagery Network).",
+      "probe": "1024 × 1024 Originalpixel ab Block 35/26 (512er-Blöcke, nullbasiert). Unterhalb des Parkplatzes sieht man einen roten Dachteil mit weißen Fenstern. RGB-Spanne 0–209.",
+      "nutzen": "Deckung und Dachaufbauten im Farbkanal ablesen.",
+      "grenze": "Dunkle Aufnahme ohne Höhen. Als Anbieter steht nur WebODM im Katalog. Urhebernennung vor Import ergänzend prüfen.",
+      "flaechenbezug": "Geodätische Fläche des GeoJSON-Rahmens auf WGS84, einschließlich etwaiger Leerstellen.",
+      "datei": "https://oin-hotosm-temp.s3.amazonaws.com/5b73a340115c4c4d5dfc4df0/0/5b73a340115c4cbd5ffc4df1.tif",
+      "lizenzfeld": "results.properties.license",
+      "rechtehinweis": "https://openaerialmap.org/legal/"
+    },
+    {
+      "id": "HU-03",
+      "teil": "A",
+      "land": "Ungarn",
+      "anteil_reisetage_prozent": null,
+      "titel": "Pusztahencse",
+      "ort": "Pusztahencse",
+      "bbox": [
+        18.714821,
+        46.597096,
+        18.719644,
+        46.603268
+      ],
+      "flaeche_km2": 0.253544,
+      "jahr": 2025,
+      "aufloesung": "0.03015606 m/Pixel (Katalog)",
+      "format": "GeoTIFF, Float32, EPSG:4326",
+      "groesse": "331566916 Bytes",
+      "urheber": "Soma",
+      "url": "https://api.openaerialmap.org/meta/67c75577e364a9da596a8474",
+      "lizenz_url": "https://api.openaerialmap.org/meta/67c75577e364a9da596a8474",
+      "lizenz_original": "CC-BY 4.0",
+      "rechte": "offen",
+      "konto": false,
+      "bitte": "Quelle, Lizenz und Änderungen angeben (contributors of Open Imagery Network).",
+      "probe": "1024 × 1024 Originalpixel ab Block 16/24 (je 512 Pixel, nullbasiert). Werte 201,456 bis 203,502, kein sicherer Dachfirst im Ausschnitt oder in der Vorschau.",
+      "nutzen": "Gleitkomma-Raster als Negativkontrolle für die Dachsuche.",
+      "grenze": "Kein positiver Dachfund. Gedrehte Rasterachsen, Angaben in Grad. Das Katalogmaß darf hier nicht als isotrope Bodenauflösung eingesetzt werden.",
+      "flaechenbezug": "Geodätische Fläche des GeoJSON-Rahmens auf WGS84, einschließlich etwaiger Leerstellen.",
+      "datei": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/67c75165e364a9da596a7e3d/0/67c75165e364a9da596a7e3e.tif",
+      "lizenzfeld": "results.properties.license",
+      "rechtehinweis": "https://openaerialmap.org/legal/"
+    },
+    {
       "id": "IT-07",
       "teil": "A",
       "land": "Italien",
@@ -3416,6 +3515,30 @@
       "probe": "nicht geprüft",
       "nutzen": "Große geneigte Flächen wären an der Oberfläche messbar.",
       "grenze": "Die zahlreichen Taal-Kacheln im OpenAerialMap-Suchrahmen sind kein Nachweis einer freien kommerziellen DSM-Lizenz. Für die Originaldaten gilt der SA-Hinweis des Urhebers."
+    },
+    {
+      "id": "HU-04",
+      "teil": "A",
+      "land": "Ungarn",
+      "anteil_reisetage_prozent": null,
+      "titel": "LiDAR alapú LOD2 épületmodell",
+      "ort": "u. a. Balaton, Tihany, Veszprém, Ajka und Pápa",
+      "bbox": null,
+      "flaeche_km2": null,
+      "jahr": null,
+      "aufloesung": "LOD2",
+      "format": "3D-Vektormodelle",
+      "groesse": null,
+      "urheber": "Lechner Tudásközpont, Nemzeti Téradat-ökoszisztéma",
+      "url": "https://data.lechnerkozpont.hu/adatkor/lidar-alapu-lod2-epuletmodell",
+      "lizenz_url": "https://data.lechnerkozpont.hu/adatkor/lidar-alapu-lod2-epuletmodell",
+      "lizenz_original": "Díjköteles, kérjük írjon nekünk",
+      "rechte": "fragen",
+      "konto": null,
+      "bitte": "Kostenpflichtiges Angebot. Lechner um kostenfreie Sonderfreigabe für Dachgeometrie bitten.",
+      "probe": "nicht geprüft",
+      "nutzen": "Laut Anbieter werden Dachformen aus Laserpunkten automatisch modelliert.",
+      "grenze": "Zugangshinweis, keine freie Lizenz. Genannte Orte sind Beispiele der eingebetteten Videos."
     }
   ],
   "anfrageliste": [
@@ -3548,6 +3671,11 @@
       "id": "PH-10",
       "ansprechstelle": "UP TCAGP, DREAM und Phil-LiDAR",
       "grund": "Sonderrechte bei UP TCAGP klären. Massendownload über LiPAD mit Anmeldung."
+    },
+    {
+      "id": "HU-04",
+      "ansprechstelle": "Lechner Tudásközpont, Nemzeti Téradat-ökoszisztéma",
+      "grund": "Kostenpflichtiges Angebot. Lechner um kostenfreie Sonderfreigabe für Dachgeometrie bitten."
     }
   ],
   "gesucht": [
@@ -3680,6 +3808,13 @@
       "ergebnis_oder_luecke": [
         "Rumänien – ANCPI, CNC, Cluj, Bukarest, Zenodo, Figshare, Mendeley, Open Heritage 3D und lokale Solarkarten. Die offene LAKI-II-Lizenz gilt ausdrücklich für das Geländemodell MNT (https://geoportal.ancpi.ro/portal/sharing/rest/content/items/4c820fcf2111417cb062acdcf7f6fef1/data). EuroSDR nennt für LAKI III Gebäudeklasse 6 ab 50 m² und 5 Punkte/m², aber keine freie Datei dieser Klasse belegt (https://www.eurosdr.net/sites/default/files/uploaded_files/pub78_pointclouddialects_2026-02.pdf#page=53).",
         "Rumänien – bei OpenAerialMap viele Treffer aus Moldau. Das DSM in Ungheni liegt jenseits der Grenze und ist NC. baseray bewirbt Dachangaben für Rumänien, kein offener Export belegt (https://baseray.tech/ro)."
+      ]
+    },
+    {
+      "gebiet": "Ungarn",
+      "ergebnis_oder_luecke": [
+        "Ungarn – Lechner, Budapest Open Data, Zenodo, Figshare, Open Heritage 3D und ungarische Photogrammetrie-Suche. Für Budapests Solarkarte ist eine Oberflächenaufnahme von 2016 belegt, kein freier Export des Modells (https://okosvaros.lechnerkozpont.hu/hu/peldatar/budapest-szolar-terkep).",
+        "Ungarn – OAM, weitere negative Bildproben. Szántó utca und Csonkatorony zeigen im geprüften Ausschnitt einen Feldweg bzw. Gleise statt Dächern."
       ]
     }
   ],
