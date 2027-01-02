@@ -788,6 +788,21 @@ class TestProtokoll(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Leck"):
                 ms.trennen(d2)
 
+    def test_nur_identisches_ign_objekt(self):
+        import urllib.request
+        req = urllib.request.Request("https://panoramax.ign.fr/api/pictures/"
+                                     "12345678-9abc-4def-b012-3456789abcde/hd.jpg")
+        url = ("https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/"
+               "main-pictures/12/34/56/78/9abc-4def-b012-3456789abcde.jpg")
+        redirect = ms._Direkt().redirect_request
+        self.assertEqual(redirect(req, None, 302, "", {}, url).full_url, url)
+        for anders in (url.replace("12/34", "12/55"), url.replace("https:", "http:"),
+                       url.replace(".net/", ".net.example.org/"), url+"?url=x"):
+            with self.assertRaises(ValueError):
+                redirect(req, None, 302, "", {}, anders)
+        with self.assertRaises(ValueError):
+            redirect(urllib.request.Request(url), None, 302, "", {}, url)
+
     def test_orte_gleich_gewichtet(self):
         basis = bk57.bauen([])
         haus = dict(id="1", ort="A", bauweise="Haussmann-Haus", gegend="FR",
@@ -798,18 +813,91 @@ class TestProtokoll(unittest.TestCase):
         self.assertEqual(vergleich([a, a, b], basis, basis)["basis"], .25)
 
 
+
+def kontrollieren(liste, lauf, ziel, bil):
+    """Optionale unabhängige Geometrie-, Farb- und Stichprobenkontrollen.
+
+    Keine Rückwirkung auf Messungen oder Auswahl. Parquet enthält ausschließlich
+    Zahlen, anonyme Schlüssel und Ortsgruppen aus der festgelegten Stichprobe.
+    """
+    import cv2
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+    from shapely.geometry import Polygon
+    import torch
+
+    d, fotos = bk57.lesen(liste), bk57.lesen(lauf)["fotos"]
+    ringe = [Polygon(h[3]) for k in d["geometrie"].values() for h in k["haeuser"].values()]
+    ungueltig = sum(not r.is_valid for r in ringe)
+    daten, abweichung = [], []
+    for r in d["fronten"]:
+        if r["rolle"] != "test":
+            continue
+        p = d["fotos"][r["foto"]]
+        g = d["geometrie"][p["gebiet"]]["haeuser"][str(r["haus"])]
+        j = r["kante"]
+        a, b = np.array([g[3][j], g[3][(j+1) % len(g[3])]])
+        if abs(np.linalg.norm(b-a) - r["breite_m"]) > .001:
+            raise ValueError("Kante passt nicht zur Eingabe")
+        # Orthogonaler Abstand zur unendlichen Ebene. Bei einer um 1 m
+        # parallel versetzten Front skaliert ein in den gleichen Strahlen
+        # liegendes 1,20-m-Fenster exakt um 1,20/d Meter.
+        s = np.array([p["start"]["x"], p["start"]["y"]])
+        dist = abs(np.linalg.det(np.stack([s-a, b-a]))) / np.linalg.norm(b-a)
+        if dist <= 0:
+            raise ValueError("Kamera in Fassadenebene")
+        m = fotos[r["foto"]]["messungen"][r["id"]]
+        row = dict(id=r["id"], ort=r["ort"], foto=r["foto"], abstand_m=dist,
+                   fehler_bei_1m=1.2/dist, verworfen=m.get("verworfen", False))
+        for k in KERN[:-1]:
+            row["wert_"+k] = m["werte"].get(k)
+            row["evidenz_"+k] = m["sicherheit"].get(k, 0.)
+            row["hand_"+k] = r["hand"].get(k)
+        daten.append(row)
+        farben = [r["hand"].get("fototon"), m["werte"].get("wandfarbe")]
+        if all(farben):
+            pix = np.array([list(bytes.fromhex(c[1:])) for c in farben], np.float32)
+            lab = cv2.cvtColor((pix/255.)[None, :, :], cv2.COLOR_RGB2LAB)[0].astype(float)
+            abweichung.append(abs(_delta_e_lab(*lab)-delta_e(*farben)))
+    tabelle = pa.Table.from_pylist(daten)
+    pfad = Path(ziel)/"pruefung.parquet"
+    pq.write_table(tabelle, pfad)
+    if not tabelle.equals(pq.read_table(pfad)):
+        raise ValueError("Abweichender Parquet-Rücklauf")
+    # Paarweise Orte ziehen, nicht einzelne Fenster. Unrepräsentative Orte
+    # und systematische Fehler der Handreferenz erfasst der Bootstrap nicht.
+    v = bil["handpilot"]["orte"]
+    werte = torch.tensor([[v[o]["basis"], v[o]["neu"]] for o in sorted(v)], dtype=torch.float64)
+    gen = torch.Generator().manual_seed(57)
+    wahl = torch.randint(len(v), (20000, len(v)), generator=gen)
+    paar = werte[wahl].mean(dim=1)
+    reduktion = 1-paar[:, 1]/paar[:, 0]
+    grenzen = torch.quantile(reduktion, torch.tensor([.025, .975], dtype=torch.float64))
+    out = dict(ringe=len(ringe), ungueltige_ringe=ungueltig, prueffronten=len(daten),
+               ueber_15cm_bei_1m=sum(int(x["fehler_bei_1m"] > .15) for x in daten),
+               fototon_de2000_max_differenz_opencv=max(abweichung, default=None),
+               handpilot_orte_bootstrap_025_975=grenzen.tolist())
+    bk57._schreiben(Path(ziel)/"kontrolle.json", out)
+    return out
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--auswerten", type=Path)
     parser.add_argument("--liste", type=Path, default=Path("fronten.json"))
     parser.add_argument("--basis", type=Path)
     parser.add_argument("--ziel", type=Path, default=Path("stand"))
+    parser.add_argument("--kontrolle", action="store_true", help="Zusätzliche Offline-Prüfungen mit --auswerten")
     args, rest = parser.parse_known_args()
+    if args.kontrolle and not args.auswerten:
+        parser.error("--kontrolle braucht --auswerten")
     if args.auswerten:
         if rest:
             parser.error("Unbekannte Optionen")
         bil = bilanz(args.liste, args.auswerten, args.ziel, args.basis)
         print(json.dumps(bil["test"]["hauptlauf"], indent=2, ensure_ascii=False))
         print("Relative Fehlerreduktion", bil["baukasten"]["verbesserung"])
+        if args.kontrolle:
+            print(kontrollieren(args.liste, args.auswerten, args.ziel, bil))
     else:
         unittest.main(argv=["test_hausfronten.py", *rest])

@@ -605,18 +605,34 @@ def _quelle(f):
 
 
 class _Direkt(urllib.request.HTTPRedirectHandler):
-    def redirect_request(self, *args):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        # IGN verteilt über einen Objektspeicher. Ausschließlich genau
+        # das HD-Objekt derselben UUID zulassen, keine weiteren Sprünge.
+        m = re.fullmatch(r"https://panoramax\.ign\.fr/api/pictures/"
+                         r"([0-9a-f]{8})(-[0-9a-f]{4}){3}-[0-9a-f]{12}/hd\.jpg", req.full_url)
+        if m:
+            ident = req.full_url.split("/")[-2]
+            pfad = "/".join(ident[i:i+2] for i in range(0, 8, 2)) + "/" + ident[9:]
+            speicher = "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net"
+            if newurl == f"{speicher}/main-pictures/{pfad}.jpg":
+                return super().redirect_request(req, fp, code, msg, headers, newurl)
         raise ValueError("Kein Wechsel der Bildquelle")
 
 
 def abrufen(url):
-    """Genau ein laufender Abruf. Bei Sperre, Umleitung oder Fehler abbrechen."""
+    """Genau ein laufender Abruf. Kein Ausweichen bei Sperre oder Fehler."""
     req = urllib.request.Request(url, headers={
         "User-Agent": "Albumist-Research/1.0 (https://github.com/fuxinger/Albumist-Research; research)"})
     with urllib.request.build_opener(_Direkt()).open(req, timeout=60) as antwort:
-        if antwort.headers.get_content_type() != "image/jpeg":
+        # Auch generisches octet-stream. Zusätzlich prüft _dekodieren
+        # vor dem Öffnen alle Bytes und lässt ausschließlich JPEG zu.
+        if antwort.headers.get_content_type() not in {
+                "image/jpeg", "application/octet-stream", "binary/octet-stream"}:
             raise ValueError("JPEG erwartet")
-        return antwort.read(64 * 1024**2 + 1)
+        daten = antwort.read(64 * 1024**2 + 1)
+        if not daten.startswith(b"\xff\xd8\xff"):
+            raise ValueError("JPEG-Kennung fehlt")
+        return daten
 
 
 def _dekodieren(f, abruf):
