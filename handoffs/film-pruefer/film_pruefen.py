@@ -5,6 +5,7 @@ from fractions import Fraction
 from pathlib import Path
 import cv2 as cv
 import numpy as np
+from bildfluss import Fluss, fenster
 
 cv.setNumThreads(1)
 cv.ocl.setUseOpenCL(False)
@@ -45,7 +46,7 @@ REGELN = {
         9,
         0,
         "Kantenänderung",
-        "Eine Oberfläche gewinnt oder verliert schlagartig Details.",
+        "Eine Oberfläche gewinnt schlagartig Details.",
     ),
     "flimmern": (
         4,
@@ -70,10 +71,10 @@ REGELN = {
     ),
     "matsch": (
         6,
-        0.13,
-        0.20,
-        "Bildanteil",
-        "Eine weiche Fläche grenzt an deutlich schärfere Strukturen.",
+        0.37,
+        0,
+        "relativer Schärfeverlust",
+        "Die verfolgte Fläche hat an Schärfe verloren.",
     ),
     "muster": (
         6,
@@ -142,7 +143,7 @@ def info(path):
     if not 15 <= fps <= 65:
         raise ValueError("Bildrate außerhalb des Messbereichs")
     # Das reale Raster bleibt erhalten. Bei 29,97 und 59,94 nicht aufrunden.
-    k = min(1, 288 / max(w, h))
+    k = min(1, 720 / max(w, h))
     return ts, fps, tuple(max(64, 2 * round(a * k / 2)) for a in (w, h))
 
 
@@ -202,30 +203,10 @@ def raster(a, n=12):
     )
 
 
-def textur(y):
-    # Autokorrelation mit Überlappungskorrektur, ohne Nullverschiebung.
-    h, w = y.shape
-    a = cv.subtract(y, cv.GaussianBlur(y, (9, 9), 2), dtype=cv.CV_32F)
-    if cv.meanStdDev(a)[1][0, 0] < 3:
-        return 0.0
-    ph, pw = cv.getOptimalDFTSize(h + h // 3), cv.getOptimalDFTSize(w + w // 3)
-    f = cv.dft(
-        cv.copyMakeBorder(a, 0, ph - h, 0, pw - w, cv.BORDER_CONSTANT),
-        flags=cv.DFT_COMPLEX_OUTPUT,
-    )
-    ac = cv.idft(
-        cv.mulSpectrums(f, f, 0, conjB=True), flags=cv.DFT_REAL_OUTPUT | cv.DFT_SCALE
-    )
-    return max(
-        float((b[7 : n // 3 + 1] / (1 - np.arange(7, n // 3 + 1) / n)).max() / ac[0, 0])
-        for b, n in ((ac[0], w), (ac[:, 0], h))
-    )
-
-
 def statisch(im, y):
     h, w = y.shape
     # Gleichmäßige Flächen im oberen Bildteil sind noch kein Beweis für Himmel.
-    mini = cv.resize(im, (48, 48), interpolation=cv.INTER_AREA)
+    mini = cv.resize(im, (48, 48), interpolation=cv.INTER_LINEAR)
     b, g, r = cv.split(mini.astype("f"))
     klar = (b >= r - 9) & (b >= g - 8) & (g > 107)
     hell = (r > 176) & (b > 166) & (g > 174)
@@ -245,97 +226,20 @@ def statisch(im, y):
         _, _, stats, _ = cv.connectedComponentsWithStats(loch)
         anteil = float(stats[1:, 4].max(initial=0) / (w * h))
     # Vergleich nur bei sichtbarer Textur und starker Nachbarschaft.
-    m = raster(y)
-    std = np.sqrt(np.maximum(0, raster(y.astype("f") ** 2) - m * m))
-    lap = raster(cv.convertScaleAbs(cv.Laplacian(y, cv.CV_16S)))
-    nah = cv.dilate(lap, np.ones((5, 5), "B"))
-    weich = (lap < 2.8) & (std > 5) & (nah > 18) & (lap < 0.12 * nah)
-    weich = cv.morphologyEx(weich.astype("B"), cv.MORPH_OPEN, np.ones((2, 2), "B"))
+    klein = cv.resize(y, (120, 96), interpolation=cv.INTER_LINEAR)
+    m = raster(klein)
+    std = np.sqrt(np.maximum(0, raster(klein.astype("f") ** 2) - m * m))
     return (
         dict(
             loch=anteil,
             wand=float((std < 3).mean()),
-            matsch=float(weich.mean()),
-            muster=textur(y),
+            muster=fenster(y),
             weiss=float((y[: h // 3] >= 249).mean()),
             schwarz=float((y[h // 2 :] <= 6).mean()),
         ),
         fern,
         float(rand.mean()),
     )
-
-
-def bewegen(a, b):
-    # Gleichmäßig verteilte Messpunkte, robuste Ähnlichkeitstransformation.
-    h, w = a.shape
-    grid = np.mgrid[0.08:0.95:8j, 0.08:0.95:11j][::-1].reshape(2, -1).T
-    p = (grid * [w, h]).astype("f")
-    q, ok, err = cv.calcOpticalFlowPyrLK(
-        a, b, p, None, winSize=(15, 15), maxLevel=2, criteria=(3, 12, 0.02)
-    )
-    use = (ok.ravel() > 0) & (err.ravel() < 28)
-    M = None
-    if use.sum() >= 10:
-        M, inlier = cv.estimateAffinePartial2D(
-            p[use], q[use], ransacReprojThreshold=1.6, maxIters=100
-        )
-        if M is not None and (
-            inlier.sum() < 10 or not 0.72 < np.linalg.norm(M[0, :2]) < 1.4
-        ):
-            M = None
-    if M is None:
-        return np.eye(2, 3), None
-    return M, cv.transform(
-        np.array([[[w / 2, h / 2], [w * 0.2, h * 0.2], [w * 0.8, h * 0.8]]], "f"), M
-    )[0] - [[w / 2, h / 2], [w * 0.2, h * 0.2], [w * 0.8, h * 0.8]]
-
-
-def vergleich(vor, y, farbe, alt):
-    h, w = y.shape
-    M, beweg = bewegen(vor, y)
-
-    def warp(x):
-        return cv.warpAffine(x, M, (w, h), borderMode=cv.BORDER_REFLECT)
-
-    ref = warp(vor)
-    diff = cv.subtract(y, ref, dtype=cv.CV_32F)
-    delta = np.array(farbe) - alt["farbe"]
-    rest = raster(abs(diff - cv.mean(diff)[0]))
-    mitte = rest[1:-1, 1:-1]
-    d = mitte.max() - np.median(mitte)
-    # Bei anhaltender Parallaxe zählt der neue lokale Überschuss.
-    neu = float(d) if alt["rest"] is None else float((mitte - alt["rest"]).max())
-    lap = lambda a: raster(cv.convertScaleAbs(cv.Laplacian(a, cv.CV_16S)))[1:-1, 1:-1]
-    a, b = lap(ref), lap(y)
-    fein = np.where(np.maximum(a, b) > 2.1 * np.minimum(a, b) + 4, abs(a - b), 0)
-    abw = cv.norm(vor, y, cv.NORM_L1) / y.size
-    werte = dict(
-        farbe=float(abs(delta).max()),
-        doppel=float(abw < 0.12),
-        auftauchen=min(float(d), neu),
-        detail=float(fein.max()) if d > 9 and neu > 10 else 0.0,
-        lauf=0.0,
-        ruck=0.0,
-        flimmern=0.0,
-    )
-    if beweg is None:
-        if abw > 26 and d > 8:
-            werte["ruck"] = 0.04
-    elif alt["beweg"] is not None:
-        v = alt["beweg"]
-        speed = np.linalg.norm(beweg[0])
-        last = np.linalg.norm(v[0])
-        ruck = np.linalg.norm(beweg - v, axis=1).max()
-        werte["ruck"] = float(ruck / w)
-        if last > 0.65 and speed > 0.65 and last < 9 and ruck > 0.95:
-            werte["lauf"] = float(abs(speed - last) / min(last, speed))
-    if alt["diff"] is not None:
-        back = warp(alt["diff"])
-        pendel = np.maximum(0, abs(diff) + abs(back) - abs(diff + back)) * 0.5
-        # Beim Kriechen muss der Wechsel auch die feinen Kanten betreffen.
-        # Einzelne Verdeckungen ergeben keinen dauernden Gegentakt.
-        werte["flimmern"] = float(raster(pendel)[1:-1, 1:-1].max())
-    return werte, beweg, diff, mitte
 
 
 def kamera(b):
@@ -372,6 +276,8 @@ def analyse(folge, ts, fps, plan=None, weg=None):
         if 0 < t <= ts[-1]
     }
     aktiv = {}
+    wechsel = []
+    fluss = None
     ereignisse = []
     maxima = {k: None for k in REGELN}
 
@@ -380,7 +286,6 @@ def analyse(folge, ts, fps, plan=None, weg=None):
         if e["bis_s"] - e["von_s"] + 1e-6 >= REGELN[key][2]:
             ereignisse.append(e)
 
-    alt = None
     seit = None
     shot = None
     zahl = 0
@@ -393,7 +298,7 @@ def analyse(folge, ts, fps, plan=None, weg=None):
         if ignoriert[i]:
             for k in list(aktiv):
                 schliessen(k)
-            alt = None
+            fluss = None
             seit = None
             continue
         y = cv.cvtColor(im, cv.COLOR_BGR2GRAY)
@@ -409,8 +314,24 @@ def analyse(folge, ts, fps, plan=None, weg=None):
                 mess["wand"] = 1.0
             if b.get("verdeckt_anteil", 0) > 0.2:
                 mess["loch"] = 1.0
+        if fluss is None or i in schnitte:
+            fluss = Fluss(y)
+        v, uebergang, orte = fluss.schritt(y, cv.mean(im)[:3])
+        if uebergang or i in schnitte:
+            if (
+                not wechsel
+                or wechsel[-1]["art"] != (uebergang or "Zeitliste")
+                or i > wechsel[-1]["letztes"] + 1
+            ):
+                wechsel.append(
+                    dict(art=uebergang or "Zeitliste", bild=i, von_s=t, letztes=i)
+                )
+            wechsel[-1].update(letztes=i, bis_s=ende)
+            schnitte.add(i)
+        elif i and not ignoriert[i - 1]:
+            mess["takt"] = abs(float(t - ts[i - 1]) * fps - 1)
+        mess.update(v)
         if i in schnitte:
-            alt = None
             for k in list(aktiv):
                 if k != "horizont":
                     schliessen(k)
@@ -419,13 +340,6 @@ def analyse(folge, ts, fps, plan=None, weg=None):
         elif seit is None:
             seit = i
         mess["horizont"] = 0.0 if seit is None else float(ende - ts[seit])
-        farbe = cv.mean(im)[:3]
-        beweg = diff = rest = None
-        if alt is not None:
-            v, beweg, diff, rest = vergleich(alt["y"], y, farbe, alt)
-            mess.update(v)
-            mess["takt"] = abs(float(t - ts[i - 1]) * fps - 1)
-        alt = dict(y=y, farbe=farbe, beweg=beweg, diff=diff, rest=rest)
         for key, val in mess.items():
             maxima[key] = max(maxima[key] or 0, val)
             if val + 1e-8 < REGELN[key][1]:
@@ -444,6 +358,8 @@ def analyse(folge, ts, fps, plan=None, weg=None):
                     grund=REGELN[key][4],
                 )
             e = aktiv[key]
+            if orte and key in orte and val >= e["wert"]:
+                e["ort"] = orte[key]
             e["bis_s"] = ende
             if val > e["wert"]:
                 e.update(wert=val, spitze=i)
@@ -466,6 +382,8 @@ def analyse(folge, ts, fps, plan=None, weg=None):
             prev["bis_s"] = e["bis_s"]
             if e["wert"] > prev["wert"]:
                 prev.update(wert=e["wert"], spitze=e["spitze"])
+                if "ort" in e:
+                    prev["ort"] = e["ort"]
         else:
             result.append(e)
             letzte[k] = e
@@ -492,6 +410,7 @@ def analyse(folge, ts, fps, plan=None, weg=None):
         kamera=weg is not None,
         maxima=maxima,
         funde=result,
+        wechsel=wechsel,
     )
 
 

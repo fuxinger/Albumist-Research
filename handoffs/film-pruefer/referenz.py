@@ -8,6 +8,8 @@ from film_pruefen import ROOT, analyse, info, frames
 
 def filme(root, blind):
     for item in json.loads((ROOT / "quellen.json").read_text()):
+        if item["gruppe"] == "Blindprobe 2":
+            continue
         if (item["gruppe"] == "Prüfung") != blind:
             continue
         p = Path(root) / item["id"]

@@ -6,9 +6,11 @@ from collections import Counter
 import numpy as np
 import cv2 as cv
 from film_pruefen import analyse, info, frames
-from referenz import filme
+from kalibrieren import score
+from film_pruefen import ROOT
+import hashlib
 
-SEED = 5402917
+SEED = 54079231
 
 
 def impfen(bilder, start, klasse, stufe, versuch, rng):
@@ -68,7 +70,17 @@ def pruefen(root):
     rng = random.Random(SEED)
     faelle = []
     leerlauf = []
-    for ix, (p, item) in enumerate(filme(root, True)):
+    quellen = [
+        x
+        for x in json.loads((ROOT / "quellen.json").read_text())
+        if x["gruppe"] == "Blindprobe 2"
+    ]
+    assert len(quellen) == 7
+    for ix, item in enumerate(quellen):
+        p = Path(root) / item["id"]
+        with p.open("rb") as src:
+            if hashlib.file_digest(src, "sha256").hexdigest() != item["sha256"]:
+                raise ValueError(p)
         ts, fps, sz = info(p)
         # Reproduzierbar verteilte Startpunkte, unabhängig vom Bildinhalt.
         auswahl = []
@@ -103,8 +115,11 @@ def pruefen(root):
                 id=item["id"],
                 sekunden=basis["dauer_s"],
                 bilder=len(ts),
-                meldungen=len(basis["funde"]),
-                je_messung=dict(Counter(e["messung"] for e in basis["funde"])),
+                wechsel=Counter(x["art"] for x in basis["wechsel"]),
+                hinweise=[
+                    [e["klasse"], e["messung"], score(e), e["von_s"]]
+                    for e in basis["funde"]
+                ],
             )
         )
         for k, s, v, start, vor, lang, seed in auswahl:
@@ -115,15 +130,13 @@ def pruefen(root):
             def fund(clip):
                 result = analyse(clip, ts[a:b] - ts[a], fps)
                 return [
-                    e["messung"]
+                    [e["messung"], score(e), e["von_s"] + ts[a] - ts[start]]
                     for e in result["funde"]
                     if e["klasse"] == k
                     and abs(e["von_s"] + ts[a] - ts[start]) <= 0.5
                     and e["bild"] >= vor
                 ]
 
-            alt = fund(original)
-            neu_fund = fund(neu)
             faelle.append(
                 dict(
                     id=item["id"],
@@ -132,9 +145,8 @@ def pruefen(root):
                     versuch=v,
                     bild=start,
                     sekunde=float(ts[start]),
-                    alt=alt,
-                    neu=neu_fund,
-                    treffer=bool(set(neu_fund) - set(alt)),
+                    alt=fund(original),
+                    neu=fund(neu),
                 )
             )
         print(item["id"], len(faelle), flush=True)
@@ -142,12 +154,54 @@ def pruefen(root):
     return dict(seed=SEED, unveraendert=leerlauf, faelle=faelle)
 
 
+def auswerten(roh, grenzen):
+    """Grenzen vorab fest. Nur Rückstufung, kein Nachjustieren am Prüfmaterial."""
+    result = {}
+    minuten = sum(x["sekunden"] for x in roh["unveraendert"]) / 60
+    for name, g in grenzen.items():
+        rows = []
+        for k, limit in enumerate(g, 1):
+
+            def keys(a):
+                return {m for m, w, t in a if w >= limit}
+
+            faelle = [x for x in roh["faelle"] if x["klasse"] == k]
+            anzahl = sum(
+                1
+                for film in roh["unveraendert"]
+                for j, m, w, t in film["hinweise"]
+                if j == k and w >= limit
+            )
+            treffer = [
+                sum(
+                    1
+                    for x in faelle
+                    if x["stufe"] == s and keys(x["neu"]) - keys(x["alt"])
+                )
+                for s in range(3)
+            ]
+            rows.append(
+                dict(klasse=k, treffer=treffer, alarme=anzahl, pro_min=anzahl / minuten)
+            )
+        result[name] = rows
+    aktiv = [
+        x["klasse"]
+        for x in result["gesamt"]
+        if sum(x["treffer"][1:]) >= 19 and x["pro_min"] <= 1
+    ]
+    if sum(x["pro_min"] for x in result["gesamt"] if x["klasse"] in aktiv) > 1:
+        aktiv = []
+    return dict(minuten=minuten, profile=result, aktiv=aktiv)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("ordner")
     parser.add_argument("ziel", type=Path)
     args = parser.parse_args()
-    result = pruefen(args.ordner)
-    args.ziel.write_text(
-        json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    roh = pruefen(args.ordner)
+    args.ziel.write_text(json.dumps(roh, ensure_ascii=False, indent=1) + "\n")
+    grenzen = json.loads((ROOT / "kalibrierung.json").read_text())["grenzen"]
+    args.ziel.with_name("ergebnis.json").write_text(
+        json.dumps(auswerten(roh, grenzen), indent=2) + "\n"
     )
