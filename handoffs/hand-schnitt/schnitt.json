@@ -1,0 +1,1274 @@
+[
+  {
+    "einstellung": "01 Arno",
+    "beginn_s": 0,
+    "ende_s": 9.5,
+    "ort": "Florenz",
+    "tag": 1,
+    "titel": "Toskana",
+    "datum": "2026-06-18",
+    "uhrzeit": "18:56",
+    "sonne": {
+      "nr": 7,
+      "tag": 1,
+      "datum": "2026-06-18",
+      "uhrzeit": "18:56",
+      "lokal": "2026-06-18T18:56:00+02:00",
+      "lat": 43.766964,
+      "lon": 11.254881,
+      "direkt_faktor": 1,
+      "azimut_deg": 284.1882,
+      "hoehe_deg": 19.4629
+    },
+    "bezug_m": 50,
+    "ortsschluessel": "florenz",
+    "regie": "Auf dem Wasser zum Ponte Vecchio. Ein Ruderer, dann an seiner Stelle der helle Streifen.",
+    "faden": [
+      {
+        "sekunde": 0,
+        "lat": 43.766964,
+        "lon": 11.254881
+      },
+      {
+        "sekunde": 6.4,
+        "lat": 43.768019,
+        "lon": 11.253147
+      },
+      {
+        "sekunde": 9.5,
+        "lat": 43.768023,
+        "lon": 11.253147
+      }
+    ],
+    "fotos": [
+      {
+        "nr": 7,
+        "sekunde": 3.3,
+        "ende_s": 6.4,
+        "ein_s": 0.4,
+        "aus_s": 0,
+        "x": 0.5,
+        "y": 0.664,
+        "breite": 0.94,
+        "hoehe": 0.32426773,
+        "ausschnitt_xywh": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "sonne": {
+          "nr": 7,
+          "tag": 1,
+          "datum": "2026-06-18",
+          "uhrzeit": "18:56",
+          "lokal": "2026-06-18T18:56:00+02:00",
+          "lat": 43.766964,
+          "lon": 11.254881,
+          "direkt_faktor": 1,
+          "azimut_deg": 284.1882,
+          "hoehe_deg": 19.4629
+        }
+      },
+      {
+        "nr": 8,
+        "sekunde": 6.4,
+        "ende_s": 9.25,
+        "ein_s": 0,
+        "aus_s": 0.4,
+        "x": 0.5,
+        "y": 0.664,
+        "breite": 0.94,
+        "hoehe": 0.32426773,
+        "ausschnitt_xywh": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "sonne": {
+          "nr": 8,
+          "tag": 1,
+          "datum": "2026-06-18",
+          "uhrzeit": "19:01",
+          "lokal": "2026-06-18T19:01:00+02:00",
+          "lat": 43.768019,
+          "lon": 11.253147,
+          "direkt_faktor": 1,
+          "azimut_deg": 284.973,
+          "hoehe_deg": 18.591
+        }
+      }
+    ],
+    "film": {
+      "format_pt": [
+        1206,
+        2622
+      ],
+      "fps": 60,
+      "ton": false,
+      "zeitzone": "Europe/Rome",
+      "sensor_hoehe_mm": 36,
+      "meereshoehe": "EGM2008",
+      "fotoquelle": "../reise-toskana/fotos.json",
+      "fotoquelle_sha256": "4df859ae5e77e2560fc3a458a8b9b30315eda058ce5edbdde844feb5006f0ab1",
+      "layout": {
+        "koordinaten": "Mitte x,y ab links oben, Bruchteile der jeweiligen Bildachse",
+        "titel": {
+          "von_s": 0.25,
+          "bis_s": 2.95,
+          "ein_s": 0.45,
+          "aus_s": 0.45,
+          "x": 0.5,
+          "y": 0.242,
+          "schrift": "New York Medium",
+          "pt": 122
+        },
+        "ort_tag": {
+          "muster": "{ort} · Tag {tag}",
+          "schrift": "SF Pro Text Semibold",
+          "pt": 42,
+          "x": 0.5,
+          "y": 0.913,
+          "ein_s": 0.25,
+          "aus_s": 0.25
+        },
+        "schriftfarbe": "#FFFCF5",
+        "schatten_rgba": "#0F0C09B3",
+        "schatten_y_pt": 2,
+        "schatten_sigma_pt": 6,
+        "faden": {
+          "farbe": "#C63932",
+          "breite_pt": 3.5,
+          "deckkraft": 0.92,
+          "saum_pt": 1.25,
+          "saum_rgba": "#FFF3DE99",
+          "kopf_radius_pt": 5
+        },
+        "foto": {
+          "ausrichtung": "EXIF",
+          "skalierung": "contain",
+          "ecken_pt": 0,
+          "rahmen_pt": 0,
+          "schatten_sigma_pt": 16,
+          "schatten_y_pt": 6,
+          "schatten_rgba": "#160C073D"
+        },
+        "ueberblendung": "smoothstep, linearer Farbraum",
+        "schnitt": "hart am selben Ort oder beim Tageswechsel",
+        "sonne": "Pro Foto dessen sonne von sekunde bis ende_s halten. Vorher erste, danach letzte. In Lücken erstes Viertel direktes Licht weich in diffuses überführen, mittlere Hälfte ENU-Vektoren per smoothstep mischen und normieren, letztes Viertel zurück. Bei Höhe unter null nur Dämmerung. Bei direktem Wechsel hart.",
+        "faden_kurve": "Bei land natürliche kubische Splines über sekunde für lat/lon, sonst linear mit smoothstep je Intervall. Nur auf Gelände, Wasser und Brückendeck, 0,25 m über Oberfläche, hinter Gebäuden mit Tiefentest. Keine Dächer. Bisherige Spur behalten.",
+        "ebenen_unten_nach_oben": [
+          "Landschaft",
+          "Faden",
+          "Foto",
+          "Ort und Tag",
+          "Titel"
+        ]
+      }
+    },
+    "stuetzpunkte": [
+      {"sekunde": 0.0, "lat": 43.767145706036, "lon": 11.258487993131, "brennweite_mm": 27, "entfernung_m": 408.126493705, "neigung_deg": 66.0, "richtung_deg": 279.0, "einstellung": "01 Arno"},
+      {"sekunde": 0.5, "lat": 43.767150172342, "lon": 11.258411560291, "brennweite_mm": 27, "entfernung_m": 407.141472325, "neigung_deg": 66.104359236, "richtung_deg": 279.278291296, "einstellung": "01 Arno"},
+      {"sekunde": 1.0, "lat": 43.767156059223, "lon": 11.258322296376, "brennweite_mm": 27, "entfernung_m": 405.979394235, "neigung_deg": 66.226563639, "richtung_deg": 279.604169704, "einstellung": "01 Arno"},
+      {"sekunde": 1.5, "lat": 43.767163553682, "lon": 11.258221850314, "brennweite_mm": 27, "entfernung_m": 404.656219152, "neigung_deg": 66.364513778, "richtung_deg": 279.97203674, "einstellung": "01 Arno"},
+      {"sekunde": 2.0, "lat": 43.767172824659, "lon": 11.258111871968, "brennweite_mm": 27, "entfernung_m": 403.187980197, "neigung_deg": 66.51611022, "richtung_deg": 280.37629392, "einstellung": "01 Arno"},
+      {"sekunde": 2.5, "lat": 43.767184008332, "lon": 11.257994006728, "brennweite_mm": 27, "entfernung_m": 401.590971142, "neigung_deg": 66.679253536, "richtung_deg": 280.811342761, "einstellung": "01 Arno"},
+      {"sekunde": 3.0, "lat": 43.767197195712, "lon": 11.257869889977, "brennweite_mm": 27, "entfernung_m": 399.881923082, "neigung_deg": 66.851844292, "richtung_deg": 281.271584779, "einstellung": "01 Arno"},
+      {"sekunde": 3.5, "lat": 43.767212422555, "lon": 11.257741141496, "brennweite_mm": 27, "entfernung_m": 398.078170894, "neigung_deg": 67.031783059, "richtung_deg": 281.75142149, "einstellung": "01 Arno"},
+      {"sekunde": 4.0, "lat": 43.767229661561, "lon": 11.257609359924, "brennweite_mm": 27, "entfernung_m": 396.197808638, "neigung_deg": 67.216970404, "richtung_deg": 282.24525441, "einstellung": "01 Arno"},
+      {"sekunde": 4.5, "lat": 43.767248816855, "lon": 11.257476117451, "brennweite_mm": 27, "entfernung_m": 394.259831982, "neigung_deg": 67.405306896, "richtung_deg": 282.747485056, "einstellung": "01 Arno"},
+      {"sekunde": 5.0, "lat": 43.767269720696, "lon": 11.257342954963, "brennweite_mm": 27, "entfernung_m": 392.284264589, "neigung_deg": 67.594693104, "richtung_deg": 283.252514944, "einstellung": "01 Arno"},
+      {"sekunde": 5.5, "lat": 43.767292132361, "lon": 11.257211377866, "brennweite_mm": 27, "entfernung_m": 390.29226438, "neigung_deg": 67.783029596, "richtung_deg": 283.75474559, "einstellung": "01 Arno"},
+      {"sekunde": 6.0, "lat": 43.767315739141, "lon": 11.257082852852, "brennweite_mm": 27, "entfernung_m": 388.306204541, "neigung_deg": 67.968216941, "richtung_deg": 284.24857851, "einstellung": "01 Arno"},
+      {"sekunde": 6.5, "lat": 43.767340159368, "lon": 11.256958805857, "brennweite_mm": 27, "entfernung_m": 386.349723277, "neigung_deg": 68.148155708, "richtung_deg": 284.728415221, "einstellung": "01 Arno"},
+      {"sekunde": 7.0, "lat": 43.767364947389, "lon": 11.256840621451, "brennweite_mm": 27, "entfernung_m": 384.447735624, "neigung_deg": 68.320746464, "richtung_deg": 285.188657239, "einstellung": "01 Arno"},
+      {"sekunde": 7.5, "lat": 43.767389600395, "lon": 11.256729643876, "brennweite_mm": 27, "entfernung_m": 382.626400171, "neigung_deg": 68.48388978, "richtung_deg": 285.62370608, "einstellung": "01 Arno"},
+      {"sekunde": 8.0, "lat": 43.767413567042, "lon": 11.256627179933, "brennweite_mm": 27, "entfernung_m": 380.913033552, "neigung_deg": 68.635486222, "richtung_deg": 286.02796326, "einstellung": "01 Arno"},
+      {"sekunde": 8.5, "lat": 43.767436257758, "lon": 11.256534503846, "brennweite_mm": 27, "entfernung_m": 379.335966007, "neigung_deg": 68.773436361, "richtung_deg": 286.395830296, "einstellung": "01 Arno"},
+      {"sekunde": 9.0, "lat": 43.767457056718, "lon": 11.256452864213, "brennweite_mm": 27, "entfernung_m": 377.924332386, "neigung_deg": 68.895640764, "richtung_deg": 286.721708704, "einstellung": "01 Arno"},
+      {"sekunde": 9.5, "lat": 43.767475335418, "lon": 11.256383493059, "brennweite_mm": 27, "entfernung_m": 376.707794799, "neigung_deg": 69.0, "richtung_deg": 287.0, "einstellung": "01 Arno"}
+    ]
+  },
+  {
+    "einstellung": "02 Bogen",
+    "beginn_s": 9.5,
+    "ende_s": 13.5,
+    "ort": "Florenz",
+    "tag": 2,
+    "titel": null,
+    "datum": "2026-06-19",
+    "uhrzeit": "16:15",
+    "sonne": {
+      "nr": 13,
+      "tag": 2,
+      "datum": "2026-06-19",
+      "uhrzeit": "16:15",
+      "lokal": "2026-06-19T16:15:00+02:00",
+      "lat": 43.769111,
+      "lon": 11.251472,
+      "direkt_faktor": 0.45,
+      "azimut_deg": 255.6931,
+      "hoehe_deg": 48.2816
+    },
+    "bezug_m": 50,
+    "ortsschluessel": "florenz",
+    "regie": "Im Brückenbogen liegt Wasser. Die winzige Kuppel rechts bereitet den nächsten Blick vor.",
+    "faden": [
+      {
+        "sekunde": 9.5,
+        "lat": 43.768023,
+        "lon": 11.253147
+      },
+      {
+        "sekunde": 13.5,
+        "lat": 43.769111,
+        "lon": 11.251472
+      }
+    ],
+    "fotos": [
+      {
+        "nr": 13,
+        "sekunde": 9.75,
+        "ende_s": 13.5,
+        "ein_s": 0.3,
+        "aus_s": 0,
+        "x": 0.5,
+        "y": 0.522,
+        "breite": 1,
+        "hoehe": 0.30610195,
+        "ausschnitt_xywh": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "sonne": {
+          "nr": 13,
+          "tag": 2,
+          "datum": "2026-06-19",
+          "uhrzeit": "16:15",
+          "lokal": "2026-06-19T16:15:00+02:00",
+          "lat": 43.769111,
+          "lon": 11.251472,
+          "direkt_faktor": 0.45,
+          "azimut_deg": 255.6931,
+          "hoehe_deg": 48.2816
+        }
+      }
+    ],
+    "stuetzpunkte": [
+      {"sekunde": 9.5, "lat": 43.767831776373, "lon": 11.254787380202, "brennweite_mm": 28, "entfernung_m": 385.518073527, "neigung_deg": 64.0, "richtung_deg": 295.0, "einstellung": "02 Bogen"},
+      {"sekunde": 10.0, "lat": 43.767862599252, "lon": 11.254769314553, "brennweite_mm": 28, "entfernung_m": 386.845369029, "neigung_deg": 64.36875, "richtung_deg": 295.0, "einstellung": "02 Bogen"},
+      {"sekunde": 10.5, "lat": 43.767902825723, "lon": 11.25474573735, "brennweite_mm": 28, "entfernung_m": 388.656643573, "neigung_deg": 64.85, "richtung_deg": 295.0, "einstellung": "02 Bogen"},
+      {"sekunde": 11.0, "lat": 43.767949321253, "lon": 11.254718485777, "brennweite_mm": 28, "entfernung_m": 390.867525293, "neigung_deg": 65.40625, "richtung_deg": 295.0, "einstellung": "02 Bogen"},
+      {"sekunde": 11.5, "lat": 43.767998951314, "lon": 11.25468939702, "brennweite_mm": 28, "entfernung_m": 393.374933692, "neigung_deg": 66.0, "richtung_deg": 295.0, "einstellung": "02 Bogen"},
+      {"sekunde": 12.0, "lat": 43.768048581375, "lon": 11.254660308262, "brennweite_mm": 28, "entfernung_m": 396.045103035, "neigung_deg": 66.59375, "richtung_deg": 295.0, "einstellung": "02 Bogen"},
+      {"sekunde": 12.5, "lat": 43.768095076905, "lon": 11.25463305669, "brennweite_mm": 28, "entfernung_m": 398.70476264, "neigung_deg": 67.15, "richtung_deg": 295.0, "einstellung": "02 Bogen"},
+      {"sekunde": 13.0, "lat": 43.768135303375, "lon": 11.254609479487, "brennweite_mm": 28, "entfernung_m": 401.137652104, "neigung_deg": 67.63125, "richtung_deg": 295.0, "einstellung": "02 Bogen"},
+      {"sekunde": 13.5, "lat": 43.768166126255, "lon": 11.254591413837, "brennweite_mm": 28, "entfernung_m": 403.089541546, "neigung_deg": 68.0, "richtung_deg": 295.0, "einstellung": "02 Bogen"}
+    ]
+  },
+  {
+    "einstellung": "03 Rippen",
+    "beginn_s": 13.5,
+    "ende_s": 23.5,
+    "ort": "Florenz",
+    "tag": 3,
+    "titel": null,
+    "datum": "2026-06-20",
+    "uhrzeit": "17:34",
+    "sonne": {
+      "nr": 16,
+      "tag": 3,
+      "datum": "2026-06-20",
+      "uhrzeit": "17:34",
+      "lokal": "2026-06-20T17:34:00+02:00",
+      "lat": 43.772694,
+      "lon": 11.25575,
+      "direkt_faktor": 1,
+      "azimut_deg": 270.8591,
+      "hoehe_deg": 34.1927
+    },
+    "bezug_m": 50,
+    "ortsschluessel": "florenz",
+    "regie": "Aus den Marmorstreifen in die hellen Rippen. Die Laterne wandert von rechts zur Mitte und darüber hinaus.",
+    "faden": [
+      {
+        "sekunde": 13.5,
+        "lat": 43.769111,
+        "lon": 11.251472
+      },
+      {
+        "sekunde": 16.9,
+        "lat": 43.772694,
+        "lon": 11.25575
+      },
+      {
+        "sekunde": 23.5,
+        "lat": 43.7731209,
+        "lon": 11.2569332
+      }
+    ],
+    "fotos": [
+      {
+        "nr": 16,
+        "sekunde": 13.5,
+        "ende_s": 16.9,
+        "ein_s": 0,
+        "aus_s": 0.55,
+        "x": 0.64,
+        "y": 0.505,
+        "breite": 0.7,
+        "hoehe": 0.51628388,
+        "ausschnitt_xywh": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "sonne": {
+          "nr": 16,
+          "tag": 3,
+          "datum": "2026-06-20",
+          "uhrzeit": "17:34",
+          "lokal": "2026-06-20T17:34:00+02:00",
+          "lat": 43.772694,
+          "lon": 11.25575,
+          "direkt_faktor": 1,
+          "azimut_deg": 270.8591,
+          "hoehe_deg": 34.1927
+        }
+      }
+    ],
+    "stuetzpunkte": [
+      {"sekunde": 13.5, "lat": 43.77045239182, "lon": 11.25688134514, "brennweite_mm": 32, "entfernung_m": 443.131548984, "neigung_deg": 68.0, "richtung_deg": 355.0, "einstellung": "03 Rippen"},
+      {"sekunde": 14.0, "lat": 43.770485290971, "lon": 11.256874559758, "brennweite_mm": 32, "entfernung_m": 443.032075864, "neigung_deg": 68.1645, "richtung_deg": 355.329, "einstellung": "03 Rippen"},
+      {"sekunde": 14.5, "lat": 43.770523548699, "lon": 11.256867314662, "brennweite_mm": 32, "entfernung_m": 442.919102013, "neigung_deg": 68.356, "richtung_deg": 355.712, "einstellung": "03 Rippen"},
+      {"sekunde": 15.0, "lat": 43.770566541949, "lon": 11.256860001539, "brennweite_mm": 32, "entfernung_m": 442.795643164, "neigung_deg": 68.5715, "richtung_deg": 356.143, "einstellung": "03 Rippen"},
+      {"sekunde": 15.5, "lat": 43.770613644356, "lon": 11.256852997468, "brennweite_mm": 32, "entfernung_m": 442.664684722, "neigung_deg": 68.808, "richtung_deg": 356.616, "einstellung": "03 Rippen"},
+      {"sekunde": 16.0, "lat": 43.770664227053, "lon": 11.256846651859, "brennweite_mm": 32, "entfernung_m": 442.529128265, "neigung_deg": 69.0625, "richtung_deg": 357.125, "einstellung": "03 Rippen"},
+      {"sekunde": 16.5, "lat": 43.770717659846, "lon": 11.256841275227, "brennweite_mm": 32, "entfernung_m": 442.391742775, "neigung_deg": 69.332, "richtung_deg": 357.664, "einstellung": "03 Rippen"},
+      {"sekunde": 17.0, "lat": 43.770773312755, "lon": 11.256837129825, "brennweite_mm": 32, "entfernung_m": 442.255120308, "neigung_deg": 69.6135, "richtung_deg": 358.227, "einstellung": "03 Rippen"},
+      {"sekunde": 17.5, "lat": 43.770830557846, "lon": 11.256834422132, "brennweite_mm": 32, "entfernung_m": 442.121635925, "neigung_deg": 69.904, "richtung_deg": 358.808, "einstellung": "03 Rippen"},
+      {"sekunde": 18.0, "lat": 43.770888771283, "lon": 11.256833297215, "brennweite_mm": 32, "entfernung_m": 441.993411861, "neigung_deg": 70.2005, "richtung_deg": 359.401, "einstellung": "03 Rippen"},
+      {"sekunde": 18.5, "lat": 43.770947335485, "lon": 11.256833834938, "brennweite_mm": 32, "entfernung_m": 441.872286084, "neigung_deg": 70.5, "richtung_deg": 0.0, "einstellung": "03 Rippen"},
+      {"sekunde": 19.0, "lat": 43.771005641272, "lon": 11.256836048009, "brennweite_mm": 32, "entfernung_m": 441.759785611, "neigung_deg": 70.7995, "richtung_deg": 0.599, "einstellung": "03 Rippen"},
+      {"sekunde": 19.5, "lat": 43.771063089873, "lon": 11.256839881821, "brennweite_mm": 32, "entfernung_m": 441.657105191, "neigung_deg": 71.096, "richtung_deg": 1.192, "einstellung": "03 Rippen"},
+      {"sekunde": 20.0, "lat": 43.771119094659, "lon": 11.256845216048, "brennweite_mm": 32, "entfernung_m": 441.565092238, "neigung_deg": 71.3865, "richtung_deg": 1.773, "einstellung": "03 Rippen"},
+      {"sekunde": 20.5, "lat": 43.771173082459, "lon": 11.256851867936, "brennweite_mm": 32, "entfernung_m": 441.484239223, "neigung_deg": 71.668, "richtung_deg": 2.336, "einstellung": "03 Rippen"},
+      {"sekunde": 21.0, "lat": 43.771224494361, "lon": 11.256859597222, "brennweite_mm": 32, "entfernung_m": 441.414685007, "neigung_deg": 71.9375, "richtung_deg": 2.875, "einstellung": "03 Rippen"},
+      {"sekunde": 21.5, "lat": 43.771272785858, "lon": 11.25686811263, "brennweite_mm": 32, "entfernung_m": 441.356226917, "neigung_deg": 72.192, "richtung_deg": 3.384, "einstellung": "03 Rippen"},
+      {"sekunde": 22.0, "lat": 43.771317426273, "lon": 11.256877079854, "brennweite_mm": 32, "entfernung_m": 441.308345542, "neigung_deg": 72.4285, "richtung_deg": 3.857, "einstellung": "03 Rippen"},
+      {"sekunde": 22.5, "lat": 43.771357897367, "lon": 11.256886130985, "brennweite_mm": 32, "entfernung_m": 441.270244331, "neigung_deg": 72.644, "richtung_deg": 4.288, "einstellung": "03 Rippen"},
+      {"sekunde": 23.0, "lat": 43.77139369111, "lon": 11.256894875337, "brennweite_mm": 32, "entfernung_m": 441.240905943, "neigung_deg": 72.8355, "richtung_deg": 4.671, "einstellung": "03 Rippen"},
+      {"sekunde": 23.5, "lat": 43.771424306589, "lon": 11.256902911618, "brennweite_mm": 32, "entfernung_m": 441.219166958, "neigung_deg": 73.0, "richtung_deg": 5.0, "einstellung": "03 Rippen"}
+    ]
+  },
+  {
+    "einstellung": "04 Chianti",
+    "beginn_s": 23.5,
+    "ende_s": 49.5,
+    "ort": "Chianti",
+    "tag": 4,
+    "titel": null,
+    "datum": "2026-06-21",
+    "uhrzeit": "08:35",
+    "sonne": {
+      "nr": 21,
+      "tag": 4,
+      "datum": "2026-06-21",
+      "uhrzeit": "08:35",
+      "lokal": "2026-06-21T08:35:00+02:00",
+      "lat": 43.619925,
+      "lon": 11.250605,
+      "direkt_faktor": 0.75,
+      "azimut_deg": 84.9713,
+      "hoehe_deg": 29.7844
+    },
+    "bezug_m": 300,
+    "ortsschluessel": "land",
+    "regie": "Vom Dom bis zu den Türmen in einem Flug. Silberne Olivenzweige, eine Spur im Weinberg, dann nur der Kamm.",
+    "faden": [
+      {
+        "sekunde": 23.5,
+        "lat": 43.7731209,
+        "lon": 11.2569332
+      },
+      {
+        "sekunde": 33.5,
+        "lat": 43.619925,
+        "lon": 11.250605
+      },
+      {
+        "sekunde": 39.5,
+        "lat": 43.535645,
+        "lon": 11.243053
+      },
+      {
+        "sekunde": 49.5,
+        "lat": 43.46773895,
+        "lon": 11.04320995
+      }
+    ],
+    "fotos": [
+      {
+        "nr": 21,
+        "sekunde": 31.7,
+        "ende_s": 35.3,
+        "ein_s": 0.35,
+        "aus_s": 0.35,
+        "x": 0.5,
+        "y": 0.7,
+        "breite": 0.95,
+        "hoehe": 0.26003169,
+        "ausschnitt_xywh": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "sonne": {
+          "nr": 21,
+          "tag": 4,
+          "datum": "2026-06-21",
+          "uhrzeit": "08:35",
+          "lokal": "2026-06-21T08:35:00+02:00",
+          "lat": 43.619925,
+          "lon": 11.250605,
+          "direkt_faktor": 0.75,
+          "azimut_deg": 84.9713,
+          "hoehe_deg": 29.7844
+        }
+      },
+      {
+        "nr": 25,
+        "sekunde": 37.9,
+        "ende_s": 41.1,
+        "ein_s": 0.35,
+        "aus_s": 0.35,
+        "x": 0.5,
+        "y": 0.7,
+        "breite": 0.95,
+        "hoehe": 0.26321469,
+        "ausschnitt_xywh": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "sonne": {
+          "nr": 25,
+          "tag": 4,
+          "datum": "2026-06-21",
+          "uhrzeit": "11:45",
+          "lokal": "2026-06-21T11:45:00+02:00",
+          "lat": 43.535645,
+          "lon": 11.243053,
+          "direkt_faktor": 1,
+          "azimut_deg": 129.362,
+          "hoehe_deg": 62.4274
+        }
+      }
+    ],
+    "stuetzpunkte": [
+      {"sekunde": 23.5, "lat": 43.846465139691, "lon": 11.260467782619, "brennweite_mm": 19, "entfernung_m": 9835.604074843, "neigung_deg": 56.0, "richtung_deg": 182.0, "einstellung": "04 Chianti"},
+      {"sekunde": 24.0, "lat": 43.840066111482, "lon": 11.259422677594, "brennweite_mm": 19, "entfernung_m": 10016.632819714, "neigung_deg": 55.87375, "richtung_deg": 181.820817308, "einstellung": "04 Chianti"},
+      {"sekunde": 24.5, "lat": 43.833652041641, "lon": 11.258389273018, "brennweite_mm": 19, "entfernung_m": 10196.318860683, "neigung_deg": 55.747894737, "richtung_deg": 181.65034413, "einstellung": "04 Chianti"},
+      {"sekunde": 25.0, "lat": 43.827221425471, "lon": 11.257391642113, "brennweite_mm": 19, "entfernung_m": 10374.467395064, "neigung_deg": 55.622828947, "richtung_deg": 181.49728998, "einstellung": "04 Chianti"},
+      {"sekunde": 25.5, "lat": 43.820772961051, "lon": 11.25645485519, "brennweite_mm": 19, "entfernung_m": 10550.892407441, "neigung_deg": 55.498947368, "richtung_deg": 181.370364372, "einstellung": "04 Chianti"},
+      {"sekunde": 26.0, "lat": 43.814305508465, "lon": 11.255604937632, "brennweite_mm": 19, "entfernung_m": 10725.416268149, "neigung_deg": 55.376644737, "richtung_deg": 181.278276822, "einstellung": "04 Chianti"},
+      {"sekunde": 26.5, "lat": 43.80781802574, "lon": 11.254868825246, "brennweite_mm": 19, "entfernung_m": 10897.869315501, "neigung_deg": 55.256315789, "richtung_deg": 181.229736842, "einstellung": "04 Chianti"},
+      {"sekunde": 27.0, "lat": 43.801309479872, "lon": 11.254274317516, "brennweite_mm": 19, "entfernung_m": 11068.089425622, "neigung_deg": 55.138355263, "richtung_deg": 181.233453947, "einstellung": "04 Chianti"},
+      {"sekunde": 27.5, "lat": 43.794778731462, "lon": 11.253850028817, "brennweite_mm": 19, "entfernung_m": 11235.921573311, "neigung_deg": 55.023157895, "richtung_deg": 181.298137652, "einstellung": "04 Chianti"},
+      {"sekunde": 28.0, "lat": 43.78822439164, "lon": 11.253625336908, "brennweite_mm": 19, "entfernung_m": 11401.217386984, "neigung_deg": 54.911118421, "richtung_deg": 181.43249747, "einstellung": "04 Chianti"},
+      {"sekunde": 28.5, "lat": 43.781644650118, "lon": 11.253630327208, "brennweite_mm": 19, "entfernung_m": 11563.834700328, "neigung_deg": 54.802631579, "richtung_deg": 181.645242915, "einstellung": "04 Chianti"},
+      {"sekunde": 29.0, "lat": 43.775037073406, "lon": 11.253895730251, "brennweite_mm": 19, "entfernung_m": 11723.637102901, "neigung_deg": 54.698092105, "richtung_deg": 181.945083502, "einstellung": "04 Chianti"},
+      {"sekunde": 29.5, "lat": 43.768398372438, "lon": 11.254452848516, "brennweite_mm": 19, "entfernung_m": 11880.49349157, "neigung_deg": 54.597894737, "richtung_deg": 182.340728745, "einstellung": "04 Chianti"},
+      {"sekunde": 30.0, "lat": 43.761724139119, "lon": 11.255333467362, "brennweite_mm": 19, "entfernung_m": 12034.277624263, "neigung_deg": 54.502434211, "richtung_deg": 182.840888158, "einstellung": "04 Chianti"},
+      {"sekunde": 30.5, "lat": 43.755008551702, "lon": 11.256569743197, "brennweite_mm": 19, "entfernung_m": 12184.867677188, "neigung_deg": 54.412105263, "richtung_deg": 183.454271255, "einstellung": "04 Chianti"},
+      {"sekunde": 31.0, "lat": 43.748244049351, "lon": 11.258194060179, "brennweite_mm": 19, "entfernung_m": 12332.145806294, "neigung_deg": 54.327302632, "richtung_deg": 184.189587551, "einstellung": "04 Chianti"},
+      {"sekunde": 31.5, "lat": 43.741420976974, "lon": 11.26023884479, "brennweite_mm": 19, "entfernung_m": 12475.997713451, "neigung_deg": 54.248421053, "richtung_deg": 185.055546559, "einstellung": "04 Chianti"},
+      {"sekunde": 32.0, "lat": 43.734527202324, "lon": 11.262736325479, "brennweite_mm": 19, "entfernung_m": 12616.312217444, "neigung_deg": 54.175855263, "richtung_deg": 186.060857794, "einstellung": "04 Chianti"},
+      {"sekunde": 32.5, "lat": 43.727547708605, "lon": 11.265718222385, "brennweite_mm": 19, "entfernung_m": 12752.98082959, "neigung_deg": 54.11, "richtung_deg": 187.214230769, "einstellung": "04 Chianti"},
+      {"sekunde": 33.0, "lat": 43.720464167539, "lon": 11.26921534984, "brennweite_mm": 19, "entfernung_m": 12885.897333451, "neigung_deg": 54.05125, "richtung_deg": 188.524375, "einstellung": "04 Chianti"},
+      {"sekunde": 33.5, "lat": 43.713254500017, "lon": 11.273257112181, "brennweite_mm": 19, "entfernung_m": 13014.957367786, "neigung_deg": 54.0, "richtung_deg": 190.0, "einstellung": "04 Chianti"},
+      {"sekunde": 34.0, "lat": 43.70589707726, "lon": 11.277843225502, "brennweite_mm": 19, "entfernung_m": 13139.802474421, "neigung_deg": 53.956578947, "richtung_deg": 191.644731219, "einstellung": "04 Chianti"},
+      {"sekunde": 34.5, "lat": 43.698386564289, "lon": 11.282859205456, "brennweite_mm": 19, "entfernung_m": 13259.053360753, "neigung_deg": 53.921052632, "richtung_deg": 193.44185785, "einstellung": "04 Chianti"},
+      {"sekunde": 35.0, "lat": 43.69072445171, "lon": 11.28815747157, "brennweite_mm": 19, "entfernung_m": 13371.075414781, "neigung_deg": 53.893421053, "richtung_deg": 195.36958502, "einstellung": "04 Chianti"},
+      {"sekunde": 35.5, "lat": 43.682916163289, "lon": 11.293584996326, "brennweite_mm": 19, "entfernung_m": 13474.231403344, "neigung_deg": 53.873684211, "richtung_deg": 197.406117859, "einstellung": "04 Chianti"},
+      {"sekunde": 36.0, "lat": 43.674972183899, "lon": 11.298983859871, "brennweite_mm": 19, "entfernung_m": 13566.878435479, "neigung_deg": 53.861842105, "richtung_deg": 199.529661493, "einstellung": "04 Chianti"},
+      {"sekunde": 36.5, "lat": 43.666909019285, "lon": 11.304192095705, "brennweite_mm": 19, "entfernung_m": 13647.364917495, "neigung_deg": 53.857894737, "richtung_deg": 201.718421053, "einstellung": "04 Chianti"},
+      {"sekunde": 37.0, "lat": 43.658749944782, "lon": 11.30904478615, "brennweite_mm": 19, "entfernung_m": 13714.027484422, "neigung_deg": 53.861842105, "richtung_deg": 203.950601664, "einstellung": "04 Chianti"},
+      {"sekunde": 37.5, "lat": 43.650525504589, "lon": 11.313375350146, "brennweite_mm": 19, "entfernung_m": 13765.187892396, "neigung_deg": 53.873684211, "richtung_deg": 206.204408457, "einstellung": "04 Chianti"},
+      {"sekunde": 38.0, "lat": 43.642273730719, "lon": 11.317016952858, "brennweite_mm": 19, "entfernung_m": 13799.149856338, "neigung_deg": 53.893421053, "richtung_deg": 208.458046559, "einstellung": "04 Chianti"},
+      {"sekunde": 38.5, "lat": 43.634040060695, "lon": 11.319803957539, "brennweite_mm": 19, "entfernung_m": 13814.195816959, "neigung_deg": 53.921052632, "richtung_deg": 210.689721098, "einstellung": "04 Chianti"},
+      {"sekunde": 39.0, "lat": 43.625876944574, "lon": 11.321573336266, "brennweite_mm": 19, "entfernung_m": 13808.583620656, "neigung_deg": 53.956578947, "richtung_deg": 212.877637202, "einstellung": "04 Chianti"},
+      {"sekunde": 39.5, "lat": 43.61784314388, "lon": 11.322165957899, "brennweite_mm": 19, "entfernung_m": 13780.543095303, "neigung_deg": 54.0, "richtung_deg": 215.0, "einstellung": "04 Chianti"},
+      {"sekunde": 40.0, "lat": 43.609993288811, "lon": 11.321460933424, "brennweite_mm": 19, "entfernung_m": 13728.760666059, "neigung_deg": 54.05125, "richtung_deg": 217.039375, "einstellung": "04 Chianti"},
+      {"sekunde": 40.5, "lat": 43.602346306302, "lon": 11.319475222676, "brennweite_mm": 19, "entfernung_m": 13653.846550886, "neigung_deg": 54.11, "richtung_deg": 218.995769231, "einstellung": "04 Chianti"},
+      {"sekunde": 41.0, "lat": 43.594909586017, "lon": 11.31626223037, "brennweite_mm": 19, "entfernung_m": 13556.881119667, "neigung_deg": 54.175855263, "richtung_deg": 220.873550101, "einstellung": "04 Chianti"},
+      {"sekunde": 41.5, "lat": 43.587687961476, "lon": 11.31187779631, "brennweite_mm": 19, "entfernung_m": 13438.93168105, "neigung_deg": 54.248421053, "richtung_deg": 222.67708502, "einstellung": "04 Chianti"},
+      {"sekunde": 42.0, "lat": 43.580683842477, "lon": 11.306379701192, "brennweite_mm": 19, "entfernung_m": 13301.056031288, "neigung_deg": 54.327302632, "richtung_deg": 224.410741397, "einstellung": "04 Chianti"},
+      {"sekunde": 42.5, "lat": 43.573897370257, "lon": 11.299827243619, "brennweite_mm": 19, "entfernung_m": 13144.305830461, "neigung_deg": 54.412105263, "richtung_deg": 226.07888664, "einstellung": "04 Chianti"},
+      {"sekunde": 43.0, "lat": 43.567326587701, "lon": 11.292280882149, "brennweite_mm": 19, "entfernung_m": 12969.729821083, "neigung_deg": 54.502434211, "richtung_deg": 227.685888158, "einstellung": "04 Chianti"},
+      {"sekunde": 43.5, "lat": 43.560967618275, "lon": 11.283801936106, "brennweite_mm": 19, "entfernung_m": 12778.376901125, "neigung_deg": 54.597894737, "richtung_deg": 229.23611336, "einstellung": "04 Chianti"},
+      {"sekunde": 44.0, "lat": 43.554814848492, "lon": 11.274452338961, "brennweite_mm": 19, "entfernung_m": 12571.299060741, "neigung_deg": 54.698092105, "richtung_deg": 230.733929656, "einstellung": "04 Chianti"},
+      {"sekunde": 44.5, "lat": 43.548861109702, "lon": 11.264294438347, "brennweite_mm": 19, "entfernung_m": 12349.554189294, "neigung_deg": 54.802631579, "richtung_deg": 232.183704453, "einstellung": "04 Chianti"},
+      {"sekunde": 45.0, "lat": 43.543097855782, "lon": 11.253390837093, "brennweite_mm": 19, "entfernung_m": 12114.208756835, "neigung_deg": 54.911118421, "richtung_deg": 233.589805162, "einstellung": "04 Chianti"},
+      {"sekunde": 45.5, "lat": 43.537515334008, "lon": 11.241804270084, "brennweite_mm": 19, "entfernung_m": 11866.340371759, "neigung_deg": 55.023157895, "richtung_deg": 234.95659919, "einstellung": "04 Chianti"},
+      {"sekunde": 46.0, "lat": 43.532102746891, "lon": 11.229597512198, "brennweite_mm": 19, "entfernung_m": 11607.040214052, "neigung_deg": 55.138355263, "richtung_deg": 236.288453947, "einstellung": "04 Chianti"},
+      {"sekunde": 46.5, "lat": 43.526848403224, "lon": 11.216833312992, "brennweite_mm": 19, "entfernung_m": 11337.415341349, "neigung_deg": 55.256315789, "richtung_deg": 237.589736842, "einstellung": "04 Chianti"},
+      {"sekunde": 47.0, "lat": 43.521739856909, "lon": 11.203574354292, "brennweite_mm": 19, "entfernung_m": 11058.590862836, "neigung_deg": 55.376644737, "richtung_deg": 238.864815283, "einstellung": "04 Chianti"},
+      {"sekunde": 47.5, "lat": 43.5167640324, "lon": 11.189883227216, "brennweite_mm": 19, "entfernung_m": 10771.711973981, "neigung_deg": 55.498947368, "richtung_deg": 240.11805668, "einstellung": "04 Chianti"},
+      {"sekunde": 48.0, "lat": 43.511907335772, "lon": 11.175822425553, "brennweite_mm": 19, "entfernung_m": 10477.945843038, "neigung_deg": 55.622828947, "richtung_deg": 241.353828441, "einstellung": "04 Chianti"},
+      {"sekunde": 48.5, "lat": 43.507155750603, "lon": 11.161454352767, "brennweite_mm": 19, "entfernung_m": 10178.483338373, "neigung_deg": 55.747894737, "richtung_deg": 242.576497976, "einstellung": "04 Chianti"},
+      {"sekunde": 49.0, "lat": 43.5024949179, "lon": 11.146841340151, "brennweite_mm": 19, "entfernung_m": 9874.540583795, "neigung_deg": 55.87375, "richtung_deg": 243.790432692, "einstellung": "04 Chianti"},
+      {"sekunde": 49.5, "lat": 43.497910199402, "lon": 11.132045673872, "brennweite_mm": 19, "entfernung_m": 9567.360327347, "neigung_deg": 56, "richtung_deg": 245, "einstellung": "04 Chianti"}
+    ]
+  },
+  {
+    "einstellung": "05 Zwischenraum",
+    "beginn_s": 49.5,
+    "ende_s": 62.5,
+    "ort": "San Gimignano",
+    "tag": 4,
+    "titel": null,
+    "datum": "2026-06-21",
+    "uhrzeit": "20:12",
+    "sonne": {
+      "nr": 31,
+      "tag": 4,
+      "datum": "2026-06-21",
+      "uhrzeit": "20:12",
+      "lokal": "2026-06-21T20:12:00+02:00",
+      "lat": 43.468145,
+      "lon": 11.041153,
+      "direkt_faktor": 1,
+      "azimut_deg": 296.0924,
+      "hoehe_deg": 6.7411
+    },
+    "bezug_m": 325,
+    "ortsschluessel": "sgg",
+    "regie": "Die Rocca zweimal vom fast gleichen Punkt. Oberhalb der beiden Fotos lösen sich Rognosa und Grossa voneinander.",
+    "faden": [
+      {
+        "sekunde": 49.5,
+        "lat": 43.46773895,
+        "lon": 11.04320995
+      },
+      {
+        "sekunde": 62.5,
+        "lat": 43.46773895,
+        "lon": 11.04320995
+      }
+    ],
+    "fotos": [
+      {
+        "nr": 31,
+        "sekunde": 49.75,
+        "ende_s": 52.1,
+        "ein_s": 0.3,
+        "aus_s": 0,
+        "x": 0.5,
+        "y": 0.672,
+        "breite": 0.94,
+        "hoehe": 0.33614233,
+        "ausschnitt_xywh": [
+          0.19,
+          0.02528951,
+          0.71,
+          0.87248826
+        ],
+        "sonne": {
+          "nr": 31,
+          "tag": 4,
+          "datum": "2026-06-21",
+          "uhrzeit": "20:12",
+          "lokal": "2026-06-21T20:12:00+02:00",
+          "lat": 43.468145,
+          "lon": 11.041153,
+          "direkt_faktor": 1,
+          "azimut_deg": 296.0924,
+          "hoehe_deg": 6.7411
+        }
+      },
+      {
+        "nr": 32,
+        "sekunde": 52.1,
+        "ende_s": 54.7,
+        "ein_s": 0,
+        "aus_s": 0.45,
+        "x": 0.5,
+        "y": 0.672,
+        "breite": 0.94,
+        "hoehe": 0.33614233,
+        "ausschnitt_xywh": [
+          0.04630802,
+          0.03074841,
+          0.7391134,
+          0.938179
+        ],
+        "sonne": {
+          "nr": 32,
+          "tag": 4,
+          "datum": "2026-06-21",
+          "uhrzeit": "20:39",
+          "lokal": "2026-06-21T20:39:00+02:00",
+          "lat": 43.468162,
+          "lon": 11.041178,
+          "direkt_faktor": 1,
+          "azimut_deg": 300.5517,
+          "hoehe_deg": 2.4299
+        }
+      }
+    ],
+    "stuetzpunkte": [
+      {"sekunde": 49.5, "lat": 43.468374471388, "lon": 11.045310636254, "brennweite_mm": 33, "entfernung_m": 273.461954743, "neigung_deg": 69.0, "richtung_deg": 249.0, "einstellung": "05 Zwischenraum"},
+      {"sekunde": 50.0, "lat": 43.468391520503, "lon": 11.045292441478, "brennweite_mm": 33, "entfernung_m": 273.453918572, "neigung_deg": 69.066454256, "richtung_deg": 248.235776058, "einstellung": "05 Zwischenraum"},
+      {"sekunde": 50.5, "lat": 43.468413584954, "lon": 11.04526812486, "brennweite_mm": 33, "entfernung_m": 273.443833925, "neigung_deg": 69.153882567, "richtung_deg": 247.230350478, "einstellung": "05 Zwischenraum"},
+      {"sekunde": 51.0, "lat": 43.468439933517, "lon": 11.045237894248, "brennweite_mm": 33, "entfernung_m": 273.43228768, "neigung_deg": 69.260537096, "richtung_deg": 246.003823396, "einstellung": "05 Zwischenraum"},
+      {"sekunde": 51.5, "lat": 43.468469805116, "lon": 11.045201954224, "brennweite_mm": 33, "entfernung_m": 273.419905109, "neigung_deg": 69.384670005, "richtung_deg": 244.576294948, "einstellung": "05 Zwischenraum"},
+      {"sekunde": 52.0, "lat": 43.468502425333, "lon": 11.045160529899, "brennweite_mm": 33, "entfernung_m": 273.407328683, "neigung_deg": 69.524533455, "richtung_deg": 242.967865271, "einstellung": "05 Zwischenraum"},
+      {"sekunde": 52.5, "lat": 43.46853702234, "lon": 11.045113886719, "brennweite_mm": 33, "entfernung_m": 273.395198515, "neigung_deg": 69.678379609, "richtung_deg": 241.198634502, "einstellung": "05 Zwischenraum"},
+      {"sekunde": 53.0, "lat": 43.468572842299, "lon": 11.045062345746, "brennweite_mm": 33, "entfernung_m": 273.384134225, "neigung_deg": 69.844460628, "richtung_deg": 239.288702777, "einstellung": "05 Zwischenraum"},
+      {"sekunde": 53.5, "lat": 43.468609164079, "lon": 11.045006294128, "brennweite_mm": 33, "entfernung_m": 273.374718106, "neigung_deg": 70.021028675, "richtung_deg": 237.258170232, "einstellung": "05 Zwischenraum"},
+      {"sekunde": 54.0, "lat": 43.468645313044, "lon": 11.04494619069, "brennweite_mm": 33, "entfernung_m": 273.367479515, "neigung_deg": 70.206335913, "richtung_deg": 235.127137005, "einstellung": "05 Zwischenraum"},
+      {"sekunde": 54.5, "lat": 43.468680673567, "lon": 11.044882566831, "brennweite_mm": 33, "entfernung_m": 273.362880436, "neigung_deg": 70.398634502, "richtung_deg": 232.915703232, "einstellung": "05 Zwischenraum"},
+      {"sekunde": 55.0, "lat": 43.468714699897, "lon": 11.0448160231, "brennweite_mm": 33, "entfernung_m": 273.361302236, "neigung_deg": 70.596176604, "richtung_deg": 230.643969049, "einstellung": "05 Zwischenraum"},
+      {"sekunde": 55.5, "lat": 43.468746925014, "lon": 11.044747222026, "brennweite_mm": 33, "entfernung_m": 273.363033679, "neigung_deg": 70.797214383, "richtung_deg": 228.332034593, "einstellung": "05 Zwischenraum"},
+      {"sekunde": 56.0, "lat": 43.468776967147, "lon": 11.044676877927, "brennweite_mm": 33, "entfernung_m": 273.368260321, "neigung_deg": 71.0, "richtung_deg": 226.0, "einstellung": "05 Zwischenraum"},
+      {"sekunde": 56.5, "lat": 43.468804533715, "lon": 11.044605744537, "brennweite_mm": 33, "entfernung_m": 273.377055451, "neigung_deg": 71.202785617, "richtung_deg": 223.667965407, "einstellung": "05 Zwischenraum"},
+      {"sekunde": 57.0, "lat": 43.468829422549, "lon": 11.04453460136, "brennweite_mm": 33, "entfernung_m": 273.389372838, "neigung_deg": 71.403823396, "richtung_deg": 221.356030951, "einstellung": "05 Zwischenraum"},
+      {"sekunde": 57.5, "lat": 43.468851520363, "lon": 11.044464239685, "brennweite_mm": 33, "entfernung_m": 273.405041584, "neigung_deg": 71.601365498, "richtung_deg": 219.084296768, "einstellung": "05 Zwischenraum"},
+      {"sekunde": 58.0, "lat": 43.468870798563, "lon": 11.044395449152, "brennweite_mm": 33, "entfernung_m": 273.423763447, "neigung_deg": 71.793664087, "richtung_deg": 216.872862995, "einstellung": "05 Zwischenraum"},
+      {"sekunde": 58.5, "lat": 43.468887306579, "lon": 11.04432900569, "brennweite_mm": 33, "entfernung_m": 273.445113061, "neigung_deg": 71.978971325, "richtung_deg": 214.741829768, "einstellung": "05 Zwischenraum"},
+      {"sekunde": 59.0, "lat": 43.468901162988, "lon": 11.044265661525, "brennweite_mm": 33, "entfernung_m": 273.46854153, "neigung_deg": 72.155539372, "richtung_deg": 212.711297223, "einstellung": "05 Zwischenraum"},
+      {"sekunde": 59.5, "lat": 43.468912544757, "lon": 11.044206137812, "brennweite_mm": 33, "entfernung_m": 273.493383877, "neigung_deg": 72.321620391, "richtung_deg": 210.801365498, "einstellung": "05 Zwischenraum"},
+      {"sekunde": 60.0, "lat": 43.468921674942, "lon": 11.044151120267, "brennweite_mm": 33, "entfernung_m": 273.518870852, "neigung_deg": 72.475466545, "richtung_deg": 209.032134729, "einstellung": "05 Zwischenraum"},
+      {"sekunde": 60.5, "lat": 43.468928809188, "lon": 11.044101258001, "brennweite_mm": 33, "entfernung_m": 273.544145558, "neigung_deg": 72.615329995, "richtung_deg": 207.423705052, "einstellung": "05 Zwischenraum"},
+      {"sekunde": 61.0, "lat": 43.468934221291, "lon": 11.044057165573, "brennweite_mm": 33, "entfernung_m": 273.568285258, "neigung_deg": 72.739462904, "richtung_deg": 205.996176604, "einstellung": "05 Zwischenraum"},
+      {"sekunde": 61.5, "lat": 43.468938188034, "lon": 11.044019428087, "brennweite_mm": 33, "entfernung_m": 273.590328616, "neigung_deg": 72.846117433, "richtung_deg": 204.769649522, "einstellung": "05 Zwischenraum"},
+      {"sekunde": 62.0, "lat": 43.46894097337, "lon": 11.043988609011, "brennweite_mm": 33, "entfernung_m": 273.609308417, "neigung_deg": 72.933545744, "richtung_deg": 203.764223942, "einstellung": "05 Zwischenraum"},
+      {"sekunde": 62.5, "lat": 43.468942811892, "lon": 11.043965260199, "brennweite_mm": 33, "entfernung_m": 273.624289587, "neigung_deg": 73.0, "richtung_deg": 203.0, "einstellung": "05 Zwischenraum"}
+    ]
+  },
+  {
+    "einstellung": "06 Schwingen",
+    "beginn_s": 62.5,
+    "ende_s": 68,
+    "ort": "San Gimignano",
+    "tag": 5,
+    "titel": null,
+    "datum": "2026-06-22",
+    "uhrzeit": "18:00",
+    "sonne": {
+      "nr": 37,
+      "tag": 5,
+      "datum": "2026-06-22",
+      "uhrzeit": "18:00",
+      "lokal": "2026-06-22T18:00:00+02:00",
+      "lat": 43.467618,
+      "lon": 11.041205,
+      "direkt_faktor": 1,
+      "azimut_deg": 275.1613,
+      "hoehe_deg": 29.7104
+    },
+    "bezug_m": 325,
+    "ortsschluessel": "sgg",
+    "regie": "Über den Bäumen der Rocca. Der Flügel geht auf, der Kopf dreht sich.",
+    "faden": [
+      {
+        "sekunde": 62.5,
+        "lat": 43.46773895,
+        "lon": 11.04320995
+      },
+      {
+        "sekunde": 64.9,
+        "lat": 43.467618,
+        "lon": 11.041205
+      },
+      {
+        "sekunde": 68,
+        "lat": 43.467618,
+        "lon": 11.041205
+      }
+    ],
+    "fotos": [
+      {
+        "nr": 37,
+        "sekunde": 62.65,
+        "ende_s": 65.35,
+        "ein_s": 0.25,
+        "aus_s": 0,
+        "x": 0.605,
+        "y": 0.5,
+        "breite": 0.75,
+        "hoehe": 0.44126685,
+        "ausschnitt_xywh": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "sonne": {
+          "nr": 37,
+          "tag": 5,
+          "datum": "2026-06-22",
+          "uhrzeit": "18:00",
+          "lokal": "2026-06-22T18:00:00+02:00",
+          "lat": 43.467618,
+          "lon": 11.041205,
+          "direkt_faktor": 1,
+          "azimut_deg": 275.1613,
+          "hoehe_deg": 29.7104
+        }
+      },
+      {
+        "nr": 38,
+        "sekunde": 65.35,
+        "ende_s": 67.85,
+        "ein_s": 0,
+        "aus_s": 0.3,
+        "x": 0.46,
+        "y": 0.5,
+        "breite": 0.86,
+        "hoehe": 0.27894793,
+        "ausschnitt_xywh": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "sonne": {
+          "nr": 38,
+          "tag": 5,
+          "datum": "2026-06-22",
+          "uhrzeit": "18:01",
+          "lokal": "2026-06-22T18:01:00+02:00",
+          "lat": 43.467618,
+          "lon": 11.041203,
+          "direkt_faktor": 1,
+          "azimut_deg": 275.3238,
+          "hoehe_deg": 29.5297
+        }
+      }
+    ],
+    "stuetzpunkte": [
+      {"sekunde": 62.5, "lat": 43.468096086284, "lon": 11.043566835874, "brennweite_mm": 29, "entfernung_m": 324.534320296, "neigung_deg": 66.0, "richtung_deg": 251.0, "einstellung": "06 Schwingen"},
+      {"sekunde": 63.0, "lat": 43.468085607598, "lon": 11.043520049713, "brennweite_mm": 29, "entfernung_m": 326.5861642, "neigung_deg": 66.31930879, "richtung_deg": 251.31930879, "einstellung": "06 Schwingen"},
+      {"sekunde": 63.5, "lat": 43.468073024013, "lon": 11.043461254149, "brennweite_mm": 29, "entfernung_m": 329.248897329, "neigung_deg": 66.719759579, "richtung_deg": 251.719759579, "einstellung": "06 Schwingen"},
+      {"sekunde": 64.0, "lat": 43.468059233422, "lon": 11.043393036574, "brennweite_mm": 29, "entfernung_m": 332.461857519, "neigung_deg": 67.183320811, "richtung_deg": 252.183320811, "einstellung": "06 Schwingen"},
+      {"sekunde": 64.5, "lat": 43.468045061155, "lon": 11.043318008651, "brennweite_mm": 29, "entfernung_m": 336.15810793, "neigung_deg": 67.691960932, "richtung_deg": 252.691960932, "einstellung": "06 Schwingen"},
+      {"sekunde": 65.0, "lat": 43.46803122186, "lon": 11.043238811173, "brennweite_mm": 29, "entfernung_m": 340.257199517, "neigung_deg": 68.227648385, "richtung_deg": 253.227648385, "einstellung": "06 Schwingen"},
+      {"sekunde": 65.5, "lat": 43.468018293855, "lon": 11.043158113561, "brennweite_mm": 29, "entfernung_m": 344.65810593, "neigung_deg": 68.772351615, "richtung_deg": 253.772351615, "einstellung": "06 Schwingen"},
+      {"sekunde": 66.0, "lat": 43.468006706076, "lon": 11.043078609212, "brennweite_mm": 29, "entfernung_m": 349.232593931, "neigung_deg": 69.308039068, "richtung_deg": 254.308039068, "einstellung": "06 Schwingen"},
+      {"sekunde": 66.5, "lat": 43.467996737757, "lon": 11.043003008282, "brennweite_mm": 29, "entfernung_m": 353.819694883, "neigung_deg": 69.816679189, "richtung_deg": 254.816679189, "einstellung": "06 Schwingen"},
+      {"sekunde": 67.0, "lat": 43.467988530919, "lon": 11.042934029573, "brennweite_mm": 29, "entfernung_m": 358.22240078, "neigung_deg": 70.280240421, "richtung_deg": 255.280240421, "einstellung": "06 Schwingen"},
+      {"sekunde": 67.5, "lat": 43.467982115668, "lon": 11.042874393113, "brennweite_mm": 29, "entfernung_m": 362.208143931, "neigung_deg": 70.68069121, "richtung_deg": 255.68069121, "einstellung": "06 Schwingen"},
+      {"sekunde": 68.0, "lat": 43.467977448281, "lon": 11.042826814655, "brennweite_mm": 29, "entfernung_m": 365.514864924, "neigung_deg": 71.0, "richtung_deg": 256.0, "einstellung": "06 Schwingen"}
+    ]
+  },
+  {
+    "einstellung": "07 Zypressen",
+    "beginn_s": 68,
+    "ende_s": 89.5,
+    "ort": "Chianti",
+    "tag": 6,
+    "titel": null,
+    "datum": "2026-06-23",
+    "uhrzeit": "12:38",
+    "sonne": {
+      "nr": 41,
+      "tag": 6,
+      "datum": "2026-06-23",
+      "uhrzeit": "12:38",
+      "lokal": "2026-06-23T12:38:00+02:00",
+      "lat": 43.484385,
+      "lon": 11.217523,
+      "direkt_faktor": 0.6,
+      "azimut_deg": 154.8235,
+      "hoehe_deg": 68.3607
+    },
+    "bezug_m": 300,
+    "ortsschluessel": "land",
+    "regie": "Der Weg schwenkt von Osten nach Süden. Eine Katze blickt nach links. Die Allee zieht den Blick wieder in die Tiefe.",
+    "faden": [
+      {
+        "sekunde": 68,
+        "lat": 43.467618,
+        "lon": 11.041205
+      },
+      {
+        "sekunde": 77,
+        "lat": 43.484385,
+        "lon": 11.217523
+      },
+      {
+        "sekunde": 81.5,
+        "lat": 43.427094,
+        "lon": 11.224765
+      },
+      {
+        "sekunde": 89.5,
+        "lat": 43.319156,
+        "lon": 11.327708
+      }
+    ],
+    "fotos": [
+      {
+        "nr": 41,
+        "sekunde": 75.45,
+        "ende_s": 78.55,
+        "ein_s": 0.35,
+        "aus_s": 0.35,
+        "x": 0.654,
+        "y": 0.267,
+        "breite": 0.56,
+        "hoehe": 0.38636156,
+        "ausschnitt_xywh": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "sonne": {
+          "nr": 41,
+          "tag": 6,
+          "datum": "2026-06-23",
+          "uhrzeit": "12:38",
+          "lokal": "2026-06-23T12:38:00+02:00",
+          "lat": 43.484385,
+          "lon": 11.217523,
+          "direkt_faktor": 0.6,
+          "azimut_deg": 154.8235,
+          "hoehe_deg": 68.3607
+        }
+      },
+      {
+        "nr": 44,
+        "sekunde": 80.3,
+        "ende_s": 83.5,
+        "ein_s": 0.35,
+        "aus_s": 0.35,
+        "x": 0.51,
+        "y": 0.267,
+        "breite": 0.56,
+        "hoehe": 0.38631785,
+        "ausschnitt_xywh": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "sonne": {
+          "nr": 44,
+          "tag": 6,
+          "datum": "2026-06-23",
+          "uhrzeit": "16:51",
+          "lokal": "2026-06-23T16:51:00+02:00",
+          "lat": 43.427094,
+          "lon": 11.224765,
+          "direkt_faktor": 0.12,
+          "azimut_deg": 263.2347,
+          "hoehe_deg": 42.1082
+        }
+      }
+    ],
+    "stuetzpunkte": [
+      {"sekunde": 68.0, "lat": 43.464140070542, "lon": 10.950089757552, "brennweite_mm": 20, "entfernung_m": 8905.692416858, "neigung_deg": 56.0, "richtung_deg": 87.0, "einstellung": "07 Zypressen"},
+      {"sekunde": 68.5, "lat": 43.467769260317, "lon": 10.960520198007, "brennweite_mm": 20, "entfernung_m": 9177.853906777, "neigung_deg": 55.981890559, "richtung_deg": 87.273802495, "einstellung": "07 Zypressen"},
+      {"sekunde": 69.0, "lat": 43.471390279578, "lon": 10.970907855962, "brennweite_mm": 20, "entfernung_m": 9448.130124838, "neigung_deg": 55.963085524, "richtung_deg": 87.562126719, "einstellung": "07 Zypressen"},
+      {"sekunde": 69.5, "lat": 43.474977251795, "lon": 10.981206437535, "brennweite_mm": 20, "entfernung_m": 9714.874133672, "neigung_deg": 55.942889303, "richtung_deg": 87.8794944, "einstellung": "07 Zypressen"},
+      {"sekunde": 70.0, "lat": 43.478505965218, "lon": 10.991370472446, "brennweite_mm": 20, "entfernung_m": 9976.424047322, "neigung_deg": 55.920606301, "richtung_deg": 88.240427267, "einstellung": "07 Zypressen"},
+      {"sekunde": 70.5, "lat": 43.481953693647, "lon": 11.001355540576, "brennweite_mm": 20, "entfernung_m": 10231.104658515, "neigung_deg": 55.895540925, "richtung_deg": 88.659447049, "einstellung": "07 Zypressen"},
+      {"sekunde": 71.0, "lat": 43.485298944411, "lon": 11.011118575396, "brennweite_mm": 20, "entfernung_m": 10477.229687547, "neigung_deg": 55.866997582, "richtung_deg": 89.151075474, "einstellung": "07 Zypressen"},
+      {"sekunde": 71.5, "lat": 43.488521128432, "lon": 11.020618247037, "brennweite_mm": 20, "entfernung_m": 10713.104655487, "neigung_deg": 55.834280678, "richtung_deg": 89.729834271, "einstellung": "07 Zypressen"},
+      {"sekunde": 72.0, "lat": 43.491600145864, "lon": 11.029815423435, "brennweite_mm": 20, "entfernung_m": 10937.030379764, "neigung_deg": 55.79669462, "richtung_deg": 90.410245169, "einstellung": "07 Zypressen"},
+      {"sekunde": 72.5, "lat": 43.494515879167, "lon": 11.038673702559, "brennweite_mm": 20, "entfernung_m": 11147.307084471, "neigung_deg": 55.753543814, "richtung_deg": 91.206829897, "einstellung": "07 Zypressen"},
+      {"sekunde": 73.0, "lat": 43.497247583759, "lon": 11.047160001927, "brennweite_mm": 20, "entfernung_m": 11342.239110969, "neigung_deg": 55.704132668, "richtung_deg": 92.134110182, "einstellung": "07 Zypressen"},
+      {"sekunde": 73.5, "lat": 43.499773164792, "lon": 11.055245183483, "brennweite_mm": 20, "entfernung_m": 11520.140206582, "neigung_deg": 55.647765586, "richtung_deg": 93.206607755, "einstellung": "07 Zypressen"},
+      {"sekunde": 74.0, "lat": 43.502068327341, "lon": 11.062904682276, "brennweite_mm": 20, "entfernung_m": 11679.339360615, "neigung_deg": 55.583746977, "richtung_deg": 94.438844343, "einstellung": "07 Zypressen"},
+      {"sekunde": 74.5, "lat": 43.504105586896, "lon": 11.070119096225, "brennweite_mm": 20, "entfernung_m": 11818.187147524, "neigung_deg": 55.511381246, "richtung_deg": 95.845341675, "einstellung": "07 Zypressen"},
+      {"sekunde": 75.0, "lat": 43.505853127945, "lon": 11.076874681564, "brennweite_mm": 20, "entfernung_m": 11935.062527181, "neigung_deg": 55.429972801, "richtung_deg": 97.440621479, "einstellung": "07 Zypressen"},
+      {"sekunde": 75.5, "lat": 43.507273501336, "lon": 11.08316368445, "brennweite_mm": 20, "entfernung_m": 12028.380041909, "neigung_deg": 55.338826047, "richtung_deg": 99.239205486, "einstellung": "07 Zypressen"},
+      {"sekunde": 76.0, "lat": 43.508322156801, "lon": 11.088984424034, "brennweite_mm": 20, "entfernung_m": 12096.597339543, "neigung_deg": 55.237245391, "richtung_deg": 101.255615422, "einstellung": "07 Zypressen"},
+      {"sekunde": 76.5, "lat": 43.508945816387, "lon": 11.094341026588, "brennweite_mm": 20, "entfernung_m": 12138.222941555, "neigung_deg": 55.12453524, "richtung_deg": 103.504373017, "einstellung": "07 Zypressen"},
+      {"sekunde": 77.0, "lat": 43.509080708669, "lon": 11.099242695139, "brennweite_mm": 20, "entfernung_m": 12151.824165479, "neigung_deg": 55.0, "richtung_deg": 106.0, "einstellung": "07 Zypressen"},
+      {"sekunde": 77.5, "lat": 43.508659743735, "lon": 11.103732799269, "brennweite_mm": 20, "entfernung_m": 12136.842935997, "neigung_deg": 54.863997191, "richtung_deg": 108.744719264, "einstellung": "07 Zypressen"},
+      {"sekunde": 78.0, "lat": 43.507643922613, "lon": 11.107970056408, "brennweite_mm": 20, "entfernung_m": 12095.9901928, "neigung_deg": 54.721096781, "richtung_deg": 111.691558365, "einstellung": "07 Zypressen"},
+      {"sekunde": 78.5, "lat": 43.506007544129, "lon": 11.112121061424, "brennweite_mm": 20, "entfernung_m": 12032.742722924, "neigung_deg": 54.576921853, "richtung_deg": 114.781246023, "einstellung": "07 Zypressen"},
+      {"sekunde": 79.0, "lat": 43.503735641372, "lon": 11.11632728549, "brennweite_mm": 20, "entfernung_m": 11950.492385889, "neigung_deg": 54.437095489, "richtung_deg": 117.954510957, "einstellung": "07 Zypressen"},
+      {"sekunde": 79.5, "lat": 43.500828476671, "lon": 11.120706717429, "brennweite_mm": 20, "entfernung_m": 11852.521166604, "neigung_deg": 54.307240771, "richtung_deg": 121.15208189, "einstellung": "07 Zypressen"},
+      {"sekunde": 80.0, "lat": 43.497304892954, "lon": 11.125357374405, "brennweite_mm": 20, "entfernung_m": 11741.987021841, "neigung_deg": 54.192980781, "richtung_deg": 124.31468754, "einstellung": "07 Zypressen"},
+      {"sekunde": 80.5, "lat": 43.493204273542, "lon": 11.130362134855, "brennweite_mm": 20, "entfernung_m": 11621.919505553, "neigung_deg": 54.099938602, "richtung_deg": 127.383056628, "einstellung": "07 Zypressen"},
+      {"sekunde": 81.0, "lat": 43.488586968069, "lon": 11.135794266821, "brennweite_mm": 20, "entfernung_m": 11495.224162864, "neigung_deg": 54.033737314, "richtung_deg": 130.297917875, "einstellung": "07 Zypressen"},
+      {"sekunde": 81.5, "lat": 43.483533160104, "lon": 11.141723022038, "brennweite_mm": 20, "entfernung_m": 11364.694799583, "neigung_deg": 54.0, "richtung_deg": 133.0, "einstellung": "07 Zypressen"},
+      {"sekunde": 82.0, "lat": 43.47813115617, "lon": 11.148194514332, "brennweite_mm": 20, "entfernung_m": 11232.545369088, "neigung_deg": 54.003015822, "richtung_deg": 135.442744129, "einstellung": "07 Zypressen"},
+      {"sekunde": 82.5, "lat": 43.472440351503, "lon": 11.155164908937, "brennweite_mm": 20, "entfernung_m": 11099.001714304, "neigung_deg": 54.041738259, "richtung_deg": 137.630441008, "einstellung": "07 Zypressen"},
+      {"sekunde": 83.0, "lat": 43.466505964341, "lon": 11.162576747385, "brennweite_mm": 20, "entfernung_m": 10963.828039985, "neigung_deg": 54.11378687, "richtung_deg": 139.580093786, "einstellung": "07 Zypressen"},
+      {"sekunde": 83.5, "lat": 43.460366791434, "lon": 11.170381442621, "brennweite_mm": 20, "entfernung_m": 10826.818940903, "neigung_deg": 54.216781214, "richtung_deg": 141.308705613, "einstellung": "07 Zypressen"},
+      {"sekunde": 84.0, "lat": 43.454055712179, "lon": 11.178537251642, "brennweite_mm": 20, "entfernung_m": 10687.795856082, "neigung_deg": 54.348340851, "richtung_deg": 142.833279639, "einstellung": "07 Zypressen"},
+      {"sekunde": 84.5, "lat": 43.447600280684, "lon": 11.187007619149, "brennweite_mm": 20, "entfernung_m": 10546.604356698, "neigung_deg": 54.506085338, "richtung_deg": 144.170819015, "einstellung": "07 Zypressen"},
+      {"sekunde": 85.0, "lat": 43.441023355623, "lon": 11.195759832971, "brennweite_mm": 20, "entfernung_m": 10403.112193994, "neigung_deg": 54.687634235, "richtung_deg": 145.33832689, "einstellung": "07 Zypressen"},
+      {"sekunde": 85.5, "lat": 43.434343731272, "lon": 11.204763936446, "brennweite_mm": 20, "entfernung_m": 10257.208051093, "neigung_deg": 54.890607102, "richtung_deg": 146.352806415, "einstellung": "07 Zypressen"},
+      {"sekunde": 86.0, "lat": 43.427576743564, "lon": 11.213991849117, "brennweite_mm": 20, "entfernung_m": 10108.800955516, "neigung_deg": 55.112623497, "richtung_deg": 147.231260739, "einstellung": "07 Zypressen"},
+      {"sekunde": 86.5, "lat": 43.420734833, "lon": 11.223416653949, "brennweite_mm": 20, "entfernung_m": 9957.820318179, "neigung_deg": 55.351302978, "richtung_deg": 147.990693013, "einstellung": "07 Zypressen"},
+      {"sekunde": 87.0, "lat": 43.41382805232, "lon": 11.233012016249, "brennweite_mm": 20, "entfernung_m": 9804.216570203, "neigung_deg": 55.604265106, "richtung_deg": 148.648106386, "einstellung": "07 Zypressen"},
+      {"sekunde": 87.5, "lat": 43.406864511401, "lon": 11.242751706164, "brennweite_mm": 20, "entfernung_m": 9647.962371162, "neigung_deg": 55.869129439, "richtung_deg": 149.220504009, "einstellung": "07 Zypressen"},
+      {"sekunde": 88.0, "lat": 43.399850755328, "lon": 11.252609202698, "brennweite_mm": 20, "entfernung_m": 9489.054361624, "neigung_deg": 56.143515536, "richtung_deg": 149.724889032, "einstellung": "07 Zypressen"},
+      {"sekunde": 88.5, "lat": 43.392792074251, "lon": 11.262557362614, "brennweite_mm": 20, "entfernung_m": 9327.515428904, "neigung_deg": 56.425042955, "richtung_deg": 150.178264605, "einstellung": "07 Zypressen"},
+      {"sekunde": 89.0, "lat": 43.385692745734, "lon": 11.272568142148, "brennweite_mm": 20, "entfernung_m": 9163.397447838, "neigung_deg": 56.711331257, "richtung_deg": 150.597633877, "einstellung": "07 Zypressen"},
+      {"sekunde": 89.5, "lat": 43.378556211982, "lon": 11.282612363239, "brennweite_mm": 20, "entfernung_m": 8996.784448006, "neigung_deg": 57, "richtung_deg": 151, "einstellung": "07 Zypressen"}
+    ]
+  },
+  {
+    "einstellung": "08 Wasser",
+    "beginn_s": 89.5,
+    "ende_s": 94,
+    "ort": "Siena",
+    "tag": 7,
+    "titel": null,
+    "datum": "2026-06-24",
+    "uhrzeit": "15:15",
+    "sonne": {
+      "nr": 51,
+      "tag": 7,
+      "datum": "2026-06-24",
+      "uhrzeit": "15:15",
+      "lokal": "2026-06-24T15:15:00+02:00",
+      "lat": 43.319156,
+      "lon": 11.327708,
+      "direkt_faktor": 0.18,
+      "azimut_deg": 240.125,
+      "hoehe_deg": 58.6357
+    },
+    "bezug_m": 325,
+    "ortsschluessel": "siena",
+    "regie": "Der helle Streifen vom Arno kehrt im dunklen Gewölbe der Fontebranda wieder.",
+    "faden": [
+      {
+        "sekunde": 89.5,
+        "lat": 43.319156,
+        "lon": 11.327708
+      },
+      {
+        "sekunde": 94,
+        "lat": 43.319156,
+        "lon": 11.327708
+      }
+    ],
+    "fotos": [
+      {
+        "nr": 51,
+        "sekunde": 89.8,
+        "ende_s": 93.75,
+        "ein_s": 0.35,
+        "aus_s": 0.35,
+        "x": 0.5,
+        "y": 0.498,
+        "breite": 0.88,
+        "hoehe": 0.53967963,
+        "ausschnitt_xywh": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "sonne": {
+          "nr": 51,
+          "tag": 7,
+          "datum": "2026-06-24",
+          "uhrzeit": "15:15",
+          "lokal": "2026-06-24T15:15:00+02:00",
+          "lat": 43.319156,
+          "lon": 11.327708,
+          "direkt_faktor": 0.18,
+          "azimut_deg": 240.125,
+          "hoehe_deg": 58.6357
+        }
+      }
+    ],
+    "stuetzpunkte": [
+      {"sekunde": 89.5, "lat": 43.321634631035, "lon": 11.327188251277, "brennweite_mm": 27, "entfernung_m": 358.903769095, "neigung_deg": 61.0, "richtung_deg": 175.0, "einstellung": "08 Wasser"},
+      {"sekunde": 90.0, "lat": 43.321578890973, "lon": 11.32717729414, "brennweite_mm": 27, "entfernung_m": 359.732683178, "neigung_deg": 61.321536351, "richtung_deg": 174.27654321, "einstellung": "08 Wasser"},
+      {"sekunde": 90.5, "lat": 43.321507470385, "lon": 11.327165901199, "brennweite_mm": 27, "entfernung_m": 360.841479391, "neigung_deg": 61.735253772, "richtung_deg": 173.345679012, "einstellung": "08 Wasser"},
+      {"sekunde": 91.0, "lat": 43.321425170101, "lon": 11.327156481675, "brennweite_mm": 27, "entfernung_m": 362.188513077, "neigung_deg": 62.214814815, "richtung_deg": 172.266666667, "einstellung": "08 Wasser"},
+      {"sekunde": 91.5, "lat": 43.321336770112, "lon": 11.327150832258, "brennweite_mm": 27, "entfernung_m": 363.724681056, "neigung_deg": 62.73388203, "richtung_deg": 171.098765432, "einstellung": "08 Wasser"},
+      {"sekunde": 92.0, "lat": 43.32124696709, "lon": 11.327149901213, "brennweite_mm": 27, "entfernung_m": 365.38849659, "neigung_deg": 63.26611797, "richtung_deg": 169.901234568, "einstellung": "08 Wasser"},
+      {"sekunde": 92.5, "lat": 43.321160309331, "lon": 11.327153685172, "brennweite_mm": 27, "entfernung_m": 367.102268333, "neigung_deg": 63.785185185, "richtung_deg": 168.733333333, "einstellung": "08 Wasser"},
+      {"sekunde": 93.0, "lat": 43.321081145785, "lon": 11.327161253261, "brennweite_mm": 27, "entfernung_m": 368.76986622, "neigung_deg": 64.264746228, "richtung_deg": 167.654320988, "einstellung": "08 Wasser"},
+      {"sekunde": 93.5, "lat": 43.321013607125, "lon": 11.327170890091, "brennweite_mm": 27, "entfernung_m": 370.276820103, "neigung_deg": 64.678463649, "richtung_deg": 166.72345679, "einstellung": "08 Wasser"},
+      {"sekunde": 94.0, "lat": 43.320961634208, "lon": 11.327180347728, "brennweite_mm": 27, "entfernung_m": 371.493648555, "neigung_deg": 65.0, "richtung_deg": 166.0, "einstellung": "08 Wasser"}
+    ]
+  },
+  {
+    "einstellung": "09 Marmor",
+    "beginn_s": 94,
+    "ende_s": 98,
+    "ort": "Siena",
+    "tag": 8,
+    "titel": null,
+    "datum": "2026-06-25",
+    "uhrzeit": "10:30",
+    "sonne": {
+      "nr": 53,
+      "tag": 8,
+      "datum": "2026-06-25",
+      "uhrzeit": "10:30",
+      "lokal": "2026-06-25T10:30:00+02:00",
+      "lat": 43.317479,
+      "lon": 11.328564,
+      "direkt_faktor": 1,
+      "azimut_deg": 106.4202,
+      "hoehe_deg": 50.3392
+    },
+    "bezug_m": 325,
+    "ortsschluessel": "siena",
+    "regie": "Ein Blick senkrecht die Domfassade hinauf. Der Himmel im Winkel der Giebel schneidet auf den Himmel im Hof.",
+    "faden": [
+      {
+        "sekunde": 94,
+        "lat": 43.319156,
+        "lon": 11.327708
+      },
+      {
+        "sekunde": 98,
+        "lat": 43.317479,
+        "lon": 11.328564
+      }
+    ],
+    "fotos": [
+      {
+        "nr": 53,
+        "sekunde": 94.1,
+        "ende_s": 98,
+        "ein_s": 0.15,
+        "aus_s": 0,
+        "x": 0.5,
+        "y": 0.565,
+        "breite": 1,
+        "hoehe": 0.30663616,
+        "ausschnitt_xywh": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "sonne": {
+          "nr": 53,
+          "tag": 8,
+          "datum": "2026-06-25",
+          "uhrzeit": "10:30",
+          "lokal": "2026-06-25T10:30:00+02:00",
+          "lat": 43.317479,
+          "lon": 11.328564,
+          "direkt_faktor": 1,
+          "azimut_deg": 106.4202,
+          "hoehe_deg": 50.3392
+        }
+      }
+    ],
+    "stuetzpunkte": [
+      {"sekunde": 94.0, "lat": 43.318545530617, "lon": 11.326838466602, "brennweite_mm": 29, "entfernung_m": 409.352873885, "neigung_deg": 65.0, "richtung_deg": 134.0, "einstellung": "09 Marmor"},
+      {"sekunde": 94.5, "lat": 43.318544944565, "lon": 11.326887441918, "brennweite_mm": 29, "entfernung_m": 409.231045333, "neigung_deg": 65.2765625, "richtung_deg": 134.2765625, "einstellung": "09 Marmor"},
+      {"sekunde": 95.0, "lat": 43.318543698113, "lon": 11.326951284786, "brennweite_mm": 29, "entfernung_m": 409.08267753, "neigung_deg": 65.6375, "richtung_deg": 134.6375, "einstellung": "09 Marmor"},
+      {"sekunde": 95.5, "lat": 43.318541578872, "lon": 11.327024964357, "brennweite_mm": 29, "entfernung_m": 408.926501467, "neigung_deg": 66.0546875, "richtung_deg": 135.0546875, "einstellung": "09 Marmor"},
+      {"sekunde": 96.0, "lat": 43.318538515268, "lon": 11.327103466162, "brennweite_mm": 29, "entfernung_m": 408.778383958, "neigung_deg": 66.5, "richtung_deg": 135.5, "einstellung": "09 Marmor"},
+      {"sekunde": 96.5, "lat": 43.318534625587, "lon": 11.327181805724, "brennweite_mm": 29, "entfernung_m": 408.650017809, "neigung_deg": 66.9453125, "richtung_deg": 135.9453125, "einstellung": "09 Marmor"},
+      {"sekunde": 97.0, "lat": 43.318530233595, "lon": 11.327255038926, "brennweite_mm": 29, "entfernung_m": 408.54822669, "neigung_deg": 67.3625, "richtung_deg": 136.3625, "einstellung": "09 Marmor"},
+      {"sekunde": 97.5, "lat": 43.318525851111, "lon": 11.327318265888, "brennweite_mm": 29, "entfernung_m": 408.475007387, "neigung_deg": 67.7234375, "richtung_deg": 136.7234375, "einstellung": "09 Marmor"},
+      {"sekunde": 98.0, "lat": 43.318522127974, "lon": 11.327366625106, "brennweite_mm": 29, "entfernung_m": 408.428475871, "neigung_deg": 68.0, "richtung_deg": 137.0, "einstellung": "09 Marmor"}
+    ]
+  },
+  {
+    "einstellung": "10 Muschel",
+    "beginn_s": 98,
+    "ende_s": 111.5,
+    "ort": "Siena",
+    "tag": 9,
+    "titel": null,
+    "datum": "2026-06-26",
+    "uhrzeit": "16:42",
+    "sonne": {
+      "nr": 58,
+      "tag": 9,
+      "datum": "2026-06-26",
+      "uhrzeit": "16:42",
+      "lokal": "2026-06-26T16:42:00+02:00",
+      "lat": 43.318112,
+      "lon": 11.332208,
+      "direkt_faktor": 1,
+      "azimut_deg": 261.4641,
+      "hoehe_deg": 43.7328
+    },
+    "bezug_m": 325,
+    "ortsschluessel": "siena",
+    "regie": "Vom Himmel im Innenhof auf die Spitze. Seitlich über die Schulter des Turms steigen, bis sich der Platz auffächert.",
+    "faden": [
+      {
+        "sekunde": 98,
+        "lat": 43.317479,
+        "lon": 11.328564
+      },
+      {
+        "sekunde": 101.45,
+        "lat": 43.318289,
+        "lon": 11.3322
+      },
+      {
+        "sekunde": 111.5,
+        "lat": 43.31849159,
+        "lon": 11.33163869
+      }
+    ],
+    "fotos": [
+      {
+        "nr": 58,
+        "sekunde": 98,
+        "ende_s": 101.45,
+        "ein_s": 0,
+        "aus_s": 0.5,
+        "x": 0.58,
+        "y": 0.486,
+        "breite": 0.82,
+        "hoehe": 0.25168945,
+        "ausschnitt_xywh": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "sonne": {
+          "nr": 58,
+          "tag": 9,
+          "datum": "2026-06-26",
+          "uhrzeit": "16:42",
+          "lokal": "2026-06-26T16:42:00+02:00",
+          "lat": 43.318112,
+          "lon": 11.332208,
+          "direkt_faktor": 1,
+          "azimut_deg": 261.4641,
+          "hoehe_deg": 43.7328
+        }
+      }
+    ],
+    "stuetzpunkte": [
+      {"sekunde": 98.0, "lat": 43.317993868238, "lon": 11.333260308936, "brennweite_mm": 22, "entfernung_m": 317.666592344, "neigung_deg": 68.0, "richtung_deg": 289.0, "einstellung": "10 Muschel"},
+      {"sekunde": 98.5, "lat": 43.317977803809, "lon": 11.333251706186, "brennweite_mm": 22, "entfernung_m": 314.716581064, "neigung_deg": 67.414901184, "richtung_deg": 290.30231672, "einstellung": "10 Muschel"},
+      {"sekunde": 99.0, "lat": 43.317957878106, "lon": 11.333240246352, "brennweite_mm": 22, "entfernung_m": 311.34565984, "neigung_deg": 66.699867906, "richtung_deg": 291.893842402, "einstellung": "10 Muschel"},
+      {"sekunde": 99.5, "lat": 43.317934242345, "lon": 11.33322552533, "brennweite_mm": 22, "entfernung_m": 307.709515881, "neigung_deg": 65.865294925, "richtung_deg": 293.751440329, "einstellung": "10 Muschel"},
+      {"sekunde": 100.0, "lat": 43.317907070491, "lon": 11.333207092359, "brennweite_mm": 22, "entfernung_m": 303.948449526, "neigung_deg": 64.921576995, "richtung_deg": 295.851973784, "einstellung": "10 Muschel"},
+      {"sekunde": 100.5, "lat": 43.317876573487, "lon": 11.333184472388, "brennweite_mm": 22, "entfernung_m": 300.182370584, "neigung_deg": 63.879108876, "richtung_deg": 298.172306051, "einstellung": "10 Muschel"},
+      {"sekunde": 101.0, "lat": 43.317843010698, "lon": 11.333157189689, "brennweite_mm": 22, "entfernung_m": 296.508955356, "neigung_deg": 62.748285322, "richtung_deg": 300.689300412, "einstellung": "10 Muschel"},
+      {"sekunde": 101.5, "lat": 43.317806697934, "lon": 11.333124792709, "brennweite_mm": 22, "entfernung_m": 293.004101313, "neigung_deg": 61.539501092, "richtung_deg": 303.379820149, "einstellung": "10 Muschel"},
+      {"sekunde": 102.0, "lat": 43.317768011568, "lon": 11.333086879791, "brennweite_mm": 22, "entfernung_m": 289.72381883, "neigung_deg": 60.263150942, "richtung_deg": 306.220728547, "einstellung": "10 Muschel"},
+      {"sekunde": 102.5, "lat": 43.317727388387, "lon": 11.333043125045, "brennweite_mm": 22, "entfernung_m": 286.706846406, "neigung_deg": 58.92962963, "richtung_deg": 309.188888889, "einstellung": "10 Muschel"},
+      {"sekunde": 103.0, "lat": 43.317685321057, "lon": 11.332993303421, "brennweite_mm": 22, "entfernung_m": 283.977472708, "neigung_deg": 57.549331911, "richtung_deg": 312.261164457, "einstellung": "10 Muschel"},
+      {"sekunde": 103.5, "lat": 43.317642349277, "lon": 11.33293731385, "brennweite_mm": 22, "entfernung_m": 281.548236024, "neigung_deg": 56.132652543, "richtung_deg": 315.414418534, "einstellung": "10 Muschel"},
+      {"sekunde": 104.0, "lat": 43.317599046981, "lon": 11.332875199291, "brennweite_mm": 22, "entfernung_m": 279.422321649, "neigung_deg": 54.689986283, "richtung_deg": 318.625514403, "einstellung": "10 Muschel"},
+      {"sekunde": 104.5, "lat": 43.317556006195, "lon": 11.332807162547, "brennweite_mm": 22, "entfernung_m": 277.595584066, "neigung_deg": 53.231727887, "richtung_deg": 321.871315348, "einstellung": "10 Muschel"},
+      {"sekunde": 105.0, "lat": 43.317513818379, "lon": 11.332733576891, "brennweite_mm": 22, "entfernung_m": 276.058188721, "neigung_deg": 51.768272113, "richtung_deg": 325.128684652, "einstellung": "10 Muschel"},
+      {"sekunde": 105.5, "lat": 43.317473054319, "lon": 11.33265499081, "brennweite_mm": 22, "entfernung_m": 274.795906693, "neigung_deg": 50.310013717, "richtung_deg": 328.374485597, "einstellung": "10 Muschel"},
+      {"sekunde": 106.0, "lat": 43.317434243729, "lon": 11.332572126478, "brennweite_mm": 22, "entfernung_m": 273.791114037, "neigung_deg": 48.867347457, "richtung_deg": 331.585581466, "einstellung": "10 Muschel"},
+      {"sekunde": 106.5, "lat": 43.317397855832, "lon": 11.332485871998, "brennweite_mm": 22, "entfernung_m": 273.023553377, "neigung_deg": 47.450668089, "richtung_deg": 334.738835543, "einstellung": "10 Muschel"},
+      {"sekunde": 107.0, "lat": 43.317364282157, "lon": 11.332397267792, "brennweite_mm": 22, "entfernung_m": 272.470914072, "neigung_deg": 46.07037037, "richtung_deg": 337.811111111, "einstellung": "10 Muschel"},
+      {"sekunde": 107.5, "lat": 43.317333822697, "lon": 11.332307487924, "brennweite_mm": 22, "entfernung_m": 272.109282454, "neigung_deg": 44.736849058, "richtung_deg": 340.779271453, "einstellung": "10 Muschel"},
+      {"sekunde": 108.0, "lat": 43.317306676431, "lon": 11.332217817432, "brennweite_mm": 22, "entfernung_m": 271.91350754, "neigung_deg": 43.460498908, "richtung_deg": 343.620179851, "einstellung": "10 Muschel"},
+      {"sekunde": 108.5, "lat": 43.317282936954, "lon": 11.332129626967, "brennweite_mm": 22, "entfernung_m": 271.857521362, "neigung_deg": 42.251714678, "richtung_deg": 346.310699588, "einstellung": "10 Muschel"},
+      {"sekunde": 109.0, "lat": 43.317262593763, "lon": 11.332044346117, "brennweite_mm": 22, "entfernung_m": 271.914647292, "neigung_deg": 41.120891124, "richtung_deg": 348.827693949, "einstellung": "10 Muschel"},
+      {"sekunde": 109.5, "lat": 43.317245539401, "lon": 11.331963436814, "brennweite_mm": 22, "entfernung_m": 272.057924544, "neigung_deg": 40.078423005, "richtung_deg": 351.148026216, "einstellung": "10 Muschel"},
+      {"sekunde": 110.0, "lat": 43.317231582454, "lon": 11.331888368008, "brennweite_mm": 22, "entfernung_m": 272.260472484, "neigung_deg": 39.134705075, "richtung_deg": 353.248559671, "einstellung": "10 Muschel"},
+      {"sekunde": 110.5, "lat": 43.31722046611, "lon": 11.331820592538, "brennweite_mm": 22, "entfernung_m": 272.495914306, "neigung_deg": 38.300132094, "richtung_deg": 355.106157598, "einstellung": "10 Muschel"},
+      {"sekunde": 111.0, "lat": 43.3172118918, "lon": 11.331761526737, "brennweite_mm": 22, "entfernung_m": 272.738876024, "neigung_deg": 37.585098816, "richtung_deg": 356.69768328, "einstellung": "10 Muschel"},
+      {"sekunde": 111.5, "lat": 43.317205547274, "lon": 11.331712532779, "brennweite_mm": 22, "entfernung_m": 272.965573478, "neigung_deg": 37.0, "richtung_deg": 358.0, "einstellung": "10 Muschel"}
+    ]
+  },
+  {
+    "einstellung": "11 Leine",
+    "beginn_s": 111.5,
+    "ende_s": 117,
+    "ort": "Siena",
+    "tag": 9,
+    "titel": null,
+    "datum": "2026-06-26",
+    "uhrzeit": "20:56",
+    "sonne": {
+      "nr": 60,
+      "tag": 9,
+      "datum": "2026-06-26",
+      "uhrzeit": "20:56",
+      "lokal": "2026-06-26T20:56:00+02:00",
+      "lat": 43.319047,
+      "lon": 11.329437,
+      "direkt_faktor": 0,
+      "azimut_deg": 303.3907,
+      "hoehe_deg": -0.3563
+    },
+    "bezug_m": 325,
+    "ortsschluessel": "siena",
+    "regie": "Das letzte kleine Licht gehört der Wäscheleine. Mit dem Foto im Bild enden.",
+    "faden": [
+      {
+        "sekunde": 111.5,
+        "lat": 43.31849159,
+        "lon": 11.33163869
+      },
+      {
+        "sekunde": 112.85,
+        "lat": 43.319047,
+        "lon": 11.329437
+      },
+      {
+        "sekunde": 117,
+        "lat": 43.319047,
+        "lon": 11.329437
+      }
+    ],
+    "fotos": [
+      {
+        "nr": 60,
+        "sekunde": 112.85,
+        "ende_s": 117,
+        "ein_s": 0.6,
+        "aus_s": 0,
+        "x": 0.5,
+        "y": 0.541,
+        "breite": 0.97,
+        "hoehe": 0.3346167,
+        "ausschnitt_xywh": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "sonne": {
+          "nr": 60,
+          "tag": 9,
+          "datum": "2026-06-26",
+          "uhrzeit": "20:56",
+          "lokal": "2026-06-26T20:56:00+02:00",
+          "lat": 43.319047,
+          "lon": 11.329437,
+          "direkt_faktor": 0,
+          "azimut_deg": 303.3907,
+          "hoehe_deg": -0.3563
+        }
+      }
+    ],
+    "stuetzpunkte": [
+      {"sekunde": 111.5, "lat": 43.317481294288, "lon": 11.331407049969, "brennweite_mm": 26, "entfernung_m": 350.227593069, "neigung_deg": 63.0, "richtung_deg": 315.0, "einstellung": "11 Leine"},
+      {"sekunde": 112.0, "lat": 43.317451150061, "lon": 11.331437932919, "brennweite_mm": 26, "entfernung_m": 358.799584947, "neigung_deg": 63.31930879, "richtung_deg": 315.447032307, "einstellung": "11 Leine"},
+      {"sekunde": 112.5, "lat": 43.31741271573, "lon": 11.33147591767, "brennweite_mm": 26, "entfernung_m": 369.838458679, "neigung_deg": 63.719759579, "richtung_deg": 316.007663411, "einstellung": "11 Leine"},
+      {"sekunde": 113.0, "lat": 43.31736735906, "lon": 11.331518833472, "brennweite_mm": 26, "entfernung_m": 383.036816467, "neigung_deg": 64.183320811, "richtung_deg": 316.656649136, "einstellung": "11 Leine"},
+      {"sekunde": 113.5, "lat": 43.317316538426, "lon": 11.331564593478, "brennweite_mm": 26, "entfernung_m": 398.065564481, "neigung_deg": 64.691960932, "richtung_deg": 317.368745304, "einstellung": "11 Leine"},
+      {"sekunde": 114.0, "lat": 43.317261842667, "lon": 11.33161125093, "brennweite_mm": 26, "entfernung_m": 414.550557543, "neigung_deg": 65.227648385, "richtung_deg": 318.118707739, "einstellung": "11 Leine"},
+      {"sekunde": 114.5, "lat": 43.317205014118, "lon": 11.331657042729, "brennweite_mm": 26, "entfernung_m": 432.050312858, "neigung_deg": 65.772351615, "richtung_deg": 318.881292261, "einstellung": "11 Leine"},
+      {"sekunde": 115.0, "lat": 43.317147955832, "lon": 11.331700418241, "brennweite_mm": 26, "entfernung_m": 450.035771995, "neigung_deg": 66.308039068, "richtung_deg": 319.631254696, "einstellung": "11 Leine"},
+      {"sekunde": 115.5, "lat": 43.31709272442, "lon": 11.331740050699, "brennweite_mm": 26, "entfernung_m": 467.874256194, "neigung_deg": 66.816679189, "richtung_deg": 320.343350864, "einstellung": "11 Leine"},
+      {"sekunde": 116.0, "lat": 43.317041510184, "lon": 11.331774828539, "brennweite_mm": 26, "entfernung_m": 484.820989946, "neigung_deg": 67.280240421, "richtung_deg": 320.992336589, "einstellung": "11 Leine"},
+      {"sekunde": 116.5, "lat": 43.316996606236, "lon": 11.331803824327, "brennweite_mm": 26, "entfernung_m": 500.022630263, "neigung_deg": 67.68069121, "richtung_deg": 321.552967693, "einstellung": "11 Leine"},
+      {"sekunde": 117.0, "lat": 43.316960368013, "lon": 11.331826239564, "brennweite_mm": 26, "entfernung_m": 512.53769521, "neigung_deg": 68.0, "richtung_deg": 322.0, "einstellung": "11 Leine"}
+    ]
+  }
+]
