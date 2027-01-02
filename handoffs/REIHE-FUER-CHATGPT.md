@@ -41,3 +41,4 @@ Fuchs, 31.12., 07:48: „Aber maximal 5 aufgsben noch“, 08:51: „Ich gebe wei
 | **45** | [Echte Hecken aus echten Höhen](claude-20270101-AUFGABE-45-FUER-CHATGPT.md) | `handoffs/heckenleser/` | nein, privates Logs-Repo wie in Teil 41 |
 | **46** | [Hecken, die zusammenhängen](claude-20270101-AUFGABE-46-FUER-CHATGPT.md) | `handoffs/heckenleser/TEIL-46.md` | nein |
 | **47** | [Der Drohnen-Test: Hält man unsere Landschaft für echt?](claude-20270102-AUFGABE-47-FUER-CHATGPT.md) | `handoffs/drohnentest/` | nein |
+| **48** | [Der Plan für die Zeit nach dem 8. Januar](claude-20270102-AUFGABE-48-FUER-CHATGPT.md) | `handoffs/plan-nach-0801/` | nein |
