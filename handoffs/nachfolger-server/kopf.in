@@ -1,0 +1,126 @@
+#!/bin/bash
+# Nur als OCI-Initialisierung einer neuen Ubuntu-24.04-ARM64-VM.
+set -euo pipefail
+umask 022
+[[ $EUID -eq 0 ]]
+exec 8>/run/filmplatz-install.lock
+flock -n 8 || exit 75
+D=/opt/filmplatz
+install -d -m755 "$D" /etc/filmplatz
+cat > "$D/selbsttest.neu" <<'PYTHON'
+@TEST@
+PYTHON
+mv "$D/selbsttest.neu" "$D/selbsttest.py"
+python3 -I "$D/selbsttest.py" groesse
+if ! id filmplatz >/dev/null 2>&1; then
+    useradd --system --create-home --home-dir /var/lib/filmplatz --shell /usr/sbin/nologin filmplatz
+fi
+[[ "$(getent passwd filmplatz | cut -d: -f6-7)" == /var/lib/filmplatz:/usr/sbin/nologin ]]
+[[ "$(id -u filmplatz)" != 0 ]]
+cat > "$D/setup.neu" <<'SETUP'
+@SETUP@
+SETUP
+mv "$D/setup.neu" "$D/setup"
+cat > "$D/vorbereiten" <<'VOR'
+#!/bin/bash
+set -euo pipefail
+python3 -I /opt/filmplatz/selbsttest.py groesse
+if [[ ! -f /etc/filmplatz/basis ]]; then
+    export DEBIAN_FRONTEND=noninteractive
+    apt-get -o Acquire::Retries=2 -o APT::Update::Error-Mode=any update
+    apt-get -o DPkg::Lock::Timeout=180 install -y --no-install-recommends curl ca-certificates git bzip2 unzip libicu74 libssl3t64 libkrb5-3 zlib1g kmod
+    touch /etc/filmplatz/basis
+fi
+if [[ -z "$(swapon --show=NAME --noheadings)" ]]; then
+    modprobe zram
+    z=$(zramctl --find --size 2G)
+    [[ "$z" =~ ^/dev/zram[0-9]+$ ]]
+    mkswap "$z"
+    swapon "$z"
+fi
+python3 -I -c 'import runpy;runpy.run_path("/opt/filmplatz/selbsttest.py")["swap"]()'
+VOR
+cat > /etc/systemd/system/filmplatz-basis.service <<'UNIT'
+[Unit]
+After=network-online.target
+Wants=network-online.target
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+TimeoutStartSec=20min
+ExecStart=/bin/bash /opt/filmplatz/vorbereiten
+UNIT
+cat > /etc/systemd/system/filmplatz-setup.service <<'UNIT'
+[Unit]
+After=filmplatz-basis.service
+Requires=filmplatz-basis.service
+[Service]
+Type=oneshot
+User=filmplatz
+RemainAfterExit=yes
+TimeoutStartSec=90min
+MemoryMax=9G
+CPUQuota=200%
+NoNewPrivileges=yes
+UMask=0077
+ExecStart=/bin/bash /opt/filmplatz/setup
+[Install]
+WantedBy=multi-user.target
+UNIT
+cat > /etc/systemd/system/filmplatz.service <<'UNIT'
+[Unit]
+After=filmplatz-setup.service
+Requires=filmplatz-setup.service
+ConditionPathExists=/etc/filmplatz/konto.json
+ConditionPathExists=!/var/lib/filmplatz/.albumist-oci/a136.stop
+StartLimitBurst=3
+StartLimitIntervalSec=900
+[Service]
+User=filmplatz
+WorkingDirectory=/var/lib/filmplatz/.albumist-oci/a136-runner
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/filmplatz
+LimitCORE=0
+MemoryHigh=8G
+MemoryMax=9G
+MemorySwapMax=1G
+CPUQuota=200%
+TasksMax=512
+Environment=ALBUMIST_OCI=/var/lib/filmplatz/.albumist-oci OMP_NUM_THREADS=2 NUMBA_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+Environment=PLAYWRIGHT_BROWSERS_PATH=/var/lib/filmplatz/.albumist-oci/werkzeuge/browser
+ExecStartPre=/usr/bin/python3 -I /opt/filmplatz/selbsttest.py bereit
+ExecStart=/bin/bash ./run.sh
+Restart=on-failure
+RestartSec=60
+TimeoutStartSec=180
+[Install]
+WantedBy=multi-user.target
+UNIT
+cat > /usr/local/sbin/filmplatz <<'CTL'
+#!/bin/bash
+set -euo pipefail
+ulimit -c 0
+exec 8>/run/filmplatz-konto.lock
+flock -n 8 || exit 75
+V=/opt/filmplatz/selbsttest.py
+als() { runuser -u filmplatz -- env -i HOME=/var/lib/filmplatz PATH=/usr/bin:/bin /usr/bin/python3 -I "$V" "$1"; }
+case "${1:-test}" in
+  anmelden)
+    systemctl start filmplatz-setup.service
+    python3 -I "$V" konto
+    als anmelden
+    als bereit
+    systemctl enable --now filmplatz.service
+    ;;
+  test) als dienst ;;
+  erneut) systemctl start filmplatz-setup.service ;;
+  halt) systemctl disable --now filmplatz.service ;;
+  *) exit 2 ;;
+esac
+CTL
+chmod 755 /usr/local/sbin/filmplatz
+systemctl daemon-reload
+systemctl enable --now --no-block filmplatz-setup.service
