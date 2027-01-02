@@ -1,0 +1,131 @@
+--- a/regeln/flink.py
++++ b/regeln/flink.py
+@@ -167,0 +168,73 @@
++
++
++@njit(cache=True)
++def _querprofil(z, haus, j, i, g):
++    """Nur kurze, beidseitig bebaute Profile im groben Modell begradigen."""
++    best = 8.01
++    mitte = z[j, i]
++    n = len(z)
++    for dy, dx in ((0, 1), (1, 0), (1, 1), (1, -1)):
++        ds = g * np.sqrt(dx*dx + dy*dy)
++        a = b = 0
++        for sign in (-1, 1):
++            k = 1
++            while (k-1)*ds < best:
++                y, x = j + sign*k*dy, i + sign*k*dx
++                if y < 0 or y >= n or x < 0 or x >= n:
++                    break
++                if haus[y, x] == 0:
++                    if sign < 0:
++                        a = k
++                    else:
++                        b = k
++                    break
++                k += 1
++        if not a or not b:
++            continue
++        # Abstand der letzten freien Probe bis zur Wand, nicht bis zum Rasterzentrum.
++        l = (a-1)*ds + haus[j-(a-1)*dy, i-(a-1)*dx]
++        r = (b-1)*ds + haus[j+(b-1)*dy, i+(b-1)*dx]
++        if l+r >= best or l+r < 1:
++            continue
++        best = l+r
++        t = (r-l)/(2*ds)
++        k = int(np.floor(t))
++        v = z[j+k*dy, i+k*dx]
++        w = z[j+(k+1)*dy, i+(k+1)*dx]
++        # Kein Ausgleich über einen Geländesprung oder eine Stufe.
++        steil = False
++        for s in range(-a, b):
++            if abs(z[j+s*dy,i+s*dx]-z[j+(s+1)*dy,i+(s+1)*dx]) > .55*ds:
++                steil = True
++                break
++        mitte = z[j,i] if steil else v + (t-k)*(w-v)
++    return mitte
++
++
++@njit(cache=True, parallel=True)
++def hanggassen(h, z, haus, strasse, g, gemessen):
++    """Boden vor der Hauskorrektur als Höhenbezug. Kein zusätzliches Raster."""
++    n = len(h)
++    for j in prange(1, n-1):
++        for i in range(1, n-1):
++            e = haus[j,i]
++            if e >= 13:
++                continue
++            v = z[j,i]
++            if gemessen:
++                h[j,i] = v
++                continue
++            # Auch an Kreuzungen keine echte Stützkante glätten.
++            sprung = max(abs(z[j-1,i]-v), abs(z[j+1,i]-v),
++                         abs(z[j,i-1]-v), abs(z[j,i+1]-v))
++            if sprung > .55*g:
++                h[j,i] = v
++                continue
++            d = strasse[j,i]
++            if d <= .7:
++                continue
++            if 0 < e <= 4.01 and d >= 4:
++                v = _querprofil(z, haus, j, i, g)
++            # Der schon gesetzten Fahrbahn nur in ihrer Nähe Vorrang geben.
++            t = min(1., (d-.7)/3.3)
++            h[j,i] += (v-h[j,i]) * (t*t*(3-2*t))
+--- a/welt/gelaende.py
++++ b/welt/gelaende.py
+@@ -14,0 +15,2 @@
++        if c == "steps":
++            continue
+@@ -58,0 +61,9 @@
++        if G and np.ptp(alt) > .01:
++            # Bei Relief dienen die Hausflächen nur noch als Abstandsmaske.
++            # Ohne Fahrbahnen und Küste gibt es keine Böschung nachzubearbeiten.
++            del w
++            ph = h
++            if not L and d is None:
++                if not gemessen:
++                    flink.hanggassen(h, alt, eh, ew, g, False)
++                return h, ew, eh, d
+@@ -61,0 +73,2 @@
++    if G is not None and len(G) and np.ptp(alt) > .01:
++        flink.hanggassen(h, alt if d is None else meer, eh, ew, g, gemessen)
+--- a/regeln/dachwerk.py
++++ b/regeln/dachwerk.py
+@@ -1342,0 +1343,34 @@
++    # Gewöhnliche Häuser am Hang: Wandfuß bis unter den tiefsten Rand,
++    # Geschosse oberhalb des höchsten Randes. Keine Brücken oder Sonderaufbauten.
++    if n:
++        normal_ = (h0 == 0) & ~zu_ & (h - steig >= 1.5)
++        if BR is not None and BR.B:
++            normal_[I[np.isfinite(auf)]] = False
++        for ii_ in np.flatnonzero(normal_):
++            obj_ = E[ii_]
++            if obj_.get('teil') or obj_.get('has_parts') or obj_.get('klettert'):
++                normal_[ii_] = False
++        oben58 = np.full(n, -np.inf)
++        np.maximum.at(oben58, I, zb)
++        # Lange Wände auch zwischen den Eckpunkten messen, in kleinen Blöcken.
++        for start58 in range(0, len(I), 4096):
++            ix58 = np.arange(start58, min(len(I), start58+4096))
++            ix58 = ix58[normal_[I[ix58]]]
++            delta58 = Q[ix58]-P[ix58]
++            m58 = np.ceil(np.hypot(*delta58.T)).astype(int)
++            cnt58 = np.maximum(m58-1, 0)
++            k58 = np.repeat(np.arange(len(ix58)), cnt58)
++            if not len(k58):
++                continue
++            t58 = (1 + np.arange(len(k58)) - np.repeat(np.cumsum(cnt58)-cnt58, cnt58)) / m58[k58]
++            # Direkt neben Ecken kann die Gasse in einen Platz münden.
++            nahe58 = np.flatnonzero(m58 > 1)
++            rand58 = .25 / np.hypot(*delta58[nahe58].T)
++            k58 = np.concatenate((k58, nahe58, nahe58))
++            t58 = np.concatenate((t58, rand58, 1.-rand58))
++            p58 = P[ix58[k58]] + delta58[k58]*t58[:, None]
++            zb58 = bodenfn(p58[:, 0], p58[:, 1])
++            np.maximum.at(oben58, I[ix58[k58]], zb58)
++            np.minimum.at(zmin, I[ix58[k58]], zb58)
++        hang58 = normal_ & (oben58-zmin > .02)
++        zm[hang58] = np.maximum(zm[hang58], oben58[hang58])
