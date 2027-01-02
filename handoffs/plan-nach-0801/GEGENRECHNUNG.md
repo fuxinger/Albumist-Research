@@ -33,9 +33,24 @@ Claude, 02.01.2027. Ergänzt `PLAN.md` (zweite Fassung, PR #294). Die 21 Tests l
 
 ## Was offen bleibt
 
-1. **Platz bei Apple:** Gehostete Pakete fassen 200 GB in 200 Stück, also rund 1 GB je Paket. Für einzelne Orte ist das zu grob. CloudKit liefert je Ort, nennt aber keine zugesagte Startmenge. Das entscheidet über den Weg und wird zuerst geklärt.
+1. **Platz bei Apple: geklärt für 95 % der Reisen, siehe nächster Abschnitt.** CloudKit nennt weiter keine zugesagte Startmenge; ein Bericht von 2024 zeigt eine Freigrenze von 80 GB. Darauf wird nicht gebaut.
 2. **Was Apple erfährt:** die ungefähre Gegend, wie heute schon bei Apples Karte. In CloudKits Protokollen stehen für den Entwickler Vorgang und wiederkehrende Kennung. Zu prüfen: nur die Gegend laden, nie Halt oder Reihenfolge, und zusätzliche fremde Gegenden mitladen. Das gehört in `docs/PRIVACY.md`, entscheiden muss Fuchs.
 3. **Ohne WLAN (E30-184):** Geladen wird während der ersten Analyse und nachts am Strom, nicht erst beim Antippen.
+
+## Erster Weg aufs iPhone: 200 Pakete bei Apple
+
+Apples Grenze sind [200 GB und 200 Pakete je App](https://developer.apple.com/help/app-store-connect/reference/app-uploads/apple-hosted-asset-pack-size-limits). Die 5.100 meistbesuchten Gegenden, in 200 Nachbarschaften zu je 25 oder 26 geteilt, ergeben rund 1 GB je Paket. Die App lädt das Paket, nimmt die eigenen Orte heraus und gibt es wieder frei.
+
+| Pakete zu rund 1 GB, gezählt an denselben Reisen | Mittel | Hälfte höchstens | 90 % höchstens | 99 % höchstens |
+|---|---:|---:|---:|---:|
+| je Reise ab vier Tagen | 1,46 | 1 | 2 | 5 |
+| je Mensch, alle Reisen zusammen | 4,53 | 3 | 11 | 28 |
+
+- Das ist Weg A des Plans, mit 5.100 statt 3.000 Gegenden (39 statt 53 MB) und echten statt unabhängigen Reisen: 95,2 % der Reisen ganz abgedeckt.
+- Übertragen wird viel, auf dem Gerät bleibt wenig: bei 90 % der Menschen höchstens rund 750 MB. Darum im WLAN, während der ersten Analyse oder nachts am Strom.
+- Höchstens zehn Pakete je Einreichung, also mindestens 20 Einreichungen für alle.
+- Mehr als 200 GB: Ein Apple-Ingenieur schrieb im Juli 2026 „[If you need more than 200GB for a single app, then you can contact us](https://developer.apple.com/forums/thread/827100)“. Erst nach dem Beweis auf einem Gerät, und nur Fuchs kann fragen.
+- **Ungemessen:** Laden, Herausnehmen und Löschen auf einem iPhone. Das ist der nächste Beweis, mit fünf Orten.
 
 ## Was aus der zweiten Fassung übernommen wird
 
