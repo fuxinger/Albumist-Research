@@ -1,4 +1,9 @@
 """Teil 47. Nur das Unterverzeichnis blind an die Prüfer geben."""
+import argparse
+import math
+import unicodedata
+from collections import Counter, defaultdict
+from decimal import Decimal, localcontext
 import hashlib
 import io
 import json
@@ -159,6 +164,31 @@ def _selbsttest(daten):
         if quote >= .80:
             merkmal = name if name != "Kombination" else "Kombination aus " + ", ".join(felder)
             warnungen.append(f"Blindbilder trennbar über {merkmal} ({quote:.1%}).")
+    # Separater Test für ein Leck, das vom Motiv überlagert wird. Die Vorzeichen
+    # werden je Ansicht gezählt. Unter Austauschbarkeit ist die Zahl positiver
+    # Unterschiede nach Ausschluss von Gleichständen binomialverteilt.
+    signale = {}
+    for j, name in enumerate(felder):
+        delta = x[1::2, j] - x[::2, j]
+        positiv, negativ = int((delta > 0).sum()), int((delta < 0).sum())
+        m, k = positiv+negativ, min(positiv, negativ)
+        if not m:
+            continue
+        if k * 2 == m:
+            p = 1.
+        else:
+            term = total = 1
+            for i in range(1, k+1):
+                term = term * (m-i+1) // i
+                total += term
+            p = (2 * total) / (1 << m)
+        signale[name] = {"foto_groesser": positiv, "zeichnung_groesser": negativ,
+                         "gleich": n-m, "p_zweiseitig": p}
+        if (p <= .01/len(felder) and
+                (ergebnisse[name] >= .60 or max(positiv, negativ) >= .75*n)):
+            warnungen.append(f"Paarweiser Herkunftshinweis {name} – Foto größer in "
+                             f"{positiv}, Zeichnung größer in {negativ} von {n} Blicken.")
+    ergebnisse["Paarvergleich"] = signale
     return warnungen, ergebnisse
 
 
@@ -274,13 +304,6 @@ def verify(draw_dir, photo_dir, plan, out, seed, size=(1024, 768)):
     return key
 
 # Auswertung. Nur die Versuchsleitung sieht diesen Teil und den Schlüssel.
-import math
-import unicodedata
-from collections import Counter, defaultdict
-from decimal import Decimal, localcontext
-
-import numpy as np
-
 
 _MIN_PAARE, _MIN_PRUEFER = 60, 12
 
@@ -407,11 +430,17 @@ def _auswertung(ids, bilder, antworten, warnungen, mehrere_orte=False):
             continue
         if not .45 <= teil["trefferquote"] <= .55:
             sperren.append(f"{name} außerhalb 45 bis 55 %")
+        # Eine gegensätzliche Tendenz zum Ja-Sagen kann im Paarmittel verschwinden.
+        unten, oben = teil["trefferbereich"]
+        if unten <= .35 or oben >= .65:
+            sperren.append(f"{name} als eigene Klasse zu unsicher eingegrenzt")
         if teil["ort_erkannt"] < .80 or teil["ortsbereich"][0] < .70:
             sperren.append(f"{name} als Ort zu selten oder zu unsicher erkannt")
     lo, hi = ergebnis["trefferbereich"]
     if lo <= .4 or hi >= .6:
         sperren.append("Unterscheidbarkeit nicht eng genug um Zufallsniveau eingegrenzt")
+    elif not lo <= .5 <= hi:
+        sperren.append("Auch der kleine Gesamtunterschied schließt 50 % aus")
     if ergebnis["sichere_urteile"] >= 20 and not .35 <= ergebnis["sichere_trefferquote"] <= .65:
         sperren.append("Sichere Urteile verraten die Herkunft oder ihre Umkehrung")
     pruefer = {}
@@ -499,7 +528,9 @@ def risk_table():
             row = {"bilder": 2*paare, "pruefer": r,
                    "mindestens": paare >= _MIN_PAARE and r >= _MIN_PRUEFER}
             for p, a, b in (("75", 3, 4), ("90", 9, 10)):
-                row["p"+p] = format(_fenster(paare*r, a, b)**2, ".5E")
+                einzeln = _fenster(paare*r, a, b)
+                row["nur_zeichnung"+p] = format(einzeln, ".5E")
+                row["p"+p] = format(einzeln**2, ".5E")
                 row["bild"+p] = format(_fenster(paare, a, b)**2, ".5E")
                 row["paar"+p] = format(_fenster(paare, a, b), ".5E")
             rows.append(row)
@@ -514,7 +545,6 @@ def _lese_json(datei):
 
 
 def main():
-    import argparse
     parser = argparse.ArgumentParser(description="Drohnen-Test. Nur lokal bei der Versuchsleitung ausführen.")
     sub = parser.add_subparsers(dest="aktion", required=True)
     sub.add_parser("risiko", help="Binomialrechnung für mehrere Stichproben")

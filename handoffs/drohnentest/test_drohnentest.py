@@ -85,6 +85,20 @@ class Mischen(unittest.TestCase):
         self.assertEqual(d.score(key, antworten(key))['gesamt']['bilder'], 4)
         self.pruefen()
 
+    def test_verdecktes_paarweises_leck(self):
+        # Stadt und Wald haben andere Grundpegel. Innerhalb jedes Orts ist
+        # das Foto nur eine Stufe lauter. Der globale Trenner bleibt schwach.
+        daten = [dict(ort=str(i), z=(64, 64, (64, 64), 100),
+                      f=(64, 64, (64, 64), 100),
+                      mz={"Rauschen": 100*i}, mf={"Rauschen": 100*i+1}) for i in range(20)]
+        warn, werte = d._selbsttest(daten)
+        self.assertLess(werte["Rauschen"], .8)
+        self.assertAlmostEqual(werte["Paarvergleich"]["Rauschen"]["p_zweiseitig"], 2/2**20)
+        self.assertTrue(any("Rauschen" in w for w in warn))
+        for zeile in daten[::2]:
+            zeile["mz"], zeile["mf"] = zeile["mf"], zeile["mz"]
+        self.assertFalse(d._selbsttest(daten)[0])
+
     def test_blind_gemischte_formate_und_groessen(self):
         self.paar(muster(78, 162, 2), muster(1440, 512, 3))
         self.paar(muster(1524, 1612, 4), muster(129, 99, 5))
@@ -235,7 +249,7 @@ class Mischen(unittest.TestCase):
         with Image.open(p) as bild:
             im = bild.copy()
         self.pruefen()
-        for fehler in ('Schlüssel', 'Metadaten', 'Weichzeichner', 'Zusatzdatei'):
+        for fehler in ('Schlüssel', 'Metadaten', 'Weichzeichner', 'Zusatzdatei', 'Zeitstempel'):
             with self.subTest(fehler=fehler):
                 extra = p.with_name('zeichnung-' + p.name)
                 if fehler == 'Schlüssel':
@@ -246,8 +260,13 @@ class Mischen(unittest.TestCase):
                     im.save(p, pnginfo=meta)
                 elif fehler == 'Weichzeichner':
                     im.filter(ImageFilter.GaussianBlur(radius=1.5)).save(p)
+                elif fehler == 'Zeitstempel':
+                    os.utime(p, (946684810, 946684810))
                 else:
                     extra.write_bytes(original)
+                # Die Pixel- und Metadatenprüfung muss auch bei neutraler Dateizeit greifen.
+                if fehler in ('Metadaten', 'Weichzeichner'):
+                    os.utime(p, (946684800, 946684800))
                 with self.assertRaises(ValueError):
                     self.pruefen()
                 extra.unlink(missing_ok=True)
@@ -362,6 +381,49 @@ class Auswertung(unittest.TestCase):
         key['warnungen'] = ['Dateigröße verrät Quelle']
         self.assertFalse(d.score(key, mit_kontrolle(a))['gesamt']['bestanden'])
 
+    def test_abweichungen_pro_klasse_verschwinden_im_paarmittel(self):
+        # 12 verschiedene Personen sagen bei jeweils der Hälfte der Blicke
+        # zweimal echt, bei der anderen Hälfte zweimal gezeichnet. Die meisten
+        # Personen sind sich je Blick einig. Ein gemeinsames Intervall täuscht.
+        bilder = [dict(id=str(i), ort="Tal" if i < 120 else "Kontrollort",
+                       blick=str(i // 2), echt=i % 2 == 0, kontrolle=i >= 120)
+                  for i in range(144)]
+        key = dict(bilder=bilder, warnungen=[])
+        a = []
+        for r in range(12):
+            for b, x in zip(bilder, antworten(key, str(r))):
+                if not b["kontrolle"]:
+                    blick = int(b["blick"])
+                    x["echt"] = (blick < 30) != ((blick % 30) % 12 == r)
+                    x["sicherheit"] = 50
+                a.append(x)
+        t = d.score(key, a)["gesamt"]
+        self.assertEqual(t["trefferquote"], .5)
+        self.assertGreater(t["trefferbereich"][0], .4)
+        self.assertLess(t["trefferbereich"][1], .6)
+        self.assertFalse(t["bestanden"])
+        self.assertEqual(len(t["sperren"]), 3)
+        self.assertIn("eigene Klasse", t["sperren"][0])
+
+    def test_geringe_aber_belastbare_trennung(self):
+        # 54 % je Klasse. Die Stichprobe ist groß genug, um 50 % auszuschließen.
+        n = 400
+        bilder = {str(i): dict(ort="Tal", blick=str(i // 2), echt=i % 2 == 0)
+                  for i in range(n)}
+        rng = np.random.default_rng(4700)
+        antworten = {}
+        for r in range(60):
+            korrekt = {2 * int(j) + k for k in (0, 1)
+                       for j in rng.choice(n // 2, 108, replace=False)}
+            antworten[str(r)] = {
+                i: (b["echt"] == (int(i) in korrekt), True, 50, "Farbe")
+                for i, b in bilder.items()}
+        t = d._auswertung(list(bilder), bilder, antworten, [])
+        self.assertAlmostEqual(t["trefferquote"], .54)
+        self.assertGreater(t["trefferbereich"][0], .50)
+        self.assertFalse(t["bestanden"])
+        self.assertIn("schließt 50 % aus", " ".join(t["sperren"]))
+
     def test_risiko_keine_freigabe_durch_viele_stimmen_allein(self):
         t = d.risk_table()
         self.assertGreater(len({z['bilder'] for z in t}), 1)
@@ -372,10 +434,54 @@ class Auswertung(unittest.TestCase):
         klein = next(z for z in t if z['bilder'] == 4 and z['pruefer'] == 1)
         self.assertAlmostEqual(float(klein['p75']), (2*.75*.25)**2)
         self.assertAlmostEqual(float(klein['p90']), (2*.90*.10)**2)
+        self.assertAlmostEqual(float(klein['nur_zeichnung75']), .375)
+        self.assertAlmostEqual(float(klein['nur_zeichnung90']), .18)
         kleinbild = [z for z in t if z['bilder'] < 120]
         self.assertTrue(kleinbild)
         self.assertFalse(any(z['mindestens'] for z in kleinbild))
         json.dumps(t, allow_nan=False)
+
+
+class Fotokatalog(unittest.TestCase):
+    def test_lose_quellen_lizenzen_grenzen(self):
+        katalog = d._lese_json(Path(__file__).with_name("fotos.json"))
+        auswahl = [l for l in katalog["lose"] if l["auswahl"]]
+        self.assertEqual([l["rang"] for l in auswahl], list(range(1, 51)))
+        self.assertEqual(auswahl, [l for l in katalog["lose"] if l["fotos"]][:50])
+        dateien = set()
+        for liste, anzahl in [("ziele", 50), ("lose", 90)]:
+            eintraege = katalog[liste]
+            self.assertEqual([o["nr"] for o in eintraege], list(range(1, anzahl+1)))
+            for o in eintraege:
+                self.assertLessEqual(len(o["fotos"]), 4)
+                if len(o["fotos"]) < 2:
+                    self.assertTrue(o["grund"].strip())
+                for f in o["fotos"]:
+                    with self.subTest(liste=liste, nr=o["nr"], seite=f["seite"]):
+                        self.assertNotIn(f["datei"], dateien)
+                        dateien.add(f["datei"])
+                        self.assertRegex(f["lizenz"], r"^(CC BY [1-4]\.\d|CC0 1\.0|Public Domain)$")
+                        self.assertNotRegex(f["lizenzsatz"].lower(),
+                                           r"share.?alike|non.?commercial|no.?derivatives")
+                        for k in ("urheber", "lizenzsatz", "wetter", "veraenderlich"):
+                            self.assertTrue(f[k].strip())
+                        for k in ("datei", "seite"):
+                            self.assertTrue(f[k].startswith("https://"))
+                        for k in ("breite", "hoehe"):
+                            self.assertGreater(f[k], 0)
+                        for k in ("aufnahme", "exif_zeit"):
+                            self.assertIn(k, f)
+                        p = f["kamera"]
+                        self.assertTrue(p["grund"] and p["sicherheit"])
+                        self.assertTrue(50 <= p["hoehe_m"] <= 1500)
+                        self.assertTrue(0 <= p["blick_grad"] < 360)
+                        self.assertTrue(0 <= p["neigung_ab_grad"] <= 90)
+                        self.assertTrue(0 < p["bildwinkel_h_grad"] <= 360)
+                        if liste == "lose":
+                            rand = o["rahmen"]
+                            self.assertEqual(rand["nr"], o["nr"])
+                            self.assertTrue(rand["sued"] <= p["breite"] <= rand["nord"])
+                            self.assertTrue(rand["west"] <= p["laenge"] <= rand["ost"])
 
 
 if __name__ == '__main__':
