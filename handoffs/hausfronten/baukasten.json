@@ -1,0 +1,2073 @@
+{
+ "was": "Maße von Häusern je Bauweise (Teil 32, Punkt 1)",
+ "stand": "2026-12-31",
+ "von": "Claude, Fragen-Strang; Fuchs 31.12.2026: „Kannst du noch fertig machen“",
+ "herkunft": {
+  "gemessen": "an unseren eigenen Häusern gemessen (freie Karte und amtliche Höhen)",
+  "Fachbericht": "typischer Wert oder Aufmaß aus einem geöffneten Fachbericht",
+  "Vorschrift": "steht in einer Bauordnung",
+  "berechnet": "aus belegten Zahlen ausgerechnet",
+  "geschätzt": "geschätzt, kein Fund",
+  "Frontmessung": "Statistik aus Straßenfotos, Belege in der Messliste"
+ },
+ "bereiche": "[von, üblich, bis] in Metern; Geschosse als Zahl; Fensteranteil an der Wand",
+ "geschossregel": {
+  "was": "Zahl der Geschosse aus der Wandhöhe",
+  "heute": "Erdgeschoss 2,9 bis 4,3 m, darüber 3,05 bis 3,75 m, abgerundet mit +0,4 (fassade.isph Zeile 80)",
+  "neu": "n = Geschosse der Karte, wo bekannt; sonst n = max(1, floor((hh + 0,3) / 3,25 + 0,5)). Danach die Höhe verteilen: bz = (hh - 0,5) / (n + f), Erdgeschoss = bz * (1 + f), f = 0,25 mit Laden im Altbau, 0,10 sonst; bei n = 1 nur das Erdgeschoss.",
+  "geprueft": {
+   "haeuser": 81075,
+   "orte": 10,
+   "auswahl": "Wohnhäuser mit Flachdach, amtlicher oder vermessener Höhe und Geschosszahl aus der freien Karte",
+   "richtig_ab_3_geschossen": {
+    "heute_modern": 0.437,
+    "heute_alt": 0.326,
+    "neu_an_fremdem_ort": 0.552
+   },
+   "mittel": "je Ort und Geschosszahl gleich gewichtet; neue Regel jeweils ohne den geprüften Ort gelernt; besser an 9 von 10 Orten, in Rom schlechter (0,32 statt 0,40)",
+   "richtung": "heute an 9 von 10 Orten im Mittel ein viertel bis ein ganzes Geschoss zu wenig"
+  },
+  "gemessene_hoehe_flachdach_m": {
+   "Hamburg": {
+    "2": 6.1,
+    "3": 9.9,
+    "4": 13.2,
+    "5": 16.4,
+    "6": 19.4,
+    "7": 22.5,
+    "8": 25.7
+   },
+   "München": {
+    "2": 6.0,
+    "3": 9.5,
+    "4": 12.8,
+    "5": 16.5,
+    "6": 19.5,
+    "7": 22.5,
+    "8": 25.3
+   },
+   "Amsterdam": {
+    "2": 5.9,
+    "3": 9.0,
+    "4": 12.7,
+    "5": 15.0,
+    "6": 18.5,
+    "7": 20.1,
+    "8": 23.0
+   },
+   "New York": {
+    "2": 7.3,
+    "3": 9.9,
+    "4": 14.3,
+    "5": 17.2,
+    "6": 19.4,
+    "7": 21.1
+   },
+   "Philadelphia": {
+    "2": 8.5,
+    "3": 9.1
+   },
+   "Rom": {
+    "2": 7.5,
+    "3": 11.3,
+    "4": 14.8,
+    "5": 20.3,
+    "6": 22.5,
+    "8": 25.7
+   }
+  }
+ },
+ "groesse_im_bild": {
+  "was": "Größe im Bild bei 2.622 Punkten Höhe und 45° Blickwinkel",
+  "formel": "Punkte = Meter / Entfernung * 3165",
+  "beispiele": {
+   "Fenster 1,2 m aus 100 m": 38,
+   "aus 300 m": 13,
+   "Geschoss 3 m aus 1 km": 9.5,
+   "aus 3 km": 3.2
+  },
+  "schluss": "Fenstermaße zählen bis rund 300 m, die Zahl der Geschosse bis rund 3 km. Darum zuerst die Geschosse."
+ },
+ "bauweisen": [
+  {
+   "name": "Gründerzeithaus",
+   "laender": [
+    "DE",
+    "AT",
+    "CH",
+    "CZ"
+   ],
+   "gegend": "Städte, dichte Viertel vor 1915",
+   "erkennen": {
+    "alt": true,
+    "geschosse": [
+     4,
+     6
+    ],
+    "breite_m": [
+     10,
+     20
+    ]
+   },
+   "geschosse": {
+    "wert": [
+     4,
+     5,
+     6
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "geschoss_eg_m": {
+    "wert": [
+     3.3,
+     3.8,
+     4.2
+    ],
+    "herkunft": "geschätzt"
+   },
+   "geschoss_m": {
+    "wert": [
+     2.8,
+     3.2,
+     3.5
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "achse_m": {
+    "wert": [
+     2.5,
+     2.65,
+     2.8
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "fenster_b_m": {
+    "wert": [
+     0.9,
+     1.0,
+     1.2
+    ],
+    "herkunft": "berechnet"
+   },
+   "fenster_h_m": {
+    "wert": [
+     1.6,
+     1.7,
+     2.1
+    ],
+    "herkunft": "berechnet"
+   },
+   "bruestung_m": {
+    "wert": [
+     0.8,
+     0.85,
+     0.9
+    ],
+    "herkunft": "geschätzt"
+   },
+   "fensteranteil": {
+    "wert": [
+     0.2,
+     0.2,
+     0.2
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "erdgeschoss": "Wohnung über einem Sockel bis 1,5 m oder Laden; Boden mindestens 15 cm über der Straße; Wien 1883: höchstens fünf Geschosse, Gesims höchstens 25 m, Räume mindestens 3,0 m licht",
+   "vorbauten": "Balkon höchstens 1,25 m tief und nur in Straßen ab 16 m (Wien 1883)",
+   "dach_aufbauten": "",
+   "quelle": [
+    "https://wheki-dev.globalquakemodel.org/reports/report_119",
+    "https://repositum.tuwien.at/bitstream/20.500.12708/196379/1/Braun%20Andrea%20-%202024%20-%20Souterrain%20Hochparterre%20-%20Die%20Halbgeschosse%20der...pdf"
+   ],
+   "heute_im_programm": "passt: Achse 2,25 bis 3,25, Fenster 0,9 bis 1,2 × 1,6 bis 2,1, Anteil 20 %. Nur die Zahl der Geschosse stimmt nicht (siehe geschossregel)."
+  },
+  {
+   "name": "Haussmann-Haus",
+   "laender": [
+    "FR"
+   ],
+   "gegend": "Paris, Lyon, Marseille, Bordeaux: breite Straßen",
+   "erkennen": {
+    "alt": true,
+    "geschosse": [
+     5,
+     8
+    ],
+    "hoehe_m": [
+     17,
+     21
+    ]
+   },
+   "geschosse": {
+    "wert": [
+     4,
+     6,
+     9
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "geschoss_eg_m": {
+    "wert": [
+     3.8,
+     4.2,
+     4.6
+    ],
+    "herkunft": "geschätzt"
+   },
+   "geschoss_m": {
+    "wert": [
+     2.8,
+     3.1,
+     3.5
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "achse_m": {
+    "wert": [
+     2.3,
+     2.6,
+     2.9
+    ],
+    "herkunft": "geschätzt"
+   },
+   "fenster_b_m": {
+    "wert": [
+     1.05,
+     1.15,
+     1.3
+    ],
+    "herkunft": "berechnet"
+   },
+   "fenster_h_m": {
+    "wert": [
+     1.9,
+     2.1,
+     2.4
+    ],
+    "herkunft": "berechnet"
+   },
+   "bruestung_m": {
+    "wert": [
+     0.1,
+     0.3,
+     0.5
+    ],
+    "herkunft": "geschätzt"
+   },
+   "fensteranteil": {
+    "wert": [
+     0.25,
+     0.3,
+     0.35
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "erdgeschoss": "fast immer Läden, darüber oft ein niedriges Zwischengeschoss",
+   "vorbauten": "durchlaufender Balkon über die ganze Breite am 2. und am 5. Obergeschoss; 2. Obergeschoss am höchsten (3,2 m licht), nach oben kleinere Fenster",
+   "dach_aufbauten": "Mansarddach unter 45°, Gauben, Schornsteinwände",
+   "quelle": [
+    "https://proreno.fr/storage/media/shares/pdf/00113/FicheTypologie-LC4.pdf",
+    "https://www.techno-science.net/fr/definitions/reglements-d-urbanisme-de-paris",
+    "https://www.letribunaldunet.fr/insolite/pourquoi-fenetres-immeubles-paris-meme-hauteur-haussmann.html",
+    "https://www.citedelarchitecture.fr/sites/default/files/documents/2017-09/fo_boulevardsaintmichel_def.pdf"
+   ],
+   "heute_im_programm": "Fenster zu niedrig und zu klein (Anteil 20 statt 30 %); Balkone am 2. und 5. Obergeschoss prüfen"
+  },
+  {
+   "name": "Londoner Reihenhaus",
+   "laender": [
+    "GB"
+   ],
+   "gegend": "London, Bath, Edinburgh, Dublin",
+   "erkennen": {
+    "alt": true,
+    "geschosse": [
+     3,
+     5
+    ],
+    "breite_m": [
+     4.5,
+     7
+    ],
+    "reihe": true
+   },
+   "geschosse": {
+    "wert": [
+     4,
+     4,
+     5
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "geschoss_eg_m": null,
+   "geschoss_m": {
+    "wert": [
+     2.6,
+     3.1,
+     3.6
+    ],
+    "herkunft": "geschätzt"
+   },
+   "achse_m": {
+    "wert": [
+     2.3,
+     2.7,
+     3.0
+    ],
+    "herkunft": "berechnet"
+   },
+   "fenster_b_m": null,
+   "fenster_h_m": null,
+   "bruestung_m": null,
+   "fensteranteil": null,
+   "erdgeschoss": "Wohnung mit Haustür, davor abgesenkter Hof (geschätzt)",
+   "vorbauten": "zwei Fenster je Geschoss in der Breite; 33 bis 46 m² je Geschoss (dritte Klasse), erste Klasse über 84 m²",
+   "dach_aufbauten": "",
+   "quelle": [
+    "https://www.arct.cam.ac.uk/system/files/documents/article3_7.pdf",
+    "https://en.wikipedia.org/wiki/Building_Act_1774"
+   ],
+   "heute_im_programm": "Achse passt; wichtig ist: genau zwei Fenster je Haus, das 1. Obergeschoss am höchsten"
+  },
+  {
+   "name": "Amsterdamer Giebelhaus",
+   "laender": [
+    "NL"
+   ],
+   "gegend": "Amsterdam und alte Städte Hollands",
+   "erkennen": {
+    "alt": true,
+    "geschosse": [
+     3,
+     5
+    ],
+    "breite_m": [
+     5,
+     10
+    ],
+    "reihe": true
+   },
+   "geschosse": {
+    "wert": [
+     3,
+     4,
+     5
+    ],
+    "herkunft": "geschätzt"
+   },
+   "geschoss_eg_m": null,
+   "geschoss_m": null,
+   "achse_m": {
+    "wert": [
+     2.5,
+     2.8,
+     3.05
+    ],
+    "herkunft": "berechnet"
+   },
+   "fenster_b_m": null,
+   "fenster_h_m": null,
+   "bruestung_m": null,
+   "fensteranteil": null,
+   "erdgeschoss": "Wohnung über einem Kellergeschoss, Treppe vor der Tür",
+   "vorbauten": "einfaches Haus 7,6 bis 9,1 m breit mit 3 Achsen, Doppelhaus 15 bis 18 m mit 5; Fassade leicht nach vorn geneigt",
+   "dach_aufbauten": "Giebel zur Straße, Hebebalken",
+   "quelle": [
+    "https://ocw.mit.edu/courses/4-175-case-studies-in-city-form-fall-2005/340260e888493017186e1dd9825b6041_chapter2.pdf"
+   ],
+   "heute_im_programm": "Achse passt; drei Achsen je Haus festhalten"
+  },
+  {
+   "name": "Italienischer Stadtpalast",
+   "laender": [
+    "IT"
+   ],
+   "gegend": "Altstädte in Mittelitalien",
+   "erkennen": {
+    "alt": true,
+    "breite_m": [
+     20,
+     60
+    ],
+    "klasse": "Palast (Art 14)"
+   },
+   "geschosse": {
+    "wert": [
+     3,
+     4,
+     4
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "geschoss_eg_m": null,
+   "geschoss_m": {
+    "wert": [
+     4.5,
+     5.2,
+     5.5
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "achse_m": null,
+   "fenster_b_m": null,
+   "fenster_h_m": null,
+   "bruestung_m": null,
+   "fensteranteil": null,
+   "erdgeschoss": "ein Tor in der Mitte, sonst wenige Öffnungen",
+   "vorbauten": "Grundfläche rund 33 × 32 m mit Hof in der Mitte",
+   "dach_aufbauten": "Ziegeldach",
+   "quelle": [
+    "https://wheki-dev.globalquakemodel.org/reports/report_120"
+   ],
+   "heute_im_programm": "passt: Art 14 mit 5,2 und 5,0 m"
+  },
+  {
+   "name": "Einfaches italienisches Altstadthaus",
+   "laender": [
+    "IT"
+   ],
+   "gegend": "Umbrien, Toskana, Latium, Marken",
+   "erkennen": {
+    "alt": true,
+    "geschosse": [
+     2,
+     5
+    ],
+    "breite_m": [
+     3,
+     8
+    ]
+   },
+   "geschosse": {
+    "wert": [
+     2,
+     3,
+     5
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "geschoss_eg_m": {
+    "wert": [
+     2.5,
+     3.0,
+     3.3
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "geschoss_m": {
+    "wert": [
+     2.5,
+     3.0,
+     3.0
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "achse_m": {
+    "wert": [
+     1.8,
+     2.2,
+     3.0
+    ],
+    "herkunft": "berechnet"
+   },
+   "fenster_b_m": {
+    "wert": [
+     0.8,
+     0.9,
+     1.0
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "fenster_h_m": {
+    "wert": [
+     1.2,
+     1.3,
+     1.6
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "bruestung_m": {
+    "wert": [
+     0.9,
+     0.95,
+     1.0
+    ],
+    "herkunft": "geschätzt"
+   },
+   "fensteranteil": {
+    "wert": [
+     0.25,
+     0.28,
+     0.3
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "erdgeschoss": "Lager, Stall oder Garagentor, seltener Laden",
+   "vorbauten": "zwei Fenster je Geschoss und Haus, senkrecht übereinander; Balkone erst später angebaut; Fenstermaß vom Bauernhaus der Poebene, der Anteil von 25 bis 30 % zählt die Türen mit; am Hang vorn zwei Geschosse mehr als hinten",
+   "dach_aufbauten": "Ziegeldach, Dachstuhl aus Holz",
+   "quelle": [
+    "https://wheki-dev.globalquakemodel.org/reports/report_28",
+    "https://wheki-dev.globalquakemodel.org/reports/report_29",
+    "https://wheki-dev.globalquakemodel.org/reports/report_31"
+   ],
+   "heute_im_programm": "Fenster etwas zu hoch (heute 1,6 bis 2,1 m)"
+  },
+  {
+   "name": "Lissabon nach 1755",
+   "laender": [
+    "PT"
+   ],
+   "gegend": "Lissabon Baixa, ähnlich Porto",
+   "erkennen": {
+    "alt": true,
+    "geschosse": [
+     4,
+     6
+    ],
+    "gegend": "Lissabon"
+   },
+   "geschosse": {
+    "wert": [
+     4,
+     5,
+     5
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "geschoss_eg_m": {
+    "wert": [
+     3.5,
+     4.0,
+     4.5
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "geschoss_m": {
+    "wert": [
+     3.5,
+     3.7,
+     4.0
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "achse_m": {
+    "wert": [
+     2.5,
+     2.7,
+     3.0
+    ],
+    "herkunft": "berechnet"
+   },
+   "fenster_b_m": {
+    "wert": [
+     1.1,
+     1.2,
+     1.3
+    ],
+    "herkunft": "geschätzt"
+   },
+   "fenster_h_m": {
+    "wert": [
+     2.0,
+     2.3,
+     2.5
+    ],
+    "herkunft": "geschätzt"
+   },
+   "bruestung_m": {
+    "wert": [
+     0,
+     0,
+     0.9
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "fensteranteil": null,
+   "erdgeschoss": "Läden: die Hälfte der Wand sind Türen in steinernen Rahmen",
+   "vorbauten": "1. Obergeschoss: Fenstertüren mit Balkon; 3 bis 6 Öffnungen je Geschoss auf 8 bis 16 m; alle Häuser eines Blocks gleich",
+   "dach_aufbauten": "Gauben",
+   "quelle": [
+    "https://wheki-dev.globalquakemodel.org/reports/report_92"
+   ],
+   "heute_im_programm": "Geschosse zu niedrig, oben Fenstertüren statt Fenster"
+  },
+  {
+   "name": "Barcelona Eixample",
+   "laender": [
+    "ES"
+   ],
+   "gegend": "Barcelona, Raster von Cerdà",
+   "erkennen": {
+    "alt": true,
+    "geschosse": [
+     5,
+     7
+    ],
+    "gegend": "Barcelona"
+   },
+   "geschosse": {
+    "wert": [
+     5,
+     5,
+     7
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "geschoss_eg_m": {
+    "wert": [
+     4,
+     4.5,
+     5
+    ],
+    "herkunft": "geschätzt"
+   },
+   "geschoss_m": {
+    "wert": [
+     3.6,
+     4.0,
+     4.0
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "achse_m": {
+    "wert": [
+     2.6,
+     3.0,
+     3.4
+    ],
+    "herkunft": "geschätzt"
+   },
+   "fenster_b_m": {
+    "wert": [
+     1.1,
+     1.2,
+     1.3
+    ],
+    "herkunft": "geschätzt"
+   },
+   "fenster_h_m": {
+    "wert": [
+     2.3,
+     2.5,
+     2.7
+    ],
+    "herkunft": "geschätzt"
+   },
+   "bruestung_m": {
+    "wert": [
+     0,
+     0,
+     0.1
+    ],
+    "herkunft": "geschätzt"
+   },
+   "fensteranteil": null,
+   "erdgeschoss": "Läden",
+   "vorbauten": "Fenstertüren mit schmalen Eisenbalkonen, in der Mitte oft ein Erker (geschätzt)",
+   "dach_aufbauten": "flach, begehbar, Brüstung",
+   "quelle": [
+    "https://core.ac.uk/download/41792215.pdf"
+   ],
+   "heute_im_programm": "Geschosse zu niedrig; Haus rund 12 m breit, 20 m hoch bei fünf Geschossen"
+  },
+  {
+   "name": "Haus in Andalusien",
+   "laender": [
+    "ES"
+   ],
+   "gegend": "Andalusien und Extremadura",
+   "erkennen": {
+    "alt": true,
+    "geschosse": [
+     1,
+     3
+    ],
+    "gegend": "Südspanien"
+   },
+   "geschosse": {
+    "wert": [
+     1,
+     2,
+     3
+    ],
+    "herkunft": "gemessen"
+   },
+   "geschoss_eg_m": {
+    "wert": [
+     3.0,
+     3.6,
+     4.0
+    ],
+    "herkunft": "gemessen"
+   },
+   "geschoss_m": {
+    "wert": [
+     2.9,
+     3.0,
+     3.5
+    ],
+    "herkunft": "gemessen"
+   },
+   "achse_m": null,
+   "fenster_b_m": null,
+   "fenster_h_m": null,
+   "bruestung_m": null,
+   "fensteranteil": null,
+   "erdgeschoss": "Mauer mit großem Tor und vergitterten Fenstern, Hof dahinter",
+   "vorbauten": "Balkone höchstens 0,5 m tief (Cádiz)",
+   "dach_aufbauten": "halb Ziegel, halb Terrasse mit Brüstung",
+   "quelle": [
+    "eigene Messung: 5.307 Wohnhäuser mit amtlicher Höhe, Gegend 251/197",
+    "https://normatia.com/es/normativa/pgou-cadiz/2012/titulo-2-condiciones-basicas-de-la-edificacion/"
+   ],
+   "heute_im_programm": "Geschosshöhe etwas zu groß"
+  },
+  {
+   "name": "Kykladenhaus",
+   "laender": [
+    "GR"
+   ],
+   "gegend": "Kykladen",
+   "erkennen": {
+    "klasse": "Art 16"
+   },
+   "geschosse": {
+    "wert": [
+     1,
+     1,
+     2
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "geschoss_eg_m": null,
+   "geschoss_m": {
+    "wert": [
+     2.8,
+     3.0,
+     3.0
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "achse_m": null,
+   "fenster_b_m": {
+    "wert": [
+     0.3,
+     0.6,
+     0.9
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "fenster_h_m": {
+    "wert": [
+     0.3,
+     0.8,
+     1.2
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "bruestung_m": null,
+   "fensteranteil": null,
+   "erdgeschoss": "Tür 1,0 × 2,1 m",
+   "vorbauten": "einfaches Haus unter 3 m breit und 6 bis 12 m tief; Außentreppe",
+   "dach_aufbauten": "flach oder Tonne",
+   "quelle": [
+    "https://vestnik.susu.ru/building/article/download/2727/2604",
+    "https://www.witpress.com/Secure/elibrary/papers/ARC06/ARC06010FU1.pdf"
+   ],
+   "heute_im_programm": "passt (Geschoss 3,05, Tür 0,94 × 2,1); alte Häuser haben noch kleinere Fenster, einige mit 0,3 × 0,3 m"
+  },
+  {
+   "name": "Osmanisches Holzhaus",
+   "laender": [
+    "TR",
+    "BG",
+    "MK",
+    "AL",
+    "BA",
+    "GR"
+   ],
+   "gegend": "Safranbolu, Beypazarı, Plovdiv, Ohrid, Berat, Nordgriechenland",
+   "erkennen": {
+    "alt": true,
+    "geschosse": [
+     2,
+     3
+    ],
+    "stoff": "Holz oder Fachwerk"
+   },
+   "geschosse": {
+    "wert": [
+     2,
+     2,
+     3
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "geschoss_eg_m": null,
+   "geschoss_m": {
+    "wert": [
+     2.6,
+     2.8,
+     3.0
+    ],
+    "herkunft": "geschätzt"
+   },
+   "achse_m": {
+    "wert": [
+     1.1,
+     1.15,
+     1.2
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "fenster_b_m": {
+    "wert": [
+     0.75,
+     0.78,
+     0.8
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "fenster_h_m": {
+    "wert": [
+     1.5,
+     1.55,
+     1.6
+    ],
+    "herkunft": "berechnet"
+   },
+   "bruestung_m": {
+    "wert": [
+     0.4,
+     0.5,
+     0.7
+    ],
+    "herkunft": "geschätzt"
+   },
+   "fensteranteil": null,
+   "erdgeschoss": "Stein, 60 bis 65 cm dick, fast ohne Fenster",
+   "vorbauten": "Obergeschoss kragt 0,5 bis 0,6 m aus (Balken) oder bis 1,4 m (mit Streben); Fenster in dichten Reihen, nur 33 bis 44 cm Wand dazwischen, Fenster doppelt so hoch wie breit",
+   "dach_aufbauten": "flach geneigtes Ziegeldach (rund 30°) mit weitem Überstand",
+   "quelle": [
+    "https://open.metu.edu.tr/bitstream/handle/11511/14119/index.pdf",
+    "https://www.cipaheritagedocumentation.org/wp-content/uploads/2018/12/Yüksek-Erdogan-The-windows-of-historical-buildings-in-KirklareliTurkey_characteristics-and-present-conditions.pdf",
+    "https://www.witpress.com/Secure/elibrary/papers/ARC06/ARC06010FU1.pdf"
+   ],
+   "heute_im_programm": "fehlt ganz: heute Achse 2,25 bis 3,25. Größter Unterschied der Liste: Fensterreihe oben, geschlossener Stein unten"
+  },
+  {
+   "name": "Nordamerikanisches Stadthaus (Brownstone)",
+   "laender": [
+    "US"
+   ],
+   "gegend": "New York, Brooklyn, Boston",
+   "erkennen": {
+    "alt": true,
+    "geschosse": [
+     3,
+     5
+    ],
+    "breite_m": [
+     5,
+     8
+    ],
+    "reihe": true
+   },
+   "geschosse": {
+    "wert": [
+     3,
+     4,
+     5
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "geschoss_eg_m": {
+    "wert": [
+     3.3,
+     3.6,
+     4.2
+    ],
+    "herkunft": "geschätzt"
+   },
+   "geschoss_m": {
+    "wert": [
+     3.1,
+     3.3,
+     3.6
+    ],
+    "herkunft": "gemessen"
+   },
+   "achse_m": {
+    "wert": [
+     1.9,
+     2.0,
+     2.2
+    ],
+    "herkunft": "berechnet"
+   },
+   "fenster_b_m": {
+    "wert": [
+     0.9,
+     1.0,
+     1.1
+    ],
+    "herkunft": "geschätzt"
+   },
+   "fenster_h_m": {
+    "wert": [
+     1.8,
+     2.1,
+     2.4
+    ],
+    "herkunft": "geschätzt"
+   },
+   "bruestung_m": null,
+   "fensteranteil": null,
+   "erdgeschoss": "hohe Freitreppe zum Hauptgeschoss, halbes Geschoss darunter",
+   "vorbauten": "Haus rund 6 m breit, drei Fenster je Geschoss (abgezählt an Beispielen, geschätzt); Hauptgeschoss am höchsten",
+   "dach_aufbauten": "flach, schweres vorspringendes Gesims auf Konsolen",
+   "quelle": [
+    "https://www.nyc.gov/assets/lpc/downloads/pdf/lp_rhmanual.pdf",
+    "https://fontanarchitecture.com/?p=14633",
+    "eigene Messung: 1.395 Wohnhäuser mit Flachdach, New York"
+   ],
+   "heute_im_programm": "Achse zu weit: heute zwei statt drei Fenster je Haus"
+  },
+  {
+   "name": "Reihenhaus in Philadelphia und Baltimore",
+   "laender": [
+    "US"
+   ],
+   "gegend": "Philadelphia, Baltimore, Washington",
+   "erkennen": {
+    "geschosse": [
+     2,
+     3
+    ],
+    "breite_m": [
+     4,
+     6
+    ],
+    "reihe": true
+   },
+   "geschosse": {
+    "wert": [
+     2,
+     3,
+     3
+    ],
+    "herkunft": "gemessen"
+   },
+   "geschoss_eg_m": {
+    "wert": [
+     2.9,
+     3.1,
+     3.3
+    ],
+    "herkunft": "gemessen"
+   },
+   "geschoss_m": {
+    "wert": [
+     2.9,
+     3.0,
+     3.1
+    ],
+    "herkunft": "gemessen"
+   },
+   "achse_m": {
+    "wert": [
+     1.9,
+     2.2,
+     2.5
+    ],
+    "herkunft": "geschätzt"
+   },
+   "fenster_b_m": null,
+   "fenster_h_m": null,
+   "bruestung_m": null,
+   "fensteranteil": null,
+   "erdgeschoss": "Wohnung, zwei bis drei Stufen, nach 1945 oft ein Garagentor",
+   "vorbauten": "Haus höchstens rund 4,9 m breit",
+   "dach_aufbauten": "flach mit Gesims",
+   "quelle": [
+    "https://www.phila.gov/media/20190521124726/Philadelphia_Rowhouse_Manual.pdf",
+    "eigene Messung: 22.302 dreigeschossige Reihenhäuser, im Mittel 9,1 m hoch"
+   ],
+   "heute_im_programm": "die Hälfte bekommt ein Geschoss zu wenig (9,1 m gelten als zwei)"
+  },
+  {
+   "name": "Vorstadthaus in Nordamerika",
+   "laender": [
+    "US",
+    "CA"
+   ],
+   "gegend": "Vorstädte",
+   "erkennen": {
+    "klasse": "freistehend",
+    "geschosse": [
+     1,
+     2
+    ],
+    "flaeche_m2": [
+     120,
+     320
+    ]
+   },
+   "geschosse": {
+    "wert": [
+     1,
+     2,
+     3
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "geschoss_eg_m": {
+    "wert": [
+     2.45,
+     2.7,
+     2.9
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "geschoss_m": {
+    "wert": [
+     2.45,
+     2.7,
+     2.8
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "achse_m": null,
+   "fenster_b_m": null,
+   "fenster_h_m": null,
+   "bruestung_m": null,
+   "fensteranteil": {
+    "wert": [
+     0.25,
+     0.32,
+     0.4
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "erdgeschoss": "Wohnung, breites Garagentor zur Straße (geschätzt)",
+   "vorbauten": "Grundriss rund 15 × 10 m, in Kanada 12 bis 18 m",
+   "dach_aufbauten": "geneigt, Schindeln",
+   "quelle": [
+    "https://wheki-dev.globalquakemodel.org/reports/report_65",
+    "https://wheki-dev.globalquakemodel.org/reports/report_82"
+   ],
+   "heute_im_programm": "Erdgeschoss 2,9 passt"
+  },
+  {
+   "name": "Einfaches Haus in Mittelamerika",
+   "laender": [
+    "SV",
+    "GT",
+    "HN",
+    "NI",
+    "MX",
+    "CO"
+   ],
+   "gegend": "Dörfer und Altstädte, ein Geschoss",
+   "erkennen": {
+    "geschosse": [
+     1,
+     1
+    ],
+    "alt": true
+   },
+   "geschosse": {
+    "wert": [
+     1,
+     1,
+     1
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "geschoss_eg_m": {
+    "wert": [
+     2.4,
+     2.4,
+     3.0
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "geschoss_m": null,
+   "achse_m": null,
+   "fenster_b_m": {
+    "wert": [
+     0.9,
+     1.0,
+     1.0
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "fenster_h_m": {
+    "wert": [
+     0.8,
+     0.8,
+     1.2
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "bruestung_m": {
+    "wert": [
+     0.9,
+     1.0,
+     1.2
+    ],
+    "herkunft": "geschätzt"
+   },
+   "fensteranteil": {
+    "wert": [
+     0.1,
+     0.12,
+     0.15
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "erdgeschoss": "Tür 1,0 × 2,1 m in der Mitte, je ein Fenster links und rechts",
+   "vorbauten": "",
+   "dach_aufbauten": "Satteldach, Tonziegel oder Blech",
+   "quelle": [
+    "https://wheki-dev.globalquakemodel.org/reports/report_141"
+   ],
+   "heute_im_programm": "zu viele Fenster für ein so kleines Haus"
+  },
+  {
+   "name": "Adobehaus in den Anden",
+   "laender": [
+    "PE",
+    "BO",
+    "EC"
+   ],
+   "gegend": "Küste und Hochland",
+   "erkennen": {
+    "geschosse": [
+     1,
+     2
+    ]
+   },
+   "geschosse": {
+    "wert": [
+     1,
+     1,
+     2
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "geschoss_eg_m": {
+    "wert": [
+     3.0,
+     3.0,
+     4.0
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "geschoss_m": null,
+   "achse_m": null,
+   "fenster_b_m": null,
+   "fenster_h_m": null,
+   "bruestung_m": null,
+   "fensteranteil": null,
+   "erdgeschoss": "nur eine Tür oder ein Fenster je Wand; Hochland 3,0 m, Küste 4,0 m hoch",
+   "vorbauten": "",
+   "dach_aufbauten": "Ziegel oder Blech",
+   "quelle": [
+    "https://wheki-dev.globalquakemodel.org/reports/report_52"
+   ],
+   "heute_im_programm": "zu viele Öffnungen"
+  },
+  {
+   "name": "Ladenhaus in Südostasien",
+   "laender": [
+    "SG",
+    "MY",
+    "TH",
+    "VN",
+    "ID"
+   ],
+   "gegend": "Singapur, George Town, Malakka, Phuket",
+   "erkennen": {
+    "alt": true,
+    "geschosse": [
+     2,
+     3
+    ],
+    "breite_m": [
+     4,
+     6
+    ],
+    "reihe": true
+   },
+   "geschosse": {
+    "wert": [
+     2,
+     2,
+     3
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "geschoss_eg_m": null,
+   "geschoss_m": null,
+   "achse_m": null,
+   "fenster_b_m": null,
+   "fenster_h_m": {
+    "wert": [
+     2.0,
+     2.2,
+     2.5
+    ],
+    "herkunft": "geschätzt"
+   },
+   "bruestung_m": {
+    "wert": [
+     0,
+     0,
+     0.1
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "fensteranteil": null,
+   "erdgeschoss": "offener Laden hinter einem überdachten Gang von 1,5 m Tiefe",
+   "vorbauten": "oben Fenstertüren mit Lamellenläden bis zum Boden oder eine Doppeltür mit einem Fenster links und rechts; meist drei Achsen (geschätzt)",
+   "dach_aufbauten": "Ziegel; Brandwände stehen 30 cm über dem Dach",
+   "quelle": [
+    "doi 10.3130/jaabe.6.41 (336 Häuser in Telok Ayer)",
+    "https://www.ura.gov.sg/guidelines/conservation/historic-districts/",
+    "https://witpress.com/Secure/ejournals/papers/HA020213f.pdf"
+   ],
+   "heute_im_programm": "fehlt: Gang im Erdgeschoss und Türen statt Fenster oben"
+  },
+  {
+   "name": "Stadthaus mit Bogengang in Taiwan",
+   "laender": [
+    "TW"
+   ],
+   "gegend": "alle Städte",
+   "erkennen": {
+    "geschosse": [
+     3,
+     6
+    ],
+    "breite_m": [
+     4,
+     5.5
+    ],
+    "reihe": true
+   },
+   "geschosse": {
+    "wert": [
+     4,
+     4,
+     5
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "geschoss_eg_m": {
+    "wert": [
+     4.0,
+     4.0,
+     4.0
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "geschoss_m": {
+    "wert": [
+     3.0,
+     3.0,
+     3.0
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "achse_m": null,
+   "fenster_b_m": null,
+   "fenster_h_m": null,
+   "bruestung_m": null,
+   "fensteranteil": null,
+   "erdgeschoss": "Laden hinter einem Bogengang, ganze Breite offen",
+   "vorbauten": "4,5 m breit, 10 m tief; Seitenwände ohne jede Öffnung",
+   "dach_aufbauten": "flach, oft ein oder zwei nachträgliche Aufbauten",
+   "quelle": [
+    "https://wheki-dev.globalquakemodel.org/reports/report_61",
+    "https://wheki-dev.globalquakemodel.org/reports/report_62"
+   ],
+   "heute_im_programm": "Laden erst ab 12 m Höhe und nur bei 62 %; hier fast immer"
+  },
+  {
+   "name": "Japanisches Holzhaus und Machiya",
+   "laender": [
+    "JP"
+   ],
+   "gegend": "Kyoto, Kanazawa, Takayama; Wohnviertel überall",
+   "erkennen": {
+    "geschosse": [
+     1,
+     2
+    ],
+    "stoff": "Holz"
+   },
+   "geschosse": {
+    "wert": [
+     1,
+     2,
+     3
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "geschoss_eg_m": {
+    "wert": [
+     2.8,
+     3.4,
+     3.4
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "geschoss_m": {
+    "wert": [
+     2.2,
+     2.8,
+     2.8
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "achse_m": {
+    "wert": [
+     1.8,
+     1.9,
+     2.0
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "fenster_b_m": null,
+   "fenster_h_m": null,
+   "bruestung_m": null,
+   "fensteranteil": null,
+   "erdgeschoss": "Machiya: ganze Front Holzgitter und Schiebetüren",
+   "vorbauten": "Machiya 5,4 bis 6 m breit, rund 20 m tief, oben niedriges Halbgeschoss mit Schlitzfenster; Grundmaß 0,9 bis 1,0 m",
+   "dach_aufbauten": "Ziegel, kleines Vordach über dem Erdgeschoss",
+   "quelle": [
+    "https://wheki-dev.globalquakemodel.org/reports/report_86",
+    "https://en.wikipedia.org/wiki/Machiya"
+   ],
+   "heute_im_programm": "Achse zu weit (2,5 bis 4,6)"
+  },
+  {
+   "name": "Stadthaus im Tal von Kathmandu",
+   "laender": [
+    "NP"
+   ],
+   "gegend": "Kathmandu, Patan, Bhaktapur",
+   "erkennen": {
+    "geschosse": [
+     3,
+     5
+    ],
+    "breite_m": [
+     4,
+     8
+    ]
+   },
+   "geschosse": {
+    "wert": [
+     3,
+     3,
+     5
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "geschoss_eg_m": {
+    "wert": [
+     2.2,
+     2.3,
+     2.5
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "geschoss_m": {
+    "wert": [
+     2.2,
+     2.3,
+     2.5
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "achse_m": null,
+   "fenster_b_m": {
+    "wert": [
+     0.5,
+     0.8,
+     0.8
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "fenster_h_m": null,
+   "bruestung_m": null,
+   "fensteranteil": {
+    "wert": [
+     0.15,
+     0.18,
+     0.2
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "erdgeschoss": "offene Holzstützen mit Laden oder Werkstatt",
+   "vorbauten": "Front 4 bis 8 m, 6 m tief; alte Fenster klein und quadratisch, neuere 0,8 m breit und fast raumhoch",
+   "dach_aufbauten": "Ziegel, weiter Überstand auf Streben",
+   "quelle": [
+    "https://wheki-dev.globalquakemodel.org/reports/report_99"
+   ],
+   "heute_im_programm": "Geschosse viel zu hoch: ein Haus von 9 m hat hier vier, bei uns drei"
+  },
+  {
+   "name": "Einfaches Haus in Nordindien",
+   "laender": [
+    "IN"
+   ],
+   "gegend": "Uttar Pradesh und Nachbarn",
+   "erkennen": {
+    "geschosse": [
+     1,
+     2
+    ]
+   },
+   "geschosse": {
+    "wert": [
+     1,
+     1,
+     2
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "geschoss_eg_m": {
+    "wert": [
+     3.0,
+     3.0,
+     3.0
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "geschoss_m": null,
+   "achse_m": null,
+   "fenster_b_m": null,
+   "fenster_h_m": null,
+   "bruestung_m": null,
+   "fensteranteil": null,
+   "erdgeschoss": "nur Türen, keine Fenster; zur Straße drei Türen",
+   "vorbauten": "Grundriss 12 bis 18 × 7 bis 10 m",
+   "dach_aufbauten": "flach, begehbar",
+   "quelle": [
+    "https://wheki-dev.globalquakemodel.org/reports/report_20"
+   ],
+   "heute_im_programm": "Fenster weglassen"
+  },
+  {
+   "name": "Plattenbau",
+   "laender": [
+    "DE",
+    "RO",
+    "PL",
+    "CZ",
+    "SK",
+    "HU",
+    "BG",
+    "RU",
+    "UA",
+    "BY",
+    "LT",
+    "LV",
+    "EE",
+    "KZ",
+    "KG",
+    "UZ"
+   ],
+   "gegend": "Großsiedlungen 1960 bis 1990",
+   "erkennen": {
+    "alt": false,
+    "geschosse": [
+     5,
+     14
+    ],
+    "klasse": "apartments",
+    "laenge_m": [
+     30,
+     130
+    ]
+   },
+   "geschosse": {
+    "wert": [
+     5,
+     6,
+     11
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "geschoss_eg_m": {
+    "wert": [
+     2.6,
+     2.8,
+     2.8
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "geschoss_m": {
+    "wert": [
+     2.6,
+     2.8,
+     2.8
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "achse_m": {
+    "wert": [
+     2.4,
+     3.0,
+     3.6
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "fenster_b_m": null,
+   "fenster_h_m": null,
+   "bruestung_m": null,
+   "fensteranteil": {
+    "wert": [
+     0.23,
+     0.25,
+     0.3
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "erdgeschoss": "Wohnungen wie oben, kein Laden; Keller (2,45 m) schaut halb heraus",
+   "vorbauten": "Loggien 1,2 m tief, 3,6 oder 6,0 m breit, senkrecht übereinander; Platten 3,6 und 2,4 m breit, Fugen sichtbar; Haus 10 bis 13 m tief",
+   "dach_aufbauten": "flach, ohne Gesims",
+   "quelle": [
+    "https://www-docs.b-tu.de/ag-baurecycling/public/Forschungsberichte/1_Rueckbau.pdf",
+    "https://en.wikipedia.org/wiki/WBS_70",
+    "https://wheki-dev.globalquakemodel.org/reports/report_83"
+   ],
+   "heute_im_programm": "Geschosse zu hoch (3,05 bis 3,55): ein Elfgeschosser von 31 m bekommt neun; Erdgeschoss 3,6 m falsch"
+  },
+  {
+   "name": "Betonhaus am Mittelmeer und in der Türkei",
+   "laender": [
+    "TR",
+    "GR",
+    "IT",
+    "AL",
+    "CY",
+    "LB",
+    "EG",
+    "TN",
+    "MA",
+    "DZ"
+   ],
+   "gegend": "Städte ab 1950",
+   "erkennen": {
+    "alt": false,
+    "geschosse": [
+     3,
+     8
+    ]
+   },
+   "geschosse": {
+    "wert": [
+     3,
+     5,
+     7
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "geschoss_eg_m": {
+    "wert": [
+     3.0,
+     3.5,
+     4.5
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "geschoss_m": {
+    "wert": [
+     2.7,
+     3.0,
+     3.0
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "achse_m": {
+    "wert": [
+     3.3,
+     3.8,
+     4.2
+    ],
+    "herkunft": "berechnet"
+   },
+   "fenster_b_m": null,
+   "fenster_h_m": null,
+   "bruestung_m": null,
+   "fensteranteil": {
+    "wert": [
+     0.25,
+     0.25,
+     0.3
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "erdgeschoss": "Laden oder offene Stützen",
+   "vorbauten": "Obergeschosse kragen über den Gehweg aus, Balkone an fast jeder Achse; 12 bis 15 Öffnungen je Geschoss, im Mittel 3,0 m² groß (10 × 15 m Grundriss)",
+   "dach_aufbauten": "flach, Tanks und Treppenhaus",
+   "quelle": [
+    "https://wheki-dev.globalquakemodel.org/reports/report_64",
+    "https://wheki-dev.globalquakemodel.org/reports/report_15"
+   ],
+   "heute_im_programm": "Geschosse etwas zu hoch (3,05 bis 3,55)"
+  },
+  {
+   "name": "Haus der Moderne um 1930",
+   "laender": [
+    "RO",
+    "CZ",
+    "IL",
+    "IT",
+    "DE"
+   ],
+   "gegend": "Bukarest, Tel Aviv, Brünn",
+   "erkennen": {
+    "alt": false,
+    "geschosse": [
+     4,
+     10
+    ],
+    "jahr": [
+     1920,
+     1945
+    ]
+   },
+   "geschosse": {
+    "wert": [
+     5,
+     7,
+     10
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "geschoss_eg_m": null,
+   "geschoss_m": {
+    "wert": [
+     3.0,
+     3.0,
+     3.0
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "achse_m": null,
+   "fenster_b_m": {
+    "wert": [
+     2.4,
+     2.4,
+     2.4
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "fenster_h_m": {
+    "wert": [
+     1.35,
+     1.35,
+     1.35
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "bruestung_m": {
+    "wert": [
+     0.9,
+     0.95,
+     1.0
+    ],
+    "herkunft": "geschätzt"
+   },
+   "fensteranteil": null,
+   "erdgeschoss": "Wohnungen",
+   "vorbauten": "liegende Fenster, abgerundete Balkone (geschätzt)",
+   "dach_aufbauten": "flach",
+   "quelle": [
+    "https://wheki-dev.globalquakemodel.org/reports/report_96"
+   ],
+   "heute_im_programm": "Fensterbreite passt, Fenster 30 cm zu hoch (1,44 bis 2,0)"
+  },
+  {
+   "name": "Alpenländisches Stein- und Fachwerkhaus",
+   "laender": [
+    "CH",
+    "AT",
+    "SI",
+    "DE",
+    "FR",
+    "IT"
+   ],
+   "gegend": "Dörfer in den Alpen, Fachwerk (Art 6)",
+   "erkennen": {
+    "alt": true,
+    "geschosse": [
+     2,
+     3
+    ],
+    "breite_m": [
+     6,
+     13
+    ]
+   },
+   "geschosse": {
+    "wert": [
+     2,
+     2,
+     3
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "geschoss_eg_m": {
+    "wert": [
+     2.1,
+     2.6,
+     4.0
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "geschoss_m": {
+    "wert": [
+     2.1,
+     2.5,
+     2.7
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "achse_m": null,
+   "fenster_b_m": {
+    "wert": [
+     0.8,
+     0.9,
+     1.0
+    ],
+    "herkunft": "berechnet"
+   },
+   "fenster_h_m": {
+    "wert": [
+     1.1,
+     1.3,
+     1.5
+    ],
+    "herkunft": "berechnet"
+   },
+   "bruestung_m": null,
+   "fensteranteil": {
+    "wert": [
+     0.1,
+     0.15,
+     0.16
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "erdgeschoss": "Wohnung, Lager oder Stall; Fachwerk oft auf steinernem Erdgeschoss von 4 m",
+   "vorbauten": "Rückwand fast ohne Fenster; Fensterfläche im Dorf 1,2 m², in der Stadt 1,7 m²; Pfosten im Fachwerk alle 1,2 m",
+   "dach_aufbauten": "steil, Giebel zur Straße, zwei Dachgeschosse",
+   "quelle": [
+    "https://wheki-dev.globalquakemodel.org/reports/report_108",
+    "https://wheki-dev.globalquakemodel.org/reports/report_58"
+   ],
+   "heute_im_programm": "Fenster zu groß und zu viele: höchstens 16 % der Front statt 20"
+  },
+  {
+   "name": "Europäisches Stadthaus in Nordafrika",
+   "laender": [
+    "DZ",
+    "TN",
+    "MA",
+    "EG"
+   ],
+   "gegend": "Algier, Oran, Tunis, Casablanca: Neustädte vor 1950",
+   "erkennen": {
+    "alt": true,
+    "geschosse": [
+     4,
+     6
+    ]
+   },
+   "geschosse": {
+    "wert": [
+     4,
+     5,
+     6
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "geschoss_eg_m": {
+    "wert": [
+     3.5,
+     4.0,
+     4.5
+    ],
+    "herkunft": "geschätzt"
+   },
+   "geschoss_m": {
+    "wert": [
+     3.5,
+     3.5,
+     3.5
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "achse_m": null,
+   "fenster_b_m": null,
+   "fenster_h_m": null,
+   "bruestung_m": null,
+   "fensteranteil": {
+    "wert": [
+     0.25,
+     0.25,
+     0.25
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "erdgeschoss": "Läden, dazwischen Hauseingänge",
+   "vorbauten": "Grundriss rund 25 × 15 m",
+   "dach_aufbauten": "flach oder Ziegel",
+   "quelle": [
+    "https://wheki-dev.globalquakemodel.org/reports/report_75"
+   ],
+   "heute_im_programm": "passt fast; Fensteranteil etwas höher"
+  },
+  {
+   "name": "Blockhaus in Russland",
+   "laender": [
+    "RU"
+   ],
+   "gegend": "Dörfer, Sibirien, Baikal, Altai",
+   "erkennen": {
+    "geschosse": [
+     1,
+     2
+    ],
+    "stoff": "Holz"
+   },
+   "geschosse": {
+    "wert": [
+     1,
+     1,
+     2
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "geschoss_eg_m": {
+    "wert": [
+     2.7,
+     2.7,
+     2.7
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "geschoss_m": null,
+   "achse_m": null,
+   "fenster_b_m": null,
+   "fenster_h_m": null,
+   "bruestung_m": null,
+   "fensteranteil": {
+    "wert": [
+     0.1,
+     0.12,
+     0.15
+    ],
+    "herkunft": "Fachbericht"
+   },
+   "erdgeschoss": "Wohnung",
+   "vorbauten": "Grundriss 14,4 × 6,6 bis 9,9 m; geschnitzte Fensterrahmen (geschätzt)",
+   "dach_aufbauten": "Satteldach, Blech",
+   "quelle": [
+    "https://wheki-dev.globalquakemodel.org/reports/report_56"
+   ],
+   "heute_im_programm": "etwas zu viele Fenster"
+  }
+ ],
+ "grosse_bauten": {
+  "hinweis": "nur Vorschlag, geschätzt; kein vermessenes Beispiel geöffnet",
+  "ordnungen": [
+   {
+    "name": "gleichmäßig",
+    "regel": "Breite unter dem Anderthalbfachen der Höhe",
+    "bild": "heutiges Raster, Tor in der Mitte"
+   },
+   {
+    "name": "betonte Mitte",
+    "regel": "Breite 1,5- bis 4-mal die Höhe",
+    "bild": "mittleres Fünftel 0,6 m vor, eigener Giebel, breitere Fenster"
+   },
+   {
+    "name": "Mitte und zwei Flügel",
+    "regel": "Breite mehr als 4-mal die Höhe",
+    "bild": "Mitte wie oben, dazu an beiden Enden je ein Siebtel der Breite vor und ein halbes Geschoss höher"
+   },
+   {
+    "name": "Hauptgeschoss",
+    "regel": "zusätzlich bei allen dreien",
+    "bild": "1. Obergeschoss 1,3-mal so hoch wie die übrigen, oberstes 0,7-mal"
+   }
+  ]
+ },
+ "nichts_gefunden": [
+  "Medina in Marokko (belegt ist nur: Straßenwand fast geschlossen, Häuser meist zwei Geschosse um einen Hof; keine gemessenen Maße gefunden)",
+  "Altbau in Kairo und Beirut",
+  "kubanische und mexikanische Kolonialstadt (Havanna: meist 1 bis 3 Geschosse, sonst keine Maße)",
+  "Haveli und Pol-Haus in Westindien",
+  "Fensterhöhen in Paris, London und New York (dort berechnet oder geschätzt, so vermerkt)",
+  "vermessene Beispiele für die Ordnungen großer Bauten"
+ ],
+ "hausfronten": {
+  "schema": 1,
+  "basis_sha256": "c713a1569931df0e10c5b40346d2b8f8872bd86de404e07fa9cd48f3756ef89a",
+  "eingang": {
+   "eingang": 17,
+   "genutzt": 0,
+   "nur_schwach": 2,
+   "gesperrt": 15,
+   "ohne_felder": 0,
+   "nicht_zugeordnet": 0
+  },
+  "fronten": 2,
+  "min_fotos": 3,
+  "min_sicherheit": 0.65,
+  "hoehen_grenzen_m": [
+   7,
+   13,
+   22,
+   40
+  ],
+  "breiten_grenzen_m": [
+   6,
+   11,
+   20,
+   40
+  ],
+  "regel": "Untergrenze inklusive. P10, P50, P90 und mediane absolute Abweichung (MAD). Jedes Foto zählt pro Feld und Evidenzstufe einmal. Unter der Mindestzahl gilt die Basis. Schwache Indizien dienen nur der Diagnose. Fehlende Gruppen sind ungemessen. Keine trainierten Gewichte. SHA-256 über kanonisches JSON.",
+  "gruppen": {
+   "fr|Haussmann-Haus|unbekannt|13|11": {
+    "name": "Haussmann-Haus",
+    "gegend": "fr",
+    "erkennen": {
+     "alter": "unbekannt",
+     "hoehe_m": [
+      13,
+      22
+     ],
+     "breite_m": [
+      11,
+      20
+     ]
+    },
+    "fronten": 1,
+    "fotos": 1,
+    "fotos_sha256": [
+     "b83583be5028614401327bd20b3af2951a6308b7ce4082e27c7afcf422a3ab28"
+    ],
+    "orte": 1,
+    "merkmale": {},
+    "schwach": {
+     "achse_m": {
+      "fronten": 1,
+      "fotos": 1,
+      "orte": 1,
+      "aktiv": false,
+      "herkunft": "Frontmessung",
+      "wert": [
+       3.4062,
+       3.4062,
+       3.4062
+      ],
+      "mad": 0.0
+     }
+    },
+    "belege_sha256": "5a06848a5ff04bbc63faeb7cd9763380b20d9ee3669b3883eae5fd290a37412f"
+   },
+   "fr|Haussmann-Haus|unbekannt|7|6": {
+    "name": "Haussmann-Haus",
+    "gegend": "fr",
+    "erkennen": {
+     "alter": "unbekannt",
+     "hoehe_m": [
+      7,
+      13
+     ],
+     "breite_m": [
+      6,
+      11
+     ]
+    },
+    "fronten": 1,
+    "fotos": 1,
+    "fotos_sha256": [
+     "b83583be5028614401327bd20b3af2951a6308b7ce4082e27c7afcf422a3ab28"
+    ],
+    "orte": 1,
+    "merkmale": {},
+    "schwach": {
+     "geschoss_m": {
+      "fronten": 1,
+      "fotos": 1,
+      "orte": 1,
+      "aktiv": false,
+      "herkunft": "Frontmessung",
+      "wert": [
+       4.9688,
+       4.9688,
+       4.9688
+      ],
+      "mad": 0.0
+     },
+     "fenster_b_m": {
+      "fronten": 1,
+      "fotos": 1,
+      "orte": 1,
+      "aktiv": false,
+      "herkunft": "Frontmessung",
+      "wert": [
+       0.4688,
+       0.4688,
+       0.4688
+      ],
+      "mad": 0.0
+     },
+     "fenster_h_m": {
+      "fronten": 1,
+      "fotos": 1,
+      "orte": 1,
+      "aktiv": false,
+      "herkunft": "Frontmessung",
+      "wert": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "mad": 0.0
+     }
+    },
+    "belege_sha256": "2bb1265a9343b615f604f9448851116428d7f939629314f64cf9e8ffe23a2e83"
+   }
+  },
+  "liste_sha256": "bfeb5e7b80c0a27a81ce3639a68857f761cee6cd78f20e79549a85aafbbeb9ea",
+  "modus": "baukasten",
+  "prueforte": [
+   "Angers",
+   "Dijon",
+   "Lille",
+   "Montpellier",
+   "Orléans",
+   "Paris",
+   "Strasbourg",
+   "Toulouse"
+  ],
+  "pilotorte": [
+   "Amsterdam",
+   "Bologna",
+   "Bordeaux",
+   "Nantes"
+  ],
+  "freigabe": false
+ }
+}
