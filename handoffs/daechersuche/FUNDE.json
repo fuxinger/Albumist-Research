@@ -1137,6 +1137,119 @@
       }
     },
     {
+      "id": "AU-01",
+      "teil": "A",
+      "land": "Australien",
+      "anteil_reisetage_prozent": null,
+      "titel": "2020 Building Footprints · roof_type",
+      "ort": "City of Melbourne",
+      "bbox": [
+        144.898339,
+        -37.85054,
+        144.990946,
+        -37.775668
+      ],
+      "flaeche_km2": null,
+      "jahr": "2020-05",
+      "aufloesung": "Polygone je Struktur und Gebäudestufe, fünf ausgewiesene Dachformen. Höhen im AHD.",
+      "format": "CSV-Feldauszug und API mit Geometrien",
+      "groesse": "1.104.041 Byte für fünf Felder aller 37.750 Zeilen",
+      "urheber": "City of Melbourne",
+      "url": "https://data.melbourne.vic.gov.au/api/explore/v2.1/catalog/datasets/2020-building-footprints",
+      "lizenz_url": "https://data.melbourne.vic.gov.au/api/explore/v2.1/catalog/datasets/2020-building-footprints",
+      "lizenz_original": "CC BY",
+      "rechte": "offen",
+      "konto": "nein, anonym abgerufen",
+      "bitte": null,
+      "probe": "Vollzählung der 37.142 Zeilen vom Typ Structure. 18.515 verschiedene structure_id, davon 11.424 mit durchgehend gleicher Dachangabe. Diese Gruppe enthält 6.358 Flach-, 2.505 Sattel-, 2.411 Walm-, 94 Pyramiden- und 56 Pultdächer. Bei 7.091 IDs stehen mehrere Formen.",
+      "nutzen": "Aus den 11.424 eindeutigen Struktur-IDs lässt sich eine örtliche Referenz für Dachtypen aufbauen. Das zeitgleiche 3D-Netz erlaubt unabhängige Geometrieprüfungen.",
+      "grenze": "Eine ID kann mehrere Grundrisse oder Türme und Sockel umfassen. 608 weitere Zeilen für Brücken, Haltestellen und Ähnliches wurden ausgeschlossen. Die Typen sind amtliche Angaben. Dachflächen, Neigungen und Firste müssen separat bestimmt werden.",
+      "lizenz_verweis": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "kontrolle": "melbourne.py",
+      "datei": "https://data.melbourne.vic.gov.au/api/explore/v2.1/catalog/datasets/2020-building-footprints/exports/csv?select=footprint_type,structure_id,roof_type,tier,structure_extrusion",
+      "definition": "https://data.melbourne.vic.gov.au/api/datasets/1.0/2020-building-footprints/attachments/roof_type_definitions_pdf/",
+      "messung": {
+        "bytes": 1104041,
+        "distinct_ids": 18515,
+        "footprint_types": {
+          "Bridge": 183,
+          "Jetties": 63,
+          "Ramp": 11,
+          "Structure": 37142,
+          "Toilet": 45,
+          "Train Platform": 25,
+          "Tram Stop": 281
+        },
+        "ids_with_multiple_types": 7091,
+        "ids_with_one_roof_type": {
+          "Flat": 6358,
+          "Gable": 2505,
+          "Hip": 2411,
+          "Pyramid": 94,
+          "Shed": 56
+        },
+        "rows": 37750,
+        "rows_without_id": 0,
+        "structure_rows": {
+          "Flat": 21445,
+          "Gable": 6902,
+          "Hip": 8440,
+          "Pyramid": 257,
+          "Shed": 98
+        }
+      }
+    },
+    {
+      "id": "AU-02",
+      "teil": "A",
+      "land": "Australien",
+      "anteil_reisetage_prozent": null,
+      "titel": "3D Textured Mesh (Photomesh) 2020 · OBJ Download Regions",
+      "ort": "City of Melbourne",
+      "bbox": [
+        144.895794,
+        -37.851481,
+        144.992233,
+        -37.774937
+      ],
+      "flaeche_km2": 44.688,
+      "jahr": "2020-05",
+      "aufloesung": "Stadtmetadaten 2 cm GSD, DataVic nennt 7,5 cm. Keine verifizierte Maschenweite.",
+      "format": "ZIP mit Wavefront OBJ, MTL und JPG. MGA Zone 55, AHD.",
+      "groesse": "C4-17.zip hat 319.868.762 Byte, darin C4-17.obj entpackt 664.561.655 Byte",
+      "urheber": "City of Melbourne",
+      "url": "https://services1.arcgis.com/KGdHCCUjGBpOPPac/arcgis/rest/services/Photomesh_2020_OBJ_Grid/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=true&outSR=4326&f=geojson",
+      "lizenz_url": "https://data.melbourne.vic.gov.au/api/explore/v2.1/catalog/datasets/city-of-melbourne-3d-textured-mesh-photomesh-2020",
+      "lizenz_original": "CC BY",
+      "rechte": "offen",
+      "konto": "nein, anonym abgerufen",
+      "bitte": null,
+      "probe": "570 verschiedene Kachelregionen im Index. Aus C4-17.zip nur 786.432 Byte gelesen. Das Verzeichnis enthält 3.379 Einträge. 18.326 vollständige v-Zeilen am Anfang der OBJ liefern Z-Werte von 12,52 bis 120,19 m im Höhenbezug AHD.",
+      "nutzen": "Gemessenes Oberflächenmodell mit Texturen. Innerhalb der Grundrisse lassen sich zusammenhängende geneigte Flächen suchen und mit den Dachtypen vergleichen.",
+      "grenze": "Die Stichprobe belegt 3D-Koordinaten. Sie belegt keine einzelne Dachform. Netz enthält auch Straßen, Bäume und Fassaden. Beide Auflösungsangaben sind widersprüchlich.",
+      "lizenz_verweis": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "kontrolle": "melbourne.py",
+      "datei": "https://gis-3dmodelcapture-2020.s3.ap-southeast-2.amazonaws.com/photomesh/OBJ/C4-17.zip",
+      "flaechenbezug": "Summe der 570 Kachelrechtecke zu 280 × 280 m im Downloadindex, einschließlich Randbereiche",
+      "gegenquelle": "https://discover.data.vic.gov.au/en_AU/dataset/city-of-melbourne-3d-textured-mesh-photomesh-2020",
+      "messung": {
+        "entries": 3379,
+        "sample_bytes": 786432,
+        "obj_bytes": 664561655,
+        "vertices": 18326,
+        "xyz_min": [
+          321016.99072265625,
+          5812948.972000122,
+          12.516587257385
+        ],
+        "xyz_max": [
+          321297.99072265625,
+          5813229.972000122,
+          120.187599182129
+        ]
+      }
+    },
+    {
       "id": "IT-07",
       "teil": "A",
       "land": "Italien",
@@ -1898,6 +2011,13 @@
         "Pernambuco Tridimensional (PE3D) ist laut https://srhs.pe.gov.br/programas-acoes/pe3d ein landesweites Laser- und Orthofotoprojekt im Maßstab 1:5.000, in 17 Städten 1:1.000. Die Landesregierung verlangt eine Anmeldung. Keine konkrete Datei und keine kommerzielle Nachnutzung ohne Anmeldung belegt. Zuständig ist APAC https://www.apac.pe.gov.br/pe3d .",
         "In Rio de Janeiro und Curitiba mit „modelo digital de superfície“, „nuvem de pontos“, „perfilamento“ und „licença“ gesucht. Kein gleichzeitig auflösbarer, hinreichend feiner und eindeutig freigegebener Dachdatensatz nachgewiesen.",
         "Die mittlere Originalkachel des Luftbilds Enseada in Guarujá zeigte Strand, keine Dachprobe. OAM-ID 67ede18abc26a4d8e0d51fda."
+      ]
+    },
+    {
+      "gebiet": "Australien",
+      "ergebnis_oder_luecke": [
+        "Digital Twin Victoria 2021–24 nennt LAZ und stellt eine Vorschau bereit, verweist für private Nutzung aber auf den Vertrieb über Lizenzpartner. https://www.land.vic.gov.au/maps-and-spatial/imagery/elevation-data/major-lidar-projects/digital-twin-victoria-lidar-2021-24",
+        "Zu Sydney mit „roof geometry“, „3D model“, „LOD2“ und „CityGML“ gesucht. Keine vergleichbar belegte Kombination aus offener Lizenz und direkt prüfbarem Datensatz gefunden."
       ]
     }
   ],

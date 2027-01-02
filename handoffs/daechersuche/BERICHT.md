@@ -1,6 +1,6 @@
 # Dächer finden · Teil 49
 
-Zwischenstand am 2. Januar 2027, zuletzt Brasilien. [Quellen und Messungen](FUNDE.json). Gegenprüfung durch Claude offen.
+Zwischenstand am 2. Januar 2027, zuletzt Australien. [Quellen und Messungen](FUNDE.json). Gegenprüfung durch Claude offen.
 
 - **Italien** · Ferrara liefert Dachpolygone, Neigung, Richtung, Materialcodes sowie Gelände und Oberfläche. Im kleinen Laserausschnitt sind 58 geneigte, annähernd ebene Teilflächen über Gebäuden belegt. Mailand liefert nur einen Hinweis auf geeignete Neigung.
 
@@ -17,6 +17,8 @@ Zwischenstand am 2. Januar 2027, zuletzt Brasilien. [Quellen und Messungen](FUND
 - **Schweden** · Das Waldlaserprodukt kommt für weitere Tests infrage. Zugang und Verarbeitung sind eingeschränkt.
 
 - **Brasilien** · Geprüfte Farbbilder in São Carlos und São Paulo. Die große Stadtpunktwolke in São Paulo bleibt wegen widersprüchlicher Lizenzen und SA getrennt.
+
+- **Australien** · Melbourne nennt für 11.424 Bauwerkskennungen jeweils eine eindeutige Dachart. Weitere 7.091 haben mehrere Formen.
 
 ## Übergabe aus Git
 
