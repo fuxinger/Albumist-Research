@@ -1,15 +1,16 @@
-"""Aus dem Ordner der beiden Dateien mit python3 -m unittest -v starten."""
+"""Aus dem Ordner mit den beiden Python- und JSON-Dateien mit python3 -m unittest -v starten."""
 import json
 import math
 import subprocess
 import sys
 import unittest
 from pathlib import Path
+from itertools import product
 
 if __package__:
-    from .kamera_pruefen import HZ, SENSOR_B, pruefen
+    from .kamera_pruefen import GRENZEN, HZ, SENSOR_B, pruefen
 else:
-    from kamera_pruefen import HZ, SENSOR_B, pruefen
+    from kamera_pruefen import GRENZEN, HZ, SENSOR_B, pruefen
 
 
 def flug(n=600, tempo=.06, **felder):
@@ -74,6 +75,17 @@ class Kameratest(unittest.TestCase):
         self.assertEqual(pruefen([])["einstellungen"], [])
         self.assertEqual(regeln(flug(1)), {"ZU_KURZ"})
         self.assertEqual(pruefen(flug(1))["einstellungen"][0]["note"], 6)
+
+    def test_drei_bilder_fuer_zwei_intervalle(self):
+        for n in (1, 2):
+            self.assertEqual(regeln(flug(n)), {"ZU_KURZ"})
+        self.assertEqual(regeln(flug(3)), set())
+
+    def test_horizont_grenzwerte(self):
+        for y in (.04, .48, .03999, .48001):
+            winkel = math.degrees(math.atan2(24, 36*(.5-y)))
+            bilder = flug(180, neigung_deg=winkel, brennweite_mm=24)
+            self.assertEqual(regeln(bilder), set() if .04 <= y <= .48 else {"HORIZONT"})
 
     def test_schnitt_mit_sprung_und_neuem_objektiv(self):
         erster = flug(240, einstellung="Bucht")
@@ -170,6 +182,96 @@ class Kameratest(unittest.TestCase):
                                input=json.dumps(daten), capture_output=True, text=True, check=False)
             self.assertEqual(p.returncode, code)
             self.assertIsInstance(json.loads(p.stderr if code == 2 else p.stdout), dict)
+
+
+class Profiltest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        def lesen(name):
+            return json.loads(Path(__file__).with_name(name).read_text(encoding="utf-8"))
+        cls.regel = lesen("regeln.json")
+        cls.filme = lesen("vorbilder.json")
+
+    def test_tabellen_und_grenzen(self):
+        r = self.regel
+        self.assertEqual(r["verbote"], GRENZEN)
+        self.assertAlmostEqual(r["bild"]["sensor_breit_mm"], SENSOR_B)
+        self.assertEqual(r["bild"]["hz"], HZ)
+        self.assertEqual(len(r["faelle"]), 56)
+        self.assertEqual({(p["ort"], p["phase"]) for p in r["faelle"]},
+                         {(o, a) for o in r["ortswahl"]["profile"] for a in r["phasen"]})
+        self.assertEqual(sum(w for w, *_ in r["richtungssuche"]["terme"]), 100)
+        for p in r["faelle"]:
+            for name, werte in p.items():
+                if isinstance(werte, list):
+                    self.assertLess(werte[0], werte[1], name)
+            self.assertEqual([x / 2 for x in p["tempo_B_s"]], p["ruhig_B_s"])
+
+    def test_alle_ecken_der_geometrie(self):
+        for p in self.regel["faelle"]:
+            for t, d, f, b in product(*(p[k] for k in (
+                    "neigung_grad", "entfernung_m", "brennweite_mm", "tempo_B_s"))):
+                rad = math.radians(t)
+                for k, wert in (("hoehe_ueber_bezug_m", d * math.cos(rad)),
+                                ("horizont_von_oben", .5 - f / 36 / math.tan(rad)),
+                                ("quer_m_s", d * b * SENSOR_B / f)):
+                    lo, hi = p[k]
+                    self.assertTrue(lo - 1e-10 <= wert <= hi + 1e-10, (p, k, wert))
+
+    def test_beide_tempi_in_allen_56_faellen(self):
+        # Kontrollierter Querflug. Keine Aussage über die Sichtbarkeit im Gelände.
+        for p in self.regel["faelle"]:
+            d, f, t, b = [sum(p[k]) / 2 for k in (
+                "entfernung_m", "brennweite_mm", "neigung_grad", "tempo_B_s")]
+            for ruhig in (False, True):
+                v = b * d * SENSOR_B / f * (.5 if ruhig else 1)
+                dl = math.degrees(v / HZ / 6378137)
+                bilder = [dict(lat=0, lon=i*dl, neigung_deg=t, richtung_deg=0,
+                               entfernung_m=d, brennweite_mm=f) for i in range(3*HZ)]
+                self.assertEqual(regeln(bilder, ruhig=ruhig), set(), (p, ruhig))
+
+    def test_ortsbeispiele(self):
+        for z in self.regel["beispiele"]:
+            lat, lon = z["ziel_lat_lon"]
+            a, t = map(math.radians, (z["richtung_deg"], z["neigung_grad"]))
+            d, f = z["entfernung_m"], z["brennweite_mm"]
+            self.assertAlmostEqual(d * math.cos(t), z["hoehe_ueber_bezug_m"], 2)
+            self.assertAlmostEqual(.5 - f / 36 / math.tan(t), z["horizont_von_oben"], 5)
+            for p in self.regel["faelle"]:
+                if p["ort"] == z["ort"] and p["phase"] in ("ankunft", "halt", "abflug"):
+                    for k in ("entfernung_m", "neigung_grad", "brennweite_mm", "tempo_B_s"):
+                        self.assertTrue(p[k][0] <= z[k] <= p[k][1], (z, p, k))
+            # Lokale Näherung um den Anker. t = 10 s ist die Endgrenze von 600 Bildern.
+            grund = d * math.sin(t)
+            q = 1 - 6.6943799901413165e-3 * math.sin(math.radians(lat))**2
+            m = 6378137 * (1 - 6.6943799901413165e-3) / q**1.5
+            n = 6378137 * math.cos(math.radians(lat)) / math.sqrt(q)
+            for ruhig in (False, True):
+                v = z["quer_rechts_m_s"] * (.5 if ruhig else 1)
+                bilder = []
+                for i in range(10 * HZ):
+                    quer = (i/HZ - 5) * v
+                    ost = -grund * math.sin(a) + quer * math.cos(a)
+                    nord = -grund * math.cos(a) - quer * math.sin(a)
+                    bilder.append(dict(lat=lat+math.degrees(nord/m), lon=lon+math.degrees(ost/n),
+                                       richtung_deg=z["richtung_deg"], neigung_deg=z["neigung_grad"],
+                                       entfernung_m=d, brennweite_mm=f))
+                self.assertEqual(regeln(bilder, ruhig=ruhig), set(), (z, ruhig))
+                xs = z["ruhig_ziel_x" if ruhig else "ziel_x"]
+                for sekunde, x in zip(z["zeit_s"], xs):
+                    self.assertAlmostEqual(.5 - (sekunde-5)*v*f/(d*SENSOR_B), x, 5)
+
+    def test_messreihe(self):
+        eintraege = self.filme["einstellungen"]
+        self.assertEqual(len(eintraege), self.filme["anzahl"])
+        self.assertGreaterEqual(len(eintraege), 20)
+        self.assertEqual(len({(e["sha256_film"], e["von_s"]) for e in eintraege}), len(eintraege))
+        gesperrt = {x["url"] for x in self.filme["nicht_angesehen_ohne_messwerte"]}
+        for e in eintraege:
+            self.assertNotIn(e["url"], gesperrt)
+            self.assertGreater(e["messpaare"], 0)
+            self.assertAlmostEqual(e["bis_s"] - e["von_s"], e["dauer_s"], 5)
+            self.assertIn(e["methode"], self.filme["methoden"])
 
 
 if __name__ == "__main__":
