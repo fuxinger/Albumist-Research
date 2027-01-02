@@ -32,7 +32,7 @@
     "abrufdatum": "2027-01-02",
     "stelle": "Creating managed asset packs, downloadPolicy, essential",
     "wortlaut": "Downloads the asset pack as part of the app’s installation process.",
-    "wofuer": "E verwendet essential. Bei prefetch darf der Transfer nach Installation weiterlaufen, bei onDemand löst die App das Laden des Pakets aus. Für A, B, D ganze Pakete gerechnet."
+    "wofuer": "E und G verwenden essential. Bei prefetch darf der Transfer nach Installation weiterlaufen, bei onDemand löst die App das Laden des Pakets aus. Für A, B, D ganze Pakete gerechnet."
   },
   "A6": {
     "adresse": "https://developer.apple.com/programs/whats-included",
@@ -251,6 +251,13 @@
     "wortlaut": "\"switches\": [",
     "wofuer": "Sieben Einträge am geprüften Stand. Für die Zählung gilt die aktuelle Liste vor den älteren Beispielen aus der Checkliste."
   },
+  "I8a": {
+    "adresse": "https://github.com/fuxinger/albumist-ios/blob/d39d12ad287bd0dce399b994d455a190d792580f/docs/DECISIONS.md#L361-L363",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Zeilen 361–363, Auszug",
+    "wortlaut": "Gelöscht wird erst, wenn jede Datei der Kopie gleich ist",
+    "wofuer": "E30-252 gilt nur für die dort genannten Pakete und liefert keinen unbegrenzten Speichervertrag. E30-253 für freie Texte nur Tatsache, Ort und Link übernehmen. E30-254 neue Aufgaben nur durch den Eigentümer."
+  },
   "I9": {
     "adresse": "https://github.com/fuxinger/albumist-ios/blob/c5cb1bcaf5db6dd75999e92e80cbd6697bce8d2f/.github/hang-gate.json#L20-L25",
     "abrufdatum": "2027-01-02",
@@ -272,12 +279,47 @@
     "wortlaut": "\"entries\": []",
     "wofuer": "Aktuell leer. Erneut am Zielstand prüfen."
   },
+  "I12": {
+    "adresse": "https://github.com/fuxinger/albumist-ios/blob/d39d12ad287bd0dce399b994d455a190d792580f/docs/DECISIONS.md#L290-L296",
+    "abrufdatum": "2027-01-02",
+    "stelle": "290, 294–296",
+    "wortlaut": "volle Schärfe an jedem Reiseort, gespart wird nur, was im Film niemand unterscheiden kann",
+    "wofuer": "E30-184, 188–190. Offline, Weltziel, eigener Codec erst ab einem Drittel Vorteil gegenüber dem besten fertigen Verfahren bei gleicher Güte."
+  },
+  "I13": {
+    "adresse": "https://github.com/fuxinger/albumist-ios/blob/d39d12ad287bd0dce399b994d455a190d792580f/docs/DECISIONS.md#L302-L317",
+    "abrufdatum": "2027-01-02",
+    "stelle": "302–303, 307–308, 315, 317",
+    "wortlaut": "mit Beweis an Reisen, die er nicht kennt",
+    "wofuer": "E30-196/197, 201/202, 208, 210. Zwei Prüfungen für Fehler und Meisterklasse. Flug, Stempel, Ein-Ort-Reisen. Fünf Sprachen. Höchstens fünf private Notebooks gleichzeitig, kein Doppelstart, Abbruchschalter."
+  },
+  "I14": {
+    "adresse": "https://github.com/fuxinger/albumist-ios/blob/d39d12ad287bd0dce399b994d455a190d792580f/docs/DECISIONS.md#L259-L265",
+    "abrufdatum": "2027-01-02",
+    "stelle": "259, 263–265",
+    "wortlaut": "Zuerst der Ton eigener Videos und Live Photos vom Halt, nur auf dem iPhone",
+    "wofuer": "E30-146, 150, 151, 154. Ton erst nach neuer Startseite im Film. Widget, Satz und Tiefe, Siri und Bedienungshilfen. Stromsparen erhält den Film, bei Hitze oder Speichermangel Schutzfassung."
+  },
+  "I15": {
+    "adresse": "https://github.com/fuxinger/albumist-ios/blob/d39d12ad287bd0dce399b994d455a190d792580f/docs/DECISIONS.md#L329-L330",
+    "abrufdatum": "2027-01-02",
+    "stelle": "E30-43, E30-152",
+    "wortlaut": "Probefilme aus freien Aufnahmen",
+    "wofuer": "Keine manuelle Sichtung von Forschungs- oder Nutzerdaten. Getrennt zugelassene Prüfmaterialien und Entwürfe. Prüfung der vier Kriterien mit drei bis fünf Menschen und blinden Videoprüfern."
+  },
+  "I16": {
+    "adresse": "https://github.com/fuxinger/albumist-ios/blob/d39d12ad287bd0dce399b994d455a190d792580f/docs/DECISIONS.md#L347-L349",
+    "abrufdatum": "2027-01-02",
+    "stelle": "347–349",
+    "wortlaut": "Zuerst bekommt das Programm für die Landschaft alles, was es braucht, dann kommen neue Orte",
+    "wofuer": "E30-238 und 240. Daten, Einzelvergleich der Merkmale und erst dann Serien. Kein zusätzlicher Tiefenunschärfe-, Korn- oder Glüheffekt."
+  },
   "K1": {
     "adresse": "https://www.kaggle.com/terms/en/20250622#:~:text=You%20will%20only%20use,that%20apply%20to%20you.",
     "abrufdatum": "2027-01-02",
     "stelle": "§ 3, Auszug. Link markiert den vollständigen Satz. Abruf über aktuell indexierten Anbietertext, die Direktansicht lädt dynamisch.",
     "wortlaut": "You will only use the Services for your own internal, personal, non-commercial use, […]",
-    "wofuer": "Gilt für den Dienst insgesamt, auch private Ablage. Ohne dokumentierte Ausnahme für die Kauf-App alle drei Rechner und Lagerung mit null ansetzen. Eigentum an eigenen Inhalten (§ 9) und Rechte an Eingangsdaten separat prüfen. Konto für eigene Sitzungen."
+    "wofuer": "Vertragsbefund bleibt bestehen. Für diese neue Planung gilt als Szenario eine ausreichende Erlaubnis bis zur Store-Veröffentlichung. Das ist keine Rechtsbestätigung. Vor realer Nutzung müssen Vorarbeit, Speicherung, Export und kommerzielle Nachnutzung der Ergebnisse geklärt sein. Ab Veröffentlichung null Stunden und keine Abhängigkeit."
   },
   "K2": {
     "adresse": "https://www.kaggle.com/docs/notebooks",
@@ -313,6 +355,20 @@
     "stelle": "Acceptable Use Policy, abuse of resources, Listenpunkt",
     "wortlaut": "activity unrelated to ML data science",
     "wofuer": "Weitere Grenze für die Nutzung von Rechenressourcen. Schon K1 genügt für den Ausschluss."
+  },
+  "K7": {
+    "adresse": "https://www.kaggle.com/docs/datasets",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Datasets, Technical Specifications, zwei getrennte Listenpunkte",
+    "wortlaut": "200GB max private datasets […] 200GB per dataset limit",
+    "wofuer": "Je Datenbestand und für private Datasets insgesamt 200 GB. Keine Aussage über die dauerhaft gesicherte Summe der Notebook-Ausgaben. Keine Veröffentlichung zum Platzgewinn."
+  },
+  "K8": {
+    "adresse": "https://www.kaggle.com/docs/notebooks",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Technical Specifications",
+    "wortlaut": "20 Gigabytes of auto-saved disk space (/kaggle/working)",
+    "wofuer": "Ausgabe je Notebook. CPU 4 Kerne und 30 GB RAM, GPU-Notebooks mit 4 CPU-Kernen und 29 GB RAM. Keine garantierte Geschwindigkeit, Parallelität oder unbegrenzte Aufbewahrung."
   },
   "O1": {
     "adresse": "https://www.oracle.com/contracts/docs/cloud_csa_online_v062223_de_deu.pdf#:~:text=Sofern%20in%20diesem%20Vertrag,fr%C3%BCher%20beendet%20werden",
@@ -363,12 +419,40 @@
     "wortlaut": "R2 Standard storage pricing is changing from $0.015 / GB-month to $0.0185 / GB-month:",
     "wofuer": "Nur Vergleich bei neuem Tarif ab 01.01.2027, 10 GB-Monate pro Monat frei. Aufrunden je Einheit, zusätzlich mögliche Operationskosten und Steuern. Kein Anbieterwechsel."
   },
+  "P2": {
+    "adresse": "https://www.backblaze.com/cloud-storage/pricing",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Pay as you go, Storage, API calls und FAQ zu Nutzung und Download",
+    "wortlaut": "First 10GB storage is always free. […] Service is billed monthly, based on the amount of data stored per byte-hour over the last month […]",
+    "wofuer": "Backblaze B2, laufender Tarif 6,95 USD/TB/30 Tage. 10 GB frei. Download bis zum Dreifachen des mittleren Speicherbestands pro Abrechnungsmonat frei, darüber 0,01 USD/GB. A, B, C frei im Nutzungstarif, keine D-Ereignisse modelliert. Neuen Monat und anteilige Belegung nach Byte-Stunden rechnen. Ohne Steuern."
+  },
+  "P3": {
+    "adresse": "https://www.backblaze.com/docs/cloud-storage-data-caps-and-alerts",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Data Caps and Alerts",
+    "wortlaut": "Data caps cannot be set for Class D transactions.",
+    "wofuer": "Tagesgrenzen und Kostenwarnungen sind kein garantierter Gesamtdeckel. Keine Zusatzereignisse einplanen."
+  },
+  "P4": {
+    "adresse": "https://www.backblaze.com/company/policy/terms-of-service",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Backblaze Terms of Service, Your Responsibilities",
+    "wortlaut": "Authorized users may include your employees, consultants, contractors, agents, and third parties with which you transact business.",
+    "wofuer": "Dienst für Geschäftskunden vorgesehen. Interne Sicherung nur von entsprechend freigegebenen Quelldaten, Berechtigungen prüfen, keine Aussage zum konkreten Vertrag oder zur App-Freigabe."
+  },
+  "P5": {
+    "adresse": "https://www.backblaze.com/docs/en/cloud-storage-data-regions",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Data Regions",
+    "wortlaut": "After you create your Backblaze B2 account, you cannot change your selected region.",
+    "wofuer": "Für eine unabhängige Kopie gegebenenfalls EU Central vorab prüfen. Region, Konto und Berechtigung ungeprüft."
+  },
   "R1": {
     "adresse": "https://github.com/fuxinger/albumist-research/blob/137a3b9a1392fd73bc9555bae860f17deb55740b/handoffs/claude-20270102-AUFGABE-48-FUER-CHATGPT.md",
     "abrufdatum": "2027-01-02",
     "stelle": "Was am 8. Januar gilt und Punkte 1–5",
     "wortlaut": "Auf einem iPhone ist bisher nichts gemessen.",
-    "wofuer": "Eingaben der Rechnung. Prognose für den Wechsel, keine Inventur. 9.800 Gegenden, 98 % der Fototage, 33 MB aus 300 Gegenden. Rangtabelle in zahlen.json, 7.500 mit 99 % widerspricht einer gemeinsamen kumulativen Reihe. Vier Orte am Computer mit vier Kernen, 35–53 MB, 4–9 plus 8–10 Minuten. Gesamtplanung 400–700 GB separat. Preis 9,99 € einmalig, Testgruppe 10–20 und Besetzung aus Auftrag."
+    "wofuer": "Eingaben der Rechnung. Prognose für den Wechsel, keine Inventur. 9.800 Gegenden, 98 % der Fototage, 33 MB aus 300 Gegenden. Rangtabelle in zahlen.json, 7.500 mit 99 % widerspricht einer gemeinsamen kumulativen Reihe. Vier Orte am Computer mit vier Kernen, 35–53 MB, 4–9 plus 8–10 Minuten. Gesamtplanung 400–700 GB separat. Preis 9,99 € einmalig, Testgruppe 10–20 und Besetzung aus Auftrag. Die Neufassung setzt entsprechend der Folgeanweisung Kaggle bis zur Veröffentlichung hypothetisch an und vergleicht kleine Kosten. Keine Ausgabenfreigabe. Die Variante E steht im ersten Plan unter https://github.com/fuxinger/Albumist-Research/blob/c47c2ba27b8f4031b6c7ff91a7366a7fc7b2cb3b/handoffs/plan-nach-0801/PLAN.md und ist nur noch Vergleich."
   },
   "R2": {
     "adresse": "https://github.com/fuxinger/albumist-research/blob/137a3b9a1392fd73bc9555bae860f17deb55740b/governance/P3_ORACLE_ALWAYS_FREE_NACHFOLGEPLAN_20261215.md",
@@ -424,7 +508,7 @@
     "abrufdatum": "2027-01-02",
     "stelle": "Reihenfolge, Fachliche Gegenproben, Offene Risiken",
     "wortlaut": "Die Gruppen bauen aufeinander auf.",
-    "wofuer": "Teil 44 gegen c5cb1bca. Acht Gruppen, Reihenfolge und Gegenproben. Kein Swift-Lauf dieser Gruppen belegt. Fall 3/10, spätes Sichern und Prozessende besonders prüfen."
+    "wofuer": "Teil 44 gegen c5cb1bca. Acht Gruppen, Reihenfolge und Gegenproben. Zum späteren Linux-Nachweis und offenen Prüfungen siehe R13. Fall 3/10, spätes Sichern und Prozessende besonders prüfen."
   },
   "R10": {
     "adresse": "https://github.com/fuxinger/albumist-research/blob/137a3b9a1392fd73bc9555bae860f17deb55740b/kampagnen/welt/deckung/gegenden.csv",
@@ -432,6 +516,118 @@
     "stelle": "Kopfzeile und Zahl der Datenzeilen ohne Kopf",
     "wortlaut": "x,y,mitte_lat,mitte_lon",
     "wofuer": "Beim Abruf 4.688 Datenzeilen ohne Reisezugehörigkeit, Rang oder Fototage. Kein Ersatz für die Verteilung ganzer Reisen."
+  },
+  "R11": {
+    "adresse": "https://github.com/fuxinger/Albumist-Research/blob/c47c2ba27b8f4031b6c7ff91a7366a7fc7b2cb3b/handoffs/chatgpt-IPHONEFILM-1.md",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Punkt 2, Messplan",
+    "wortlaut": "Bei 60 Bildschirmtakten kann die Messung 60 melden, obwohl der Zeichner nur 30 Bilder abgibt.",
+    "wofuer": "Teil 42. Bildausgabe je Abschnitt messen. Auch Neustart und Hintergrundzeit prüfen. Siehe Gegenprobe https://github.com/fuxinger/Albumist-Research/pull/8#issuecomment-8289276443"
+  },
+  "R12": {
+    "adresse": "https://github.com/fuxinger/Albumist-Research/blob/c47c2ba27b8f4031b6c7ff91a7366a7fc7b2cb3b/handoffs/zeichen-fix/gesamtpruefung-20270101/BERICHT.md",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Einstieg und Tests",
+    "wortlaut": "Vor dem nächsten Film würde ich die Korrekturen 01 bis 05 zuerst prüfen.",
+    "wofuer": "Export, Austausch, Vollständigkeit, Wasser und Rückflug vor der Serie. Spätere Annahme in R14 berücksichtigen."
+  },
+  "R13": {
+    "adresse": "https://github.com/fuxinger/Albumist-Research/pull/8#issuecomment-8290436076",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Gegenprobe Teil 44",
+    "wortlaut": "alle 7.143 Linux-Tests in acht Testgruppen sind grün",
+    "wofuer": "PR #281. Gemeinsamer Stand c5cb1bca. Vorher-Rot, Mac und zweite Prüfung Alben und Zählung beim Einbau noch nachzuweisen. Beide Risiken 3/10 und 3/03 erneut prüfen."
+  },
+  "R14": {
+    "adresse": "https://github.com/fuxinger/Albumist-Research/pull/8#issuecomment-8290515682",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Gegenprobe Zeichenprogramm",
+    "wortlaut": "19 von 19 neuen Tests vorher rot, nachher grün.",
+    "wofuer": "PR #283. Keine Bildabnahme. 07 offen, 08 teilweise, 14 ausnehmen. Altfehler separat behandeln."
+  },
+  "R15": {
+    "adresse": "https://github.com/fuxinger/Albumist-Research/blob/c47c2ba27b8f4031b6c7ff91a7366a7fc7b2cb3b/handoffs/drohnentest/BERICHT.md#L125-L169",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Teil 47, Zeilen 52 und 125–169",
+    "wortlaut": "Daher würde ich für eine große Schlussabnahme **100 Paare pro Ort** einplanen.",
+    "wofuer": "Empfehlung am Ende und Zeile 52 mit 24 frischen Personen. Zusatzkontrollen, Signalprüfung, neue Personen für Ortserkennung, Einzelbildhinweise und alle Sperren bleiben. Pro Sitzung in der Modellrechnung genau ein Ort oder ein Programmtest mit gleich vielen Paaren. Kein Beleg für Bewegung."
+  },
+  "R16": {
+    "adresse": "https://github.com/fuxinger/Albumist-Research/blob/c47c2ba27b8f4031b6c7ff91a7366a7fc7b2cb3b/handoffs/drohnentest/fotos.json",
+    "abrufdatum": "2027-01-02",
+    "stelle": "ziele, lose, zusatz",
+    "wortlaut": "\"auswahl\": true",
+    "wofuer": "Teil 47. Nur Nachweise zählen, keine Sichten. Alle ziele und tatsächlich gezogene lose. Die ausgeschlossenen Zusatzbeispiele sind kein Ersatz. Im Verzeichnis mit python3 rechnung.py --bestand ../drohnentest/fotos.json --kurz nachprüfbar."
+  },
+  "R17": {
+    "adresse": "https://github.com/fuxinger/Albumist-Research/blob/c06d39ec09451adea100afc60c14dcb6227000a0/handoffs/claude-20270102-AUFGABE-50-FUER-CHATGPT.md",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Anlass, Was wir schon wissen, Punkt 2",
+    "wortlaut": "Man sah nie den Horizont und nie den Himmel, zweimal stand das Bild mehrere Sekunden fast still, das Licht war überall flach.",
+    "wofuer": "Vorschlag aus PR #293, kein Startauftrag. Sieben Filmabschnitte und acht Ortsarten als vorab festzulegende Klassen. Beobachtung eines Films."
+  },
+  "R18": {
+    "adresse": "https://github.com/fuxinger/Albumist-Research/blob/c06d39ec09451adea100afc60c14dcb6227000a0/handoffs/claude-20270102-AUFGABE-51-FUER-CHATGPT.md",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Auftrag",
+    "wortlaut": "Finde 60 freie Fotos, die zusammen aussehen wie die Urlaubsfotos eines Menschen mit gutem Auge",
+    "wofuer": "Vorschlag aus PR #293, kein Startauftrag und kein Hinweis, dass die Fotos schon vorliegen. Toskana als Entwicklungsbeispiel, ausgeschlossen vom Schlussnachweis."
+  },
+  "S1": {
+    "adresse": "https://www.scaleway.com/en/pricing/virtual-instances/",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Virtual Instances Pricing, Paris, Development, vor Steuern",
+    "wortlaut": "List prices include egress and IPv6 addresses. Storage (local, block) and attached public IPv4 addresses are excluded.",
+    "wofuer": "DEV1-L 4 vCPU, 8 GB RAM zu 0,04777 EUR/h. Nur Testteilmenge, keine garantierte Eignung oder Verfügbarkeit."
+  },
+  "S2": {
+    "adresse": "https://www.scaleway.com/en/pricing/gpu/",
+    "abrufdatum": "2027-01-02",
+    "stelle": "GPU Pricing, Paris, Auszug Tabellenzeile, Leerzeichen vereinheitlicht",
+    "wortlaut": "L4-1-24G | 8 vCPUs | 1 GPU | 48 GB",
+    "wofuer": "0,83 EUR/h vor Steuern mit einer L4. Nur optionaler Nachweis für bereits gelernte Gewichte. Kein Dauerbetrieb."
+  },
+  "S3": {
+    "adresse": "https://www.scaleway.com/en/pricing/storage/",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Storage, Block Storage, Tabellenzeile",
+    "wortlaut": "Block Storage 5K | Up to 5,000 IOPS* | Free | €0.000143/GB",
+    "wofuer": "Blockplatte 0,000143 EUR/GB je Stunde zusätzlich. System und Testmaterial einschließen."
+  },
+  "S4": {
+    "adresse": "https://www.scaleway.com/en/pricing/network/",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Network, Tabellenzeile",
+    "wortlaut": "Public zonal IPv4 address | €0.005",
+    "wofuer": "Je Stunde eine Adresse als vorsichtige Zusatzannahme, kein Internetdienst für App-Nutzer."
+  },
+  "S5": {
+    "adresse": "https://www.scaleway.com/en/docs/instances/reference-content/understanding-instance-pricing/",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Understanding Scaleway Instance pricing",
+    "wortlaut": "However, any attached storage or flexible IPv4s continue to be billed even when powered off.",
+    "wofuer": "Nach gesicherter Rückgabe zeitlich begrenzte Ressourcen und Abrechnung separat kontrollieren. Ausschalten genügt nicht."
+  },
+  "S6": {
+    "adresse": "https://www.scaleway.com/en/docs/instances/how-to/create-an-instance/",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Create an Instance, Speicherempfehlung aus indexiertem Dokument",
+    "wortlaut": "For a GPU OS, 125 GB is recommended.",
+    "wofuer": "GPU-Rechnung mit 150 GB inklusive System und kleiner Stichprobe. Erforderlichen freien Platz vorher prüfen."
+  },
+  "S7": {
+    "adresse": "https://www-uploads.scaleway.com/Specific_Conditions_Instance_Services_v17072024_616a5c7a5a.pdf#page=4",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Specific Conditions Instance Services, § 4.2",
+    "wortlaut": "The Client undertakes not to resell the subscribed Instances to third parties.",
+    "wofuer": "Interne Kontrollrechnung unter Vorbehalt der tatsächlich angebotenen Bedingungen. Keine Weitervermietung. Allgemeine und besondere Bedingungen vor Bestellung unter https://www.scaleway.com/en/contracts/ abgleichen."
+  },
+  "S8": {
+    "adresse": "https://www.scaleway.com/en/docs/billing/finops/use-billing-alerts/",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Billing alerts",
+    "wortlaut": "Billing alerts only provide a rough estimate of what may be charged to your monthly invoice.",
+    "wofuer": "Vor Freigabe prüfen, ob alle Komponenten fristgerecht beendet werden können. Ohne eigene Kostenkontrolle kein Auftrag."
   },
   "T1": {
     "adresse": "https://developer.apple.com/help/app-store-connect/test-a-beta-version/test-apple-hosted-asset-packs/",
