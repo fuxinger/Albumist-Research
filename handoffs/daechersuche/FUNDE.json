@@ -1374,6 +1374,68 @@
       "bedingungen": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf"
     },
     {
+      "id": "GALICIEN-01",
+      "teil": "A",
+      "land": "Spanien",
+      "anteil_reisetage_prozent": null,
+      "titel": "PNOA Máxima Actualidad · Santiago de Compostela, Kathedralbezirk",
+      "ort": "Santiago de Compostela, Kathedralbezirk",
+      "bbox": [
+        -8.54565,
+        42.8797,
+        -8.54365,
+        42.8813
+      ],
+      "flaeche_km2": 0.02899,
+      "jahr": "2023-08",
+      "aufloesung": "Quellmosaik 0.15 m am Mittelpunkt, Ausgabe ca. 0.318 × 0.336 m/Pixel",
+      "format": "WMS 1.1.1, JPEG RGB 512 × 530",
+      "groesse": "52473 B Probe",
+      "urheber": "Sistema Cartográfico Nacional, IGN España",
+      "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-8.54565,42.8797,-8.54365,42.8813&WIDTH=512&HEIGHT=530&FORMAT=image/jpeg",
+      "lizenz_url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities",
+      "lizenz_original": "CC BY 4.0 scne.es",
+      "rechte": "offen",
+      "konto": "nein",
+      "bitte": "Produkt, Jahr, CC BY 4.0, scne.es und Bearbeitung sichtbar nennen. Keine pauschale Zusage für Massenabruf.",
+      "probe": "Helle Langhausdeckung und ziegelgedeckter Hof mit offener Mitte sichtbar. RGB-Median 17 × 17 in Bildmitte [206, 212, 210]. Datum und Bodenauflösung aus OI.MosaicElement.",
+      "nutzen": "Sichtbare Firste, Dachkanten und Innenhöfe mit den Hausumrissen abgleichen, Höhen separat messen.",
+      "grenze": "Kein Höhenwert aus dem Einzelbild. Ausgabepixel und Bodenauflösung des Originalmosaiks unterscheiden sich. Der Dienst aktualisiert das Mosaik.",
+      "gebiet": "Galicien",
+      "flaechenbezug": "WMS-Probe, Näherung aus Δλ × Δφ × 111,195² × cos(Mittelbreite)",
+      "metadaten": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetFeatureInfo&LAYERS=OI.MosaicElement&STYLES=&SRS=EPSG:4326&BBOX=-8.54565,42.8797,-8.54365,42.8813&WIDTH=512&HEIGHT=530&FORMAT=image/jpeg&QUERY_LAYERS=OI.MosaicElement&INFO_FORMAT=application/json&X=256&Y=265",
+      "bedingungen": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+      "messung": "spanien.py <GetMap.jpg> <GetFeatureInfo.json>"
+    },
+    {
+      "id": "GALICIEN-02",
+      "teil": "A",
+      "land": "Spanien",
+      "anteil_reisetage_prozent": null,
+      "titel": "PNOA · LiDAR-PNOA-cob3 · Galicien",
+      "ort": "Galicien",
+      "bbox": null,
+      "flaeche_km2": 1,
+      "jahr": "Mai 2024 bis Februar 2026",
+      "aufloesung": "nominell 5 Punkte/m²",
+      "format": "LAZ, 1 × 1 km, RGBI",
+      "groesse": null,
+      "urheber": "Sistema Cartográfico Nacional, IGN España und Partner laut SCNE-Produkttabelle",
+      "url": "https://pnoa.ign.es/pnoa-lidar/productos-a-descarga",
+      "lizenz_url": "https://www.scne.es/tablaProductos.php",
+      "lizenz_original": "LiDAR-PNOA-cob3 2022-2025 CC-BY 4.0 scne.es",
+      "rechte": "offen",
+      "konto": "Produktseite frei, Einzelabruf ungeklärt",
+      "bitte": "Nationale Produktquelle und Bearbeitung gemäß IGN-Lizenz nennen. Keine regionale Lizenz übertragen.",
+      "probe": "nicht geprüft",
+      "nutzen": "Gebäudeumrisse gegen die Oberfläche schneiden und mit den Punktdaten Dachflächen und Firstverläufe prüfen.",
+      "grenze": "Galicia meldet NPC01 veröffentlicht. NPC03 und spätere Raster nur als Planung behandeln. Der Lizenzname trägt noch 2022–2025. Die nationale Produktseite wurde geöffnet. Die Kachelauswahl beim CNIG lieferte HTTP 503. Keine einzelne Kachel bestätigt.",
+      "gebiet": "Galicien",
+      "flaechenbezug": "Einzelkachel",
+      "flugstand": "https://pnoa.ign.es/pnoa-lidar/tercera-cobertura",
+      "bedingungen": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf"
+    },
+    {
       "id": "IT-07",
       "teil": "A",
       "land": "Italien",
@@ -2193,6 +2255,12 @@
       "gebiet": "Kanaren",
       "ergebnis_oder_luecke": [
         "Kanaren · GRAFCAN WMS MTL liefert Geländeschummerung. Die Servicebedingungen schließen kommerzielle Nutzung aus (https://idecan1.grafcan.es/ServicioWMS/MTL?service=WMS&request=GetCapabilities&version=1.3.0). Keine Dächer aus dieser Schummerung übernehmen."
+      ]
+    },
+    {
+      "gebiet": "Galicien",
+      "ergebnis_oder_luecke": [
+        "Galicien · Keine einzelne CNIG-Kachel zugänglich, kein Rückschluss auf die Lizenz der älteren Xunta-Lieferung. Das aufgerufene staatliche WCS mdt bietet nur Geländehöhen."
       ]
     }
   ],

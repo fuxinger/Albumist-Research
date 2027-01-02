@@ -1,6 +1,6 @@
 # Dächer finden · Teil 49
 
-Zwischenstand am 2. Januar 2027, zuletzt Kanaren. [Quellen und Messungen](FUNDE.json). Gegenprüfung durch Claude offen.
+Zwischenstand am 2. Januar 2027, zuletzt Galicien. [Quellen und Messungen](FUNDE.json). Gegenprüfung durch Claude offen.
 
 - **Italien** · Ferrara liefert Dachpolygone, Neigung, Richtung, Materialcodes sowie Gelände und Oberfläche. Im kleinen Laserausschnitt sind 58 geneigte, annähernd ebene Teilflächen über Gebäuden belegt. Mailand liefert nur einen Hinweis auf geeignete Neigung.
 
@@ -23,6 +23,8 @@ Zwischenstand am 2. Januar 2027, zuletzt Kanaren. [Quellen und Messungen](FUNDE.
 - **Mallorca** · In Palma sind Dachkanten sichtbar, die neue Oberfläche mit 50 cm ist noch ungeprüft.
 
 - **Kanaren** · Las Palmas zeigt abgestufte weiße Dächer. Der nationale Höhenraster ist gesondert zu prüfen.
+
+- **Galicien** · In Santiago ist der Innenhof im Farbbild zu erkennen.
 
 ## Übergabe aus Git
 
