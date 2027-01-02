@@ -1,6 +1,6 @@
 # Dächer finden · Teil 49
 
-Zwischenstand am 2. Januar 2027, zuletzt Mexiko. [Quellen und Messungen](FUNDE.json). Gegenprüfung durch Claude offen.
+Zwischenstand am 2. Januar 2027, zuletzt Portugal. [Quellen und Messungen](FUNDE.json). Gegenprüfung durch Claude offen.
 
 - **Italien** · Ferrara liefert Dachpolygone, Neigung, Richtung, Materialcodes sowie Gelände und Oberfläche. Im kleinen Laserausschnitt sind 58 geneigte, annähernd ebene Teilflächen über Gebäuden belegt. Mailand liefert nur einen Hinweis auf geeignete Neigung.
 
@@ -33,6 +33,8 @@ Zwischenstand am 2. Januar 2027, zuletzt Mexiko. [Quellen und Messungen](FUNDE.j
 - **Italien, zweite Probe** · Umbrien enthält 26.262 Objekte mit demselben Typ 07, einem Hinweis auf Vordächer. Die Piemont-Probe hat Dachteilumrisse ohne Höhen. Beide bleiben zurückgestellt.
 
 - **Mexiko** · Ein im LiDAR-Verzeichnis geführtes Oberflächenmodell beruht laut Metadaten auf Satellitenstereo.
+
+- **Portugal** · Festland und neun Azoreninseln haben LiDAR-Kataloge. Kein Konto angelegt.
 
 ## Übergabe aus Git
 
