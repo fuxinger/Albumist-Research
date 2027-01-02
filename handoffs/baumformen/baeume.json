@@ -1,0 +1,365 @@
+{
+  "hinweis": "Eigene Schätzungen aus der ersten Fassung. Fachwert als Orientierung. Höhe und Breite in m, Ansatz in Prozent, gleichmäßige Profilstützen von unten nach oben in Neunteln des Radius. Keine Fremdmessreihen.",
+  "arten": [
+    {
+      "name": "Zypresse",
+      "art": "Cupressus sempervirens",
+      "quelle": "https://plants.ces.ncsu.edu/plants/cupressus-sempervirens/",
+      "fachwert": "40–70 × 3–6 ft",
+      "form": 2,
+      "hoehe": [
+        12,
+        21
+      ],
+      "breite": [
+        1,
+        1.8
+      ],
+      "ansatz": 9,
+      "profil": "6899998651",
+      "nummer": 12
+    },
+    {
+      "name": "Pinie",
+      "art": "Pinus pinea",
+      "quelle": "https://plants.ces.ncsu.edu/plants/pinus-pinea/common-name/italian-stone-pine/",
+      "fachwert": "40–60 × 20–40 ft",
+      "form": 4,
+      "hoehe": [
+        12,
+        18
+      ],
+      "breite": [
+        7,
+        12
+      ],
+      "ansatz": 65,
+      "profil": "6599998752",
+      "nummer": 13
+    },
+    {
+      "name": "Waldkiefer",
+      "art": "Pinus sylvestris",
+      "quelle": "https://plants.ces.ncsu.edu/plants/pinus-sylvestris/",
+      "fachwert": "30–60 × 30–40 ft",
+      "form": 1,
+      "hoehe": [
+        11,
+        18
+      ],
+      "breite": [
+        9,
+        12
+      ],
+      "ansatz": 48,
+      "profil": "3679687852",
+      "nummer": 3
+    },
+    {
+      "name": "Fichte",
+      "art": "Picea abies",
+      "quelle": "https://www.rhs.org.uk/plants/12899/picea-abies/details",
+      "fachwert": "bis 30 m, schmaler Kegel, im Alter breiter",
+      "form": 1,
+      "hoehe": [
+        18,
+        30
+      ],
+      "breite": [
+        5,
+        9
+      ],
+      "ansatz": 8,
+      "profil": "9987754321",
+      "nummer": 2
+    },
+    {
+      "name": "Tanne",
+      "art": "Abies alba",
+      "quelle": "https://www.rhs.org.uk/plants/11/abies-alba/details",
+      "fachwert": "bis 45 m, Breite 4–8 m",
+      "form": 1,
+      "hoehe": [
+        20,
+        40
+      ],
+      "breite": [
+        4,
+        8
+      ],
+      "ansatz": 13,
+      "profil": "8998776543",
+      "nummer": 14
+    },
+    {
+      "name": "Lärche",
+      "art": "Larix decidua",
+      "quelle": "https://plants.ces.ncsu.edu/plants/larix-decidua/common-name/european-larch/",
+      "fachwert": "60–100 × 20–30 ft",
+      "form": 1,
+      "hoehe": [
+        18,
+        30
+      ],
+      "breite": [
+        6,
+        9
+      ],
+      "ansatz": 21,
+      "profil": "7986745421",
+      "nummer": 1
+    },
+    {
+      "name": "Zeder",
+      "art": "Cedrus libani",
+      "quelle": "https://plants.ces.ncsu.edu/plants/cedrus-libani/",
+      "fachwert": "40–60 × 30–50 ft",
+      "form": 1,
+      "hoehe": [
+        12,
+        18
+      ],
+      "breite": [
+        9,
+        15
+      ],
+      "ansatz": 30,
+      "profil": "8695894795",
+      "nummer": 15
+    },
+    {
+      "name": "Eiche",
+      "art": "Quercus robur",
+      "quelle": "https://plants.ces.ncsu.edu/plants/quercus-robur/",
+      "fachwert": "40–70 × 40–70 ft",
+      "form": 0,
+      "hoehe": [
+        12,
+        21
+      ],
+      "breite": [
+        12,
+        21
+      ],
+      "ansatz": 26,
+      "profil": "5789999874",
+      "nummer": 5
+    },
+    {
+      "name": "Steineiche",
+      "art": "Quercus ilex",
+      "quelle": "https://www.rhs.org.uk/plants/14264/quercus-ilex/details",
+      "fachwert": "über 12 m, Breite über 8 m",
+      "form": 0,
+      "hoehe": [
+        13,
+        19
+      ],
+      "breite": [
+        9,
+        16
+      ],
+      "ansatz": 19,
+      "profil": "5899999863",
+      "nummer": 16
+    },
+    {
+      "name": "Korkeiche",
+      "art": "Quercus suber",
+      "quelle": "https://plants.ces.ncsu.edu/plants/quercus-suber/",
+      "fachwert": "70–100 × 70–100 ft",
+      "form": 0,
+      "hoehe": [
+        21,
+        30
+      ],
+      "breite": [
+        21,
+        30
+      ],
+      "ansatz": 37,
+      "profil": "3689799852",
+      "nummer": 17
+    },
+    {
+      "name": "Buche",
+      "art": "Fagus sylvatica",
+      "quelle": "https://plants.ces.ncsu.edu/plants/fagus-sylvatica/",
+      "fachwert": "50–60 × 35–50 ft",
+      "form": 0,
+      "hoehe": [
+        15,
+        18
+      ],
+      "breite": [
+        11,
+        15
+      ],
+      "ansatz": 13,
+      "profil": "5789998752",
+      "nummer": 4
+    },
+    {
+      "name": "Birke",
+      "art": "Betula pendula",
+      "quelle": "https://plants.ces.ncsu.edu/plants/betula-pendula/",
+      "fachwert": "30–50 × 10–30 ft",
+      "form": 0,
+      "hoehe": [
+        10,
+        15
+      ],
+      "breite": [
+        4,
+        8
+      ],
+      "ansatz": 27,
+      "profil": "4789987642",
+      "nummer": 18
+    },
+    {
+      "name": "Platane",
+      "art": "Platanus x acerifolia",
+      "quelle": "https://plants.ces.ncsu.edu/plants/platanus-x-acerifolia/",
+      "fachwert": "70–100 × 60–75 ft",
+      "form": 0,
+      "hoehe": [
+        21,
+        30
+      ],
+      "breite": [
+        18,
+        23
+      ],
+      "ansatz": 32,
+      "profil": "5788999763",
+      "nummer": 19
+    },
+    {
+      "name": "Linde",
+      "art": "Tilia cordata",
+      "quelle": "https://plants.ces.ncsu.edu/plants/tilia-cordata/",
+      "fachwert": "50–60 × 35–50 ft",
+      "form": 0,
+      "hoehe": [
+        15,
+        18
+      ],
+      "breite": [
+        11,
+        15
+      ],
+      "ansatz": 18,
+      "profil": "6899987531",
+      "nummer": 20
+    },
+    {
+      "name": "Pappel",
+      "art": "Populus nigra Italica",
+      "quelle": "https://plants.ces.ncsu.edu/plants/populus-nigra/",
+      "fachwert": "40–70 × 10–12 ft",
+      "form": 0,
+      "hoehe": [
+        12,
+        21
+      ],
+      "breite": [
+        3,
+        3.7
+      ],
+      "ansatz": 14,
+      "profil": "5789998753",
+      "nummer": 21
+    },
+    {
+      "name": "Olive",
+      "art": "Olea europaea",
+      "quelle": "https://plants.ces.ncsu.edu/plants/olea-europaea/",
+      "fachwert": "20–30 × 15–25 ft",
+      "form": 3,
+      "hoehe": [
+        6,
+        9
+      ],
+      "breite": [
+        5,
+        8
+      ],
+      "ansatz": 22,
+      "profil": "5799898742",
+      "nummer": 22
+    },
+    {
+      "name": "Dattelpalme",
+      "art": "Phoenix dactylifera",
+      "quelle": "https://ask.ifas.ufl.edu/publication/EP009/pdf",
+      "fachwert": "60 × 25 ft",
+      "form": 6,
+      "hoehe": [
+        15,
+        21
+      ],
+      "breite": [
+        6,
+        9
+      ],
+      "ansatz": 66,
+      "profil": "1247998641",
+      "nummer": 23
+    },
+    {
+      "name": "Kokospalme",
+      "art": "Cocos nucifera",
+      "quelle": "https://ask.ifas.ufl.edu/publication/EP009/pdf",
+      "fachwert": "40–60 × 20–25 ft",
+      "form": 5,
+      "hoehe": [
+        12,
+        18
+      ],
+      "breite": [
+        6,
+        8
+      ],
+      "ansatz": 74,
+      "profil": "1247998641",
+      "nummer": 24
+    },
+    {
+      "name": "Eukalyptus",
+      "art": "Eucalyptus globulus",
+      "quelle": "https://www.rhs.org.uk/plants/25081/eucalyptus-globulus/details",
+      "fachwert": "30 m oder mehr, Breite 4–8 m",
+      "form": 0,
+      "hoehe": [
+        20,
+        32
+      ],
+      "breite": [
+        5,
+        9
+      ],
+      "ansatz": 44,
+      "profil": "4679878742",
+      "nummer": 25
+    },
+    {
+      "name": "Mangobaum",
+      "art": "Mangifera indica",
+      "quelle": "https://edis.ifas.ufl.edu/publication/ST404/pdf#page=1",
+      "fachwert": "30–60 × 30–50 ft",
+      "form": 0,
+      "hoehe": [
+        9,
+        18
+      ],
+      "breite": [
+        9,
+        15
+      ],
+      "ansatz": 16,
+      "profil": "5789999863",
+      "nummer": 26
+    }
+  ]
+}
