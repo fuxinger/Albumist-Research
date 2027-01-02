@@ -2913,6 +2913,79 @@
       "messprogramm": "orthoprobe.py"
     },
     {
+      "id": "HR-01",
+      "teil": "A",
+      "land": "Kroatien",
+      "anteil_reisetage_prozent": null,
+      "titel": "ZG3D GC Donji Grad 2022 · FGDB",
+      "ort": "Zagreb, Donji Grad",
+      "bbox": [
+        15.956853927000054,
+        45.802625343000045,
+        16.002742736000073,
+        45.81492108400005
+      ],
+      "flaeche_km2": 4.8629,
+      "jahr": "Stand 2022, Luftbild 2008, Drohne 2019/2020, LiDAR und Luftbild 2022",
+      "aufloesung": "LoD 2.2, keine Punktdichte angegeben",
+      "format": "ZIP, Esri File Geodatabase mit 3D-Flächen, EPSG:4326",
+      "groesse": "11722380 B",
+      "urheber": "Grad Zagreb",
+      "url": "https://data.gov.hr/ckan/dataset/zg3d-gradska-cetvrt-donji-grad-2022/resource/76467467-5239-45ef-a6af-c78a2644576a",
+      "lizenz_url": "https://data.gov.hr/ckan/dataset/zg3d-gradska-cetvrt-donji-grad-2022",
+      "lizenz_original": "Otvorena dozvola (OD)",
+      "rechte": "offen",
+      "konto": "nein",
+      "bitte": "Grad Zagreb, Quelllink, Änderungsdatum 07.05.2025, OD-Zeichen und Lizenzlink nennen. Eigene Änderungen kennzeichnen.",
+      "probe": "Vollständige Bezirks-FGDB. 4647 von 7121 Objekten mit geneigter oberer Fläche. FID 1, Teilfläche 0 hat ca. 6.377 m² Grundprojektion und Z von 124.346 bis 124.996. In der Kontroll-GeoJSON haben alle 7.121 Geometrien ausschließlich Z=0, trotz Höhenattributen.",
+      "nutzen": "Die Dreiecke samt Höhen direkt aus der FGDB einlesen und entartete Dreiecke aussortieren.",
+      "grenze": "Suchfilter pro Fläche mit Grundprojektion ab 1 m², Z-Spanne ab 0,20 und oberstem Punkt bis 0,15 von Z_Max entfernt. Das belegt Modellgeometrie, keine Einzelhausgenauigkeit. Flachdächer fallen aus dem Filter.",
+      "flaechenbezug": "Gemessener Objektrahmen, näherungsweise aus Δλ × Δφ × 111,195² × cos(Mittelbreite)",
+      "datei": "https://data.zagreb.hr/dataset/685407fb-e836-462b-9bdd-26325150cfe1/resource/76467467-5239-45ef-a6af-c78a2644576a/download/zg3d_gc_donji_grad_2022__7972386124840300004.zip",
+      "rechtstext": "https://carina.gov.hr/UserDocsImages/dokumenti/informiranje/Pravilnik%20o%20vrstama%20i%20sadr%C5%BEaju%20dozvola%20kojima%20se%20utvr%C4%91uju%20uvjeti%20ponovne%20uporabe%20informacija.pdf#page=2",
+      "messung": "zagreb.py donji.zip donji.geojson",
+      "katalog_17_bezirke": "https://data.gov.hr/ckan/api/3/action/package_search?q=title%3AZG3D&rows=50",
+      "gegenprobe_url": "https://data.gov.hr/ckan/dataset/zg3d-gradska-cetvrt-donji-grad-2022/resource/5ec5ac98-73f8-4e4f-9414-09756fc85362",
+      "gegenprobe_datei": "https://data.zagreb.hr/dataset/685407fb-e836-462b-9bdd-26325150cfe1/resource/5ec5ac98-73f8-4e4f-9414-09756fc85362/download/zg3d_gc_donji_grad_2022__737364196556937077.geojson",
+      "gegenprobe_groesse": "5.317.741 B",
+      "firstprobe": "gegenprobe.py · 230 Objekte mit zwei gegenläufigen Dreiecken an derselben oberen Kante, Beispiel FID 1753 mit 32,2° und 33,2°. Nur gleich geteilte Kanten ab 1,5 m, nahezu waagrecht und nah an Z_Max. Jedes Dreieck mindestens 2 m² im Grundriss, 10–60° geneigt, dritter Eckpunkt mindestens 0,5 m tiefer. Strenger Existenztest. Auch echte Dächer können daran scheitern."
+    },
+    {
+      "id": "HR-02",
+      "teil": "A",
+      "land": "Kroatien",
+      "anteil_reisetage_prozent": null,
+      "titel": "ZG3D GC Gornji Grad 2022 · FGDB",
+      "ort": "Zagreb, Gornji Grad",
+      "bbox": [
+        15.953012785000055,
+        45.81171947300004,
+        15.997218474000022,
+        45.85273173400003
+      ],
+      "flaeche_km2": 15.6188,
+      "jahr": "Stand 2022, Luftbild 2008, Drohne 2019/2020, LiDAR und Luftbild 2022",
+      "aufloesung": "LoD 2.2, keine Punktdichte angegeben",
+      "format": "ZIP, Esri File Geodatabase mit 3D-Flächen, EPSG:4326",
+      "groesse": "17218955 B",
+      "urheber": "Grad Zagreb",
+      "url": "https://data.gov.hr/ckan/dataset/zg3d-gradska-cetvrt-gornji-grad-2022/resource/336e045d-249b-4418-a636-51f60a156407",
+      "lizenz_url": "https://data.gov.hr/ckan/dataset/zg3d-gradska-cetvrt-gornji-grad-2022",
+      "lizenz_original": "Otvorena dozvola (OD)",
+      "rechte": "offen",
+      "konto": "nein",
+      "bitte": "Grad Zagreb, Quelllink, Änderungsdatum 07.05.2025, OD-Zeichen und Lizenzlink nennen. Eigene Änderungen kennzeichnen.",
+      "probe": "Vollständige Bezirks-FGDB. 9588 von 15029 Objekten mit geneigter oberer Fläche. FID 3, Teilfläche 0 hat ca. 42.982 m² Grundprojektion und Z von 142.74 bis 143.702.",
+      "nutzen": "Die Dreiecke samt Höhen direkt aus der FGDB einlesen und entartete Dreiecke aussortieren.",
+      "grenze": "Suchfilter pro Fläche mit Grundprojektion ab 1 m², Z-Spanne ab 0,20 und oberstem Punkt bis 0,15 von Z_Max entfernt. Das belegt Modellgeometrie, keine Einzelhausgenauigkeit. Flachdächer fallen aus dem Filter.",
+      "flaechenbezug": "Gemessener Objektrahmen, näherungsweise aus Δλ × Δφ × 111,195² × cos(Mittelbreite)",
+      "datei": "https://data.zagreb.hr/dataset/59c624fc-3f6d-4082-8fc0-0b654d2d41af/resource/336e045d-249b-4418-a636-51f60a156407/download/zg3d_gc_gornji_grad_2022_-5774032382614386329.zip",
+      "rechtstext": "https://carina.gov.hr/UserDocsImages/dokumenti/informiranje/Pravilnik%20o%20vrstama%20i%20sadr%C5%BEaju%20dozvola%20kojima%20se%20utvr%C4%91uju%20uvjeti%20ponovne%20uporabe%20informacija.pdf#page=2",
+      "messung": "zagreb.py gornji.zip",
+      "katalog_17_bezirke": "https://data.gov.hr/ckan/api/3/action/package_search?q=title%3AZG3D&rows=50",
+      "firstprobe": "gegenprobe.py · 53 Objekte mit zwei gegenläufigen Dreiecken an derselben oberen Kante, Beispiel FID 50 mit 16,4° und 21,0°. Nur gleich geteilte Kanten ab 1,5 m, nahezu waagrecht und nah an Z_Max. Jedes Dreieck mindestens 2 m² im Grundriss, 10–60° geneigt, dritter Eckpunkt mindestens 0,5 m tiefer. Strenger Existenztest. Auch echte Dächer können daran scheitern."
+    },
+    {
       "id": "IT-07",
       "teil": "A",
       "land": "Italien",
@@ -4017,6 +4090,12 @@
       "gebiet": "Malaysia",
       "ergebnis_oder_luecke": [
         "Malaysia – JUPEM, MyGeoportal, Kuala Lumpur, Penang, Zenodo, Mendeley, Figshare und OAM. Die DSM-Serien für die Halbinsel sowie Sabah und Sarawak enthalten Gebäude, aber nur 10 m Rasterweite (https://www.mygeoportal.gov.my/sites/default/files/Dokumen_MyGeoportal/Katalog%20Sumber%20Tanah%20%26%20Alam%20Sekitar%20FINAL_2.pdf#page=19). Keine verifizierte offene landesweite Firstgeometrie."
+      ]
+    },
+    {
+      "gebiet": "Kroatien",
+      "ergebnis_oder_luecke": [
+        "Kroatien · Die Vertauschung von GeoJSON und FGDB würde in Donji Grad alle Flächenhöhen verlieren. Im nationalen DGU-Portal keine gleichwertige landesweite freie Dachprobe bestätigt. Im ZG3D-Katalog existieren 17 Bezirksdatensätze und eine Gesamtserie. Zwei Bezirke geometrisch geprüft."
       ]
     }
   ],

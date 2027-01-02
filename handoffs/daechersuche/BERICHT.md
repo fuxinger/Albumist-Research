@@ -1,6 +1,6 @@
 # Dächer finden · Teil 49
 
-Zwischenstand am 2. Januar 2027, zuletzt Malaysia. [Quellen und Messungen](FUNDE.json). Gegenprüfung durch Claude offen.
+Zwischenstand am 2. Januar 2027, zuletzt Kroatien. [Quellen und Messungen](FUNDE.json). Gegenprüfung durch Claude offen.
 
 - **Italien** · Ferrara liefert Dachpolygone, Neigung, Richtung, Materialcodes sowie Gelände und Oberfläche. Im kleinen Laserausschnitt sind 58 geneigte, annähernd ebene Teilflächen über Gebäuden belegt. Mailand liefert nur einen Hinweis auf geeignete Neigung.
 
@@ -45,6 +45,8 @@ Zwischenstand am 2. Januar 2027, zuletzt Malaysia. [Quellen und Messungen](FUNDE
 - **Vietnam** · Hanoi liefert ein geprüftes Farbfoto, die Zensusdaten haben Einschränkungen.
 
 - **Malaysia** · In Port Dickson sind Dächer und Gebäudereihen sichtbar.
+
+- **Kroatien** · In zwei Zagreber Bezirken sind an 283 Objekten gegenläufige Dachseiten mit gemeinsamem First nachgewiesen. FGDB verwenden. Die geprüfte GeoJSON verliert sämtliche Höhen.
 
 ## Übergabe aus Git
 
