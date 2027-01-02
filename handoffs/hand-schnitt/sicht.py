@@ -6,10 +6,11 @@ import json
 from math import ceil, cos, hypot, radians, sin
 from pathlib import Path
 import re
+import sys
 from xml.etree import ElementTree
 from osm import AUSSCHNITTE
 
-from flug import SCHNITT, HZ, bild, flug
+from flug import SCHNITT, HZ, bild, flug, faden
 from glo30 import DSM
 
 OSM = {
@@ -52,10 +53,12 @@ def hoehe(b):
     return 26
 
 
-def gebaeude(ordner, dsm, ort):
+def gebaeude(ordner, dsm, ort, aktuell=False):
     roh = (ordner / (ort + ".json")).read_bytes()
     if sha256(roh).hexdigest() != OSM[ort]:
-        raise ValueError(f"{ort}: anderer OSM-Stand, Vergleichswerte neu bestimmen")
+        if not aktuell:
+            raise ValueError(f"{ort}: anderer OSM-Stand. Für eine neue Rechnung --aktuell setzen")
+        print(f"Neue Rechnung {ort}, SHA-256 {sha256(roh).hexdigest()}", file=sys.stderr)
     daten = []
     for b in json.loads(roh):
         y, x = zip(*b["ring"])
@@ -66,6 +69,8 @@ def gebaeude(ordner, dsm, ort):
         # Bebauung im Radar steckt. Sichtstrahlen verwenden getrennte Stadtsockel.
         h = hoehe(b)
         daten.append((box, b["id"], b["ring"], dsm.maximum(cy, cx, r) + h, h))
+    if not daten:
+        raise ValueError(f"Keine Gebäudedaten für {ort}")
     return daten
 
 
@@ -172,6 +177,8 @@ def profil(c, ziel, dsm):
 def piazza(pfad):
     wurzel = ElementTree.parse(pfad)
     feld = wurzel.find("./way[@id='8678780']")  # Außenring von Relation 5965021
+    if feld is None:
+        raise ValueError("Außenring des Campo fehlt")
     refs = {p.get("ref") for p in feld.iter("nd")}
     knoten = [(float(n.get("lat")), float(n.get("lon"))) for n in wurzel.iter("node")
               if n.get("id") in refs]
@@ -206,11 +213,11 @@ def land(frames, z0, dsm):
     return maximum, min(tief) - maximum - 150 - 4
 
 
-def untersuchen(ordner, osm_ordner):
+def untersuchen(ordner, osm_ordner, aktuell=False):
     liste = json.loads(SCHNITT.read_text(encoding="utf-8"))
     frames = flug(liste)
     dsm = DSM(ordner)
-    ort = {k: gebaeude(osm_ordner, dsm, k) for k in OSM}
+    ort = {k: gebaeude(osm_ordner, dsm, k, aktuell) for k in OSM}
     ort["land"] = []
     feld = piazza(osm_ordner / "siena.osm")
     fehler = []
@@ -220,12 +227,22 @@ def untersuchen(ordner, osm_ordner):
         von, bis = bild(s["beginn_s"]), bild(s["ende_s"])
         werte, strahlen, plaetze = [], {}, []
         luecken, rand, frei_feld = [], [], []
+        kopf, spur = faden(s), []
         for i in range(von, bis):
             p, t = frames[i], i/HZ
             c = lage(p, z0)
             folge = lage(frames[min(i+1, bis-1)], z0)
             frei, nr, boden = nahraum(p, c, folge, dsm, haus, s["ortsschluessel"])
             werte.append((frei, t, nr, boden, c[2]))
+            if not haus:
+                k = kopf(t)
+                ziel = k["lat"], k["lon"], dsm.hoehe(k["lat"], k["lon"])
+                x, y = bildpunkt(p, z0, ziel)
+                if not 0 < x < 1 or not 0 < y < 1 or any(
+                        f["sekunde"] <= t < f["ende_s"] and abs(x-f["x"]) <= f["breite"]/2
+                        and abs(y-f["y"]) <= f["hoehe"]/2 for f in s["fotos"]):
+                    raise ValueError(f"Fadenkopf bei {t} s verdeckt oder außerhalb des Bildes")
+                spur.append((x, y))
             for name, lat, lon, h, eigen in ZIELE.get(key, []):
                 ziel = lat, lon, z0+h
                 x, y = bildpunkt(p, z0, ziel)
@@ -260,18 +277,24 @@ def untersuchen(ordner, osm_ordner):
                   f"y {min(v[5] for v in reihe):.3f}–{max(v[5] for v in reihe):.3f}")
         if not haus:
             berg, luft = land(frames[von:bis], z0, dsm)
+            xx, yy = zip(*spur)
+            print(f"  Fadenkopf x {min(xx):.4f}–{max(xx):.4f}, y {min(yy):.4f}–{max(yy):.4f}")
             print(f"  Achse bis 0,8 d: DSM-Maximum {berg:.2f} m, mindestens {luft:.2f} m Luft")
             if luft <= 0:
                 fehler.append((key, "Hügel"))
         if luecken:
             print("  Spalt", [(t, round(g, 4)) for t, g in luecken if t in (52.1, 54.7, 56, 59, 62)])
-            print("  Zuletzt unter 3,5 %", max(t for t, g in luecken if g < .035))
+            print("  Zuletzt unter 3,5 %", max((t for t, g in luecken if g < .035), default=None))
+            if min(g for t, g in luecken if t >= 56) < .035:
+                fehler.append((key, "Turmabstand"))
         if plaetze:
             print("  Letzte Verdeckung der Platzmitte", max((t for t, r, *_ in plaetze if r <= 0), default=None))
             print("  Letzter Anschnitt", max((t for t, v in rand if v < 0), default=None))
             print("  Freie Strahlen von 9", frei_feld)
             print("  Ab 108 s min. Luft zur Mitte", min(r for t, r, *_ in plaetze if t >= 108))
-            if min(r for t, r, *_ in plaetze if t >= 108) <= 0 or min(v for t, v in rand if t >= 108) < 0:
+            if (min(r for t, r, *_ in plaetze if t >= 108) <= 0
+                    or min(v for t, v in rand if t >= 108) < 0
+                    or min(n for t, n in frei_feld if t >= 109) < 9):
                 fehler.append((key, "Campo"))
     if fehler:
         raise SystemExit(f"Modellprobe mit Befund: {fehler}")
@@ -281,5 +304,6 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("daten", type=Path)
     ap.add_argument("--osm", type=Path)
+    ap.add_argument("--aktuell", action="store_true", help="Neuen OSM-Stand gesondert auswerten")
     args = ap.parse_args()
-    untersuchen(args.daten, args.osm or args.daten)
+    untersuchen(args.daten, args.osm or args.daten, args.aktuell)
