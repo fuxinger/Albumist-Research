@@ -493,3 +493,183 @@ def analyse(folge, ts, fps, plan=None, weg=None):
         maxima=maxima,
         funde=result,
     )
+
+
+def vergleichswerte(maxima):
+    """Empirische Verteilung, keine Freigabeschwelle. Gleichstände separat."""
+    rows = json.loads((ROOT / "referenz.json").read_text(encoding="utf-8"))
+    aus = {}
+    for k, v in maxima.items():
+        g = aus[k] = dict(
+            einheit=REGELN[k][3],
+            maximum=v,
+            grenze=REGELN[k][1],
+            mindestdauer_s=REGELN[k][2],
+        )
+        for gruppe in ("Teil 50", "DW Referenz"):
+            werte = [
+                r["maxima"][k]
+                for r in rows
+                if r["gruppe"] == gruppe and r["maxima"][k] is not None
+            ]
+            g[gruppe] = dict(
+                n=len(werte),
+                median=float(np.median(werte)),
+                p90=float(np.percentile(werte, 90)),
+                kleiner=sum(x < v for x in werte) if v is not None else None,
+                gleich=sum(x == v for x in werte) if v is not None else None,
+            )
+    return aus
+
+
+def auswahl(funde):
+    # Pro Fehlerklasse zuerst den stärksten Ausschlag zeigen.
+    def gewicht(e):
+        dauer = e["bis_s"] - e["von_s"]
+        return e["wert"] / REGELN[e["messung"]][1] * (1 + min(dauer, 3) / 3)
+
+    rang = sorted(funde, key=gewicht, reverse=True)
+    klassen = {}
+    for e in rang:
+        klassen.setdefault(e["klasse"], e)
+    return (list(klassen.values()) + [e for e in rang if e != klassen[e["klasse"]]])[
+        :12
+    ]
+
+
+def seite(path, sz, result):
+    funde = auswahl(result["funde"])
+    gesucht = {e[k] for e in funde for k in ("vorher", "nachher")}
+    fotos = {}
+    if gesucht:
+        for i, im in enumerate(frames(path, sz, limit=max(gesucht) + 1)):
+            if i in gesucht:
+                ok, b = cv.imencode(".jpg", im, [cv.IMWRITE_JPEG_QUALITY, 94])
+                if not ok:
+                    raise ValueError("Vorschaubild nicht lesbar")
+                fotos[i] = base64.b64encode(b).decode("ascii")
+    s = [
+        """<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filmprüfung</title><style>
+body{max-width:920px;margin:3rem auto;padding:0 1rem;font:17px/1.45 system-ui;color:#192f34;background:#f3f4ee}
+article{background:white;padding:1rem;margin:1.5rem 0;break-inside:avoid}
+h1,h2{line-height:1.2;color:#035757} h2{font-size:1.15rem}figure{display:inline-block;width:49%;margin:0}img{width:98%;max-height:420px;object-fit:contain;background:#142421}figcaption{font-size:.9rem}
+</style><main><h1>Filmprüfung</h1>"""
+    ]
+    s.append(
+        f"<p>{result['bilder']} Bilder · {result['ausgeblendet']} ausgeblendet · {len(result['funde'])} Hinweise. Hier stehen {len(funde)} Bildpaare. Alle Zeiten ab Filmbeginn.</p>"
+    )
+    if result["ausgeblendet"] == result["bilder"]:
+        s.append("<p>Kein auswertbares Bild.</p>")
+    s.append(
+        "<p>Die Blindprobe ergab viele Fehlalarme und übersehene Fehler. Bitte am bewegten Original prüfen. Ein gewollter Schnitt oder eine Einblendung ohne Zeitangabe kann ebenfalls auffallen.</p>"
+    )
+    for e in funde:
+        s.append(
+            f"<article><h2>{e['von_s']:.3f} bis {e['bis_s']:.3f} s · {e['grund']}</h2>"
+        )
+        for k, t in zip(("vorher", "nachher"), e["paar_s"]):
+            s.append(
+                f'<figure><img alt="Bild bei {t:.3f} Sekunden" src="data:image/jpeg;base64,{fotos[e[k]]}"><figcaption>{t:.3f} s · Bild {e[k]}</figcaption></figure>'
+            )
+        s.append("</article>")
+    return "".join(s) + "</main></html>"
+
+
+def eingaben(plan, weg):
+    def zahl(x):
+        return type(x) in (float, int) and math.isfinite(x)
+
+    if plan is not None:
+        if not isinstance(plan, dict) or not all(
+            isinstance(v, list) for v in plan.values()
+        ):
+            raise ValueError("Zeitplan als Objekt mit Listen angeben")
+        if any(not zahl(x) or x < 0 for x in plan.get("schnitte", [])):
+            raise ValueError("Schnittzeit ungültig")
+        for a, b in plan.get("ausblenden", []):
+            if not zahl(a) or not zahl(b) or not 0 <= a < b:
+                raise ValueError("Zeitfenster ungültig")
+    if weg is None:
+        return
+    if not isinstance(weg, list) or not weg:
+        raise ValueError("Kameraweg als nichtleere Liste angeben")
+    shots = 0
+    for i, b in enumerate(weg):
+        if not isinstance(b, dict):
+            raise ValueError(f"Kamerabild {i} ist kein Objekt")
+        for keys in (
+            ("neigung_deg", "neigung", "tilt_deg"),
+            ("brennweite_mm", "brennweite", "focal_length_mm"),
+        ):
+            werte = [b[k] for k in keys if k in b]
+            if len(werte) != 1 or not zahl(werte[0]):
+                raise ValueError(f"Kamerabild {i} braucht einen Wert für {keys[0]}")
+        for k in ("nah_anteil", "verdeckt_anteil", "himmel_anteil", "wandabstand_m"):
+            if k in b and (
+                not zahl(b[k]) or b[k] < 0 or (k.endswith("_anteil") and b[k] > 1)
+            ):
+                raise ValueError(f"Kamerabild {i} hat einen ungültigen Wert für {k}")
+        ids = [b[k] for k in ("einstellung", "shot") if k in b]
+        if ids:
+            if len(ids) > 1 or type(ids[0]) not in (str, int):
+                raise ValueError(f"Einstellung bei Kamerabild {i} prüfen")
+            shots += 1
+    if shots and shots != len(weg):
+        raise ValueError("Einstellung bei allen Kamerabildern angeben")
+
+
+def pruefen(path, ziel, plan=None, weg=None):
+    eingaben(plan, weg)
+    ts, fps, sz = info(path)
+    if ts[-1] > 180.05:
+        raise ValueError("Mehr als drei Minuten")
+    result = analyse(frames(path, sz), ts, fps, plan, weg)
+    result["messformat"] = list(sz)
+    result["vergleich"] = vergleichswerte(result["maxima"])
+    result["zeitplan"] = plan
+    j = json.dumps(result, ensure_ascii=False, allow_nan=False, indent=2)
+    html = seite(path, sz, result)
+    ziel = Path(ziel)
+    ziel.mkdir(parents=True, exist_ok=True)
+    for name in ("pruefung.json", "pruefung.html"):
+        if (ziel / name).exists() or (ziel / name).is_symlink():
+            raise ValueError("Ausgabe existiert bereits")
+    for name, inhalt in [("pruefung.json", j), ("pruefung.html", html)]:
+        with (ziel / name).open("x", encoding="utf-8") as f:
+            f.write(inhalt)
+    return result
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("film", type=Path)
+    parser.add_argument("ziel", type=Path)
+    parser.add_argument(
+        "--zeitplan", type=Path, help="JSON mit ausblenden und schnitte in Sekunden"
+    )
+    parser.add_argument(
+        "--kamera", type=Path, help="Teil 50, Liste mit 60 Einträgen je Sekunde"
+    )
+    args = parser.parse_args()
+
+    def laden(p):
+        return json.loads(p.read_text(encoding="utf-8")) if p else None
+
+    try:
+        ergebnis = pruefen(
+            args.film, args.ziel, laden(args.zeitplan), laden(args.kamera)
+        )
+    except (
+        ValueError,
+        TypeError,
+        KeyError,
+        IndexError,
+        StopIteration,
+        ArithmeticError,
+        OSError,
+        cv.error,
+        subprocess.CalledProcessError,
+    ) as exc:
+        parser.error(f"Film, Bildzeiten und Eingabedateien prüfen. {exc}")
+    print(len(ergebnis["funde"]), "Hinweise in", args.ziel)
