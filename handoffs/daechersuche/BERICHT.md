@@ -1,10 +1,12 @@
 # Dächer finden · Teil 49
 
-Zwischenstand am 2. Januar 2027, zuletzt Türkei. [Quellen und Messungen](FUNDE.json). Gegenprüfung durch Claude offen.
+Zwischenstand am 2. Januar 2027, zuletzt Indien. [Quellen und Messungen](FUNDE.json). Gegenprüfung durch Claude offen.
 
 - **Italien** · Ferrara liefert Dachpolygone, Neigung, Richtung, Materialcodes sowie Gelände und Oberfläche. Im kleinen Laserausschnitt sind 58 geneigte, annähernd ebene Teilflächen über Gebäuden belegt. Mailand liefert nur einen Hinweis auf geeignete Neigung.
 
 - **Türkei** · Konya bietet 1.952 Flugfotos und zehn Passpunktdateien. Die Verzeichnisse sind gezählt. Eine Zugangsprüfung verhinderte die Bildprobe. Die 70-Provinzen-Karte von Ember hat SA und erfasst nur einen Teil der Dächer.
+
+- **Indien** · Der Zensus unterscheidet Dachmaterial für 640 Distrikte. Nutzungsrechte sind offen. Im Hochwassermodell von Bhavanipuram liegen zwei Dächer rund 6 und 11 Rasterhöhen über der Straße. In Singhnagar gibt es ein offenes Farbbild.
 
 ## Übergabe aus Git
 

@@ -243,6 +243,67 @@
       "kontrolle": "konya.py"
     },
     {
+      "id": "IN-01",
+      "teil": "A",
+      "land": "Indien",
+      "anteil_reisetage_prozent": 2,
+      "titel": "Hampi Snanagraha 3D Scan from drone",
+      "ort": "Hampi, Karnataka, historisches Bad mit quadratischem Innenhof",
+      "bbox": null,
+      "flaeche_km2": null,
+      "jahr": "2019 veröffentlicht",
+      "aufloesung": "104.709 Dreiecke und 89.938 Eckpunkte laut Modell-API",
+      "format": "3D-Netz auf Sketchfab",
+      "groesse": null,
+      "urheber": "Perspectiv (@nagaraj.bhat)",
+      "url": "https://api.sketchfab.com/v3/models/3988c56c6d384de8b45727866e2e2124",
+      "lizenz_url": "https://api.sketchfab.com/v3/models/3988c56c6d384de8b45727866e2e2124",
+      "lizenz_original": "Author must be credited. Commercial use is allowed.",
+      "rechte": "offen",
+      "konto": "Vorschau nein, Modellabruf über Sketchfab mit Anmeldung einplanen",
+      "bitte": "Urheber, Quelle, Lizenzlink, Änderungen angeben. Objektrechte prüfen.",
+      "probe": "nicht geprüft",
+      "nutzen": "Das Drohnennetz kann die ringförmige Deckung und den offenen Hof des Bads getrennt liefern.",
+      "grenze": "Kein verifizierter Maßstab oder geographischer Rahmen. Der Begleitlink zu einer Karte ist kein Nachweis einer von Google abgeleiteten Geometrie, die Herkunft vor Einbau bestätigen. Vor Produktnutzung die indischen Geodatenregeln prüfen (DST, §8 vii–ix). Aus der Pixelgröße folgt keine absolute Lagegenauigkeit.",
+      "lizenz": "CC BY 4.0",
+      "sichtung": "Nur Modellvorschau (403.730 B) gesehen. Der Dachring lässt den Hof frei. Kein messbarer 3D-Download geprüft.",
+      "vorschau": "https://media.sketchfab.com/models/3988c56c6d384de8b45727866e2e2124/thumbnails/85aa13f6df804d478852f2e55962c617/039729a06bc446e3bc9852e5baa5e5d8.jpeg",
+      "geodatenrecht": "https://dst.gov.in/sites/default/files/Final%20Approved%20Guidelines%20on%20Geospatial%20Data.pdf#page=4"
+    },
+    {
+      "id": "IN-02",
+      "teil": "B1",
+      "land": "Indien",
+      "anteil_reisetage_prozent": 2,
+      "titel": "vja-floods-2024-singhnagar-sample",
+      "ort": "Singhnagar, Vijayawada, Andhra Pradesh",
+      "bbox": [
+        80.632724,
+        16.532243,
+        80.634359,
+        16.535791
+      ],
+      "flaeche_km2": 0.06876,
+      "jahr": "2024-09-03",
+      "aufloesung": "0,05243 m/Pixel in EPSG:3857, am Boden ca. 0,0502 m nach Breitengradkorrektur",
+      "format": "GeoTIFF RGB 3472 × 7859, 8 Bit",
+      "groesse": "3.618.907 B",
+      "urheber": "Vayukah Drones, Open Imagery Network contributors",
+      "url": "https://api.openaerialmap.org/meta/66de6a50cd0baa0001b61fe3",
+      "lizenz_url": "https://openaerialmap.org/about/",
+      "lizenz_original": "All imagery contained in OIN is licensed CC-BY 4.0, with attribution as contributors of Open Imagery Network.",
+      "rechte": "offen",
+      "konto": "nein",
+      "bitte": "Quelle, OIN contributors, Lizenzlink und Änderungen nennen. Geodatenrecht gesondert klären.",
+      "probe": "RGB-Datei geladen. 16.368.474 gültige Pixel. Helle Dachterrassen und blaue Deckungen über Hochwasser erkennbar. Blaues Dach im Fenster (1900,4350), 50 × 50 Pixel, RGB-Mittel 67,43 / 158,85 / 202,41.",
+      "nutzen": "Dachfarbe und sichtbare Dachkanten anhand der scharfen RGB-Ansicht erfassen.",
+      "grenze": "Keine Z-Werte. Das braune Hochwasser nicht als normalen Straßenbelag lernen. Vor Produktnutzung die indischen Geodatenregeln prüfen (DST, §8 vii–ix). Aus der Pixelgröße folgt keine absolute Lagegenauigkeit.",
+      "flaechenbezug": "Rechteck näherungsweise aus Δλ × Δφ × 111,195² × cos(Mittelbreite), inklusive Leerflächen",
+      "messung": "indien.py singhnagar vja.tif",
+      "datei": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/66de6873cd0baa0001b61fe1/0/66de6873cd0baa0001b61fe2.tif",
+      "geodatenrecht": "https://dst.gov.in/sites/default/files/Final%20Approved%20Guidelines%20on%20Geospatial%20Data.pdf#page=4"
+    },
+    {
       "id": "IT-07",
       "teil": "A",
       "land": "Italien",
@@ -339,6 +400,163 @@
       "nutzen": "In den Vorherbildern Dachfarben und Firstlinien vergleichen, nachträglich erfasste Schäden aussparen.",
       "grenze": "Keine kommerzielle Freigabe des gesamten Bildbestands belegt. Schadensmasken zeigen keine Dachneigung.",
       "beleg": "https://github.com/cscrs/kate-cd"
+    },
+    {
+      "id": "IN-03",
+      "teil": "A",
+      "land": "Indien",
+      "anteil_reisetage_prozent": 2,
+      "titel": "Houselisting Primary Census Abstract 2011 · hlpca-full.csv",
+      "ort": "Indien, 640 Distrikte des Zensus 2011",
+      "bbox": null,
+      "flaeche_km2": null,
+      "jahr": 2011,
+      "aufloesung": "Distrikt, jeweils Total sowie Urban und Rural, soweit vorhanden",
+      "format": "CSV",
+      "groesse": "1.327.458 B",
+      "urheber": "Office of the Registrar General & Census Commissioner, India (ORGI), Aufbereitung ganeshv/pigshell",
+      "url": "https://github.com/pigshell/india-census-2011/blob/master/hlpca-full.csv",
+      "lizenz_url": "https://github.com/pigshell/india-census-2011/blob/master/LICENSE",
+      "lizenz_original": "The MIT License (MIT)",
+      "rechte": "fragen",
+      "konto": "nein",
+      "bitte": "ORGI Data Dissemination Unit um Bestätigung für kommerzielle Ableitungen aus aggregierten Anteilen bitten.",
+      "probe": "Ganze CSV gemessen. 1.908 eindeutige Zeilen, davon 640 Total, 637 Urban und 631 Rural. Neun Materialanteile (Spalten 23 bis 31) summieren sich je Zeile auf 99,8 bis 100,3 %. North Goa, Ziegel hand- und maschinengemacht, Rural 73,6 %, Urban 48,1 % (Zeilen 1746/1748). Jaipur, Beton, Rural 16,6 %, Urban 57,4 % (325/327).",
+      "nutzen": "Für ungemessene Häuser Materialanteile nach Distrikt und Stadt/Land wählen, dabei Rundungen normalisieren und nur bei fehlender Teilgruppe auf Total zurückfallen.",
+      "grenze": "Haushalte sind keine Gebäude. Keine Dachneigung aus Beton ableiten. Codes und Grenzen von 2011 verwenden. Auf data.gov.in keine eindeutige Lizenzzuordnung zu dieser Tabelle belegt.",
+      "lizenz_grenze": "MIT nennt Software und Dokumentation. Keine gesicherte Weiterlizenzierung der amtlichen Rohdaten. Der IHSN-Katalog verlangt Quellenangabe.",
+      "katalog": "https://catalog.ihsn.org/catalog/4161",
+      "spalten": "https://github.com/pigshell/india-census-2011/blob/master/hlpca-colnames.csv",
+      "messung": "indien.py zensus hlpca-full.csv",
+      "git_blob": "0181d8380f8c4b1b368869ba7d8feeba69455b50"
+    },
+    {
+      "id": "IN-04",
+      "teil": "A",
+      "land": "Indien",
+      "anteil_reisetage_prozent": 2,
+      "titel": "APSDMA Flood Survey · Bhavanipuram",
+      "ort": "Bhavanipuram, Vijayawada, Andhra Pradesh",
+      "bbox": [
+        80.580229946236,
+        16.5144302929588,
+        80.612494434406,
+        16.5533974044148
+      ],
+      "flaeche_km2": 14.902,
+      "jahr": "3.–11. September 2024",
+      "aufloesung": "Aus Rasterrahmen und Pixelzahl ca. 3,15 cm RGB und 12,6 cm DEM",
+      "format": "COG, EPSG:4326, RGB+Alpha 109455 × 137046 und Float32 29858 × 38280",
+      "groesse": "1,08 GB RGB und 2,0 GB DEM",
+      "urheber": "Samrath Research Network, studentische Teams für APSDMA",
+      "url": "https://tiles.samrath-research.net/",
+      "lizenz_url": "https://tiles.samrath-research.net/",
+      "lizenz_original": "All data open access",
+      "rechte": "fragen",
+      "konto": "nein",
+      "bitte": "Bei Samrath und APSDMA kommerzielle Ableitung, Maßeinheit und Weitergabe klären.",
+      "probe": "Zwei deckungsgleiche 640 × 640 Ausschnitte. Im Luftbild rotes Dach (285,165), Straße (290,65). 17 × 17 Mediane des DEM 28,139 und 22,120. Weitere Dächer (150,410) und (310,476) bei 32,638 und 28,436, Straßenbereich (300,371) bei 21,968. Das als DEM bezeichnete Raster enthält Gebäude.",
+      "nutzen": "RGB-Umrisse über das Höhenraster legen und getrennte Ebenen an Brüstungen und Aufbauten anpassen.",
+      "grenze": "Die Unterschiede von rund 6 bis 11 Rastereinheiten sind kein geprüfter Höhenbezug. Hochwasser und Bäume beeinflussen das Umfeld. Open Access allein genügt nicht. Vor Produktnutzung die indischen Geodatenregeln prüfen (DST, §8 vii–ix). Aus der Pixelgröße folgt keine absolute Lagegenauigkeit.",
+      "flaechenbezug": "Rahmen des Orthofotos aus Δλ × Δφ × 111,195² × cos(Mittelbreite), teils ohne Daten. DEM-Rahmen größer.",
+      "messung": "indien.py bhavanipuram bhava_dem.tif",
+      "proben": [
+        "https://tiles.samrath-research.net/cog/bbox/80.5960,16.5366,80.5968,16.5374/640x640.tif?url=D:%5CBigKahuna%5Ctiles%5Capsdma%5Cbhavanipuram_dem.tif",
+        "https://tiles.samrath-research.net/cog/bbox/80.5960,16.5366,80.5968,16.5374/640x640.png?url=D:%5CBigKahuna%5Ctiles%5Cbhavanipuram_ortho.tif"
+      ],
+      "metadaten": [
+        "https://tiles.samrath-research.net/cog/info?url=D:%5CBigKahuna%5Ctiles%5Capsdma%5Cbhavanipuram_dem.tif",
+        "https://tiles.samrath-research.net/cog/info?url=D:%5CBigKahuna%5Ctiles%5Cbhavanipuram_ortho.tif"
+      ],
+      "geodatenrecht": "https://dst.gov.in/sites/default/files/Final%20Approved%20Guidelines%20on%20Geospatial%20Data.pdf#page=4"
+    },
+    {
+      "id": "IN-05",
+      "teil": "A",
+      "land": "Indien",
+      "anteil_reisetage_prozent": 2,
+      "titel": "UAVPal · 07_09",
+      "ort": "Bhopal, Madhya Pradesh",
+      "bbox": [
+        77.41283182,
+        23.24756307,
+        77.42268886,
+        23.25667101
+      ],
+      "flaeche_km2": 0.985324,
+      "jahr": "Februar 2023",
+      "aufloesung": "Probenraster 0,0217126 m je Pixel RGB, DSM und Klassenmaske. DSM ursprünglich 8,5 cm laut Aufsatz.",
+      "format": "GeoTIFF und GPKG",
+      "groesse": "4.134.910.264 B Summe der 1.614 Dateien laut DANS. Probe DSM 660.001 B, Maske 11.643 B, RGB 7.324.535 B.",
+      "urheber": "A. Maiti, Faculty ITC, University of Twente",
+      "url": "https://phys-techsciences.datastations.nl/dataset.xhtml?persistentId=doi:10.17026/DANS-Z55-6GT4",
+      "lizenz_url": "https://phys-techsciences.datastations.nl/api/access/datafile/121828",
+      "lizenz_original": "Attribution-NonCommercial-ShareAlike 4.0 International",
+      "rechte": "ausgeschlossen",
+      "konto": "nein",
+      "bitte": "Für kommerzielle Bearbeitung Sonderlizenz der Faculty ITC, University of Twente, erforderlich.",
+      "probe": "RGB, DSM und Maske 07_09 geladen. 2.923.559 Pixel Klasse 4. Auf der gestreiften Dachfläche links unten verläuft das Höhenprofil bei x=400 über y=1700,1860,1980 mit Medianen 514,170 / 515,019 / 514,679 (17 × 17 Pixel). Deutlicher Anstieg mit Abfall innerhalb der Dachmaske.",
+      "nutzen": "Anhand der Hausmaske und des Höhenprofils Dachflächen trennen, dann Kanten gegen das Orthofoto prüfen.",
+      "grenze": "Höhenschwankung bestätigt, keine gesicherte Firstlinie. Nicht zum Training oder Einbau freigeben. Vor Produktnutzung die indischen Geodatenregeln prüfen (DST, §8 vii–ix). Aus der Pixelgröße folgt keine absolute Lagegenauigkeit.",
+      "flaechenbezug": "AOI.gpkg, Ebene Extent (EPSG:32643), mit GDAL gemessen, Rahmen in WGS84. Keine Zusage für vollständige Kachelbelegung.",
+      "messung": "indien.py bhopal 121097.tif 121164.tif",
+      "proben": [
+        "https://phys-techsciences.datastations.nl/api/access/datafile/121097",
+        "https://phys-techsciences.datastations.nl/api/access/datafile/121164",
+        "https://phys-techsciences.datastations.nl/api/access/datafile/121573",
+        "https://phys-techsciences.datastations.nl/api/access/datafile/121820"
+      ],
+      "methodik": "https://ris.utwente.nl/ws/portalfiles/portal/344301044/UAVPal_A_New_Dataset_for_Semantic_Segmentation_in_Complex_Urban_Landscape_With_Efficient_Multiscale_Segmentation.pdf#page=3",
+      "geodatenrecht": "https://dst.gov.in/sites/default/files/Final%20Approved%20Guidelines%20on%20Geospatial%20Data.pdf#page=4"
+    },
+    {
+      "id": "IN-06",
+      "teil": "B1",
+      "land": "Indien",
+      "anteil_reisetage_prozent": 2,
+      "titel": "Manually Annotated High Resolution Satellite Image Dataset of Mumbai for Semantic Segmentation",
+      "ort": "Mumbai, 110 ausgewählte Ausschnitte",
+      "bbox": null,
+      "flaeche_km2": null,
+      "jahr": "15.03.2017, publiziert 2023",
+      "aufloesung": "0,5 m, Pléiades-1A, 110 × 600 × 600 px vor Unterteilung",
+      "format": "RGB-Satellitenbilder und Polygonannotation, 8.910 überlappende Kacheln",
+      "groesse": null,
+      "urheber": "Ayush Dabra und Vaibhav Upadhyay (IISER Bhopal), Bildquelle Airbus",
+      "url": "https://data.mendeley.com/datasets/xj2v49zt26/1",
+      "lizenz_url": "https://data.mendeley.com/datasets/xj2v49zt26/1",
+      "lizenz_original": "CC BY 4.0",
+      "rechte": "fragen",
+      "konto": null,
+      "bitte": "Bei den Autoren und Airbus die Deckung der Originalpixel durch die Lizenz bestätigen lassen.",
+      "probe": "nicht geprüft",
+      "nutzen": "Nach Rechteprüfung Dachfarben und Dichte in den bebauten Flächen lernen.",
+      "grenze": "Keine Dachformen als Zielklassen, keine bestätigte Weiterlizenzierung der Satellitenbilder. Überlappungen bei Test-/Trainingsaufteilung beachten. Vor Produktnutzung die indischen Geodatenregeln prüfen (DST, §8 vii–ix). Aus der Pixelgröße folgt keine absolute Lagegenauigkeit.",
+      "geodatenrecht": "https://dst.gov.in/sites/default/files/Final%20Approved%20Guidelines%20on%20Geospatial%20Data.pdf#page=4"
+    },
+    {
+      "id": "IN-07",
+      "teil": "A",
+      "land": "Indien",
+      "anteil_reisetage_prozent": 2,
+      "titel": "Aam Khas Bagh · Hammam",
+      "ort": "Sirhind, Punjab",
+      "bbox": null,
+      "flaeche_km2": null,
+      "jahr": "2021 publiziert",
+      "aufloesung": "Terrestrischer Laserscan, Leica HDS6000",
+      "format": "Punktwolke",
+      "groesse": "4,8 GB",
+      "urheber": "CyArk mit Archaeological Survey of India und PEGS",
+      "url": "https://openheritage3d.org/project.php?id=7csx-ne47",
+      "lizenz_url": "https://openheritage3d.org/project.php?id=7csx-ne47",
+      "lizenz_original": "CC BY-NC-SA",
+      "rechte": "ausgeschlossen",
+      "konto": "Downloadlink nur per E-Mail",
+      "bitte": "CyArk und Archaeological Survey of India für gesonderte Rechte anfragen.",
+      "probe": "nicht geprüft",
+      "nutzen": "Sichtbare Gewölbe und Dachkonturen können aus dem Scan des Badehauses entstehen.",
+      "grenze": "Fehlende Georeferenz, Dachoberseite möglicherweise abgeschattet. Kein Download angefordert."
     }
   ],
   "anfrageliste": [
@@ -361,6 +579,31 @@
       "id": "TR-05",
       "ansprechstelle": "İTÜ CSCRS, Bildrechte bei Maxar und Airbus prüfen",
       "grund": "Vor Nutzung Rechte der Bildanbieter und des Datensatzteams klären."
+    },
+    {
+      "id": "IN-03",
+      "ansprechstelle": "Office of the Registrar General & Census Commissioner, India (ORGI), Aufbereitung ganeshv/pigshell",
+      "grund": "ORGI Data Dissemination Unit um Bestätigung für kommerzielle Ableitungen aus aggregierten Anteilen bitten."
+    },
+    {
+      "id": "IN-04",
+      "ansprechstelle": "Samrath Research Network, studentische Teams für APSDMA",
+      "grund": "Bei Samrath und APSDMA kommerzielle Ableitung, Maßeinheit und Weitergabe klären."
+    },
+    {
+      "id": "IN-05",
+      "ansprechstelle": "A. Maiti, Faculty ITC, University of Twente",
+      "grund": "Für kommerzielle Bearbeitung Sonderlizenz der Faculty ITC, University of Twente, erforderlich."
+    },
+    {
+      "id": "IN-06",
+      "ansprechstelle": "Ayush Dabra und Vaibhav Upadhyay (IISER Bhopal), Bildquelle Airbus",
+      "grund": "Bei den Autoren und Airbus die Deckung der Originalpixel durch die Lizenz bestätigen lassen."
+    },
+    {
+      "id": "IN-07",
+      "ansprechstelle": "CyArk mit Archaeological Survey of India und PEGS",
+      "grund": "CyArk und Archaeological Survey of India für gesonderte Rechte anfragen."
     }
   ],
   "gesucht": [
@@ -378,6 +621,15 @@
         "Türkei · Istanbul, Ankara, İzmir/Bergama, Konya, Antalya, TKGM und İBB-Solarkarte. Keine frei lizenzierte, herunterladbare städtische Dachgeometrie belegt. Nationales Projekt als Rückfrage an TKGM, Grundlage sind Luftbilder. https://tkgm.gov.tr/projeler/gelecek-odakli-projeler/3boyutlu-tasinmaz-yonetim-bilgi-sistemi",
         "Türkei · Erdbebenflüge 2023, Ephesos, Pergamon, Çatalhöyük auf Zenodo, Mendeley, Figshare, Dataverse, PANGAEA, Dryad, OSF, Open Heritage 3D und GitHub gesucht. UAVs-TEBDE mischt Stock und YouTube mit eigenen Flügen. 70.514 IFC-Modelle landesweit sind regelbasiert. https://data.mendeley.com/datasets/5m349hfvkb/2 und https://huggingface.co/datasets/mvdelibas/tr-onemli-yapilar-bim",
         "Türkei · Umbra sowie optisches Stereo geprüft. Airbus zeigt für Istanbul 50-cm-Bilddaten, auf der Dateiseite kein offenes Stereopaar belegt. https://space-solutions.airbus.com/imagery/sample-imagery/pleiades-primary-istanbul-turkey/"
+      ]
+    },
+    {
+      "gebiet": "Indien",
+      "ergebnis_oder_luecke": [
+        "Indien · Hindi und Englisch zu Zensus H-03 A, HL-02 A, H-04 und स्वामित्व. censusindia.gov.in sowie censusindia.mha.gov.in lieferten 503. data.gov.in (u. a. pucca/kutcha, Bodenmaterial und Wohnungszensus), OpenCity und SHRUG lieferten keine sichere kommerzielle Freigabe für diese neun Dachspalten.",
+        "Indien · Delhi, Jaipur, Pune, Kochi, NAKSHA, SVAMITVA und Solar. Das Solarprojekt SohaKhare/solar-pune-dataset enthält keine gemessenen Dachflächen. Kein frei wiederverwendbarer stadtweiter Scan bestätigt.",
+        "Indien · Umbra, Capella, freie Stereopaare, Naturgefahren, Zenodo, Mendeley, Figshare, Wikimedia, Hampi. Keine verifizierte flächendeckende Quelle für Dachneigungen. Der Samrath-Eintrag p5p6_dsm.tif meldet drei RGB-Bytebänder, die Vorschau ist eingefärbt. Nicht als metrisches Höhenmodell verwenden.",
+        "Indien · Der Samrath-Ausschnitt Singhnagar [80.6328,16.5346,80.6336,16.5354] enthält nur NoData (-32767). Er darf die räumlich überlappende OAM-Probe nicht mit Höhen ergänzen."
       ]
     }
   ]
