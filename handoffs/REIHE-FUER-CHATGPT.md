@@ -43,3 +43,5 @@ Fuchs, 31.12., 07:48: „Aber maximal 5 aufgsben noch“, 08:51: „Ich gebe wei
 | **47** | [Der Drohnen-Test: Hält man unsere Landschaft für echt?](claude-20270102-AUFGABE-47-FUER-CHATGPT.md) | `handoffs/drohnentest/` | nein |
 | **48** | [Der Plan für die Zeit nach dem 8. Januar](claude-20270102-AUFGABE-48-FUER-CHATGPT.md) | `handoffs/plan-nach-0801/` | nein |
 | **49** | [Dächer finden, wo es angeblich keine gibt, und die übrigen Zutaten](claude-20270102-AUFGABE-49-FUER-CHATGPT.md) | `handoffs/daechersuche/` | nein |
+| **50** | [Die Kamera wie in den besten Drohnenfilmen](claude-20270102-AUFGABE-50-FUER-CHATGPT.md) | `handoffs/filmkamera/` | nein |
+| **51** | [Freie Fotos für eine echte Reise durch die Toskana](claude-20270102-AUFGABE-51-FUER-CHATGPT.md) | `handoffs/reise-toskana/` | nein |
