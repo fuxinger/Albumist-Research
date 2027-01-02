@@ -5,7 +5,8 @@
     "R1": "Auftrag. Stand zum Wechsel ist eine Prognose. Tage sind keine Reisen. 7500 und 9800 nicht verbinden. Die Ränge und die Zahl aller Gegenden sind getrennte Szenarien.",
     "A1_A2": "Komprimierte Summengrenze mit höchsten relevanten Versionen. Zehn IDs je Einreichung. CloudKit separat ohne zugesagte Startquote.",
     "I1": "15 s Filmstart als harte Grenze übernommen. Maximal sechs Landungen. Die App muss unabhängig von Zusatzdetails weiterlaufen.",
-    "P1": "Preisvergleich Cloudflare R2 Standard bei Neuabschluss, voller Monat, leeres Freikontingent verfügbar, ohne Steuern und Anfragen. Kein Auftrag."
+    "P1": "Preisvergleich Cloudflare R2 Standard bei Neuabschluss, voller Monat, leeres Freikontingent verfügbar, ohne Steuern und Anfragen. Kein Auftrag.",
+    "hilfe": "Im Planordner zuerst python3 rechnung.py --test, dann python3 rechnung.py --kurz. Vollständige Rechnung mit Belegzählung über python3 rechnung.py --bestand ../drohnentest/fotos.json. Der alte Pilot und die Wege E und F bleiben als Vergleich erhalten."
   },
   "vorlage_R1": {
     "gegenden": 9800,
@@ -85,7 +86,7 @@
       "Drei Sekunden Startreserve sind für Prüfen, Entpacken, Foto und erste Bilder angesetzt. Leerer Vorrat bedeutet keine optionalen Details nach vollständiger Installation. Bei bereits enthaltenen Paketen fallen deren Bytes nur bei Installation an. Warmer Vorrat bedeutet alle benötigten Inhalte lokal spielbereit. Bedingung ist stets ein in der Grundfassung spielbarer Film.",
       "15 Minuten als ehrgeiziges Arbeitsbudget je Reise am Strom. 10 Sekunden je fortsetzbarem Teil sind ein Entwurfswert. Keine Zeitgarantie durch iOS. Vierkernzeit ist ein Vergleich, keine Gerätemessung.",
       "Grundwelt einschließlich Ortsindex als Budget außerhalb der Pakete. 0,2 MB je Gegend als optimistischer Versuch für die Fernsicht. Keine bewiesene Kompression und keine nahe Ansicht. 1000 Geräte dienen allein als Lastbeispiel.",
-      "Der Pilot bildet ein Paket des ersten Stands ab. Ein falscher Halt, eine Reiseinformation im Netz oder eine Wartepause nach Start reicht zum Abbruch.",
+      "Nur zum Nachrechnen des alten Piloten E. Die neue Probe G prüft Qualität, Datenschutz, Auslieferung und Gerät getrennt. 265 MB sind kein Freigabewert.",
       "Entwurfsraster für die Fernsicht. Zwei Byte Höhe, ein Byte Flächenklasse je Zelle. Beispielbreite aus R1 für Mitteleuropa. Index, Rand, Straßen und Verpackung sind zu messen. Der Rest je Gegend ist kein zugesicherter Speicher."
     ],
     "raster_seite": 256,
@@ -124,7 +125,106 @@
     "B": "Apple, nur Zutaten. Auf dem Gerät rechnen.",
     "C": "CloudKit, kompletter Bestand nach R1, direkt je Halt. Ohne gesicherte Quote kein Einsatz.",
     "D": "Apple, fertige Orte und danach Zutaten. Fertig zuerst, lokal nachbereiten.",
-    "E": "Vorschlag. Grundwelt im Programm und identische fertige Pakete bei der Installation, alle ohne Reisebezug.",
-    "F": "Forschungsziel. Kleine Rezepte statt ganzer Zutaten für dieselbe Fernsicht auf allen Geräten. Kein Anspruch auf volle Güte."
+    "E": "Alter Vergleich. 50 beliebte Orte reichen für die Weltvorgabe nicht.",
+    "F": "Nur Vergleich für Fernsicht. Erfüllt die Vorgabe zur Schärfe nicht.",
+    "G": "Empfehlung. Identische Daten für alle und Bildaufbau lokal. Größen sind Versuchsbudgets. Reale Abdeckung, Güte, Speicher und Zeit erst messen."
+  },
+  "master": {
+    "lesehilfe": [
+      "Vorschläge im Folgeauftrag ohne Terminvorgabe. G ist ein Suchraum, keine Zielvorgabe für mehr Speicher als nötig. App-Code, Originalfotos, Entpacken, Betriebssystem und Zwischenspeicher jeweils zusätzlich. Installation = Grundwelt + Apple-Pakete. Zwei identische Stände nur Lastbeispiel, echte Spitze messen. Die gemeinsame Bibliothek steckt bereits in den Paketen. Übertragung in dezimalen Einheiten. Keine Qualitätsquote aus Volumen.",
+      "Lokaler Rest je Gegend ist eine optimistische Obergrenze im Mittel. Erst den Bedarf der Gebiete außerhalb des R1-Bestands abziehen, dann teilen. Szenario mit einem Drittel Ersparnis aus I12 setzt nur zum Vergleich die Zutaten als Basis an. Maßgeblich ist ein echter Wettbewerb mit dem besten fertigen Verfahren bei gleicher Güte.",
+      "Ein Block besteht beispielhaft aus 24 fertigen Halten. Rechenzeit als vierkerniges Äquivalent R1. Unbekannte Zusatzzeiten und Ausgabedateien getrennt nachmessen. Reihenfolge seriell gerechnet. Keine zugesicherte Parallelität oder Laufzeit. 10 h und 16 GB sind interne Ziele innerhalb K2/K8.",
+      "P2–5. Privates B2, ein 30-Tage-Beispiel, keine sonstigen Nutzer, freie Belegung verfügbar, ruhende Kopie, keine Klasse D, Versionsreste oder Steuern. Beim späten Lesen nur Übertragung ausgewiesen. Andere Monate nach tatsächlichen Byte-Stunden abrechnen. Keine laufenden Kosten autorisiert.",
+      "S1–8. Beispiel für Wiederaufbau einer kleinen Probe, Paris, Linux. Rechenzeit, Blockspeicher einschließlich System und eine IPv4 je Maschine nur so lange wie angesetzt. Stundentarif, keine Optionen, keine Steuern oder zusätzlichen Datentransfers. Aus ungerundeten Beträgen addieren. Kein Auftrag.",
+      "R6/R15. Antworten je Sitzung einschließlich Kontrollfragen, ohne die getrennte Ortserkennung und Vorprüfungen. Kein Gleichsetzen von Antworten und unabhängigen Paaren. R16 sind bloße Nachweise, die Eignung ist offen. Die Lücke betrifft das Szenario mit einem eigenen Test je Ort.",
+      "R17/I13. Acht Gruppen vor Ziehung festlegen, pro unabhängiger Quelle eine neue Reise, keine Wiederverwendung von Motiven, Personen, Orten oder Entwicklungsmaterial. Wenn die Erfolgswahrscheinlichkeit einer Klasse höchstens p beträgt, ist die Chance auf n unabhängige Erfolge höchstens p**n. Fehlerbudget gleich aufteilen und aufsummieren. Fest geplanter einzelner Test, keine wiederholte Auswahl des besten Laufs. Bei Nachbesserung neue Stichprobe und neues Prüfdesign mit Budget für Mehrfachtests. Ohne belastbare Ziehung nur Fehlersuche, kein Schluss auf die Welt. Die Quote betrifft allein die technische Reiseprüfung. Die empfohlene Schwelle für Filmvorlieben ist eine eigene Entscheidung, kein Konfidenztest.",
+      "Geräteprobe als Vorschlag. Vorab pro Zielgerät und Phase die Startpunkte, Messbedingungen und Wiederholungen festlegen. Zeit vom Tippen auf Film bis zum ersten echten Filmbild mit lokal verfügbaren Fotos, keine Wartegrafik. 95. Perzentil als Wert auf dem aufgerundeten Rang 0,95 × Anzahl. Keine Mittelung über Geräte, Phasen oder Orte. Kalt und warm, wenig Platz, Dauerwiedergabe, Stromsparen und reduzierte Bewegung getrennt prüfen. Beabsichtigten Fotohalt von fehlender Bildausgabe unterscheiden. Falsche Landung, Kollision, fehlender Halt, stiller Ersatzfilm, verratener Ort, unfreiwillige Pause oder unvollständiges Bild sind Fehler. Bei fehlenden iCloud-Originalen separat den Umgang mit dem fehlenden Foto prüfen, nie einen fremden Ort einsetzen.",
+      "Der Filmvergleich misst die Inszenierung. Pro Ortsart unbekannte Reisen zufällig zuweisen und die Reihenfolge ausgleichen. Beide Schnitte unter gleichen Bedingungen auf dem gleichen iPhone. Ist der Handschnitt selbst schwach, neue fachkundige Referenz vor dem Versuch. Bei der Beurteilung zuerst frei erzählen lassen, wo man war, wann die Reise begann und welcher Moment bleibt. Danach erst Wahl, Unsicherheit und erste Störstelle erfassen. Für die Tonprobe gesondert Originalton, lokale Ersatzgeräusche und Stille bei identischem Bild vergleichen. Keine Reise- oder Nutzerdaten hochladen.",
+      "Weltstufen sind Suchpunkte. Dieselben Installationskennungen bei allen Reisen, keine streckenabhängige Entfernung oder Aktualisierung. In jedem Größenversuch dieselben Kamerabahnen, Sonne und Sichtbedingungen mit der aufwendigen Referenz vergleichen. Schrift, Schlagschatten, Licht, Dachlinie und Gebäudekanten auch in Bewegung. Abweichung einzeln auf Geometrie, Material, Kamera, Ton oder Packen zurückführen. Dichte Viertel und seltene Gegenden gesondert zählen. Ohne weltweites Datenverzeichnis, Rechte und Gerätebeleg keine weltweite Freigabe. Ein größerer Datensatz ohne dessen Reisedaten kann keinen Reiseanteil belegen."
+    ],
+    "welt": {
+      "pakete_gb": [
+        12,
+        24,
+        48
+      ],
+      "anzahl_ids": 10,
+      "bibliothek_gb": 2,
+      "ausserhalb_gb": 0,
+      "I12_ersparnis_anteil": [
+        1,
+        3
+      ],
+      "gleichzeitige_staende": 2
+    },
+    "kaggle": {
+      "halte_im_block": 24,
+      "zeitbudget_h": 10,
+      "ausgabebudget_gb": 16,
+      "K2_cpu_h": 12,
+      "K8_ausgabe_gb": 20,
+      "K7_private_gb": 200,
+      "I13_parallel_max": 5
+    },
+    "sicherung": {
+      "P2_tage": 30,
+      "P2_usd_tb": "6.95",
+      "P2_frei_gb": 10,
+      "P2_abruf_faktor": 3,
+      "P2_abruf_usd_gb": "0.01",
+      "belegt_tage_kurz": 1,
+      "vollstaendige_abrufe": 1,
+      "weitere_gb": 0,
+      "perioden": 12
+    },
+    "probe": {
+      "S3_euro_gb_h": "0.000143",
+      "S4_euro_ip_h": "0.005",
+      "cpu": {
+        "S1_euro_h": "0.04777",
+        "stunden": 10,
+        "platte_gb": 100
+      },
+      "gpu": {
+        "S2_euro_h": "0.83",
+        "stunden": 10,
+        "platte_gb": 150
+      }
+    },
+    "abnahme": {
+      "R15_paare": 100,
+      "R15_kontrollen": 24,
+      "R15_personen": 24,
+      "gruppen": [
+        "Altstadt",
+        "Hügelstadt",
+        "Küste mit Bucht",
+        "Insel",
+        "Hochgebirge",
+        "Großstadt mit Türmen",
+        "flaches Land",
+        "einzelnes Bauwerk"
+      ],
+      "erfolg": 0.99,
+      "vertrauen": 0.95,
+      "R18_freie_fotos": 60,
+      "blind_personen": 24,
+      "mindestens_stimmen": 18,
+      "p95_start_s": 2,
+      "takt_hz": 60,
+      "p95_bewegt_ms": 20,
+      "luecke_max_ms": 50,
+      "fehlertoleranz": 0,
+      "filmphasen_R17": [
+        "Anflug",
+        "Ankunft",
+        "Halt",
+        "Abflug",
+        "Überland",
+        "Stadtflug",
+        "Schlussbild"
+      ],
+      "blind_hinweis": "Die Abstimmung mit 18 von 24 je Ortsart ist ein vorgeschlagenes Mindestkriterium. Dies sind andere Urteile und andere Personen als im Standbildtest."
+    }
   }
 }
