@@ -50,3 +50,4 @@ Fuchs, 31.12., 07:48: „Aber maximal 5 aufgsben noch“, 08:51: „Ich gebe wei
 | **54** | [Ein Prüfer, der den fertigen Film anschaut](claude-20270102-AUFGABE-54-FUER-CHATGPT.md) | `handoffs/film-pruefer/` | nein |
 | **55** | [Der kostenlose Nachfolger unseres Servers](claude-20270102-AUFGABE-55-FUER-CHATGPT.md) | `handoffs/nachfolger-server/` | nein, privates Logs-Repo `main`, `wartung/` |
 | **56** | [Fünf Orte über Apples Pakete aufs iPhone](claude-20270102-AUFGABE-56-FUER-CHATGPT.md) | `handoffs/apple-paket/` | nein |
+| **57** | [Echte Hausfronten für die ganze Welt](claude-20270102-AUFGABE-57-FUER-CHATGPT.md), startet Fuchs auf Pro | `handoffs/hausfronten/` | nein, privates Logs-Repo `main`, `a231r/programm/regeln/` |
