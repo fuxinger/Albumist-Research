@@ -1,118 +1,207 @@
 <!doctype html>
-<html lang="de"><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<html lang="de">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; media-src blob:; base-uri 'none'; form-action 'none'">
 <title>Zwei Reisefilme</title>
 <style>
-*{box-sizing:border-box}body{font:1.08rem/1.45 system-ui;background:#101b22;color:#eef6fa;margin:0 auto;padding:1rem;max-width:31rem}
-h1{font-size:1.5rem}button,input,textarea,a{display:block;width:100%;margin:.65rem 0;padding:.75rem;font:inherit;border:0;border-radius:.5rem}
-button,a{background:#b6efda;color:#052928;text-align:center}button:disabled{opacity:.55}
-video{display:block;width:100%;height:64vh;height:64dvh;object-fit:contain;background:#000;pointer-events:none}
-[hidden]{display:none!important}.leise{background:#263a46;color:white}label{display:block}
-input[type=radio]{display:inline;width:auto;transform:scale(1.3);margin:1rem}
+*{box-sizing:border-box}body{margin:auto;max-width:31rem;background:#0e2028;color:#f6faf8;font:1.04rem/1.48 system-ui;padding:1rem}
+h1{font-size:1.48rem;line-height:1.2}small{color:#c3d6d4}button,textarea,progress{width:100%;margin:.45rem 0}
+button,textarea{font:inherit;padding:.78rem;border:0;border-radius:.6rem}button{background:#acebd6;color:#102825;font-weight:600}
+button:disabled{opacity:.55}.leise{background:#213b44;color:white}
+progress,input{accent-color:#52bea6}label{display:block;padding:.65rem 0}input{transform:scale(1.3);margin-right:1rem}
+video{display:block;width:100%;height:58vh;height:58dvh;object-fit:contain;background:#000;pointer-events:none}
+[hidden]{display:none!important}#status{min-height:1.6em;margin:.2rem 0}#text{font-family:monospace;font-size:1rem}
 </style>
 <main>
-<section id="ein"><h1>Vorbereitung</h1>
-<label>X<input id="x" type="file" accept="video/*"></label>
-<label>Y<input id="y" type="file" accept="video/*"></label>
-<label>Los<input id="los" autocomplete="off" maxlength="8" autocapitalize="off"></label>
-<button id="bereit">Beide lokal laden</button><p id="meldung" role="status"></p></section>
-<section id="intro" hidden><h1>Zwei Reisefilme</h1>
-<p>Sie sehen zwei stumme Filme nacheinander. Danach wählen Sie einen. Uns interessiert Ihr eigener Geschmack. Die Teilnahme ist freiwillig.</p>
-<p>Die Wahl, Ihre freiwillige Erklärung, die Abspieldauer und Abbrüche werden lokal unter einer Losnummer erfasst. Keine persönlichen Angaben. Bitte bleiben Sie im Hochformat auf dieser Seite.</p>
-<button id="start">Film 1 starten</button></section>
-<section id="kino" hidden><div id="titel"></div><div id="bild"></div>
-<button id="weiter">Weiter</button></section>
-<section id="frage" hidden><h1>Welchen Film würden Sie lieber noch einmal sehen?</h1>
-<label><input name="wahl" type="radio" value="1">Film 1</label>
-<label><input name="wahl" type="radio" value="2">Film 2</label>
-<label>Warum? <small>Freiwillig, ein Satz ohne persönliche Angaben.</small>
-<textarea id="warum" autocomplete="off" maxlength="280" rows="3"></textarea></label>
-<button id="ab" disabled>Antwort abgeben</button></section>
-<button id="ende" hidden class="leise">Teilnahme abbrechen</button>
-<section id="fertig" hidden><h1 id="dank"></h1><p>Bitte geben Sie das Gerät zurück.</p>
-<a id="datei">Beleg lokal speichern</a><button class="leise" id="kopie">Beleg als Text anzeigen</button>
-<textarea id="text" readonly hidden rows="7"></textarea>
-<button id="neu">Nach Sicherung zum nächsten Los</button></section></main>
+<section id="intro">
+<h1>Zwei Reisefilme</h1>
+<p>Rund sechs Minuten, zwei stumme Filme und eine Wahl. Bitte nur einmal teilnehmen, wenn du volljährig bist und das Team und die Filme nicht kennst.</p>
+<p>Halte dein Telefon hochkant. Lass die Helligkeit gleich. Am besten lädst du im WLAN.</p>
+<small>Freiwillig. Erst nach deiner Wahl teilst du selbst einen Text im bisherigen Chat. Er enthält eine Zufallsnummer, Reihenfolge, Abspielzeiten, Wahl und auf Wunsch einen Satz. Beim Abbruch kannst du einen Beleg ohne Wahl teilen. Die Seite verschickt keine Antworten.</small>
+<button id="laden">Beide Filme laden</button>
+</section>
+<section id="ladenetz" hidden><h1>Filme laden</h1>
+<label>Erste Datei <progress id="px" max="1"></progress><span id="sx"></span></label>
+<label>Zweite Datei <progress id="py" max="1"></progress><span id="sy"></span></label>
+<p id="netz" role="status">Bitte warte, bis beide Filme ganz geladen sind.</p>
+<button id="start" hidden>Film 1 starten</button><button id="nochmal" hidden>Erneut laden</button>
+</section>
+<section id="kino" hidden><strong id="titel"></strong><div id="bild"></div>
+<button id="weiter">Pause</button></section>
+<section id="frage" hidden><h1>Welchen Film würdest du lieber noch einmal sehen?</h1>
+<label><input name="wahl" type="radio" value="1" autocomplete="off">Film 1</label>
+<label><input name="wahl" type="radio" value="2" autocomplete="off">Film 2</label>
+<label>Warum? <small>Freiwillig, ein Satz ohne Namen oder persönliche Angaben.</small>
+<textarea id="warum" maxlength="280" rows="3" autocomplete="off"></textarea></label>
+<button id="ab" disabled>Antwort fertigstellen</button></section>
+<section id="fertig" hidden><h1 id="dank"></h1>
+<p>Schick nur diesen Text in den Chat zurück, aus dem der Link kam. Bitte nicht in eine Gruppe posten.</p>
+<textarea id="text" readonly rows="4" aria-label="Antworttext"></textarea>
+<button id="teilen">Antwort verschicken</button><button class="leise" id="kopie">Text kopieren</button>
+<small>Erneutes Teilen desselben Codes zählt nur einmal.</small></section>
+<p id="status" role="status"></p><button id="ende" class="leise" hidden>Teilnahme abbrechen</button>
+<noscript>Für die Wiedergabe muss JavaScript eingeschaltet sein.</noscript>
+</main>
 <script>
 'use strict';
 const el=id=>document.getElementById(id);
-function zeige(id){
+const modus=location.hash==='#probe'?'P':'T';
+const key='paar-1-'+modus;
+const quer=matchMedia('(orientation: landscape)');
+function info(t){el('status').textContent=t}
+function ansicht(id){
  for(const s of document.querySelectorAll('section'))s.hidden=s.id!==id;
- el('ende').hidden=['ein','fertig'].includes(id);window.scrollTo(0,0);
+ el('ende').hidden=['intro','fertig'].includes(id);
+ info('');window.scrollTo(0,0);
 }
-let filme={},daten=null,nr,v,seit,zeit,beleg,aktiv=false;
-function laden(id){
- const film=document.createElement('video'); film.muted=true;film.playsInline=true;
- film.disablePictureInPicture=true;film.disableRemotePlayback=true;
- film.preload='auto';filme[id]=film;
+function merken(d){try{sessionStorage.setItem(key,JSON.stringify(d))}catch(e){}}
+function auslosen(){
+ let alt;
+ try{alt=JSON.parse(sessionStorage.getItem(key))}catch(e){}
+ if(alt && /^[0-9A-F]{12}$/.test(alt.id) && ['XY','YX'].includes(alt.folge))return alt;
+ const bytes=crypto.getRandomValues(new Uint8Array(7));
+ const id=Array.from(bytes.slice(0,6),n=>n.toString(16).padStart(2,'0')).join('').toUpperCase();
+ const d={id,folge:bytes[6]%2?'YX':'XY'};
+ merken(d);return d;
+}
+function code(d,wahl,zeiten){
+ const dauer=zeiten.map(s=>Math.round(s*10).toString(36).toUpperCase().padStart(3,'0'));
+ const teile=[modus,d.id,d.folge[0]+wahl+((zeiten[0]>0?1:0)+(zeiten[1]>0?2:0)),...dauer];
+ let rest=0;
+ for(const z of teile.join(''))rest=(36*rest+parseInt(z,36))%97;
+ return teile.join('-')+'-'+String(rest).padStart(2,'0');
+}
+let daten,filme={},anfragen=[],aktiv=false,nr=0,v=null,seit=null,zeit=0,zeiten=[0,0],token=0;
+function aufraeumen(){
+ token++;
+ for(const xhr of anfragen)xhr.abort();
+ anfragen=[];
+ for(const film of Object.values(filme)){
+  film.onpause=film.onerror=film.onended=film.onplaying=null;
+  film.pause();URL.revokeObjectURL(film.src);
+ }
+ filme={};v=null;el('bild').replaceChildren();
+}
+function holen(k){
+ const meter=el('p'+k),stand=el('s'+k);
+ meter.removeAttribute('value');stand.textContent='Wartet …';
  return new Promise((ok,fail)=>{
-   const timer=setTimeout(()=>fail(Error('Laden dauert zu lange.')),30000);
-   film.oncanplay=()=>{clearTimeout(timer);ok()};
-   film.onerror=()=>{clearTimeout(timer);fail(Error('Format nicht abspielbar.'))};
-   film.src=URL.createObjectURL(el(id.toLowerCase()).files[0]);
+  const xhr=new XMLHttpRequest();anfragen.push(xhr);
+  xhr.open('GET','film-'+k+'.mp4');xhr.responseType='blob';xhr.timeout=180000;
+  xhr.onprogress=e=>{
+   if(e.lengthComputable && e.total>0){
+    meter.value=e.loaded/e.total;
+    stand.textContent=Math.floor(100*meter.value)+' %';
+   }else stand.textContent=(e.loaded/1e6).toFixed(1)+' MB';
+  };
+  xhr.onerror=xhr.ontimeout=xhr.onabort=()=>fail(Error('Netz'));
+  xhr.onload=()=>{
+   if(xhr.status!==200||!xhr.response?.size)return fail(Error('Datei'));
+   meter.value=1;stand.textContent='Vollständig geladen';
+   const f=document.createElement('video');filme[k.toUpperCase()]=f;
+   f.playsInline=true;f.muted=true;f.preload='auto';f.disablePictureInPicture=true;
+   f.disableRemotePlayback=true;
+   f.onerror=()=>fail(Error('Video'));
+   f.onloadedmetadata=()=>{
+    if(!Number.isFinite(f.duration)||f.duration<1||f.duration>3600||!f.videoWidth)
+     return fail(Error('Format'));
+    ok();
+   };
+   f.src=URL.createObjectURL(xhr.response);
+  };
+  xhr.send();
  });
 }
-el('bereit').onclick=async()=>{
- const los=el('los').value.trim().toLowerCase();
- if(!/^[a-f0-9]{8}$/.test(los)||!el('x').files.length||!el('y').files.length)
-  return el('meldung').textContent='Zwei Dateien und Los prüfen.';
- el('bereit').disabled=true;el('meldung').textContent='Lädt …';
+async function laden(){
+ if(!daten)daten=auslosen();
+ if(daten.beleg){zeigeText();return}
+ aktiv=true;aufraeumen();const lauf=token;ansicht('ladenetz');
+ el('nochmal').hidden=el('start').hidden=true;
+ el('netz').textContent='Beide Filme werden vollständig geladen.';
+ const langsam=setTimeout(()=>{if(token===lauf)el('netz').textContent='Das Netz ist gerade langsam. Du kannst warten oder es später im WLAN versuchen.'},10000);
+ let aus;
  try{
-  for(const f of Object.values(filme))URL.revokeObjectURL(f.src);
-  await Promise.all(['X','Y'].map(laden));
-  daten={los,id:Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-'),
-    folge:parseInt(los,16)%2?'YX':'XY',filme:[],wahl:null,warum:''};
-  nr=0;aktiv=true;zeige('intro');
- }catch(e){el('meldung').textContent=e.message}
- el('bereit').disabled=false;
-};
-function messen(){if(seit!==null){zeit+=(performance.now()-seit)/1000;seit=null}}
-function schluss(wahl,grund){
- if(!aktiv)return;
- aktiv=false;if(v)v.pause();
- daten.wahl=wahl;daten.warum=wahl?el('warum').value:'';daten.grund=grund;
- el('dank').textContent=wahl?'Danke für Ihre Wahl.':'Abbruch erfasst.';
- const zeile=JSON.stringify(daten)+'\n';
- el('text').value=zeile;el('text').hidden=true;
- beleg=URL.createObjectURL(new Blob([zeile],{type:'text/plain'}));
- el('datei').href=beleg;el('datei').download='los-'+daten.id+'.txt';
- zeige('fertig');
+  await Promise.race([Promise.all(['x','y'].map(holen)),
+   new Promise((_,fail)=>{aus=setTimeout(()=>fail(Error('Zeit')),190000)})]);
+  if(lauf!==token)return;
+  el('netz').textContent='Beide Filme sind bereit.';el('start').hidden=false;
+ }catch(e){
+  if(lauf!==token)return;
+  aufraeumen();el('netz').textContent='Die Filme sind noch nicht bereit. Versuch es im WLAN oder öffne den Link im Browser.';
+  el('nochmal').hidden=false;
+ }finally{clearTimeout(langsam);clearTimeout(aus)}
 }
-function spiel(){
- const b=el('weiter');b.disabled=true;b.textContent='Lädt …';
- v.play().catch(()=>{b.disabled=false;b.textContent='Erneut starten'});
+function messen(){if(seit!==null){zeit+=(performance.now()-seit)/1000;seit=null}}
+function zeigeText(){
+ ansicht('fertig');el('text').value=daten.beleg;
+ el('dank').textContent=daten.grund||'Danke für deine Wahl.';
+}
+function fertig(wahl,grund=''){
+ if(!aktiv)return;
+ aktiv=false;aufraeumen();
+ const warum=wahl?el('warum').value.replace(/[\r\n\u2028\u2029]+/g,' '):'';
+ daten.beleg=code(daten,wahl,zeiten)+(warum?' '+warum:'');
+ daten.grund=grund;merken(daten);zeigeText();
+}
+function fehler(){fertig(0,'Wiedergabe unvollständig. Keine Stimme.')}
+function pause(){
+ if(!aktiv||!v||v.ended)return;
+ messen();if(!v.paused)v.pause();el('weiter').disabled=false;el('weiter').textContent='Fortsetzen';
+ info(quer.matches?'Bitte wieder hochkant halten.':'Pausiert. Tippe auf Fortsetzen, wenn du bereit bist.');
+}
+function spielen(){
+ if(document.hidden||quer.matches){pause();return}
+ const f=v;
+ info('');el('weiter').disabled=true;
+ f.play().catch(()=>{if(v===f&&aktiv){pause();info('Tippe auf Fortsetzen, um den Film zu starten.')}});
 }
 function film(){
- zeige('kino');v=filme[daten.folge[nr]];seit=null;zeit=0;
- el('bild').replaceChildren(v);el('titel').textContent='Film '+(nr+1);
- const btn=el('weiter');
- btn.onclick=()=>v.paused?spiel():v.pause();
- v.onplaying=()=>{if(seit===null)seit=performance.now();btn.textContent='Pause';btn.disabled=false};
- v.onwaiting=messen;
- v.onpause=()=>{messen();if(v.ended)return;btn.textContent='Fortsetzen';btn.disabled=false};
- v.onseeking=v.onratechange=v.onerror=()=>schluss(null,'Wiedergabe gestört');
- v.onended=()=>{
-  if(!aktiv)return;
-  messen();
-  const gesehen=v.played.length===1?v.played.end(0)-v.played.start(0):0;
-  if(!Number.isFinite(v.duration)||gesehen<v.duration-.25||zeit<v.duration-.25)
-    return schluss(null,'unvollständig');
-  daten.filme.push({dauer:v.duration,gesehen,zeit,ende:true});
-  if(++nr===2)zeige('frage');
-  else {btn.textContent='Film 2 starten';btn.disabled=false;btn.onclick=film}
+ if(!aktiv||nr>1)return;
+ ansicht('kino');seit=null;zeit=0;
+ const f=v=filme[daten.folge[nr]];
+ el('bild').replaceChildren(f);el('titel').textContent='Film '+(nr+1)+' von 2';
+ const btn=el('weiter');btn.onclick=()=>f.paused?spielen():pause();
+ f.onplaying=()=>{
+  if(f!==v||!aktiv)return;
+  if(document.hidden||quer.matches){pause();return}
+  if(seit===null)seit=performance.now();
+  btn.textContent='Pause';btn.disabled=false;info('');
  };
- spiel();
+ f.onwaiting=messen;
+ f.onpause=()=>{if(f===v&&f.paused&&!f.ended)pause()};
+ f.onseeking=f.onerror=fehler;
+ f.onratechange=()=>{if(f.playbackRate!==1)fehler()};
+ f.onended=()=>{
+  if(!aktiv||f!==v)return;
+  messen();
+  const p=f.played;
+  if(!Number.isFinite(f.duration)||p.length!==1||p.start(0)>.1||
+     p.end(0)<f.duration-.15||zeit<f.duration-.25||f.playbackRate!==1)return fehler();
+  zeiten[nr]=Math.min(zeit,p.end(0)-p.start(0),f.duration);v=null;
+  if(++nr===2)ansicht('frage');
+  else {btn.textContent='Film 2 starten';btn.disabled=false;btn.onclick=film;info('')}
+ };
+ spielen();
 }
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&aktiv&&v&&!v.paused)v.pause()});
-el('start').onclick=film;
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+window.addEventListener('pagehide',pause);window.addEventListener('blur',pause);
+if(quer.addEventListener)quer.addEventListener('change',()=>{if(quer.matches)pause()});
+else quer.addListener(()=>{if(quer.matches)pause()});
+el('laden').onclick=el('nochmal').onclick=laden;el('start').onclick=film;
 document.querySelectorAll('[name=wahl]').forEach(r=>r.onchange=()=>el('ab').disabled=false);
-el('ab').onclick=()=>schluss(Number(document.querySelector('[name=wahl]:checked').value),'');
-el('ende').onclick=()=>schluss(null,'freiwillig');
-el('kopie').onclick=()=>el('text').hidden=false;
-el('neu').onclick=()=>{
- URL.revokeObjectURL(beleg);el('text').value=el('los').value=el('warum').value=el('meldung').textContent='';
- document.querySelectorAll('[name=wahl]').forEach(r=>r.checked=false);
- el('ab').disabled=true;el('bild').replaceChildren();v=daten=null;zeige('ein');
+el('ab').onclick=()=>{if(nr===2)fertig(Number(document.querySelector('[name=wahl]:checked').value))};
+el('ende').onclick=()=>fertig(0,'Abgebrochen. Keine Stimme.');
+async function kopieren(){
+ try{await navigator.clipboard.writeText(daten.beleg);info('Kopiert. Bitte in den bisherigen Chat einfügen.')}
+ catch(e){el('text').select();info('Bitte den markierten Text von Hand kopieren.')}
+}
+el('kopie').onclick=kopieren;
+el('teilen').onclick=async()=>{
+ if(!navigator.share)return kopieren();
+ try{await navigator.share({text:daten.beleg});info('Danke. Du kannst den Tab jetzt schließen.')}
+ catch(e){if(e.name==='AbortError')info('Teilen abgebrochen. Du kannst es erneut versuchen.');else await kopieren()}
 };
+try{daten=JSON.parse(sessionStorage.getItem(key));if(daten?.beleg)zeigeText();else daten=null}catch(e){daten=null}
 </script></html>
