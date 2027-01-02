@@ -1,6 +1,6 @@
 # Dächer finden · Teil 49
 
-Zwischenstand am 2. Januar 2027, zuletzt B1 und B2 · Luftbilder und Hausfronten. [Quellen und Messungen](FUNDE.json). Gegenprüfung durch Claude offen.
+Zwischenstand am 2. Januar 2027, zuletzt B5 · Weitere Bildideen. [Quellen und Messungen](FUNDE.json). Gegenprüfung durch Claude offen.
 
 - **Italien** · Ferrara liefert Dachpolygone, Neigung, Richtung, Materialcodes sowie Gelände und Oberfläche. Im kleinen Laserausschnitt sind 58 geneigte, annähernd ebene Teilflächen über Gebäuden belegt. Mailand liefert nur einen Hinweis auf geeignete Neigung.
 
@@ -49,6 +49,8 @@ Zwischenstand am 2. Januar 2027, zuletzt B1 und B2 · Luftbilder und Hausfronten
 - **Kroatien** · In zwei Zagreber Bezirken sind an 283 Objekten gegenläufige Dachseiten mit gemeinsamem First nachgewiesen. FGDB verwenden. Die geprüfte GeoJSON verliert sämtliche Höhen.
 
 - **B1 und B2 · Luftbilder und Hausfronten** · Die Bildliste bündelt lokale Farbausschnitte für alle acht Länder. Elf Fassadenbilder der fünf Schwerpunktländer wurden kontrolliert. Dänemark bietet größere Serien mit Kameradaten.
+
+- **B5 · Weitere Bildideen** · Schneegrenze, Blattaustrieb, Trübung von Seen, wechselnde Ufer, Wind und Watt.
 
 ## Übergabe aus Git
 
