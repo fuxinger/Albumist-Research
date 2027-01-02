@@ -2811,6 +2811,108 @@
       "publikation": "https://www.sciencedirect.com/science/article/abs/pii/S1047320325002172"
     },
     {
+      "id": "MY-01",
+      "teil": "A",
+      "land": "Malaysia",
+      "anteil_reisetage_prozent": null,
+      "titel": "Masjid Jamek PD",
+      "ort": "Masjid Jamek, Port Dickson",
+      "bbox": [
+        101.804851,
+        2.524853,
+        101.807178,
+        2.527208
+      ],
+      "flaeche_km2": 0.067104,
+      "jahr": 2023,
+      "aufloesung": "0.04999251 m/Pixel (Katalog)",
+      "format": "GeoTIFF, RGB, EPSG:32647",
+      "groesse": "6720805 Bytes",
+      "urheber": "Loh San Wei",
+      "url": "https://api.openaerialmap.org/meta/6551d855404ec5000161c5c6",
+      "lizenz_url": "https://api.openaerialmap.org/meta/6551d855404ec5000161c5c6",
+      "lizenz_original": "CC-BY 4.0",
+      "rechte": "offen",
+      "konto": false,
+      "bitte": "Quelle, Lizenz und Änderungen angeben (contributors of Open Imagery Network).",
+      "probe": "Im Luftbild erkennbar ist Folgendes – weißer Moscheekomplex mit zwei goldfarbenen Kuppeln und angrenzenden Steildächern. GDAL-Messung am Original laut Rastermaske 5170 × 5203, 17 539 509 gültige Pixel, 43 833,9 m².",
+      "nutzen": "Firstverläufe, Formen der Teilflächen und Farben aus der georeferenzierten Draufsicht mit vorhandenen Hausumrissen abgleichen.",
+      "grenze": "Einzelnes Farbraster, Höhe und Neigung bleiben offen.",
+      "flaechenbezug": "Geodätische Fläche des GeoJSON-Rahmens auf WGS84, einschließlich etwaiger Leerstellen.",
+      "datei": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/6551d7af404ec5000161c5c4/0/6551d7af404ec5000161c5c5.tif",
+      "lizenzfeld": "results.properties.license",
+      "rechtehinweis": "https://openaerialmap.org/legal/",
+      "messprogramm": "orthoprobe.py"
+    },
+    {
+      "id": "MY-02",
+      "teil": "A",
+      "land": "Malaysia",
+      "anteil_reisetage_prozent": null,
+      "titel": "Taman TKK-2",
+      "ort": "Taman TKK-2, Port Dickson",
+      "bbox": [
+        101.837803,
+        2.505083,
+        101.840129,
+        2.507619
+      ],
+      "flaeche_km2": 0.072211,
+      "jahr": 2023,
+      "aufloesung": "0.04999297 m/Pixel (Katalog)",
+      "format": "GeoTIFF, RGB, EPSG:32647",
+      "groesse": "7686114 Bytes",
+      "urheber": "Loh San Wei",
+      "url": "https://api.openaerialmap.org/meta/653096bdfb9f050001016603",
+      "lizenz_url": "https://api.openaerialmap.org/meta/653096bdfb9f050001016603",
+      "lizenz_original": "CC-BY 4.0",
+      "rechte": "offen",
+      "konto": false,
+      "bitte": "Quelle, Lizenz und Änderungen angeben (contributors of Open Imagery Network).",
+      "probe": "Im Luftbild erkennbar ist Folgendes – mehrere parallele Gebäudezeilen mit wiederkehrenden Dachflächen. GDAL-Messung am Original laut Rastermaske 5166 × 5604, 22 535 653 gültige Pixel, 56 322,7 m².",
+      "nutzen": "Firstverläufe, Formen der Teilflächen und Farben aus der georeferenzierten Draufsicht mit vorhandenen Hausumrissen abgleichen.",
+      "grenze": "Einzelnes Farbraster, Höhe und Neigung bleiben offen.",
+      "flaechenbezug": "Geodätische Fläche des GeoJSON-Rahmens auf WGS84, einschließlich etwaiger Leerstellen.",
+      "datei": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/65309639fb9f050001016600/1/65309639fb9f050001016602.tif",
+      "lizenzfeld": "results.properties.license",
+      "rechtehinweis": "https://openaerialmap.org/legal/",
+      "messprogramm": "orthoprobe.py"
+    },
+    {
+      "id": "MY-03",
+      "teil": "A",
+      "land": "Malaysia",
+      "anteil_reisetage_prozent": null,
+      "titel": "PD Waterfront-1",
+      "ort": "PD Waterfront, Port Dickson",
+      "bbox": [
+        101.798832,
+        2.519983,
+        101.803422,
+        2.522403
+      ],
+      "flaeche_km2": 0.135886,
+      "jahr": 2023,
+      "aufloesung": "0.04999816 m/Pixel (Katalog)",
+      "format": "GeoTIFF, RGB, EPSG:32647",
+      "groesse": "9204600 Bytes",
+      "urheber": "Loh San Wei",
+      "url": "https://api.openaerialmap.org/meta/652eaa2efb9f05000101659b",
+      "lizenz_url": "https://api.openaerialmap.org/meta/652eaa2efb9f05000101659b",
+      "lizenz_original": "CC-BY 4.0",
+      "rechte": "offen",
+      "konto": false,
+      "bitte": "Quelle, Lizenz und Änderungen angeben (contributors of Open Imagery Network).",
+      "probe": "Im Luftbild erkennbar ist Folgendes – lange, stellenweise abknickende Dachzeile unmittelbar am Wasser. GDAL-Messung am Original laut Rastermaske 10 206 × 5335, 39 626 771 gültige Pixel, 99 057,5 m².",
+      "nutzen": "Firstverläufe, Formen der Teilflächen und Farben aus der georeferenzierten Draufsicht mit vorhandenen Hausumrissen abgleichen.",
+      "grenze": "Einzelnes Farbraster, Höhe und Neigung bleiben offen.",
+      "flaechenbezug": "Geodätische Fläche des GeoJSON-Rahmens auf WGS84, einschließlich etwaiger Leerstellen.",
+      "datei": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/652eaa0dfb9f050001016599/0/652eaa0dfb9f05000101659a.tif",
+      "lizenzfeld": "results.properties.license",
+      "rechtehinweis": "https://openaerialmap.org/legal/",
+      "messprogramm": "orthoprobe.py"
+    },
+    {
       "id": "IT-07",
       "teil": "A",
       "land": "Italien",
@@ -3909,6 +4011,12 @@
       "gebiet": "Vietnam",
       "ergebnis_oder_luecke": [
         "Vietnam – vietnamesische Suche nach UAV- und 3D-Stadtmodellen in Hanoi und Đà Nẵng, Zenodo, Mendeley, Figshare, IPUMS, OpenAerialMap. Bei Tam Điệp (M1) zeigt die 1024er Farbprobe Wege, Plantagen und Teiche. Das benachbarte Int16-Raster hat drei Bänder, kein belastbarer DSM-Nachweis."
+      ]
+    },
+    {
+      "gebiet": "Malaysia",
+      "ergebnis_oder_luecke": [
+        "Malaysia – JUPEM, MyGeoportal, Kuala Lumpur, Penang, Zenodo, Mendeley, Figshare und OAM. Die DSM-Serien für die Halbinsel sowie Sabah und Sarawak enthalten Gebäude, aber nur 10 m Rasterweite (https://www.mygeoportal.gov.my/sites/default/files/Dokumen_MyGeoportal/Katalog%20Sumber%20Tanah%20%26%20Alam%20Sekitar%20FINAL_2.pdf#page=19). Keine verifizierte offene landesweite Firstgeometrie."
       ]
     }
   ],
