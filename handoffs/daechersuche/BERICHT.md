@@ -1,6 +1,6 @@
 # Dächer finden · Teil 49
 
-Zwischenstand am 2. Januar 2027, zuletzt Griechenland. [Quellen und Messungen](FUNDE.json). Gegenprüfung durch Claude offen.
+Zwischenstand am 2. Januar 2027, zuletzt Nachtrag zu den fünf Ländern. [Quellen und Messungen](FUNDE.json). Gegenprüfung durch Claude offen.
 
 - **Italien** · Ferrara liefert Dachpolygone, Neigung, Richtung, Materialcodes sowie Gelände und Oberfläche. Im kleinen Laserausschnitt sind 58 geneigte, annähernd ebene Teilflächen über Gebäuden belegt. Mailand liefert nur einen Hinweis auf geeignete Neigung.
 
@@ -11,6 +11,8 @@ Zwischenstand am 2. Januar 2027, zuletzt Griechenland. [Quellen und Messungen](F
 - **Thailand** · San Pa Tong liefert im Flug von 2019 einen First mit zwei ähnlich geneigten Seiten. Das Geländemodell steigt ins Haus. Die absolute Gebäudehöhe bleibt offen.
 
 - **Griechenland** · ELSTAT zählt flache und geneigte Dächer bis auf 13.586 Siedlungen herunter. Oia hat 1.029 von 1.030 flach, Kalambaka 435 von 2.628. Im Modell von Ios ist ein Dach erkennbar, seine Herkunft bleibt zu klären.
+
+- **Nachtrag zu den fünf Ländern** · Bozcaada liefert ein geprüftes Farbfoto mit roten Walmdächern. Alle sieben Radarproben enthalten Intensitäten. Einzelfotos ergeben keine eindeutige Höhe.
 
 ## Übergabe aus Git
 
