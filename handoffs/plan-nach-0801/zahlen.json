@@ -1,0 +1,130 @@
+{
+  "lesehilfe": {
+    "stand": "2027-01-02",
+    "quellen": "Kürzel in quellen.json. Alle frei gewählten Werte sind Vorschläge, keine Messungen. Dezimal MB, GB und Mbit/s. GB = 1000 MB. Speicher beim Anbieter als übertragene Größe angenommen, vor Packen nachmessen.",
+    "R1": "Auftrag. Stand zum Wechsel ist eine Prognose. Tage sind keine Reisen. 7500 und 9800 nicht verbinden. Die Ränge und die Zahl aller Gegenden sind getrennte Szenarien.",
+    "A1_A2": "Komprimierte Summengrenze mit höchsten relevanten Versionen. Zehn IDs je Einreichung. CloudKit separat ohne zugesagte Startquote.",
+    "I1": "15 s Filmstart als harte Grenze übernommen. Maximal sechs Landungen. Die App muss unabhängig von Zusatzdetails weiterlaufen.",
+    "P1": "Preisvergleich Cloudflare R2 Standard bei Neuabschluss, voller Monat, leeres Freikontingent verfügbar, ohne Steuern und Anfragen. Kein Auftrag."
+  },
+  "vorlage_R1": {
+    "gegenden": 9800,
+    "tage_gesamt_prozent": 98,
+    "rang_tage_prozent": {
+      "50": 23,
+      "100": 31,
+      "200": 41,
+      "500": 56,
+      "1000": 70,
+      "2000": 83,
+      "3000": 90,
+      "5000": 96,
+      "7500": 99
+    },
+    "zutat_mb": 33,
+    "halt_mb": [
+      35,
+      53
+    ],
+    "zeichnen_min": [
+      4,
+      9
+    ],
+    "umrechnen_min": [
+      8,
+      10
+    ],
+    "kerne": 4,
+    "bestand_gb": [
+      400,
+      700
+    ]
+  },
+  "grenzen": {
+    "A1_gb": 200,
+    "A1_pakete": 200,
+    "A2_je_einreichung": 10,
+    "I1_start_s": 15,
+    "A7_app_gb": 4,
+    "A6_mitglied_usd_jahr": 99,
+    "P1_frei_gb": 10,
+    "P1_usd_gb_monat": "0.0185"
+  },
+  "annahmen": {
+    "halte": [
+      1,
+      3,
+      6
+    ],
+    "beispiel_halte": 3,
+    "mbit_s": [
+      20,
+      100
+    ],
+    "startreserve_s": 3,
+    "nacht_min": 15,
+    "arbeitsschritt_s": 10,
+    "grundwelt_mb": 500,
+    "rezept_mb": 0.2,
+    "orte_je_gegend": 1,
+    "paketfaktor": 1,
+    "ballast_prozent": 10,
+    "geraete": 1000,
+    "pilot": {
+      "pakete": 1,
+      "orte": 5,
+      "max_mb": 265,
+      "unterbrechungen_im_film": 0,
+      "falsche_landungen": 0,
+      "reisen": 2,
+      "max_leckzahl": 0
+    },
+    "begruendung": [
+      "Je Halt eine andere Gegend. Pro Gegend zunächst genau ein repräsentativer Ort, für fertige Daten veränderbar. Zutat immer je Gegend. Ranggewicht als gleiche Randwahrscheinlichkeit aller Halte, nur in der Mittelschätzung unabhängig. Alle dargestellten Orte im Modell angenommen geeignet. Reale Eignung und Häufigkeiten fehlen.",
+      "Netz als zwei angenommene Netto-Datenraten. Für die kalte Beispielreise zählt pro Halt ein anderes, möglichst großes Paket bis zur verfügbaren Stückzahl. Volle Pakete nach gleichmäßiger Befüllung, ohne Cache oder Parallelbonus. Entscheidend ist die Messung am fertigen Paket. Faktor 1 bedeutet keine Abweichung vom beobachteten Format, zusätzlicher Stresstest für Verpackung und Texturen.",
+      "Drei Sekunden Startreserve sind für Prüfen, Entpacken, Foto und erste Bilder angesetzt. Leerer Vorrat bedeutet keine optionalen Details nach vollständiger Installation. Bei bereits enthaltenen Paketen fallen deren Bytes nur bei Installation an. Warmer Vorrat bedeutet alle benötigten Inhalte lokal spielbereit. Bedingung ist stets ein in der Grundfassung spielbarer Film.",
+      "15 Minuten als ehrgeiziges Arbeitsbudget je Reise am Strom. 10 Sekunden je fortsetzbarem Teil sind ein Entwurfswert. Keine Zeitgarantie durch iOS. Vierkernzeit ist ein Vergleich, keine Gerätemessung.",
+      "Grundwelt einschließlich Ortsindex als Budget außerhalb der Pakete. 0,2 MB je Gegend als optimistischer Versuch für die Fernsicht. Keine bewiesene Kompression und keine nahe Ansicht. 1000 Geräte dienen allein als Lastbeispiel.",
+      "Der Pilot bildet ein Paket des ersten Stands ab. Ein falscher Halt, eine Reiseinformation im Netz oder eine Wartepause nach Start reicht zum Abbruch.",
+      "Entwurfsraster für die Fernsicht. Zwei Byte Höhe, ein Byte Flächenklasse je Zelle. Beispielbreite aus R1 für Mitteleuropa. Index, Rand, Straßen und Verpackung sind zu messen. Der Rest je Gegend ist kein zugesicherter Speicher."
+    ],
+    "raster_seite": 256,
+    "byte_pro_punkt": 3,
+    "breite_km_beispiel": 50
+  },
+  "varianten": {
+    "A": {
+      "fertig_bis": 3000,
+      "fertig_pakete": 200,
+      "zutaten_bis": 3000,
+      "zutaten_pakete": 0
+    },
+    "B": {
+      "fertig_bis": 0,
+      "fertig_pakete": 0,
+      "zutaten_bis": 5000,
+      "zutaten_pakete": 200
+    },
+    "D": {
+      "fertig_bis": 1000,
+      "fertig_pakete": 60,
+      "zutaten_bis": 5000,
+      "zutaten_pakete": 140
+    },
+    "E": {
+      "fertig_bis": 50,
+      "fertig_pakete": 10,
+      "zutaten_bis": 50,
+      "zutaten_pakete": 0,
+      "fest": true
+    }
+  },
+  "legende": {
+    "A": "Apple, fertige Orte. Abseits der Ranggrenze Grundwelt.",
+    "B": "Apple, nur Zutaten. Auf dem Gerät rechnen.",
+    "C": "CloudKit, kompletter Bestand nach R1, direkt je Halt. Ohne gesicherte Quote kein Einsatz.",
+    "D": "Apple, fertige Orte und danach Zutaten. Fertig zuerst, lokal nachbereiten.",
+    "E": "Vorschlag. Grundwelt im Programm und identische fertige Pakete bei der Installation, alle ohne Reisebezug.",
+    "F": "Forschungsziel. Kleine Rezepte statt ganzer Zutaten für dieselbe Fernsicht auf allen Geräten. Kein Anspruch auf volle Güte."
+  }
+}
