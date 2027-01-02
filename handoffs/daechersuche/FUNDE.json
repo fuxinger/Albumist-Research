@@ -1552,6 +1552,59 @@
       "probe": "nicht geprüft",
       "nutzen": "sections.pth markiert Dachabschnitte als Kandidaten für den Dachleser.",
       "grenze": "Werkzeug unterstützt Google Maps und Bing. Herkunft der Gewichte nicht hinreichend belegt. Keine Verwendung ohne Nachweis."
+    },
+    {
+      "id": "SE-01",
+      "teil": "A",
+      "land": "Schweden",
+      "anteil_reisetage_prozent": null,
+      "titel": "Laserdata Nedladdning, skog · STAC",
+      "ort": "Rund 75 % der Landesfläche, ohne Gebirgsregionen",
+      "bbox": null,
+      "flaeche_km2": 6.25,
+      "jahr": "ab 2018, neue Bereitstellung seit Juni 2026",
+      "aufloesung": "1–2 Punkte/m² laut Produktbeschreibung. Je Flug das Feld punkttathet prüfen.",
+      "format": "COPC-LAZ, SWEREF 99 TM und RH 2000",
+      "groesse": null,
+      "urheber": "Lantmäteriet",
+      "url": "https://geotorget.lantmateriet.se/geodataprodukter/laserdata-nedladdning-skog-api",
+      "lizenz_url": "https://www.lantmateriet.se/globalassets/geodata/geodataprodukter/anvandningsvillkor-for-avgiftsfria-geodataprodukter-som-innehaller-pu.pdf",
+      "lizenz_original": "Geodataprodukterna tillgängliggörs enligt licensen CC BY 4.0.",
+      "rechte": "fragen",
+      "konto": "ja, Geotorget",
+      "bitte": "Kostenfreie STAC-Berechtigung mit Bedingungen für personenbezogene Daten beantragen. Verarbeitungsort und Veröffentlichung der abgeleiteten Formen vorab klären.",
+      "probe": "nicht geprüft",
+      "nutzen": "Trotz Produktname Wald die unklassifizierten Punkte in Hausumringen statt der Bodenklasse auswerten. Nur ausreichend belegte, zusammenhängende Ebenen übernehmen.",
+      "grenze": "CC BY 4.0 gestattet kommerzielle Nutzung laut Abschnitt 3.1, Abschnitt 3.5 begrenzt die Verarbeitung personenbezogener Daten regelmäßig auf EU und EWR. 3.3 und 3.4 zur Zweckbindung gelten nur bei FRL-Bezug. Keine Gebäude-Klasse, Bäume aussortieren. Die frühere pauschale Zuordnung zu CC0 wäre heute irreführend.",
+      "flaechenbezug": "je Kachel aus 2,5 × 2,5 km",
+      "dokumentation": "https://geotorget.lantmateriet.se/dokument/projects/laserdata-nedladdning-skog-api/released/1/",
+      "punktklassen": "https://www.lantmateriet.se/globalassets/geodata/geodataprodukter/hojddata/pb_laserdata_nedladdning_skog.pdf",
+      "aenderung": "https://www.lantmateriet.se/sv/geodata/vara-produkter/Produktnyheter/Geografisk-information/uppdatering-angaende-tillhandahallandet-av-laserdata-nedladdning-skog/",
+      "zugang": "https://www.lantmateriet.se/sv/geotorget-produktstod/guider/komma-igang-i-geotorget/"
+    },
+    {
+      "id": "SE-02",
+      "teil": "A",
+      "land": "Schweden",
+      "anteil_reisetage_prozent": null,
+      "titel": "Takkonstruktioner, LoD2 und LoD3",
+      "ort": "Teile der Innenstadt von Göteborg",
+      "bbox": null,
+      "flaeche_km2": null,
+      "jahr": "2007–2012",
+      "aufloesung": "Dächer über 15 m², LoD3 zusätzlich Gauben über 2 m²",
+      "format": "SHP, DWG",
+      "groesse": null,
+      "urheber": "Göteborgs Stad",
+      "url": "https://goteborg.se/wps/portal/start/bygga-bo-och-leva-hallbart/lantmateri-kartor-och-matning/kartor-och-geodata/kartprodukter/3d-data",
+      "lizenz_url": null,
+      "lizenz_original": null,
+      "rechte": "fragen",
+      "konto": "Bestellung per E-Mail",
+      "bitte": "Gebühren laut Stadt, um kostenfreie Sonderfreigabe zur kommerziellen Nutzung bitten.",
+      "probe": "nicht geprüft",
+      "nutzen": "Photogrammetrisch erfasste Dachkanten zu Flächen zusammensetzen oder LoD3 einschließlich Gauben übernehmen.",
+      "grenze": "Alte Teilabdeckung, kein freier Download nachgewiesen. Das auf derselben Seite genannte Höjdgrid liefert nur Boden."
     }
   ],
   "anfrageliste": [
@@ -1644,6 +1697,16 @@
       "id": "SAR-09",
       "ansprechstelle": "Rodrigo Pueblas, Patrick Kuckertz, Jann Weinand, FZJ Jülich",
       "grund": "Trainingsbilder für jedes Gewicht bei FZJ klären."
+    },
+    {
+      "id": "SE-01",
+      "ansprechstelle": "Lantmäteriet",
+      "grund": "Kostenfreie STAC-Berechtigung mit Bedingungen für personenbezogene Daten beantragen. Verarbeitungsort und Veröffentlichung der abgeleiteten Formen vorab klären."
+    },
+    {
+      "id": "SE-02",
+      "ansprechstelle": "Göteborgs Stad",
+      "grund": "Gebühren laut Stadt, um kostenfreie Sonderfreigabe zur kommerziellen Nutzung bitten."
     }
   ],
   "gesucht": [
@@ -1691,6 +1754,12 @@
       "gebiet": "Nachtrag zu den fünf Ländern",
       "ergebnis_oder_luecke": [
         "Capella in allen fünf Ländern via STAC und je eine Mittelkachel pro Szene. Radar als Zusatzhinweis. TUM RID und RoofNet ohne geeignete freie Bildkette. Kein für diese Länder hinreichend geprüftes Fertigmodell."
+      ]
+    },
+    {
+      "gebiet": "Schweden",
+      "ergebnis_oder_luecke": [
+        "Schweden · Sökord 3D-byggnader, takkonstruktioner, punktmoln, öppna data. Stockholm stellt LoD1-Flachdachblöcke offen bereit, LoD2 gegen Gebühr. Malmö und Trollhättan ohne nachgewiesene freie LoD2-Datei. Zenodo und Dataportalen ohne bessere städtische Dachprobe. https://kartor.stockholm/kartor-geodata/ und https://www.trollhattan.se/startsida/bygga-bo-och-miljo/kartor-och-matning/3d-modeller-digital-tvilling/"
       ]
     }
   ],
