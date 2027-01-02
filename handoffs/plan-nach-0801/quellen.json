@@ -1,104 +1,132 @@
 {
-  "K1": {
-    "adresse": "https://www.kaggle.com/terms/en/20250622#:~:text=You%20will%20only%20use,that%20apply%20to%20you.",
+  "A1": {
+    "adresse": "https://developer.apple.com/help/app-store-connect/reference/app-uploads/apple-hosted-asset-pack-size-limits/",
     "abrufdatum": "2027-01-02",
-    "stelle": "§ 3, Auszug. Link markiert den vollständigen Satz. Abruf über aktuell indexierten Anbietertext, die Direktansicht lädt dynamisch.",
-    "wortlaut": "You will only use the Services for your own internal, personal, non-commercial use, […]",
-    "wofuer": "Gilt für den Dienst insgesamt, auch private Ablage. Ohne dokumentierte Ausnahme für die Kauf-App alle drei Rechner und Lagerung mit null ansetzen. Eigentum an eigenen Inhalten (§ 9) und Rechte an Eingangsdaten separat prüfen. Konto für eigene Sitzungen."
+    "stelle": "Asset pack total und count",
+    "wortlaut": "These limits are shared across all platforms offered for your app.",
+    "wofuer": "200 IDs, 200 GB. Pro ID die größte anrechenbare Version über TestFlight und Store, alle Plattformen zusammen. Kein individuelles 1-GB-Limit aus der Tabelle abgeleitet."
   },
-  "K2": {
-    "adresse": "https://www.kaggle.com/docs/notebooks",
+  "A2": {
+    "adresse": "https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-apple-hosted-asset-packs",
     "abrufdatum": "2027-01-02",
-    "stelle": "Technical Specifications, Listenpunkt und Abschnitt /kaggle/working",
-    "wortlaut": "12 hours execution time for CPU and GPU notebook sessions and 9 hours for TPU notebook sessions",
-    "wofuer": "Laufgrenzen und 20 GB automatisch gesicherte Ausgabe je Sitzung. Keine verbindliche CPU-Wochenzusage gefunden."
+    "stelle": "Submit Apple-hosted asset packs",
+    "wortlaut": "You can include up to ten different asset packs in a submission, with one version of each asset pack permitted at a time.",
+    "wofuer": "Erste Pakete mit der ersten App-Version zusammen. Später unabhängig möglich. Für 200 unterschiedliche Pakete mindestens 20 Einreichungen, keine Zeitprognose."
   },
-  "K3": {
-    "adresse": "https://www.kaggle.com/docs/efficient-gpu-usage",
+  "A3": {
+    "adresse": "https://developer.apple.com/help/app-store-connect/manage-asset-packs/overview-of-apple-hosted-asset-packs/",
     "abrufdatum": "2027-01-02",
-    "stelle": "Quota",
-    "wortlaut": "The quota resets weekly and is 30 hours or sometimes higher depending on demand and resources",
-    "wofuer": "GPU-Richtwert, keine garantierte Restzeit."
+    "stelle": "Overview",
+    "wortlaut": "Apps targeting iOS 26, iPadOS 26, macOS 26, tvOS 26, and visionOS 26 and later can use Managed Background Assets.",
+    "wofuer": "Verwaltete Pakete ab iOS 26. Automatische Updates und Kompression berücksichtigen."
   },
-  "K4": {
-    "adresse": "https://www.kaggle.com/general/281826",
+  "A4": {
+    "adresse": "https://developer.apple.com/documentation/backgroundassets/downloading-apple-hosted-asset-packs",
     "abrufdatum": "2027-01-02",
-    "stelle": "Kaggle Staff, TPU Capacity > Quota Decrease",
-    "wortlaut": "Starting November 4th TPU Quota will be reduced from 30 to 20 hrs/week.",
-    "wofuer": "Ältere Betreiberankündigung, keine aktuelle Zusicherung."
+    "stelle": "Downloading Apple-hosted asset packs, Einleitung und remove",
+    "wortlaut": "Apple-Hosted Background Assets hosts up to 200GB of compressed assets […]",
+    "wofuer": "Komprimierte Dateigröße bei Apple prüfen. Solange die App installiert ist, bleiben geladene Pakete bis zur Entfernung. Optionale Pakete gezielt freigeben, Update-Platz messen."
   },
-  "K5": {
-    "adresse": "https://www.kaggle.com/competitions/google-tunix-hackathon/overview/tracks-and-awards",
+  "A5": {
+    "adresse": "https://developer.apple.com/documentation/backgroundassets/creating-managed-asset-packs",
     "abrufdatum": "2027-01-02",
-    "stelle": "Tunix, Auszug",
-    "wortlaut": "Given limited compute on Kaggle TPUs (9 hours per session, 20 hours per week):",
-    "wofuer": "Bestätigt die Größenordnung in einem Wettbewerb, keine allgemeine Garantie."
+    "stelle": "Creating managed asset packs, downloadPolicy, essential",
+    "wortlaut": "Downloads the asset pack as part of the app’s installation process.",
+    "wofuer": "E verwendet essential. Bei prefetch darf der Transfer nach Installation weiterlaufen, bei onDemand löst die App das Laden des Pakets aus. Für A, B, D ganze Pakete gerechnet."
   },
-  "O1": {
-    "adresse": "https://www.oracle.com/contracts/docs/cloud_csa_online_v062223_de_deu.pdf",
+  "A6": {
+    "adresse": "https://developer.apple.com/programs/whats-included",
     "abrufdatum": "2027-01-02",
-    "stelle": "§ 1.1, langer Satz gekürzt",
-    "wortlaut": "[…] ausschließlich für Ihren internen Geschäftsbetrieb zu nutzen […]",
-    "wofuer": "Interne Vorberechnung eigener Inhalte plausibel. § 3.4(c) betrifft die Vermarktung des Dienstes selbst. Laut § 19.2 geht der Auftrag vor. Deutsche Fassung als Annahme. Tatsächlicher Vertrag, Trial-Zusätze und Rechte an Ergebnissen vor Nutzung offen."
+    "stelle": "Membership Details, Fußnote und iCloud",
+    "wortlaut": "The Apple Developer Program is 99 USD per membership year, or in local currency where available.",
+    "wofuer": "Jährliche Mitgliedschaft. Dort auch bis zu 1 PB kostenlos je App. Lokale Kosten und bereits gültige Mitgliedschaft nicht abgefragt. Leerzeichen vereinheitlicht."
   },
-  "O2": {
-    "adresse": "https://www.oracle.com/contracts/docs/cloud_csa_online_v062223_de_deu.pdf#page=2",
+  "A7": {
+    "adresse": "https://developer.apple.com/help/app-store-connect/reference/app-uploads/maximum-build-file-sizes/",
     "abrufdatum": "2027-01-02",
-    "stelle": "§ 3.1",
-    "wortlaut": "Sie oder Ihre Lizenzgeber behalten alle Eigentumsrechte und gewerblichen Schutzrechte an Ihren Inhalten (wie unten definiert).",
-    "wofuer": "Eigene Inhalte, keine pauschale Lizenz für alle erzeugten Daten."
+    "stelle": "Maximum build file sizes, Tabellenüberschrift",
+    "wortlaut": "Maximum uncompressed app size",
+    "wofuer": "Tabelle iOS ab 9.0, 4 GB. Separat vom Budget der gehosteten Pakete prüfen."
   },
-  "O3": {
-    "adresse": "https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm",
+  "A8": {
+    "adresse": "https://www.apple.com/de/legal/privacy/data/de/app-store/",
     "abrufdatum": "2027-01-02",
-    "stelle": "Compute, Block Volume, Idle Compute Instances",
-    "wortlaut": "For Always Free tenancies, this is equivalent to 2 OCPUs and 12 GB of memory.",
-    "wofuer": "A1 in Heimatregion soweit verfügbar. 1.500 OCPU-h und 9.000 GB-h im Monat. Wochenmaximum im Dauerbetrieb 2 × 24 × 7 = 336 OCPU-h, kein Durchsatzversprechen. 200 GB Boot und Block zusammen. Rücknahme bei Leerlauf anhand von sieben Tagen möglich."
+    "stelle": "App Store und Datenschutz",
+    "wortlaut": "[…] erfasst Apple die Hardware-ID und IP-Adresse deines Geräts sowie deinen Apple Account.",
+    "wofuer": "Für den App-Download dokumentiert. Keine Aussage über die Protokollierung jedes einzelnen Pakets. Leerzeichen vereinheitlicht."
   },
-  "O4": {
-    "adresse": "https://www.oracle.com/contracts/docs/paas_iaas_universal_credits_3940775.pdf#page=30",
+  "A9": {
+    "adresse": "https://developer.apple.com/wwdc26/guides/app-store",
     "abrufdatum": "2027-01-02",
-    "stelle": "E, S. 29–30, Auszug",
-    "wortlaut": "[…] combined Object Storage and Archive Storage above 20 gigabytes, all of Your data will be permanently deleted.",
-    "wofuer": "Beim Wechsel vom Trial auf kostenlos über der gemeinsamen 20-GB-Grenze sind alle Objekte dieser Speicher gefährdet. Das ist keine Grenze für die Blockplatte. Auch O3, Object Storage, Important."
+    "stelle": "WWDC26, App Store",
+    "wortlaut": "Apple Developer Program membership includes 200 GB of Apple-Hosted Background Assets per app or game.",
+    "wofuer": "Innerhalb der Mitgliedschaft kein eigener zusätzlicher Lieferpreis für diese Kapazität angesetzt."
   },
-  "O5": {
-    "adresse": "https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier.htm",
+  "B1": {
+    "adresse": "https://developer.apple.com/documentation/backgroundtasks/bgprocessingtask",
     "abrufdatum": "2027-01-02",
-    "stelle": "Ende der Testphase",
-    "wortlaut": "Paid resources that were provisioned with your credits during your free trial are reclaimed by Oracle unless you upgrade your account.",
-    "wofuer": "A2 fällt weg. Keine Nachfrist verplanen, nie hochstufen."
+    "stelle": "BGProcessingTask",
+    "wortlaut": "Although processing tasks can run for minutes, the system can interrupt the process.",
+    "wofuer": "Kein zugesichertes Nachtfenster. Zwischenstände dauerhaft schreiben und Wiederaufnahme prüfen."
   },
-  "G1": {
-    "adresse": "https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features",
+  "B2": {
+    "adresse": "https://developer.apple.com/documentation/backgroundtasks/bgprocessingtaskrequest/requiresexternalpower",
     "abrufdatum": "2027-01-02",
-    "stelle": "Actions, Use for Development and Testing und voranstehende Ausschlüsse sowie Excessive usage",
-    "wortlaut": "You may only access and use GitHub Actions to develop and test your application(s).",
-    "wofuer": "Projektbezogener Bau und Test der eigenen App auf Linux und Mac. Kein allgemeines Verkaufsverbot der App gefunden. Kein kommerzielles Anbieten von Actions, keine Fremdlast, unverhältnismäßige Last oder Auslieferung. Deshalb keine Landschaftsfabrik."
+    "stelle": "requiresExternalPower",
+    "wortlaut": "A Boolean specifying if the processing task requires a device connected to power.",
+    "wofuer": "Strom als Voraussetzung einstellbar."
   },
-  "G2": {
-    "adresse": "https://docs.github.com/en/actions/reference/limits",
+  "B3": {
+    "adresse": "https://developer.apple.com/documentation/backgroundtasks/performing-long-running-tasks-on-ios-and-ipados",
     "abrufdatum": "2027-01-02",
-    "stelle": "Job execution time und Job concurrency",
-    "wortlaut": "Each job in a workflow can run for up to 6 hours of execution time.",
-    "wofuer": "GitHub Free Standard, höchstens 20 gleichzeitig, davon bis 5 macOS. Weder reservierte Plätze noch eine Stundenmenge."
+    "stelle": "BGContinuedProcessingTask",
+    "wortlaut": "In addition, your app needs to run the task only in response to someone’s action, such as tapping a button.",
+    "wofuer": "Hintergrundfortsetzung eines im Vordergrund gestarteten Auftrags ist kein automatischer Nachtstart."
   },
-  "G3": {
-    "adresse": "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
+  "C1": {
+    "adresse": "https://developer.apple.com/icloud/cloudkit/",
     "abrufdatum": "2027-01-02",
-    "stelle": "Standard runners, Liste gekürzt",
-    "wortlaut": "The use of standard GitHub-hosted runners is free: […] In public repositories",
-    "wofuer": "Nur öffentliche Repositories auf Standardrechnern. Keine feste Wochenquote genannt. Private Abrechnung nicht übertragen."
+    "stelle": "CloudKit",
+    "wortlaut": "[…] get up to 1PB of storage for your app’s public data.",
+    "wofuer": "Obergrenze öffentlich. Keine bestätigte Startmenge, Wachstumsformel oder garantierte Auslieferung für 400 bis 700 GB."
   },
-  "G4": {
-    "adresse": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners",
+  "C2": {
+    "adresse": "https://developer.apple.com/support/terms/apple-developer-program-license-agreement/",
     "abrufdatum": "2027-01-02",
-    "stelle": "Standard GitHub-hosted runners for public repositories, Tabellenauszug",
-    "wortlaut": "Linux | 4 | 16 GB | 14 GB | x64",
-    "wofuer": "Öffentlich Linux x64. macOS M1 3 CPU, 7 GB RAM und 14 GB SSD. Platte flüchtig, nicht zwingend leer."
+    "stelle": "Apple Developer Program License Agreement, Attachment 4 §§ 1.2–1.5, 2.1–2.3, 3.1 und Abschnitt L",
+    "wortlaut": "You understand there are storage capacity, transmission, and transactional limits for the iCloud service, both for You as a developer and for Your end users.",
+    "wofuer": "Öffentliche strukturierte App-Daten möglich. Kein Weiterverkauf von iCloud und keine übermäßige Last. Zugriff kann entfallen. Kein belastbarer Preis für Überschreitung gefunden. Abschnitt Background Assets Framework L beschränkt die Auslieferung auf App Store und TestFlight und verbietet Identifizierung über diese Schnittstelle."
+  },
+  "C3": {
+    "adresse": "https://developer.apple.com/documentation/cloudkit/ckcontainer/publicclouddatabase",
+    "abrufdatum": "2027-01-02",
+    "stelle": "CKContainer.publicCloudDatabase",
+    "wortlaut": "This database is available regardless of whether the user’s device has an iCloud account.",
+    "wofuer": "Öffentlich lesbare Bestände ohne iCloud-Konto erreichbar. Keine nutzerspezifischen Schreibvorgänge."
+  },
+  "C4": {
+    "adresse": "https://developer.apple.com/icloud/logs/",
+    "abrufdatum": "2027-01-02",
+    "stelle": "CloudKit Logs",
+    "wortlaut": "Log entries only display anonymous, container-specific CloudKit user IDs to ensure real identities are kept secret.",
+    "wofuer": "Entwickler können Zeit, Operation und eine wiederkehrende Kennung sehen. Keine Route oder Namen in Protokollfeldern. Keine Behauptung, Apple kenne keine Kennungen."
+  },
+  "C5": {
+    "adresse": "https://developer.apple.com/documentation/technotes/tn3162-understanding-cloudkit-throttles",
+    "abrufdatum": "2027-01-02",
+    "stelle": "TN3162, Handling throttles",
+    "wortlaut": "The app issues many CloudKit requests in a short time frame, and hits the rate limit.",
+    "wofuer": "Drosselung. Wartehinweis beachten und offline weiterlaufen."
+  },
+  "C6": {
+    "adresse": "https://developer.apple.com/documentation/cloudkit/ckasset",
+    "abrufdatum": "2027-01-02",
+    "stelle": "CKAsset",
+    "wortlaut": "Use assets to incorporate external files into your app’s records, such as photos, videos, and binary files.",
+    "wofuer": "Öffentliche Ortsdaten als Datensatz mit Binärdatei. Native Einzelgröße des öffentlichen Speichers vorab prüfen. Keine alte Web-Grenze als native Zusage verwenden."
   },
   "D1": {
-    "adresse": "https://deepnote.com/terms",
+    "adresse": "https://deepnote.com/terms#:~:text=For%20each%20Order%20Form,in%20accordance%20with%20these%20Terms.",
     "abrufdatum": "2027-01-02",
     "stelle": "Lizenz zum Order Form, Auszug und Restrictions",
     "wortlaut": "[…] solely for Customer’s business purposes, in accordance with these Terms.",
@@ -138,5 +166,299 @@
     "stelle": "Prohibited actions",
     "wortlaut": "Overwhelming or attempting to overwhelm our infrastructure by imposing an unreasonably large load on our systems.",
     "wofuer": "Keine Massenlast einplanen."
+  },
+  "G1": {
+    "adresse": "https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Actions, Use for Development and Testing und voranstehende Ausschlüsse sowie Excessive usage",
+    "wortlaut": "You may only access and use GitHub Actions to develop and test your application(s).",
+    "wofuer": "Projektbezogener Bau und Test der eigenen App auf Linux und Mac. Kein allgemeines Verkaufsverbot der App gefunden. Kein kommerzielles Anbieten von Actions, keine Fremdlast, unverhältnismäßige Last oder Auslieferung. Deshalb keine Landschaftsfabrik."
+  },
+  "G2": {
+    "adresse": "https://docs.github.com/en/actions/reference/limits",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Job execution time und Job concurrency",
+    "wortlaut": "Each job in a workflow can run for up to 6 hours of execution time.",
+    "wofuer": "GitHub Free Standard, höchstens 20 gleichzeitig, davon bis 5 macOS. Weder reservierte Plätze noch eine Stundenmenge."
+  },
+  "G3": {
+    "adresse": "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Standard runners, Liste gekürzt",
+    "wortlaut": "The use of standard GitHub-hosted runners is free: […] In public repositories",
+    "wofuer": "Nur öffentliche Repositories auf Standardrechnern. Keine feste Wochenquote genannt. Private Abrechnung nicht übertragen."
+  },
+  "G4": {
+    "adresse": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Standard GitHub-hosted runners for public repositories, Tabellenauszug",
+    "wortlaut": "Linux | 4 | 16 GB | 14 GB | x64",
+    "wofuer": "Öffentlich Linux x64. macOS M1 3 CPU, 7 GB RAM und 14 GB SSD. Platte flüchtig, nicht zwingend leer."
+  },
+  "I1": {
+    "adresse": "https://github.com/fuxinger/albumist-ios/blob/c5cb1bcaf5db6dd75999e92e80cbd6697bce8d2f/docs/TEST_PLAN.md#L1241-L1243",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Zeilen 308, 360–362 und 1241–1243",
+    "wortlaut": "der Film startet, sobald alle Bilder da sind, spätestens nach 15 s, und wartet später nicht mehr",
+    "wofuer": "Filmstart als Obergrenze für den neuen Weg übernommen. Bis zu sechs Landungen. Ruhige Fassung, Übergänge, Album auf und zu. Zeilen 308, 360–362 zusätzlich für Ton, Startseite, exakte oder weiche Landung und Bildkontrolle. Exakt nur ein sicheres Foto, Ort auf 100 m, Neigung und Objektiv bekannt, Tageslicht, höchstens 25° Kompassabweichung und sicherer Anflug. Im Mac-Test höchstens ein Punkt Versatz, drei Punkte als künstlichen Fehler finden."
+  },
+  "I2": {
+    "adresse": "https://github.com/fuxinger/albumist-ios/blob/c5cb1bcaf5db6dd75999e92e80cbd6697bce8d2f/docs/TEST_PLAN.md#L33-L73",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Auszug. TEST_PLAN.md Zeilen 14–73, 443–476",
+    "wortlaut": "Jeder Build für **Tester** (10–20 über einen öffentlichen TestFlight-Link, E30-15) und für den **App Store** braucht das **große Tor**.",
+    "wofuer": "Nur großes Tor. Tabellen manuell auf Sperren prüfen. Geräteliste einschließlich Wärme, Sperren, iCloud, Backup, Kauf, Rückgängig und VoiceOver. Vor Store alle offenen Lücken klären."
+  },
+  "I3": {
+    "adresse": "https://github.com/fuxinger/albumist-ios/blob/c5cb1bcaf5db6dd75999e92e80cbd6697bce8d2f/docs/TESTFLIGHT.md#L2245-L2359",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Zeilen 2108, 2237–2240, 2245–2261, 2299–2310, 2356–2359",
+    "wortlaut": "Zurück auf das volle Tor",
+    "wofuer": "Vor Externen eigener PR auf full, alle Gruppen, Härtetest, Kurztest, Vorprüfung, frisches Grün für denselben Stand. Nur großer Mac-Bau auf main. Gültige Buildnummer bei Apple prüfen. Vorab alle Phasen mit größter Schrift, Hell und Dunkel auf kleinem und großem Gerät, Apple-Audit und Fünf-Minuten-Liste. Nachts gescheiterte Pflichttests desselben Stands bleiben sperrend."
+  },
+  "I4": {
+    "adresse": "https://github.com/fuxinger/albumist-ios/blob/c5cb1bcaf5db6dd75999e92e80cbd6697bce8d2f/docs/TESTFLIGHT.md#L2617-L2694",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Zeilen 2575–2595, 2617–2718",
+    "wortlaut": "Vor dem ersten Tester laufen darum alle Builds mit Adresse ab.",
+    "wofuer": "Testalben, Rückkanal, Ende des Eigentümerversuchs, eigener Produktweg mit echten lokalen Reisen erforderlich. Stadtkanten pausiert. Widget braucht getrennten Exportnachweis. Kandidaten-Stopp und Wiederholungsregeln am Dateiende."
+  },
+  "I5": {
+    "adresse": "https://github.com/fuxinger/albumist-ios/blob/c5cb1bcaf5db6dd75999e92e80cbd6697bce8d2f/docs/launch/LAUNCH_CHECKLIST.md",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Qualität, Marke und Recht, App Store Connect",
+    "wortlaut": "Erster In-App-Kauf mit der ersten Version einreichen",
+    "wofuer": "Gesamte Checkliste, auch Marke, Repo, Zugänge, Händler, Vorschau, Presse, Webseite, Geräte, Länder, Export und Metadaten. 3 Reisen als Film und 10 Alben kostenlos. Preisstaffel bei Einmalkauf, Familienfreigabe anfangs aus. Datenschutztext führt bestehende Karten-, Orts-, Weg- und Umsehen-Abfragen auf. Vor der Freigabe Repo-Sichtbarkeit und Schutzregeln, 2FA, Markenregister, rechtliche Angaben, Webseite, Signatur, Zahlungsdaten, App-Datenschutz, Testseite und Altversionen, Screenshots, barrierefreie Nutzung, Gerätematrix und Länder einzeln prüfen. Einstieg 6,99 €, danach 9,99 € im alten Plan."
+  },
+  "I6": {
+    "adresse": "https://github.com/fuxinger/albumist-ios/blob/c5cb1bcaf5db6dd75999e92e80cbd6697bce8d2f/docs/DECISIONS.md#L105",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Zeilen 105 und 192",
+    "wortlaut": "Eingereicht wird erst, wenn F1–F13 auf genau dem eingereichten Stand erfüllt sind",
+    "wofuer": "F1–F13, Kaufpreis und Tester. Laut Zeile 192 gelten die Zahlen weiter, Umfang durch Eigentümer. Genaue Bedingungen und Wiederholungen in I4 und I5. F1 höchstens ein Fehlalarm je zehn Läufe über sieben Tage. F2 volle Bedienung ohne Wiederholung, F3–5 beide Lasttests und absturzfreie Testläufe. F6/7 und F12 Beobachtungsfenster laut Plan. F8 vorläufig bis 2 % Akku je 1.000 Fotos, nach erster Messung prüfen. F9 erste Analyse messen und Grenze festlegen. F10 keine offenen Befunde ohne genehmigte Verschiebung. F11 Bedienungshilfen. F13 alle Startpunkte erledigt."
+  },
+  "I7": {
+    "adresse": "https://github.com/fuxinger/albumist-ios/blob/c5cb1bcaf5db6dd75999e92e80cbd6697bce8d2f/docs/DECISIONS.md#L352-L360",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Zeilen 314, 329, 333 und 352–360",
+    "wortlaut": "Zwei Stränge arbeiten normal, zwei bis drei sparsam",
+    "wofuer": "E30-243 bis 251. Film zuerst. Startseite einzeln, Seide, erste Weltkugel, persönliche Geräteentscheidung. E30-43 in Zeile 329 begrenzt manuelle Sichtung. E30-207 in Zeile 314 für Foto auf eigener Karte. A272 und Dachleser."
+  },
+  "I8": {
+    "adresse": "https://github.com/fuxinger/albumist-ios/blob/c5cb1bcaf5db6dd75999e92e80cbd6697bce8d2f/.github/hidden-switches.json",
+    "abrufdatum": "2027-01-02",
+    "stelle": "switches",
+    "wortlaut": "\"switches\": [",
+    "wofuer": "Sieben Einträge am geprüften Stand. Für die Zählung gilt die aktuelle Liste vor den älteren Beispielen aus der Checkliste."
+  },
+  "I9": {
+    "adresse": "https://github.com/fuxinger/albumist-ios/blob/c5cb1bcaf5db6dd75999e92e80cbd6697bce8d2f/.github/hang-gate.json#L20-L25",
+    "abrufdatum": "2027-01-02",
+    "stelle": "known",
+    "wortlaut": "Z395, first build of the home screen on a slow Mac",
+    "wofuer": "Offener Eintrag ohne Freigabe für Tester. Vor externer Ausgabe beseitigen oder nach geltender Regel entscheiden lassen."
+  },
+  "I10": {
+    "adresse": "https://github.com/fuxinger/albumist-ios/blob/c5cb1bcaf5db6dd75999e92e80cbd6697bce8d2f/.github/ui-groups.json#L2",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Zeile 2",
+    "wortlaut": "\"merge_gate\": \"small\"",
+    "wofuer": "Aktueller Ausgangswert. Umstellung nur geplant."
+  },
+  "I11": {
+    "adresse": "https://github.com/fuxinger/albumist-ios/blob/c5cb1bcaf5db6dd75999e92e80cbd6697bce8d2f/.github/ui-report-only.json",
+    "abrufdatum": "2027-01-02",
+    "stelle": "entries",
+    "wortlaut": "\"entries\": []",
+    "wofuer": "Aktuell leer. Erneut am Zielstand prüfen."
+  },
+  "K1": {
+    "adresse": "https://www.kaggle.com/terms/en/20250622#:~:text=You%20will%20only%20use,that%20apply%20to%20you.",
+    "abrufdatum": "2027-01-02",
+    "stelle": "§ 3, Auszug. Link markiert den vollständigen Satz. Abruf über aktuell indexierten Anbietertext, die Direktansicht lädt dynamisch.",
+    "wortlaut": "You will only use the Services for your own internal, personal, non-commercial use, […]",
+    "wofuer": "Gilt für den Dienst insgesamt, auch private Ablage. Ohne dokumentierte Ausnahme für die Kauf-App alle drei Rechner und Lagerung mit null ansetzen. Eigentum an eigenen Inhalten (§ 9) und Rechte an Eingangsdaten separat prüfen. Konto für eigene Sitzungen."
+  },
+  "K2": {
+    "adresse": "https://www.kaggle.com/docs/notebooks",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Technical Specifications, Listenpunkt und Abschnitt /kaggle/working",
+    "wortlaut": "12 hours execution time for CPU and GPU notebook sessions and 9 hours for TPU notebook sessions",
+    "wofuer": "Laufgrenzen und 20 GB automatisch gesicherte Ausgabe je Sitzung. Keine verbindliche CPU-Wochenzusage gefunden."
+  },
+  "K3": {
+    "adresse": "https://www.kaggle.com/docs/efficient-gpu-usage",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Quota",
+    "wortlaut": "The quota resets weekly and is 30 hours or sometimes higher depending on demand and resources",
+    "wofuer": "GPU-Richtwert, keine garantierte Restzeit."
+  },
+  "K4": {
+    "adresse": "https://www.kaggle.com/general/281826",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Kaggle Staff, TPU Capacity > Quota Decrease",
+    "wortlaut": "Starting November 4th TPU Quota will be reduced from 30 to 20 hrs/week.",
+    "wofuer": "Ältere Betreiberankündigung, keine aktuelle Zusicherung."
+  },
+  "K5": {
+    "adresse": "https://www.kaggle.com/competitions/google-tunix-hackathon/overview/tracks-and-awards",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Tunix, Auszug",
+    "wortlaut": "Given limited compute on Kaggle TPUs (9 hours per session, 20 hours per week):",
+    "wofuer": "Bestätigt die Größenordnung in einem Wettbewerb, keine allgemeine Garantie."
+  },
+  "K6": {
+    "adresse": "https://www.kaggle.com/aup",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Acceptable Use Policy, abuse of resources, Listenpunkt",
+    "wortlaut": "activity unrelated to ML data science",
+    "wofuer": "Weitere Grenze für die Nutzung von Rechenressourcen. Schon K1 genügt für den Ausschluss."
+  },
+  "O1": {
+    "adresse": "https://www.oracle.com/contracts/docs/cloud_csa_online_v062223_de_deu.pdf#:~:text=Sofern%20in%20diesem%20Vertrag,fr%C3%BCher%20beendet%20werden",
+    "abrufdatum": "2027-01-02",
+    "stelle": "§ 1.1, langer Satz gekürzt",
+    "wortlaut": "[…] ausschließlich für Ihren internen Geschäftsbetrieb zu nutzen […]",
+    "wofuer": "Interne Vorberechnung eigener Inhalte plausibel. § 3.4(c) betrifft die Vermarktung des Dienstes selbst. Laut § 19.2 geht der Auftrag vor. Deutsche Fassung als Annahme. Tatsächlicher Vertrag, Trial-Zusätze und Rechte an Ergebnissen vor Nutzung offen."
+  },
+  "O2": {
+    "adresse": "https://www.oracle.com/contracts/docs/cloud_csa_online_v062223_de_deu.pdf#page=2",
+    "abrufdatum": "2027-01-02",
+    "stelle": "§ 3.1",
+    "wortlaut": "Sie oder Ihre Lizenzgeber behalten alle Eigentumsrechte und gewerblichen Schutzrechte an Ihren Inhalten (wie unten definiert).",
+    "wofuer": "Eigene Inhalte, keine pauschale Lizenz für alle erzeugten Daten."
+  },
+  "O3": {
+    "adresse": "https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Compute, Block Volume, Idle Compute Instances",
+    "wortlaut": "For Always Free tenancies, this is equivalent to 2 OCPUs and 12 GB of memory.",
+    "wofuer": "A1 in Heimatregion soweit verfügbar. 1.500 OCPU-h und 9.000 GB-h im Monat. Wochenmaximum im Dauerbetrieb 2 × 24 × 7 = 336 OCPU-h, kein Durchsatzversprechen. 200 GB Boot und Block zusammen. Rücknahme bei Leerlauf anhand von sieben Tagen möglich."
+  },
+  "O4": {
+    "adresse": "https://www.oracle.com/contracts/docs/paas_iaas_universal_credits_3940775.pdf#page=30",
+    "abrufdatum": "2027-01-02",
+    "stelle": "E, S. 29–30, Auszug",
+    "wortlaut": "[…] combined Object Storage and Archive Storage above 20 gigabytes, all of Your data will be permanently deleted.",
+    "wofuer": "Beim Wechsel vom Trial auf kostenlos über der gemeinsamen 20-GB-Grenze sind alle Objekte dieser Speicher gefährdet. Das ist keine Grenze für die Blockplatte. Auch O3, Object Storage, Important."
+  },
+  "O5": {
+    "adresse": "https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier.htm",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Ende der Testphase",
+    "wortlaut": "Paid resources that were provisioned with your credits during your free trial are reclaimed by Oracle unless you upgrade your account.",
+    "wofuer": "A2 fällt weg. Keine Nachfrist verplanen, nie hochstufen."
+  },
+  "O6": {
+    "adresse": "https://www.oracle.com/de/cloud/free/faq/",
+    "abrufdatum": "2027-01-02",
+    "stelle": "FAQ",
+    "wortlaut": "Pro Person ist ein Oracle Cloud Free Trial bzw. ein „Always Free“-Konto erlaubt.",
+    "wofuer": "Nur bestehendes Konto in Betracht ziehen."
+  },
+  "P1": {
+    "adresse": "https://developers.cloudflare.com/r2/pricing/",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Standard, New pay-as-you-go subscriptions, Free tier, Billing unit rounding",
+    "wortlaut": "R2 Standard storage pricing is changing from $0.015 / GB-month to $0.0185 / GB-month:",
+    "wofuer": "Nur Vergleich bei neuem Tarif ab 01.01.2027, 10 GB-Monate pro Monat frei. Aufrunden je Einheit, zusätzlich mögliche Operationskosten und Steuern. Kein Anbieterwechsel."
+  },
+  "R1": {
+    "adresse": "https://github.com/fuxinger/albumist-research/blob/137a3b9a1392fd73bc9555bae860f17deb55740b/handoffs/claude-20270102-AUFGABE-48-FUER-CHATGPT.md",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Was am 8. Januar gilt und Punkte 1–5",
+    "wortlaut": "Auf einem iPhone ist bisher nichts gemessen.",
+    "wofuer": "Eingaben der Rechnung. Prognose für den Wechsel, keine Inventur. 9.800 Gegenden, 98 % der Fototage, 33 MB aus 300 Gegenden. Rangtabelle in zahlen.json, 7.500 mit 99 % widerspricht einer gemeinsamen kumulativen Reihe. Vier Orte am Computer mit vier Kernen, 35–53 MB, 4–9 plus 8–10 Minuten. Gesamtplanung 400–700 GB separat. Preis 9,99 € einmalig, Testgruppe 10–20 und Besetzung aus Auftrag."
+  },
+  "R2": {
+    "adresse": "https://github.com/fuxinger/albumist-research/blob/137a3b9a1392fd73bc9555bae860f17deb55740b/governance/P3_ORACLE_ALWAYS_FREE_NACHFOLGEPLAN_20261215.md",
+    "abrufdatum": "2027-01-02",
+    "stelle": "§§ 1–4",
+    "wortlaut": "A136 endet schon 06.01.2027 23:59 MEZ (22:59 UTC)",
+    "wofuer": "Unterschied zwischen früherem Ende des Steuerwegs und geplantem Trial-Ende 08.01.2027. A2, früherer Nachfolgeplan, Prüfbelege und Wiederherstellung. Kein Nachfolgeauftrag."
+  },
+  "R3": {
+    "adresse": "https://github.com/fuxinger/albumist-research/blob/137a3b9a1392fd73bc9555bae860f17deb55740b/GEMEINSAM.md",
+    "abrufdatum": "2027-01-02",
+    "stelle": "§§ 0, 1a, 3a, 4a–b",
+    "wortlaut": "Steuerkanal Ende 06.01.2027 22:59 UTC",
+    "wofuer": "Frühere Grenze auch in 1a und 3a prüfen, operative Zeit nicht aus Kalender ableiten. Konto- und Rechnerstände historisch. Zwei Linux-Aufträge und kein Mac für Research als bisherige Obergrenze, keine Freigabe."
+  },
+  "R4": {
+    "adresse": "https://github.com/fuxinger/albumist-research/blob/137a3b9a1392fd73bc9555bae860f17deb55740b/kampagnen/welt/pakete/SOLL.md",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Erde in 199 Paketen",
+    "wortlaut": "Die Größen sind Modellwerte, keine Messung des ausgelieferten Archivs.",
+    "wofuer": "199 Pakete und 113,029 GB beziehen sich auf eine ältere Flächenrechnung mit anderen Schichten. Keine Zusatzreserve und kein Gegenbeleg."
+  },
+  "R5": {
+    "adresse": "https://github.com/fuxinger/albumist-research/blob/137a3b9a1392fd73bc9555bae860f17deb55740b/kampagnen/infrastruktur/CLOUDKIT-OEFFENTLICH.md",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Öffentlicher CloudKit-Speicher",
+    "wortlaut": "400–700 GB sind zum Start nicht zugesichert.",
+    "wofuer": "Früherer Befund. Heute mit C1–C6 und A6 abgeglichen. Die historischen Mengen, Preise und Web-Limits sind keine aktuellen Verträge."
+  },
+  "R6": {
+    "adresse": "https://github.com/fuxinger/albumist-research/blob/137a3b9a1392fd73bc9555bae860f17deb55740b/handoffs/drohnentest/BERICHT.md#L125-L151",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Zeilen 3–17, 104 und 125–151",
+    "wortlaut": "Für einen einzelnen Ort sind ebenfalls mindestens 60 eigene Paare nötig.",
+    "wofuer": "Teil 47. Anfang des Berichts meldet keine bestandenen Orte. Programm mindestens 60 unabhängige Paare insgesamt mit 12 neuen Personen, 24 zusätzliche Kontrollpaare, sämtliche Sperren einschließlich Einzelbild- und Ortserkennung. Vorher Blickrichtung und Kamerapassung prüfen. Das ist keine Abnahme bewegter Szenen."
+  },
+  "R7": {
+    "adresse": "https://github.com/fuxinger/albumist-research/blob/137a3b9a1392fd73bc9555bae860f17deb55740b/handoffs/daechersuche/BERICHT.md",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Zeilen 11 und 25–35",
+    "wortlaut": "Ein Zuwachs bei den Reisetagen ist bisher unbelegt.",
+    "wofuer": "Teil 49 liefert Kandidaten, keine Bildfreigabe. 11 Fassaden, 13 Baummodelle, 12 Tonaufnahmen mit 5 Vorschauen. Ferrara ist keine unabhängige Laserprüfung."
+  },
+  "R8": {
+    "adresse": "https://github.com/fuxinger/albumist-research/blob/137a3b9a1392fd73bc9555bae860f17deb55740b/handoffs/dachleser/BERICHT.md",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Vorprüfung, Was bereitliegen muss und Was die Zahlen bedeuten",
+    "wortlaut": "Zuerst 200 Häuser mehrerer Lernorte.",
+    "wofuer": "Teil 43. Städte und Flüge trennen, Abstand mindestens 5 km. Unabhängige blinde Lasermessung auf mindestens 6 Feldern, alle 7 Merkmale, sonst Bestand behalten. Nur künstliche Tests belegt."
+  },
+  "R9": {
+    "adresse": "https://github.com/fuxinger/albumist-research/blob/137a3b9a1392fd73bc9555bae860f17deb55740b/handoffs/app-fix/gesamt/BERICHT.md",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Reihenfolge, Fachliche Gegenproben, Offene Risiken",
+    "wortlaut": "Die Gruppen bauen aufeinander auf.",
+    "wofuer": "Teil 44 gegen c5cb1bca. Acht Gruppen, Reihenfolge und Gegenproben. Kein Swift-Lauf dieser Gruppen belegt. Fall 3/10, spätes Sichern und Prozessende besonders prüfen."
+  },
+  "R10": {
+    "adresse": "https://github.com/fuxinger/albumist-research/blob/137a3b9a1392fd73bc9555bae860f17deb55740b/kampagnen/welt/deckung/gegenden.csv",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Kopfzeile und Zahl der Datenzeilen ohne Kopf",
+    "wortlaut": "x,y,mitte_lat,mitte_lon",
+    "wofuer": "Beim Abruf 4.688 Datenzeilen ohne Reisezugehörigkeit, Rang oder Fototage. Kein Ersatz für die Verteilung ganzer Reisen."
+  },
+  "T1": {
+    "adresse": "https://developer.apple.com/help/app-store-connect/test-a-beta-version/test-apple-hosted-asset-packs/",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Test Apple-hosted asset packs",
+    "wortlaut": "For external testing, you can choose a version to submit to TestFlight App Review.",
+    "wofuer": "Externe Prüfung der Pakete zusätzlich zum Build, erst nach Annahme verfügbar."
+  },
+  "T2": {
+    "adresse": "https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-in-app-purchase/",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Submit an In-App Purchase",
+    "wortlaut": "If this is the first time you're submitting that type of In-App Purchase or subscription, include a new app version in the submission.",
+    "wofuer": "Erster Kauf mit der App-Version."
+  },
+  "T3": {
+    "adresse": "https://developer.apple.com/help/app-store-connect/manage-agreements/sign-and-update-agreements/",
+    "abrufdatum": "2027-01-02",
+    "stelle": "Sign and update agreements",
+    "wortlaut": "To sell your apps on the App Store or offer In-App Purchases, the Account Holder must sign the Paid Apps Agreement.",
+    "wofuer": "Vertrag als Voraussetzung für Verkauf. Kein Abschluss in dieser Arbeit."
+  },
+  "T4": {
+    "adresse": "https://developer.apple.com/app-store/review/guidelines/",
+    "abrufdatum": "2027-01-02",
+    "stelle": "App Review Guidelines 2.5.2 und 4.2.3(ii)",
+    "wortlaut": "[…] nor may they download, install, or execute code which introduces or changes features or functionality of the app […]",
+    "wofuer": "Zeichenprogramm einschließlich Webcode fest in der App. Pakete nur als Daten. Bei zum ersten Start nötigen Zusatzdownloads Größe vorher nennen und fragen."
   }
 }
