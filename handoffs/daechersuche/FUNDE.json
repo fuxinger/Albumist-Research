@@ -11,8 +11,13 @@
       "anteil_reisetage_prozent": 4.3,
       "titel": "USAGE · Potenziale solare tetti degli edifici",
       "ort": "Ferrara, Stadtgebiet",
-      "bbox": null,
-      "flaeche_km2": null,
+      "bbox": [
+        11.525315843573413,
+        44.75976614664833,
+        11.672121286677372,
+        44.90694415860308
+      ],
+      "flaeche_km2": 189.452,
       "jahr": "Freigabe 2025, geändert 2026",
       "aufloesung": "Vektoren pro angenäherter Teilfläche",
       "format": "WFS, SHP/ZIP, GeoJSON",
@@ -34,7 +39,9 @@
         44.82828485,
         11.61912506,
         44.83086082
-      ]
+      ],
+      "flaechenbezug": "WGS84BoundingBox laut GetCapabilities, Rechteck inkl. Lücken, mit 111,195 km je Breitengrad und Kosinus der Mittelbreite angenähert. Keine Summe der Dächer.",
+      "rahmenquelle": "https://sit.comune.fe.it/geoserverckan/Ferrara/Potenziale_solare_edifici_preview/wfs?service=WFS&version=1.1.0&request=GetCapabilities"
     },
     {
       "id": "IT-02",
@@ -43,8 +50,13 @@
       "anteil_reisetage_prozent": 4.3,
       "titel": "USAGE · Fabbricati con altezze e materiali copertura",
       "ort": "Ferrara, Stadtgebiet",
-      "bbox": null,
-      "flaeche_km2": null,
+      "bbox": [
+        11.525225650653262,
+        44.75975128642813,
+        11.672256934509802,
+        44.907012952899166
+      ],
+      "flaeche_km2": 189.852,
       "jahr": "Materialflug Juli 2022",
       "aufloesung": "Gebäudepolygone",
       "format": "WFS, SHP/ZIP, GeoJSON",
@@ -66,7 +78,10 @@
         44.8279882,
         11.61955315,
         44.83119928
-      ]
+      ],
+      "flaechenbezug": "WGS84BoundingBox laut GetCapabilities, Rechteck inkl. Lücken, mit 111,195 km je Breitengrad und Kosinus der Mittelbreite angenähert. Keine Summe der Dächer.",
+      "rahmenquelle": "https://sit.comune.fe.it/geoserverckan/Ferrara/Fabbricati_USAGE_preview/wfs?service=WFS&version=1.1.0&request=GetCapabilities",
+      "zaehlung": "Separater WFS-Abruf von 100 Objekten ohne bbox und maxFeatures=100, numberMatched=32058. Das räumliche Messfenster im Skript enthält 91."
     },
     {
       "id": "IT-03",
@@ -451,7 +466,8 @@
       "flaechenbezug": "Rahmen, angenähert mit 111,195 km je Breitengrad und Kosinus der Mittelbreite. Auch Leerflächen.",
       "datei": "https://oin-hotosm-temp.s3.amazonaws.com/613bb20418b2fb000574fb75/0/613bb20418b2fb000574fb76.tif",
       "bedingungen": "https://openaerialmap.org/about/",
-      "messung": "aegaeis.py mit GDAL und NumPy"
+      "messung": "aegaeis.py mit GDAL und NumPy",
+      "hinweis": "Optisches Bild, trotz gemeinsamer Nachtragsnummer mit den Radarszenen."
     },
     {
       "id": "SAR-02",
@@ -658,6 +674,51 @@
       "messprogramm": "fassaden.py"
     },
     {
+      "id": "FARBE-01",
+      "teil": "B1",
+      "land": "Türkei",
+      "anteil_reisetage_prozent": 2.9,
+      "titel": "Elbistan- Türkiye - Flight 1 ",
+      "ort": "Elbistan, Provinz Kahramanmaraş",
+      "bbox": [
+        37.177111,
+        38.209332,
+        37.187263,
+        38.213302
+      ],
+      "flaeche_km2": 0.3916,
+      "jahr": "2023-02-15",
+      "aufloesung": "0.05341 m/Pixel laut OAM. Ebee",
+      "format": "GeoTIFF EPSG:32637, 3 Kanäle uint8",
+      "groesse": "23379295 Byte",
+      "urheber": "Help.NGO laut OAM, Namensnennung auch „contributors of Open Imagery Network“",
+      "url": "https://api.openaerialmap.org/meta/63f21db3525f0700077ed4e1",
+      "lizenz_url": "https://api.openaerialmap.org/meta/63f21db3525f0700077ed4e1",
+      "lizenz_original": "CC-BY 4.0",
+      "rechte": "offen",
+      "konto": "nein, Metadaten und Bildausschnitt anonym gelesen",
+      "bitte": null,
+      "probe": "512 × 512 Pixel an Kachelindex (16, 7) der Originalauflösung, ab links oben von null gezählt. 563454 Byte einschließlich TIFF-Kopf. Links oben ist eine rote, teilweise verschneite Dachfläche mit schrägen Graten sichtbar. Daran grenzen eine helle Fläche, eine Mauer und eine Straße.",
+      "nutzen": "Dachfarbe und Grate unter partieller Schneedecke prüfen.",
+      "grenze": "Aufnahme im Februar 2023 nach dem Erdbeben. Schnee verdeckt Dachflächen. Die Geometrie kann sich inzwischen verändert haben.",
+      "flaechenbezug": "Näherung aus dem Rechteck der Metadaten, einschließlich möglicher Leerflächen",
+      "lizenz_ergaenzung": "https://openaerialmap.org/legal/",
+      "datei": "https://oin-hotosm-temp.s3.amazonaws.com/63f21d39525f0700077ed4df/0/63f21d39525f0700077ed4e0.tif",
+      "kontrolle": "luftprobe.py FUNDE.json",
+      "messung": {
+        "x": 16,
+        "y": 7,
+        "probe_bytes": 563454,
+        "raster": [
+          16494,
+          7929
+        ],
+        "min": 15,
+        "max": 251,
+        "median": 124
+      }
+    },
+    {
       "id": "IN-01",
       "teil": "A",
       "land": "Indien",
@@ -820,7 +881,7 @@
       "lizenz_url": "https://api.openaerialmap.org/meta/5d0522ab73de290005853a99",
       "lizenz_original": "CC-BY 4.0",
       "rechte": "offen",
-      "konto": false,
+      "konto": "nein",
       "bitte": "Quelle, Lizenz und Änderungen angeben (contributors of Open Imagery Network).",
       "probe": "Gemessen mit sanpatong.py, 2 138 125 Bytes. An zwei 8,655 m getrennten Profilen steigen und fallen die Dachflächen um +32,85°/−32,95° und +33,12°/−32,78°. Maxima 264,700 und 264,704 m im Höhenraster bei 98,889130° O / 18,597179° N und 98,889212° O / 18,597183° N. Pro Zeile Median über 11 Spalten, getrennte lineare Ausgleichsgeraden. Das Farbbild zeigt dort ein orangefarbenes Walmdach mit mehreren Firsten.",
       "nutzen": "First im Oberflächenmodell suchen und auf beiden Seiten Ebenen anpassen. Mit dem gleichzeitigen Farbbild absichern.",
@@ -862,7 +923,7 @@
       "lizenz_url": "https://api.openaerialmap.org/meta/5d0511a873de290005853a93",
       "lizenz_original": "CC-BY 4.0",
       "rechte": "offen",
-      "konto": false,
+      "konto": "nein",
       "bitte": "Quelle, Lizenz und Änderungen angeben (contributors of Open Imagery Network).",
       "probe": "Ausschnitt von 2048 × 1536 Pixeln visuell geprüft. Orange geneigte Teilflächen und mehrere weiße Aufbauten. sanpatong.py liest davon 1024 × 1024 Pixel und misst entlang der beiden Profile RGB-Mediane 228/140/113 und 231/142/115.",
       "nutzen": "Dachkanten und Dachfarbe im Orthofoto mit den Neigungswechseln des Oberflächenmodells vergleichen.",
@@ -895,7 +956,7 @@
       "lizenz_url": "https://api.openaerialmap.org/meta/5d05162b73de290005853a98",
       "lizenz_original": "CC-BY 4.0",
       "rechte": "offen",
-      "konto": false,
+      "konto": "nein",
       "bitte": "Quelle, Lizenz und Änderungen angeben (contributors of Open Imagery Network).",
       "probe": "sanpatong.py, 777 882 Bytes. Im zweiten Profil an Zeile 320 beides 257,73 m, am First 264,70 gegen 259,94 m, an Zeile 700 beides 262,50 m.",
       "nutzen": "Nur auf freier Straße das Höhenmodell gegen Gelände prüfen. Dachneigungen direkt am Oberflächenmodell bestimmen.",
@@ -928,7 +989,7 @@
       "lizenz_url": "https://api.openaerialmap.org/meta/59e62b963d6412ef7220a3ae",
       "lizenz_original": "CC-BY 4.0",
       "rechte": "offen",
-      "konto": false,
+      "konto": "nein",
       "bitte": "Quelle, Lizenz und Änderungen angeben (contributors of Open Imagery Network).",
       "probe": "Original geöffnet, 7936 × 9472, drei Farbkanäle. Weiße Hallendächer links oben, farbige kleinere Dächer in der Mitte, Hochbahn diagonal im unteren Bereich.",
       "nutzen": "Die sichtbaren Teilflächen und Grate im dichten Stadtgebiet geben Dachrichtung und Umriss vor.",
@@ -961,7 +1022,7 @@
       "lizenz_url": "https://api.openaerialmap.org/meta/5aec4ed18153990013b938f4",
       "lizenz_original": "CC-BY 4.0",
       "rechte": "offen",
-      "konto": false,
+      "konto": "nein",
       "bitte": "Quelle, Lizenz und Änderungen angeben (contributors of Open Imagery Network).",
       "probe": "Original geöffnet, 4057 × 3826, drei Farbkanäle. Am oberen Bildrand Flachdach und mehrere blaue Modulreihen, weiter unten ein Parkplatz.",
       "nutzen": "Flachdach, Solarmodule und Anlagenteile getrennt markieren, damit der Dachleser sie nicht als First deutet.",
@@ -994,7 +1055,7 @@
       "lizenz_url": "https://api.openaerialmap.org/meta/69672755c6aa186e68a03cd1",
       "lizenz_original": "CC-BY 4.0",
       "rechte": "offen",
-      "konto": false,
+      "konto": "nein",
       "bitte": "Quelle, Lizenz und Änderungen angeben (contributors of Open Imagery Network).",
       "probe": "Original geprüft, 4749 × 7194 Pixel, drei Farbkanäle. Schleifenrampe dominiert, wenige seitliche Dächer. GDAL-Maske zählt 19 503 432 gültige Pixel.",
       "nutzen": "Nur die Dächer am Rand als visuelle Referenz nutzen.",
@@ -1022,7 +1083,7 @@
       "lizenz_url": "https://commons.wikimedia.org/wiki/File:Drone_footage_of_temple_in_Chiang_Mai,_Thailand.webm",
       "lizenz_original": "This file is licensed under the Creative Commons Attribution 3.0 Unported license.",
       "rechte": "offen",
-      "konto": false,
+      "konto": "nein",
       "bitte": "Titel, Urheber, Quelle, Lizenz und Bearbeitung nennen. Fremdrechte am Motiv vor Einsatz prüfen.",
       "probe": "Wikimedia-Vorschau VP9 240p mit ffprobe gemessen und visuell abgetastet. 2 576 056 Bytes, 426 × 240, 66,373 s. Bei ca. 5, 15 und 35 s mehrfach gestaffeltes dunkles Dach und weiße Terrassen aus wechselnder Entfernung sichtbar. Kein 3D-Nachweis.",
       "nutzen": "Einzelbilder innerhalb derselben Kamerafahrt über gemeinsame Dachkanten registrieren und auf Parallaxe prüfen.",
@@ -1047,7 +1108,7 @@
       "lizenz_url": "https://commons.wikimedia.org/wiki/File:Flying_Over_Bangkok.webm",
       "lizenz_original": "This file is licensed under the Creative Commons Attribution 3.0 Unported license.",
       "rechte": "offen",
-      "konto": false,
+      "konto": "nein",
       "bitte": "Titel, Urheber, Quelle, Lizenz und Bearbeitung nennen. Fremdrechte am Motiv vor Einsatz prüfen.",
       "probe": "Wikimedia-Vorschau VP9 240p mit ffprobe gemessen und visuell abgetastet. 2 031 868 Bytes, 426 × 214, 112,412 s. Im Panorama um 15, 25 und 35 s mehrere rote, gestaffelte Tempeldächer am Wasser aus wechselnder Blickrichtung. Kein 3D-Nachweis.",
       "nutzen": "Einzelbilder innerhalb derselben Kamerafahrt über gemeinsame Dachkanten registrieren und auf Parallaxe prüfen.",
@@ -1197,7 +1258,8 @@
       "flaechenbezug": "Natural Earth GRC, nur Orientierung",
       "messung": "python elstat.py el21.xlsx el.xls (openpyxl, xlrd)",
       "datei": "https://www.statistics.gr/documents/20181/18660884/A1601_SKT01_TB_DC_00_2021_09A_F_GR.xlsx/a0794b8f-2179-389c-8ebd-26dd0974fc63?t=1756386669263",
-      "beispiele": "Οία (4626001020101) 1029 von 1030 flach, Καλαμπάκα (2312602010101) 435 von 2628. Gemeinden Athen 57502/63294, Thessaloniki 20085/24832, Thira 15272/15610."
+      "beispiele": "Οία (4626001020101) 1029 von 1030 flach, Καλαμπάκα (2312602010101) 435 von 2628. Gemeinden Athen 57502/63294, Thessaloniki 20085/24832, Thira 15272/15610.",
+      "gegenprobe": "XLSX zusätzlich als XML ausgewertet. K6/K7 Ταράτσα (δώμα), D Gesamtgebäude, L–N geneigt. Zeilen 17891 und 7374 bestätigen die beiden Siedlungswerte."
     },
     {
       "id": "GR-02",
@@ -2584,7 +2646,7 @@
       "lizenz_url": "https://api.openaerialmap.org/meta/5da767bbe845550007306c76",
       "lizenz_original": "CC-BY 4.0",
       "rechte": "offen",
-      "konto": false,
+      "konto": "nein",
       "bitte": "Quelle, Lizenz und Änderungen angeben (contributors of Open Imagery Network).",
       "probe": "1024 × 1024 Pixel aus vier Blöcken gemessen. Median über fünf Spalten im Nord-Süd-Profil. Anfang → Maximum → Ende im gewählten Bereich. 37,09 → 38,02 → 37,04 m. Zwei Seiten +20,62° und −24,08°, mittlere quadratische Abweichung als Wurzel 0,012 und 0,014 m.",
       "nutzen": "Profilwechsel im Höhenraster mit dem zugehörigen Orthofoto prüfen und nur beidseitig gestützte Flächen übernehmen.",
@@ -2622,7 +2684,7 @@
       "lizenz_url": "https://api.openaerialmap.org/meta/5dad0e1c16c43b00058d0262",
       "lizenz_original": "CC-BY 4.0",
       "rechte": "offen",
-      "konto": false,
+      "konto": "nein",
       "bitte": "Quelle, Lizenz und Änderungen angeben (contributors of Open Imagery Network).",
       "probe": "1024 × 1024 Pixel im Original geprüft. Grünes Walmdach in eng bebautem Viertel. Median der RGB-Werte am Profil 153/194/163.",
       "nutzen": "Dachkonturen und Materialfarbe für den Vergleich mit dem Höhenraster abnehmen.",
@@ -2656,7 +2718,7 @@
       "lizenz_url": "https://api.openaerialmap.org/meta/5d5982e1795da5000701de39",
       "lizenz_original": "CC-BY 4.0",
       "rechte": "offen",
-      "konto": false,
+      "konto": "nein",
       "bitte": "Quelle, Lizenz und Änderungen angeben (contributors of Open Imagery Network).",
       "probe": "1024 × 1024 Pixel aus vier Blöcken gemessen. Median über fünf Spalten im Nord-Süd-Profil. Anfang → Maximum → Ende im gewählten Bereich. 53,05 → 55,74 → 53,93 m. Profilneigungen +24,82° und −23,21°. Spitze im Raster unruhig, nicht auf den Einzelhöchstwert aufbauen.",
       "nutzen": "Profilwechsel im Höhenraster mit dem zugehörigen Orthofoto prüfen und nur beidseitig gestützte Flächen übernehmen.",
@@ -2694,7 +2756,7 @@
       "lizenz_url": "https://api.openaerialmap.org/meta/5d4900a3a3b26e00061b136a",
       "lizenz_original": "CC-BY 4.0",
       "rechte": "offen",
-      "konto": false,
+      "konto": "nein",
       "bitte": "Quelle, Lizenz und Änderungen angeben (contributors of Open Imagery Network).",
       "probe": "1024 × 1024 Pixel im Original geprüft. Rotes gegliedertes Dach mit mehreren Graten. Median der RGB-Werte am Profil 183/98/123.",
       "nutzen": "Dachkonturen und Materialfarbe für den Vergleich mit dem Höhenraster abnehmen.",
@@ -2728,7 +2790,7 @@
       "lizenz_url": "https://api.openaerialmap.org/meta/5d6dd850ada25100078c0898",
       "lizenz_original": "CC-BY 4.0",
       "rechte": "offen",
-      "konto": false,
+      "konto": "nein",
       "bitte": "Quelle, Lizenz und Änderungen angeben (contributors of Open Imagery Network).",
       "probe": "1024 × 1024 Pixel aus vier Blöcken gemessen. Median über fünf Spalten im Nord-Süd-Profil. Anfang → Maximum → Ende im gewählten Bereich. 818,21 → 821,02 → 819,63 m. Kurze Teilstücke +49,82° und −42,62°. Überdeckung mit Hang oder Vegetation am Rand möglich.",
       "nutzen": "Profilwechsel im Höhenraster mit dem zugehörigen Orthofoto prüfen und nur beidseitig gestützte Flächen übernehmen.",
@@ -2766,7 +2828,7 @@
       "lizenz_url": "https://api.openaerialmap.org/meta/5d29ec177a18fd0005e2978e",
       "lizenz_original": "CC-BY 4.0",
       "rechte": "offen",
-      "konto": false,
+      "konto": "nein",
       "bitte": "Quelle, Lizenz und Änderungen angeben (contributors of Open Imagery Network).",
       "probe": "1024 × 1024 Pixel im Original geprüft. Kleines rotes Dach am Rand des Weilers. Median der RGB-Werte am Profil 220/139/172.",
       "nutzen": "Dachkonturen und Materialfarbe für den Vergleich mit dem Höhenraster abnehmen.",
@@ -2800,7 +2862,7 @@
       "lizenz_url": "https://api.openaerialmap.org/meta/69e82d9753250d21afed5cd7",
       "lizenz_original": "CC-BY 4.0",
       "rechte": "offen",
-      "konto": false,
+      "konto": "nein",
       "bitte": "Quelle, Lizenz und Änderungen angeben (contributors of Open Imagery Network).",
       "probe": "1024 × 1024 Pixel aus vier Blöcken gemessen. Median über fünf Spalten im Nord-Süd-Profil. Anfang → Maximum → Ende im gewählten Bereich. 66,79 → 77,07 → 76,09 m. Das erste Intervall erfasst eine Kante, der Anpassungsfehler beträgt 1,222 m. Kein belastbarer First an dieser Stelle.",
       "nutzen": "Profilwechsel im Höhenraster mit dem zugehörigen Orthofoto prüfen und nur beidseitig gestützte Flächen übernehmen.",
@@ -2838,7 +2900,7 @@
       "lizenz_url": "https://api.openaerialmap.org/meta/69e829ef53250d21afed59af",
       "lizenz_original": "CC-BY 4.0",
       "rechte": "offen",
-      "konto": false,
+      "konto": "nein",
       "bitte": "Quelle, Lizenz und Änderungen angeben (contributors of Open Imagery Network).",
       "probe": "1024 × 1024 Pixel im Original geprüft. Langes helles Dach mit parallelen Rippen. Median der RGB-Werte am Profil 221/225/231.",
       "nutzen": "Dachkonturen und Materialfarbe für den Vergleich mit dem Höhenraster abnehmen.",
@@ -2872,7 +2934,7 @@
       "lizenz_url": "https://psa.gov.ph/terms-of-use",
       "lizenz_original": "The statistical tables (or datasets) including documents (collectively as material) on this site are classified under Open Data with Creative Commons Attribution License (cc-by).",
       "rechte": "offen",
-      "konto": false,
+      "konto": "nein",
       "bitte": "PSA nennen, auf Bedingungen verlinken, technische Hinweise und Bearbeitungen mitgeben, keine zusätzlichen Beschränkungen.",
       "probe": "Alle Zeilen- und Spaltensummen im CSV geprüft. Von 25 191 610 bewohnten Einheiten fallen 21 628 383 (85,86 %) unter verzinktes Eisen oder Aluminium.",
       "nutzen": "Materialmischung auf Plausibilität prüfen. Verzinktes Eisen oder Aluminium dominiert deutlich.",
@@ -2904,7 +2966,7 @@
       "lizenz_url": "https://api.openaerialmap.org/meta/69becd55f9ab3980e7c247c3",
       "lizenz_original": "CC-BY 4.0",
       "rechte": "offen",
-      "konto": false,
+      "konto": "nein",
       "bitte": "Quelle, Lizenz und Änderungen angeben (contributors of Open Imagery Network).",
       "probe": "Im Luftbild mehrere Reihen roter und grauer Dächer beidseits einer Straße. Original 5280 × 5690 Pixel, Maske 23 033 400 Pixel bzw. 27 719,6 m² im Raster.",
       "nutzen": "An den farbigen Dächern Firstlinien und zusammengebaute Häuser trennen.",
@@ -2938,7 +3000,7 @@
       "lizenz_url": "https://api.openaerialmap.org/meta/64d4ae8b19cb3a000147a5fc",
       "lizenz_original": "CC-BY 4.0",
       "rechte": "offen",
-      "konto": false,
+      "konto": "nein",
       "bitte": "Quelle, Lizenz und Änderungen angeben (contributors of Open Imagery Network).",
       "probe": "Im Luftbild Häuser an einer Kurve und ein begrüntes Areal. Original 11 728 × 13 788, Maske 84 845 418 Pixel bzw. 21 550,3 m² im Raster.",
       "nutzen": "Die sichtbaren Rot- und Grautöne sowie kurze Dachgrate von der Straßenseite aus abgleichen.",
@@ -2972,7 +3034,7 @@
       "lizenz_url": "https://api.openaerialmap.org/meta/692b2eb42183424759910d6b",
       "lizenz_original": "CC-BY 4.0",
       "rechte": "offen",
-      "konto": false,
+      "konto": "nein",
       "bitte": "Quelle, Lizenz und Änderungen angeben (contributors of Open Imagery Network).",
       "probe": "TIFF-Kopf und Katalogvorschau geprüft. 12 357 × 13 191, sichtbarer langgezogener Bau mit mehreren blauen Modulreihen und kleinere rote Dächer an der Kreuzung.",
       "nutzen": "Die unterschiedlichen Dachflächen und Module als Beispiel für die Auswertung von Einzelbildern nutzen.",
@@ -3005,7 +3067,7 @@
       "lizenz_url": "https://api.openaerialmap.org/meta/6807cd10cd738b2388b11a7e",
       "lizenz_original": "CC-BY 4.0",
       "rechte": "offen",
-      "konto": false,
+      "konto": "nein",
       "bitte": "Quelle, Lizenz und Änderungen angeben (contributors of Open Imagery Network).",
       "probe": "TIFF-Kopf und Vorschau geprüft. RGB, 83 847 × 17 083. Viele Leerstellen außerhalb des Streifens.",
       "nutzen": "Nur für den Abgleich von Gebäuderändern entlang der Straße verwenden.",
@@ -3038,7 +3100,7 @@
       "lizenz_url": "https://api.openaerialmap.org/meta/5b7284639102adba313a5c3a",
       "lizenz_original": "CC-BY 4.0",
       "rechte": "offen",
-      "konto": false,
+      "konto": "nein",
       "bitte": "Quelle, Lizenz und Änderungen angeben (contributors of Open Imagery Network).",
       "probe": "1024 × 1024 Originalpixel ab Block 14/16 (je 512 Pixel, nullbasiert). Oben ein orangefarbenes Dach mit dreieckigen Teilflächen, links unten mehrere Gauben und Kamine. RGB-Werte reichen von 0 bis 255.",
       "nutzen": "Die aneinanderstoßenden Dachflächen und ihre Grate ergeben aus der Farbe und dem Schatten ein lokales Muster.",
@@ -3071,7 +3133,7 @@
       "lizenz_url": "https://api.openaerialmap.org/meta/5b73a47a115c4ca626fc4df2",
       "lizenz_original": "CC-BY 4.0",
       "rechte": "offen",
-      "konto": false,
+      "konto": "nein",
       "bitte": "Quelle, Lizenz und Änderungen angeben (contributors of Open Imagery Network).",
       "probe": "1024 × 1024 Originalpixel ab Block 35/26 (512er-Blöcke, nullbasiert). Unterhalb des Parkplatzes sieht man einen roten Dachteil mit weißen Fenstern. RGB-Spanne 0–209.",
       "nutzen": "Deckung und Dachaufbauten im Farbkanal ablesen.",
@@ -3104,7 +3166,7 @@
       "lizenz_url": "https://api.openaerialmap.org/meta/67c75577e364a9da596a8474",
       "lizenz_original": "CC-BY 4.0",
       "rechte": "offen",
-      "konto": false,
+      "konto": "nein",
       "bitte": "Quelle, Lizenz und Änderungen angeben (contributors of Open Imagery Network).",
       "probe": "1024 × 1024 Originalpixel ab Block 16/24 (je 512 Pixel, nullbasiert). Werte 201,456 bis 203,502, kein sicherer Dachfirst im Ausschnitt oder in der Vorschau.",
       "nutzen": "Gleitkomma-Raster als Negativkontrolle für die Dachsuche.",
@@ -3137,7 +3199,7 @@
       "lizenz_url": "https://api.openaerialmap.org/meta/68b7e4293a3779100b163547",
       "lizenz_original": "CC-BY 4.0",
       "rechte": "offen",
-      "konto": false,
+      "konto": "nein",
       "bitte": "Quelle, Lizenz und Änderungen angeben (contributors of Open Imagery Network).",
       "probe": "Original 10 170 × 10 877 Pixel, laut GDAL-Maske 66 457 083 gültig bzw. 40 774,9 m² im Raster. Im Bild dicht bebaute Blöcke mit schmalen Dächern und eine breite Allee.",
       "nutzen": "Reihen schmaler Dächer in der städtischen Draufsicht erfassen und die sichtbaren Dachaufbauten gesondert markieren.",
@@ -3196,7 +3258,7 @@
       "lizenz_url": "https://api.openaerialmap.org/meta/6551d855404ec5000161c5c6",
       "lizenz_original": "CC-BY 4.0",
       "rechte": "offen",
-      "konto": false,
+      "konto": "nein",
       "bitte": "Quelle, Lizenz und Änderungen angeben (contributors of Open Imagery Network).",
       "probe": "Im Luftbild erkennbar ist Folgendes – weißer Moscheekomplex mit zwei goldfarbenen Kuppeln und angrenzenden Steildächern. GDAL-Messung am Original laut Rastermaske 5170 × 5203, 17 539 509 gültige Pixel, 43 833,9 m².",
       "nutzen": "Firstverläufe, Formen der Teilflächen und Farben aus der georeferenzierten Draufsicht mit vorhandenen Hausumrissen abgleichen.",
@@ -3230,7 +3292,7 @@
       "lizenz_url": "https://api.openaerialmap.org/meta/653096bdfb9f050001016603",
       "lizenz_original": "CC-BY 4.0",
       "rechte": "offen",
-      "konto": false,
+      "konto": "nein",
       "bitte": "Quelle, Lizenz und Änderungen angeben (contributors of Open Imagery Network).",
       "probe": "Im Luftbild erkennbar ist Folgendes – mehrere parallele Gebäudezeilen mit wiederkehrenden Dachflächen. GDAL-Messung am Original laut Rastermaske 5166 × 5604, 22 535 653 gültige Pixel, 56 322,7 m².",
       "nutzen": "Firstverläufe, Formen der Teilflächen und Farben aus der georeferenzierten Draufsicht mit vorhandenen Hausumrissen abgleichen.",
@@ -3264,7 +3326,7 @@
       "lizenz_url": "https://api.openaerialmap.org/meta/652eaa2efb9f05000101659b",
       "lizenz_original": "CC-BY 4.0",
       "rechte": "offen",
-      "konto": false,
+      "konto": "nein",
       "bitte": "Quelle, Lizenz und Änderungen angeben (contributors of Open Imagery Network).",
       "probe": "Im Luftbild erkennbar ist Folgendes – lange, stellenweise abknickende Dachzeile unmittelbar am Wasser. GDAL-Messung am Original laut Rastermaske 10 206 × 5335, 39 626 771 gültige Pixel, 99 057,5 m².",
       "nutzen": "Firstverläufe, Formen der Teilflächen und Farben aus der georeferenzierten Draufsicht mit vorhandenen Hausumrissen abgleichen.",
@@ -3311,7 +3373,7 @@
       "gegenprobe_url": "https://data.gov.hr/ckan/dataset/zg3d-gradska-cetvrt-donji-grad-2022/resource/5ec5ac98-73f8-4e4f-9414-09756fc85362",
       "gegenprobe_datei": "https://data.zagreb.hr/dataset/685407fb-e836-462b-9bdd-26325150cfe1/resource/5ec5ac98-73f8-4e4f-9414-09756fc85362/download/zg3d_gc_donji_grad_2022__737364196556937077.geojson",
       "gegenprobe_groesse": "5.317.741 B",
-      "firstprobe": "gegenprobe.py · 230 Objekte mit zwei gegenläufigen Dreiecken an derselben oberen Kante, Beispiel FID 1753 mit 32,2° und 33,2°. Nur gleich geteilte Kanten ab 1,5 m, nahezu waagrecht und nah an Z_Max. Jedes Dreieck mindestens 2 m² im Grundriss, 10–60° geneigt, dritter Eckpunkt mindestens 0,5 m tiefer. Strenger Existenztest. Auch echte Dächer können daran scheitern."
+      "firstprobe": "gegenprobe.py · 230 Objekte mit zwei gegenläufigen Dreiecken an derselben oberen Kante, Beispiel FID 1753 mit 32,2° und 33,2°. Nur gleich geteilte Kanten ab 1,5 m, nahezu waagrecht und nah an Z_Max. Jedes Dreieck mindestens 2 m² im Grundriss, 10–60° geneigt, dritter Eckpunkt mindestens 0,5 m tiefer. Strenger Existenztest. Auch echte Dächer können daran scheitern. Dritte Eckpunkte auf entgegengesetzten Seiten der Kante verifiziert."
     },
     {
       "id": "HR-02",
@@ -3346,7 +3408,7 @@
       "rechtstext": "https://carina.gov.hr/UserDocsImages/dokumenti/informiranje/Pravilnik%20o%20vrstama%20i%20sadr%C5%BEaju%20dozvola%20kojima%20se%20utvr%C4%91uju%20uvjeti%20ponovne%20uporabe%20informacija.pdf#page=2",
       "messung": "zagreb.py gornji.zip",
       "katalog_17_bezirke": "https://data.gov.hr/ckan/api/3/action/package_search?q=title%3AZG3D&rows=50",
-      "firstprobe": "gegenprobe.py · 53 Objekte mit zwei gegenläufigen Dreiecken an derselben oberen Kante, Beispiel FID 50 mit 16,4° und 21,0°. Nur gleich geteilte Kanten ab 1,5 m, nahezu waagrecht und nah an Z_Max. Jedes Dreieck mindestens 2 m² im Grundriss, 10–60° geneigt, dritter Eckpunkt mindestens 0,5 m tiefer. Strenger Existenztest. Auch echte Dächer können daran scheitern."
+      "firstprobe": "gegenprobe.py · 53 Objekte mit zwei gegenläufigen Dreiecken an derselben oberen Kante, Beispiel FID 50 mit 16,4° und 21,0°. Nur gleich geteilte Kanten ab 1,5 m, nahezu waagrecht und nah an Z_Max. Jedes Dreieck mindestens 2 m² im Grundriss, 10–60° geneigt, dritter Eckpunkt mindestens 0,5 m tiefer. Strenger Existenztest. Auch echte Dächer können daran scheitern. Dritte Eckpunkte auf entgegengesetzten Seiten der Kante verifiziert."
     },
     {
       "id": "FRONT-12",
@@ -4153,6 +4215,39 @@
       "baumform": "Platane"
     },
     {
+      "id": "FARBE-02",
+      "teil": "B1",
+      "land": "Mexiko",
+      "anteil_reisetage_prozent": null,
+      "titel": "Ortofoto Digital E14A28a1 Escala 1:10 000 con Resolución de 1 Metro (Color)",
+      "ort": "Estado de México, Blatt E14A28a1",
+      "bbox": [
+        -99.667174,
+        19.687064,
+        -99.610613,
+        19.750438
+      ],
+      "flaeche_km2": 41.253891,
+      "jahr": "2007-04",
+      "aufloesung": "1 m/Pixel, drei Farbkanäle mit je 8 Bit",
+      "format": "ZIP mit BIL, ITRF92 / UTM 14N",
+      "groesse": "106.438.087 Byte",
+      "urheber": "Instituto Nacional de Estadística y Geografía (INEGI)",
+      "url": "https://www.inegi.org.mx/app/biblioteca/ficha.html?upc=889463181934",
+      "lizenz_url": "https://inegi.org.mx/inegi/terminos.html",
+      "lizenz_original": "Puede adaptar y reordenar la información.",
+      "rechte": "offen",
+      "konto": "nein, anonyme Teilabfrage",
+      "bitte": "Kommerzielle Weiterverarbeitung nach Abschnitt 1 e zulässig. INEGI und Blatt nennen, bei Kopien Metadaten erhalten, Änderungen offenlegen und keine amtliche Billigung suggerieren.",
+      "probe": "3.065.536 Byte aus Anfang und Ende des ZIP gelesen. In den ersten 199 Bildzeilen, Spalten 4.640 bis 5.289 ab null, liegen zwei deutlich rote Dächer mit Schatten auf einer Wiese und weitere Gebäude am Waldrand. Farbmediane des Ausschnitts 94, 102, 92.",
+      "nutzen": "Farbige Dächer, Schatten und Baumkronen im historischen Ortsbild unterscheiden. Das Verzeichnis führt zu weiteren Blättern im selben Format.",
+      "grenze": "Ländliches Gebiet im Bundesstaat México. Aufnahme von 2007, örtliche Entwicklung seitdem unbekannt. Aus 1 m Bildauflösung allein ist keine verlässliche Dachneigung abzuleiten.",
+      "flaechenbezug": "5.901 × 6.991 Zellen. Rahmen aus BIL-Kopf, UTM 14N für Näherung in WGS84 umgerechnet.",
+      "dateiliste": "https://www.inegi.org.mx/app/api/productos/interna_v2/ficha/datos?upc=889463181934&lang=false",
+      "datei": "https://www.inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/geografia/ortofoto_1_10/889463181934_b.zip",
+      "kontrolle": "ortofoto.py"
+    },
+    {
       "id": "IT-07",
       "teil": "A",
       "land": "Italien",
@@ -4203,7 +4298,7 @@
       "bitte": "Rechte und Codeliste des konkreten Dienstes bestätigen lassen.",
       "probe": "Alle 26262 Objekte tragen ELE_CP_TY=07. 771 der ersten 1000 zeigen eine Z-Spanne über 20 cm. 07 steht in der vergleichbaren DBGT-Spezifikation für pensilina, tettoia.",
       "nutzen": "Als Kandidaten für Überdachungen behandeln und gesondert gegen Hausumrisse prüfen.",
-      "grenze": "Kein Nachweis regulärer Hausdächer. Keine automatische Übertragung der Lizenz eines anderen topografischen Produkts.",
+      "grenze": "Kein Nachweis regulärer Hausdächer. Keine automatische Übertragung der Lizenz eines anderen topografischen Produkts. Typ 07 in der Vergleichsspezifikation, keine verbindliche Umbrien-Legende gefunden.",
       "codevergleich": "https://www.geoportale.regione.lombardia.it/documents/10180/0/Specifiche_Contenuto_Regionali_DBGT.pdf/19458997-44c0-4d54-b07d-d26ae5d4c6d8?t=1681218372225",
       "messung": "python dachklasse.py",
       "flaechenbezug": "Dienstrechteck, einschließlich Leerflächen (EPSG:7792, vier Ecken umgerechnet)"
@@ -4525,7 +4620,7 @@
       "lizenz_url": "https://api.openaerialmap.org/meta/634901cb39ec3b000787e320",
       "lizenz_original": "CC BY-NC 4.0",
       "rechte": "ausgeschlossen",
-      "konto": false,
+      "konto": "nein",
       "bitte": "Separate Erlaubnis beim Anbieter einholen.",
       "probe": "nicht geprüft",
       "nutzen": "Tempelgrundriss aus der Draufsicht mit vorhandener Geometrie abgleichen.",
@@ -4553,7 +4648,7 @@
       "lizenz_url": "https://opendata.gistda.or.th/en/dataset/gistda-3d-tiles/resource/0ce9c433-93a9-4d90-a86e-7077b0ca0237",
       "lizenz_original": "License not specified",
       "rechte": "fragen",
-      "konto": true,
+      "konto": "ja",
       "bitte": "GISTDA nach Gebiet, Herleitung, Offline-Export und kommerziellen Rechten fragen. API-Schlüssel erforderlich.",
       "probe": "nicht geprüft",
       "nutzen": "Dachflächen im LOD2-Netz auf echte Firstlinien prüfen.",
@@ -4578,7 +4673,7 @@
       "lizenz_url": "https://opendata.gistda.or.th/en/dataset/theos-2-earthquake/resource/bbf8a6a1-6ace-4494-976b-7414368038e0",
       "lizenz_original": "Open Data Common",
       "rechte": "unklar",
-      "konto": true,
+      "konto": "ja",
       "bitte": "GISTDA um Lizenztext und Nutzungsrechte an Bildern bitten. API-Schlüssel erforderlich.",
       "probe": "nicht geprüft",
       "nutzen": "Dachflächen mit dem Zustand vor dem Erdbeben abgleichen.",
@@ -4639,8 +4734,13 @@
       "anteil_reisetage_prozent": 1.9,
       "titel": "Thailand MICS 2022 – SR.2.1",
       "ort": "Thailand, Stadt/Land, Bangkok und vier Regionen. Zusatzbericht für zwölf Provinzen",
-      "bbox": null,
-      "flaeche_km2": null,
+      "bbox": [
+        97.37393,
+        5.63677,
+        105.64102,
+        20.42441
+      ],
+      "flaeche_km2": 513909,
       "jahr": 2022,
       "aufloesung": "Haushaltsstichprobe",
       "format": "PDF",
@@ -4650,13 +4750,14 @@
       "lizenz_url": "https://www.unicef.org/legal",
       "lizenz_original": "UNICEF reserves all copyrights on material on its Web pages, including photographs and graphic designs.",
       "rechte": "fragen",
-      "konto": false,
+      "konto": "nein",
       "bitte": "NSO und UNICEF nach freigegebenen aggregierten HC5-Materialgruppen fragen.",
       "probe": "Tabellen SR.2.1 gelesen. National fallen 99,5 % der Haushalte in die Sammelkategorie Finished roofing, bei 30 008 ausgewiesenen Haushalten. In Mae Hong Son sind es 96,5 %. Die Einteilung trennt keine Dachformen.",
       "nutzen": "Nur Materialhäufigkeiten zur Plausibilitätskontrolle verwenden.",
       "grenze": "Keine Geometrie und keine landesweite Gemeindetabelle. Allgemeine Websitebedingungen, keine ausdrücklich offene Tabellenlizenz.",
       "zusatzbericht": "https://www.unicef.org/thailand/media/11846/file/MICS%202022%20Thailand%2012%20selected%20provinces%20EN.pdf#page=33",
-      "bericht": "https://www.unicef.org/thailand/reports/thailand-multiple-indicator-cluster-survey-2022"
+      "bericht": "https://www.unicef.org/thailand/reports/thailand-multiple-indicator-cluster-survey-2022",
+      "flaechenbezug": "Natural Earth THA, nur Orientierung"
     },
     {
       "id": "GR-03",
@@ -4825,7 +4926,7 @@
       "lizenz_original": "Creative Commons Attribution Share-Alike 4.0",
       "rechte": "ausgeschlossen",
       "konto": "nein, beide Speicher anonym geprüft",
-      "bitte": "GEOINFO bei SMUL, geosampa@prefeitura.sp.gov.br, um schriftliche Erlaubnis zur kommerziellen Nutzung und Weitergabe abgeleiteter Dachformen ohne Weitergabepflicht unter gleicher Lizenz bitten.",
+      "bitte": "GEOINFO bei SMUL, um schriftliche Erlaubnis zur kommerziellen Nutzung und Weitergabe abgeleiteter Dachformen ohne Weitergabepflicht unter gleicher Lizenz bitten.",
       "probe": "EPT-Index und die ersten 375 Byte von MDS_color_2122-211.laz gelesen. LASF 1.2, 726.472 Punkte im Dateikopf. Inhalt der Punktklassen nicht geprüft.",
       "nutzen": "Die Gebäude sind als eigene Klasse erfasst. Nach Sonderfreigabe könnten die Originalpunkte je Grundriss zu Dachflächen gruppiert werden.",
       "grenze": "GeoSampa nennt CC BY-SA 4.0, das AWS-Verzeichnis GPLv3. Keine passende Freigabe für diesen Auftrag. Die erste Datei liegt am Rand des Gebiets und belegt keine Dachqualität.",
@@ -4972,8 +5073,13 @@
       "anteil_reisetage_prozent": null,
       "titel": "Volkszählung 2019, VN2019A_ROOF",
       "ort": "Vietnam",
-      "bbox": null,
-      "flaeche_km2": null,
+      "bbox": [
+        102.12744,
+        8.58325,
+        109.44492,
+        23.34521
+      ],
+      "flaeche_km2": 327849,
       "jahr": 2019,
       "aufloesung": "Haushalte",
       "format": "IPUMS, DAT",
@@ -4983,11 +5089,12 @@
       "lizenz_url": "https://international.ipums.org/international/terms.shtml",
       "lizenz_original": "Commercial use is strictly prohibited",
       "rechte": "ausgeschlossen",
-      "konto": true,
+      "konto": "ja",
       "bitte": "Nur aggregierte Auszählung direkt beim Statistikamt mit expliziter Erlaubnis anfragen.",
       "probe": "nicht geprüft",
       "nutzen": "Allenfalls die Häufigkeit einfacher Deckungen würde die Schätzung verfeinern.",
-      "grenze": "Frage 56 gruppiert Beton, Ziegel und Platten zusammen. Keine Formableitung."
+      "grenze": "Frage 56 gruppiert Beton, Ziegel und Platten zusammen. Keine Formableitung.",
+      "flaechenbezug": "Natural Earth VNM, nur Orientierung"
     }
   ],
   "anfrageliste": [
@@ -5109,7 +5216,7 @@
     {
       "id": "BR-01",
       "ansprechstelle": "Prefeitura do Município de São Paulo, SF und SMUL / GEOINFO",
-      "grund": "GEOINFO bei SMUL, geosampa@prefeitura.sp.gov.br, um schriftliche Erlaubnis zur kommerziellen Nutzung und Weitergabe abgeleiteter Dachformen ohne Weitergabepflicht unter gleicher Lizenz bitten."
+      "grund": "GEOINFO bei SMUL, um schriftliche Erlaubnis zur kommerziellen Nutzung und Weitergabe abgeleiteter Dachformen ohne Weitergabepflicht unter gleicher Lizenz bitten."
     },
     {
       "id": "MALLORCA-03",
@@ -5313,6 +5420,13 @@
         "Alle neun Baumformen als benannte Modelle gefunden. Über 3Dtrees, Zenodo und die Suche nach frei ladbaren TLS-Einzelbäumen keine kleine, geprüfte Laserscanprobe für alle Arten. Das Londoner Archiv überschreitet die Probengrenze.",
         "Die beiden Eichenmodelle blieben in der Seitenansicht sehr schematisch. Für eine naturgetreue Nahansicht fehlt ein geeigneter geprüfter Ersatz."
       ]
+    },
+    {
+      "gebiet": "B1 · Mexiko und Türkei, erweiterte Prüfung",
+      "ergebnis_oder_luecke": [
+        "Mexiko · Weitere INEGI-Orthofotos F13D69c4 und E14B42a3 sind ebenfalls farbig mit 1 m Raster. Die gelesenen Streifen zeigten Bäume und offenes Gelände, keine eindeutigen Dächer. Die Stichprobe für F13D59f2 war nicht mit demselben Verfahren lesbar.",
+        "Türkei · Mittelkacheln der Flüge Florya, Karakütük-Tarihi Ev und Akasya Sokağı geprüft. Dort sind Vegetation und Wege statt klarer Dächer zu sehen."
+      ]
     }
   ],
   "gebietsbezug": {
@@ -5323,7 +5437,8 @@
   },
   "bildproben": {
     "Türkei": [
-      "SAR-01"
+      "SAR-01",
+      "FARBE-01"
     ],
     "Indien": [
       "IN-02"
@@ -5349,7 +5464,8 @@
     "Mexiko": [
       "MX-03",
       "MX-04",
-      "MX-05"
+      "MX-05",
+      "FARBE-02"
     ],
     "Philippinen": [
       "PH-02",
@@ -5358,5 +5474,5 @@
       "PH-08"
     ]
   },
-  "bildhinweis": "Lokale Farbproben mit Rasterweite bis 1 m aus dem bereits bekannten OAM. Lizenz und Bildinhalt je Aufnahme im Eintrag. Keine Deckungsquote oder garantierte optische Auflösung. Der Messpunkt kann auch zwischen zwei Häusern liegen."
+  "bildhinweis": "Lokale Farbproben mit Rasterweite bis 1 m von OpenAerialMap und INEGI. Lizenz und Bildinhalt je Aufnahme im Eintrag. Keine Deckungsquote oder garantierte optische Auflösung. Der Messpunkt kann auch zwischen zwei Häusern liegen."
 }

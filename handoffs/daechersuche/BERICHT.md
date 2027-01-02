@@ -1,6 +1,6 @@
 # Dächer finden · Teil 49
 
-Zwischenstand am 2. Januar 2027, zuletzt B3 · Baumformen. [Quellen und Messungen](FUNDE.json). Gegenprüfung durch Claude offen.
+Zwischenstand am 2. Januar 2027, zuletzt B1 · Mexiko und Türkei, erweiterte Prüfung. [Quellen und Messungen](FUNDE.json). Gegenprüfung durch Claude offen.
 
 - **Italien** · Ferrara liefert Dachpolygone, Neigung, Richtung, Materialcodes sowie Gelände und Oberfläche. Im kleinen Laserausschnitt sind 58 geneigte, annähernd ebene Teilflächen über Gebäuden belegt. Mailand liefert nur einen Hinweis auf geeignete Neigung.
 
@@ -53,6 +53,8 @@ Zwischenstand am 2. Januar 2027, zuletzt B3 · Baumformen. [Quellen und Messunge
 - **B5 · Weitere Bildideen** · Schneegrenze, Blattaustrieb, Trübung von Seen, wechselnde Ufer, Wind und Watt.
 
 - **B3 · Baumformen** · 13 geprüfte CC0-Modelle decken neun Baumformen ab. Die Artenbezeichnung stammt vom jeweiligen Anbieter.
+
+- **B1 · Mexiko und Türkei, erweiterte Prüfung** · Ein amtliches Bild aus dem Bundesstaat México zeigt zwei rote Dächer, ein Flug in Elbistan eingeschneite Dachflächen. Der strengere Test in Zagreb bestätigt die 283 Firstpaare.
 
 ## Übergabe aus Git
 

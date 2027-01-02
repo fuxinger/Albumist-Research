@@ -50,13 +50,18 @@ def test(path):
                 edge=tuple(sorted((p[i],p[j])))
                 if np.linalg.norm(h[i,:2]-h[j,:2])<1.5:
                     continue
-                if edge in edges and np.dot(edges[edge][0], slope/norm)<-0.8:
+                # Dritte Eckpunkte müssen auf verschiedenen Seiten der Kante liegen.
+                u,v=edge
+                w=p[(i+2)%3]
+                side=(v[0]-u[0])*(w[1]-u[1])-(v[1]-u[1])*(w[0]-u[0])
+                if (edge in edges and edges[edge][2]*side<0
+                        and np.dot(edges[edge][0], slope/norm)<-0.8):
                     matches+=1
                     if matches==1:
                         print("Beispiel",f.GetFID(),round(edges[edge][1],1),round(angle,1))
                     found=True
                     break
-                edges[edge]=(slope/norm,angle)
+                edges[edge]=(slope/norm,angle,side)
             if found:
                 break
     print(path.name, matches, "Objekte mit Firstpaar")
