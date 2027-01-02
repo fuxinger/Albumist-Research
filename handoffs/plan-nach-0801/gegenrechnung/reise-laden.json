@@ -1,0 +1,99 @@
+{
+ "menschen": 67004,
+ "reisen": 546369,
+ "gegenden": 15582,
+ "mb_je_gegend": 39.0,
+ "raenge": {
+  "200": {
+   "halte_anteil": 38.89,
+   "ganze_reisen": 39.2,
+   "drei_halte_echt": 10.88,
+   "drei_halte_unabhaengig": 5.88,
+   "menschen_alles": 16.23
+  },
+  "1000": {
+   "halte_anteil": 69.18,
+   "ganze_reisen": 69.2,
+   "drei_halte_echt": 43.32,
+   "drei_halte_unabhaengig": 33.1,
+   "menschen_alles": 38.78
+  },
+  "3000": {
+   "halte_anteil": 88.87,
+   "ganze_reisen": 88.88,
+   "drei_halte_echt": 75.84,
+   "drei_halte_unabhaengig": 70.18,
+   "menschen_alles": 68.0
+  },
+  "5100": {
+   "halte_anteil": 95.17,
+   "ganze_reisen": 95.22,
+   "drei_halte_echt": 88.49,
+   "drei_halte_unabhaengig": 86.2,
+   "menschen_alles": 82.36
+  },
+  "7500": {
+   "halte_anteil": 97.91,
+   "ganze_reisen": 97.93,
+   "drei_halte_echt": 94.97,
+   "drei_halte_unabhaengig": 93.86,
+   "menschen_alles": 90.82
+  },
+  "9800": {
+   "halte_anteil": 99.04,
+   "ganze_reisen": 99.04,
+   "drei_halte_echt": 97.59,
+   "drei_halte_unabhaengig": 97.15,
+   "menschen_alles": 94.97
+  }
+ },
+ "gegenden_je_reise_alle": {
+  "mittel": 1.45,
+  "p50": 1.0,
+  "p75": 1.0,
+  "p90": 2.0,
+  "p95": 3.0,
+  "p99": 7.0
+ },
+ "gegenden_je_reise_ab_vier_tagen": {
+  "mittel": 2.26,
+  "p50": 1.0,
+  "p75": 2.0,
+  "p90": 4.0,
+  "p95": 6.0,
+  "p99": 13.0
+ },
+ "gegenden_je_mensch": {
+  "mittel": 8.04,
+  "p50": 3.0,
+  "p75": 9.0,
+  "p90": 19.0,
+  "p95": 30.0,
+  "p99": 66.0
+ },
+ "neue_gegenden_je_reise": 0.99,
+ "mb_je_reise_alle": {
+  "mittel": 68,
+  "p50": 50,
+  "p75": 50,
+  "p90": 89,
+  "p95": 128,
+  "p99": 284
+ },
+ "mb_je_reise_ab_vier_tagen": {
+  "mittel": 99,
+  "p50": 50,
+  "p75": 89,
+  "p90": 167,
+  "p95": 245,
+  "p99": 518
+ },
+ "mb_je_mensch": {
+  "mittel": 325,
+  "p50": 128,
+  "p75": 362,
+  "p90": 752,
+  "p95": 1181,
+  "p99": 2585
+ }
+}
