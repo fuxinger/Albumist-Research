@@ -2,7 +2,86 @@
   "stand": "2027-01-02",
   "auftrag": "../claude-20270102-AUFGABE-49-FUER-CHATGPT.md",
   "basis": "f5cfd3cb6dc586e743946349af9fca65b6c944a4",
-  "lesehilfe": "Alle Fundseiten im Suchlauf am 02.01.2027 aufgerufen. null = unbelegt. bbox = [West,Süd,Ost,Nord] in Grad. Rechte nach Datensatzangabe, getrennt von Eignung und Messung. Offen setzt Quellenangabe, Lizenzlink und Änderungsvermerk voraus, soweit gefordert. Ein positiver Ausschnitt belegt keine Vollständigkeit. Keine automatische Übernahme oder Rechtsgarantie. Anteile sind nur die fünf im Auftrag genannten Länderwerte. Innerhalb der Rechteklassen zuerst diese Länder, danach Suchreihenfolge.",
+  "lesehilfe": "Suchlauf vom 02.01.2027. url führt zur geöffneten Fundstelle. Wo Einzeldateien nicht zugänglich waren, ist nur die jeweilige Produkt-, Register- oder Katalogseite belegt. datei oder archiv nennt, soweit bekannt, das Ziel. lizenz_original zitiert den vorgefundenen Text oder Lizenznamen. Bei ungeklärten Rechten kann er nur für einen Teil der Quelle gelten. null bedeutet unbekannt oder nicht anwendbar. bbox = [West, Süd, Ost, Nord] in Grad. Punktangaben sind keine Aufnahmeflächen. Keine Flächen addieren. Die Reihenfolge verwendet zuerst die nach Quellenangabe offenen Rechte und je Gruppe absteigend die fünf bekannten Anteile der Reisetage. Alle anderen Anteile bleiben null.",
+  "pruefhinweise": {
+    "rechte": "offen bezieht sich auf die angegebene Lizenz. Vor Nutzung Quelle, Urheber, Lizenzlink, Änderungen, lokale Vorschriften und eventuelle Drittrechte beachten. anfrageliste enthält gesperrte und ungeklärte Einträge mit der bekannten Ansprechstelle. Keine Kontaktaufnahme.",
+    "zugang": "konto nennt den Zugangsweg. Die Liste zugang_pruefen verweist auf erforderliche Anmeldungen, Hürden oder offene Fragen zum Abruf trotz offener Lizenz.",
+    "inhalt": "probe beschreibt genau den untersuchten Ausschnitt, die Tabelle, den Dateikopf oder die Vorschau. Ohne Inhaltsprobe steht dort „nicht geprüft“. dachbeleg ordnet die Ergebnisse in Teil A nach Art des Nachweises. Keine Freigabe zur Übernahme. Keine Hochrechnung auf Reisetage.",
+    "klang": "ausschnitt_s gibt Start und Ende in Sekunden an. Bei nur_ausschnitt=true den übrigen Ton ausschließen. Bei Vorschauen vor dem Einsatz Schnitt und Hintergrundgeräusche am Original nachhören."
+  },
+  "bildproben": {
+    "Türkei": [
+      "SAR-01",
+      "FARBE-01"
+    ],
+    "Indien": [
+      "IN-02"
+    ],
+    "Thailand": [
+      "TH-02",
+      "TH-04",
+      "TH-05",
+      "TH-06"
+    ],
+    "Griechenland": [
+      "GR-05"
+    ],
+    "Indonesien": [
+      "ID-02",
+      "ID-03",
+      "ID-04"
+    ],
+    "Brasilien": [
+      "BR-02",
+      "BR-03"
+    ],
+    "Mexiko": [
+      "MX-03",
+      "MX-04",
+      "MX-05",
+      "FARBE-02"
+    ],
+    "Philippinen": [
+      "PH-02",
+      "PH-04",
+      "PH-06",
+      "PH-08"
+    ]
+  },
+  "bildhinweis": "Lokale Farbproben mit Rasterweite bis 1 m von OpenAerialMap und INEGI. Lizenz und Bildinhalt je Aufnahme im Eintrag. Keine Deckungsquote oder garantierte optische Auflösung. Der Messpunkt kann auch zwischen zwei Häusern liegen.",
+  "zugang_pruefen": [
+    "TON-04",
+    "TON-05",
+    "TR-01",
+    "TR-02",
+    "IN-01",
+    "MALLORCA-02",
+    "KANAREN-02",
+    "GALICIEN-02",
+    "KASTILIEN-03",
+    "ID-01",
+    "PT-01",
+    "PT-02",
+    "PT-03",
+    "PT-04",
+    "PT-05",
+    "PT-06",
+    "PT-07",
+    "PT-08",
+    "PT-09",
+    "PT-10",
+    "VN-02",
+    "FRONT-12",
+    "FILM-01",
+    "FILM-02",
+    "FILM-03",
+    "FILM-04",
+    "FILM-05",
+    "FILM-06",
+    "TON-07",
+    "TON-08",
+    "TON-09"
+  ],
   "funde": [
     {
       "id": "IT-01",
@@ -41,7 +120,9 @@
         44.83086082
       ],
       "flaechenbezug": "WGS84BoundingBox laut GetCapabilities, Rechteck inkl. Lücken, mit 111,195 km je Breitengrad und Kosinus der Mittelbreite angenähert. Keine Summe der Dächer.",
-      "rahmenquelle": "https://sit.comune.fe.it/geoserverckan/Ferrara/Potenziale_solare_edifici_preview/wfs?service=WFS&version=1.1.0&request=GetCapabilities"
+      "rahmenquelle": "https://sit.comune.fe.it/geoserverckan/Ferrara/Potenziale_solare_edifici_preview/wfs?service=WFS&version=1.1.0&request=GetCapabilities",
+      "dachbeleg": "Flächen mit Neigung und Richtung",
+      "neigungsvergleich": "Für die 58 ausgewählten geneigten Flächen aus IT-03 den absoluten Unterschied zwischen der Neigung der angepassten Ebene und PENDGRADI ermittelt. Median 3,35°, 90. Perzentil 9,24°, in 41 von 58 Fällen höchstens 5°. Kein unabhängiger Genauigkeitsnachweis. Dieselbe Höhenquelle, Vorauswahl ebener Flächen und nicht zufällige Reihenfolge des Dienstes."
     },
     {
       "id": "IT-02",
@@ -81,7 +162,8 @@
       ],
       "flaechenbezug": "WGS84BoundingBox laut GetCapabilities, Rechteck inkl. Lücken, mit 111,195 km je Breitengrad und Kosinus der Mittelbreite angenähert. Keine Summe der Dächer.",
       "rahmenquelle": "https://sit.comune.fe.it/geoserverckan/Ferrara/Fabbricati_USAGE_preview/wfs?service=WFS&version=1.1.0&request=GetCapabilities",
-      "zaehlung": "Separater WFS-Abruf von 100 Objekten ohne bbox und maxFeatures=100, numberMatched=32058. Das räumliche Messfenster im Skript enthält 91."
+      "zaehlung": "Separater WFS-Abruf von 100 Objekten ohne bbox und maxFeatures=100, numberMatched=32058. Das räumliche Messfenster im Skript enthält 91.",
+      "dachbeleg": "Gebäude und Materialcodes"
     },
     {
       "id": "IT-03",
@@ -113,7 +195,8 @@
       "grenze": "Gleiche Ausgangsdaten, keine unabhängige Genauigkeitskontrolle.",
       "messung": "ferrara.py · /usr/bin/python3 mit GDAL und NumPy",
       "flaechenbezug": "Rasterrahmen einschließlich NoData, aus dem GeoTIFF-Kopf. Bbox aus gdalinfo -json, wgs84Extent.",
-      "beschreibung": "https://dati.comune.fe.it/it/dataset/dsm-2022"
+      "beschreibung": "https://dati.comune.fe.it/it/dataset/dsm-2022",
+      "dachbeleg": "Geneigte Flächen im Höhenraster"
     },
     {
       "id": "IT-04",
@@ -145,7 +228,8 @@
       "grenze": "Allein nur Boden.",
       "messung": "ferrara.py · /usr/bin/python3 mit GDAL und NumPy",
       "flaechenbezug": "Rasterrahmen einschließlich NoData, aus dem GeoTIFF-Kopf. Bbox aus gdalinfo -json, wgs84Extent.",
-      "beschreibung": "https://dati.comune.fe.it/it/dataset/dtm-2022"
+      "beschreibung": "https://dati.comune.fe.it/it/dataset/dtm-2022",
+      "dachbeleg": "Gelände für den Höhenvergleich"
     },
     {
       "id": "IT-05",
@@ -160,7 +244,7 @@
         9.272259828889,
         45.53583579732
       ],
-      "flaeche_km2": null,
+      "flaeche_km2": 285.878,
       "jahr": "2015–2016, Stand 2021",
       "aufloesung": "Gebäudeteile",
       "format": "CSV",
@@ -175,9 +259,10 @@
       "probe": "milano.py milano.csv · 53519 Zeilen, 35071 unterschiedliche Werte ID_EDIF. Keine Winkelspalte.",
       "nutzen": "Teilflächen mit begrünungsgeeigneter Neigung als Hinweis beim Abgleich verwenden.",
       "grenze": "Weder Beweis für Flachdach noch für Bepflanzung.",
-      "flaechenbezug": "Rahmen der Mittelpunkte",
+      "flaechenbezug": "Rahmen der Mittelpunkte einschließlich Leerstellen, Fläche näherungsweise aus Δλ × Δφ × 111,195² × cos(Mittelbreite).",
       "datei": "https://dati.comune.milano.it/dataset/43414fd3-fa2e-46f0-98f8-85916d635829/resource/eb3ba499-bfcb-46ce-a0d5-d4137855b1da/download/ds1446_tetti_verdi_potenziali_4326.csv",
-      "beschreibung": "https://dati.comune.milano.it/dataset/43414fd3-fa2e-46f0-98f8-85916d635829"
+      "beschreibung": "https://dati.comune.milano.it/dataset/43414fd3-fa2e-46f0-98f8-85916d635829",
+      "dachbeleg": "Eignung für Gründach"
     },
     {
       "id": "IT-06",
@@ -201,7 +286,8 @@
       "bitte": "nein",
       "probe": "nicht geprüft",
       "nutzen": "Flächen der georeferenzierten Drohnenpunktwolke an die Flügel des Schlosses anpassen.",
-      "grenze": "Geometrien über 20 MB, Farbdaten nicht kalibriert. PNG ersetzt keine Messung."
+      "grenze": "Geometrien über 20 MB, Farbdaten nicht kalibriert. PNG ersetzt keine Messung.",
+      "dachbeleg": "nicht geprüft"
     },
     {
       "id": "SAR-04",
@@ -247,7 +333,8 @@
         "min_raw": 12,
         "max_raw": 17337
       },
-      "kontrolle": "capella_probe.py FUNDE.json"
+      "kontrolle": "capella_probe.py FUNDE.json",
+      "dachbeleg": "Radarintensität ohne Höhenkanal"
     },
     {
       "id": "FRONT-01",
@@ -278,7 +365,7 @@
       "nutzen": "Fenster-, Wand- und Türanteile der sichtbaren Front von Hand markieren, nach Perspektivkorrektur als Ortsbeispiel verwenden.",
       "grenze": "Keine repräsentative Stichprobe oder Tiefenmessung. Personen, Schrift, Fahrzeuge und Verdeckungen ausmaskieren. Rechte am Motiv gesondert klären.",
       "datei": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Rom%2C_H%C3%A4user_am_Platz_Piazza_di_San_Salvatore_in_Lauro.JPG",
-      "flaechenbezug": "Punkt der Commons-Datei, kein Aufnahmeumriss. Ortsgenauigkeit offen.",
+      "flaechenbezug": "Punkt aus der Dateibeschreibung. Sichtfeld und erfasste Fläche unbekannt.",
       "lizenz": "https://creativecommons.org/licenses/by/3.0/",
       "messprogramm": "fassaden.py"
     },
@@ -311,7 +398,7 @@
       "nutzen": "Fenster-, Wand- und Türanteile der sichtbaren Front von Hand markieren, nach Perspektivkorrektur als Ortsbeispiel verwenden.",
       "grenze": "Keine repräsentative Stichprobe oder Tiefenmessung. Personen, Schrift, Fahrzeuge und Verdeckungen ausmaskieren. Rechte am Motiv gesondert klären.",
       "datei": "https://upload.wikimedia.org/wikipedia/commons/8/87/Rome_Via_di_San_Simone.jpg",
-      "flaechenbezug": "Punkt der Commons-Datei, kein Aufnahmeumriss. Ortsgenauigkeit offen.",
+      "flaechenbezug": "Punkt aus der Dateibeschreibung. Sichtfeld und erfasste Fläche unbekannt.",
       "lizenz": "https://creativecommons.org/licenses/by/3.0/",
       "messprogramm": "fassaden.py"
     },
@@ -344,7 +431,7 @@
       "nutzen": "Fenster-, Wand- und Türanteile der sichtbaren Front von Hand markieren, nach Perspektivkorrektur als Ortsbeispiel verwenden.",
       "grenze": "Keine repräsentative Stichprobe oder Tiefenmessung. Personen, Schrift, Fahrzeuge und Verdeckungen ausmaskieren. Rechte am Motiv gesondert klären.",
       "datei": "https://upload.wikimedia.org/wikipedia/commons/7/71/Edif%C3%ADcios_%C3%A0_margem_do_Canal_-_2_%283856312923%29.jpg",
-      "flaechenbezug": "Punkt der Commons-Datei, kein Aufnahmeumriss. Ortsgenauigkeit offen.",
+      "flaechenbezug": "Punkt aus der Dateibeschreibung. Sichtfeld und erfasste Fläche unbekannt.",
       "lizenz": "https://creativecommons.org/licenses/by/2.0/",
       "messprogramm": "fassaden.py"
     },
@@ -377,7 +464,7 @@
       "nutzen": "Fenster-, Wand- und Türanteile der sichtbaren Front von Hand markieren, nach Perspektivkorrektur als Ortsbeispiel verwenden.",
       "grenze": "Keine repräsentative Stichprobe oder Tiefenmessung. Personen, Schrift, Fahrzeuge und Verdeckungen ausmaskieren. Rechte am Motiv gesondert klären.",
       "datei": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Hotel_Violino_d%27Oro_Venice_canal_-_panoramio_%281%29.jpg",
-      "flaechenbezug": "Punkt der Commons-Datei, kein Aufnahmeumriss. Ortsgenauigkeit offen.",
+      "flaechenbezug": "Punkt aus der Dateibeschreibung. Sichtfeld und erfasste Fläche unbekannt.",
       "lizenz": "https://creativecommons.org/licenses/by/3.0/",
       "messprogramm": "fassaden.py"
     },
@@ -411,7 +498,8 @@
       "probenart": "MP3-Vorschau",
       "probe_url": "https://cdn.freesound.org/previews/56/56926_478853-lq.mp3",
       "messprogramm": "klangprobe.py",
-      "jahr_bezug": "Veröffentlichung"
+      "jahr_bezug": "Veröffentlichung",
+      "dauer_bezug": "Dauer der Quelldatei laut Anbieter. Die dekodierte MP3-Vorschau hat eine leicht abweichende Dauer."
     },
     {
       "id": "TON-05",
@@ -446,7 +534,8 @@
       "probenart": "MP3-Vorschau",
       "probe_url": "https://cdn.freesound.org/previews/321/321628_948861-lq.mp3",
       "messprogramm": "klangprobe.py",
-      "jahr_bezug": "Veröffentlichung"
+      "jahr_bezug": "Veröffentlichung",
+      "dauer_bezug": "Dauer der Quelldatei laut Anbieter. Die dekodierte MP3-Vorschau hat eine leicht abweichende Dauer."
     },
     {
       "id": "TR-01",
@@ -473,7 +562,8 @@
       "grenze": "Dateiverzeichnis gezählt, Bildabruf lieferte eine Cloudflare-Prüfung. Keine Umgehung. Unbekannt, welche Gruppen passende Dächer zeigen. Beiden Flügen dieselben Testgebiete zugeordnet, keine doppelte Fläche.",
       "verzeichnis": "https://data.mendeley.com/public-api/datasets/7r697sv2hf/folders/1",
       "beleg_paarung": "https://data.mendeley.com/datasets/3m8jyjdtc3/1",
-      "kontrolle": "konya.py"
+      "kontrolle": "konya.py",
+      "dachbeleg": "nicht geprüft"
     },
     {
       "id": "TR-02",
@@ -500,7 +590,8 @@
       "grenze": "Dateiverzeichnis gezählt, Bildabruf lieferte eine Cloudflare-Prüfung. Keine Umgehung. Unbekannt, welche Gruppen passende Dächer zeigen. Beiden Flügen dieselben Testgebiete zugeordnet, keine doppelte Fläche.",
       "verzeichnis": "https://data.mendeley.com/public-api/datasets/3m8jyjdtc3/folders/1",
       "beleg_paarung": "https://data.mendeley.com/datasets/3m8jyjdtc3/1",
-      "kontrolle": "konya.py"
+      "kontrolle": "konya.py",
+      "dachbeleg": "nicht geprüft"
     },
     {
       "id": "SAR-01",
@@ -580,7 +671,8 @@
         "min_raw": 134,
         "max_raw": 9321
       },
-      "kontrolle": "capella_probe.py FUNDE.json"
+      "kontrolle": "capella_probe.py FUNDE.json",
+      "dachbeleg": "Radarintensität ohne Höhenkanal"
     },
     {
       "id": "SAR-03",
@@ -626,7 +718,8 @@
         "min_raw": 58,
         "max_raw": 26086
       },
-      "kontrolle": "capella_probe.py FUNDE.json"
+      "kontrolle": "capella_probe.py FUNDE.json",
+      "dachbeleg": "Radarintensität ohne Höhenkanal"
     },
     {
       "id": "SAR-08",
@@ -672,7 +765,8 @@
         "min_raw": 1,
         "max_raw": 21449
       },
-      "kontrolle": "capella_probe.py FUNDE.json"
+      "kontrolle": "capella_probe.py FUNDE.json",
+      "dachbeleg": "Radarintensität ohne Höhenkanal"
     },
     {
       "id": "FRONT-05",
@@ -703,7 +797,7 @@
       "nutzen": "Fenster-, Wand- und Türanteile der sichtbaren Front von Hand markieren, nach Perspektivkorrektur als Ortsbeispiel verwenden.",
       "grenze": "Keine repräsentative Stichprobe oder Tiefenmessung. Personen, Schrift, Fahrzeuge und Verdeckungen ausmaskieren. Rechte am Motiv gesondert klären.",
       "datei": "https://upload.wikimedia.org/wikipedia/commons/9/97/Fatih-%C4%B0stanbul_-_panoramio_%288%29.jpg",
-      "flaechenbezug": "Punkt der Commons-Datei, kein Aufnahmeumriss. Ortsgenauigkeit offen.",
+      "flaechenbezug": "Punkt aus der Dateibeschreibung. Sichtfeld und erfasste Fläche unbekannt.",
       "lizenz": "https://creativecommons.org/licenses/by/3.0/",
       "messprogramm": "fassaden.py"
     },
@@ -736,7 +830,7 @@
       "nutzen": "Fenster-, Wand- und Türanteile der sichtbaren Front von Hand markieren, nach Perspektivkorrektur als Ortsbeispiel verwenden.",
       "grenze": "Keine repräsentative Stichprobe oder Tiefenmessung. Personen, Schrift, Fahrzeuge und Verdeckungen ausmaskieren. Rechte am Motiv gesondert klären.",
       "datei": "https://upload.wikimedia.org/wikipedia/commons/e/e6/T._C._%C4%B0stanbul_Valili%C4%9Fi_-_panoramio.jpg",
-      "flaechenbezug": "Punkt der Commons-Datei, kein Aufnahmeumriss. Ortsgenauigkeit offen.",
+      "flaechenbezug": "Punkt aus der Dateibeschreibung. Sichtfeld und erfasste Fläche unbekannt.",
       "lizenz": "https://creativecommons.org/licenses/by/3.0/",
       "messprogramm": "fassaden.py"
     },
@@ -811,7 +905,8 @@
       "lizenz": "CC BY 4.0",
       "sichtung": "Nur Modellvorschau (403.730 B) gesehen. Der Dachring lässt den Hof frei. Kein messbarer 3D-Download geprüft.",
       "vorschau": "https://media.sketchfab.com/models/3988c56c6d384de8b45727866e2e2124/thumbnails/85aa13f6df804d478852f2e55962c617/039729a06bc446e3bc9852e5baa5e5d8.jpeg",
-      "geodatenrecht": "https://dst.gov.in/sites/default/files/Final%20Approved%20Guidelines%20on%20Geospatial%20Data.pdf#page=4"
+      "geodatenrecht": "https://dst.gov.in/sites/default/files/Final%20Approved%20Guidelines%20on%20Geospatial%20Data.pdf#page=4",
+      "dachbeleg": "nicht geprüft"
     },
     {
       "id": "IN-02",
@@ -890,7 +985,8 @@
         "min_raw": 33,
         "max_raw": 2990
       },
-      "kontrolle": "capella_probe.py FUNDE.json"
+      "kontrolle": "capella_probe.py FUNDE.json",
+      "dachbeleg": "Radarintensität ohne Höhenkanal"
     },
     {
       "id": "FRONT-07",
@@ -921,7 +1017,7 @@
       "nutzen": "Fenster-, Wand- und Türanteile der sichtbaren Front von Hand markieren, nach Perspektivkorrektur als Ortsbeispiel verwenden.",
       "grenze": "Keine repräsentative Stichprobe oder Tiefenmessung. Personen, Schrift, Fahrzeuge und Verdeckungen ausmaskieren. Rechte am Motiv gesondert klären.",
       "datei": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Jaipur%2C_Hawa_Mahal_%28Palace_of_the_Winds%29_%286271685549%29.jpg",
-      "flaechenbezug": "Punkt der Commons-Datei, kein Aufnahmeumriss. Ortsgenauigkeit offen.",
+      "flaechenbezug": "Punkt aus der Dateibeschreibung. Sichtfeld und erfasste Fläche unbekannt.",
       "lizenz": "https://creativecommons.org/licenses/by/2.0/",
       "messprogramm": "fassaden.py"
     },
@@ -999,7 +1095,8 @@
       "profil_2_lon_lat": [
         98.8892116643,
         18.5971826999
-      ]
+      ],
+      "dachbeleg": "Zwei Profile über einem First"
     },
     {
       "id": "TH-02",
@@ -1065,7 +1162,8 @@
       "flaechenbezug": "Geodätische Fläche des GeoJSON-Rahmens auf WGS84, einschließlich etwaiger Leerstellen.",
       "datei": "https://oin-hotosm-temp.s3.amazonaws.com/5d05156173de290005853a96/0/5d05156173de290005853a97.tif",
       "lizenzfeld": "results.properties.license",
-      "rechtehinweis": "https://openaerialmap.org/legal/"
+      "rechtehinweis": "https://openaerialmap.org/legal/",
+      "dachbeleg": "Negativprobe zum Gelände"
     },
     {
       "id": "TH-04",
@@ -1189,7 +1287,8 @@
       "probe": "Wikimedia-Vorschau VP9 240p mit ffprobe gemessen und visuell abgetastet. 2 576 056 Bytes, 426 × 240, 66,373 s. Bei ca. 5, 15 und 35 s mehrfach gestaffeltes dunkles Dach und weiße Terrassen aus wechselnder Entfernung sichtbar. Kein 3D-Nachweis.",
       "nutzen": "Einzelbilder innerhalb derselben Kamerafahrt über gemeinsame Dachkanten registrieren und auf Parallaxe prüfen.",
       "grenze": "Mehrere ähnlich geschnittene Passagen. Keine absolute Orientierung und keine unabhängige Bestätigung des im Titel genannten Gebäudetyps.",
-      "original": "https://www.youtube.com/watch?v=tNIGruPl7SY"
+      "original": "https://www.youtube.com/watch?v=tNIGruPl7SY",
+      "dachbeleg": "Videovorschau"
     },
     {
       "id": "TH-08",
@@ -1214,7 +1313,8 @@
       "probe": "Wikimedia-Vorschau VP9 240p mit ffprobe gemessen und visuell abgetastet. 2 031 868 Bytes, 426 × 214, 112,412 s. Im Panorama um 15, 25 und 35 s mehrere rote, gestaffelte Tempeldächer am Wasser aus wechselnder Blickrichtung. Kein 3D-Nachweis.",
       "nutzen": "Einzelbilder innerhalb derselben Kamerafahrt über gemeinsame Dachkanten registrieren und auf Parallaxe prüfen.",
       "grenze": "Panorama entzerren und Einblendungen ausblenden. Keine GSD, keine Ortsrahmen.",
-      "original": "https://vimeo.com/253931452"
+      "original": "https://vimeo.com/253931452",
+      "dachbeleg": "Videovorschau"
     },
     {
       "id": "SAR-06",
@@ -1260,7 +1360,8 @@
         "min_raw": 40,
         "max_raw": 15333
       },
-      "kontrolle": "capella_probe.py FUNDE.json"
+      "kontrolle": "capella_probe.py FUNDE.json",
+      "dachbeleg": "Radarintensität ohne Höhenkanal"
     },
     {
       "id": "FRONT-08",
@@ -1291,7 +1392,7 @@
       "nutzen": "Fenster-, Wand- und Türanteile der sichtbaren Front von Hand markieren, nach Perspektivkorrektur als Ortsbeispiel verwenden.",
       "grenze": "Keine repräsentative Stichprobe oder Tiefenmessung. Personen, Schrift, Fahrzeuge und Verdeckungen ausmaskieren. Rechte am Motiv gesondert klären.",
       "datei": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Thanon_Bamrung_muang-Nana%2C_Sao_Chigcha%2C_Phra_nakhon%2C_Bangkok_10200%2C_Thailand_-_panoramio.jpg",
-      "flaechenbezug": "Punkt der Commons-Datei, kein Aufnahmeumriss. Ortsgenauigkeit offen.",
+      "flaechenbezug": "Punkt aus der Dateibeschreibung. Sichtfeld und erfasste Fläche unbekannt.",
       "lizenz": "https://creativecommons.org/licenses/by/3.0/",
       "messprogramm": "fassaden.py"
     },
@@ -1324,7 +1425,7 @@
       "nutzen": "Fenster-, Wand- und Türanteile der sichtbaren Front von Hand markieren, nach Perspektivkorrektur als Ortsbeispiel verwenden.",
       "grenze": "Keine repräsentative Stichprobe oder Tiefenmessung. Personen, Schrift, Fahrzeuge und Verdeckungen ausmaskieren. Rechte am Motiv gesondert klären.",
       "datei": "https://upload.wikimedia.org/wikipedia/commons/6/60/Bamrung_Mueang_Road_-_Muvmi_%E0%B8%A1%E0%B8%B9%E0%B8%9F%E0%B8%A1%E0%B8%B5_%E0%B8%96%E0%B8%99%E0%B8%99%E0%B8%9A%E0%B8%B3%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B9%80%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%87_%282022%29_-_img_02.jpg",
-      "flaechenbezug": "Punkt der Commons-Datei, kein Aufnahmeumriss. Ortsgenauigkeit offen.",
+      "flaechenbezug": "Punkt aus der Dateibeschreibung. Sichtfeld und erfasste Fläche unbekannt.",
       "lizenz": "https://creativecommons.org/licenses/by/4.0/",
       "messprogramm": "fassaden.py"
     },
@@ -1360,7 +1461,8 @@
       "messung": "python elstat.py el21.xlsx el.xls (openpyxl, xlrd)",
       "datei": "https://www.statistics.gr/documents/20181/18660884/A1601_SKT01_TB_DC_00_2021_09A_F_GR.xlsx/a0794b8f-2179-389c-8ebd-26dd0974fc63?t=1756386669263",
       "beispiele": "Οία (4626001020101) 1029 von 1030 flach, Καλαμπάκα (2312602010101) 435 von 2628. Gemeinden Athen 57502/63294, Thessaloniki 20085/24832, Thira 15272/15610.",
-      "gegenprobe": "XLSX zusätzlich als XML ausgewertet. K6/K7 Ταράτσα (δώμα), D Gesamtgebäude, L–N geneigt. Zeilen 17891 und 7374 bestätigen die beiden Siedlungswerte."
+      "gegenprobe": "XLSX zusätzlich als XML ausgewertet. K6/K7 Ταράτσα (δώμα), D Gesamtgebäude, L–N geneigt. Zeilen 17891 und 7374 bestätigen die beiden Siedlungswerte.",
+      "dachbeleg": "Dachstatistik je Siedlung"
     },
     {
       "id": "GR-02",
@@ -1392,7 +1494,8 @@
       "grenze": "Untere Ebenen decken nicht die Landessumme. Fußnote zu geschätzten Angaben beachten. Niemals unbesehen 2011 und 2021 verschneiden.",
       "flaechenbezug": "Natural Earth GRC, nur Orientierung",
       "messung": "python elstat.py el21.xlsx el.xls (openpyxl, xlrd)",
-      "datei": "https://www.statistics.gr/documents/20181/1204362/A1601_SKT01_TB_DC_00_2011_08A_F_GR.xls/5de67fd6-d6af-417b-8e35-7564edd0c9d3"
+      "datei": "https://www.statistics.gr/documents/20181/1204362/A1601_SKT01_TB_DC_00_2011_08A_F_GR.xls/5de67fd6-d6af-417b-8e35-7564edd0c9d3",
+      "dachbeleg": "Dachstatistik mit Lücken"
     },
     {
       "id": "GR-05",
@@ -1458,7 +1561,8 @@
       "flaechenbezug": "Rahmen, angenähert mit 111,195 km je Breitengrad und Kosinus der Mittelbreite. Auch Leerflächen.",
       "datei": "https://oin-hotosm-temp.s3.amazonaws.com/5f09be8c577f160006c1ab66/0/5f09be8c577f160006c1ab67.tif",
       "bedingungen": "https://openaerialmap.org/about/",
-      "messung": "aegaeis.py mit GDAL und NumPy"
+      "messung": "aegaeis.py mit GDAL und NumPy",
+      "dachbeleg": "Negativprobe zum Höhenkanal"
     },
     {
       "id": "SAR-07",
@@ -1504,7 +1608,8 @@
         "min_raw": 1,
         "max_raw": 11793
       },
-      "kontrolle": "capella_probe.py FUNDE.json"
+      "kontrolle": "capella_probe.py FUNDE.json",
+      "dachbeleg": "Radarintensität ohne Höhenkanal"
     },
     {
       "id": "FRONT-10",
@@ -1535,7 +1640,7 @@
       "nutzen": "Fenster-, Wand- und Türanteile der sichtbaren Front von Hand markieren, nach Perspektivkorrektur als Ortsbeispiel verwenden.",
       "grenze": "Keine repräsentative Stichprobe oder Tiefenmessung. Personen, Schrift, Fahrzeuge und Verdeckungen ausmaskieren. Rechte am Motiv gesondert klären.",
       "datei": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Old_Athens%2C_%CE%A0%CE%B1%CE%BB%CE%B1%CE%B9%CE%BF%CE%BB%CF%8C%CE%B3%CE%BF%CF%85_%CE%9C%CF%80%CE%B5%CE%BD%CE%B9%CE%B6%CE%AD%CE%BB%CE%BF%CF%85_4_%5E_%CE%91%CF%80%CF%8C%CE%BB%CE%BB%CF%89%CE%BD%CE%BF%CF%82%2C_%CE%A0%CE%BB%CE%AC%CE%BA%CE%B1_-_panoramio.jpg",
-      "flaechenbezug": "Punkt der Commons-Datei, kein Aufnahmeumriss. Ortsgenauigkeit offen.",
+      "flaechenbezug": "Punkt aus der Dateibeschreibung. Sichtfeld und erfasste Fläche unbekannt.",
       "lizenz": "https://creativecommons.org/licenses/by/3.0/",
       "messprogramm": "fassaden.py"
     },
@@ -1568,7 +1673,7 @@
       "nutzen": "Fenster-, Wand- und Türanteile der sichtbaren Front von Hand markieren, nach Perspektivkorrektur als Ortsbeispiel verwenden.",
       "grenze": "Keine repräsentative Stichprobe oder Tiefenmessung. Personen, Schrift, Fahrzeuge und Verdeckungen ausmaskieren. Rechte am Motiv gesondert klären.",
       "datei": "https://upload.wikimedia.org/wikipedia/commons/3/3c/%CE%A0%CE%B1%CE%BB%CE%B1%CE%B9%CE%BF%CE%BB%CF%8C%CE%B3%CE%BF%CF%85_%CE%9C%CF%80%CE%B5%CE%BD%CE%B9%CE%B6%CE%AD%CE%BB%CE%BF%CF%85_%5E_%CE%A0%CE%BB%CE%B1%CF%84%CE%B5%CE%AF%CE%B1_%CE%9C%CE%B7%CF%84%CF%81%CE%BF%CF%80%CF%8C%CE%BB%CE%B5%CF%89%CF%82_5_-_panoramio.jpg",
-      "flaechenbezug": "Punkt der Commons-Datei, kein Aufnahmeumriss. Ortsgenauigkeit offen.",
+      "flaechenbezug": "Punkt aus der Dateibeschreibung. Sichtfeld und erfasste Fläche unbekannt.",
       "lizenz": "https://creativecommons.org/licenses/by/3.0/",
       "messprogramm": "fassaden.py"
     },
@@ -1706,7 +1811,7 @@
         144.990946,
         -37.775668
       ],
-      "flaeche_km2": null,
+      "flaeche_km2": 67.728,
       "jahr": "2020-05",
       "aufloesung": "Polygone je Struktur und Gebäudestufe, fünf ausgewiesene Dachformen. Höhen im AHD.",
       "format": "CSV-Feldauszug und API mit Geometrien",
@@ -1754,7 +1859,9 @@
           "Pyramid": 257,
           "Shed": 98
         }
-      }
+      },
+      "dachbeleg": "Dachart je Bauwerk",
+      "flaechenbezug": "Rahmen der Einträge einschließlich Leerstellen, Fläche näherungsweise aus Δλ × Δφ × 111,195² × cos(Mittelbreite)."
     },
     {
       "id": "AU-02",
@@ -1804,7 +1911,8 @@
           5813229.972000122,
           120.187599182129
         ]
-      }
+      },
+      "dachbeleg": "3D-Koordinaten ohne Dachzuordnung"
     },
     {
       "id": "MALLORCA-01",
@@ -1838,7 +1946,8 @@
       "flaechenbezug": "WMS-Probe, Näherung aus Δλ × Δφ × 111,195² × cos(Mittelbreite)",
       "metadaten": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetFeatureInfo&LAYERS=OI.MosaicElement&STYLES=&SRS=EPSG:4326&BBOX=2.64724,39.5671,2.64924,39.5687&WIDTH=512&HEIGHT=530&FORMAT=image/jpeg&QUERY_LAYERS=OI.MosaicElement&INFO_FORMAT=application/json&X=256&Y=265",
       "bedingungen": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
-      "messung": "spanien.py <GetMap.jpg> <GetFeatureInfo.json>"
+      "messung": "spanien.py <GetMap.jpg> <GetFeatureInfo.json>",
+      "dachbeleg": "Luftbild ohne Höhenkanal"
     },
     {
       "id": "MALLORCA-02",
@@ -1866,7 +1975,8 @@
       "gebiet": "Mallorca",
       "flaechenbezug": "Kachelschnitt 1:5.000, keine konkrete Datei abgerufen",
       "flugstand": "https://pnoa.ign.es/pnoa-lidar/tercera-cobertura",
-      "bedingungen": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf"
+      "bedingungen": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+      "dachbeleg": "nicht geprüft"
     },
     {
       "id": "KANAREN-01",
@@ -1900,7 +2010,8 @@
       "flaechenbezug": "WMS-Probe, Näherung aus Δλ × Δφ × 111,195² × cos(Mittelbreite)",
       "metadaten": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetFeatureInfo&LAYERS=OI.MosaicElement&STYLES=&SRS=EPSG:4326&BBOX=-15.4154,28.0999,-15.4134,28.1015&WIDTH=512&HEIGHT=530&FORMAT=image/jpeg&QUERY_LAYERS=OI.MosaicElement&INFO_FORMAT=application/json&X=256&Y=265",
       "bedingungen": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
-      "messung": "spanien.py <GetMap.jpg> <GetFeatureInfo.json>"
+      "messung": "spanien.py <GetMap.jpg> <GetFeatureInfo.json>",
+      "dachbeleg": "Luftbild ohne Höhenkanal"
     },
     {
       "id": "KANAREN-02",
@@ -1928,7 +2039,8 @@
       "gebiet": "Kanaren",
       "flaechenbezug": "Kachelschnitt 1:5.000, keine konkrete Datei abgerufen",
       "flugstand": "https://pnoa.ign.es/pnoa-lidar/tercera-cobertura",
-      "bedingungen": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf"
+      "bedingungen": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+      "dachbeleg": "nicht geprüft"
     },
     {
       "id": "GALICIEN-01",
@@ -1962,7 +2074,8 @@
       "flaechenbezug": "WMS-Probe, Näherung aus Δλ × Δφ × 111,195² × cos(Mittelbreite)",
       "metadaten": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetFeatureInfo&LAYERS=OI.MosaicElement&STYLES=&SRS=EPSG:4326&BBOX=-8.54565,42.8797,-8.54365,42.8813&WIDTH=512&HEIGHT=530&FORMAT=image/jpeg&QUERY_LAYERS=OI.MosaicElement&INFO_FORMAT=application/json&X=256&Y=265",
       "bedingungen": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
-      "messung": "spanien.py <GetMap.jpg> <GetFeatureInfo.json>"
+      "messung": "spanien.py <GetMap.jpg> <GetFeatureInfo.json>",
+      "dachbeleg": "Luftbild ohne Höhenkanal"
     },
     {
       "id": "GALICIEN-02",
@@ -1990,7 +2103,8 @@
       "gebiet": "Galicien",
       "flaechenbezug": "Einzelkachel",
       "flugstand": "https://pnoa.ign.es/pnoa-lidar/tercera-cobertura",
-      "bedingungen": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf"
+      "bedingungen": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+      "dachbeleg": "nicht geprüft"
     },
     {
       "id": "KASTILIEN-01",
@@ -2024,7 +2138,8 @@
       "flaechenbezug": "WMS-Probe, Näherung aus Δλ × Δφ × 111,195² × cos(Mittelbreite)",
       "metadaten": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetFeatureInfo&LAYERS=OI.MosaicElement&STYLES=&SRS=EPSG:4326&BBOX=-3.7053,42.3401,-3.7033,42.3417&WIDTH=512&HEIGHT=530&FORMAT=image/jpeg&QUERY_LAYERS=OI.MosaicElement&INFO_FORMAT=application/json&X=256&Y=265",
       "bedingungen": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
-      "messung": "spanien.py <GetMap.jpg> <GetFeatureInfo.json>"
+      "messung": "spanien.py <GetMap.jpg> <GetFeatureInfo.json>",
+      "dachbeleg": "Luftbild ohne Höhenkanal"
     },
     {
       "id": "KASTILIEN-02",
@@ -2058,7 +2173,8 @@
       "flaechenbezug": "WMS-Probe, Näherung aus Δλ × Δφ × 111,195² × cos(Mittelbreite)",
       "metadaten": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetFeatureInfo&LAYERS=OI.MosaicElement&STYLES=&SRS=EPSG:4326&BBOX=-4.02555,39.85605,-4.02355,39.85765&WIDTH=512&HEIGHT=530&FORMAT=image/jpeg&QUERY_LAYERS=OI.MosaicElement&INFO_FORMAT=application/json&X=256&Y=265",
       "bedingungen": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
-      "messung": "spanien.py <GetMap.jpg> <GetFeatureInfo.json>"
+      "messung": "spanien.py <GetMap.jpg> <GetFeatureInfo.json>",
+      "dachbeleg": "Luftbild ohne Höhenkanal"
     },
     {
       "id": "KASTILIEN-03",
@@ -2086,7 +2202,8 @@
       "gebiet": "Kastilien",
       "flaechenbezug": "Einzelkachel",
       "flugstand": "https://pnoa.ign.es/pnoa-lidar/tercera-cobertura",
-      "bedingungen": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf"
+      "bedingungen": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+      "dachbeleg": "nicht geprüft"
     },
     {
       "id": "ID-01",
@@ -2118,7 +2235,8 @@
       "grenze": "DOI-Datensatz beim Register DataCite und Fachartikel direkt geöffnet. Dateiliste nur über den Suchindex sichtbar. Zenodo selbst antwortete mit HTTP 403. Punktdichten und Gebäudeinhalt sind Angaben der Autoren. Kein Zugriff auf Punktdateien.",
       "flaechenbezug": "ca. 94 ha laut Veröffentlichung, nur Teile des Rahmens",
       "archiv": "https://zenodo.org/records/17073404",
-      "dokumentation": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12891782/pdf/"
+      "dokumentation": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12891782/pdf/",
+      "dachbeleg": "nicht geprüft"
     },
     {
       "id": "ID-02",
@@ -2286,7 +2404,8 @@
       "flaechenbezug": "3.931 × 4.653 Rasterzellen zu je 2,25 m², einschließlich Rand ohne Werte",
       "datei": "https://www.inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/geografia/imagen_cartografica/1_10_000/lidar/1_5m/Superficie/889463843191_b.zip",
       "dateiliste": "https://www.inegi.org.mx/app/api/productos/interna_v2/ficha/datos?upc=889463843191&lang=false",
-      "kontrolle": "inegi.py"
+      "kontrolle": "inegi.py",
+      "dachbeleg": "Hoch liegendes Plateau, Zuordnung offen"
     },
     {
       "id": "MX-03",
@@ -2456,7 +2575,8 @@
       "portal": "https://cdd.dgterritorio.gov.pt/dgt-fe/catalogos/colecoes?filter=LiDAR+-+Modelos+Digitais+do+Relevo",
       "zugang": "https://lidar.pt/descarregar/",
       "rahmenquelle": "https://dados.gov.pt/api/1/datasets/dados-lidar-de-portugal-continental/",
-      "stand": "https://www.dgterritorio.gov.pt/descarregamento-de-dados-lidar-de-portugal-continental"
+      "stand": "https://www.dgterritorio.gov.pt/descarregamento-de-dados-lidar-de-portugal-continental",
+      "dachbeleg": "nicht geprüft"
     },
     {
       "id": "PT-02",
@@ -2489,7 +2609,8 @@
       "flaechenbezug": "Nur das Katalogrechteck einschließlich Meer, näherungsweise aus Δλ × Δφ × 111,195² × cos(Mittelbreite)",
       "portal": "https://cdd.dgterritorio.gov.pt/dgt-fe/mapa?collection=LAZ",
       "zugang": "https://lidar.pt/descarregar/",
-      "rahmenquelle": "https://dados.gov.pt/api/1/datasets/?q=cobertura%20a%C3%A9rea%20LiDAR%2015pt&page_size=30"
+      "rahmenquelle": "https://dados.gov.pt/api/1/datasets/?q=cobertura%20a%C3%A9rea%20LiDAR%2015pt&page_size=30",
+      "dachbeleg": "nicht geprüft"
     },
     {
       "id": "PT-03",
@@ -2522,7 +2643,8 @@
       "flaechenbezug": "Nur das Katalogrechteck einschließlich Meer, näherungsweise aus Δλ × Δφ × 111,195² × cos(Mittelbreite)",
       "portal": "https://cdd.dgterritorio.gov.pt/dgt-fe/mapa?collection=LAZ",
       "zugang": "https://lidar.pt/descarregar/",
-      "rahmenquelle": "https://dados.gov.pt/api/1/datasets/?q=cobertura%20a%C3%A9rea%20LiDAR%2015pt&page_size=30"
+      "rahmenquelle": "https://dados.gov.pt/api/1/datasets/?q=cobertura%20a%C3%A9rea%20LiDAR%2015pt&page_size=30",
+      "dachbeleg": "nicht geprüft"
     },
     {
       "id": "PT-04",
@@ -2555,7 +2677,8 @@
       "flaechenbezug": "Nur das Katalogrechteck einschließlich Meer, näherungsweise aus Δλ × Δφ × 111,195² × cos(Mittelbreite)",
       "portal": "https://cdd.dgterritorio.gov.pt/dgt-fe/mapa?collection=LAZ",
       "zugang": "https://lidar.pt/descarregar/",
-      "rahmenquelle": "https://dados.gov.pt/api/1/datasets/?q=cobertura%20a%C3%A9rea%20LiDAR%2015pt&page_size=30"
+      "rahmenquelle": "https://dados.gov.pt/api/1/datasets/?q=cobertura%20a%C3%A9rea%20LiDAR%2015pt&page_size=30",
+      "dachbeleg": "nicht geprüft"
     },
     {
       "id": "PT-05",
@@ -2588,7 +2711,8 @@
       "flaechenbezug": "Nur das Katalogrechteck einschließlich Meer, näherungsweise aus Δλ × Δφ × 111,195² × cos(Mittelbreite)",
       "portal": "https://cdd.dgterritorio.gov.pt/dgt-fe/mapa?collection=LAZ",
       "zugang": "https://lidar.pt/descarregar/",
-      "rahmenquelle": "https://dados.gov.pt/api/1/datasets/?q=cobertura%20a%C3%A9rea%20LiDAR%2015pt&page_size=30"
+      "rahmenquelle": "https://dados.gov.pt/api/1/datasets/?q=cobertura%20a%C3%A9rea%20LiDAR%2015pt&page_size=30",
+      "dachbeleg": "nicht geprüft"
     },
     {
       "id": "PT-06",
@@ -2621,7 +2745,8 @@
       "flaechenbezug": "Nur das Katalogrechteck einschließlich Meer, näherungsweise aus Δλ × Δφ × 111,195² × cos(Mittelbreite)",
       "portal": "https://cdd.dgterritorio.gov.pt/dgt-fe/mapa?collection=LAZ",
       "zugang": "https://lidar.pt/descarregar/",
-      "rahmenquelle": "https://dados.gov.pt/api/1/datasets/?q=cobertura%20a%C3%A9rea%20LiDAR%2015pt&page_size=30"
+      "rahmenquelle": "https://dados.gov.pt/api/1/datasets/?q=cobertura%20a%C3%A9rea%20LiDAR%2015pt&page_size=30",
+      "dachbeleg": "nicht geprüft"
     },
     {
       "id": "PT-07",
@@ -2654,7 +2779,8 @@
       "flaechenbezug": "Nur das Katalogrechteck einschließlich Meer, näherungsweise aus Δλ × Δφ × 111,195² × cos(Mittelbreite)",
       "portal": "https://cdd.dgterritorio.gov.pt/dgt-fe/mapa?collection=LAZ",
       "zugang": "https://lidar.pt/descarregar/",
-      "rahmenquelle": "https://dados.gov.pt/api/1/datasets/?q=cobertura%20a%C3%A9rea%20LiDAR%2015pt&page_size=30"
+      "rahmenquelle": "https://dados.gov.pt/api/1/datasets/?q=cobertura%20a%C3%A9rea%20LiDAR%2015pt&page_size=30",
+      "dachbeleg": "nicht geprüft"
     },
     {
       "id": "PT-08",
@@ -2687,7 +2813,8 @@
       "flaechenbezug": "Nur das Katalogrechteck einschließlich Meer, näherungsweise aus Δλ × Δφ × 111,195² × cos(Mittelbreite)",
       "portal": "https://cdd.dgterritorio.gov.pt/dgt-fe/mapa?collection=LAZ",
       "zugang": "https://lidar.pt/descarregar/",
-      "rahmenquelle": "https://dados.gov.pt/api/1/datasets/?q=cobertura%20a%C3%A9rea%20LiDAR%2015pt&page_size=30"
+      "rahmenquelle": "https://dados.gov.pt/api/1/datasets/?q=cobertura%20a%C3%A9rea%20LiDAR%2015pt&page_size=30",
+      "dachbeleg": "nicht geprüft"
     },
     {
       "id": "PT-09",
@@ -2720,7 +2847,8 @@
       "flaechenbezug": "Nur das Katalogrechteck einschließlich Meer, näherungsweise aus Δλ × Δφ × 111,195² × cos(Mittelbreite)",
       "portal": "https://cdd.dgterritorio.gov.pt/dgt-fe/mapa?collection=LAZ",
       "zugang": "https://lidar.pt/descarregar/",
-      "rahmenquelle": "https://dados.gov.pt/api/1/datasets/?q=cobertura%20a%C3%A9rea%20LiDAR%2015pt&page_size=30"
+      "rahmenquelle": "https://dados.gov.pt/api/1/datasets/?q=cobertura%20a%C3%A9rea%20LiDAR%2015pt&page_size=30",
+      "dachbeleg": "nicht geprüft"
     },
     {
       "id": "PT-10",
@@ -2753,7 +2881,8 @@
       "flaechenbezug": "Nur das Katalogrechteck einschließlich Meer, näherungsweise aus Δλ × Δφ × 111,195² × cos(Mittelbreite)",
       "portal": "https://cdd.dgterritorio.gov.pt/dgt-fe/mapa?collection=LAZ",
       "zugang": "https://lidar.pt/descarregar/",
-      "rahmenquelle": "https://dados.gov.pt/api/1/datasets/?q=cobertura%20a%C3%A9rea%20LiDAR%2015pt&page_size=30"
+      "rahmenquelle": "https://dados.gov.pt/api/1/datasets/?q=cobertura%20a%C3%A9rea%20LiDAR%2015pt&page_size=30",
+      "dachbeleg": "nicht geprüft"
     },
     {
       "id": "PH-01",
@@ -2791,7 +2920,8 @@
       "profilmaximum_lon_lat": [
         121.10680345,
         14.54166214
-      ]
+      ],
+      "dachbeleg": "Dachprofil mit Bildvergleich"
     },
     {
       "id": "PH-02",
@@ -2863,7 +2993,8 @@
       "profilmaximum_lon_lat": [
         123.2988311,
         9.30591967
-      ]
+      ],
+      "dachbeleg": "Dachprofil mit Bildvergleich"
     },
     {
       "id": "PH-04",
@@ -2935,7 +3066,8 @@
       "profilmaximum_lon_lat": [
         121.13637975,
         16.93450536
-      ]
+      ],
+      "dachbeleg": "Dachprofil mit Bildvergleich"
     },
     {
       "id": "PH-06",
@@ -3007,7 +3139,8 @@
       "profilmaximum_lon_lat": [
         121.92405978,
         11.9635118
-      ]
+      ],
+      "dachbeleg": "Kante ohne gesicherten First"
     },
     {
       "id": "PH-08",
@@ -3073,7 +3206,8 @@
       "grenze": "Wohnungseinheiten, keine Gebäudeflächen. Landeswert liefert weder Neigung noch räumlichen Schlüssel. Technische Abfrage als CSV, der versuchte JSON-stat2-Export lieferte nur einen Wert.",
       "api": "https://openstat.psa.gov.ph/PXWeb/api/v1/en/DB/1G/0281A2BOCM0.px",
       "abfrage": "POST mit beiden Variablen aus GET, filter=item und sämtlichen values, response.format=csv.",
-      "flaechenbezug": "Natural Earth PHL, nur Orientierung"
+      "flaechenbezug": "Natural Earth PHL, nur Orientierung",
+      "dachbeleg": "Materialstatistik"
     },
     {
       "id": "RO-01",
@@ -3107,7 +3241,8 @@
       "datei": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/69becb5ef9ab3980e7c245af/0/69becb5ef9ab3980e7c245b0.tif",
       "lizenzfeld": "results.properties.license",
       "rechtehinweis": "https://openaerialmap.org/legal/",
-      "messprogramm": "orthoprobe.py"
+      "messprogramm": "orthoprobe.py",
+      "dachbeleg": "Luftbild ohne Höhenkanal"
     },
     {
       "id": "RO-02",
@@ -3141,7 +3276,8 @@
       "datei": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/64d4ade519cb3a000147a5fa/0/64d4ade519cb3a000147a5fb.tif",
       "lizenzfeld": "results.properties.license",
       "rechtehinweis": "https://openaerialmap.org/legal/",
-      "messprogramm": "orthoprobe.py"
+      "messprogramm": "orthoprobe.py",
+      "dachbeleg": "Luftbild ohne Höhenkanal"
     },
     {
       "id": "RO-03",
@@ -3174,7 +3310,8 @@
       "flaechenbezug": "Geodätische Fläche des GeoJSON-Rahmens auf WGS84, einschließlich etwaiger Leerstellen.",
       "datei": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/692b2cc02183424759910c90/0/692b2cc02183424759910c91.tif",
       "lizenzfeld": "results.properties.license",
-      "rechtehinweis": "https://openaerialmap.org/legal/"
+      "rechtehinweis": "https://openaerialmap.org/legal/",
+      "dachbeleg": "Vorschau des Luftbilds"
     },
     {
       "id": "RO-04",
@@ -3207,7 +3344,8 @@
       "flaechenbezug": "Geodätische Fläche des GeoJSON-Rahmens auf WGS84, einschließlich etwaiger Leerstellen.",
       "datei": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/6807c9a5cd738b2388b1156e/0/6807c9a5cd738b2388b1156f.tif",
       "lizenzfeld": "results.properties.license",
-      "rechtehinweis": "https://openaerialmap.org/legal/"
+      "rechtehinweis": "https://openaerialmap.org/legal/",
+      "dachbeleg": "Vorschau des Luftbilds"
     },
     {
       "id": "HU-01",
@@ -3240,7 +3378,8 @@
       "flaechenbezug": "Geodätische Fläche des GeoJSON-Rahmens auf WGS84, einschließlich etwaiger Leerstellen.",
       "datei": "https://oin-hotosm-temp.s3.amazonaws.com/5b72835a9102ad16463a5c37/0/5b72835a9102ad2f1d3a5c38.tif",
       "lizenzfeld": "results.properties.license",
-      "rechtehinweis": "https://openaerialmap.org/legal/"
+      "rechtehinweis": "https://openaerialmap.org/legal/",
+      "dachbeleg": "Luftbild ohne Höhenkanal"
     },
     {
       "id": "HU-02",
@@ -3273,7 +3412,8 @@
       "flaechenbezug": "Geodätische Fläche des GeoJSON-Rahmens auf WGS84, einschließlich etwaiger Leerstellen.",
       "datei": "https://oin-hotosm-temp.s3.amazonaws.com/5b73a340115c4c4d5dfc4df0/0/5b73a340115c4cbd5ffc4df1.tif",
       "lizenzfeld": "results.properties.license",
-      "rechtehinweis": "https://openaerialmap.org/legal/"
+      "rechtehinweis": "https://openaerialmap.org/legal/",
+      "dachbeleg": "Luftbild ohne Höhenkanal"
     },
     {
       "id": "HU-03",
@@ -3306,7 +3446,8 @@
       "flaechenbezug": "Geodätische Fläche des GeoJSON-Rahmens auf WGS84, einschließlich etwaiger Leerstellen.",
       "datei": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/67c75165e364a9da596a7e3d/0/67c75165e364a9da596a7e3e.tif",
       "lizenzfeld": "results.properties.license",
-      "rechtehinweis": "https://openaerialmap.org/legal/"
+      "rechtehinweis": "https://openaerialmap.org/legal/",
+      "dachbeleg": "Luftbild ohne Höhenkanal"
     },
     {
       "id": "VN-01",
@@ -3340,7 +3481,8 @@
       "datei": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/68b7e2223a3779100b1634fb/0/68b7e2223a3779100b1634fc.tif",
       "lizenzfeld": "results.properties.license",
       "rechtehinweis": "https://openaerialmap.org/legal/",
-      "messprogramm": "orthoprobe.py"
+      "messprogramm": "orthoprobe.py",
+      "dachbeleg": "Luftbild ohne Höhenkanal"
     },
     {
       "id": "VN-02",
@@ -3365,7 +3507,8 @@
       "probe": "nicht geprüft",
       "nutzen": "Bei im Hintergrund sichtbaren Dächern ließe sich auf überlappende Aufnahmen für eine Rekonstruktion prüfen.",
       "grenze": "Verkehrsobjekte etikettiert, keine Dachlabels. Datensatz 2025 publiziert. Begrenzter Abruf der Bilddatei mit HTTP 403 abgewiesen, keine Bildprobe.",
-      "publikation": "https://www.sciencedirect.com/science/article/abs/pii/S1047320325002172"
+      "publikation": "https://www.sciencedirect.com/science/article/abs/pii/S1047320325002172",
+      "dachbeleg": "nicht geprüft"
     },
     {
       "id": "MY-01",
@@ -3399,7 +3542,8 @@
       "datei": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/6551d7af404ec5000161c5c4/0/6551d7af404ec5000161c5c5.tif",
       "lizenzfeld": "results.properties.license",
       "rechtehinweis": "https://openaerialmap.org/legal/",
-      "messprogramm": "orthoprobe.py"
+      "messprogramm": "orthoprobe.py",
+      "dachbeleg": "Luftbild ohne Höhenkanal"
     },
     {
       "id": "MY-02",
@@ -3433,7 +3577,8 @@
       "datei": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/65309639fb9f050001016600/1/65309639fb9f050001016602.tif",
       "lizenzfeld": "results.properties.license",
       "rechtehinweis": "https://openaerialmap.org/legal/",
-      "messprogramm": "orthoprobe.py"
+      "messprogramm": "orthoprobe.py",
+      "dachbeleg": "Luftbild ohne Höhenkanal"
     },
     {
       "id": "MY-03",
@@ -3467,7 +3612,8 @@
       "datei": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/652eaa0dfb9f050001016599/0/652eaa0dfb9f05000101659a.tif",
       "lizenzfeld": "results.properties.license",
       "rechtehinweis": "https://openaerialmap.org/legal/",
-      "messprogramm": "orthoprobe.py"
+      "messprogramm": "orthoprobe.py",
+      "dachbeleg": "Luftbild ohne Höhenkanal"
     },
     {
       "id": "HR-01",
@@ -3505,7 +3651,8 @@
       "gegenprobe_url": "https://data.gov.hr/ckan/dataset/zg3d-gradska-cetvrt-donji-grad-2022/resource/5ec5ac98-73f8-4e4f-9414-09756fc85362",
       "gegenprobe_datei": "https://data.zagreb.hr/dataset/685407fb-e836-462b-9bdd-26325150cfe1/resource/5ec5ac98-73f8-4e4f-9414-09756fc85362/download/zg3d_gc_donji_grad_2022__737364196556937077.geojson",
       "gegenprobe_groesse": "5.317.741 B",
-      "firstprobe": "gegenprobe.py · 230 Objekte mit zwei gegenläufigen Dreiecken an derselben oberen Kante, Beispiel FID 1753 mit 32,2° und 33,2°. Nur gleich geteilte Kanten ab 1,5 m, nahezu waagrecht und nah an Z_Max. Jedes Dreieck mindestens 2 m² im Grundriss, 10–60° geneigt, dritter Eckpunkt mindestens 0,5 m tiefer. Strenger Existenztest. Auch echte Dächer können daran scheitern. Dritte Eckpunkte auf entgegengesetzten Seiten der Kante verifiziert."
+      "firstprobe": "gegenprobe.py · 230 Objekte mit zwei gegenläufigen Dreiecken an derselben oberen Kante, Beispiel FID 1753 mit 32,2° und 33,2°. Nur gleich geteilte Kanten ab 1,5 m, nahezu waagrecht und nah an Z_Max. Jedes Dreieck mindestens 2 m² im Grundriss, 10–60° geneigt, dritter Eckpunkt mindestens 0,5 m tiefer. Strenger Existenztest. Auch echte Dächer können daran scheitern. Dritte Eckpunkte auf entgegengesetzten Seiten der Kante verifiziert.",
+      "dachbeleg": "Dreiecke mit gemeinsamem First"
     },
     {
       "id": "HR-02",
@@ -3540,7 +3687,8 @@
       "rechtstext": "https://carina.gov.hr/UserDocsImages/dokumenti/informiranje/Pravilnik%20o%20vrstama%20i%20sadr%C5%BEaju%20dozvola%20kojima%20se%20utvr%C4%91uju%20uvjeti%20ponovne%20uporabe%20informacija.pdf#page=2",
       "messung": "zagreb.py gornji.zip",
       "katalog_17_bezirke": "https://data.gov.hr/ckan/api/3/action/package_search?q=title%3AZG3D&rows=50",
-      "firstprobe": "gegenprobe.py · 53 Objekte mit zwei gegenläufigen Dreiecken an derselben oberen Kante, Beispiel FID 50 mit 16,4° und 21,0°. Nur gleich geteilte Kanten ab 1,5 m, nahezu waagrecht und nah an Z_Max. Jedes Dreieck mindestens 2 m² im Grundriss, 10–60° geneigt, dritter Eckpunkt mindestens 0,5 m tiefer. Strenger Existenztest. Auch echte Dächer können daran scheitern. Dritte Eckpunkte auf entgegengesetzten Seiten der Kante verifiziert."
+      "firstprobe": "gegenprobe.py · 53 Objekte mit zwei gegenläufigen Dreiecken an derselben oberen Kante, Beispiel FID 50 mit 16,4° und 21,0°. Nur gleich geteilte Kanten ab 1,5 m, nahezu waagrecht und nah an Z_Max. Jedes Dreieck mindestens 2 m² im Grundriss, 10–60° geneigt, dritter Eckpunkt mindestens 0,5 m tiefer. Strenger Existenztest. Auch echte Dächer können daran scheitern. Dritte Eckpunkte auf entgegengesetzten Seiten der Kante verifiziert.",
+      "dachbeleg": "Dreiecke mit gemeinsamem First"
     },
     {
       "id": "FRONT-12",
@@ -3748,7 +3896,7 @@
       "rechte": "offen",
       "konto": "nein",
       "bitte": "nein",
-      "probe": "3 Teilnetz(e), 18984 Dreiecke, 1 eingebettete Bilder. Breite / Höhe 0.785. Seitenansicht kontrolliert.",
+      "probe": "3 Teilnetze, 18984 Dreiecke, 1 eingebettetes Bild. Breite / Höhe 0.785. Seitenansicht kontrolliert.",
       "nutzen": "Kokospalme mit schrägem Stamm und einzeln abstehenden Wedeln für Küsten.",
       "grenze": "Modell nach Anbieterbezeichnung, keine botanische Prüfung und keine Lasermessung. Auf Zielhöhe skalieren. Geometrie und Texturen unter CC0, keine Übertragung auf die Software.",
       "datei": "https://assets.kilnstudio.tools/packs/holodeck/objects/5a36941372ca8183548115cdcdfecc47bf95b935a4135e60600fc87d41624908/island-palm.glb",
@@ -3792,7 +3940,7 @@
       "rechte": "offen",
       "konto": "nein",
       "bitte": "nein",
-      "probe": "4 Teilnetz(e), 11916 Dreiecke, 3 eingebettete Bilder. Breite / Höhe 0.212. Seitenansicht kontrolliert.",
+      "probe": "4 Teilnetze, 11916 Dreiecke, 3 eingebettete Bilder. Breite / Höhe 0.212. Seitenansicht kontrolliert.",
       "nutzen": "Sehr schmale italienische Zypresse für Alleen oder Friedhöfe.",
       "grenze": "Modell nach Anbieterbezeichnung, keine botanische Prüfung und keine Lasermessung. Auf Zielhöhe skalieren. Geometrie und Texturen unter CC0, keine Übertragung auf die Software.",
       "datei": "https://assets.kilnstudio.tools/packs/holodeck/objects/7d9ad2dbf60b4d11dcde095d4c696653bc399ef1e5a0a4824927f75846168419/tree-cypress.glb",
@@ -3838,7 +3986,7 @@
       "rechte": "offen",
       "konto": "nein",
       "bitte": "nein",
-      "probe": "3 Teilnetz(e), 21044 Dreiecke, 3 eingebettete Bilder. Breite / Höhe 0.949. Seitenansicht kontrolliert.",
+      "probe": "3 Teilnetze, 21044 Dreiecke, 3 eingebettete Bilder. Breite / Höhe 0.949. Seitenansicht kontrolliert.",
       "nutzen": "Asymmetrische Krone und geteilter Stamm für mediterrane Haine.",
       "grenze": "Modell nach Anbieterbezeichnung, keine botanische Prüfung und keine Lasermessung. Auf Zielhöhe skalieren. Geometrie und Texturen unter CC0, keine Übertragung auf die Software.",
       "datei": "https://assets.kilnstudio.tools/packs/holodeck/objects/c377b3a29c41192345c65043798431a6fe96b5bbe87f51d38f519eb61d9a72a3/tree-olive.glb",
@@ -3884,7 +4032,7 @@
       "rechte": "offen",
       "konto": "nein",
       "bitte": "nein",
-      "probe": "3 Teilnetz(e), 19854 Dreiecke, 2 eingebettete Bilder. Breite / Höhe 0.798. Seitenansicht kontrolliert.",
+      "probe": "3 Teilnetze, 19854 Dreiecke, 2 eingebettete Bilder. Breite / Höhe 0.798. Seitenansicht kontrolliert.",
       "nutzen": "Runde Stadtkrone auf hohem Stamm für Straßen und Plätze.",
       "grenze": "Modell nach Anbieterbezeichnung, keine botanische Prüfung und keine Lasermessung. Auf Zielhöhe skalieren. Geometrie und Texturen unter CC0, keine Übertragung auf die Software.",
       "datei": "https://assets.kilnstudio.tools/packs/holodeck/objects/cdcbe20897cad45d4da47276d6c910f8c2a07fbc3c4c0c52cc0c7b3905012853/tree-plane.glb",
@@ -3929,7 +4077,7 @@
       "rechte": "offen",
       "konto": "nein",
       "bitte": "nein",
-      "probe": "1 Teilnetz(e), 19282 Dreiecke, 3 eingebettete Bilder. Breite / Höhe 0.933. Seitenansicht kontrolliert.",
+      "probe": "1 Teilnetz, 19282 Dreiecke, 3 eingebettete Bilder. Breite / Höhe 0.933. Seitenansicht kontrolliert.",
       "nutzen": "Der gekrümmte Stamm und die breite, abgeflachte Schirmkrone unterscheiden die Pinie von einer gewöhnlichen Kiefer.",
       "grenze": "Modell nach Anbieterbezeichnung, keine botanische Prüfung und keine Lasermessung. Auf Zielhöhe skalieren. Generierte Form, für die Fernansicht.",
       "datei": "https://mint.gg/free-3d-models/download/italian-stone-pine-tree.glb?direct=1",
@@ -3975,7 +4123,7 @@
       "rechte": "offen",
       "konto": "nein",
       "bitte": "nein",
-      "probe": "1 Teilnetz(e), 196 Dreiecke, 0 eingebettete Bilder. Breite / Höhe 0.603. Seitenansicht kontrolliert.",
+      "probe": "1 Teilnetz, 196 Dreiecke, 0 eingebettete Bilder. Breite / Höhe 0.603. Seitenansicht kontrolliert.",
       "nutzen": "Nur 196 Dreiecke für einen sehr weit entfernten Baum, die eckige Form lässt die Art kaum erkennen.",
       "grenze": "Modell nach Anbieterbezeichnung, keine botanische Prüfung und keine Lasermessung. Auf Zielhöhe skalieren.",
       "datei": "https://mint.gg/free-3d-models/download/low-poly-game-oak-tree.glb?direct=1",
@@ -4019,7 +4167,7 @@
       "rechte": "offen",
       "konto": "nein",
       "bitte": "nein",
-      "probe": "1 Teilnetz(e), 18846 Dreiecke, 3 eingebettete Bilder. Breite / Höhe 0.951. Seitenansicht kontrolliert.",
+      "probe": "1 Teilnetz, 18846 Dreiecke, 3 eingebettete Bilder. Breite / Höhe 0.951. Seitenansicht kontrolliert.",
       "nutzen": "Die sehr regelmäßige runde Krone der Herbstbuche eignet sich für entfernte Parkbäume.",
       "grenze": "Modell nach Anbieterbezeichnung, keine botanische Prüfung und keine Lasermessung. Auf Zielhöhe skalieren. Generierte Form, für die Fernansicht.",
       "datei": "https://mint.gg/free-3d-models/download/autumn-beech-tree.glb?direct=1",
@@ -4065,7 +4213,7 @@
       "rechte": "offen",
       "konto": "nein",
       "bitte": "nein",
-      "probe": "1 Teilnetz(e), 19546 Dreiecke, 3 eingebettete Bilder. Breite / Höhe 1.157. Seitenansicht kontrolliert.",
+      "probe": "1 Teilnetz, 19546 Dreiecke, 3 eingebettete Bilder. Breite / Höhe 1.157. Seitenansicht kontrolliert.",
       "nutzen": "Schirmform mit gegabeltem Stamm für die Savanne, vor Gebrauch die mitmodellierte Bodenplatte entfernen.",
       "grenze": "Modell nach Anbieterbezeichnung, keine botanische Prüfung und keine Lasermessung. Auf Zielhöhe skalieren. Generierte Form, für die Fernansicht.",
       "datei": "https://mint.gg/free-3d-models/download/savanna-acacia-tree.glb?direct=1",
@@ -4111,7 +4259,7 @@
       "rechte": "offen",
       "konto": "nein",
       "bitte": "nein",
-      "probe": "1 Teilnetz(e), 19844 Dreiecke, 3 eingebettete Bilder. Breite / Höhe 0.780. Seitenansicht kontrolliert.",
+      "probe": "1 Teilnetz, 19844 Dreiecke, 3 eingebettete Bilder. Breite / Höhe 0.780. Seitenansicht kontrolliert.",
       "nutzen": "Der Flaschenstamm ist markant, die wenigen stark vereinfachten Äste taugen nur für eine große Entfernung.",
       "grenze": "Modell nach Anbieterbezeichnung, keine botanische Prüfung und keine Lasermessung. Auf Zielhöhe skalieren. Generierte Form, für die Fernansicht.",
       "datei": "https://mint.gg/free-3d-models/download/baobab-tree.glb?direct=1",
@@ -4157,7 +4305,7 @@
       "rechte": "offen",
       "konto": "nein",
       "bitte": "nein",
-      "probe": "1 Teilnetz(e), 19100 Dreiecke, 3 eingebettete Bilder. Breite / Höhe 0.661. Seitenansicht kontrolliert.",
+      "probe": "1 Teilnetz, 19100 Dreiecke, 3 eingebettete Bilder. Breite / Höhe 0.661. Seitenansicht kontrolliert.",
       "nutzen": "Kompakte Wedelkrone als zweite Form für eine Palmenreihe.",
       "grenze": "Modell nach Anbieterbezeichnung, keine botanische Prüfung und keine Lasermessung. Auf Zielhöhe skalieren. Generierte Form, für die Fernansicht.",
       "datei": "https://mint.gg/free-3d-models/download/palm-tree.glb?direct=1",
@@ -4203,7 +4351,7 @@
       "rechte": "offen",
       "konto": "nein",
       "bitte": "nein",
-      "probe": "1 Teilnetz(e), 18498 Dreiecke, 3 eingebettete Bilder. Breite / Höhe 0.341. Seitenansicht kontrolliert.",
+      "probe": "1 Teilnetz, 18498 Dreiecke, 3 eingebettete Bilder. Breite / Höhe 0.341. Seitenansicht kontrolliert.",
       "nutzen": "Breitere Tropfenform zur Abwechslung in einer Zypressenreihe.",
       "grenze": "Modell nach Anbieterbezeichnung, keine botanische Prüfung und keine Lasermessung. Auf Zielhöhe skalieren. Generierte Form, für die Fernansicht.",
       "datei": "https://mint.gg/free-3d-models/download/italian-cypress-tree.glb?direct=1",
@@ -4249,7 +4397,7 @@
       "rechte": "offen",
       "konto": "nein",
       "bitte": "nein",
-      "probe": "1 Teilnetz(e), 19658 Dreiecke, 3 eingebettete Bilder. Breite / Höhe 0.915. Seitenansicht kontrolliert.",
+      "probe": "1 Teilnetz, 19658 Dreiecke, 3 eingebettete Bilder. Breite / Höhe 0.915. Seitenansicht kontrolliert.",
       "nutzen": "Gleichmäßige, abgerundete Krone auf breitem Fuß für einen Hain in der Ferne.",
       "grenze": "Modell nach Anbieterbezeichnung, keine botanische Prüfung und keine Lasermessung. Auf Zielhöhe skalieren. Generierte Form, für die Fernansicht.",
       "datei": "https://mint.gg/free-3d-models/download/olive-tree.glb?direct=1",
@@ -4295,7 +4443,7 @@
       "rechte": "offen",
       "konto": "nein",
       "bitte": "nein",
-      "probe": "1 Teilnetz(e), 18644 Dreiecke, 3 eingebettete Bilder. Breite / Höhe 1.309. Seitenansicht kontrolliert.",
+      "probe": "1 Teilnetz, 18644 Dreiecke, 3 eingebettete Bilder. Breite / Höhe 1.309. Seitenansicht kontrolliert.",
       "nutzen": "Die Frontansicht zeigt auffällig symmetrische, knopfförmige Astenden. Allenfalls für eine stilisierte Darstellung geeignet.",
       "grenze": "Modell nach Anbieterbezeichnung, keine botanische Prüfung und keine Lasermessung. Auf Zielhöhe skalieren. Generierte Form, für die Fernansicht.",
       "datei": "https://mint.gg/free-3d-models/download/oak-tree.glb?direct=1",
@@ -4511,7 +4659,8 @@
       "probenart": "MP3-Vorschau",
       "probe_url": "https://cdn.freesound.org/previews/452/452858_2513688-lq.mp3",
       "messprogramm": "klangprobe.py",
-      "jahr_bezug": "Veröffentlichung"
+      "jahr_bezug": "Veröffentlichung",
+      "dauer_bezug": "Dauer der Quelldatei laut Anbieter. Die dekodierte MP3-Vorschau hat eine leicht abweichende Dauer."
     },
     {
       "id": "TON-08",
@@ -4543,7 +4692,8 @@
       "probenart": "MP3-Vorschau",
       "probe_url": "https://cdn.freesound.org/previews/458/458399_9159316-lq.mp3",
       "messprogramm": "klangprobe.py",
-      "jahr_bezug": "Veröffentlichung"
+      "jahr_bezug": "Veröffentlichung",
+      "dauer_bezug": "Dauer der Quelldatei laut Anbieter. Die dekodierte MP3-Vorschau hat eine leicht abweichende Dauer."
     },
     {
       "id": "TON-09",
@@ -4578,7 +4728,8 @@
       "probenart": "MP3-Vorschau",
       "probe_url": "https://cdn.freesound.org/previews/776/776246_10924423-lq.mp3",
       "messprogramm": "klangprobe.py",
-      "jahr_bezug": "Aufnahme laut Titel, Veröffentlichung 2024"
+      "jahr_bezug": "Aufnahme laut Titel, Veröffentlichung 2024",
+      "dauer_bezug": "Dauer der Quelldatei laut Anbieter. Die dekodierte MP3-Vorschau hat eine leicht abweichende Dauer."
     },
     {
       "id": "TON-10",
@@ -4671,7 +4822,8 @@
       "bitte": "Sonderlizenz und Rechtekette bei UNIVPM klären",
       "probe": "nicht geprüft",
       "nutzen": "Historische Ortskerne auf von oben erfasste Dachflächen untersuchen.",
-      "grenze": "NC und SA. Bodenscans können Dächer aussparen."
+      "grenze": "NC und SA. Bodenscans können Dächer aussparen.",
+      "dachbeleg": "nicht geprüft"
     },
     {
       "id": "DBT-01",
@@ -4703,7 +4855,8 @@
       "grenze": "Kein Nachweis regulärer Hausdächer. Keine automatische Übertragung der Lizenz eines anderen topografischen Produkts. Typ 07 in der Vergleichsspezifikation, keine verbindliche Umbrien-Legende gefunden.",
       "codevergleich": "https://www.geoportale.regione.lombardia.it/documents/10180/0/Specifiche_Contenuto_Regionali_DBGT.pdf/19458997-44c0-4d54-b07d-d26ae5d4c6d8?t=1681218372225",
       "messung": "python dachklasse.py",
-      "flaechenbezug": "Dienstrechteck, einschließlich Leerflächen (EPSG:7792, vier Ecken umgerechnet)"
+      "flaechenbezug": "Dienstrechteck, einschließlich Leerflächen (EPSG:7792, vier Ecken umgerechnet)",
+      "dachbeleg": "Mutmaßliche Vordächer"
     },
     {
       "id": "DBT-02",
@@ -4736,7 +4889,8 @@
         8.241168,
         45.120315
       ],
-      "flaechenbezug": "Rahmen der Stichprobe (EPSG:32632, aus GML-Kopf)"
+      "flaechenbezug": "Rahmen der Stichprobe (EPSG:32632, aus GML-Kopf)",
+      "dachbeleg": "Umrisse ohne Höhen"
     },
     {
       "id": "FRONT-13",
@@ -4785,7 +4939,8 @@
       "probe": "nicht geprüft",
       "nutzen": "Bei Freigabe den Anteil geeigneter flacher und geneigter Dachflächen je Provinz als Vergleich für die Schätzung nutzen.",
       "grenze": "Nur 27,6 % der Dachfläche als geeignet klassifiziert. Flächen für Solarstrom sind keine Hauszahlen. Neigung angenommen. Google Earth Engine war Rechenplattform, Herkunft der Bilder ungeklärt.",
-      "beleg": "https://ember-energy.org/latest-insights/turkiye-can-expand-solar-by-120-gw-through-rooftops/"
+      "beleg": "https://ember-energy.org/latest-insights/turkiye-can-expand-solar-by-120-gw-through-rooftops/",
+      "dachbeleg": "nicht geprüft"
     },
     {
       "id": "TR-04",
@@ -4809,7 +4964,8 @@
       "bitte": "Sonderlizenz über die Yıldız Technical University erfragen.",
       "probe": "nicht geprüft",
       "nutzen": "Außenscans der Mustafa-Efendi-Moschee und des Wohnhauses auf Flächen oberhalb der Traufe untersuchen.",
-      "grenze": "Drei historische Bauwerke einschließlich Felsenkirche, Haus teils zerstört. Scan der Oberseite nicht belegt."
+      "grenze": "Drei historische Bauwerke einschließlich Felsenkirche, Haus teils zerstört. Scan der Oberseite nicht belegt.",
+      "dachbeleg": "nicht geprüft"
     },
     {
       "id": "TR-05",
@@ -4860,7 +5016,8 @@
       "nutzen": "Mit 75 % Bildüberdeckung in beiden Achsen gemessene Ebenen der Campusdächer gegen den Dachleser prüfen.",
       "grenze": "Kein direkter Dateizugriff. 45 Klassen angegeben, keine inhaltliche Dachprobe.",
       "artikel": "https://isprs-archives.copernicus.org/articles/XLVIII-1-W3-2023/1/2023/",
-      "flaechenbezug": "Ungefähr laut Projektseite"
+      "flaechenbezug": "Ungefähr laut Projektseite",
+      "dachbeleg": "nicht geprüft"
     },
     {
       "id": "TRPLUS-02",
@@ -4885,7 +5042,8 @@
       "probe": "nicht geprüft",
       "nutzen": "Nach Freigabe mit den Kameraposen ein Dachnetz der historischen Anlage rekonstruieren.",
       "grenze": "Nur die Dateitabelle geprüft. NC und beide Archive über der Probengrenze.",
-      "datei": "https://huggingface.co/datasets/FUNESWORLD/open-3d-architecture-dataset/resolve/main/archives/selimiye-mosque-and-selimiye-arasta-bazaar.zip"
+      "datei": "https://huggingface.co/datasets/FUNESWORLD/open-3d-architecture-dataset/resolve/main/archives/selimiye-mosque-and-selimiye-arasta-bazaar.zip",
+      "dachbeleg": "nicht geprüft"
     },
     {
       "id": "TRPLUS-03",
@@ -4910,7 +5068,8 @@
       "probe": "nicht geprüft",
       "nutzen": "Nach Freigabe mit den Kameraposen ein Dachnetz der historischen Anlage rekonstruieren.",
       "grenze": "Nur die Dateitabelle geprüft. NC und beide Archive über der Probengrenze.",
-      "datei": "https://huggingface.co/datasets/FUNESWORLD/open-3d-architecture-dataset/resolve/main/archives/ali-pasha-bazaar.zip"
+      "datei": "https://huggingface.co/datasets/FUNESWORLD/open-3d-architecture-dataset/resolve/main/archives/ali-pasha-bazaar.zip",
+      "dachbeleg": "nicht geprüft"
     },
     {
       "id": "IN-03",
@@ -4945,7 +5104,8 @@
       "spalten": "https://github.com/pigshell/india-census-2011/blob/master/hlpca-colnames.csv",
       "messung": "indien.py zensus hlpca-full.csv",
       "git_blob": "0181d8380f8c4b1b368869ba7d8feeba69455b50",
-      "flaechenbezug": "Natural Earth IND, nur Orientierung. Zensus 2011 separat abgrenzen."
+      "flaechenbezug": "Natural Earth IND, nur Orientierung. Zensus 2011 separat abgrenzen.",
+      "dachbeleg": "Materialstatistik je Distrikt"
     },
     {
       "id": "IN-04",
@@ -4985,7 +5145,8 @@
         "https://tiles.samrath-research.net/cog/info?url=D:%5CBigKahuna%5Ctiles%5Capsdma%5Cbhavanipuram_dem.tif",
         "https://tiles.samrath-research.net/cog/info?url=D:%5CBigKahuna%5Ctiles%5Cbhavanipuram_ortho.tif"
       ],
-      "geodatenrecht": "https://dst.gov.in/sites/default/files/Final%20Approved%20Guidelines%20on%20Geospatial%20Data.pdf#page=4"
+      "geodatenrecht": "https://dst.gov.in/sites/default/files/Final%20Approved%20Guidelines%20on%20Geospatial%20Data.pdf#page=4",
+      "dachbeleg": "Höhenabsatz zur Straße"
     },
     {
       "id": "IN-05",
@@ -5024,7 +5185,8 @@
         "https://phys-techsciences.datastations.nl/api/access/datafile/121820"
       ],
       "methodik": "https://ris.utwente.nl/ws/portalfiles/portal/344301044/UAVPal_A_New_Dataset_for_Semantic_Segmentation_in_Complex_Urban_Landscape_With_Efficient_Multiscale_Segmentation.pdf#page=3",
-      "geodatenrecht": "https://dst.gov.in/sites/default/files/Final%20Approved%20Guidelines%20on%20Geospatial%20Data.pdf#page=4"
+      "geodatenrecht": "https://dst.gov.in/sites/default/files/Final%20Approved%20Guidelines%20on%20Geospatial%20Data.pdf#page=4",
+      "dachbeleg": "Profil in Dachmaske"
     },
     {
       "id": "IN-06",
@@ -5073,7 +5235,8 @@
       "bitte": "CyArk und Archaeological Survey of India für gesonderte Rechte anfragen.",
       "probe": "nicht geprüft",
       "nutzen": "Sichtbare Gewölbe und Dachkonturen können aus dem Scan des Badehauses entstehen.",
-      "grenze": "Fehlende Georeferenz, Dachoberseite möglicherweise abgeschattet. Kein Download angefordert."
+      "grenze": "Fehlende Georeferenz, Dachoberseite möglicherweise abgeschattet. Kein Download angefordert.",
+      "dachbeleg": "nicht geprüft"
     },
     {
       "id": "TH-09",
@@ -5131,7 +5294,8 @@
       "probe": "nicht geprüft",
       "nutzen": "Dachflächen im LOD2-Netz auf echte Firstlinien prüfen.",
       "grenze": "September 2026 ist der Katalogeintrag. Landesweite Deckung ist nur für LOD1 benannt. Kein fremder Schlüssel benutzt.",
-      "katalog": "https://opendata.gistda.or.th/en/dataset/gistda-3d-tiles"
+      "katalog": "https://opendata.gistda.or.th/en/dataset/gistda-3d-tiles",
+      "dachbeleg": "nicht geprüft"
     },
     {
       "id": "TH-11",
@@ -5179,7 +5343,8 @@
       "bitte": "Downloadlinks per E-Mail. Sondererlaubnis beim Maritime Asia Heritage Survey klären.",
       "probe": "nicht geprüft",
       "nutzen": "Den mehrstufigen Vihara-Dachaufbau aus Drohnenfotos und Scans rekonstruieren.",
-      "grenze": "Keine Georeferenz. Laut Kurator nur 29 von 39 Scans zugänglich."
+      "grenze": "Keine Georeferenz. Laut Kurator nur 29 von 39 Scans zugänglich.",
+      "dachbeleg": "nicht geprüft"
     },
     {
       "id": "TH-13",
@@ -5203,7 +5368,8 @@
       "bitte": "Downloadlinks per E-Mail. CyArk und Fine Arts Department of Thailand um Sonderrechte bitten.",
       "probe": "nicht geprüft",
       "nutzen": "Bestehende Stupas modellieren.",
-      "grenze": "Ruinen, kein Beleg für die historische Holzeindeckung. Nicht georeferenziert."
+      "grenze": "Ruinen, kein Beleg für die historische Holzeindeckung. Nicht georeferenziert.",
+      "dachbeleg": "nicht geprüft"
     },
     {
       "id": "TH-14",
@@ -5235,7 +5401,8 @@
       "grenze": "Keine Geometrie und keine landesweite Gemeindetabelle. Allgemeine Websitebedingungen, keine ausdrücklich offene Tabellenlizenz.",
       "zusatzbericht": "https://www.unicef.org/thailand/media/11846/file/MICS%202022%20Thailand%2012%20selected%20provinces%20EN.pdf#page=33",
       "bericht": "https://www.unicef.org/thailand/reports/thailand-multiple-indicator-cluster-survey-2022",
-      "flaechenbezug": "Natural Earth THA, nur Orientierung"
+      "flaechenbezug": "Natural Earth THA, nur Orientierung",
+      "dachbeleg": "Sammelkategorie in der Haushaltsbefragung"
     },
     {
       "id": "GR-03",
@@ -5268,7 +5435,8 @@
       "flaechenbezug": "Rahmen, angenähert mit 111,195 km je Breitengrad und Kosinus der Mittelbreite. Auch Leerflächen.",
       "datei": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/66e9db687bec8a000175b6d5/0/66e9db687bec8a000175b6d6.tif",
       "bedingungen": "https://openaerialmap.org/about/",
-      "messung": "aegaeis.py mit GDAL und NumPy"
+      "messung": "aegaeis.py mit GDAL und NumPy",
+      "dachbeleg": "Höhenabsatz zur Gasse"
     },
     {
       "id": "GR-04",
@@ -5325,7 +5493,8 @@
       "bitte": "Trainingsbilder für jedes Gewicht bei FZJ klären.",
       "probe": "nicht geprüft",
       "nutzen": "sections.pth markiert Dachabschnitte als Kandidaten für den Dachleser.",
-      "grenze": "Werkzeug unterstützt Google Maps und Bing. Herkunft der Gewichte nicht hinreichend belegt. Keine Verwendung ohne Nachweis."
+      "grenze": "Werkzeug unterstützt Google Maps und Bing. Herkunft der Gewichte nicht hinreichend belegt. Keine Verwendung ohne Nachweis.",
+      "dachbeleg": "nicht geprüft"
     },
     {
       "id": "SE-01",
@@ -5354,7 +5523,8 @@
       "dokumentation": "https://geotorget.lantmateriet.se/dokument/projects/laserdata-nedladdning-skog-api/released/1/",
       "punktklassen": "https://www.lantmateriet.se/globalassets/geodata/geodataprodukter/hojddata/pb_laserdata_nedladdning_skog.pdf",
       "aenderung": "https://www.lantmateriet.se/sv/geodata/vara-produkter/Produktnyheter/Geografisk-information/uppdatering-angaende-tillhandahallandet-av-laserdata-nedladdning-skog/",
-      "zugang": "https://www.lantmateriet.se/sv/geotorget-produktstod/guider/komma-igang-i-geotorget/"
+      "zugang": "https://www.lantmateriet.se/sv/geotorget-produktstod/guider/komma-igang-i-geotorget/",
+      "dachbeleg": "nicht geprüft"
     },
     {
       "id": "SE-02",
@@ -5378,7 +5548,8 @@
       "bitte": "Gebühren laut Stadt, um kostenfreie Sonderfreigabe zur kommerziellen Nutzung bitten.",
       "probe": "nicht geprüft",
       "nutzen": "Photogrammetrisch erfasste Dachkanten zu Flächen zusammensetzen oder LoD3 einschließlich Gauben übernehmen.",
-      "grenze": "Alte Teilabdeckung, kein freier Download nachgewiesen. Das auf derselben Seite genannte Höjdgrid liefert nur Boden."
+      "grenze": "Alte Teilabdeckung, kein freier Download nachgewiesen. Das auf derselben Seite genannte Höjdgrid liefert nur Boden.",
+      "dachbeleg": "nicht geprüft"
     },
     {
       "id": "BR-01",
@@ -5413,7 +5584,8 @@
       "index": "https://ept-m3dc-pmsp.s3.amazonaws.com/ept.json",
       "dokumentation": "https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/intranet/api/records/b0ee59d3-56ba-423e-83ce-58b9c442eccd",
       "abweichender_eintrag": "GNU General Public License v3.0",
-      "register": "https://registry.opendata.aws/pmsp-lidar/"
+      "register": "https://registry.opendata.aws/pmsp-lidar/",
+      "dachbeleg": "Nur Dateikopf und Index"
     },
     {
       "id": "MALLORCA-03",
@@ -5447,7 +5619,8 @@
       "flaechenbezug": "Vergleichsbild, nicht Inselabdeckung",
       "proben": [
         "https://ideib.caib.es/geoserveis/rest/services/public/GOIB_Altimetria_IB/MapServer/identify?geometry=2.64824,39.56740&geometryType=esriGeometryPoint&sr=4326&layers=all:3,7&mapExtent=2.647,39.566,2.65,39.569&imageDisplay=512,512,96&tolerance=0&returnGeometry=false&f=pjson"
-      ]
+      ],
+      "dachbeleg": "Negativprobe zum Höhenvergleich"
     },
     {
       "id": "MX-02",
@@ -5494,7 +5667,8 @@
         "median": 2198.912109375
       },
       "vergleich": "vivero.py",
-      "farbbild": "https://api.openaerialmap.org/meta/66b57c497f12df0001cdd07a"
+      "farbbild": "https://api.openaerialmap.org/meta/66b57c497f12df0001cdd07a",
+      "dachbeleg": "Profil einer Überdachung"
     },
     {
       "id": "PH-10",
@@ -5518,7 +5692,8 @@
       "bitte": "Sonderrechte bei UP TCAGP klären. Massendownload über LiPAD mit Anmeldung.",
       "probe": "nicht geprüft",
       "nutzen": "Große geneigte Flächen wären an der Oberfläche messbar.",
-      "grenze": "Die zahlreichen Taal-Kacheln im OpenAerialMap-Suchrahmen sind kein Nachweis einer freien kommerziellen DSM-Lizenz. Für die Originaldaten gilt der SA-Hinweis des Urhebers."
+      "grenze": "Die zahlreichen Taal-Kacheln im OpenAerialMap-Suchrahmen sind kein Nachweis einer freien kommerziellen DSM-Lizenz. Für die Originaldaten gilt der SA-Hinweis des Urhebers.",
+      "dachbeleg": "nicht geprüft"
     },
     {
       "id": "HU-04",
@@ -5542,7 +5717,8 @@
       "bitte": "Kostenpflichtiges Angebot. Lechner um kostenfreie Sonderfreigabe für Dachgeometrie bitten.",
       "probe": "nicht geprüft",
       "nutzen": "Laut Anbieter werden Dachformen aus Laserpunkten automatisch modelliert.",
-      "grenze": "Zugangshinweis, keine freie Lizenz. Genannte Orte sind Beispiele der eingebetteten Videos."
+      "grenze": "Zugangshinweis, keine freie Lizenz. Genannte Orte sind Beispiele der eingebetteten Videos.",
+      "dachbeleg": "nicht geprüft"
     },
     {
       "id": "VN-03",
@@ -5572,169 +5748,202 @@
       "probe": "nicht geprüft",
       "nutzen": "Allenfalls die Häufigkeit einfacher Deckungen würde die Schätzung verfeinern.",
       "grenze": "Frage 56 gruppiert Beton, Ziegel und Platten zusammen. Keine Formableitung.",
-      "flaechenbezug": "Natural Earth VNM, nur Orientierung"
+      "flaechenbezug": "Natural Earth VNM, nur Orientierung",
+      "dachbeleg": "nicht geprüft"
     }
   ],
   "anfrageliste": [
     {
       "id": "IT-07",
       "ansprechstelle": "Roberto Pierdicca et al., Università Politecnica delle Marche",
-      "grund": "Sonderlizenz und Rechtekette bei UNIVPM klären"
+      "grund": "Sonderlizenz und Rechtekette bei UNIVPM klären",
+      "rechte": "ausgeschlossen"
     },
     {
       "id": "DBT-01",
       "ansprechstelle": "Regione Umbria – SIAT",
-      "grund": "Rechte und Codeliste des konkreten Dienstes bestätigen lassen."
+      "grund": "Rechte und Codeliste des konkreten Dienstes bestätigen lassen.",
+      "rechte": "unklar"
     },
     {
       "id": "DBT-02",
       "ansprechstelle": "Regione Piemonte / CSI Piemonte",
-      "grund": "Nutzungsbedingungen für genau ELE_CP bestätigen lassen."
+      "grund": "Nutzungsbedingungen für genau ELE_CP bestätigen lassen.",
+      "rechte": "unklar"
     },
     {
       "id": "FRONT-13",
       "ansprechstelle": "3DOM, Fondazione Bruno Kessler",
-      "grund": "Bei 3DOM eigenständige Erlaubnis für Training und kommerzielle Ableitungen klären."
+      "grund": "Bei 3DOM eigenständige Erlaubnis für Training und kommerzielle Ableitungen klären.",
+      "rechte": "ausgeschlossen"
     },
     {
       "id": "TR-03",
       "ansprechstelle": "Ember, Ufuk Alparslan und Azem Yıldırım",
-      "grund": "Ember um gesonderte Rechte für die Klassenstatistik bitten, Bildherkunft klären."
+      "grund": "Ember um gesonderte Rechte für die Klassenstatistik bitten, Bildherkunft klären.",
+      "rechte": "ausgeschlossen"
     },
     {
       "id": "TR-04",
       "ansprechstelle": "Bahadir Kulavuz, Tolga Bakirman, Bülent Bayram, Yıldız Technical University",
-      "grund": "Sonderlizenz über die Yıldız Technical University erfragen."
+      "grund": "Sonderlizenz über die Yıldız Technical University erfragen.",
+      "rechte": "ausgeschlossen"
     },
     {
       "id": "TR-05",
       "ansprechstelle": "İTÜ CSCRS, Bildrechte bei Maxar und Airbus prüfen",
-      "grund": "Vor Nutzung Rechte der Bildanbieter und des Datensatzteams klären."
+      "grund": "Vor Nutzung Rechte der Bildanbieter und des Datensatzteams klären.",
+      "rechte": "fragen"
     },
     {
       "id": "TRPLUS-01",
       "ansprechstelle": "O. C. Bayrak, F. Remondino, M. Uzar, Yıldız Technical University und 3DOM-FBK",
-      "grund": "3DOM-FBK und YTU um Daten und Sonderlizenz für verkaufte App sowie Training bitten."
+      "grund": "3DOM-FBK und YTU um Daten und Sonderlizenz für verkaufte App sowie Training bitten.",
+      "rechte": "ausgeschlossen"
     },
     {
       "id": "TRPLUS-02",
       "ansprechstelle": "FUNES.WORLD",
-      "grund": "FUNES.WORLD müsste eine kommerzielle Ableitung gestatten."
+      "grund": "FUNES.WORLD müsste eine kommerzielle Ableitung gestatten.",
+      "rechte": "ausgeschlossen"
     },
     {
       "id": "TRPLUS-03",
       "ansprechstelle": "FUNES.WORLD",
-      "grund": "FUNES.WORLD müsste eine kommerzielle Ableitung gestatten."
+      "grund": "FUNES.WORLD müsste eine kommerzielle Ableitung gestatten.",
+      "rechte": "ausgeschlossen"
     },
     {
       "id": "IN-03",
       "ansprechstelle": "Office of the Registrar General & Census Commissioner, India (ORGI), Aufbereitung ganeshv/pigshell",
-      "grund": "ORGI Data Dissemination Unit um Bestätigung für kommerzielle Ableitungen aus aggregierten Anteilen bitten."
+      "grund": "ORGI Data Dissemination Unit um Bestätigung für kommerzielle Ableitungen aus aggregierten Anteilen bitten.",
+      "rechte": "fragen"
     },
     {
       "id": "IN-04",
       "ansprechstelle": "Samrath Research Network, studentische Teams für APSDMA",
-      "grund": "Bei Samrath und APSDMA kommerzielle Ableitung, Maßeinheit und Weitergabe klären."
+      "grund": "Bei Samrath und APSDMA kommerzielle Ableitung, Maßeinheit und Weitergabe klären.",
+      "rechte": "fragen"
     },
     {
       "id": "IN-05",
       "ansprechstelle": "A. Maiti, Faculty ITC, University of Twente",
-      "grund": "Für kommerzielle Bearbeitung Sonderlizenz der Faculty ITC, University of Twente, erforderlich."
+      "grund": "Für kommerzielle Bearbeitung Sonderlizenz der Faculty ITC, University of Twente, erforderlich.",
+      "rechte": "ausgeschlossen"
     },
     {
       "id": "IN-06",
       "ansprechstelle": "Ayush Dabra und Vaibhav Upadhyay (IISER Bhopal), Bildquelle Airbus",
-      "grund": "Bei den Autoren und Airbus die Deckung der Originalpixel durch die Lizenz bestätigen lassen."
+      "grund": "Bei den Autoren und Airbus die Deckung der Originalpixel durch die Lizenz bestätigen lassen.",
+      "rechte": "fragen"
     },
     {
       "id": "IN-07",
       "ansprechstelle": "CyArk mit Archaeological Survey of India und PEGS",
-      "grund": "CyArk und Archaeological Survey of India für gesonderte Rechte anfragen."
+      "grund": "CyArk und Archaeological Survey of India für gesonderte Rechte anfragen.",
+      "rechte": "ausgeschlossen"
     },
     {
       "id": "TH-09",
       "ansprechstelle": "Survey by Dr.Surat Lertlum CRMA Research Center ; Processing  by Dr.Sanit",
-      "grund": "Separate Erlaubnis beim Anbieter einholen."
+      "grund": "Separate Erlaubnis beim Anbieter einholen.",
+      "rechte": "ausgeschlossen"
     },
     {
       "id": "TH-10",
       "ansprechstelle": "GISTDA",
-      "grund": "GISTDA nach Gebiet, Herleitung, Offline-Export und kommerziellen Rechten fragen. API-Schlüssel erforderlich."
+      "grund": "GISTDA nach Gebiet, Herleitung, Offline-Export und kommerziellen Rechten fragen. API-Schlüssel erforderlich.",
+      "rechte": "fragen"
     },
     {
       "id": "TH-11",
       "ansprechstelle": "GISTDA",
-      "grund": "GISTDA um Lizenztext und Nutzungsrechte an Bildern bitten. API-Schlüssel erforderlich."
+      "grund": "GISTDA um Lizenztext und Nutzungsrechte an Bildern bitten. API-Schlüssel erforderlich.",
+      "rechte": "unklar"
     },
     {
       "id": "TH-12",
       "ansprechstelle": "Maritime Asia Heritage Survey",
-      "grund": "Downloadlinks per E-Mail. Sondererlaubnis beim Maritime Asia Heritage Survey klären."
+      "grund": "Downloadlinks per E-Mail. Sondererlaubnis beim Maritime Asia Heritage Survey klären.",
+      "rechte": "ausgeschlossen"
     },
     {
       "id": "TH-13",
       "ansprechstelle": "CyArk",
-      "grund": "Downloadlinks per E-Mail. CyArk und Fine Arts Department of Thailand um Sonderrechte bitten."
+      "grund": "Downloadlinks per E-Mail. CyArk und Fine Arts Department of Thailand um Sonderrechte bitten.",
+      "rechte": "ausgeschlossen"
     },
     {
       "id": "TH-14",
       "ansprechstelle": "National Statistical Office Thailand und UNICEF",
-      "grund": "NSO und UNICEF nach freigegebenen aggregierten HC5-Materialgruppen fragen."
+      "grund": "NSO und UNICEF nach freigegebenen aggregierten HC5-Materialgruppen fragen.",
+      "rechte": "fragen"
     },
     {
       "id": "GR-03",
       "ansprechstelle": "DEM Chora Ios (Katalog), contributors of Open Imagery Network",
-      "grund": "Originalbefliegung und Rechteinhaber bei OAM klären."
+      "grund": "Originalbefliegung und Rechteinhaber bei OAM klären.",
+      "rechte": "unklar"
     },
     {
       "id": "GR-04",
       "ansprechstelle": "Agnostos (Katalog), contributors of Open Imagery Network",
-      "grund": "Originalbefliegung und Rechteinhaber bei OAM klären."
+      "grund": "Originalbefliegung und Rechteinhaber bei OAM klären.",
+      "rechte": "unklar"
     },
     {
       "id": "SAR-09",
       "ansprechstelle": "Rodrigo Pueblas, Patrick Kuckertz, Jann Weinand, FZJ Jülich",
-      "grund": "Trainingsbilder für jedes Gewicht bei FZJ klären."
+      "grund": "Trainingsbilder für jedes Gewicht bei FZJ klären.",
+      "rechte": "unklar"
     },
     {
       "id": "SE-01",
       "ansprechstelle": "Lantmäteriet",
-      "grund": "Kostenfreie STAC-Berechtigung mit Bedingungen für personenbezogene Daten beantragen. Verarbeitungsort und Veröffentlichung der abgeleiteten Formen vorab klären."
+      "grund": "Kostenfreie STAC-Berechtigung mit Bedingungen für personenbezogene Daten beantragen. Verarbeitungsort und Veröffentlichung der abgeleiteten Formen vorab klären.",
+      "rechte": "fragen"
     },
     {
       "id": "SE-02",
       "ansprechstelle": "Göteborgs Stad",
-      "grund": "Gebühren laut Stadt, um kostenfreie Sonderfreigabe zur kommerziellen Nutzung bitten."
+      "grund": "Gebühren laut Stadt, um kostenfreie Sonderfreigabe zur kommerziellen Nutzung bitten.",
+      "rechte": "fragen"
     },
     {
       "id": "BR-01",
       "ansprechstelle": "Prefeitura do Município de São Paulo, SF und SMUL / GEOINFO",
-      "grund": "GEOINFO bei SMUL, um schriftliche Erlaubnis zur kommerziellen Nutzung und Weitergabe abgeleiteter Dachformen ohne Weitergabepflicht unter gleicher Lizenz bitten."
+      "grund": "GEOINFO bei SMUL, um schriftliche Erlaubnis zur kommerziellen Nutzung und Weitergabe abgeleiteter Dachformen ohne Weitergabepflicht unter gleicher Lizenz bitten.",
+      "rechte": "ausgeschlossen"
     },
     {
       "id": "MALLORCA-03",
       "ansprechstelle": "Administració de la Comunitat Autònoma de les Illes Balears, GOIB",
-      "grund": "Sonderlizenz und Erklärung der Werte wären nötig."
+      "grund": "Sonderlizenz und Erklärung der Werte wären nötig.",
+      "rechte": "ausgeschlossen"
     },
     {
       "id": "MX-02",
       "ansprechstelle": "GC laut OAM, Namensnennung auch „contributors of Open Imagery Network“",
-      "grund": "GC bei OpenAerialMap nach Ausgangsaufnahmen, Rechten am abgeleiteten DSM und vertikalem Bezug fragen."
+      "grund": "GC bei OpenAerialMap nach Ausgangsaufnahmen, Rechten am abgeleiteten DSM und vertikalem Bezug fragen.",
+      "rechte": "unklar"
     },
     {
       "id": "PH-10",
       "ansprechstelle": "UP TCAGP, DREAM und Phil-LiDAR",
-      "grund": "Sonderrechte bei UP TCAGP klären. Massendownload über LiPAD mit Anmeldung."
+      "grund": "Sonderrechte bei UP TCAGP klären. Massendownload über LiPAD mit Anmeldung.",
+      "rechte": "ausgeschlossen"
     },
     {
       "id": "HU-04",
       "ansprechstelle": "Lechner Tudásközpont, Nemzeti Téradat-ökoszisztéma",
-      "grund": "Kostenpflichtiges Angebot. Lechner um kostenfreie Sonderfreigabe für Dachgeometrie bitten."
+      "grund": "Kostenpflichtiges Angebot. Lechner um kostenfreie Sonderfreigabe für Dachgeometrie bitten.",
+      "rechte": "fragen"
     },
     {
       "id": "VN-03",
       "ansprechstelle": "Central Population and Housing Census Steering Committee, General Statistics Office, IPUMS",
-      "grund": "Nur aggregierte Auszählung direkt beim Statistikamt mit expliziter Erlaubnis anfragen."
+      "grund": "Nur aggregierte Auszählung direkt beim Statistikamt mit expliziter Erlaubnis anfragen.",
+      "rechte": "ausgeschlossen"
     }
   ],
   "gesucht": [
@@ -5768,7 +5977,7 @@
       "ergebnis_oder_luecke": [
         "Thailand (Thai/Englisch) – NSO, data.go.th, GISTDA, Bangkok, Chiang Mai, Phuket, ThaiGovData, Solar- und Hitzekarten sowie Erdbebendaten. Keine offene landesweite Dachgeometrie oder Gemeindetabelle mit Dachneigung belegt.",
         "Thailand – Zenodo, Mendeley, Dryad, PANGAEA, Figshare, OSF, Dataverse, Sketchfab, Open Heritage 3D und Wikimedia. EcoCropsAID trotz CC BY aus Google Earth (https://data.mendeley.com/datasets/g8fhf7fbds/1). Don Ramey Logans Wat-Pariwat-Foto führt BY und BY-SA zugleich. Keine Freigabe angenommen.",
-        "Thailand – keine für Dachform belastbare freie Stereopaar- oder Submeter-Radarprobe aus Umbra oder Capella belegt. OpenAerialMap im Rahmen 97,3–105,6° O und 5,6–20,5° N nach DSM, DTM, Farbe und Einzelrechten gefiltert, auch Treffer in Nachbarländern."
+        "Thailand – kein freies Stereopaar mit gesicherter Dachgeometrie gefunden. Der spätere Capella-Test SAR-06 in Bangkok zeigt Intensität, keine eindeutige Höhe. OpenAerialMap im Rahmen 97,3–105,6° O und 5,6–20,5° N nach DSM, DTM, Farbe und Einzelrechten gefiltert, auch Treffer in Nachbarländern."
       ]
     },
     {
@@ -5940,45 +6149,5 @@
     "lizenz_url": "https://www.naturalearthdata.com/about/terms-of-use/",
     "lizenz_original": "All versions of Natural Earth raster + vector map data found on this website are in the public domain.",
     "bezug": "Nur bei Einträgen mit Zusatz Natural Earth. Gerundete Orientierung für nationale Tabellen aus ne_50m_admin_0_countries.zip v5.1.1 mit OGR GetEnvelope und GetArea in EPSG:6933. Generalisierte Landfläche, keine Zensusgrenze oder Scanabdeckung. Gebietsstand und Grenzverlauf können abweichen."
-  },
-  "bildproben": {
-    "Türkei": [
-      "SAR-01",
-      "FARBE-01"
-    ],
-    "Indien": [
-      "IN-02"
-    ],
-    "Thailand": [
-      "TH-02",
-      "TH-04",
-      "TH-05",
-      "TH-06"
-    ],
-    "Griechenland": [
-      "GR-05"
-    ],
-    "Indonesien": [
-      "ID-02",
-      "ID-03",
-      "ID-04"
-    ],
-    "Brasilien": [
-      "BR-02",
-      "BR-03"
-    ],
-    "Mexiko": [
-      "MX-03",
-      "MX-04",
-      "MX-05",
-      "FARBE-02"
-    ],
-    "Philippinen": [
-      "PH-02",
-      "PH-04",
-      "PH-06",
-      "PH-08"
-    ]
-  },
-  "bildhinweis": "Lokale Farbproben mit Rasterweite bis 1 m von OpenAerialMap und INEGI. Lizenz und Bildinhalt je Aufnahme im Eintrag. Keine Deckungsquote oder garantierte optische Auflösung. Der Messpunkt kann auch zwischen zwei Häusern liegen."
+  }
 }

@@ -107,6 +107,11 @@ def main():
     good = (h > 2.5) & (pitch > 10) & (error < 0.4)
     print("Auswertbar, erhöht, davon geneigt und eben", len(h), sum(h>2.5), sum(good))
     print("Mediane Höhe, Neigung, Ebenenfehler (Auswahl)", np.median(np.array(rows)[good], axis=0))
+    # Dieselbe Datengrundlage. Nur Konsistenz gegen das Attribut, keine Genauigkeit.
+    diff = np.abs(pitch[good] - reported[good])
+    if len(diff):
+        print("Absolute Differenz zu PENDGRADI, Median und 90. Perzentil", np.percentile(diff, [50, 90]))
+        print("Davon höchstens fünf Grad Unterschied", int(np.count_nonzero(diff <= 5)))
 
 
 if __name__ == "__main__":

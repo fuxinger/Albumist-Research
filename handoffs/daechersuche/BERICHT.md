@@ -1,70 +1,42 @@
-# Dächer finden · Teil 49
+# Teil 49 · Wo sich echte Dächer finden lassen
 
-Zwischenstand am 2. Januar 2027, zuletzt B4 · Klang. [Quellen und Messungen](FUNDE.json). Gegenprüfung durch Claude offen.
+1. **[Ferrara](https://dati.comune.fe.it/it/dataset/potenziale-solare-edifici/resource/4e392349-84c4-449c-a2e8-63fc3f15da76)** gibt für einzelne Dachflächen Neigung und Richtung an. Im Höhenraster fanden sich 58 geneigte, annähernd ebene Dachstücke. IT-01 bis IT-04.
+2. **[Griechenland](https://www.statistics.gr/el/2021-build-tables)** zählt Dächer für 13.586 Siedlungen. In Oia sind 1.029 von 1.030 Dächern flach, in Kalambaka nur 435 von 2.628. GR-01.
+3. **[San Pa Tong](https://api.openaerialmap.org/meta/5d0522ab73de290005853a99)** in Thailand zeigt einen Dachfirst im Höhenmodell und im Farbfoto. Zwei Schnitte durch dasselbe Dach ergeben auf beiden Seiten rund 33 Grad. TH-01 bis TH-03.
+4. **[Zagreb](https://data.gov.hr/ckan/dataset/zg3d-gradska-cetvrt-donji-grad-2022/resource/76467467-5239-45ef-a6af-c78a2644576a)** liefert in zwei Bezirken mindestens 283 Objekte mit zwei Dachseiten am selben First. Die Höhen stecken im FGDB-Format. Im geprüften GeoJSON von Donji Grad stehen alle Höhenkoordinaten auf 0. HR-01 und HR-02.
+5. **[Melbourne](https://data.melbourne.vic.gov.au/api/explore/v2.1/catalog/datasets/2020-building-footprints)** weist für 11.424 Bauwerkskennungen jeweils eine eindeutige Dachart aus. Bei weiteren 7.091 kommen mehrere Formen vor. AU-01.
 
-- **Italien** · Ferrara liefert Dachpolygone, Neigung, Richtung, Materialcodes sowie Gelände und Oberfläche. Im kleinen Laserausschnitt sind 58 geneigte, annähernd ebene Teilflächen über Gebäuden belegt. Mailand liefert nur einen Hinweis auf geeignete Neigung.
+## Womit sich der erste Test lohnt
 
-- **Türkei** · Konya bietet 1.952 Flugfotos und zehn Passpunktdateien. Die Verzeichnisse sind gezählt. Eine Zugangsprüfung verhinderte die Bildprobe. Die 70-Provinzen-Karte von Ember hat SA und erfasst nur einen Teil der Dächer.
+**Italien · 4,3 % der Reisetage.** Ferraras Solarkarte meldet 252.953 Teilflächen. Von 300 abgerufenen Polygonen waren 133 im Höhenausschnitt auswertbar. Bei 125 lag die Fläche im Median mehr als 2,5 m über Grund. 58 davon waren über 10° geneigt und wichen im quadratischen Mittel weniger als 40 cm von einer Ebene ab. Bei 41 dieser 58 Flächen weicht die errechnete Neigung höchstens 5° von der Karte ab. Beide beruhen auf denselben Höhendaten. Für den [Dachleser](../dachleser/BERICHT.md) erst getrennte Häuser als Vergleichsmenge reservieren.
 
-- **Indien** · Der Zensus unterscheidet Dachmaterial für 640 Distrikte. Nutzungsrechte sind offen. Im Hochwassermodell von Bhavanipuram liegen zwei Dächer rund 6 und 11 Rasterhöhen über der Straße. In Singhnagar gibt es ein offenes Farbbild.
+**Türkei · 2,9 %.** Auf Bozcaada sind rote Walm- und Satteldächer sichtbar (SAR-01). In Elbistan verdeckt Schnee Teile der Dächer (FARBE-01). Für Konya sind 1.952 Flugfotos und zehn Passpunktdateien gelistet. Eine Zugangsprüfung verhinderte die Bildprobe (TR-01/02). Die Universität Yıldız nennt 1,7 Milliarden Punkte für Davutpaşa. Hier wäre eine Sondererlaubnis nötig (TRPLUS-01).
 
-- **Thailand** · San Pa Tong liefert im Flug von 2019 einen First mit zwei ähnlich geneigten Seiten. Das Geländemodell steigt ins Haus. Die absolute Gebäudehöhe bleibt offen.
+**Indien · 2,0 %.** In Singhnagar zeigt ein Farbbild mit etwa 5 cm Rasterweite Dachterrassen (IN-02). In Bhavanipuram liegen Dachflächen rund 6 bis 11 Rastereinheiten über der Straße. Die Zählung von 2011 nennt neun Dachmaterialgruppen für 640 Distrikte. Beide Quellen brauchen eine Rechteklärung (IN-04 und IN-03). Material allein verrät keine Dachneigung.
 
-- **Griechenland** · ELSTAT zählt flache und geneigte Dächer bis auf 13.586 Siedlungen herunter. Oia hat 1.029 von 1.030 flach, Kalambaka 435 von 2.628. Im Modell von Ios ist ein Dach erkennbar, seine Herkunft bleibt zu klären.
+**Thailand · 1,9 %.** Die beiden Schnitte in San Pa Tong liegen 8,66 m auseinander. Das Geländemodell steigt dort ins Dach. Zum Bestimmen der Gebäudehöhe deshalb zuerst eine freie Stelle auf der Straße prüfen.
 
-- **Nachtrag zu den fünf Ländern** · Bozcaada liefert ein geprüftes Farbfoto mit roten Walmdächern. Alle sieben Radarproben enthalten Intensitäten. Einzelfotos ergeben keine eindeutige Höhe.
+**Griechenland · 1,8 %.** Jede der neun Gebietsebenen in Tabelle 9 von 2021 ergibt 4.285.084 Gebäude. Die Anteile helfen beim Schätzen je Ort. Die Zuordnung zu einzelnen Häusern fehlt. Eigene Auswertung und Übersetzung nach [ELSTAT, www.statistics.gr](https://www.statistics.gr/el/2021-build-tables). ELSTAT trägt dafür keine Verantwortung.
 
-- **Schweden** · Das Waldlaserprodukt kommt für weitere Tests infrage. Zugang und Verarbeitung sind eingeschränkt.
+Auf den **Philippinen** stützen Farbaufnahmen die gemessenen Profile in Lupang Arenda, Dumaguete und Batad (PH-01 bis PH-06). In Boracay zeigte die Probe nur eine Kante. Portugals Festland und alle neun Azoreninseln haben Laserdaten im Katalog. Die Kacheln blieben ungeprüft.
 
-- **Brasilien** · Geprüfte Farbbilder in São Carlos und São Paulo. Die große Stadtpunktwolke in São Paulo bleibt wegen widersprüchlicher Lizenzen und SA getrennt.
+## Weitere Zutaten
 
-- **Australien** · Melbourne nennt für 11.424 Bauwerkskennungen jeweils eine eindeutige Dachart. Weitere 7.091 haben mehrere Formen.
+- **Luftbilder.** `bildproben` in [FUNDE.json](FUNDE.json) verknüpft 21 geprüfte Farbaufnahmen mit bis zu 1 m Rasterweite aus allen acht gesuchten Ländern. Das amtliche Bild aus México zeigt zwei rote Dächer, stammt aber von 2007.
+- **Fassaden.** Elf verortete Originalfotos aus den fünf Ländern eignen sich als Beispiele. Die größere dänische Schrägbildserie bleibt ungeprüft.
+- **Bäume.** 13 geprüfte CC0-Modelle decken alle neun Namen ab. Eichen und Affenbrotbaum nur aus der Ferne zeigen. Bei der Akazie die Bodenplatte entfernen.
+- **Klang.** Zwölf Aufnahmen für acht Motive vollständig gehört, davon fünf nur als Vorschau. Beim Marktaufbau nur Sekunde 48–62 verwenden, bei der Straßenbahn in Lissabon 101–124. In diesen Ausschnitten war weder Sprache noch Musik erkennbar. Schnitt am Original kontrollieren (TON-07/09).
+- **Sechs Bildideen.** Schneereste am Hang, späterer Blattaustrieb in der Höhe, trübe Zuflüsse, feuchte Ufer, derselbe Wind für Fahnen und Baumkronen sowie spiegelndes Watt. FILM-01 bis FILM-06 nennen je eine Quelle. Noch ohne Datenprobe.
 
-- **Mallorca** · In Palma sind Dachkanten sichtbar, die neue Oberfläche mit 50 cm ist noch ungeprüft.
+## Stand am 2. Januar 2027
 
-- **Kanaren** · Las Palmas zeigt abgestufte weiße Dächer. Der nationale Höhenraster ist gesondert zu prüfen.
+[Quellenliste](FUNDE.json) mit 162 Einträgen. 130 haben laut Quelle offene Lizenzen, davon 102 ein Probenprotokoll. Auch Vorschauen, Dateiköpfe und negative Ergebnisse zählen als Probe. 32 Fälle stehen mit Ansprechstelle in `anfrageliste`. Bei DBT-01, TR-05 und SE-02 fehlt ein belegbarer Lizenztext. Unbelegte Werte bleiben `null`. `zugang_pruefen` verzeichnet gesondert Hürden beim Abruf.
 
-- **Galicien** · In Santiago ist der Innenhof im Farbbild zu erkennen.
+[Übergabeprobe](https://github.com/fuxinger/Albumist-Research/blob/d14b8352466f5d6c9fb8a0f57ba3c7538de5ea9f/handoffs/daechersuche/BERICHT.md) · [Messstand](https://github.com/fuxinger/Albumist-Research/tree/ff922d7bb9162f2685ed30c5894fb34739786ea0/handoffs/daechersuche) · `python3 pruefen.py` kontrolliert die Liste ohne Netz. Ferraras Neigungen, die Zählungen für Griechenland, Indien und Melbourne sowie die Firstpaare in Zagreb erneut geprüft. Keine Anfrage verschickt. Keine Übernahme in die App. Gegenprüfung durch Claude offen. Ein Zuwachs bei den Reisetagen ist bisher unbelegt.
 
-- **Kastilien** · In Burgos und Toledo sind Dachkonturen im Farbbild erkennbar.
+## Suchen ohne belastbares Ergebnis
 
-- **Indonesien** · Pangandaran ist eine hochaufgelöste LiDAR-Spur mit noch ungeprüften Punktdateien. In drei Farbproben auf Bali und Java sind Dächer sichtbar.
-
-- **Italien, zweite Probe** · Umbrien enthält 26.262 Objekte mit demselben Typ 07, einem Hinweis auf Vordächer. Die Piemont-Probe hat Dachteilumrisse ohne Höhen. Beide bleiben zurückgestellt.
-
-- **Mexiko** · Ein im LiDAR-Verzeichnis geführtes Oberflächenmodell beruht laut Metadaten auf Satellitenstereo.
-
-- **Portugal** · Festland und neun Azoreninseln haben LiDAR-Kataloge. Kein Konto angelegt.
-
-- **Philippinen** · In Lupang Arenda, Dumaguete und Batad sind geneigte Profile und passende Dächer im Bild nachgewiesen.
-
-- **Rumänien** · In Arad zeigen Aufnahmen mehrere Häuserreihen. Bei LAKI ist der frei nutzbare Gebäudeanteil ungeklärt.
-
-- **Ungarn** · Farbbeispiele am Balaton und in Dunakeszi. Lechners Gebäudemodell wäre anzufragen.
-
-- **Vietnam** · Hanoi liefert ein geprüftes Farbfoto, die Zensusdaten haben Einschränkungen.
-
-- **Malaysia** · In Port Dickson sind Dächer und Gebäudereihen sichtbar.
-
-- **Kroatien** · In zwei Zagreber Bezirken sind an 283 Objekten gegenläufige Dachseiten mit gemeinsamem First nachgewiesen. FGDB verwenden. Die geprüfte GeoJSON verliert sämtliche Höhen.
-
-- **B1 und B2 · Luftbilder und Hausfronten** · Die Bildliste bündelt lokale Farbausschnitte für alle acht Länder. Elf Fassadenbilder der fünf Schwerpunktländer wurden kontrolliert. Dänemark bietet größere Serien mit Kameradaten.
-
-- **B5 · Weitere Bildideen** · Schneegrenze, Blattaustrieb, Trübung von Seen, wechselnde Ufer, Wind und Watt.
-
-- **B3 · Baumformen** · 13 geprüfte CC0-Modelle decken neun Baumformen ab. Die Artenbezeichnung stammt vom jeweiligen Anbieter.
-
-- **B1 · Mexiko und Türkei, erweiterte Prüfung** · Ein amtliches Bild aus dem Bundesstaat México zeigt zwei rote Dächer, ein Flug in Elbistan eingeschneite Dachflächen. Der strengere Test in Zagreb bestätigt die 283 Firstpaare.
-
-- **Türkei · Forschungsflüge und Basare** · Istanbul hat eine dichte Punktwolke des Campus Davutpaşa. Sie und die beiden Drohnenserien von Edirne stehen auf der Anfrageliste.
-
-- **B4 · Klang** · Zwölf Aufnahmen für alle acht Klänge gehört. Sieben Originale, fünf Vorschauen. Bei Markt und Altstadt die angegebenen Schnitte beachten.
-
-## Übergabe aus Git
-
-1. Ziel sind nachweisbare Dachformen für Luftaufnahmen der echten Orte.
-2. ChatGPT recherchiert, Claude prüft, Fuchs entscheidet über Anfragen und App.
-3. Der Dachleser aus Teil 43 ist synthetisch erprobt, sein Italien-Vergleich steht aus.
-4. Keine Konten, Bestellungen, Kontakte, privaten Daten, Sperrumgehung oder Proben über 20 MB.
-5. Zuerst fünf Länder, dann die weiteren Regionen und die übrigen Zutaten. Anfragen bleiben bei Fuchs.
-6. Grundlage sind [Teil 49](../claude-20270102-AUFGABE-49-FUER-CHATGPT.md), [Teil 43](../dachleser/BERICHT.md), [AGENTS](../../AGENTS.md), [GEMEINSAM](../../GEMEINSAM.md) und [Betriebsplan §§12–13](../../governance/JOINT_OPERATING_PLAN_20261214.md) auf `f5cfd3cb6dc586e743946349af9fca65b6c944a4`.
+- ISTAT, TÜİK und Thailands NSO lieferten keine offene Dachformtabelle je Gemeinde. In Umbrien spricht der Typcode für Vordächer, im Piemont fehlen Höhen.
+- Sieben Capella-Proben aus allen fünf Ländern zeigen Radarintensitäten. Eindeutige Dachhöhen, frei nutzbare optische Stereopaare und ein fertig einsetzbares Lernmodell blieben aus.
+- Kretas angebliches Höhenmodell enthält Farbkanäle. Bei Ios widersprechen sich die Angaben zur Aufnahme. Auf Mallorca ergaben neun Abfragen für Boden und Oberfläche identische Werte.
+- Für keines der fünf Länder ist eine freie, landesweite 3D-Dachkarte belegt. Weitere erfolglose Wege je Gebiet, einschließlich der untersuchten Städte, Archive und ausgeschlossenen Bildquellen, stehen unter `gesucht` in [FUNDE.json](FUNDE.json).
