@@ -189,6 +189,60 @@
       "grenze": "Geometrien über 20 MB, Farbdaten nicht kalibriert. PNG ersetzt keine Messung."
     },
     {
+      "id": "TR-01",
+      "teil": "A",
+      "land": "Türkei",
+      "anteil_reisetage_prozent": 2.9,
+      "titel": "UAV images at the campus area, Konya, Turkiye",
+      "ort": "Konya, Campus",
+      "bbox": null,
+      "flaeche_km2": null,
+      "jahr": "2020 (Publikation)",
+      "aufloesung": "GSD und Überdeckung variieren, keine gesicherte Zuordnung je Datei",
+      "format": "JPG, Passpunktdateien TXT",
+      "groesse": "887 JPG mit 7688068358 Byte und 5 Passpunktdateien mit 2025 Byte",
+      "urheber": "Hasan Bilgehan Makineci und Hakan Karabörk, Konya Teknik Üniversitesi",
+      "url": "https://data.mendeley.com/datasets/7r697sv2hf/1",
+      "lizenz_url": "https://data.mendeley.com/datasets/7r697sv2hf/1",
+      "lizenz_original": "CC BY 4.0",
+      "rechte": "offen",
+      "konto": "Dateiliste frei, Abruf der Bilder nicht bestätigt",
+      "bitte": "keine laut Datensatz, Namensnennung",
+      "probe": "nicht geprüft",
+      "nutzen": "Die je fünf Gruppen der beiden Flüge paarweise 1↔6 bis 5↔10 mit gemeinsamen Passpunkten ausrichten. Wo Bilder ein Dach überlappend zeigen, daraus per Photogrammetrie die Dachflächen messen.",
+      "grenze": "Dateiverzeichnis gezählt, Bildabruf lieferte eine Cloudflare-Prüfung. Keine Umgehung. Unbekannt, welche Gruppen passende Dächer zeigen. Beiden Flügen dieselben Testgebiete zugeordnet, keine doppelte Fläche.",
+      "verzeichnis": "https://data.mendeley.com/public-api/datasets/7r697sv2hf/folders/1",
+      "beleg_paarung": "https://data.mendeley.com/datasets/3m8jyjdtc3/1",
+      "kontrolle": "konya.py"
+    },
+    {
+      "id": "TR-02",
+      "teil": "A",
+      "land": "Türkei",
+      "anteil_reisetage_prozent": 2.9,
+      "titel": "UAV images at the campus area II, Konya, Turkiye",
+      "ort": "Konya, Campus",
+      "bbox": null,
+      "flaeche_km2": null,
+      "jahr": "2021 (Publikation)",
+      "aufloesung": "GSD und Überdeckung variieren, keine gesicherte Zuordnung je Datei",
+      "format": "JPG, Passpunktdateien TXT und PNG",
+      "groesse": "1065 JPG mit 9314650021 Byte und 5 Passpunktdateien mit 9623 Byte",
+      "urheber": "Hasan Bilgehan Makineci und Hakan Karabörk, Konya Teknik Üniversitesi",
+      "url": "https://data.mendeley.com/datasets/3m8jyjdtc3/1",
+      "lizenz_url": "https://data.mendeley.com/datasets/3m8jyjdtc3/1",
+      "lizenz_original": "CC BY 4.0",
+      "rechte": "offen",
+      "konto": "Dateiliste frei, Abruf der Bilder nicht bestätigt",
+      "bitte": "keine laut Datensatz, Namensnennung",
+      "probe": "nicht geprüft",
+      "nutzen": "Die je fünf Gruppen der beiden Flüge paarweise 1↔6 bis 5↔10 mit gemeinsamen Passpunkten ausrichten. Wo Bilder ein Dach überlappend zeigen, daraus per Photogrammetrie die Dachflächen messen.",
+      "grenze": "Dateiverzeichnis gezählt, Bildabruf lieferte eine Cloudflare-Prüfung. Keine Umgehung. Unbekannt, welche Gruppen passende Dächer zeigen. Beiden Flügen dieselben Testgebiete zugeordnet, keine doppelte Fläche.",
+      "verzeichnis": "https://data.mendeley.com/public-api/datasets/3m8jyjdtc3/folders/1",
+      "beleg_paarung": "https://data.mendeley.com/datasets/3m8jyjdtc3/1",
+      "kontrolle": "konya.py"
+    },
+    {
       "id": "IT-07",
       "teil": "A",
       "land": "Italien",
@@ -211,6 +265,80 @@
       "probe": "nicht geprüft",
       "nutzen": "Historische Ortskerne auf von oben erfasste Dachflächen untersuchen.",
       "grenze": "NC und SA. Bodenscans können Dächer aussparen."
+    },
+    {
+      "id": "TR-03",
+      "teil": "A",
+      "land": "Türkei",
+      "anteil_reisetage_prozent": 2.9,
+      "titel": "Türkiye can expand solar by 120 GW through rooftops",
+      "ort": "70 Provinzen außerhalb der elf Katastrophenprovinzen",
+      "bbox": null,
+      "flaeche_km2": null,
+      "jahr": 2023,
+      "aufloesung": "Provinzen, Solarleistung in MW getrennt nach Dachklasse",
+      "format": "PDF mit zwei Provinzkarten",
+      "groesse": null,
+      "urheber": "Ember, Ufuk Alparslan und Azem Yıldırım",
+      "url": "https://ember-energy.org/app/uploads/2023/12/Turkiye-can-expand-solar-by-120-GW-through-rooftops-1.pdf",
+      "lizenz_url": "https://ember-energy.org/app/uploads/2023/12/Turkiye-can-expand-solar-by-120-GW-through-rooftops-1.pdf",
+      "lizenz_original": "Published under a Creative Commons ShareAlike Attribution Licence (CC BY-SA 4.0).",
+      "rechte": "ausgeschlossen",
+      "konto": "nein für Bericht",
+      "bitte": "Ember um gesonderte Rechte für die Klassenstatistik bitten, Bildherkunft klären.",
+      "probe": "nicht geprüft",
+      "nutzen": "Bei Freigabe den Anteil geeigneter flacher und geneigter Dachflächen je Provinz als Vergleich für die Schätzung nutzen.",
+      "grenze": "Nur 27,6 % der Dachfläche als geeignet klassifiziert. Flächen für Solarstrom sind keine Hauszahlen. Neigung angenommen. Google Earth Engine war Rechenplattform, Herkunft der Bilder ungeklärt.",
+      "beleg": "https://ember-energy.org/latest-insights/turkiye-can-expand-solar-by-120-gw-through-rooftops/"
+    },
+    {
+      "id": "TR-04",
+      "teil": "A",
+      "land": "Türkei",
+      "anteil_reisetage_prozent": 2.9,
+      "titel": "YTU-CH3D Dataset",
+      "ort": "Ürgüp, Kappadokien, Dörfer Yeşilöz und Bahçeli",
+      "bbox": null,
+      "flaeche_km2": null,
+      "jahr": "2024 (Publikation)",
+      "aufloesung": null,
+      "format": "ZIP mit SfM-Punktwolken (XYZ, RGB, Klasse)",
+      "groesse": "3,9 GB",
+      "urheber": "Bahadir Kulavuz, Tolga Bakirman, Bülent Bayram, Yıldız Technical University",
+      "url": "https://zenodo.org/records/13856669",
+      "lizenz_url": "https://zenodo.org/records/13856669",
+      "lizenz_original": "Creative Commons Attribution Non Commercial 4.0 International",
+      "rechte": "ausgeschlossen",
+      "konto": "nein",
+      "bitte": "Sonderlizenz über die Yıldız Technical University erfragen.",
+      "probe": "nicht geprüft",
+      "nutzen": "Außenscans der Mustafa-Efendi-Moschee und des Wohnhauses auf Flächen oberhalb der Traufe untersuchen.",
+      "grenze": "Drei historische Bauwerke einschließlich Felsenkirche, Haus teils zerstört. Scan der Oberseite nicht belegt."
+    },
+    {
+      "id": "TR-05",
+      "teil": "B1",
+      "land": "Türkei",
+      "anteil_reisetage_prozent": 2.9,
+      "titel": "KATE-CD",
+      "ort": "Adıyaman, Gaziantep, Hatay, Kahramanmaraş, Kilis, Osmaniye und Malatya",
+      "bbox": null,
+      "flaeche_km2": null,
+      "jahr": "Erdbeben 2023, Aufnahmen davor und danach",
+      "aufloesung": "0,3 bis 0,5 m, 8 Bit",
+      "format": "Parquet, Bildpaare und Masken, EPSG:32637 laut Beschreibung",
+      "groesse": "486 Bildpaare, je 512 × 512 px laut Beschreibung",
+      "urheber": "İTÜ CSCRS, Bildrechte bei Maxar und Airbus prüfen",
+      "url": "https://huggingface.co/datasets/CSCRS/kate-cd",
+      "lizenz_url": null,
+      "lizenz_original": null,
+      "rechte": "fragen",
+      "konto": "öffentliche Datensatzseite",
+      "bitte": "Vor Nutzung Rechte der Bildanbieter und des Datensatzteams klären.",
+      "probe": "nicht geprüft",
+      "nutzen": "In den Vorherbildern Dachfarben und Firstlinien vergleichen, nachträglich erfasste Schäden aussparen.",
+      "grenze": "Keine kommerzielle Freigabe des gesamten Bildbestands belegt. Schadensmasken zeigen keine Dachneigung.",
+      "beleg": "https://github.com/cscrs/kate-cd"
     }
   ],
   "anfrageliste": [
@@ -218,6 +346,21 @@
       "id": "IT-07",
       "ansprechstelle": "Roberto Pierdicca et al., Università Politecnica delle Marche",
       "grund": "Sonderlizenz und Rechtekette bei UNIVPM klären"
+    },
+    {
+      "id": "TR-03",
+      "ansprechstelle": "Ember, Ufuk Alparslan und Azem Yıldırım",
+      "grund": "Ember um gesonderte Rechte für die Klassenstatistik bitten, Bildherkunft klären."
+    },
+    {
+      "id": "TR-04",
+      "ansprechstelle": "Bahadir Kulavuz, Tolga Bakirman, Bülent Bayram, Yıldız Technical University",
+      "grund": "Sonderlizenz über die Yıldız Technical University erfragen."
+    },
+    {
+      "id": "TR-05",
+      "ansprechstelle": "İTÜ CSCRS, Bildrechte bei Maxar und Airbus prüfen",
+      "grund": "Vor Nutzung Rechte der Bildanbieter und des Datensatzteams klären."
     }
   ],
   "gesucht": [
@@ -226,6 +369,15 @@
       "ergebnis_oder_luecke": [
         "ISTAT, CARTIS und kommunale Geodaten zu Dachform, Solar und Gründach in Mailand, Turin, Bologna, Neapel, Bari, Palermo, Catania. Keine offene nationale Formtabelle belegt. Neapel, CECoSCA DSM, 1 m, Zugang/Lizenz des SIT offen. Technischer Hinweis https://pypi.org/project/lidar-cmn/",
         "Zenodo, Figshare, Mendeley, Dryad, Dataverse, PANGAEA, OSF, Politecnico. Amatrice, L’Aquila, Norcia, Pompeji, Ätna und Vesuv ergaben bisher keinen nutzbaren flächigen Dachbeleg. RoofNet-Bildwege wegen Google und xBD NC-SA ausgeschlossen (https://github.com/Climate-Energy-and-Risk-Analytics-Lab/RoofNet/blob/main/README.md)."
+      ]
+    },
+    {
+      "gebiet": "Türkei",
+      "ergebnis_oder_luecke": [
+        "Türkei · Auf Türkisch nach çatı türü, çatı malzemesi, bina sayımı, güneş potansiyeli, 3B kent modeli und LiDAR gesucht. TÜİK 2021 liefert hier keine nachgewiesene Dachstatistik pro Bezirk. TUCBS hat eine Codeliste, keine gezählten Dächer. https://nip.tuik.gov.tr/?value=BinaIstatistikleri und https://tucbs.gov.tr/wp-content/uploads/2025/05/TUCBS_BI_v2-1.pdf",
+        "Türkei · Istanbul, Ankara, İzmir/Bergama, Konya, Antalya, TKGM und İBB-Solarkarte. Keine frei lizenzierte, herunterladbare städtische Dachgeometrie belegt. Nationales Projekt als Rückfrage an TKGM, Grundlage sind Luftbilder. https://tkgm.gov.tr/projeler/gelecek-odakli-projeler/3boyutlu-tasinmaz-yonetim-bilgi-sistemi",
+        "Türkei · Erdbebenflüge 2023, Ephesos, Pergamon, Çatalhöyük auf Zenodo, Mendeley, Figshare, Dataverse, PANGAEA, Dryad, OSF, Open Heritage 3D und GitHub gesucht. UAVs-TEBDE mischt Stock und YouTube mit eigenen Flügen. 70.514 IFC-Modelle landesweit sind regelbasiert. https://data.mendeley.com/datasets/5m349hfvkb/2 und https://huggingface.co/datasets/mvdelibas/tr-onemli-yapilar-bim",
+        "Türkei · Umbra sowie optisches Stereo geprüft. Airbus zeigt für Istanbul 50-cm-Bilddaten, auf der Dateiseite kein offenes Stereopaar belegt. https://space-solutions.airbus.com/imagery/sample-imagery/pleiades-primary-istanbul-turkey/"
       ]
     }
   ]
